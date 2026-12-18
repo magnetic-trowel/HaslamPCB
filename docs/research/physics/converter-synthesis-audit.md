@@ -2,10 +2,11 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Converter synthesis audit: math and bug findings (2026-12-18)
 
-Scope: review of the converter-synthesis code on branch `physics/buck-first-principles` at `b48e1a25`: stage synthesis, operating-point solver, field and thermal extraction, buck circuit and loss models, and search/pruning/selection. Not here: the plan and results themselves -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md).
-Keys: converter audit, review findings, via plating units, StageBoard plating, LM27402 current trip, RC DCR sensing, crossing mode inductor current, four-switch screen, XGL4030 inductance, stress bound, publish crash, broken bound, copper TCR
+Scope: review of the converter-synthesis code on branch `physics/buck-first-principles` at `b48e1a25` (round 1) and `368a6949` (round 2): stage synthesis, operating-point solver, field and thermal extraction, buck circuit and loss models, search/pruning/selection, routing/placement geometry, request intake and validation, and the verification harnesses. Not here: the plan and results themselves -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md).
+Keys: converter audit, review findings, via plating units, StageBoard plating, LM27402 current trip, RC DCR sensing, crossing mode inductor current, four-switch screen, XGL4030 inductance, stress bound, publish crash, broken bound, copper TCR, topology quote check, brief conflicts, unicode minus, undeclared reads, audit independence, report-only audits, NaN running maximum, cached replay, Broyden final iterate, cycle45
 
 - Provenance: 2026-12-18, branch `physics/buck-first-principles` at `b48e1a2500608c298dbf24d7bbc578f7f9166d47`. Review notes only: nothing on the branch was changed except adding this file. Fixes below are suggestions for the branch owner.
+- Round 2 (same day, at `368a6949`): added sections E and F and findings D7-D8, and ran both unit-test suites in a clean venv (numpy 2.5.5, scipy 1.18.1, numba 0.68.1, shapely 2.2.0; no KiCad or ngspice). `tools/research/converter`: 75 tests pass. `tools/research/buck`: 270 tests, 15 skipped, 1 error (D7) and 1 failure (D8).
 - Method: read the code against first-principles derivations and datasheets, then reproduced each finding by calling the branch's own functions with small synthetic inputs (no KiCad, no ngspice). Every finding below was reproduced or confirmed by reading the code at the cited line; anything not confirmed is labelled "plausible".
 - Severity: **high** changes published numbers or verdicts across a whole milestone's evidence; **medium** changes a class of results or can lose a run; **low** is a small bias, a latent bug or a doc error; **nit** is below 1 %.
 
@@ -32,8 +33,23 @@ Keys: converter audit, review findings, via plating units, StageBoard plating, L
 | [C1](#c1-the-stressed-build-is-not-worse-on-every-axis-the-m14b-doc-claim-is-wrong-low-doc) | low, doc | `converter-synthesis.md` §M14b | Stressed build is not worse on headroom; pruning is sound only via the superset of rows |
 | [D6](#d6-duty-input-drop-charges-the-full-load-current-to-the-source-resistance-nit) | nit | `buck/real8c.py:223,233` | Source resistance charged with `io` instead of `io·D` in the duty |
 | [A5](#a5-edge-filtered-harmonics-are-subtracted-but-the-unfiltered-dc-resistance-loss-is-kept-nit) | nit | `converter/broad15b.py:74-116` | Sinc-filtered harmonics subtracted from unfiltered RMS heat (~0.3 % of AC copper loss) |
+| [F1](#f1-boost-buck-boost-and-auto-requests-never-compare-the-brief-with-the-extracted-limits-medium) | medium | `converter/validate13.py:115` | Brief-vs-request conflict check runs only for the synchronous buck; boost/buck-boost/auto drop stated hard limits silently |
+| [F2](#f2-topology-quotes-accept-wording-that-contradicts-the-value-medium) | medium | `converter/validate13.py:33-40`, `buck/brief12.py:47` | Topology quotes: "non-synchronous" and "buck-boost" pass as synchronous buck; any quote passes `auto` |
+| [F6](#f6-the-m15-m16-audits-reuse-the-code-they-check-so-b1--and-a1-type-errors-are-invisible-medium-class) | medium, class | M15-M16 audits, `spice15`, `sweep15`, `compare15c` | Audits reuse the extraction, thermal and solver code they check, so B1 and A1 pass; three cheap independent checks proposed |
+| [F3](#f3-quoted-numbers-lose-sign-and-magnitude-low-medium) | low-medium | `converter/validate13.py:44`, `buck/brief12.py:7` | Unicode minus and ± read as positive; "1,500 mA" read as 0.5 A; "5 MW" as 5 W |
+| [F4](#f4-the-undeclared-read-contract-test-compares-the-declared-list-with-itself-low-medium) | low-medium | `converter/replay13.py:16-24,111-113`, `audit13.py:79-81` | Undeclared-read contract test compares the declared list with itself |
+| [F5](#f5-the-m13b-current-limit-recheck-skips-the-discrete-card-and-a-failed-application-passes-low-medium) | low-medium | `converter/audit13b.py:27,48-53` | M13b limit recheck skips the discrete card and only re-subtracts solver values; missing applications pass |
+| [F7](#f7-most-audits-report-and-cannot-fail-and-their-running-maxima-drop-nan-low-medium) | low-medium | `audit14b`…`audit16`, `qr14b`, `sweep15`, `spice15` | Mismatch lists and errors are recorded, never gated; running maxima drop NaN |
+| [D7](#d7-the-cycle45-newton-broyden-loop-never-tests-its-last-iterate-low) | low | `buck/cycle45.py:280-292` | Broyden loop never tests its last iterate; fails `test_review5` in a clean venv |
+| [E1](#e1-density15d-placement-works-only-for-the-four-switch-package-low-latent) | low, latent | `converter/density15d.py:67-119`, `route15c.py:37-84` | Density placement works only for `four`: wrong ground rectangle (sync), diagonal stitch mangled by `expand`, NaN target (diode) |
+| [E2](#e2-the-converter-rectifier-d1-numbers-its-pins-anode-first-low-export-only) | low | `converter/stage15.py:110,124` | Rectifier D1 is anode-first; repo and KiCad SOD-123 are cathode-first |
+| [F8](#f8-report-scripts-reuse-cached-replays-across-code-changes-low) | low | `converter/audit15c.py:142-147`, `audit15d.py`, `audit15e.py` | `resume=True` reuses `.cold` replays keyed only by board sha, across code changes |
+| [F9](#f9-smaller-intake-and-harness-issues-lownit) | low, nit | `validate13.py:46-48`, `audit16.py:60`, `test_converter.py:80-91` | Fixed vin cannot be quoted; "and" accepted as a range separator; `case_errors` 0.0 when empty; weak conflicts test |
+| [D8](#d8-test_mount5test_kernel-tolerance-is-tighter-than-its-reference-integral-nit) | nit | `buck/test_mount5.py:63` | One element differs by 1.5e-8 where the tolerance allows 1.1e-8 (round-off) |
 
-Order to fix: B1 first, because it moves every converter temperature and therefore the electrothermal resistances, `max_C`, the `MAX_TJ` flags and the rankings. Then rerun the M15-M16 evidence once, after D1, A1, A2, B2 and C2 are also in, rather than after each fix.
+Rows after A5 were added in round 2, again most severe first. Order to fix: B1 first, because it moves every converter temperature and therefore the electrothermal resistances, `max_C`, the `MAX_TJ` flags and the rankings. Then rerun the M15-M16 evidence once, after D1, A1, A2, B2 and C2 are also in, rather than after each fix.
+
+Round 2 order: fix F8, or replay into fresh folders, before the post-B1 rerun, so that cached pre-fix `.cold` replays are not mixed into the new evidence. Add F6 checks 1 and 2 with the B1 and A1 fixes, so the fixes stay guarded. F1-F3 (intake) are independent of the published evidence and can go in at any time.
 
 ## A. Converter stage and operating point (stage15, switch15, package15b, control15b, problem14)
 
@@ -371,6 +387,253 @@ The input capacitors supply the AC current, so the source resistance carries onl
 
 Fix: `io·R[0,0] + io·D·source_R`, solved by fixed point or in closed form.
 
+### D7. The cycle45 Newton-Broyden loop never tests its last iterate [low]
+
+Where: `tools/research/buck/cycle45.py:280-292` (`operating_point`).
+
+The acceptance test sits at the top of `for i in range(14)`, and each pass ends with an update and a new
+`evaluate`. The state after the 14th update is therefore never tested, and the function raises
+`periodicity, power or CCM unresolved` even when that state passes all three tests.
+
+Evidence: in a fresh environment (numpy 2.5.5, scipy 1.18.1), `test_review5.ReviewTests.test_report` fails with
+this error. Its reported residual is `max|r| = 3.6e-13` (limit 2e-7), `data[6] = −1.2e-6` (limit 1e-4) and
+`data[7] = 0.935 > 0`, so the solve had converged. With `range(15)` the same test passes, and the solve is
+accepted at the check after the 14th update (`i = 14`). The 91 solves before it in the same test were all accepted
+by `i = 8`, so this case converges slowly and sits on the edge: a BLAS or library change is enough to flip it.
+
+Fix: after the loop, apply the same test to the final `(r, data)` before raising. Or loop `range(15)` and skip the
+update on the last pass.
+
+### D8. `test_mount5.test_kernel` tolerance is tighter than its reference integral [nit]
+
+Where: `tools/research/buck/test_mount5.py:63`.
+
+In the same environment, one element of 1620 differs by 1.5e-8 (0.99268311 vs 0.99268309) where `atol = 1e-9, rtol = 1e-8` allow 1.1e-8. This is
+quadrature or library round-off, not a kernel error. Use `rtol = 1e-7`, or compare against a higher-order
+reference.
+
+## E. Routing, placement and board geometry (density15d, route15c, escape10, maze10, queue12e, fab11, board15, stage15 lands)
+
+The geometry stack holds up. Over 9 `geometry16.construct` layouts, 10 `density15d` four-switch layouts and 6
+`route15c.reinforce` outputs, a shapely check found no foreign gap below 0.2 mm, no via in a pad and no open net
+(GND joined by zone excluded). The `StageBoard` hand-off puts every contact on the right pad and net, and merged
+group areas are exact (for example sync `U1.21` = 7.223 mm², four PGND = 24.948 mm²).
+
+### E1. `density15d` placement works only for the four-switch package [low, latent]
+
+Where: `converter/density15d.py:67-68` (`pins`), `:73-77`, `:84-93`, `:119`, `:173-183`; `converter/route15c.py:37-84`
+(`expand`).
+
+`generate()` is reached only for `kind == 'four'` today (`pipeline15b.py:31`, `geometry16.py:143`), so no
+published result is affected. Any other package breaks in three ways:
+
+1. `pins()` builds `{pin: rect}`, so a pin with several land rectangles keeps only the last one. For `sync` pin 21
+   that is the 0.2 × 0.7 mm finger at (0.275, 2.1), not the 2.05 × 3.05 mm exposed pad. `plan` then puts the
+   return spine at `cy + 2.1 ± 1.15` and the anchor stitch at `(cx + 0.275, y)`. In about half the seeds this
+   lands inside the exposed pad (seed 0: U1 at (40, 40), anchor at (40.275, 41.0)), against the comment at `:151`
+   ("No holes penetrate a component land"). KiCad DRC does not flag it (same net), so the board routes and passes
+   DRC, then fails in `StageBoard` with `pad outside copper`: `mesh2.build` subtracts the barrel hole before it
+   checks contact coverage. `Distribution.prepare` uses the finger width too.
+2. The stitch from the exposed-pad centre to `(cx + 0.275, y)` is diagonal. `Distribution.finish` passes every
+   power-net track, stitches included, to `expand`, which steps along the Manhattan length and truncates each
+   piece with `int()`. A stitch from (250, 220) to (252.75, 252) came out starting (250, 220, 252, 250, …), so the
+   end leaves the via centre and the run breaks into offset pieces. `geometry16.Driven.finish` keeps its stitch prefix out
+   of `expand` for this reason; `Distribution` does not.
+3. `diode` (TPS55340) has no OUT pin on U1, so `target = np.mean([])` is NaN and `rng.choices` raises
+   `Total of weights must be finite` on 20 of 20 seeds. The `interfaces` sort also compares a NaN and works only
+   because VIN is listed first.
+
+Fix: in `pins()` keep the largest rectangle per pin, as `geometry16.corridor` does, or take the ground anchor from
+`terminals()`. In `expand`, `require(x == u or y == v)`, or keep stitch launches out of it as `Driven` does. For
+the diode, use the D1 terminal as the output interface, or `require` VIN and OUT pins on U1.
+
+### E2. The converter rectifier D1 numbers its pins anode-first [low, export only]
+
+Where: `converter/stage15.py:110` (`two('SW','OUT','SOD-123',…)`), `:124` (`ports('diode')`).
+
+Pin 1 is the anode (SW) and pin 2 the cathode (OUT). The repo's own SOD-123 part is cathode-first
+(`buck/circuit9.py:80`, `functions=['K','A']`, also in `library13.json`), and so is KiCad's `D_SOD-123`. The lands
+are symmetric, so field and thermal results are unaffected. A netlist or BOM placed on a standard SOD-123 footprint
+would fit the boost rectifier reversed.
+
+Fix: `two('OUT','SW',…)` and swap the D1 pin names in `ports('diode')`, or add `functions=['A','K']` and a
+matching footprint.
+
+Checked and consistent:
+
+- `package15b.lands()` against `PINS` for all three packages: pin order, power groups and the single-step
+  four-switch drive remap. The TPS55340 PWP pinout and land pattern match SLVSBD4E.
+- `maze10` clearance arithmetic, same-net skips and grid bounds.
+- `queue12e` A*: the heuristic is admissible and consistent. "Exact" means it reproduces the earlier
+  `(f, g, vertex)` order; it is not optimal under bend cost, and the doc does not claim it is.
+- `escape10.plan`: escapes clear every foreign land, including the exposed pads, by at least 0.2 mm.
+- `route15c.expand`/`fits`/`Policy` for Manhattan input.
+- `paths10`, `pour10`, `return10.verify`, `spread15e`, and the `emit` pour and bus branches.
+- `fab11.shape_board` (half-widths, barrel radius, annulus and different-net short checks), `saved_fills`
+  keyholes, `process11`, `place10` legal sites and `mutate` bounds.
+- Determinism: sets are used only for membership or are sorted first.
+
+## F. Intake, validation and verification harnesses (validate13, brief12, replay13, audit13…audit16, spice15, sweep15)
+
+Reproduced with the branch's own `kit13.create`, `control`, `validate13.inspect_job` and `problem14` on synthetic
+jobs. No KiCad was needed. Harness findings were confirmed by reading the cited lines.
+
+### F1. Boost, buck-boost and auto requests never compare the brief with the extracted limits [medium]
+
+Where: `converter/validate13.py:115` (`if ... req.get('topology')=='single_nonisolated_synchronous_buck':`).
+
+`brief12.conflicts()` runs only for the synchronous buck. For the other topologies a limit that is stated in the
+brief but left out of the request disappears without a diagnostic. This contradicts the README rule that
+"unmodeled hard requirements must remain blocked".
+
+| Brief (boost, TPS61088 packet) | Requirements given | Status |
+|---|---|---|
+| "…3.6-4.2 V to 12 V at 1 A. Maximum ripple 20 mV, max loss 0.5 W, must fit 10 x 10 mm." | topology, vin, vout, current | `research_ready` (exit 0) |
+| same | the above plus `ripple_V` | `blocked` (exit 3) |
+| same limits, synchronous-buck brief | topology, vin, vout, power | `invalid` (exit 2): `ripple_V`, `loss_W`, `other` |
+
+Omitting a limit is therefore rewarded. Fix: call `conflicts()` for every topology. Its number patterns do not
+depend on topology. Keep only the asynchronous/isolated wording check buck-specific.
+
+### F2. Topology quotes accept wording that contradicts the value [medium]
+
+Where: `converter/validate13.py:33-40` (`supported_quote`); `buck/brief12.py:47`.
+
+- `\bsync(?:hronous)?\b` matches inside "non-synchronous", because the hyphen is a word boundary.
+- `\bbuck\b` matches inside "buck-boost".
+- `topology = 'auto'` is not in `UNITS`, so the function returns `True` for any quote.
+
+| Brief and topology quote | Requested topology | Result |
+|---|---|---|
+| "non-isolated non-synchronous buck" | synchronous buck | `research_ready`, eligible `discrete`, `integrated` |
+| "non-isolated synchronous buck-boost" | synchronous buck | `research_ready` |
+| "single nonisolated synchronous buck" | `auto` | `research_ready`, solved as a four-switch buck-boost |
+
+Fix: `(?<!non-)(?<!non )(?<!a)sync(?:hronous)?\b` and `\bbuck\b(?![- ]?boost)`. Accept `auto` only when the
+quote names no specific topology. Add "non-synchronous buck" and "buck-boost" to the `conflicts()` topology check.
+
+### F3. Quoted numbers lose sign and magnitude [low-medium]
+
+Where: `converter/validate13.py:44` (`quantity`); `buck/brief12.py:7` (`NUMBER`).
+
+| Quote | Accepted as | Cause |
+|---|---|---|
+| "−3.32 V out" (U+2212) | +3.32 V; buck job `research_ready`, `conflicts()` silent | `[+-]?` has no U+2212 |
+| "to −12 V" (boost) | +12 V, `research_ready` | same |
+| "±5 V" | +5 V | same |
+| "1,500 mA" | 0.5 A | no left boundary: matches "500 mA" |
+| "5 MW" | 5 W | `re.I` turns `M` into the `m?` slot, and `prefix=='m'` is false |
+
+The code already handles Unicode dashes in ranges, so Unicode punctuation is expected input. Fix: map U+2212 to
+`-` and reject `±` before matching; add `(?<![\d,.])` in front of the number; match the `m` prefix case-sensitively.
+
+### F4. The undeclared-read contract test compares the declared list with itself [low-medium]
+
+Where: `converter/replay13.py:16-24` (`Inputs.unpack`), `:111-113`, `:126`; `converter/audit13.py:79-81`.
+
+`unpack` marks every key that is present in a row as read. `execute` marks request keys by looping over
+`INPUTS['request']`. The real consumers (`Problem.parse`, `plan`, `lib['fixtures']`, `lib['stackups']`) read the
+raw dicts. So `set(reads) == declared` in `audit13` is true by construction. With logging dicts passed to
+`Problem.parse` and `plan`, `library.domain`, `library.fixtures`, `request.ports` and `request.scenarios` are
+read, none of them is in `INPUTS`, and nothing fails. The ticked M13a item "Fail a contract test if any external
+input read was undeclared" is not enforced.
+
+Fix: pass logging proxies into `parse`, `plan` and `compile_card`, and compare the logged keys with `INPUTS`.
+
+### F5. The M13b current-limit recheck skips the discrete card, and a failed application passes [low-medium]
+
+Where: `converter/audit13b.py:27`, `:48-53`; `converter/replay13.py:175-178`.
+
+- `error = None` unless `family == 'integrated'`. The recorded `converter-m13b-audit.json` has
+  `margin_recalculation_error_A: null` for `discrete`, which is the LM27402 card where D1 sits. The M13b text says
+  the audit checks "current-limit arithmetic for three boards".
+- The integrated recheck recomputes `min(high − peak, low − (peak − ripple))` from the solver's own `peak_A` and
+  `ripple_A`, so it tests the subtraction only.
+- `replay13.execute` files an application that raises in `unresolved_solutions` and continues. `audit13b` loops
+  over `run['results']` and never requires it to equal the eligible set (`audit14.py:49` does), so a missing
+  application passes.
+
+Fix: recompute peak and valley in closed form from L, fs and duty, including the RC-replica sensed current for the
+discrete card (D1). Require `set(run['results']) == set(report['eligible'])`.
+
+### F6. The M15-M16 audits reuse the code they check, so B1- and A1-type errors are invisible [medium, class]
+
+| Audit | Shared with the solver |
+|---|---|
+| `audit15`, `15b`…`15g`, `16`, `controls15f`, `audit_pairs15f` | `StageBoard → thermal_geometry → Native`; `broad15b.simulate`/`switch15` |
+| `spice15`, `sweep15` | R and L from the same extraction; temperature factors from the same thermal solve; `q`, mode and the periodic start state from the solver row (`spice15.py:18-27`) |
+| `spectral15b`, `check15b` | production `f['sources']` and `switch15.segment`; `control15b.parameters` |
+| `compare15c.dc` ("independent DC solve") | `StageBoard`, `Dense` assembly, gauge mask and `splu` |
+| `audit15`, `audit15b` | re-run `stage15.synthesize` against options it produced |
+| `audit15g`, `audit16` | import `refine15g.decision`/`objectives` and `joint16` extract/simulate/export |
+
+`spice15` returns `output_V` but nothing compares it with `vo`. Because the deck takes `q` from the solver, that
+comparison is the one SPICE check that would expose a wrong duty. Three cheap independent checks would have caught
+B1 and A1:
+
+1. Coupons through `StageBoard`, compared with closed forms: one strip `R = ρL/(w·t)`; one via
+   `R = ρL/(2π·r·t)` and `G = k·2π·r·t/L`. Cross-check against `fab11` on the same coupon. This catches B1 by
+   ×1000.
+2. The zero-copper, ideal-switch limit, compared with the closed forms `D = 1 − Vin/Vo`, `I_L = io/(0.85 − q)` and
+   `ΔI = Vin·D/(L·fs)`. This catches A1.
+3. SPICE from an independent operating point: duty from volt-second balance, zero or perturbed initial state, run
+   to steady state, and gate `|output_V − vo|`.
+
+### F7. Most audits report and cannot fail, and their running maxima drop NaN [low-medium]
+
+Recorded but not gated:
+
+- `audit14b`: `matched_max_abs`, `completed_max_abs`.
+- `audit15`: all `errors`, including `regulation_V` and the energy residual.
+- `audit15b`: `controls`.
+- `sweep15`, `spice15`: every comparison.
+- `qr14b`: `max_abs`.
+- `audit15g`: `failed_witnesses`, `decision_mismatch`, `flag_mismatch`, `case_errors`.
+- `audit16` (`:83-86`): `missed`, `extra`, `bad_witnesses`, `unexpected_invalid`, `unaccounted_valid`.
+  `independent()` turns exceptions into exclusions (`:32-33`).
+
+The docs' "zero incorrect exclusions", "no witness failed" and "every decision agreed" were read from this output,
+but a regression would still exit 0.
+
+The running-maximum idiom also hides NaN. `max(acc, abs(a − b))` returns `acc` when the new term is NaN, and
+`max()` over a generator drops a NaN that is not first. Affected: `audit13.py:111`, `audit13b.py:50`,
+`audit15.py:63,66`, `audit15b.py:84,87`, `audit16.py:68`, `qr14b.py:102`, `bench14b.py:51`. With a NaN row,
+`audit13b`'s exact expression returns 0.0 and passes its `1e-12` gate. Only `audit14b` guards with `isfinite`.
+Whether a NaN can reach these rows was not shown; `switch15`'s energy-balance check would raise first on a NaN
+loss.
+
+Fix: `require()` the lists empty and the errors within stated tolerances; use `np.nanmax` plus an explicit
+`isfinite` check.
+
+### F8. Report scripts reuse cached replays across code changes [low]
+
+Where: `converter/audit15c.py:142-147`, `audit15d.py:133-137`, `audit15e.py:148-152` (`audit(..., resume=True)`);
+`audit15b.py:46`.
+
+`resume=True` skips every board that already has a `.cold`. `.cold` is keyed by board sha only, not by code or
+`ASSUMPTIONS`, and the stale-model checks run only inside `replay`, which is skipped. `controls.json` and
+`sweep.json` are reused when present. `audit15e.py:90` compares the archive `.cold` with the base file that
+`study15e.py:60` copied there, so it is always true. After the B1 fix, rerunning these in an existing folder would
+silently mix replays from before and after the fix.
+
+Fix: store a code and `ASSUMPTIONS` digest in each cached file and require it to match.
+
+### F9. Smaller intake and harness issues [low/nit]
+
+- `validate13.py:46-48`: `vin_V` needs two numbers, so a fixed input (`[12, 12]`, which `0 < v[0] <= v[1]`
+  allows) can be quoted only as "12-12 V". "12 V input" stays exit 2 with no fix available. `and` is accepted as a
+  range separator, so "3.3 V and 5 V rails" supports `vin_V = [3.3, 5]`.
+- `audit16.py:60`: `case_errors` starts at `0.`, so it reports 0.0 when nothing was compared. Line 59 uses
+  `default=None` for the same situation.
+- `test_converter.py:80-91` (`test_all_conflicts`) asserts only `len(issues) >= 7`. With the polarity mutation
+  removed, 9 issues remain, so a broken polarity check would pass.
+
+Checked and consistent: `kit13.read` rejects NaN, infinity and duplicate keys; bools are rejected as numbers;
+vin order, `|V|·I = P`, scenario polarity, range and load checks work; exit codes match the README (300 fuzzed
+requests, no uncaught exception); the project id binds brief, context, manifest, library, schema and catalog
+evidence; `brute` front checks are independent of `pareto10.prune`; `audit15f.injections` is an independent test
+of `check_energy`; `spectral15b`'s sinh/sin skin factor equals `Re(h·coth h)`.
+
 ## Checked and found consistent
 
 - `switch15.operating`: state equations, periodic closure, Gauss-Legendre RMS matrix, extremum search, energy balance and switching-loss bookkeeping. With small parasitics it matches the analytic boost (`ΔI = Vin·D/(L·fs)`, `ΔV = Io·D/(fs·C)`) and buck (`ΔV = ΔI/(8·fs·C)`) results to within the effect of the 20 mΩ source.
@@ -384,9 +647,11 @@ Fix: `io·R[0,0] + io·D·source_R`, solved by fixed point or in closed form.
 
 ## Not verified
 
-- TPS61088 `R_FREQ = 4·(1/fs − 89 ns·Vout/Vin)/23 pF` (`package15b.py:83`), its FSW-to-SW connection, and whether its 9 A limit is a peak or valley limit; LTC3119 `RT = (1e8/fs − 8)·1e3/1.2` (`package15b.py:82`), switch resistances (4 × 30 mΩ), 7 A limit and 0.795 V reference. The datasheets could not be fetched in this session (TI 404, ADI 503). A wrong RT formula would make a built board run at a different clock from the one modelled; please confirm against the primary sources.
+- TPS61088 `R_FREQ = 4·(1/fs − 89 ns·Vout/Vin)/23 pF` (`package15b.py:83`), its FSW-to-SW connection, and whether its 9 A limit is a peak or valley limit; LTC3119 `RT = (1e8/fs − 8)·1e3/1.2` (`package15b.py:82`), switch resistances (4 × 30 mΩ), 7 A limit and 0.795 V reference. In round 2 the TPS61088-Q1 datasheet (SLVSE52A §8.3.3) confirmed the constants `C_FREQ = 23 pF` and `t_DELAY = 89 ns` and the FSW-to-SW resistor, but its equation is an image that could not be read. The non-Q1 SLVSCM8D pages returned 404 and the LTC3119 sources failed, so the equation form, the limits and the LTC3119 values are still unconfirmed. A wrong RT formula would make a built board run at a different clock from the one modelled; please confirm against the primary sources.
 - High-side gate drive in `real8c.py:238` assumes 4.5 V. The bootstrap supply is VDD minus the D1 Schottky drop (about 4.1-4.2 V), which would lengthen `tr` by about 20 % and add a few mW. This is an assumption choice, not a confirmed error.
 - Discrete trip (D1): a real comparator blanking time or the CSBY filter would only add headroom; not modelled either way.
+- `StageBoard` (`board15.py:151-153`) lacks the point-touch separation in `fab11` (`buck/fab11.py:125-134`). Same-net copper that touches at a single point would count as two patches while the thermal mesh shares a node, and `Native` would raise `thermal copper topology changed`. This would fail loudly, not give wrong numbers. It was found by reading and not reproduced.
+- TPS61088 and LTC3119 package pin numbers in `package15b.PINS` are consistent and mirror-symmetric but were not checked against the datasheets, for the same fetch failures.
 
 ## Reproduction
 
@@ -449,6 +714,24 @@ for p in (.020, 20e-6):                        # board15 value, then metres
     grid, parts = Native(d, tri, True).solve_j(np.zeros((2, len(tri.points))), np.array([1.]))
     print(p, grid[0].max(), grid[1].max(), parts[0])   # 1 W through 18 K/W, h = 40 W/m2K
 ```
+
+F2 and F3, from `tools/research/converter` with `../buck` on `sys.path`; every line prints `True`:
+
+```python
+from validate13 import supported_quote
+T = 'single_nonisolated_synchronous_buck'
+supported_quote('topology', T, 'non-isolated non-synchronous buck')
+supported_quote('topology', T, 'non-isolated synchronous buck-boost')
+supported_quote('topology', 'auto', 'single nonisolated synchronous buck')
+supported_quote('vout_nominal_V', 3.32, '\u22123.32 V out')     # Unicode minus
+supported_quote('vout_nominal_V', 5, '\u00b15 V')               # plus-minus
+supported_quote('current_out_A', 0.5, '1,500 mA')
+supported_quote('power_out_W', 5, '5 MW')
+```
+
+D7: in `tools/research/buck` with `haslam/src` on `sys.path`, `python -m unittest test_review5` raises
+`periodicity, power or CCM unresolved` with `max|r| = 3.6e-13`. Loading a copy of `cycle45` with `range(15)` in
+place of `range(14)` makes it pass.
 
 C2 and C3 were shown with monkeypatched runs: C2 makes the raw witness fail `diagnostics` and the pruned board's
 nominal `simulate` raise `ValueError('current limit')`, and `publish` aborts. C3 makes a full joint16 evaluation
