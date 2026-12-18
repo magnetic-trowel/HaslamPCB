@@ -685,7 +685,7 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
 
 
 class _AllocCtx:
-    """What critical_modules.allocation needs: volts, npins, terms."""
+    """What critical_modules.allocation needs: volts, rail_volts, npins, terms."""
 
     def __init__(self, rb, brief, terms):
         self.rb, self.terms = rb, terms
@@ -694,6 +694,10 @@ class _AllocCtx:
     def volts(self, net):
         from .critical_modules import Ctx
         return Ctx.volts(self, net)
+
+    def rail_volts(self, net, what=""):
+        from .critical_modules import Ctx
+        return Ctx.rail_volts(self, net, what)
 
     def npins(self, u):
         from .critical_modules import pin_count
