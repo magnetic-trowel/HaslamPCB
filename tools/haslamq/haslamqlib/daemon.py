@@ -4,6 +4,7 @@
 import fcntl
 import json
 import os
+import secrets
 import signal
 import sqlite3
 import subprocess
@@ -15,7 +16,7 @@ from .consts import CANCELLING, GB, MEM_BINS, TICK
 from .cpu import adapt_runq_q, burst_fits, quantile
 from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
-from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
+from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_scope, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
 from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
 from .units import active_for, check_limits, fdur, fgb, frozen_for, times
@@ -369,7 +370,7 @@ class Daemon:
         for j in running:
             cg = self.cgroups.get(j["id"])
             if not cg or not os.path.isdir(cg):  # (a cached scope of an earlier attempt is gone: look it up again)
-                cg = job_cgroup(j["pid"]) if j["pid"] else None
+                cg = job_cgroup(j["pid"], job_scope(j)) if j["pid"] else None
             m = cg_mem(cg) if cg else None
             if m is None:      # no scope (yet): what it declared and has not used yet stays set aside
                 other += max(0.0, self.need_mb(j, cfg) - usage.get(j["id"], (0.0, 0))[0])
@@ -1036,7 +1037,7 @@ class Daemon:
         timed = (j["qos"] or "timed") == "timed"
         if shutil_which("ionice"):   # batch: idle I/O; timed: lowest best-effort (idle I/O could starve its timing)
             argv = (["ionice", "-c2", "-n7"] if timed else ["ionice", "-c3"]) + argv
-        grant = 0
+        grant, scope = 0, ""
         if self.use_cgroup(cfg):
             if cfg["mem_pool"] == "lease":
                 # the grant is the scope's memory.high: above it the kernel stalls the job (it is never killed for
@@ -1045,7 +1046,11 @@ class Daemon:
                 lim = [] if timed else ["-p", f"MemoryHigh={grant}M"]   # a timed job is never throttled
             else:
                 lim = ["-p", f"MemoryMax={int(j['mem_mb'] * cfg['mem_overrun'] * 2 + 1024)}M"]
-            argv = ["systemd-run", "--user", "--scope", "--quiet", "--collect",
+            # named by the daemon, recorded with the pid: the only scope it will ever read, freeze or stop for this
+            # job (host.job_cgroup). Random, as other queues (tests' private ones) share the systemd user manager
+            unit = f"haslamq-{j['id']}-{secrets.token_hex(6)}"
+            scope = unit + ".scope"
+            argv = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={unit}",
                     *([f"--slice={cfg['slice']}"] if cfg["slice"] else []),
                     *lim, "-p", "MemorySwapMax=0"] + argv
         pinned = job_cpus(cfg)
@@ -1098,8 +1103,8 @@ class Daemon:
         for cache in (self.cgroups, self.lease_st, self.cpuj, self.trace, self.prev_ours):
             cache.pop(j["id"], None)
         self.c.execute("UPDATE jobs SET state='running',pid=?,pid_start=?,started=?,deadline=?,peak_mb=0,note=NULL,grant_mb=?,"
-                       "frozen_s=0,frozen_since=0,freezes=0,cpu_s=0,cpu_wait_s=0,cpu_stall_s=0,cpu_peak=0,squeezed_mb=0 WHERE id=?",
-                       (p.pid, proc_start(p.pid), time.time(), time.time() + j["timeout_s"], grant, j["id"]))
+                       "frozen_s=0,frozen_since=0,freezes=0,cpu_s=0,cpu_wait_s=0,cpu_stall_s=0,cpu_peak=0,squeezed_mb=0,scope=? WHERE id=?",
+                       (p.pid, proc_start(p.pid), time.time(), time.time() + j["timeout_s"], grant, scope, j["id"]))
         if timed:
             self.last_timed_start = time.time()
         dlog(f"start #{j['id']} attempt {j['attempt']} pid {p.pid} mem {fgb(j['mem_mb'])} "
@@ -1125,7 +1130,7 @@ class Daemon:
         job starts again only once this is done (start)."""
         cfg = config()
         pid = self.own_pid(j)
-        cg = self.cgroups.get(j["id"]) or (job_cgroup(pid) if pid else None)
+        cg = self.cgroups.get(j["id"]) or (job_cgroup(pid, job_scope(j)) if pid else None)
         mark_stop(cfg, j["id"], reason)
         grace = cfg["preempt_grace_s" if requeue else "kill_grace_s"] if grace is None else grace
         t = threading.Thread(target=stop_job, args=(dict(j, pid=pid), cg, grace, reason, cfg, self.popen.pop(j["id"], None),
