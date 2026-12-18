@@ -205,9 +205,9 @@
    "src": "ds",
    "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
   },
-  "current_limit_valley_A": {
+  "current_limit_A": {
    "min": 5,
-   "cond": "bottom FET current limit (valley); minimum only; VIN 12 V, VOUT 5 V, TA 25 C",
+   "cond": "bottom FET current limit (valley); minimum only; the only current limit specified; VIN 12 V, VOUT 5 V, TA 25 C",
    "src": "ds",
    "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)",
    "type": "valley"
@@ -988,8 +988,8 @@
    "reason": "Silergy publishes no SPICE/SIMPLIS model; the manufacturer product page is not public."
   },
   {
-   "key": "current_limit_A",
-   "reason": "Only a bottom-FET (valley) limit is specified (5 A min). Features mention \"output over current limit\" and short-circuit current fold back, but no peak (top FET) limit, typical, maximum or fold-back level is given. The record carries current_limit_valley_A."
+   "key": "current_limit_peak_A",
+   "reason": "Only a bottom-FET (valley) limit is specified (5 A min, recorded as current_limit_A with type valley). Features mention \"output over current limit\" and short-circuit current fold back, but no peak (top FET) limit, typical, maximum or fold-back level is given."
   },
   {
    "key": "clock_kHz.min_max",
