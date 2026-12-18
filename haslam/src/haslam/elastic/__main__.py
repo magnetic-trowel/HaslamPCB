@@ -325,6 +325,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     plane price). The board kept is the best by negotiate.rank_key: opens, errors, then the physics in the plane
     price's currency; the kept board's audit hazards are reported."""
     import shutil
+    import subprocess
     from . import negotiate
     from .grounds import metrics as gm
     if j is None:
@@ -351,6 +352,11 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     from haslam.route import electrical, repair
     gate = electrical.Gate(a.board, getattr(design, "power_policy", None))
     seconds = a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME
+    # each bridge board is judged by KiCad's DRC after it: that DRC has its own need (haslam.route.drc.wall_need_s,
+    # from the engine board, which the bridge boards share parts, zones and rules with, and the wall this run's DRCs
+    # of it took), kept from the hard deadline
+    from haslam.route import drc as _drc
+    judge_need = _drc.wall_need_s(a.out)
     tries = ["full"] if a.finish == "bridge" else ["close"] + (["lastmile"] if getattr(a, "lastmile", False) else []) + ["full"]
     out = dict(tries={})
 
@@ -381,12 +387,19 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         else:
             br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=seconds,
                                   log=print, keep_all=tag == "close",
-                                  tag="bridge" if tag == "full" else tag, fanout=fanout)
+                                  tag="bridge" if tag == "full" else tag, fanout=fanout, reserve_s=judge_need)
         out["tries"][tag] = br
         if not br.get("board"):
             continue
         try:
             jb = io.judge(br["board"], design=design)
+        except (_drc.DrcError, subprocess.TimeoutExpired) as exc:
+            # a judge DRC that still ran out of time costs this candidate, never the run: the board kept stays the
+            # best one judged (the engine's at least), and the report says this one is unjudged
+            br["unjudged"] = f"{type(exc).__name__}: {exc}"[:300]
+            print(f"bridge {tag}: unjudged ({br['unjudged']}); not a candidate")
+            continue
+        try:
             au = _audit(negotiate, design, br["board"])
             mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
         except Exception as exc:

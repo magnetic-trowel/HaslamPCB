@@ -110,6 +110,28 @@ def test_runs_of_another_task_are_missing_and_not_reported(tmp_path, monkeypatch
     assert haslamres.missing(e, "b1") == []
 
 
+def test_the_experiments_task_of_a_board_with_a_repaired_rules_file_is_the_one_its_jobs_prepare(tmp_path, monkeypatch):
+    # spec12-main2: a board whose rules file the corpus repaired (dru_fix) got its run stored on the task the job
+    # prepared, which names the repair, while the experiment looked for a task without it: the job failed as lost
+    corpus, code = tmp_path / "corpus", tmp_path / "code"
+    (corpus / "boards" / "b1").mkdir(parents=True)
+    (corpus / "boards" / "b1" / "board.kicad_pcb").write_text("(kicad_pcb)\n")
+    prep = code / "bench" / "src" / "haslambench" / "prepare.py"
+    prep.parent.mkdir(parents=True)
+    prep.write_text("TASK_SPEC = 12\n")
+    row = dict(path="boards/b1", dru_fix=dict(sha256_after="d" * 64))
+    monkeypatch.setattr(haslamres, "CORPUS", corpus)
+    monkeypatch.setattr(haslamres, "corpus_rows", lambda: {"b1": row})
+    monkeypatch.setattr(haslamres, "code_dir", lambda c: code)
+    monkeypatch.setattr(haslamres, "_TASK_SPECS", {})
+    monkeypatch.setattr(haslamres, "_BOARD_SHAS", {})
+    e = dict(name="x", harness=dict(commit="c" * 40), kicad="10.0.7", attempts=1, methods=[])
+    sha = haslamres.sha256_file(corpus / "boards" / "b1" / "board.kicad_pcb")
+    prepared = haslamres.task_recipe(sha, 12, row, None, "route", "10.0.7")
+    assert prepared["dru_fix"] == "d" * 64
+    assert haslamres.exp_task_id(e, "b1", "route") == haslamres.task_id_of(sha, 12, row, None, "route", "10.0.7")
+
+
 def test_a_place_run_is_clean_only_if_its_placement_is_legal(tmp_path):
     """Parts left off the outline are no DRC error: a clean probe route did not make an illegal placement clean."""
     import json
@@ -1139,8 +1161,8 @@ def test_constraint_override_is_another_task_and_only_where_the_board_has_one(tm
     assert ov["name"] == "fab-min" and len(ov["sha256"]) == 64
     assert haslamres.override_of(e, "b2") is None and haslamres.override_of({}, "b1") is None
     rec = dict(pcb_sha256="x", task_spec=11)
-    plain = haslamres.task_recipe_of(rec, {}, "route", "10.0.7")
-    changed = haslamres.task_recipe_of(rec, dict(constraint_override=ov), "route", "10.0.7")
+    plain = haslamres.task_recipe(rec["pcb_sha256"], rec["task_spec"], {}, None, "route", "10.0.7")
+    changed = haslamres.task_recipe(rec["pcb_sha256"], rec["task_spec"], {}, ov, "route", "10.0.7")
     assert "constraint_override" not in plain and changed["constraint_override"] == ov["sha256"]
     assert haslamres.ident(plain) != haslamres.ident(changed)
 
