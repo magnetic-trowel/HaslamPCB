@@ -279,9 +279,11 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
         trial = x.copy()
         trial[k] += 1e-5
         J[:,k] = (evaluate(trial,probe)[0]-base)/1e-5
-    for i in range(14):
+    for i in range(15):
         if np.max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:
             return x,data,i+2+len(slow)+int(probe!=step)
+        if i==14:
+            break
         dx = np.linalg.solve(J,-r)
         if np.linalg.norm(dx)<1e-13:
             break

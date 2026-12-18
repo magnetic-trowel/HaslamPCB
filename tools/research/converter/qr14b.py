@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Recheck representatives using dense QR, legacy heat assembly and cold nonlinear starts."""
 import sys
+from math import isfinite
 from collections import Counter
 from pathlib import Path
 from time import perf_counter
@@ -35,6 +36,8 @@ def control(out,name,model):
                 if v['reasons']!=ref['reasons']:
                     raise ValueError('different feasibility')
                 for axis in ('efficiency','loss_W','ripple_V','max_C','headroom_A','peak_A','copper_W'):
+                    if not isfinite(v[axis]-ref[axis]):
+                        raise ValueError('nonfinite comparison')
                     delta[axis] = max(delta[axis],abs(v[axis]-ref[axis]))
                 rows.append((i,dict(v,card=c.label,vin=x.vin_V)))
         del solver,domain,assembly

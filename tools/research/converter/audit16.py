@@ -7,6 +7,7 @@ from itertools import combinations
 from pathlib import Path
 from time import perf_counter
 import sys
+from math import isfinite
 from joint16 import read,save,digest,network,extract,simulate,diagnostics,export,file_hash,require,DEFAULT
 from audit14b import brute,ordering
 from audit15 import vector
@@ -57,7 +58,7 @@ def audit(out,workers):
             if by not in valid or not all(x<=y for x,y in zip(valid[by],valid[k])) or valid[by]==valid[k]:
                 broken.append(k)
     errors = {a:max((abs(tested[k][j]-valid[k][j]) for k in common),default=None) for j,a in enumerate(DEFAULT)}
-    case_errors = dict.fromkeys(DEFAULT,0.)
+    case_errors = dict.fromkeys(DEFAULT,0. if common else None)
     for k in common:
         data = read(out/(k+'.json'))
         lookup = {(x['vin'],x['stress'],x.get('current_A')):x for x in read(out/(k+'.cold'))['rows']}
@@ -65,9 +66,14 @@ def audit(out,workers):
         for x in data['rows']:
             y = lookup[x['vin'],x['stress'],x.get('current_A')]
             for a in DEFAULT:
-                case_errors[a] = max(case_errors[a],abs(x[a]-y[a]))
+                error = abs(x[a]-y[a])
+                require(isfinite(error),'nonfinite comparison')
+                case_errors[a] = max(case_errors[a],error)
     header = read(out/'input.json')
     pilots = read(out/'pilots.json')
+    require(common,'no matched operating candidates')
+    require(set(front)==set(result['front']) and not broken and not expected-set(valid) and
+            all(k in expected or records[k].get('by') for k in valid),'joint audit disagreement')
     return dict(spec=header['spec'],seed=header['seed'],layout_ledger=ledger,policy=read(out/'policy.json'),
                 pilots={digest(m):dict(kind=m['kind'],fs=m['fs'],C=m['C'],L=m['L'],status=pilots[digest(m)]['status'])
                         for m in header['options']},

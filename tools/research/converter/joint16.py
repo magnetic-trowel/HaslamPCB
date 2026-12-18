@@ -103,7 +103,8 @@ def solve(job):
                 control = {k:max(partial[k],nominal[k]) for k in ('start_end_error_V','start_peak_V')}
                 values = measures(rows,m,area,control,price)
                 if by:
-                    require(dominates({by:known[by]},values,axes)==by,'broken bound')
+                    if dominates({by:known[by]},values,axes)!=by:
+                        raise AssertionError('broken bound '+by+' -> '+key)
                 data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
                             metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
                             diagnostics=[partial,nominal])

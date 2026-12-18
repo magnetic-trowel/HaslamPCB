@@ -18,9 +18,9 @@ def parameters(m,row):
     # Use an equivalent series drop in the averaged startup experiment.
     current = max(i,(i*v+row['loss_W']-row['edge_W'])/vin)
     ohm = (row['loss_W']-row['edge_W'])/current**2
-    return np.array([vin,v,i/v,m['C']*(.8 if row['stress']>1 else 1),m['L'],ohm,
+    return np.array([vin,v,i/v,m['C']*(.8 if row['stress']>1 else 1),row.get('effective_L_H',m['L']),ohm,
                      c['gm'],c['gain'],c['beta'],c['rc'],c['cc'],c['cp'],c['soft_s'],
-                     m['limit'],2*np.pi*m['fs']/5,float(four),float(diode)])
+                     m['limit'],2*np.pi*row.get('frequency_Hz',m['fs'])/5,float(four),float(diode)])
 
 
 def loop(m,row):

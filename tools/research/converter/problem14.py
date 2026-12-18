@@ -150,7 +150,9 @@ def plan(problem,c,db,lib,*,option_index=0):
                 if min(duty/c['pulse_ns'][0],(1-duty)/c['pulse_ns'][1])<freq[-1]*1e-6:
                     reasons.add('pulse width')
             else:
-                if peak>=(.99*p['R11']['ohm']*9.5e-6-.005)/(.001*mag['dcr_mohm'][1]):
+                # DC alone is a lower bound on replica peak. Check the
+                # actual filtered ripple during the switching solve.
+                if i>=(.99*p['R11']['ohm']*9.5e-6-.005)/(.001*mag['dcr_mohm'][1]):
                     reasons.add('sense trip')
         trials.append(dict(option=option,reasons=sorted(reasons)))
     good = [t['option'] for t in trials if not t['reasons']]
@@ -176,7 +178,7 @@ def plan(problem,c,db,lib,*,option_index=0):
         elif bound is not None:
             c['min_effective_uF'] = bound
     if c.get('min_effective_uF'):
-        require(cout*sum(q['mpn']==p['C6']['mpn'] for q in p.values())>=c['min_effective_uF'],
+        require(cout*sum(q['mpn']==p['C6']['mpn'] and set(q['pins'].values())=={'OUT','GND'} for q in p.values())>=c['min_effective_uF'],
                 'insufficient nominal effective output capacitance')
     app.update(selected=selected,cases=cases,magnet=mag,trials=trials,command_V=problem.command_V,
                output_V=vo,problem=asdict(problem))

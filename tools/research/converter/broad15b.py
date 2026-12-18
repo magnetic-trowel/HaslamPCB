@@ -71,7 +71,7 @@ def assemble(d,direct,band,grant,density,history,start,assembly,*,cache=None,reu
                 faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
 
 
-def spectrum(phases,events,fs,band):
+def spectrum(phases,events,fs,band,*,filtered=True):
     # Integrate each affine interval analytically. (F-jwI) times the integral
     # equals the difference of phase-rotated endpoint states.
     n = np.arange(1,1+int(band/fs))
@@ -85,18 +85,21 @@ def spectrum(phases,events,fs,band):
         sol = np.linalg.solve(F-jw[:,None,None]*np.eye(4),rhs[:,:,None])[:,:,0]
         J += (sol @ P.T)*np.exp(-jw[:,None]*elapsed)
         elapsed += duty
+    if not filtered:
+        return fs*n,J*np.sqrt(2)
     return fs*n,J*(np.sqrt(2)*np.sinc(n*fs*ASSUMPTIONS['edge_s']))[:,None]
 
 
 def joule(field,rho,phases,events,fs,dc):
     src = field['sources']
     f = src.model
-    hz,J = spectrum(phases,events,fs,f.band)
+    hz,raw = spectrum(phases,events,fs,f.band,filtered=False)
+    J = raw*np.sinc(hz*ASSUMPTIONS['edge_s'])[:,None]
     z = (2j*np.pi/rho)*hz[:,None]*f.tau
     X = np.column_stack((J,(J @ f.g.T)*z/(1+z)))
     # Remove the DC-resistance contribution already counted for these
     # harmonics, then insert modal loss with local slab skin correction.
-    correction = np.einsum('kij,ij->k',field['heat'],(J.conj().T @ J).real)
+    correction = np.einsum('kij,ij->k',field['heat'],(raw.conj().T @ raw).real)
     a = src.factors[:,:4]
     t = field['thickness']
     result = dc/rho-correction
@@ -120,7 +123,7 @@ def coupled(m,f,vin,stress,direct=False,tol=.002,*,retry_transition=False,crossi
     temps = np.full(3,25.)
     history = []
     for iteration in range(32):
-        cu,coil,switch = 1+np.array([.00393,.00393,.004])*(temps-25)
+        cu,coil,switch = 1+np.array([.00393,.00393,.004])*(temps-[20,25,25])
         model = dict(m,dcr=m['dcr']*coil,switch_factor=switch)
         def heating(*args):
             watts = joule(f,stress*cu,*args)

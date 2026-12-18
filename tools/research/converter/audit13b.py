@@ -10,6 +10,32 @@ from validate13 import inspect_job
 from replay13 import execute
 
 
+def triangular_control(lib,db,parts,card,rows):
+    """Ideal CCM ramp check, independent of the harmonic waveform and FFT."""
+    import numpy as np
+    mag = db['components'][parts['L1']['mpn']]
+    amps,drop = zip(*mag['typical_drop_fraction_by_A'])
+    cases = [{c['parameters']['label']:c['parameters']['corner'] for c in b['cases']}
+             for b in lib['builds']]
+    errors = []
+    for i,row in rows:
+        d,io = row['duty'],row['current_A']
+        scale = cases[i][row['card']]['l_scale']
+        L = parts['L1']['H']*scale*(1-np.interp(io,amps,drop))
+        half = row['vin']*d*(1-d)/(2*L*row['frequency_Hz'])
+        if card['family']=='integrated':
+            margin = min(card['high_min_A']-io-half,card['low_min_A']-io+half)
+        else:
+            # High-frequency ramp slope applied to the replica capacitor.
+            tau = parts['R10']['ohm']*parts['C15']['F']
+            threshold = .99*parts['R11']['ohm']*9.5e-6-.005
+            margin = (threshold-half*L/tau)/row['sense_dcr_ohm']-io
+        require(np.isfinite(margin) and (margin>0)==(row['headroom_A']>0),
+                'triangular trip control disagrees, investigate waveform')
+        errors.append(abs(margin-row['headroom_A']))
+    return max(errors)
+
+
 def audit(out):
     lib = library()
     db,reviews = reviewed()
@@ -24,6 +50,7 @@ def audit(out):
     run = execute(job,data,report,results)
     evidence = dict(model=lib['model_revision'],elapsed_s=perf_counter()-start,
                     release=False,applications={})
+    require(set(run['results'])==set(report['eligible']),'incomplete application replay')
     for name,summary in run['results'].items():
         actual = read(results/(name+'.json'))
         card = db['controllers'][name]
@@ -50,11 +77,16 @@ def audit(out):
             error = max(abs(min(card['high_min_A']-r['peak_A'],
                                 card['low_min_A']-(r['peak_A']-r['ripple_A']))-r['headroom_A'])
                         for i,r in rows)
-            require(error<1e-12,'wrong trip model')
+        else:
+            threshold = .99*parts['R11']['ohm']*9.5e-6-.005
+            error = max(abs(threshold-r['sense_dcr_ohm']*(r['headroom_A']+r['sensed_peak_A']))
+                        /r['sense_dcr_ohm'] for _,r in rows)
+        require(error<1e-12,'wrong trip model')
         evidence['applications'][name] = dict(mpn=summary['mpn'],conditions=len(rows),
             binding=reviews['bindings']['controllers/'+name],bom=digest(parts),nets=digest(nodes),
             routes=summary['routes'],min_headroom_A=min(r['headroom_A'] for _,r in rows),
-            margin_recalculation_error_A=error,checks=actual['checks'])
+            margin_recalculation_error_A=error,checks=actual['checks'],
+            max_triangular_difference_A=triangular_control(lib,db,parts,card,rows))
     save(out/'audit.json',evidence)
     print(evidence['elapsed_s'],list(evidence['applications']))
 

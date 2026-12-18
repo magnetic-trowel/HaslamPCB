@@ -80,9 +80,10 @@ CONTEXT = {
 }
 # Every external input to the fixed-point replay passes through this boundary.
 INPUTS = {
-    'request': 'topology vin_V vout_nominal_V power_out_W',
+    'request': 'topology vin_V vout_nominal_V power_out_W current_out_A controller',
+    'intent': 'requirements scenarios ports',
     'fixture': 'choice parts stack seed width_mm half_mm',
-    'library': 'builds line_V stackups model_revision kicad_header',
+    'library': 'fixtures domain builds line_V stackups model_revision kicad_header',
 }
 INPUTS.update(
     choice='stage clock choke inputs outputs scale series shunt sense',

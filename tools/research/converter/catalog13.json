@@ -1412,7 +1412,13 @@
    "limit_min_A": 9.0,
    "conditions": "PWM. Low/high FET typical at VCC 6 V. FPWM minimum peak limit with ILIM 100 kohm. Minimum on time up to 180 ns at RFREQ 301 kohm, 3.6 to 12 V.",
    "scope": "Manufacturer facts only. Research stage, no approved pin mapping, BOM, control model or thermal rating.",
-   "on_min_max_ns": 180
+   "on_min_max_ns": 180,
+   "clock_ratios": [
+    0.9,
+    1,
+    1.1
+   ],
+   "clock_basis": "sensitivity assumption only, no guaranteed spread"
   },
   "TPS55340": {
    "mpn": "TPS55340",
@@ -1438,7 +1444,15 @@
    "limit_min_A": 5.25,
    "conditions": "Low FET typical at 5 V input. Minimum peak limit at maximum duty. 40 V switch rating is not a regulated output rating. External rectifier required.",
    "scope": "Manufacturer facts only. Research stage, no approved pin mapping, BOM, control model or thermal rating.",
-   "switch_rating_V": 40
+   "switch_rating_V": 40,
+   "clock_ratios": [
+    0.7972270363951474,
+    1,
+    1.2824956672443675
+   ],
+   "clock_basis": "scaled 80 kohm oscillator limits",
+   "on_min_max_ns": 77,
+   "max_duty": 0.89
   },
   "LTC3119": {
    "mpn": "LTC3119",
@@ -1469,7 +1483,97 @@
    ],
    "limit_min_A": 7.0,
    "conditions": "A/B/C/D typical at 12 V input, 5 V output. Minimum inductor limit per note 3, static measurement. Excludes post-start low-input operation.",
-   "scope": "Manufacturer facts only. Research stage, no approved pin mapping, BOM, control model or thermal rating."
+   "scope": "Manufacturer facts only. Research stage, no approved pin mapping, BOM, control model or thermal rating.",
+   "clock_ratios": [
+    0.9,
+    1,
+    1.1
+   ],
+   "clock_basis": "scaled 1 MHz oscillator limits"
+  },
+  "XGL6060-103MEC": {
+   "mpn": "XGL6060-103MEC",
+   "manufacturer": "Coilcraft",
+   "package": "XGL6060",
+   "role": "inductor",
+   "source": "https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf",
+   "revision": "2026-02-19",
+   "locator": "Document 1621 pp. 1-2",
+   "nominal_uH": 10,
+   "dcr_mohm": [
+    18.5,
+    20.4
+   ],
+   "typical_drop_fraction_by_A": [
+    [
+     0,
+     0
+    ],
+    [
+     3.6,
+     0.1
+    ],
+    [
+     5.5,
+     0.2
+    ],
+    [
+     7.3,
+     0.3
+    ]
+   ],
+   "land_mm": [
+    2.02,
+    1.43,
+    5.5
+   ],
+   "body_max_mm": [
+    6.71,
+    6.91
+   ],
+   "tolerance": 0.2
+  },
+  "XGL6060-153MEC": {
+   "mpn": "XGL6060-153MEC",
+   "manufacturer": "Coilcraft",
+   "package": "XGL6060",
+   "role": "inductor",
+   "source": "https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf",
+   "revision": "2026-02-19",
+   "locator": "Document 1621 pp. 1-2",
+   "nominal_uH": 15,
+   "dcr_mohm": [
+    28.2,
+    31.1
+   ],
+   "typical_drop_fraction_by_A": [
+    [
+     0,
+     0
+    ],
+    [
+     2.9,
+     0.1
+    ],
+    [
+     4.4,
+     0.2
+    ],
+    [
+     5.8,
+     0.3
+    ]
+   ],
+   "land_mm": [
+    2.02,
+    1.43,
+    5.5
+   ],
+   "body_max_mm": [
+    6.71,
+    6.91
+   ],
+   "tolerance": 0.2
   }
  },
  "vendors": {

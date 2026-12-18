@@ -51,6 +51,8 @@ def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate,sce
             if not d.integrated and fs!=c.fs:
                 raise ValueError('oscillator mismatch')
             for r in b['points']:
+                if not d.integrated:
+                    r = dict(r,sense_tau_s=parts['R10']['ohm']*parts['C15']['F'],point_id=id(r))
                 v = point_solver(r,c,n,reference,network=network,population=d.bank,
                                  integrated_hz=fs if d.integrated else None)
                 vin = r['vin']
@@ -72,9 +74,8 @@ def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate,sce
                         reasons.append('unresolved multiple crossings')
                     rd = c.dcr*(1+.00393*(r['temperature_C']['L1']-25))
                     v['trip_min_A'] = (.99*parts['R11']['ohm']*9.5e-6-.005)/rd
-                    if v['peak_A']>=v['trip_min_A']:
+                    if v['sensed_peak_A']>=v['trip_min_A']:
                         reasons.append('hot DCR trip')
-                    extra += (c.iq+2*c.qg*fs)**2*parts['R6']['ohm']
                 v['watts']['auxiliary'] = extra
                 v['loss_W'] += extra
                 v['efficiency'] = 5/(5+v['loss_W'])

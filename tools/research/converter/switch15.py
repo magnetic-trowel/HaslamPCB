@@ -5,7 +5,7 @@ import numpy as np
 from scipy.linalg import expm
 from numba import njit
 from scipy.optimize import brentq
-from stage15 import ASSUMPTIONS as A,states,modes
+from stage15 import ASSUMPTIONS as A,states,modes,bridge_current
 from catalog13 import require
 
 I,V,W,ONE = np.eye(4)
@@ -60,6 +60,15 @@ def segment(m,R,L,vin,a,b,stress):
 
 
 def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only=False):
+    if 'magnet' in m:
+        # Piecewise-linear typical DC bias at the operating load. The
+        # stressed build combines slow clock and low initial inductance.
+        x,y = zip(*m['magnet']['typical_drop_fraction_by_A'])
+        bias = bridge_current(m['kind'],vin,m['vo'],m['io'])
+        require(bias<=x[-1],'outside magnetic characterization')
+        scale = 1-m['magnet']['tolerance'] if stress>1 else 1.
+        m = dict(m,L=m['L']*scale*(1-np.interp(bias,x,y)),
+                 fs=m['clock_Hz'][0 if stress>1 else 1])
     fs = m['fs']
     R,L = field['R']*stress,field['L']
     kind = m['kind']
@@ -164,23 +173,28 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         on = max(guard,fs*m['card'].get('on_min_max_ns',0)*1e-9)
         # Find the normal, high output-conduction root. Near zero
         # transfer a constant current load can also have a collapsed solution.
-        left,right = max(guard,.5*vin/m['vo']),1-on
+        left,right = max(guard,.5*vin/m['vo'],1-m['card'].get('max_duty',1)),1-on
         if mode=='buck':
-            left,right = guard,1-guard
+            left,right = on,min(1-guard,m['card'].get('max_duty',1))
         if mode=='crossing':
             left,right = -.15+guard,.15-guard
+        if left>=right:
+            continue
         if run(mode,left)*run(mode,right)>0:
             continue
         q = brentq(lambda u:run(mode,u),left,right,xtol=1e-13)
         row = run(mode,q,True)
         require(row['min_A']>0,'requires DCM or reverse current')
         require(row['headroom_A']>0,'current limit')
+        row.update(frequency_Hz=fs,effective_L_H=m['L'])
         return row
     raise ValueError('dropout or pulse limit')
 
 
 def evaluate(m,field,stresses,direct=False):
-    return [operating(m,field,v,s,direct) for s in stresses for v in m['lines']]
+    from stage15 import operating_cases
+    return [dict(operating(dict(m,io=i),field,v,s,direct),current_A=i)
+            for s in stresses for v,i in operating_cases(m)]
 
 
 def metrics(rows):

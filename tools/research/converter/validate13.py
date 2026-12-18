@@ -30,6 +30,8 @@ def record(x):
 
 
 def supported_quote(key,value,quote):
+    if key=='topology' and value=='auto':
+        return bool(re.search(r'\b(?:auto(?:matic)?|any topology|choose (?:the )?topology)\b',quote,re.I))
     if key=='topology' and value in ('boost','buck_boost'):
         is_bridge = bool(re.search(r'\bbuck[- ]?boost\b',quote,re.I))
         return is_bridge if value=='buck_boost' else not is_bridge and bool(re.search(r'\bboost\b|step[- ]up',quote,re.I))
@@ -37,15 +39,21 @@ def supported_quote(key,value,quote):
         return value.casefold() in quote.casefold()
     if key=='topology' and value=='single_nonisolated_synchronous_buck':
         return all(re.search(pattern,quote,re.I) for pattern in
-                   (r'\bbuck\b|step[- ]down',r'\bsync(?:hronous)?\b',r'\bnon[- ]?isolated\b'))
+                   (r'\bbuck\b(?![- ]?boost)|step[- ]down',r'(?<!non-)(?<!non )(?<!not )\bsync(?:hronous)?\b',r'\bnon[- ]?isolated\b'))
     if key not in UNITS:
         return True
     unit = '°?C' if key=='max_C' else UNITS[key]
-    quantity = r'([+-]?(?:\d+(?:\.\d+)?|\.\d+))'
+    quote = quote.replace('\u2212','-')
+    if re.search(r'\u00b1|\d,\d{3}\b|\d\s*M[VAW]\b',quote):
+        return False
+    quantity = r'(?<![\d.,+])([+-]?(?:\d+(?:\.\d+)?|\.\d+))'
     if key=='vin_V':
-        rows = re.findall(quantity+r'\s*(m?V)?\s*(?:[-–—]|to|and)\s*'+quantity+r'\s*(m?V)\b',quote,re.I)
+        rows = re.findall(quantity+r'\s*(m?V)?\s*(?:[-–—]|to)\s*'+quantity+r'\s*(m?V)\b',quote,re.I)
+        if not rows and value[0]==value[1] and re.search(r'\b(?:vin|input|in)\b',quote,re.I):
+            return supported_quote('vout_nominal_V',value[0],quote)
         return any(isclose(float(lo)*(.001 if (u or v).startswith('m') else 1),value[0]) and
                    isclose(float(hi)*(.001 if v.startswith('m') else 1),value[1]) for lo,u,hi,v in rows)
+    quantity = r'(?<![-\d.,+])([+-]?(?:\d+(?:\.\d+)?|\.\d+))'
     return any(isclose(float(n)*(.001 if prefix=='m' else 1),value)
                for n,prefix in re.findall(quantity+r'\s*(m?)'+unit+r'\b',quote,re.I))
 
@@ -90,6 +98,10 @@ class Check:
             q,v = item.get('quote'),item.get('value')
             if not text(q) or q not in project['brief']:
                 self.issue(p+'.quote','cite exact brief text')
+            elif k in UNITS and not any(match.start()==0 or
+                    project['brief'][match.start()-1] not in '0123456789.,+-\u2212\u00b1'
+                    for match in re.finditer(re.escape(q),project['brief'])):
+                self.issue(p+'.quote','include sign and complete number')
             if set(item)-{'value','quote','unit'} or item.get('unit',UNITS.get(k))!=UNITS.get(k):
                 self.issue(p,'unexpected field or wrong unit')
             if k=='vin_V':
@@ -112,7 +124,7 @@ class Check:
         if {'vout_nominal_V','current_out_A','power_out_W'}<=req.keys():
             if not isclose(abs(req['vout_nominal_V'])*req['current_out_A'],req['power_out_W']):
                 self.issue('request.requirements','inconsistent simultaneous V, I and P')
-        if 'vin_V' in req and req.get('topology')=='single_nonisolated_synchronous_buck':
+        if 'vin_V' in req:
             for k in conflicts(project['brief'],req):
                 self.issue('request.requirements.'+k,'reconcile with original wording')
         ports = record(r.get('ports'))

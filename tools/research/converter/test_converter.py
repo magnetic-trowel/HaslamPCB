@@ -87,6 +87,7 @@ class Contract(TestCase):
         r['scenarios']['11']['current_A'] = 40
         data['parts']['integrated']['approved'] = True
         report = self.check(data)
+        self.assertTrue(any('polarity' in i['reason'] for i in report['issues']))
         self.assertGreaterEqual(len(report['issues']),7)
         self.assertFalse(report['eligible'])
 

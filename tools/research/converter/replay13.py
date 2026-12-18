@@ -8,6 +8,33 @@ from registry import INPUTS
 sys.path.insert(0,str(ROOT.parent/'buck'))
 
 
+from collections.abc import Mapping
+
+
+class Tracked(Mapping):
+    """Guard reads made by the parser, planner and component compiler."""
+    def __init__(self,access,scope,values):
+        self.access,self.scope,self.values_ = access,scope,values
+
+    def __getitem__(self,key):
+        return self.access.take(self.scope,self.values_,key)
+
+    def get(self,key,default=None):
+        if key not in INPUTS[self.scope]:
+            raise KeyError(f'undeclared {self.scope}.{key}')
+        return self[key] if key in self.values_ else default
+
+    def __iter__(self):
+        return iter(self.values_)
+
+    def __len__(self):
+        return len(self.values_)
+
+    def __deepcopy__(self,memo):
+        from copy import deepcopy
+        return {k:deepcopy(self[k],memo) for k in self}
+
+
 class Inputs:
     """Fail closed if an adapter asks for a field outside the upfront contract."""
     def __init__(self):
@@ -107,10 +134,16 @@ def execute(folder,data,report,dest):
     access = Inputs()
     def get(k):
         return access.take('library',lib,k)
-    problem = Problem.parse(data['request'])
-    for key in INPUTS['request']:
-        if key in data['request']['requirements']:
-            access.take('request',data['request']['requirements'],key)
+    request = dict(data['request'])
+    request['requirements'] = Tracked(access,'request',request['requirements'])
+    problem = Problem.parse(Tracked(access,'intent',request))
+    fixtures = {}
+    for name,item in lib['fixtures'].items():
+        raw = dict(item['inputs'])
+        raw['parts'] = {k:Tracked(access,'component',p) for k,p in raw['parts'].items()}
+        raw['choice'] = Tracked(access,'choice',raw['choice'])
+        fixtures[name] = dict(item,inputs=Tracked(access,'fixture',raw))
+    planning = Tracked(access,'library',dict(lib,fixtures=fixtures))
     if (get('model_revision')!=version() or get('stackups')!=STACKS or
             not get('line_V')):
         raise ValueError('stale solver binding')
@@ -121,7 +154,7 @@ def execute(folder,data,report,dest):
     db,review = reviewed()
     for name in report['eligible']:
         c = db['controllers'][name]
-        application = plan(problem,c,db,lib)
+        application = plan(problem,c,db,planning)
         c = application['controller']
         raw = lib['fixtures'][application['fixture']]['inputs']
         def field(k):

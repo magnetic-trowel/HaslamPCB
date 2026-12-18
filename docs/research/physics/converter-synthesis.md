@@ -4,6 +4,8 @@
 
 **Proposed implementation plan.** Keep development in the physics submodule. The existing M12e buck remains a reproducible control. The next deliverable is one complete research handoff for a family of parts, followed by deterministic exploration of multiple converter implementations. No new runtime capability is implied by this plan.
 
+**Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
+
 ## Division of responsibility
 
 | Decision | Owner | Output |
@@ -111,7 +113,7 @@ M14 retained the fixed layout per controller as an electrical regression and lef
 
 - [x] Compile the request, supported catalog stages, physical pad maps, nets, choice, DRC inputs and operating cases once. Retain a fixed control per eligible controller. Reuse M12 placement, escape, routing, KiCad refill, field extraction and coupled thermal solves. Use the controller actually populated on each board for rankings.
 - [x] Evolve diverse survivors, interleave independent placements and retain the full evaluation archive. Move components, reroute, vary trace widths and change pour extent. Vary stack where the application permits. Keep via centers clear of component lands on new ground pours. Reuse unchanged parent field entries and factor prefixes. Count distinct copper separately from controller assignments. Store the seed, ancestry, rejected trials and board hash.
-- [x] Evaluate the stressed build first. Its worst loss, ripple and temperature are lower bounds on the respective maxima. Its minimum current headroom and efficiency are upper bounds. Complete controls and per-controller stressed fronts first. Skip another viable board only if a completed feasible witness strictly beats all four physical bounds with M12 numerical guards and beats the efficiency bound. Preserve ties. Finish every unresolved candidate. Report loss and ripple, then add maximum temperature, then add minimum current headroom. Return the highest minimum efficiency and allow retrieval of other verified layouts.
+- [x] Evaluate the stressed build first. Every row in this partial evaluation remains in the complete envelope. Adding rows can only increase or retain each maximum and decrease or retain each minimum. Neither build must be worst on every axis. Complete controls and per-controller stressed fronts first. Skip another viable board only if a completed feasible witness strictly beats all four physical bounds with M12 numerical guards and beats the efficiency bound. Preserve ties. Finish every unresolved candidate. Report loss and ripple, then add maximum temperature, then add minimum current headroom. Return the highest minimum efficiency and allow retrieval of other verified layouts.
 - [x] Reimport every archived board including pruned candidates, check saved copper and KiCad DRC, discard parent state and reverse both line and component continuation. Recompute every sampled condition. Compare strict pair order, parent edits, extrema, constraint decisions and exact memberships with a separate exhaustive dominance implementation. Cross-check representatives with dense QR, a separate thermal assembly and cold iteration.
 
 ### M14b evidence
@@ -555,7 +557,7 @@ The optional joint search now compiles every compatible reviewed buck controller
 
 The reduced search uses projected fields, a warm start and accelerated thermal iteration. Promote the first two nondominated layers for each ordered objective prefix, each model front, representatives of near-limit exclusions, unresolved solves and a seeded sample of the rest. The recommendation uses only directly checked survivors. The independent control rebuilds every saved board, keeps every field mode, reverses the corner sweep and solves from cold with the direct switching equations. Reciprocal current injections and a separate divider KCL reconstruction check the sense calculation. Brute-force dominance compares both physical layouts and populated assignments. A tie between compensation networks counts once in physical comparisons.
 
-**Results on two frozen pools**
+**Historical results on two frozen pools before the independent review fixes**
 
 HaslamPCB attempted 268 layouts, routed 259 and checked 1,276 individual terminal cuts across two builds. Both pools exercised preferred widths from 0.45 to 1.8 mm. The 3.32 V pool used three stacks, three controllers and five stage combinations with 161 integrated and 30 discrete layouts. The high-line request supported one integrated stage with heavy copper and spreading zones. Each completed layout covers 50 points across the two builds and their component cards, rated load at three lines and 75% load at the endpoints.
 
@@ -577,10 +579,37 @@ Summed elapsed worker time includes failed solves. Recheck cost uses the corresp
 
 **Limits and follow-up**
 
-- See the [independent model review](converter-synthesis-audit.md), especially D1 through D6. Discrete headroom uses peak current times hot winding resistance. The controller actually sees a filtered signal. Both numerical paths share this approximation and the legacy switching loss terms. Correct and requalify those models before treating these rankings as hardware predictions. The B1 plating issue applies to StageBoard. These buck runs use Fabricated, which already converts plating to metres.
-- This compares numerical methods on the same mesh, package assumptions and component models. It gives no independent measure of absolute hardware accuracy. Ground uses a representative package pin. The amplifier and divider are nominal. Divider loading on the power field is neglected. The extra inductor pickups have verified connectivity but current trip still uses the DCR approximation. Model dynamic pickup response, controller reference impedance, feedback pickup noise, tolerances and integrated loop stability before qualification.
+- See the [independent model review](converter-synthesis-audit.md), especially D1 through D6. In the original experiment discrete headroom used peak current times hot winding resistance. The controller actually sees a filtered signal. Both numerical paths share this approximation and the legacy switching loss terms. Correct and requalify those models before treating these rankings as hardware predictions. The B1 plating issue applies to StageBoard. These buck runs use Fabricated, which already converts plating to metres.
+- This compares numerical methods on the same mesh, package assumptions and component models. It gives no independent measure of absolute hardware accuracy. Ground uses a representative package pin. The amplifier and divider are nominal. Divider loading on the power field is neglected. The original experiment checked pickup connectivity and approximated trip voltage with peak current times DCR. Model dynamic pickup response, controller reference impedance, feedback pickup noise, tolerances and integrated loop stability before qualification.
 - Reduce reference movement at its source with placement and return geometry. Replace package-specific corridor and tap mappings with terminal roles. Explore across remaining controllers, load regimes and builds. Characterize resistance and capacitor temperature limits before ranking excluded cases. Calibrate complete assembly quotes with real supply and assembly evidence.
 - Check pruning on new requests and objective orders. Preserve raw failures and deferred boards. Empirical frontier recovery on a finite pool is not a bound on unseen designs.
+
+### Post-M16b model corrections
+
+[Review findings](converter-synthesis-audit.md) · [Corrected regression evidence](converter-review-checks.json) · [Reproduction](../../../tools/research/converter/README.md#post-m16b-review-checks)
+
+Earlier M14–M16 tables describe the code at the time of those experiments. In particular, the M15 and M16a thermal rankings used excessive via conductance. The original M16b buck study used the correct plating units but predates the revised switching and current-trip models. Do not reuse those rankings for part selection. The smaller regression below checks the corrections on fresh boards. Requalification of the larger campaigns remains open.
+
+| Findings | Implementation and scope |
+| --- | --- |
+| A1–A2 | Estimate output-bridge conduction fraction, winding, source and channel drops before routing. Check final peaks in the switched solve. Bind 10 and 15 µH options to [Coilcraft XGL6060](https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf), including body, recommended lands, DCR, tolerance and piecewise-linear typical bias drop. Use estimated load-dependent mean winding current for bias. Typical saturation curves are not guaranteed limits. |
+| A3–A6 | Apply on-time and duty bounds by mode. [TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf) uses 77 ns and 89%. Count output capacitance on the output net. Subtract the unwindowed in-band resistive term before adding filtered AC heat. Stressed solves use low clock and low L. Scale oscillator spreads from the TPS55340 80 kΩ and [LTC3119](https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf) 1 MHz test points. [TPS61088](https://www.ti.com/lit/ds/symlink/tps61088.pdf) uses a provisional ±10% sensitivity. A high-clock sweep and measured bias curves over temperature remain open. |
+| B1–B2 | Use 20 µm wall thickness in both magnetic and thermal models, copper referenced to 20 °C and winding and switch data referenced to 25 °C. Check the thermal matrix against saved drill perimeters independently of the production mesh generator. |
+| C1–C5 | Report unresolved completion failures separately. Stop on broken joint dominance bounds. Recover suppressed M12 layouts for constrained requests before near-limit rechecks. Freeze adaptive witness batches independently of worker count. This can cost more than an unconstrained search. |
+| D1 | Reconstruct the discrete sense voltage from the complex winding drop, filtered by 1/(1 + s R10 C15), plus the DC drop. Divide the peak voltage margin by hot DCR for equivalent ampere headroom. Check against a periodic time-domain RC integration. This assumes ideal pickup wires and ignores amplifier delay and tolerance on the sense network. |
+| D2–D6 | Charge half the broadside capacitive energy factor for hard turn-on, omit duplicate bias resistor dissipation and cap scaled recovery charge at the test value. Match the prescribed ripple to the drive amplitude and solve source droop at average input current. |
+| D7–D8 | Check the final Newton update. Allow 10⁻⁷ relative error for the Gaussian reference quadrature comparison. |
+| E1–E2 | Use the largest land as the paddle anchor, clear its extensions, protect stitch launches from trace widening, handle missing controller rail pins and assign rectifier pin 1 to the cathode. |
+| F1–F5, F9 | Check the original brief for each topology. Reject conflicting quotes and ambiguous prefixes. Accept explicit fixed input voltages. Log actual parser and planner accesses. Require every eligible catalog application to finish and check discrete trip arithmetic as well as integrated limits. |
+| F6–F8 | Add independent RC, barrel, duty and SPICE controls, fail on invalid witnesses and nonfinite comparisons, and bind resumed replays to code, assumptions and inputs. Numerical acceptance budgets are supplied separately from design objectives. |
+
+**Fresh regression.** The eight buck layouts covered 400 operating points. All 28 pairs agreed on each of five objective directions. The reduced and direct controls agreed on six physical frontier layouts and eleven populated frontier assignments. Maximum absolute differences were 8.02 nW loss, 12.95 nV ripple, 2.54 µK peak temperature and 36.4 nA current headroom. A separate triangular-ramp control agreed on the current-limit decision for all 90 catalog cases. Its maximum margin difference was 5.54 mA.
+
+The two packaged searches covered 60 boost and 72 four-switch operating points. Published and direct fronts matched. Of six four-switch assignments, two passed the modeled checks, two failed application limits and two remained unresolved (thermal feedback and dropout or pulse limits). The current study does not establish production yield.
+
+For 38 ngspice cases on three exported boards, maximum differences were 0.406 µV output, 0.187 µV ripple, 1.99 µA peak current and 24.4 µW conduction loss. These switched decks take duty, temperature-dependent factors and the extracted network as inputs. They test circuit propagation, not controller dynamics or absolute thermal accuracy. An independent frequency-domain integration checked six AC corrections within 8.7 × 10⁻¹⁷ W. Via-only conductance from the three thermal matrices matched direct calculations based on the saved drills within 4 × 10⁻¹⁵ W/K.
+
+**TODO.** Repeat the larger optimization studies on the corrected physics before using their frontier or speed claims. Expand independent checks over oscillator spread and bias, convergence of unresolved cases, actual controller dynamics, thermal boundary conditions and measured boards. Use explicit numerical error budgets for each qualification run.
 
 ## M17. Independent acceptance and host handoff
 

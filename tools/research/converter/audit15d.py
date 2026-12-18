@@ -131,9 +131,11 @@ def report(base,root,out,workers):
     folder = root/'crossing'
     require('reinforcement' in read(folder/'result.json'),'incomplete search')
     audit(folder,workers,resume=True)
-    if not (folder/'controls.json').exists():
+    from audit15 import population_stamp
+    stamp = population_stamp(folder)
+    if not (folder/'controls.json').exists() or read(folder/'controls.json').get('replay_stamp')!=stamp:
         controls(folder)
-    if not (folder/'sweep.json').exists():
+    if not (folder/'sweep.json').exists() or read(folder/'sweep.json').get('replay_stamp')!=stamp:
         sweep(folder,workers,768)
     stats,rows = population(folder)
     extra = details(folder,rows)

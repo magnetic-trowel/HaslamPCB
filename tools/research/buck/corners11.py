@@ -51,7 +51,7 @@ def summarize(result,scenarios=None):
     for r in rows:
         r['headroom_A'] = (min(aux['high_trip_min_A']-r['peak_A'],
                                aux['low_trip_min_A']-r['peak_A']+r['ripple_A'])
-                           if d.integrated else r['trip_min_A']-r['peak_A'])
+                           if d.integrated else r['trip_min_A']-r['sensed_peak_A'])
     def envelope(subset):
         metrics,drivers = {},{}
         for k,op in axes.items():

@@ -30,6 +30,7 @@ from mount5 import load,saved_fills
 def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     import maze10
     from place10 import BODY
+    BODY['XGL6060'] = (6.71,6.91)
     BODY['REFERENCE6'] = (7.4,5.2)
     if m.get('package_model'):
         from package15b import parts as package_parts,BODIES
@@ -113,6 +114,9 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
                 fills_mm2=sum(g.area for _,_,g in fills))
 
 
+PLATING_M = .020e-3
+
+
 class StageBoard(Domain):
     def __init__(self,path,kind,span,packaged=False,*,repair_seams=False):
         outline,cu,pads,holes,foil,gap = shape_board(path,Process())
@@ -132,7 +136,7 @@ class StageBoard(Domain):
         nets = {c.net for c in contacts}
         sheets = [Copper(n,z[l],si(g),self.thickness[int(l=='B.Cu')])
                   for (n,l),g in cu.items() if n in nets]
-        vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,.020e-3,8)
+        vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,PLATING_M,8)
                 for n,x,y,r in holes if n in nets]
         self.mesh = condition(build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams))
         if groups:
@@ -147,7 +151,7 @@ class StageBoard(Domain):
         self.holes = sh.union_all(disks)
         self.rim = np.array([[a,b] for g in disks for a,b in
             zip(g.exterior.coords,list(g.exterior.coords)[1:])]).reshape(-1,2,2)
-        self.plating = np.full(len(self.rim),.020)
+        self.plating = np.full(len(self.rim),PLATING_M)
         self.foils = [sh.union_all([g for (n,l),g in cu.items() if l==layer]).difference(self.holes)
                       for layer in z]
         self.patches = [len(sh.get_parts(g)) for g in self.foils]

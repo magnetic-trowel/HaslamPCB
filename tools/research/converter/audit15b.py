@@ -5,7 +5,8 @@ from concurrent.futures import ProcessPoolExecutor
 from time import perf_counter
 from pathlib import Path
 import sys
-from audit15 import summarize
+from math import isfinite
+from audit15 import summarize,revision,reusable,population_stamp
 from kit13 import read,save,digest
 from stage15 import synthesize,ASSUMPTIONS
 from package15b import parts,network,filter_limits
@@ -31,7 +32,7 @@ def replay(task):
     rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
     seconds = perf_counter()-start
     require(file_hash(p)==r['sha'],'board changed')
-    save(out/(n+'.cold'),dict(rows=rows,seconds=seconds,R=f['R'].tolist(),L=f['L'].tolist(),sha=r['sha']))
+    save(out/(n+'.cold'),dict(revision=revision(),input_sha=file_hash(out/(n+'.json')),rows=rows,seconds=seconds,R=f['R'].tolist(),L=f['L'].tolist(),sha=r['sha']))
     return seconds
 
 
@@ -43,7 +44,8 @@ def audit(out,workers,resume=False):
     require(all(dict(m,package_model=True) in data['options'] for m in options)
             and len(options)==len(data['options']),'changed candidates')
     names = read(out/'result.json')['names']
-    tasks = [(out,n) for n in names if not resume or not (out/(n+'.cold')).exists()]
+    stamp = revision()
+    tasks = [(out,n) for n in names if not resume or not reusable(out,n,stamp)]
     with ProcessPoolExecutor(workers) as pool:
         for i,t in enumerate(pool.map(replay,tasks)):
             if i%10==0:
@@ -72,20 +74,22 @@ def controls(out):
             extra.append(r['ac_increment_W'])
             iterations.append(r['iterations'])
             residual.append(r['thermal_residual_C'])
-        truth = {(x['vin'],x['stress']):x for x in fine['cases']}
+        truth = {(x['vin'],x['stress'],x['current_A']):x for x in fine['cases']}
         for d,delta in [(fast,errors),(coarse,step)]:
             for x in d['cases']:
-                z = truth[x['vin'],x['stress']]
+                z = truth[x['vin'],x['stress'],x['current_A']]
                 for k in ('peak_A','peak_V','final_V','rise90_s'):
                     a,y = x['startup'][k],z['startup'][k]
                     if None in (a,y):
                         delta['rise_disagreement'] += int(a!=y)
                     else:
+                        require(isfinite(a-y),'nonfinite control comparison')
                         delta[k] = max(delta[k],abs(a-y))
                 for k in ('crossovers_Hz','phase_deg'):
                     for a,y in zip(x['loop'][k],z['loop'][k],strict=True):
+                        require(isfinite(a-y),'nonfinite control comparison')
                         delta[k] = max(delta[k],abs(a-y))
-    summary = dict(boards=boards,flags=flags,fast_errors=errors,step_errors=step,seconds=perf_counter()-t,
+    summary = dict(replay_stamp=population_stamp(out),boards=boards,flags=flags,fast_errors=errors,step_errors=step,seconds=perf_counter()-t,
                    max_residual_C=max(residual),iterations=[min(iterations),max(iterations)],
                    ac_extra_W=[min(extra),max(extra)])
     save(out/'controls.json',summary)

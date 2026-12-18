@@ -276,3 +276,21 @@ python study16b.py WORK control 3
 ```
 
 Read audit.json and ledger.csv in each rail's run directory. Headroom is positive in the CSV and negated internally for dominance. Blank objectives denote exclusions or unresolved solves. Timing uses accumulated worker seconds. Keep the KiCad environment, thread limits and hardware constant for comparisons. See [M16b](../../../docs/research/physics/converter-synthesis.md#m16b-joint-buck-search) for limitations.
+
+
+### Post-M16b review checks
+
+The review changed the thermal and electrical models, catalog bindings, accepted inputs and diode pinout. Use new campaign directories. Retain older studies as historical controls. Regenerate the job and manifest when the input contract changes.
+
+```
+python -m unittest discover
+python audit13.py WORK/offline
+python audit13b.py WORK/catalog
+python study_review.py WORK/corrected 3
+```
+
+The last command runs the eight-layout buck experiment, two small package searches and exhaustive checks of the new pools. It also uses ngspice for the switched power-stage comparisons. Set NGSPICE to the executable path when it is outside PATH. Read review.json for errors, coverage, unresolved cases and direct fronts. To repeat the SPICE and physical checks on saved package controls, run `python review_checks.py WORK/corrected/boost WORK/corrected/crossing`.
+
+For acceptance tests, use `python audit_limits.py REPORT.json BUDGETS.json` with a JSON object of absolute error limits by dotted report path. For example, a project requiring 1 microvolt numerical agreement in output voltage would use `{"buck.corner_errors.output_V.max": 0.000001}` for review.json. Choose limits for the intended experiment. The command fails on a missing measurement, nonfinite value, empty budget or exceeded limit. This tests solver agreement and does not constrain the PCB design objectives.
+
+See the [review disposition](../../../docs/research/physics/converter-synthesis.md#post-m16b-model-corrections).
