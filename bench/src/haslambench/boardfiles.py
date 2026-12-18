@@ -42,12 +42,22 @@ def install_rules(rules_dir, dest_dir):
             shutil.copy2(src, dst)
 
 
+# the board's operating facts (haslam.intent.facts: rail voltages and other conditions the board does not state), a
+# project file of the task's input when the task data states them (a recorded constraint change); the method reads
+# them, the scorer does not (install_rules)
+INTENT_EXT = ".haslam_intent.json"
+
+
 def copy_board(src_dir, dest_dir):
-    """Copy board.kicad_pcb and its project files from src_dir to dest_dir."""
+    """Copy board.kicad_pcb and its project files (rules, and the intent file when there is one) from src_dir to
+    dest_dir."""
     dest_dir = Path(dest_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(board_path(src_dir), board_path(dest_dir))
     install_rules(src_dir, dest_dir)
+    src = Path(src_dir) / f"{STEM}{INTENT_EXT}"
+    if src.exists():
+        shutil.copy2(src, Path(dest_dir) / src.name)
     return board_path(dest_dir)
 
 
