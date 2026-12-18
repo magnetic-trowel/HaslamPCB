@@ -1,0 +1,637 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L7987TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L7987: 4.5-61 V input, 3 A non-synchronous step-down regulator with integrated N-channel high-side switch (0.2 ohm typ at 25 C), voltage mode with input and frequency feed-forward (PWM gain VIN/VS = 30), external type II/III compensation on an op-amp E/A, 250 kHz (FSW open) to 1.5 MHz by resistor, peak current limit 4.0 A default or set by RILIM (0.85-3.6 A), 120 ns blanking / 150 ns max min-on-time, adjustable soft start, PGOOD, VBIAS switchover; HTSSOP16 exposed pad.",
+ "family": "L7987 (DocID025589 Rev 3: L7987 tube, L7987TR tape and reel); L7987L is a separate low-current variant not covered",
+ "variants": [
+  {
+   "mpn": "L7987TR",
+   "note": "HTSSOP16 tape and reel (this record); JLC C2832776"
+  },
+  {
+   "mpn": "L7987",
+   "note": "same device in tube; JLC C1355783, 38 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "L7987L / L7987LTR",
+   "note": "different data sheet (lower current limit); JLC C222123 / C2070758; not covered"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l7987.pdf",
+   "revision": "DocID025589 Rev 3, March 2015",
+   "retrieved": "2026-12-18",
+   "sha256": "481abe81339105aa04fefe4cc025ab733d6966f01b70cc9bcd13389c9b24f7a3"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2832776",
+   "revision": "JLCPCB assembly parts library search \"L7987\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "1af990fd7d8b7d28b8a6ac5c45ea33b0165cdb3c18172af720d467f42b2dd862",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP16 exposed pad (0.65 mm pitch, exposed pad D1 3.0 x E2 3.0 mm)",
+  "body_mm": [
+   5.0,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VBIAS (aux supply for light-load efficiency; to VOUT or > 3 V rail with 1 uF, else to signal GND)",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "VCC (filtered input to internal circuitry, 1 uF to signal GND)",
+   "5": "EN (active high; tie to VCC if unused)",
+   "6": "SS (5 uA into CSS)",
+   "7": "SYNCH (master/slave)",
+   "8": "COMP (E/A output)",
+   "9": "FB (E/A inverting input)",
+   "10": "FSW (resistor to GND sets frequency; open = 250 kHz)",
+   "11": "ILIM (resistor to GND sets peak limit; open = default)",
+   "12": "PGOOD (open collector)",
+   "13": "LX",
+   "14": "LX",
+   "15": "BOOT (100 nF to LX)",
+   "16": "GND (signal)",
+   "EP": "exposed pad, connect to signal GND"
+  },
+  "src": "ds",
+  "loc": "Table 1 pin description p. 6; body_mm = [D 5.00 typ, E1 4.40 typ, A max 1.20], exposed pad D1 3.00 x E2 3.00 typ, lead span E 6.20-6.60: Table 8 p. 35. No recommended land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 61,
+   "cond": "TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 61,
+   "cond": "VIN, VCC",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 65,
+   "cond": "VBOOT - GND (VBOOT - VLX max 4 V)",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "pin_abs_max_V": {
+   "min": -0.3,
+   "max": 3.6,
+   "cond": "SS, FSW, COMP, ILIM, FB (SYNCH 5.5 V)",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "switch_rms_max_A": {
+   "max": 3,
+   "cond": "IHS high-side RMS current",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "output adjustable from 0.8 V to VIN",
+   "src": "ds",
+   "loc": "Description",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200,
+   "max": 320,
+   "cond": "RDSON HS, ISW 0.5 A, TJ 25 C, VIN = VCC = 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics",
+   "note": "front page: 250 mohm typ; Section 5.5: max 380 mohm over the full temperature range"
+  },
+  "switch_high_side_temp_mohm": {
+   "typ": 200,
+   "max": 420,
+   "cond": "RDSON HS, ISW 0.5 A; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 233,
+   "typ": 250,
+   "max": 267,
+   "cond": "FSW floating, TJ 25 C, VIN = VCC = 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "clock_temp_kHz": {
+   "min": 225,
+   "typ": 250,
+   "max": 275,
+   "cond": "FSW floating; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "clock_rfsw10k_kHz": {
+   "min": 1350,
+   "typ": 1500,
+   "max": 1650,
+   "cond": "RFSW 10 kohm (note 2: static test)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_min_kHz": {
+   "min": 280,
+   "cond": "synchronization frequency, FSW floating",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.4,
+   "typ": 4.0,
+   "max": 4.6,
+   "cond": "IPK, ILIM floating, VFB 0.6 V (note 2: static test; may change in dynamic conditions)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics",
+   "type": "peak (high-side switch), pulse by pulse after 120 ns blanking"
+  },
+  "current_limit_rilim100k_A": {
+   "min": 0.68,
+   "typ": 0.85,
+   "max": 1.01,
+   "cond": "RILIM 100 kohm, VFB 0.6 V (note 2)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics",
+   "type": "peak"
+  },
+  "skip_current_A": {
+   "typ": 0.5,
+   "cond": "ISKIP pulse-skipping peak current (note 2); also the floor of the programmed and foldback limits",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "foldback_fb_mV": {
+   "typ": 400,
+   "cond": "VFOLD: below it the peak limit drops to 1/3 (disabled during soft start); note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 120,
+   "max": 150,
+   "cond": "TONMIN",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics",
+   "note": "also the current-sense masking time (Section 4.5, about 120 ns)"
+  },
+  "off_time_min_ns": {
+   "typ": 360,
+   "cond": "TOFFMIN; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 12,
+   "cond": "TONMAX (boot refresh in dropout; effective max duty about 12/13 = 92 %)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.85,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VCC UVLO rising; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 160,
+   "typ": 250,
+   "max": 340,
+   "cond": "VCC UVLO hysteresis; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "vbias_threshold_V": {
+   "min": 2.84,
+   "typ": 2.9,
+   "max": 2.96,
+   "cond": "internal supply switches from VCC to VBIAS, VBIAS rising; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 11,
+   "max": 16,
+   "cond": "ISHTDWN from VIN, VEN GND",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500,
+   "max": 3400,
+   "cond": "IQUIESC from VIN and VCC, LX floating, VFB 1 V, VBIAS GND, FSW floating",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "quiescent_vbias_vin_uA": {
+   "typ": 1000,
+   "max": 1400,
+   "cond": "IQOPVIN from VIN and VCC with VBIAS 3.3 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "quiescent_vbias_uA": {
+   "typ": 1600,
+   "max": 2400,
+   "cond": "IQOPVBIAS from VBIAS 3.3 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "en_off_V": {
+   "min": 0.06,
+   "max": 0.3,
+   "cond": "device OFF level",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "en_on_V": {
+   "min": 0.35,
+   "max": 0.9,
+   "cond": "device ON level",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 4.3,
+   "typ": 5.0,
+   "max": 5.7,
+   "cond": "ISS CH, VSS GND",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "soft_start_setup_us": {
+   "typ": 640,
+   "cond": "delay from UVLO rising to switching; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VFB; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "reference_25C_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "VFB, TJ 25 C, VIN = VCC = 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "fb_bias_nA": {
+   "typ": 5,
+   "max": 50,
+   "cond": "IFB, VFB 3.6 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "comp_high_V": {
+   "min": 3.2,
+   "typ": 3.35,
+   "max": 3.5,
+   "cond": "VCOMPH, VFB GND, VSS 3.2 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "comp_low_V": {
+   "max": 0.1,
+   "cond": "VCOMPL, VFB 1 V, VSS 3.2 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "ea_gain_dB": {
+   "typ": 100,
+   "cond": "AV0; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "ea_gbw_MHz": {
+   "typ": 23,
+   "cond": "GBWP, unity-gain buffer, no load; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "ea_source_mA": {
+   "typ": 3.1,
+   "cond": "IOSOURCE, VFB GND, VCOMP 2 V; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "ea_sink_mA": {
+   "typ": 5,
+   "cond": "IOSINK, unity-gain buffer; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "pwm_gain_V_V": {
+   "typ": 30,
+   "cond": "GPWO = VIN/VS = 1/kFF (feed-forward keeps it constant vs VIN and FSW; external SYNCH changes it)",
+   "src": "ds",
+   "loc": "Section 5.4 Equation 14",
+   "method": "text"
+  },
+  "pgood_rising_V": {
+   "min": 0.67,
+   "typ": 0.7,
+   "max": 0.73,
+   "cond": "VFB rising",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "pgood_hysteresis_mV": {
+   "typ": 30,
+   "cond": "VFB falling; note 3: not tested in production",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_pulse_ns": {
+   "min": 155,
+   "typ": 225,
+   "max": 275,
+   "cond": "VSYNOW master output pulse width, no load",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_high_V": {
+   "min": 2.0,
+   "cond": "VSYNIH slave high threshold",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_low_V": {
+   "max": 1.0,
+   "cond": "VSYNIL slave low threshold",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_pulldown_uA": {
+   "min": 550,
+   "typ": 750,
+   "max": 950,
+   "cond": "ISYN, VSYNCH 5 V",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "sync_in_pulse_ns": {
+   "min": 200,
+   "cond": "VSYNIW input pulse width",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170,
+   "cond": "TSHDWN",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "restart at 155 C (Section 4.6)",
+   "src": "ds",
+   "loc": "Table 5 Electrical characteristics"
+  },
+  "switching_time_ns": {
+   "typ": 20,
+   "cond": "equivalent switching time TTR for P_SW = VIN*IOUT*TTR*fSW",
+   "src": "ds",
+   "loc": "Section 5.5 Equation 30",
+   "method": "text"
+  },
+  "ss_discharge_us": {
+   "typ": 530,
+   "cond": "TSSDISCH",
+   "src": "ds",
+   "loc": "Section 4.2 Equation 3",
+   "method": "text"
+  },
+  "ss_discharge_ohm": {
+   "typ": 380,
+   "cond": "RSSDISCH",
+   "src": "ds",
+   "loc": "Section 4.2 Equation 3",
+   "method": "text"
+  },
+  "boot_cap_nF": {
+   "typ": 100,
+   "cond": "BOOT-LX capacitor",
+   "src": "ds",
+   "loc": "Table 1 BOOT; Table 7 C7",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "operating temperature range -40 to 150 C",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings",
+   "note": "electrical characteristics are specified to TJ 125 C"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "device soldered on the ST demonstration board (Section 6)",
+   "src": "ds",
+   "loc": "Table 3 Thermal data"
+  },
+  "inductor_uH": {
+   "typ": 10,
+   "cond": "demo board L1 Coilcraft XAL5050-103 (4.9 A sat, 41 mohm), VOUT 3.3 V",
+   "src": "ds",
+   "loc": "Table 7",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 47,
+   "cond": "demo board C5 TDK C3216X5R1C476M 47 uF 16 V X5R 1206",
+   "src": "ds",
+   "loc": "Table 7",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 9.4,
+   "cond": "demo board C1, C2 TDK C3225X7S2A475K 2 x 4.7 uF 100 V X7S 1210 (C3, C4 1 uF 100 V on VIN/VCC)",
+   "src": "ds",
+   "loc": "Table 7",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "current_limit_vs_rilim": {
+   "x": "resistance_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     20.5,
+     3.511
+    ],
+    [
+     25.0,
+     2.887
+    ],
+    [
+     30.0,
+     2.387
+    ],
+    [
+     35.0,
+     2.056
+    ],
+    [
+     40.0,
+     1.792
+    ],
+    [
+     45.0,
+     1.588
+    ],
+    [
+     50.0,
+     1.46
+    ],
+    [
+     55.0,
+     1.343
+    ],
+    [
+     60.0,
+     1.228
+    ],
+    [
+     70.0,
+     1.021
+    ],
+    [
+     80.0,
+     0.8987
+    ],
+    [
+     90.0,
+     0.7987
+    ],
+    [
+     99.5,
+     0.7233
+    ]
+   ],
+   "cond": "OCP threshold vs RILIM (conditions not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 19",
+   "uncertainty": "centre line of the filled vector stroke outline (pdftocairo SVG), mapped through the plot frame (20-100 kohm, 0.5-4.0 A); stroke width about 0.05 A, so about +/-0.03 A",
+   "note": "follows ILIM = 72/RILIM(kohm) within 3 %, i.e. Equation 6 with IPK = 3.6 A rather than the Table 5 typical 4.0 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "F_SW_kHz = 250 + 12500/R_FSW_kohm (R_FSW from FSW to GND; FSW open = 250 kHz); range 250-1500 kHz; external SYNCH clock 250-1500 kHz (set the free-running frequency slightly below it to limit the PWM-gain change)",
+   "src": "ds",
+   "loc": "Section 4.1 Equation 1, Figure 5",
+   "check": "R_FSW 10 kohm: 1500 kHz (Table 5: 1350/1500/1650 kHz); R_FSW 25 kohm: 750 kHz; 50 kohm: 500 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R_U/R_D), V_FB = 0.8 V (R_U from VOUT to FB, R_D from FB to GND, Figure 10)",
+   "src": "ds",
+   "loc": "Section 4.3 (0.8 V reference), Figure 10 divider",
+   "check": "V_OUT 3.3 V with R_D 10 kohm: R_U = 31.25 kohm",
+   "method": "computed",
+   "note": "DocID025589 gives the 0.8 V reference and the R_U/R_D divider (Figure 10) but prints no explicit divider equation"
+  },
+  "current_limit_setting": {
+   "expr": "R_ILIM = 20 kohm*I_PK/I_LIM (I_PK = default limit with ILIM open, Table 5); programmable 0.85-3.6 A, never below I_SKIP 0.5 A",
+   "src": "ds",
+   "loc": "Section 4.5 Equation 6, Figure 9",
+   "check": "I_PK 4.0 A typ, R_ILIM 100 kohm: I_LIM = 0.80 A (Table 5 at 100 kohm: 0.68/0.85/1.01 A; Figure 9 reads 0.72 A)"
+  },
+  "soft_start": {
+   "expr": "C_SS = I_SS*T_SS/V_REF = 5 uA*T_SS/0.8 V; C_SS,max <= T_SSDISCH/(5*R_SSDISCH) ~= 270 nF",
+   "src": "ds",
+   "loc": "Section 4.2 Equations 2-3",
+   "check": "T_SS 3.5 ms (demo board): C_SS = 21.9 nF; C_SS,max = 530 us/(5*380 ohm) = 279 nF (data sheet rounds to about 270 nF)"
+  },
+  "short_circuit_fsw_max": {
+   "expr": "F_SW,MAX <= 8*(V_F + R_DCR*I_LIM)/(V_IN - (R_ON + R_DCR)*I_LIM)/T_ON,MIN (above it the short-circuit inductor current settles at Eq. 5)",
+   "src": "ds",
+   "loc": "Section 4.5 Equations 4-5",
+   "check": "V_F 0.6 V, R_DCR 30 mohm, I_LIM 1.47 A, R_ON 0.25 ohm, T_ON,MIN 120 ns, V_IN 61 V: 708.7 kHz (data sheet: 708 kHz)"
+  },
+  "pwm_gain": {
+   "expr": "G_PWO = V_IN/V_S = 1/k_FF = 30 (sawtooth amplitude V_S proportional to V_IN); voltage-mode loop: G_loop = G_PWO*G_LC(s)*G_COMP(s), type II for electrolytic, type III for MLCC output",
+   "src": "ds",
+   "loc": "Section 5.4 Equations 14-19, 5.4.1-5.4.2",
+   "check": "V_IN 24 V: V_S = 24/30 = 0.8 V ramp amplitude (computed)"
+  },
+  "inductor_selection": {
+   "expr": "L = V_OUT*(1 - V_OUT/V_IN)/(dI_L*F_SW), ripple 20-40 % of I_OUT, evaluated at V_IN max",
+   "src": "ds",
+   "loc": "Section 5.3 Equation 13",
+   "check": "V_OUT 3.3 V, V_IN 24 V, dI 0.9 A, 500 kHz: L = 6.32 uH"
+  },
+  "switch_losses": {
+   "expr": "P_HS,ON = R_HS,ON*D*I_OUT**2 (R_HS,ON max 380 mohm over temperature); P_HS,SW = V_IN*I_OUT*T_TR*f_SW, T_TR = 20 ns; T_J = T_A + R_thJA*P_TOT",
+   "src": "ds",
+   "loc": "Section 5.5 Equations 29-32",
+   "check": "V_IN 24 V, V_OUT 3.3 V (D 0.1375), 3 A, 500 kHz: P_ON = 0.47 W, P_SW = 0.72 W"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "DocID025589 Rev 3 gives the HTSSOP16 outline (Table 8) but no recommended land pattern"
+  },
+  {
+   "key": "clock_setting.min_max",
+   "reason": "RFSW frequency accuracy given only at 10 kohm (1350-1650 kHz, static); Equation 1 is an estimate"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92); ST eDesignSuite not reachable from here"
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "no RDSON vs temperature curve; only 200 mohm typ at 25 C, 320 max (25 C), 420 max (-40 to 125 C) and 380 mohm max quoted in Section 5.5"
+  }
+ ],
+ "notes": [
+  "Non-synchronous: external Schottky (STPS3L60 60 V 3 A on the demo board). A small LS MOS only recharges the boot capacitor at very light load or in dropout.",
+  "Current limit: peak, high-side switch, pulse by pulse after about 120 ns masking; while over the limit the device skips 1, 2, ... up to 7 pulses (frequency down to fSW/8). Below VFB 0.4 V the limit drops to 1/3 (not during soft start). Default 3.4/4.0/4.6 A; RILIM sets 0.85-3.6 A.",
+  "Programmed limit: Equation 6 with Table 5 IPK 4.0 A gives 0.80 A at 100 kohm; Table 5 says 0.85 A typ; Figure 9 reads 0.72 A (Figure 9 follows 72/R within 3 %, i.e. IPK = 3.6 A).",
+  "RDSON is quoted three ways: front page 250 mohm typ; Table 5 200 mohm typ (320 max at 25 C, 420 max over temperature); Section 5.5 380 mohm max over temperature.",
+  "Minimum on-time 120 ns typ, 150 ns max (a Table 5 row without the not-tested footnote). Minimum off-time 360 ns typ; TONMAX 12 us, effective max duty about 92 %.",
+  "Voltage-mode, op-amp error amplifier (100 dB, 23 MHz GBW): compensation by RF/CF/CP (+RS/CS for type III) around R_U; Equations 20-28 give the procedure.",
+  "Quiescent current 2.5 mA typ (VBIAS grounded); with VBIAS from a 3.3 V output, 1.0 mA from VIN plus 1.6 mA from VBIAS. Shutdown 11 uA typ.",
+  "Input slew limit: VIN and VCC ramp-up must stay below 0.5 V/us to avoid triggering the ESD clamps (Section 5.1).",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2832776",
+   "library": "extended",
+   "count": 3508,
+   "url": "https://jlcpcb.com/partdetail/C2832776",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
