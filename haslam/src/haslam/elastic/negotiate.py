@@ -1642,13 +1642,15 @@ def _lock_all(path):
 
 
 def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print, keep_critical=True, keep_all=False,
-           tag="bridge", fanout=False, probe=False):
+           tag="bridge", fanout=False, probe=False, reserve_s=0.0):
     """Write the engine's placement with only its kept copper (_keep; every band's copper when keep_critical is
     False is dropped instead; with keep_all every drawn track and via is kept: the router then only closes the opens,
     the 'close' bridge), locked, and route the rest with `python -m haslam.route.cli route` under the design
     pipeline's environment (HASLAM_BUDGET=work, the pinned Freerouting fork), in OUT.<tag>/. Returns {'board': routed
     path or None, 'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}. A probe only routes
-    the placed board and its module copper, with one autorouter pass and no repair rounds."""
+    the placed board and its module copper, with one autorouter pass and no repair rounds. `reserve_s`: wall seconds
+    the caller needs after the bridge before this run's hard deadline (its judge of the routed board): the router is
+    stopped that much earlier, and does not start when the deadline leaves it nothing ('skipped')."""
     import shutil
     import subprocess
     import sys
@@ -1706,11 +1708,22 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     # only, so a bridge that finishes is never cut short. Before, those ran with no limit: a router stuck before its
     # first deadline check (a 7 h rule evaluation in constraints.plan) outlived the run and lost its result.
     from haslam import proc
+    limit = budget.stage_wall(time_s) if probe else None
+    if reserve_s:
+        # the caller's own need after the bridge (the judge's DRC) is kept from the hard deadline, not left to
+        # whatever the router leaves (warmstart-ab2: an 11 h run lost to a judge DRC given the last 24 s)
+        room = budget.wall_left() - float(reserve_s)
+        if room <= 0:
+            log(f"bridge {tag}: skipped: {budget.wall_left():.0f} s to the hard deadline, {reserve_s:.0f} s needed after it")
+            return dict(board=None, skipped=f"time: {reserve_s:.0f} s kept for the judge, "
+                                            f"{max(0.0, budget.wall_left()):.0f} s to the hard deadline",
+                        kept_tracks=len(kept.tracks), kept_vias=len(kept.vias), locked=locked,
+                        seconds=round(time.time() - t0, 1), rc=None, log=str(logf), input=str(inp))
+        limit = room if limit is None else min(limit, room)
     with open(logf, "w") as lf:
         try:
             rc = proc.run("elastic.fanout" if probe else "elastic.bridge", cmd, cwd=str(routed.parent), env=env,
-                          stdout=lf, stderr=subprocess.STDOUT,
-                          timeout=budget.stage_wall(time_s) if probe else None).returncode
+                          stdout=lf, stderr=subprocess.STDOUT, timeout=limit).returncode
         except subprocess.TimeoutExpired:
             budget.note_wall_stop("elastic.fanout" if probe else "elastic.bridge")
             rc = 124

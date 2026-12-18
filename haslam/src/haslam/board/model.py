@@ -194,6 +194,8 @@ class Footprint(_Dict):
     sheet: str = ""                  # schematic sheet name
     jumpers: list = field(default_factory=list)  # [[pad numbers]] bonded inside the part (KiCad jumper_pad_groups,
     #                                              and same-numbered pads with duplicate_pad_numbers_are_jumpers)
+    net_ties: list = field(default_factory=list)  # [[pad numbers]] of a net tie (KiCad net_tie_pad_groups): pads of
+    #                                               different nets the part joins on purpose
     flags: list = field(default_factory=list)  # loader notes (module docstring)
     silk: dict = field(default_factory=dict)   # library layer (F/B.SilkS) -> [Polygon], library
     #                                            frame, stroked graphics
