@@ -117,6 +117,36 @@ def _shape_nodes(ob, lname, copper):
     return out
 
 
+def own_rule(plan, n, cu):
+    """{layer: (track-track, track-via, via-via) mm} for routing class `n`'s own rule when the plan
+    has no own pair (a one-net class): per layer and type the strictest of the class's requirements
+    against the other routing classes and the obstacle (pin, edge) classes; a layer without one takes
+    the strictest of the class's other layers; the class's own pair where the plan has it. None when
+    the class has no requirement at all (no other copper: the rule carries the width only)."""
+    def strictest(vals):
+        out = []
+        for i in range(3):
+            got = [v[i] for v in vals if v is not None and len(v) > i and v[i] is not None]
+            out.append(max(got) if got else None)
+        return tuple(out) if any(x is not None for x in out) else None
+    per = {}
+    for l in cu:
+        vals = [v for (a, b, ll), v in plan.matrix.items() if ll == l and n in (a, b)]
+        vals += [tuple(oc.values[(n, l)]) for oc in plan.obstacle_classes.values() if (n, l) in oc.values]
+        per[l] = strictest(vals)
+    every = strictest([v for v in per.values() if v is not None])
+    if every is None:
+        return None
+    out = {}
+    for l in cu:
+        v = per[l] or every
+        # a type no requirement names takes the strictest named type of that layer (a via of the class
+        # is copper too: never closer than its tracks may come)
+        top = max(x for x in v if x is not None)
+        out[l] = tuple(x if x is not None else top for x in v)
+    return out
+
+
 def _class_rule_nodes(widths, clearances, copper, lname=lambda l: l):
     """(rule ...) and (layer_rule ...) nodes. widths: layer -> mm or None; clearances: layer ->
     (track-track, track-via, via-via) mm or None. Typed clearances give the class's vias a
@@ -824,11 +854,12 @@ def apply(tree, plan, info):
     for n, rc in sorted(plan.classes.items()):
         # a class's own rule must hold typed clearances, so that its vias get their own
         # clearance class before Freerouting creates the class's via infos
+        # the plan has no own pair for a one-net class: its rule then holds the strictest of its
+        # real requirements (its class_class rules below, per layer and type), because Freerouting
+        # keeps the class's vias at their typed clearance where no class_class rule reaches them
+        # (openvalve: a 0.2 mm constant here held GND escape vias 0.2 mm from 0.15 mm pads)
         d0 = plan.matrix.get((n, n, cu[0]))
-        # the plan has no own pair only for a one-net class, whose rule never sits between two
-        # nets (every pair of classes gets its class_class rule below: on 25 merit boards no pair
-        # missed a layer; the fallback held 5 one-net classes), so the fallback is never priced
-        diag = {l: plan.matrix.get((n, n, l)) or d0 or (0.2, 0.2, 0.2) for l in cu}
+        diag = {l: plan.matrix.get((n, n, l)) or d0 for l in cu} if d0 else own_rule(plan, n, cu)
         nets = [Q(x) for x in rc.nets if x in known]
         circuit = ["circuit", ["use_via", Q(vias[n])]]
         if getattr(rc, "layers", None):

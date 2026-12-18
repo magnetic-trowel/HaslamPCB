@@ -280,6 +280,23 @@ def test_command_killed_at_the_deadline_keeps_its_output(tmp_path, monkeypatch):
         assert (res.output == tmp_path / f"w{wrote}" / "output" / "board.kicad_pcb") if wrote else res.output is None
 
 
+def test_method_stopped_as_infeasible(tmp_path, monkeypatch):
+    """A method that writes no board but feasibility.json beside {output} (haslam's early feasibility check) is an
+    infeasible board, not a failed method: meta says so and the findings are kept with the attempt."""
+    inp = tmp_path / "in"
+    inp.mkdir()
+    (inp / "board.kicad_pcb").write_text("(kicad_pcb)")
+    for stopped in (True, False):
+        def run(cmd, timeout=None, **kw):
+            if stopped:
+                (kw["cwd"] / "output" / "feasibility.json").write_text('{"blocked": true}')
+            return subprocess.CompletedProcess(cmd, 2, "", "")
+        monkeypatch.setattr(tools, "run_measured", run)
+        res = adapters.Command("true", sandbox=False).run("route", inp, tmp_path / f"w{stopped}", 0, 10)
+        assert res.output is None and bool(res.meta.get("infeasible")) == stopped
+        assert any(p.name == "feasibility.json" for p in res.meta["artifacts"]) == stopped
+
+
 def test_dsn_unset_netclass_sizes(tmp_path):
     dsn = tmp_path / "b.dsn"
     dsn.write_text('(pcb b (resolution um 10) (unit um)\n (structure (via "Via[0-1]_-0.001:-0.001_um")\n'
@@ -402,6 +419,103 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
     assert score.placement_errors(d) == {"courtyards_overlap": 1}
     assert score.locked_errors(d) == {"copper_edge_clearance": 1}
     assert score.library_errors(d) == {"clearance": 1}
+
+
+def _u(t, *items, desc="", sev="error"):
+    """A violation whose items carry uuids: items are (description, uuid) pairs."""
+    return dict(type=t, severity=sev, description=desc, items=[dict(description=d, uuid=u) for d, u in items])
+
+
+def test_a_short_between_items_without_nets_is_dropped():
+    # Altium layer-marker text touching net-less copper (KiCad 10 wording)
+    netless = _u("shorting_items", ("PCB text 'L1' on L1 Top Layer", "t1"), ("Segment [<no net>] on L1 Top Layer", "s1"),
+                 desc="Items shorting two nets (nets <no net> and <no net>)")
+    one_net = _u("shorting_items", ("Pad 33 [GND] of U501 on F.Cu", "p1"), ("Rectangle [<no net>] on F.Cu", "r1"),
+                 desc="Items shorting two nets (nets GND and <no net>)")
+    real = _u("shorting_items", ("Pad A1 [PRSNT1#] of PCIE1 on TOP", "a1"), ("Pad B1 [V12_PCI] of PCIE1 on TOP", "b1"),
+              desc="Items shorting two nets (nets PRSNT1# and V12_PCI)")
+    assert tools.netless_short(netless)
+    assert not tools.netless_short(one_net) and not tools.netless_short(real)
+    assert not tools.netless_short(_u("clearance", ("a", "x"), ("b", "y"), desc="(nets <no net> and <no net>)"))
+    d = score._summarize(dict(violations=[netless, one_net, real], unconnected_items=[]), _refs("U501", "PCIE1"))
+    assert d["errors"] == 2 and d["errors_by_type"] == {"shorting_items": 2} and d["netless_shorts"] == 1
+    assert d["errors_inherited"] == 0 and d["errors_by_type_inherited"] == {}
+
+
+def test_violations_the_task_input_has_are_inherited_item_by_item():
+    fingers = [_u("shorting_items", (f"Pad A{i} [X{i}] of PCIE1 on TOP", f"a{i}"), (f"Pad B{i} [Y{i}] of PCIE1 on TOP", f"b{i}"))
+               for i in range(3)]
+    base = dict(violations=fingers + [_u("clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", "u2"))])
+    out = [_u("shorting_items", ("Pad B0 [Y0] of PCIE1 on TOP", "b0"), ("Pad A0 [X0] of PCIE1 on TOP", "a0")),  # order-free
+           fingers[1], fingers[1],                                    # twice in the output, once in the input
+           _u("shorting_items", ("Pad A2 [X2] of PCIE1 on TOP", "a2"), ("Track [Y2] on TOP", "t9")),  # a new item: own
+           _u("clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", None)),  # no uuid: own
+           _u("hole_clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", "u2"))]  # other type: own
+    sp = tools.split_drc(dict(violations=out), base)
+    assert [v["items"][0]["uuid"] for v in sp["inherited"]] == ["b0", "a1"]
+    assert len(sp["own"]) == 4 and sp["netless"] == []
+    assert tools.split_drc(dict(violations=out))["inherited"] == []                 # no input report: all own
+    d = score._summarize(dict(violations=out, unconnected_items=[]), _refs("PCIE1", "U1"), base=base)
+    assert d["errors"] == 4 and d["errors_by_type"] == {"shorting_items": 2, "clearance": 1, "hole_clearance": 1}
+    assert d["errors_inherited"] == 2 and d["errors_by_type_inherited"] == {"shorting_items": 2}
+    # inherited errors still count where they are (a part's own errors), never in what a placement is judged on
+    assert d["errors_by_type_within"] == {"shorting_items": 3, "clearance": 1, "hole_clearance": 1}
+    assert d["errors_by_type_between"] == {"shorting_items": 1}                     # the new track's short
+
+
+def test_only_rigid_violations_are_inherited_where_parts_move():
+    refs = _refs("R1", "R2", "PCIE1", locked=("J4",))
+    stacked = _u("courtyards_overlap", ("Footprint R1", "r1"), ("Footprint R2", "r2"))
+    own_part = _u("shorting_items", ("Pad A1 [X] of PCIE1 on TOP", "a1"), ("Pad B1 [Y] of PCIE1 on TOP", "b1"))
+    locked = _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [VBAT] of J4 on F.Cu", "j1"))
+    board = _u("zones_intersect", ("Zone [GND] on F.Cu, priority 0", "z1"), ("Zone [VCC] on F.Cu, priority 0", "z2"))
+    moved = _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [N] of R1 on F.Cu", "q1"))
+    rep = dict(violations=[stacked, own_part, locked, board, moved])
+    assert [tools.rigid_violation(v, refs) for v in rep["violations"]] == [False, True, True, True, False]
+    assert not tools.rigid_violation(own_part, None)
+    sp = tools.split_drc(rep, rep, fixed=lambda v: tools.rigid_violation(v, refs))
+    assert sp["inherited"] == [own_part, locked, board] and sp["own"] == [stacked, moved]
+    assert len(tools.split_drc(rep, rep)["inherited"]) == 5                          # route tasks: parts never move
+
+
+def test_placement_errors_beyond_the_human_layout_item_by_item():
+    refs = _refs("SW1", "SW2", "R1", "R2")
+    human = dict(violations=[_u("courtyards_overlap", ("Footprint SW1", "s1"), ("Footprint SW2", "s2"))])
+    out = dict(violations=[_u("courtyards_overlap", ("Footprint SW2", "s2"), ("Footprint SW1", "s1")),
+                           _u("courtyards_overlap", ("Footprint R1", "r1"), ("Footprint R2", "r2"))], unconnected_items=[])
+    d = score._summarize(out, refs, human=human)
+    assert score.placement_errors(d) == {"courtyards_overlap": 2}
+    assert d["errors_by_type_between_beyond_human"] == {"courtyards_overlap": 1}  # the human's own overlap is not held against it
+    assert score._summarize(out, refs)["errors_by_type_beyond_human"] is None     # no human report: unknown
+
+
+def test_a_type_at_the_reports_cap_is_never_inherited():
+    refs = _refs("U1")
+    cap = score.DRC_TYPE_CAPS[0]
+    vs = [_u("item_on_disabled_layer", (f"Segment [<no net>] on In1.Cu", f"s{i}")) for i in range(cap)]
+    full = dict(violations=vs, unconnected_items=[])
+    d = score._summarize(full, refs, base=full, fixed=lambda v: tools.rigid_violation(v, refs))
+    # all listed ones are the input's, but KiCad stopped listing at the cap: the rest may be the method's
+    assert d["errors_inherited"] == 0 and d["errors_by_type"] == {"item_on_disabled_layer": cap}
+    short = dict(violations=vs[:-1], unconnected_items=[])
+    d = score._summarize(short, refs, base=full, fixed=lambda v: tools.rigid_violation(v, refs))
+    assert d["errors_inherited"] == cap - 1 and d["errors"] == 0
+
+
+def test_blocking_errors_are_rigid_and_cannot_be_inherited():
+    refs = _refs("R1", "R2", "PCIE1", locked=("J4",))
+    rep = dict(violations=[
+        _u("shorting_items", ("Pad A1 [X] of PCIE1 on TOP", "a1"), ("Pad B1 [Y] of PCIE1 on TOP", "b1")),   # inherited
+        _u("shorting_items", ("Pad A2 [X] of PCIE1 on TOP", "a2"), ("Pad B2 [Y] of PCIE1 on TOP", None)),   # no uuid
+        _u("courtyards_overlap", ("Footprint R1", None), ("Footprint R2", "r2")),       # movable: the method's to fix
+        _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [V] of J4 on F.Cu", "j1"), sev="warning"),
+        _u("shorting_items", ("PCB text 'L1' on F.Cu", None), ("Segment [<no net>] on F.Cu", "s1"),
+           desc="Items shorting two nets (nets <no net> and <no net>)")])                # not a short
+    assert score.blocking_errors(rep, refs) == {"shorting_items": 1}
+    capped = dict(violations=[_u("clearance", ("Zone [GND] on F.Cu, priority 0", f"z{i}"), ("Zone [VCC] on F.Cu, priority 0", "zz"))
+                              for i in range(score.DRC_TYPE_CAPS[0])])
+    assert score.blocking_errors(capped, refs) == {"clearance": score.DRC_TYPE_CAPS[0]}  # the cap: matching is unsure
+    assert score.blocking_errors(dict(violations=capped["violations"][:-1]), refs) == {}
 
 
 def test_footprint_refs_from_the_stats_placement_rows():
@@ -1165,3 +1279,16 @@ def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path)
             os.kill(int(pidf.read_text()), 9)
         except (OSError, ValueError):
             pass
+
+
+def test_copy_board_carries_the_intent_file_but_scoring_rules_do_not(tmp_path):
+    from haslambench.boardfiles import copy_board, install_rules
+    src = tmp_path / "src"
+    src.mkdir()
+    for n in ("board.kicad_pcb", "board.kicad_pro", "board.haslam_intent.json"):
+        (src / n).write_text("x")
+    copy_board(src, tmp_path / "in")
+    assert (tmp_path / "in" / "board.haslam_intent.json").exists()
+    (tmp_path / "score").mkdir()
+    install_rules(src, tmp_path / "score")
+    assert not (tmp_path / "score" / "board.haslam_intent.json").exists()
