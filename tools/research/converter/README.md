@@ -208,3 +208,21 @@ python audit15f.py SOURCE WORK REPORT
 ```
 
 The study explicitly replays the original kernel and records the energy check without stopping the historical eigensolve. Normal solver calls enforce the check. The holdout reruns uniform failures and the two M15e finalists. Keep numerical evidence from different solver revisions separate. See [M15f](../../../docs/research/physics/converter-synthesis.md#m15f-magnetic-energy-and-failed-diffusion-modes) for methods and limits.
+
+### M15g AC mesh study
+
+Run here with the M15e KiCad environment and single-threaded BLAS. Use a new working directory per code, input or model revision. The study resumes individual immutable PCB files and checks their hashes. The optional supplement adds 16 fresh starts and their spread variants. The published study included it.
+
+```
+python study15g.py WORK generate 4
+python bench15g.py budgets WORK
+python study15g.py WORK supplement 1
+python study15g.py WORK ac 2
+python study15g.py WORK cold 4
+python audit15g.py WORK
+python bench15g.py bench WORK
+```
+
+The AC and cold jobs can run independently. The reference needs more RAM for large pours. Reduce concurrency on small machines. The audit writes `audit.json` and `ledger.csv` and replays both policies one batch at a time. The last command launches fresh processes sequentially for the cache, memory and modal controls in `bench.json`. The modal timing includes reconstruction of the adaptive mesh.
+
+To run live selection on a generated batch without any reference logs, use `python refine15g.py WORK 4`. This exploratory mode allows deferrals. Add `--certify` to require direct evidence for pruning on the comparison discretization. Add `--replay` only to reuse previously computed AC levels in the same workspace. For the forward-order audit, run `python refine15g.py WORK 4 --replay` and then `python audit15g.py WORK --selection`. Inspect `selection.json` and `fronts.json` for deferrals, unresolved boards, direct witnesses and operating flags. These commands overwrite the previous selection files. The Python entry point `refine15g.search(out,names,workers,certify=True)` accepts an ordered list of M15e package route records by stem. See [M15g](../../../docs/research/physics/converter-synthesis.md#m15g-ac-driven-refinement) for limitations.

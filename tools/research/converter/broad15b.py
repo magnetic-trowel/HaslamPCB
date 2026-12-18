@@ -38,10 +38,14 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=
     else:
         d = StageBoard(path,m['kind'],span,True,repair_seams=repair_seams)
     d = thermal_geometry(d)
+    return assemble(d,direct,band,grant,density,history,start,assembly)
+
+
+def assemble(d,direct,band,grant,density,history,start,assembly,*,cache=None,reuse=None):
     evidence = {}
     if assembly is None:
         assembly = dict(kernel=verified_kernel(evidence))
-    sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
+    sources,_,stats = project(d.mesh,d.drives,4.2,{} if cache is None else cache,order=100000 if direct else 8,
                               band=band,grant=grant,**assembly)
     evidence.update(check=stats['energy'],check_s=stats['energy_s'],tau_min_s=stats['tau_min_s'])
     f = sources.model
@@ -53,8 +57,16 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=
     heat = a.transpose(0,2,1) @ a
     require(np.allclose(heat.sum(axis=0),f.R,atol=1e-9,rtol=1e-8),'DC loss mismatch')
     t = perf_counter()
-    mesh = thermal(d)
-    return dict(energy=evidence,mesh_history=history,domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
+    if reuse is None:
+        mesh = thermal(d)
+    else:
+        # Within one geometry the thermal operator stays fixed. Each magnetic
+        # triangulation still needs its own conservative source transfer.
+        from copy import copy
+        require(reuse.domain is d,'thermal cache domain mismatch')
+        mesh = copy(reuse)
+        mesh.transfer = d.transfer(mesh.tri)
+    return dict(energy=evidence,integrals_s=stats['integrals_s'],mesh_history=history,domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
                 sources=sources,thickness=d.mesh.thickness,field_s=t-start,thermal_s=perf_counter()-t,
                 faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
 

@@ -84,9 +84,12 @@ def candidates(g,tri,t,threshold):
     return pairs,bad,np.sqrt(maximum)
 
 
-def corrected(mesh,g,stats,order=10,threshold=.45):
+def corrected(mesh,g,stats,order=10,threshold=.45,*,retained=None):
     t = perf_counter()
     pairs,bad,worst = candidates(g,mesh.xyz,mesh.thickness,threshold)
+    if retained is not None:
+        # Unchanged pairs already contain the high-order value when needed.
+        pairs = [(i,j) for i,j in pairs if not (retained[i] and retained[j])]
     stats.update(violations=bad,max_ratio=worst,integrated=len(pairs),order=order,threshold=threshold)
     if pairs:
         _,args = geometry_data(mesh,diagonal=False)

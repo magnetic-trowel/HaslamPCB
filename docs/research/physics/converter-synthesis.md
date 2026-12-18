@@ -173,6 +173,7 @@ A separate serial comparison alternated which solver ran first on each saved boa
 - [x] M15d. Drive four-switch placement and power distribution from broadband current density and audit operating extrema.
 - [x] M15e. Recover routing failures, evolve connected ground spreaders and compare bounded adaptive meshes.
 - [x] M15f. Check positive energy before whitening and correct strong coplanar mutual interactions.
+- [x] M15g. Add AC refinement, local cache reuse and direct verification of uncertain comparisons.
 - [ ] Qualify support components, dispersed banks, paste, thermal vias and package parasitics. Close the broadband voltage feedback loop and calibrate switching losses.
 - [ ] Validate actual startup, DCM, light load, dropout, protection, controller transitions, hysteresis, stability and reverse current. Compare overlapping architectures at fixed budget.
 - [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
@@ -449,6 +450,53 @@ The median preflight took 0.60 s and the assembled energy check took 0.047 s. Pr
 | b00567, efficiency | 71.13 °C | 70.82 °C | 70.69 °C | 70.66 °C |
 
 These are peak temperatures using full circulation modes at the original hot case. All four larger-budget failures now complete. The smaller increments are encouraging, but the two mesh policies still differ by up to 0.90 °C here. No new Pareto claim follows from this stability study. Repeat independent adaptive front verification before promoting it to the default search.
+
+### M15g. AC-driven refinement
+
+[Audit](converter-m15g-audit.json) · [Layout ledger](converter-m15g-ledger.csv) · [Independent verification](converter-m15g-verified.json) · [Isolated controls](converter-m15g-bench.json) · [Reproduction](../../../tools/research/converter/README.md#m15g-ac-mesh-study)
+
+**Decision.** Use AC refinement to explore large heat spreaders. Require direct evidence to permanently eliminate a design. Keep the comparison solver available. On this experiment adaptive scores alone lose two of the ten four-objective leaders, despite better than 99% pairwise ordering agreement.
+
+**Algorithm.** Start with the actual pads, vias, foil contours and a coarse 3.5 mm interior pitch. Coarsen if the estimated allocation leaves too little room to refine. M15f checks both energy forms at every level. Recover complex RT0 currents from the reduced modes for each unit port at the switching frequency, successive octaves and 64 MHz. Score both the total fields and the AC departure from DC. Separately normalize tangential jumps, heating, contact and barrel activity, and narrow-branch heating. Weight by squared longest edge to limit repeated subdivision of tiny features. This samples the transfer function across drives. The electrothermal evaluation separately integrates the actual switching harmonics.
+
+Mark up to 10% of faces covering a target 65% of the indicator sum, split longest edges conformingly and back off the count to fit 4 GiB. The marking parameters only allocate computational effort. Two rounds give three measurements. A memory or step limit does not imply convergence. The cache holds one generation of corrected interactions keyed by exact ordered vertices and foil thickness. Evict the previous matrix if retaining it would exceed the grant. New and changed pairs receive the full M15f treatment. Reuse the thermal factorization only inside a fixed physical layout, rebuilding the conservative source transfer for each electrical mesh.
+
+**Selection.** Normalize objective direction, including maximizing current headroom and efficiency. Move each objective in the favorable direction by its absolute change over the last step. An unresolved or changed switching mode disables this estimate. An operating design with completed direct checks must beat the entire optimistic vector strictly to defer a layout. Otherwise keep refining, then run the direct solver. Failed adaptive solves also go to direct verification. In certification mode an estimate can stop meshing but cannot discard a board. The direct stressed subset on the comparison mesh gives a lower bound on every minimized worst-case objective. Further cases can only make these objectives worse. A strictly better fully checked operating witness therefore permits skipping the nominal cases. This argument applies to the defined finite case set, assuming consistent deterministic solves.
+
+**Holdout.** The engine generated 178 new placements and 178 matched pour extensions after two unsuccessful attempts. No copper fingerprints overlapped 1,150 distinct archived crossing layouts. The sample covers eight LTC3119 package circuit choices, three stacks, ten width settings from 0.35 to 2.4 mm and extensions of 2, 5, 11, 24 and 48 mm. The final 16 fresh starts and their variants were added as a contiguous block after observing solver attrition. No routing or scoring parameter was fitted to this sample.
+
+The cold control rechecked saved copper, DRC, component and compensation identity, used M15f comparison pitch (1.5 mm or area adjusted for pours), all circulation modes, independent matrix exponential quadrature and reversed line and stress order. This is a numerical cross-check within the same physical model. Both paths share material, switching and thermal assumptions. The reference mesh is not a continuum solution. No hardware, RF, regulator qualification or topology generalization follows.
+
+Of 356 unique geometries the cold solver completed 257, with 112 passing the modeled operating checks. Both completed 256, giving 3,584 matched cases at seven line points and two stresses. Adaptive feedback failed on b00065, which the direct solver could resolve. The other 99 were unresolved on both paths, sometimes for different reasons. One matched case changed mode (b00257 at 12.72 V and 1.25× stress). Retain failed and excluded rows in the ledger.
+
+**Accuracy and convergence.** Absolute disagreement in the board-level worst metrics, using all 256 matches.
+
+| Objective | Median initial | Median first split | Median second split | Final p95 | Final maximum on operating subset |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss, mW | 15.14 | 8.77 | 8.27 | 102.16 | 128.35 |
+| Ripple, mV | 0.858 | 0.471 | 0.346 | 2.934 | 3.648 |
+| Peak temperature, °C | 0.360 | 0.185 | 0.178 | 3.278 | 3.203 |
+| Headroom, mA | 1.901 | 1.061 | 1.073 | 13.141 | 16.706 |
+
+The second step was smaller than the first on 131–166 boards depending on objective. Final error improved over the initial mesh on 177–180. The last increment covered the actual comparison-mesh difference on only 125–127. The worst temperature discrepancy, 31.50 °C on b00186, occurred beyond the controller operating range. The second split worsened the 95th percentile on all four axes. Treat drift as a scheduling signal only.
+
+**Direction and fronts.** Of 32,640 comparisons per objective, adaptive ranking reversed 255 loss, 286 ripple, 170 temperature and 283 headroom comparisons. Among 115 matched same-wiring pour changes, direction agreed in all 115 for loss, temperature and headroom, but only 95 for ripple. Recheck close ripple decisions. Unverified scores recovered 2/3, 5/6 and 8/10 reference designs on the loss–ripple, plus temperature and plus headroom fronts. Both policy replays recovered 3/3, 6/6 and 10/10 overall and 3/3, 6/6 and 9/9 on the operating subset, without extras. One exploratory witness for b00274 failed the strict comparison on replay. The certified policy had no failed witnesses.
+
+**Independent recheck.** The forward scheduler loaded AC histories only and recomputed requested direct solves from the boards. It deferred 225, stopped 3 on direct stressed bounds, left 99 unresolved and completed 29. Every decision agreed with the audit replay and all 29 complete results matched the cold objective vectors and flags exactly. The live eight-board prefix also reproduced its decisions without AC logs. The separately replayed certification policy obtained 228 direct dominance witnesses using the stressed subset and had zero incorrect exclusions. Certification still needs a comparison-mesh field for every candidate.
+
+**Cost.** The three-level adaptive runs over the 256 matches used 4,497 worker seconds versus 6,805 cold (1.51×). Medians were 17.25 and 25.67 s. Different concurrent loads affect these figures. For the selection run the adaptive prefixes accounted for 4,122 worker seconds and fresh direct rechecks took 544 s wall time on four workers. These timings exclude generation. Do not add worker and wall times or treat the replay as a live end-to-end speedup.
+
+The median paired allocation ratio was 1.03 on parents, 0.86 on spreads and 0.80 on 60 large extensions (24 or 48 mm). These are conservative magnetic allocation estimates including the previous matrix when retained, not resident memory. The largest adaptive estimate was 4.17 GB against a 4 GiB grant. Approximately 80% of off-diagonal pairs were reused on refinement.
+
+Ten sequential controls used separate processes, taking the first solved pair for each extension. The cached run was faster on all ten, with identical measured outputs to cache-off. Restoring every mode and direct quadrature on the same adaptive triangulation changed loss by at most 1.87 µW and temperature by 0.000085 °C across these cases. This points to spatial discretization as the larger uncertainty here.
+
+| Method | Total solve time | Median peak working set | Largest peak |
+| --- | ---: | ---: | ---: |
+| Three levels without reuse | 87.04 s | 331 MiB | 456 MiB |
+| Three levels with reuse | 65.45 s | 413 MiB | 572 MiB |
+| Cold comparison mesh | 106.12 s | 385 MiB | 790 MiB |
+
+**Follow-up.** Improve ripple direction on local edits. Test goal-oriented commutation indicators, mesh-independent error estimates, alternate triangulations and independent finer references. Compare mixed cache budgets at fixed resident memory. Validate other package families and actual cooling boundary conditions before changing defaults.
 
 ## M16. Search circuits and geometry together
 

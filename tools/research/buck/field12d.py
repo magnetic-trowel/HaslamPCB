@@ -36,7 +36,7 @@ def update_factor(b,prior=None):
     return factor,k
 
 
-def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kernel=magnetic,energy_check=guard):
+def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kernel=magnetic,energy_check=guard,observe=None):
     start = perf_counter()
     B,D,P,normal,arms,var,area,z0,z1 = constraints(mesh,drives,1,band,grant,er,cache)
     avg = sp.diags(.5*mesh.thickness) @ (z0+z1)
@@ -95,5 +95,7 @@ def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kern
     model,q = full.projection(order)
     modes = N @ (v if q is None else v @ q)
     stats['projection_s'] = perf_counter()-t
+    if observe is not None:
+        observe(B,arms,area,dc,modes,model)
     sources = prism_factors(geo,model,np.column_stack((dc,-modes)),scale[None,:])
     return sources,(b,root),stats
