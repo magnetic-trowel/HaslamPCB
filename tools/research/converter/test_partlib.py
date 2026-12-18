@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+import json
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+import partlib
+
+
+def example():
+    src = dict(id='ds',kind='datasheet',url='https://example.com/a.pdf',revision='Rev A',
+               retrieved='2026-12-18',sha256=None)
+    return dict(schema=partlib.SCHEMA,mpn='TEST-1/X',manufacturer='Example',class_='inductor',
+                status='research record',sources=[src],
+                package=dict(name='4x4',body_mm=[4,4,3.1],lands_mm=[[1,-1.2,0,1,3.4],[2,1.2,0,1,3.4]],
+                             src='ds',loc='p. 2'),
+                params=dict(inductance_uH=dict(typ=5.6,cond='100 kHz, 0.1 Vrms',src='ds',loc='table'),
+                            dcr_mohm=dict(typ=31.5,max=34.7,cond='25 C',src='ds',loc='table')),
+                curves=dict(inductance_vs_current=dict(x='current_A',y='inductance_uH',
+                            points=[[0,5.6],[2,5.04],[4.2,3.92]],cond='25 C',src='ds',loc='Fig. 1',
+                            method='digitized',uncertainty='2 % of full scale')),
+                loss_model=dict(expr='P_W = k*f_Hz**a*dI_A**b',coefficients=dict(k=1e-9,a=1.3,b=2.1),
+                                valid='0.2-2 MHz',method='fit',src='ds',loc='loss table'),
+                gaps=[dict(key=k,reason='not published') for k in ('isat_A','irms_A','srf_MHz','temperature_max_C')])
+
+
+def fix(r):
+    r = deepcopy(r)
+    r['class'] = r.pop('class_')
+    return r
+
+
+class PartLib(unittest.TestCase):
+    def test_example_valid(self):
+        r = fix(example())
+        self.assertEqual(partlib.check(r),[])
+        self.assertEqual(partlib.missing(r),[])
+        self.assertAlmostEqual(partlib.interpolate(r,'inductance_vs_current',1),5.32)
+
+    def test_file_name_and_folder(self):
+        r = fix(example())
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'inductor'/partlib.filename(r['mpn'])
+            p.parent.mkdir()
+            p.write_text(json.dumps(r))
+            self.assertEqual(p.name,'TEST-1_X.json')
+            self.assertEqual(partlib.check(partlib.load(p),p),[])
+            self.assertEqual(partlib.main(['partlib',d]),0)
+            bad = Path(d)/'capacitor'/p.name
+            bad.parent.mkdir()
+            bad.write_text(json.dumps(r))
+            self.assertEqual(partlib.main(['partlib',d]),1)
+
+    def test_rejections(self):
+        base = fix(example())
+        cases = [
+            ('params','dcr_mohm','min',40.),           # min above typ
+            ('params','dcr_mohm','src','nowhere'),     # unknown source
+            ('curves','inductance_vs_current','points',[[1,2],[0,3]]),
+            ('curves','inductance_vs_current','uncertainty',''),
+            ('loss_model','coefficients',None,{'k':float('nan')}),
+        ]
+        for section,key,field,value in cases:
+            r = deepcopy(base)
+            if field is None:
+                r[section][key] = value
+            else:
+                r[section][key][field] = value
+            self.assertTrue(partlib.check(r),(section,key,field))
+        r = deepcopy(base)
+        r['params']['dcr'] = dict(typ=1.,cond='',src='ds',loc='t')
+        self.assertTrue(partlib.check(r))
+        r = deepcopy(base)
+        r['gaps'] = []
+        self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
+
+    def test_duplicate_keys_and_nan_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'x.json'
+            p.write_text('{"a": 1, "a": 2}')
+            self.assertRaises(ValueError,partlib.load,p)
+            p.write_text('{"a": NaN}')
+            self.assertRaises(ValueError,partlib.load,p)
+
+    def test_repository_records(self):
+        for path,rec in partlib.records().items():
+            with self.subTest(path=path.name):
+                self.assertEqual(partlib.check(rec,path),[])
+                self.assertEqual(partlib.missing(rec),[])
+
+
+if __name__=='__main__':
+    unittest.main()

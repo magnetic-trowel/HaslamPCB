@@ -1,0 +1,250 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Sourced research records for converter parts: one JSON file per orderable part.
+
+Records live in parts/<class>/<MPN>.json ('/' in an MPN becomes '_'). They hold
+manufacturer facts with their conditions and locators, digitized or tabulated
+curves, loss-model fits and references to vendor models. They never hold approval,
+pricing decisions or vendor model files. The reviewed catalog (catalog13.json) is
+unchanged by this library; promoting a record there is a separate reviewed change.
+
+Run `python partlib.py` to validate every record and print coverage.
+"""
+from math import isfinite, log, exp
+from pathlib import Path
+import json
+import re
+import sys
+
+SCHEMA = 'haslam.part/1'
+ROOT = Path(__file__).resolve().parent/'parts'
+CLASSES = ('controller','inductor','capacitor','mosfet','diode')
+UNITS = {'V','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
+         'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
+         'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
+         'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count'}
+STRINGS = {'cond','src','loc','note','type','method','uncertainty'}
+NUMBERS = {'min','typ','max'}
+METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
+MODEL_KINDS = {'spice','ibis','s-parameter','thermal','loss-tool','simulation-tool','reference-design','other'}
+SOURCE_KINDS = {'datasheet','model','web','characterization','application-note','errata','other'}
+# Facts the converter and buck models consume. Each must be present or be named in
+# a gap with a reason. Keys are param names, curve names, 'loss_model' or 'equations.<name>'.
+REQUIRED = {
+    'controller': ['vin_V','clock_kHz','reference_V','current_limit_A','on_time_min_ns',
+                   'quiescent_uA','tj_max_C','theta_ja_K_W','equations.clock_setting',
+                   'equations.output_setting'],
+    'inductor': ['inductance_uH','dcr_mohm','isat_A','irms_A','srf_MHz','temperature_max_C',
+                 'inductance_vs_current','loss_model'],
+    'capacitor': ['capacitance_uF','rated_V','temperature_max_C','esl_nH',
+                  'capacitance_vs_dc_bias','esr_vs_frequency','impedance_vs_frequency',
+                  'capacitance_vs_temperature'],
+    'mosfet': ['vds_max_V','vgs_max_V','vgs_th_V','rds_on_mohm','qg_nC','qgs_nC','qgd_nC',
+               'qoss_nC','qrr_nC','rg_ohm','body_diode_vf_V','tj_max_C','theta_jc_K_W',
+               'rds_on_vs_temperature','capacitance_vs_vds'],
+    'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
+              'vf_vs_if','ir_vs_vr','cj_vs_vr'],
+}
+
+
+def filename(mpn):
+    return mpn.replace('/','_')+'.json'
+
+
+def unit_ok(name):
+    """A quantity name ends in a unit token: 'dcr_mohm', 'theta_ja_K_W', 'inductance_uH'."""
+    parts = name.split('_')
+    return any('_'.join(parts[i:]) in UNITS for i in range(1,len(parts)))
+
+
+def number(x):
+    return type(x) in (int,float) and isfinite(x)
+
+
+def check(record,path=None):
+    """Return a list of schema problems. Missing facts belong in record['gaps']."""
+    bad = []
+    def need(ok,why):
+        if not ok:
+            bad.append(why)
+    need(isinstance(record,dict),'record is not an object')
+    if bad:
+        return bad
+    need(record.get('schema')==SCHEMA,'schema must be '+SCHEMA)
+    need(isinstance(record.get('mpn'),str) and record['mpn'].strip()==record['mpn']!='','mpn')
+    need(isinstance(record.get('manufacturer'),str) and record['manufacturer'],'manufacturer')
+    kind = record.get('class')
+    need(kind in CLASSES,'class must be one of '+', '.join(CLASSES))
+    need(record.get('status')=='research record','status must be "research record"')
+    if path is not None and isinstance(record.get('mpn'),str):
+        need(Path(path).name==filename(record['mpn']),'file name must be '+filename(record['mpn']))
+        need(Path(path).parent.name==kind,'file must be under parts/'+str(kind))
+    sources = record.get('sources')
+    need(isinstance(sources,list) and sources,'at least one source')
+    ids = set()
+    for s in sources if isinstance(sources,list) else []:
+        sid = s.get('id') if isinstance(s,dict) else None
+        need(isinstance(sid,str) and sid and sid not in ids,'source id missing or repeated')
+        ids.add(sid)
+        need(isinstance(s,dict) and str(s.get('url','')).startswith('https://'),f'source {sid}: https url')
+        need(isinstance(s,dict) and s.get('kind') in SOURCE_KINDS,f'source {sid}: kind')
+        need(isinstance(s,dict) and isinstance(s.get('revision'),str) and s['revision'],
+             f'source {sid}: revision (document revision, version or page date)')
+        need(isinstance(s,dict) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(s.get('retrieved',''))),
+             f'source {sid}: retrieved YYYY-MM-DD')
+        h = s.get('sha256') if isinstance(s,dict) else None
+        need(h is None or (isinstance(h,str) and re.fullmatch(r'[0-9a-f]{64}',h)),f'source {sid}: sha256')
+    def cited(where,x):
+        need(x.get('src') in ids,f'{where}: src must name a source id')
+        need(isinstance(x.get('loc'),str) and x['loc'],f'{where}: loc (table, figure, page or equation)')
+    params = record.get('params',{})
+    need(isinstance(params,dict),'params must be an object')
+    for k,p in (params.items() if isinstance(params,dict) else []):
+        w = 'params.'+k
+        need(unit_ok(k),f'{w}: name must end in a unit token')
+        need(isinstance(p,dict),f'{w}: object')
+        if not isinstance(p,dict):
+            continue
+        need(set(p)<=NUMBERS|STRINGS,f'{w}: unknown fields {sorted(set(p)-NUMBERS-STRINGS)}')
+        vals = [p[n] for n in ('min','typ','max') if n in p]
+        need(vals and all(number(v) for v in vals),f'{w}: needs finite min, typ or max')
+        if vals and all(number(v) for v in vals):
+            need(all(a<=b for a,b in zip(vals,vals[1:])),f'{w}: min <= typ <= max')
+        need(isinstance(p.get('cond'),str),f'{w}: cond (conditions; "" if none stated)')
+        need(all(isinstance(p.get(s,''),str) for s in STRINGS),f'{w}: text fields')
+        need(p.get('method','table') in METHODS,f'{w}: method')
+        cited(w,p)
+    curves = record.get('curves',{})
+    need(isinstance(curves,dict),'curves must be an object')
+    for k,c in (curves.items() if isinstance(curves,dict) else []):
+        w = 'curves.'+k
+        need(isinstance(c,dict),f'{w}: object')
+        if not isinstance(c,dict):
+            continue
+        need(isinstance(c.get('x'),str) and unit_ok(c['x']) and isinstance(c.get('y'),str) and unit_ok(c['y']),
+             f'{w}: x and y name quantity_unit')
+        pts = c.get('points')
+        need(isinstance(pts,list) and len(pts)>=2 and all(isinstance(q,list) and len(q)==2 and
+             number(q[0]) and number(q[1]) for q in pts),f'{w}: at least two finite [x, y] points')
+        if isinstance(pts,list) and all(isinstance(q,list) and len(q)==2 for q in pts):
+            xs = [q[0] for q in pts]
+            need(all(number(a) and number(b) and a<b for a,b in zip(xs,xs[1:])),f'{w}: x strictly increasing')
+        need(c.get('method') in METHODS,f'{w}: method one of '+', '.join(sorted(METHODS)))
+        need(isinstance(c.get('cond'),str),f'{w}: cond')
+        if c.get('method')=='digitized':
+            need(isinstance(c.get('uncertainty'),str) and c['uncertainty'],f'{w}: digitized curves state uncertainty')
+        cited(w,c)
+    lm = record.get('loss_model')
+    if lm is not None:
+        need(isinstance(lm,dict) and isinstance(lm.get('expr'),str) and isinstance(lm.get('coefficients'),dict)
+             and lm['coefficients'] and all(number(v) for v in lm['coefficients'].values()),
+             'loss_model: expr and finite coefficients')
+        if isinstance(lm,dict):
+            need(isinstance(lm.get('valid'),str) and lm['valid'],'loss_model: valid range')
+            need(lm.get('method') in METHODS,'loss_model: method')
+            cited('loss_model',lm)
+    eqs = record.get('equations',{})
+    need(isinstance(eqs,dict),'equations must be an object')
+    for k,e in (eqs.items() if isinstance(eqs,dict) else []):
+        w = 'equations.'+k
+        need(isinstance(e,dict) and isinstance(e.get('expr'),str) and e['expr'],f'{w}: expr')
+        if isinstance(e,dict):
+            need(isinstance(e.get('check'),str) and e['check'],f'{w}: check (one worked example, with result)')
+            cited(w,e)
+    pkg = record.get('package')
+    need(isinstance(pkg,dict) and isinstance(pkg.get('name'),str) and pkg['name'],'package.name')
+    if isinstance(pkg,dict):
+        if 'body_mm' in pkg:
+            need(isinstance(pkg['body_mm'],list) and len(pkg['body_mm'])==3 and
+                 all(number(x) and x>0 for x in pkg['body_mm']),'package.body_mm [L, W, H]')
+        if 'lands_mm' in pkg:
+            need(isinstance(pkg['lands_mm'],list) and pkg['lands_mm'] and
+                 all(isinstance(r,list) and len(r)==5 and isinstance(r[0],(int,str)) and
+                     all(number(x) for x in r[1:]) and r[3]>0 and r[4]>0 for r in pkg['lands_mm']),
+                 'package.lands_mm rows [pin, x, y, w, h]')
+            need(pkg.get('src') in ids and isinstance(pkg.get('loc'),str),'package: src and loc for lands')
+        if 'pins' in pkg:
+            need(isinstance(pkg['pins'],dict) and all(isinstance(v,str) for v in pkg['pins'].values()),
+                 'package.pins {pin: function}')
+    for m in record.get('models',[]):
+        need(isinstance(m,dict) and m.get('kind') in MODEL_KINDS and str(m.get('url','')).startswith('https://'),
+             'models: kind and https url')
+        if isinstance(m,dict):
+            need(isinstance(m.get('note'),str),'models: note (format, licence, what was extracted)')
+    gaps = record.get('gaps',[])
+    need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
+         isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
+    need(set(record)<={'schema','mpn','manufacturer','class','status','summary','family','variants',
+                       'sources','package','params','curves','loss_model','equations','models','gaps','notes'},
+         'unknown top-level fields '+str(sorted(set(record)-{'schema','mpn','manufacturer','class','status',
+         'summary','family','variants','sources','package','params','curves','loss_model','equations',
+         'models','gaps','notes'})))
+    return bad
+
+
+def missing(record):
+    """Required facts that are neither present nor declared as gaps."""
+    have = set(record.get('params',{}))|set(record.get('curves',{}))
+    have |= {'equations.'+k for k in record.get('equations',{})}
+    if record.get('loss_model'):
+        have.add('loss_model')
+    have |= {g['key'] for g in record.get('gaps',[]) if isinstance(g,dict)}
+    return [k for k in REQUIRED.get(record.get('class'),[]) if k not in have]
+
+
+def load(path):
+    text = Path(path).read_text(encoding='utf-8')
+    def strict(pairs):
+        keys = [k for k,_ in pairs]
+        if len(keys)!=len(set(keys)):
+            raise ValueError(f'{path}: duplicate key')
+        return dict(pairs)
+    def constant(c):
+        raise ValueError(f'{path}: {c} is not a JSON number')
+    return json.loads(text,object_pairs_hook=strict,parse_constant=constant)
+
+
+def records(root=ROOT):
+    return {p:load(p) for p in sorted(Path(root).glob('*/*.json'))}
+
+
+def interpolate(record,name,x,*,logx=False,logy=False):
+    """Linear (or log) interpolation inside a curve. Never extrapolates."""
+    pts = record['curves'][name]['points']
+    xs,ys = [p[0] for p in pts],[p[1] for p in pts]
+    if not xs[0]<=x<=xs[-1]:
+        raise ValueError(f'{name}: {x} outside [{xs[0]}, {xs[-1]}]')
+    fx = log if logx else (lambda v: v)
+    for (a,b),(c,d) in zip(pts,pts[1:]):
+        if x<=c:
+            t = (fx(x)-fx(a))/(fx(c)-fx(a))
+            return exp(log(b)+t*(log(d)-log(b))) if logy else b+t*(d-b)
+    return ys[-1]
+
+
+def main(argv):
+    root = Path(argv[1]) if len(argv)>1 else ROOT
+    errors = 0
+    rows = []
+    for path,rec in records(root).items():
+        bad = check(rec,path)
+        gap = missing(rec) if not bad else []
+        errors += len(bad)+len(gap)
+        for b in bad:
+            print(f'ERROR {path.relative_to(root)}: {b}')
+        for g in gap:
+            print(f'ERROR {path.relative_to(root)}: required {g} is neither given nor listed in gaps')
+        if not bad:
+            req = REQUIRED[rec['class']]
+            declared = {g['key'] for g in rec.get('gaps',[])}
+            rows.append((rec['class'],rec['mpn'],len(rec.get('params',{})),len(rec.get('curves',{})),
+                         sum(k not in declared for k in req),len(req),len(rec.get('models',[]))))
+    print(f"{'class':<11}{'mpn':<28}{'params':>7}{'curves':>7}{'required':>10}{'models':>7}")
+    for k,m,p,c,h,n,mo in rows:
+        print(f'{k:<11}{m:<28}{p:>7}{c:>7}{h:>6}/{n:<3}{mo:>7}')
+    print(f'{len(rows)} records, {errors} problems')
+    return 1 if errors else 0
+
+
+if __name__=='__main__':
+    sys.exit(main(sys.argv))
