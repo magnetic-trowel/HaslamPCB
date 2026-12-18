@@ -39,14 +39,25 @@ def _pad_layers(pad, copper):
     return ls
 
 
-def pad_copper(board, copper):
-    """[(geom, layer, net, fi, label, item kind)] of every copper pad."""
+def _npth_copper(pad):
+    """An NPTH pad has copper when its pad is larger than its hole (KiCad's PAD::IsOnCopperLayer: a round or oval
+    NPTH pad no larger than its hole, centred on it, has none); that ring belongs to no net."""
+    if pad.shape not in ("circle", "oval") or tuple(pad.offset or (0.0, 0.0)) != (0.0, 0.0):
+        return True
+    hx, hy = pad.slot if pad.slot else (pad.drill, pad.drill)
+    return not (pad.size[0] <= hx and (pad.shape == "circle" or pad.size[1] <= hy))
+
+
+def pad_copper(board, copper, off_board=False):
+    """[(geom, layer, net, fi, label, item kind)] of every copper pad (an NPTH pad's ring too, with no net), of the
+    footprints on the board; off_board: also those a placement task has staged off it (their own pads keep their
+    spacing wherever they are placed)."""
     out = []
     for fi, fp in enumerate(board.footprints):
-        if not fp.on_board:
+        if not fp.on_board and not off_board:
             continue
         for k, pad in enumerate(fp.pads):
-            if pad.kind == "np_thru_hole":
+            if pad.kind == "np_thru_hole" and not _npth_copper(pad):
                 continue
             for l in _pad_layers(pad, copper):
                 try:
@@ -110,12 +121,13 @@ def _cmax(br):
 
 def _gaps(br, board, items, keep):
     """[(gap, required, a, b)] of the pairs `keep(a, b)` allows, of different nets, closer than the rules
-    require (gap 0: touching)."""
+    require (gap 0: touching). Copper of no net (an NPTH pad's ring, a pad with no net) differs from every other
+    item, another of no net too, as in KiCad's DRC."""
     out = []
     cmax = _cmax(br)
     for a, b in _close_pairs(items, cmax):
         A, B = items[a], items[b]
-        if not A[2] or not B[2] or A[2] == B[2] or not keep(A, B):
+        if (A[2] and A[2] == B[2]) or not keep(A, B):
             continue
         gap = A[0].distance(B[0])
         req = br.clearance(_item(br, board, A), _item(br, board, B), A[1])
@@ -151,11 +163,16 @@ def _relax(br, rule, value, param, **extra):
 def spacing_findings(br, board, movable):
     """Check 1 and 4: different-net copper fixed relative to each other, closer than the clearance or touching."""
     copper = br.copper
-    items = pad_copper(board, copper) + track_copper(board, copper)
+    items = pad_copper(board, copper, off_board=True) + track_copper(board, copper)
+    off = {fi for fi, fp in enumerate(board.footprints) if not fp.on_board}
 
     def fixed(A, B):
-        return (A[3] is not None and A[3] == B[3]) or ((A[3] is None or A[3] not in movable) and
-                                                         (B[3] is None or B[3] not in movable))
+        # a footprint's own pads are fixed to each other wherever it is (a placement task stages its parts off
+        # the board); between parts, only where both are on the board and neither moves
+        if A[3] is not None and A[3] == B[3]:
+            return True
+        return (A[3] is None or (A[3] not in movable and A[3] not in off)) and \
+            (B[3] is None or (B[3] not in movable and B[3] not in off))
     gaps = _gaps(br, board, items, fixed)
     out = []
     touch_fp = [g for g in gaps if g[0] <= TOL and g[2][3] is not None and g[2][3] == g[3][3]]
