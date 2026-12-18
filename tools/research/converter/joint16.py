@@ -1,0 +1,329 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Joint electrical and layout search for packaged nonisolated converter stages."""
+from concurrent.futures import ProcessPoolExecutor
+from collections import defaultdict
+from pathlib import Path
+from random import Random
+from time import perf_counter
+from math import isfinite
+import re
+import sys
+from kit13 import read,save,digest
+from pipeline15b import setup,diagnostics,file_hash,parts,network,require,filter_limits
+from stage15 import WIDTHS,SPECS
+from geometry16 import pilot,intent,route,GEOSException
+from package15b import drives,terminals
+from board15 import inspect,copper
+from broad15b import extract,simulate
+from switch15 import metrics
+from pareto10 import prune,diversify
+from place10 import BODY
+from package15b import BODIES
+
+DEFAULT = ('loss_W','ripple_V','max_C','headroom_A')
+AXES = dict(loss_W='worst modeled loss',efficiency='minimum efficiency',max_C='maximum temperature',
+            ripple_V='maximum output ripple',headroom_A='minimum current limit margin',
+            startup_V='averaged startup peak overshoot',regulation_V='averaged startup end error',
+            emi_J='peak commutation loop energy proxy',area_mm2='component envelope proxy',
+            cost='user supplied assembly quote in common currency')
+MAXIMIZE = {'headroom_A','efficiency'}
+SCOPE = ('Full load, two stress factors, provisional support parts and averaged control. '
+         'Envelope and commutation energy are proxies. No emissions, isolation or fabrication qualification.')
+
+
+def signature(m):
+    # Values may change. Every physical land, port, contact and device role must match.
+    return digest([m['kind'],drives(m['kind']),terminals(m['kind']),
+        {k:{a:v for a,v in p.items() if a!='value'} for k,p in parts(m).items()}])
+
+
+def vector(values,axes):
+    require(all(isfinite(values[k]) for k in axes),'nonfinite objective')
+    return tuple((-1 if k in MAXIMIZE else 1)*values[k] for k in axes)
+
+
+def envelope(r):
+    sizes = {**BODY,**BODIES}
+    def span(axis):
+        ends = [r['pos'][k][axis]+s*sizes[p['package']][axis]/2
+                for k,p in parts(r['model']).items() for s in (-1,1)]
+        return max(ends)-min(ends)
+    return span(0)*span(1)
+
+
+def measures(rows,model,area,control,price):
+    totals = metrics(rows)
+    totals.update(area_mm2=area,regulation_V=control['start_end_error_V'],
+                  startup_V=max(0.,control['start_peak_V']-model['vo']),
+                  emi_J=max(.5*e['loop_H']*e['start'][0]**2 for r in rows for e in r['events']))
+    if price is not None:
+        totals['cost'] = price
+    return totals
+
+
+def dominates(known,values,axes):
+    v = vector(values,axes)
+    return next((k for k,x in known.items() if all(a<=b for a,b in zip(x,v,strict=True)) and x!=v),None)
+
+
+def solve(job):
+    out,r,models,axes,known,quotes,audits = job
+    name = r['name']
+    path = out/(name+'.kicad_pcb')
+    require(file_hash(path)==r['sha'] and copper(path)==r['copper'],'changed copper')
+    sig = signature(r['model'])
+    require(all(signature(m)==sig for m in models),'incompatible field reuse')
+    t = perf_counter()
+    records = {}
+    try:
+        f = extract(path,r['model'],True,repair_seams=True)
+        require(f['modes']==f['cycles'],'incomplete direct field')
+    except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
+        return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
+    f['record_ports'] = True
+    field_s = perf_counter()-t
+    area = envelope(r)
+    for m in models:
+        key = name+'-'+digest(m)[:12]
+        price = quotes.get(digest(m),{}).get(r['stack'])
+        data = dict(layout=name,model=m,compensation=network(m))
+        try:
+            rows = simulate(m,f,[1.25],True,retry_transition=True)
+            partial = diagnostics(m,rows,refinement=2)
+            values = measures(rows,m,area,partial,price)
+            by = dominates(known,values,axes)
+            if by and key not in audits:
+                data.update(status='dominated',by=by,bound=values,rows=rows)
+            else:
+                other = simulate(m,f,[1.],True,retry_transition=True)
+                nominal = diagnostics(m,other,refinement=2)
+                rows.extend(other)
+                flags = sorted(set(partial['flags']+nominal['flags']))
+                control = {k:max(partial[k],nominal[k]) for k in ('start_end_error_V','start_peak_V')}
+                values = measures(rows,m,area,control,price)
+                if by:
+                    require(dominates({by:known[by]},values,axes)==by,'broken bound')
+                data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
+                            metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
+                            diagnostics=[partial,nominal])
+        except (ValueError,ArithmeticError,MemoryError) as exc:
+            data.update(status='unresolved',reason=str(exc))
+        save(out/(key+'.json'),data)
+        records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows')}
+    return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],
+                energy=f['energy'],seconds=perf_counter()-t)
+
+
+def export(out,key):
+    # Change only the component values on the verified layout. Reimport
+    # and check every pad, trace, drill, fill, stack and connectivity.
+    data = read(out/(key+'.json'))
+    r = read(out/(data['layout']+'.route'))
+    source = out/(r['name']+'.kicad_pcb')
+    require(file_hash(source)==r['sha'] and signature(r['model'])==signature(data['model']),'stale layout')
+    p = parts(data['model'])
+    pattern = r'(\(property\s+"Reference"\s+"([^"]+)".*?\(property\s+"Value"\s+)"[^"]*"'
+    text,count = re.subn(pattern,lambda match:match[1]+'"'+p[match[2]]['value']+'"',
+                        source.read_text(encoding='utf8'),flags=re.S)
+    require(count==len(p),'component property count')
+    dest = out/(key+'.kicad_pcb')
+    dest.write_text(text,encoding='utf8')
+    inspect(dest,p,r['stack'])
+    require(copper(dest)==r['copper'],'materialization altered copper')
+    return dict(board=dest.name,sha=file_hash(dest),copper=r['copper'],parts=p,release=False)
+
+
+def alternatives(result,selection=1):
+    ids = result['front']
+    if selection=='all':
+        ids = result['ranked']
+    elif selection!='front':
+        require(type(selection)==int and selection>0,'expected positive count, front or all')
+        ids = result['ranked'][:selection]
+    best = result['records'][ids[0]]['metrics'] if ids else {}
+    return [dict(id=k,metrics=result['records'][k]['metrics'],
+                 delta={a:result['records'][k]['metrics'][a]-best[a] for a in result['axes']}) for k in ids]
+
+def prepare(options,ledger):
+    families = defaultdict(list)
+    for m in options:
+        key = digest(m)
+        if filter_limits(m):
+            ledger[key] = dict(status='incompatible',reason=filter_limits(m))
+            continue
+        try:
+            data = pilot(m)
+            ledger[key] = dict(status='pilot',**data)
+        except (ValueError,ArithmeticError) as exc:
+            # Retain uncertain circuits for direct verification using ideal
+            # CCM transport and both bridge edges as placement guidance.
+            i = m['io']*max(1.,m['vo']/min(m['lines']))
+            events = [dict(a=a,b=b,start=[i]) for a,b in [(1,0),(1,1),(0 if m['kind']=='four' else 1,1)]]
+            rows = [dict(events=events,port_A2=[i*i,m['io']**2,i*i,i*i,i*i])]
+            ledger[key] = dict(status='uncertain_pilot',reason=str(exc),intent=intent(m,rows))
+        families[signature(m)].append(m)
+    return families
+
+
+def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stacks):
+    rng = Random(seed+start)
+    signatures = sorted(families)
+    valid = {k:vector(v['metrics'],axes) for k,v in records.items() if v['status']=='verified'}
+    # diversify returns group identifiers. Keep the circuit identifier
+    # that won each physical layout so a mutation inherits its currents.
+    parents = []
+    used = set()
+    while valid and len(parents)<n:
+        for k in diversify(valid,{k:k for k in valid},min(n,len(valid))):
+            group = records[k]['layout']
+            if group not in used:
+                used.add(group)
+                parents.append(k)
+                if len(parents)==n:
+                    break
+        valid = {k:v for k,v in valid.items() if records[k]['layout'] not in used}
+    coverage = defaultdict(int)
+    for item in layouts.values():
+        coverage[signature(item['model']),bool(item['pour'])] += 1
+    for j in range(n):
+        index = start+j
+        # Alternate fresh starts with recombination. Cycle new starts
+        # across compatible package/port groups, even after a weak round.
+        parent = None
+        if parents and j%2==0:
+            chosen = records[parents[(j//2)%len(parents)]]
+            parent = layouts[chosen['layout']]
+            sig = signature(chosen['model'])
+            m = chosen['model']
+            demand = chosen['intent']
+            if rng.randrange(2):
+                neighbors = [x for x in families[sig] if sum(x[a]!=m[a] for a in ('L','fs','C'))==1]
+                if neighbors:
+                    m = rng.choice(neighbors)
+                    demand = pilots[digest(m)]['intent']
+        else:
+            slot = start+(j//2 if parents else j)
+            sig = signatures[slot%len(signatures)]
+            options = families[sig]
+            m = options[(slot//len(signatures))%len(options)]
+            demand = pilots[digest(m)]['intent']
+        stack = stacks[(j//len(signatures)+j+start)%len(stacks)]
+        width = widths[(index+seed)%len(widths)]
+        if parent:
+            stack = rng.choice(stacks) if rng.randrange(2) else parent['stack']
+            width = rng.choice(widths)
+        pour = pours=='on' or (pours=='auto' and (index//len(signatures)+index%len(signatures))%2==1)
+        # Avoid aliasing parent/fresh parity with a package's pour choice.
+        if pours=='auto' and coverage[sig,pour]>coverage[sig,not pour]:
+            pour = not pour
+        coverage[sig,pour] += 1
+        yield (f'g{index:05}',m,demand,seed+index*101,parent,stack,width,pour)
+
+
+def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
+           widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None):
+    require(all(type(x)==int and x>0 for x in (budget,batch,workers,variants)),'positive budgets required')
+    require(isinstance(axes,(list,tuple)) and axes and len(axes)==len(set(axes)) and set(axes)<=AXES.keys(),'unsupported objective')
+    require(stacks and set(stacks)<={'thin','standard','heavy'} and 0<=audit_rate<=1,'stack or audit rate')
+    quotes = {} if quotes is None else quotes
+    require(isinstance(quotes,dict) and all(isinstance(q,dict) for q in quotes.values()),'invalid quotes')
+    require(not quotes or 'cost' in axes,'cost axis required for quotes')
+    start = perf_counter()
+    h = setup(out,spec,budget,seed,eligible,extra_lines,widths,pours,packet,negative_controls=True)
+    pilots = {}
+    families = prepare(h['options'],pilots)
+    require(families,'no compatible package models')
+    if 'cost' in axes:
+        for models in families.values():
+            for m in models:
+                for stack in stacks:
+                    q = quotes.get(digest(m),{}).get(stack)
+                    require(type(q) in (int,float) and isfinite(q) and q>=0,'missing or invalid assembly quote')
+    save(out/'pilots.json',pilots)
+    records,layouts,ledger,known = {},{},{},{}
+    counts = defaultdict(int)
+    seen = set()
+    policy = dict(axes=axes,stacks=stacks,batch=batch,workers=workers,variants=variants,
+                  audit_rate=audit_rate,quotes=quotes,definitions=AXES)
+    save(out/'policy.json',policy)
+    rng = Random(seed)
+    with ProcessPoolExecutor(workers) as pool:
+        for offset in range(0,budget,batch):
+            jobs = list(schedule(families,pilots,records,layouts,axes,min(batch,budget-offset),offset,
+                                 seed,h['routing']['widths'] or WIDTHS,pours,stacks))
+            pending = []
+            for job,r in zip(jobs,pool.map(route,[(out,*j) for j in jobs]),strict=True):
+                name,m,_,_,parent,stack,width,pour = job
+                item = ledger[name] = dict(model=digest(m),stack=stack,width=width,pour=pour,
+                                            parent=parent and parent['name'])
+                if not r:
+                    item.update(status='routing_failure',**read(out/(name+'.failed')))
+                    continue
+                sig = signature(m)
+                item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'])
+                identity = (sig,stack,r['copper'])
+                if identity in seen:
+                    item.update(status='duplicate_layout')
+                    continue
+                seen.add(identity)
+                layouts[name] = r
+                def rank(x):
+                    k = digest(x)
+                    p = pilots[k]
+                    return counts[k],not p.get('positive_margin',False),max(
+                        (v['loss_W'] for v in p.get('rows',[])),default=float('inf'))
+                ordered = [m]+sorted([x for x in families[sig] if x!=m],key=rank)
+                sample = ordered[:variants]
+                item['budget_stops'] = [digest(x) for x in ordered[variants:]]
+                for x in sample:
+                    counts[digest(x)] += 1
+                audits = {name+'-'+digest(x)[:12] for x in sample if rng.random()<audit_rate}
+                pending.append((out,r,sample,axes,known.copy(),quotes,audits))
+            for task,solved in zip(pending,pool.map(solve,pending),strict=True):
+                group = solved.pop('records')
+                ledger[task[1]['name']].update(solved)
+                records.update(group)
+                for k,x in group.items():
+                    if x['status']=='verified':
+                        known[k] = vector(x['metrics'],axes)
+            save(out/'ledger.json',ledger)
+            print(out.name,len(ledger),len(known),flush=True,file=sys.stderr)
+    front = sorted(prune(known),key=lambda k:(known[k],k))
+    ranked = front+sorted(set(known)-set(front),key=lambda k:(known[k],k))
+    result = dict(front=front,ranked=ranked,axes=axes,records=records,scope=SCOPE,release=False,
+                  status='verified_candidates' if front else 'search_exhausted',
+                  untested_models=[k for k,v in pilots.items() if v['status']!='incompatible' and not counts[k]],
+                  exports={k:export(out,k) for k in front})
+    result['recommendation'] = alternatives(result)
+    result['ranges'] = {axis:[min(records[k]['metrics'][axis] for k in front),
+                              max(records[k]['metrics'][axis] for k in front)] for axis in axes} if front else {}
+    result['seconds'] = perf_counter()-start
+    save(out/'joint.json',result)
+    return result
+
+
+def response(out,result,selection=1):
+    choices = alternatives(result,selection)
+    for item in choices:
+        k = item['id']
+        row = result['records'][k]
+        saved = result['exports'].get(k) or export(out,k)
+        require(saved['board']==k+'.kicad_pcb' and file_hash(out/saved['board'])==saved['sha'],'stale export')
+        item.update(layout=row['layout'],controller=row['model']['card']['mpn'],
+                    board=saved['board'],sha=saved['sha'])
+    return dict(status=result['status'],scope=result['scope'],release=False,
+                axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
+                ranges=result['ranges'],choices=choices,
+                coverage=dict(evaluated=len(result['records']),untested_models=len(result['untested_models']),
+                              direct_cases='stressed and nominal for verified candidates'),
+                assumptions=read(out/'input.json')['assumptions'],
+                evidence=['joint.json','ledger.json','pilots.json','policy.json','input.json']+
+                         (['packet.json'] if (out/'packet.json').exists() else []))
+
+
+if __name__=='__main__':
+    folder,rail,budget,batch,workers = sys.argv[1:6]
+    spec = dict(SPECS['boost'],topology='auto') if rail=='auto' else SPECS[rail]
+    search(spec,Path(folder),budget=int(budget),batch=int(batch),workers=int(workers))

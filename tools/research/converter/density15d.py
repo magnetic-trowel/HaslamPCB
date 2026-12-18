@@ -183,11 +183,11 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
-    loads = weights(m,p,parent)
+    loads = weights(m,p,parent) if burden is None else burden
     local = None
     if parent and 'distribution_bus' in parent and rng.randrange(2):
         protected = {t.split('.')[0] for branch in drives(m['kind']) for link in branch for t in link}

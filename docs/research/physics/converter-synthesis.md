@@ -500,9 +500,43 @@ Ten sequential controls used separate processes, taking the first solved pair fo
 
 ## M16. Search circuits and geometry together
 
+- [x] M16a. Jointly evolve packaged boost and buck-boost circuits and routed geometry. Audit every tested assignment.
+- [ ] M16b. Extend the shared terminal planner to discrete and integrated buck packages. Add explicit Kelvin taps and independent sense-return checks, then qualify variable-load and real BOM objectives.
+
 - [ ] Interleave cheap feasibility checks, averaged models, switching models, placement, routing and direct field verification. Derive hot paths from differences between state currents, including distributed return paths. Use functional terminals and real package lands for fanout, corridors, planes, stitching, Kelvin routing, isolation and thermal contacts. Replace fixture-specific placement anchors in [pour10.py](../../../tools/research/buck/pour10.py). Recompute operating stresses after extracting actual copper.
 - [ ] Seed diverse architecture, package, switching frequency, parts, stack and floorplan families. Prune proven incompatibilities early. Use uncertainty bounds for dominance, diversity-preserving evolution for exploration and random direct checks of discarded candidates. Keep a ledger of eliminations and budget stops. Distinguish infeasible, unresolved, routing failure and search exhausted.
 - [ ] Optimize selectable loss or efficiency over specified loads, regulation, ripple, transient performance, heat, footprint, cost, robustness and EMI indicators. Label proxies and missing data. Compare only equivalent conditions. Verify finalists, corners and borderline constraints directly. Expose one recommendation, the main trade-offs and optional N, frontier or all alternatives. Preserve the full evidence manifest for inspection.
+
+### M16a. Joint package search
+
+[Mixed search](converter-m16-auto.json) · [Crossing search](converter-m16-crossing.json) · [Reproduction](../../../tools/research/converter/README.md#m16a-joint-package-search)
+
+The optional joint search consumes the validated stage packet. The default converter path and the M14b buck path remain available. This slice supports the synchronous boost, diode boost and four-switch package models on one nonisolated rail at full load. The new search uses its own terminal placement path alongside the four-switch return spine. Legacy discrete buck fixtures still use their original placement anchors.
+
+**Search and pruning**
+
+1. Apply voltage, current, CCM and package model checks. Evaluate ideal-interconnect switching states and averaged loop margins before routing. Use uncertain pilots for exploration with approximate CCM drives. A pilot result alone cannot reject an entire family.
+2. Combine mean-square port currents and squared current jumps across commutations. Each weighted connection includes its return branch. Use grouped functional terminals and actual package exits to attract components toward nearby usable lands. Allocate widths and route priority by net burden. On poured layouts derive a protected return corridor and stitch sites, or use the four-switch spine. Preserve arbitrary-angle stitch launches while widening grid-aligned branches. Multiple rectangles of the same pad launch a single stitch. Additional lands still participate in connectivity. KiCad checks the saved fills and DRC.
+3. Alternate fresh package starts with mutations of diverse verified parents. Keep the winning circuit identity with the physical layout. Mutate placement, width and stack and explore adjacent frequency, inductance or capacitance choices with regenerated compensation. Use the parent’s solved currents for inherited circuits. Allocate further variants to less explored compatible circuits.
+4. Reuse one full field and thermal operator **within** a single saved layout only when package identity, lands, pin functions, contacts and drives agree. Recompute switched states, harmonic heating, temperature feedback, compensation, stability and startup for each assignment. Evaluate the stressed subset first. Every selectable objective is a worst-case metric or constant across corners. Only an operating candidate already evaluated at every corner can dominate a partial bound. Sample additional full checks with a seeded generator. No mesh extrapolation, ripple cutoff or estimated cost eliminates a circuit.
+5. Report one lexicographic choice using the requested axis order, the frontier ranges and selectable alternatives. The default order is loss, ripple, peak temperature and current headroom. Store the pilot evidence, search policy, parentage, failed routing attempts, unresolved cases, budget stops, direct bounds, control flags and operating fronts. Regenerate board values including compensation and verify package data, stack, copper fingerprint and DRC on every export. The attempt budget limits exploration. Exhaustion is not a proof of infeasibility.
+
+**Verification**
+
+| Experiment | Mixed families | Buck-boost |
+| --- | ---: | ---: |
+| Input to output | 5–9 V to 12 V, 1 A | 8–16 V to 12 V, 2 A |
+| Routed / attempted | 17 / 18 | 8 / 8 |
+| Circuit and layout combinations | 51 | 24 |
+| Independent complete operating cases including flagged designs | 288 | 294 |
+| Combinations passing cold operating checks | 48 | 5 |
+| Early dominance stops | 20 | 5 |
+| Independent front recovered | 8 / 8 | 4 / 4 |
+| Search wall seconds | 96.45 | 179.81 |
+
+Each control materialized its own board and recomputed a cold full-mode field, reversing stresses and line order. A separate brute-force ranking recovered the same two fronts with zero extras. Six scheduled additional dominance checks ran during search. No witness failed independent review. The 33 complete operating results shared with the control agreed on all four objectives at every corner. All 378 and 10 within-run pair directions agreed per objective. The mixed run included passing candidates for all three architectures. Its eight leaders used the synchronous boost package. One attempted route failed. Six combinations across both runs were numerically unresolved or outside the switching domain. A further 16 failed operating checks on the crossing request.
+
+These checks cover the 75 tested assignments, including skipped nominal cases. They verify reuse and pruning against the same numerical model. They do not establish independent physical accuracy, global optimality, performance on unseen families or a threefold wall-time improvement. Component envelopes, commutation energy and averaged startup are proxies. Pricing requires caller-supplied quotes for the same quantity, currency and assembly scope. The evidence files record worker times under concurrent load. The crossing run used the same schedule before the repeated-pad correction, which concerns the synchronous package.
 
 ## M17. Independent acceptance and host handoff
 

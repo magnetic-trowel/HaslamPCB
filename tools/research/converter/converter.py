@@ -8,9 +8,21 @@ from kit13 import create,read,save,CONTROL,control,library
 from validate13 import inspect_job
 
 
+def selection_count(value):
+    if value in ('front','all'):
+        return value
+    count = int(value)
+    if count<=0:
+        raise ValueError('expected positive count')
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command',required=True)
+    choices = commands.add_parser('alternatives',help='read a completed joint search')
+    choices.add_argument('out',type=Path)
+    choices.add_argument('selection',nargs='?',default='front',help='positive count, front or all')
     search = commands.add_parser('lookup')
     search.add_argument('term',nargs='?',default='')
     search.add_argument('--detail',action='store_true')
@@ -28,6 +40,10 @@ def main():
             mode = p.add_mutually_exclusive_group()
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
+            p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--axes',nargs='+',help='ordered objective keys for --joint')
+            p.add_argument('--alternatives',help='positive count, front or all for --joint')
+            p.add_argument('--quotes',type=Path,help='assembly prices by model hash and stack for --joint')
             p.add_argument('--widths',nargs='+',type=float,help='preferred trace widths in mm')
             p.add_argument('--pours',choices=('auto','on','off'),default='auto')
             p.add_argument('--workers',type=int,default=3)
@@ -35,7 +51,10 @@ def main():
     a = parser.parse_args()
     rc = 0
     try:
-        if a.command=='lookup':
+        if a.command=='alternatives':
+            from joint16 import response
+            result = response(a.out,read(a.out/'joint.json'),selection_count(a.selection))
+        elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
         elif a.command=='request':
@@ -49,17 +68,29 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if not a.joint and (a.axes or a.alternatives or a.quotes):
+                    raise ValueError('joint search options require --joint')
+                if a.joint and (a.single or data['request']['requirements']['topology']['value']
+                                not in ('boost','buck_boost','auto')):
+                    raise ValueError('joint package search requires boost, buck_boost or auto')
                 if a.single and (a.widths or a.pours!='auto'):
                     raise ValueError('fixed reference cannot override routing')
                 if data['request']['requirements']['topology']['value'] in ('boost','buck_boost','auto'):
                     if a.single:
                         raise ValueError('--single is the M14 buck regression only')
                     from stage15 import request_spec
-                    from pipeline15b import search
                     r = data['request']
-                    result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,eligible=result['eligible'],
-                                    extra_lines=[x['vin_V'] for x in r['scenarios'].values()],
-                                    packet=dict(report=result,data=data),widths=a.widths,pours=a.pours)
+                    options = dict(eligible=result['eligible'],extra_lines=[x['vin_V'] for x in r['scenarios'].values()],
+                                   packet=dict(report=result,data=data),widths=a.widths,pours=a.pours)
+                    if a.joint:
+                        from joint16 import DEFAULT,search,response
+                        count = selection_count(a.alternatives or '1')
+                        campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
+                                          axes=a.axes or DEFAULT,quotes=read(a.quotes) if a.quotes else None,**options)
+                        result = response(a.out,campaign,count)
+                    else:
+                        from pipeline15b import search
+                        result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)
                 elif a.single:
                     from replay13 import execute
                     result = execute(a.job,data,result,a.out)

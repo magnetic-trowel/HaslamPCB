@@ -226,3 +226,26 @@ python bench15g.py bench WORK
 The AC and cold jobs can run independently. The reference needs more RAM for large pours. Reduce concurrency on small machines. The audit writes `audit.json` and `ledger.csv` and replays both policies one batch at a time. The last command launches fresh processes sequentially for the cache, memory and modal controls in `bench.json`. The modal timing includes reconstruction of the adaptive mesh.
 
 To run live selection on a generated batch without any reference logs, use `python refine15g.py WORK 4`. This exploratory mode allows deferrals. Add `--certify` to require direct evidence for pruning on the comparison discretization. Add `--replay` only to reuse previously computed AC levels in the same workspace. For the forward-order audit, run `python refine15g.py WORK 4 --replay` and then `python audit15g.py WORK --selection`. Inspect `selection.json` and `fronts.json` for deferrals, unresolved boards, direct witnesses and operating flags. These commands overwrite the previous selection files. The Python entry point `refine15g.search(out,names,workers,certify=True)` accepts an ordered list of M15e package route records by stem. See [M15g](../../../docs/research/physics/converter-synthesis.md#m15g-ac-driven-refinement) for limitations.
+
+### M16a joint package search
+
+Use the same validated stage job and KiCad environment as M15. Joint search is opt-in for boost, buck_boost and auto. Here layouts sets a route attempt budget. The first objective has priority in the default recommendation. The complete frontier uses all selected objectives.
+
+```
+python converter.py solve JOB --joint --out OUT --layouts 18 --workers 3 --axes efficiency ripple_V max_C headroom_A
+python converter.py alternatives OUT 3
+python converter.py alternatives OUT front
+python converter.py alternatives OUT all
+```
+
+Request a count, front or all with `--alternatives` during solve as well. All means all fully checked operating candidates retained by this run. Deferred, dominated and failed cases remain in the evidence. Read `joint.json` for circuit values and board identities, `ledger.json` for layout decisions and `pilots.json` for model hashes. Additional axes include loss_W, startup_V (peak overshoot), regulation_V (startup end error), area_mm2 (component envelope), emi_J (loop energy) and cost. With cost, supply `--quotes FILE` containing a JSON object mapping each model hash to an object of complete assembly prices by stack (standard, thin, heavy). Generate the hashes for the same specification and scenario lines with a run without cost first. Missing quotes fail closed.
+
+Run the small controls below in a new directory. The audit exports and reruns each tested assignment without field reuse. These are regression experiments on full-load reference stages.
+
+```
+python joint16.py WORK/auto auto 18 6 3
+python joint16.py WORK/crossing crossing 8 4 2
+python audit16.py WORK 3 auto crossing
+```
+
+See [M16a](../../../docs/research/physics/converter-synthesis.md#m16a-joint-package-search) for assumptions and limits.

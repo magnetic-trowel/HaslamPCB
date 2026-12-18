@@ -125,3 +125,72 @@ def fill(path,d,routes,half,stack='thin',*,snapshot=None,header=None,parts=None)
     if snapshot is not None:
         snapshot.update(board=b,fills=fills,sha=sha)
     return area,len(r['violations'])
+
+def terminal_layout(parts,seed,links,groups,hub,connectors,*,parent=None):
+    """Place from weighted terminal pairs on the staging outline, in mm.
+
+    links contains (from, to, nonnegative weight). Multiple pads on the
+    same package node share a single attraction to the nearest usable exit.
+    """
+    import numpy as np
+    from place10 import BODY,legal_sites
+    from escape10 import fanout
+    rng = Random(seed)
+    phase,paths = fanout(parts[hub])
+    sizes = {k:np.array(BODY[p['package']])/2 for k,p in parts.items()}
+    pins = {}
+    for k,p in parts.items():
+        for i,x,y,w,h in p['lands']:
+            if k==hub and i in paths:
+                x,y = np.asarray(paths[i][-1][1])/10-[0,phase/10]
+                sizes[k] = np.maximum(sizes[k],np.abs([x,y])+.5)
+            pins.setdefault(f'{k}.{i}',[]).append((x,y))
+    for group in groups:
+        ends = [xy for pin in group for xy in pins[pin]]
+        for pin in group:
+            pins[pin] = ends
+    xy = {hub:np.array([rng.randint(32,48),rng.randint(26,44)+phase/10])}
+    for side,k in zip((-1,1),connectors,strict=True):
+        xy[k] = np.array([40+25*side,rng.randint(21,49)])
+    if parent:
+        for k in xy:
+            xy[k] = np.array(parent[k])
+    edges = {k:[] for k in parts}
+    peak = max(w for _,_,w in links)
+    if not np.isfinite(peak) or peak<=0:
+        raise ValueError('missing terminal drive')
+    for a,b,w in links:
+        ka,kb = a.split('.')[0],b.split('.')[0]
+        if not np.isfinite(w) or w<0:
+            raise ValueError('invalid terminal weight')
+        if ka!=kb:
+            edges[ka].append((kb,a,b,w/peak))
+            edges[kb].append((ka,b,a,w/peak))
+    # Keep passive support nets close to their pins without letting the
+    # number of ground pins overwhelm the power path weights.
+    nets = {}
+    for k,p in parts.items():
+        for i,net in p['pins'].items():
+            if net:
+                nets.setdefault(net,[]).append((k,f'{k}.{i}'))
+    for nodes in nets.values():
+        for k,a in nodes:
+            edges[k].extend((j,a,b,1/len(nodes)**2) for j,b in nodes if k!=j)
+    gap = rng.choice([1.3,1.6,2.])
+    while len(xy)<len(parts):
+        rest = sorted(set(parts)-xy.keys())
+        k = max(rest,key=lambda r:sum(w for j,_,_,w in edges[r] if j in xy)*rng.uniform(.8,1.2))
+        boxes = np.array([(*pos,*(sizes[j]+sizes[k]+gap)) for j,pos in xy.items()])
+        free = legal_sites(*sizes[k],11.+sizes[k][1],boxes)
+        if not len(free):
+            raise ValueError('no legal terminal placement')
+        cost = np.abs(free-xy[hub]).sum(axis=1)*.05
+        for j,a,b,w in edges[k]:
+            if j in xy:
+                offsets = np.array([xy[j]+v-np.asarray(u) for u in pins[a] for v in pins[b]])
+                cost += w*np.abs(free[:,None]-offsets).sum(axis=2).min(axis=1)
+        if parent:
+            cost += rng.random()*np.abs(free-parent[k]).sum(axis=1)
+        count = min(len(free),rng.randint(4,48))
+        xy[k] = free[rng.choice(np.argpartition(cost,count-1)[:count])]
+    return {k:tuple(map(float,xy[k])) for k in parts}

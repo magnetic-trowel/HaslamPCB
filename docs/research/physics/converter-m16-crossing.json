@@ -1,0 +1,1461 @@
+{
+ "spec": {
+  "vin_V": [
+   8,
+   16
+  ],
+  "vout_nominal_V": 12,
+  "current_out_A": 2,
+  "topology": "buck_boost"
+ },
+ "layouts": {
+  "extracted": 8
+ },
+ "circuits": {
+  "outside_model_limits": 11,
+  "unresolved": 3,
+  "verified": 5,
+  "dominated": 5
+ },
+ "untested": 0,
+ "families": {
+  "four": 24
+ },
+ "operating": {
+  "four": 5
+ },
+ "styles": {
+  "spine": 7,
+  "terminal": 1
+ },
+ "descendants": 2,
+ "cases": 294,
+ "valid": 5,
+ "cold_solves": 24,
+ "common": 5,
+ "cold_front": [
+  "g00002-3ba964270b97",
+  "g00002-a3e03a4774ca",
+  "g00002-d460e11f8b2a",
+  "g00006-7d1c6b697e49"
+ ],
+ "reported": [
+  "g00002-d460e11f8b2a",
+  "g00002-a3e03a4774ca",
+  "g00002-3ba964270b97",
+  "g00006-7d1c6b697e49"
+ ],
+ "missed": [],
+ "extra": [],
+ "bad_witnesses": [],
+ "unexpected_invalid": [],
+ "unaccounted_valid": [],
+ "max_errors": {
+  "loss_W": 0.0,
+  "ripple_V": 0.0,
+  "max_C": 0.0,
+  "headroom_A": 0.0
+ },
+ "max_corner_errors": {
+  "loss_W": 0.0,
+  "ripple_V": 0.0,
+  "max_C": 0.0,
+  "headroom_A": 0.0
+ },
+ "directions": {
+  "loss_W": {
+   "same": 10
+  },
+  "ripple_V": {
+   "same": 10
+  },
+  "max_C": {
+   "same": 10
+  },
+  "headroom_A": {
+   "same": 10
+  }
+ },
+ "search_wall_s": 179.81122620002134,
+ "shared_worker_s": 239.55046060000313,
+ "independent_worker_s": 340.49958620005054,
+ "saved_boards": {
+  "g00000-e0a7ac117d7e": {
+   "layout": "g00000",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 3.859835362844662,
+    "ripple_V": 0.07266298659457249,
+    "max_C": 151.6542018163508,
+    "headroom_A": 2.2702629843117568,
+    "efficiency": 0.8614551984039237,
+    "area_mm2": 1307.4599999999998,
+    "regulation_V": 2.504663143554353e-13,
+    "startup_V": 0.012177370670851673,
+    "emi_J": 9.127193379010878e-08
+   },
+   "cold": {
+    "values": [
+     3.859835362844662,
+     0.07266298659457249,
+     151.6542018163508,
+     -2.2702629843117568
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 13.488473700010218,
+    "field_s": 5.589598799997475,
+    "cases": 14
+   }
+  },
+  "g00000-d460e11f8b2a": {
+   "layout": "g00000",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 3.712353106927231,
+    "ripple_V": 0.15400587070701732,
+    "max_C": 144.22346389619133,
+    "headroom_A": 2.153428123830826,
+    "efficiency": 0.8660397732158205,
+    "area_mm2": 1307.4599999999998,
+    "regulation_V": 2.7355895326763857e-13,
+    "startup_V": 0.011125670576149105,
+    "emi_J": 9.707972436755948e-08
+   },
+   "cold": {
+    "values": [
+     3.712353106927231,
+     0.15400587070701732,
+     144.22346389619133,
+     -2.153428123830826
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 15.413864600006491,
+    "field_s": 5.733014400000684,
+    "cases": 14
+   }
+  },
+  "g00000-7d1c6b697e49": {
+   "layout": "g00000",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 3.712359380350199,
+    "ripple_V": 0.08984655164813837,
+    "max_C": 144.22488548260395,
+    "headroom_A": 2.1530432170496345,
+    "efficiency": 0.8660395771648914,
+    "area_mm2": 1307.4599999999998,
+    "regulation_V": 1.9895196601282805e-13,
+    "startup_V": 0.012485183638780484,
+    "emi_J": 9.709915388296841e-08
+   },
+   "cold": {
+    "values": [
+     3.712359380350199,
+     0.08984655164813837,
+     144.22488548260395,
+     -2.1530432170496345
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 15.477635499963071,
+    "field_s": 5.775365200010128,
+    "cases": 14
+   }
+  },
+  "g00001-bec4009cd129": {
+   "layout": "g00001",
+   "status": "unresolved",
+   "by": null,
+   "metrics": null,
+   "cold": {
+    "error": "dropout or pulse limit",
+    "seconds": 19.689063400030136
+   }
+  },
+  "g00001-1d0bd9e0d1e9": {
+   "layout": "g00001",
+   "status": "unresolved",
+   "by": null,
+   "metrics": null,
+   "cold": {
+    "error": "thermal feedback unresolved",
+    "seconds": 23.714404300029855
+   }
+  },
+  "g00001-fa0bf7383534": {
+   "layout": "g00001",
+   "status": "unresolved",
+   "by": null,
+   "metrics": null,
+   "cold": {
+    "error": "current limit",
+    "seconds": 23.331305200001225
+   }
+  },
+  "g00002-d460e11f8b2a": {
+   "layout": "g00002",
+   "status": "verified",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.246265022528469,
+    "ripple_V": 0.13062259739044713,
+    "max_C": 102.51438316504252,
+    "headroom_A": 2.3470708262972133,
+    "efficiency": 0.9144158218092978,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 2.8954616482224083e-13,
+    "startup_V": 0.011125670576149105,
+    "emi_J": 5.930847550603555e-08
+   },
+   "cold": {
+    "values": [
+     2.246265022528469,
+     0.13062259739044713,
+     102.51438316504252,
+     -2.3470708262972133
+    ],
+    "flags": [],
+    "seconds": 11.425559800001793,
+    "field_s": 3.936165000020992,
+    "cases": 14
+   }
+  },
+  "g00002-a3e03a4774ca": {
+   "layout": "g00002",
+   "status": "verified",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.690617604325486,
+    "ripple_V": 0.07392462934430455,
+    "max_C": 132.4757435330629,
+    "headroom_A": 2.4080788826309796,
+    "efficiency": 0.8991923812250249,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 3.517186542012496e-13,
+    "startup_V": 0.017138157854788005,
+    "emi_J": 5.7343980804673744e-08
+   },
+   "cold": {
+    "values": [
+     2.690617604325486,
+     0.07392462934430455,
+     132.4757435330629,
+     -2.4080788826309796
+    ],
+    "flags": [],
+    "seconds": 11.5243045000243,
+    "field_s": 3.2185463999630883,
+    "cases": 14
+   }
+  },
+  "g00002-3ba964270b97": {
+   "layout": "g00002",
+   "status": "verified",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.80533536693135,
+    "ripple_V": 0.05671310194826695,
+    "max_C": 134.54972056043533,
+    "headroom_A": 2.484859301162225,
+    "efficiency": 0.8953441421817769,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 4.085620730620576e-13,
+    "startup_V": 0.01680819066259609,
+    "emi_J": 5.491862854184516e-08
+   },
+   "cold": {
+    "values": [
+     2.80533536693135,
+     0.05671310194826695,
+     134.54972056043533,
+     -2.484859301162225
+    ],
+    "flags": [],
+    "seconds": 9.810623800032772,
+    "field_s": 3.2191313999937847,
+    "cases": 14
+   }
+  },
+  "g00003-7d1c6b697e49": {
+   "layout": "g00003",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 4.8086042298155505,
+    "ripple_V": 0.10165466033173232,
+    "max_C": 180.60215331878842,
+    "headroom_A": 2.004798166364057,
+    "efficiency": 0.8330844427083047,
+    "area_mm2": 1420.6599999999996,
+    "regulation_V": 2.7355895326763857e-13,
+    "startup_V": 0.012485183638780484,
+    "emi_J": 7.5372035258963e-08
+   },
+   "cold": {
+    "values": [
+     4.8086042298155505,
+     0.10165466033173232,
+     180.60215331878842,
+     -2.004798166364057
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 21.364303699985612,
+    "field_s": 3.9190297000459395,
+    "cases": 14
+   }
+  },
+  "g00003-1d0bd9e0d1e9": {
+   "layout": "g00003",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 4.973786122513772,
+    "ripple_V": 0.12913329267291118,
+    "max_C": 183.60565063529882,
+    "headroom_A": 2.12175066341477,
+    "efficiency": 0.8283349610754205,
+    "area_mm2": 1420.6599999999996,
+    "regulation_V": 3.268496584496461e-13,
+    "startup_V": 0.01066554110425777,
+    "emi_J": 7.102385608887126e-08
+   },
+   "cold": {
+    "values": [
+     4.973786122513772,
+     0.12913329267291118,
+     183.60565063529882,
+     -2.12175066341477
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 17.89423330000136,
+    "field_s": 4.380707299977075,
+    "cases": 14
+   }
+  },
+  "g00003-e0a7ac117d7e": {
+   "layout": "g00003",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 4.973788918775671,
+    "ripple_V": 0.08395501536956651,
+    "max_C": 183.6051889314116,
+    "headroom_A": 2.1215775192214044,
+    "efficiency": 0.8283348811327698,
+    "area_mm2": 1420.6599999999996,
+    "regulation_V": 4.050093593832571e-13,
+    "startup_V": 0.012177370670851673,
+    "emi_J": 7.103019794145087e-08
+   },
+   "cold": {
+    "values": [
+     4.973788918775671,
+     0.08395501536956651,
+     183.6051889314116,
+     -2.1215775192214044
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 18.47293670004001,
+    "field_s": 5.080359700019471,
+    "cases": 14
+   }
+  },
+  "g00004-e0a7ac117d7e": {
+   "layout": "g00004",
+   "status": "dominated",
+   "by": "g00002-3ba964270b97",
+   "metrics": null,
+   "cold": {
+    "values": [
+     2.9946765181109254,
+     0.05924616513523695,
+     139.40973330201678,
+     -2.3820153237035404
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 8.293784499983303,
+    "field_s": 3.0907073999987915,
+    "cases": 14
+   }
+  },
+  "g00004-fa0bf7383534": {
+   "layout": "g00004",
+   "status": "dominated",
+   "by": "g00002-d460e11f8b2a",
+   "metrics": null,
+   "cold": {
+    "values": [
+     3.472873032389504,
+     0.14312971404328145,
+     171.15673256158456,
+     -2.307475766568675
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 10.336257999995723,
+    "field_s": 3.1089160999981686,
+    "cases": 14
+   }
+  },
+  "g00004-a3e03a4774ca": {
+   "layout": "g00004",
+   "status": "dominated",
+   "by": "g00002-a3e03a4774ca",
+   "metrics": null,
+   "cold": {
+    "values": [
+     3.4728857408376075,
+     0.0797021286091546,
+     171.1567646392411,
+     -2.3072043515652583
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 10.9583271999727,
+    "field_s": 3.3367046000203118,
+    "cases": 14
+   }
+  },
+  "g00005-a3e03a4774ca": {
+   "layout": "g00005",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 5.288440044749205,
+    "ripple_V": 0.10749237294067449,
+    "max_C": 237.31355264381514,
+    "headroom_A": 2.069490126406837,
+    "efficiency": 0.8194359263699567,
+    "area_mm2": 1562.1599999999996,
+    "regulation_V": 4.4231285301066237e-13,
+    "startup_V": 0.017138157854788005,
+    "emi_J": 6.183066471976849e-08
+   },
+   "cold": {
+    "values": [
+     5.288440044749205,
+     0.10749237294067449,
+     237.31355264381514,
+     -2.069490126406837
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 18.546663000015542,
+    "field_s": 4.929879900009837,
+    "cases": 14
+   }
+  },
+  "g00005-bec4009cd129": {
+   "layout": "g00005",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 5.485509770178784,
+    "ripple_V": 0.13524824853153206,
+    "max_C": 242.50571721770766,
+    "headroom_A": 2.1398714634505698,
+    "efficiency": 0.8139591340650064,
+    "area_mm2": 1562.1599999999996,
+    "regulation_V": 5.080380560684716e-13,
+    "startup_V": 0.014044294819223424,
+    "emi_J": 5.963615912199469e-08
+   },
+   "cold": {
+    "values": [
+     5.485509770178784,
+     0.13524824853153206,
+     242.50571721770766,
+     -2.1398714634505698
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 14.38438080000924,
+    "field_s": 4.351171200047247,
+    "cases": 14
+   }
+  },
+  "g00005-3ba964270b97": {
+   "layout": "g00005",
+   "status": "dominated",
+   "by": "g00002-a3e03a4774ca",
+   "metrics": null,
+   "cold": {
+    "values": [
+     5.485517810231399,
+     0.08906820171003993,
+     242.50589721920906,
+     -2.1397533994702447
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 14.536947899963707,
+    "field_s": 4.2569396999897435,
+    "cases": 14
+   }
+  },
+  "g00006-e0a7ac117d7e": {
+   "layout": "g00006",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.933448002445197,
+    "ripple_V": 0.05629526751073577,
+    "max_C": 126.44081382940489,
+    "headroom_A": 2.38825897943334,
+    "efficiency": 0.8910853151004327,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 3.9257486150745535e-13,
+    "startup_V": 0.012177370670851673,
+    "emi_J": 6.368388670846999e-08
+   },
+   "cold": {
+    "values": [
+     2.933448002445197,
+     0.05629526751073577,
+     126.44081382940489,
+     -2.38825897943334
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 9.798848199949134,
+    "field_s": 3.6434656999772415,
+    "cases": 14
+   }
+  },
+  "g00006-d460e11f8b2a": {
+   "layout": "g00006",
+   "status": "verified",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.816628045178711,
+    "ripple_V": 0.13465567686219693,
+    "max_C": 120.71888061884889,
+    "headroom_A": 2.271135135532782,
+    "efficiency": 0.8949671062135979,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 2.8066438062523957e-13,
+    "startup_V": 0.011125670576149105,
+    "emi_J": 6.788122122085107e-08
+   },
+   "cold": {
+    "values": [
+     2.816628045178711,
+     0.13465567686219693,
+     120.71888061884889,
+     -2.271135135532782
+    ],
+    "flags": [],
+    "seconds": 11.409812199999578,
+    "field_s": 3.5436994999763556,
+    "cases": 14
+   }
+  },
+  "g00006-7d1c6b697e49": {
+   "layout": "g00006",
+   "status": "verified",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.8166416506795944,
+    "ripple_V": 0.07336290861298522,
+    "max_C": 120.72015818934787,
+    "headroom_A": 2.2707406789771505,
+    "efficiency": 0.8949666521494419,
+    "area_mm2": 1279.1599999999999,
+    "regulation_V": 3.0730973321624333e-13,
+    "startup_V": 0.012485183638780484,
+    "emi_J": 6.789558355895814e-08
+   },
+   "cold": {
+    "values": [
+     2.8166416506795944,
+     0.07336290861298522,
+     120.72015818934787,
+     -2.2707406789771505
+    ],
+    "flags": [],
+    "seconds": 11.99691950000124,
+    "field_s": 3.9248350000125356,
+    "cases": 14
+   }
+  },
+  "g00007-fa0bf7383534": {
+   "layout": "g00007",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 3.359404906934441,
+    "ripple_V": 0.13635319174357718,
+    "max_C": 155.75356061567635,
+    "headroom_A": 2.3209683438201467,
+    "efficiency": 0.8772120622374,
+    "area_mm2": 1689.51,
+    "regulation_V": 2.948752353404416e-13,
+    "startup_V": 0.01451797446923031,
+    "emi_J": 9.484891563827555e-08
+   },
+   "cold": {
+    "values": [
+     3.359404906934441,
+     0.13635319174357718,
+     155.75356061567635,
+     -2.3209683438201467
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 10.871126600017305,
+    "field_s": 3.4568116999580525,
+    "cases": 14
+   }
+  },
+  "g00007-1d0bd9e0d1e9": {
+   "layout": "g00007",
+   "status": "outside_model_limits",
+   "by": null,
+   "metrics": {
+    "loss_W": 2.920828620466768,
+    "ripple_V": 0.09422872613914635,
+    "max_C": 126.69021224423047,
+    "headroom_A": 2.389820660551971,
+    "efficiency": 0.8915030194038609,
+    "area_mm2": 1689.51,
+    "regulation_V": 3.0730973321624333e-13,
+    "startup_V": 0.01066554110425777,
+    "emi_J": 9.431667594863863e-08
+   },
+   "cold": {
+    "values": [
+     2.920828620466768,
+     0.09422872613914635,
+     126.69021224423047,
+     -2.389820660551971
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 9.125239000015426,
+    "field_s": 3.7292741000419483,
+    "cases": 14
+   }
+  },
+  "g00007-bec4009cd129": {
+   "layout": "g00007",
+   "status": "dominated",
+   "by": "g00002-a3e03a4774ca",
+   "metrics": null,
+   "cold": {
+    "values": [
+     3.4949122512457134,
+     0.09757872525748112,
+     158.8027147814566,
+     -2.3967909850384297
+    ],
+    "flags": [
+     "estimated controller temperature exceeds operating range"
+    ],
+    "seconds": 8.634570800000802,
+    "field_s": 3.5016425999929197,
+    "cases": 14
+   }
+  }
+ },
+ "layout_ledger": {
+  "g00000": {
+   "model": "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3",
+   "stack": "standard",
+   "width": 1.8,
+   "pour": false,
+   "parent": null,
+   "copper": "4c7d17a61d9fc298a914cd01f06473221e99b6b50ff253d3d13b959f7743bd58",
+   "route_s": 5.32844249997288,
+   "style": "spine",
+   "sha": "3868bb4a794dbfef792a65ae6841dff4602f0981bcd4078f74cbfc839fe64915",
+   "budget_stops": [
+    "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987",
+    "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+    "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2",
+    "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039",
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416"
+   ],
+   "status": "extracted",
+   "field_s": 6.393751900002826,
+   "faces": 2495,
+   "modes": 424,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7119773336224464,
+    "integrated": 1840,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     1997,
+     1996
+    ],
+    "before": 5061.792197758197,
+    "after": 4970.625622847647,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       16.86,
+       23.400000000000002,
+       0.0
+      ],
+      [
+       16.813137084989847,
+       23.286862915010154,
+       0.0
+      ],
+      [
+       18.05,
+       23.25,
+       0.0
+      ]
+     ],
+     [
+      [
+       16.86,
+       23.400000000000002,
+       0.0
+      ],
+      [
+       18.05,
+       23.25,
+       0.0
+      ],
+      [
+       16.813137084989847,
+       23.513137084989847,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.6991541017740406,
+    "correction_s": 0.8850548999616876,
+    "check": {
+     "magnetic_shift": 4.216721138060295e-18,
+     "resistive_shift": 1.8485493097258224e-11
+    },
+    "check_s": 0.006175399990752339,
+    "tau_min_s": 1.5955000664416885e-08
+   },
+   "seconds": 43.20579919999
+  },
+  "g00001": {
+   "model": "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039",
+   "stack": "thin",
+   "width": 2.0,
+   "pour": true,
+   "parent": null,
+   "copper": "bcfc3540db4d3a8c7444a40b7e75ee449448ccdec3afc30bc7c81634b286e30c",
+   "route_s": 7.909883499960415,
+   "style": "spine",
+   "sha": "f2cecd7c27cc459d893bad9f060ac8965a507a9887472957d504a54920462ecf",
+   "budget_stops": [
+    "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2",
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416",
+    "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01",
+    "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+    "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3"
+   ],
+   "status": "extracted",
+   "field_s": 7.024669100006577,
+   "faces": 2820,
+   "modes": 579,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7193126140791727,
+    "integrated": 1850,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     2386,
+     2348
+    ],
+    "before": 4269.395788083979,
+    "after": 4172.224559642945,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       47.91313708498984,
+       36.18686291501015,
+       0.0
+      ],
+      [
+       48.50394322394897,
+       34.6,
+       0.0
+      ],
+      [
+       47.8,
+       36.14,
+       0.0
+      ]
+     ],
+     [
+      [
+       47.959999999999994,
+       36.3,
+       0.0
+      ],
+      [
+       48.50394322394897,
+       34.6,
+       0.0
+      ],
+      [
+       47.91313708498984,
+       36.18686291501015,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7029410959973195,
+    "correction_s": 0.8964058000128716,
+    "check": {
+     "magnetic_shift": 6.412363603018958e-18,
+     "resistive_shift": 4.407150742174372e-11
+    },
+    "check_s": 0.01733629999216646,
+    "tau_min_s": 1.3693918951142917e-08
+   },
+   "seconds": 21.07762240001466
+  },
+  "g00002": {
+   "model": "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01",
+   "stack": "heavy",
+   "width": 2.4,
+   "pour": false,
+   "parent": null,
+   "copper": "03febffae547bfaa4e11b09652789a84da6ad443dbda36cc6a83afb8f666c6c9",
+   "route_s": 1.925244299985934,
+   "style": "spine",
+   "sha": "a97ce5a5e554fd709d169b4e8fffee427826fa94e83a43d74385a55b2f207574",
+   "budget_stops": [
+    "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+    "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987",
+    "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3",
+    "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+    "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039"
+   ],
+   "status": "extracted",
+   "field_s": 5.7939404000062495,
+   "faces": 2338,
+   "modes": 405,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7632796829135887,
+    "integrated": 1973,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     1930,
+     1929
+    ],
+    "before": 4479.354928307781,
+    "after": 4383.568805484524,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       55.4,
+       35.56,
+       0.0
+      ],
+      [
+       55.51313708498984,
+       35.51313708498985,
+       0.0
+      ],
+      [
+       56.405882352941184,
+       36.6,
+       0.0
+      ]
+     ],
+     [
+      [
+       56.405882352941184,
+       36.6,
+       0.0
+      ],
+      [
+       55.51313708498984,
+       35.51313708498985,
+       0.0
+      ],
+      [
+       55.559999999999995,
+       35.4,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7469577788389593,
+    "correction_s": 0.6719805000466295,
+    "check": {
+     "magnetic_shift": 3.265289351319618e-18,
+     "resistive_shift": 7.703600805201899e-12
+    },
+    "check_s": 0.025902100023813546,
+    "tau_min_s": 1.2220681168552959e-08
+   },
+   "seconds": 38.30607500002952
+  },
+  "g00003": {
+   "model": "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+   "stack": "standard",
+   "width": 0.35,
+   "pour": true,
+   "parent": null,
+   "copper": "0bd4386cceef8246cea0502716e60e8d575b0c74303ebae039afdcc049031a1a",
+   "route_s": 3.19901869999012,
+   "style": "spine",
+   "sha": "e6584dce9d6aa8c46bf4f68d560bebdc3f8d4ddbd7889b54f7427b2804e3a8c6",
+   "budget_stops": [
+    "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+    "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2",
+    "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039",
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416",
+    "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01"
+   ],
+   "status": "extracted",
+   "field_s": 5.629911499971058,
+   "faces": 2643,
+   "modes": 686,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.8361050400031785,
+    "integrated": 1979,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     2168,
+     1911
+    ],
+    "before": 6249.906853384899,
+    "after": 6064.196748638511,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       53.28,
+       46.38,
+       0.0
+      ],
+      [
+       53.33656854249492,
+       46.35656854249493,
+       0.0
+      ],
+      [
+       54.0,
+       45.16,
+       0.0
+      ]
+     ],
+     [
+      [
+       54.0,
+       45.16,
+       0.0
+      ],
+      [
+       53.256568542494925,
+       46.32343145750507,
+       0.0
+      ],
+      [
+       53.28,
+       46.38,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.8112609650112644,
+    "correction_s": 0.6837648000218906,
+    "check": {
+     "magnetic_shift": 1.3552847092301422e-17,
+     "resistive_shift": 7.82013955201816e-11
+    },
+    "check_s": 0.05964920000405982,
+    "tau_min_s": 7.76428332718768e-09
+   },
+   "seconds": 53.223549099988304
+  },
+  "g00004": {
+   "model": "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3",
+   "stack": "heavy",
+   "width": 0.6,
+   "pour": false,
+   "parent": "g00002",
+   "copper": "80726a3f042df42cd0f3ce08fd857f648f9a113ba90b65c03c534862cc224b0c",
+   "route_s": 3.165343499975279,
+   "style": "spine",
+   "sha": "bb423a9900b653843f4fe7f738185a8fc21c2f186cd08792cbd6078a553ff884",
+   "budget_stops": [
+    "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039",
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416",
+    "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01",
+    "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+    "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987"
+   ],
+   "status": "extracted",
+   "field_s": 1.4886994999833405,
+   "faces": 1787,
+   "modes": 308,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7595800213930256,
+    "integrated": 1237,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     1443,
+     1429
+    ],
+    "before": 5726.341006311281,
+    "after": 5616.682093899299,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       45.16,
+       44.6,
+       0.0
+      ],
+      [
+       45.113137084989845,
+       44.713137084989846,
+       0.0
+      ],
+      [
+       46.11176470588236,
+       44.900000000000006,
+       0.0
+      ]
+     ],
+     [
+      [
+       45.113137084989845,
+       44.713137084989846,
+       0.0
+      ],
+      [
+       45.0,
+       44.76,
+       0.0
+      ],
+      [
+       46.11176470588236,
+       44.900000000000006,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7450341326756053,
+    "correction_s": 0.16825649997917935,
+    "check": {
+     "magnetic_shift": 2.1636951471562992e-18,
+     "resistive_shift": 4.291835185832158e-12
+    },
+    "check_s": 0.0013248000177554786,
+    "tau_min_s": 1.7340628062698276e-08
+   },
+   "seconds": 12.35442420002073
+  },
+  "g00005": {
+   "model": "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2",
+   "stack": "standard",
+   "width": 0.6,
+   "pour": true,
+   "parent": null,
+   "copper": "614325aff41188ddb5e010ddd88568ab993e1ff41d67fbee9e3af97382b8f59d",
+   "route_s": 4.197403899976052,
+   "style": "spine",
+   "sha": "6830e90a96a69a6869843518b959dae44e862214933992e3721b35059ec281e6",
+   "budget_stops": [
+    "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01",
+    "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+    "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987",
+    "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+    "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3"
+   ],
+   "status": "extracted",
+   "field_s": 2.066041099955328,
+   "faces": 2242,
+   "modes": 508,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7500201218301977,
+    "integrated": 1347,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     1911,
+     1713
+    ],
+    "before": 4024.3351843366745,
+    "after": 3925.805112253749,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       34.20705882352941,
+       20.6,
+       0.0
+      ],
+      [
+       34.886862915010155,
+       22.28686291501015,
+       0.0
+      ],
+      [
+       35.0,
+       22.24,
+       0.0
+      ]
+     ],
+     [
+      [
+       34.20705882352941,
+       20.6,
+       0.0
+      ],
+      [
+       34.84,
+       22.4,
+       0.0
+      ],
+      [
+       34.886862915010155,
+       22.28686291501015,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7316569554231842,
+    "correction_s": 0.20166710001649335,
+    "check": {
+     "magnetic_shift": 5.400927851774801e-18,
+     "resistive_shift": 2.0447875412575477e-11
+    },
+    "check_s": 0.007017500000074506,
+    "tau_min_s": 1.6484819719544814e-08
+   },
+   "seconds": 29.350572799972724
+  },
+  "g00006": {
+   "model": "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3",
+   "stack": "heavy",
+   "width": 1.5,
+   "pour": false,
+   "parent": "g00002",
+   "copper": "76b2d08d3d61fd4dd1dd60a8e2432f05e82e2bf7fb5447a2dbf6228297b59af5",
+   "route_s": 1.5665110000409186,
+   "style": "spine",
+   "sha": "f73da9ab4fb7551827b2ce499b6257f31a44400b83ac0a7930d65438ee29be8f",
+   "budget_stops": [
+    "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987",
+    "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+    "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039",
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416",
+    "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2"
+   ],
+   "status": "extracted",
+   "field_s": 3.53857070003869,
+   "faces": 2011,
+   "modes": 334,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.7593167194215645,
+    "integrated": 1589,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     1735,
+     1734
+    ],
+    "before": 4602.518823175981,
+    "after": 4507.503238835804,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       16.86,
+       35.4,
+       0.0
+      ],
+      [
+       16.813137084989847,
+       35.286862915010154,
+       0.0
+      ],
+      [
+       18.2,
+       35.4,
+       0.0
+      ]
+     ],
+     [
+      [
+       16.86,
+       35.4,
+       0.0
+      ],
+      [
+       18.2,
+       35.4,
+       0.0
+      ],
+      [
+       16.813137084989847,
+       35.51313708498985,
+       0.0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7436411894418042,
+    "correction_s": 0.5166513999574818,
+    "check": {
+     "magnetic_shift": 2.622906812420972e-18,
+     "resistive_shift": 5.7831253925737174e-12
+    },
+    "check_s": 0.003697599982842803,
+    "tau_min_s": 1.2227082540002587e-08
+   },
+   "seconds": 23.850323199993
+  },
+  "g00007": {
+   "model": "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef",
+   "stack": "heavy",
+   "width": 1.0,
+   "pour": true,
+   "parent": null,
+   "copper": "d24c63206ecfa15d4875c8880e157d937d88accebe9db4137e2e8f08240d247c",
+   "route_s": 9.023632499971427,
+   "style": "terminal",
+   "sha": "aec5df65d13c345246ff467f487832902b92e84c4d19a90cd371ab8dd61e8711",
+   "budget_stops": [
+    "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416",
+    "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01",
+    "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042",
+    "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2",
+    "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3"
+   ],
+   "status": "extracted",
+   "field_s": 3.1942835000227205,
+   "faces": 2027,
+   "modes": 317,
+   "energy": {
+    "violations": 0,
+    "max_ratio": 0.8253462668107213,
+    "integrated": 1514,
+    "order": 10,
+    "threshold": 0.45,
+    "worst_pair": [
+     481,
+     479
+    ],
+    "before": 7513.425221026058,
+    "after": 5773.79914414984,
+    "nets": [
+     "GND",
+     "GND"
+    ],
+    "triangles_mm": [
+     [
+      [
+       36.7,
+       34.501643895162616,
+       0.73
+      ],
+      [
+       37.75,
+       34.500316133685125,
+       0.73
+      ],
+      [
+       36.7,
+       34.5,
+       0.73
+      ]
+     ],
+     [
+      [
+       37.75,
+       34.500316133685125,
+       0.73
+      ],
+      [
+       37.75,
+       34.5,
+       0.73
+      ],
+      [
+       36.7,
+       34.5,
+       0.73
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "corrected_ratio": 0.7646581735430543,
+    "correction_s": 0.44734600000083447,
+    "check": {
+     "magnetic_shift": 3.554493038532172e-18,
+     "resistive_shift": 5.484452024683105e-12
+    },
+    "check_s": 0.002494499960448593,
+    "tau_min_s": 1.7478320801057116e-08
+   },
+   "seconds": 18.182094699994195
+  }
+ },
+ "policy": {
+  "axes": [
+   "loss_W",
+   "ripple_V",
+   "max_C",
+   "headroom_A"
+  ],
+  "stacks": [
+   "standard",
+   "heavy",
+   "thin"
+  ],
+  "batch": 4,
+  "workers": 2,
+  "variants": 3,
+  "audit_rate": 0.1,
+  "quotes": {},
+  "definitions": {
+   "loss_W": "worst modeled loss",
+   "efficiency": "minimum efficiency",
+   "max_C": "maximum temperature",
+   "ripple_V": "maximum output ripple",
+   "headroom_A": "minimum current limit margin",
+   "startup_V": "averaged startup peak overshoot",
+   "regulation_V": "averaged startup end error",
+   "emi_J": "peak commutation loop energy proxy",
+   "area_mm2": "component envelope proxy",
+   "cost": "user supplied assembly quote in common currency"
+  }
+ },
+ "pilots": {
+  "e0a7ac117d7e1ab661ef0cb093a910df4b6ae46ef3de6bea5c117872ad52f4f3": {
+   "kind": "four",
+   "fs": 600000,
+   "C": 4.7e-05,
+   "L": 1e-05,
+   "status": "pilot"
+  },
+  "bec4009cd129326a848a97523e238529e7cceddc34b5d6540ca9872b1280c039": {
+   "kind": "four",
+   "fs": 600000,
+   "C": 2.2e-05,
+   "L": 1.5e-05,
+   "status": "pilot"
+  },
+  "d460e11f8b2a6dfe2b4c699ff33fcf55b56c3f410252e6ac8f7c21737e4a3b01": {
+   "kind": "four",
+   "fs": 400000,
+   "C": 2.2e-05,
+   "L": 1e-05,
+   "status": "pilot"
+  },
+  "7d1c6b697e49ed26bdb9613e8f9414b8116250ed5218c410403080831cd10042": {
+   "kind": "four",
+   "fs": 400000,
+   "C": 4.7e-05,
+   "L": 1e-05,
+   "status": "pilot"
+  },
+  "a3e03a4774cae07788f51d43b33260c7c88936071c08ea9645b584032d37acc2": {
+   "kind": "four",
+   "fs": 400000,
+   "C": 4.7e-05,
+   "L": 1.5e-05,
+   "status": "pilot"
+  },
+  "fa0bf7383534c1defe5763759ff1a0a6a4b707bbdf1cbe7e219a9ff1e470c2ef": {
+   "kind": "four",
+   "fs": 400000,
+   "C": 2.2e-05,
+   "L": 1.5e-05,
+   "status": "pilot"
+  },
+  "3ba964270b97cc0e08ded25e09438bbc599c0cf263b8917b662f562c5697d416": {
+   "kind": "four",
+   "fs": 600000,
+   "C": 4.7e-05,
+   "L": 1.5e-05,
+   "status": "pilot"
+  },
+  "1d0bd9e0d1e9fd54b00b5b9a8a39cc511569ea534f770f1a9247a152078cc987": {
+   "kind": "four",
+   "fs": 600000,
+   "C": 2.2e-05,
+   "L": 1e-05,
+   "status": "pilot"
+  }
+ },
+ "sampled_checks": [
+  "g00005-a3e03a4774ca",
+  "g00005-bec4009cd129",
+  "g00006-d460e11f8b2a",
+  "g00007-fa0bf7383534"
+ ],
+ "seed": 160017
+}

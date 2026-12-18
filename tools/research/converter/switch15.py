@@ -59,7 +59,7 @@ def segment(m,R,L,vin,a,b,stress):
     return F,P,W-g[1]@P,sw*stress,diode
 
 
-def operating(m,field,vin,stress,direct=False,*,crossing_only=False):
+def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only=False):
     fs = m['fs']
     R,L = field['R']*stress,field['L']
     kind = m['kind']
@@ -139,9 +139,15 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False):
             cu = broadband
         heat['U1'] += switch
         loss = conduction+switch
+        if circuit_only:
+            return dict(vin=vin,stress=stress,mode=mode,events=events,loss_W=loss,
+                        edge_W=switch,peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,
+                        ripple_V=high-low,port_A2=np.diag(rms).tolist())
         thermal = field['thermal']
         grid,parts = thermal.solve_j((thermal.transfer@cu).reshape(thermal.shape),list(heat.values()))
         temp = A['ambient_C']+max(grid.max(),parts.max())
+        if field.get('record_ports'):
+            extra['port_A2'] = np.diag(rms).tolist()
         if 'broadband' in field:
             extra['temperature_C'] = dict(zip(heat,(A['ambient_C']+parts).tolist()))
             extra['foil_C'] = A['ambient_C']+float(cu @ (thermal.transfer.T @ grid.ravel())/cu.sum())

@@ -108,7 +108,10 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
         remaining = []
         for x,y,ref in pads[plane.net]:
             key = ref if ref in stitches else terminal[plane.net,x,y,ref]
-            if key in stitches:
+            # A logical pad can have several copper rectangles. Launch its
+            # stitch once. Keep additional lands in the normal net tree so
+            # disconnected islands still have to pass routing and DRC.
+            if key in stitches and key not in used:
                 used.add(key)
                 a,b = stitches[key]
                 tracks.append((x,y,a,b,0,ground,.3))
