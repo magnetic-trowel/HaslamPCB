@@ -1,0 +1,569 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61040DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61040: 1.8-6 V input, up to 28 V output non-synchronous PFM boost (external Schottky) for LCD bias and white LEDs; 30 V / 0.6 ohm switch, constant peak current 400 mA (TPS61041: 250 mA), 6 us max on-time, 400 ns min off-time, error comparator at 1.233 V (no compensation), switching up to 1 MHz depending on load. SOT-23-5 (DBV), SC-70-5 (DDC) or WSON-6 (DRV).",
+ "family": "TPS6104x: TPS61040 (400 mA limit), TPS61041 (250 mA limit, 0.75 ohm)",
+ "variants": [
+  {
+   "mpn": "TPS61040DBVR",
+   "note": "SOT-23-5 DBV, 3000 reel; JLC C7722 (preferred)"
+  },
+  {
+   "mpn": "TPS61040DRVR",
+   "note": "WSON-6 2 x 2 mm with thermal pad, theta_ja 83.0 K/W; JLC C2678534 (4446 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS61040DDCR",
+   "note": "SOT-23-THIN 5 (DDC), theta_ja 214.7 K/W; JLC C2678707 (497 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
+   "revision": "SLVS413L - OCTOBER 2002 - REVISED AUGUST 2026 (DBV0005A drawing 4214839/K 08/2024)",
+   "retrieved": "2026-12-18",
+   "sha256": "279330d35424cc3bba166755f52de918d296eec19b290ad0f1e19e9161d3b11e"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS61040",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cc472ba2782ed86e0dc73321f8ae8a9594835be798526cf8b7d3b67d4d2d14aa"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMDA8",
+   "revision": "TPS61040 Unencrypted PSPICE Transient Model (product page); TPS61040.lib Final 1.00 dated 10/08/2010 (Analog eLab), cites SLVS413E (May 2009) and EVM TPS61040EVM-001",
+   "retrieved": "2026-12-18",
+   "sha256": "f3995cc63d1d5289e2d8a046b673c1e141bc89ede2c13abc6aed705b1cc9d6d2",
+   "note": "sha256 of the zip; inner TPS61040.lib sha256 46931743dcd57fc7f8fd9019399f69e3a848d71d6dc5c37d46222e9d730cf5c9; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C7722",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DBV0005A (SOT-23-5, 2.9 x 1.6 mm body, 0.95 mm pitch, 1.45 mm max)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "DBV0005A Example Board Layout (4214839/K 08/2024), p. 30: 5X (1.1) x 5X (0.6), 2X (0.95) pitch, (2.6) between pad centres (checked on the vector drawing at 15X = 42.52 pt/mm: pads 1.10 x 0.60, centres 2.60 apart), non-solder-mask-defined preferred. Top view, x right, y up, pin 1 upper left. Pins from Table 4-1 (DBV/DDC). Body 2.75-3.05 x 1.45-1.75, leads 2.6-3.0 tip to tip, 1.45 max (p. 29)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6,
+   "cond": "VIN 2.4 V, EN = VIN, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, SUPPLY CURRENT (also 5.3)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "VIN (EN, FB: -0.3 to VIN + 0.3 V)",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 30,
+   "cond": "SW pin",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 28,
+   "cond": "adjustable output, VIN to 28 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VOUT"
+  },
+  "quiescent_uA": {
+   "typ": 28,
+   "max": 50,
+   "cond": "IOUT 0 mA, not switching, VFB 1.3 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "EN = GND",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, ISD"
+  },
+  "uvlo_V": {
+   "typ": 1.5,
+   "max": 1.7,
+   "cond": "undervoltage lockout threshold",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VUVLO"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VIH"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VIL"
+  },
+  "en_leakage_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "EN = GND or VIN",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, II"
+  },
+  "off_time_min_ns": {
+   "min": 250,
+   "typ": 400,
+   "max": 550,
+   "cond": "VIN 2.4 V, EN = VIN, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, toff"
+  },
+  "on_time_max_us": {
+   "min": 4,
+   "typ": 6,
+   "max": 7.5,
+   "cond": "VIN 2.4 V, EN = VIN, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, ton"
+  },
+  "switch_mohm": {
+   "typ": 600,
+   "max": 1000,
+   "cond": "VIN 2.4 V, ISW 200 mA, TPS61040",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, RDS(on)"
+  },
+  "switch_tps61041_mohm": {
+   "typ": 750,
+   "max": 1250,
+   "cond": "VIN 2.4 V, ISW 200 mA, TPS61041",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, RDS(on)"
+  },
+  "sw_leakage_uA": {
+   "typ": 1,
+   "max": 10,
+   "cond": "VSW 28 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, MOSFET leakage current"
+  },
+  "current_limit_A": {
+   "min": 0.35,
+   "typ": 0.4,
+   "max": 0.45,
+   "cond": "TPS61040; VIN 2.4 V, EN = VIN, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, ILIM",
+   "type": "peak",
+   "note": "DC threshold; actual peak = ILIM + VIN/L x 100 ns propagation delay (Equation 1). TPS61041: 0.215/0.25/0.285 A."
+  },
+  "current_limit_delay_ns": {
+   "typ": 100,
+   "cond": "internal propagation delay of the current limit",
+   "src": "ds",
+   "loc": "6.3.1 Peak Current Control",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 1.208,
+   "typ": 1.233,
+   "max": 1.258,
+   "cond": "feedback trip point, 1.8 V <= VIN <= 6 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VFB"
+  },
+  "fb_bias_uA": {
+   "max": 1,
+   "cond": "VFB 1.3 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IFB"
+  },
+  "line_regulation_pct_V": {
+   "typ": 0.05,
+   "cond": "1.8-6 V, VOUT 18 V, 10 mA, no CFF",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, line regulation"
+  },
+  "load_regulation_pct_mA": {
+   "typ": 0.15,
+   "cond": "VIN 2.4 V, VOUT 18 V, 0-30 mA",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, load regulation"
+  },
+  "clock_kHz": {
+   "max": 1000,
+   "cond": "PFM: frequency depends on load (Equations 2-3); recommended maximum",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions, f",
+   "note": "no fixed clock; see clock_setting"
+  },
+  "inductor_uH": {
+   "min": 2.2,
+   "max": 10,
+   "cond": "recommended range",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions"
+  },
+  "tsd_C": {
+   "typ": 168,
+   "cond": "not production tested",
+   "src": "ds",
+   "loc": "6.3.5 Thermal Shutdown",
+   "method": "text"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.3.5 Thermal Shutdown",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature (-40 to 125 C); TA -40 to 85 C",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 205.2,
+   "cond": "DBV 5 pins, JEDEC",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 118.3,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.8,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 12.2,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "switch_model_mohm": {
+   "typ": 600,
+   "cond": "model switch VSWITCH Ron 0.6 ohm in series with a 250 mohm sense resistor",
+   "src": "model",
+   "loc": "SLVMDA8 TPS61040.lib, TPS61040_TRANS_S1, R_R1",
+   "method": "model"
+  },
+  "current_limit_model_A": {
+   "typ": 0.4,
+   "cond": "model trips at 4 x V(ISENSE across 250 mohm) > ILIM parameter 400 m, after a 100 ns delay",
+   "src": "model",
+   "loc": "SLVMDA8 TPS61040.lib, E_ABM1, X_U9, .PARAM ilim",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "current_limit_vs_vin": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     1.801,
+     0.3973
+    ],
+    [
+     2.4,
+     0.3981
+    ],
+    [
+     3.0,
+     0.3989
+    ],
+    [
+     3.6,
+     0.3996
+    ],
+    [
+     4.2,
+     0.4004
+    ],
+    [
+     4.8,
+     0.4012
+    ],
+    [
+     5.4,
+     0.4021
+    ],
+    [
+     6.0,
+     0.4029
+    ]
+   ],
+   "cond": "TPS61040, TA 27 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-9, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (full scale 40 mA, so about +/-0.2 mA)"
+  },
+  "switch_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_mohm",
+   "points": [
+    [
+     -40.0,
+     466.7
+    ],
+    [
+     -20.0,
+     510.2
+    ],
+    [
+     0.0,
+     559.0
+    ],
+    [
+     20.0,
+     613.4
+    ],
+    [
+     25.0,
+     625.3
+    ],
+    [
+     40.0,
+     665.7
+    ],
+    [
+     60.0,
+     722.3
+    ],
+    [
+     80.0,
+     775.5
+    ],
+    [
+     85.0,
+     789.1
+    ],
+    [
+     89.5,
+     793.8
+    ]
+   ],
+   "cond": "TPS61040 (Figure 5-10 conditions not printed; EC uses VIN 2.4 V, 200 mA)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-10, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (full scale 1200 mohm, so about +/-6 mohm)"
+  },
+  "switch_vs_vin": {
+   "x": "vin_V",
+   "y": "switch_mohm",
+   "points": [
+    [
+     1.81,
+     736.6
+    ],
+    [
+     2.0,
+     686.2
+    ],
+    [
+     2.4,
+     625.0
+    ],
+    [
+     3.0,
+     598.4
+    ],
+    [
+     3.6,
+     576.7
+    ],
+    [
+     4.2,
+     557.5
+    ],
+    [
+     4.8,
+     538.7
+    ],
+    [
+     5.4,
+     521.4
+    ],
+    [
+     5.99,
+     501.3
+    ]
+   ],
+   "cond": "TPS61040, 25 C (axis labelled VCC)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-11, p. 8",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (full scale 1000 mohm)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "PFM, no clock: f_S(max) = V_IN(min)*(V_OUT - V_IN)/(I_P*L*V_OUT); f_S(I_load) = 2*I_load*(V_OUT - V_IN + V_d)/(I_P^2*L), V_d ~ 0.3 V; I_P = I_LIM + V_IN/L*100 ns; keep f_S <= 1 MHz",
+   "src": "ds",
+   "loc": "7.2.2.1 Equations 1-3; 5.3",
+   "check": "VIN 1.8 V, VOUT 18 V, L 10 uH: I_P 0.418 A, f_S(max) 388 kHz, f_S at 10 mA 189 kHz (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.233 V*(1 + R1/R2); R2 <= 200 kohm, R1 <= 2.2 Mohm for battery use",
+   "src": "ds",
+   "loc": "7.2.2.2 Equation 5",
+   "check": "Figure 7-1: R1 2.2 Mohm, R2 160 kohm: 1.233*(1 + 13.75) = 18.19 V (18 V)."
+  },
+  "feedforward_capacitor": {
+   "expr": "C_FF = 1/(2*pi*(f_S/20)*R1); start with 10 pF; larger C_FF worsens line regulation; target about 50 mV p-p ripple on FB",
+   "src": "ds",
+   "loc": "7.2.2.2 Equation 6; 7.2.2.3",
+   "check": "f_S 189 kHz, R1 2.2 Mohm: 7.7 pF (computed); Figure 7-1 uses 22 pF."
+  },
+  "max_load_current": {
+   "expr": "I_load(max) = eta*I_P^2*L*f_S(max)/(2*(V_OUT - V_IN)), eta 0.70-0.85",
+   "src": "ds",
+   "loc": "7.2.2.1 Equation 4",
+   "check": "I_P 0.418 A, L 10 uH, f_S(max) 388 kHz, VIN 1.8 V, VOUT 18 V, eta 0.8: 16.7 mA (computed)."
+  },
+  "soft_start": {
+   "expr": "Current limit steps: I_LIM/4 for 256 cycles, I_LIM/2 for the next 256 cycles, then full I_LIM",
+   "src": "ds",
+   "loc": "6.3.2 Soft Start",
+   "check": "Model: a cycle counter (each 100 ns, 10 mA pulse adds 1 V to 1 nF) selects 0.25/0.5/1.0 x ILIM at 0-256/256-512/>512 cycles, matching the text."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVMDA8",
+   "note": "Unencrypted PSpice transient model Final 1.00 (2010), TI as-is disclaimer, not committed. Behavioural PFM: error comparator FB vs 1.233 V; switch Ron 0.6 ohm + 250 mohm sense; current limit 400 mA (.PARAM ilim) with 100 ns delay; max on-time 6.0 us (0.6667 uA into 4 pF to 1 V); min off-time 400 ns (10 uA into 4 pF to 1 V); soft start 1/4, 1/2, full limit over 256/512 cycles; EN threshold 1.3 V; UVLO 1.5 V (no hysteresis); no temperature model."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLIM251",
+   "note": "TPS61040 Unencrypted PSpice Transient Model Package (Rev. A), listed on the product page; not downloaded."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVM131",
+   "note": "TPS61040 TINA-TI Transient Spice Model; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not specified; the only short-time figure is the 100 ns current-limit propagation delay (Equation 1), and the model has no on-time blanking beyond that delay."
+  },
+  {
+   "key": "uvlo_hysteresis",
+   "reason": "Single UVLO threshold 1.5 typ / 1.7 max; no hysteresis given."
+  },
+  {
+   "key": "error_amp",
+   "reason": "No error amplifier: hysteretic error comparator, no compensation network."
+  }
+ ],
+ "notes": [
+  "PFM with constant peak current: each pulse ends at ILIM (+ VIN/L x 100 ns) or at the 6 us maximum on-time; the switch stays off at least 400 ns and until FB drops below 1.233 V. Operates in DCM; the maximum load is where it would enter CCM.",
+  "Use the maximum ILIM (0.45 A) plus the delay term to size inductor saturation current (7.2.2.1).",
+  "Rds(on) rises from 625 mohm at VIN 2.4 V to 737 mohm at 1.8 V (Figure 5-11) and from 467 (-40 C) to 789 mohm (85 C) (Figure 5-10).",
+  "Thermal shutdown 168 C with 25 C hysteresis is a design value, not production tested."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C7722",
+   "library": "preferred",
+   "count": 64257,
+   "url": "https://jlcpcb.com/partdetail/C7722",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
