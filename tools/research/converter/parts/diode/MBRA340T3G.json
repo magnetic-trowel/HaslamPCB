@@ -1,0 +1,882 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MBRA340T3G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 3 A Schottky rectifier in SMA (DO-214AC, case 403D); larger-package candidate for the TPS55340 boost rectifier with a 15 °C/W junction-to-lead path.",
+ "family": "MBRA340 (marking A34); automotive variants NRVBA340T3G and NRVBA340NT3G share the electrical table",
+ "sources": [
+  {
+   "id": "ds",
+   "url": "https://www.onsemi.com/pdf/datasheet/mbra340t3-d.pdf",
+   "kind": "datasheet",
+   "revision": "MBRA340T3/D, March 2020 - Rev. 12 (case outline 98AON04079D, SMA case 403D issue J, 22 OCT 2021)",
+   "retrieved": "2026-12-18",
+   "sha256": "d09c5c0ae23f6a10d132b7ae77a061f86a63a111cb4ff3f3fcc34384029c6548"
+  }
+ ],
+ "package": {
+  "name": "SMA (case 403D, DO-214AC style)",
+  "body_mm": [
+   4.32,
+   2.6,
+   2.1
+  ],
+  "pins": {
+   "1": "K (cathode, polarity band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    0.0,
+    2.0,
+    2.0
+   ],
+   [
+    2,
+    2.0,
+    0.0,
+    2.0,
+    2.0
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.5 case outline 403D issue J, Recommended Mounting Footprint: 2.000 × 2.000 mm pads, 4.000 mm centre to centre; body E 4.32, D 2.60, A 2.10 (nom), HE 5.21 nom; Style 1 pin 1 cathode"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "peak repetitive, working peak and DC blocking voltage",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VRRM/VRWM/VR"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average rectified forward current at rated VR, TL = 100 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IO"
+  },
+  "ifsm_A": {
+   "max": 100,
+   "cond": "non-repetitive, surge applied at rated load conditions, halfwave, single phase, 60 Hz",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IFSM"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, TJ (Note 1)"
+  },
+  "dv_dt_V_us": {
+   "max": 10000,
+   "cond": "rated VR, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, dv/dt"
+  },
+  "theta_K_W": {
+   "max": 15,
+   "cond": "junction to lead; mounted on 2-inch square FR4 board with 1-inch square total pad",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJL (Note 2)"
+  },
+  "theta_ja_K_W": {
+   "max": 81,
+   "cond": "junction to ambient; 2-inch square FR4 board with 1-inch square total pad",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJA (Note 2)"
+  },
+  "vf_V": {
+   "max": 0.45,
+   "cond": "IF = 3.0 A, TJ = 25 °C, pulse ≤ 250 us, duty ≤ 2 %",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF (Note 3)"
+  },
+  "vf_100C_V": {
+   "max": 0.39,
+   "cond": "IF = 3.0 A, TJ = 100 °C, pulse test",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF (Note 3)"
+  },
+  "vf_1A_V": {
+   "typ": 0.354,
+   "cond": "IF = 1.0 A, TJ = 25 °C, typical (linear interpolation between 0.95 A and 1.1 A readings)",
+   "method": "digitized",
+   "uncertainty": "±1 mV",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Voltage, 25 °C curve at 0.95 A and 1.1 A"
+  },
+  "ir_uA": {
+   "max": 300,
+   "cond": "VR = 40 V, TJ = 25 °C (printed 0.3 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_100C_uA": {
+   "max": 15000,
+   "cond": "VR = 40 V, TJ = 100 °C (printed 15 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "cj_pF": {
+   "typ": 423,
+   "cond": "VR = 12 V, TJ = 25 °C, typical",
+   "method": "digitized",
+   "uncertainty": "±1 %",
+   "src": "ds",
+   "loc": "p.3 Fig. 7 Capacitance at VR = 12 V"
+  },
+  "mass_g": {
+   "typ": 0.07,
+   "cond": "approximate",
+   "src": "ds",
+   "loc": "p.1 Mechanical Characteristics, weight"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.317,
+   "cond": "least-squares line VF = V0 + Rd·IF, 25 °C typical, 10 points, max residual 9.4 mV",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.45–3.5 A"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.0316,
+   "cond": "slope Rd of the same line, 25 °C typical",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.45–3.5 A"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.2061,
+   "cond": "least-squares line, 100 °C typical, 10 points, max residual 13.1 mV",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.45–3.5 A"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.04232,
+   "cond": "slope of the same line, 100 °C typical",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.45–3.5 A"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1775,
+   "cond": "least-squares line, 125 °C typical, 10 points, max residual 13.4 mV",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.45–3.5 A"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.04681,
+   "cond": "slope of the same line, 125 °C typical",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.45–3.5 A"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.12,
+     0.2864
+    ],
+    [
+     0.15,
+     0.2923
+    ],
+    [
+     0.25,
+     0.3048
+    ],
+    [
+     0.35,
+     0.3137
+    ],
+    [
+     0.45,
+     0.3218
+    ],
+    [
+     0.55,
+     0.3282
+    ],
+    [
+     0.65,
+     0.3346
+    ],
+    [
+     0.75,
+     0.3409
+    ],
+    [
+     0.85,
+     0.3465
+    ],
+    [
+     0.95,
+     0.3515
+    ],
+    [
+     1.1,
+     0.3579
+    ],
+    [
+     1.5,
+     0.373
+    ],
+    [
+     2.5,
+     0.3996
+    ],
+    [
+     3.5,
+     0.4201
+    ],
+    [
+     4.5,
+     0.4406
+    ],
+    [
+     5.5,
+     0.4606
+    ],
+    [
+     6.5,
+     0.481
+    ],
+    [
+     7.5,
+     0.501
+    ],
+    [
+     8.5,
+     0.52
+    ],
+    [
+     9.5,
+     0.5375
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Voltage (log IF 0.1–10 A), 25 °C curve",
+   "uncertainty": "row scans at 600 dpi between gridlines; ±2 px ≈ ±0.6 mV in VF, current from piecewise-log gridline interpolation (±1 %)"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1718
+    ],
+    [
+     0.25,
+     0.189
+    ],
+    [
+     0.35,
+     0.202
+    ],
+    [
+     0.45,
+     0.2121
+    ],
+    [
+     0.55,
+     0.2211
+    ],
+    [
+     0.65,
+     0.2298
+    ],
+    [
+     0.75,
+     0.2382
+    ],
+    [
+     0.85,
+     0.2461
+    ],
+    [
+     0.95,
+     0.2525
+    ],
+    [
+     1.1,
+     0.2611
+    ],
+    [
+     1.5,
+     0.2813
+    ],
+    [
+     2.5,
+     0.3167
+    ],
+    [
+     3.5,
+     0.3442
+    ],
+    [
+     4.5,
+     0.3718
+    ],
+    [
+     5.5,
+     0.4029
+    ],
+    [
+     6.5,
+     0.4361
+    ],
+    [
+     7.5,
+     0.4664
+    ],
+    [
+     8.5,
+     0.4911
+    ],
+    [
+     9.5,
+     0.5093
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, 100 °C curve",
+   "uncertainty": "row scans at 600 dpi between gridlines; ±2 px ≈ ±0.6 mV in VF, current from piecewise-log gridline interpolation (±1 %)"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.12,
+     0.1341
+    ],
+    [
+     0.15,
+     0.1425
+    ],
+    [
+     0.25,
+     0.1607
+    ],
+    [
+     0.35,
+     0.1737
+    ],
+    [
+     0.45,
+     0.1851
+    ],
+    [
+     0.55,
+     0.1946
+    ],
+    [
+     0.65,
+     0.2037
+    ],
+    [
+     0.75,
+     0.2127
+    ],
+    [
+     0.85,
+     0.2211
+    ],
+    [
+     0.95,
+     0.2284
+    ],
+    [
+     1.1,
+     0.2377
+    ],
+    [
+     1.5,
+     0.2601
+    ],
+    [
+     2.5,
+     0.2997
+    ],
+    [
+     3.5,
+     0.3306
+    ],
+    [
+     4.5,
+     0.3614
+    ],
+    [
+     5.5,
+     0.3939
+    ],
+    [
+     6.5,
+     0.4266
+    ],
+    [
+     7.5,
+     0.4562
+    ],
+    [
+     8.5,
+     0.4804
+    ],
+    [
+     9.5,
+     0.4991
+    ]
+   ],
+   "cond": "TJ = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, 125 °C curve",
+   "uncertainty": "row scans at 600 dpi between gridlines; ±2 px ≈ ±0.6 mV in VF, current from piecewise-log gridline interpolation (±1 %); 125/100 °C curves converge toward 10 A"
+  },
+  "vf_max_vs_if_25C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.3599
+    ],
+    [
+     0.25,
+     0.3688
+    ],
+    [
+     0.35,
+     0.3755
+    ],
+    [
+     0.45,
+     0.3815
+    ],
+    [
+     0.55,
+     0.3863
+    ],
+    [
+     0.75,
+     0.3946
+    ],
+    [
+     0.95,
+     0.4022
+    ],
+    [
+     1.1,
+     0.406
+    ],
+    [
+     1.5,
+     0.4177
+    ],
+    [
+     2.5,
+     0.4427
+    ],
+    [
+     3.5,
+     0.4659
+    ],
+    [
+     4.5,
+     0.4898
+    ],
+    [
+     5.5,
+     0.5121
+    ]
+   ],
+   "cond": "TJ = 25 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 2 Maximum Forward Voltage, 25 °C curve (stopped at 5.5 A where the hot curves cross it)",
+   "uncertainty": "row scans at 600 dpi between gridlines; ±2 px ≈ ±0.6 mV in VF, current from piecewise-log gridline interpolation (±1 %)"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     3.32
+    ],
+    [
+     3.0,
+     3.42
+    ],
+    [
+     4.0,
+     3.56
+    ],
+    [
+     5.0,
+     3.85
+    ],
+    [
+     6.0,
+     4.04
+    ],
+    [
+     8.0,
+     4.45
+    ],
+    [
+     12.0,
+     5.9
+    ],
+    [
+     15.0,
+     6.95
+    ],
+    [
+     22.0,
+     11.6
+    ],
+    [
+     25.0,
+     13.9
+    ],
+    [
+     28.0,
+     16.8
+    ],
+    [
+     32.0,
+     22.4
+    ],
+    [
+     35.0,
+     25.8
+    ],
+    [
+     38.0,
+     31.0
+    ],
+    [
+     39.5,
+     34.1
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Current (log 100E-12 to 100E-3 A), 25 °C curve",
+   "uncertainty": "±20 %: the curves cross dense minor gridlines on a 9-decade axis (about 134 px per decade at 600 dpi) and lose pixels under them"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     3.0,
+     1090.0
+    ],
+    [
+     4.0,
+     1120.0
+    ],
+    [
+     5.0,
+     1150.0
+    ],
+    [
+     6.0,
+     1210.0
+    ],
+    [
+     8.0,
+     1340.0
+    ],
+    [
+     12.0,
+     1680.0
+    ],
+    [
+     15.0,
+     1930.0
+    ],
+    [
+     18.0,
+     2280.0
+    ],
+    [
+     22.0,
+     2580.0
+    ],
+    [
+     25.0,
+     2900.0
+    ],
+    [
+     28.0,
+     3360.0
+    ],
+    [
+     32.0,
+     3870.0
+    ],
+    [
+     35.0,
+     4450.0
+    ],
+    [
+     38.0,
+     4490.0
+    ],
+    [
+     39.5,
+     4800.0
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3, 100 °C curve",
+   "uncertainty": "±20 %: the curves cross dense minor gridlines on a 9-decade axis (about 134 px per decade at 600 dpi) and lose pixels under them"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     4420.0
+    ],
+    [
+     3.0,
+     4490.0
+    ],
+    [
+     4.0,
+     4530.0
+    ],
+    [
+     5.0,
+     4960.0
+    ],
+    [
+     6.0,
+     5450.0
+    ],
+    [
+     8.0,
+     5900.0
+    ],
+    [
+     12.0,
+     7060.0
+    ],
+    [
+     22.0,
+     11500.0
+    ],
+    [
+     25.0,
+     12700.0
+    ],
+    [
+     28.0,
+     14400.0
+    ],
+    [
+     32.0,
+     17300.0
+    ],
+    [
+     35.0,
+     19300.0
+    ],
+    [
+     38.0,
+     22300.0
+    ],
+    [
+     39.5,
+     22700.0
+    ]
+   ],
+   "cond": "TJ = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3, 125 °C curve",
+   "uncertainty": "±20 %: the curves cross dense minor gridlines on a 9-decade axis (about 134 px per decade at 600 dpi) and lose pixels under them"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     928.0
+    ],
+    [
+     0.25,
+     896.0
+    ],
+    [
+     0.5,
+     835.0
+    ],
+    [
+     0.75,
+     784.0
+    ],
+    [
+     1.0,
+     750.0
+    ],
+    [
+     1.5,
+     691.0
+    ],
+    [
+     2.0,
+     652.0
+    ],
+    [
+     2.5,
+     621.0
+    ],
+    [
+     3.0,
+     590.0
+    ],
+    [
+     4.0,
+     552.0
+    ],
+    [
+     6.0,
+     498.0
+    ],
+    [
+     7.0,
+     479.0
+    ],
+    [
+     8.0,
+     464.0
+    ],
+    [
+     9.0,
+     452.0
+    ],
+    [
+     11.0,
+     432.0
+    ],
+    [
+     12.0,
+     423.0
+    ],
+    [
+     14.0,
+     408.0
+    ],
+    [
+     16.0,
+     394.0
+    ],
+    [
+     18.0,
+     383.0
+    ],
+    [
+     19.0,
+     378.0
+    ],
+    [
+     21.0,
+     369.0
+    ],
+    [
+     22.0,
+     365.0
+    ],
+    [
+     24.0,
+     357.0
+    ],
+    [
+     26.0,
+     350.0
+    ],
+    [
+     28.0,
+     344.0
+    ],
+    [
+     29.0,
+     342.0
+    ],
+    [
+     31.0,
+     336.0
+    ],
+    [
+     32.0,
+     334.0
+    ],
+    [
+     34.0,
+     330.0
+    ],
+    [
+     36.0,
+     326.0
+    ],
+    [
+     38.0,
+     322.0
+    ],
+    [
+     39.7,
+     319.0
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical (test frequency not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 7 Capacitance (log 100–1000 pF)",
+   "uncertainty": "±1 % (about 1205 px per decade at 600 dpi; piecewise gridline interpolation)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi model search page (www.onsemi.com/design/resources/design-resources/models?rpn=MBRA340) is rendered dynamically; no SPICE model link was found in the retrieved HTML."
+  }
+ ],
+ "notes": [
+  "Package fit: SMA needs 2.0 × 2.0 mm pads at ±2.0 mm; it does not fit the stage15.py SOD-123 D1 land (pads at ±1.5 mm, 1.0 × 1.3 mm).",
+  "Pin convention: pin 1 = cathode (polarity band). stage15.py wires D1.1 to the switch node (anode); swap numbering if used there.",
+  "stage15.py ASSUMPTIONS diode_V = 0.36 V, diode_ohm = 0.018 Ω (0.378 V at 1 A) vs this part 0.354 V typical at 1 A, 25 °C; 0.45–3.5 A line fits per temperature in params.",
+  "Typical leakage at 40 V: about 34 uA (25 °C) and 23 mA (125 °C) from Fig. 3; table maxima 0.3 mA (25 °C) and 15 mA (100 °C).",
+  "Fig. 8 gives derated operating TJ vs DC VR for RθJA = 22, 43, 63, 81 and 96 °C/W; Figs. 9–10 give transient thermal response (min pad and 1-inch pad); not digitized.",
+  "pdftotext renders µ as \"m\" and Ω as \"W\" in this onsemi PDF family; units here were checked against the rendered pages."
+ ]
+}
