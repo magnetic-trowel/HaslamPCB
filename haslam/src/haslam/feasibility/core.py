@@ -16,6 +16,7 @@ from shapely.ops import unary_union
 from haslam import hazards as H
 from haslam.board import kicad_file as K
 from haslam.route.critical_recheck import pad_poly
+from haslam.board.geom import arc_points
 
 from . import grids as G
 from .rules import BoardRules
@@ -77,7 +78,9 @@ def track_copper(board, copper, locked_only=False):
     for t in board.tracks:
         if t.layer not in copper or (locked_only and not t.locked):
             continue
-        pts = [t.start, t.mid, t.end] if t.mid is not None else [t.start, t.end]
+        # an arc as its polyline within TOL (inscribed: on the concave side it comes at most TOL closer to copper
+        # than the arc, which the gap test allows); its three points as two chords would cut the corner
+        pts = arc_points(t.start, t.mid, t.end, tol=TOL) if t.mid is not None else [t.start, t.end]
         g = LineString(pts).buffer(t.width / 2) if pts[0] != pts[-1] else Point(t.start).buffer(t.width / 2)
         out.append((g, t.layer, t.net, None, f"track {t.net}", "track", None))
     for v in board.vias:

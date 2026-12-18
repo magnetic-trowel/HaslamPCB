@@ -193,6 +193,23 @@ def test_only_locked_tracks_are_fixed_copper_of_a_routing_task(tmp_path):
     assert codes() == ["pad_spacing_below_clearance"]
 
 
+def test_a_locked_arc_is_measured_as_an_arc_not_as_its_chords(tmp_path):
+    """An arc is copper along its circle: as its three points joined by two chords it would come 0.29 mm closer
+    to a pad on its concave side than it does. Here the arc keeps 0.7 mm from the pad and its chords would not
+    keep the 0.2 mm clearance."""
+    h = 1.2 / math.sqrt(2) * 2          # the pad's corner 1.2 mm from the arc's centre along 45 degrees
+    b = write_board(tmp_path / "board.kicad_pcb", [("U1", 20, 20, True, [("1", 0, 0, h, h, "A", "rect")])],
+                    tracks=[("B", (40, 40), (41, 40), 0.2)])
+    arc = '\t(arc (locked yes) (start 22 20) (mid 20 22) (end 18 20) (width 0.2) (layer "F.Cu") (net 2))'
+    b.write_text(b.read_text().replace("\t(gr_rect", arc + "\n\t(gr_rect"))
+    from haslam.board import kicad_file as K
+    assert [t.mid is not None and t.locked for t in K.load(b).tracks] == [False, True]
+    assert check(b, movable="none")["findings"] == []
+    near = b.read_text().replace("(start 22 20) (mid 20 22) (end 18 20)", "(start 21.2 20) (mid 20 21.2) (end 18.8 20)")
+    b.write_text(near)                  # the arc itself 1.2 - 0.1 - 1.2 mm away: touching, a short
+    assert "input_short" in [f["code"] for f in check(b, movable="none")["findings"]]
+
+
 def test_an_npth_pad_with_a_ring_is_copper_of_no_net_and_one_without_is_not(tmp_path):
     """KiCad's PAD::IsOnCopperLayer: an NPTH pad larger than its hole has a copper ring (of no net); one no larger
     than its hole has none."""
