@@ -36,7 +36,7 @@ ARM_CPU_H = SPRINT_CPU_H / 2     # a sprint suite's cost per arm: the new arm an
 # a board can be a place task when its outline closes (the placer needs the area); route tasks need no more
 PLACEABLE = ("outline_shape.rectangular | outline_shape.rounded_rect | outline_shape.round_or_oval | "
              "outline_shape.curved | outline_shape.polygonal | outline_shape.complex")
-STORED_CONTROL = ("sprint-frontier", "sprint-quality")  # suites whose control runs are stored per weekly tag
+STORED_CONTROL = ("sprint-frontier", "sprint-quality")  # suites whose control runs sprints on one main share
 FIELDS = dict(sub="subtypes", kind="kinds", hit="hits", net="nhits")
 NOT_PARTS = ("mounting_hole", "graphic", "fiducial", "test_point", "mechanical", "net_tie")
 
