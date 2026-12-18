@@ -464,7 +464,13 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
             nets[name].reserve_mm = operating_copper.target({}, declared[name], thickness, 0.)
         if a > 0:
             ns = nets[name]
-            ns.width = max(width, power.target(ns))
+            # A/B arm (not for merge): the pre-#251 default for nets with no power policy, IPC-2221 at
+            # current_margin x I on 1 oz copper (haslam.route.power_copper.current_need)
+            if ns.power_limits:
+                ns.width = max(width, power.target(ns))
+            else:
+                from haslam.route.power_copper import current_need
+                ns.width = max(width, current_need(a))
 
     single = sorted(n for n, s in nets.items() if len(s.pins) < 2)
     if single:
