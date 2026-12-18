@@ -262,6 +262,13 @@ def _qfn_row(clearance, nets=("A", "B", "C", "D", "E"), far=True):
 def test_pins_no_legal_track_can_reach_block_with_the_relaxation_that_clears_them(tmp_path):
     parts, pro = _qfn_row(0.3)
     b = write_board(tmp_path / "board.kicad_pcb", parts, pro=pro)
+    # the pads 0.15 mm apart under 0.3 mm: that violation is the input's, so the pins it keeps out are reported
+    f = next(f for f in check(b, movable="none")["findings"] if f["code"] == "pins_cannot_escape")
+    assert f["severity"] == "warn" and f["evidence"]["from_input_violation"]
+    # the footprint's own pads legal by a rule of their own (a track is no pad of U1): the 0.3 mm stays between a
+    # track and the pads, and the pins it keeps out are the rules' doing
+    b.with_suffix(".kicad_dru").write_text('(version 1)\n(rule "U1 pads" (condition "A.Reference == \'U1\' && '
+                                           'B.Reference == \'U1\'") (constraint clearance (min 0.15mm)))\n')
     rep = check(b, movable="none")
     f = next(f for f in rep["findings"] if f["code"] == "pins_cannot_escape")
     # the middle three pins have neighbours on both sides; the end pins leave by their free side
@@ -271,6 +278,7 @@ def test_pins_no_legal_track_can_reach_block_with_the_relaxation_that_clears_the
     want = math.sqrt(0.275 ** 2 + r ** 2) - r
     c = next(x for x in f["relaxations"] if x["rule"] == "clearance")
     assert c["clears"] and want - 0.001 <= c["value"] <= want + 0.001      # to the micrometre, within TOL
+    assert not f["evidence"]["from_input_violation"]
     res = apply(b, {"changes": [{"rule": "dru", "text": c["kicad"]}]}, tmp_path / "relaxed")
     assert "pins_cannot_escape" not in _codes(check(res["board"], movable="none"))
     # the same part movable: its own pads stay fixed to each other, so the finding stands

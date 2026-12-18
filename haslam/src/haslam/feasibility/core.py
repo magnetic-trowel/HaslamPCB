@@ -522,13 +522,18 @@ def escape_findings(br, board, movable, outside, skip_refs=()):
             (B[3] is None or (B[3] not in movable and B[3] not in off))
 
     def obstacles(A, l, reach, item_of):
+        """[(geometry, clearance, legal)]: legal False where the item already breaks its own clearance to the pad
+        (a violation fixed in the input, which the spacing check reports)."""
         ns = by_layer.get(l, [])
         out = []
+        pa = _item(br, board, A)
         for j in trees[l].query(A[0], predicate="dwithin", distance=reach).tolist():
             B = items[ns[j]]
             if B is A or (B[2] and B[2] == A[2]) or not fixed_to(A, B) or _kicad_skips(board, A, B):
                 continue
-            out.append((B[0], br.clearance(item_of, _item(br, board, B), l)))
+            ib = _item(br, board, B)
+            legal = l != A[1] or A[0].distance(B[0]) >= br.clearance(pa, ib, l) - TOL
+            out.append((B[0], br.clearance(item_of, ib, l), legal))
         return out
 
     via_cache = {}
@@ -546,7 +551,8 @@ def escape_findings(br, board, movable, outside, skip_refs=()):
         w, wsrc = br.width_legal(A[2], A[1])
         r = w / 2
         tr = br.track_item(A[2], A[1], w)
-        obs = obstacles(A, A[1], r + r + cmax, tr)
+        obs3 = obstacles(A, A[1], r + r + cmax, tr)
+        obs = [(g, c) for g, c, _ in obs3]
         if not obs or min(A[0].distance(g) - c for g, c in obs) >= r:
             continue            # every point of the pad's edge leaves room for the track
         if _touch_free(A[0], obs, r):
@@ -556,13 +562,18 @@ def escape_findings(br, board, movable, outside, skip_refs=()):
         if D is None:
             D = via_cache[A[2]] = br.via_min(A[2])[0]
         vi = br.via_item(A[2])
-        vobs = [o for l in copper if l in trees for o in obstacles(A, l, D + cmax, vi)]
-        if _touch_free(A[0], vobs, D / 2):
+        vobs3 = [o for l in copper if l in trees for o in obstacles(A, l, D + cmax, vi)]
+        if _touch_free(A[0], [(g, c) for g, c, _ in vobs3], D / 2):
             continue
-        blocked.setdefault(fi, []).append(dict(A=A, w=w, wsrc=wsrc, obs=obs, gap=min(A[0].distance(g) for g, _ in obs),
-                                               need=max(c for _, c in obs)))
+        # where only copper that already breaks its clearance to this pad (fixed in the input: an import defect, a
+        # footprint drawn too tight) keeps the track and the via out, the pin follows from the input's own violation
+        inherited = _touch_free(A[0], [(g, c) for g, c, ok_ in obs3 if ok_], r) or \
+            _touch_free(A[0], [(g, c) for g, c, ok_ in vobs3 if ok_], D / 2)
+        blocked.setdefault((fi, inherited), []).append(dict(A=A, w=w, wsrc=wsrc, obs=obs,
+                                                            gap=min(A[0].distance(g) for g, _ in obs),
+                                                            need=max(c for _, c in obs)))
     out = []
-    for fi, pins in sorted(blocked.items()):
+    for (fi, inherited), pins in sorted(blocked.items()):
         fp = board.footprints[fi]
 
         def ok(wx=None, cx=None):
@@ -594,13 +605,17 @@ def escape_findings(br, board, movable, outside, skip_refs=()):
         worst = min(pins, key=lambda p: p["gap"])
         names = [p["A"][4] for p in pins]
         out.append(finding(
-            "pins_cannot_escape", "block", "manufacturing",
+            "pins_cannot_escape", "warn" if inherited else "block", "manufacturing",
             f"{len(pins)} pin(s) of {fp.ref} cannot be reached under the board's rules: the narrowest legal track "
             f"({worst['w']:.3f} mm, {worst['wsrc']}) cannot touch the pad and keep the required clearance (up to "
             f"{c_cur:.3f} mm) from the neighbouring pads ({worst['gap']:.4f} mm away), and no through via of the "
-            f"smallest legal size fits beside or in it. No router can connect them without a DRC error.",
+            f"smallest legal size fits beside or in it. No router can connect them without a DRC error."
+            + (" It follows from fixed copper that already breaks its clearance to these pads in the input (reported "
+               "by the spacing check): a defect of the input, reported, not a stop; no layout of it can be clean."
+               if inherited else ""),
             names, dict(ref=fp.ref, pins=len(pins), names=names[:20], width=round(w_cur, 4),
-                        width_source=worst["wsrc"], clearance=round(c_cur, 4), nearest_gap=round(worst["gap"], 4)),
+                        width_source=worst["wsrc"], clearance=round(c_cur, 4), nearest_gap=round(worst["gap"], 4),
+                        from_input_violation=inherited),
             relax, fix="relax the track width or clearance near the part (relaxations), or change the footprint, "
                        "then check again"))
     return out
