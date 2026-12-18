@@ -1082,8 +1082,9 @@ def exp_task_id(e, bid, kind):
     if spec is None or _BOARD_SHAS[bid] is None:
         return None
     ov = override_of(e, bid)
-    return ident(dict(board_sha256=_BOARD_SHAS[bid], task_spec=spec, kind=kind, kicad=e["kicad"],
-                      **({"constraint_override": ov["sha256"]} if ov else {})))
+    # the same recipe task_recipe_of gives the job's preparation, or the job's runs never count as the experiment's
+    return ident(task_recipe_of(dict(pcb_sha256=_BOARD_SHAS[bid], task_spec=spec), dict(corpus_rows().get(bid) or {},
+                                constraint_override=ov), kind, e["kicad"]))
 
 
 def override_of(e, bid):
