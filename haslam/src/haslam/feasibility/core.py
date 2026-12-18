@@ -75,21 +75,21 @@ def track_copper(board, copper, locked_only=False):
     ones, the copper a routing task keeps (haslam.route.bridge exports them as fixed wiring; unlocked tracks and
     vias are wiring the router may rip up and lay again)."""
     out = []
-    for t in board.tracks:
+    for ti, t in enumerate(board.tracks):
         if t.layer not in copper or (locked_only and not t.locked):
             continue
         # an arc as its polyline within TOL (inscribed: on the concave side it comes at most TOL closer to copper
         # than the arc, which the gap test allows); its three points as two chords would cut the corner
         pts = arc_points(t.start, t.mid, t.end, tol=TOL) if t.mid is not None else [t.start, t.end]
         g = LineString(pts).buffer(t.width / 2) if pts[0] != pts[-1] else Point(t.start).buffer(t.width / 2)
-        out.append((g, t.layer, t.net, None, f"track {t.net}", "track", None))
-    for v in board.vias:
+        out.append((g, t.layer, t.net, None, f"track {t.net}", "track", ti))
+    for vi, v in enumerate(board.vias):
         if locked_only and not v.locked:
             continue
         g = Point(v.x, v.y).buffer(v.size / 2)
         for l in v.layers:
             if l in copper:
-                out.append((g, l, v.net, None, f"via {v.net}", "via", None))
+                out.append((g, l, v.net, None, f"via {v.net}", "via", vi))
     return out
 
 
@@ -181,43 +181,23 @@ def _relax(br, rule, value, param, **extra):
     return r
 
 
-def _input_report(br):
-    """The input's own DRC report (drc.json beside the board: haslambench prepare writes it), as {pad uuid pair}
-    of the violations it lists; None where there is none."""
-    p = br.path.with_name("drc.json")
-    try:
-        rep = json.loads(p.read_text())
-    except (OSError, ValueError):
-        return None
-    out = set()
-    for v in rep.get("violations", []):
-        us = [i.get("uuid") for i in v.get("items", [])]
-        if len(us) == 2 and all(us):
-            out.add(frozenset(us))
-    return out
+def _uuid(board, it):
+    """The uuid the board file gives a copper item ('' when it has none)."""
+    kind, k = it[5], it[6]
+    if kind == "pad":
+        return board.footprints[it[3]].pads[k].uuid
+    return (board.tracks if kind == "track" else board.vias)[k].uuid if k is not None else ""
 
 
-def _listed(board, listed, gs):
-    """The pairs gs that the input's own DRC report lists (both items' uuids in one violation): a scorer that takes
-    the input's violations off an output's (haslambench score 16: the same type between the same items) does not
-    count them against a method. Pairs it does not list (a report that stops at a cap, copper other than pads)
-    stay the method's. Without a report none is known to be listed."""
-    if listed is None:
-        return []
-    out = []
-    for g in gs:
-        if g[2][5] == "pad" and g[3][5] == "pad":
-            ua = board.footprints[g[2][3]].pads[g[2][6]].uuid
-            ub = board.footprints[g[3][3]].pads[g[3][6]].uuid
-            if ua and ub and frozenset((ua, ub)) in listed:
-                out.append(g)
-    return out
-
-
-def _sev(board, listed, gs):
-    """block unless the input's own DRC report lists every pair: those are violations a scorer takes off an output's
-    (_listed), reported (warn), not a stop: no layout removes them and none is judged by them."""
-    return "warn" if len(_listed(board, listed, gs)) == len(gs) else "block"
+def _sev(board, gs):
+    """The severity of pairs of copper the task fixes relative to each other. Such a violation is in the input by
+    construction, so KiCad's DRC of the input lists it, and a scorer that takes the input's violations off an
+    output's (haslambench score 16: the same type between the same items by uuid) counts none of them against a
+    layout. They are reported (warn), not a stop: no layout removes them, and for a user's board they are a defect
+    to fix in the source, not a reason to refuse the run. They block only where that match cannot exist: an item
+    without a uuid in the file (KiCad gives it a new one at every load). Where a DRC report stops listing a type at
+    its cap, the scorer records what it cannot inherit itself (haslambench score.blocking_errors)."""
+    return "block" if any(not _uuid(board, g[2]) or not _uuid(board, g[3]) for g in gs) else "warn"
 
 
 def spacing_findings(br, board, movable):
@@ -235,7 +215,6 @@ def spacing_findings(br, board, movable):
             (B[3] is None or (B[3] not in movable and B[3] not in off))
     gaps = _gaps(br, board, items, fixed)
     out = []
-    listed = _input_report(br)
     touch_fp = [g for g in gaps if g[0] <= TOL and g[2][3] is not None and g[2][3] == g[3][3]]
     touch_in = [g for g in gaps if g[0] <= TOL and not (g[2][3] is not None and g[2][3] == g[3][3])]
     close = [g for g in gaps if g[0] > TOL]
@@ -255,7 +234,7 @@ def spacing_findings(br, board, movable):
     if touch_fp:
         refs = sorted({board.footprints[g[2][3]].ref for g in touch_fp})
         out.append(finding(
-            "footprint_pads_overlap", _sev(board, listed, touch_fp), "data",
+            "footprint_pads_overlap", _sev(board, touch_fp), "data",
             f"{len(touch_fp)} pair(s) of pads of different nets overlap inside one footprint ({', '.join(refs[:6])}"
             f"{'...' if len(refs) > 6 else ''}): a short in the footprint itself, typically an import defect "
             f"(a converted footprint whose pads were placed on top of each other). No layout can separate them.",
@@ -263,7 +242,7 @@ def spacing_findings(br, board, movable):
             fix="correct the footprint (pad positions or layers) or its pads' nets in the source; then check again"))
     if touch_in:
         out.append(finding(
-            "input_short", _sev(board, listed, touch_in), "electrical",
+            "input_short", _sev(board, touch_in), "electrical",
             f"{len(touch_in)} pair(s) of fixed copper items of different nets already touch in the input (parts the "
             f"task does not move, or copper it keeps): a short no routing removes.",
             objs(touch_in), dict(pairs=len(touch_in), where=where(touch_in)),
@@ -284,15 +263,15 @@ def spacing_findings(br, board, movable):
             relax.append(_relax(br, "clearance", _um(v), "space", scope=f"inside footprint {ref}",
                                 kicad=f"(rule \"{ref} pads\" (condition \"A.Reference == '{ref}' && B.Reference == '{ref}'\") "
                                       f"(constraint clearance (min {_um(v)}mm)))"))
-        sev = _sev(board, listed, close) if counted else "info"
+        sev = _sev(board, close) if counted else "info"
         out.append(finding(
             "pad_spacing_below_clearance", sev, "manufacturing",
             f"{len(close)} pair(s) of fixed copper items of different nets are closer than the clearance the rules "
             f"require (up to {req:.3f} mm): gaps from {gmin:.4f} mm, median {gmed:.4f} mm"
             + (f"; {len(intra)} of them inside one footprint" if intra else "")
             + (". Whatever the router does, KiCad's DRC reports them; under these rules the board cannot pass"
-               + (" (the input's own DRC report lists every one: a scorer that takes the input's violations off "
-                  "counts none against a layout)" if sev == "warn" else "") + "."
+               + (" (fixed in the input, so the input's own DRC has them too: a scorer that takes the input's "
+                  "violations off counts none against a layout)" if sev == "warn" else "") + "."
                if counted else ". The project does not count clearance as an error, so they do not fail its DRC."),
             objs(close), dict(pairs=len(close), min_gap=round(gmin, 4), median_gap=round(gmed, 4),
                               required=round(req, 4), inside_one_footprint=len(intra), where=where(close),

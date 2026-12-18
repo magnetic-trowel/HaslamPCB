@@ -58,17 +58,30 @@ def write_board(path, parts, nlayers=2, pro=None, size=(60, 60), tracks=()):
     return path
 
 
+def _no_uuids(b):
+    """The board without its items' uuids (an import that gives none): KiCad makes new ones at each load, so no scorer
+    can match a violation of theirs between the input and an output."""
+    b.write_text(re.sub(r' \(uuid "1[0-9-]*"\)', "", b.read_text()))
+    return b
+
+
 def _codes(rep, severity=None):
     return [f["code"] for f in rep["findings"] if severity is None or f["severity"] == severity]
 
 
 # ----------------------------------------------------------------------------- check 1 and 4: spacing, integrity
-def test_fixed_pads_closer_than_the_clearance_block_with_the_relaxation(tmp_path):
-    # two locked parts whose pads are 0.15 mm apart under a 0.2 mm clearance: no router can separate them
+def test_fixed_pads_closer_than_the_clearance_are_inherited_and_block_only_without_uuids(tmp_path):
+    # two locked parts whose pads are 0.15 mm apart under a 0.2 mm clearance: no router can separate them, so the
+    # input's own DRC has the violation and a scorer takes it off every output's: a warning with the relaxation
     b = write_board(tmp_path / "board.kicad_pcb", [
         ("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")]),
         ("R2", 11.15, 10, True, [("1", 0, 0, 1, 1, "B", "rect")])])
     rep = check(b, movable="none")
+    assert not rep["blocked"] and _codes(rep, "warn") == ["pad_spacing_below_clearance"]
+    assert any(h["code"] == "feasibility_pad_spacing_below_clearance" and h["severity"] == "warn"
+               for h in rep["hazards"])
+    # pads without uuids: no scorer can match the input's violation to an output's, so no layout can be clean
+    rep = check(_no_uuids(b), movable="none")
     assert rep["blocked"] and _codes(rep, "block") == ["pad_spacing_below_clearance"]
     f = rep["findings"][0]
     assert f["proof"] and f["needs_decision"]
@@ -87,11 +100,11 @@ def test_pads_inside_one_footprint_are_fixed_even_when_it_moves(tmp_path):
         ("U1", 10, 10, False, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect")])])
     rep = check(b, movable="unlocked")
     f = next(f for f in rep["findings"] if f["code"] == "pad_spacing_below_clearance")
-    assert f["severity"] == "block" and f["evidence"]["inside_one_footprint"] == 1
+    assert f["severity"] == "warn" and f["evidence"]["inside_one_footprint"] == 1
     r = next(r for r in f["relaxations"] if r.get("scope") == "inside footprint U1")
     # the proposed custom rule, applied, admits the footprint's own pads (KiCad's syntax, as haslam resolves it)
     res = apply(b, {"changes": [{"rule": "dru", "text": r["kicad"]}]}, tmp_path / "relaxed")
-    assert not check(res["board"], movable="unlocked")["blocked"]
+    assert check(res["board"], movable="unlocked")["findings"] == []
 
 
 def test_clearance_the_project_does_not_count_is_not_a_stop(tmp_path):
@@ -108,9 +121,10 @@ def test_overlapping_pads_of_one_footprint_are_an_import_defect(tmp_path):
     b = write_board(tmp_path / "board.kicad_pcb", [
         ("P1", 10, 10, True, [("A1", 0, 0, 0.6, 2, "X", "rect"), ("B1", 0, 0.5, 0.6, 2, "Y", "rect")])])
     rep = check(b, movable="none")
-    assert "footprint_pads_overlap" in _codes(rep, "block")
+    assert "footprint_pads_overlap" in _codes(rep, "warn") and not rep["blocked"]
     f = next(f for f in rep["findings"] if f["code"] == "footprint_pads_overlap")
     assert f["category"] == "data" and f["evidence"]["footprints"] == ["P1"]
+    assert "footprint_pads_overlap" in _codes(check(_no_uuids(b), movable="none"), "block")
 
 
 def test_fixed_copper_that_touches_is_a_short_in_the_input(tmp_path):
@@ -118,8 +132,9 @@ def test_fixed_copper_that_touches_is_a_short_in_the_input(tmp_path):
         ("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")]),
         ("R2", 10.9, 10, True, [("1", 0, 0, 1, 1, "B", "rect")])])
     rep = check(b, movable="none")
-    assert "input_short" in _codes(rep, "block")
-    assert not check(b, movable="unlocked")["blocked"] or "input_short" not in _codes(check(b, movable=["R1", "R2"]))
+    assert "input_short" in _codes(rep, "warn") and not rep["blocked"]
+    assert "input_short" not in _codes(check(b, movable=["R1", "R2"]))
+    assert "input_short" in _codes(check(_no_uuids(b), movable="none"), "block")
 
 
 def test_same_net_pads_are_not_findings_and_pads_of_no_net_are(tmp_path):
@@ -162,24 +177,23 @@ def test_pads_kicad_does_not_check_against_each_other_are_not_findings(tmp_path)
     assert check(b, movable="none")["findings"] == []
 
 
-def test_fixed_copper_the_inputs_own_drc_report_lists_is_reported_not_a_stop(tmp_path):
-    """A scorer that takes the input's own violations off an output's (haslambench score 16: same type, same items by
-    uuid) counts none of them against a layout: listed in drc.json beside the input, they are a warning; a pair the
-    report does not list (it stops at a cap) still blocks."""
+def test_fixed_copper_is_judged_from_the_board_alone_not_from_a_report_beside_it(tmp_path):
+    """Fixed copper is in the input by construction: the severity comes from the board (every item has a uuid a
+    scorer can match), the same with a DRC report beside it or none (a user's board, or a stage's intermediate board,
+    has none). An item without a uuid, a pad or a locked track, makes the pairs it is in a stop."""
     b = write_board(tmp_path / "board.kicad_pcb", [
-        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect"),
-                              ("3", 0.8, 0, 0.3, 1, "C", "rect")])])
-    from haslam.board import kicad_file as K
-    pads = K.load(b).footprints[0].pads
-    assert all(p.uuid for p in pads)
-    item = lambda p: dict(description=f"Pad {p.number} of U1", uuid=p.uuid)
-    rep = lambda prs: dict(violations=[dict(type="clearance", severity="error", items=[item(a), item(c)]) for a, c in prs])
-    sev = lambda: [f["severity"] for f in check(b, movable="none")["findings"] if f["code"] == "pad_spacing_below_clearance"]
-    assert sev() == ["block"]                                                    # no report
-    (tmp_path / "drc.json").write_text(json.dumps(rep([(pads[0], pads[1])])))
-    assert sev() == ["block"]                                                    # 2-3 not listed
-    (tmp_path / "drc.json").write_text(json.dumps(rep([(pads[0], pads[1]), (pads[2], pads[1])])))
-    assert sev() == ["warn"]
+        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect")])],
+        tracks=[("C", (12, 8), (12, 12), 0.2)])
+    b.write_text(b.read_text().replace("(segment (start 12 8)", '(segment (locked yes) (uuid "20000000-0000-0000-0000-000000000001") (start 12 8)'))
+    sev = lambda: sorted((f["code"], f["severity"]) for f in check(b, movable="none")["findings"])
+    assert sev() == [("pad_spacing_below_clearance", "warn")]
+    (tmp_path / "drc.json").write_text(json.dumps(dict(violations=[])))       # a report that lists nothing
+    assert sev() == [("pad_spacing_below_clearance", "warn")]
+    # the locked track 0.2 mm from U1.2 without a uuid: its pair blocks, U1's own pair stays as it was
+    b.write_text(b.read_text().replace("(segment (locked yes) (uuid \"20000000-0000-0000-0000-000000000001\") (start 12 8)",
+                                       "(segment (locked yes) (start 10.75 8)").replace("(end 12 12)", "(end 10.75 12)"))
+    f = next(f for f in check(b, movable="none")["findings"] if f["code"] == "pad_spacing_below_clearance")
+    assert f["severity"] == "block" and f["evidence"]["pairs"] == 2
 
 
 def test_only_locked_tracks_are_fixed_copper_of_a_routing_task(tmp_path):
@@ -311,10 +325,11 @@ def test_reference_closer_than_the_task_clearance_is_a_marked_warning(tmp_path):
 
 # ----------------------------------------------------------------------------- the stop and the override loop
 def _blocked_board(tmp_path):
+    # fixed pads 0.15 mm apart under a 0.2 mm clearance, without uuids: no scorer can inherit the violation
     (tmp_path / "in").mkdir()
-    return write_board(tmp_path / "in" / "board.kicad_pcb", [
+    return _no_uuids(write_board(tmp_path / "in" / "board.kicad_pcb", [
         ("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")]),
-        ("R2", 11.15, 10, True, [("1", 0, 0, 1, 1, "B", "rect")])])
+        ("R2", 11.15, 10, True, [("1", 0, 0, 1, 1, "B", "rect")])]))
 
 
 def test_gate_stops_with_the_findings_beside_the_output(tmp_path):
