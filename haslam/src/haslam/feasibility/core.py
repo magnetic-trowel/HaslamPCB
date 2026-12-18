@@ -468,6 +468,144 @@ def grid_findings(br, board, outside_nets, zone_nets):
     return out, info
 
 
+def _escape_need(board, outside, fi, pad):
+    """Whether a pad must be reached by copper laid in the task: its net has copper outside its footprint, or another
+    pad of the footprint with another number."""
+    if not pad.net:
+        return False
+    if pad.net in outside.get(fi, ()):
+        return True
+    return any(q.net == pad.net and q.number != pad.number for q in board.footprints[fi].pads)
+
+
+def _touch_free(P, obstacles, r):
+    """Whether some disc of radius r touches the pad P while every obstacle (geometry, clearance) keeps its
+    clearance: the region within r of P less the regions within r + clearance of each obstacle is not empty. A
+    track of width 2r (or a via of diameter 2r) that reaches P has its end in that region, so where it is empty no
+    copper laid under these rules can reach P."""
+    region = P.buffer(r)
+    if not obstacles:
+        return True
+    cut = unary_union([g.buffer(r + c - TOL) for g, c in obstacles])
+    return not region.difference(cut).is_empty and region.difference(cut).area > TOL * TOL
+
+
+def escape_findings(br, board, movable, outside, skip_refs=()):
+    """Check 5: pins no copper can reach under the board's own rules. A pad of net N that must be reached (its net
+    has copper elsewhere) is reached by a track (on one of its layers) or a through via touching it. The narrowest
+    track the rules allow (the board minimum or a custom track_width rule) has to touch the pad while keeping, from
+    every copper item of another net fixed relative to it (the footprint's own pads; on a part that does not move,
+    every fixed item), the clearance the rules require between a track of N and that item (net classes, custom
+    rules). Where no point allows that, and no through via of the smallest legal size fits either, the pin cannot be
+    connected without a DRC error, whatever the router does. It is the same physics as the ball-grid check (pitch,
+    pad size, track width, clearances) for every part: fine-pitch leaded parts, QFNs, connectors. Parts whose grid
+    finding already stops the board are left to it; pads whose net has a zone on the layer are left out (the pour
+    may reach them)."""
+    copper = br.copper
+    items = pad_copper(board, copper, off_board=True) + track_copper(board, copper, locked_only=True)
+    off = {fi for fi, fp in enumerate(board.footprints) if not fp.on_board}
+    by_layer = {}
+    for n, it in enumerate(items):
+        by_layer.setdefault(it[1], []).append(n)
+    trees = {l: STRtree([items[n][0] for n in ns]) for l, ns in by_layer.items()}
+    zones = {}
+    for z in board.zones:
+        if z.net:
+            for l in z.layers:
+                zones.setdefault(l, set()).add(z.net)
+    cmax = _cmax(br)
+
+    def fixed_to(A, B):
+        if A[3] is not None and A[3] == B[3]:
+            return True
+        return (A[3] is None or (A[3] not in movable and A[3] not in off)) and \
+            (B[3] is None or (B[3] not in movable and B[3] not in off))
+
+    def obstacles(A, l, reach, item_of):
+        ns = by_layer.get(l, [])
+        out = []
+        for j in trees[l].query(A[0], predicate="dwithin", distance=reach).tolist():
+            B = items[ns[j]]
+            if B is A or (B[2] and B[2] == A[2]) or not fixed_to(A, B) or _kicad_skips(board, A, B):
+                continue
+            out.append((B[0], br.clearance(item_of, _item(br, board, B), l)))
+        return out
+
+    via_cache = {}
+    blocked = {}
+    for A in items:
+        if A[5] != "pad":
+            continue
+        fi, k = A[3], A[6]
+        fp = board.footprints[fi]
+        if fp.ref in skip_refs:
+            continue
+        pad = fp.pads[k]
+        if not _escape_need(board, outside, fi, pad) or A[2] in zones.get(A[1], ()):
+            continue
+        w, wsrc = br.width_legal(A[2], A[1])
+        r = w / 2
+        tr = br.track_item(A[2], A[1], w)
+        obs = obstacles(A, A[1], r + r + cmax, tr)
+        if not obs or min(A[0].distance(g) - c for g, c in obs) >= r:
+            continue            # every point of the pad's edge leaves room for the track
+        if _touch_free(A[0], obs, r):
+            continue
+        # a through via touching the pad (in it or beside it), clear of the copper on every layer
+        D = via_cache.get(A[2])
+        if D is None:
+            D = via_cache[A[2]] = br.via_min(A[2])[0]
+        vi = br.via_item(A[2])
+        vobs = [o for l in copper if l in trees for o in obstacles(A, l, D + cmax, vi)]
+        if _touch_free(A[0], vobs, D / 2):
+            continue
+        blocked.setdefault(fi, []).append(dict(A=A, w=w, wsrc=wsrc, obs=obs, gap=min(A[0].distance(g) for g, _ in obs),
+                                               need=max(c for _, c in obs)))
+    out = []
+    for fi, pins in sorted(blocked.items()):
+        fp = board.footprints[fi]
+
+        def ok(wx=None, cx=None):
+            for p in pins:
+                ob = p["obs"] if cx is None else [(g, min(c, cx)) for g, c in p["obs"]]
+                if not _touch_free(p["A"][0], ob, (p["w"] if wx is None else min(wx, p["w"])) / 2):
+                    return False
+            return True
+        w_cur = max(p["w"] for p in pins)
+        c_cur = max(p["need"] for p in pins)
+        relax = []
+        v = _search(lambda x: ok(wx=x), w_cur, br.floor["track"])
+        relax.append(_relax(br, "track width", v, "track", scope=f"tracks in {fp.ref}'s courtyard", clears=v is not None,
+                            kicad=(f"(rule \"{fp.ref} pin tracks\" (condition \"A.insideCourtyard('{fp.ref}')\") "
+                                   f"(constraint track_width (min {v}mm)))") if v is not None else None,
+                            note=None if v is not None else f"not even at {br.prof['name']}'s finest track ({br.floor['track']} mm)"))
+        v = _search(lambda x: ok(cx=x), c_cur, max(br.floor["space"], 0.0))
+        relax.append(_relax(br, "clearance", v, "space", scope=f"copper in {fp.ref}'s courtyard", clears=v is not None,
+                            kicad=(f"(rule \"{fp.ref} pin clearance\" (condition \"A.insideCourtyard('{fp.ref}') || "
+                                   f"B.insideCourtyard('{fp.ref}')\") (constraint clearance (min {v}mm)))") if v is not None else None,
+                            note=None if v is not None else f"not even at {br.prof['name']}'s finest clearance ({br.floor['space']} mm)"))
+        from haslam.route import fab as F
+        for cls, lim in F.classes(br.prof, br.nlay):
+            if ok(wx=lim["track"], cx=lim["space"]):
+                relax.append(dict(rule=f"{br.prof['name']}'s {cls} class in {fp.ref}'s courtyard (track {lim['track']}, "
+                                       f"space {lim['space']} mm)", value=dict(w=lim["track"], c=lim["space"]),
+                                  fab=br.prof["name"], fab_class=cls, fab_cost=lim.get("cost"), clears=True))
+                break
+        worst = min(pins, key=lambda p: p["gap"])
+        names = [p["A"][4] for p in pins]
+        out.append(finding(
+            "pins_cannot_escape", "block", "manufacturing",
+            f"{len(pins)} pin(s) of {fp.ref} cannot be reached under the board's rules: the narrowest legal track "
+            f"({worst['w']:.3f} mm, {worst['wsrc']}) cannot touch the pad and keep the required clearance (up to "
+            f"{c_cur:.3f} mm) from the neighbouring pads ({worst['gap']:.4f} mm away), and no through via of the "
+            f"smallest legal size fits beside or in it. No router can connect them without a DRC error.",
+            names, dict(ref=fp.ref, pins=len(pins), names=names[:20], width=round(w_cur, 4),
+                        width_source=worst["wsrc"], clearance=round(c_cur, 4), nearest_gap=round(worst["gap"], 4)),
+            relax, fix="relax the track width or clearance near the part (relaxations), or change the footprint, "
+                       "then check again"))
+    return out
+
+
 def reference_findings(br, ref_board):
     """Check 3: where the human layout is closer than the task's clearance, and the gap it uses."""
     copper = br.copper
@@ -680,6 +818,8 @@ def check(board_path, reference=None, fab=None, movable="unlocked", board=None, 
     if g:
         rep["findings"] += g[0]
         rep["grids"] = g[1]
+    stopped = {f["evidence"].get("ref") for f in (g[0] if g else []) if f["severity"] == "block"}
+    rep["findings"] += timed("escape", escape_findings, br, board, mov, outside, stopped) or []
     rep["findings"] += timed("vias", via_findings, br, board) or []
     rep["findings"] += timed("density", density_findings, br, board, mov) or []
     if reference:
