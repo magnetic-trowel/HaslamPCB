@@ -34,7 +34,8 @@ docs/topics/physics/fields-si-emi.md section 5):
    one median connection long, against the minimum spanning tree demand crossing it), then budgets exceeded, then
    budgets spent (each rail routed as a track: its drop over its loads' supply tolerance; each signal that changes
    between a ground and a power plane: its return's dV over its receivers' noise margin). A plane takes a routing
-   layer, and on a dense board the connections it costs outweigh the return paths it gives.
+   layer, and on a dense board the connections it costs outweigh the return paths it gives; no plane is taken only
+   when its lead is larger than the estimate's measured uncertainty (ROOM_SIGMA).
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
    layers in the room the routing left (R27: the pour becomes the return plane where it is stitched and continuous),
    below every other zone; KiCad's fill keeps the clearances. It comes after routing: a pour drawn first is cut into
@@ -87,6 +88,14 @@ IO_STANDARDS = {
     1.5: (1.4, 1.6, 0.15, "JESD8-11 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
     1.2: (1.14, 1.26, 0.12, "JESD8-12 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
 }
+
+# routing_room's uncertainty on the difference of two estimates (no plane against the best plane configuration):
+# its error, actual minus estimated difference in open connections, scales as sqrt(sum of the two estimates)
+# (counting noise of the overflowing connections), with this factor: the median absolute standardised error over 79
+# plane-choice30-e1a2 runs (30 four-layer boards, route and joint-fixed, seeds 0-1, both estimates > 0) over the
+# normal distribution's median absolute deviation (0.6745): 1.732 / 0.6745. Plain mean error is dominated by
+# router outliers (rms 24.9) and is no estimate of the spread.
+ROOM_SIGMA = 2.568
 
 DEFAULTS = dict(
     inner="choose",          # inner layers made planes before routing: "choose" (plane_choice: no plane, two ground
@@ -546,8 +555,10 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
       supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
     - reference changes (ground and power planes only; with ground planes on both, return_vias gives each change a
       return via within return_path's tolerance): _reference_changes;
-    - "none" has no reference plane to price return paths against; its exceeded and spent are unbounded, so it
-      wins only on fewer open connections.
+    - "none" has no reference plane to price return paths against, so it is taken only when it leaves fewer
+      connections open than the best plane configuration by more than routing_room's uncertainty on that
+      difference (ROOM_SIGMA x sqrt(sum of the two estimates)); a plane costs a routing layer but gives every
+      signal its return, and an estimate's lead within its own error is no evidence the routing layer is needed.
     A budget's spend u = spend / budget; exceeded counts max(0, u - 1)."""
     drops, dwhy = rail_drops(path, board, brief)
     u_rail, heads = {}, {}
@@ -583,10 +594,20 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
         detail[k] = dict(open=round(room["open"], 2), bin_mm=room["bin_mm"], connections=room["connections"], **info)
     if not score:
         return dict(planes=[], name="none"), dict(why=dwhy or "no candidate")
-    pick = min(score, key=lambda k: (score[k], k != "gnd"))
+    planed = [k for k in score if k != "none"]
+    pick = min(planed, key=lambda k: (score[k], k != "gnd")) if planed else "none"
+    lead = sigma = None
+    if "none" in score and planed:
+        # no plane only when it leads the best plane configuration by more than routing_room's uncertainty on a
+        # difference of two estimates (ROOM_SIGMA x sqrt of their sum)
+        o_n, o_p = detail["none"]["open"], detail[pick]["open"]
+        lead, sigma = o_p - o_n, ROOM_SIGMA * math.sqrt(o_n + o_p)
+        if lead > sigma:
+            pick = "none"
     planes = cands[pick][0]
     return dict(planes=planes, name=pick), dict(choice=pick, rails=heads, rails_why=dwhy,
-                                                 score={k: list(v) for k, v in score.items()}, detail=detail)
+                                                 score={k: list(v) for k, v in score.items()}, detail=detail,
+                                                 none_lead=lead, none_sigma=None if sigma is None else round(sigma, 2))
 
 
 def _via_dia(board, net):

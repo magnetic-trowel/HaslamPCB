@@ -172,7 +172,12 @@ def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatc
     # a +5V plane that leaves connections open loses to a +3V3 plane; no plane wins only on fewer open
     room[("+5V", "GND")] = 3.0
     assert R.plane_choice("x", b, {}, "GND", free)[0]["name"] == "gnd-pwr:+3V3"
+    # no plane needs a lead over the best plane configuration beyond the estimate's uncertainty
     room.update({("+3V3", "GND"): 3.0, ("GND",): 3.0})
+    cfg, why = R.plane_choice("x", b, {}, "GND", free)
+    assert cfg["name"] == "gnd-pwr:+5V" and why["none_lead"] == 3.0
+    assert why["none_sigma"] == pytest.approx(R.ROOM_SIGMA * 3.0 ** 0.5, abs=0.01)
+    room.update({("+5V", "GND"): 30.0, ("+3V3", "GND"): 30.0, ("GND",): 30.0})
     assert R.plane_choice("x", b, {}, "GND", free)[0] == dict(planes=[], name="none")
     # gnd-pwr mode: the rail by the same objective, never "none"
     assert R.plane_choice("x", b, {}, "GND", free, mode="gnd-pwr")[0]["name"] == "gnd-pwr:+5V"
