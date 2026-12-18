@@ -1,0 +1,780 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS54",
+ "manufacturer": "MDD (Microdiode Semiconductor)",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 5 A Schottky barrier rectifier in SMA (DO-214AC), MDD; JLCPCB Basic part C22452. Lower VF than the 3 A SS34 (0.31 V vs 0.44 V typical at 1 A) at the cost of 2× capacitance and higher leakage; TJ max 125 °C; family curves only.",
+ "family": "MDD SS52 thru SS5200 (SMA, 5 A, 20–200 V); SS54 = 40 V member",
+ "variants": [
+  "MDD SS52/SS53 (20/30 V) share the SS54 VF, IR, Cj and TJ cells",
+  "MDD SS54B/SS54C (SMB/SMC) are separate datasheets, not covered here"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3d29bdcdc3c46ec127d6db22edd72e83.pdf",
+   "revision": "MDD SS52 THRU SS5200, Rev:2024A4 (PDF ModDate 2024-09-30); LCSC mirror of the maker datasheet",
+   "retrieved": "2026-12-18",
+   "sha256": "d90558a8db9d6ea0e8712c740ffea6d9c106544653faf724af75f1ab276dee66"
+  },
+  {
+   "id": "lcsc",
+   "kind": "web",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101107_MDD-Microdiode-Semiconductor-SS54_C22452.pdf",
+   "revision": "LCSC datasheet page for C22452 (HTML viewer linking the PDF above), as retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "01e56b3836ec248c5fbdebf75b4284b42d52f8b726d218f36afa02c2963aff6e"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C22452",
+   "revision": "JLCPCB assembly parts search API response for keyword SS54 (Basic only), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "bacee9a001a86d47dc7bb44814eac25389fffa02629ea269505c8953e7658a49"
+  }
+ ],
+ "package": {
+  "name": "SMA (JEDEC DO-214AC), MDD outline",
+  "body_mm": [
+   4.5,
+   2.8,
+   2.45
+  ],
+  "pins": {
+   "1": "K (cathode, colour band end)",
+   "2": "A (anode)"
+  },
+  "note": "MDD p.1 outline (min/max, same drawing as the SS32 series): body length 3.80–4.50, body width 2.30–2.80, height 1.85–2.45, overall length 4.70–5.30, lead width 1.30–1.70, lead foot 0.75–1.55 mm; body_mm lists the maxima. No recommended land pattern is given; pin numbers are assigned here (cathode = 1). The onsemi SMA land in parts/diode/MBRA340T3G.json (2.0 × 2.0 mm pads at ±2.0 mm) fits this outline."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "maximum repetitive peak reverse voltage, 25 °C ambient",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VRRM, SS54 column"
+  },
+  "vr_rms_V": {
+   "max": 28,
+   "cond": "maximum RMS voltage",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VRMS, SS54 column"
+  },
+  "vr_dc_V": {
+   "max": 40,
+   "cond": "maximum DC blocking voltage",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VDC, SS54 column"
+  },
+  "if_avg_A": {
+   "max": 5.0,
+   "cond": "maximum average forward rectified current; Fig. 1 keeps 5.0 A to case temperature TC = 75 °C, linear to 0 A at TC = 150 °C; single phase half-wave 60 Hz, resistive or inductive load, derate 20 % for capacitive load",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, I(AV); p.2 Fig.1 Forward Current Derating Curve (x axis \"Case Temperature\")"
+  },
+  "ifsm_A": {
+   "max": 120,
+   "cond": "8.3 ms single half sine-wave superimposed on rated load (JEDEC method)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IFSM"
+  },
+  "vf_V": {
+   "max": 0.55,
+   "cond": "IF = 5.0 A, 25 °C ambient (instantaneous)",
+   "src": "ds",
+   "loc": "p.1 Maximum instantaneous forward voltage at 5.0 A, SS52–SS54 column group"
+  },
+  "vf_3A_V": {
+   "typ": 0.4456,
+   "cond": "IF = 3.0 A, typical curve SS52~SS55 (temperature not stated on Fig. 3)",
+   "src": "ds",
+   "loc": "p.2 Fig.3 Typical Forward Characteristic, SS52~SS55 curve at 3.0 A",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV path reading; reference-only family curve"
+  },
+  "vf_1A_V": {
+   "typ": 0.3078,
+   "cond": "IF = 1.0 A, typical curve SS52~SS55 (temperature not stated on Fig. 3)",
+   "src": "ds",
+   "loc": "p.2 Fig.3, SS52~SS55 curve at 1.0 A",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV path reading; reference-only family curve"
+  },
+  "vf_5A_typ_curve_V": {
+   "typ": 0.5355,
+   "cond": "IF = 5.0 A, typical curve SS52~SS55",
+   "src": "ds",
+   "loc": "p.2 Fig.3, SS52~SS55 curve at 5.0 A",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV path reading; reference-only family curve"
+  },
+  "ir_uA": {
+   "max": 1000,
+   "cond": "VR = 40 V (rated DC blocking voltage), TA = 25 °C (printed 1.0 mA)",
+   "src": "ds",
+   "loc": "p.1 Maximum DC reverse current, all columns"
+  },
+  "ir_100C_uA": {
+   "max": 50000,
+   "cond": "VR = 40 V, TA = 100 °C (printed 50 mA)",
+   "src": "ds",
+   "loc": "p.1 Maximum DC reverse current, all columns"
+  },
+  "ir_typ_40V_uA": {
+   "typ": 10.7,
+   "cond": "VR = 39.8 V (99.5 % of rated), TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig.2 Typical Reverse Characteristics, 25 °C curve",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "ir_100C_typ_40V_uA": {
+   "typ": 8375,
+   "cond": "VR = 39.8 V, TJ = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig.2, 100 °C curve",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "cj_pF": {
+   "typ": 500,
+   "cond": "VR = 4.0 V DC, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.1 Typical junction capacitance (Note 1), SS52–SS55 column group (SS56–SS5200: 300 pF)",
+   "note": "Fig.4 SS52~SS55 curve reads 518 pF at 4 V (+3.6 %)"
+  },
+  "cj_0p1V_pF": {
+   "typ": 843,
+   "cond": "VR = 0.103 V (curve start), f = 1 MHz, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Fig.4 Typical Junction Capacitance, SS52~SS55 curve start",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating junction temperature range, SS52–SS55 (SS56–SS5200: −55 to +150 °C)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, TJ"
+  },
+  "tstg_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "storage temperature range",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, TSTG"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "typical thermal resistance junction to ambient; P.C.B. mounted with 2.0 × 2.0 in (5.0 × 5.0 cm) copper pad areas",
+   "src": "ds",
+   "loc": "p.1 Typical thermal resistance (Note 2), RθJA"
+  },
+  "zth_1s_K_W": {
+   "typ": 32.8,
+   "cond": "transient thermal impedance at t = 1 s (59 °C/W at 95 s)",
+   "src": "ds",
+   "loc": "p.2 Fig.6- Typical Transient Thermal Impedance at 1 s",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "mass_g": {
+   "typ": 0.07,
+   "cond": "weight 0.002 ounce, 0.07 grams",
+   "src": "ds",
+   "loc": "p.1 Mechanical Data, Weight"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.2212,
+   "cond": "least-squares line VF = V0 + Rd·IF, typical curve SS52~SS55, temperature not stated, 10 points, max residual 15.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.07927,
+   "cond": "slope Rd of the same line, typical curve SS52~SS55, temperature not stated",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1678
+    ],
+    [
+     0.2,
+     0.1837
+    ],
+    [
+     0.3,
+     0.2088
+    ],
+    [
+     0.4,
+     0.2289
+    ],
+    [
+     0.5,
+     0.2456
+    ],
+    [
+     0.6,
+     0.2608
+    ],
+    [
+     0.7,
+     0.2738
+    ],
+    [
+     0.8,
+     0.2863
+    ],
+    [
+     1.0,
+     0.3078
+    ],
+    [
+     1.2,
+     0.3269
+    ],
+    [
+     1.5,
+     0.3522
+    ],
+    [
+     2.0,
+     0.388
+    ],
+    [
+     2.5,
+     0.4187
+    ],
+    [
+     3.0,
+     0.4456
+    ],
+    [
+     3.5,
+     0.4709
+    ],
+    [
+     4.0,
+     0.4937
+    ],
+    [
+     5.0,
+     0.5355
+    ],
+    [
+     6.0,
+     0.5731
+    ],
+    [
+     7.0,
+     0.6086
+    ],
+    [
+     10.0,
+     0.7042
+    ],
+    [
+     15.0,
+     0.8508
+    ],
+    [
+     20.0,
+     1.005
+    ]
+   ],
+   "cond": "typical, SS52~SS55 curve; Fig. 3 states no temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.3 Typical Forward Characteristic (log IF 0.1–30 A, VF 0–2.0 V), SS52~SS55 curve (lightest, leftmost)",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.2,
+     3.617
+    ],
+    [
+     2.0,
+     3.646
+    ],
+    [
+     4.0,
+     3.72
+    ],
+    [
+     6.0,
+     3.797
+    ],
+    [
+     8.0,
+     3.88
+    ],
+    [
+     10.0,
+     3.969
+    ],
+    [
+     12.0,
+     4.064
+    ],
+    [
+     14.0,
+     4.168
+    ],
+    [
+     16.0,
+     4.28
+    ],
+    [
+     18.0,
+     4.403
+    ],
+    [
+     20.0,
+     4.541
+    ],
+    [
+     22.0,
+     4.695
+    ],
+    [
+     24.0,
+     4.871
+    ],
+    [
+     26.0,
+     5.074
+    ],
+    [
+     28.0,
+     5.316
+    ],
+    [
+     30.0,
+     5.611
+    ],
+    [
+     32.0,
+     5.99
+    ],
+    [
+     34.0,
+     6.506
+    ],
+    [
+     36.0,
+     7.294
+    ],
+    [
+     38.0,
+     8.647
+    ],
+    [
+     39.8,
+     10.68
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical (one curve set for the whole family); x converted from percent of rated peak reverse voltage with 100 % = 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2 Typical Reverse Characteristics (log IR 1–10^4 uA vs percent of rated VRRM), TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.2,
+     189.7
+    ],
+    [
+     2.0,
+     191.9
+    ],
+    [
+     4.0,
+     197.8
+    ],
+    [
+     6.0,
+     203.9
+    ],
+    [
+     8.0,
+     210.2
+    ],
+    [
+     10.0,
+     216.9
+    ],
+    [
+     12.0,
+     223.8
+    ],
+    [
+     14.0,
+     231.2
+    ],
+    [
+     16.0,
+     239.1
+    ],
+    [
+     18.0,
+     247.5
+    ],
+    [
+     20.0,
+     256.6
+    ],
+    [
+     22.0,
+     266.8
+    ],
+    [
+     24.0,
+     278.2
+    ],
+    [
+     26.0,
+     291.5
+    ],
+    [
+     28.0,
+     307.8
+    ],
+    [
+     30.0,
+     328.7
+    ],
+    [
+     32.0,
+     358.3
+    ],
+    [
+     34.0,
+     402.8
+    ],
+    [
+     36.0,
+     468.3
+    ],
+    [
+     38.0,
+     551.0
+    ],
+    [
+     39.8,
+     634.7
+    ]
+   ],
+   "cond": "TJ = 75 °C, typical, 100 % = 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2, TJ = 75 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.2,
+     2801.0
+    ],
+    [
+     2.0,
+     2765.0
+    ],
+    [
+     4.0,
+     2732.0
+    ],
+    [
+     6.0,
+     2739.0
+    ],
+    [
+     8.0,
+     2778.0
+    ],
+    [
+     10.0,
+     2837.0
+    ],
+    [
+     12.0,
+     2914.0
+    ],
+    [
+     14.0,
+     3008.0
+    ],
+    [
+     16.0,
+     3119.0
+    ],
+    [
+     18.0,
+     3247.0
+    ],
+    [
+     20.0,
+     3396.0
+    ],
+    [
+     22.0,
+     3566.0
+    ],
+    [
+     24.0,
+     3761.0
+    ],
+    [
+     26.0,
+     3985.0
+    ],
+    [
+     28.0,
+     4243.0
+    ],
+    [
+     30.0,
+     4546.0
+    ],
+    [
+     32.0,
+     4906.0
+    ],
+    [
+     34.0,
+     5346.0
+    ],
+    [
+     36.0,
+     5924.0
+    ],
+    [
+     38.0,
+     6738.0
+    ],
+    [
+     39.8,
+     8375.0
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical, 100 % = 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.11,
+     839.7
+    ],
+    [
+     0.15,
+     822.9
+    ],
+    [
+     0.2,
+     804.6
+    ],
+    [
+     0.3,
+     775.0
+    ],
+    [
+     0.5,
+     732.2
+    ],
+    [
+     0.7,
+     701.1
+    ],
+    [
+     1.0,
+     666.3
+    ],
+    [
+     1.5,
+     624.4
+    ],
+    [
+     2.0,
+     593.8
+    ],
+    [
+     3.0,
+     549.9
+    ],
+    [
+     4.0,
+     518.1
+    ],
+    [
+     5.0,
+     493.5
+    ],
+    [
+     7.0,
+     456.1
+    ],
+    [
+     10.0,
+     416.9
+    ],
+    [
+     15.0,
+     372.8
+    ],
+    [
+     20.0,
+     341.8
+    ],
+    [
+     30.0,
+     299.0
+    ]
+   ],
+   "cond": "TJ = 25 °C, f = 1 MHz (Note 1), typical, SS52~SS55 solid curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.4 Typical Junction Capacitance (log-log, 0.1–100 V, 10–2000 pF), SS52~SS55 solid curve",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "ifsm_vs_cycles": {
+   "x": "cycles_count",
+   "y": "ifsm_A",
+   "points": [
+    [
+     1.031,
+     120.0
+    ],
+    [
+     2.0,
+     97.18
+    ],
+    [
+     5.0,
+     73.32
+    ],
+    [
+     10.0,
+     59.86
+    ],
+    [
+     20.0,
+     49.73
+    ],
+    [
+     50.0,
+     40.81
+    ],
+    [
+     98.4,
+     37.26
+    ]
+   ],
+   "cond": "maximum non-repetitive peak forward surge current, 8.3 ms single half sine wave, 60 Hz cycles (JEDEC method)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.5 Maximum Non-Repetitive Peak Forward Surge Current",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  },
+  "zth_vs_time": {
+   "x": "time_s",
+   "y": "zth_K_W",
+   "points": [
+    [
+     0.01052,
+     2.911
+    ],
+    [
+     0.1,
+     10.72
+    ],
+    [
+     1.0,
+     32.75
+    ],
+    [
+     10.0,
+     49.65
+    ],
+    [
+     94.6,
+     59.21
+    ]
+   ],
+   "cond": "typical transient thermal impedance (mounting not stated on the figure)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.6- Typical Transient Thermal Impedance (log-log)",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the figure itself is a smooth family curve labelled \"for reference only\""
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_K_W",
+   "reason": "Only junction-to-ambient (60 °C/W typ on 5 × 5 cm pads; params.theta_ja_K_W) is published; no junction-to-lead or junction-to-case value (Fig. 1 derates against case temperature without giving RθJC)."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "vf_vs_if_125C",
+   "reason": "Fig. 3 gives one forward curve per family group with no temperature; no hot forward curve."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The MDD datasheet has no recommended land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model is referenced by the datasheet, the LCSC page or the JLC listing; the maker site was not searched."
+  }
+ ],
+ "notes": [
+  "TJ max 125 °C for SS52–SS55, yet Fig. 1 derates IF(AV) to 0 A at a case temperature of 150 °C; use TJ ≤ 125 °C.",
+  "IR max is 1.0 mA at 40 V and 25 °C and 50 mA at 100 °C (one cell for the whole family); the typical curves read 10.7 uA (25 °C), 635 uA (75 °C) and 8.4 mA (100 °C) at 39.8 V. Hot leakage at 40 V is up to 2 W (max) / 0.34 W (typical) at 100 °C: check thermal stability in a boost at high VOUT.",
+  "All curves are family curves drawn as smooth Bézier paths (\"The curve above is for reference only\"). Fig. 2 has one curve per temperature for the whole family; its x axis is percent of rated VRRM, converted here with 100 % = 40 V.",
+  "VF line fit (0.5–3 A) uses the Fig. 3 SS52~SS55 curve, whose temperature is not stated (MDD typical, presumably 25 °C).",
+  "Note 2 thermal board is 2.0 × 2.0 in copper (the SS32 series note says 0.2 × 0.2 in): the 60 °C/W RθJA is for a large pad."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C22452",
+   "library": "basic",
+   "count": 1572825,
+   "url": "https://jlcpcb.com/partdetail/C22452",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
