@@ -88,6 +88,17 @@ class PartLib(unittest.TestCase):
             r['stock'] = [dict(good,**{field:value})]
             self.assertTrue(partlib.check(r),field)
 
+    def test_index(self):
+        r = fix(example())
+        r['params']['inductance_uH'] = dict(typ=10.,cond='',src='ds',loc='t')
+        text = partlib.index([r])
+        self.assertIn('### Inductors (1)',text)
+        row = next(l for l in text.splitlines() if l.startswith('| `TEST-1/X`'))
+        self.assertIn('| 10 |',row)
+        self.assertIn('| –/31.5/34.7 |',row)
+        recs = list(partlib.records().values())
+        self.assertEqual(partlib.index(recs).count('\n| `'),len(recs))
+
     def test_duplicate_keys_and_nan_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'x.json'

@@ -239,7 +239,56 @@ def interpolate(record,name,x,*,logx=False,logy=False):
     return ys[-1]
 
 
+INDEX_COLUMNS = {
+    'controller': [('VIN V','vin_V'),('clock kHz','clock_kHz'),('limit A','current_limit_A'),
+                   ('VREF V','reference_V'),('ton,min ns','on_time_min_ns')],
+    'inductor': [('L µH','inductance_uH'),('DCR mΩ','dcr_mohm'),('Isat A','isat_A'),('Irms A','irms_A'),
+                 ('SRF MHz','srf_MHz')],
+    'capacitor': [('C µF','capacitance_uF'),('rated V','rated_V'),('C(12 V) µF','capacitance_bias_12V_smallsignal_uF'),
+                  ('ESR 500 kHz mΩ','esr_500kHz_mohm'),('ESL nH','esl_nH')],
+    'mosfet': [('VDS V','vds_max_V'),('Rds 4.5 V mΩ','rds_on_mohm'),('Rds 10 V mΩ','rds_on_10V_mohm'),
+               ('Qg nC','qg_nC'),('Qgd nC','qgd_nC'),('Qoss nC','qoss_nC'),('Qrr nC','qrr_nC')],
+    'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
+}
+
+
+def index(recs):
+    """Markdown tables of the records by class: identity, key params, JLC tier, coverage.
+
+    A value cell is the typ alone when only typ is published, else min/typ/max with – for a
+    missing limit. Conditions, types (peak, valley, average) and curves are in the records."""
+    def cell(p):
+        v = [p.get(a) for a in ('min','typ','max')] if p else [None]*3
+        if v[0] is None and v[2] is None:
+            return '' if v[1] is None else f'{v[1]:g}'
+        return '/'.join('–' if x is None else f'{x:g}' for x in v)
+    out = []
+    for kind in CLASSES:
+        rows = sorted((r for r in recs if r.get('class')==kind),key=lambda r:(r['manufacturer'].lower(),r['mpn']))
+        if not rows:
+            continue
+        cols = INDEX_COLUMNS[kind]
+        out += [f'### {kind.capitalize()}s ({len(rows)})','',
+                '| MPN | Maker | Package | '+' | '.join(c for c,_ in cols)+' | JLC | req | models |',
+                '|'+'---|'*(len(cols)+6)]
+        for r in rows:
+            declared = {g['key'] for g in r.get('gaps',[])}
+            req = REQUIRED[kind]
+            jlc = next((s for s in r.get('stock',[]) if s.get('distributor')=='JLCPCB'),None)
+            tier = '' if jlc is None else ('none' if jlc['library']=='none' else f"{jlc['library']} {jlc['part']}")
+            pkg = re.split(r' \(|,',str((r.get('package') or {}).get('name','')))[0][:28]
+            vals = [cell(r.get('params',{}).get(k)) for _,k in cols]
+            out.append('| `'+r['mpn']+'` | '+r['manufacturer'].split(' (')[0]+' | '+pkg.replace('|','/')+' | '+
+                       ' | '.join(vals)+f" | {tier} | {sum(k not in declared for k in req)}/{len(req)} | "+
+                       f"{len(r.get('models',[]))} |")
+        out.append('')
+    return '\n'.join(out)
+
+
 def main(argv):
+    if len(argv)>1 and argv[1]=='--index':
+        print(index(list(records(Path(argv[2]) if len(argv)>2 else ROOT).values())))
+        return 0
     root = Path(argv[1]) if len(argv)>1 else ROOT
     errors = 0
     rows = []
