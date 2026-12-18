@@ -247,7 +247,22 @@ def _load_modules(modules):
     return list(modules)
 
 
-def _module_body(m, parts, copper_names, notes, net_refs=None):
+def _track_limits(board, path):
+    """net -> (min width, max width or None, clearance) of its tracks as the board's rules resolve them
+    (haslam.route.legal_via), for copper a module draws before the nets' specs exist (its escapes); None without
+    rules."""
+    if board.rules is None:
+        return None
+    from haslam.route.legal_via import BoardVias
+    lv = BoardVias.of(board, path)
+
+    def limits(net):
+        _w, lo, hi = lv.track(net)
+        return lo, hi, lv.clearance(net)
+    return limits
+
+
+def _module_body(m, parts, copper_names, notes, net_refs=None, limits=None):
     """One Body from a module spec and the plain bodies of its parts (library frame, keyed by ref)."""
     n = len(copper_names)
     name = m.get("name") or "module"
@@ -288,7 +303,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
     if m.get("ports") or m.get("keep") or m.get("cells"):
         from . import stages
-        stages.attach(b, m, copper_names, notes, net_refs=net_refs)
+        stages.attach(b, m, copper_names, notes, net_refs=net_refs, limits=limits)
     return b
 
 
@@ -370,6 +385,7 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
     taken = set()
     specs = _load_modules(modules)
     net_refs = {}                 # net -> the parts with a pad on it (a stage module's interface: haslam.elastic.stages)
+    limits = _track_limits(board, path) if specs else None
     if specs:
         for r, pb in plain.items():
             for p in pb.pads:
@@ -377,7 +393,7 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                     net_refs.setdefault(p.net, set()).add(r)
     for m in specs:
         avail = {r: plain[r] for r in (m.get("parts") or {}) if r in plain and r not in taken}
-        mb = _module_body(m, avail, copper, notes, net_refs=net_refs)
+        mb = _module_body(m, avail, copper, notes, net_refs=net_refs, limits=limits)
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
             continue
