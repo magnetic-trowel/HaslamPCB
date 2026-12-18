@@ -154,3 +154,23 @@ python audit15c.py BASE RUN PAIRS WIDE REPORT 100
 Create REPORT before running the audit. The study forces the new algorithm on initial placements as well as edits. The paired test also runs the prior algorithm and measures which failures the other router can recover. To overlap direct checks with the search, optionally run watch15c.py RUN 3 in a separate process and wait for it before the final audit. The audit fills missing direct checks. With the overlapping replay, skip the explicit RUN audit15b.py step if all .cold files are present. Run the ngspice sweeps only after completing the full replay. Never mix folders from different experiments. The paired and width-only drivers skip completed jobs when resumed in place.
 
 The paired and retrospective experiments keep initial mesh failure classifications, then report the separate seam retry on both sets. The production path permits recovery of zero-area spurs on a subdivided interface after checking the original copper, region coverage and area. The width-only driver writes study boards and measurements. Fabrication and automatic use of these standalone variants remain disabled. See the [routing study](../../../docs/research/physics/converter-synthesis.md#m15c-routing-yield-copper-and-local-edits).
+
+## M15d current density study
+
+Run in this directory with the M15c environment and Pillow for reporting. BASE is a completed M15c study including the direct .cold files for crossing. RUN must be fresh. Choose separate directories for RUN and REPORT.
+
+```
+python study15d.py RUN 200 4
+python paired15d.py BASE/crossing RUN/paired 2
+python audit15d.py BASE/crossing RUN REPORT 3
+```
+
+The rebuilds can run in parallel with the study. To overlap the blind replay, run the following in a separate process once RUN/crossing exists. Wait for all workers before invoking the audit. Missing full solutions, including late reinforcement children, are replayed automatically.
+
+```
+python -c "from pathlib import Path; from watch15c import stream; stream(Path('RUN/crossing'),3)"
+```
+
+The solver exports efficiency and thermal KiCad and JSON files from completed operating candidates. The audit independently checks both rankings, convergence at the hottest case, ngspice samples, direct fronts and warm interleaved timings. It writes winners.png and winners.json in RUN/crossing using the directly replayed metrics. To rerun only the final export after the audit use `python winners15d.py RUN/crossing`. Saved layouts and thermal arrays stay with the run. Do not mix results across runs.
+
+Pass `portfolio` after the worker count to study15d.py for an independent search with the previous default policy. The matched control in paired15d.py instead rebuilds each previously solved circuit with the new seed placer, preserving the original preferred width, foil, model and pour enablement. It records failures and uses the stressed line sweep for comparisons. See [M15d](../../../docs/research/physics/converter-synthesis.md#m15d-current-density-and-buck-boost-thermals) for scope.

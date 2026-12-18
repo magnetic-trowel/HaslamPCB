@@ -28,7 +28,7 @@ def replay(task):
     start = perf_counter()
     f = extract(p,m,True,repair_seams=r.get("repair_seams",False))
     require(f['modes']==f['cycles'],'incomplete field basis')
-    rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True)
+    rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
     seconds = perf_counter()-start
     require(file_hash(p)==r['sha'],'board changed')
     save(out/(n+'.cold'),dict(rows=rows,seconds=seconds,R=f['R'].tolist(),L=f['L'].tolist(),sha=r['sha']))

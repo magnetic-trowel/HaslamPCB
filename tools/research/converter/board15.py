@@ -74,9 +74,12 @@ def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     return dict(**info,**emit(path,parts,pos,stack,lines,pour))
 
 
-def emit(path,parts,pos,stack,lines,pour):
+def emit(path,parts,pos,stack,lines,pour,*,bus=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
-    if pour:
+    if bus:
+        code = 1+sorted(nets_for(parts)).index(bus.net)
+        plain = plain.rstrip()[:-1]+bus.zone(code,.25,.25)+'\n)'
+    elif pour:
         codes = sorted(nets_for(parts))
         layers = [('F.Cu',pour['net'])]
         if any(n==1+codes.index('GND') for x,y,n in lines[1]):
@@ -93,7 +96,7 @@ def emit(path,parts,pos,stack,lines,pour):
     # KiCad checks its actual refill in the same invocation.
     report = path.with_suffix('.drc.json')
     run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
-         *(['--refill-zones','--save-board'] if pour else []),'--format','json','-o',str(report),str(path)],
+         *(['--refill-zones','--save-board'] if pour or bus else []),'--format','json','-o',str(report),str(path)],
          check=True,capture_output=True,timeout=120)
     drc = read(report)
     require(not drc['unconnected_items'] and all(v['type']=='lib_footprint_issues'
@@ -101,7 +104,9 @@ def emit(path,parts,pos,stack,lines,pour):
     board = load(path)
     check_parts(board,parts,stack)
     fills = list(saved_fills(path))
-    if pour:
+    if bus:
+        bus.verify(fills,board.vias)
+    elif pour:
         require(any(net==pour['net'] and l=='F.Cu' for net,l,g in fills),'empty front pour')
     return dict(pos=pos,sha=file_hash(path),copper=copper(path,board=board,fills=fills),warnings=len(drc['violations']),
                 widths=sorted(set(t.width for t in board.tracks)),

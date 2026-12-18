@@ -170,6 +170,7 @@ A separate serial comparison alternated which solver ran first on each saved boa
 - [x] M15a. Add diode boost, synchronous boost and noninverting four-switch CCM power stages to the converter interface, placement, routing, copper extraction, heat analysis and evolutionary search. Preserve M14b buck applications and compare all three new families against independently netlisted circuits.
 - [x] M15b. Implement controller land patterns, compensation, averaged startup, broadband copper loss and iterated thermal feedback. Replay raw and operating fronts.
 - [x] M15c. Add incremental route reuse, power reinforcement and paired yield and resistance controls.
+- [x] M15d. Drive four-switch placement and power distribution from broadband current density and audit operating extrema.
 - [ ] Qualify support components, dispersed banks, paste, thermal vias and package parasitics. Close the broadband voltage feedback loop and calibrate switching losses.
 - [ ] Validate actual startup, DCM, light load, dropout, protection, controller transitions, hysteresis, stability and reverse current. Compare overlapping architectures at fixed budget.
 - [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
@@ -323,6 +324,50 @@ One boost estimate rose by 0.15%. The simplified conductor contours, remeshing a
 No missed or extra frontier members in either comparison. The seven added width variants reduced the best modeled loss from 0.711 to 0.685 W and 2.765 to 2.654 W in this population. Neither new-router-only efficiency leader beats the best historical M15b layout. There are fewer new trials and a different candidate set. An additional ngspice transient per solved layout preserved 1,296 comparable same-condition pair directions on each of conduction loss, ripple and peak current. Maximum discrepancy across that sample was 24.9 uW, 0.164 uV and 2.04 uA respectively. These transients use the same extracted networks and duty. They do not independently verify electromagnetic extraction, controller behavior or physical temperatures.
 
 **Limits and next work.** Only 13 of 110 bridge designs met the modeled operating checks. Most exceeded estimated controller temperature limits. The new-router population deliberately retains the original mesher's exclusions for reproducibility, including 59 triangulation failures. The default portfolio adds a retry for an invalid subdivided seam only after triangulation fails. Require a single polygon plus zero-area linework, agreement with the original area and an independent polygon cleanup, then check mesh coverage. This recovered 44 of 45 such DC failures in the paired study and 46 of 47 in the widening study. The full-population conclusions exclude those retries. Small default solve and replay jobs checked the combined path. Follow up with matched wall budgets, lower full-field memory, feedback from current density into spacing and placement, and a larger validation of the combined portfolio.
+
+### M15d. Current density and buck-boost thermals
+
+For the packaged four-switch stage the [placement and routing policy](../../../tools/research/converter/density15d.py) consumes circuit ports, land geometry and the parent's solved heating. The ordinary converter solve uses it automatically. The other boost families retain the M15c portfolio. The [study](../../../tools/research/converter/README.md#m15d-current-density-study) produces both extremes from saved boards without a person choosing parts, placing components or editing copper.
+
+1. Estimate branch mean-square currents from ideal CCM state fractions at each line voltage. Sum incident branch burdens by net. This is a placement heuristic. The solve retains coupled, balanced drives and waveform harmonics.
+2. Orient the external terminals toward the corresponding sides of the controller. Search legal sites for the filter capacitors and choke with current-weighted pad and escape distances. Let the normal placer complete the support circuit.
+3. Align return stitches with the exposed pad exit and reserve a continuous back-layer route. Add extra exits where the pad and obstacles allow. Vary trace width and ground pour extent, check refill continuity, and reject connectivity or clearance faults. With pours disabled use a track. On local edits retain unaffected legal trees and rebuild the return.
+4. At the hottest solved corner convert each copper element's broadband loss to a dissipation-equivalent RMS volume density, `sqrt(P / (rho * volume))`. This includes losses from current redistribution and the slab correction. It cannot resolve the peak microscopic surface current. Record the loss centroid and power-weighted median density per net. Redistribute a second equal budget of routing weights in proportion to net watts times squared median density. This avoids letting a single mesh singularity set routing priorities.
+5. Use these weights for subsequent placements, routing priority, width exploration and growth priority. Preserve fresh seeds, local mutations and all non-dominated alternatives. Re-evaluate legal width-only variants of raw and operating finalists. Export the highest minimum efficiency and lowest maximum temperature among layouts passing modeled operating checks. They can coincide.
+
+#### M15d validation
+
+[Audit](converter-m15d-audit.json) · [layout ledger](converter-m15d-ledger.csv) · [paired rebuilds](converter-m15d-pairs.json)
+
+The comparison uses the M15c four-switch request, 8–16 V in, 12 V at 2 A out. Seven input voltages and two resistance multipliers give fourteen cases per board. Ambient is 25 °C. The 125 °C controller operating limit applies to U1. The thermal objective takes the maximum over PCB and component nodes. Eligibility also checks package limits, averaged startup and modeled loop response. No preference threshold on ripple is imposed.
+
+The direct process reopens KiCad files, checks hashes, parts and connectivity, retains every circulation mode, integrates the switched system independently and reverses case order. Recompute all domination witnesses, all pairs and parent-child directions, and brute-force all three fronts before and after operating exclusions. The ngspice checks use one rotating line and stress case per board and the same extracted circuit, duty and temperature factors. They test conduction, ripple and peak current. They cannot validate the electromagnetic model, broadband heating, closed-loop dynamics or physical temperatures.
+
+The search took 1,233 s plus final publication while other studies ran. It made 291 attempts and kept 204 different copper layouts at 202 placements. There were 115 ground pours and 89 track-only returns. Widths ran from 0.2 to 2.4 mm including escapes. Of the solved layouts, 157 used heavy foil, 45 standard and 2 thin. The study spans one controller family. This is a finite search on a fixed outline with movable edge connectors.
+
+| Direct replay | Result |
+| --- | ---: |
+| Line and stress evaluations | 2,856 |
+| Cases also run in search | 2,037 |
+| Certified nominal skips | 117 boards |
+| Maximum matched loss discrepancy | 0.643 µW |
+| Maximum matched ripple discrepancy | 0.00553 µV |
+| Maximum matched peak temperature discrepancy | 0.000088 °C |
+| Same direction on each objective | 20,706 / 20,706 |
+| Same parent-child direction on each objective | 138 / 138 |
+| Exact front sizes with 2, 3 and 4 axes | 2, 3 and 5 |
+
+Eight screened boards oscillated between single-bridge and four-switch operation in the nominal 12 V replay. The diagnostic recomputes the case on the four-switch branch and excludes the board from operating recommendations. The audit also drops that case and checks that strict domination by both original and operating witnesses still holds on the remaining cases. A further case can only worsen a worst-case objective. This protects these fronts without claiming to have solved the controller's actual changeover behavior.
+
+**Matched rebuilds.** The independent seed placer rebuilt all 110 previously solved M15c circuits with the same preferred width, material stack and pour enablement. Compare the old direct and new reduced results at stressed full load over all seven line points. Of 96 pairs solved on both sides, 72 had a lower peak, 92 a cooler controller, 91 less copper loss and 90 less total loss. Median within-pair changes were −17.91 °C, −23.00 °C, −0.384 W and −0.593 W respectively. There were 11 routing failures, two thermal topology failures and one field mode failure. This tests the combined placement and distribution policy, with no parent feedback on these fresh rebuilds. It does not isolate the contribution of each feature.
+
+For the first 46 aligned seed attempts, M15c routed 46 and solved 6. M15d routed 41 and solved 23. Route worker totals were 815 and 91 s respectively under different concurrent loads. The studies also differ in mesh seam recovery. The routing yield regression and the missing paired solves matter. Do not extrapolate survivor results to failed layouts.
+
+**Performance and verification.** The 204 layouts covered eight circuit configurations. On four layouts stratified by pour and pruning, two warm serial rounds with alternating execution order took 16.48 s for the search solves versus 51.01 s for direct replay (3.10×). These include extraction and heating, excluding routing. Summed solve worker times for the whole population were 1,757 and 3,760 s under unequal contention. The serial gain is specific to these sampled solver calls. Of 136 parent mutations before reinforcement, only 37 were cooler than the parent and 43 reduced loss. Correct ranking does not imply consistently improving mutations. Test an ablation with the same parents and density feedback disabled before tuning the weight rule.
+
+All three raw and operating fronts matched exactly. The four axes are loss, ripple, maximum temperature and current headroom. Minimum efficiency and copper loss at the hot case also agreed in direction on every pair. The 204 ngspice transients preserved all 1,386 comparable pair directions per axis for conduction, ripple and peak current. Maximum differences were 41.4 µW, 0.205 µV and 2.08 µA respectively.
+
+**One operating winner.** Of 115 eligible layouts, b00287 won both objectives. The model uses LTC3119EFE, 400 kHz, 10 µH, 70 µm foil and a ground pour. Minimum efficiency was 94.04% nominal and 92.23% including stress. Peak loss was 2.021 W and peak ripple 75.89 mV. At 8 V with the 1.25× stress multiplier, two independent thermal element assemblies agreed within 2e-11 °C on the same mesh. Re-solving that case on three successive meshes gave 93.26, 93.40 and 93.50 °C. Ranking uses a common base mesh. The refinement check does not bound physical error or establish mesh independence across all contenders. Supporting parts, thermal contacts, cooling, switching transitions and control remain provisional. These files are research outputs only.
 
 ## M16. Search circuits and geometry together
 

@@ -25,15 +25,31 @@ def route(task):
     pour = None
     if routing['pours']=='on' or (routing['pours']=='auto' and rng.random()<.55):
         pour = dict(net=rng.choice(['VIN','OUT','GND']),radius=rng.choice([5,7,9,11]))
+    driven = routing.get('incremental')=='density' and model['kind']=='four'
+    if driven and pour:
+        pour = dict(net='GND',style='return')
+    if driven and parent and parent.get('density'):
+        from density15d import weights
+        # Favor wide copper under crowding while retaining width exploration.
+        options = routing['widths'] or WIDTHS
+        load = weights(model,parts(model),parent)
+        if rng.random()<max(load.values())/sum(load.values()):
+            width = max(options)
     start = perf_counter()
     errors = []
     for trial in range(5):
         try:
             path = out/(name+'.kicad_pcb')
-            geometry = route_board(path,model,seed+trial,parent,stack,width,pour,modern=routing.get("incremental",False))
+            if driven:
+                from density15d import generate
+                geometry = generate(path,model,seed+trial,parent,stack,width,pour)
+            else:
+                mode = routing.get('incremental',False)
+                geometry = route_board(path,model,seed+trial,parent,stack,width,pour,
+                                       modern='portfolio' if mode=='density' else mode)
             r = dict(name=name,seed=seed+trial,parent=parent and parent['name'],generation=gen,
                      width=width,stack=stack,pour=pour,model=model,compensation=network(model),
-                     repair_seams=routing.get('incremental')=='portfolio',
+                     repair_seams=routing.get('incremental') in ('portfolio','density'),
                      route_s=perf_counter()-start,failures=errors,**geometry)
             save(out/(name+'.route'),r)
             return r
@@ -54,7 +70,7 @@ def tasks(out,options,offset,n,gen,seed,routing,pool):
         yield out,model,i,gen,seed+i*101,parent,routing
 
 
-def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False,incremental="portfolio"):
+def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False,incremental="density"):
     routing = routing_options(widths,pours)
     routing["incremental"] = incremental
     options = [dict(m,package_model=True) for m in synthesize(spec,eligible,extra_lines)]
@@ -90,12 +106,15 @@ def solve(task):
     t = perf_counter()
     try:
         m = r['model']
-        f = extract(path,m,repair_seams=r.get("repair_seams",False))
+        f = extract(path,m,repair_seams=r.get("repair_seams",False),density="distribution_bus" in r)
         rows = simulate(m,f,[1.25])
         first = metrics(rows)
         w = witness(first,known)
         if w is None:
             rows.extend(simulate(m,f,[1.]))
+        if f.get('hot'):
+            from density15d import distribution
+            r['density'] = distribution(f)
         r.update(screen=first,metrics=metrics(rows),rows=rows,witness=w,
                  R=f['R'].tolist(),L=f['L'].tolist(),solve_s=perf_counter()-t,
                  **{k:f[k] for k in ('field_s','thermal_s','modes','faces','cycles')})
@@ -147,6 +166,8 @@ def diagnostics(m,rows,trace=False,refinement=1):
     cases = [dict(vin=r['vin'],stress=r['stress'],loop=loop(m,r),
                   startup=startup(m,r,refinement,trace)) for r in rows]
     notes = filter_limits(m)
+    if any(x.get('transition_unresolved') for x in rows):
+        notes.append('unresolved switching mode at thermal equilibrium')
     tj = MAX_TJ[m['kind']]
     peak = max(r['temperature_C']['U1'] for r in rows)
     if peak>tj:
@@ -185,7 +206,7 @@ def publish(out):
                 skipped[n] = w
                 continue
             field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False))
-            r['rows'].extend(simulate(m,field,[1.]))
+            r['rows'].extend(simulate(m,field,[1.],retry_transition=True))
             del field
             r.update(metrics=metrics(r['rows']),witness=None)
             save(out/(n+'.completed'),r)
@@ -205,14 +226,15 @@ def publish(out):
         writer = csv.DictWriter(stream,fieldnames=list(alternatives[0]))
         writer.writeheader()
         writer.writerows(alternatives)
-    best = max((x for x in alternatives if not x['flags']),key=lambda x:x['efficiency'],default=None)
-    result['recommendation'] = best
-    if best:
-        n = best['board']
+    from winners15d import extrema
+    leaders = extrema({n:v['metrics'] for n,v in eligible.items()}) if eligible else {}
+    result['extrema'] = leaders
+    result['recommendation'] = next((x for x in alternatives if x['board']==leaders.get('efficiency')),None)
+    for role,n in leaders.items():
         record = eligible[n]
         model = record['model']
-        copyfile(out/(n+'.kicad_pcb'),out/'efficiency.kicad_pcb')
-        save(out/'efficiency.json',dict(**record,parts=parts(model),ports=drives(model['kind']),
+        copyfile(out/(n+'.kicad_pcb'),out/(role+'.kicad_pcb'))
+        save(out/(role+'.json'),dict(**record,parts=parts(model),ports=drives(model['kind']),
              control=diagnostics(model,record['rows'],True),release=False))
     result['control_and_export_s'] = perf_counter()-t
     result['scope'] = ('Raw fronts include out-of-range trials. Operating fronts apply modeled limits only. '
@@ -221,7 +243,7 @@ def publish(out):
     return result
 
 
-def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False,incremental="portfolio"):
+def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False,incremental="density"):
     require(workers>0,'invalid worker count')
     h = setup(out,spec,target,seed,eligible,extra_lines,widths,pours,packet,negative_controls=negative_controls,incremental=incremental)
     with ProcessPoolExecutor(workers) as executor:

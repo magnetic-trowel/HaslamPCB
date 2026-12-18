@@ -8,7 +8,7 @@ import sys
 from kit13 import read,save
 from stage15 import WIDTHS
 from package15b import parts
-from board15 import emit,SubprocessError,GEOSException
+from board15 import Return,emit,SubprocessError,GEOSException
 from route15c import reinforce
 from catalog13 import require
 
@@ -22,7 +22,10 @@ def candidate(task):
     p = parts(r['model'])
     try:
         lines = reinforce(out/(parent+'.kicad_pcb'),r,p,limit)
-        geometry = emit(out/(name+'.kicad_pcb'),p,r['pos'],r['stack'],lines,r['pour'])
+        bus = Return(**r['distribution_bus']) if r.get('distribution_bus') and r['pour'] else None
+        geometry = emit(out/(name+'.kicad_pcb'),p,r['pos'],r['stack'],lines,r['pour'],bus=bus)
+        if 'distribution_bus' in r:
+            geometry['distribution_bus'] = r['distribution_bus']
         record = {key:r[key] for key in ('model','compensation','stack','pour','seed')}
         record.update(name=name,parent=parent,generation=generation,width=limit,failures=[],
                       route_s=perf_counter()-start,repair_seams=r.get('repair_seams',False),reinforced=True,**geometry)

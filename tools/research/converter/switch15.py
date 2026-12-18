@@ -59,7 +59,7 @@ def segment(m,R,L,vin,a,b,stress):
     return F,P,W-g[1]@P,sw*stress,diode
 
 
-def operating(m,field,vin,stress,direct=False):
+def operating(m,field,vin,stress,direct=False,*,crossing_only=False):
     fs = m['fs']
     R,L = field['R']*stress,field['L']
     kind = m['kind']
@@ -149,7 +149,11 @@ def operating(m,field,vin,stress,direct=False):
                     loss_W=loss,efficiency=load/(load+loss),ripple_V=high-low,max_C=temp,
                     peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,copper_W=cu.sum(),
                     component_W=heat,edge_W=switch,residual_W=residual)
-    for mode in modes(kind,vin,m['vo']):
+    choices = modes(kind,vin,m['vo'])
+    if crossing_only:
+        require('crossing' in choices,'unsupported transition mode')
+        choices = ['crossing']
+    for mode in choices:
         guard = fs*A['min_pulse_s']
         on = max(guard,fs*m['card'].get('on_min_max_ns',0)*1e-9)
         # Find the normal, high output-conduction root. Near zero

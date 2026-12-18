@@ -36,7 +36,7 @@ def legal_sites(dx,dy,floor,boxes):
     return result[:used]
 
 
-def place(parts,seed,*,fixed=None):
+def place(parts,seed,*,fixed=None,anchors_mm=None):
     rng = Random(seed)
     xy = {}
     pins = {k:{int(i):np.array([x,y]) for i,x,y,_,_ in p['lands']} for k,p in parts.items()}
@@ -48,6 +48,9 @@ def place(parts,seed,*,fixed=None):
     # Candidate translations on a half mm grid. J1/J2 stay accessible at opposite edges.
     sizes = {k:np.array(BODY[p['package']])/2 for k,p in parts.items()}
     anchors = {'J1':(15,rng.randint(23,47)),'J2':(65,rng.randint(23,47)),hub:center}
+    if anchors_mm:
+        anchors.update(anchors_mm)
+        center = np.asarray(anchors[hub])
     if fixed:
         anchors.update(fixed)
         center = np.array(anchors[hub])

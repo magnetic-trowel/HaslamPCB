@@ -12,7 +12,7 @@ from switch15 import operating
 BAND = 64e6
 
 
-def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False):
+def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=False):
     start = perf_counter()
     d = thermal_geometry(StageBoard(path,m['kind'],span,True,repair_seams=repair_seams))
     sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
@@ -27,7 +27,7 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False):
     require(np.allclose(heat.sum(axis=0),f.R,atol=1e-9,rtol=1e-8),'DC loss mismatch')
     t = perf_counter()
     mesh = thermal(d)
-    return dict(R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
+    return dict(domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
                 sources=sources,thickness=d.mesh.thickness,field_s=t-start,thermal_s=perf_counter()-t,
                 faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
 
@@ -76,20 +76,28 @@ def joule(field,rho,phases,events,fs,dc):
     return result*rho
 
 
-def coupled(m,f,vin,stress,direct=False,tol=.002):
+def coupled(m,f,vin,stress,direct=False,tol=.002,*,retry_transition=False,crossing_only=False):
+    observed = set()
     temps = np.full(3,25.)
     history = []
     for iteration in range(32):
         cu,coil,switch = 1+np.array([.00393,.00393,.004])*(temps-25)
         model = dict(m,dcr=m['dcr']*coil,switch_factor=switch)
-        field = dict(f,R=f['R']*cu,heat=f['heat']*cu,
-                     broadband=lambda *args:joule(f,stress*cu,*args))
-        row = operating(model,field,vin,stress,direct)
+        def heating(*args):
+            watts = joule(f,stress*cu,*args)
+            if f.get('domain') is not None:
+                f['distribution'] = watts
+            return watts
+        field = dict(f,R=f['R']*cu,heat=f['heat']*cu,broadband=heating)
+        row = operating(model,field,vin,stress,direct,crossing_only=crossing_only)
+        observed.add(row['mode'])
         target = np.array([row['foil_C'],row['temperature_C']['L1'],row['temperature_C']['U1']])
         err = float(max(abs(target-temps)))
         if err<tol:
             row.update(iterations=iteration+1,thermal_residual_C=err,
                        factors=dict(copper=cu,winding=coil,switch=switch))
+            if f.get('domain') is not None and ('hot' not in f or f['hot'][0]<row['max_C']):
+                f['hot'] = (row['max_C'],f['distribution'],stress*cu,vin,stress)
             return row
         if not np.isfinite(target).all() or min(cu,coil,switch)<=0:
             break
@@ -102,8 +110,14 @@ def coupled(m,f,vin,stress,direct=False,tol=.002):
             trial = np.column_stack([x[0] for x in history]) @ np.r_[q,1-q.sum()]
             if np.all(trial>=25) and max(abs(trial-target))<=3*err:
                 temps = trial
+    # Near a pulse limit the cold and hot iterations can switch back and
+    # forth between one and two switching bridges. Recompute this case
+    # on the dual-bridge branch and flag the unresolved mode for exclusion.
+    if retry_transition and 'crossing' in observed and len(observed)>1:
+        row = coupled(m,f,vin,stress,direct,tol,crossing_only=True)
+        return dict(row,transition_unresolved=True)
     raise ArithmeticError('thermal feedback unresolved')
 
 
-def simulate(m,f,stresses,direct=False):
-    return [coupled(m,f,v,t,direct) for t in stresses for v in m['lines']]
+def simulate(m,f,stresses,direct=False,*,retry_transition=False):
+    return [coupled(m,f,v,t,direct,retry_transition=retry_transition) for t in stresses for v in m['lines']]

@@ -37,9 +37,13 @@ def bench(out,round_index=0,*,by_device=False):
         results = []
         for direct in (bool((j+round_index)%2),not (j+round_index)%2):
             start = perf_counter()
-            f = assemble(path,m,direct,**options_field)
+            density = not direct and 'distribution_bus' in r
+            f = assemble(path,m,direct,**options_field,**({'density':True} if density else {}))
             t = perf_counter()
             rows = run(m,f,[1.25,1.] if direct or not r['witness'] else [1.25],direct)
+            if density:
+                from density15d import distribution
+                distribution(f)
             end = perf_counter()
             row['direct' if direct else 'search'] = dict(total_s=end-start,switch_s=end-t,field_heat_s=t-start)
             results.append(metrics([x for x in rows if x['stress']==1.25]))

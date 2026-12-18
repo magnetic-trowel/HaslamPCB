@@ -1,0 +1,230 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Current-weighted placement and return distribution for packaged converters."""
+from random import Random
+from collections import defaultdict
+from dataclasses import asdict
+import numpy as np
+from board15 import emit,place,Return,nets_for,require
+from package15b import parts,drives,terminals,BODIES
+from place10 import BODY,legal_sites,mutate
+from escape10 import fanout
+from route15c import Policy,expand,box,drill,fits
+from catalog9b import STACKS
+import maze10
+
+
+def distribution(field):
+    """Dissipation-equivalent RMS volume current density in A/mm^2."""
+    temperature,watts,scale,vin,stress = field['hot']
+    mesh = field['domain'].mesh
+    tri = mesh.xyz*1000
+    area = np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)/2
+    volume = area*mesh.thickness*1000
+    rho = mesh.sheet*mesh.thickness*scale*1000
+    j = np.sqrt(np.maximum(watts,0)/(rho*volume))
+    nets = np.asarray(mesh.nets)
+    records = {}
+    for k in sorted(set(nets)):
+        ids = nets==k
+        power = watts[ids].sum()
+        if power<=0:
+            continue
+        # Power-weighted median avoids steering on a single corner singularity.
+        order = np.argsort(j[ids])
+        cdf = np.cumsum(watts[ids][order])/power
+        records[k] = dict(watts=power,j50=float(j[ids][order[np.searchsorted(cdf,.5)]]),
+            center_mm=np.average(tri[ids].mean(axis=1),axis=0,weights=watts[ids]).tolist())
+    return dict(vin=vin,stress=stress,hot_C=temperature,nets=records)
+
+
+def weights(m,p,parent):
+    # Two-state CCM second moments, evaluated across the requested line range.
+    load = m['io']
+    amps2 = np.zeros(5)
+    for v in m['lines']:
+        ratio = m['vo']/v
+        i = max(1.,ratio)
+        amps2 = np.maximum(amps2,load**2*np.array([ratio**2,1.,i*ratio,i,i*i]))
+    foil = STACKS[parent['stack']]['foil'] if parent else STACKS['standard']['foil']
+    burden = defaultdict(float)
+    for flow,links in zip(amps2,drives(m['kind']),strict=True):
+        for a,b in links:
+            ref,pin = a.split('.')
+            burden[p[ref]['pins'][pin]] += float(flow)
+    if parent and parent.get('density'):
+        data = parent['density']['nets']
+        # Convert the resolved local J back to equivalent I through a minimum
+        # neck. Extra budget goes to the nets dissipating most in crowded areas.
+        feedback = {k:r['watts']*(r['j50']*foil*.2)**2 for k,r in data.items() if k in burden}
+        if sum(feedback.values()):
+            scale = sum(burden.values())/sum(feedback.values())
+            for k,w in feedback.items():
+                burden[k] += scale*w
+    return dict(burden)
+
+
+def pins(p):
+    return {k:{r[0]:r[1:] for r in a['lands']} for k,a in p.items()}
+
+
+def plan(m,p,rng,parent,loads):
+    """Fit the high-current port graph to legal sites, including package escapes."""
+    pads = pins(p)
+    hub = 'U1'
+    groups = terminals(m['kind'])
+    ground = max((int(x.split('.')[1]) for g in groups for x in g
+                  if p[hub]['pins'][x.split('.')[1]]=='GND'),
+                 key=lambda i:pads[hub][i][2]*pads[hub][i][3])
+    _,escapes = fanout(p[hub])
+    sizes = {k:np.array(BODY[v['package']])/2 for k,v in p.items()}
+    sizes[hub] = np.maximum(sizes[hub],[max(abs(x) for seq in escapes.values()
+                                            for _,(x,y) in seq)/10+.4, sizes[hub][1]+.7])
+    # Find capacitors and their corresponding edge ports from the terminal graph.
+    interfaces = []
+    for port in drives(m['kind'])[:2]:
+        a,b = port[0]
+        refs = [t.split('.')[0] for t in (a,b)]
+        connector = next(r for r in refs if p[r]['package']=='wire')
+        cap = next(r for r in refs if r!=connector)
+        net = p[a.split('.')[0]]['pins'][a.split('.')[1]]
+        ends = [pads[hub][int(i)] for i,n in p[hub]['pins'].items() if n==net]
+        interfaces.append((float(np.mean([q[0] for q in ends])),net,connector,cap))
+    sides = list(zip([-1,1],sorted(interfaces)))
+    if parent:
+        random_center = np.array(parent['pos'][hub])+np.array([rng.randint(-4,4),rng.randint(-4,4)])*.5
+        cx,cy = np.clip(random_center,[32,27],[48,43])
+    else:
+        cx,cy = rng.randint(34,46),rng.randint(27,43)
+    # The return spine is perpendicular to the package rows and lands beyond
+    # the exposed pad. Keep all five stitches collinear to avoid via detours.
+    sign = rng.choice([-1,1])
+    dx,dy,w,h = pads[hub][ground]
+    y = round(cy+dy+sign*(h/2+.8),1)
+    fixed = {hub:(float(cx),float(cy))}
+    sites = {f'{hub}.{ground}':(float(cx+dx),y)}
+    for side,(_,net,edge,cap) in sides:
+        fixed[edge] = (40+25*side,round(y-sign*(pads[edge][2][3]/2+.7),1))
+        sites[edge] = (fixed[edge][0]+pads[edge][2][0],y)
+    # Candidate sites trade bus length against concentration on the two
+    # sides of each filter. All coordinates are derived from legal envelopes.
+    for side,(_,net,edge,cap) in sides:
+        clearance = sizes[hub][0]+sizes[cap][0]+1.3
+        offsets = np.arange(np.ceil(2*clearance)/2,abs(fixed[edge][0]-cx)-sum(
+            sizes[k][0] for k in [edge,cap])-1.,.5)
+        require(len(offsets),'no filter corridor')
+        px = cx+side*offsets
+        py = round(y-sign*(pads[cap][2][3]/2+.7),1)
+        rail = px+pads[cap][1][0]
+        target = np.mean([cx+pads[hub][int(i)][0] for i,n in p[hub]['pins'].items() if n==net])
+        score = loads[net]*abs(rail-target)+loads['GND']*abs(px+pads[cap][2][0]-cx)
+        score += loads[net]/2*abs(rail-fixed[edge][0]-pads[edge][1][0])
+        index = rng.choices(list(range(len(px))),np.exp(-(score-score.min())/score.mean()*5))[0]
+        fixed[cap] = (float(px[index]),py)
+        sites[cap] = (round(float(px[index]+pads[cap][2][0]),1),y)
+    choke = next(a.split('.')[0] for a,b in drives(m['kind'])[-1] if a.split('.')[0]!=hub)
+    sx,sy = sizes[choke]
+    boxes = np.array([(*xy,*(sizes[k]+sizes[choke]+1.3)) for k,xy in fixed.items()])
+    free = legal_sites(sx,sy,11.+sy,boxes)
+    cost = np.zeros(len(free))
+    for i,net in p[choke]['pins'].items():
+        landing = free+np.array(pads[choke][int(i)][:2])
+        ends = np.array([(cx+seq[-1][1][0]/10,cy+seq[-1][1][1]/10)
+                         for pin,seq in escapes.items() if p[hub]['pins'][str(pin)]==net])
+        cost += loads[net]*np.abs(landing[:,None]-ends).sum(axis=2).min(axis=1)
+    # Avoid the central thermal stitch and permit a cooler alternate side.
+    cost[abs(free[:,1]-y)<sy+.7] = np.inf
+    require(np.isfinite(cost).any(),'no inductor corridor')
+    candidates = np.argsort(cost)[:min(np.isfinite(cost).sum(),rng.randint(6,90))]
+    fixed[choke] = tuple(map(float,free[rng.choice(candidates)]))
+    return fixed,sites,f'{hub}.{ground}'
+
+
+class Distribution(Policy):
+    def __init__(self,p,pos,width,attempt,loads,parent,bus):
+        super().__init__(p,pos,width,parent,attempt)
+        self.bus = bus
+        self.loads = loads
+
+    def prepare(self,order,first,pads,codes,tracks,vias,obstacles):
+        # Additional exposed-pad exits are limited by pad width, annulus
+        # spacing and existing obstacles. No holes penetrate a component land.
+        hub,pin = self.bus.anchor.split('.')
+        a,b = self.bus.sites[self.bus.anchor]
+        x,y = round(10*(a-11)),round(10*(b-11))
+        _,dy,w,h = pins(self.parts)[hub][int(pin)]
+        v = round(10*(self.pos[hub][1]+dy-11))
+        for delta in range(10,int(w*5)-2,10):
+            for u in (x-delta,x+delta):
+                via = (u,y,codes[self.bus.net])
+                track = (u,v,u,y,0,via[-1],.3)
+                obs = [box(track),drill(via)]
+                if fits(np.array(obs,float),np.array(obstacles,float)):
+                    obstacles.extend(obs)
+                    vias.append(via)
+                    tracks.append(track)
+        order = super().prepare(order,first,pads,codes,tracks,vias,obstacles)
+        self.pads.extend(b for b in obstacles if b[4]==1 and b[6]==0)
+        self.weight = {codes[n]:x for n,x in self.loads.items()}
+        if self.attempt%2==0:
+            order.sort(key=lambda k:-self.loads.get(k,0) if k!=first else -np.inf)
+        return order
+
+    def finish(self,tracks,vias):
+        ground = 1+sorted(nets_for(self.parts)).index(self.bus.net)
+        self.skeleton = dict(signature=self.signature,
+            tracks=[t for t in tracks[self.prefix:] if t[5]!=ground],
+            vias=[v for v in vias if v[2]!=ground])
+        # Length times I^2 per original width estimates recoverable loss.
+        power = [t for t in tracks if t[5] in self.weight]
+        fixed = self.pads+[box(t) for t in tracks]+[drill(v) for v in vias]
+        power.sort(key=lambda t:-self.weight[t[5]]*(abs(t[0]-t[2])+abs(t[1]-t[3]))/t[-1])
+        return ([t for t in tracks if t[5] not in self.weight]+
+                expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
+
+
+def generate(path,m,seed,parent,stack,width,pour):
+    p = parts(m)
+    BODY.update(BODIES)
+    rng = Random(seed)
+    loads = weights(m,p,parent)
+    local = None
+    if parent and 'distribution_bus' in parent and rng.randrange(2):
+        protected = {t.split('.')[0] for branch in drives(m['kind']) for link in branch for t in link}
+        for j in range(12):
+            candidate = mutate(p,parent['pos'],seed+j)
+            if all(tuple(parent['pos'][ref])==candidate[ref] for ref in protected):
+                local = parent
+                pos = candidate
+                sites = parent['distribution_bus']['sites']
+                anchor = parent['distribution_bus']['anchor']
+                break
+    if not local:
+        fixed,sites,anchor = plan(m,p,rng,parent,loads)
+        pos = place(p,seed,anchors_mm=fixed)
+    x = [round(pt[0],1) for pt in sites.values()]
+    y = sites[anchor][1]
+    # Allocate return copper by RMS demand. A track-only run honors the
+    # requested width cap, while a zone can spread heat beyond the spine.
+    half = max(.5,width/2)
+    if pour:
+        half = round((half+1.)*(1+loads['GND']/sum(loads.values()))*rng.uniform(.8,1.4),1)
+    lo,hi = min(x)-.6,max(x)+.6
+    bus = Return('GND','B.Cu',[(lo,y-half),(hi,y-half),(hi,y+half),(lo,y+half)],sites,anchor)
+    first = None
+    for j in range(4):
+        try:
+            policy = Distribution(p,pos,width,j,loads,local,bus)
+            tracks,vias = maze10.route(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy)
+            break
+        except ValueError as exc:
+            if not str(exc).startswith('unrouted '):
+                raise
+            first = str(exc).split()[1]
+    else:
+        raise ValueError('unrouted')
+    if not pour:
+        grid = lambda v:round(10*(v-11))
+        tracks.append((grid(min(x)),grid(y),grid(max(x)),grid(y),1,1+sorted(nets_for(p)).index('GND'),width))
+    result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None)
+    return dict(**result,distribution_bus=asdict(bus),loads=loads,passes=j+1,reused=policy.kept,skeleton=policy.skeleton)

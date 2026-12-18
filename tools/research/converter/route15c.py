@@ -186,6 +186,9 @@ def reinforce(path,parent,parts,limit):
         vias.append((grid(via.x),grid(via.y),codes[via.net]))
     trunks.sort(key=lambda t:(-abs(t[0]-t[2])-abs(t[1]-t[3]),t))
     obs += [box(t) for t in trunks+small]+[drill(v) for v in vias]
+    if 'distribution_bus' in parent and parent['pour']:
+        x,y = np.asarray(parent['distribution_bus']['outline']).T
+        obs.append(((min(x)-11)*10,(min(y)-11)*10,(max(x)-11)*10,(max(y)-11)*10,1,codes['GND'],0))
     grown = expand(np.array(trunks,float),np.array(obs,float),limit)
     def area(lines):
         return sum((abs(x-u)+abs(y-v))*w for x,y,u,v,z,n,w in lines)
