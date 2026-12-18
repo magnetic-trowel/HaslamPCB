@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Joint electrical and layout search for packaged nonisolated converter stages."""
 from concurrent.futures import ProcessPoolExecutor
-from collections import defaultdict
+from collections import defaultdict,Counter
 from pathlib import Path
 from random import Random
 from time import perf_counter
@@ -78,7 +78,11 @@ def solve(job):
     t = perf_counter()
     records = {}
     try:
-        f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
+        if 'strategy' in r:
+            from recover16e import checked
+            f = checked(path,r['model'],density=True)
+        else:
+            f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
         require(f['modes']==f['cycles'],'incomplete direct field')
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
@@ -120,7 +124,7 @@ def solve(job):
             data.update(status='unresolved',reason=str(exc))
         save(out/(key+'.json'),data)
         records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows')}
-    return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],
+    return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],retry=f.get('retry'),
                 energy=f['energy'],seconds=perf_counter()-t)
 
 
@@ -238,7 +242,8 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
-           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=()):
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False):
+    improve = improve or portfolio
     require(all(type(x)==int and x>0 for x in (budget,batch,workers,variants)),'positive budgets required')
     require(isinstance(axes,(list,tuple)) and axes and len(axes)==len(set(axes)) and set(axes)<=AXES.keys(),'unsupported objective')
     require(stacks and set(stacks)<={'thin','standard','heavy'} and 0<=audit_rate<=1,'stack or audit rate')
@@ -267,7 +272,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
     policy = dict(axes=axes,stacks=stacks,batch=batch,workers=workers,variants=variants,
                   audit_rate=audit_rate,quotes=quotes,definitions=AXES)
     if improve:
-        policy.update(improve=True,protected=sorted(protected))
+        policy.update(improve=True,protected=sorted(protected),portfolio=portfolio)
     save(out/'policy.json',policy)
     rng = Random(seed)
     with ProcessPoolExecutor(workers) as pool:
@@ -275,7 +280,14 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
             jobs = list(schedule(families,pilots,records,layouts,axes,min(batch,budget-offset),offset,
                                  seed,h['routing']['widths'] or WIDTHS,pours,stacks))
             pending = []
-            if improve:
+            strategies = {}
+            if portfolio:
+                from portfolio16e import schedule_portfolio,propose
+                selected = schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours)
+                jobs = [task[0] for task in selected]
+                strategies = {task[0][0]:task[1] for task in selected}
+                routed = pool.map(propose,[(out,*task) for task in selected])
+            elif improve:
                 from evolve16d import select,improve_route
                 selected = select(jobs,records,axes,layouts,protected)
                 jobs = [task[0] for task in selected]
@@ -286,6 +298,8 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                 name,m,_,_,parent,stack,width,pour = job
                 item = ledger[name] = dict(model=digest(m),stack=stack,width=width,pour=pour,
                                             parent=parent and parent['name'])
+                if portfolio:
+                    item['strategy'] = strategies[name]
                 if not r:
                     item.update(status='routing_failure',**read(out/(name+'.failed')))
                     continue
@@ -320,6 +334,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                 for k,x in group.items():
                     if x['status']=='verified':
                         known[k] = vector(x['metrics'],axes)
+            if portfolio:
+                save(out/f'round-{len(ledger):04}.json',dict(seconds=perf_counter()-start,front=sorted(prune(known)),
+                    strategies=dict(Counter(x['strategy'] for x in ledger.values()))))
             save(out/'ledger.json',ledger)
             print(out.name,len(ledger),len(known),flush=True,file=sys.stderr)
     front = sorted(prune(known),key=lambda k:(known[k],k))

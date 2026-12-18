@@ -154,6 +154,10 @@ def align_contacts(sheets,contacts):
         # Neither buffer nor enlarge any copper. Reject material area changes.
         eps = 1e-14
         g = sh.snap(original,area,eps)
+        if not area.covers(g):
+            # Compound exposed pads can have another crossing on the same
+            # rotated edge. Node that crossing too, subject to both error bounds.
+            g = g.intersection(area)
         require(g.is_valid and g.geom_type=='Polygon' and area.covers(g)
                 and g.symmetric_difference(original).area<=eps*original.length
                 and g.hausdorff_distance(original)<=eps,'pad outside copper')

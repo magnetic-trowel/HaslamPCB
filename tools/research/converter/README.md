@@ -120,7 +120,7 @@ python audit13.py AUDIT
 python audit13b.py PORTFOLIO
 ```
 
-The demo uses the existing 11–15 V to 3.32 V, 5 W brief. The audit prepares a mixed submission with a third, unmodeled fixture, closes stdin, monitors Python network and process calls, records project data filenames during validation and replay and runs both builds twice. It then invokes the original M12 worker and independent result aggregation. It checks coverage, geometry, routes, eligibility and per-condition metrics. Compare [the recorded audit](../../../docs/research/physics/converter-m13a-audit.json). The guard is a regression instrument, not an OS sandbox. KiCad can emit library warnings. No production claim follows from this test.
+The demo uses the existing 11â€“15 V to 3.32 V, 5 W brief. The audit prepares a mixed submission with a third, unmodeled fixture, closes stdin, monitors Python network and process calls, records project data filenames during validation and replay and runs both builds twice. It then invokes the original M12 worker and independent result aggregation. It checks coverage, geometry, routes, eligibility and per-condition metrics. Compare [the recorded audit](../../../docs/research/physics/converter-m13a-audit.json). The guard is a regression instrument, not an OS sandbox. KiCad can emit library warnings. No production claim follows from this test.
 
 Run `python library13.py` only when intentionally refreshing the pinned research controls after a model change. Review the resulting diff and rerun the audit. The snapshot draws from the M12 circuit builders, operating scenarios and board template. The solver checks its source digest at execution. No submitted approval, table, price or model can overwrite trusted data. New evidence is staged for [M13b review](../../../docs/research/physics/converter-synthesis.md).
 
@@ -328,3 +328,24 @@ python -c "from review_checks import replay,Path; replay(Path('OUT/combo-boost')
 Use `comparison.csv` for per-design metrics. The JSON distinguishes the published front within each arm from coverage of the pooled front. The time-limited comparison uses the timestamp of each saved assignment and the fastest arm's wall time on that rail, so preserve file timestamps. The harness can use a timing-only repeat from `OUT/isolated/ARM-RAIL` after checking identical search evidence. A complete repeat under `OUT/registered/ARM-RAIL` supersedes the original search and audit. Use these directories only when deliberately repeating a study. Elapsed time affects adaptation, so repeat runs can differ even with a fixed seed.
 
 Memory is the largest sampled sum of resident memory in the parent and Python worker processes every 100 ms on Windows or Linux. Shared pages can count more than once and separate KiCad processes are excluded. Timing includes placement, routing, DRC, field extraction, simulation and publication. Cold control times are separate. See [M16d](../../../docs/research/physics/converter-synthesis.md#m16d-local-routing-and-adaptive-evolution).
+
+## M16e shared search
+
+For a reviewed packaged boost or four-switch job use `python converter.py solve JOB --joint --portfolio --out OUT --layouts 144 --workers 4`. The portfolio includes local improvement. Keep `--improve` alone to run M16d. Each round records the shared frontier and cumulative attempt counts. Use `--protect-net NET` to exclude local edits on a net and disable whole-board displacement proposals. Independent new routes can still differ. Width changes remain allowed.
+
+Reproduce the comparison using the complete M16d study directory (including original timestamps) and a fresh OUT directory. The study assigns one circuit per layout instead of the CLI default of up to three.
+
+```
+python study16e.py OUT boost crossing audit-boost audit-crossing
+python study16e.py OUT displacement
+python retry16e.py M16D OUT/repairs
+python compare16e.py M16D OUT
+python mesh16e.py M16D OUT boost
+python mesh16e.py M16D OUT crossing
+python -c "from review_checks import replay,Path; replay(Path('OUT/portfolio-boost'),leader=True); replay(Path('OUT/portfolio-crossing'),leader=True)"
+python render16e.py M16D OUT
+```
+
+The comparison validates matching specifications, options, objectives, attempt counts, exported hashes and cold controls. Keep the archive within one model and solver revision family. `comparison.csv` includes assigned designs, `frontier.json` and `layouts.zip` pool both milestones, and `winners.zip` holds M16e objective leaders with their routes, assignment data and independent controls. Rendering needs Pillow. The alternate mesh report includes every M16e finalist, field retries and the best prior loss board plus any prior survivors. The serial finer controls use a 6 GiB workspace allowance. Treat failed or changed controls as unresolved evidence for that comparison.
+
+For an existing search with a newly supported field failure, `python revisit16e.py OUT/portfolio-boost` can recheck affected geometry before the cold audit. It accounts for added runtime separately. It does not replay earlier parent choices. Use a fresh run to test selection effects.

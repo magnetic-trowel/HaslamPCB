@@ -41,6 +41,7 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--portfolio',action='store_true',help='M16e shared archive and adaptive routing strategies')
             p.add_argument('--improve',action='store_true',help='M16d local evolution for packaged joint searches')
             p.add_argument('--protect-net',action='append',default=[],help='exclude net from local geometry edits')
             p.add_argument('--axes',nargs='+',help='ordered objective keys for --joint')
@@ -74,6 +75,7 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                a.improve = a.improve or a.portfolio
                 if a.protect_net and not a.improve:
                     raise ValueError('--protect-net requires --improve')
                 if a.improve and (not a.joint or data['request']['requirements']['topology']['value'] not in ('boost','buck_boost','auto')):
@@ -95,7 +97,7 @@ def main():
                         from joint16 import DEFAULT,search,response
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                          axes=a.axes or DEFAULT,improve=a.improve,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
+                                          axes=a.axes or DEFAULT,improve=a.improve,portfolio=a.portfolio,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
                         result = response(a.out,campaign,count)
                     else:
                         from pipeline15b import search
