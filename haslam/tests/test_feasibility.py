@@ -182,6 +182,17 @@ def test_fixed_copper_the_inputs_own_drc_report_lists_is_reported_not_a_stop(tmp
     assert sev() == ["warn"]
 
 
+def test_only_locked_tracks_are_fixed_copper_of_a_routing_task(tmp_path):
+    """A routing task keeps the input's locked tracks and vias (haslam.route.bridge exports them as fixed wiring);
+    unlocked ones are wiring the router may rip up and lay again, so a gap of theirs is no proof."""
+    b = write_board(tmp_path / "board.kicad_pcb", [("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")])],
+                    tracks=[("B", (10.65, 12), (10.65, 8), 0.2)])
+    codes = lambda: [f["code"] for f in check(b, movable="none")["findings"]]
+    assert codes() == []
+    b.write_text(b.read_text().replace("(segment (start", "(segment (locked yes) (start"))
+    assert codes() == ["pad_spacing_below_clearance"]
+
+
 def test_an_npth_pad_with_a_ring_is_copper_of_no_net_and_one_without_is_not(tmp_path):
     """KiCad's PAD::IsOnCopperLayer: an NPTH pad larger than its hole has a copper ring (of no net); one no larger
     than its hole has none."""

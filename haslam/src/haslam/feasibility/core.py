@@ -69,15 +69,20 @@ def pad_copper(board, copper, off_board=False):
     return out
 
 
-def track_copper(board, copper):
+def track_copper(board, copper, locked_only=False):
+    """[(geom, layer, net, None, label, item kind)] of the board's tracks and vias; locked_only: only the locked
+    ones, the copper a routing task keeps (haslam.route.bridge exports them as fixed wiring; unlocked tracks and
+    vias are wiring the router may rip up and lay again)."""
     out = []
     for t in board.tracks:
-        if t.layer not in copper:
+        if t.layer not in copper or (locked_only and not t.locked):
             continue
         pts = [t.start, t.mid, t.end] if t.mid is not None else [t.start, t.end]
         g = LineString(pts).buffer(t.width / 2) if pts[0] != pts[-1] else Point(t.start).buffer(t.width / 2)
         out.append((g, t.layer, t.net, None, f"track {t.net}", "track", None))
     for v in board.vias:
+        if locked_only and not v.locked:
+            continue
         g = Point(v.x, v.y).buffer(v.size / 2)
         for l in v.layers:
             if l in copper:
@@ -215,7 +220,7 @@ def _sev(board, listed, gs):
 def spacing_findings(br, board, movable):
     """Check 1 and 4: different-net copper fixed relative to each other, closer than the clearance or touching."""
     copper = br.copper
-    items = pad_copper(board, copper, off_board=True) + track_copper(board, copper)
+    items = pad_copper(board, copper, off_board=True) + track_copper(board, copper, locked_only=True)
     off = {fi for fi, fp in enumerate(board.footprints) if not fp.on_board}
 
     def fixed(A, B):
