@@ -611,6 +611,8 @@ def find_run(bid, method_id, attempt=0, task_id=None):
 # whose files store none, so one task id could stand for several inputs, and only an input re-prepared
 # by the run's own harness tells which (a random one never equals a later, seeded preparation).
 CONTENT_VERSION = 1
+# reports in a task's directories that are not its content (task_content)
+TASK_REPORTS = ("drc.json", "drc-strict.json")
 # what the scorer and the runner read from task.json (score.py, runner.py), per input kind
 _CONTENT_RECORD = ("pcb_sha256", "split", "has_project_rules")
 
@@ -618,7 +620,9 @@ _CONTENT_RECORD = ("pcb_sha256", "split", "has_project_rules")
 def task_content(task, kind):
     """Content hash of a prepared task directory (haslambench's tasks/<board>) for one task kind; None when
     that kind's input is not there. Covers every file of reference/ and of the kind's input directory
-    (drc.json reports, which carry a date, left out; their numbers are in the record), and the record's
+    (DRC reports left out: drc.json, which carries a date and whose numbers are in the record, and drc-strict.json,
+    the scorer's strict report of the input that it caches beside the input at the first score, so a task copied
+    after one job scored it has it and one copied before has not), and the record's
     reference stats, pads outside the outline and the kind's task entry. Local paths (repo), the task
     spec and the round trip (a qualification verdict, not an input) are left out."""
     task = Path(task)
@@ -632,7 +636,7 @@ def task_content(task, kind):
     files = []
     for top in ("reference", ik):
         for f in sorted((task / top).rglob("*")):
-            if f.is_file() and f.name != "drc.json":
+            if f.is_file() and f.name not in TASK_REPORTS:
                 files.append([str(f.relative_to(task)), sha256_file(f)])
     blob = json.dumps(dict(v=CONTENT_VERSION, kind=ik, record=keep, files=files), sort_keys=True, separators=(",", ":"))
     return f"v{CONTENT_VERSION}:" + hashlib.sha256(blob.encode()).hexdigest()
@@ -689,6 +693,8 @@ def corpus_rows():
 
 
 INPUT_KIND = {"joint": "place", "joint-fixed": "place-fixed"}  # task kind -> the input it runs on
+# report order: the headline task (haslambench prepare.HEADLINE_KIND), then the router alone and the placer alone
+KIND_ORDER = ("joint-fixed", "route", "place-fixed", "place", "joint")
 PLACE_KINDS = ("place", "place-fixed")
 
 
@@ -1145,6 +1151,14 @@ def missing(e, bid):
     return out
 
 
+def human_missing(e, bid, human):
+    """Whether the human reference has no run on the experiment's route task of this board (the task it is scored
+    on; a run on an older task of equal content counts, on_task). A task whose content changed (task spec 12
+    stripped the human's pours from the inputs) needs a fresh one: the human is then scored on what the methods
+    are given and charged for the copper they must build."""
+    return find_run(bid, human["id"], 0, exp_task_id(e, bid, "route"))[0] is None
+
+
 def prepare_failed(e, bid):
     return (board_dir(bid) / "prepare-failures" / f"{e['harness']['commit'][:12]}.json").exists()
 
@@ -1157,6 +1171,7 @@ def cmd_exp_submit(a):
         only = set(Path(a.only[1:]).read_text().split() if a.only.startswith("@") else a.only.split(","))
         boards = [b for b in boards if b in only]
     ms = {m["id"]: find_method(m["id"]) for m in e["methods"]}
+    human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     script = code_dir(e["harness"]["commit"]) / "tools" / "haslamres" / "haslamres.py"
     py = code_dir(e["harness"]["commit"]).with_name(code_dir(e["harness"]["commit"]).name + ".venv") / "bin" / "python"
     jobs, runs = [], {}
@@ -1165,11 +1180,13 @@ def cmd_exp_submit(a):
         if bid not in rows:
             continue
         need = missing(e, bid)
-        if not need or (prepare_failed(e, bid) and not a.redo):
+        # the human alone: its methods' runs count from tasks of equal content but its route task changed
+        alone = not need and human is not None and human_missing(e, bid, human)
+        if not (need or alone) or (prepare_failed(e, bid) and not a.redo):
             continue
         runs[bid] = sum(cost_weight(ms[m], ms.get(e.get("cost_from"))) for m, _ in need)
         cost = {m: method_timeout(ms[m], rows[bid]) for m, _ in need}
-        chunks = plan_chunks(need, cost, job_overhead_s(board_size_mb(rows[bid])))
+        chunks = plan_chunks(need, cost, job_overhead_s(board_size_mb(rows[bid]))) if need else [[]]
         for i, ch in enumerate(chunks):
             est = estimate(rows[bid], [ms[m] for m, _ in ch])
             # each method with its attempt (ID@N): a job runs --attempt for bare ids, so a chunk
@@ -1704,8 +1721,9 @@ def cmd_job(a):
         m = ms[mid] = find_method(mid)
         check_installs(m)
         groups[(m["code"].get("harness") or {}).get("commit") or harness].append((m, att))
-    if human and not find_run(bid, human["id"], 0)[0] and (human["id"], 0) not in todo:
-        groups[harness].append((human, 0))  # every board gets the human layout scored, once
+    if human and (human["id"], 0) not in todo and human_missing(e or dict(harness=dict(commit=harness), kicad=kicad),
+                                                                 bid, human):
+        groups[harness].append((human, 0))  # every board gets the human layout scored, once per task content
     made, lost = [], []
     for hc, items in groups.items():
         if STOP:
@@ -3217,7 +3235,14 @@ def cmd_exp_report(a):
         bugs += f.get("bugs") or []
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     label = {m["id"]: n for m, n in exp_arms(e)}
-    names = list(label.values())
+    # tables lead with the headline task kind (joint-fixed), then the router alone and the placer alone; the default
+    # baseline below is still the first non-human method in the experiment's own order
+    def rank(m):
+        if human and m["id"] == human["id"]:
+            return -1   # the human reference stays first
+        k = (find_method(m["id"]) or {}).get("recipe", {}).get("kind", "route")
+        return KIND_ORDER.index(k) if k in KIND_ORDER else len(KIND_ORDER)
+    names = [label[m["id"]] for m in sorted((m for m, _ in exp_arms(e)), key=rank)]
     fields = list(rows[0].keys()) if rows else ["board"]
     with open(d / "results.csv.tmp", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
