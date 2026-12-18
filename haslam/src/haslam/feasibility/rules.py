@@ -84,12 +84,13 @@ class BoardRules:
         return out
 
     def _key(self, it):
-        # without custom rules a clearance depends only on the items' classes, types and local overrides
+        # without custom rules a clearance depends only on the items' classes, types, local overrides and whether
+        # they have a net (a net class applies only to an item of a net: two items of no net get the board minimum)
         custom = self._memo.get("custom")
         if custom is None:
             custom = self._memo["custom"] = any(not r.implicit for r in self.rb.rules)
         own = (it.get("net"), it.get("ref"), it.get("pad_type"), it.get("fab_property")) if custom else None
-        return (it["type"], it.get("netclass"), it.get("override"), it.get("via_type"), own)
+        return (it["type"], it.get("netclass"), it.get("override"), it.get("via_type"), bool(it.get("connected")), own)
 
     def clearance(self, a, b, layer=None):
         """The smallest copper clearance between items a and b the rules require (mm)."""
