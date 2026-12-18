@@ -248,6 +248,59 @@ def test_a_staged_parts_own_pads_are_checked_wherever_it_is(tmp_path):
     assert f and f[0]["evidence"]["pairs"] == 1 and f[0]["evidence"]["inside_one_footprint"] == 1
 
 
+# ----------------------------------------------------------------------------- check 5: pins no copper can reach
+def _qfn_row(clearance, nets=("A", "B", "C", "D", "E"), far=True):
+    # a row of 0.25 mm pads at 0.4 mm pitch (0.15 mm gaps), each net also on a pad of a far part: every pin must be
+    # reached; between two neighbours a track's end can only touch a pad's tip, 0.275 mm from the neighbours' edges
+    pads = [(str(k + 1), round(k * 0.4, 3), 0, 0.25, 0.8, n, "rect") for k, n in enumerate(nets)]
+    parts = [("U1", 20, 20, True, pads)]
+    if far:
+        parts.append(("J1", 40, 40, True, [(str(k + 1), k * 2.0, 0, 1, 1, n, "rect") for k, n in enumerate(nets) if n]))
+    return parts, _pro(clearance=clearance)
+
+
+def test_pins_no_legal_track_can_reach_block_with_the_relaxation_that_clears_them(tmp_path):
+    parts, pro = _qfn_row(0.3)
+    b = write_board(tmp_path / "board.kicad_pcb", parts, pro=pro)
+    # the pads 0.15 mm apart under 0.3 mm: that violation is the input's, so the pins it keeps out are reported
+    f = next(f for f in check(b, movable="none")["findings"] if f["code"] == "pins_cannot_escape")
+    assert f["severity"] == "warn" and f["evidence"]["from_input_violation"]
+    # the footprint's own pads legal by a rule of their own (a track is no pad of U1): the 0.3 mm stays between a
+    # track and the pads, and the pins it keeps out are the rules' doing
+    b.with_suffix(".kicad_dru").write_text('(version 1)\n(rule "U1 pads" (condition "A.Reference == \'U1\' && '
+                                           'B.Reference == \'U1\'") (constraint clearance (min 0.15mm)))\n')
+    rep = check(b, movable="none")
+    f = next(f for f in rep["findings"] if f["code"] == "pins_cannot_escape")
+    # the middle three pins have neighbours on both sides; the end pins leave by their free side
+    assert rep["blocked"] and f["severity"] == "block" and f["evidence"]["names"] == ["U1.2", "U1.3", "U1.4"]
+    # the track's end touching the pad's tip: sqrt(0.275^2 + r^2) - r from the neighbours, r half the finest track
+    r = f["evidence"]["width"] / 2
+    want = math.sqrt(0.275 ** 2 + r ** 2) - r
+    c = next(x for x in f["relaxations"] if x["rule"] == "clearance")
+    assert c["clears"] and want - 0.001 <= c["value"] <= want + 0.001      # to the micrometre, within TOL
+    assert not f["evidence"]["from_input_violation"]
+    res = apply(b, {"changes": [{"rule": "dru", "text": c["kicad"]}]}, tmp_path / "relaxed")
+    assert "pins_cannot_escape" not in _codes(check(res["board"], movable="none"))
+    # the same part movable: its own pads stay fixed to each other, so the finding stands
+    assert "pins_cannot_escape" in _codes(check(b, movable="unlocked"), "block")
+
+
+def test_pins_that_need_no_copper_or_a_pour_may_reach_are_not_findings(tmp_path):
+    parts, pro = _qfn_row(0.3, far=False)              # no net has copper anywhere else
+    assert "pins_cannot_escape" not in _codes(check(write_board(tmp_path / "board.kicad_pcb", parts, pro=pro),
+                                                    movable="none"))
+    parts, pro = _qfn_row(0.3, nets=("A", "B", "GND", "D", "E"))
+    b = write_board(tmp_path / "zone.kicad_pcb", parts, pro=pro)
+    zone = ('\t(zone (net 3) (net_name "GND") (layer "F.Cu") (uuid "30000000-0000-0000-0000-000000000001") '
+            '(polygon (pts (xy 0 0) (xy 60 0) (xy 60 60) (xy 0 60))))')
+    b.write_text(b.read_text().replace("\t(gr_rect", zone + "\n\t(gr_rect"))
+    f = next(f for f in check(b, movable="none")["findings"] if f["code"] == "pins_cannot_escape")
+    assert f["evidence"]["names"] == ["U1.2", "U1.4"]   # U1.3 is GND, which the pour may reach
+    parts, pro = _qfn_row(0.2)                          # 0.2 mm: a 0.1 mm track's end fits at each tip
+    assert "pins_cannot_escape" not in _codes(check(write_board(tmp_path / "ok.kicad_pcb", parts, pro=pro),
+                                                    movable="none"))
+
+
 # ----------------------------------------------------------------------------- check 2: ball grids
 def _bga(n, pitch, ball, x0=20, y0=20, net=lambda i, j: f"S{i}_{j}"):
     pads = [(f"{chr(65 + j)}{i + 1}", round(i * pitch, 4), round(j * pitch, 4), ball, ball, net(i, j), "circle")
