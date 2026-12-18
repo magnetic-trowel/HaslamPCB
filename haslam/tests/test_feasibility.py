@@ -133,6 +133,16 @@ def test_same_net_pads_are_not_findings_and_pads_of_no_net_are(tmp_path):
         assert (f[0]["evidence"]["pairs"] if f else 0) == want, nets
 
 
+def test_a_pair_of_no_net_items_does_not_set_the_clearance_of_pairs_of_nets(tmp_path):
+    """Two items of no net get the board minimum (no net class applies), two items of nets their class clearance:
+    the clearance memo keeps them apart, whichever pair is checked first."""
+    b = write_board(tmp_path / "board.kicad_pcb", [
+        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "", "rect"), ("2", 0.4, 0, 0.3, 1, "", "rect")]),
+        ("U2", 20, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect")])])
+    f = [x for x in check(b, movable="none")["findings"] if x["code"] == "pad_spacing_below_clearance"]
+    assert f and f[0]["evidence"]["pairs"] == 1 and f[0]["evidence"]["where"][0]["a"].startswith("U2")
+
+
 def test_an_npth_pad_with_a_ring_is_copper_of_no_net_and_one_without_is_not(tmp_path):
     """KiCad's PAD::IsOnCopperLayer: an NPTH pad larger than its hole has a copper ring (of no net); one no larger
     than its hole has none."""
