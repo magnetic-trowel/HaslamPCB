@@ -96,7 +96,7 @@ def divider(p,ic,ref,vo):
     return upper,lower,ref*(1+upper/lower)
 
 
-def plan(problem,c,db,lib):
+def plan(problem,c,db,lib,*,option_index=0):
     app = compile_card(c,db['networks'][c['family']],lib,db['components'])
     c = app['controller'] = deepcopy(c)
     p = app['parts']
@@ -155,7 +155,8 @@ def plan(problem,c,db,lib):
         trials.append(dict(option=option,reasons=sorted(reasons)))
     good = [t['option'] for t in trials if not t['reasons']]
     require(good,'no supported CCM stage '+str([t['reasons'] for t in trials]))
-    selected = good[0]
+    require(0<=option_index<len(good),'unavailable stage')
+    selected = good[option_index]
     mag = db['components'][selected['inductor']]
     c['clock_kHz'] = selected['clock_kHz']
     if ic:

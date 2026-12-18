@@ -199,7 +199,7 @@ def evolve(out,h,executor):
 
 def diagnostics(m,rows,trace=False,refinement=1):
     from control15b import loop,startup
-    cases = [dict(vin=r['vin'],stress=r['stress'],loop=loop(m,r),
+    cases = [dict(vin=r['vin'],stress=r['stress'],current_A=r.get('current_A',m['io']),loop=loop(m,r),
                   startup=startup(m,r,refinement,trace)) for r in rows]
     notes = filter_limits(m)
     if any(x.get('transition_unresolved') for x in rows):

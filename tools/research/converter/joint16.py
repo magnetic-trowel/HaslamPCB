@@ -28,7 +28,7 @@ AXES = dict(loss_W='worst modeled loss',efficiency='minimum efficiency',max_C='m
             emi_J='peak commutation loop energy proxy',area_mm2='component envelope proxy',
             cost='user supplied assembly quote in common currency')
 MAXIMIZE = {'headroom_A','efficiency'}
-SCOPE = ('Full load, two stress factors, provisional support parts and averaged control. '
+SCOPE = ('Rated and requested CCM loads, two stress factors, provisional support parts and averaged control. '
          'Envelope and commutation energy are proxies. No emissions, isolation or fabrication qualification.')
 
 

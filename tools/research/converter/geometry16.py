@@ -50,7 +50,9 @@ def pilot(m):
     # pilot cannot prove that every layout fails.
     field = dict(R=np.zeros((5,5)),L=np.zeros((5,5)),heat=np.zeros((0,5,5)),
                  contacts=['U1','L1','C1','C6']+(['D1'] if m['kind']=='diode' else []))
-    rows = [operating(m,field,v,s,circuit_only=True) for s in (1.25,1.) for v in m['lines']]
+    from stage15 import operating_cases
+    rows = [dict(operating(dict(m,io=i),field,v,s,circuit_only=True),current_A=i)
+            for s in (1.25,1.) for v,i in operating_cases(m)]
     return dict(intent=intent(m,rows),rows=rows,
                 positive_margin=all(loop(m,r)['positive_margin'] for r in rows))
 

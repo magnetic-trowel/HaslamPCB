@@ -501,7 +501,8 @@ Ten sequential controls used separate processes, taking the first solved pair fo
 ## M16. Search circuits and geometry together
 
 - [x] M16a. Jointly evolve packaged boost and buck-boost circuits and routed geometry. Audit every tested assignment.
-- [ ] M16b. Extend the shared terminal planner to discrete and integrated buck packages. Add explicit Kelvin taps and independent sense-return checks, then qualify variable-load and real BOM objectives.
+- [x] M16b. Jointly optimize integrated and discrete bucks with dedicated Kelvin trees, independent return checks and multiple steady loads.
+- [ ] Generalize the remaining package anchors and qualify real assembly quotes across vendors.
 
 - [ ] Interleave cheap feasibility checks, averaged models, switching models, placement, routing and direct field verification. Derive hot paths from differences between state currents, including distributed return paths. Use functional terminals and real package lands for fanout, corridors, planes, stitching, Kelvin routing, isolation and thermal contacts. Replace fixture-specific placement anchors in [pour10.py](../../../tools/research/buck/pour10.py). Recompute operating stresses after extracting actual copper.
 - [ ] Seed diverse architecture, package, switching frequency, parts, stack and floorplan families. Prune proven incompatibilities early. Use uncertainty bounds for dominance, diversity-preserving evolution for exploration and random direct checks of discarded candidates. Keep a ledger of eliminations and budget stops. Distinguish infeasible, unresolved, routing failure and search exhausted.
@@ -537,6 +538,48 @@ The optional joint search consumes the validated stage packet. The default conve
 Each control materialized its own board and recomputed a cold full-mode field, reversing stresses and line order. A separate brute-force ranking recovered the same two fronts with zero extras. Six scheduled additional dominance checks ran during search. No witness failed independent review. The 33 complete operating results shared with the control agreed on all four objectives at every corner. All 378 and 10 within-run pair directions agreed per objective. The mixed run included passing candidates for all three architectures. Its eight leaders used the synchronous boost package. One attempted route failed. Six combinations across both runs were numerically unresolved or outside the switching domain. A further 16 failed operating checks on the crossing request.
 
 These checks cover the 75 tested assignments, including skipped nominal cases. They verify reuse and pruning against the same numerical model. They do not establish independent physical accuracy, global optimality, performance on unseen families or a threefold wall-time improvement. Component envelopes, commutation energy and averaged startup are proxies. Pricing requires caller-supplied quotes for the same quantity, currency and assembly scope. The evidence files record worker times under concurrent load. The crossing run used the same schedule before the repeated-pad correction, which concerns the synchronous package.
+
+### M16b. Joint buck search
+
+[3.32 V audit](converter-m16b-original.json) · [Layout ledger](converter-m16b-original.csv) · [5 V audit](converter-m16b-industrial.json) · [Layout ledger](converter-m16b-industrial.csv) · [Reproduction](../../../tools/research/converter/README.md#m16b-joint-buck-search)
+
+The optional joint search now compiles every compatible reviewed buck controller, clock and inductor option. Search uses the buck placement and fanout tools with additional sense constraints. The discrete family retains its protected return corridor. The integrated family can add filled spreading zones. Seeds vary placement, stack and preferred width. The next generation alternates fresh starts with geometry edits from model leaders and diverse Pareto parents. A failed edit can fall back to fresh placement. The discrete search evaluates six R4 and C10 compensation pairs per board against each operating point. They share the power solve and differ in loop checks and assembly identity. Each exported board gets its own populated values, copper comparison and KiCad checks.
+
+**Sense and load model**
+
+- Reserve separate trees before power routing. Allow contact with the corresponding power net only inside the pickup land. Use both output terminal lands and, for the discrete stage, both inductor lands. Check saved pads, tracks, vias and filled zones. Independently rebuild each fabricated copper union, confirm continuity and then cut away each pickup land. Require every sense terminal to lose access to every other power terminal on that net.
+- Compute DC transfer resistance for local controller ground, upper lead and lower lead against input, output and divider drives. Close the single-ended feedback equation inside the duty and temperature iteration. The lower sense lead cannot cancel a moving controller reference. Rank the worst absolute terminal voltage error to the requested setpoint alongside loss, ripple, temperature and current-limit margin. Optional axes include minimum efficiency, copper loss, sense length, component envelope and externally quoted assembly cost by exact parts and stack.
+- Cover rated load at both line endpoints and midpoint plus the requested load scenarios. Partial-load requests also flow through the packaged boost and four-switch switching and control models. Keep compensation fixed across loads. Loads are steady currents, with power converted at nominal output voltage. These are CCM cases. Neither transients nor DCM, burst or skip operation are qualified.
+
+**Control protocol**
+
+The reduced search uses projected fields, a warm start and accelerated thermal iteration. Promote the first two nondominated layers for each ordered objective prefix, each model front, representatives of near-limit exclusions, unresolved solves and a seeded sample of the rest. The recommendation uses only directly checked survivors. The independent control rebuilds every saved board, keeps every field mode, reverses the corner sweep and solves from cold with the direct switching equations. Reciprocal current injections and a separate divider KCL reconstruction check the sense calculation. Brute-force dominance compares both physical layouts and populated assignments. A tie between compensation networks counts once in physical comparisons.
+
+**Results on two frozen pools**
+
+HaslamPCB attempted 268 layouts, routed 259 and checked 1,276 individual terminal cuts across two builds. Both pools exercised preferred widths from 0.45 to 1.8 mm. The 3.32 V pool used three stacks, three controllers and five stage combinations with 161 integrated and 30 discrete layouts. The high-line request supported one integrated stage with heavy copper and spreading zones. Each completed layout covers 50 points across the two builds and their component cards, rated load at three lines and 75% load at the endpoints.
+
+| Requested rail | Rankable layouts / routed | Matched cases | Correct layout pairs per axis | Layout fronts for 2 / 3 / 4 / 5 axes | Populated five-axis front |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 11–15 V to 3.32 V, 5 W | 190 / 191 | 9,500 | 17,955 / 17,955 | 9 / 20 / 35 / 41 | 66 / 66 |
+| 18–30 V to 5 V, 3 A | 14 / 68 | 700 | 91 / 91 | 4 / 6 / 10 / 12 | 12 / 12 |
+
+All prefixes of loss, ripple, maximum temperature, current headroom and regulation error from two to five axes matched exactly, for the reduced screen and the verified shortlist. All 18 comparable child edits and 4,080 matched load changes had the correct direction on each measured quantity. Maximum absolute differences were 0.338 µW loss, 0.090 µV ripple, 0.000019 °C peak temperature, 0.158 µA headroom and 0.042 µV output. Maximum sense transfer difference was 5.56 × 10⁻¹⁷ Ω. Divider reconstruction residual stayed below 2.56 pV.
+
+The two methods agreed on 55 unresolved boards. One failed the magnetic energy bound at both 1.5 and 1.25 mm mesh spans. On the high-line rail 53 exceeded resistance curve coverage and one exceeded capacitor temperature coverage. No performance values were extrapolated for these boards. Median worst-case absolute regulation error was 93.3 mV and 193.0 mV respectively among rankable layouts. One 3.32 V layout missed target by 1.00 V. A Pareto point is not a compliance certificate.
+
+| Rail | Reduced worker s | Full worker s | Direct recheck worker s | Rechecked | Screen speedup | Screen plus rechecks speedup |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3.32 V | 2,337 | 11,826 | 8,071 | 123 / 191 | 5.06× | 1.14× |
+| 5 V | 512 | 7,127 | 7,127 | 68 / 68 | 13.92× | 0.93× |
+
+Summed elapsed worker time includes failed solves. Recheck cost uses the corresponding direct measurements. The two pools combined give 6.65× for screening alone and 1.05× with rechecks. Common routing cost was another 630 worker seconds. These are workload estimates under concurrent execution, excluding orchestration and final exports. The high-line pool spent 7.2% extra on screening because every unresolved case was promoted and the remaining front was broad. Add a direct-only fallback for such pools and investigate early bounds for component model coverage.
+
+**Limits and follow-up**
+
+- This compares numerical methods on the same mesh, package assumptions and component models. It gives no independent measure of absolute hardware accuracy. Ground uses a representative package pin. The amplifier and divider are nominal. Divider loading on the power field is neglected. The extra inductor pickups have verified connectivity but current trip still uses the DCR approximation. Model dynamic pickup response, controller reference impedance, feedback pickup noise, tolerances and integrated loop stability before qualification.
+- Reduce reference movement at its source with placement and return geometry. Replace package-specific corridor and tap mappings with terminal roles. Explore across remaining controllers, load regimes and builds. Characterize resistance and capacitor temperature limits before ranking excluded cases. Calibrate complete assembly quotes with real supply and assembly evidence.
+- Check pruning on new requests and objective orders. Preserve raw failures and deferred boards. Empirical frontier recovery on a finite pool is not a bound on unseen designs.
 
 ## M17. Independent acceptance and host handoff
 

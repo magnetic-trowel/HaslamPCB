@@ -93,7 +93,7 @@ def shape_board(path,p,*,board=None,fills=None):
 
 
 class Fabricated(Domain):
-    def __init__(self,path,d,p,span=1.5,*,snapshot=None):
+    def __init__(self,path,d,p,span=1.5,*,snapshot=None,probes=()):
         inputs = dict(snapshot or {})
         if inputs:
             from hashlib import sha256
@@ -108,7 +108,7 @@ class Fabricated(Domain):
         self.thickness = foil*.001
         z = {'F.Cu':self.top*.001,'B.Cu':0.}
         self.drives = port_drives(d)
-        names = sorted({k for drive in self.drives for pair in drive for k in pair})
+        names = sorted({k for drive in [*self.drives,*probes] for pair in drive for k in pair})
         contacts = [Contact(k,pads[k][0],z['F.Cu'],si(pads[k][1])) for k in names]
         nets = {c.net for c in contacts}
         sheets = [Copper(n,z[l],si(g),self.thickness[int(l=='B.Cu')])

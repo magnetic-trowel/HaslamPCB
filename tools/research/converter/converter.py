@@ -52,8 +52,12 @@ def main():
     rc = 0
     try:
         if a.command=='alternatives':
-            from joint16 import response
-            result = response(a.out,read(a.out/'joint.json'),selection_count(a.selection))
+            campaign = read(a.out/'joint.json')
+            if campaign.get('provider')=='buck16b':
+                from buck16b import response
+            else:
+                from joint16 import response
+            result = response(a.out,campaign,selection_count(a.selection))
         elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
@@ -70,9 +74,8 @@ def main():
             elif a.command=='solve':
                 if not a.joint and (a.axes or a.alternatives or a.quotes):
                     raise ValueError('joint search options require --joint')
-                if a.joint and (a.single or data['request']['requirements']['topology']['value']
-                                not in ('boost','buck_boost','auto')):
-                    raise ValueError('joint package search requires boost, buck_boost or auto')
+                if a.joint and a.single:
+                    raise ValueError('joint and fixed layout are mutually exclusive')
                 if a.single and (a.widths or a.pours!='auto'):
                     raise ValueError('fixed reference cannot override routing')
                 if data['request']['requirements']['topology']['value'] in ('boost','buck_boost','auto'):
@@ -91,6 +94,13 @@ def main():
                     else:
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)
+                elif a.joint:
+                    from buck16b import AXES,search,response
+                    count = selection_count(a.alternatives or '1')
+                    campaign = search(a.job,a.out,a.packet,budget=a.layouts,workers=a.workers,seed=a.seed,
+                                      widths=a.widths,pours=a.pours,axes=a.axes or AXES,
+                                      quotes=read(a.quotes) if a.quotes else None)
+                    result = response(a.out,campaign,count)
                 elif a.single:
                     from replay13 import execute
                     result = execute(a.job,data,result,a.out)

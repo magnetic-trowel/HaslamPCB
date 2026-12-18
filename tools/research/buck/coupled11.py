@@ -122,6 +122,8 @@ class Coupled:
                 raise ValueError('invalid temperature seed')
             state = np.asarray(initial,float)
         capture = probe
+        feedback = (self.application or {}).get('kelvin')
+        duty = operating.output_V/vin if feedback is not None else None
         for iteration in range(40):
             count = n if acceleration is None else acceleration.harmonics(n,fs,iteration)
             temps = dict.fromkeys(self.names_all,ambient)
@@ -133,7 +135,13 @@ class Coupled:
             r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
                      routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch,controller=profile,operating=operating)
             probe = {}
+            if feedback is not None:
+                sensed = feedback(operating,duty,a)
+                r['operating'] = replace(operating,output_V=sensed)
             v = simulate(r,c,count,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
+            if feedback is not None:
+                duty = v['duty']
+                sense_error = abs(feedback(operating,duty,a)-sensed)
             dc = np.zeros(len(self.idx))
             dc[0],dc[-1] = current*v['duty'],current
             watts = hot.joule(f[:count],probe['amps'][:,self.idx],dc)
@@ -163,7 +171,7 @@ class Coupled:
             target = np.r_[junction,cu]+ambient
             residual = max(abs(target-state))
             state = target if acceleration is None else acceleration.step(state,target,count==n)
-            if count==n and residual<(1e-8 if self.reference else 1e-5):
+            if count==n and residual<(1e-8 if self.reference else 1e-5) and (feedback is None or sense_error<1e-10):
                 state = target
                 break
         else:
@@ -193,6 +201,9 @@ class Coupled:
             detail = dict(harmonics=n,output_V=operating.output_V,current_A=current,frequency_Hz=fs,
                           duty=v['duty'],effective_C_F=v['cout_F'],
                           efficiency=operating.output_V*current/(operating.output_V*current+loss))
+        if feedback is not None:
+            detail.update(output_V=sensed,efficiency=sensed*current/(sensed*current+loss),
+                          sense_residual_V=sense_error,reference_shift_V=sensed-operating.output_V)
         return dict(**detail,loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
                     ripple_A=v['ripple_A'],
                     max_C=ambient+max(board.max(),junction.max()),copper_W=w['copper'],

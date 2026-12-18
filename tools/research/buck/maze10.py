@@ -68,7 +68,7 @@ def decode(index):
     return index%581,(index//581)%481,index//(581*481)
 
 
-def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None,policy=None):
+def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None,policy=None,taps=None):
     rng = Random(seed)
     nets = nets_for(parts)
     codes = {k:i for i,k in enumerate(sorted(nets),1)}
@@ -125,6 +125,8 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
         if used!=stitches.keys():
             raise ValueError('missing return pad')
         pads[plane.net] = remaining
+    if taps is not None:
+        taps(pads,codes,tracks,vias,obstacles)
     if reserve:
         # Give small passive pads a reachable layer-change option. Reserve
         # copper only in the search mask. Do not emit unused vias or stubs.

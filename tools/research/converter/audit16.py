@@ -60,10 +60,10 @@ def audit(out,workers):
     case_errors = dict.fromkeys(DEFAULT,0.)
     for k in common:
         data = read(out/(k+'.json'))
-        lookup = {(x['vin'],x['stress']):x for x in read(out/(k+'.cold'))['rows']}
-        require(len(lookup)==len(data['rows'])==2*len(data['model']['lines']),'missing cases')
+        lookup = {(x['vin'],x['stress'],x.get('current_A')):x for x in read(out/(k+'.cold'))['rows']}
+        require(len(lookup)==len(data['rows'])==2*(len(data['model']['lines'])+len(data['model'].get('load_cases',[]))),'missing cases')
         for x in data['rows']:
-            y = lookup[x['vin'],x['stress']]
+            y = lookup[x['vin'],x['stress'],x.get('current_A')]
             for a in DEFAULT:
                 case_errors[a] = max(case_errors[a],abs(x[a]-y[a]))
     header = read(out/'input.json')

@@ -11,7 +11,7 @@ def parameters(m,row):
     c = network(m)
     v = m['vo']
     vin = row['vin']
-    i = m['io']
+    i = row.get('current_A',m['io'])
     four = m['kind']=='four'
     diode = m['kind']=='diode'
     # Match the operating power dissipated in winding, silicon and layout.
@@ -31,7 +31,7 @@ def loop(m,row):
     if row['mode']=='buck':
         plant = 1/(s*C+y)
     else:
-        i = (m['io']*v+row['loss_W']-row['edge_W'])/vin
+        i = (row.get('current_A',m['io'])*v+row['loss_W']-row['edge_W'])/vin
         plant = (vin-2*i*r-s*L*i)/(v*(s*C+2*y))
     h = gm*beta*ze*g*plant/(1+s/w)
     mag = 20*np.log10(abs(h))

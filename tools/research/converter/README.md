@@ -249,3 +249,30 @@ python audit16.py WORK 3 auto crossing
 ```
 
 See [M16a](../../../docs/research/physics/converter-synthesis.md#m16a-joint-package-search) for assumptions and limits.
+
+
+### M16b joint buck search
+
+Run in this directory with the same dependencies and reviewed job format as M14b. Include each additional steady load in request scenarios with input, output, vin_V, vout_V and either current_A or power_W. Set the requirement to the rated value. Power requests become constant currents at nominal voltage. A partial load must be positive, within rating and in the supported continuous-conduction domain. Boost and four-switch jobs also evaluate requested partial loads. The converter does not infer time weights or simulate load steps.
+
+```
+python converter.py solve JOB --joint --layouts 40 --out OUT --workers 3
+python converter.py alternatives OUT 3
+python converter.py alternatives OUT front
+python converter.py alternatives OUT all
+```
+
+The buck defaults are loss_W, ripple_V, max_C, headroom_A and regulation_V (absolute DC error at load terminals). Use `--axes efficiency regulation_V max_C` to prioritize minimum efficiency instead. Additional keys are copper_W, sense_mm (total routed sense track length excluding vertical barrels), area_mm2 (component envelope) and cost. An assembly quote covers the entire populated board. Use a fresh output folder for a rerun with cost and `--quotes FILE`. Fill every null in quotes-template.json in one currency. Each key hashes the assembled parts including compensation values. Match keys to the recorded bom on checked circuits or call assembly(model,d) and digest on each options(model['choice']) from restore(OUT). No estimated prices are substituted. With `--pours off` the search omits applications requiring a corridor or spread copper.
+
+Inspect input.json for the evidence packet, screen.json for promotions and exclusions, joint.json for checked assignments and corner witnesses, .route for sense geometry, .fast and .cold for per-condition fields and switching results. The first requested axis sets recommendation priority. All alternatives are drawn from directly checked candidates. Unresolved applications and deferred screens remain visible in the files. Separate compensation networks on identical copper can tie.
+
+Reproduce the full audit in a new directory. Use the same code and data throughout. The control step checks every routed layout and can resume interrupted direct solves with matching saved inputs. Do not rerun routing in an existing campaign.
+
+```
+python study16b.py WORK route 3
+python study16b.py WORK fast 3
+python study16b.py WORK evolve 3
+python study16b.py WORK control 3
+```
+
+Read audit.json and ledger.csv in each rail's run directory. Headroom is positive in the CSV and negated internally for dominance. Blank objectives denote exclusions or unresolved solves. Timing uses accumulated worker seconds. Keep the KiCad environment, thread limits and hardware constant for comparisons. See [M16b](../../../docs/research/physics/converter-synthesis.md#m16b-joint-buck-search) for limitations.

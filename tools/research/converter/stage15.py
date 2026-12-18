@@ -40,13 +40,24 @@ def request_spec(request):
     vo = r['vout_nominal_V']
     require(vo>0,'positive rail required')
     io = r.get('current_out_A',r.get('power_out_W',0)/vo)
-    require(all(isclose(x.get('current_A',x.get('power_W',0)/vo),io) for x in request['scenarios'].values()),
-            'reference stages support full load only')
-    return dict(topology=r['topology'],vin_V=r['vin_V'],vout_nominal_V=vo,current_out_A=io)
+    cases = {(x['vin_V'],x.get('current_A',x.get('power_W',0)/vo)) for x in request['scenarios'].values()}
+    require(all(0<i<=io or isclose(i,io) for _,i in cases),'load outside rated envelope')
+    spec = dict(topology=r['topology'],vin_V=r['vin_V'],vout_nominal_V=vo,current_out_A=io)
+    partial = [[v,i] for v,i in sorted(cases) if not isclose(i,io)]
+    if partial:
+        spec['load_cases'] = partial
+    return spec
+
+
+def operating_cases(model):
+    for v in model['lines']:
+        yield v,model['io']
+    for v,i in model.get('load_cases',()):
+        yield v,i
 
 
 def synthesize(spec,eligible=None,extra_lines=()):
-    require(set(spec)=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
+    require(set(spec)-{'load_cases'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
     require(isinstance(spec['vin_V'],list) and len(spec['vin_V'])==2,'input endpoints')
     lo,hi = spec['vin_V']
     vo,io = spec['vout_nominal_V'],spec['current_out_A']
@@ -57,6 +68,9 @@ def synthesize(spec,eligible=None,extra_lines=()):
     require(all(lo<=v<=hi for v in extra_lines),'scenario outside line range')
     lines = {lo,hi,(lo+hi)/2,*extra_lines}
     lines.update(vo*x for x in (.94,.98,1.,1.02,1.06) if lo<vo*x<hi)
+    loads = spec.get('load_cases',[])
+    require(all(type(i) in (float,int) and type(v) in (float,int) and lo<=v<=hi and 0<i<io
+                for v,i in loads) and len({(v,i) for v,i in loads})==len(loads),'invalid partial loads')
     db,_ = reviewed()
     cards = {r['kind']:r for r in db['components'].values() if r.get('role')=='controller'}
     options = []
@@ -74,14 +88,16 @@ def synthesize(spec,eligible=None,extra_lines=()):
             continue
         limit = min(card['limit_min_A'],ASSUMPTIONS['choke_limit_A'])
         valid = True
-        for vin in lines:
+        for vin,current in [*((v,io) for v in lines),*loads]:
             r = min(vin,vo)/max(vin,vo)
             half = max(vin,vo)*max(r*(1-r),.18 if kind=='four' else 0)/(2*L*fs)
-            mean = max(1,vo/vin)*io
+            mean = max(1,vo/vin)*current
             if mean+half>=limit or mean<=half:
                 valid = False
         if valid:
             options.append(dict(card=card,limit=limit,kind=kind,L=L,dcr=dcr,fs=fs,C=C,lines=sorted(lines),vo=vo,io=io))
+            if loads:
+                options[-1]['load_cases'] = loads
     require(options,'no CCM reference stage within current and voltage domain')
     return options
 
