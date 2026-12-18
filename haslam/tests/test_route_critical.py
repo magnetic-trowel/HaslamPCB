@@ -1567,3 +1567,16 @@ def test_the_rechecked_cell_through_two_caps_is_never_above_its_best_single_loop
     v, ex = R.cell_value(R.RoutedBoard(b, fills=None, brief=br), s)
     assert ex.get("variants") == 2 and len(ex.get("loops_nH") or []) == 2
     assert 0.0 < v <= min(ex["loops_nH"]) + 1e-9
+
+
+def test_routed_allocation_of_a_decap_without_place_terms_uses_the_rail_volts():
+    """A decap module the place terms carry no structure for gets the E5 prior from its rail's volts; the routed
+    recheck's allocation context must answer rail_volts as the module stage's does (it raised AttributeError)."""
+    from types import SimpleNamespace
+    from haslam.route.critical_modules import allocation
+    from haslam.route.critical_recheck import _AllocCtx
+    ctx = _AllocCtx(SimpleNamespace(fp={}), {"nets": {"+5V": {"role": "rail", "volts": 5.0}}}, None)
+    m = SimpleNamespace(kind="decap", id="decap:U1:+5V", spec={"id": "decap:U1:+5V", "rail": "+5V", "ic": "U1",
+                                                                "power_pins": ["1"]})
+    a = allocation(ctx, m)
+    assert a.value > 0
