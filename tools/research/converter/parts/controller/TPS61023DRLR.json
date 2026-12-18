@@ -1,0 +1,742 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61023DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61023: 0.5-5.5 V input (1.8 V start-up), 2.2-5.5 V output synchronous boost with integrated 47 mohm low-side NMOS and 68 mohm high-side PMOS, valley current mode with on-time prediction (quasi-constant 1 MHz above VIN 1.5 V, 0.5 MHz below 1 V), 3.7 A typ / 2.7 A min valley switch current limit, internal compensation, PFM at light load, pass-through when VIN > VOUT, true output disconnect. SOT563 (DRL) 1.2 x 1.6 mm.",
+ "family": "TPS61023 synchronous boost converter (single ordering family: DRLR 4000 reel, DRLT 250 reel)",
+ "variants": [
+  {
+   "mpn": "TPS61023DRLR",
+   "note": "SOT563 DRL0006A, large reel; JLC C919459"
+  },
+  {
+   "mpn": "TPS61023DRLT",
+   "note": "same die and package, small reel; JLC C1852149 (90 in stock on 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+   "revision": "SLVSF14B - SEPTEMBER 2019 - REVISED AUGUST 2020 (package drawing DRL0006A 4223266/F 11/2024)",
+   "retrieved": "2026-12-18",
+   "sha256": "59a5e80580e0bd4ea07129ca7e48bd7b4f88be48f990b93b248c8ad57ada0fee"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS61023",
+   "revision": "product page, status ACTIVE, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "883111a883b6a42625a1c4bd025809e4952ebf1f81faef1a7edb688690f20f5a"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMD68",
+   "revision": "Unencrypted TPS61023 PSPICE Model (Rev. A), zip SLVMD68; TPS61023_TRANS.LIB dated 2019-11-14 in the archive (header \"source TPS61023\", no version line)",
+   "retrieved": "2026-12-18",
+   "sha256": "82d3996e813e134d703f32908b63f260def2064837810ac84c2c353883ec9363",
+   "note": "sha256 of the zip; inner TPS61023_TRANS.LIB sha256 bf575c936aefa99f2a838b8c6a8471796cffb87e3682bd607aa625a7eb66d4f2; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C919459",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API (selectSmtComponentList), page not saved"
+  }
+ ],
+ "package": {
+  "name": "DRL0006A (SOT563, 6 pins, 0.6 mm max height)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "EN",
+   "3": "VIN",
+   "4": "GND",
+   "5": "SW",
+   "6": "VOUT"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    6,
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "DRL0006A Example Board Layout (4223266/F 11/2024), p. 26: 6X (0.67) x 6X (0.3) pads, 4X (0.5) pitch, (1.48) between pad-column centres, R0.05 corners, non-solder-mask-defined preferred; pins from Pin Functions p. 3. Top view, x right, y up, pin 1 upper left. Body 1.6 x 1.2 nominal (Device Information; drawing 1.5-1.7 by 1.1-1.3), 0.6 max height."
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.5,
+   "max": 5.5,
+   "cond": "operating; start-up needs VIN above the UVLO rising threshold (1.8 V max), after start-up runs down to 0.5 V once VOUT > 2.2 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, POWER SUPPLY (also 6.3 ROC, 7.3.1)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "VIN, EN, FB, SW, VOUT; SW spikes: 8 V for 10 ns, 9 V for 1 ns",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "output setting range",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, OUTPUT (also 6.3 ROC)"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VIN rising; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "uvlo_falling_V": {
+   "typ": 0.4,
+   "max": 0.5,
+   "cond": "VIN falling; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "quiescent_uA": {
+   "typ": 0.9,
+   "max": 3.0,
+   "cond": "into VIN pin; IC enabled, no load, no switching, VIN 1.8-5.5 V, VFB = VREF + 0.1 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQ"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 20,
+   "max": 30,
+   "cond": "into VOUT pin; IC enabled, no load, no switching, VOUT 2.2-5.5 V, VFB = VREF + 0.1 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "into VIN and SW; IC disabled, VIN = VSW = 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISD"
+  },
+  "vout_leakage_uA": {
+   "typ": 1,
+   "max": 3,
+   "cond": "into VOUT; IC disabled, VIN = VSW = 0 V, VOUT 5.5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IVOUT_LKG"
+  },
+  "reference_V": {
+   "min": 0.58,
+   "typ": 0.595,
+   "max": 0.61,
+   "cond": "PWM mode; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VREF"
+  },
+  "reference_pfm_V": {
+   "min": 0.585,
+   "typ": 0.601,
+   "cond": "PFM mode; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VREF"
+  },
+  "fb_leakage_nA": {
+   "typ": 4,
+   "max": 20,
+   "cond": "TJ 25 C (6 nA typ at TJ 125 C)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IFB_LKG"
+  },
+  "ovp_V": {
+   "min": 5.5,
+   "typ": 5.7,
+   "max": 6.0,
+   "cond": "VOUT rising; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOVP"
+  },
+  "ovp_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOVP_HYS"
+  },
+  "soft_start_ms": {
+   "typ": 0.7,
+   "cond": "EN active to VOUT in regulation, VIN 2.5 V, VOUT 5.0 V, COUT_EFF 10 uF, IOUT 0",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tSS (700 us)"
+  },
+  "precharge_short_mA": {
+   "min": 200,
+   "typ": 350,
+   "cond": "VIN 1.8-5.5 V, VOUT < 0.4 V; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ILIM_CHG"
+  },
+  "precharge_mA": {
+   "min": 750,
+   "typ": 1200,
+   "cond": "VIN 2.4 V, VOUT 2.15 V; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ILIM_CHG"
+  },
+  "switch_high_side_mohm": {
+   "typ": 68,
+   "cond": "VOUT 5.0 V; high side = PMOS synchronous rectifier SW to VOUT",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)",
+   "note": "typical only"
+  },
+  "switch_low_side_mohm": {
+   "typ": 47,
+   "cond": "VOUT 5.0 V; low side = NMOS main switch SW to GND",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)",
+   "note": "typical only"
+  },
+  "clock_kHz": {
+   "typ": 1000,
+   "cond": "VIN 3.6 V, VOUT 5.0 V, PWM mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fSW",
+   "note": "quasi-constant frequency from on-time prediction; typical only, no min/max"
+  },
+  "clock_vin1V_kHz": {
+   "typ": 500,
+   "cond": "VIN 1.0 V, VOUT 5.0 V, PWM mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fSW"
+  },
+  "on_time_min_ns": {
+   "min": 40,
+   "typ": 96,
+   "max": 130,
+   "cond": "TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tON_min"
+  },
+  "off_time_min_ns": {
+   "typ": 80,
+   "max": 120,
+   "cond": "TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tOFF_min"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.7,
+   "cond": "VIN 3.6 V, VOUT 5.0 V; TJ -40 to 125 C, VIN 3.6 V, VOUT 5.0 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ILIM_SW",
+   "type": "valley",
+   "note": "Valley switch current limit, sensed across the synchronous rectifier during the off time (7.3.4); in limit the off time stretches (frequency foldback). No max published. Peak inductor current = valley + ripple."
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "VIN > 1.8 V or VOUT > 2.2 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN_H"
+  },
+  "en_low_V": {
+   "min": 0.35,
+   "typ": 0.42,
+   "max": 0.45,
+   "cond": "VIN > 1.8 V or VOUT > 2.2 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN_L"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "TJ falling below TSD",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSD_HYS"
+  },
+  "passthrough_enter_ratio": {
+   "typ": 1.01,
+   "cond": "VOUT rising above the set point: switching stops, PMOS fully on",
+   "src": "ds",
+   "loc": "7.3.5 Pass-Through Operation",
+   "method": "text"
+  },
+  "passthrough_exit_ratio": {
+   "typ": 0.97,
+   "cond": "VOUT falling below the set point: switching resumes",
+   "src": "ds",
+   "loc": "7.3.5 Pass-Through Operation",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature (-40 to 125 C)",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 142.7,
+   "cond": "standard JEDEC board, DRL SOT563",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 91.4,
+   "cond": "TPS61023EVM, 4-layer 2 oz, 50 x 38 mm",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.7,
+   "cond": "junction to case (top/bottom not stated)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.4,
+   "cond": "standard board (EVM 5.3)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 30.7,
+   "cond": "standard board (EVM 38.1)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "inductor_effective_uH": {
+   "min": 0.37,
+   "typ": 1.0,
+   "max": 2.9,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "input_cap_effective_uF": {
+   "min": 1.0,
+   "typ": 4.7,
+   "cond": "effective input capacitance",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "output_cap_effective_uF": {
+   "min": 4,
+   "typ": 10,
+   "max": 1000,
+   "cond": "effective output capacitance",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "switch_low_side_model_mohm": {
+   "typ": 47,
+   "cond": "model element S1 VSWITCH Ron (NMOS main switch)",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt TPS61023_schematic_S1",
+   "method": "model"
+  },
+  "switch_high_side_model_mohm": {
+   "typ": 68,
+   "cond": "model element S3 VSWITCH Ron (PMOS rectifier)",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt TPS61023_schematic_S3",
+   "method": "model"
+  },
+  "current_sense_transresistance_model_ohm": {
+   "typ": 0.08,
+   "cond": "H1 current-controlled source: 0.08 V per A of rectifier (SW to VOUT) current, compared with the EA output VEA to end the off time (valley comparator)",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, TPS61023_schematic_H1 and PWM_Control X_U615",
+   "method": "model"
+  },
+  "ea_gm_model_uS": {
+   "typ": 7,
+   "cond": "Error_Amp G source: 7 uA/V, output limited to +/-0.5 uA, 700 Mohm and 5 pF to ground, series 350 kohm + 50 pF",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt Error_Amp",
+   "method": "model"
+  },
+  "vea_clamp_high_model_mV": {
+   "typ": 295,
+   "cond": "VEA upper clamp source (through a default PSpice diode); 295 mV / 0.08 V/A = 3.69 A, the EC typical valley limit",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt Error_Amp V_V8",
+   "method": "model"
+  },
+  "uvlo_rising_model_V": {
+   "typ": 1.79,
+   "cond": "VIN comparator threshold 1.79 V, hysteresis 1.31 V once VIN and VOUT are OK (falling 0.48 V); VOUT_OK threshold 2.19 V",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt Enable_UVLO",
+   "method": "model"
+  },
+  "ovp_model_V": {
+   "typ": 5.7,
+   "cond": "5.7 V threshold, 0.1 V hysteresis",
+   "src": "model",
+   "loc": "SLVMD68 TPS61023_TRANS.LIB, subckt OVP",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "clock_vs_vin": {
+   "x": "vin_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.606,
+     501.9
+    ],
+    [
+     0.7,
+     504.0
+    ],
+    [
+     0.8,
+     505.9
+    ],
+    [
+     0.9,
+     507.9
+    ],
+    [
+     1.02,
+     515.9
+    ],
+    [
+     1.12,
+     542.9
+    ],
+    [
+     1.2,
+     611.9
+    ],
+    [
+     1.3,
+     696.9
+    ],
+    [
+     1.399,
+     802.9
+    ],
+    [
+     1.5,
+     901.9
+    ],
+    [
+     1.6,
+     970.0
+    ],
+    [
+     1.7,
+     996.9
+    ],
+    [
+     1.8,
+     1001.9
+    ],
+    [
+     1.9,
+     1004.8
+    ],
+    [
+     2.1,
+     1009.0
+    ],
+    [
+     2.3,
+     1010.0
+    ],
+    [
+     2.501,
+     1013.0
+    ],
+    [
+     2.7,
+     1013.9
+    ],
+    [
+     2.901,
+     1015.0
+    ],
+    [
+     3.001,
+     1016.0
+    ],
+    [
+     3.601,
+     1007.9
+    ],
+    [
+     4.201,
+     970.0
+    ],
+    [
+     4.49,
+     914.0
+    ]
+   ],
+   "cond": "VOUT 5 V, TJ 25 C, PWM (load not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-9, p. 7",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (x 0.5-4.5 V, y 500-1050 kHz); about +/-0.3 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -39.99,
+     594.24
+    ],
+    [
+     -19.99,
+     594.25
+    ],
+    [
+     0.01,
+     594.6
+    ],
+    [
+     24.99,
+     594.95
+    ],
+    [
+     59.98,
+     595.68
+    ],
+    [
+     84.99,
+     595.65
+    ],
+    [
+     124.97,
+     596.03
+    ]
+   ],
+   "cond": "VIN 3.6 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-5, p. 6",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot frame (593-598 mV full scale); about +/-0.02 mV"
+  },
+  "precharge_vs_vout": {
+   "x": "vout_V",
+   "y": "precharge_A",
+   "points": [
+    [
+     0.101,
+     0.35
+    ],
+    [
+     0.301,
+     0.347
+    ],
+    [
+     0.401,
+     0.362
+    ],
+    [
+     0.501,
+     0.418
+    ],
+    [
+     0.701,
+     0.529
+    ],
+    [
+     0.901,
+     0.638
+    ],
+    [
+     1.001,
+     0.692
+    ],
+    [
+     1.201,
+     0.798
+    ],
+    [
+     1.501,
+     0.962
+    ],
+    [
+     2.001,
+     1.239
+    ],
+    [
+     2.5,
+     1.518
+    ],
+    [
+     3.0,
+     1.749
+    ],
+    [
+     3.101,
+     1.809
+    ],
+    [
+     3.201,
+     1.84
+    ],
+    [
+     3.3,
+     1.859
+    ]
+   ],
+   "cond": "VIN 3.6 V, VOUT 0.1-3.3 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-4, p. 6",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot frame (0.2-2 A); about +/-0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the device (no RT pin): quasi-constant 1 MHz for VIN > 1.5 V, falling gradually to 0.5 MHz between VIN 1.5 V and 1 V, 0.5 MHz below 1 V. The vendor model predicts the on time as t_ON_s = 0.987e-6*(V_OUT - V_IN - 0.027356*(V_OUT + 0.1))/((V_OUT + 0.1)*k) + 40e-9 with k = 0.5*(0.5*(tanh(6.5*(V_IN - 1.3)) + 1) + 1); f_SW = D/t_ON.",
+   "src": "ds",
+   "loc": "7.3.3 Switching Frequency; 6.5 fSW; model SLVMD68 subckt ON_TIME_VALUE",
+   "check": "VOUT 5 V with ideal D = 1 - VIN/VOUT: model f_SW = 531/630/981/1012/1006/1000/986/953 kHz at VIN 1.0/1.2/1.5/1.8/2.5/3.0/3.6/4.2 V against Figure 6-9 516/612/902/1002/1013/1016/1008/970 kHz (within 9 %, worst on the 1-1.5 V transition); EC 1.0 MHz at 3.6 V, 0.5 MHz at 1.0 V.",
+   "method": "model"
+  },
+  "output_setting": {
+   "expr": "R1_ohm = (V_OUT_V/V_REF_V - 1)*R2_ohm, V_REF 0.595 V (PWM), R1 from VOUT to FB, R2 FB to GND; keep R2 < 300 kohm",
+   "src": "ds",
+   "loc": "8.2.2.1 Equation 4",
+   "check": "Figure 8-1: R1 732 kohm, R2 100 kohm gives VOUT = 0.595*(1 + 7.32) = 4.95 V in PWM and 0.601*8.32 = 5.00 V in PFM (labelled 5 V)."
+  },
+  "current_limit_output": {
+   "expr": "I_OUT(CL)_A = (1 - D)*(I_LIM_A + dI_L(P-P)_A/2), D = 1 - V_IN*eta/V_OUT, dI_L(P-P) = V_IN*D/(L*f_SW); I_LIM is the valley limit",
+   "src": "ds",
+   "loc": "7.3.4 Equations 1-3",
+   "check": "VIN 3.6 V, VOUT 5 V, eta 0.9, L 1 uH, f 1 MHz: D = 0.352, ripple 1.27 A, I_OUT(CL) = 0.648*(3.7 + 0.63) = 2.81 A typ; with I_LIM min 2.7 A: 2.16 A (computed)",
+   "method": "computed"
+  },
+  "feedforward_cap": {
+   "expr": "C3_F = 1/(2*pi*f_FFZ_Hz*R1_ohm), f_FFZ 1 kHz recommended when COUT > 40 uF or VIN < 1 V",
+   "src": "ds",
+   "loc": "8.2.2.4 Equation 10",
+   "check": "R1 732 kohm, f_FFZ 1 kHz: C3 = 217 pF (computed)"
+  },
+  "output_capacitance": {
+   "expr": "C_OUT_F = I_OUT_A*D_MAX/(f_SW_Hz*V_RIPPLE_V)",
+   "src": "ds",
+   "loc": "8.2.2.3 Equation 8",
+   "check": "IOUT 1.5 A, DMAX 0.514 (2.7 V to 5 V, eta 0.9), f 1 MHz, ripple 50 mV: 15.4 uF effective (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVMD68",
+   "note": "Unencrypted TPS61023 PSpice transient model (Rev. A), TI as-is disclaimer, not committed. Extracted: switch Ron 47 mohm (NMOS) / 68 mohm (PMOS); valley comparator VEA vs 0.08 V/A rectifier current; VEA clamps 295 mV (high) and +15 mV (PFM) / -95 mV through default diodes (a default PSpice diode drops about 0.46 V at the 0.5 uA EA current limit, computed, so the effective model clamp may sit above 295 mV); EA 7 uA/V, +/-0.5 uA, 700 Mohm, 5 pF, 350 kohm + 50 pF; FB input filter 50 kohm/0.8 pF; on-time predictor ON_TIME_VALUE (see equations.clock_setting); soft start 3 nA into 5 pF (0.6 V in 1 ms); UVLO 1.79 V rising, 1.31 V hysteresis; EN 1.2 V / 0.78 V hysteresis; OVP 5.7 V/0.1 V; pass-through enter FB > 606 mV, exit FB < 582 mV; PFM at 1.01 x VREF. Temperature effects not modelled."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Only typical fSW (1.0 MHz at VIN 3.6 V, 0.5 MHz at VIN 1.0 V) is published; no tolerance."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "Valley limit has min 2.7 A and typ 3.7 A only; no max (relevant to inductor saturation sizing)."
+  },
+  {
+   "key": "switch_on_resistance_max",
+   "reason": "RDS(on) 47/68 mohm are typical only; no max or temperature curve."
+  },
+  {
+   "key": "error_amp",
+   "reason": "Internal compensation; no gm or COMP pin in the data sheet (model values only)."
+  }
+ ],
+ "notes": [
+  "Current limit is a VALLEY limit on the switch/rectifier current (7.3.4): the peak inductor and peak low-side-switch current exceed it by the full ripple. catalog/evidence15-boost (research lead) record valley_limit_A 3.7 and low/high 0.047/0.068 ohm, consistent with this record.",
+  "Frequency is set by an on-time predictor, not a clock: fSW drifts with VIN, VOUT and efficiency (Figure 6-9: 1016 kHz at 3 V, 914 kHz at 4.5 V into 5 V). Max duty is bounded by tOFF_min (120 ns max): at 1 MHz D <= 0.88.",
+  "VREF differs between PWM (0.595 V) and PFM (0.601 V): output rises about 1 % at light load.",
+  "Start-up: VIN must exceed 1.8 V (UVLO rising max) unless VOUT is already above 2.2 V; the pre-charge phase limits output current to about 350 mA below VOUT 0.4 V (short-circuit protection) and then about 1.2 A until VOUT reaches VIN.",
+  "Quiescent current is mainly from VOUT (20 uA typ), not VIN (0.9 uA).",
+  "theta_ja 142.7 K/W on the JEDEC board: at 0.5 W dissipation the rise is 71 K; the EVM gives 91.4 K/W."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C919459",
+   "library": "extended",
+   "count": 173740,
+   "url": "https://jlcpcb.com/partdetail/C919459",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
