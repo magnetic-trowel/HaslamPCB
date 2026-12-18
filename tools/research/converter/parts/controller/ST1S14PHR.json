@@ -1,0 +1,724 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST1S14PHR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ST1S14: 5.5-48 V input, 3 A non-synchronous step-down regulator with integrated N-channel DMOS high-side switch (0.2 ohm typ, 0.4 max), peak current mode with embedded type-II compensation (gm 218 uS, RC 200 kohm, CC 211 pF, CP 24 pF), fixed 850 kHz (600-1000 kHz), 1.22 V feedback, digital soft start 3.3 ms, pulse-by-pulse limit 3.7/4.5/5.2 A with frequency and current foldback and hiccup, power good, two enable inputs; HSOP8 exposed pad; external Schottky.",
+ "family": "ST1S14 (DocID17977 Rev 3; single order code ST1S14PHR)",
+ "variants": [
+  {
+   "mpn": "ST1S14PHR",
+   "note": "HSOP8 exposed pad, tape and reel (only order code, Table 13)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/st1s14.pdf",
+   "revision": "DocID17977 Rev 3, December 2020",
+   "retrieved": "2026-12-18",
+   "sha256": "52dd4904ef46059c222d2cb61578367b0f26772022a9903eff7e1d7b389ed1c0"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C84130",
+   "revision": "JLCPCB assembly parts library search \"ST1S14\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "8c886d01701fddd278571bda0ac6b58789103d7c571dd39952cdb1ccbc89c310",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "HSOP8 exposed pad (SO-8 body, 1.27 mm pitch, exposed pad D1 3.30 x E2 2.40 mm typ)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "BOOT (100 nF to SW)",
+   "2": "PG (power good, open collector)",
+   "3": "EN1 (enable, active low)",
+   "4": "FB",
+   "5": "EN2 (enable, active high, VIN compatible)",
+   "6": "GND",
+   "7": "VIN",
+   "8": "SW",
+   "EP": "exposed pad, connect to GND"
+  },
+  "src": "ds",
+  "loc": "Table 1 pin description p. 6 and Table 2 truth table (ON only with EN1 low and EN2 high); body_mm = [D 4.90 typ, E1 3.90 typ, A max 1.75], exposed pad D1 3.10-3.50 x E2 2.20-2.60, lead span E 5.80-6.20, L 0.45-0.80: Table 12 p. 43. No recommended land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 5.5,
+   "max": 48,
+   "cond": "TJ 25 C, VCC 12 V, VEN1 0 V, VEN2 = VCC (guaranteed -40 to 125 C by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 52,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 55,
+   "cond": "BOOT",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1,
+   "cond": "SW (max VIN + 0.3 V)",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 3,
+   "cond": "VFB",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "en1_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "VEN1 (EN2 and PG up to VIN + 0.3 V)",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200,
+   "max": 400,
+   "cond": "RDS(on), ISW 1 A; TJ 25 C, VCC 12 V, VEN1 0 V, VEN2 = VCC (guaranteed -40 to 125 C by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "note": "front-page feature list says 250 mohm typ; description and Table 6 say 200 mohm; Section 7.3: 0.2 ohm at 25 C rising to 0.4 ohm max at 125 C"
+  },
+  "current_limit_A": {
+   "min": 3.7,
+   "typ": 4.5,
+   "max": 5.2,
+   "cond": "ISW maximum limiting current; TJ 25 C, VCC 12 V, VEN1 0 V, VEN2 = VCC (guaranteed -40 to 125 C by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "type": "peak (high-side switch), pulse by pulse"
+  },
+  "current_limit_foldback_A": {
+   "typ": 1.45,
+   "cond": "peak limit when VFB < 300 mV outside soft start (with frequency foldback to fSW/5)",
+   "src": "ds",
+   "loc": "Section 7.4, 7.4.2",
+   "method": "text",
+   "note": "Section 7.4.2 says the 1.45 A is given in Table 6, but Table 6 of Rev 3 has no such row"
+  },
+  "hiccup_current_A": {
+   "typ": 6.2,
+   "cond": "second-level (hiccup) current threshold",
+   "src": "ds",
+   "loc": "Section 7.4.1",
+   "method": "text"
+  },
+  "hiccup_off_ms": {
+   "typ": 16,
+   "cond": "tHICCUP (Section 7.4.2 text says 15 ms)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 600,
+   "typ": 850,
+   "max": 1000,
+   "cond": "fSW; TJ 25 C, VCC 12 V, VEN1 0 V, VEN2 = VCC (guaranteed -40 to 125 C by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "clock_foldback_kHz": {
+   "typ": 170,
+   "cond": "frequency after foldback when current limit trips with VFB < 300 mV (850/5)",
+   "src": "ds",
+   "loc": "Section 7.4",
+   "method": "text"
+  },
+  "duty_max_pct": {
+   "typ": 90,
+   "cond": "note 1: guaranteed by design",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 90,
+   "cond": "TON MIN, minimum conduction time of the power element; note 1: guaranteed by design",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 75,
+   "typ": 90,
+   "max": 120,
+   "cond": "TOFF MIN, minimum conduction time of the external diode; note 1: guaranteed by design",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.196,
+   "typ": 1.22,
+   "max": 1.245,
+   "cond": "VFB, ILOAD 10 mA to 3 A; TJ 25 C, VCC 12 V, VEN1 0 V, VEN2 = VCC (guaranteed -40 to 125 C by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_noload_V": {
+   "min": 1.202,
+   "typ": 1.22,
+   "max": 1.239,
+   "cond": "VFB, ILOAD 0 A",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_internal_V": {
+   "typ": 1.222,
+   "cond": "E/A non-inverting reference",
+   "src": "ds",
+   "loc": "Section 4.4",
+   "method": "text"
+  },
+  "fb_bias_nA": {
+   "typ": 50,
+   "cond": "IFB",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1300,
+   "max": 2000,
+   "cond": "Iq, VFB 2 V (not switching)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "quiescent_48V_uA": {
+   "typ": 1700,
+   "max": 2400,
+   "cond": "Iq, VFB 2 V, VIN 48 V",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 16,
+   "max": 34,
+   "cond": "Iqst-by, device OFF (Table 2)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "pgood_rising_fraction": {
+   "typ": 0.92,
+   "cond": "PG threshold, VFB rising: 0.92 x VOUT",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "pgood_falling_fraction": {
+   "typ": 0.8,
+   "cond": "PG threshold, VFB falling: 0.8 x VOUT",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "pgood_low_V": {
+   "max": 0.4,
+   "cond": "PG output, ISINK 6 mA",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "en1_on_V": {
+   "max": 0.5,
+   "cond": "EN1 device ON level, VIN 5.5-48 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "en1_off_V": {
+   "min": 1.5,
+   "cond": "EN1 device OFF level, VIN 5.5-48 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "en2_on_V": {
+   "min": 1.5,
+   "cond": "EN2 device ON level, VIN 5.5-48 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "en2_off_V": {
+   "max": 0.5,
+   "cond": "EN2 device OFF level, VIN 5.5-48 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "en1_bias_uA": {
+   "min": 0.7,
+   "typ": 1.6,
+   "max": 3.5,
+   "cond": "IEN1, VEN1 5 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "en2_bias_uA": {
+   "min": 2.7,
+   "typ": 5.8,
+   "max": 10,
+   "cond": "IEN2, VEN1 0 V, VEN2 12 V",
+   "src": "ds",
+   "loc": "Table 6 Inhibit"
+  },
+  "ea_gm_uS": {
+   "typ": 218,
+   "cond": "uncompensated E/A transconductance",
+   "src": "ds",
+   "loc": "Section 4.4 Table 7",
+   "method": "text"
+  },
+  "ea_gain_dB": {
+   "typ": 93,
+   "cond": "E/A low-frequency gain",
+   "src": "ds",
+   "loc": "Section 4.4 Table 7",
+   "method": "text"
+  },
+  "comp_r_kohm": {
+   "typ": 200,
+   "cond": "embedded RC",
+   "src": "ds",
+   "loc": "Section 4.4 Table 7; Section 6.2",
+   "method": "text"
+  },
+  "comp_c_pF": {
+   "typ": 211,
+   "cond": "embedded CC",
+   "src": "ds",
+   "loc": "Section 4.4 Table 7; Section 6.2",
+   "method": "text"
+  },
+  "comp_cp_pF": {
+   "typ": 24,
+   "cond": "embedded CP",
+   "src": "ds",
+   "loc": "Section 4.4 Table 7; Section 6.2",
+   "method": "text"
+  },
+  "soft_start_ms": {
+   "typ": 3.3,
+   "cond": "reference ramp: 704 steps of 4 clocks (2816 clocks) at 850 kHz",
+   "src": "ds",
+   "loc": "Section 4.3",
+   "method": "text"
+  },
+  "switching_time_ns": {
+   "typ": 12,
+   "cond": "equivalent switching time TSW_EQ for P_SW = VIN*IOUT*TSW_EQ*fSW",
+   "src": "ds",
+   "loc": "Section 7.3",
+   "method": "text"
+  },
+  "tsd_C": {
+   "min": 140,
+   "typ": 150,
+   "max": 160,
+   "cond": "TSHDWN (note 1: by design)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "THYS (note 1)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "operating junction temperature range -40 to 150 C",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings",
+   "note": "electrical specification guaranteed -40 to 125 C"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "board not described in Table 4; Section 7.3: mounted on board with a good ground plane",
+   "src": "ds",
+   "loc": "Table 4 Thermal data; Section 7.3"
+  },
+  "inductor_uH": {
+   "typ": 8.5,
+   "cond": "demo board L1 Wurth 744314850 8.5 uH, ISAT 4.5 A, IRMS 4 A; Section 6.4 loop example uses 8.2 uH",
+   "src": "ds",
+   "loc": "Table 11",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 100,
+   "cond": "demo board C8 Nippon Chemi-Con EKZE500ESS101MHB5D 100 uF 50 V electrolytic; loop example ESR 75 mohm",
+   "src": "ds",
+   "loc": "Table 11; Section 6.4",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 20,
+   "cond": "demo board C2, C3 Taiyo Yuden UMK325BJ106MM-T 2 x 10 uF 50 V 1210",
+   "src": "ds",
+   "loc": "Table 11; Table 8",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.0,
+     150.0
+    ],
+    [
+     -20.0,
+     167.0
+    ],
+    [
+     0.0,
+     185.0
+    ],
+    [
+     25.0,
+     203.0
+    ],
+    [
+     50.0,
+     216.0
+    ],
+    [
+     70.0,
+     232.0
+    ],
+    [
+     100.0,
+     257.0
+    ],
+    [
+     125.0,
+     287.0
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 30, p. 38",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-2 mohm (grid 25 mohm)"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     1.2184
+    ],
+    [
+     -20.0,
+     1.2197
+    ],
+    [
+     0.0,
+     1.22
+    ],
+    [
+     25.0,
+     1.2197
+    ],
+    [
+     50.0,
+     1.2184
+    ],
+    [
+     70.0,
+     1.2175
+    ],
+    [
+     100.0,
+     1.2152
+    ],
+    [
+     125.0,
+     1.2128
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 31, p. 38",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-0.5 mV (grid 10 mV)"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     764.0
+    ],
+    [
+     -20.0,
+     796.0
+    ],
+    [
+     0.0,
+     813.0
+    ],
+    [
+     25.0,
+     818.0
+    ],
+    [
+     50.0,
+     816.0
+    ],
+    [
+     70.0,
+     816.0
+    ],
+    [
+     100.0,
+     812.0
+    ],
+    [
+     125.0,
+     807.0
+    ]
+   ],
+   "cond": "VIN 12 V (the VIN 5 V curve reads up to 827 kHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 32, p. 38",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-3 kHz; -40 C point read by eye (curve end)",
+   "note": "reads 818 kHz at 25 C vs Table 6 typ 850 kHz"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -40.0,
+     1.308
+    ],
+    [
+     -20.0,
+     1.342
+    ],
+    [
+     25.0,
+     1.368
+    ],
+    [
+     50.0,
+     1.368
+    ],
+    [
+     70.0,
+     1.362
+    ],
+    [
+     100.0,
+     1.348
+    ],
+    [
+     125.0,
+     1.342
+    ]
+   ],
+   "cond": "VIN 12 V (VIN 48 V curve about 0.12 mA higher)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 33, p. 38",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-0.02 mA; 0 C point not resolved (marker)"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -40.0,
+     23.7
+    ],
+    [
+     -20.0,
+     22.7
+    ],
+    [
+     0.0,
+     21.1
+    ],
+    [
+     25.0,
+     20.7
+    ],
+    [
+     50.0,
+     19.2
+    ],
+    [
+     70.0,
+     18.6
+    ],
+    [
+     100.0,
+     19.6
+    ],
+    [
+     125.0,
+     23.6
+    ]
+   ],
+   "cond": "VIN 12 V (VIN 48 V: 30.7-41.3 uA, above the 34 uA Table 6 max at 100-125 C)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 34, p. 39",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-0.5 uA"
+  },
+  "duty_max_vs_temperature": {
+   "x": "temperature_C",
+   "y": "duty_max_fraction",
+   "points": [
+    [
+     -40.0,
+     0.946
+    ],
+    [
+     -20.0,
+     0.9444
+    ],
+    [
+     0.0,
+     0.9443
+    ],
+    [
+     25.0,
+     0.9434
+    ],
+    [
+     50.0,
+     0.9423
+    ],
+    [
+     70.0,
+     0.9409
+    ],
+    [
+     100.0,
+     0.9378
+    ],
+    [
+     125.0,
+     0.93
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 35, p. 39",
+   "uncertainty": "read from the embedded JPEG chart (Excel category axis, markers at -40, -20, 0, 25, 50, 70, 100, 125 C) by colour-masked pixel rows mapped through the y-axis tick rows, cross-checked by eye on a 110 dpi render; about +/-0.0005"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 850 kHz internally fixed (no setting, no sync input); folds back to f_SW/5 = 170 kHz when the current limit trips with VFB < 300 mV",
+   "src": "ds",
+   "loc": "Features; Table 6 fSW; Section 7.4",
+   "check": "Table 6: 600/850/1000 kHz; Figure 32 reads 818 kHz at 25 C, 764-818 kHz over -40 to 125 C (VIN 12 V)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.22*(1 + R1/R2) (R1 from VOUT to FB, R2 from FB to GND); optional C_R1 across R1 adds a lead zero f_Z = 1/(2*pi*R1*C_R1), pole f_P = 1/(2*pi*(R1||R2)*C_R1)",
+   "src": "ds",
+   "loc": "Section 7.4.1 Equation 32; Section 6.3 Equation 14",
+   "check": "R1 5.6 kohm, R2 3.3 kohm: 3.29 V; with C_R1 150 pF: f_Z = 189.5 kHz, f_P = 511 kHz (text: 190/510 kHz; the text writes 150 nF, which would give 189 Hz)"
+  },
+  "min_output_voltage": {
+   "expr": "V_O,MIN = V_IN*T_ON,MIN/T_SW = V_IN*90 ns/1.18 us (below it pulses are skipped); not below 1.22 V",
+   "src": "ds",
+   "loc": "Section 5.2 Equation 1, Figure 8",
+   "check": "V_IN 48 V: 3.66 V; V_IN 24 V: 1.83 V; V_IN 12 V: 0.92 V, so 1.22 V governs"
+  },
+  "compensation": {
+   "expr": "A0(s) = A_V0*(1 + s*R_C*C_C)/(s**2*R0*(C0 + C_P)*R_C*C_C + s*(R0*C_C + R0*(C0 + C_P) + R_C*C_C) + 1), A_V0 = gm*R0; f_Z = 1/(2*pi*R_C*C_C), f_P,LF = 1/(2*pi*R0*C_C), f_P,HF = 1/(2*pi*R_C*(C0 + C_P)); G(s) = G_DIV*G_CO*A0",
+   "src": "ds",
+   "loc": "Section 6.2 Equations 8-12, Section 6.4 Equation 15",
+   "check": "R_C 200 kohm, C_C 211 pF, C_P 24 pF: f_Z = 3.77 kHz, f_P,HF = 33.16 kHz (data sheet 3.77/33.16 kHz); R0 = 10**(93/20)/218 uS = 204.9 Mohm gives f_P,LF = 3.68 Hz (data sheet 3.01 Hz)"
+  },
+  "control_to_output": {
+   "expr": "G_CO(s) = (R0/Ri)/(1 + R0*T_SW/L*(m_C*(1 - D) - 0.5))*(1 + s/w_z)/(1 + s/w_p)*F_H(s); m_C = 1 + S_e/S_n, S_e = V_pp*f_SW, S_n = (V_IN - V_OUT)/L*Ri",
+   "src": "ds",
+   "loc": "Section 6.1 Equations 2-7",
+   "check": "Section 6.4 example (VIN 6/12/48 V, 3.3 V, 3 A, 8.2 uH, 100 uF, ESR 75 mohm): crossover 46/71/97 kHz, phase margin 49/62/78 deg (Equation 16)",
+   "method": "text",
+   "note": "Ri and V_pp are not given numerically, so G_CO cannot be evaluated from the data sheet"
+  },
+  "soft_start": {
+   "expr": "t_SS = 2816/f_SW (reference ramped in 704 steps, one every 4 clocks); full current capability during soft start",
+   "src": "ds",
+   "loc": "Section 4.3",
+   "check": "f_SW 850 kHz: 3.31 ms (text: 3.3 ms)"
+  },
+  "losses": {
+   "expr": "P_TOT = R_DS(on)*I_OUT**2*D + V_IN*I_OUT*T_SW,EQ*f_SW + V_IN*I_Q; T_J = T_A + R_thJA*P_TOT",
+   "src": "ds",
+   "loc": "Section 7.3 Equations 24-28",
+   "check": "V_IN 24 V, V_OUT 5 V, 3 A, R_DS(on) 0.3 ohm, D 0.137, T_SW,EQ 12 ns, 850 kHz, I_Q 2 mA: 0.37 + 0.73 + 0.05 = 1.15 W; T_A 40 C, 40 C/W: T_J = 86 C (data sheet 1.15 W, 86 C)"
+  },
+  "inductor_selection": {
+   "expr": "L = (V_IN - V_OUT)/dI_L*T_ON, T_ON = D*T_SW; I_L,PK = I_OUT + dI_L/2 below the current limit; ripple 20-40 % of 3 A",
+   "src": "ds",
+   "loc": "Section 7.1.3 Equations 22-23",
+   "check": "V_OUT 3.3 V, V_IN 24 V, dI 0.8 A, D = 3.3/24, 850 kHz: L = 4.19 uH (data sheet: about 4.7 uH)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "DocID17977 Rev 3 gives the HSOP8 outline (Table 12) but no recommended land pattern"
+  },
+  {
+   "key": "current_sense_gain",
+   "reason": "Ri (equivalent sense resistance) and the slope-compensation ramp V_pp are used in Equations 2-5 but not given numerically"
+  },
+  {
+   "key": "uvlo_V",
+   "reason": "UVLO with hysteresis is mentioned (Section 4.2) but no threshold is published"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92)"
+  }
+ ],
+ "notes": [
+  "Non-synchronous: external Schottky (STPS3L60U 60 V 3 A on the demo board).",
+  "Current limit: peak, pulse by pulse (on time down to the 90 ns minimum). With VFB < 300 mV outside soft start the limit folds back to 1.45 A typ and the frequency to fSW/5; a second threshold (6.2 A typ) triggers hiccup (16 ms off, then soft start). At high VIN and low VOUT the pulse-by-pulse limit may not hold (Equation 37, Figures 16 and 19).",
+  "Minimum on-time 90 ns typ and Dmax 90 % typ are by design only; Figure 35 reads 94.3 % at 25 C.",
+  "Frequency: Table 6 850 kHz typ (600-1000); Figure 32 reads 818 kHz at 25 C. Equation 1 uses T_SW = 1.18 us (850 kHz).",
+  "Compensation is internal (gm E/A with 200 kohm + 211 pF, 24 pF); ceramic-only outputs need the lead capacitor across R1 (Section 7.1.2). The loop example uses 100 uF with 75 mohm ESR.",
+  "Shutdown current at VIN 48 V (Figure 34) reaches 41 uA at 125 C, above the Table 6 34 uA max (which is at VCC 12 V).",
+  "Quiescent current is mA class (1.3 mA typ, 2 mA max), so light-load efficiency is limited.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C84130",
+   "library": "extended",
+   "count": 1457,
+   "url": "https://jlcpcb.com/partdetail/C84130",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
