@@ -40,7 +40,7 @@ def decode(build,access):
     return Process(**access.unpack('process',build['process'])),cards
 
 
-def spread(path,pos,nets,radius):
+def spread(path,pos,nets,radius,*,exclude_lands=False):
     # Refill local ground copper on both faces, then import the actual polygons.
     import subprocess,os
     from return10 import Return
@@ -63,6 +63,14 @@ def spread(path,pos,nets,radius):
     from shapely.ops import nearest_points
     fills = list(saved_fills(path))
     front = union_all([g for _,layer,g in fills if layer=='F.Cu'])
+    if exclude_lands:
+        from mount5 import load
+        from shapely import box
+        board = load(path)
+        obstacles = [box(p.x-p.size[0]/2,p.y-p.size[1]/2,p.x+p.size[0]/2,p.y+p.size[1]/2)
+                     for f in board.footprints for p in f.pads]
+        obstacles.extend(Point(v.x,v.y).buffer(v.size/2) for v in board.vias)
+        front = front.difference(union_all(obstacles))
     sites = []
     for _,layer,g in fills:
         if layer!='B.Cu':

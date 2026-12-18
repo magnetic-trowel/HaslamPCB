@@ -25,6 +25,11 @@ def main():
         p.add_argument('--packet',type=Path,help='single combined reply instead of five sections')
         if action=='solve':
             p.add_argument('--out',required=True,type=Path)
+            mode = p.add_mutually_exclusive_group()
+            mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
+            mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
+            p.add_argument('--workers',type=int,default=3)
+            p.add_argument('--seed',type=int,default=2148800)
     a = parser.parse_args()
     rc = 0
     try:
@@ -42,11 +47,15 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
-                from replay13 import execute
-                result = execute(a.job,data,result,a.out)
+                if a.single:
+                    from replay13 import execute
+                    result = execute(a.job,data,result,a.out)
+                else:
+                    from search14 import search
+                    result = search(a.job,a.out,a.packet,target=a.layouts,workers=a.workers,seed=a.seed)
             if a.command=='status':
                 result = dict(result,issues=len(result['issues']),gaps=len(result['gaps']))
-    except (ValueError,OSError,RuntimeError,ArithmeticError) as exc:
+    except (ValueError,OSError,RuntimeError,ArithmeticError,MemoryError) as exc:
         result,rc = dict(status='error',reason=str(exc),release=False),1
     print(json.dumps(result,indent=2,allow_nan=False))
     return rc

@@ -105,6 +105,66 @@ The [TI SLUM808 controller](https://www.ti.com/lit/zip/slum808) ran independentl
 - [ ] Extend operating modes to discontinuous conduction, startup, arbitrary load laws and transients. The present path converts power to a nominal current at the command voltage. It uses a 45 mΩ, 5 nH source, 25 °C ambient and the inherited thermal boundary. Add user-defined cooling, component range correlations and direct loop validation. Reference and divider tolerances are reported as static bounds.
 - [ ] Independently validate the complete routed broadband network, high-line switching losses, stability, heat transfer and 70 μm fabrication rules. Optimize the hot and low-headroom examples before considering a physical build.
 
+## M14b. Evolutionary placement and routing
+
+M14 retained the fixed layout per controller as an electrical regression and left the M12e search behind the original buck interface. The [converter command](../../../tools/research/converter/README.md#evolutionary-layout-search) now evolves every supported request by default. Pass --single to isolate the M14 regression. Each new topology should inherit search and exhaustive comparison as part of its acceptance tests.
+
+- [x] Compile the request, supported catalog stages, physical pad maps, nets, choice, DRC inputs and operating cases once. Retain a fixed control per eligible controller. Reuse M12 placement, escape, routing, KiCad refill, field extraction and coupled thermal solves. Use the controller actually populated on each board for rankings.
+- [x] Evolve diverse survivors, interleave independent placements and retain the full evaluation archive. Move components, reroute, vary trace widths and change pour extent. Vary stack where the application permits. Keep via centers clear of component lands on new ground pours. Reuse unchanged parent field entries and factor prefixes. Count distinct copper separately from controller assignments. Store the seed, ancestry, rejected trials and board hash.
+- [x] Evaluate the stressed build first. Its worst loss, ripple and temperature are lower bounds on the respective maxima. Its minimum current headroom and efficiency are upper bounds. Complete controls and per-controller stressed fronts first. Skip another viable board only if a completed feasible witness strictly beats all four physical bounds with M12 numerical guards and beats the efficiency bound. Preserve ties. Finish every unresolved candidate. Report loss and ripple, then add maximum temperature, then add minimum current headroom. Return the highest minimum efficiency and allow retrieval of other verified layouts.
+- [x] Reimport every archived board including pruned candidates, check saved copper and KiCad DRC, discard parent state and reverse both line and component continuation. Recompute every sampled condition. Compare strict pair order, parent edits, extrema, constraint decisions and exact memberships with a separate exhaustive dominance implementation. Cross-check representatives with dense QR, a separate thermal assembly and cold iteration.
+
+### M14b evidence
+
+The [audit](converter-m14b-audit.json) and [candidate ledger](converter-m14b-ledger.csv) cover two independent requests. The study used seed 2148800, 80 initial attempts per rail and six base trace widths from 0.55 to 1.05 mm. Generation zero includes the old controls. Both winners have parents. The first is a placement mutation and the second a trace edit.
+
+| Sample | 18–30 V to 5 V at 3 A | 12–16 V to 1.8 V at 1.5 A |
+|---|---:|---:|
+| Attempts / failed / duplicate applications | 321 / 117 / 4 | 223 / 19 / 2 |
+| Distinct placements / copper / applications | 153 / 200 / 200 | 168 / 201 / 202 |
+| Mutation generations / successful parent edits | 6 / 157 | 4 / 112 |
+| Full evaluations / nominal solves avoided | 38 / 162 | 177 / 25 |
+| Exhaustive points / matched search points | 6,000 / 4,056 | 6,060 / 5,760 |
+| Power / thermal / protection front sizes | 14 / 26 / 28 | 6 / 7 / 128 |
+| Missing / spurious members after completion | 0 / 0 | 0 / 0 |
+| Screen alone, missed / extra power members | 4 / 1 | 0 / 1 |
+| Reversed ripple pairs / strict pairs on screen | 31 / 19,900 | 17 / 20,300 |
+| Reversed parent edit directions on ripple | 1 / 157 | 4 / 112 |
+| Minimum efficiency, fixed control | 86.459% | 76.871% |
+| Minimum efficiency, best initial layout | 87.538% | 86.951% |
+| Minimum efficiency, best on control foil | 87.607% | 83.759% |
+| Minimum efficiency, evolved winner | 87.607% | 87.113% |
+| Winner / controller | b00239 / TPS62933 | b00222 / TPS62932 |
+| Worst loss / ripple peak to peak | 2.122 W / 15.10 mV | 0.3994 W / 7.55 mV |
+| Hottest modeled point / minimum current headroom | 128.32 °C / 0.233 A | 47.88 °C / 0.739 A |
+
+The industrial case used 70 µm throughout. The other case included 92 thin, 46 standard and 64 heavy applications. Both efficiency winners used 70 µm. The core winner trades away headroom relative to the TPS62933. Its larger four-axis front limits pruning. Two control applications share copper on this request. Strict comparisons exclude ties. The stress screen preserved every strict loss, temperature and headroom direction. Completed rankings preserved every strict direction on all four axes. Parent comparisons measure whether predicted improvement or regression agreed with the exhaustive control.
+
+Replaying all 402 archived applications covered 30 conditions each. Across 9,816 shared samples the largest absolute differences were 5.46e-11 W loss, 2.33e-12 V ripple, 2.52e-9 °C peak temperature and 2.35e-12 A headroom. All matched constraint decisions agreed. Four dense QR controls covered both winners and one original layout per rail, 120 conditions in total. Maximum differences against the rebuilt field path were 3.56e-8 W, 1.25e-9 V, 3.17e-5 °C and 4.07e-9 A. This checks numerical consistency within the same physical models. The SPICE checks above concern M14 reference circuits. No new hardware or vendor accuracy bound follows.
+
+The rejected designs include 57 outside resistance curves, 37 over the stressed workspace limit, 37 triangulation failures, four nonpositive diffusion modes and one invalid magnetic integral. These remain unknowns outside the audited population. Nominal completion can retry an unstable diffusion discretization with smaller elements, or recenter the whole board for a triangulation degeneracy without changing relative geometry. All archived applications completed exhaustive replay.
+
+### Timing
+
+| Summed solver worker seconds | 5 V | 1.8 V |
+|---|---:|---:|
+| Stressed screening | 2,499 | 2,072 |
+| Selective completion | 716 | 1,123 |
+| Exhaustive control | 5,533 | 2,997 |
+| Direct / search | 1.72× | 0.94× |
+| Placement and routing on retained candidates | 5,230 | 3,636 |
+| Additional failed attempt time | 2,033 | 449 |
+
+The elapsed worker sums compare identical archived applications and exclude KiCad from the solver ratios. They include cache I/O and varying contention. The 1.8 V search took about 7% more solver time despite reducing the point count. The runs overlapped, the industrial seed run resumed after interruption and worker counts differed. These ratios do not measure end-to-end wall speedup. Mean unchanged mesh face fractions on edits were 37.6% and 32.9%.
+
+A separate serial comparison alternated which solver ran first on each saved board. For each rail it included a control and the first skipped and completed move and trace edit. Industrial took 35.23 s against 43.76 s exhaustive (1.24×). Core took 16.93 s against 20.64 s (1.22×). This deliberately balanced ten-board sample overrepresents skipped core boards. Parent setup, routing and compilation were excluded. Use the population measurements above to see the actual skip mix.
+
+### Follow-up
+
+- [ ] Expand joint BOM exploration beyond the first supported stage per controller. Add genuinely different netlists, placement envelopes and boards. Preserve the two holdouts as layout regressions. Diversity within these templates does not measure arbitrary topology coverage.
+- [ ] Refine field integration for pathological slivers. A nonpositive nominal diffusion mode triggers a finer 1.25 mm maximum span in place of 1.5 mm. An oversized nominal mesh can retry with a 6 GiB workspace. Never clip eigenvalues. Log and investigate failures outside model coverage and account for selection bias from unsolved geometries.
+- [ ] Bound parent cache storage, reduce external KiCad startup costs and compare independent runs at fixed wall budgets. Calibrate uncertainty before interpreting small gains, especially high-line heating. No sampled-front result certifies an optimum over unseen geometries or production readiness.
+
 ## M15. Prove topology independence
 
 - [ ] Implement topology providers that expose permitted power flow, device and controller roles, switch states, transition guards, state equations, sizing bounds, failure checks and layout ports. Share passive, thermal, switching event and field solvers. Compare providers against independently authored circuits. Never assume a buck hot loop by default.

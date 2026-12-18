@@ -10,9 +10,29 @@ The converter intake is a sibling of the [buck design adapter](../buck/design12.
 2. Provide **the whole JOB folder** to the agent. Read ASSIGNMENT.md, project.json, manifest.json, library.json, catalog.json and response.schema.json. Preserve these files. Use templates.json, example.json and the five editable JSON files. Do not submit executable models. The project ID binds the brief, context, schema, field declarations and catalog snapshot. It guards against accidental cross-project reuse, not malicious modifications by a writer with access to the entire checkout.
 3. Fill request.json, parts.json, applications.json, sources.json and gaps.json once. Reuse a stable part ID in multiple applications. For an external card, union the common fields marked * with all device roles. Fill each field with evidence, an explanation of inapplicability or an explicit gap. For a frozen application, copy its part and application references as a pair. The library records the actual package, land, pin and support network inputs. The bundled controller references have research scope only. Keep stock, physical facts and engineering review distinct.
 4. Run `python converter.py check JOB` to see all repair paths, owners, affected analyses, explicit gaps and eligible fixtures. For a single combined reply add `--packet reply.json` to check, status or solve. `status` rechecks the input and summarizes the same report. JSON Schema describes the wire structure. The offline checker additionally enforces the field registry and semantic constraints.
-5. For eligible controls run `python converter.py solve JOB --out RUN`. Each eligible architecture gets a newly routed KiCad board and condition ledger. report.json provides the input digests, decision, access list and sampled extrema. M14 synthesizes a screened application per eligible card, then routes it and solves the correlated cases. It retains the reviewed footprints and provisional support parts. A missing envelope is unresolved. This path does not run an evolutionary search.
+5. For eligible applications run `python converter.py solve JOB --out RUN`. The M14b search compiles the first supported stage per reviewed card and evolves the layouts. Read result.json and efficiency.json for the recommendation and coverage. A missing envelope remains unresolved.
 
 Exit 0 indicates generation or a research-ready submission. Exit 2 means malformed or incomplete data. Exit 3 means well-formed but blocked. Exit 1 covers operational errors. Any malformed record blocks the packet. A well-formed gap on an unreviewed candidate does not prevent unrelated frozen controls from running. A required unknown controller blocks substitution. Noncommercial project overrides, unresolved questions and additional hard requirements exceed the replay scope. Put enforceable restrictions in requirements. Assumptions and preferences are retained as text and do not configure the physics. Numeric quote checks cover common explicit English forms only.
+
+## Evolutionary layout search
+
+`python converter.py solve JOB --out RUN --layouts 200 --workers 3 --seed 2148800` uses the reviewed request, with a default target of 40 distinct stressed-feasible copper geometries if --layouts is omitted. Use a fresh output directory. Give every eligible controller a control slot. The initial population uses roughly 40% of the requested count. Subsequent generations mix new placements with trace, component and pour edits of diverse survivors. A candidate can use up to eight routing trials. The search stops at the target or a generation boundary after a budget of five attempts per target with a minimum budget of 32. Inspect target_met before interpreting a short run. Workers each allocate their own dense field workspace. Budget for up to 6 GiB plus solver overhead per worker and temporary local disk for parent factors.
+
+- Read result.json first. The recommendation maximizes minimum modeled efficiency over sampled conditions. The power, thermal and protection lists give the alternative Pareto sets. alternatives.csv contains completed feasible applications. Join by board ID.
+- efficiency.kicad_pcb and efficiency.json contain the selected copper and the corresponding graph, condition ledger, parts and limitations. Every attempted application has a numbered record or a .failed file. The archive distinguishes repeated copper, different controller loadings, stressed results and full results.
+- input.json pins the request and catalog. search.json records the search history and selection.json records dominance witnesses. A survivor limit only governs reproduction. Any sampled design without a sufficient exclusion must still be completed.
+- Use `python converter.py solve JOB --out CONTROL --single` for the original one-board-per-application experiment and its report.json. The M14 regression tools below also retain that behavior.
+
+### Check a search
+
+```text
+python study14b.py STUDY --layouts 200 --workers 3
+python audit14b.py RUN --workers 3
+python qr14b.py RUN b00000
+python bench14b.py RUN
+```
+
+The study runs both holdouts and the exhaustive audit. For a separate solve directory, audit14b rechecks every archived layout with KiCad, rebuilds the fields without parent data, reverses continuation order and checks all conditions, pair directions, exclusion witnesses and independent brute-force fronts. The resulting audit.json and ledger.csv preserve aggregate errors and per-application scores. It requires the requested count of distinct fully feasible geometries. Run qr14b after the audit for a separate dense field and heat assembly with cold nonlinear starts on one or more board IDs. bench14b alternates serial direct and search solves on the first control and examples of each available edit and disposition. It excludes routing, compilation and preparing parent state. Keep BLAS single threaded for worker comparisons. Retain the same KiCad version and numerical environment when comparing runs. See [M14b](../../../docs/research/physics/converter-synthesis.md#m14b-evolutionary-placement-and-routing).
 
 ## Step-down synthesis
 
@@ -52,7 +72,7 @@ To onboard a variant, use a unique lowercase ID and exact ordering suffix. Suppl
 ```text
 python converter.py demo DEMO
 python converter.py status DEMO
-python converter.py solve DEMO --out RUN
+python converter.py solve DEMO --out RUN --single
 python -m unittest discover
 python audit13.py AUDIT
 python audit13b.py PORTFOLIO
