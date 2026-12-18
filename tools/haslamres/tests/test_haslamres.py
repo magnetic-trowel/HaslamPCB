@@ -515,6 +515,69 @@ def test_rescore_job_scores_the_human_layout_on_its_own_harnesss_task(tmp_path, 
     ev = json.loads((tmp_path / "runs" / "m.a0" / "evals" / "eid.json").read_text())
     assert ev["task_prepared_by"] == "d" * 40 and "human_from" not in ev
 
+def test_rescore_job_scores_a_run_made_under_a_change_set_on_that_task(tmp_path, monkeypatch):
+    """A run made under an experiment's rule changes (run.json constraint_override) is re-scored on the task with
+    the same change set applied again, in a task copy of its own (runs without it keep the plain task); a change set
+    that changed since, or is gone, is not re-scored on the wrong rules."""
+    import json
+    import hashlib
+    todo = _remeasure_env(tmp_path, monkeypatch, [("human.a0", "h", "9"), ("human.a1", "h", "9"), ("m.a0", "m", "d"),
+                                                  ("m.a1", "m", "d"), ("m.a2", "m", "d")])
+    ch = tmp_path / "boards" / "b1" / "overrides" / "relaxed.json"
+    ch.parent.mkdir(parents=True)
+    ch.write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.1}]}))
+    sha = hashlib.sha256(ch.read_bytes()).hexdigest()
+    ov = dict(name="relaxed", path=str(ch), sha256=sha)
+    gone = dict(name="old", path=str(tmp_path / "nope.json"), sha256="0" * 64)
+    for d, r in todo:
+        if r["run"] in ("human.a1", "m.a1"):
+            r["constraint_override"] = ov
+        if r["run"] == "m.a2":
+            r["constraint_override"] = gone
+    monkeypatch.setattr(haslamres, "evaluators_for", lambda h, k, kc: dict(drc="eid"))
+    monkeypatch.setattr(haslamres, "_rescore_todo", lambda bid, mids, eid: todo)
+
+    def fake_prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
+        task = ws / f"task-{phc[:1]}"
+        task.mkdir(parents=True, exist_ok=True)
+        (task / "task.json").write_text(json.dumps(dict(pcb_sha256="sha", task_spec=11)))
+        return task, 0, False, False
+    monkeypatch.setattr(haslamres, "_prepare", fake_prepare)
+    applied = []
+    monkeypatch.setattr(haslamres, "apply_override", lambda o, task, haslam: applied.append((o["sha256"], task, haslam)))
+    specs = []
+
+    def fake_run(cmd, log, env, timeout):
+        cmd = [str(x) for x in cmd]
+        got = [x for i, x in enumerate(cmd) if cmd[i - 1] == "--run"]
+        specs.append((cmd[cmd.index("--task") + 1], sorted(got)))
+        Path(cmd[cmd.index("--out") + 1]).write_text(json.dumps(dict(score_version=10, runs={
+            x.split("=")[0]: dict(status="ok", score=dict(errors=1), drc={}) for x in got})))
+        return 0, False
+    monkeypatch.setattr(haslamres, "run_logged", fake_run)
+    a = type("A", (), dict(board="b1", harness="c" * 40, methods="h,m", haslam="k" * 40))()
+    assert haslamres.cmd_rescore_job(a) == 0
+    ws, ows = tmp_path / "ws", tmp_path / "ws" / f"ov-{sha[:12]}"
+    assert sorted(applied) == sorted([(sha, ows / "task-c", "k" * 40), (sha, ows / "task-d", "k" * 40)])
+    out = lambda n: f"{n}={tmp_path / 'runs' / n / 'output.kicad_pcb.gz'}:route:0"
+    ref = lambda t: f"{haslamres.HUMAN_REF}={t / 'reference' / 'board.kicad_pcb'}:route:1"
+    assert sorted(specs) == sorted([(str(ws / "task-c"), [ref(ws / "task-c")]), (str(ws / "task-d"), [out("m.a0")]),
+                                    (str(ows / "task-c"), [ref(ows / "task-c")]), (str(ows / "task-d"), [out("m.a1")])])
+    plain = haslamres.ident(dict(board_sha256="sha", task_spec=11, kind="route", kicad="10.0.7"))
+    changed = haslamres.ident(dict(board_sha256="sha", task_spec=11, kind="route", kicad="10.0.7", constraint_override=sha))
+    ev = lambda n: json.loads((tmp_path / "runs" / n / "evals" / "eid.json").read_text())
+    assert ev("human.a0")["task_id"] == plain and "constraint_override" not in ev("human.a0")
+    assert ev("human.a1")["task_id"] == changed and ev("human.a1")["constraint_override"] == sha
+    assert ev("m.a1")["constraint_override"] == sha and "constraint_override" not in ev("m.a0")
+    assert not (tmp_path / "runs" / "m.a2" / "evals" / "eid.json").exists()      # its change set is gone
+    ch.write_text(json.dumps({"changes": []}))                                    # changed since the run
+    for n in ("human.a1", "m.a1"):
+        (tmp_path / "runs" / n / "evals" / "eid.json").unlink()
+    applied.clear()
+    assert haslamres.cmd_rescore_job(a) == 1                                      # nothing re-scored: failed
+    assert applied == [] and not (tmp_path / "runs" / "m.a1" / "evals" / "eid.json").exists()
+
+
 def _xr(method, board, xc, kind="route"):
     return dict(_r(method, board, 0, False), xc=xc, kind=kind)
 
@@ -1053,3 +1116,81 @@ def test_store_reads_memo_is_scoped(monkeypatch):
     assert calls == ["b"]
     haslamres.board_runs("b")
     assert calls == ["b", "b"]
+
+
+def test_constraint_override_is_another_task_and_only_where_the_board_has_one(tmp_path, monkeypatch):
+    """An experiment's `constraint_overrides` name picks boards/<id>/overrides/<name>.json (haslam.feasibility.overrides):
+    such a board runs a task of its own id, every other board its original task."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    d = tmp_path / "boards" / "b1" / "overrides"
+    d.mkdir(parents=True)
+    (d / "fab-min.json").write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.1}]}))
+    e = dict(constraint_overrides="fab-min", overrides=[dict(what="tier ladder")])   # beside the tier records
+    ov = haslamres.override_of(e, "b1")
+    assert ov["name"] == "fab-min" and len(ov["sha256"]) == 64
+    assert haslamres.override_of(e, "b2") is None and haslamres.override_of({}, "b1") is None
+    rec = dict(pcb_sha256="x", task_spec=11)
+    plain = haslamres.task_recipe_of(rec, {}, "route", "10.0.7")
+    changed = haslamres.task_recipe_of(rec, dict(constraint_override=ov), "route", "10.0.7")
+    assert "constraint_override" not in plain and changed["constraint_override"] == ov["sha256"]
+    assert haslamres.ident(plain) != haslamres.ident(changed)
+
+
+def test_constraint_override_goes_into_every_board_folder_of_a_prepared_task(tmp_path, monkeypatch):
+    """A prepared task (haslambench prepare-dir) holds the rules a method routes under (its input's project) and the
+    ones it is scored under (the reference's): the change set goes into every board folder, the same bytes every
+    time (record_content refuses a task whose content changes), and the original task is not touched."""
+    import shutil
+    import subprocess
+    repo = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(repo / "haslam" / "tests"))
+    from test_feasibility import write_board
+    code = tmp_path / "code" / "HaslamPCB@x"
+    (code / "haslam").mkdir(parents=True)
+    (code / "haslam" / "src").symlink_to(repo / "haslam" / "src")
+    (code.with_name(code.name + ".venv-haslam") / "bin").mkdir(parents=True)
+    py = code.with_name(code.name + ".venv-haslam") / "bin" / "python"
+    py.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')       # this interpreter, with its own site-packages
+    py.chmod(0o755)
+    monkeypatch.setattr(haslamres, "code_dir", lambda c: code)
+    task0 = tmp_path / "w" / "tasks" / "b1"
+    dirs = ["reference", "route/input", "place-fixed/input", "place-fixed/reference", "place-fixed/human-placement"]
+    for d in dirs:
+        (task0 / d).mkdir(parents=True)
+        write_board(task0 / d / "board.kicad_pcb", [("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")])])
+    (task0 / "task.json").write_text("{}")
+    ch = tmp_path / "jlc.json"
+    ch.write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.092, "reason": "test"}]}))
+    ov = dict(name="jlc", path=str(ch), sha256="ab" * 32)
+    outs = []
+    for k in range(2):
+        task = tmp_path / f"copy{k}" / "b1"
+        shutil.copytree(task0, task)
+        rec = haslamres.apply_override(ov, task, "x")
+        assert rec["changes"][0]["edits"] == [["Default.clearance", 0.2, 0.092]]
+        assert [str(d.relative_to(task)) for d in haslamres.override_dirs(task)] == sorted(dirs)
+        outs.append({d: (task / d / "board.kicad_pro").read_bytes() for d in dirs})
+        assert not any((task / d / "haslam-overrides.json").exists() for d in dirs)
+        assert haslamres.apply_override(ov, task, "x") == rec          # once per task
+    assert outs[0] == outs[1]
+    for d in dirs:
+        assert json.loads(outs[0][d])["net_settings"]["classes"][0]["clearance"] == 0.092
+        assert json.loads((task0 / d / "board.kicad_pro").read_text())["net_settings"]["classes"][0]["clearance"] == 0.2
+
+
+def test_a_run_stopped_as_infeasible_keeps_its_findings(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    adir = tmp_path / "attempt"
+    (adir / "artifacts").mkdir(parents=True)
+    (adir / "artifacts" / "feasibility.json").write_text('{"schema": "haslam.feasibility/1", "blocked": true}')
+    m = dict(id="abcdef123456", name="m", slug="m", recipe=dict(runner=dict(type="command")))
+    aj = dict(status="infeasible", adapter_meta=dict(rc=2, infeasible=True, artifacts_kept=["feasibility.json"]))
+    a = SimpleNamespace(repro=False, experiment="e")
+    haslamres._write_run("b1", m, 0, "t" * 16, "h" * 40, aj, adir, None, dict(drc="d", physics="p"), [], {}, a,
+                         None, {})
+    d = haslamres.board_dir("b1") / "runs"
+    run = next(d.iterdir())
+    assert json.loads((run / "feasibility.json").read_text())["blocked"]
+    assert json.loads((run / "run.json").read_text())["status"] == "infeasible"
+    assert not list((run / "evals").iterdir())                      # nothing routed, nothing scored
