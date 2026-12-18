@@ -642,12 +642,15 @@ def return_path_need(board):
     return coef * max(1.0, float(pads)) ** exp_ * q
 
 
-def own_left(deadline, need):
+def own_left(deadline, need, wall_need=None):
     """Seconds a closing check may use: what the run's `deadline` (a haslam.budget.now() value) leaves, or its own
-    `need` when that is more and the run's wall limits (haslam.budget.room) hold it, so a run whose stages used its
-    time is still checked instead of the check getting only what they left."""
+    `need` when that is more and the run's wall limits (haslam.budget.room, wall seconds) hold it in wall seconds:
+    `wall_need`, else `need` at the wall per counted second this run has measured (haslam.budget.wall_rate). So a run
+    whose stages used its time is still checked instead of the check getting only what they left."""
     left = budget.clock().left(deadline)
-    if left < need and budget.room() >= need:
+    if wall_need is None:
+        wall_need = float(need) * budget.wall_rate(min_s=need)
+    if left < need and budget.room() >= wall_need:
         return float(need)
     return left
 
@@ -705,7 +708,8 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
             meta["skipped"] = "no output board"
         else:
             need = recheck_need(output)
-            left = None if deadline is None else own_left(deadline, need)
+            from haslam.route import drc as kdrc
+            left = None if deadline is None else own_left(deadline, need, kdrc.wall_need_s(output))
             if left is not None and left < need and mode != "on":
                 meta["skipped"] = f"time ({left:.0f} s left)"
                 hidden = {k: v for k, v in downgraded(project_severities(project_board)).items()

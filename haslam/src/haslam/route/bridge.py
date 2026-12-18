@@ -25,6 +25,7 @@ so a run that is killed still leaves its best board. Returns a JSON-able report.
 from haslam import settings as _settings
 from haslam import budget as _budget
 from haslam.budget import now as clock_now
+import contextlib
 import json
 import os
 import shutil
@@ -265,10 +266,19 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     # run's wall limits (haslam.budget.room: the hard deadline, the work-mode ceiling) cannot hold both, routing
     # gives up the difference, unless they cannot hold even finish's need (then routing keeps its time)
     fin_need = finish_need(input_path, opts)
+    keep = contextlib.nullcontext()
     if fin_need:
         cut = routing_cut(time_s, fin_need, _budget.room())
         report["finish_budget"] = dict(need_s=fin_need, routing_cut_s=round(cut, 1))
         time_s -= cut
+        # the cut above is in counted seconds, fixed at the start; the run's wall limits are wall seconds, and a host
+        # busier than the counted rates assume (wall per counted second 2.8-3.4 in finish-budget-5) let routing use
+        # the wall finish needed. So routing also keeps finish's need in wall seconds (finish_wall_need: at the wall
+        # per counted second measured so far), re-evaluated as it goes: routing ends that much before the run's wall
+        # limits, whatever its counted deadlines say (as routing_cut: not where the room cannot hold even finish's need,
+        # where routing comes first)
+        if _budget.room() >= fin_need:
+            keep = _budget.keep_wall(finish_wall_need(input_path, fin_need, _budget.mark()))
 
     def left():
         return time_s - (clock_now() - t0)
@@ -277,6 +287,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     if first not in ("freerouting", "tracemaker", "tracemaker-only"):
         raise ValueError(f"first_router {first!r}: freerouting, tracemaker or tracemaker-only")
     try:
+        keep.__enter__()
         if first == "tracemaker-only":
             # TraceMaker alone, called as in the hybrid: the arm that shows what haslam's stages add
             out = wd / "tracemaker" / "out.kicad_pcb"
@@ -543,13 +554,16 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         if hc is not None:
             report["hotloop_clear"] = hc
         stepcache.save_fork(fork, "repaired", {"board": output_path}, clock_now() - t0)
+        keep.__exit__(None, None, None)
+        keep = contextlib.nullcontext()
         parts = finish_parts(opts, p)
         fin_s = 0.0
         if parts:
             from . import finish
             # its own budget (finish.need), or what routing left when that is more; never past the run's wall limits
+            # (room, wall seconds, in counted seconds at the run's measured wall per counted second)
             need_s = finish.need(output_path, parts)
-            fin_s = finish_time(need_s, left(), _budget.room())
+            fin_s = finish_time(need_s, left(), _budget.room() / _budget.wall_rate(min_s=need_s))
             report.setdefault("finish_budget", {}).update(need_s=need_s, given_s=round(fin_s, 1))
         if parts and finish.can_start(output_path, parts, fin_s):
             # the keep-outs dropped above are ground copper over the ground plane, which refills there: the
@@ -583,6 +597,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         stepcache.save_fork(fork, "final", {"board": output_path}, clock_now() - t0, report)
         return report
     finally:
+        keep.__exit__(None, None, None)
         report["opts"] = {k: v for k, v in opts.items()
                           if k not in ("crit_zones", "fixed_uuids", "severities", "soft_fixed", "physics_guard",
                                        "intent", "stage_soft", "stage_ports")}
@@ -648,6 +663,20 @@ def routing_cut(time_s, need_s, room_s):
 def finish_time(need_s, left_s, room_s):
     """finish's budget: its own `need_s`, or what routing left (`left_s`) when that is more, within `room_s`."""
     return min(max(need_s, left_s), room_s)
+
+
+def finish_wall_need(board_path, need_s, mark):
+    """A callable: the wall seconds finish's `need_s` (counted) takes at what this run has measured so far: its DRC
+    margin (finish.safety_margin, one KiCad DRC) at the wall per charged second of this process's DRCs
+    (drc.wall_need_s), the rest at the wall per counted second since `mark` (haslam.budget.wall_rate, once routing has
+    done at least `need_s` of counted work; 1 before)."""
+    from . import finish
+    margin = finish.safety_margin(board_path)
+    rest = max(0.0, float(need_s) - margin)
+
+    def need():
+        return rest * _budget.wall_rate(mark, min_s=need_s) + margin * drc.wall_rate()
+    return need
 
 
 def finish_need(board_path, opts, plan=None):

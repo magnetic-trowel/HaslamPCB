@@ -523,9 +523,15 @@ def wall_need_s(board):
     haslam.budget's ledger), never less than need_s. The fitted rates count a DRC's size, not its rules: a board
     with creepage rules took ~660 s wall per DRC against ~4 s charged (warmstart-ab2, liion-balancer), so a wall
     reserve for a DRC (a judge after a routing child) is scaled by what this board's DRCs were measured to take."""
+    return need_s(board) * wall_rate()
+
+
+def wall_rate():
+    """Wall seconds per charged second of this process's KiCad DRCs so far (the 'kicad-drc' spans of haslam.budget's
+    ledger), never below 1; 1 before the first."""
     wall = charged = 0.0
     for path, row in list(budget.clock().ledger.items()):
         if path.rsplit("/", 1)[-1] == "kicad-drc":
             wall += row["wall"]
             charged += sum(row["charged"].values())
-    return need_s(board) * (max(1.0, wall / charged) if charged > 0 else 1.0)
+    return max(1.0, wall / charged) if charged > 0 else 1.0

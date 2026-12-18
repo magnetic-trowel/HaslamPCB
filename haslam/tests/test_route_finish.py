@@ -652,3 +652,17 @@ def test_a_budget_of_need_starts_the_part_however_long_the_setup_took(tmp_path, 
     rep = finish.run(src, tmp_path / "out" / "board.kicad_pcb", opts=dict(parts=("power",)),
                      time_s=finish.need(src, ("power",)), workdir=tmp_path / "w", log=lambda *a: None)
     assert ran == ["power"] and not rep["parts"]["skipped"]
+
+
+def test_finish_wall_need_scales_its_need_by_the_measured_rates(tmp_path, monkeypatch):
+    """Routing keeps finish's need in wall seconds: its DRC margin at the wall per charged second of the run's DRCs
+    (drc.wall_rate, as drc.wall_need_s), the rest at the wall per counted second measured since routing began."""
+    from haslam import budget
+    from haslam.route import bridge, drc, finish
+    src = _pads_board(tmp_path, 600)
+    need = finish.need(src)
+    margin = finish.safety_margin(src)
+    monkeypatch.setattr(budget, "wall_rate", lambda mark=None, min_s=0.0: 3.4)
+    monkeypatch.setattr(drc, "wall_rate", lambda: 10.0)
+    f = bridge.finish_wall_need(src, need, budget.mark())
+    assert f() == pytest.approx((need - margin) * 3.4 + margin * 10.0)
