@@ -75,6 +75,21 @@ def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     return dict(**info,**emit(path,parts,pos,stack,lines,pour))
 
 
+def thermal_zone(bus,center,radius):
+    """Grow only near the controller. Keep the routed corridor as the DRC witness."""
+    from dataclasses import replace
+    from shapely.geometry import Polygon,box
+    if not bus or not radius:
+        return None
+    x,y = center
+    wing = box(x-radius,y-radius,x+radius,y+radius).intersection(box(11,11,69,59))
+    core = Polygon(bus.outline)
+    merged = core.union(wing)
+    if merged.geom_type!='Polygon' or merged.interiors or merged.area<=core.area:
+        return None
+    return replace(bus,outline=tuple(merged.exterior.coords[:-1]))
+
+
 def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if bus:
@@ -111,6 +126,7 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
         require(any(net==pour['net'] and l=='F.Cu' for net,l,g in fills),'empty front pour')
     return dict(pos=pos,sha=file_hash(path),copper=copper(path,board=board,fills=fills),warnings=len(drc['violations']),
                 widths=sorted(set(t.width for t in board.tracks)),
+                thermal_outline=spread.outline if spread else None,
                 fills_mm2=sum(g.area for _,_,g in fills))
 
 

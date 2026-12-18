@@ -262,7 +262,7 @@ python converter.py alternatives OUT front
 python converter.py alternatives OUT all
 ```
 
-The buck defaults are loss_W, ripple_V, max_C, headroom_A and regulation_V (absolute DC error at load terminals). Use `--axes efficiency regulation_V max_C` to prioritize minimum efficiency instead. Additional keys are copper_W, sense_mm (total routed sense track length excluding vertical barrels), area_mm2 (component envelope) and cost. An assembly quote covers the entire populated board. Use a fresh output folder for a rerun with cost and `--quotes FILE`. Fill every null in quotes-template.json in one currency. Each key hashes the assembled parts including compensation values. Match keys to the recorded bom on checked circuits or call assembly(model,d) and digest on each options(model['choice']) from restore(OUT). No estimated prices are substituted. With `--pours off` the search omits applications requiring a corridor or spread copper.
+The buck defaults are loss_W, ripple_V, max_C, headroom_A and regulation_V (absolute DC error at load terminals). Without explicit axes, the per-family parent and final recommendation minimize the worst fractional gap to the observed Pareto ideal, ignoring constant axes. Ties use the sum of gaps then the assignment ID. This ordering depends on the candidates found. It imposes no ripple or regulation cutoff. The response includes the ranking policy, DC range and power range at the highest tested load. Use `--axes efficiency regulation_V max_C` to prioritize minimum efficiency instead. Additional keys are copper_W, sense_mm (total routed sense track length excluding vertical barrels), area_mm2 (component envelope) and cost. An assembly quote covers the entire populated board. Use a fresh output folder for a rerun with cost and `--quotes FILE`. Fill every null in quotes-template.json in one currency. Each key hashes the assembled parts including compensation values. Match keys to the recorded bom on checked circuits or call assembly(model,d) and digest on each options(model['choice']) from restore(OUT). No estimated prices are substituted. With `--pours off` the search omits applications requiring a corridor or spread copper.
 
 Inspect input.json for the evidence packet, screen.json for promotions and exclusions, joint.json for checked assignments and corner witnesses, .route for sense geometry, .fast and .cold for per-condition fields and switching results. The first requested axis sets recommendation priority. All alternatives are drawn from directly checked candidates. Unresolved applications and deferred screens remain visible in the files. Separate compensation networks on identical copper can tie.
 
@@ -294,3 +294,16 @@ The last command runs the eight-layout buck experiment, two small package search
 For acceptance tests, use `python audit_limits.py REPORT.json BUDGETS.json` with a JSON object of absolute error limits by dotted report path. For example, a project requiring 1 microvolt numerical agreement in output voltage would use `{"buck.corner_errors.output_V.max": 0.000001}` for review.json. Choose limits for the intended experiment. The command fails on a missing measurement, nonfinite value, empty budget or exceeded limit. This tests solver agreement and does not constrain the PCB design objectives.
 
 See the [review disposition](../../../docs/research/physics/converter-synthesis.md#post-m16b-model-corrections).
+
+
+### M16c placement and spreading checks
+
+Run in a fresh directory using the same environment as M16b. The first command includes an exhaustive direct control. Pass buck, boost or crossing after OUT to run a single campaign. The comparison and ngspice checks require both packaged campaigns.
+
+```
+python study16c.py OUT
+python study16c.py OUT compare
+python study16c.py OUT spice
+```
+
+Read audit.json in each rail directory. For each expanded ground zone, ablation.json compares the seed BOM with the mandatory ground corridor alone on identical tracks and vias. The test includes solved boards outside operating limits. The leader-checks.json files record ngspice, AC loss and via checks on the packaged recommendations. See [M16c](../../../docs/research/physics/converter-synthesis.md#m16c-regulation-placement-and-cooling) for the measured trade-offs.

@@ -95,10 +95,10 @@ def main():
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)
                 elif a.joint:
-                    from buck16b import AXES,search,response
+                    from buck16b import search,response
                     count = selection_count(a.alternatives or '1')
                     campaign = search(a.job,a.out,a.packet,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                      widths=a.widths,pours=a.pours,axes=a.axes or AXES,
+                                      widths=a.widths,pours=a.pours,axes=a.axes,
                                       quotes=read(a.quotes) if a.quotes else None)
                     result = response(a.out,campaign,count)
                 elif a.single:

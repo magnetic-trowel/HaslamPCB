@@ -216,7 +216,10 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
             width = rng.choice(widths)
         pour = pours=='on' or (pours=='auto' and (index//len(signatures)+index%len(signatures))%2==1)
         # Avoid aliasing parent/fresh parity with a package's pour choice.
-        if pours=='auto' and coverage[sig,pour]>coverage[sig,not pour]:
+        if pours=='auto' and m['kind']=='four':
+            # Explore two spreading candidates for each track-only control.
+            pour = coverage[sig,True]<=2*coverage[sig,False]
+        elif pours=='auto' and coverage[sig,pour]>coverage[sig,not pour]:
             pour = not pour
         coverage[sig,pour] += 1
         yield (f'g{index:05}',m,demand,seed+index*101,parent,stack,width,pour)

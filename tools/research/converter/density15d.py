@@ -197,7 +197,7 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -240,5 +240,8 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None):
     if not pour:
         grid = lambda v:round(10*(v-11))
         tracks.append((grid(min(x)),grid(y),grid(max(x)),grid(y),1,1+sorted(nets_for(p)).index('GND'),width))
-    result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None)
+    from board15 import thermal_zone
+    hub = next(k for k,v in p.items() if 'exits' in v)
+    spread = thermal_zone(bus if pour else None,pos[hub],thermal_radius)
+    result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None,spread=spread)
     return dict(**result,distribution_bus=asdict(bus),loads=loads,passes=j+1,reused=policy.kept,skeleton=policy.skeleton)

@@ -611,6 +611,32 @@ For 38 ngspice cases on three exported boards, maximum differences were 0.406 µ
 
 **TODO.** Repeat the larger optimization studies on the corrected physics before using their frontier or speed claims. Expand independent checks over oscillator spread and bias, convergence of unresolved cases, actual controller dynamics, thermal boundary conditions and measured boards. Use explicit numerical error budgets for each qualification run.
 
+## M16c. Regulation, placement and cooling
+
+The joint buck search now uses regulation in default parent selection and the single recommendation. Within each family for reproduction and across the checked front for publication, orient each objective toward lower cost, subtract its observed best and divide by its observed range. Ignore constants. Minimize the largest relative gap, then the sum of gaps and finally the assignment ID. This preference is relative to the sample. It does not impose a ripple or voltage limit. Explicit axes retain lexicographic priority even when they list all defaults. The response reports delivered watts at the highest tested current. Offspring try at least the parent width before resampling and favor ground spreading on integrated stages when permitted.
+
+The packaged terminal placer first scores the internal filter, switch, diode, choke and return pairs without the strong connector feed weights. The router and field solver retain every drive. Later retries permit the original placement weights. Four-switch automatic routing targets two poured candidates per track-only candidate. On poured candidates the router protects a continuous return, then tries a 5, 7 or 9 mm radius square around the controller on the return layer. Only connected outlines are merged. KiCad refills with clearances and the original corridor and all stitch contacts must still pass. Late retries use the plain corridor. These are search choices, not electrical limits.
+
+### Matched small campaigns
+
+Compare against `2a0e1dfa` with seeds 201701–201703. Use 15 buck attempts and eight per packaged rail, two assignments per packaged layout, 75% and full-load checks, and the same 25 °C ambient. The search can change the components and wiring at a given index. Only the ground-zone controls below hold those fixed.
+
+| Rail | Eligible assignments before → after | Worst loss (W) | Peak (°C) | Ripple (mV) |
+| --- | --- | --- | --- | --- |
+| Buck, 11–15 V to 3.32 V | 24 → 24 | 0.497 → 0.631 | 64.9 → 65.1 | 117.9 → 30.1 |
+| Boost, 5–9 V to 12 V at 1 A | 14 → 16 | 0.496 → 0.465 | 40.7 → 41.4 | 58.2 → 108.4 |
+| Buck-boost, 8–16 V to 12 V at 2 A | 2 → 6 | 2.458 → 2.073 | 112.1 → 93.7 | 80.4 → 77.8 |
+
+The table compares default recommendations. The new buck default already existed on the earlier front. Its 1.63 A headroom helps its ranking. Worst DC error fell from 3.70% to 2.11%, but efficiency fell from 90.65% to 88.58%. At the rated current the default delivered 4.894–4.910 W. The tightest regulation option (0.95% error, 0.73 A headroom) still fell to 4.953 W. The new b00010 offspring reached 90.68% minimum efficiency at 53.1 °C with 18.8 mV ripple and 2.56% error. The packaged stages retain loss priority. On boost, median input capacitor center distance to the controller fell from 24.5 to 7.0 mm and to the choke from 11.8 to 8.0 mm. Distance is a placement diagnostic. The lowest-loss boost had more ripple, and a 0.544 W alternative offered 55.0 mV. The four-switch frontier includes two component assignments on one layout. Eight assignments exceeded the modeled controller temperature range and two could not resolve dropout or pulse limits.
+
+For each of seven expanded boards, remove just the extra zone, refill, verify the tracks and vias are identical and re-extract the seed assembly. Over 102 paired operating points, the extra copper reduced every board's peak by 2.48–21.10 °C (median 4.08 °C) and worst loss by 25–67 mW. Two had slightly higher ripple, up to 0.12 mV. The leading four-switch board grew from 194 to 390 mm² of filled area and dropped from 101.95 to 93.74 °C. Some controls and expanded boards still exceed component limits.
+
+Independent direct checks on 30 routed layouts and 56 assignments recovered all three reported fronts (14, 6 and 2 assignments) without extras. The buck screen agreed on 91 pairs per axis across 700 matched cases, with peak absolute errors below 9.4 nV DC, 10 nW loss and 2 µ°C temperature. Buck routing consumed 240 worker seconds versus 97 previously, screening 185 versus 209 and direct evaluation 733 versus 1234. Packaged cold checks covered 160 boost and 252 four-switch operating points. All four objective directions agreed on 78 and one comparable pairs respectively. The latter is weak evidence. The packaged searches took 91 and 230 s wall time versus 92 and 272 s previously. Timing includes competing workloads and different routed geometry. Do not interpret this as an isolated solver speedup.
+
+The packaged leaders agreed with 28 ngspice replays within 0.278 µV output, 0.138 µV ripple, 2.06 µA peak and 25.2 µW conduction loss. Those decks share extracted parameters and duty. Packaged DC regulation is imposed by the operating solve. Only the buck models the remote sensing error. These are numerical checks, not hardware qualification.
+
+See [reproduction instructions](../../../tools/research/converter/README.md#m16c-placement-and-spreading-checks). **TODO.** Explore low-drop placement and discrete divider retuning across the entire load envelope with BOM and tolerance checks. Increase seed coverage, compare against the union of earlier and new fronts, and validate the thermal boundaries on hardware.
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.

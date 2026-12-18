@@ -42,13 +42,17 @@ def routed(job):
     d = model['choice']
     p = model['app']['parts']
     failures = []
+    sampled_width = width
     radius = None
     if d.integrated and (model.get('pours')=='on' or (model.get('pours')!='off' and
-            (model['app']['selected'].get('spread') or index%4==0))):
+            (model['app']['selected'].get('spread') or index%4==0 or parent))):
         radius = 7+index%4
     first = None
     for j in range(12):
         try:
+            # Reduce load-path drop in offspring. Retain the sampled width
+            # for congested escapes and unconstrained fresh starts.
+            width = max(sampled_width,parent['width']) if parent and j<5 else sampled_width
             t = seed+j
             old = parent if j<5 else None
             if old and d.integrated:
@@ -364,13 +368,26 @@ def scores(records,axes):
     return {k:vector(r['metrics'],axes) for k,r in records.items() if r['status']=='eligible'}
 
 
-def parents(out,records,axes,capacity):
+def ordered_front(valid,balanced):
+    """Use equal relative regret on varying objectives of the observed front."""
+    front = list(prune(valid))
+    if not balanced or len(front)<2:
+        return sorted(front,key=lambda k:(valid[k],k))
+    limits = [(min(col),max(col)) for col in zip(*(valid[k] for k in front))]
+    def regret(k):
+        gaps = [(v-lo)/(hi-lo) for v,(lo,hi) in zip(valid[k],limits) if hi>lo]
+        return max(gaps,default=0.),sum(gaps),k
+    return sorted(front,key=regret)
+
+
+def parents(out,records,axes,capacity,balanced=False):
     # Reserve family leaders before filling by Pareto layer and crowding.
     valid = scores(records,axes)
     groups = {k:records[k]['layout'] for k in valid}
     leaders = []
     for model in sorted({records[k]['model'] for k in valid}):
-        best = min((k for k in valid if records[k]['model']==model),key=lambda k:(valid[k],k))
+        family = {k:v for k,v in valid.items() if records[k]['model']==model}
+        best = ordered_front(family,balanced)[0]
         leaders.append(groups[best])
     order = diversify(valid,groups,min(capacity,len(set(groups.values()))))
     return [read(out/(k+'.route')) for k in list(dict.fromkeys(leaders+order))[:capacity]]
@@ -406,18 +423,18 @@ def unique(records):
     return list(seen.values())
 
 
-def evolve(pool,out,h,models,initial,count,axes=AXES):
+def evolve(pool,out,h,models,initial,count,axes=AXES,balanced=False):
     seed_names = unique([read(out/(n+'.route')) for n in read(out/'gen0.json')['names']])
     retry(out,models,seed_names,False)
     records = collect(out,models,seed_names)
-    leaders = parents(out,records,axes,min(count,16))
+    leaders = parents(out,records,axes,min(count,16),balanced)
     children = generate(pool,out,h,models,count,initial,leaders) if count else []
     names = unique([read(out/(n+'.route')) for n in seed_names]+children)
     batch(pool,out,models,[n for n in names if n not in seed_names])
     retry(out,models,names,False)
     screened = collect(out,models,names)
     plan = promote(screened,axes,h['seed'])
-    save(out/'screen.json',dict(axes=axes,records=screened,attempts=initial+count,names=names,
+    save(out/'screen.json',dict(axes=axes,balanced=balanced,records=screened,attempts=initial+count,names=names,
                                parents=[r['name'] for r in leaders],**plan))
     return plan
 
@@ -451,9 +468,11 @@ def publish(out,models):
     records = collect(out,models,screen['direct'],True)
     axes = screen['axes']
     valid = scores(records,axes)
-    front = sorted(prune(valid),key=lambda k:(valid[k],k))
+    balanced = screen.get('balanced',False)
+    front = ordered_front(valid,balanced)
     ranked = front+sorted(set(valid)-set(front),key=lambda k:(valid[k],k))
-    result = dict(provider='buck16b',front=front,ranked=ranked,records=records,axes=axes,release=False,
+    result = dict(provider='buck16b',ranking='minimax_normalized_regret' if balanced else 'axis_priority',
+                  front=front,ranked=ranked,records=records,axes=axes,release=False,
                   scope=SCOPE,status='verified_candidates' if front else 'search_exhausted',
                   deferred=screen['deferred'],ranges={a:[min(records[k]['metrics'][a] for k in front),
                         max(records[k]['metrics'][a] for k in front)] for a in axes} if front else {},
@@ -473,7 +492,10 @@ def response(out,result,selection=1):
         item.update(**b,layout=r['layout'],choice=r['choice'],bom=r['bom'])
         raw = read(out/(r['layout']+'.cold'))
         volts = [row['output_V'] for _,row in raw['rows']]
-        item.update(output_range_V=[min(volts),max(volts)],operating_points=len(volts))
+        rated = max(row['current_A'] for _,row in raw['rows'])
+        watts = [row['output_V']*rated for _,row in raw['rows'] if row['current_A']==rated]
+        item.update(output_range_V=[min(volts),max(volts)],highest_tested_load_A=rated,
+                    power_at_highest_load_W=[min(watts),max(watts)],operating_points=len(volts))
     schedule = read(out/'screen.json')
     layouts = {r['layout'] for r in result['records'].values()}
     unresolved = Counter({r['layout']:r['error'] for r in result['records'].values()
@@ -481,14 +503,18 @@ def response(out,result,selection=1):
     coverage = dict(attempts=schedule['attempts'],screened_layouts=len(schedule['names']),
                     direct_layouts=len(layouts),unresolved_layouts=dict(unresolved),
                     eligible_layouts=len({result['records'][k]['layout'] for k in result['ranked']}))
-    return dict(status=result['status'],release=False,scope=SCOPE,choices=choices,coverage=coverage,axes=result['axes'],
+    return dict(status=result['status'],ranking=result.get('ranking','axis_priority'),release=False,
+                scope=SCOPE,choices=choices,coverage=coverage,axes=result['axes'],
                 ranges=result['ranges'],front_count=len(result['front']),verified_count=len(result['ranked']),
                 deferred_count=len(result['deferred']),conditions=next(iter(models.values()))['app']['problem']['conditions'],
                 evidence=['input.json','quotes-template.json','screen.json','joint.json','*.route','*.failed','*.fast','*.cold'])
 
 
-def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=AXES,widths=None,quotes=None,pours='auto'):
+def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=None,widths=None,quotes=None,pours='auto'):
     require(type(budget)==int and budget>0 and workers>0 and seed>=0,'invalid budget')
+    balanced = axes is None
+    if balanced:
+        axes = AXES
     require(axes and len(set(axes))==len(axes) and set(axes)<=SUPPORTED,'unsupported buck objectives')
     require(('cost' in axes)==(quotes is not None),'cost objective and complete assembly prices required together')
     h,models = setup(folder,out,packet,quotes=quotes,pours=pours,widths=widths,seed=seed)
@@ -496,6 +522,6 @@ def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=AXES,wi
     with ProcessPoolExecutor(workers) as pool:
         seeds = generate(pool,out,h,models,initial)
         batch(pool,out,models,unique(seeds))
-        plan = evolve(pool,out,h,models,initial,budget-initial,axes)
+        plan = evolve(pool,out,h,models,initial,budget-initial,axes,balanced)
         batch(pool,out,models,plan['direct'],True)
     return publish(out,models)

@@ -7,7 +7,7 @@ from subprocess import SubprocessError
 from time import perf_counter
 import numpy as np
 from shapely.geometry import box
-from board15 import emit,GEOSException,require
+from board15 import emit,thermal_zone,GEOSException,require
 from package15b import parts,terminals,drives,BODIES,network
 from switch15 import operating
 from control15b import loop
@@ -109,14 +109,22 @@ class Driven(Policy):
         return int(ref not in self.active)
 
 
-def construct(path,m,demand,seed,parent,stack,width,pour):
+def local_links(links,connectors):
+    # Suppress steady external feed attraction only during placement. Retain
+    # the capacitor-to-switch, choke and commutating return pin pairs.
+    return [(a,b,w) for a,b,w in links
+            if a.split('.')[0] not in connectors and b.split('.')[0] not in connectors]
+
+
+def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radius=0):
     kind = m['kind']
     p = parts(m)
     BODY.update(BODIES)
     hub = next(k for k,v in p.items() if 'exits' in v)
     connectors = [next(pin.split('.')[0] for link in port for pin in link
                        if p[pin.split('.')[0]]['package']=='wire') for port in drives(kind)[:2]]
-    pos = terminal_layout(p,seed,demand['links'],terminals(kind),hub,connectors,
+    links = local_links(demand['links'],connectors) if local else demand['links']
+    pos = terminal_layout(p,seed,links,terminals(kind),hub,connectors,
                           parent=parent['pos'] if parent else None)
     bus = corridor(p,pos,kind,demand['links'],max(.6,width)) if pour else None
     first = None
@@ -124,7 +132,9 @@ def construct(path,m,demand,seed,parent,stack,width,pour):
         policy = Driven(p,pos,width,j,demand)
         try:
             lines = maze10.route(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)
-            info = emit(path,p,pos,stack,lines,None,bus=bus)
+            spread = thermal_zone(bus,pos[hub],thermal_radius)
+            info = emit(path,p,pos,stack,lines,None,bus=bus,spread=spread)
+            info['local_filters'] = local
             if bus:
                 info['distribution_bus'] = asdict(bus)
             return info
@@ -141,14 +151,16 @@ def route(job):
     t = perf_counter()
     errors = []
     for j in range(8):
+        # Sample different spreading areas and keep a plain corridor fallback.
+        radius = (5,7,9)[seed%3] if pour and j<5 else 0
         try:
             if m['kind']=='four' and (j>=2 or seed%2):
                 from density15d import generate
                 style = 'spine'
-                g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'])
+                g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'],thermal_radius=radius)
             else:
                 style = 'terminal'
-                g = construct(path,m,demand,seed+j,parent,stack,width,pour)
+                g = construct(path,m,demand,seed+j,parent,stack,width,pour,local=j<5,thermal_radius=radius)
             record = dict(name=name,model=m,stack=stack,width=width,seed=seed+j,
                           parent=parent and parent['name'],pour=pour,style=style,intent=demand,
                           compensation=network(m),repair_seams=True,failures=errors,

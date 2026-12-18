@@ -26,9 +26,14 @@ def via_check(mesh,path):
     return dict(measured_W_K=measured,expected_W_K=expected)
 
 
-def replay(out):
+def replay(out,*,leader=False):
     results = {}
-    for p in sorted(out.glob('*.cold')):
+    files = sorted(out.glob('*.cold'))
+    if leader:
+        front = read(out/'joint.json')['front']
+        require(front,'no verified leader')
+        files = [out/(front[0]+'.cold')]
+    for p in files:
         cold = read(p)
         if 'rows' not in cold:
             continue
@@ -53,7 +58,7 @@ def replay(out):
                           max_abs={k:max(x['delta'][k] for x in rows) for k in rows[0]['delta']})
         print(kind,len(rows),results[kind]['via'],max(x['delta_W'] for x in spectral),flush=True)
     require(results,'no solved boards')
-    save(out/'review-checks.json',results)
+    save(out/('leader-checks.json' if leader else 'review-checks.json'),results)
     return results
 
 
