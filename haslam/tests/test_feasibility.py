@@ -119,11 +119,42 @@ def test_fixed_copper_that_touches_is_a_short_in_the_input(tmp_path):
     assert not check(b, movable="unlocked")["blocked"] or "input_short" not in _codes(check(b, movable=["R1", "R2"]))
 
 
-def test_same_net_and_unconnected_pads_are_not_findings(tmp_path):
+def test_same_net_pads_are_not_findings_and_pads_of_no_net_are(tmp_path):
+    """KiCad's DRC: copper of one net is not checked against itself; copper of no net (a pad without a net, an NPTH
+    pad's ring) differs from every other item. Between two items of no net no net class applies (the board minimum
+    does: haslam.route.rules), here 0."""
     b = write_board(tmp_path / "board.kicad_pcb", [
-        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "A", "rect"),
-                              ("3", 0.8, 0, 0.3, 1, "", "rect")])])
+        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "A", "rect")])])
     assert check(b, movable="none")["findings"] == []
+    for nets, want in ((("A", ""), 1), (("", ""), 0)):
+        b = write_board(tmp_path / "board.kicad_pcb", [
+            ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, nets[0], "rect"), ("3", 0.4, 0, 0.3, 1, nets[1], "rect")])])
+        f = [x for x in check(b, movable="none")["findings"] if x["code"] == "pad_spacing_below_clearance"]
+        assert (f[0]["evidence"]["pairs"] if f else 0) == want, nets
+
+
+def test_an_npth_pad_with_a_ring_is_copper_of_no_net_and_one_without_is_not(tmp_path):
+    """KiCad's PAD::IsOnCopperLayer: an NPTH pad larger than its hole has a copper ring (of no net); one no larger
+    than its hole has none."""
+    for size, want in ((0.85, 1), (0.7, 0)):
+        b = write_board(tmp_path / "board.kicad_pcb", [("J1", 10, 10, True, [("1", 0, 0, 0.4, 1.3, "A", "rect")])])
+        txt = b.read_text().replace('(layers "F.Cu") (net 1 "A"))', '(layers "F.Cu") (net 1 "A"))\n'
+                                    f'\t\t(pad "" np_thru_hole circle (at 0.65 0) (size {size} {size}) (drill 0.7) '
+                                    '(layers "*.Cu" "*.Mask"))')
+        b.write_text(txt)
+        f = [x for x in check(b, movable="none")["findings"] if x["code"] == "pad_spacing_below_clearance"]
+        assert (f[0]["evidence"]["pairs"] if f else 0) == want, size
+
+
+def test_a_staged_parts_own_pads_are_checked_wherever_it_is(tmp_path):
+    """A placement task stages the parts it moves off the board; their own pads keep their spacing wherever they are
+    placed, so pairs inside such a footprint are fixed copper (pairs between staged parts are not)."""
+    b = write_board(tmp_path / "board.kicad_pcb", [
+        ("U1", 100, 10, False, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect")]),
+        ("U2", 100.8, 10, False, [("1", 0, 0, 0.3, 1, "C", "rect")])], size=(60, 60))
+    rep = check(b, movable="unlocked")
+    f = [x for x in rep["findings"] if x["code"] == "pad_spacing_below_clearance"]
+    assert f and f[0]["evidence"]["pairs"] == 1 and f[0]["evidence"]["inside_one_footprint"] == 1
 
 
 # ----------------------------------------------------------------------------- check 2: ball grids

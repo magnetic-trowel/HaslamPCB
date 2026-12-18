@@ -6,8 +6,9 @@
     scan.py run --boards LIST --out DIR [--cache DIR]    # one job's boards: DIR/boards/<id>.json
     scan.py summarize --out DIR [--store ~/haslam-baselines]   # DIR/flagged.csv, DIR/summary.json
 
-Per board, the newest prepared task in the haslamres task cache (haslamres.task_cache_root(): one folder per
-board files, harness and KiCad) is checked as the benchmark runs it:
+Per board and task kind, the newest prepared task in the haslamres task cache that holds that kind's input
+(haslamres.task_cache_root(): one folder per board files, harness, KiCad and the inputs a job asked for, so one
+folder may hold only some kinds) is checked as the benchmark runs it:
 - route: route/input, nothing moves, the reference layout (reference/) for check 3;
 - joint-fixed: place-fixed/input, the unlocked parts move.
 summarize lists every board with a blocking finding, its codes, the relaxations proposed with their fab class,
@@ -31,8 +32,14 @@ def _cache_root(a):
     return Path(root) if root else Path("/var/tmp") / os.environ.get("USER", "") / "haslamres-task-cache"
 
 
-def newest(cache, bid):
-    ds = [d for d in cache.glob(bid + ".*") if d.name.rsplit(".", 1)[0] == bid and (d / "task.json").exists()]
+KINDS = (("route", "route/input", "none", "reference"),
+         ("joint-fixed", "place-fixed/input", "unlocked", "place-fixed/reference"))
+
+
+def newest(cache, bid, sub=None):
+    """The newest prepared task of the board in the cache (holding sub/board.kicad_pcb when sub is given)."""
+    ds = [d for d in cache.glob(bid + ".*") if d.name.rsplit(".", 1)[0] == bid and (d / "task.json").exists()
+          and (sub is None or (d / sub / "board.kicad_pcb").exists())]
     return max(ds, key=lambda d: (d / "task.json").stat().st_mtime) if ds else None
 
 
@@ -46,18 +53,18 @@ def run(a):
         if dst.exists():
             continue
         d = newest(cache, bid)
-        rec = dict(board=bid, task_dir=str(d) if d else None, kinds={})
+        rec = dict(board=bid, task_dir=str(d) if d else None, task_dirs={}, kinds={})
         if d is None:
             rec["error"] = "no prepared task in the cache"
         else:
-            ref = d / "reference" / "board.kicad_pcb"
-            for kind, inp, mov in (("route", d / "route" / "input" / "board.kicad_pcb", "none"),
-                                   ("joint-fixed", d / "place-fixed" / "input" / "board.kicad_pcb", "unlocked")):
-                if not inp.exists():
+            for kind, sub, mov, rsub in KINDS:
+                dk = newest(cache, bid, sub)
+                if dk is None:
                     continue
+                rec["task_dirs"][kind] = str(dk)
+                inp, kref = dk / sub / "board.kicad_pcb", dk / rsub / "board.kicad_pcb"
                 t = time.perf_counter()
                 try:
-                    kref = ref if kind == "route" else d / "place-fixed" / "reference" / "board.kicad_pcb"
                     rec["kinds"][kind] = check(inp, reference=kref if kref.exists() else None,
                                                movable=mov)
                 except Exception as e:   # noqa: BLE001 - recorded per board

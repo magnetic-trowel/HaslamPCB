@@ -60,7 +60,7 @@ class BoardRules:
     def pad_item(self, fp, pad):
         nc = self.netclass(pad.net)
         return dict(type="Pad", net=pad.net, netclass=nc, constituents=nc.split(","), copper=True,
-                    connected=bool(pad.net), pad_type="SMD" if pad.kind == "smd" else "Through-hole",
+                    connected=bool(pad.net), pad_type={"smd": "SMD", "np_thru_hole": "NPTH, mechanical"}.get(pad.kind, "Through-hole"),
                     fab_property=pad.fab or "None", ref=fp.ref, lib=fp.lib_id, drilled=bool(pad.drill),
                     override=pad.clearance or None, local=None, layers=list(pad.layers))
 
