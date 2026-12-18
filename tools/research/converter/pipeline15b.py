@@ -30,9 +30,10 @@ def route(task):
     for trial in range(5):
         try:
             path = out/(name+'.kicad_pcb')
-            geometry = route_board(path,model,seed+trial,parent,stack,width,pour)
+            geometry = route_board(path,model,seed+trial,parent,stack,width,pour,modern=routing.get("incremental",False))
             r = dict(name=name,seed=seed+trial,parent=parent and parent['name'],generation=gen,
                      width=width,stack=stack,pour=pour,model=model,compensation=network(model),
+                     repair_seams=routing.get('incremental')=='portfolio',
                      route_s=perf_counter()-start,failures=errors,**geometry)
             save(out/(name+'.route'),r)
             return r
@@ -53,8 +54,9 @@ def tasks(out,options,offset,n,gen,seed,routing,pool):
         yield out,model,i,gen,seed+i*101,parent,routing
 
 
-def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False):
+def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False,incremental="portfolio"):
     routing = routing_options(widths,pours)
+    routing["incremental"] = incremental
     options = [dict(m,package_model=True) for m in synthesize(spec,eligible,extra_lines)]
     if not negative_controls:
         options = [m for m in options if not filter_limits(m)]
@@ -88,7 +90,7 @@ def solve(task):
     t = perf_counter()
     try:
         m = r['model']
-        f = extract(path,m)
+        f = extract(path,m,repair_seams=r.get("repair_seams",False))
         rows = simulate(m,f,[1.25])
         first = metrics(rows)
         w = witness(first,known)
@@ -162,6 +164,7 @@ def diagnostics(m,rows,trace=False,refinement=1):
 
 def publish(out):
     from shutil import copyfile
+    from route15c import path_mohm
     import csv
     t = perf_counter()
     result = read(out/'result.json')
@@ -181,7 +184,7 @@ def publish(out):
             if w:
                 skipped[n] = w
                 continue
-            field = extract(out/(n+'.kicad_pcb'),m)
+            field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False))
             r['rows'].extend(simulate(m,field,[1.]))
             del field
             r.update(metrics=metrics(r['rows']),witness=None)
@@ -192,7 +195,7 @@ def publish(out):
             eligible[n] = r
         save(out/(n+'.control'),d)
         alternatives.append(dict(board=n,controller=parts(m)['U1']['value'],stack=r['stack'],
-            width=r['width'],**r['metrics'],**{v:n in f for v,f in result['fronts'].items()},
+            width=r['width'],path_mohm=path_mohm(m,r['R']),**r['metrics'],**{v:n in f for v,f in result['fronts'].items()},
             **{k:v for k,v in d.items() if k not in ('cases','flags')},flags=' | '.join(d['flags'])))
     result.update(operating_fronts=summarize(eligible) if eligible else {v:[] for v in VIEWS},
                   operating_witness=skipped,recovered=recovered)
@@ -218,15 +221,19 @@ def publish(out):
     return result
 
 
-def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False):
+def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False,incremental="portfolio"):
     require(workers>0,'invalid worker count')
-    h = setup(out,spec,target,seed,eligible,extra_lines,widths,pours,packet,negative_controls=negative_controls)
+    h = setup(out,spec,target,seed,eligible,extra_lines,widths,pours,packet,negative_controls=negative_controls,incremental=incremental)
     with ProcessPoolExecutor(workers) as executor:
         seed_batch(out,h,executor)
         evolve(out,h,executor)
-    return publish(out)
+    result = publish(out)
+    if incremental:
+        from polish15c import polish
+        return polish(out,workers)
+    return result
 
 
 if __name__=='__main__':
     for rail,spec in SPECS.items():
-        search(spec,Path(sys.argv[1])/rail,int(sys.argv[2]),int(sys.argv[3]),151507,negative_controls=True)
+        search(spec,Path(sys.argv[1])/rail,int(sys.argv[2]),int(sys.argv[3]),151507,negative_controls=True,incremental=False)

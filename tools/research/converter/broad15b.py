@@ -12,9 +12,9 @@ from switch15 import operating
 BAND = 64e6
 
 
-def extract(path,m,direct=False,span=1.5,band=BAND):
+def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False):
     start = perf_counter()
-    d = thermal_geometry(StageBoard(path,m['kind'],span,True))
+    d = thermal_geometry(StageBoard(path,m['kind'],span,True,repair_seams=repair_seams))
     sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
                               band=band,grant=4<<30)
     f = sources.model

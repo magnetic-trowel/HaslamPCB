@@ -159,7 +159,29 @@ def _fill(poly, span, limit):
                      for t in sh.get_parts(sh.constrained_delaunay_triangles(poly))])
 
 
-def build(copper, contacts=(), barrels=(), *, span, max_faces=20000):
+def _seam_fill(poly, span, limit):
+    """Recover a zero-area spur created while noding a land/copper seam.
+
+    This only runs after normal triangulation failed. Input copper must
+    already have passed _physical. Do not split an island, bridge a gap,
+    alter the area, or accept a crossing with two different interiors.
+    """
+    try:
+        return _fill(poly, span, limit)
+    except sh.errors.GEOSException:
+        if poly.is_valid:
+            raise
+        fixed = sh.make_valid(poly)
+        pieces = sh.get_parts(fixed)
+        regions = [g for g in pieces if g.geom_type == "Polygon"]
+        if (len(regions) != 1 or not any(g.geom_type in ("LineString", "MultiLineString") for g in pieces)
+                or not np.isclose(poly.area, fixed.area, rtol=1e-12, atol=1e-24)
+                or not regions[0].equals(poly.buffer(0))):
+            raise
+        return _fill(regions[0], span, limit)
+
+
+def build(copper, contacts=(), barrels=(), *, span, max_faces=20000, repair_seams=False):
     """Union touching same-net features before triangulating. Do not weld by net label."""
     if not np.isfinite(span) or span <= 0 or not copper:
         raise ValueError("invalid mesh request")
@@ -259,7 +281,8 @@ def build(copper, contacts=(), barrels=(), *, span, max_faces=20000):
             polygons = [Polygon(_subdivide(poly.exterior, span, protected),
                                 [_subdivide(h, span, protected) for h in poly.interiors])
                         for poly in sh.get_parts(region)]
-            tris = np.concatenate([_fill(poly, span, max_faces) for poly in polygons])
+            fill = _seam_fill if repair_seams else _fill
+            tris = np.concatenate([fill(poly, span, max_faces) for poly in polygons])
             u, v = tris[:,1]-tris[:,0], tris[:,2]-tris[:,0]
             area = abs(u[:,0]*v[:,1]-u[:,1]*v[:,0]).sum()/2
             if not np.isclose(area, region.area, rtol=1e-10, atol=1e-24):

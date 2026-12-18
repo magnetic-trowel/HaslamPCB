@@ -61,8 +61,8 @@ def verify(folder,names):
         path = folder/(n+'.kicad_pcb')
         cold = read(folder/(n+'.cold'))
         require(b['sha']==cold['sha'],'mismatched geometry')
-        f = extract(path,m,True)
-        half = extract(path,m,True,band=BAND/2)
+        f = extract(path,m,True,repair_seams=b.get('repair_seams',False))
+        half = extract(path,m,True,band=BAND/2,repair_seams=b.get("repair_seams",False))
         for r in cold['rows']:
             if r['stress']==1 or r['vin'] not in (min(m['lines']),max(m['lines']),m['vo']):
                 continue

@@ -132,3 +132,25 @@ python spice13.py compact path/to/TPS62932_TRANS.LIB SPICE_RESULTS
 ```
 
 See the [M13b report](../../../docs/research/physics/converter-synthesis.md#m13b-reviewed-catalog-and-compatibility) for the scope and measured discrepancies.
+
+## M15c routing controls
+
+Boost and four-switch solve jobs use the portfolio by default. The original maze gets the first attempt on a fresh placement. Parents keep net trees for incremental edits. The solver automatically considers wider variants of the finalists. Filter alternatives.csv using operating_power, operating_thermal or operating_protection. The path_mohm column is a low-line ideal CCM copper diagnostic. Use loss_W for coupled performance. The reinforcement field in result.json gives the original recommendation, attempted parents, added candidates and width limit.
+
+Use separate fresh folders for the studies. The first two lines recreate the M15b control with the current toolchain. A saved M15b run with its full .cold files also works. Run from this directory with the same KiCad CLI, Python package and BLAS settings used above.
+
+```text
+python pipeline15b.py BASE 120 4
+python audit15b.py 3 BASE/boost BASE/crossing
+python study15c.py RUN 104 5
+python compare15c.py PAIRS 100 2
+python reinforce15c.py BASE WIDE 1
+python audit15b.py 3 RUN/boost RUN/crossing
+python sweep15.py RUN/boost 1 768
+python sweep15.py RUN/crossing 2 768
+python audit15c.py BASE RUN PAIRS WIDE REPORT 100
+```
+
+Create REPORT before running the audit. The study forces the new algorithm on initial placements as well as edits. The paired test also runs the prior algorithm and measures which failures the other router can recover. To overlap direct checks with the search, optionally run watch15c.py RUN 3 in a separate process and wait for it before the final audit. The audit fills missing direct checks. With the overlapping replay, skip the explicit RUN audit15b.py step if all .cold files are present. Run the ngspice sweeps only after completing the full replay. Never mix folders from different experiments. The paired and width-only drivers skip completed jobs when resumed in place.
+
+The paired and retrospective experiments keep initial mesh failure classifications, then report the separate seam retry on both sets. The production path permits recovery of zero-area spurs on a subdivided interface after checking the original copper, region coverage and area. The width-only driver writes study boards and measurements. Fabrication and automatic use of these standalone variants remain disabled. See the [routing study](../../../docs/research/physics/converter-synthesis.md#m15c-routing-yield-copper-and-local-edits).

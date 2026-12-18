@@ -169,6 +169,7 @@ A separate serial comparison alternated which solver ran first on each saved boa
 
 - [x] M15a. Add diode boost, synchronous boost and noninverting four-switch CCM power stages to the converter interface, placement, routing, copper extraction, heat analysis and evolutionary search. Preserve M14b buck applications and compare all three new families against independently netlisted circuits.
 - [x] M15b. Implement controller land patterns, compensation, averaged startup, broadband copper loss and iterated thermal feedback. Replay raw and operating fronts.
+- [x] M15c. Add incremental route reuse, power reinforcement and paired yield and resistance controls.
 - [ ] Qualify support components, dispersed banks, paste, thermal vias and package parasitics. Close the broadband voltage feedback loop and calibrate switching losses.
 - [ ] Validate actual startup, DCM, light load, dropout, protection, controller transitions, hysteresis, stability and reverse current. Compare overlapping architectures at fixed budget.
 - [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
@@ -257,6 +258,71 @@ The separate averaged ngspice checks on seven stressed cases agreed within 0.056
 The boost operating efficiency leader b00116 uses TPS61088RHLR, 400 kHz, 10 uH, 22 uF, heavy copper and a 2.4 mm preferred width. It estimates 95.22% minimum efficiency, 159.8 mV maximum ripple and 46.3 deg C peak. The bridge leader b00139 uses LTC3119EFE, 600 kHz, 10 uH, 47 uF, heavy copper and 0.8 mm preferred width. It estimates 90.28%, 50.7 mV and 98.8 deg C respectively. The controller, filter, copper and assigned cooling all affect these predictions.
 
 Two serial rounds alternated solve order on the first completed and pruned example for each device. Reduced versus full extraction plus solution took 36.77 versus 62.48 s for boost and 16.10 versus 37.08 s for four-switch, or 1.70x and 2.30x faster. This includes scenario pruning and excludes warmup, placement, routing, DRC, control diagnostics and export. Evolution took 202 and 980 s wall time on four workers. Operating checks and export took another 29 and 7 s. Concurrent validation affected throughput. No end-to-end speedup against the old six-terminal abstraction is implied.
+
+### M15c. Routing yield, copper and local edits
+
+The question here is whether a new layout or a small edit can be routed reliably and scored without losing useful trade-offs. The [commands](../../../tools/research/converter/README.md#m15c-routing-controls), [audit](converter-m15c-audit.json) and [layout ledger](converter-m15c-ledger.csv) separate those tests.
+
+**Prior work and design choices**
+
+- HaslamPCB's [closing study](../routing/haslam-closing-open-connections.md) and [BGA window repair](../routing/bga-window-repair.md) document how promising results on a single route can reverse in paired trials. Measure the same placements including failures. Retain a working route and keep full rerouting available when incremental repair gets stuck.
+- [SPROUT](https://www.hajim.rochester.edu/ece/sites/friedman/papers/DAC_22.pdf) separates connecting power terminals from growing conductor regions. The adaptation here uses two-layer orthogonal tracks. Reserve room for wide paths during search but defer assigning metal until all nets connect. Expand the long trunks first. Check clearance per 0.1 mm edge against other nets, both sides of vias, actual lands and all previously grown segments. Combine consecutive widths to limit polygon complexity. The router still supports routed zones and explicit width limits.
+- [AIR](https://csuncle.com/uploads/aspdac2020/pdf/p338_5C-2.pdf) and [VPR](https://docs.verilogtorouting.org/en/latest/vpr/command_line_usage/) reuse legal route structures. Here a local edit invalidates the nets of every moved component. A change of package pads, escapes or pin mapping invalidates the entire cache. Check retained tracks and holes against current obstacles, regenerate fanout, reroute affected trees, recompute widths and refill pours. Every accepted board goes back through KiCad and the electrical and thermal meshes. The earlier [M12e](buck-engine.md#m12e-placement-routing-and-saved-geometry) priority queue remains in use.
+- For a fresh start the public solver first tries M15b. A successful original tree supplies centerlines for later edits. A failed placement gets another chance using thin routes, signal and power via costs, power-terminal ordering and different escape reservations. This costs extra time on hard placements. On a local move, try retained trees first and abandon them if a new connection fails.
+- After evolution, make a width-only child from every distinct finalist on the raw or operating protection fronts. Keep the same pads, centerlines, via locations, layers, zones and stack. Extend only where clearance permits, up to the maximum requested width, preserving all existing segment widths. Reject stale board hashes and off-grid or non-Manhattan tracks. Refill the zones and repeat the field, temperature and control calculations before ranking. Keep the original as an alternative. The lower-resistance variant need not win on every axis.
+
+**Measurements and limits**
+
+The fixed-placement experiment starts with 100 fresh placements per request, seed 915300 and stride 101, alternating execution order. The two individual routes use identical parts, coordinates, trace preference, stack and pour request. Count KiCad connectivity and DRC separately from mesh and regulation success. The two-router yield is the union of the paired outcomes. Its time estimate charges both trials whenever M15b failed. The test also compares a fresh maze search with incremental repair of the same local edit. These times include tree search and widening only. They exclude KiCad, field extraction and simulation. Different legal routes can result. The separate cold replay checks geometry, DRC and rankings for actual evolved boards.
+
+A second experiment revisits the 243 M15b layouts. This stricter reinforcement control even keeps the original preferred width as a ceiling. Compare against the saved unreduced field matrices by solving the new geometry with an independent sparse mixed DC system. Report equivalent resistance as copper dissipation per squared output amp at minimum line, lossless CCM duty and zero inductor ripple. Include both switching intervals and coupled returns. This diagnostic isolates geometry. Actual losses, ripple, temperature and current headroom still determine the fronts.
+
+For the population experiment force the new router on every seed to stress its incremental path. This is a controlled variant of the public portfolio. The boost search excludes the M15b out-of-domain inductors before placement. Rebuild each solved board from disk with all circulation modes and reversed operating points. Compare all pairs within each request and all parent-child changes. Independently enumerate the raw and operating fronts. These tests establish preservation among the finite solved layouts. No claim extends to rejected boards, unvisited topologies or absolute hardware accuracy.
+
+#### M15c results against 9977f3f9
+
+| Same-placement trials | Boost | Four-switch |
+| --- | ---: | ---: |
+| Earlier router, connected / 100 | 90 | 27 |
+| New router alone, connected / 100 | 96 | 81 |
+| Original followed by fallback, connected / 100 | 99 | 85 |
+| Estimated time for all starts vs earlier router | 1.19x | 3.39x |
+| Local edits attempted after new route | 96 | 81 |
+| Solved by both maze searches | 96 | 76 |
+| Matched fresh vs incremental maze time | 55.29 vs 31.52 s | 78.71 vs 30.17 s |
+| Speedup on those edits | 1.75x | 2.61x |
+| Median trees kept on a matched edit | 7 | 9 |
+
+The [boost trials](converter-m15c-boost-trials.jsonl) and [bridge trials](converter-m15c-crossing-trials.jsonl) include failures. The new router alone produced a median **increase** in resistance of 10.6% and 7.8% on the 87 and 22 placements with two DC solutions after seam recovery. This is why the portfolio preserves legal starting routes. Initial routing costs more, especially where the earlier router abandoned the placement. Wall times include competing jobs and cold compilation. The timing gain is specific to local edits. Recheck on a dedicated machine before setting search budgets.
+
+| Same-ceiling widening | Boost | Four-switch |
+| --- | ---: | ---: |
+| Prior layouts attempted | 121 | 122 |
+| DRC rejected | 1 | 16 |
+| Unresolved mesh after retry | 0 | 1 |
+| Resistance decreased / compared | 119 / 120 | 105 / 105 |
+| Median paired reduction | 3.81% | 7.32% |
+| Reduction in summed resistance | 7.36% | 9.14% |
+
+One boost estimate rose by 0.15%. The simplified conductor contours, remeshing and zone refill preclude assuming monotone improvement. On the prior boost leader b00116, resistance dropped from 81.98 to 59.56 milliohms, minimum efficiency rose from 95.22% to 95.57%, ripple fell from 159.8 to 126.0 mV and peak temperature fell from 46.3 to 43.9 deg C on full replay. The attempted change to the prior bridge leader b00139 failed DRC. Do not use the modified board.
+
+| New-router population | Boost | Four-switch |
+| --- | ---: | ---: |
+| Solved layouts / attempts including finalists | 108 / 123 | 110 / 228 |
+| Distinct placements | 105 | 106 |
+| Boards with local pours | 59 | 50 |
+| Direct cases / cases compared with reduced solver | 648 / 504 | 1540 / 1120 |
+| Operating candidates on cold replay | 104 | 13 |
+| Raw and operating front sizes, two / three / four axes | 3 / 3 / 3 | 1 / 3 / 4 |
+| Same directions per axis | 5778 / 5778 | 5995 / 5995 |
+| Parent-child directions per axis | 62 / 62 | 98 / 98 |
+| Maximum absolute loss error | 1.72 uW | 1.45 uW |
+| Maximum absolute ripple error | 0.101 uV | 0.024 uV |
+| Maximum hotspot error | 0.000105 K | 0.000172 K |
+
+No missed or extra frontier members in either comparison. The seven added width variants reduced the best modeled loss from 0.711 to 0.685 W and 2.765 to 2.654 W in this population. Neither new-router-only efficiency leader beats the best historical M15b layout. There are fewer new trials and a different candidate set. An additional ngspice transient per solved layout preserved 1,296 comparable same-condition pair directions on each of conduction loss, ripple and peak current. Maximum discrepancy across that sample was 24.9 uW, 0.164 uV and 2.04 uA respectively. These transients use the same extracted networks and duty. They do not independently verify electromagnetic extraction, controller behavior or physical temperatures.
+
+**Limits and next work.** Only 13 of 110 bridge designs met the modeled operating checks. Most exceeded estimated controller temperature limits. The new-router population deliberately retains the original mesher's exclusions for reproducibility, including 59 triangulation failures. The default portfolio adds a retry for an invalid subdivided seam only after triangulation fails. Require a single polygon plus zero-area linework, agreement with the original area and an independent polygon cleanup, then check mesh coverage. This recovered 44 of 45 such DC failures in the paired study and 46 of 47 in the widening study. The full-population conclusions exclude those retries. Small default solve and replay jobs checked the combined path. Follow up with matched wall budgets, lower full-field memory, feedback from current density into spacing and placement, and a larger validation of the combined portfolio.
 
 ## M16. Search circuits and geometry together
 

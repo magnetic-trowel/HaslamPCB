@@ -68,7 +68,7 @@ def decode(index):
     return index%581,(index//581)%481,index//(581*481)
 
 
-def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None):
+def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None,policy=None):
     rng = Random(seed)
     nets = nets_for(parts)
     codes = {k:i for i,k in enumerate(sorted(nets),1)}
@@ -140,14 +140,20 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
     ranks = ['HG','LG','SW','GND','VIN','OUT','BOOT','FB','SS','EN']
     order.sort(key=lambda k:-1 if k==first else ranks.index(k) if k in ranks else 30)
     via_cost,bend = rng.randint(180,360),rng.randint(20,46)
+    if policy:
+        order = policy.prepare(order,first,pads,codes,tracks,vias,obstacles)
     labels = workspace()
     stamp = 0
     for key in order:
         n = codes[key]
         wide = preferred if key in POWER else .2
+        if policy:
+            via_cost,bend,wide = policy.costs(key,preferred)
         left = pads[key].copy()
         rng.shuffle(left)
         left.sort(key=lambda p:p[2][0] not in 'QU')
+        if policy:
+            left.sort(key=lambda p:policy.priority(key,p[2]))
         tree = np.zeros(581*481*2,np.bool_)
         x,y,_ = left.pop(0)
         tree[y*581+x] = True
@@ -156,8 +162,12 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
         # Same-net segments never block another branch. Only new drills
         # affect the via mask, so paint their open clearance rectangles below.
         g = mask(np.array(obstacles,float),n,wide)
+        if policy:
+            wide = .2
         while left:
-            k = min(range(len(left)),key=lambda i:min(abs(left[i][0]-x)+abs(left[i][1]-y) for x,y in done))
+            k = min(range(len(left)),key=lambda i:(
+                policy.priority(key,left[i][2]) if policy else 0,
+                min(abs(left[i][0]-x)+abs(left[i][1]-y) for x,y in done)))
             x,y,_ = left.pop(k)
             done.append((x,y))
             stamp += 1
@@ -193,6 +203,8 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
                 r = width*5
                 obstacles.append((min(x,u)-r,min(y,v)-r,max(x,u)+r,max(y,v)+r,z,n,0))
                 i = j
+    if policy:
+        return policy.finish(tracks,vias)
     return tracks,vias
 
 

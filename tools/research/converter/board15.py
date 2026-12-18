@@ -27,7 +27,7 @@ from field2 import Dense
 from mount5 import load,saved_fills
 
 
-def route_board(path,m,seed,parent,stack,width,pour):
+def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     import maze10
     from place10 import BODY
     BODY['REFERENCE6'] = (7.4,5.2)
@@ -38,13 +38,43 @@ def route_board(path,m,seed,parent,stack,width,pour):
     else:
         parts = circuit(m)
     pos = mutate(parts,parent['pos'],seed) if parent else place(parts,seed)
-    previous = maze10.POWER
-    try:
-        maze10.POWER = (*previous,'LX')
-        lines = recover(parts,pos,seed,width,[])
-    finally:
-        maze10.POWER = previous
-    require(lines,'unrouted')
+    info = {}
+    # Preserve existing power paths on fresh starts when the original
+    # router can connect them. Retry the identical placement before moving.
+    if modern=='portfolio' and not parent:
+        from route15c import Policy
+        previous = maze10.POWER
+        try:
+            maze10.POWER = (*previous,'LX')
+            lines = recover(parts,pos,seed,width,[])
+            if lines:
+                data = emit(path,parts,pos,stack,lines,pour)
+                from escape10 import fanout
+                prefix = sum(len(v) for v in fanout(parts['U1'])[1].values())
+                policy = Policy(parts,pos,width,None,0)
+                # Cache the minimum-width spine without fixed package exits.
+                skeleton = dict(signature=policy.signature,vias=lines[1],
+                                tracks=[(*t[:-1],.2) for t in lines[0][prefix:]])
+                return dict(**data,skeleton=skeleton,reused=[],legacy_seed=True)
+        except (ValueError,ArithmeticError,SubprocessError,GEOSException):
+            pass
+        finally:
+            maze10.POWER = previous
+    if modern:
+        from route15c import connect
+        lines,info = connect(parts,pos,seed,width,parent)
+    else:
+        previous = maze10.POWER
+        try:
+            maze10.POWER = (*previous,'LX')
+            lines = recover(parts,pos,seed,width,[])
+        finally:
+            maze10.POWER = previous
+        require(lines,'unrouted')
+    return dict(**info,**emit(path,parts,pos,stack,lines,pour))
+
+
+def emit(path,parts,pos,stack,lines,pour):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if pour:
         codes = sorted(nets_for(parts))
@@ -73,13 +103,13 @@ def route_board(path,m,seed,parent,stack,width,pour):
     fills = list(saved_fills(path))
     if pour:
         require(any(net==pour['net'] and l=='F.Cu' for net,l,g in fills),'empty front pour')
-    return dict(pos=pos,sha=file_hash(path),copper=copper(path),warnings=len(drc['violations']),
+    return dict(pos=pos,sha=file_hash(path),copper=copper(path,board=board,fills=fills),warnings=len(drc['violations']),
                 widths=sorted(set(t.width for t in board.tracks)),
                 fills_mm2=sum(g.area for _,_,g in fills))
 
 
 class StageBoard(Domain):
-    def __init__(self,path,kind,span,packaged=False):
+    def __init__(self,path,kind,span,packaged=False,*,repair_seams=False):
         outline,cu,pads,holes,foil,gap = shape_board(path,Process())
         self.outline,self.gap_m,self.conductivity = outline,gap*.001,1.
         self.top = self.spacing_mm = gap+sum(foil)/2
@@ -99,7 +129,7 @@ class StageBoard(Domain):
                   for (n,l),g in cu.items() if n in nets]
         vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,.020e-3,8)
                 for n,x,y,r in holes if n in nets]
-        self.mesh = condition(build(sheets,contacts,vias,span=span*.001))
+        self.mesh = condition(build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams))
         if groups:
             from dataclasses import replace
             mapping = {n:g[0] for g in groups for n in g}

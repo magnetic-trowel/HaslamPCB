@@ -26,7 +26,7 @@ def replay(task):
     require(file_hash(p)==r['sha'] and copper(p)==r['copper'],'stale geometry')
     require(inspect(p,parts(m),r['stack'])==r['warnings'],'DRC changed')
     start = perf_counter()
-    f = extract(p,m,True)
+    f = extract(p,m,True,repair_seams=r.get("repair_seams",False))
     require(f['modes']==f['cycles'],'incomplete field basis')
     rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True)
     seconds = perf_counter()-start

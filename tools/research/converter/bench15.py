@@ -30,13 +30,14 @@ def bench(out,round_index=0,*,by_device=False):
         require(file_hash(path)==r['sha'] and r['model'] in options,'stale board')
         row = dict(name=r['name'],skipped=bool(r['witness']),pour=r['pour'])
         m = r['model']
+        options_field = dict(repair_seams=True) if r.get('repair_seams') else {}
         if j==0:
             for direct in (False,True):
-                run(m,assemble(path,m,direct),[1.25],direct)
+                run(m,assemble(path,m,direct,**options_field),[1.25],direct)
         results = []
         for direct in (bool((j+round_index)%2),not (j+round_index)%2):
             start = perf_counter()
-            f = assemble(path,m,direct)
+            f = assemble(path,m,direct,**options_field)
             t = perf_counter()
             rows = run(m,f,[1.25,1.] if direct or not r['witness'] else [1.25],direct)
             end = perf_counter()

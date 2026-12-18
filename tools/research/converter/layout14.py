@@ -115,14 +115,15 @@ def process_stage(task,index,scenario,app,cache=None,parent=None):
     return dict(seconds=perf_counter()-start,rows=rows,large_workspace=True,span_mm=span,recentered=snapshot is not None)
 
 
-def copper(path):
+def copper(path,*,board=None,fills=None):
     from mount5 import load,saved_fills
-    b = load(path)
+    b = load(path) if board is None else board
+    fills = saved_fills(path) if fills is None else fills
     return digest(dict(
         tracks=sorted((t.layer,t.net,t.width,*sorted([t.start,t.end])) for t in b.tracks),
         pads=sorted((p.x,p.y,p.net or '',p.size) for f in b.footprints for p in f.pads),
         vias=sorted((v.x,v.y,v.size,v.drill,v.net) for v in b.vias),
-        fills=sorted((n,l,g.normalize().wkb_hex) for n,l,g in saved_fills(path))))
+        fills=sorted((n,l,g.normalize().wkb_hex) for n,l,g in fills)))
 
 
 def edit_net(tracks,seed):
