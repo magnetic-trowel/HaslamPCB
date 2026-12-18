@@ -442,6 +442,13 @@ OBD = os.path.join("/var/tmp", os.environ.get("USER", ""), "elastic/inputs/obd-s
 POSES = os.path.join("/var/tmp", os.environ.get("USER", ""), "elastic/test-poses")
 
 
+def real_board(path):
+    """Skip a test whose real board input (kept locally, off the repository) is missing, unless the host says it
+    has them (HASLAM_REAL_BOARDS set): there a missing input fails the test instead of skipping it silently."""
+    return pytest.mark.skipif(not os.path.exists(path) and not os.environ.get("HASLAM_REAL_BOARDS"),
+                              reason="real board input not present on this host")
+
+
 def _seeded(path):
     """The board at fixed seeded poses: relax.seed + relax.relax once, the poses stored locally (they are a part
     layout of that board, so they stay off the repository) under the input file's hash, and applied from then on,
@@ -468,7 +475,7 @@ def _seeded(path):
     return d
 
 
-@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
+@real_board(OBD)
 def test_warm_start_jitter_on_a_real_board():
     d = _seeded(OBD)
     p1 = P.plan(d)
@@ -497,18 +504,82 @@ def test_warm_start_keeps_topology_through_a_1mm_move():
     assert s2["crossings"] <= s1["crossings"] + max(3, int(0.16 * len(p2.bands)))
 
 
-@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
-def test_warm_start_1mm_move_on_a_real_board():
+JITTER_SEEDS = range(10)
+MOVES = (0.03, 0.25, 1.0)        # the loop's trust range starts at 0.03 and opens at 0.25 (loop.TRUST_MIN, TRUST0); 1 mm
+
+
+@pytest.fixture(scope="module")
+def moved_plans():
+    """obd-solar at the stored poses, planned once; then moved and planned warm (from that plan) and fresh: a random
+    move of every body by up to each of MOVES mm at each jitter seed, and one relax round of the loop (gaps and
+    crossing pushes from the plan, trust loop.TRUST0)."""
+    import inspect
+    from haslam.elastic import loop, relax
+    run = inspect.signature(loop.run).parameters           # the loop's own step: its decay and relax iterations
+    d0 = _seeded(OBD)
+    p1 = P.plan(d0)
+    out = {}
+    for amp in MOVES:
+        for js in JITTER_SEEDS:
+            d = _seeded(OBD)
+            _jitter(d, amp, seed=js)
+            out[f"{amp} mm, seed {js}"] = (P.summary(P.plan(d, prev=p1)), P.summary(P.plan(d)))
     d = _seeded(OBD)
-    p1 = P.plan(d)
-    _jitter(d, 1.0)
-    s2 = P.summary(P.plan(d, prev=p1))
-    # at the stored seeded poses (_seeded) a random 1 mm move of every body breaks 15 of 123 carried lines
-    # (bodies packed closer than the 10 % target assumed: lines run into walls, pad exits are buried); the limit
-    # holds today's planner there, the 10 % target stays the goal. With one price (price.py, 2026-12-06) 23 of 123:
-    # the physical via (1.2 mm on this board instead of 3) and the bands' worth instead of fixed tensions make more
-    # routes near-equal (18 with only the via at 3 mm, 20 with only the worth at 1)
-    assert s2["rerouted"] < 0.2 * len(p1.bands)
+    g = relax.Gaps(decay=run["decay"].default)
+    g.begin()
+    g.from_plan(d, p1)
+    g.from_pushes(d, loop._crossing_pushes(d, p1))
+    g.end()
+    relax.relax(d, plan=p1, gaps=g, trust=loop.TRUST0, seed=1,
+                iters=run["step_iters"].default, final=True)
+    out["relax round"] = (P.summary(P.plan(d, prev=p1)), P.summary(P.plan(d)))
+    return out
+
+
+def _worse(r):
+    """More conflicts, or more overflow beyond the planner's allowance, than the band carried from the previous plan."""
+    return r["cross"] > r["base_cross"] or r["over"] > r["base_over"] + max(P.OVER_TOL, P.OVER_REL * r["base_over"])
+
+
+@real_board(OBD)
+def test_warm_start_searches_a_band_again_only_for_a_reason_and_keeps_none_hurt(moved_plans):
+    # plan()'s promise: only bands that no longer thread, whose conflicts or overflow got worse, or that are in a
+    # conflict (carried or new: the repair works those off) are searched again; and a band it keeps on its carried
+    # route without searching it does not end worse than it carried
+    no_reason, hurt = {}, {}
+    for case, (warm, _fresh) in moved_plans.items():
+        got = warm["searched"]
+        assert sum(r["ended"] == "rerouted" for r in got) == warm["rerouted"]
+        assert sum(r["ended"] == "repulled" for r in got) == warm["repulled"]
+        assert len(warm["carried"]) == warm["kept"]
+        bad = [r for r in got if not (r["unthreaded"] or _worse(r) or r["cross"] > 0)]
+        if bad:
+            no_reason[case] = bad
+        # a hurt band the planner searched for it and could not improve keeps its old route (the loop gets the gap)
+        looked = {r["band"] for r in got if "hurt" in r}
+        bad = [r for r in warm["carried"] if r["band"] not in looked and _worse(r)]
+        if bad:
+            hurt[case] = bad
+    assert not no_reason, no_reason
+    assert not hurt, hurt
+
+
+@real_board(OBD)
+@pytest.mark.xfail(strict=True, reason="known open: a warm plan is dominated by a fresh one at the same poses in 4 of 10 "
+                   "0.03 mm moves, 7 of 10 at 0.25 mm, 6 of 10 at 1 mm and on the loop's relax round (obd-solar, "
+                   "2026-12-17). The bands searched again price crossings at the cap (CROSS_MAX) around kept bands that "
+                   "may not move, and take overflowing detours; the overflow the loop drives on is about equal. Strict: "
+                   "it fails as soon as warm is no longer dominated, so the mark comes off with the fix")
+def test_warm_start_is_not_dominated_by_a_fresh_plan(moved_plans):
+    # Pareto over (crossings, overflow): a fresh plan at the same poses may trade one for the other, but must not
+    # be at least as good in both and better in one
+    dominated = {}
+    for case, (w, f) in moved_plans.items():
+        if f["crossings"] <= w["crossings"] and f["overflow"] <= w["overflow"] and \
+                (f["crossings"] < w["crossings"] or f["overflow"] < w["overflow"]):
+            dominated[case] = dict(warm=(w["crossings"], round(w["overflow"], 2)),
+                                   fresh=(f["crossings"], round(f["overflow"], 2)))
+    assert not dominated, dominated
 
 
 def test_ground_field_prices_other_nets_only():
@@ -639,7 +710,7 @@ def test_random_walk_crossings_do_not_creep(path):
     # fresh plan at the final poses (mean of three seeds: one fresh plan varies by several crossings from one
     # pose to the next), and each round searches under 10 % of the bands freely (before: bme280-array 28 -> 56
     # crossings over the 8 rounds against 36 fresh; now 28 -> 34)
-    if not os.path.exists(path):
+    if not os.path.exists(path) and not os.environ.get("HASLAM_REAL_BOARDS"):
         pytest.skip("real board input not present on this host")
     d, _p, rows = _random_walk(path)
     fresh = np.mean([P.summary(P.plan(d, seed=s))["crossings"] for s in range(3)])

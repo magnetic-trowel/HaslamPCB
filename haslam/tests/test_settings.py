@@ -223,6 +223,8 @@ def test_joint_cli_refuses_an_unknown_setting(argv, tmp_path, monkeypatch, capsy
     from haslam.joint import cli
     monkeypatch.delenv(S.ENV, raising=False)
     monkeypatch.chdir(tmp_path)
+    # the run keys its uuids by the input's content: a minimal board stands in
+    (tmp_path / "in.kicad_pcb").write_text('(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0"))\n')
     assert cli.main(argv + ["--report", str(tmp_path / "r.json")]) == 2
     assert json.loads((tmp_path / "r.json").read_text())["status"] == "error"
 
