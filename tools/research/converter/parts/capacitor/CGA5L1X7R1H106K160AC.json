@@ -251,5 +251,16 @@
    "reason": "TDK characteristic sheet (403) not available; no ripple data."
   }
  ],
- "notes": ["In use: buck-332 input bank C1, C2 (two in parallel; buck input 11-15 V). The curves are the inherited M5 read-offs (catalog13.json, caps5.py INPUT, identical); they could not be reconciled with TDK data because product.tdk.com refused every request.", "Effective capacitance from the inherited DC-bias fraction: 11 V 7.3 uF, 12 V 6.8 uF, 15 V 5.9 uF per part; the AC level of the sheet is not recorded, so it is not known whether this is the catalogue (0.5 Vrms) or a small-signal condition.", "Plausibility: the inherited ESR minimum, 1.51 mohm near 0.5 MHz for a 10 uF 1206, is lower than the vendor-model values of larger parts recorded here (Samsung CL31A226KAHNNNE 22 uF 1206: 3.14 mohm at 500 kHz; Murata GRM32ER71E226KE15 22 uF 1210: 2.07 mohm). Re-read the TDK sheet before relying on it. caps5.Pair.resistance treats the read-offs as per-part values and halves them for the pair (0.0005 x mohm gives ohm for two in parallel).", "X7R, AEC-Q200 automotive CGA series (catalogue p. 3). Thickness 1.60 +0.30/-0.10 mm (p. 20), so up to 1.9 mm.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."]
+ "notes": ["In use: buck-332 input bank C1, C2 (two in parallel; buck input 11-15 V). The curves are the inherited M5 read-offs (catalog13.json, caps5.py INPUT, identical); they could not be reconciled with TDK data because product.tdk.com refused every request.", "Effective capacitance from the inherited DC-bias fraction: 11 V 7.3 uF, 12 V 6.8 uF, 15 V 5.9 uF per part; the AC level of the sheet is not recorded, so it is not known whether this is the catalogue (0.5 Vrms) or a small-signal condition.", "Plausibility: the inherited ESR minimum, 1.51 mohm near 0.5 MHz for a 10 uF 1206, is lower than the vendor-model values of larger parts recorded here (Samsung CL31A226KAHNNNE 22 uF 1206: 3.14 mohm at 500 kHz; Murata GRM32ER71E226KE15 22 uF 1210: 2.07 mohm). Re-read the TDK sheet before relying on it. caps5.Pair.resistance treats the read-offs as per-part values and halves them for the pair (0.0005 x mohm gives ohm for two in parallel).", "X7R, AEC-Q200 automotive CGA series (catalogue p. 3). Thickness 1.60 +0.30/-0.10 mm (p. 20), so up to 1.9 mm.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2167742",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C2167742",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  }
+ ]
 }
