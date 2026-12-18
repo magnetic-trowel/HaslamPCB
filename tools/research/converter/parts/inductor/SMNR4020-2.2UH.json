@@ -1,0 +1,154 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMNR4020-2.2UH",
+ "manufacturer": "SXN (Shenzhen Shunxiangnuo Electronics)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % wire-wound ferrite power inductor, magnetic-resin shielded (SXN SMNR4020), 4.0 × 4.0 × 2.0 mm; DCR 0.040 Ω ±30 % at 25 °C; one \"Rated DC Current\" of 3.40 A max with no saturation or temperature-rise definition; no SRF, curves or loss data published.",
+ "family": "SMNR4020 (SXN SMNR series, magnetic resin shielded)",
+ "variants": [
+  "SMNR4020-2.2UH (as listed by JLC/LCSC; the datasheet part-number scheme would read SMNR4020 2R2 M T: ±20 % M, tape and reel T)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c30b0f031d0070e2292eba9306a4bf8b.pdf?productCode=C135262",
+   "revision": "SXN (Shenzhen Shunxiangnuo Electronics, www.sxndz.com) \"Magnetic Resin Shielded SMD Power Inductors\" SMNR series; no revision or date printed; PDF created 2021-08-11 (WPS), 9 pages (printed page numbers 3-11); LCSC upload 2108131530",
+   "retrieved": "2026-12-18",
+   "sha256": "1deed22423597bd5cb68f8417c6c51a0c994c898bff827e1a7f7fc85bf5cc0c1"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"SMNR4020\", 2026-12-18 (C135262 row)",
+   "retrieved": "2026-12-18",
+   "sha256": "37987e5af6c9a29522797ce128817f478a00d99f383f8c13543830b99528de41"
+  }
+ ],
+ "package": {
+  "name": "SMNR4020 (4.0 × 4.0 × 2.0 mm)",
+  "body_mm": [4.0, 4.0, 2.0],
+  "pins": {
+   "1": "terminal (no polarity or start-of-winding mark defined in the datasheet)",
+   "2": "terminal"
+  },
+  "lands_mm": [[1, -1.525, 0, 0.95, 3.3], [2, 1.525, 0, 0.95, 3.3]],
+  "src": "ds",
+  "loc": "PDF p. 2 (printed p. 4) \"Shape and Dimensions\" table row SMNR4020: A 4.0 ±0.3, B 4.0 ±0.3, C 2.0 ±0.2, D 2.1 typ (gap between electrodes), E 3.3 typ (electrode length); \"Recommended Land Pattern\" F 0.95 typ (pad width), G 2.1 typ (gap between pads), H 3.3 typ (pad length). The drawing stacks the pads vertically; here they are placed along x, centres ±(G+F)/2 = ±1.525 mm"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "cond": "100 kHz, 0.25 V, at 0 A (\"@0A\"); tolerance ±20 %",
+   "src": "ds",
+   "loc": "PDF p. 2 (printed page 4) \"SMNR4020 Series Electrical Characteristics (Electrical specifications at 25℃)\" row SMNR4020-2.2UH"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 0.25 V",
+   "src": "ds",
+   "loc": "PDF p. 2 (printed page 4) \"SMNR4020 Series Electrical Characteristics (Electrical specifications at 25℃)\" row SMNR4020-2.2UH"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "",
+   "src": "ds",
+   "loc": "PDF p. 2 table header \"Inductance 100KHz 0.25V\""
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "cond": "test signal level as printed (0.25 V)",
+   "src": "ds",
+   "loc": "PDF p. 2 table header \"Inductance 100KHz 0.25V\""
+  },
+  "dcr_mohm": {
+   "typ": 40,
+   "cond": "25 °C; nominal value with ±30 % tolerance",
+   "src": "ds",
+   "loc": "PDF p. 2 (printed page 4) \"SMNR4020 Series Electrical Characteristics (Electrical specifications at 25℃)\" row SMNR4020-2.2UH (printed 0.040 Ω; column header \"DCR (Ω) ±30%\")"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "cond": "25 °C",
+   "src": "ds",
+   "loc": "PDF p. 2 SMNR4020 table, DCR column header \"±30%\""
+  },
+  "rated_current_A": {
+   "max": 3.4,
+   "cond": "single rating; the datasheet does not say whether it is a saturation (inductance-drop) or a temperature-rise limit; 25 °C",
+   "src": "ds",
+   "loc": "PDF p. 2 (printed page 4) \"SMNR4020 Series Electrical Characteristics (Electrical specifications at 25℃)\" row SMNR4020-2.2UH \"Rated DC Current (A) Max\""
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "part temperature including self-heating",
+   "src": "ds",
+   "loc": "PDF p. 1 (printed p. 3) \"Operating Temperature: -40℃ to +125℃ (Including coils self-temperature rise)\""
+  },
+  "storage_temperature_C": {
+   "min": 5,
+   "max": 40,
+   "cond": "packaged storage, 12 months; the Chinese text gives 35 ~ 66 %RH",
+   "src": "ds",
+   "loc": "PDF p. 9 (printed p. 11) \"The storage period is within 12 months ... temperature: 5~40°C, humidity: 35 to 65% RH or less\""
+  },
+  "reflow_peak_temperature_C": {
+   "max": 260,
+   "cond": "reliability test condition",
+   "src": "ds",
+   "loc": "PDF p. 7 (printed p. 9) \"Heat endurance of Reflow soldering ... The peak temperature : 260+0/-5℃\", two reflows"
+  }
+ },
+ "curves": {},
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The datasheet gives only one \"Rated DC Current (A) Max\" (3.40 A) and never defines it: no inductance-drop criterion and no temperature rise. The test-equipment list names \"Isat & Irms: HP4284+42841A\" (a bias-current source), which suggests an inductance-drop test but is not a definition. Stored as rated_current_A only."
+  },
+  {
+   "key": "irms_A",
+   "reason": "No temperature-rise current is published; see isat_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "No SRF is published for the SMNR series."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "No L-vs-I curve is published."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "No temperature-rise curve is published."
+  },
+  {
+   "key": "loss_model",
+   "reason": "No core-loss data, AC resistance, impedance curve or SPICE model is published; none linked from the JLC/LCSC listing."
+  },
+  {
+   "key": "dcr_max_mohm",
+   "reason": "DCR is printed as 0.040 Ω with a column tolerance of ±30 %; no separate maximum (0.040 × 1.3 = 52 mOhm would follow from the tolerance)."
+  }
+ ],
+ "notes": ["The datasheet prints a single current rating with no definition. Treat 3.40 A as an unqualified maximum: it cannot be compared with Isat/Irms of parts that state a 30 % inductance drop and a 40 K rise. The overload test applies twice the rated current for 5 minutes (PDF p. 7).",
+  "The JLC listing text for C135262 reads \"2.2uH 3.4A 3.4A 46mΩ\": JLC repeats the single rating as both Isat and Irms, and 46 mOhm does not appear in the datasheet (0.040 Ω ±30 %).",
+  "The SMNR4020 recommended land pattern (0.95 × 3.3 mm pads, 2.1 mm gap) is the size of the part electrodes listed by other 4 × 4 mm makers (e.g. FNR4020S/SWPA4020S electrodes D 3.3, E 0.95, F 2.1), smaller than the 1.1 × 3.7 mm pads with 1.9 mm gap those makers recommend; the SMNR4030 row of the same table gives 1.1 / 1.9 / 3.7. Values recorded as printed.",
+  "Test equipment (PDF p. 1): L on HP4284A or HP4285A; \"Isat & Irms\" on HP4284 + 42841A bias current source; DCR on Chroma 16502. Electrical specifications at 25 °C.",
+  "Reliability table (PDF pp. 5-7): thermal shock, low/high-temperature storage and damp heat allow ±10 % inductance change; reflow heat endurance allows ΔL/L ≤ 10 %, ΔDCR/DCR ≤ 10 %."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C135262",
+   "library": "extended",
+   "count": 136789,
+   "url": "https://jlcpcb.com/partdetail/C135262",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
