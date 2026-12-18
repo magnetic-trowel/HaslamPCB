@@ -280,6 +280,23 @@ def test_command_killed_at_the_deadline_keeps_its_output(tmp_path, monkeypatch):
         assert (res.output == tmp_path / f"w{wrote}" / "output" / "board.kicad_pcb") if wrote else res.output is None
 
 
+def test_method_stopped_as_infeasible(tmp_path, monkeypatch):
+    """A method that writes no board but feasibility.json beside {output} (haslam's early feasibility check) is an
+    infeasible board, not a failed method: meta says so and the findings are kept with the attempt."""
+    inp = tmp_path / "in"
+    inp.mkdir()
+    (inp / "board.kicad_pcb").write_text("(kicad_pcb)")
+    for stopped in (True, False):
+        def run(cmd, timeout=None, **kw):
+            if stopped:
+                (kw["cwd"] / "output" / "feasibility.json").write_text('{"blocked": true}')
+            return subprocess.CompletedProcess(cmd, 2, "", "")
+        monkeypatch.setattr(tools, "run_measured", run)
+        res = adapters.Command("true", sandbox=False).run("route", inp, tmp_path / f"w{stopped}", 0, 10)
+        assert res.output is None and bool(res.meta.get("infeasible")) == stopped
+        assert any(p.name == "feasibility.json" for p in res.meta["artifacts"]) == stopped
+
+
 def test_dsn_unset_netclass_sizes(tmp_path):
     dsn = tmp_path / "b.dsn"
     dsn.write_text('(pcb b (resolution um 10) (unit um)\n (structure (via "Via[0-1]_-0.001:-0.001_um")\n'
@@ -1262,3 +1279,16 @@ def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path)
             os.kill(int(pidf.read_text()), 9)
         except (OSError, ValueError):
             pass
+
+
+def test_copy_board_carries_the_intent_file_but_scoring_rules_do_not(tmp_path):
+    from haslambench.boardfiles import copy_board, install_rules
+    src = tmp_path / "src"
+    src.mkdir()
+    for n in ("board.kicad_pcb", "board.kicad_pro", "board.haslam_intent.json"):
+        (src / n).write_text("x")
+    copy_board(src, tmp_path / "in")
+    assert (tmp_path / "in" / "board.haslam_intent.json").exists()
+    (tmp_path / "score").mkdir()
+    install_rules(src, tmp_path / "score")
+    assert not (tmp_path / "score" / "board.haslam_intent.json").exists()

@@ -157,6 +157,19 @@ def main(argv=None):
         if estimate > a.time:
             print(f"Planned budget {estimate:.1f}s exceeds the {a.time:g}s minimum. "
                   f"Use --budget-x {a.budget_x*a.time/estimate:.6g} to target that duration.", flush=True)
+    # the early feasibility check (haslam.feasibility, seconds): a board that cannot be built under its own rules is
+    # not placed or routed; the report is its findings with the relaxations that remove them
+    from haslam.feasibility import gate
+    stop, feas = gate(a.board, a.out, movable="unlocked", log=print)
+    if stop is not None:
+        import json as _json
+        from haslam.hazards import finalize
+        text = _json.dumps(finalize(stop), default=str)
+        if a.report:
+            with open(a.report, "w") as f:
+                f.write(text + "\n")
+        print(text, flush=True)
+        return 2
     mark("startup")
     t_syn = time.time()
     try:

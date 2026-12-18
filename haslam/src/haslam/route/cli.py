@@ -182,8 +182,18 @@ def main(argv=None):
         opts["finish_deferred"] = True
     if a.thermal_all:
         opts["thermal_pads"] = "all"
-    return _finish(a, lambda o: bridge.route(a.input, a.output, seed=a.seed, time_s=a.time, workdir=a.workdir,
-                                             opts=o), opts)
+    def run_route(o):
+        # the early feasibility check (haslam.feasibility): a board that cannot be built under its own rules is not
+        # routed; nothing moves in a routing task
+        from haslam.feasibility import gate
+        stop, feas = gate(a.input, a.output, movable="none",
+                          log=lambda m: print(f"[haslam.route] {m}", file=sys.stderr, flush=True))
+        if stop is not None:
+            return stop
+        rep = bridge.route(a.input, a.output, seed=a.seed, time_s=a.time, workdir=a.workdir, opts=o)
+        rep["feasibility"] = feas
+        return rep
+    return _finish(a, run_route, opts)
 
 
 def finish_default(flag):
