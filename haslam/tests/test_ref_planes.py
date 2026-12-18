@@ -126,13 +126,13 @@ def _fp_board(pads, outline=box(0, 0, 20, 20)):
     return SimpleNamespace(footprints=[fp], outline=[outline], rules=rules, stackup=st, layers={})
 
 
-def test_layer_changes_count_spanning_tree_crossings():
-    # A and B cross once: half a change each; C is apart; D has pads on both outer layers
+def test_layer_changes_count_only_nets_with_pads_on_both_outer_layers():
+    # A and B cross (whether either changes layer is not known before routing); D has pads on both outer layers
     b = _fp_board([_pad("A", 0, 5), _pad("A", 10, 5), _pad("B", 5, 0), _pad("B", 5, 10),
                    _pad("C", 15, 15), _pad("C", 18, 15), _pad("D", 1, 18), _pad("D", 3, 18, ("B.Cu",)),
                    _pad("GND", 2, 2), _pad("GND", 8, 8)])
     p = R.layer_changes(b, {"GND"})
-    assert p["A"] == p["B"] == pytest.approx(0.5) and p["C"] == 0.0 and p["D"] == 1.0
+    assert p == {"D": 1.0}
     assert "GND" not in p
 
 

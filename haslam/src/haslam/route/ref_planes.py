@@ -296,35 +296,17 @@ def _mst(pts):
 
 
 def layer_changes(board, skip):
-    """{net: chance it changes outer layers}: on two signal layers each crossing of two nets' minimum spanning trees
-    sends one of the two to the other layer (each net half a change per crossing, at most 1); nets with pads on both
-    outer layers change for certain. `skip`: the plane nets (their pads reach the plane by vias)."""
-    from shapely.geometry import LineString
-    from shapely.strtree import STRtree
+    """{net: 1.0} for the nets that must change outer layers: SMD pads on both outer layers. Other nets may change
+    too (where they cross), but the share that do is a fact of the routed board, which does not exist yet when the
+    planes are chosen, so they are not counted (the bounded case). `skip`: the plane nets (their pads reach the plane
+    by vias)."""
     cu = copper_order(board)
-    pads, sides = {}, {}
+    sides = {}
     for f in board.footprints:
         for p in f.pads:
-            if p.net and p.net not in skip:
-                pads.setdefault(p.net, set()).add((p.x, p.y))
-                if not p.drill:
-                    sides.setdefault(p.net, set()).update(l for l in p.layers or [] if l in (cu[0], cu[-1]))
-    segs, owner = [], []
-    for net, pts in pads.items():
-        pts = sorted(pts)
-        for i, j in _mst(pts):
-            segs.append(LineString([pts[i], pts[j]]))
-            owner.append(net)
-    hits = {}
-    if segs:
-        tree = STRtree(segs)
-        for k, s in enumerate(segs):
-            for m in tree.query(s):
-                m = int(m)
-                if m > k and owner[m] != owner[k] and s.crosses(segs[m]):
-                    hits[owner[k]] = hits.get(owner[k], 0) + 1
-                    hits[owner[m]] = hits.get(owner[m], 0) + 1
-    return {n: 1.0 if len(sides.get(n, ())) >= 2 else min(1.0, 0.5 * hits.get(n, 0)) for n in pads}
+            if p.net and p.net not in skip and not p.drill:
+                sides.setdefault(p.net, set()).update(l for l in p.layers or [] if l in (cu[0], cu[-1]))
+    return {n: 1.0 for n, s in sides.items() if len(s) >= 2}
 
 
 def routing_room(board, skip, layers=2, bin_mm=2.0):
@@ -397,9 +379,8 @@ def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
     - the rail (two ground planes only; the power plane holds it): its shortest-tree drop (`drop_v`, plane_rail)
       over its loads' supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
     - reference changes (ground and power planes only; with two ground planes return_vias gives each change a
-      return via within return_path's tolerance): for every net the brief knows an edge of, weighted by its chance
-      of changing outer layers (layer_changes: crossings of the nets' spanning trees), the dV/V of its return through the nearest capacitor
-      between the planes (haslam.physics.return_path: plane-pair inductance to it plus mounting, over Z0 t_r) over
+      return via within return_path's tolerance): for every net the brief knows an edge of that must change outer
+      layers (layer_changes: SMD pads on both), the dV/V of its return through the nearest capacitor between the planes (haslam.physics.return_path: plane-pair inductance to it plus mounting, over Z0 t_r) over
       its receivers' noise margin (_io_margin: the IO standard of its driver's supply, assumed).
     A budget's spend u = spend / budget; exceeded counts max(0, u - 1). Ground and power planes when their
     (open, exceeded, spent) is lower."""
