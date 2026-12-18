@@ -365,7 +365,12 @@ def test_critical_zones_are_obstacles_for_other_nets(routed, exported, tmp_path)
     tracks = sorted((r for r in routing if r["kind"] == "track"),
                     key=lambda r: -LineString([r["a"], r["b"]]).length)
     pick = None
+    # a layer where the input has no copper zone: there the test zone fills alone (the routing, which may use any
+    # layer, can take its longest stretch under the fixture's GND pour, which a priority-0 zone does not fill)
+    zoned = {l for z in info.get("zones") or [] if z.get("net") for l in z.get("layers") or []}
     for r in tracks:   # a square on a stretch the first routing used, clear of every pad
+        if r["layer"] in zoned:
+            continue
         m = LineString([r["a"], r["b"]]).interpolate(0.5, normalized=True)
         sq = box(m.x - 0.8, m.y - 0.8, m.x + 0.8, m.y + 0.8)
         if sq.distance(pads) > 0.5:
@@ -466,7 +471,9 @@ def test_router_killed_at_its_deadline_still_yields_a_board(exported, tmp_path, 
     out2 = tmp_path / "out2" / "board.kicad_pcb"
     rep2 = bridge.route(board, out2, time_s=300, workdir=tmp_path / "wd2", opts=fast)
     assert rep2["status"] == "no_session" and rep2["router"]["timed_out"] and "router_quick" in rep2
-    assert out2.read_bytes() == board.read_bytes()
+    # the board the router got: the input, with the reference planes the bridge adds before routing when it adds any
+    staged = tmp_path / "wd2" / "ref-planes" / "board.kicad_pcb"
+    assert out2.read_bytes() == (staged if rep2["ref_planes"].get("layers") else board).read_bytes()
 
     # with the repair loop on, an attempt without a session goes on from the unrouted input
     # (its rounds and the last mile route what they can) instead of ending there

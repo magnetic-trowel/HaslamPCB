@@ -224,7 +224,7 @@ def test_finish_end_to_end_on_a_fixture_board(tmp_path):
     from haslam.route.arcs import track_length
     src = _detour_board(tmp_path)
     rep = finish.run(src, tmp_path / "out" / "board.kicad_pcb", workdir=tmp_path / "w", log=lambda *a: None)
-    assert rep["parts"]["ran"] == ["tails", "taut", "power"] and not rep["parts"]["failed"]
+    assert rep["parts"]["ran"] == list(finish.PARTS) and not rep["parts"]["failed"]
     for t, n in rep["drc_out"]["by_type"].items():
         assert n <= rep["drc_in"]["by_type"].get(t, 0)
     assert rep["drc_out"]["unconnected"] <= rep["drc_in"]["unconnected"]
@@ -233,7 +233,7 @@ def test_finish_end_to_end_on_a_fixture_board(tmp_path):
     assert sum(track_length(t) for t in after.tracks if t.net == "SIGA") < 15.0 + 1e-6
     # one gate: the input, the output, and only what a worse output needs
     assert rep["drc_runs"] <= 2 + len(rep["gate_rounds"])
-    assert all(e["stage"] in ("tails", "taut", "power") for e in rep["journal"])
+    assert all(e["stage"] in finish.PARTS for e in rep["journal"])
 
 
 def test_entries_of_one_pass_in_conflict_depend_or_merge():
