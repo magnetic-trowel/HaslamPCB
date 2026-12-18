@@ -1,0 +1,1042 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY8205FCC",
+ "manufacturer": "Silergy Corp",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SY8205: 4.5-30 V input, 5 A (6 A peak load) synchronous buck regulator with integrated 70/40 mohm switches, \"instant PWM\" at a pseudo-constant 500 kHz, internal compensation, external soft start (10 uA into CSS), 5 A minimum bottom-FET (valley) current limit, VREF 0.6 V +/-1.5 %, 3.3 V VCC LDO. SO8E (exposed paddle is the only GND); the DFN4x3-12 SY8205DNC adds PG.",
+ "family": "SY8205 (SY8205FCC SO8E; SY8205DNC DFN4x3-12 with PG and separate SVIN, same AN_SY8205)",
+ "variants": [
+  {
+   "mpn": "SY8205FCC",
+   "note": "SO8E, top mark AHHxyz; JLC C111875"
+  },
+  {
+   "mpn": "SY8205DNC",
+   "note": "DFN4x3-12, top mark ADSxyz, adds PG and SVIN; JLC C23680276 (no stock on 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b1e54c7ba6b44ef7a88a9b9be69aa1c1.pdf?productCode=C111875",
+   "revision": "AN_SY8205 Rev. 0.4 \"Preliminary Specification\" Silergy Corp. (11 pages; PDF created 2018-01-30)",
+   "retrieved": "2026-12-18",
+   "sha256": "850d2e5ca1513d6d1f185a48c1ec65760782a516192dfeeaf9a3da6818fa691d",
+   "note": "LCSC mirror linked from the C111875 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_1809050154_Silergy-Corp-SY8205FCC_C111875.pdf, sha256 5d182406478f38cf512fba1816be7c88c13f687b03cd2f1b84c77e5c39db29a5). Marked \"Silergy Corp. Confidential - Prepared for Customer Use Only\"."
+  },
+  {
+   "id": "mfr",
+   "kind": "web",
+   "url": "https://www.silergy.com/productsview/SY8205",
+   "revision": "page returns the script alert \"Can not show this product info.\" (2026-12-18)",
+   "retrieved": "2026-12-18",
+   "sha256": "454e6b7895608b6f137040a4774f61c36008baec906d91fcc8cbbcd3ed2a21e4",
+   "note": "Silergy does not publish this part on its web site; no manufacturer datasheet or model download."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C111875",
+   "revision": "JLCPCB assembly parts library search \"SY8205\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "418b833cca6e5a4c34b04a194c21e08170c35910b5926c5e2b0cede973020bc5",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SO8E (SOIC-8 with exposed paddle; body 4.80-5.00 x 3.80-4.00 mm, 1.30-1.60 mm high, lead span 5.80-6.20 mm, 1.27 mm pitch)",
+  "body_mm": [
+   3.9,
+   4.9,
+   1.6
+  ],
+  "pins": {
+   "1": "BS",
+   "2": "LX",
+   "3": "EN",
+   "4": "SS",
+   "5": "FB",
+   "6": "VCC",
+   "7": "VIN (PVIN)",
+   "8": "VIN (PVIN)",
+   "EP": "GND (exposed paddle; the only ground connection)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "EP",
+    0.0,
+    0.0,
+    2.55,
+    3.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] with mid-tolerance body 3.90 x 4.90 and 1.60 max height (p. 11 outline). Lands from the p. 11 Recommended Pad Layout: 0.60 x 1.55 mm pads at 1.27 mm pitch, rows 5.40 mm apart centre to centre, exposed-paddle land 3.20 (along the rows) x 2.55 mm. The drawing is not to scale; the labelled values are used. Pins from the p. 3 pin-out (SO8E: pin 1 BS ... pin 8 VIN; GND = exposed paddle)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 30,
+   "cond": "recommended operating; EC input voltage range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 4; Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "vin_abs_max_V": {
+   "max": 33,
+   "cond": "PVIN, SVIN, LX, BS, EN, PG",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 4"
+  },
+  "low_voltage_pins_abs_max_V": {
+   "max": 4,
+   "cond": "VCC, FB, SS and BS-LX",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 4"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "continuous output current (6 A peak load capability)",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "iout_peak_A": {
+   "max": 6,
+   "cond": "peak load current capability",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 200,
+   "cond": "IOUT 0, VFB = VREF x 105 % (not switching); VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "shutdown_uA": {
+   "typ": 5,
+   "max": 10,
+   "cond": "EN 0 V; VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TA 25 C only (no temperature range stated); Features: 1.5 % 0.6 V reference",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "fb_current_nA": {
+   "min": -50,
+   "max": 50,
+   "cond": "VFB = VCC",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 70,
+   "cond": "top FET RDS(ON); VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40,
+   "cond": "bottom FET RDS(ON); VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "current_limit_valley_A": {
+   "min": 5,
+   "cond": "bottom FET current limit (valley); minimum only; VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)",
+   "type": "valley"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "EN falling threshold per the EC table (the pin table calls 1.2 V the rising threshold; text: EN < 1.2 V shuts down, EN > 1.3 V turns on)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted); Pin Description p. 3; Enable Operation p. 8"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "uvlo_V": {
+   "max": 4,
+   "cond": "input UVLO threshold; maximum only, direction not stated",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "clock_kHz": {
+   "typ": 500,
+   "cond": "IOUT 200 mA; VIN 12 V, VOUT 5 V, TA 25 C; pseudo-constant frequency (Features: 500 kHz at heavy loads); no min/max",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted); Features p. 1"
+  },
+  "on_time_min_ns": {
+   "typ": 80,
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C; typical only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "off_time_min_ns": {
+   "typ": 120,
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C; typical only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "vcc_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "internal LDO output, VIN 4 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "vcc_load_mA": {
+   "max": 20,
+   "cond": "external DC load allowed on VCC",
+   "src": "ds",
+   "loc": "VCC LDO p. 9",
+   "method": "text"
+  },
+  "soft_start_uA": {
+   "typ": 10,
+   "cond": "SS charge current implied by Tss = Css*0.6 V/10 uA (text value only)",
+   "src": "ds",
+   "loc": "Pin Description SS p. 3; Soft-start p. 8",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "thermal shutdown, auto recovery",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (VIN 12 V, VOUT 5 V, COUT 47 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "recommended junction temperature range -40 to 125 C (absolute maximum also 125 C)",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 4; Absolute Maximum Ratings p. 4"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "recommended ambient range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 4; Ordering Information p. 1"
+  },
+  "theta_ja_K_W": {
+   "typ": 30,
+   "cond": "SO8E; natural convection, TA 25 C, JEDEC 51-3 low effective (single layer) thermal conductivity board per Note 2 (DFN4x3-12: 36 C/W)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 4, Note 2 p. 5"
+  },
+  "theta_jc_K_W": {
+   "typ": 10,
+   "cond": "SO8E, paddle as case (DFN4x3-12: 18 C/W)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 4, Note 2 p. 5"
+  },
+  "power_dissipation_W": {
+   "max": 3.3,
+   "cond": "SO8E, PD at TA 25 C (DFN4x3-12: 2.8 W)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 4"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "ceramic, BS to LX",
+   "src": "ds",
+   "loc": "Pin Description p. 3; External Bootstrap Cap p. 9",
+   "method": "text"
+  },
+  "vcc_cap_uF": {
+   "typ": 1,
+   "cond": "VCC bypass to GND",
+   "src": "ds",
+   "loc": "Pin Description p. 3; VCC LDO p. 9",
+   "method": "text"
+  },
+  "cin_min_uF": {
+   "min": 10,
+   "cond": "ceramic VIN to GND, X5R or better",
+   "src": "ds",
+   "loc": "Pin Description p. 3; Input capacitor p. 8",
+   "method": "text"
+  },
+  "cout_min_uF": {
+   "min": 47,
+   "cond": "X5R or better ceramic, greater than 47 uF recommended",
+   "src": "ds",
+   "loc": "Output capacitor p. 8",
+   "method": "text"
+  },
+  "feedback_resistor_kohm": {
+   "min": 10,
+   "max": 1000,
+   "cond": "recommended range for R1 and R2",
+   "src": "ds",
+   "loc": "Feedback resistor dividers p. 8",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "typ": 40,
+   "cond": "suggested inductor ripple, % of maximum output current",
+   "src": "ds",
+   "loc": "Output inductor L p. 8",
+   "method": "text"
+  },
+  "inductor_dcr_mohm": {
+   "max": 10,
+   "cond": "desirable inductor DCR for good efficiency",
+   "src": "ds",
+   "loc": "Output inductor L p. 8",
+   "method": "text"
+  },
+  "cff_pF": {
+   "typ": 100,
+   "cond": "optional ceramic across R1 for large load steps",
+   "src": "ds",
+   "loc": "Load Transient Considerations p. 9",
+   "method": "text"
+  },
+  "pg_threshold_pct": {
+   "typ": 90,
+   "cond": "PG (DFN only) open drain released when VOUT is within 90 % of regulation",
+   "src": "ds",
+   "loc": "Pin Description p. 3; Power Good Indication p. 9",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     89.49
+    ],
+    [
+     0.1,
+     89.8
+    ],
+    [
+     0.25,
+     90.75
+    ],
+    [
+     0.5,
+     92.27
+    ],
+    [
+     0.75,
+     93.48
+    ],
+    [
+     1,
+     94.38
+    ],
+    [
+     1.25,
+     94.74
+    ],
+    [
+     1.5,
+     94.74
+    ],
+    [
+     2,
+     94.53
+    ],
+    [
+     2.5,
+     94.22
+    ],
+    [
+     3,
+     93.59
+    ],
+    [
+     3.5,
+     92.85
+    ],
+    [
+     4,
+     92.33
+    ],
+    [
+     4.5,
+     91.54
+    ],
+    [
+     4.95,
+     90.75
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, SY8205FCC (Figure 2 circuit; L and COUT values not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3 p. 2 (solid navy)",
+   "uncertainty": "raster figure (embedded 244 x 193 px image) rendered at 300 dpi; curve pixels selected by colour, median per column, axes from the grid lines (x 0-5 A, y 60-100 %); about +/-0.5 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_18V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     88.12
+    ],
+    [
+     0.5,
+     90.12
+    ],
+    [
+     0.75,
+     91.59
+    ],
+    [
+     1,
+     92.8
+    ],
+    [
+     1.25,
+     93.27
+    ],
+    [
+     1.5,
+     93.48
+    ],
+    [
+     2,
+     93.53
+    ],
+    [
+     2.5,
+     93.48
+    ],
+    [
+     3,
+     92.9
+    ],
+    [
+     3.5,
+     92.43
+    ],
+    [
+     4,
+     91.85
+    ],
+    [
+     4.5,
+     91.06
+    ],
+    [
+     4.95,
+     90.22
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3 p. 2 (dashed magenta)",
+   "uncertainty": "raster figure (embedded 244 x 193 px image) rendered at 300 dpi; curve pixels selected by colour, median per column, axes from the grid lines (x 0-5 A, y 60-100 %); about +/-0.5 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_30V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     82.34
+    ],
+    [
+     0.25,
+     83.29
+    ],
+    [
+     0.5,
+     85.18
+    ],
+    [
+     0.75,
+     86.54
+    ],
+    [
+     1,
+     88.12
+    ],
+    [
+     1.25,
+     89.38
+    ],
+    [
+     1.5,
+     90.33
+    ],
+    [
+     2,
+     90.64
+    ],
+    [
+     2.5,
+     90.33
+    ],
+    [
+     3,
+     90.07
+    ],
+    [
+     3.5,
+     89.43
+    ],
+    [
+     4,
+     89.07
+    ],
+    [
+     4.5,
+     88.54
+    ],
+    [
+     4.95,
+     88.02
+    ]
+   ],
+   "cond": "VIN 30 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3 p. 2 (dotted green)",
+   "uncertainty": "raster figure (embedded 244 x 193 px image) rendered at 300 dpi; curve pixels selected by colour, median per column, axes from the grid lines (x 0-5 A, y 60-100 %); about +/-0.5 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_12V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     88.37
+    ],
+    [
+     0.5,
+     89.9
+    ],
+    [
+     0.75,
+     91.73
+    ],
+    [
+     1,
+     92.98
+    ],
+    [
+     1.5,
+     93.21
+    ],
+    [
+     2,
+     92.87
+    ],
+    [
+     2.5,
+     92.49
+    ],
+    [
+     3,
+     91.73
+    ],
+    [
+     3.5,
+     90.89
+    ],
+    [
+     4,
+     90.09
+    ],
+    [
+     4.5,
+     89.21
+    ],
+    [
+     4.95,
+     87.84
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 3.3 V (solid navy)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_18V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     83.6
+    ],
+    [
+     0.25,
+     85.09
+    ],
+    [
+     0.5,
+     86.65
+    ],
+    [
+     0.75,
+     88.14
+    ],
+    [
+     1,
+     89.82
+    ],
+    [
+     1.5,
+     91.04
+    ],
+    [
+     2,
+     91.19
+    ],
+    [
+     2.5,
+     90.89
+    ],
+    [
+     3,
+     90.28
+    ],
+    [
+     3.5,
+     89.51
+    ],
+    [
+     4,
+     88.79
+    ],
+    [
+     4.5,
+     88.1
+    ],
+    [
+     4.95,
+     87.38
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 3.3 V (dashed magenta)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_30V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     79.68
+    ],
+    [
+     0.5,
+     81.73
+    ],
+    [
+     0.75,
+     83.26
+    ],
+    [
+     1,
+     85.32
+    ],
+    [
+     1.5,
+     87.3
+    ],
+    [
+     2,
+     88.06
+    ],
+    [
+     2.5,
+     87.8
+    ],
+    [
+     3,
+     87.38
+    ],
+    [
+     3.5,
+     86.54
+    ],
+    [
+     4.5,
+     85.4
+    ],
+    [
+     4.95,
+     84.48
+    ]
+   ],
+   "cond": "VIN 30 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 3.3 V (dashed green)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_12V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     78.61
+    ],
+    [
+     0.5,
+     80.59
+    ],
+    [
+     0.75,
+     82.42
+    ],
+    [
+     1,
+     83.72
+    ],
+    [
+     1.5,
+     85.24
+    ],
+    [
+     2,
+     84.67
+    ],
+    [
+     2.5,
+     83.87
+    ],
+    [
+     3,
+     82.65
+    ],
+    [
+     3.5,
+     80.93
+    ],
+    [
+     4,
+     79.41
+    ],
+    [
+     4.5,
+     77.92
+    ],
+    [
+     4.95,
+     76.24
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.2 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 1.2 V (solid navy)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_18V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     74.11
+    ],
+    [
+     0.5,
+     75.71
+    ],
+    [
+     0.75,
+     77.62
+    ],
+    [
+     1,
+     79.22
+    ],
+    [
+     1.5,
+     81.89
+    ],
+    [
+     2,
+     82.04
+    ],
+    [
+     2.5,
+     81.28
+    ],
+    [
+     3,
+     80.51
+    ],
+    [
+     3.5,
+     79.07
+    ],
+    [
+     4,
+     77.43
+    ],
+    [
+     4.5,
+     76.28
+    ],
+    [
+     4.95,
+     74.64
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 1.2 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 1.2 V (dashed magenta)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  },
+  "efficiency_vs_load_30V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     65.64
+    ],
+    [
+     0.5,
+     68.08
+    ],
+    [
+     0.7,
+     69.53
+    ],
+    [
+     1.5,
+     75.37
+    ],
+    [
+     2,
+     76.17
+    ],
+    [
+     2.5,
+     75.79
+    ],
+    [
+     3,
+     75.14
+    ],
+    [
+     3.5,
+     74.26
+    ],
+    [
+     4.5,
+     72.05
+    ],
+    [
+     4.95,
+     70.14
+    ]
+   ],
+   "cond": "VIN 30 V, VOUT 1.2 V (D = 4 %, near tON,MIN x fSW = 4 %)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current, VOUT 1.2 V (dashed green; 0.8-1.2 A skipped where the legend overlaps)",
+   "uncertainty": "page rendered at 300 dpi; curve pixels selected by colour, median per column. The printed y labels 80/70/60 are displaced in this PDF; the five grid lines were taken as 100/90/80/70/60 %, which reproduces Figure 3 (p. 2) within 0.2 % on the 5 V plot. About +/-0.6 % efficiency, +/-0.03 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW_kHz = 500 (fixed, internal; no RT pin); pseudo-constant frequency in CCM (\"500kHz at heavy loads\"), lower at light load",
+   "src": "ds",
+   "loc": "Features p. 1; General Description p. 1; Electrical Characteristics p. 5",
+   "check": "EC fOSC 500 kHz typ at IOUT 200 mA, VIN 12 V, VOUT 5 V; no tolerance."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 = 0.6 V/(V_OUT - 0.6 V)*R1, R1 (VOUT to FB) and R2 (FB to GND) 10 kohm-1 Mohm",
+   "src": "ds",
+   "loc": "Pin Description FB p. 3; Feedback resistor dividers p. 8",
+   "check": "R1 100 k, V_OUT 3.3 V: R2 = 22.22 k (text: 22.1 k); with 22.1 k V_OUT = 3.315 V (+0.5 %). Consistent with VREF 0.6 V."
+  },
+  "soft_start": {
+   "expr": "t_SS_s = C_SS_F*0.6 V/10 uA",
+   "src": "ds",
+   "loc": "Pin Description SS p. 3; Soft-start p. 8",
+   "check": "C_SS 22 nF: 1.32 ms; C_SS 10 nF: 0.6 ms (computed; the datasheet gives no example value)."
+  },
+  "inductor_min": {
+   "expr": "L = V_OUT*(1 - V_OUT/V_IN,MAX)/(F_SW*I_OUT,MAX*40 %)",
+   "src": "ds",
+   "loc": "Output inductor L p. 8",
+   "check": "V_OUT 5 V, V_IN,MAX 30 V, 500 kHz, 5 A: 4.17 uH (computed); V_OUT 3.3 V, 18 V: 2.69 uH."
+  },
+  "isat_min": {
+   "expr": "I_SAT,MIN > I_OUT,MAX + V_OUT*(1 - V_OUT/V_IN,MAX)/(2*F_SW*L)",
+   "src": "ds",
+   "loc": "Output inductor L p. 8",
+   "check": "5 A, 5 V, 30 V, 500 kHz, 4.7 uH: 5.89 A (computed)."
+  },
+  "cin_rms": {
+   "expr": "I_CIN_RMS = I_OUT*sqrt(D*(1 - D))",
+   "src": "ds",
+   "loc": "Input capacitor CIN p. 8",
+   "check": "I_OUT 5 A, D 0.417 (12 V to 5 V): 2.47 A (computed)."
+  },
+  "duty_limits": {
+   "expr": "D_MIN = t_ON,MIN*f_SW; D_MAX = 1 - t_OFF,MIN*f_SW (standard relations applied to the EC typicals; not printed in the datasheet)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 5 (tON,MIN 80 ns, tOFF,MIN 120 ns, fSW 500 kHz)",
+   "check": "D_MIN = 4 % (V_OUT >= 1.2 V at 30 V; the 30 V to 1.2 V curve sits on this limit); D_MAX = 94 %: V_IN >= 5.32 V for 5 V out before IR drops (computed, typicals only).",
+   "method": "computed"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "Silergy publishes no SPICE/SIMPLIS model; the manufacturer product page is not public."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Only a bottom-FET (valley) limit is specified (5 A min). Features mention \"output over current limit\" and short-circuit current fold back, but no peak (top FET) limit, typical, maximum or fold-back level is given. The record carries current_limit_valley_A."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Only a typical 500 kHz at IOUT 200 mA is published."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "RDS(ON) 70/40 mohm are 25 C typicals only; no curves, no maximum."
+  },
+  {
+   "key": "reference_V_over_temperature",
+   "reason": "VREF 0.591-0.609 V at TA 25 C only."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "tON,MIN 80 ns and tOFF,MIN 120 ns are typicals only."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no loop parameters."
+  },
+  {
+   "key": "soft_start_uA.min_max",
+   "reason": "The 10 uA SS current appears only inside the Tss formula; no tolerance."
+  },
+  {
+   "key": "en_rising_V",
+   "reason": "The EC table gives a falling threshold 1.1/1.2/1.3 V and 0.1 V hysteresis, while the pin table calls 1.2 V the rising threshold; the rising value is therefore ambiguous (1.2 or 1.3 V)."
+  }
+ ],
+ "notes": [
+  "Datasheet status: AN_SY8205 Rev. 0.4 \"Preliminary Specification\" is the only document distributors carry. Typicals only for RDS(ON), fOSC, tON,MIN, tOFF,MIN, IQ; limits for VREF, VCC, EN and shutdown current.",
+  "Current limit: the only specified limit is the bottom-FET valley limit, 5 A min. With 40 % ripple (2 A at 5 A out) the peak inductor current at the valley limit is about 7 A; size the inductor for that. Short circuit: current fold back (no numbers).",
+  "Thermal: thetaJA 30 C/W (SO8E) is stated for a JEDEC 51-3 single-layer low-K board, which is implausibly low for that board; PD 3.3 W = (125 - 25)/30 uses the 125 C limit. The exposed paddle is GND and the only ground pin of the SO8E, so it must be soldered.",
+  "Cross-check (computed): 12 V to 5 V at 4.95 A reads 90.75 % (2.52 W loss); switch conduction with the 70/40 mohm typicals at D 0.417 is 1.29 W, leaving 1.23 W for switching, gate drive, inductor and IQ. At 30 V to 1.2 V, D = 4 % equals tON,MIN x fSW (80 ns x 500 kHz), consistent with the low 70-76 % curve.",
+  "Inconsistencies in AN_SY8205 Rev. 0.4: Note 2 names a \"DFN3x3-12\" package (the part is DFN4x3-12, also written DFN3x4-12 in Features); EN 1.2 V is the falling threshold in the EC table but the rising threshold in the pin table; the p. 6 efficiency plots have their lower y labels displaced (grid taken as uniform 100-60 %, confirmed against Figure 3).",
+  "Divider naming is R1 top (VOUT to FB) and R2 bottom, the reverse of the SY8113I/SY8120I RH/RL wording but the same equation form."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C111875",
+   "library": "extended",
+   "count": 15659,
+   "url": "https://jlcpcb.com/partdetail/C111875",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}
