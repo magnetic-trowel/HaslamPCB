@@ -201,3 +201,93 @@ def test_the_candidate_is_judged_with_the_originals_current_estimates(tmp_path, 
     monkeypatch.setattr(gate, "measure", measure)
     assert gate.check(path, "candidate")["accepted"]
     assert seen == [(path, None), ("candidate", path)]
+
+
+def test_a_judge_drc_that_times_out_costs_the_candidate_not_the_run(tmp_path, monkeypatch):
+    """warmstart-ab2: the judge's KiCad DRC of a bridge board got the last ~24 s before the hard deadline, timed out,
+    and its DrcError ended an 11 h run with rc 1. Reproduced with a kicad-cli that never returns and a hard deadline
+    1 s away: the real drc.run raises DrcError, bridge_finish reports that board unjudged and keeps the engine's."""
+    from haslam import budget
+    from haslam.route import drc
+    out = tmp_path / "engine"
+    out.write_text("engine")
+    a = NS(board=str(out), out=str(out), finish="bridge", optimization=None,
+           seed=1, bridge_time=90., fanout_checkpoint="off")
+    hang = tmp_path / "kicad-cli"
+    hang.write_text("#!/bin/sh\nexec sleep 600\n")
+    hang.chmod(0o755)
+    monkeypatch.setenv("HASLAM_KICAD_CLI", str(hang))
+    monkeypatch.delenv("HASLAM_STEP_CACHE", raising=False)
+    monkeypatch.setattr(budget, "work_mode", lambda: False)
+    seen = {}
+
+    def bridge(*args, **kw):
+        seen["reserve_s"] = kw["reserve_s"]
+        (tmp_path / "full").write_text("full")
+        return dict(board=str(tmp_path / "full"), input=str(out))
+
+    def judge(path, **kwargs):
+        if Path(path).name == "full":
+            monkeypatch.setattr(budget, "wall_left", lambda: 1.0)   # the deadline the bridge left the judge
+            return drc.run(path, tmp_path / "drc.json")
+        return dict(unconnected=[{}] * 4, counts={}, summary=dict(signal_unconnected=4))
+
+    def audit(_, design, path):
+        assert Path(path).name != "full", "an unjudged board is not audited"
+        return {}
+
+    monkeypatch.setattr(cli, "_audit", audit)
+    monkeypatch.setattr(metrics, "measure", lambda *args, **kw: {})
+    monkeypatch.setattr(cli.io, "load", lambda *args, **kw: None)
+    monkeypatch.setattr(cli.io, "judge", judge)
+    monkeypatch.setattr(negotiate, "bridge", bridge)
+    rep = {}
+    cli.bridge_finish(a, NS(), None, None, None, rep, judge(out))
+    assert seen["reserve_s"] >= drc.need_s(out) > 0
+    assert "DrcError" in rep["bridge"]["tries"]["full"]["unjudged"]
+    assert out.read_text() == "engine"
+
+
+def test_bridge_keeps_the_judges_need_from_the_hard_deadline(tmp_path, monkeypatch):
+    """negotiate.bridge(reserve_s=...) stops the router reserve_s before the hard deadline, and does not start it
+    when the deadline leaves less than that."""
+    import sys
+    import time
+    from haslam.elastic import io as elastic_io
+    from haslam.elastic.model import Drawn
+    src = tmp_path / "b.kicad_pcb"
+    src.write_text("(kicad_pcb)\n")
+    hang = tmp_path / "hang.sh"
+    hang.write_text("#!/bin/sh\nexec sleep 600\n")
+    hang.chmod(0o755)
+    monkeypatch.setattr(elastic_io, "write", lambda design, drawn, path: open(path, "w").write("(kicad_pcb)\n"))
+    monkeypatch.setattr(negotiate, "_lock_all", lambda path: 0)
+    monkeypatch.setattr(sys, "executable", str(hang))
+    left = time.time() + 30.0
+    monkeypatch.setattr(negotiate.budget, "wall_left", lambda: left - time.time())
+    t0 = time.time()
+    rep = negotiate.bridge(NS(source=str(src)), None, Drawn(), tmp_path / "out.kicad_pcb", tag="close",
+                           keep_all=True, log=lambda *a: None, reserve_s=29.0)
+    took = time.time() - t0
+    assert rep["rc"] == 124 and rep["board"] is None and took < 10      # stopped ~29 s before the deadline
+    rep = negotiate.bridge(NS(source=str(src)), None, Drawn(), tmp_path / "out.kicad_pcb", tag="close",
+                           keep_all=True, log=lambda *a: None, reserve_s=60.0)
+    assert rep["board"] is None and rep["rc"] is None and "kept for the judge" in rep["skipped"]
+
+
+def test_the_judges_wall_need_scales_with_this_runs_measured_drcs(tmp_path, monkeypatch):
+    """A board whose DRC is slow for its size (creepage rules: ~660 s wall against ~4 s charged in warmstart-ab2) gets
+    a wall reserve scaled by what this process's DRCs took, not the size-fitted need alone."""
+    from haslam import budget
+    from haslam.route import drc
+    board = tmp_path / "b.kicad_pcb"
+    board.write_text("(kicad_pcb)\n")
+    rates, ledger = dict(budget.clock().rates), {}
+    monkeypatch.setattr(budget, "clock", lambda: NS(rates=rates, ledger=ledger))
+    base = drc.need_s(board)
+    assert drc.wall_need_s(board) == pytest.approx(base)                 # no DRC measured yet
+    ledger["elastic/kicad-drc"] = dict(n=2, wall=1316.0, charged=dict(drc_run=3.8, drc_mb=4.8))
+    ledger["kicad-drc-other"] = dict(n=1, wall=1e6, charged=dict(drc_run=1.0))
+    assert drc.wall_need_s(board) == pytest.approx(base * 1316.0 / 8.6)
+    ledger["elastic/kicad-drc"] = dict(n=2, wall=1.0, charged=dict(drc_run=3.8))   # faster than counted: need_s
+    assert drc.wall_need_s(board) == pytest.approx(base)
