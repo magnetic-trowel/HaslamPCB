@@ -1,0 +1,638 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6981NDR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6981N: 3.5-38 V input, 1.5 A synchronous step-down regulator, NMOS/NMOS (0.175/0.125 ohm), 400 kHz peak current mode with internal compensation, low-noise mode (forced PWM, external sync 200-500 kHz on EN/CLKIN), adjustable 0.85 V reference, internal 1.3 ms soft start, peak + valley current limits, output OVP, SO-8.",
+ "family": "L6981 (data sheet DS13554): C = low consumption mode (LCM, 20 uA IQ), N = low noise mode (LNM, forced PWM, sync); adjustable or fixed 3.3/5 V; SO-8",
+ "variants": [
+  {
+   "mpn": "L6981NDR",
+   "note": "LNM, adjustable (this record); JLC C3192320 extended, 436 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "L6981N33DR",
+   "note": "LNM, fixed 3.3 V; JLC C5268095, 167 in stock"
+  },
+  {
+   "mpn": "L6981N50DR",
+   "note": "LNM, fixed 5 V; JLC C5268094, 0 in stock"
+  },
+  {
+   "mpn": "L6981CDR",
+   "note": "LCM, adjustable (IQ 20/35/60 uA from VIN, skip at 0.35 A); JLC C3192316, 0 in stock"
+  },
+  {
+   "mpn": "L6981C33DR",
+   "note": "LCM, fixed 3.3 V; JLC C5268096, 0 in stock"
+  },
+  {
+   "mpn": "L6981C50DR",
+   "note": "LCM, fixed 5 V; JLC C5268093, 27 in stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l6981.pdf",
+   "revision": "DS13554 Rev 3, December 2022",
+   "retrieved": "2026-12-18",
+   "sha256": "ffbb8bf9e87b095714f41e0cd4339607e3056f4d1f964d8884e6bdb04dfddfde"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C3192320",
+   "revision": "JLCPCB assembly parts library search \"L698\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "231262161d5baf4bc2c06e4d33a83beafdedbdae25aa3b5c0d7b73f705393d03",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SO-8 (SO 8L, 1.27 mm pitch, no exposed pad)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BOOT (100 nF to SW)",
+   "3": "VCC (internal 3.3 V LDO, >= 1 uF)",
+   "4": "FB (VOUT sense on fixed versions)",
+   "5": "EN/CLKIN (enable; external clock on LNM parts)",
+   "6": "AGND",
+   "7": "VIN",
+   "8": "PGND"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.65,
+    -1.905,
+    1.4,
+    0.6
+   ],
+   [
+    2,
+    -2.65,
+    -0.635,
+    1.4,
+    0.6
+   ],
+   [
+    3,
+    -2.65,
+    0.635,
+    1.4,
+    0.6
+   ],
+   [
+    4,
+    -2.65,
+    1.905,
+    1.4,
+    0.6
+   ],
+   [
+    5,
+    2.65,
+    1.905,
+    1.4,
+    0.6
+   ],
+   [
+    6,
+    2.65,
+    0.635,
+    1.4,
+    0.6
+   ],
+   [
+    7,
+    2.65,
+    -0.635,
+    1.4,
+    0.6
+   ],
+   [
+    8,
+    2.65,
+    -1.905,
+    1.4,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "Figure 48 SO 8L recommended footprint p. 42: pads 0.6 wide (x8), pitch 1.27, inner pad edges 3.9 apart, outer edges 6.7 apart, so pad length 1.4 and row centres +/-2.65 (derived). Rows drawn vertical here (pins 1-4 at x = -2.65, pin 1 at y = -1.905). body_mm = [D 4.90, E1 3.90, A max 1.75] from Table 10 p. 42. Pins from Table 1 p. 3."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 38,
+   "cond": "operating input voltage range",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.85,
+   "cond": "SW (-3.9 V for 0.5 ns); max VIN + 0.3 V",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "boot_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 4,
+   "cond": "BOOT - SW",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 8,
+   "cond": "VOUT/FB",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "switch_rms_max_A": {
+   "max": 1.5,
+   "cond": "IHS, ILS RMS switch current",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "DC output current",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.85,
+   "cond": "adjustable output from 0.85 V to VIN",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.842,
+   "typ": 0.85,
+   "max": 0.858,
+   "cond": "VFB adjustable version, TJ -40 to 125 C (by characterization, note 3)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_25C_V": {
+   "min": 0.845,
+   "typ": 0.85,
+   "max": 0.855,
+   "cond": "VFB adjustable version, TJ 25 C",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "vcc_uvlo_rising_V": {
+   "min": 2.3,
+   "max": 3.3,
+   "cond": "VINH, VCC rising threshold",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "vcc_uvlo_falling_V": {
+   "min": 2.15,
+   "max": 3.15,
+   "cond": "VINL, VCC UVLO falling threshold (10 us filter, Section 6.3)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.55,
+   "typ": 1.8,
+   "cond": "IPK peak current limit, full slope contribution (note 1: static test)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "type": "peak (high-side), pulse by pulse, constant-current protection",
+   "note": "2.0 min / 2.3 typ with no slope contribution; valley limit IVY 1.7/2/2.3 A on the low side"
+  },
+  "current_limit_no_slope_A": {
+   "min": 2.0,
+   "typ": 2.3,
+   "cond": "IPK peak current limit, no slope contribution (note 1)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "valley_current_limit_A": {
+   "min": 1.7,
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "IVY valley current limit (low-side)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reverse_current_limit_A": {
+   "min": 1.25,
+   "typ": 1.5,
+   "max": 1.75,
+   "cond": "IVY_SINK reverse (sink) current limit, LNM or VOUT overvoltage (note 1)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "skip_current_A": {
+   "typ": 0.35,
+   "cond": "ISKIP, LCM versions only (notes 1, 2)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 175,
+   "cond": "RDSON_HS",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 125,
+   "cond": "RDSON_LS",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 360,
+   "typ": 400,
+   "max": 440,
+   "cond": "FSW",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 200,
+   "max": 500,
+   "cond": "fCLKIN synchronization range, LNM only (note 4)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_amplitude_V": {
+   "min": 2.3,
+   "cond": "VCLKIN_TH amplitude of synchronization clock (note 4)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_pulse_ns": {
+   "min": 60,
+   "cond": "synchronization pulse ON and OFF time, 2.3 V <= VCLKIN_TH <= 2.5 V (20 ns min above 2.5 V)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 85,
+   "cond": "TON_MIN",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 185,
+   "cond": "TOFF_MIN",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "en_wakeup_V": {
+   "max": 0.7,
+   "cond": "VWAKE_UP rising (falling min 0.2 V)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.08,
+   "typ": 1.2,
+   "max": 1.32,
+   "cond": "VEN rising threshold",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VEN hysteresis",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC LDO output",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2,
+   "max": 3,
+   "cond": "ISHTDWN from VIN, EN = GND",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1600,
+   "typ": 2300,
+   "max": 3000,
+   "cond": "IQ_VIN, LNM device, adjustable part number",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "note": "LNM is forced PWM; LCM adjustable parts draw 20/35/60 uA"
+  },
+  "quiescent_lcm_uA": {
+   "min": 20,
+   "typ": 35,
+   "max": 60,
+   "cond": "IQ_VIN, LCM device, adjustable part number (not this part)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "TSS internal soft start (after about 800 us tSETUP, Section 6.2)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "soft_start_setup_us": {
+   "typ": 800,
+   "cond": "tSETUP delay before the soft-start ramp",
+   "src": "ds",
+   "loc": "Section 6.2",
+   "method": "text"
+  },
+  "ovp_pct": {
+   "min": 115,
+   "typ": 120,
+   "max": 125,
+   "cond": "VOVP overvoltage trip, VOVP/VREF",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "ovp_hysteresis_pct": {
+   "min": 1,
+   "typ": 2,
+   "max": 6,
+   "cond": "VOVP_HYST",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "slope_current_A": {
+   "typ": 1,
+   "cond": "ISLOPE in Se = ISLOPE*fSW (slope compensation)",
+   "src": "ds",
+   "loc": "Section 7.1 Equation 11",
+   "method": "text"
+  },
+  "switching_time_ns": {
+   "typ": 30,
+   "cond": "TSW equivalent switching time for switching losses",
+   "src": "ds",
+   "loc": "Section 11 Equation 46",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "TSHDWN (note 5: not tested in production)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30,
+   "cond": "THYS (note 5)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "TJ operating temperature range",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 65,
+   "cond": "device soldered on the ST 2-layer 2 oz Cu demonstration board",
+   "src": "ds",
+   "loc": "Table 5 Thermal data"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "HBM",
+   "src": "ds",
+   "loc": "Table 4 ESD performance"
+  },
+  "cvcc_uF": {
+   "min": 1,
+   "typ": 1,
+   "cond": "VCC ceramic capacitor",
+   "src": "ds",
+   "loc": "Table 1; Table 2"
+  },
+  "cboot_nF": {
+   "typ": 100,
+   "cond": "bootstrap capacitor",
+   "src": "ds",
+   "loc": "Table 1; Table 2"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.003452,
+     10.718
+    ],
+    [
+     0.01274,
+     28.552
+    ],
+    [
+     0.03025,
+     47.656
+    ],
+    [
+     0.05552,
+     62.132
+    ],
+    [
+     0.08854,
+     71.979
+    ],
+    [
+     0.1298,
+     78.47
+    ],
+    [
+     0.1788,
+     82.798
+    ],
+    [
+     0.2355,
+     85.782
+    ],
+    [
+     0.3005,
+     87.797
+    ],
+    [
+     0.3727,
+     89.141
+    ],
+    [
+     0.4753,
+     90.11
+    ],
+    [
+     0.6254,
+     90.782
+    ],
+    [
+     0.7754,
+     90.931
+    ],
+    [
+     0.925,
+     90.782
+    ],
+    [
+     1.075,
+     90.484
+    ],
+    [
+     1.225,
+     90.037
+    ],
+    [
+     1.375,
+     89.59
+    ],
+    [
+     1.525,
+     88.992
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V (adjustable LNM), FSW 400 kHz, evaluation board: L MSS1038T-333ML 33 uH, COUT 22 uF + 10 uF, C8 10 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 34, p. 32 (curve \"Vout = 5 [V] Adj. LNM\", light green)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (fit residual < 0.2 % of span); about +/-0.5 % of full scale; every third vertex kept"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 400 kHz internally fixed (no RT pin); LNM parts synchronize to a 200-500 kHz clock on EN/CLKIN (direct drive: the averaged clock must exceed the 1.2 V EN threshold, duty >= 1.2/V_PP; or AC coupled per Table 7)",
+   "src": "ds",
+   "loc": "Table 6 FSW, fCLKIN; Section 8.2 Equations 27-28, Table 7",
+   "check": "direct 5 V clock: duty >= 0.24 to stay on, <= 0.2 to turn off (Equations 27-28); Table 7: V_PP 2.3 V needs TON >= 70 ns, D <= 45 %"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.85*(1 + R1/R2) (R1 from VOUT to FB, R2 from FB to GND); optional C_R1 across R1: f_Z = 1/(2*pi*R1*C_R1), f_P = 1/(2*pi*(R1*R2/(R1 + R2))*C_R1)",
+   "src": "ds",
+   "loc": "Section 8.3 Equation 29; Section 7.3 Equations 21-22",
+   "check": "Table 2: R1 400 kohm, R2 82 kohm gives 4.996 V (computed)"
+  },
+  "enable_threshold": {
+   "expr": "V_PowerUp = 1.2*(1 + R_ENH/R_ENL); V_PowerDown = 1.0*(1 + R_ENH/R_ENL)",
+   "src": "ds",
+   "loc": "Section 8.1 Equations 25-26",
+   "check": "R_ENH 100 kohm, R_ENL 10 kohm (example values): on at 13.2 V, off at 11.0 V (computed)"
+  },
+  "current_limit_behaviour": {
+   "expr": "I_MAX = I_PEAKTH normally; when the HS on-time is shorter than its masking time, I_MAX = I_VY + (V_IN - V_OUT)/L*T_MASKHS; DC load current in overcurrent I_DCOUT = I_MAX - (V_IN - V_OUT)/(2*L)*T_ON",
+   "src": "ds",
+   "loc": "Section 6.7 Equations 5-7",
+   "check": "I_PK 1.8 A, VIN 24 V, VOUT 5 V, 33 uH, 400 kHz: T_ON = 0.52 us, I_DCOUT = 1.8 - 19/(66 uH)*0.52 us = 1.65 A (computed)",
+   "method": "text",
+   "note": "T_MASKHS is not given numerically"
+  },
+  "control_to_output": {
+   "expr": "G_CO(s) = R_LOAD*g_CS/(1 + R_LOAD*T_SW/L*(m_C*(1 - D) - 0.5))*(1 + s/w_Z)/(1 + s/w_P)*F_H(s); w_Z = 1/(ESR*C_OUT); w_P = 1/(R_LOAD*C_OUT) + (m_C*(1 - D) - 0.5)/(L*C_OUT*f_SW); m_C = 1 + S_e/S_n, S_e = I_SLOPE*f_SW with I_SLOPE = 1 A, S_n = (V_IN - V_OUT)/L; F_H(s) = 1/(1 + s/(w_n*Q_P) + s**2/w_n**2), Q_P = 1/(pi*(m_C*(1 - D) - 0.5))",
+   "src": "ds",
+   "loc": "Section 7.1 Equations 8-13",
+   "check": "24 V to 5 V, 33 uH, 400 kHz: S_n = 0.576 A/us, S_e = 0.4 A/us, m_C = 1.69, D = 0.208, Q_P = 0.38 (computed; the data sheet gives no worked example)",
+   "method": "text",
+   "note": "g_CS is not given numerically"
+  },
+  "compensation": {
+   "expr": "A_O(s) = A_VO*(1 + s*R_C*C_C)/(s**2*R_O*C_O*R_C*C_C + s*(R_O*C_C + R_O*C_O + R_C*C_C) + 1), A_VO = G_m*R_O; f_PLF = 1/(2*pi*R_O*C_C), f_PHF = 1/(2*pi*R_O*C_O) (as printed; poles valid for C_C >> C_O), f_Z = 1/(2*pi*R_C*C_C)",
+   "src": "ds",
+   "loc": "Section 7.2 Equations 14-18",
+   "check": "no numeric values for G_m, R_O, C_O, R_C, C_C are published",
+   "method": "text"
+  },
+  "inductor_selection": {
+   "expr": "dI_L = (V_IN - V_OUT)/L*T_ON = V_OUT/L*T_OFF; L_MIN = V_OUT/dI_L,MAX*(1 - D_MIN)/F_SW with dI_L 20-40 % of I_OUT; keep 0.4 <= Q_P <= 1.33 (sub-harmonic stability); I_L,PK = I_OUT + dI_L/2 below the current limit",
+   "src": "ds",
+   "loc": "Section 8.4.2 Equations 36-39",
+   "check": "VOUT 5 V, VIN max 38 V, 1.5 A, 30 % ripple, 400 kHz: L_MIN = 5/0.45*(1 - 0.132)/400 kHz = 24 uH (computed; evaluation board uses 33 uH)"
+  },
+  "output_capacitor": {
+   "expr": "dV_OUT = ESR*dI_L,MAX + dI_L,MAX/(8*C_OUT*F_SW); C_OUT,min,ripple = dI_L,MAX/(8*dV_OUT*F_SW); for the internal compensation C_OUT,BW,min = 4.02/((F_SW/10)*V_OUT) and C_OUT,BW,MAX = 0.48e-3/V_OUT (farads)",
+   "src": "ds",
+   "loc": "Section 8.4.3 Equations 40-43",
+   "check": "400 kHz, 5 V: C_OUT,BW,min = 20.1 uF, C_OUT,BW,MAX = 96 uF (computed; Table 2 uses 22 uF)"
+  },
+  "input_capacitor": {
+   "expr": "I_RMS = I_OUT*sqrt((1 - D/eta)*D/eta) (maximum I_OUT/2 at D = 0.5, eta = 1); D_MAX,MIN = (V_OUT + dV_LS)/(V_IN,MIN,MAX + dV_LS - dV_HS); C_IN,min = I_OUT/(4*V_PP,MAX*F_SW) at D = 0.5",
+   "src": "ds",
+   "loc": "Section 8.4.1 Equations 30-35",
+   "check": "1.5 A, V_PP 0.05*38 V = 1.9 V, 400 kHz: C_IN,min = 0.49 uF (computed; Table 2 uses 10 uF)"
+  },
+  "losses": {
+   "expr": "P_COND = R_DSON_HS*I_OUT**2*D + R_DSON_LS*I_OUT**2*(1 - D) (raise R_DSON 20 % for temperature); P_SW = V_IN*I_OUT*T_SW*F_SW, T_SW = 30 ns; P_Q = V_IN*I_Q,MAX with I_Q = 3 mA; T_J = T_A + R_thJA*(P_COND + P_SW + P_Q)",
+   "src": "ds",
+   "loc": "Section 11 Equations 44-49",
+   "check": "24 V to 5 V, 1.5 A, D 0.21, R_DSON x1.2: P_COND = 0.21*0.473 + 0.79*0.338 = 0.366 W, P_SW = 0.432 W, P_Q = 0.072 W, total 0.87 W, 65 C/W gives +57 C (computed)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "masking_time_ns",
+   "reason": "high-side masking time T_MASKHS appears in Equation 5 but is not given"
+  },
+  {
+   "key": "current_sense_gm",
+   "reason": "g_CS (current-sense transconductance) and the error amplifier G_m, R_O, C_O, R_C, C_C are not given numerically"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor model checked: www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92) on 2026-12-18; the data sheet names none"
+  }
+ ],
+ "notes": [
+  "Synchronous NMOS/NMOS buck, peak current mode at a fixed 400 kHz with internal type-II compensation; a capacitor across R1 (10 pF on the evaluation board) adds phase margin.",
+  "This N (LNM) part is forced PWM at all loads (constant frequency, sinks current down to the -1.5 A reverse limit) and accepts an external clock on EN/CLKIN; the C (LCM) parts skip at 0.35 A peak and draw 20-60 uA.",
+  "Current protection is constant-current (not hiccup): pulse-by-pulse peak limit on the high side and valley limit on the low side, so extreme duty cycles stay protected; in a short the low side holds the switch off until the current falls below the valley limit (pulse skipping). Figures 22-23 show short-circuit start and persistent short.",
+  "Peak limit depends on slope contribution: 2.0 A min (no slope) down to 1.55 A min (full slope, high duty); limits tested statically (note 1).",
+  "UVLO acts on VCC (internal 3.3 V LDO), not directly on VIN: rising 2.3-3.3 V, falling 2.15-3.15 V. EN has a 0.5 V wake-up and a 1.2 V start threshold (1.0 V falling); a VIN divider on EN sets the power-up/down voltages (Equations 25-26).",
+  "OVP at 120 % of VREF: LCM parts turn the low side on to discharge COUT down to the -1.5 A limit; LNM parts regulate with valley sinking.",
+  "Inductor upper bound: Q_P between 0.4 and 1.33 for the fixed internal slope (I_SLOPE 1 A x fSW).",
+  "Thermal shutdown 165 C, restart about 30 C lower, then a new soft start. RthJA 65 C/W on the 2-layer demo board.",
+  "Section 11 text says \"the path through the exposed pad\" conducts most heat, but the SO 8L package (Table 10, Figure 48) has no exposed pad; probably text carried over from a sibling data sheet.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C3192320",
+   "library": "extended",
+   "count": 436,
+   "url": "https://jlcpcb.com/partdetail/C3192320",
+   "retrieved": "2026-12-18",
+   "note": "L6981NDR SO-8"
+  }
+ ]
+}
