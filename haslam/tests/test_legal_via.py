@@ -220,3 +220,18 @@ def test_elastic_widths_inside_the_rules(tmp_path):
 def test_placement_estimates_use_the_laid_width(tmp_path):
     from haslam.place.escape_band import _track_and_clearance
     assert _track_and_clearance(load(_fixture(tmp_path, min_track_width=0.3))) == (0.3, 0.2)
+
+
+def test_stage_escape_tracks_take_the_board_minimum(tmp_path):
+    """healthypi-6 display: an elastic stage's escape tracks were drawn at a fixed 0.15 mm (elastic.escape.TRACK_W)
+    under the board's 0.1524 mm minimum. They take the net's resolved minimum."""
+    from haslam.elastic import io
+    from test_elastic_stages import STAGE, _stage_body
+    spec = dict(STAGE, copper=STAGE["copper"] + [
+        {"net": "GND", "layers": ["F.Cu"], "outline": [[-3, -2], [-0.5, -2], [-0.5, 0.4], [-3, 0.4]],
+         "holes": [[[-2.2, -1.2], [-0.8, -1.2], [-0.8, -0.4], [-2.2, -0.4]]], "priority": 0, "kind": "fill"}])
+    d = io.load(str(_fixture(tmp_path, min_track_width=0.2)), modules=[spec])
+    b = _stage_body(d)
+    assert "U1.1" in b.stage["escape"]["escaped"]
+    tracks = [t for t in b.module_tracks if t[0] == "SIG1"]
+    assert tracks and all(t[2] == pytest.approx(0.2) for t in tracks)
