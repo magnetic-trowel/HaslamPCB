@@ -872,7 +872,11 @@ def _reach(pad, cop, layer, items, info, window):
     win = box(*window)
     ncs = info.get("netclasses") or {}
     nc = ncs.get(((info.get("nets") or {}).get(net) or {}).get("netclass") or "Default") or ncs.get("Default") or {}
-    via_r = max(float(nc.get("via_diameter") or 0.0), float((info.get("settings") or {}).get("min_via") or 0.0), 0.3) / 2
+    st = info.get("settings") or {}
+    # the via haslam lays (route.constraints.via_choice): the class via raised to the board's minimum via, and to
+    # its minimum hole plus two minimum rings (a class via under them is not what is laid)
+    legal = float(st.get("min_drill") or 0.0) + 2 * float(st.get("min_annular") or 0.0)
+    via_r = max(float(nc.get("via_diameter") or 0.0), float(st.get("min_via") or 0.0), legal, 0.3) / 2
     obst, own, raw = [], [], []
     for it in items:
         if it.kind == "corridor" or (it.kind == "keepout" and it.vias_only):

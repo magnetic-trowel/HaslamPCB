@@ -388,6 +388,8 @@ def db(restore=False):
             c.execute(f"ALTER TABLE jobs ADD COLUMN {col} REAL DEFAULT 0")
     if "pid_start" not in have:     # when the job's process started (host.pid_is)
         c.execute("ALTER TABLE jobs ADD COLUMN pid_start INTEGER")
+    if "scope" not in have:         # the systemd scope unit the daemon started the job in ("" none; host.job_cgroup)
+        c.execute("ALTER TABLE jobs ADD COLUMN scope TEXT")
     c.execute("CREATE INDEX IF NOT EXISTS jobs_session ON jobs(session)")
 
     return c

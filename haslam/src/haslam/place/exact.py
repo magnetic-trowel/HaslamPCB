@@ -1606,6 +1606,11 @@ def channel_track_clr(P):
     nc = (getattr(rules, "netclasses", None) or {}).get("Default") if rules is not None else None
     track = float(getattr(nc, "track_width", 0.0) or (rules.track_min if rules and rules.track_min else 0.2))
     clr = float(getattr(nc, "clearance", 0.0) or P.clr_min or 0.2)
+    if rules is not None and isinstance(getattr(P.board, "nets", None), dict) and hasattr(P.board, "stackup"):
+        # the Default width as the routers lay it (haslam.route.legal_via: inside the board's resolved limits)
+        from haslam.route.legal_via import BoardVias
+        lv = BoardVias.of(P.board)
+        track, clr = lv.track("", opt=track)[0], max(clr, lv.clearance(""))
     return track, clr
 
 

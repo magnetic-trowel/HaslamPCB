@@ -427,7 +427,8 @@ class Space:
             return (v.diameter, v.drill)
         except KeyError:
             s = self.settings
-            return (max(s.get("min_via", 0.6) or 0.6, 0.6), max(s.get("min_drill", 0.3) or 0.3, 0.3))
+            d = max(s.get("min_drill", 0.3) or 0.3, 0.3)
+            return (max(s.get("min_via", 0.6) or 0.6, 0.6, d + 2 * (s.get("min_annular", 0.0) or 0.0)), d)
 
     def same_net_via_pitch(self, net):
         key = ("pitch", net)

@@ -16,6 +16,7 @@ from shapely.ops import unary_union
 from haslam import hazards as H
 from haslam.board import kicad_file as K
 from haslam.route.critical_recheck import pad_poly
+from haslam.board.geom import arc_points
 
 from . import grids as G
 from .rules import BoardRules
@@ -39,14 +40,25 @@ def _pad_layers(pad, copper):
     return ls
 
 
-def pad_copper(board, copper):
-    """[(geom, layer, net, fi, label, item kind)] of every copper pad."""
+def _npth_copper(pad):
+    """An NPTH pad has copper when its pad is larger than its hole (KiCad's PAD::IsOnCopperLayer: a round or oval
+    NPTH pad no larger than its hole, centred on it, has none); that ring belongs to no net."""
+    if pad.shape not in ("circle", "oval") or tuple(pad.offset or (0.0, 0.0)) != (0.0, 0.0):
+        return True
+    hx, hy = pad.slot if pad.slot else (pad.drill, pad.drill)
+    return not (pad.size[0] <= hx and (pad.shape == "circle" or pad.size[1] <= hy))
+
+
+def pad_copper(board, copper, off_board=False):
+    """[(geom, layer, net, fi, label, item kind)] of every copper pad (an NPTH pad's ring too, with no net), of the
+    footprints on the board; off_board: also those a placement task has staged off it (their own pads keep their
+    spacing wherever they are placed)."""
     out = []
     for fi, fp in enumerate(board.footprints):
-        if not fp.on_board:
+        if not fp.on_board and not off_board:
             continue
         for k, pad in enumerate(fp.pads):
-            if pad.kind == "np_thru_hole":
+            if pad.kind == "np_thru_hole" and not _npth_copper(pad):
                 continue
             for l in _pad_layers(pad, copper):
                 try:
@@ -58,19 +70,26 @@ def pad_copper(board, copper):
     return out
 
 
-def track_copper(board, copper):
+def track_copper(board, copper, locked_only=False):
+    """[(geom, layer, net, None, label, item kind)] of the board's tracks and vias; locked_only: only the locked
+    ones, the copper a routing task keeps (haslam.route.bridge exports them as fixed wiring; unlocked tracks and
+    vias are wiring the router may rip up and lay again)."""
     out = []
-    for t in board.tracks:
-        if t.layer not in copper:
+    for ti, t in enumerate(board.tracks):
+        if t.layer not in copper or (locked_only and not t.locked):
             continue
-        pts = [t.start, t.mid, t.end] if t.mid is not None else [t.start, t.end]
+        # an arc as its polyline within TOL (inscribed: on the concave side it comes at most TOL closer to copper
+        # than the arc, which the gap test allows); its three points as two chords would cut the corner
+        pts = arc_points(t.start, t.mid, t.end, tol=TOL) if t.mid is not None else [t.start, t.end]
         g = LineString(pts).buffer(t.width / 2) if pts[0] != pts[-1] else Point(t.start).buffer(t.width / 2)
-        out.append((g, t.layer, t.net, None, f"track {t.net}", "track", None))
-    for v in board.vias:
+        out.append((g, t.layer, t.net, None, f"track {t.net}", "track", ti))
+    for vi, v in enumerate(board.vias):
+        if locked_only and not v.locked:
+            continue
         g = Point(v.x, v.y).buffer(v.size / 2)
         for l in v.layers:
             if l in copper:
-                out.append((g, l, v.net, None, f"via {v.net}", "via", None))
+                out.append((g, l, v.net, None, f"via {v.net}", "via", vi))
     return out
 
 
@@ -108,14 +127,28 @@ def _cmax(br):
     return max(cs) + TOL
 
 
+def _kicad_skips(board, A, B):
+    """Pairs of pads KiCad's copper clearance test leaves out (PAD::SameLogicalPadAs, net ties, jumpers): pads of
+    one footprint with the same number (connected by definition, a no-net mounting hole's ring and its pads too),
+    or in one of its net-tie or jumper pad groups."""
+    if A[5] != "pad" or B[5] != "pad" or A[3] is None or A[3] != B[3]:
+        return False
+    fp = board.footprints[A[3]]
+    na, nb = fp.pads[A[6]].number, fp.pads[B[6]].number
+    if na and na == nb:
+        return True
+    return any(na in g and nb in g for g in (getattr(fp, "net_ties", None) or []) + (fp.jumpers or []))
+
+
 def _gaps(br, board, items, keep):
     """[(gap, required, a, b)] of the pairs `keep(a, b)` allows, of different nets, closer than the rules
-    require (gap 0: touching)."""
+    require (gap 0: touching). Copper of no net (an NPTH pad's ring, a pad with no net) differs from every other
+    item, another of no net too, as in KiCad's DRC."""
     out = []
     cmax = _cmax(br)
     for a, b in _close_pairs(items, cmax):
         A, B = items[a], items[b]
-        if not A[2] or not B[2] or A[2] == B[2] or not keep(A, B):
+        if (A[2] and A[2] == B[2]) or not keep(A, B) or _kicad_skips(board, A, B):
             continue
         gap = A[0].distance(B[0])
         req = br.clearance(_item(br, board, A), _item(br, board, B), A[1])
@@ -148,14 +181,38 @@ def _relax(br, rule, value, param, **extra):
     return r
 
 
+def _uuid(board, it):
+    """The uuid the board file gives a copper item ('' when it has none)."""
+    kind, k = it[5], it[6]
+    if kind == "pad":
+        return board.footprints[it[3]].pads[k].uuid
+    return (board.tracks if kind == "track" else board.vias)[k].uuid if k is not None else ""
+
+
+def _sev(board, gs):
+    """The severity of pairs of copper the task fixes relative to each other. Such a violation is in the input by
+    construction, so KiCad's DRC of the input lists it, and a scorer that takes the input's violations off an
+    output's (haslambench score 16: the same type between the same items by uuid) counts none of them against a
+    layout. They are reported (warn), not a stop: no layout removes them, and for a user's board they are a defect
+    to fix in the source, not a reason to refuse the run. They block only where that match cannot exist: an item
+    without a uuid in the file (KiCad gives it a new one at every load). Where a DRC report stops listing a type at
+    its cap, the scorer records what it cannot inherit itself (haslambench score.blocking_errors)."""
+    return "block" if any(not _uuid(board, g[2]) or not _uuid(board, g[3]) for g in gs) else "warn"
+
+
 def spacing_findings(br, board, movable):
     """Check 1 and 4: different-net copper fixed relative to each other, closer than the clearance or touching."""
     copper = br.copper
-    items = pad_copper(board, copper) + track_copper(board, copper)
+    items = pad_copper(board, copper, off_board=True) + track_copper(board, copper, locked_only=True)
+    off = {fi for fi, fp in enumerate(board.footprints) if not fp.on_board}
 
     def fixed(A, B):
-        return (A[3] is not None and A[3] == B[3]) or ((A[3] is None or A[3] not in movable) and
-                                                         (B[3] is None or B[3] not in movable))
+        # a footprint's own pads are fixed to each other wherever it is (a placement task stages its parts off
+        # the board); between parts, only where both are on the board and neither moves
+        if A[3] is not None and A[3] == B[3]:
+            return True
+        return (A[3] is None or (A[3] not in movable and A[3] not in off)) and \
+            (B[3] is None or (B[3] not in movable and B[3] not in off))
     gaps = _gaps(br, board, items, fixed)
     out = []
     touch_fp = [g for g in gaps if g[0] <= TOL and g[2][3] is not None and g[2][3] == g[3][3]]
@@ -177,7 +234,7 @@ def spacing_findings(br, board, movable):
     if touch_fp:
         refs = sorted({board.footprints[g[2][3]].ref for g in touch_fp})
         out.append(finding(
-            "footprint_pads_overlap", "block", "data",
+            "footprint_pads_overlap", _sev(board, touch_fp), "data",
             f"{len(touch_fp)} pair(s) of pads of different nets overlap inside one footprint ({', '.join(refs[:6])}"
             f"{'...' if len(refs) > 6 else ''}): a short in the footprint itself, typically an import defect "
             f"(a converted footprint whose pads were placed on top of each other). No layout can separate them.",
@@ -185,7 +242,7 @@ def spacing_findings(br, board, movable):
             fix="correct the footprint (pad positions or layers) or its pads' nets in the source; then check again"))
     if touch_in:
         out.append(finding(
-            "input_short", "block", "electrical",
+            "input_short", _sev(board, touch_in), "electrical",
             f"{len(touch_in)} pair(s) of fixed copper items of different nets already touch in the input (parts the "
             f"task does not move, or copper it keeps): a short no routing removes.",
             objs(touch_in), dict(pairs=len(touch_in), where=where(touch_in)),
@@ -206,13 +263,15 @@ def spacing_findings(br, board, movable):
             relax.append(_relax(br, "clearance", _um(v), "space", scope=f"inside footprint {ref}",
                                 kicad=f"(rule \"{ref} pads\" (condition \"A.Reference == '{ref}' && B.Reference == '{ref}'\") "
                                       f"(constraint clearance (min {_um(v)}mm)))"))
-        sev = "block" if counted else "info"
+        sev = _sev(board, close) if counted else "info"
         out.append(finding(
             "pad_spacing_below_clearance", sev, "manufacturing",
             f"{len(close)} pair(s) of fixed copper items of different nets are closer than the clearance the rules "
             f"require (up to {req:.3f} mm): gaps from {gmin:.4f} mm, median {gmed:.4f} mm"
             + (f"; {len(intra)} of them inside one footprint" if intra else "")
-            + (". Whatever the router does, KiCad's DRC reports them; under these rules the board cannot pass."
+            + (". Whatever the router does, KiCad's DRC reports them; under these rules the board cannot pass"
+               + (" (fixed in the input, so the input's own DRC has them too: a scorer that takes the input's "
+                  "violations off counts none against a layout)" if sev == "warn" else "") + "."
                if counted else ". The project does not count clearance as an error, so they do not fail its DRC."),
             objs(close), dict(pairs=len(close), min_gap=round(gmin, 4), median_gap=round(gmed, 4),
                               required=round(req, 4), inside_one_footprint=len(intra), where=where(close),

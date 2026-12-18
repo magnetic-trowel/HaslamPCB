@@ -612,6 +612,18 @@ def layer_names(dsn_tree, copper):
 # new order (translate.permute), so a round that repeats a level is a new attempt; the loop
 # stops after FAILS rounds in a row that were not better (on A+B no fourth round in a row
 # ever improved a board).
+# The loop's first step, round 0 (KiCad's DRC of the routed board and its reading: the report every later stage
+# reuses), as a stage need (coef, feature, exponent, q95 of measured / fit): fitted 2026-12-17 on 1,756 runs (bridge
+# and the joint flow's first bridge in haslamres, 34-4,760 pads), from the router's line to round 0's in the log
+ROUND0_NEED = (0.2927, "pads", 0.490, 2.10)
+
+
+def round0_need(pads):
+    """Seconds of budget the repair loop's round 0 needs on a board of `pads` pads."""
+    coef, _feature, exp_, q = ROUND0_NEED
+    return coef * max(1.0, float(pads)) ** exp_ * q
+
+
 LEVELS = ("items", "nets", "region", "free")   # "region" only with opts region_level (experimental)
 FAILS = 2
 REGION_TUBE = (2.0, 4.0)   # mm each side of an open connection's straight line: the "region" level's rip-up,

@@ -89,6 +89,14 @@ attempts may be split over several jobs (`--method ID@N`); each job runs only it
 attempts 0..k-1, so the job gives every other attempt a stand-in `attempt.json` (status `other_job`) that
 haslambench's resume skips.
 
+A task's id is the hash of one recipe, built by `task_recipe` alone (the board file's sha256, the harness's task spec,
+the kind, KiCad, the corpus's `dru_fix` and the experiment's constraint override): the experiment that looks for runs
+and the job that stores them name the task the same way (`tests/test_task_identity.py` fails on a second construction).
+`haslamres exp submit` (also with `--dry-run`) predicts, for every board and every task its job would prepare, the
+recipe from the corpus row, the experiment's rule changes, the preparing harness's task spec and this host's KiCad, and
+refuses to queue anything if one is not the task the experiment counts (naming board, kind and differing field). Right
+after preparing, a job compares the tasks it actually prepared the same way and stops before any method runs.
+
 ## Commands
 
 ```bash
@@ -333,7 +341,7 @@ methods that are queued. Size the job's `--cpus` and `--mem` from the smoke's me
 ## Per board job
 
 1. **Preflight.** KiCad's Python must import pcbnew. If it can't, the job exits 75 and haslamq retries it; this is an infrastructure failure, not a board result.
-2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
+2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of its recipe (`task_recipe`: board file sha256, task spec, kind, KiCad, `dru_fix`, constraint override). The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
 3. **Run.** Every missing method runs in one `haslambench run` (built-in adapters, interleaved) or one run per `--command` method. The human layout (the `reference` method) is scored once per board. The haslambench score becomes the run's DRC evaluation.
 4. **Physics.** `physics_board.py` runs haslam's routed module physics on each new run's scored board. The brief is built from the task input, so module ids pair with the human run.
 5. **Archive.** Run folders are written atomically, with bug records. If another experiment's job wrote the same run meanwhile, the first one is kept.

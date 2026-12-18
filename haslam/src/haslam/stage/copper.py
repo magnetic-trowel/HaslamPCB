@@ -106,8 +106,8 @@ def _track_geom(t):
 
 def net_clearance(board, net, local=0.0):
     """KiCad's clearance of an item of `net`: its local override (a pad's or footprint's clearance, when set) else its
-    net class's clearance (Default for no net), never below the board's minimum clearance. Custom .kicad_dru rules
-    are not evaluated here (KiCad's DRC judges them)."""
+    net class's clearance (Default for no net), never below the board's minimum clearance, raised by custom .kicad_dru
+    rules that name the net or its class (a rule on both items' nets together is KiCad's DRC's to judge)."""
     r = board.rules
     if r is None:
         return float(local or 0.0)
@@ -119,6 +119,10 @@ def net_clearance(board, net, local=0.0):
             nc = (r.netclasses or {}).get(board.nets[net].netclass)
         nc = nc or (r.netclasses or {}).get("Default")
         c = float(nc.clearance) if nc is not None and nc.clearance is not None else 0.0
+        if isinstance(getattr(board, "nets", None), dict):
+            # custom rules that name this net or its class (haslam.route.legal_via.BoardVias.clearance)
+            from haslam.route.legal_via import BoardVias
+            c = max(c, BoardVias.of(board).clearance(net))
     return max(c, float(r.clearance or 0.0))
 
 
@@ -1407,12 +1411,18 @@ def _remove_zones(path_in, path_out, uuids):
 
 
 def _via_spec(board, net):
+    """(via diameter, drill, clearance) of `net`'s vias in a stage module."""
     r = board.rules
     nc = None
     if r is not None and board.nets.get(net) is not None:
         nc = (r.netclasses or {}).get(board.nets[net].netclass)
     size = (nc.via_diameter if nc and nc.via_diameter else None) or max(0.6, (r.via_min if r else 0) or 0)
     drill = (nc.via_drill if nc and nc.via_drill else None) or max(0.3, (r.via_drill_min if r else 0) or 0)
+    if r is not None:
+        # the via the board's rules allow (haslam.route.legal_via): the class via where legal, else the smallest
+        # legal via no smaller than it; a class via under the board's minimum hole or ring is a DRC error per via
+        from haslam.route.legal_via import BoardVias
+        size, drill = BoardVias.of(board).via(net, (size, drill))
     clr = (nc.clearance if nc and nc.clearance else None) or max(0.2, (r.clearance if r else 0) or 0)
     return size, drill, clr
 
@@ -1420,12 +1430,20 @@ def _via_spec(board, net):
 
 
 def _track_spec(board, net):
+    """(track width, clearance) of `net`'s tracks in a stage module."""
     r = board.rules
     nc = None
     if r is not None and board.nets.get(net) is not None:
         nc = (r.netclasses or {}).get(board.nets[net].netclass)
     w = (nc.track_width if nc and nc.track_width else None) or max(0.2, (r.track_min if r else 0) or 0)
     clr = (nc.clearance if nc and nc.clearance else None) or max(0.2, (r.clearance if r else 0) or 0)
+    if r is not None:
+        # as the routing plan sizes them (haslam.route.legal_via): the class width clamped into the board's resolved
+        # [min, max] (board setup, custom rules); the clearance never under the board minimum or a custom rule
+        from haslam.route.legal_via import BoardVias
+        lv = BoardVias.of(board)
+        w = lv.track(net, opt=w)[0]
+        clr = max(clr, lv.clearance(net))
     return w, clr
 
 

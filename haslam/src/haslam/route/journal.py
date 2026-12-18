@@ -609,6 +609,10 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
     def left():
         return 3600.0 if deadline is None else deadline - clock_now()
 
+    # one KiCad DRC of this board (drc.need_s: the fitted DRC rates at their largest per-board ratio): a probe round
+    # starts only with that much left, and a DRC started gets at least that long
+    one = drc.need_s(input_board)
+
     def check(text, tag, fresh=False):
         d = wd / tag
         staged = drc.stage_board(input_board, project_board, d)
@@ -616,7 +620,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
             staged.write_text(text, encoding="utf-8")
         runs[0] += 1
         kw = dict(cache=False) if fresh else {}
-        return run(staged, d / "drc.json", timeout=max(10, left() - 5), **kw)
+        return run(staged, d / "drc.json", timeout=max(one, left()), **kw)
 
     reused = base_report is not None
     base = [base_report if reused else check(None, "in")]
@@ -665,7 +669,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
         got = None
         queue = [("stage", [i for i in jr.ids(s) if i in cands]) for s in jr.stages()]
         k = 0
-        while queue and probes[0] < limit and not (left() <= 20 and res.setdefault("time_limited", True)):
+        while queue and probes[0] < limit and not (left() <= one and res.setdefault("time_limited", True)):
             level, group = queue.pop(0)
             if not group:
                 continue
@@ -717,7 +721,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
         deferred, grown = [], False
         k = 0
         while (queue or (deferred and grown)) and probes[0] < limit \
-                and not (left() <= 20 and res.setdefault("time_limited", True)):
+                and not (left() <= one and res.setdefault("time_limited", True)):
             if not queue:
                 # entries waiting for something they built on that was admitted since
                 queue, deferred, grown = [sum(deferred, [])], [], False
@@ -760,7 +764,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
     rep, worse = judged(allids, "out")
     res["worse_full"] = dict(worse)
     if worse and not known_noise and any(t != "unconnected" for t in worse) \
-            and not (left() <= 30 and res.setdefault("time_limited", True)):
+            and not (left() <= one and res.setdefault("time_limited", True)):
         # a type looks worse: is it noise? A second run of the input, no cache, with its routing items
         # moved to the end of the file as every output has them: a check KiCad stops at its error limit
         # (199) reports a different subset when the items come in another order (cm4-carrier's track_width)
@@ -785,8 +789,8 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
         # attribution: the entries the new violations name, else near them, and their dependants
         kept = set(allids)
         for near in (1.0, 2.5):
-            if probes[0] >= budget or left() < 20:
-                if left() < 20:
+            if probes[0] >= budget or left() < one:
+                if left() < one:
                     res["time_limited"] = True
                 break
             new = diff(base[0], rep, jr.ancestry(kept), noise)

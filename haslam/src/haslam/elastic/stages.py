@@ -264,7 +264,7 @@ COPPER_TOL = 0.02     # mm: a stage's filled copper is simplified this much (KiC
 OUTLINE_GROW = 0.05   # mm: the body outline is grown, then simplified by the same, so it never shrinks
 
 
-def attach(body, spec, copper_names, notes, net_refs=None):
+def attach(body, spec, copper_names, notes, net_refs=None, limits=None):
     """Ports, keep areas and stage facts of a stage spec on its module body (module docstring)."""
     from shapely.geometry import MultiPolygon
     name = body.name
@@ -362,10 +362,10 @@ def attach(body, spec, copper_names, notes, net_refs=None):
             (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed,
              body.stage["ports"]) = (list(snap[0]), list(snap[1]), snap[2], list(snap[3]), set(snap[4]), list(snap[5]))
             er = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
-                                first=first)
+                                first=first, limits=limits)
             if er["failed"]:      # again, for the pins left, with the pins' walls a raster cell thinner
                 e2 = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
-                                    tight=True, first=first)
+                                    tight=True, first=first, limits=limits)
                 er = dict(escaped=er["escaped"] + e2["escaped"], failed=e2["failed"], tight=e2["escaped"],
                           joined=(er.get("joined") or []) + (e2.get("joined") or []),
                           cut_mm2=round(er["cut_mm2"] + e2["cut_mm2"], 3))
