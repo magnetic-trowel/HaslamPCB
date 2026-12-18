@@ -38,13 +38,31 @@ The study runs both holdouts and the exhaustive audit. For a separate solve dire
 
 Use the same request, check and solve commands as for buck. Set the request topology to `boost`, `buck_boost` or `auto` (unconstrained M15 family only). Select the parts and applications snippets from catalog.json for TPS61088, TPS55340 or LTC3119. Provide the full-load line range and setpoint, common return and current or power. Other load levels and unmodeled hard requirements must remain blocked. The catalog distinguishes three levels of evidence.
 
-- Controller and component entries with packet references are eligible only in their recorded research domain. M15 uses sourced operating ranges, nominal switch resistances, reference voltages and current-limit facts. Its module has six abstract connections and is unsuitable for fabrication.
+- Controller and component entries with packet references are eligible only in their recorded research domain. M15 uses sourced operating ranges, nominal switch resistances, reference voltages and current-limit facts. M15b uses controller lands and research support circuits. The application digest has changed. Regenerate old packets with current catalog references. Fabrication remains blocked.
 - The 49 entries under leads are searchable as screening data. Use `python converter.py lookup AP63203WU-7 --detail` to see the manufacturer source, conditions and library names. `python converter.py lookup SY7208` shows the suffix issue. Ten ambiguous names have explicit gaps. A family name, file prefix or board frequency is insufficient for approving a pinout. Source updates invalidate old research kits.
 - Only the model bindings in the reviewed catalog authorize a solver. The M14 controllers retain their original buck networks. A boost rectifier, charger, LED driver, gate driver or motor bridge must never be inferred from a family-level voltage rating alone.
 
 For M15 the default preferred widths range from 0.35 through 2.4 mm. Traces can neck down to 0.2 mm around obstacles and at escapes. `--widths 0.6 1.2 2.4` supplies preferred widths. `--pours auto` explores bare tracks and local ground, input or output copper. Use `--pours on` or `--pours off` to force or exclude pours. The same options apply to evolved integrated buck layouts, whose pours are ground only. Buck regression controls remain unchanged. The discrete buck requires its return corridor.
 
-Reproduce the two full-load experiments and direct replays from this directory with a new STUDY directory. The first command uses the same stage compiler and evolution as solve with all applicable M15 cards. Set NGSPICE to the ngspice console executable and restrict BLAS to a single thread.
+M15b is the default for boost and buck_boost. Use a fresh STUDY directory. NGSPICE may point to the ngspice console binary. Each output has raw objective fronts, operating_fronts, a recommendation when available, alternatives.csv, completed control diagnostics and candidate KiCad boards. The raw winner can fail the operating screen. Inspect recommendation before using efficiency.json or efficiency.kicad_pcb. An empty recommendation means no fully checked candidate passed the modeled limits.
+
+```text
+python pipeline15b.py STUDY 120 4
+python audit15b.py 3 STUDY/boost STUDY/crossing
+python sweep15.py STUDY/boost 2 768
+python sweep15.py STUDY/crossing 2 768
+python bench15.py --devices STUDY/boost STUDY/crossing
+python spice15.py STUDY/boost 2048 b00116 b00057
+python spice15.py STUDY/crossing 2048 b00139
+python check15b.py STUDY/boost b00116 b00057
+python check15b.py STUDY/crossing b00139
+python spectral15b.py STUDY/boost b00116 b00057
+python spectral15b.py STUDY/crossing b00139
+```
+
+The study uses seed 151507 and deliberately includes TPS61088 trials above the recommended inductance as negative controls. Normal solve jobs exclude those before routing. Verify IDs in the new result before spot checks. The audit writes .cold files and checks both raw and operating fronts. Read the [scope and evidence](../../../docs/research/physics/converter-synthesis.md#m15b-controller-packages-and-electrothermal-feedback) before interpreting results.
+
+Reproduce the historical M15a six-terminal control separately in a fresh directory.
 
 ```text
 python search15.py STUDY 200 4

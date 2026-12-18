@@ -168,8 +168,9 @@ A separate serial comparison alternated which solver ran first on each saved boa
 ## M15. Prove topology independence
 
 - [x] M15a. Add diode boost, synchronous boost and noninverting four-switch CCM power stages to the converter interface, placement, routing, copper extraction, heat analysis and evolutionary search. Preserve M14b buck applications and compare all three new families against independently netlisted circuits.
-- [ ] Qualify real packages and full application circuits including mode selection, frequency, current limiting, compensation, bias, protection, gate drive and bootstrap. Replace the research module only with verified pin maps, support values, land patterns and manufacturer constraints. Extend the port model to dispersed banks, broadband edge currents, calibrated switching losses and iterated temperature feedback.
-- [ ] Model startup, DCM, light load, dropout and reverse current beyond the current rejection guards. Validate actual controller transitions, hysteresis, stability and transients. Compare overlapping architectures at fixed budget.
+- [x] M15b. Implement controller land patterns, compensation, averaged startup, broadband copper loss and iterated thermal feedback. Replay raw and operating fronts.
+- [ ] Qualify support components, dispersed banks, paste, thermal vias and package parasitics. Close the broadband voltage feedback loop and calibrate switching losses.
+- [ ] Validate actual startup, DCM, light load, dropout, protection, controller transitions, hysteresis, stability and reverse current. Compare overlapping architectures at fixed budget.
 - [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
 
 ### M15a implementation and evidence
@@ -209,6 +210,53 @@ The direct control reimports board files, checks the copper and DRC, solves elec
 The independent ngspice deck realizes the five-port with current sensing and dependent voltage sources, separate switches, a forward drop for the CCM rectifier and a constant-current load. It uses the extracted network, duty and periodic starting point. Compare the fourth cycle. One sample per board cycles through line and stress, with the maximum step set to one period divided by 768. Across 400 decks the maximum discrepancies were 0.325 µV mean output, 0.206 µV ripple, 2.10 µA peak current and 27.1 µW conduction loss. All 3,234 boost and 1,330 bridge like-condition pairs agreed on conduction loss, ripple and peak direction. Additional 2,048-step checks covered all conditions on both winners and a diode example. SPICE does not verify the extraction itself, edge-loss estimate, controller, thermal model or entire front. The full four-switch replay included 1,533 boost, 677 crossing and 590 buck points.
 
 Population timings were collected under variable concurrent load. The three-round serial benchmark alternated search and direct order on the first retained and skipped examples per pour category. It excludes routing and initial compilation. The solver gains were 1.04× and 1.06×. The switching calculations alone took 0.62 vs 0.81 s and 1.78 vs 2.23 s. Geometry, KiCad and heat dominate. Prioritize incremental field and thermal updates and repeat at matched wall budgets.
+
+### M15b. Controller packages and electrothermal feedback
+
+The default step-up and crossing search now uses [package-specific circuits](../../../tools/research/converter/package15b.py). The [commands](../../../tools/research/converter/README.md#boost-and-buck-boost-synthesis), [numerical audit](converter-m15b-audit.json) and [per-layout ledger](converter-m15b-ledger.csv) cover the same full-load specifications as M15a. Each application digest binds the package, pin functions and nets, power terminals, land geometry and control assumptions. Regenerate stale reference-stage packets. These are research designs with release disabled.
+
+| Controller | Copper and support network | Averaged control inputs |
+| --- | --- | --- |
+| [TPS61088RHLR](https://www.ti.com/lit/ds/symlink/tps61088.pdf) | [RHL0020A](https://www.ti.com/lit/ml/qfnd077n/qfnd077n.pdf), 20 leads, composite PGND paddle, PWM strap, boot, bias, current limit and FSW to SW | 190 uS, effective 12.5 A/V, 22 nF charged at 5 uA. Flag effective inductance above 10 uH and estimated U1 above 125 deg C. |
+| [TPS55340PWP](https://www.ti.com/lit/ds/symlink/tps55340.pdf) | PWP0014K, 14 leads and exposed ground, external rectifier, SYNC low, frequency resistor | 360 uS, simplified 15 mohm sense conversion, 22 nF charged at 6 uA to 1.8 V to release current clamp. U1 limit 150 deg C. |
+| [LTC3119EFE](https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf) | FE 28 leads and exposed ground, two bootstrap loops, SVCC, MPPC disabled, PWM high, RUN divider and PGOOD pull-up | 120 uS, effective 10.8 A/V, 6 ms reference ramp. E-grade operating limit 125 deg C. |
+
+Controller lands follow the manufacturer drawings with rectangular approximations. Repeated contacts share a package node. The field solve determines their current distribution. The board check matches each rectangle including the paddle extensions, refills pours and rejects opens or DRC violations other than library lookup warnings. The shared passive footprints and values are provisional. A purchasable support BOM, package inductance, paste apertures, mask, thermal vias, assembly, divider loading and noise-sensitive routing still require review.
+
+**Control model.** The compiler sizes a Type II series RC and parallel capacitor for each output filter. The initial crossover target is the lower of one twentieth of switching frequency and one sixth of the estimated worst boost right-half-plane zero. This tuning heuristic imposes no ripple or margin preference on the objective axes. The loop estimate includes the load, an inner pole at one fifth of switching frequency, the boost zero and a loss-equivalent drop. The crossing case approximates boost dynamics. Charge is integrated through the same compensation branches during startup. A boosted output starts at pass-through equilibrium, a four-switch output at zero. Report peak averaged current and voltage, 90% rise time and error after two soft-start periods into a resistor drawing rated current at target voltage. The switched steady state retains its constant current load. Startup uses the search current bound including the choke limit. It excludes initial plug-in inrush, detailed UVLO, cycle-by-cycle protection, subharmonic effects and proprietary control transitions. The averaged current clamp and inner gains need hardware or supplier-model correlation.
+
+**Field model.** Integrate each affine switching interval against complex exponentials through 64 MHz. A sinc window models the assumed 8 ns edge. Replace harmonic DC heating with spatially resolved circulating-current losses, including a symmetric slab skin correction for each conductor thickness. Iterate loss-weighted copper, winding and switch resistance against the thermal mesh to a 0.002 deg C update residual. The AC increment enters the loss budget and thermal feedback. The instantaneous PWM equations use the static resistance matrix and series path inductance. The broadband model does not directly solve harmonic voltage drops or ringing in that waveform. The energy residual refers to conduction before edge and AC corrections. Absolute temperatures depend on the assumed 40 W/m^2K cooling, 25 deg C ambient, lumped component contacts and linear temperature coefficients. Frequency-dependent component losses, asymmetric through-thickness crowding, RF propagation and thermal calibration remain open.
+
+**Verification protocol.** Evolution uses eight projection shifts and stress-first screening. Replay every distinct solved board from saved copper with every circulation mode, direct matrix exponentials, reversed scenario order and both resistance/capacitance conditions. The independent enumerator compares two, three and four axes in order of loss, ripple, peak temperature and current headroom. It repeats the comparison after screening application limits, missing startup and nonpositive or ambiguous loop margins. Any skip must have an in-domain completed dominator or the optimizer completes its missing cases. Raw results retain invalid trials for diagnostics. A preserved front applies only to this finite solved population. Failed routes, field errors and missing steady-state solutions are outside it.
+
+The ngspice PWM decks independently wire the hot resistance matrix and duty with ideal switches. One stratified case per board checks the switched model. Denser runs cover all conditions on the recommendations and a diode example. Separate transconductance and RC decks check averaged startup and AC response at stressed line endpoints and unity where applicable. Gaussian Fourier integration, port power and a separate slab expression check selected heating calculations. These comparisons share input parameters. They establish numerical consistency without validating actual transistor timing, EMI, cooling or stability in hardware.
+
+#### M15b results
+
+| Full-load request | Solved / attempted | Direct points | Matched points | Within modeled limits | Certified skips | Raw front sizes | Operating front sizes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5-9 V to 12 V, 1 A | 121 / 140 | 726 | 549 | 83 | 54 | 5/5/6 | 5/5/5 |
+| 8-16 V to 12 V, 2 A | 122 / 249 | 1708 | 1036 | 25 | 96 | 1/1/5 | 1/1/4 |
+
+The boost study includes 84 synchronous and 37 diode stages. We deliberately retain 37 synchronous trials above 10 uH to check rejection and witness recovery. The normal request path excludes these before routing. Five pruned trials required additional nominal solves when their original witnesses failed application checks. The bridge trials include 86 unrouted attempts and 33 without a regulated duty solution. The audit records all failure classes. Investigate the 11 nonpositive diffusion time failures before broadening the model.
+
+| Maximum reduced versus direct difference | Loss (uW) | Ripple (uV) | Hotspot (K) | Headroom (uA) |
+| --- | ---: | ---: | ---: | ---: |
+| Boost | 0.427 | 0.0177 | 0.000102 | 0.0618 |
+| Four-switch | 1.99 | 0.00758 | 0.000109 | 0.231 |
+
+| Maximum stratified ngspice difference | Conduction (uW) | Ripple (uV) | Peak current (uA) |
+| --- | ---: | ---: | ---: |
+| Boost | 12.1 | 0.171 | 1.45 |
+| Four-switch | 21.1 | 0.161 | 1.98 |
+
+All 14,641 within-request pairs (7,260 boost and 7,381 bridge) and all 156 parent-child changes agreed in direction on each of the four axes. Each raw and operating frontier matched exhaustive dominance checks without omissions or extras. Stratified ngspice preserved all 1,632 comparable same-line, same-stress orderings for conduction loss, ripple and peak current. The three selected controllers also ran at 2,048 steps per period for all line and stress cases.
+
+The separate averaged ngspice checks on seven stressed cases agreed within 0.056 Hz on crossover, 0.0011 degrees on phase margin, 1.5 mA on peak startup current and 0.31 us on 90% rise. Doubling the conductor bandwidth from 32 to 64 MHz changed those cases by at most 0.234 mW and 0.004 K. The independent power integration matched the 64 MHz AC correction within 5e-16 W. This checks internal consistency over the retained band. Extending to 128 MHz triggered the electrical-size guard on this board geometry. Use a distributed solver to extend the band. Halving the startup timestep across all direct cases shifted peak current by at most 17 uA and rise time by 0.253 us. Estimated U1 temperature exceeded the operating limit on one boost and 97 bridge layouts. These out-of-range estimates indicate a need for redesign or a better cooling model. Do not extrapolate absolute temperatures there.
+
+The boost operating efficiency leader b00116 uses TPS61088RHLR, 400 kHz, 10 uH, 22 uF, heavy copper and a 2.4 mm preferred width. It estimates 95.22% minimum efficiency, 159.8 mV maximum ripple and 46.3 deg C peak. The bridge leader b00139 uses LTC3119EFE, 600 kHz, 10 uH, 47 uF, heavy copper and 0.8 mm preferred width. It estimates 90.28%, 50.7 mV and 98.8 deg C respectively. The controller, filter, copper and assigned cooling all affect these predictions.
+
+Two serial rounds alternated solve order on the first completed and pruned example for each device. Reduced versus full extraction plus solution took 36.77 versus 62.48 s for boost and 16.10 versus 37.08 s for four-switch, or 1.70x and 2.30x faster. This includes scenario pruning and excludes warmup, placement, routing, DRC, control diagnostics and export. Evolution took 202 and 980 s wall time on four workers. Operating checks and export took another 29 and 7 s. Concurrent validation affected throughput. No end-to-end speedup against the old six-terminal abstraction is implied.
 
 ## M16. Search circuits and geometry together
 

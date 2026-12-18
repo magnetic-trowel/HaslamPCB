@@ -51,6 +51,7 @@ def segment(m,R,L,vin,a,b,stress):
     else:
         sw = 0 if diode else ron[b]
     drop = A['diode_V'] if diode else 0.
+    sw *= m.get('switch_factor',1.)
     series = stress*(sw+m['dcr']+(A['diode_ohm'] if diode else 0))
     slope = (a*V-b*W-k@g@P-series*I-drop*ONE)/(m['L']+L[4,4])
     scale = .8 if stress>1 else 1.
@@ -130,12 +131,21 @@ def operating(m,field,vin,stress,direct=False):
         load = mean*m['io']
         residual = vin*source-load-conduction-A['source_ohm']*rms[0,0]
         require(abs(residual)<1e-7,'energy balance')
+        extra = {}
+        if 'broadband' in field:
+            broadband = field['broadband'](phases,events,fs,cu)
+            extra['ac_increment_W'] = float(broadband.sum()-cu.sum())
+            conduction += extra['ac_increment_W']
+            cu = broadband
         heat['U1'] += switch
         loss = conduction+switch
         thermal = field['thermal']
         grid,parts = thermal.solve_j((thermal.transfer@cu).reshape(thermal.shape),list(heat.values()))
         temp = A['ambient_C']+max(grid.max(),parts.max())
-        return dict(vin=vin,stress=stress,mode=mode,q=q,events=events,output_V=mean,
+        if 'broadband' in field:
+            extra['temperature_C'] = dict(zip(heat,(A['ambient_C']+parts).tolist()))
+            extra['foil_C'] = A['ambient_C']+float(cu @ (thermal.transfer.T @ grid.ravel())/cu.sum())
+        return dict(**extra,vin=vin,stress=stress,mode=mode,q=q,events=events,output_V=mean,
                     loss_W=loss,efficiency=load/(load+loss),ripple_V=high-low,max_C=temp,
                     peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,copper_W=cu.sum(),
                     component_W=heat,edge_W=switch,residual_W=residual)

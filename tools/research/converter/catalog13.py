@@ -148,12 +148,15 @@ def selection(catalog=None,*,stages=False):
             parts[name] = dict(mpn=c['mpn'],library_digest=digest(c))
             apps[name] = dict(controller=name,family='buck',library_digest=review['bindings']['controllers/'+name])
     if stages:
+        from package15b import application
         for mpn,item in db['components'].items():
             if item.get('role')=='controller':
                 name = mpn.lower()
+                model = application(item)
+                require(digest(model)==review['packages'].get(mpn),'stale package application')
                 parts[name] = dict(mpn=mpn,library_digest=digest(item))
                 apps[name] = dict(controller=name,family='boost' if item['kind']!='four' else 'buck_boost',
-                                  library_digest=digest([item,'reference-stage/1']))
+                                  library_digest=digest([item,model]))
     return dict(parts=parts,applications=apps)
 
 
@@ -171,6 +174,9 @@ def lookup(term='',detail=False):
             row.update(mpn=item['mpn'],packet={k:{name:v[name]} for k,v in refs.items()})
         if kind=='components' and item.get('role')=='controller':
             k = name.lower()
+            from package15b import application
+            if detail:
+                row.update(application=application(item))
             row.update(mpn=name,scope=item['scope'],packet={a:{k:v[k]} for a,v in refs.items()})
         if detail:
             row.update(evidence=item,digest=sha)

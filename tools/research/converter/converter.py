@@ -55,7 +55,7 @@ def main():
                     if a.single:
                         raise ValueError('--single is the M14 buck regression only')
                     from stage15 import request_spec
-                    from search15 import search
+                    from pipeline15b import search
                     r = data['request']
                     result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,eligible=result['eligible'],
                                     extra_lines=[x['vin_V'] for x in r['scenarios'].values()],

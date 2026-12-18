@@ -15,13 +15,14 @@ from stage15 import ASSUMPTIONS as A
 
 def deck(board,row,resolution):
     m = board['model']
-    R = np.array(board['R'])*row['stress']
+    factors = row.get('factors',dict(copper=1,winding=1,switch=1))
+    R = np.array(board['R'])*row['stress']*factors['copper']
     t = row['stress']
     period = 1/m['fs']
     h = period/resolution
     i,ci,co = row['events'][0]['start']
     cscale = 1 if t==1 else .8
-    ron = m['card']['ron_typ_ohm']
+    ron = [v*factors['switch'] for v in m['card']['ron_typ_ohm']]
     q = row['q']
     mode = row['mode']
     dutyA = 1 if mode=='boost' else q if mode=='buck' else .85+q
@@ -38,7 +39,7 @@ Cin ci 0 {A['cin_F']*cscale} IC={ci}
 Rout out co {A['esr_out']*t}
 Cout co 0 {m['C']*cscale} IC={co}
 Iload load 0 {m['io']}
-Rcoil coil li {m['dcr']*t}
+Rcoil coil li {m['dcr']*t*factors['winding']}
 Lcoil li right {m['L']+board['L'][4][4]} IC={i}
 Va ga 0 {gate(dutyA)}
 Vb gb 0 {gate(dutyB)}"""]
@@ -98,9 +99,11 @@ def compare(out,names,resolution):
     for name in names:
         board = read(out/(name+'.json'))
         direct = read(out/(name+'.cold'))
+        if 'R' in direct:
+            board.update(R=direct['R'],L=direct['L'])
         for row in direct['rows']:
             measured = check(board,row,resolution)
-            ref = dict(row,conduction_W=row['loss_W']-row['edge_W'])
+            ref = dict(row,conduction_W=row['loss_W']-row['edge_W']-row.get('ac_increment_W',0))
             diff = {k:abs(v-ref[k]) for k,v in measured.items()}
             results.append(dict(name=name,vin=row['vin'],stress=row['stress'],mode=row['mode'],
                                 measured=measured,delta=diff))

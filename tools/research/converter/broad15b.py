@@ -1,0 +1,109 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Routed current diffusion, finite-thickness slab loss and thermal feedback."""
+from time import perf_counter
+import numpy as np
+from board15 import StageBoard,thermal_geometry,thermal
+from field12d import project
+from catalog13 import require
+from stage15 import ASSUMPTIONS
+from switch15 import operating
+
+BAND = 64e6
+
+
+def extract(path,m,direct=False,span=1.5,band=BAND):
+    start = perf_counter()
+    d = thermal_geometry(StageBoard(path,m['kind'],span,True))
+    sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
+                              band=band,grant=4<<30)
+    f = sources.model
+    # Static flux derivative for the series inductor path. Use the instantaneous
+    # high-frequency inductance at the commutations.
+    L = f.L.copy()
+    L[4,4] += np.dot(f.g[:,4]**2,f.tau)
+    a = sources.factors[:,:4,:5]
+    heat = a.transpose(0,2,1) @ a
+    require(np.allclose(heat.sum(axis=0),f.R,atol=1e-9,rtol=1e-8),'DC loss mismatch')
+    t = perf_counter()
+    mesh = thermal(d)
+    return dict(R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
+                sources=sources,thickness=d.mesh.thickness,field_s=t-start,thermal_s=perf_counter()-t,
+                faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
+
+
+def spectrum(phases,events,fs,band):
+    # Integrate each affine interval analytically. (F-jwI) times the integral
+    # equals the difference of phase-rotated endpoint states.
+    n = np.arange(1,1+int(band/fs))
+    jw = 2j*np.pi*n
+    J = np.zeros((len(n),5),complex)
+    elapsed = 0.
+    for phase,event in zip(phases,events,strict=True):
+        duty,F,P,_,_,_,T,_,_ = phase
+        x = np.r_[event['start'],1.]
+        rhs = (T @ x)*np.exp(-jw[:,None]*duty)-x
+        sol = np.linalg.solve(F-jw[:,None,None]*np.eye(4),rhs[:,:,None])[:,:,0]
+        J += (sol @ P.T)*np.exp(-jw[:,None]*elapsed)
+        elapsed += duty
+    return fs*n,J*(np.sqrt(2)*np.sinc(n*fs*ASSUMPTIONS['edge_s']))[:,None]
+
+
+def joule(field,rho,phases,events,fs,dc):
+    src = field['sources']
+    f = src.model
+    hz,J = spectrum(phases,events,fs,f.band)
+    z = (2j*np.pi/rho)*hz[:,None]*f.tau
+    X = np.column_stack((J,(J @ f.g.T)*z/(1+z)))
+    # Remove the DC-resistance contribution already counted for these
+    # harmonics, then insert modal loss with local slab skin correction.
+    correction = np.einsum('kij,ij->k',field['heat'],(J.conj().T @ J).real)
+    a = src.factors[:,:4]
+    t = field['thickness']
+    result = dc/rho-correction
+    for depth in np.unique(t):
+        ids = t==depth
+        h = depth*np.sqrt(2j*np.pi*hz*4e-7*np.pi/(rho*1.72e-8))/2
+        scale = (h/np.tanh(h)).real
+        v = a[ids].reshape(-1,X.shape[1])
+        if X.shape[1]<=len(hz):
+            moment = ((X.conj().T*scale) @ X).real
+            w = ((v @ moment)*v).sum(axis=1)
+        else:
+            w = (np.square(v @ X.real.T)+np.square(v @ X.imag.T)) @ scale
+        result[ids] += w.reshape(-1,4).sum(axis=1)
+    require(result.min()>-1e-10 and np.isfinite(result).all(),'invalid spectral heating')
+    return result*rho
+
+
+def coupled(m,f,vin,stress,direct=False,tol=.002):
+    temps = np.full(3,25.)
+    history = []
+    for iteration in range(32):
+        cu,coil,switch = 1+np.array([.00393,.00393,.004])*(temps-25)
+        model = dict(m,dcr=m['dcr']*coil,switch_factor=switch)
+        field = dict(f,R=f['R']*cu,heat=f['heat']*cu,
+                     broadband=lambda *args:joule(f,stress*cu,*args))
+        row = operating(model,field,vin,stress,direct)
+        target = np.array([row['foil_C'],row['temperature_C']['L1'],row['temperature_C']['U1']])
+        err = float(max(abs(target-temps)))
+        if err<tol:
+            row.update(iterations=iteration+1,thermal_residual_C=err,
+                       factors=dict(copper=cu,winding=coil,switch=switch))
+            return row
+        if not np.isfinite(target).all() or min(cu,coil,switch)<=0:
+            break
+        history = (history+[(target,target-temps)])[-4:]
+        temps = target
+        if len(history)>1:
+            # Anderson acceleration, constrained to the positive-temperature branch.
+            residual = np.column_stack([x[1] for x in history])
+            q = np.linalg.lstsq(residual[:,:-1]-residual[:,[-1]],-residual[:,-1],rcond=1e-10)[0]
+            trial = np.column_stack([x[0] for x in history]) @ np.r_[q,1-q.sum()]
+            if np.all(trial>=25) and max(abs(trial-target))<=3*err:
+                temps = trial
+    raise ArithmeticError('thermal feedback unresolved')
+
+
+def simulate(m,f,stresses,direct=False):
+    return [coupled(m,f,v,t,direct) for t in stresses for v in m['lines']]

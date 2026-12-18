@@ -33,10 +33,15 @@ def check_parts(b,parts,stack):
             raise ValueError('value or package mismatch '+f.ref)
         if len(f.pads)!=len(p['lands']) or {a.number:a.net or '' for a in f.pads}!=p['pins']:
             raise ValueError('pin mismatch '+f.ref)
-        by_pin = {str(i):(x,y,w,h) for i,x,y,w,h in p['lands']}
+        by_pin = {}
+        for i,x,y,w,h in p['lands']:
+            by_pin.setdefault(str(i),[]).append((x,y,w,h))
         for a in f.pads:
-            if a.shape!='rect' or not np.allclose([a.lx,a.ly,*a.size],by_pin[a.number],atol=1e-6):
+            targets = by_pin[a.number]
+            land = next((r for r in targets if np.allclose([a.lx,a.ly,*a.size],r,rtol=0,atol=1e-6)),None)
+            if a.shape!='rect' or land is None:
                 raise ValueError('unreviewed land '+f.ref)
+            targets.remove(land)
     if not b.tracks:
         raise ValueError('unrouted')
 

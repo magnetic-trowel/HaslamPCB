@@ -77,6 +77,20 @@ def plan(lands,phase):
 
 def fanout(part):
     lands = tuple(map(tuple,part['lands']))
+    # Perimeter packages with center thermal pads can supply radial exits.
+    # Round only the exit to the maze grid. The launch stays on the pad.
+    if 'exits' in part:
+        side = tuple(r for r in lands if abs(r[1])>1)
+        phase = .5 if all(abs(abs(y*10)%1-.5)<1e-6 for _,x,y,_,_ in side) else 0.
+        paths = plan(side,phase).copy()
+        for i,x,y,w,h in lands:
+            if i in paths:
+                continue
+            if str(i) not in part['exits']:
+                continue
+            u,v = part['exits'][str(i)]
+            paths[i] = (((round(10*x),round(10*y+phase)),(round(10*u),round(10*v+phase))),)
+        return phase,paths
     # Align half-pitch rows to the maze grid.
     phase = .5 if all(abs(abs(y*10)%1-.5)<1e-6 for _,x,y,_,_ in lands if x) else 0.
     return phase,plan(lands,phase)

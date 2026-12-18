@@ -55,6 +55,11 @@ def shape_board(path,p,*,board=None,fills=None):
             contact = g.buffer(-p.etch,join_style='mitre')
             if not contact.area:
                 raise ValueError('lost contact')
+            if key in pads:
+                prior_net,prior = pads[key]
+                if prior_net!=net:
+                    raise ValueError('conflicting repeated pad')
+                contact = prior.union(contact)
             pads[key] = net,contact
     for t in sorted(b.tracks,key=lambda t:(t.net or "",t.layer,t.start,t.end,t.width)):
         if t.mid or t.width<=2*p.etch:

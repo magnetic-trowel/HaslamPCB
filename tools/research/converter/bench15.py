@@ -11,13 +11,19 @@ from catalog13 import require
 from switch15 import evaluate,metrics
 
 
-def bench(out,round_index=0):
+def bench(out,round_index=0,*,by_device=False):
     data = read(out/'input.json')
     options = synthesize(data['spec'],data.get('eligible'),data.get('extra_lines',()))
+    if 'parts_sha' in data:
+        from broad15b import extract as assemble,simulate as run
+        options = [dict(m,package_model=True) for m in options]
+    else:
+        assemble,run = extract,evaluate
     chosen = {}
     for n in read(out/'result.json')['names']:
         r = read(out/(n+'.json'))
-        chosen.setdefault(((r['pour'] or {}).get('net'),bool(r['witness'])),r)
+        group = r['model']['kind'] if by_device else (r['pour'] or {}).get('net')
+        chosen.setdefault((group,bool(r['witness'])),r)
     pairs = []
     for j,r in enumerate(chosen.values()):
         path = out/(r['name']+'.kicad_pcb')
@@ -26,13 +32,13 @@ def bench(out,round_index=0):
         m = r['model']
         if j==0:
             for direct in (False,True):
-                evaluate(m,extract(path,m,direct),[1.25],direct)
+                run(m,assemble(path,m,direct),[1.25],direct)
         results = []
         for direct in (bool((j+round_index)%2),not (j+round_index)%2):
             start = perf_counter()
-            f = extract(path,m,direct)
+            f = assemble(path,m,direct)
             t = perf_counter()
-            rows = evaluate(m,f,[1.25,1.] if direct or not r['witness'] else [1.25],direct)
+            rows = run(m,f,[1.25,1.] if direct or not r['witness'] else [1.25],direct)
             end = perf_counter()
             row['direct' if direct else 'search'] = dict(total_s=end-start,switch_s=end-t,field_heat_s=t-start)
             results.append(metrics([x for x in rows if x['stress']==1.25]))
@@ -45,6 +51,8 @@ def bench(out,round_index=0):
 
 
 if __name__=='__main__':
-    for j in range(3):
+    by_device = '--devices' in sys.argv
+    for j in range(2 if by_device else 3):
         for root in sys.argv[1:]:
-            bench(Path(root),j)
+            if root!='--devices':
+                bench(Path(root),j,by_device=by_device)

@@ -17,10 +17,13 @@ def measure(job):
     out,name,index,resolution = job
     board = read(out/(name+'.json'))
     require(file_hash(out/(name+'.kicad_pcb'))==board['sha'],'changed layout')
-    rows = read(out/(name+'.cold'))['rows']
+    direct = read(out/(name+'.cold'))
+    if 'R' in direct:
+        board.update(R=direct['R'],L=direct['L'])
+    rows = direct['rows']
     r = rows[index%len(rows)]
     sample = check(board,r,resolution)
-    control = dict(r,conduction_W=r['loss_W']-r['edge_W'])
+    control = dict(r,conduction_W=r['loss_W']-r['edge_W']-r.get('ac_increment_W',0))
     return dict(board=name,mode=r['mode'],vin=r['vin'],stress=r['stress'],kind=board['model']['kind'],
                 sample=sample,reference={k:control[k] for k in sample})
 

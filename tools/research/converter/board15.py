@@ -31,7 +31,12 @@ def route_board(path,m,seed,parent,stack,width,pour):
     import maze10
     from place10 import BODY
     BODY['REFERENCE6'] = (7.4,5.2)
-    parts = circuit(m)
+    if m.get('package_model'):
+        from package15b import parts as package_parts,BODIES
+        BODY.update(BODIES)
+        parts = package_parts(m)
+    else:
+        parts = circuit(m)
     pos = mutate(parts,parent['pos'],seed) if parent else place(parts,seed)
     previous = maze10.POWER
     try:
@@ -74,14 +79,20 @@ def route_board(path,m,seed,parent,stack,width,pour):
 
 
 class StageBoard(Domain):
-    def __init__(self,path,kind,span):
+    def __init__(self,path,kind,span,packaged=False):
         outline,cu,pads,holes,foil,gap = shape_board(path,Process())
         self.outline,self.gap_m,self.conductivity = outline,gap*.001,1.
         self.top = self.spacing_mm = gap+sum(foil)/2
         self.thickness = foil*.001
         z = {'F.Cu':self.top*.001,'B.Cu':0.}
         self.drives = ports(kind)
+        groups = []
+        if packaged:
+            from package15b import drives,terminals
+            self.drives = drives(kind)
+            groups = terminals(kind)
         names = sorted({n for drive in self.drives for pair in drive for n in pair})
+        names += [n for group in groups for n in group[1:]]
         contacts = [Contact(k,pads[k][0],z['F.Cu'],si(pads[k][1])) for k in names]
         nets = {c.net for c in contacts}
         sheets = [Copper(n,z[l],si(g),self.thickness[int(l=='B.Cu')])
@@ -89,6 +100,14 @@ class StageBoard(Domain):
         vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,.020e-3,8)
                 for n,x,y,r in holes if n in nets]
         self.mesh = condition(build(sheets,contacts,vias,span=span*.001))
+        if groups:
+            from dataclasses import replace
+            mapping = {n:g[0] for g in groups for n in g}
+            canonical = [p for p in self.mesh.electrodes if mapping.get(p.name,p.name)==p.name]
+            ids = {p.name:i for i,p in enumerate(canonical)}
+            indices = [ids[mapping.get(p.name,p.name)] for p in self.mesh.electrodes]
+            self.mesh = replace(self.mesh,electrodes=tuple(canonical),
+                                pads=tuple(indices[i] if i>=0 else -1 for i in self.mesh.pads))
         disks = [sh.Point(x,y).buffer(r,quad_segs=2) for _,x,y,r in holes]
         self.holes = sh.union_all(disks)
         self.rim = np.array([[a,b] for g in disks for a,b in
