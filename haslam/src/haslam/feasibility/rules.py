@@ -127,6 +127,20 @@ class BoardRules:
             v = self._memo[k] = (w, src)
         return v
 
+    def width_legal(self, net, layer=None):
+        """(the narrowest track of `net` KiCad's DRC accepts, its source): the rules' track_width minimum (board
+        setup, custom rules), never below the fab's finest track class. Unlike width_min, not the width haslam's
+        routers lay where the rules set none: what can be built, not what a tool chooses."""
+        k = ("wl", self.netclass(net), net, layer)
+        v = self._memo.get(k)
+        if v is None:
+            w = min(c.min or 0.0 for c in self._eval("track_width", self.track_item(net, layer), None, layer))
+            src = "rules"
+            if w < self.floor["track"]:
+                w, src = self.floor["track"], f"{self.prof['name']}'s finest track class (the rules set {w:g} mm)"
+            v = self._memo[k] = (w, src)
+        return v
+
     def via_min(self, net, micro=False):
         """(diameter, drill, source) of the smallest via of `net` the rules allow (through, or micro), never
         finer than the fab's finest class."""
