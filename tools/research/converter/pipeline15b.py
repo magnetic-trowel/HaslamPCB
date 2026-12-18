@@ -18,6 +18,9 @@ import sys
 
 def route(task):
     out,model,i,gen,seed,parent,routing = task
+    if 'extension' in routing:
+        from spread15e import trial
+        return trial((out,parent['name'],i,gen,routing['extension'],{}),adaptive=routing['incremental']=='adaptive')
     rng = Random(seed)
     name = f'b{i:05}'
     width = rng.choice(routing['widths'] or WIDTHS)
@@ -25,7 +28,7 @@ def route(task):
     pour = None
     if routing['pours']=='on' or (routing['pours']=='auto' and rng.random()<.55):
         pour = dict(net=rng.choice(['VIN','OUT','GND']),radius=rng.choice([5,7,9,11]))
-    driven = routing.get('incremental')=='density' and model['kind']=='four'
+    driven = routing.get('incremental') in ('density','spread','adaptive') and model['kind']=='four'
     if driven and pour:
         pour = dict(net='GND',style='return')
     if driven and parent and parent.get('density'):
@@ -37,24 +40,26 @@ def route(task):
             width = max(options)
     start = perf_counter()
     errors = []
-    for trial in range(5):
+    fallback = driven and routing['incremental'] in ('spread','adaptive')
+    for trial in range(12 if fallback else 5):
         try:
             path = out/(name+'.kicad_pcb')
             if driven:
                 from density15d import generate
-                geometry = generate(path,model,seed+trial,parent,stack,width,pour)
+                geometry = generate(path,model,seed+trial,parent if trial<5 else None,stack,width,pour,
+                                    compact=trial>=5)
             else:
                 mode = routing.get('incremental',False)
                 geometry = route_board(path,model,seed+trial,parent,stack,width,pour,
-                                       modern='portfolio' if mode=='density' else mode)
+                                       modern='portfolio' if mode in ('density','spread','adaptive') else mode)
             r = dict(name=name,seed=seed+trial,parent=parent and parent['name'],generation=gen,
                      width=width,stack=stack,pour=pour,model=model,compensation=network(model),
-                     repair_seams=routing.get('incremental') in ('portfolio','density'),
+                     repair_seams=routing.get('incremental') in ('portfolio','density','spread','adaptive'),
                      route_s=perf_counter()-start,failures=errors,**geometry)
             save(out/(name+'.route'),r)
             return r
         except (ValueError,ArithmeticError,SubprocessError,GEOSException) as exc:
-            errors.append(str(exc)[:120])
+            errors.append('KiCad DRC execution failed' if isinstance(exc,SubprocessError) else str(exc)[:120])
     save(out/(name+'.failed'),dict(errors=errors,seconds=perf_counter()-start))
     return None
 
@@ -62,7 +67,16 @@ def route(task):
 def tasks(out,options,offset,n,gen,seed,routing,pool):
     scores = {k:score(v['screen']) for k,v in pool.items()}
     parents = diversify(scores,{k:k for k in scores},min(14,len(pool))) if pool else []
+    from spread15e import mutations
+    variants = mutations(pool,parents) if routing.get('incremental') in ('spread','adaptive') and routing['pours']!='off' else iter(())
     for i in range(offset,offset+n):
+        if gen and i%2:
+            choice = next(variants,None)
+            if choice:
+                key,extension = choice
+                parent = pool[key]
+                yield out,parent['model'],i,gen,seed+i*101,parent,dict(routing,extension=extension)
+                continue
         parent = pool[parents[(i-offset)%len(parents)]] if parents and i%6 else None
         model = options[i%len(options)]
         if parent and (i%4 or parent['model']['kind']!=model['kind']):
@@ -70,7 +84,7 @@ def tasks(out,options,offset,n,gen,seed,routing,pool):
         yield out,model,i,gen,seed+i*101,parent,routing
 
 
-def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False,incremental="density"):
+def setup(out,spec,target,seed,eligible=None,extra_lines=(),widths=None,pours='auto',packet=None,*,negative_controls=False,incremental="spread"):
     routing = routing_options(widths,pours)
     routing["incremental"] = incremental
     options = [dict(m,package_model=True) for m in synthesize(spec,eligible,extra_lines)]
@@ -97,7 +111,7 @@ def seed_batch(out,h,executor):
 
 
 def solve(task):
-    from broad15b import extract,simulate
+    from broad15b import field_options,extract,simulate
     from switch15 import metrics
     out,n,known = task
     r = read(out/(n+'.route'))
@@ -106,7 +120,27 @@ def solve(task):
     t = perf_counter()
     try:
         m = r['model']
-        f = extract(path,m,repair_seams=r.get("repair_seams",False),density="distribution_bus" in r)
+        def assemble():
+            return extract(path,m,repair_seams=r.get('repair_seams',False),
+                           density='distribution_bus' in r,**field_options(r))
+        try:
+            f = assemble()
+        except ArithmeticError as exc:
+            if not r.get('adaptive') or str(exc)!='nonpositive diffusion time':
+                raise
+            # Change the initial lattice, keeping the geometry and RAM budget.
+            # Never clip an unphysical eigenvalue or hide a failed retry.
+            start_pitch = r['span_mm']
+            r['span_mm'] = start_pitch*2**.5
+            r['failures'].append(str(exc))
+            try:
+                f = assemble()
+            except ArithmeticError as second:
+                if str(second)!='nonpositive diffusion time':
+                    raise
+                r['failures'].append(str(second))
+                r.update(span_mm=start_pitch,resolved_mm=1.5)
+                f = assemble()
         rows = simulate(m,f,[1.25])
         first = metrics(rows)
         w = witness(first,known)
@@ -115,6 +149,8 @@ def solve(task):
         if f.get('hot'):
             from density15d import distribution
             r['density'] = distribution(f)
+        if f['mesh_history']:
+            r['mesh_history'] = f['mesh_history']
         r.update(screen=first,metrics=metrics(rows),rows=rows,witness=w,
                  R=f['R'].tolist(),L=f['L'].tolist(),solve_s=perf_counter()-t,
                  **{k:f[k] for k in ('field_s','thermal_s','modes','faces','cycles')})
@@ -190,7 +226,7 @@ def publish(out):
     t = perf_counter()
     result = read(out/'result.json')
     alternatives = []
-    from broad15b import extract,simulate
+    from broad15b import field_options,extract,simulate
     from switch15 import metrics
     # A raw-objective pruning witness may itself violate application limits.
     # Re-certify every skip with a complete, in-domain witness or finish it.
@@ -205,7 +241,7 @@ def publish(out):
             if w:
                 skipped[n] = w
                 continue
-            field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False))
+            field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False),**field_options(r))
             r['rows'].extend(simulate(m,field,[1.],retry_transition=True))
             del field
             r.update(metrics=metrics(r['rows']),witness=None)
@@ -236,14 +272,18 @@ def publish(out):
         copyfile(out/(n+'.kicad_pcb'),out/(role+'.kicad_pcb'))
         save(out/(role+'.json'),dict(**record,parts=parts(model),ports=drives(model['kind']),
              control=diagnostics(model,record['rows'],True),release=False))
+    result['mesh_policy'] = read(out/'input.json')['routing']['incremental']
+    result['exploratory_mesh'] = result['mesh_policy']=='adaptive'
     result['control_and_export_s'] = perf_counter()-t
     result['scope'] = ('Raw fronts include out-of-range trials. Operating fronts apply modeled limits only. '
                        'Averaged control, approximate loss and cooling, provisional support BOM. Research only.')
+    if result['exploratory_mesh']:
+        result['scope'] += ' Adaptive screening only. Re-evaluate the full candidate set before selection.'
     save(out/'result.json',result)
     return result
 
 
-def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False,incremental="density"):
+def search(spec,out,target=40,workers=3,seed=150015,*,eligible=None,extra_lines=(),packet=None,widths=None,pours='auto',negative_controls=False,incremental="spread"):
     require(workers>0,'invalid worker count')
     h = setup(out,spec,target,seed,eligible,extra_lines,widths,pours,packet,negative_controls=negative_controls,incremental=incremental)
     with ProcessPoolExecutor(workers) as executor:

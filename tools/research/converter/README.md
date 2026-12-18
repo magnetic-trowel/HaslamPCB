@@ -174,3 +174,23 @@ python -c "from pathlib import Path; from watch15c import stream; stream(Path('R
 The solver exports efficiency and thermal KiCad and JSON files from completed operating candidates. The audit independently checks both rankings, convergence at the hottest case, ngspice samples, direct fronts and warm interleaved timings. It writes winners.png and winners.json in RUN/crossing using the directly replayed metrics. To rerun only the final export after the audit use `python winners15d.py RUN/crossing`. Saved layouts and thermal arrays stay with the run. Do not mix results across runs.
 
 Pass `portfolio` after the worker count to study15d.py for an independent search with the previous default policy. The matched control in paired15d.py instead rebuilds each previously solved circuit with the new seed placer, preserving the original preferred width, foil, model and pour enablement. It records failures and uses the stressed line sweep for comparisons. See [M15d](../../../docs/research/physics/converter-synthesis.md#m15d-current-density-and-buck-boost-thermals) for scope.
+
+## M15e routing and heat spreading
+
+Use the M15d environment and a completed M15d control. BASE below is the directory containing the crossing folder. OUT is a new crossing study directory such as RUN/crossing, and REPORT is the directory for the audit and ledger.
+
+```
+python study15e.py BASE/crossing OUT 4
+python meshes15e.py OUT 2
+python refine15e.py OUT
+python bench15e.py OUT
+python audit15e.py BASE/crossing OUT REPORT 3
+```
+
+The study copies the verified incumbent boards and their cold controls and writes new layouts separately. The adaptive study and optional rolling replay can start after OUT is initialized. Let both complete before the final audit and time the serial study on an otherwise idle machine. For rolling replay use the following command.
+
+```
+python -c "from pathlib import Path; from watch15c import stream; stream(Path('OUT'),2)"
+```
+
+The audit fills missing replays, runs the independent controller and ngspice checks and compares all raw and operating fronts. It also records mesh exclusions and retries. The study targets the same four-switch stress experiment as M15d. The production search can separately explore multiple extents and adaptive fields through pipeline15b.search. Set incremental='density' for the previous solver policy. Use incremental='adaptive' for an exploratory search with a 4 GiB field workspace. The ordinary spread search ranks the area-based reference solves. Recheck the entire adaptive population on a common reference policy before relying on close rankings. An off setting for pours prevents growth. See [M15e](../../../docs/research/physics/converter-synthesis.md#m15e-routing-recovery-and-heat-spreading) for qualifications.

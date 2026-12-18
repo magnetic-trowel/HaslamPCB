@@ -9,7 +9,7 @@ from board15 import file_hash,Return,load,saved_fills
 from package15b import parts,drives
 from kit13 import read,save
 from catalog13 import require
-from broad15b import coupled,extract
+from broad15b import field_options,coupled,extract
 from switch15 import metrics
 from stage15 import ASSUMPTIONS
 from thermal86 import Native
@@ -25,7 +25,7 @@ def extrema(records):
 def validate_map(path,r,rows):
     hot = max(rows,key=lambda x:x['max_C'])
     m = r['model']
-    f = extract(path,m,True,repair_seams=r['repair_seams'],density=True)
+    f = extract(path,m,True,repair_seams=r['repair_seams'],density=True,**field_options(r))
     require(f['modes']==f['cycles'],'missing modes')
     row = coupled(m,f,hot['vin'],hot['stress'],True)
     require(abs(row['max_C']-hot['max_C'])<1e-6,'stale temperature')

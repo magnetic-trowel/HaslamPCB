@@ -183,7 +183,7 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -207,7 +207,7 @@ def generate(path,m,seed,parent,stack,width,pour):
     # Allocate return copper by RMS demand. A track-only run honors the
     # requested width cap, while a zone can spread heat beyond the spine.
     half = max(.5,width/2)
-    if pour:
+    if pour and not compact:
         half = round((half+1.)*(1+loads['GND']/sum(loads.values()))*rng.uniform(.8,1.4),1)
     lo,hi = min(x)-.6,max(x)+.6
     bus = Return('GND','B.Cu',[(lo,y-half),(hi,y-half),(hi,y+half),(lo,y+half)],sites,anchor)

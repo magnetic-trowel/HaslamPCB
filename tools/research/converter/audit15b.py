@@ -10,7 +10,7 @@ from kit13 import read,save,digest
 from stage15 import synthesize,ASSUMPTIONS
 from package15b import parts,network,filter_limits
 from board15 import inspect,copper,file_hash
-from broad15b import extract,simulate
+from broad15b import field_options,extract,simulate
 from catalog13 import require
 
 
@@ -26,7 +26,7 @@ def replay(task):
     require(file_hash(p)==r['sha'] and copper(p)==r['copper'],'stale geometry')
     require(inspect(p,parts(m),r['stack'])==r['warnings'],'DRC changed')
     start = perf_counter()
-    f = extract(p,m,True,repair_seams=r.get("repair_seams",False))
+    f = extract(p,m,True,repair_seams=r.get("repair_seams",False),**field_options(r))
     require(f['modes']==f['cycles'],'incomplete field basis')
     rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
     seconds = perf_counter()-start

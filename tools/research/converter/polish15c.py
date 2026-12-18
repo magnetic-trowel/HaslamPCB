@@ -23,7 +23,12 @@ def candidate(task):
     try:
         lines = reinforce(out/(parent+'.kicad_pcb'),r,p,limit)
         bus = Return(**r['distribution_bus']) if r.get('distribution_bus') and r['pour'] else None
-        geometry = emit(out/(name+'.kicad_pcb'),p,r['pos'],r['stack'],lines,r['pour'],bus=bus)
+        from spread15e import wings
+        spread = wings(bus,r['spread_mm']) if 'spread_mm' in r else None
+        geometry = emit(out/(name+'.kicad_pcb'),p,r['pos'],r['stack'],lines,r['pour'],bus=bus,spread=spread)
+        if spread:
+            geometry.update(spread_mm=r['spread_mm'],span_mm=r['span_mm'],adaptive=r.get('adaptive',False),
+                            resolved_mm=r.get('resolved_mm',0.))
         if 'distribution_bus' in r:
             geometry['distribution_bus'] = r['distribution_bus']
         record = {key:r[key] for key in ('model','compensation','stack','pour','seed')}

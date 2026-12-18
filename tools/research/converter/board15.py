@@ -74,11 +74,11 @@ def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     return dict(**info,**emit(path,parts,pos,stack,lines,pour))
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None):
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if bus:
         code = 1+sorted(nets_for(parts)).index(bus.net)
-        plain = plain.rstrip()[:-1]+bus.zone(code,.25,.25)+'\n)'
+        plain = plain.rstrip()[:-1]+(spread or bus).zone(code,.25,.25)+'\n)'
     elif pour:
         codes = sorted(nets_for(parts))
         layers = [('F.Cu',pour['net'])]

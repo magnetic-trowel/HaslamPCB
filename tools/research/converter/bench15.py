@@ -15,7 +15,7 @@ def bench(out,round_index=0,*,by_device=False):
     data = read(out/'input.json')
     options = synthesize(data['spec'],data.get('eligible'),data.get('extra_lines',()))
     if 'parts_sha' in data:
-        from broad15b import extract as assemble,simulate as run
+        from broad15b import field_options,extract as assemble,simulate as run
         options = [dict(m,package_model=True) for m in options]
     else:
         assemble,run = extract,evaluate
@@ -31,6 +31,8 @@ def bench(out,round_index=0,*,by_device=False):
         row = dict(name=r['name'],skipped=bool(r['witness']),pour=r['pour'])
         m = r['model']
         options_field = dict(repair_seams=True) if r.get('repair_seams') else {}
+        if 'spread_mm' in r:
+            options_field.update(field_options(r))
         if j==0:
             for direct in (False,True):
                 run(m,assemble(path,m,direct,**options_field),[1.25],direct)

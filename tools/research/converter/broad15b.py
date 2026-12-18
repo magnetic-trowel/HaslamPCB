@@ -12,11 +12,33 @@ from switch15 import operating
 BAND = 64e6
 
 
-def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=False):
+def field_options(record):
+    # A large plane adds many interior circulation modes. Keep the search
+    # and direct reference on identical meshes. Audit discretization separately.
+    if 'spread_mm' not in record:
+        return {}
+    if record.get('adaptive'):
+        return dict(span=record['span_mm'],adaptive=True,grant=4<<30,resolved_mm=record.get('resolved_mm',0.))
+    return dict(span=record['span_mm'],grant=10<<30)
+
+
+def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=False,grant=4<<30,adaptive=False,resolved_mm=0.):
     start = perf_counter()
-    d = thermal_geometry(StageBoard(path,m['kind'],span,True,repair_seams=repair_seams))
+    history = []
+    if adaptive:
+        from adaptive15e import adapt
+        from package15b import drives
+        def domain(pitch):
+            return StageBoard(path,m['kind'],pitch,True,repair_seams=repair_seams)
+        d = domain(span)
+        def build(pitch):
+            return (d if pitch==span else domain(pitch)).mesh
+        d.mesh,history = adapt(build,drives(m['kind']),band,grant,span,resolved_mm=resolved_mm)
+    else:
+        d = StageBoard(path,m['kind'],span,True,repair_seams=repair_seams)
+    d = thermal_geometry(d)
     sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
-                              band=band,grant=4<<30)
+                              band=band,grant=grant)
     f = sources.model
     # Static flux derivative for the series inductor path. Use the instantaneous
     # high-frequency inductance at the commutations.
@@ -27,7 +49,7 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=
     require(np.allclose(heat.sum(axis=0),f.R,atol=1e-9,rtol=1e-8),'DC loss mismatch')
     t = perf_counter()
     mesh = thermal(d)
-    return dict(domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
+    return dict(mesh_history=history,domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
                 sources=sources,thickness=d.mesh.thickness,field_s=t-start,thermal_s=perf_counter()-t,
                 faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
 
