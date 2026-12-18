@@ -858,6 +858,9 @@ class PowerCopper:
         if info is None:
             with tempfile.TemporaryDirectory(prefix="haslam-pc-") as d:
                 info = pcbnew_io.export_dsn(self.path, Path(d) / "board.dsn")
+        # KiCad's own outline (GetBoardPolygonOutlines): where it cannot build one (gaps, crossings: DRC's
+        # invalid_outline) no zone may be written, even when haslam's parser closes the outline
+        self.kicad_outline_ok = info.get("outline_ok") if isinstance(info, dict) else None
         self.sp = Space(self.board, info, sev=severities(self.path), opts=dict(no_corridors=False))
         A.fix_space_arcs(self.sp, self.board.tracks)      # arcs as sampled arcs, not two chords
         if fills is None:
@@ -1532,11 +1535,12 @@ class PowerCopper:
         pieces_out = {}
         if not dry:
             self.vector_share = {}
-        if (out or self.o["vector_out"]) == "zones" and _no_outline(self.board):
+        if (out or self.o["vector_out"]) == "zones" and (_no_outline(self.board) or getattr(self, "kicad_outline_ok", None) is False):
             if dry:
                 return pieces_out
-            # a zone on a board without an Edge.Cuts outline is never legal (the route scorer's zone integrity:
-            # "board has no outline"; a zone needs a board to lie inside), so none is written
+            # a zone on a board without an Edge.Cuts outline KiCad can build is never legal (the route scorer's zone
+            # integrity: "board has no outline"; a zone needs a board to lie inside), so none is written
+            # (finish-budget-3: 51 zones on fastino, whose outline only haslam's parser closed, made the output invalid)
             self.stats["zones_no_outline"] = True
             self.log("[power-copper] vector zones: the board has no outline; no zones written")
             return 0

@@ -51,6 +51,7 @@ from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
 import argparse
 import json
+import math
 import shutil
 import tempfile
 import time
@@ -134,15 +135,16 @@ def need(board_path, parts=PARTS):
     the time another stage left."""
     pads = size_of(board_path)["pads"]
     work = sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
-    return round(work + safety_margin(board_path), 1)
+    return math.ceil((work + safety_margin(board_path)) * 10) / 10       # up: a budget of need() starts every part
 
 
 def can_start(board_path, parts, time_s, drc_s=None):
-    """True when a budget of `time_s` fits at least one of `parts` and the gate (the test run() makes per part)."""
+    """True when a budget of `time_s` fits at least one of `parts` and the gate (the test run() makes per part: the
+    fitted part_need rows that need() sums, so a budget of need() starts every part)."""
     if not parts:
         return False
-    est = estimate(board_path, drc_s, parts)
-    return float(time_s) - safety_margin(board_path) >= min(est[p] for p in parts) + est["gate"]
+    pads = size_of(board_path)["pads"]
+    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
 
 
 def _pass(part, src, dst, o, wd, timeout, log):
@@ -316,8 +318,12 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         jr = J.Journal(staged.read_text(encoding="utf-8"),
                        margin=o["margin"] if o["margin"] is not None else J.clearance_margin(project))
         cur = staged
+        # each part starts when what is left below the margin holds its fitted need and the gate's (part_need: the
+        # rows need() sums, so a caller that gave finish its need() never sees a part skipped for time)
+        pads = size_of(staged)["pads"]
+        gate_need = part_need("gate", pads)
         for part in o["parts"]:
-            need = est.get(part, 10.0) + est["gate"]
+            need = part_need(part, pads) + gate_need
             if left() < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
@@ -327,7 +333,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - est["gate"])) if deadline else 3600, log=log)
+                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()
@@ -378,7 +384,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 dst = drc.stage_board(cur2, project, wd / "r2" / part / "out")
                 try:
                     rr = _pass(part, cur2, dst, o, wd / "r2" / part / "work",
-                               timeout=max(1, int(left() - est["gate"])) if deadline else 3600, log=log)
+                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
                 except Exception as e:      # noqa: BLE001
                     r2.setdefault("failed", {})[part] = f"{type(e).__name__}: {e}"[:300]
                     continue

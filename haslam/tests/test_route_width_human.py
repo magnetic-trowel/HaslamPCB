@@ -141,3 +141,17 @@ def test_power_copper_writes_no_zones_without_an_outline():
     assert not _no_outline(b)
     b.outline = None
     assert _no_outline(b)
+
+
+def test_power_copper_writes_no_zones_where_kicad_builds_no_outline():
+    """finish-budget-3: on fastino haslam's parser closed the Edge.Cuts outline but KiCad could not
+    (GetBoardPolygonOutlines; DRC invalid_outline), and 51 power-copper zones made the output invalid
+    ("board has no outline"). KiCad's verdict (export_dsn's outline_ok) now also stops zones."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box
+    from haslam.route.power_copper import PowerCopper
+    logs = []
+    pc = NS(sp=NS(max_need=0.2), o=dict(victim_gap_max=1.0, antenna_gap=1.0, vector_out="tracks"),
+            board=NS(outline=[box(0, 0, 10, 10)]), stats={}, log=logs.append, kicad_outline_ok=False)
+    assert PowerCopper.grow_vector(pc, out="zones") == 0
+    assert pc.stats["zones_no_outline"] and "no outline" in logs[-1]

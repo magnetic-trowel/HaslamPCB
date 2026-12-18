@@ -547,8 +547,8 @@ def test_every_default_part_and_the_gate_have_a_fitted_need():
 
 @pytest.mark.parametrize("pads", [10, 300, 1500, 6000])
 def test_a_budget_of_finish_need_starts_every_part_that_takes_its_need(tmp_path, pads):
-    """finish's own budget: with time_s = need, run()'s per-part test (estimate of the part and the gate in what is
-    left below the safety margin) passes for every part, each part taking its full need."""
+    """finish's own budget: with time_s = need, run()'s per-part test (the part's and the gate's fitted needs in what
+    is left below the safety margin) passes for every part, each part taking its full need."""
     from haslam.route import finish
     src = _pads_board(tmp_path, pads)
     t = finish.need(src)
@@ -556,12 +556,15 @@ def test_a_budget_of_finish_need_starts_every_part_that_takes_its_need(tmp_path,
     margin = finish.safety_margin(src)
     assert margin > 0 and margin == pytest.approx(drc.need_s(src), abs=0.05)    # one DRC at the fitted rates
     assert t - margin >= sum(finish.part_need(p, pads) for p in finish.PARTS + ("gate",)) - 0.1
-    est = finish.estimate(src)
+    gate = finish.part_need("gate", pads)
     left = t - margin
     for p in finish.PARTS:
-        assert left >= est[p] + est["gate"], (p, left, est)
+        assert left >= finish.part_need(p, pads) + gate, (p, left)
         left -= finish.part_need(p, pads)
     assert finish.can_start(src, finish.PARTS, t)
+    for p in finish.PARTS:          # a caller running one part (the joint loop's power copper) gives need(src, (p,))
+        one = finish.need(src, (p,))
+        assert one - margin >= finish.part_need(p, pads) + gate - 0.1 and finish.can_start(src, (p,), one)
     assert finish.need(_pads_board(tmp_path, pads * 2)) > t       # grows with the board
 
 
@@ -603,3 +606,15 @@ def test_the_stages_after_routing_have_fitted_needs_that_grow_with_their_work():
     assert 0 < repair.round0_need(50) < repair.round0_need(500) < repair.round0_need(5000)
     # the 58 diagnoses the old 30 s reservation cut short needed 127-778 s by the fit
     assert blocked.need_s(600, 50) > 30.0
+
+
+def test_the_joint_loops_power_copper_gets_finishs_own_need(tmp_path):
+    """finish-budget-3: the joint loop gave power copper a separate fit (PC_NEED) that was less than finish's own
+    test asked for on large boards (fastino: 310 s given, 354 s estimated, power skipped). Its budget is now finish's
+    need for that part, so finish starts it."""
+    from haslam.joint import stages
+    from haslam.route import finish
+    for pads in (40, 600, 2500):
+        src = _pads_board(tmp_path, pads)
+        t = stages.power_copper_need(src)
+        assert t == pytest.approx(finish.need(src, ("power",))) and finish.can_start(src, ("power",), t)
