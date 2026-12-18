@@ -71,3 +71,20 @@ def test_publish_replaces_atomically(tmp_path):
     proc.publish(a, dst)
     assert dst.read_text() == "new"
     assert not list(tmp_path.glob("out.part-*"))
+
+
+def test_a_child_started_under_a_keep_ends_before_the_kept_wall(monkeypatch):
+    import subprocess
+    import time as _t
+    from haslam import budget
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    try:
+        budget.set_mode("work", rates={"poll": 0.0})
+        budget.set_ceiling(10.0)                        # 40 s of wall room
+        t0 = _t.monotonic()
+        with budget.keep_wall(lambda: 39.0):            # 1 s for the child
+            with pytest.raises(subprocess.TimeoutExpired):
+                proc.run("t", ["sleep", "30"])
+        assert _t.monotonic() - t0 < 15
+    finally:
+        budget.set_mode("time")

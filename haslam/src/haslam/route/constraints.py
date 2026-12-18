@@ -568,23 +568,29 @@ def _width_choice(probe_w, strict, nc_width):
     return fit(w, mn, mx) or w, mn or 0.0, mx
 
 
-def _via_choice(info, rb, net):
-    """(diameter, drill, ring) for through vias of `net`, whole micrometres."""
-    pr = info["probes"].get(net, {}).get("via", {})
+def via_choice(info, rb, net, opt=None, smallest=False):
+    """(diameter, drill, ring) of the through via haslam lays for `net`, whole micrometres: the net-class via
+    (KiCad's opt; `opt` = (diameter, drill) where the rules hold none) raised to the board's resolved via-diameter,
+    hole-size and annular-ring minimums (board setup, net classes, custom rules) and kept under their maximums.
+    The class via where it is legal; where it is not, the smallest legal via no smaller than it in either
+    dimension (the smallest legal via outright when the class via is under both minimums). `smallest`: ignore
+    the class via (the smallest legal via). `info` may lack "probes" (KiCad's own resolution, when run there)."""
+    pr = (info.get("probes") or {}).get(net, {}).get("via", {})
     vi = net_item(info, net, "via")
     dia = R.strictest(rb, "via_diameter", vi)
     drl = R.strictest(rb, "hole_size", vi)
     ann = max([R.strictest(rb, "annular_width", vi, None, l).min or 0.0 for l in info["copper"]] +
               [v for v in (pr.get("annulus") or {}).values() if v is not None] + [0.0])
     pd, pdr = pr.get("diameter") or [None, None, None], pr.get("drill") or [None, None, None]
+    D_fb, d_fb = opt or (None, None)
     d_min = max(v for v in (pdr[0], drl.min, 0.0) if v is not None)
-    d_opt = pdr[1] if pdr[1] is not None else drl.opt
+    d_opt = None if smallest else (pdr[1] if pdr[1] is not None else drl.opt if drl.opt is not None else d_fb)
     d = max(d_opt or d_min, d_min)
     d_max = min([v for v in (pdr[2], drl.max) if v is not None] or [None]) if (pdr[2] or drl.max) else None
     if d_max is not None and d > d_max:
         d = max(d_max, d_min)
     D_min = max(v for v in (pd[0], dia.min, 0.0) if v is not None)
-    D_opt = pd[1] if pd[1] is not None else dia.opt
+    D_opt = None if smallest else (pd[1] if pd[1] is not None else dia.opt if dia.opt is not None else D_fb)
     D = max(D_opt or D_min, D_min, d + 2 * ann)
     D_max = min([v for v in (pd[2], dia.max) if v is not None] or [None]) if (pd[2] or dia.max) else None
     if D_max is not None and D > D_max:
@@ -595,6 +601,64 @@ def _via_choice(info, rb, net):
     d = fit(d, d_min, d_max, UM, "up") or up(d, UM)
     D = fit(D, max(D_min, d + 2 * ann), D_max, UM, "up") or up(max(D, d + 2 * ann), UM)
     return D, d, (D - d) / 2
+
+
+_via_choice = via_choice
+
+
+def via_class_check(info, rb, net, opt=None):
+    """None when the net-class via of `net` (as via_choice reads it) is the via haslam lays; else dict(netclass,
+    class_via=(D, d), via=(D, d), why=[...]): the rules it breaks and the legal via laid instead."""
+    vi = net_item(info, net, "via")
+    dia = R.strictest(rb, "via_diameter", vi)
+    drl = R.strictest(rb, "hole_size", vi)
+    D0 = dia.opt if dia.opt is not None else (opt or (None, None))[0]
+    d0 = drl.opt if drl.opt is not None else (opt or (None, None))[1]
+    if not D0 or not d0:
+        return None
+    D, d, _ring = via_choice(info, rb, net, opt)
+    if abs(D - D0) < UM / 2 and abs(d - d0) < UM / 2:
+        return None
+    ann = max([R.strictest(rb, "annular_width", vi, None, l).min or 0.0 for l in info["copper"]] + [0.0])
+    why = []
+    if drl.min and d0 < drl.min - 1e-9:
+        why.append(f"drill {d0:g} < minimum hole {drl.min:g}")
+    if drl.max is not None and d0 > drl.max + 1e-9:
+        why.append(f"drill {d0:g} > maximum hole {drl.max:g}")
+    if dia.min and D0 < dia.min - 1e-9:
+        why.append(f"diameter {D0:g} < minimum via diameter {dia.min:g}")
+    if dia.max is not None and D0 > dia.max + 1e-9:
+        why.append(f"diameter {D0:g} > maximum via diameter {dia.max:g}")
+    if (D0 - d0) / 2 < ann - 1e-9:
+        why.append(f"annular ring {(D0 - d0) / 2:g} < minimum {ann:g}")
+    return dict(netclass=info["nets"].get(net, {}).get("netclass", "Default"), class_via=(D0, d0), via=(D, d),
+                why=why or ["the board's rules"])
+
+
+def width_notice(netclass, class_w, w, lo, hi, nets=None):
+    """Record (haslam.settings.notice) that a net class's track width is outside the board's resolved [min, max] and
+    haslam lays the clamped width (width_choice); the message text, for notes."""
+    from haslam.settings import notice
+    lim = f"minimum {lo:g}" + (f", maximum {hi:g}" if hi is not None else "")
+    msg = (f"net class {netclass!r}: its track width {class_w:g} mm is outside the board's own rules ({lim} mm); "
+           f"haslam lays {w:g} mm")
+    notice("netclass_width_replaced", msg, objects=[f"netclass:{netclass}"] + list(nets or [])[:5],
+           evidence=dict(netclass=netclass, class_mm=class_w, laid_mm=w, min_mm=lo, max_mm=hi))
+    return msg
+
+
+def via_notice(rep, nets=None):
+    """Record (haslam.settings.notice; the command line reports it among the hazards) that a net class's via breaks
+    the board's own rules and haslam lays the legal via of via_choice instead; the message text, for notes."""
+    from haslam.settings import notice
+    (D0, d0), (D, d) = rep["class_via"], rep["via"]
+    msg = (f"net class {rep['netclass']!r}: its via {D0:g} / {d0:g} mm breaks the board's own rules "
+           f"({'; '.join(rep['why'])}); haslam lays {D:g} / {d:g} mm, the smallest legal via no smaller than the "
+           f"class via, on its nets")
+    notice("netclass_via_replaced", msg, objects=[f"netclass:{rep['netclass']}"] + list(nets or [])[:5],
+           evidence=dict(netclass=rep["netclass"], class_via=list(rep["class_via"]), laid_via=list(rep["via"]),
+                         why=list(rep["why"])))
+    return msg
 
 
 # ----------------------------------------------------------------------------- planning
@@ -757,6 +821,7 @@ def plan(info, board_path, opts=None):
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
+    via_checked = {}
     for net in nets:
         pr = info["probes"].get(net, {})
         nc_name = info["nets"][net]["netclass"]
@@ -766,6 +831,10 @@ def plan(info, board_path, opts=None):
             ti = net_item(info, net, "track", l, width=None)
             strict = R.strictest(rb, "track_width", ti, None, l)
             w, mn, mx = _width_choice((pr.get("track") or {}).get(l, {}).get("width"), strict, nc.get("track_width"))
+            cw = nc.get("track_width")
+            if cw and (cw < mn - 1e-6 or (mx is not None and cw > mx + 1e-6)) and ("trk", nc_name) not in via_checked:
+                via_checked[("trk", nc_name)] = True        # a class width the board's rules refuse: said once
+                width_notice(nc_name, cw, w, mn, mx, [net])
             need = by_current.get(net, {}).get(l)
             if net in by_role and l not in by_role[net]:
                 need = max(need or 0.0, floor_k * w)
@@ -777,6 +846,10 @@ def plan(info, board_path, opts=None):
                 w = w2
             widths[l], wmin[l], wmax[l] = w, mn, mx
         D, d, ring = _via_choice(info, rb, net)
+        if nc_name not in via_checked:      # a class via the board's rules refuse: said once per class
+            via_checked[nc_name] = via_class_check(info, rb, net)
+            if via_checked[nc_name]:
+                via_notice(via_checked[nc_name], [net])
         dp = R.diff_base(net) is not None and R.complement_net(net) in info["nets"]
         rsig = []
         for r in custom_net_rules:
@@ -818,9 +891,10 @@ def plan(info, board_path, opts=None):
     if not p.classes:  # a board with no nets still needs a class
         nc = info["netclasses"].get("Default", {})
         w = up(max(nc.get("track_width") or 0.0, s.get("min_track", 0.0)) or 0.2)
+        dr = max(nc.get("via_drill") or 0.3, s.get("min_drill", 0.0))
         p.classes["haslam_Default"] = RoutingClass("haslam_Default", [], "Default", {l: w for l in cu},
-                                                  (max(nc.get("via_diameter") or 0.6, s.get("min_via", 0.0)),
-                                                   max(nc.get("via_drill") or 0.3, s.get("min_drill", 0.0))))
+                                                  (max(nc.get("via_diameter") or 0.6, s.get("min_via", 0.0),
+                                                       dr + 2 * s.get("min_annular", 0.0)), dr))
     # Freerouting retries a connection it failed at min(class width, neck width) along its
     # whole length (one value for every class): the neck is the largest minimum (legal for
     # every class); with no minimum at all, the narrowest class width, so that a class wider

@@ -175,3 +175,62 @@ def _sexpr_lines(text):
                 break
         out.append(text[i:j].replace("\n", " "))
         i = j
+
+
+WIRE_KO = '''\t(zone
+\t\t(layers "F.Cu" "B.Cu")
+\t\t(uuid "0000000b-0000-0000-0000-00000000dddd")
+\t\t(name "NO_TRACKS")
+\t\t(hatch edge 0.5)
+\t\t(connect_pads (clearance 0))
+\t\t(min_thickness 0.25)
+\t\t(keepout (tracks not_allowed) (vias allowed) (pads allowed) (copperpour allowed) (footprints allowed))
+\t\t(fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
+\t\t(polygon (pts {pts}))
+\t)
+'''
+
+
+def _router_ok():
+    from haslam.route import drc, freerouting
+    try:
+        freerouting.command()
+        drc.kicad_cli()
+        return True
+    except Exception:
+        return False
+
+
+@pytest.mark.kicad
+@pytest.mark.skipif(not (_kicad_ok() and _router_ok()), reason="no pcbnew, Freerouting or kicad-cli")
+def test_freerouting_keeps_out_of_a_tracks_only_area(tmp_path):
+    """A rule area that forbids tracks and allows vias is a wire_keepout. Freerouting reads that kind in the
+    structure only: in the obstacle image it was skipped without a word, and the router ran a track straight
+    through (tr-pexp: 132 tracks in rule areas on two inner layers after the first route, 20 left in the joint
+    loop's finishing round). Here a 5 mm disc on both layers sits on the straight line between two pads of one
+    net: the routed board has no items_not_allowed and the net is joined."""
+    import math
+    from haslam.route import bridge, drc
+    r = "Resistor_SMD:R_0805_2012Metric"
+    pads = [("1", "KO", -1.0375, 0.0, 1.0, 1.4, "smd", 0.0, "", "passive"),
+            ("2", "", 1.0375, 0.0, 1.0, 1.4, "smd", 0.0, "", "passive")]
+    extra = [("R20", "1k", r, 104.0, 103.0, 0.0, pads, (1.8, 1.0)),
+             ("R21", "1k", r, 137.0, 103.0, 0.0, pads, (1.8, 1.0))]
+    p = F.write_board(tmp_path / "in", extra=extra)
+    shutil.copy(F.DATA / "fixture.kicad_dru", p.with_suffix(".kicad_dru"))
+    pts = " ".join(f"(xy {120 + 2.5 * math.cos(math.pi * k / 16):.4f} {103 + 2.5 * math.sin(math.pi * k / 16):.4f})"
+                   for k in range(32))
+    s = p.read_text()
+    i = s.rindex("\t(embedded_fonts")
+    p.write_text(s[:i] + WIRE_KO.format(pts=pts) + s[i:])
+    out = tmp_path / "out" / "board.kicad_pcb"
+    rep = bridge.route(p, out, time_s=90, workdir=tmp_path / "wd",
+                       opts=dict(rounds=0, last_mile=False, blocked=False), log=lambda m: None)
+    assert rep["status"] == "routed"
+    report = drc.run(drc.stage_board(out, p, tmp_path / "drc"), tmp_path / "drc" / "drc.json")
+    assert not [v for v in report.get("violations") or [] if v.get("type") == "items_not_allowed"]
+    assert not [u for u in report.get("unconnected_items") or []
+                if any("[KO]" in it.get("description", "") for it in u.get("items") or [])]
+    dsn = (tmp_path / "wd" / "board.dsn").read_text()
+    structure = dsn[dsn.index("(structure"):dsn.index("(placement")]
+    assert structure.count("(wire_keepout") == 2          # board-level, one per layer

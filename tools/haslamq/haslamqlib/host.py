@@ -84,16 +84,43 @@ def proc_by_session():
     return out, per_pid
 
 
-def job_cgroup(pid):
-    """The job's own systemd scope (cgroup v2 path), or None when it runs without one."""
+def job_scope(j):
+    """The scope unit a job row's daemon started it in ("" none; None: not recorded, an older daemon's job)."""
+    try:
+        return j["scope"]
+    except (IndexError, KeyError):
+        return None
+
+
+def _cgroup_of(pid):
+    """The cgroup v2 path (under /sys/fs/cgroup) a process is in, or None."""
     try:
         with open(f"/proc/{pid}/cgroup") as f:
             for line in f:
-                if line.startswith("0::") and line.rstrip().endswith(".scope") and "/run-" in line:
-                    return "/sys/fs/cgroup" + line[3:].strip()
+                if line.startswith("0::"):
+                    return "/sys/fs/cgroup" + line[3:].strip().rstrip("/")
     except OSError:
         pass
     return None
+
+
+def job_cgroup(pid, scope=None):
+    """The job's own systemd scope (cgroup v2 path), or None when it runs without one.
+    scope: the unit name the daemon gave the job's scope when it started it (Daemon.start); only a pid in that
+    scope gets a path. "" (started without a scope) is always None. A pid that has no scope of its own is in the
+    cgroup of whoever started it, so guessing from the pid alone can name someone else's scope: a daemon that itself
+    runs inside a queue job's scope (tests run through the queue) stopped that whole job. None (a job started by
+    an older daemon, which recorded no name): any run-*.scope the pid is in, except the daemon's own or one
+    holding it."""
+    cg = _cgroup_of(pid)
+    if not cg or not cg.endswith(".scope"):
+        return None
+    if scope is not None:
+        return cg if scope and os.path.basename(cg) == scope else None
+    me = _cgroup_of(os.getpid()) or ""
+    if "/run-" not in cg or me == cg or me.startswith(cg + "/"):
+        return None
+    return cg
 
 
 def kill_tree(pid, cg=None, sig=signal.SIGKILL):
@@ -409,7 +436,7 @@ def job_usage(j, sessions, per_pid, cgroups):
     subprocesses otherwise looks idle)."""
     cg = cgroups.get(j["id"])
     if not cg or not os.path.isdir(cg):      # (a cached scope of an earlier attempt is gone: look it up again)
-        cg = job_cgroup(j["pid"])
+        cg = job_cgroup(j["pid"], job_scope(j))
     if cg:
         cgroups[j["id"]] = cg
         try:

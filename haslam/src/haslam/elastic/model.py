@@ -113,6 +113,7 @@ class NetSpec:
     current: float = 0.0     # A, 0 = unknown
     via_size: float = 0.6
     via_drill: float = 0.3
+    via_min: tuple | None = None   # (diameter, drill) of the smallest via the board's rules allow (route.legal_via)
     power_limits: dict | None = None
     copper_mm: float = 0.035
     seed_width: float = 0.

@@ -94,13 +94,18 @@ def test_body_flags_and_degrades(design):
 
 
 def test_nets_from_classes(board, design):
+    from haslam.route.legal_via import BoardVias
     nc = board.rules.netclasses
     for name, ns in design.nets.items():
         c = nc[board.nets[name].netclass]
         assert ns.clearance == pytest.approx(c.clearance)
-        assert ns.width >= c.track_width - TOL
+        _w, lo, hi = BoardVias.of(board).track(name)
+        # the class width, inside the resolved limits (SIG3, HS and Power: the HS rule's 10 mil maximum holds)
+        assert ns.width >= min(c.track_width, hi if hi is not None else c.track_width) - TOL
+        assert hi is None or ns.width <= hi + TOL
         assert ns.via_size == pytest.approx(c.via_diameter) and ns.via_drill == pytest.approx(c.via_drill)
-        assert ns.neck <= ns.width and ns.neck == pytest.approx(min(board.rules.track_min, ns.width))
+        # the neck: the board minimum, raised to the net's resolved minimum (the fixture's hs_width rule: 0.15 mm)
+        assert ns.neck <= ns.width and ns.neck == pytest.approx(min(max(board.rules.track_min, lo), ns.width))
         for bi, pi in ns.pins:
             assert design.bodies[bi].pads[pi].net == name
     assert design.min_clearance == pytest.approx(board.rules.clearance)

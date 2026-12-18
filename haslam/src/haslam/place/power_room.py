@@ -144,7 +144,14 @@ def _class(board, net):
             w = w or ncs[name].track_width
             c = c or ncs[name].clearance
     d = ncs.get("Default")
-    return (w or (d.track_width if d else None)), max(c or 0.0, board.rules.clearance or 0.0)
+    w = w or (d.track_width if d else None)
+    c = max(c or 0.0, board.rules.clearance or 0.0)
+    if isinstance(getattr(board, "nets", None), dict) and hasattr(board, "stackup"):
+        # as the routers lay them (haslam.route.legal_via): the class width inside the board's resolved limits
+        from haslam.route.legal_via import BoardVias
+        lv = BoardVias.of(board)
+        w, c = lv.track(net, opt=w)[0], max(c, lv.clearance(net))
+    return w, c
 
 
 def hot_loops(board, decaps=False):

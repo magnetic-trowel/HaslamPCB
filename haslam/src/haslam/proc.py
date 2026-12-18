@@ -29,7 +29,7 @@ def child_env(env=None, timeout=None):
     """`env` (default os.environ) with HASLAM_DEADLINE: the earlier of this process's hard deadline and
     `timeout` wall seconds from now, less a margin (10 %, at most 30 s) for the child to finish in."""
     e = dict(os.environ if env is None else env)
-    t = min(budget.wall_left(), float("inf") if timeout is None else float(timeout))
+    t = min(budget.wall_left(), budget.kept_room(), float("inf") if timeout is None else float(timeout))
     if t != float("inf"):
         e["HASLAM_DEADLINE"] = f"{time.time() + t - min(30.0, 0.1 * t):.3f}"
     return e
@@ -59,7 +59,7 @@ def run(tool, argv, *, timeout=None, input=None, capture_output=False, check=Fal
     also holds what it charges for the run). `timeout` is wall seconds (None: the
     hard deadline only; budget.wall_timeout makes one from a budget), never past the hard deadline;
     past it the whole group is stopped and subprocess.TimeoutExpired raised."""
-    limit = min(float("inf") if timeout is None else float(timeout), budget.wall_left())
+    limit = min(float("inf") if timeout is None else float(timeout), budget.wall_left(), budget.kept_room())
     limit = None if limit == float("inf") else max(0.01, limit)
     if capture_output:
         kw["stdout"] = kw["stderr"] = subprocess.PIPE

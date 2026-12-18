@@ -119,7 +119,9 @@ class Skeleton:
                 nc = ncs.get(cls) or ncs.get("Default")
                 w = getattr(nc, "track_width", None) if nc is not None else None
                 if w:
-                    out[n] = max(float(w), design.min_width)
+                    # never under the net's resolved minimum width (haslam.route.legal_via: custom rules too)
+                    from haslam.route.legal_via import BoardVias
+                    out[n] = max(float(w), design.min_width, BoardVias.of(board, design.source).track(n)[1])
         except Exception:       # noqa: BLE001 - the net's own width
             pass
         return out

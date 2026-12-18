@@ -1041,9 +1041,9 @@ class HaslamStages:
         return new
 
     def power_copper_need(self, parts=None):
-        """The kept board's power-copper pass's own budget (s): its fitted need for a board of this size (a stage need
-        of haslam.budget where that exists, PC_NEED), not a share of what the loop left. `parts`: the finish parts
-        it runs (default finish.COPPER_PARTS)."""
+        """The kept board's power-copper pass's own budget (s): finish's own need for its parts and gate on a board of
+        this size (power_copper_need), not a share of what the loop left. `parts`: the finish parts it runs (default
+        finish.COPPER_PARTS)."""
         return power_copper_need(self.input, parts)
 
     def power_copper(self, lay, it, time_s, drc=None, parts=None):
@@ -1348,35 +1348,14 @@ class HaslamStages:
         return res
 
 
-# The kept board's power-copper pass's need (haslam.budget.NEEDS row: coef, feature, exponent, q95 of need / fit):
-# its plan and journaled DRC gate took coef * pads ** exponent nominal seconds, fitted on the 43 boards of the
-# stage-vs-elastic suite (cu-powercopper probe, power plus gate, 34-574 pads); q covers 95 % of them.
-PC_NEED = (1.283, "pads", 0.427, 6.76)
-
-
 def power_copper_need(board_path, parts=None):
-    """Nominal seconds of the kept board's power-copper pass for `board_path`: its stage need (haslam.budget.stage_need
-    where that exists, the PC_NEED row registered as "power_copper"; else the same fit here)."""
-    from haslam import budget as B
-    size = dict(pads=Path(board_path).read_text(encoding="utf-8", errors="replace").count("(pad "))
-    if hasattr(B, "stage_need"):
-        if "power_copper" not in B.NEEDS:
-            B.register_need("power_copper", *PC_NEED)
-        need = float(B.stage_need("power_copper", size))
-    else:
-        coef, feat, exp_, q = PC_NEED
-        need = coef * max(1.0, float(size.get(feat) or 0.0)) ** exp_ * q
-    return need + copper_parts_extra(size["pads"], parts)
-
-
-def copper_parts_extra(pads, parts=None):
-    """Seconds the copper parts after `power` (finish.COPPER_PARTS: planes, return_vias) add to the pass: their own
-    estimates (finish.COEF) and one KiCad refill each (finish.DRC_COEF) unless the estimate was measured with its
-    refills (finish.PART_REFILLS), so they get a budget of their own."""
-    from haslam.route import finish as F
-    extra = [p for p in (parts or F.COPPER_PARTS) if p != "power"]
-    return sum(F.COEF[p][0] + F.COEF[p][1] * pads
-               + (0.0 if F.PART_REFILLS.get(p) else F.DRC_COEF[0] + F.DRC_COEF[1] * pads) for p in extra)
+    """Seconds of the kept board's power-copper pass for `board_path`: haslam.route.finish's own need for the finish
+    parts it runs (`parts`, default finish.COPPER_PARTS: power, planes, return_vias) and its gate (finish.need, the
+    fitted NEED rows, the COEF estimates of parts without one, and one DRC's margin), the same need finish tests
+    before it starts a part. (Before, a separate fit, PC_NEED, gave less than finish's own test asked for on large
+    boards: power copper was skipped on fastino at 310 s given, 354 s estimated.)"""
+    from haslam.route import finish
+    return float(finish.need(board_path, tuple(parts or finish.COPPER_PARTS)))
 
 
 CARRIED_ZONES = ('(name "haslam-pc:', '(name "haslam-ref:')

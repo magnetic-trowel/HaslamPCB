@@ -247,7 +247,22 @@ def _load_modules(modules):
     return list(modules)
 
 
-def _module_body(m, parts, copper_names, notes, net_refs=None):
+def _track_limits(board, path):
+    """net -> (min width, max width or None, clearance) of its tracks as the board's rules resolve them
+    (haslam.route.legal_via), for copper a module draws before the nets' specs exist (its escapes); None without
+    rules."""
+    if board.rules is None:
+        return None
+    from haslam.route.legal_via import BoardVias
+    lv = BoardVias.of(board, path)
+
+    def limits(net):
+        _w, lo, hi = lv.track(net)
+        return lo, hi, lv.clearance(net)
+    return limits
+
+
+def _module_body(m, parts, copper_names, notes, net_refs=None, limits=None):
     """One Body from a module spec and the plain bodies of its parts (library frame, keyed by ref)."""
     n = len(copper_names)
     name = m.get("name") or "module"
@@ -288,7 +303,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
     if m.get("ports") or m.get("keep") or m.get("cells"):
         from . import stages
-        stages.attach(b, m, copper_names, notes, net_refs=net_refs)
+        stages.attach(b, m, copper_names, notes, net_refs=net_refs, limits=limits)
     return b
 
 
@@ -370,6 +385,7 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
     taken = set()
     specs = _load_modules(modules)
     net_refs = {}                 # net -> the parts with a pad on it (a stage module's interface: haslam.elastic.stages)
+    limits = _track_limits(board, path) if specs else None
     if specs:
         for r, pb in plain.items():
             for p in pb.pads:
@@ -377,7 +393,7 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                     net_refs.setdefault(p.net, set()).add(r)
     for m in specs:
         avail = {r: plain[r] for r in (m.get("parts") or {}) if r in plain and r not in taken}
-        mb = _module_body(m, avail, copper, notes, net_refs=net_refs)
+        mb = _module_body(m, avail, copper, notes, net_refs=net_refs, limits=limits)
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
             continue
@@ -533,22 +549,9 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
 
 # ----------------------------------------------------------------------------------------------- rules
 def _rule_info(board, copper):
-    """The rules input haslam.route.constraints.rule_board takes, from the board model (no KiCad): board
-    setup minimums, effective net classes (composites included) and each net's class."""
-    r = board.rules
-    g = (lambda k: float(getattr(r, k) or 0.0)) if r is not None else (lambda k: 0.0)
-    settings = dict(min_clearance=g("clearance"), min_track=g("track_min"), min_via=g("via_min"),
-                    min_annular=g("annular_min"), min_drill=g("via_drill_min"), min_uvia=g("microvia_min"),
-                    min_uvia_drill=g("microvia_drill_min"), hole_clearance=g("hole_clearance"),
-                    hole_to_hole=g("hole_to_hole"), edge_clearance=g("edge_clearance"), min_conn=0.0)
-    ncs = {}
-    for name, c in ((r.netclasses if r is not None else {}) or {}).items():
-        ncs[name] = dict(constituents=[x for x in name.split(",") if x], clearance=c.clearance,
-                         track_width=c.track_width, via_diameter=c.via_diameter, via_drill=c.via_drill,
-                         uvia_diameter=c.microvia_diameter, uvia_drill=c.microvia_drill,
-                         dp_width=c.diff_pair_width, dp_gap=c.diff_pair_gap)
-    nets = {n: {"netclass": v.netclass or "Default"} for n, v in board.nets.items()}
-    return dict(copper=list(copper), settings=settings, netclasses=ncs, nets=nets)
+    """The rules input haslam.route.constraints.rule_board takes, from the board model (haslam.route.legal_via)."""
+    from haslam.route.legal_via import rule_info
+    return rule_info(board, copper)
 
 
 R_EDGE = dict(type="Graphic", copper=False, connected=False, layer="Edge.Cuts", layers=["Edge.Cuts"])
@@ -562,6 +565,27 @@ def _items(info, net, layer):
                pad_type="SMD", fab_property="None", ref=None, lib=None, drilled=False, plated=True,
                override=None, local=None, layers=[layer])
     return [net_item(info, net, "track", layer), pad]
+
+
+def _legal_vias(d, board, path, info, rb, notes):
+    """Every net's via and track width as the board's rules allow them (haslam.route.legal_via, the resolvers of the
+    default flow's routing plan): its class via where legal, else the smallest legal via no smaller than it; widths
+    inside the resolved [min, max]. Every stage that
+    lays a via of a net (plan, realise, negotiate, grounds, power, warm start) takes NetSpec.via_size/via_drill;
+    a replaced class via is noted once per class (and among the report's hazards)."""
+    from haslam.route.legal_via import BoardVias
+    vias = BoardVias(board, path, info=info, rb=rb)
+    for name, ns in d.nets.items():
+        ns.via_size, ns.via_drill = vias.via(name, (ns.via_size, ns.via_drill))
+        ns.via_min = vias.smallest(name)
+        # tracks too: never under the resolved minimum width (custom rules included) nor over a maximum; the neck
+        # (the narrowest stretch into a pad) never under the minimum either
+        _w, lo, hi = vias.track(name, opt=ns.seed_width or ns.width)
+        for k in ("width", "seed_width"):
+            v = max(getattr(ns, k), lo)
+            setattr(ns, k, max(hi, lo) if hi is not None and v > hi else v)
+        ns.neck = min(max(ns.neck, lo), ns.width)
+    notes.extend(f"rules: {m}" for m in vias.notes)
 
 
 def _attach_rules(d, board, path, notes):
@@ -580,6 +604,7 @@ def _attach_rules(d, board, path, notes):
         d.hole_clearance = float(board.rules.hole_clearance or 0.0) if board.rules else 0.0
         return
     d.rule_board = rb
+    _legal_vias(d, board, path, info, rb, notes)
     cache = {}
     # Speed: a big board carries hundreds of custom rules (liion-balancer 341); resolving all of them for every
     # pair cost ~0.1 s a pair. Two exact reductions, both dropping only rules that cannot match the pair (a rule
@@ -813,8 +838,10 @@ def _slot_place(design, body, pi, ns, taken):
     # the board's smallest class via: a ground net's class may ask for a power via (obd-solar: 1.94 mm) that fits
     # beside no fine-pitch pin, and one pin's return current is far below a small via's rating
     small = min(design.nets.values(), key=lambda n: (n.via_size, n.via_drill), default=ns)
-    size = max(min(ns.via_size, small.via_size), hr.get("via_diameter_min") or 0.0)
-    drill = max(min(ns.via_drill, small.via_drill), hr.get("via_drill_min") or 0.0)
+    # both are legal vias (io._legal_vias), so the smaller of each keeps the ring; raised to this net's own minimums
+    vmin = ns.via_min or (hr.get("via_diameter_min") or 0.0, hr.get("via_drill_min") or 0.0)
+    size = max(min(ns.via_size, small.via_size), vmin[0])
+    drill = max(min(ns.via_drill, small.via_drill), vmin[1])
     r = size / 2
     hc = hr.get("hole_clearance_via") or getattr(design, "hole_clearance", 0.0) or 0.0
     h2h = max(hr.get("hole_to_hole_via") or 0.0, hr.get("hole_to_hole_pad") or 0.0)

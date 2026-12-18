@@ -194,6 +194,9 @@ class Clock:
         self.c0 = _cpu()
         self.startup = _process_age()         # (wall, cpu) of this process before the clock started
         self.framed = False                  # inside frame(): spent counts from the frame's start
+        self.keeps = []                      # keep_wall(): wall seconds a later stage needs, kept from room()
+        self.keep_at = (-math.inf, 0.0)      # (wall, seconds kept) of the last evaluation of the keeps
+        self.keep_hit = False
 
     def charge(self, kind, units=1.0):
         """Count `units` of `kind` work; in work mode they advance the clock at RATES[kind]."""
@@ -234,7 +237,30 @@ class Clock:
                 self.ceiling_where = st[-1].path if st else ""
                 self.event("wall_ceiling", limit_s=self.ceiling)
             return math.inf
+        if self.keeps and self.kept_room() <= 0.0:
+            # the enclosed work's wall limit: what a later stage needs is kept (keep_wall); its deadlines have passed,
+            # as at the ceiling, but the run has not failed and the clock runs again once the keep is left
+            if not self.keep_hit:
+                self.keep_hit = True
+                self.event("wall_keep", kept_s=round(self.keep_at[1], 1))
+            return math.inf
         return self.spent
+
+    def kept(self):
+        """Wall seconds the open keep_wall()s hold back (their largest), re-evaluated at most once per wall second."""
+        if not self.keeps:
+            return 0.0
+        w = self.wall()
+        if w - self.keep_at[0] >= 1.0:
+            self.keep_at = (w, max(float(f()) for f in self.keeps))
+        return self.keep_at[1]
+
+    def kept_room(self):
+        """room() less what the open keep_wall()s hold back (inf with neither)."""
+        r = wall_left()
+        if self.mode == "work" and self.ceiling is not None:
+            r = min(r, self.ceiling - self.wall())
+        return r - self.kept()
 
     def deadline(self, seconds):
         return self.now() + float(seconds)
@@ -595,6 +621,62 @@ def wall_left():
     """Wall seconds until this process's hard deadline (set_ceiling, HASLAM_DEADLINE), inf without one."""
     h = clock().hard
     return math.inf if h is None else h - time.time()
+
+
+def room():
+    """Wall seconds this run may still use: to its hard deadline (wall_left) and, in work mode, to its wall ceiling,
+    whichever is sooner; inf with neither. A stage that extends the run past its budget (haslam.route.bridge's
+    finish) stays inside it."""
+    c = clock()
+    r = wall_left()
+    if c.mode == "work" and c.ceiling is not None:
+        r = min(r, c.ceiling - c.wall())
+    return r
+
+
+def kept_room():
+    """Wall seconds the work under the open keep_wall()s may still use: room() less what they keep; inf with none
+    open. haslam.proc bounds a child process by it, so a child started under a keep ends before it."""
+    c = clock()
+    return c.kept_room() if c.keeps else math.inf
+
+
+@contextlib.contextmanager
+def keep_wall(need):
+    """Within: keep `need()` wall seconds (a callable, re-evaluated as the work goes) of the run's room for a stage
+    that follows, so the enclosed work ends that much before the run's wall limits: in work mode now() is infinite
+    once kept_room() is spent (every deadline has passed, as at the ceiling, without failing the run), and a child
+    process gets no more than kept_room(). After the block the clock runs again. Time mode: only children are
+    bounded (its deadlines are wall seconds already; a caller cuts them itself)."""
+    c = clock()
+    c.keeps.append(need)
+    c.keep_at = (-math.inf, 0.0)
+    try:
+        yield
+    finally:
+        c.keeps.remove(need)
+        c.keep_at = (-math.inf, 0.0)
+        c.keep_hit = False
+
+
+def wall_rate(mark=None, min_s=0.0):
+    """Wall seconds per counted second this process has measured: its wall over its charged work since `mark`
+    ((wall, spent), mark()), once that work is at least `min_s` counted seconds (a sample as large as what it is
+    used to predict); 1.0 before (counted seconds are calibrated to wall seconds) and in time mode."""
+    c = clock()
+    if c.mode != "work":
+        return 1.0
+    w0, s0 = mark or (0.0, 0.0)
+    ds = c.spent - s0
+    if ds <= 0 or ds < float(min_s):
+        return 1.0
+    return (c.wall() - w0) / ds
+
+
+def mark():
+    """(wall, spent) now: the start of a wall_rate() sample."""
+    c = clock()
+    return c.wall(), c.spent
 
 
 def wall_timeout(seconds=None):
