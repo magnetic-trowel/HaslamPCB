@@ -75,6 +75,19 @@ class PartLib(unittest.TestCase):
         r['gaps'] = []
         self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
 
+    def test_stock(self):
+        base = fix(example())
+        good = dict(distributor='JLCPCB',part='C97253',library='extended',count=39267,
+                    url='https://jlcpcb.com/partdetail/C97253',retrieved='2026-12-18')
+        r = deepcopy(base)
+        r['stock'] = [good]
+        self.assertEqual(partlib.check(r),[])
+        for field,value in (('library','cheap'),('distributor','shop'),('url','http://x'),
+                            ('retrieved','today'),('count',-1),('count',1.5),('colour','red')):
+            r = deepcopy(base)
+            r['stock'] = [dict(good,**{field:value})]
+            self.assertTrue(partlib.check(r),field)
+
     def test_duplicate_keys_and_nan_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'x.json'

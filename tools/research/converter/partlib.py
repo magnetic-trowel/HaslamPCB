@@ -28,6 +28,12 @@ NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
 MODEL_KINDS = {'spice','ibis','s-parameter','thermal','loss-tool','simulation-tool','reference-design','other'}
 SOURCE_KINDS = {'datasheet','model','web','characterization','application-note','errata','other'}
+# Distributor listings: where the part can be bought or assembled, as seen on `retrieved`.
+# JLCPCB 'basic' parts carry no feeder fee; 'preferred' are extended parts JLC flags as stocked.
+DISTRIBUTORS = {'JLCPCB','LCSC','other'}
+STOCK_LIBRARIES = {'basic','preferred','extended','none'}
+TOP = {'schema','mpn','manufacturer','class','status','summary','family','variants','sources','package',
+       'params','curves','loss_model','equations','models','gaps','notes','stock'}
 # Facts the converter and buck models consume. Each must be present or be named in
 # a gap with a reason. Keys are param names, curve names, 'loss_model' or 'equations.<name>'.
 REQUIRED = {
@@ -171,14 +177,25 @@ def check(record,path=None):
              'models: kind and https url')
         if isinstance(m,dict):
             need(isinstance(m.get('note'),str),'models: note (format, licence, what was extracted)')
+    stock = record.get('stock',[])
+    need(isinstance(stock,list),'stock must be a list')
+    for s in stock if isinstance(stock,list) else []:
+        w = 'stock '+str(s.get('part') if isinstance(s,dict) else s)
+        need(isinstance(s,dict) and set(s)<={'distributor','part','library','url','retrieved','count','note'},
+             f'{w}: fields distributor, part, library, url, retrieved, count, note')
+        if not isinstance(s,dict):
+            continue
+        need(s.get('distributor') in DISTRIBUTORS,f'{w}: distributor one of '+', '.join(sorted(DISTRIBUTORS)))
+        need(isinstance(s.get('part'),str) and s['part'],f'{w}: distributor part number')
+        need(s.get('library') in STOCK_LIBRARIES,f'{w}: library one of '+', '.join(sorted(STOCK_LIBRARIES)))
+        need(str(s.get('url','')).startswith('https://'),f'{w}: https url')
+        need(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(s.get('retrieved',''))),f'{w}: retrieved YYYY-MM-DD')
+        need('count' not in s or (type(s['count']) is int and s['count']>=0),f'{w}: count is a stock quantity')
+        need(isinstance(s.get('note',''),str),f'{w}: note is text')
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
-    need(set(record)<={'schema','mpn','manufacturer','class','status','summary','family','variants',
-                       'sources','package','params','curves','loss_model','equations','models','gaps','notes'},
-         'unknown top-level fields '+str(sorted(set(record)-{'schema','mpn','manufacturer','class','status',
-         'summary','family','variants','sources','package','params','curves','loss_model','equations',
-         'models','gaps','notes'})))
+    need(set(record)<=TOP,'unknown top-level fields '+str(sorted(set(record)-TOP)))
     return bad
 
 
@@ -237,11 +254,12 @@ def main(argv):
         if not bad:
             req = REQUIRED[rec['class']]
             declared = {g['key'] for g in rec.get('gaps',[])}
+            jlc = next((s['library'] for s in rec.get('stock',[]) if s.get('distributor')=='JLCPCB'),'-')
             rows.append((rec['class'],rec['mpn'],len(rec.get('params',{})),len(rec.get('curves',{})),
-                         sum(k not in declared for k in req),len(req),len(rec.get('models',[]))))
-    print(f"{'class':<11}{'mpn':<28}{'params':>7}{'curves':>7}{'required':>10}{'models':>7}")
-    for k,m,p,c,h,n,mo in rows:
-        print(f'{k:<11}{m:<28}{p:>7}{c:>7}{h:>6}/{n:<3}{mo:>7}')
+                         sum(k not in declared for k in req),len(req),len(rec.get('models',[])),jlc))
+    print(f"{'class':<11}{'mpn':<28}{'params':>7}{'curves':>7}{'required':>10}{'models':>7}  jlc")
+    for k,m,p,c,h,n,mo,j in rows:
+        print(f'{k:<11}{m:<28}{p:>7}{c:>7}{h:>6}/{n:<3}{mo:>7}  {j}')
     print(f'{len(rows)} records, {errors} problems')
     return 1 if errors else 0
 
