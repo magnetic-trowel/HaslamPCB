@@ -1069,7 +1069,7 @@ def _strip(g, mover_x):
 
     def part(i, ref, w, h):
         own = (0, c(w), 0, c(h))
-        r = NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))
+        r = NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,), g_thru=())
         return NS(i=i, ref=ref, movable=True, area=w * h, s=1.0, rots=[r], n_ortho=1)
     xs = [1, 5, 9, 13, 17, 24, 31, 38]
     parts = [part(n, f"R{n}", 1.0, 1.0) for n in range(len(xs))] + [part(len(xs), "M", 8.0, 8.0)]
@@ -1115,7 +1115,7 @@ def test_evict_push_is_the_shortest_straight_push():
     own = (0, 80, 0, 80)
     r = NS(g_own=own, g_own_rects=(own,), g_opp=((30, 50, 30, 50),))
     ks_own, own_n, opp, opp_n, _, _ = FL.part_arrays(NS(rots=[NS(g_own=own, g_own_rects=(own,),
-                                                                 g_opp=((30, 50, 30, 50),), g_board=own, g_boards=(own,))]))
+                                                                 g_opp=((30, 50, 30, 50),), g_board=own, g_boards=(own,), g_thru=())]))
     cases = [([(0, (5, 15, 40, 50))], 15),         # 15 cells to the left edge
              ([(0, (70, 90, 0, 10))], 10),         # 10 up / 10 left: pushed out the shorter way
              ([(0, (100, 110, 0, 10))], 0),        # clear of it
@@ -1197,7 +1197,7 @@ def _boxed_in(g):
 
     def part(i, ref, w, h):
         own = (0, c(w), 0, c(h))
-        r = NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))
+        r = NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,), g_thru=())
         return NS(i=i, ref=ref, movable=True, area=w * h, s=1.0, rots=[r], n_ortho=1)
     parts = [part(0, "B", 10.0, 10.0), part(1, "M", 8.0, 8.0)]
     P = NS(g=g, ncx=c(18), ncy=c(10), obstacles=[], parts=parts, mov=[0, 1])
@@ -1251,7 +1251,7 @@ def test_a_smaller_part_in_the_way_is_left_to_greedy():
     P.cover = [(0, P.ncx, 0, P.ncy)]
     own = (0, c(2), 0, c(2))
     P.parts.append(NS(i=2, ref="S", movable=True, area=4.0, s=1.0, n_ortho=1,
-                      rots=[NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))]))
+                      rots=[NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,), g_thru=())]))
     P.mov = [0, 1, 2]
     st.X, st.Y, st.K = (np.append(a, v) for a, v in ((st.X, c(14.5)), (st.Y, c(1)), (st.K, 0)))
     out = boxed(P, st, [M], Deadline(30.0), workers=1, seed=0)

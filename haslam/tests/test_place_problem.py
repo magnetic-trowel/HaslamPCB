@@ -283,6 +283,180 @@ def test_occupancy_pieces_follow_an_l_shaped_courtyard():
     assert st_rects.count("own") == len(pieces)
 
 
+def _meander_module(x0, y0, w, h):
+    """A module's box with a meander antenna folded into its courtyard (lionv3's E80 module): the box at the
+    top left, the meander right of it and reaching below it, its lines 0.5 mm wide on a 3 mm pitch."""
+    from shapely.geometry import LineString, box as sbox
+    pts, x, top, bot = [], x0 + w + 1.0, y0 + 2.0, y0 + 2.5 * h
+    for k in range(8):
+        pts += [(x, top), (x, bot)] if k % 2 == 0 else [(x, bot), (x, top)]
+        x += 3.0
+    m = LineString([(x0 + w, y0 + h / 2), (x0 + w + 1.0, y0 + h / 2), (x0 + w + 1.0, top)] + pts).buffer(0.25)
+    return shapely.union_all([sbox(x0, y0, x0 + w, y0 + h), m])
+
+
+def test_occupancy_of_a_meander_courtyard_frees_the_space_beside_it():
+    """Regression (strayshapes, lionv3): four vertical strips over a module whose courtyard takes in its
+    meander antenna covered 2.6x the courtyard, the space below the module and above the meander with it, and
+    the placement could not be made legal. The cover is now cut where it frees the most per rectangle; it never
+    covers more than the strips did, a rectangle stays itself, an L is two rectangles, a frame four."""
+    from shapely.geometry import Polygon, box as sbox
+    from haslam.place.problem import poly_cover_rects, poly_min_cover_rects
+
+    def area(rs):
+        return shapely.union_all([sbox(*r) for r in rs]).area
+
+    def covers(rs, g):
+        return shapely.union_all([sbox(*r) for r in rs]).buffer(1e-6).covers(g)
+    assert poly_min_cover_rects(sbox(0, 0, 4, 2), 1.0) == [(0.0, 0.0, 4.0, 2.0)]
+    L = Polygon([(0, 0), (6, 0), (6, 2), (2, 2), (2, 6), (0, 6)])
+    rs = poly_min_cover_rects(L, 1.0)
+    assert len(rs) == 2 and covers(rs, L) and area(rs) == L.area
+    frame = sbox(0, 0, 10, 10).difference(sbox(2, 2, 8, 8))
+    rs = poly_min_cover_rects(frame, 1.0)
+    assert len(rs) == 4 and covers(rs, frame) and abs(area(rs) - frame.area) < 1e-9
+    disc = shapely.Point(0, 0).buffer(2.75)                      # a mounting hole
+    rs = poly_min_cover_rects(disc, 1.0)
+    assert covers(rs, disc) and area(rs) <= area(poly_cover_rects(disc, 5.5 / 4)) + 1e-9
+    # no count limit: each rectangle a split adds frees the smallest part's box, so a larger part box leaves a
+    # coarser cover (or the four strips main took, where they cover less)
+    for mg in (0.25, 1.0, 4.0, 30.0):
+        rs = poly_min_cover_rects(disc, mg)
+        assert covers(rs, disc) and (len(rs) - 1 <= (5.5 * 5.5 - disc.area) / mg + 1e-9
+                                     or rs == poly_cover_rects(disc, 5.5 / 4))
+    g = _meander_module(0.0, 0.0, 18.0, 12.0)
+    x0, y0, x1, y1 = g.bounds
+    rs = poly_min_cover_rects(g, 1.0)
+    st = poly_cover_rects(g, (x1 - x0) / 4)
+    assert covers(rs, g)
+    meander = g.difference(sbox(0, 0, 18.75, 12)).bounds         # the module's box and the meander's: no more
+    assert area(rs) <= 18 * 12 + 0.75 * 0.5 + area([meander]) + 1e-6 < 0.85 * area(st)
+    u = shapely.union_all([sbox(*r) for r in rs])
+    assert not u.intersects(sbox(1, 14, 17, 29))                 # below the module, left of the meander: free
+
+    # in the problem: the part's occupancy follows it, the copper stays covered
+    b = load(FIXTURE)
+    fp = next(f for f in b.footprints if f.ref == "U1")
+    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
+    fp.courtyard = [_meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0)]
+    P = Problem.build(b)
+    p = next(q for q in P.parts if q.ref == "U1")
+    pieces = p.rots[0].own_rects
+    union = shapely.union_all([shapely.box(*r) for r in pieces])
+    assert union.buffer(1e-6).contains(fp.courtyard[0])
+    assert union.area < 0.85 * area(poly_cover_rects(fp.courtyard[0], (fp.courtyard[0].bounds[2] - cx0) / 4))
+
+    # the meander as the module's custom pad (strayshapes folds it so) with its copper modelled
+    # (place_custom_pad_copper): inside the courtyard it adds no box of its own, and pads reaching
+    # past the courtyard by their clearance share the cover's rectangles instead of forcing it coarse
+    q = fp.pads[0]
+    q.shape = "custom"
+    q.outline = shapely.affinity.translate(fp.courtyard[0].difference(sbox(cx0, cy0, cx1, cy1)).buffer(-0.05),
+                                           -q.lx, -q.ly) if q.lrot == 0 else q.outline
+    P = Problem.build(b, custom_pad_copper=True)
+    p = next(r for r in P.parts if r.ref == "U1")
+    union = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+    assert union.area < 0.85 * area(poly_cover_rects(fp.courtyard[0], (fp.courtyard[0].bounds[2] - cx0) / 4))
+
+    # without a drawn courtyard (a module that draws none, its RF trace folded in as one pad) the copper is
+    # covered by its own shape as well, not by its box: the space inside the meander's bend stays free, and the
+    # part lies inside the board by those pieces
+    mbox = shapely.box(*q.outline.bounds)
+    fp.courtyard = []
+    P = Problem.build(b, custom_pad_copper=True)
+    p = next(r for r in P.parts if r.ref == "U1")
+    pieces = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+    meander = shapely.affinity.translate(q.outline, q.lx, q.ly)
+    assert pieces.buffer(1e-6).covers(meander)
+    assert pieces.intersection(shapely.affinity.translate(mbox, q.lx, q.ly)).area < 0.85 * mbox.area
+    assert len(p.rots[0].boards) > 1
+
+
+def _folded_meander(b, net):
+    """The fixture's U1 with no courtyard and a meander folded into its pad 1 as custom copper (strayshapes folds a
+    module's RF trace so), that pad on `net`: (footprint, pad, the meander's box in the library frame)."""
+    fp = next(f for f in b.footprints if f.ref == "U1")
+    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
+    g = _meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0).difference(shapely.box(cx0, cy0, cx1, cy1)).buffer(-0.05)
+    q = fp.pads[0]
+    assert q.lrot == 0
+    q.shape, q.net = "custom", net
+    q.outline = shapely.affinity.translate(g, -q.lx, -q.ly)
+    fp.courtyard = []
+    return fp, q, shapely.affinity.translate(shapely.box(*q.outline.bounds), q.lx, q.ly)
+
+
+def test_an_antenna_part_is_covered_like_any_other():
+    """A part carrying an antenna (a meander on an RF net folded into it) gets the cover of its shape like a heat
+    spreader's copper does: the placer may use its free space, and haslam.place.antenna.hazards says so."""
+    from haslam.place.antenna import antenna_parts
+    for net, is_ant in (("/RF/ANT_915", True), ("GND", False)):
+        b = load(FIXTURE)
+        fp, q, mbox = _folded_meander(b, net)
+        assert (fp.uuid in antenna_parts(b)) is is_ant
+        P = Problem.build(b, custom_pad_copper=True)
+        p = next(r for r in P.parts if r.ref == "U1")
+        u = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+        assert u.intersection(mbox).area < 0.85 * mbox.area and len(p.rots[0].boards) > 1
+
+
+def test_a_part_placed_into_an_antenna_s_free_space_is_a_hazard():
+    """antenna_space_changed names the antenna part and each part the placement moved into the free space the input
+    left around it (the boxes of its courtyard and copper), and asks for an openEMS re-simulation; a placement that
+    leaves that space as it was, or moves the antenna with its space clear, raises none."""
+    from haslam.place.antenna import _reserved, _to_board, hazards
+    b = load(FIXTURE)
+    ae1 = next(f for f in b.footprints if f.ref == "AE1")
+    same = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in b.footprints}
+    assert hazards(b, same) == []
+    c = _to_board(_reserved(ae1), ae1, None).centroid
+    others = [fp for fp in b.footprints if fp.uuid != ae1.uuid and fp.pads]
+    q = others[0]
+    moved = dict(same)
+    moved[q.uuid] = (c.x, c.y, q.rot, q.side)
+    hz = hazards(b, moved)
+    assert len(hz) == 1 and hz[0]["code"] == "antenna_space_changed" and hz[0]["severity"] == "warn"
+    assert hz[0]["objects"][0] == "AE1" and q.ref in hz[0]["objects"] and "openEMS" in hz[0]["fix"]
+    # in the placement report the LLM reads: hoisted into its hazards by haslam.hazards.finalize
+    from haslam import hazards as H
+    from haslam.place.pipeline import antenna_hazards
+    rep = {}
+    antenna_hazards(rep, b, moved)
+    rep = H.finalize(rep)
+    assert [h["code"] for h in rep["hazards"]] == ["antenna_space_changed"] and rep["hazard_summary"]["warn"] == 1
+    # the antenna moved far from everything: its space is clear, nothing to re-simulate for
+    far = dict(same)
+    far[ae1.uuid] = (ae1.x + 500.0, ae1.y + 500.0, ae1.rot, ae1.side)
+    assert hazards(b, far) == []
+
+
+def test_antenna_parts_from_board_facts():
+    """Antennas by their text (reference, value, library), and copper past a land on a net that carries RF, by its
+    name or by the antenna KiCad named it after; shaped lands on other nets (touch pads, inductors) are none."""
+    from haslam.place.antenna import antenna_parts
+    b = load(FIXTURE)
+    ae1 = next(f for f in b.footprints if f.ref == "AE1")
+    assert antenna_parts(b) == {ae1.uuid: "classed an antenna by its reference, value or library"}
+    for net, is_ant in (("Net-(AE101-Pad1)", True), ("/RF/ANT_915", True), ("ANT", True),
+                        ("COL2", False), ("GND", False), ("+3V3", False), ("Net-(C17-Pad1)", False)):
+        b = load(FIXTURE)
+        fp, q, _ = _folded_meander(b, net)
+        assert (fp.uuid in antenna_parts(b)) is is_ant, net
+    # a chip antenna under another reference, named by its footprint (easyeda2kicad:ANT-SMD_L3.2-W1.6, U6)
+    b = load(FIXTURE)
+    u1 = next(f for f in b.footprints if f.ref == "U1")
+    u1.lib_id = "easyeda2kicad:ANT-SMD_L3.2-W1.6"
+    assert "names an antenna" in antenna_parts(b)[u1.uuid]
+    u1.lib_id = "easyeda2kicad:ANTMAN-12"
+    assert u1.uuid not in antenna_parts(b)
+    # an RF pad whose custom shape stays inside its land is no radiator
+    b = load(FIXTURE)
+    fp, q, _ = _folded_meander(b, "ANT")
+    w, h = q.size
+    q.outline = shapely.box(-w / 2, -h / 2, w / 2, h / 2)
+    assert fp.uuid not in antenna_parts(b)
+
+
 def test_relaxing_bodies_frees_a_locked_module_too():
     """Regression (obsidian): a locked courtyard-less module (an Arduino under its shield)
     kept its whole body as an obstacle when the board was too full; relax_bodies now frees

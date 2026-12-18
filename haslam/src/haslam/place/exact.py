@@ -46,7 +46,7 @@ import shapely
 
 from haslam.board import transform
 
-from .problem import edge_cut_polys, edge_exempt, geom_to_lib, keepout_sides
+from .problem import edge_cut_polys, edge_exempt, geom_to_lib, is_drilled, keepout_sides
 
 AREA_EPS = 1e-6
 EDGE_TOL = 0.05    # mm the copper-to-edge check forgives (outline arcs are polygonized)
@@ -485,6 +485,15 @@ class ExactModel:
                 need = max(self._net_clr(pd.net), self._net_clr(net), _local_clr(pd))
                 if geom.distance(gm) < need - self.tol:
                     add("clearance", [i], f"pad {pd.number} vs fixed copper {net}")
+        # board-level copper on inner layers (Problem._inner_copper): a drilled pad reaches every inner
+        # layer, so it keeps its clearance from copper of another net there (a net-less graphic too)
+        for gm, net in (getattr(P, "inner_copper", None) or ()) if P.parts[i].movable else ():
+            for geom, k, pd in A["pads"]:
+                if not is_drilled(pd) or (net and pd.net == net):
+                    continue
+                need = max(self._net_clr(pd.net), self._net_clr(net), _local_clr(pd))
+                if geom.distance(gm) < need - self.tol:
+                    add("clearance", [i], f"drilled pad {pd.number} vs inner-layer copper {net or '(no net)'}")
         # board-level copper text as KiCad draws it (refine_silk_text: pcbnew's glyphs; no net):
         # the pad's clearance, and its mask opening must not expose the text's copper
         s2c_t = float(getattr(getattr(P.board, "rules", None), "mask_to_copper", 0.0) or 0.0)

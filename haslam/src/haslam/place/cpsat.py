@@ -76,6 +76,9 @@ def _rects_of(P, item, v):
             # a hard keep-in (Problem.set_keep_in): the courtyard box inside the keep-in's own cover
             a, b, c, d = r.g_kin
             boards.append((dx + a, dx + b, dy + c, dy + d, t))
+        # drilled pads and via sites off other nets' inner copper (Problem._inner_copper): table t's cover
+        for (a, b, c, d, t) in (r.g_thru if getattr(p, "movable", True) else ()):
+            boards.append((dx + a, dx + b, dy + c, dy + d, "thru", t))
     # each member's board rectangles separately (allowed_boxes intersects them): one bounding
     # box over a macro had to fit in ONE cover rectangle, so on a non-rectangular outline a
     # layout whose members each fit lost the variant (chips-0123's decap macro on a 7-rectangle
@@ -88,10 +91,12 @@ def _rects_of(P, item, v):
 
 def _boxes_one(P, bb):
     """Origin boxes for one board rectangle (a, b, c, d) in the outline's cover; a fifth value t: in
-    hard keep-in t's cover instead (Problem.set_keep_in)."""
+    hard keep-in t's cover instead (Problem.set_keep_in); ("thru", t): in the cover of drilled-pad
+    table t (Problem._inner_copper)."""
     a, b, c, d = bb[:4]
     out = []
-    for (i0, i1, j0, j1) in (P.cover if len(bb) == 4 else P.kin_cover[bb[4]]):
+    cover = P.cover if len(bb) == 4 else P.kin_cover[bb[4]] if len(bb) == 5 else P.thru_cover[bb[5]]
+    for (i0, i1, j0, j1) in cover:
         xlo, xhi = i0 - a, i1 - b
         ylo, yhi = j0 - c, j1 - d
         if xlo <= xhi and ylo <= yhi:

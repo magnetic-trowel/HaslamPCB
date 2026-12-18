@@ -507,19 +507,15 @@ def _xr(method, board, xc, kind="route"):
     return dict(_r(method, board, 0, False), xc=xc, kind=kind)
 
 
-def test_legal_h_is_not_worse_than_the_human_per_placement_kind():
-    # the human layout breaks the board's own rules: 34 pads within the edge clearance, 2 courtyard overlaps
-    drc = dict(errors_by_type=dict(copper_edge_clearance=34, courtyards_overlap=2, solder_mask_bridge=5))
-    row = dict(valid=True, unconnected=7, errors_by_type='{"copper_edge_clearance": 4, "courtyards_overlap": 2}')
-    assert haslamres.legal_vs_human(row, drc) is True                       # unconnected items do not matter
-    assert haslamres.legal_vs_human(dict(row, errors_by_type='{"courtyards_overlap": 3}'), drc) is False
-    assert haslamres.legal_vs_human(dict(row, errors_by_type='{"clearance": 1}'), drc) is False   # a kind the human has not
-    # kinds that are not placement errors never count
-    assert haslamres.legal_vs_human(dict(row, errors_by_type='{"solder_mask_bridge": 40, "track_width": 9}'), drc) is True
-    assert haslamres.legal_vs_human(dict(row, valid=False), drc) is False
-    assert haslamres.legal_vs_human(row, None) is None
-    assert haslamres.legal_vs_human(row, dict(errors_by_type=None)) is None
-    assert haslamres.legal_vs_human(dict(row, errors_by_type=None), drc) is None
+def test_legal_h_asks_the_methods_placement_errors_to_be_the_humans_item_by_item():
+    # score 16 lists the method's own placement-type errors the human layout does not have (placement_errors_beyond_human)
+    row = dict(valid=True, unconnected=7, errors_by_type='{"courtyards_overlap": 2}', placement_errors_beyond_human="{}")
+    assert haslamres.legal_vs_human(row) is True                            # unconnected items do not matter
+    # as many overlaps as the human has, but between other parts: worse, whatever the counts say
+    assert haslamres.legal_vs_human(dict(row, placement_errors_beyond_human='{"courtyards_overlap": 1}')) is False
+    assert haslamres.legal_vs_human(dict(row, valid=False)) is False
+    assert haslamres.legal_vs_human(dict(row, placement_errors_beyond_human=None)) is None   # a score before 16: unknown
+    assert haslamres.legal_vs_human(dict(valid=True)) is None
 
 
 def test_legal_h_table_is_empty_without_legal_h():
@@ -530,25 +526,23 @@ def test_legal_h_table_is_empty_without_legal_h():
     assert "| m | 1 | 0.000 | 1.000 | 0 |" in out
 
 
-def test_xc_is_clean_net_of_the_route_inputs_errors():
-    drc = dict(errors_by_type=dict(courtyards_overlap=2, solder_mask_bridge=1))
-    row = dict(valid=True, unconnected=0, errors_by_type='{"courtyards_overlap": 2}')
-    assert haslamres.clean_net_of_input(row, drc) is True
-    assert haslamres.clean_net_of_input(dict(row, errors_by_type='{"courtyards_overlap": 3}'), drc) is False
-    assert haslamres.clean_net_of_input(dict(row, errors_by_type='{"clearance": 1}'), drc) is False
-    assert haslamres.clean_net_of_input(dict(row, unconnected=1), drc) is False
-    assert haslamres.clean_net_of_input(dict(row, valid=False), drc) is False
-    assert haslamres.clean_net_of_input(row, None) is None
-    assert haslamres.clean_net_of_input(row, dict(errors_by_type=None)) is None   # input DRC never measured
-    assert haslamres.clean_net_of_input(dict(row, errors_by_type="{}"), dict(errors_by_type={})) is True
+def test_xc_is_clean_but_for_the_errors_the_input_already_has():
+    # score 16: errors are the method's own; the input's (by item) are errors_inherited
+    row = dict(valid=True, unconnected=0, errors=0, errors_by_type="{}", errors_inherited=28)
+    assert haslamres.clean_net_of_input(row) is True
+    assert haslamres.clean_net_of_input(dict(row, errors=1, errors_by_type='{"courtyards_overlap": 1}')) is False
+    assert haslamres.clean_net_of_input(dict(row, unconnected=1)) is False
+    assert haslamres.clean_net_of_input(dict(row, valid=False)) is False
+    assert haslamres.clean_net_of_input(dict(row, errors_inherited=0)) is True
+    assert haslamres.clean_net_of_input(dict(row, errors_inherited=None)) is None     # a score before 16: unknown
 
 
-def test_method_table_marks_xc_of_placing_methods():
+def test_method_table_shows_xc_where_known():
     rows = [_xr("router", "b1", True), _xr("router", "b2", False), _xr("placer", "b1", True, "joint-fixed"),
             _xr("placer", "b2", True, "joint-fixed"), _xr("unknown", "b1", None)]
     out = haslamres.method_table(rows, ["router", "placer", "unknown"], "t")
-    assert "xc (clean net of input; † placing method, not comparable)" in out[2]
-    assert out[4].split(" | ")[4] == "0.500" and out[5].split(" | ")[4] == "1.000†" and out[6].split(" | ")[4] == "—"
+    assert "xc (clean net of input)" in out[2]
+    assert out[4].split(" | ")[4] == "0.500" and out[5].split(" | ")[4] == "1.000" and out[6].split(" | ")[4] == "—"
 
 
 def test_winnable_table_counts_the_sets_and_cp1_on_winnable_boards():
@@ -563,14 +557,16 @@ def test_winnable_table_counts_the_sets_and_cp1_on_winnable_boards():
     assert haslamres.winnable_table([r("a", "x", True, None)], ["a"]) == []
 
 
-def test_fixed_input_placement_errors_reads_the_joint_fixed_input(monkeypatch):
-    monkeypatch.setattr(haslamres, "exp_task_id", lambda e, b, kind: f"{kind}-{b}")
-    tasks = {"joint-fixed-bad": dict(record=dict(tasks={"place-fixed": dict(input_drc=dict(errors_by_type=dict(clearance=2, unresolved_variable=1)))})),
-             "joint-fixed-ok": dict(record=dict(tasks={"place-fixed": dict(input_drc=dict(errors_by_type=dict(unresolved_variable=1)))}))}
-    monkeypatch.setattr(haslamres, "task_meta", lambda b, tid: tasks.get(tid))
+def test_fixed_input_placement_errors_reads_the_stored_input_record(monkeypatch, tmp_path):
+    monkeypatch.setattr(haslamres, "exp_task_id", lambda e, b, kind: f"{kind}-{b}" if kind == "joint-fixed" else None)
+    monkeypatch.setattr(haslamres, "board_dir", lambda b: tmp_path / b)
+    for b, blocking in (("bad", dict(clearance=2)), ("ok", {})):
+        d = tmp_path / b / "tasks" / f"joint-fixed-{b}"
+        d.mkdir(parents=True)
+        (d / haslamres.INPUT_BLOCKING).write_text(json.dumps(dict(blocking=blocking, score_version=16)))
     assert haslamres.fixed_input_placement_errors({}, "bad") == dict(clearance=2)
     assert haslamres.fixed_input_placement_errors({}, "ok") == {}
-    assert haslamres.fixed_input_placement_errors({}, "absent") is None
+    assert haslamres.fixed_input_placement_errors({}, "absent") is None      # no record kept yet: unknown
 
 
 def test_placement_error_types_match_the_scorer():
