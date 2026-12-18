@@ -1,0 +1,586 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61085DGKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61085: 2.3-6 V input, up to 18.5 V output non-synchronous boost (external Schottky) with a 0.13 ohm / 2.0 A-min switch, current mode with adaptive (constant) off-time giving quasi-constant 650 kHz or 1.2 MHz (FREQ pin), external COMP (gm 107 uA/V), SS pin (10 uA), FB OVP at +3 %. VSSOP-8 (DGK) or TSSOP-8 (PW).",
+ "family": "TPS61085 (TPS61087 is the 3.2 A sibling, TPS61085T a separate automotive-temperature data sheet)",
+ "variants": [
+  {
+   "mpn": "TPS61085DGKR",
+   "note": "VSSOP-8, 2500 reel; JLC C113659"
+  },
+  {
+   "mpn": "TPS61085DGKT",
+   "note": "VSSOP-8, 250 reel; JLC C2071064 (49 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS61085PWR",
+   "note": "TSSOP-8 (PW0008A, different land pattern, theta_ja 183.3); JLC C13505 (262 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61085.pdf",
+   "revision": "SLVS859B - JUNE 2008 - REVISED DECEMBER 2014 (package addendum 10-Nov-2025, DGK0008A drawing 4214862/A 04/2023)",
+   "retrieved": "2026-12-18",
+   "sha256": "1bb954788393db7f1c4622d5ea790a942943c1ee17eae2df73425509404f33c3"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS61085",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "793da9cbf3259526c4e561dbd83eeaf973a50b0c2de279ef28303e7ad65a6fa9"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLIM133",
+   "revision": "TPS61085 Unencrypted PSpice Transient Model Package (Rev. B) per product page; zip folder SLIM133A, tps61085.lib Final 1.10 dated 09/07/2010 (Analog eLab), cites SLVS859 June 2008 and EVM SLVU265",
+   "retrieved": "2026-12-18",
+   "sha256": "c788b2878c03e13f3d89813a4d198b6a4dd4ca1fe93fda51d9dc724c7ff21a6c",
+   "note": "sha256 of the zip; inner tps61085.lib sha256 123cb9408dc926fcff98e5a2e83be7d95e950e86d49bb76dc63892b8a8fa3111; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C113659",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DGK0008A (VSSOP-8, 3.0 x 3.0 mm body, 0.65 mm pitch, 1.1 mm max)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "EN",
+   "4": "PGND",
+   "5": "SW",
+   "6": "IN",
+   "7": "FREQ",
+   "8": "SS"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    2,
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    3,
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    4,
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    5,
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    6,
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    7,
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    8,
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "DGK0008A Example Board Layout (4214862/A 04/2023), p. 30: 8X (1.4) x 8X (0.45), 6X (0.65) pitch, (4.4) between pad centres (checked on the vector drawing at 15X = 42.52 pt/mm: centres 4.40 mm apart, pads 1.40 x 0.45), non-solder-mask-defined preferred. Top view, x right, y up, pin 1 upper left. Pins from Pin Functions p. 3. Body 2.9-3.1 x 2.9-3.1, leads 4.75-5.05 tip to tip, 1.1 max (p. 29)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 6,
+   "cond": "VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, SUPPLY (also 7.3)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "IN (EN, FB, SS, FREQ, COMP also -0.3 to 7 V)",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "SW pin",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 18.5,
+   "cond": "boost output VS",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VS (min is VIN + 0.5 V)"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.2,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, UVLO"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, UVLO"
+  },
+  "quiescent_uA": {
+   "typ": 70,
+   "max": 100,
+   "cond": "into IN, device not switching, VFB 1.3 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "max": 1,
+   "cond": "into IN, EN = GND",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISDVIN"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 14,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, TSD(HYS) (8.3.4 text: restart below typically 136 C)"
+  },
+  "en_high_V": {
+   "min": 2,
+   "cond": "EN, FREQ; VIN 2.3-6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIH"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "EN, FREQ; VIN 2.3-6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIL"
+  },
+  "reference_V": {
+   "min": 1.23,
+   "typ": 1.238,
+   "max": 1.246,
+   "cond": "VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VFB"
+  },
+  "ea_gm_uA_V": {
+   "typ": 107,
+   "cond": "VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, gm"
+  },
+  "fb_bias_uA": {
+   "max": 0.1,
+   "cond": "VFB 1.238 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IFB"
+  },
+  "switch_mohm": {
+   "typ": 150,
+   "max": 240,
+   "cond": "VIN = VGS = 3.3 V, ISW = current limit",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, rDS(on)"
+  },
+  "switch_vin5V_mohm": {
+   "typ": 130,
+   "max": 200,
+   "cond": "VIN = VGS = 5 V, ISW = current limit",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, rDS(on)"
+  },
+  "sw_leakage_uA": {
+   "max": 10,
+   "cond": "EN = GND, VSW 6 V (typ printed TBD)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, Ilkg"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.6,
+   "max": 3.2,
+   "cond": "VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ILIM",
+   "type": "peak",
+   "note": "N-channel switch peak current limit. 9.2.2.1 and 9.2.2.2 call 3.2 A the minimum switch current limit, which is the EC maximum; use 2.0 A for minimum."
+  },
+  "soft_start_uA": {
+   "min": 7,
+   "typ": 10,
+   "max": 13,
+   "cond": "VSS 1.238 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISS"
+  },
+  "clock_kHz": {
+   "min": 900,
+   "typ": 1200,
+   "max": 1500,
+   "cond": "FREQ = VIN; VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, fS"
+  },
+  "clock_low_kHz": {
+   "min": 480,
+   "typ": 650,
+   "max": 820,
+   "cond": "FREQ = GND; VIN 3.3 V, EN = VIN, VS 12 V, TA -40 to 85 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, fS"
+  },
+  "ovp_fb_pct": {
+   "typ": 3,
+   "cond": "FB above nominal; stops switching until FB returns to nominal",
+   "src": "ds",
+   "loc": "8.3.5 Overvoltage Prevention",
+   "method": "text"
+  },
+  "line_regulation_pct_V": {
+   "typ": 0.0002,
+   "cond": "VIN 2.3-6 V, IOUT 10 mA",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, line regulation"
+  },
+  "load_regulation_pct_A": {
+   "typ": 0.11,
+   "cond": "VIN 3.3 V, IOUT 1-400 mA",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, load regulation"
+  },
+  "on_time_min_ns": {
+   "typ": 88,
+   "cond": "model blanking one-shot: 15 ns pulse + 10.5 kohm x 10 pF discharge to the 0.5 V gate threshold (15 + 105 x ln 2 = 88 ns, computed)",
+   "src": "model",
+   "loc": "SLIM133 tps61085.lib, X_U1_U2_U608 / R_U1_U2_R267 / C_U1_U2_C140",
+   "method": "model",
+   "note": "not a data-sheet value; the data sheet gives no minimum on-time"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature (-40 to 125 C); TA -40 to 85 C",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 189.3,
+   "cond": "DGK 8 pins, JEDEC",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 57.1,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 109.9,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.5,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 108.3,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_ja_pw_K_W": {
+   "typ": 183.3,
+   "cond": "PW (TSSOP-8)",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "switch_model_mohm": {
+   "typ": 150,
+   "cond": "model VSWITCH Ron of the power switch",
+   "src": "model",
+   "loc": "SLIM133 tps61085.lib, NMOS_SW_U1_U6_S1",
+   "method": "model"
+  },
+  "current_limit_model_A": {
+   "typ": 2.6,
+   "cond": "model trips when V(SW) + 0.3 V exceeds 0.69 V with Ron 150 mohm: 0.39/0.15 = 2.6 A (computed)",
+   "src": "model",
+   "loc": "SLIM133 tps61085.lib, E_U2_ABM2 (0.69), E_U1_U3_ABM1, X_U1_U5",
+   "method": "model"
+  },
+  "current_sense_gain_model_A_V": {
+   "typ": 6.67,
+   "cond": "peak command I = (V(COMP) - 0.3)/0.15; COMP clamped between 0.22 V and min(V(SS), 0.84 V)",
+   "src": "model",
+   "loc": "SLIM133 tps61085.lib, X_U1_U6, E_U1_ABM1, E_U2_ABM3/ABM4",
+   "method": "model"
+  },
+  "ea_output_current_model_uA": {
+   "min": -11,
+   "max": 11,
+   "cond": "EA output current limit (G_U1_G3 table)",
+   "src": "model",
+   "loc": "SLIM133 tps61085.lib, G_U1_G3",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "clock_vs_vin": {
+   "x": "vin_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     2.3,
+     806.3
+    ],
+    [
+     2.5,
+     921.2
+    ],
+    [
+     2.75,
+     1007.4
+    ],
+    [
+     3.0,
+     1052.9
+    ],
+    [
+     3.3,
+     1117.0
+    ],
+    [
+     3.5,
+     1150.9
+    ],
+    [
+     4.0,
+     1208.0
+    ],
+    [
+     4.5,
+     1241.8
+    ],
+    [
+     5.0,
+     1258.9
+    ],
+    [
+     5.5,
+     1265.7
+    ],
+    [
+     5.99,
+     1271.9
+    ]
+   ],
+   "cond": "FREQ = VIN, L 3.3 uH, VS 12 V, 200 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 6",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (+/-7 kHz)"
+  },
+  "clock_low_vs_vin": {
+   "x": "vin_V",
+   "y": "clock_low_kHz",
+   "points": [
+    [
+     2.3,
+     514.9
+    ],
+    [
+     2.5,
+     554.6
+    ],
+    [
+     2.75,
+     580.9
+    ],
+    [
+     3.0,
+     604.2
+    ],
+    [
+     3.3,
+     621.3
+    ],
+    [
+     3.5,
+     627.7
+    ],
+    [
+     4.0,
+     634.5
+    ],
+    [
+     4.5,
+     644.8
+    ],
+    [
+     5.0,
+     651.6
+    ],
+    [
+     5.5,
+     648.2
+    ],
+    [
+     5.95,
+     651.3
+    ]
+   ],
+   "cond": "FREQ = GND, L 6.8 uH, VS 12 V, 200 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 6",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (+/-7 kHz)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by FREQ: f_S = 1.2 MHz with FREQ = IN (> 2 V), 650 kHz with FREQ = GND (< 0.5 V). Adaptive constant off-time: t_OFF is fixed for a given VIN/VS so f_S = (1 - D)/t_OFF stays quasi-constant; it drops at low VIN (Figure 7). Model: t_OFF = 4.6 us * ln(V_SW/(V_SW - k*V_IN)), k = 4.26/14.26 (FREQ low) or 2.0/12.0 (FREQ high), so f_S ~ 1/(4.6 us * k)",
+   "src": "ds",
+   "loc": "8.1; 8.3.2; 7.5 fS; model U1_U1 (800 kohm, 5.75 pF, 10k/4.26k/3.77k divider)",
+   "check": "EC 0.9/1.2/1.5 MHz and 480/650/820 kHz. Figure 7 at VIN 3.3 V: 1117 and 621 kHz. Model first-order 1/(4.6 us x 0.1667) = 1.30 MHz and 1/(4.6 us x 0.2987) = 728 kHz; with the log term at VIN 3.3 V, VSW 12.4 V: 1.27 MHz (computed), about 8-14 % above Figure 7."
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_S/V_FB - 1), V_FB = 1.238 V, R2 = V_FB/70 uA ~ 18 kohm (text: at least 50 uA in the divider)",
+   "src": "ds",
+   "loc": "9.2.2.4 Equation 8",
+   "check": "Figure 8: R1 158 kohm, R2 18.2 kohm: 1.238*(1 + 158/18.2) = 11.99 V (12 V)."
+  },
+  "compensation": {
+   "expr": "R_COMP = 110*V_IN*V_S*C_OUT/(L*I_OUT); C_COMP = V_S*C_OUT/(7.5*I_OUT*R_COMP); keep R_COMP < 120 kohm and C_COMP > 820 pF; default 13 kohm / 3.3 nF",
+   "src": "ds",
+   "loc": "9.2.2.5 Equation 9; Table 5",
+   "check": "VIN 3.3 V, VS 12 V, COUT 20 uF, L 3.3 uH, IOUT 0.6 A: R_COMP 44.0 kohm, C_COMP 1.21 nF (computed); Table 5 lists 47 kohm / 1.6 nF."
+  },
+  "max_output_current": {
+   "expr": "D = 1 - V_IN*eta/V_S; I_OUT(max) = (I_LIM(min) - dI_L/2)*(1 - D); I_SW(peak) = dI_L/2 + I_OUT/(1 - D); dI_L = V_IN*D/(f_S*L)",
+   "src": "ds",
+   "loc": "9.2.2.1 Equations 1-4",
+   "check": "VIN 3.3 V, VS 12 V, eta 0.9, 1.2 MHz, 3.3 uH, ILIM 2.0 A: D 0.7525, dI_L 0.627 A, IOUT(max) 0.42 A (computed)."
+  },
+  "soft_start": {
+   "expr": "t_SS ~ C_SS*(0.8 V - 0.3 V)/I_SS: SS is precharged to 0.3 V at enable, then charged at 10 uA; the peak current limit ramps from 0 A at 0.3 V to full at 0.8 V; SS open = no soft start",
+   "src": "ds",
+   "loc": "8.3.1; 7.5 ISS",
+   "check": "C_SS 100 nF: 5.0 ms (computed; 3.8-7.1 ms over ISS 13/7 uA). Model: SS clamps COMP at min(V(SS), 0.84 V), full 2.6 A at COMP 0.69 V."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLIM133",
+   "note": "Unencrypted PSpice transient model Final 1.10 (2010), TI as-is disclaimer, not committed. Extracted: switch Ron 150 mohm; VREF 1.238 V; EA 107 uA/V limited to about +/-11 uA, COMP clamped 0.22 V to min(SS, 0.84 V); peak current (V(COMP) - 0.3)/0.15; current limit 0.39 V/150 mohm = 2.6 A; adaptive off-time generator 800 kohm x 5.75 pF against a VIN divider; min on-time blanking about 88 ns; SS 10 uA, precharged to 0.3 V; FB OVP stop above 1.281 V, restart below 1.275 V; power good (end of soft start) at FB 1.207 V; UVLO 2.29 V with 0.1 V hysteresis; EN threshold 2 V; no temperature model."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVM554",
+   "note": "TINA-TI Spice model (product page); not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "duty_max_pct",
+   "reason": "No maximum duty cycle or minimum off-time given; off-time is adaptive (constant for a given VIN/VS)."
+  },
+  {
+   "key": "on_time_min_ns.datasheet",
+   "reason": "The data sheet has no minimum on-time; on_time_min_ns is read from the model blanking circuit."
+  },
+  {
+   "key": "uvlo.min_max",
+   "reason": "UVLO thresholds typical only (2.2 falling, 2.3 rising)."
+  },
+  {
+   "key": "error_amp_output_resistance",
+   "reason": "Not given; the model EA is an ideal gm stage."
+  }
+ ],
+ "notes": [
+  "Non-synchronous: needs an external Schottky (data sheet uses PMEG2010AEH / SL22). Switch current limit is a peak limit, 2.0/2.6/3.2 A.",
+  "The design procedure (9.2.2.1) prints \"minimum switch current limit = 3.2 A\", which is the EC maximum; use 2.0 A for worst case.",
+  "Equation 8 sizes R2 for 70 uA (VFB/70 uA ~ 18 kohm) while the text asks for at least 50 uA.",
+  "Clock is quasi-constant: Figure 7 drops from 1.27 MHz at 6 V to 0.81 MHz at 2.3 V (FREQ high) and 0.65 to 0.51 MHz (FREQ low); Figure 6 x axis is labelled mA but spans 0-0.6, consistent with A.",
+  "FB OVP: data sheet 3 % above 1.238 V; model trips at 1.281 V (+3.5 %) and releases at 1.275 V (+3.0 %), not at nominal as the text says.",
+  "Model SLIM133 file is dated 2010 and cites SLVS859 (June 2008); the product page calls the package Rev. B."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C113659",
+   "library": "extended",
+   "count": 16709,
+   "url": "https://jlcpcb.com/partdetail/C113659",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
