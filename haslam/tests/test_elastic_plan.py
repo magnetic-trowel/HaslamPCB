@@ -499,16 +499,27 @@ def test_warm_start_keeps_topology_through_a_1mm_move():
 
 @pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
 def test_warm_start_1mm_move_on_a_real_board():
+    # judged on the outcome, not on how many lines it re-planned: after a random 1 mm move of every body the warm start
+    # leaves no more connections open than a cold plan at the moved poses or the plan before the move
     d = _seeded(OBD)
     p1 = P.plan(d)
     _jitter(d, 1.0)
-    s2 = P.summary(P.plan(d, prev=p1))
-    # at the stored seeded poses (_seeded) a random 1 mm move of every body breaks 15 of 123 carried lines
-    # (bodies packed closer than the 10 % target assumed: lines run into walls, pad exits are buried); the limit
-    # holds today's planner there, the 10 % target stays the goal. With one price (price.py, 2026-12-06) 23 of 123:
-    # the physical via (1.2 mm on this board instead of 3) and the bands' worth instead of fixed tensions make more
-    # routes near-equal (18 with only the via at 3 mm, 20 with only the worth at 1)
-    assert s2["rerouted"] < 0.2 * len(p1.bands)
+    warm = P.summary(P.plan(d, prev=p1))
+    cold = P.summary(P.plan(d))
+    assert warm["unrouted"] <= min(cold["unrouted"], P.summary(p1)["unrouted"])
+
+
+@pytest.mark.xfail(strict=True, reason="issue #307: after a 1 mm move the warm start ends with about 3-4 more "
+                                       "same-layer crossings than a cold plan (obd-solar, seeds 0-3; 16 vs 14 at seed "
+                                       "0), before #251 too")
+@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
+def test_warm_start_crossings_no_worse_than_cold():
+    # a same-layer crossing of two nets would be a short if built as planned: the warm start should leave no more
+    # than planning from scratch at the moved poses
+    d = _seeded(OBD)
+    p1 = P.plan(d)
+    _jitter(d, 1.0)
+    assert P.summary(P.plan(d, prev=p1))["crossings"] <= P.summary(P.plan(d))["crossings"]
 
 
 def test_ground_field_prices_other_nets_only():
