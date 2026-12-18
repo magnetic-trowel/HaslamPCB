@@ -611,6 +611,8 @@ def find_run(bid, method_id, attempt=0, task_id=None):
 # whose files store none, so one task id could stand for several inputs, and only an input re-prepared
 # by the run's own harness tells which (a random one never equals a later, seeded preparation).
 CONTENT_VERSION = 1
+# reports in a task's directories that are not its content (task_content)
+TASK_REPORTS = ("drc.json", "drc-strict.json")
 # what the scorer and the runner read from task.json (score.py, runner.py), per input kind
 _CONTENT_RECORD = ("pcb_sha256", "split", "has_project_rules")
 
@@ -618,7 +620,9 @@ _CONTENT_RECORD = ("pcb_sha256", "split", "has_project_rules")
 def task_content(task, kind):
     """Content hash of a prepared task directory (haslambench's tasks/<board>) for one task kind; None when
     that kind's input is not there. Covers every file of reference/ and of the kind's input directory
-    (drc.json reports, which carry a date, left out; their numbers are in the record), and the record's
+    (DRC reports left out: drc.json, which carries a date and whose numbers are in the record, and drc-strict.json,
+    the scorer's strict report of the input that it caches beside the input at the first score, so a task copied
+    after one job scored it has it and one copied before has not), and the record's
     reference stats, pads outside the outline and the kind's task entry. Local paths (repo), the task
     spec and the round trip (a qualification verdict, not an input) are left out."""
     task = Path(task)
@@ -632,7 +636,7 @@ def task_content(task, kind):
     files = []
     for top in ("reference", ik):
         for f in sorted((task / top).rglob("*")):
-            if f.is_file() and f.name != "drc.json":
+            if f.is_file() and f.name not in TASK_REPORTS:
                 files.append([str(f.relative_to(task)), sha256_file(f)])
     blob = json.dumps(dict(v=CONTENT_VERSION, kind=ik, record=keep, files=files), sort_keys=True, separators=(",", ":"))
     return f"v{CONTENT_VERSION}:" + hashlib.sha256(blob.encode()).hexdigest()
