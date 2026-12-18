@@ -146,3 +146,45 @@ def test_routing_room_overflows_only_above_the_layers_supply(monkeypatch):
     assert two["demand"] == pytest.approx(10 * 9.8 * 0.4) and two["connections"] == 10
     assert two["overflow"] == pytest.approx(max(0.0, 39.2 - 40.0)) and one["overflow"] == pytest.approx(39.2 - 20.0)
     assert R.routing_room(b, {f"N{k}" for k in range(10)})["demand"] == 0.0
+
+
+def test_relieve_reference_clears_a_starved_pad_of_a_pre_route_plane(tmp_path, monkeypatch):
+    """A plane pre_route pours keeps its thermal gap around a through-hole pad of its net whose relief would starve
+    (KiCad's starved_thermal); the zone keeps its uuid and other zones are untouched."""
+    import critical_fixtures as F
+    from shapely.geometry import Point
+    from haslam.board.kicad_file import load
+    from haslam.route import critical_write as W, drc
+    p = F.write_board(tmp_path)
+    b = load(p)
+    pad = next(q for fp in b.footprints for q in fp.pads if q.net == "GND" and q.drill)
+    x0, y0, x1, y1 = b.outline[0].bounds
+    ring = [(x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x1 - 1, y1 - 1), (x0 + 1, y1 - 1)]
+    uid = W.new_uuid()
+    text = p.read_text(encoding="utf-8")
+    p.write_text(W._insert(text, [W.zone_sexpr("GND", "B.Cu", [ring], R.NAME + "GND", uid=uid, clearance=0.2,
+                                               connect="thru_hole_only", thermal_gap=0.2, spoke_width=0.2)]),
+                 encoding="utf-8")
+    others = [z.uuid for z in load(p).zones if z.uuid != uid]
+    starved = [dict(type="starved_thermal", items=[
+        dict(description=f"Zone '{R.NAME}GND' [GND] on B.Cu", pos=dict(x=x0 + 1, y=y0 + 1)),
+        dict(description="PTH pad 2 [GND] of J1", pos=dict(x=pad.x, y=pad.y))])]
+    calls = []
+    monkeypatch.setattr(drc, "run", lambda path, out, timeout=None: calls.append(path) or {})
+    monkeypatch.setattr(drc, "errors", lambda report: starved if len(calls) == 1 else [])
+    written, rep = R.relieve_reference(p)
+    assert written == {uid: "B.Cu"} and rep["starved_relieved"] == 1 and len(calls) == 2
+    after = load(p)
+    z = next(z for z in after.zones if z.uuid == uid)
+    assert not z.outline.intersects(Point(pad.x, pad.y).buffer(max(pad.size) / 2))
+    assert z.outline.area > 0.9 * (x1 - x0 - 2) * (y1 - y0 - 2) - 50
+    assert [z.uuid for z in after.zones if z.uuid != uid] == others
+
+
+def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, monkeypatch):
+    import critical_fixtures as F
+    from haslam.route import drc
+    p = F.write_board(tmp_path)
+    before = p.read_bytes()
+    monkeypatch.setattr(drc, "run", lambda *a, **k: pytest.fail("no DRC without reference planes"))
+    assert R.relieve_reference(p) == ({}, {}) and p.read_bytes() == before

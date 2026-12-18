@@ -24,6 +24,8 @@ docs/topics/physics/fields-si-emi.md section 5):
    designer's copper and gets none. The planes go in before routing so the bridge's own plane machinery applies to
    them as to a human plane: pads reach the plane by a stub and via (lastmile.plane_escapes), and a trace on the plane
    layer costs plane_cost x (bridge planes "cost"), so the routing layer the plane takes is priced, not forbidden.
+   A through-hole pad of the plane's net whose neighbours leave too little room for its relief's spokes gets the
+   thermal gap all round instead (relieve_reference, by KiCad's DRC on the unrouted board), and is routed.
    Middle layers of six or more (stripline between the planes) stay routing layers: ground fill on multilayer is
    no default (R28).
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
@@ -646,6 +648,8 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     W.require_kicad10(text, staged)
     staged.write_text(W._insert(text, chunks), encoding="utf-8")
     rep["board"] = str(staged)
+    _w, rrep = relieve_reference(staged, log)
+    rep.update(rrep)
     log(f"[ref-planes] planes before routing: {', '.join(f'{rep['nets'][l]} on {l}' for l in rep['layers'])} ({why}"
         + (f"; rail {rep['rail']['net']}: {rep['rail']['why']}, {rep['rail']['volts'] * 1e3:.3g} mV" if rep.get("rail") else "")
         + ")")
@@ -858,6 +862,89 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
         log(f"[ref-planes] {net}: pours cleared around {len(holes)} pads whose thermal relief would starve "
             f"({passes} DRC passes)")
     return zones, vias, rep
+
+
+def relieve_reference(path, log=print, deadline=None):
+    """The planes pre_route pours (zones named haslam-ref:<net>) relieved on the board at `path` before routing,
+    rewritten in place: where the pads around a through-hole pad of the plane's net leave room for fewer spokes than
+    its relief needs (KiCad's starved_thermal; a connector's pin field, sfunderbots baseplate J11/J14), the pour keeps
+    its thermal gap around the whole pad instead, as relieve_starved does for the outer pours (a relief it cannot have
+    would fail the board, a solid joint would sink the heat its soldering needs, R25). Done before routing, so the
+    router sees the pad off the plane and joins it with a track. DRC runs again until no pad of a plane's net is
+    starved, a further pass only while `deadline` holds the last pass's time. Each zone keeps its uuid (a piece a cut
+    splits off gets a new one). -> ({uuid: layer} of the zones written, report)."""
+    from haslam.board.kicad_file import load
+    from . import drc
+    path = Path(path)
+    board = load(path)
+    refs = {z.uuid: z for z in board.zones or [] if (z.name or "").startswith(NAME) and z.net and z.uuid
+            and len(z.layers or []) == 1 and z.outline is not None and not z.outline.is_empty}
+    rep = {}
+    if not refs:
+        return {}, rep
+    nets = {z.net for z in refs.values()}
+    pads = [p for fp in board.footprints for p in fp.pads if p.net in nets]
+    prm = {u: zone_params(board, z.net, z.layers[0], hand=False) for u, z in refs.items()}
+    text0 = path.read_text(encoding="utf-8")
+    holes, written = [], {}          # (net, x, y, r) cut so far
+    passes, last_s = 0, 0.0
+    while True:
+        if passes and deadline is not None and clock_now() + last_s > deadline:
+            rep["relief_stopped"] = f"deadline: {deadline - clock_now():.0f} s left, a pass takes {last_s:.0f} s"
+            log(f"[ref-planes] planes: relief passes stopped ({rep['relief_stopped']})")
+            break
+        passes += 1
+        t_pass = clock_now()
+        with tempfile.TemporaryDirectory(prefix="haslam-ref-drc-") as d:
+            report = drc.run(W.stage(path, Path(d), "board"), Path(d) / "drc.json", timeout=1800)
+        last_s = clock_now() - t_pass
+        new = []
+        for v in drc.errors(report):
+            items = v.get("items") or []
+            if v.get("type") != "starved_thermal" or not any(
+                    (i.get("description") or "").startswith(f"Zone '{NAME}") for i in items):
+                continue
+            for i in items:
+                q = i.get("pos")
+                if not q or (i.get("description") or "").startswith("Zone"):
+                    continue
+                near = min(pads, key=lambda p: math.hypot(p.x - q["x"], p.y - q["y"]), default=None)
+                if near is not None and math.hypot(near.x - q["x"], near.y - q["y"]) < 0.05:
+                    h = (near.net, near.x, near.y, math.hypot(*near.size) / 2.0)
+                    if h not in holes and h not in new:
+                        new.append(h)
+        if not new:
+            break
+        holes += new
+        out, pos, written = [], 0, {}
+        for _h, a, b in W._blocks(text0, ("zone",)):
+            uid = W._uuid_of(text0[a:b])
+            z = refs.get(uid)
+            if z is None:
+                continue
+            pr, layer = prm[uid], z.layers[0]
+            cut = unary_union([Point(x, y).buffer(r + pr["thermal_gap"], 32) for n, x, y, r in holes if n == z.net])
+            g = z.outline.difference(cut) if not cut.is_empty else z.outline
+            parts = sorted((x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and x.area > 1.0),
+                           key=lambda x: -x.area)
+            chunk = []
+            for k, piece in enumerate(parts):
+                u = uid if k == 0 else W.new_uuid()
+                rings = [list(piece.exterior.coords)[:-1]] + [list(r.coords)[:-1] for r in piece.interiors]
+                chunk.append(W.zone_sexpr(z.net, layer, rings, z.name, uid=u, clearance=pr["clearance"],
+                                          min_thickness=pr["min_thickness"], priority=z.priority,
+                                          connect=pr["connect"], thermal_gap=pr["thermal_gap"],
+                                          spoke_width=pr["spoke_width"]))
+                written[u] = layer
+            out += [text0[pos:a], "".join(chunk)]
+            pos = W._eat_newline(text0, b)
+        out.append(text0[pos:])
+        path.write_text("".join(out), encoding="utf-8")
+    if holes:
+        rep.update(starved_relieved=len(holes), relief_drc_passes=passes)
+        log(f"[ref-planes] planes cleared around {len(holes)} through-hole pads whose relief would starve "
+            f"({passes} DRC passes)")
+    return written, rep
 
 
 def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True):
