@@ -363,3 +363,24 @@ python render16f.py M16E/portfolio-boost OUT/repeat
 ```
 
 The comparison view shows the last valid descendant. The search itself still publishes the nondominated set across all verified candidates. See [the implementation study](../../../docs/research/physics/converter-synthesis.md#m16f-evolve-routed-neighborhoods).
+
+
+## M16f.2 field-guided evolution
+
+`python converter.py solve JOB --joint --relax 2 --out RUN --layouts 144 --workers 4` runs the second revision. Choose `--relax 1` for the first. The four electrical objectives are unchanged. Use `--axes loss_W ripple_V max_C headroom_A copper_W emi_J` for the expanded objectives. Cold benchmark scoring below expects the default four.
+
+Use one fresh study directory, keep BLAS single-threaded and run timed searches serially. Each rail gets a common search deadline for all arms. The final batch can cross the deadline. Only completed batches within it count. To inspect the first round before changing the algorithm run the pilot comparison. Cold replay also tests the excluded last batch.
+
+```
+python study16f2.py OUT e-boost f-boost e-crossing f-crossing r1-boost r1-crossing
+python compare16f2.py OUT pilot e f r1
+python study16f2.py OUT r2-boost r2-crossing
+python study16f2.py OUT audit-e-boost audit-f-boost audit-r1-boost audit-r2-boost
+python study16f2.py OUT audit-e-crossing audit-f-crossing audit-r1-crossing audit-r2-crossing
+python compare16f2.py OUT cold e f r1 r2
+python check16f2.py OUT
+python variants16f2.py OUT boost crossing
+python present16f2.py OUT
+```
+
+`boards.zip` contains the pooled default and expanded frontiers with cold exports. `all.csv` lists the timed assignments. `variants.zip` is the separate, untimed electrical sweep on the loss-winning copper. It compares compatible model values and compensation networks and cannot qualify real hardware. Presentation highlights maximum modeled output capacitance at minimum frequency with loss as tiebreaker. The serial challenge uses ngspice and a 6 GiB workspace limit for the finer mesh. See [the study](../../../docs/research/physics/converter-synthesis.md#m16f2-field-guided-evolution).

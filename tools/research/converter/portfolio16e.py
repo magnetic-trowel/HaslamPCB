@@ -24,7 +24,7 @@ def choose(options,counts,cost,credit):
     return max(options,key=utility)
 
 
-def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle=False):
+def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle=False,relax=0,widths=()):
     from joint16 import vector,prune
     valid = {k:vector(r['metrics'],axes) for k,r in records.items() if r['status']=='verified'}
     front = sorted(prune(valid)) if valid else []
@@ -49,6 +49,10 @@ def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle=F
     # Keep geometry leaders available even if a different board wins on
     # every electrical objective. Only the user's axes decide publication.
     breeders = list(front)
+    if moves and relax:
+        moves = ('flow','relieve','bypass','settle')
+        if relax==2:
+            moves = ('reinforce','bypass','relieve','flow','settle')
     if moves:
         for axis in ('signal_mm','internal_mm','steps'):
             k = min(valid,key=lambda k:(records[k]['metrics'][axis],valid[k]))
@@ -66,21 +70,47 @@ def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle=F
         a = 'fresh' if len(plans)==0 and len(jobs)>1 else choose(options+list(moves),counts,cost,reward)
         if moves and len(plans)==int(len(jobs)>1):
             a = choose(moves,counts,cost,reward)
+        if relax==2 and front and len(jobs)>2:
+            # A physically promising circuit gets a new placement from scratch.
+            # Preserve the original open-ended starts in alternate batches.
+            epoch = len(ledger)//len(jobs)
+            if not plans and epoch%2:
+                best = records[min(front,key=lambda k:(valid[k],k))]
+                base = layouts[best['layout']]
+                m,demand,stack,pour = best['model'],best['intent'],base['stack'],base['pour']
+                width = max(widths)
+            elif len(plans)==2 and epoch%2==0:
+                a = 'fresh'
+            elif len(plans)==1 and epoch%3==1:
+                a = 'bypass'
         counts[a] += 1
         if a in ('fresh','local'):
             parent = None
         elif a in moves:
             rng = Random(seed)
-            axis = dict(settle='signal_mm',relieve='steps',bypass='internal_mm')[a]
+            axis = dict(reinforce='loss_W',flow='loss_W',settle='signal_mm',relieve='steps',bypass='internal_mm')[a]
             pool = breeders if counts[a]%2 else front
             k = min(pool,key=lambda k:(used[records[k]['layout'],a],
                     records[k]['metrics'][axis] if counts[a]%2 else rng.random(),valid[k]))
+            if relax==2:
+                # Cycle the actual objective extremes. Avoid selecting a remote
+                # geometric outlier just because it has a short signal net.
+                axis_index = (counts[a]-1)%len(axes)
+                k = min(front,key=lambda k:(used[records[k]['layout'],a],
+                        valid[k][axis_index],valid[k]))
             chosen = records[k]
             parent = layouts[chosen['layout']]
             used[parent['name'],a] += 1
             m,demand = chosen['model'],chosen['intent']
             parent = dict(parent,intent=demand)
+            if relax:
+                failures = sum(x.get('parent')==parent['name'] and x['strategy'] in moves
+                               and x.get('status')!='extracted' for x in ledger.values())
+                parent.update(relax=relax,stalls=parent.get('stalls',0)+failures+used[parent['name'],a]-1)
             stack,pour,width = parent['stack'],parent['pour'],max(width,parent['width'])
+            if relax==2:
+                width = max(widths)
+                parent['stalls'] = max(parent['stalls'],int(not (parent.get('mutation') or {}).get('moved')))
         elif a in ('controller','exchange'):
             pool = [k for k in front if not layouts[records[k]['layout']].get('angles',{}).get('U1')]
             k = Random(seed).choice(pool or front)

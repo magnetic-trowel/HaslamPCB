@@ -106,12 +106,12 @@ def detach(ts,vs,pads,moving,signal,bus):
     return tracks,vias
 
 
-def positions(part,signal,anchor,other,obs,bodies,step=.5):
+def positions(part,signal,anchor,other,obs,bodies,step=.5,radius=10.):
     # Evaluate the complete orientation grid together. Order by pin distances,
     # with exact polygon checks before routing.
     rows = sorted(part['lands'],key=lambda x:part['pins'][str(x[0])]!=signal)
     offsets = np.asarray([[transform(row[1:3],(0,0),a) for row in rows] for a in ANGLES])
-    xy = np.mgrid[-10:10.01:step,-10:10.01:step].reshape(2,-1).T+anchor
+    xy = np.mgrid[-radius:radius+.01:step,-radius:radius+.01:step].reshape(2,-1).T+anchor
     q = xy[:,None,None,:]+offsets
     cost = np.linalg.norm(q[:,:,0]-anchor,axis=-1)+np.linalg.norm(q[:,:,1]-other,axis=-1)
     index = sh.STRtree(bodies)
@@ -184,7 +184,12 @@ def clearance_mask(net,obs,width):
     return mask
 
 
-def connect(net,start,goals,obs,extra,cache,width=.2):
+def connect(net,start,goals,obs,extra,cache,width=.2,ctx=None):
+    if ctx:
+        from relax16f2 import visible
+        direct = visible(net,start,goals,obs+extra,width,ctx['calls'])
+        if direct is not None:
+            return direct
     # This cache belongs to one immutable obstacle set for one part.
     if (net,width) not in cache:
         cache[net,width] = clearance_mask(net,obs,width)
@@ -303,7 +308,7 @@ def new_stitch(pt,net,bus,obs):
     return None
 
 
-def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False):
+def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx=None):
     n,anchor,keys = group
     pads = pins(p,pos,angles)
     tracks,vias = detach(ts,vs,pads,keys,None if rail else n,bus)
@@ -336,7 +341,7 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False):
         bodies = [body(v,placed[j],rot.get(j,0)) for j,v in fixed.items()]
         cache = {}
         best = None
-        for j,(xy,a,lands) in enumerate(positions(p[k],n,anchor,target,obs,bodies)):
+        for j,(xy,a,lands) in enumerate(positions(p[k],n,anchor,target,obs,bodies,radius=ctx['radius'] if ctx else 10.)):
             if j>=18 or (j>=5 and best):
                 break
             if j<variant%3:
@@ -345,7 +350,7 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False):
             new,holes = [],[]
             for net,g,pt in sorted(lands,key=lambda x:x[0]!=n):
                 path = (new_stitch(pt,net,bus,obs+extra) if shift and net==partner
-                        else connect(net,pt,targets[net],obs,extra,cache))
+                        else connect(net,pt,targets[net],obs,extra,cache,ctx=ctx))
                 if path is None:
                     break
                 edges,drills = path
@@ -396,7 +401,7 @@ def loop_span(p,pos,angles,links):
     return sum(dist(x,y) for i,j,x,y in spans(p,pos,angles,links))
 
 
-def bypass(p,pos,angles,ts,vs,bus,loads,protected,links,variant):
+def bypass(p,pos,angles,ts,vs,bus,loads,protected,links,variant,ctx=None):
     # Only move two-land shunts with a direct internal return link.
     # Hold the main through route fixed. Never remove a whole supply net.
     pads = pins(p,pos,angles)
@@ -413,17 +418,21 @@ def bypass(p,pos,angles,ts,vs,bus,loads,protected,links,variant):
         for _,n,anchor in sorted(pairs[k],reverse=True):
             if bus and n==bus.net:
                 continue
-            result = repair(p,pos,angles,ts,vs,bus,loads,protected,(n,anchor,[k]),variant,True)
+            result = repair(p,pos,angles,ts,vs,bus,loads,protected,(n,anchor,[k]),variant,True,ctx)
             if result and loop_span(p,*result[:2],links)<before:
                 return (*result,[k])
     return pos,angles,ts,vs,[]
 
 
-def compact(p,pos,angles,ts,vs,bus,loads,protected,variant=0,count=2):
+def compact(p,pos,angles,ts,vs,bus,loads,protected,variant=0,count=2,ctx=None):
     stats = describe(ts,vs,loads)
     options = sorted(groups(p,pins(p,pos,angles),loads,protected),
                      key=lambda g:-stats['nets'].get(g[0],0))
-    if variant%2:
+    if ctx:
+        count = ctx['groups']
+    if ctx and variant%2:
+        options.sort(key=lambda g:-ctx['pressure'].get(g[0],0))
+    elif variant%2:
         # Ask which removable signals are costing supply traces the most room.
         penalty = Counter()
         for row in blockers(ts,obstacles(p,pos,angles,vs,bus)):
@@ -434,7 +443,7 @@ def compact(p,pos,angles,ts,vs,bus,loads,protected,variant=0,count=2):
     for group in options[:count]:
         if not stats['nets'].get(group[0]):
             continue
-        choice = repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant)
+        choice = repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant,ctx=ctx)
         if choice:
             pos,angles,ts,vs = choice
             done.extend(group[2])

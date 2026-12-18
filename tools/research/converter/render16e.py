@@ -57,12 +57,12 @@ def draw(folder,r,d,x,y,components=True,*,model=None):
                stroke_width=S,stroke_fill=BODY_COLOR)
 
 
-def panel(winners,label,path,components=True):
+def panel(winners,label,path,components=True,revision='M16e'):
     im = Image.new('RGB',(S*2540,S*1310),BG)
     d = ImageDraw.Draw(im)
     def text(x,y,s,size,col=INK,bold=False):
         d.text((x*S,y*S),s,font=font(size,bold),fill=col,anchor='lm')
-    text(45,47,'HaslamPCB    /    M16e    /    '+label,36,INK,True)
+    text(45,47,'HaslamPCB    /    '+revision+'    /    '+label,36,INK,True)
     for xx,col,title in [(1465,TOP,'Top copper'),(1800,BOT,'Bottom copper'),(2200,BODY_COLOR,'Components')]:
         if not components and title=='Components':
             continue

@@ -25,6 +25,7 @@ DEFAULT = ('loss_W','ripple_V','max_C','headroom_A')
 AXES = dict(loss_W='worst modeled loss',efficiency='minimum efficiency',max_C='maximum temperature',
             ripple_V='maximum output ripple',headroom_A='minimum current limit margin',
             startup_V='averaged startup peak overshoot',regulation_V='averaged startup end error',
+            copper_W='worst broadband copper dissipation',
             emi_J='peak commutation loop energy proxy',area_mm2='component envelope proxy',
             signal_mm='total routed length outside modeled power nets, mm',
             internal_mm='sum of internal power link pad spans, mm',
@@ -58,7 +59,7 @@ def envelope(r):
 
 def measures(rows,model,area,control,price):
     totals = metrics(rows)
-    totals.update(area_mm2=area,regulation_V=control['start_end_error_V'],
+    totals.update(copper_W=max(x['copper_W'] for x in rows),area_mm2=area,regulation_V=control['start_end_error_V'],
                   startup_V=max(0.,control['start_peak_V']-model['vo']),
                   emi_J=max(.5*e['loop_H']*e['start'][0]**2 for r in rows for e in r['events']))
     if price is not None:
@@ -90,6 +91,7 @@ def solve(job):
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
     f['record_ports'] = True
+    f['record_moment'] = r.get('relax',0)
     field_s = perf_counter()-t
     area = envelope(r)
     geometry = {}
@@ -110,7 +112,7 @@ def solve(job):
             values = measures(rows,m,area,partial,price)
             values.update(geometry)
             # Keep stepping stones available in a separate breeding pool.
-            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass') else dominates(known,values,axes)
+            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce') else dominates(known,values,axes)
             if by and key not in audits:
                 data.update(status='dominated',by=by,bound=values,rows=rows)
             else:
@@ -129,7 +131,11 @@ def solve(job):
                             diagnostics=[partial,nominal])
                 if 'hot' in f and data['status']=='verified':
                     from evolve16d import flux,tracks_of,load
-                    data['intent']['heat'] = flux(f,tracks_of(load(path)))
+                    ts = tracks_of(load(path))
+                    data['intent']['heat'] = flux(f,ts)
+                    if r.get('relax'):
+                        from relax16f2 import sections
+                        data['intent']['section_A'] = sections(ts,f,rows)
         except (ValueError,ArithmeticError,MemoryError) as exc:
             data.update(status='unresolved',reason=str(exc))
         save(out/(key+'.json'),data)
@@ -256,7 +262,9 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
-           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False):
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
+    require(relax in (0,1,2),'unknown relaxation mode')
+    settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
     require(all(type(x)==int and x>0 for x in (budget,batch,workers,variants)),'positive budgets required')
@@ -288,17 +296,21 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                   audit_rate=audit_rate,quotes=quotes,definitions=AXES)
     if improve:
         policy.update(improve=True,protected=sorted(protected),portfolio=portfolio,settle=settle)
+    if relax:
+        policy.update(relax=relax)
     save(out/'policy.json',policy)
     rng = Random(seed)
     with ProcessPoolExecutor(workers) as pool:
         for offset in range(0,budget,batch):
+            if offset and seconds is not None and perf_counter()-start>=seconds:
+                break
             jobs = list(schedule(families,pilots,records,layouts,axes,min(batch,budget-offset),offset,
                                  seed,h['routing']['widths'] or WIDTHS,pours,stacks))
             pending = []
             strategies = {}
             if portfolio:
                 from portfolio16e import schedule_portfolio,propose
-                selected = schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle)
+                selected = schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle,relax,h['routing']['widths'] or WIDTHS)
                 jobs = [task[0] for task in selected]
                 strategies = {task[0][0]:task[1] for task in selected}
                 routed = pool.map(propose,[(out,*task) for task in selected])
@@ -320,6 +332,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                     continue
                 if settle:
                     r['settle'] = True
+                    if relax:
+                        r['relax'] = relax
+                        save(out/(name+'.route'),r)
                 sig = signature(m)
                 item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'])
                 if improve:

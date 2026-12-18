@@ -157,6 +157,8 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         temp = A['ambient_C']+max(grid.max(),parts.max())
         if field.get('record_ports'):
             extra['port_A2'] = np.diag(rms).tolist()
+            if field.get('record_moment'):
+                extra['port_moment'] = rms.tolist()
         if 'broadband' in field:
             extra['temperature_C'] = dict(zip(heat,(A['ambient_C']+parts).tolist()))
             extra['foil_C'] = A['ambient_C']+float(cu @ (thermal.transfer.T @ grid.ravel())/cu.sum())

@@ -156,7 +156,7 @@ def profile(length,low,high,penalty):
     return min(costs.values())[1]
 
 
-def allocate(tracks,obs,vias,loads,heat,limit,penalty,protected):
+def allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx=None):
     # Allocate against the exact swept centerlines.
     candidates = [i for i,t in enumerate(tracks) if t.net in loads and t.net not in protected]
     bounds = [t.width for t in tracks]
@@ -168,6 +168,11 @@ def allocate(tracks,obs,vias,loads,heat,limit,penalty,protected):
         t = tracks[i]
         x,y = t.line().centroid.coords[0]
         near = sum(w/(1+(x-a)**2+(y-b)**2) for a,b,w in where[t.net])
+        if ctx:
+            amps = ctx['amps'].get(t)
+            if amps is not None:
+                return (amps**2*dist(t.a,t.b)/t.width,near)
+            return (0.,near)
         return (near,loads[t.net]*dist(t.a,t.b)/t.width)
     all_obs = obs+[obstacle(t) for t in tracks]
     geo,layer,net,radius = map(np.asarray,zip(*all_obs))
@@ -399,12 +404,20 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     loads = r['intent']['loads']
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
+    ctx = None
+    if r.get('relax') and (settling or method in ('flow','reinforce')):
+        from relax16f2 import plan,relax
+        original = list(tracks)
+        ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
+    if ctx and method=='flow':
+        from relax16f2 import drift
+        pos,tracks,moved = drift(p,pos,angles,tracks,vias,bus,ctx,protected)
     if settling:
         from compact16f import compact,bypass
         if method=='bypass':
             original_vias = set(vias)
             pos,angles,tracks,vias,moved = bypass(p,pos,angles,tracks,vias,bus,loads,protected,
-                                                   r['intent']['links'],seed%3)
+                                                   r['intent']['links'],seed%3,ctx)
             if bus:
                 removed = [v[:2] for v in original_vias-set(vias) if v[2]==bus.net]
                 added = [v[:2] for v in set(vias)-original_vias if v[2]==bus.net]
@@ -415,7 +428,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
                         spread = replace(spread,sites=bus.sites)
         else:
             pos,angles,tracks,vias,moved = compact(p,pos,angles,tracks,vias,bus,loads,protected,
-                                                    2*(seed%3)+int(method=='relieve'))
+                                                    2*(seed%3)+int(method=='relieve'),ctx=ctx)
         attempted = list(ANGLES)
     if method in ('pose','rotate','swap','all'):
         pos,angles,tracks,moved,attempted = move(p,pos,angles,tracks,vias,bus,loads,rng,method=='swap',protected,method=='rotate')
@@ -440,11 +453,16 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         if wing and (not spread or sh.Polygon(wing.outline).covers(sh.Polygon(spread.outline))):
             spread = wing
     obs = obstacles(p,pos,angles,vias,bus)
+    if ctx:
+        if ctx['level']==2:
+            from relax16f2 import reinforce
+            tracks = reinforce(tracks,obs,ctx,limit,protected)
+        tracks = relax(tracks,obs,vias,ctx,protected)
     penalty = 0 if method=='sharp' else rng.choice([.05,.25,1.])
     if settling:
         penalty = 1.
     before = tracks
-    tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected)
+    tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}
     grid = lambda x:round((x-11)*10,5)
     lines = [(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in tracks]
@@ -461,9 +479,14 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if bus:
         from dataclasses import asdict
         result['distribution_bus'] = asdict(bus)
-    return dict(result,angles=angles,mutation=dict(method=method,moved=moved,angles_tested=attempted,
+    if ctx:
+        calls = ctx['calls']
+        calls.update(retained=sum((Counter(original)&Counter(tracks)).values()),original=len(original),
+                     radius_mm=ctx['radius'],groups=ctx['groups'])
+        result.update(pressure=ctx['pressure'],stalls=0 if moved or calls['bends'] else ctx['stalls']+1)
+    return dict(result,angles=angles,mutation=dict(method=method,work=dict(ctx['calls']) if ctx else {},moved=moved,angles_tested=attempted,
            transition_cost=penalty,heat_cells=len(heat),segments_removed=len(board.tracks)-len(tracks),
-           via_change=len(vias)-len(board.vias),grown=sum(t.width>v.width for v,t in zip(before,tracks))))
+           via_change=len(vias)-len(board.vias),grown=int(sum(t.width>v.width for v,t in zip(before,tracks)))))
 
 
 METHODS = ('all','rotate','stitch','shortcut','sharp','swap','pose','slide')
