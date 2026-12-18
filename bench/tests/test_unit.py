@@ -1281,22 +1281,6 @@ def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path)
             pass
 
 
-def test_a_methods_input_carries_the_inputs_own_drc_report(tmp_path):
-    """The feasibility check reads drc.json beside its input to tell inherited violations from ones a layout must
-    avoid; the runner's copy of the input must carry it (and nothing breaks without one)."""
-    from haslambench.boardfiles import stage_input
-    src = tmp_path / "src"
-    src.mkdir()
-    for n in ("board.kicad_pcb", "board.kicad_pro"):
-        (src / n).write_text("x")
-    stage_input(src, tmp_path / "bare")
-    assert not (tmp_path / "bare" / "drc.json").exists()
-    (src / "drc.json").write_text('{"violations": []}')
-    stage_input(src, tmp_path / "in")
-    assert (tmp_path / "in" / "drc.json").read_text() == '{"violations": []}'
-    assert (tmp_path / "in" / "board.kicad_pcb").exists()
-
-
 def test_copy_board_carries_the_intent_file_but_scoring_rules_do_not(tmp_path):
     from haslambench.boardfiles import copy_board, install_rules
     src = tmp_path / "src"

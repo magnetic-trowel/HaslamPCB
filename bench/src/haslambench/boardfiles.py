@@ -61,23 +61,6 @@ def copy_board(src_dir, dest_dir):
     return board_path(dest_dir)
 
 
-# the task input's own KiCad DRC report, under the task's rules (prepare writes it beside the input board)
-INPUT_REPORT = "drc.json"
-
-
-def stage_input(src_dir, dest_dir):
-    """A method's copy of a task input: copy_board, and the input's own DRC report beside it when the task has one.
-    The scorer takes the violations that report lists off an output's as inherited (score.split_drc), so a method's
-    feasibility check (haslam.feasibility) needs it to tell them from violations a layout must avoid. Without it,
-    copper the input's own DRC already flags stops the run as infeasible. The report is a fact of the given board
-    (KiCad's DRC of the input), not of the reference layout."""
-    out = copy_board(src_dir, dest_dir)
-    rep = Path(src_dir) / INPUT_REPORT
-    if rep.exists():
-        shutil.copy2(rep, Path(dest_dir) / INPUT_REPORT)
-    return out
-
-
 def top_level_block(text, head):
     """Return the text of the first top-level `(head ...)` block in a KiCad S-expression."""
     depth, i, n = 0, 0, len(text)
