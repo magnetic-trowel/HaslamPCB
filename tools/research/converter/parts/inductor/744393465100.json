@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "744393465100",
+ "manufacturer": "Würth Elektronik",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % WE-XHMI 6060 molded power inductor, 6.4 × 6.6 × 6.1 mm, RDC 18/19.4 mOhm typ/max at 20 °C, ISAT 5.3/9.9 A at 10/30 % drop, IRP,40K 10 A, SRF 12 MHz.",
+ "family": "WE-XHMI 6060",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.we-online.com/components/products/datasheet/744393465100.pdf",
+   "revision": "Revision 001.000, 2025-04-08, status Valid (8 pages)",
+   "retrieved": "2026-12-18",
+   "sha256": "42c878c36a37a13005108adcb80d5d1e4f85412b9cb728210d9dbb6e0bedbfeb"
+  },
+  {
+   "id": "alt-we6030",
+   "kind": "datasheet",
+   "url": "https://www.we-online.com/components/products/datasheet/744393445150.pdf",
+   "revision": "Revision 001.000, 2025-04-08, status Valid (WE-XHMI 6030, 744393445150)",
+   "retrieved": "2026-12-18",
+   "sha256": "59e8f29a566a0cbbf138297be1b5c1522567cabbde13c36fc2be4c298b50c4cb"
+  }
+ ],
+ "package": {
+  "name": "WE-XHMI 6060",
+  "body_mm": [6.4, 6.6, 6.1],
+  "pins": {
+   "1": "start of winding (dot marking)",
+   "2": "winding end"
+  },
+  "lands_mm": [[1, -2.0, 0, 1.45, 5.5], [2, 2.0, 0, 1.45, 5.5]],
+  "src": "ds",
+  "loc": "p. 1 Recommended Land Pattern: pads 5.5 × 1.45 mm, 2.55 mm gap (rotated so the pad axis is x); Dimensions: body 6.4 ±0.3 × 6.6 ±0.3, 6.1 max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10,
+   "cond": "100 kHz, 10 mA, +20 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Inductance"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 10 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Inductance Tol. column"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "10 mA test current",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Inductance test conditions"
+  },
+  "inductance_test_level_mA": {
+   "typ": 10,
+   "cond": "test current at 100 kHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Inductance test conditions"
+  },
+  "dcr_mohm": {
+   "typ": 18,
+   "max": 19.4,
+   "cond": "+20 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, DC Resistance (two rows)"
+  },
+  "srf_MHz": {
+   "typ": 12,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Self Resonant Frequency"
+  },
+  "isat_A": {
+   "typ": 9.9,
+   "cond": "|ΔL/L| < 30 %, typical (same value as isat_30pct_A); +20 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Saturation Current @ 30%"
+  },
+  "isat_10pct_A": {
+   "typ": 5.3,
+   "cond": "|ΔL/L| < 10 %, typical",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Saturation Current @ 10%"
+  },
+  "isat_30pct_A": {
+   "typ": 9.9,
+   "cond": "|ΔL/L| < 30 %, typical",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Saturation Current @ 30%"
+  },
+  "irms_A": {
+   "max": 10,
+   "cond": "ΔT = 40 K; IEC 62024-2-2024 Class D test board (40 mm wide, 1000 µm copper)",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Performance Rated Current IRP,40K (footnote 1)"
+  },
+  "irms_40K_rise_A": {
+   "max": 10,
+   "cond": "ΔT = 40 K; IEC 62024-2-2024 Class D test board",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Performance Rated Current IRP,40K"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating (component) temperature",
+   "src": "ds",
+   "loc": "p. 1 General Information, Operating Temperature"
+  },
+  "ambient_temperature_C": {
+   "min": -55,
+   "max": 110,
+   "cond": "ambient range for which IRP applies",
+   "src": "ds",
+   "loc": "p. 1 General Information, Ambient Temperature (referring to IRP)"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 10.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 \"Typical Inductance vs. Current Characteristics\", curve at 0 A",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of full scale in x and y: coordinates taken from the vector path in the PDF (pdftocairo SVG) and scaled to the plot frame rectangle; the vendor curve is itself a smoothed typical curve"
+  },
+  "impedance_peak_ohm": {
+   "typ": 3240.0,
+   "cond": "at 12.19 MHz; typical, no bias",
+   "src": "ds",
+   "loc": "p. 3 \"Typical Impedance vs. Frequency\", curve maximum",
+   "method": "digitized",
+   "uncertainty": "±1 % of a decade on each log axis: vector path from the PDF scaled to the decade grid lines; typical curve of one sample"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [[0.0, 10.0], [0.5, 9.981], [1.0, 9.944], [1.5, 9.887], [2.0, 9.815], [2.5, 9.733], [3.0, 9.637], [3.5, 9.528], [4.0, 9.407], [4.5, 9.273], [5.0, 9.128], [5.5, 8.968], [6.0, 8.802], [6.5, 8.621], [7.0, 8.426], [7.5, 8.215], [8.0, 7.984], [8.5, 7.737], [9.0, 7.479], [9.5, 7.22], [10.0, 6.965], [10.5, 6.721], [11.0, 6.492], [11.5, 6.276], [12.0, 6.074]],
+   "cond": "typical, DC bias (temperature not stated; electrical test conditions +20 °C)",
+   "src": "ds",
+   "loc": "p. 2 \"Typical Inductance vs. Current Characteristics\"",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of full scale in x and y: coordinates taken from the vector path in the PDF (pdftocairo SVG) and scaled to the plot frame rectangle; the vendor curve is itself a smoothed typical curve",
+   "note": "At ISAT,30% (9.9 A) the curve is at 7.016 µH (29.8 % below its 0 A value); at ISAT,10% (5.3 A) 9.032 µH."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0, 0], [5.3, 0.1], [9.9, 0.3]],
+   "cond": "typical; |ΔL/L| relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Saturation Current @ 10% and @ 30%",
+   "method": "table"
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [[0.0, 0.0], [1, 0.4], [2, 1.42], [3, 3.18], [4, 5.7], [5, 9.01], [6, 13.17], [7, 18.25], [8, 24.33], [9, 31.55], [10, 40.04], [11, 49.99], [12, 61.65], [13, 75.32], [14, 91.4], [14.47, 100.0]],
+   "cond": "typical, DC, IEC 62024-2-2024 Class D test board (40 mm wide, 1000 µm copper)",
+   "src": "ds",
+   "loc": "p. 2 \"Typical Temperature Rise vs. Current Characteristics\"",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of full scale in x and y: coordinates taken from the vector path in the PDF (pdftocairo SVG) and scaled to the plot frame rectangle; the vendor curve is itself a smoothed typical curve",
+   "note": "Curve reaches 40 K at about 10 A (IRP,40K 10 A) and ends at 14.47 A, 100 K."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [[0.02, 1.157], [0.05, 2.872], [0.1, 5.718], [0.2, 11.4], [0.5, 28.36], [1, 56.76], [2, 115.8], [3, 180.2], [5, 340.6], [7, 592.2], [8, 793.4], [9, 1102.0], [10, 1625.0], [11, 2510.0], [12, 3218.0], [13, 2892.0], [14, 2131.0], [15, 1572.0], [17, 1022.0], [20, 686.1], [25, 459.3], [30, 352.1], [40, 244.6], [50, 188.7], [70, 128.8], [100, 83.36]],
+   "cond": "typical |Z|, no DC bias",
+   "src": "ds",
+   "loc": "p. 3 \"Typical Impedance vs. Frequency\"",
+   "method": "digitized",
+   "uncertainty": "±1 % of a decade on each log axis: vector path from the PDF scaled to the decade grid lines; typical curve of one sample",
+   "note": "Peak 3241 ohm at 12.19 MHz. The 0.1 MHz value implies 9.10 µH (|Z|/2 pi f), i.e. the plotted sample is -9 % from nominal."
+  }
+ },
+ "models": [
+  {
+   "url": "https://redexpert.we-online.com/",
+   "kind": "loss-tool",
+   "note": "Würth REDEXPERT (AC/core loss, L vs I at temperature). Returned a JavaScript challenge page on 2026-12-18; nothing extracted."
+  },
+  {
+   "url": "https://www.we-online.com/en/support/design-tools/libraries/ltspice",
+   "kind": "spice",
+   "note": "Würth LTspice library page (from web search). Not retrieved; we-online.com HTML pages returned a challenge page."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "Würth publishes core and AC winding loss through REDEXPERT (redexpert.we-online.com); on 2026-12-18 it and the we-online.com product pages answered with a JavaScript \"Challenge Validation\" page, so no loss numbers were retrieved. The datasheet has no loss data."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Datasheet gives only |Z| (no phase or ESR). The Würth LTspice/SPICE model was not retrieved (we-online.com HTML pages challenged; no direct model file URL known)."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only IRP at ΔT = 40 K is tabulated; curves.temperature_rise_vs_current gives other rises."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Datasheet has one L vs I curve; REDEXPERT temperature data not reachable."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No operating or rated voltage is stated in the datasheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the datasheet."
+  }
+ ],
+ "notes": ["M15 reference-stage option (stage15.py uses 10 µH with 26 mOhm and a 6 A choke limit; audit finding A2). Second 10 µH choice: RDC 18 mOhm typ (below the 26 mOhm assumption) with ISAT,30% 9.9 A and ISAT,10% 5.3 A. For scale, the 3.1 mm tall WE-XHMI 6030 15 µH (744393445150) is 61.8 mOhm typ (source alt-we6030 p. 1); no 6030 10 µH datasheet was retrieved.", "At the stage15 6 A choke limit the vendor curve is at 8.80 µH, 12.0 % below its 0 A value.", "Electrical properties are specified at +20 °C, 33 % rH (Coilcraft uses 25 °C); RDC is at 20 °C. IRP,40K is the Performance Rated Current per IEC 62024-2-2024 Class D: the datasheet states a test PCB with 40 mm copper width and 1000 µm copper thickness. That is much thicker copper than typical 35-70 µm PCB foil, so expect a higher rise at IRP on an ordinary board.", "Package (size 6060): body 6.4 ±0.3 mm along the terminal axis × 6.6 ±0.3 mm, 6.1 mm max high; two bottom terminations 1.25 ±0.2 mm wide, 2.8 ±0.3 mm apart, 5.0 mm long typ. Recommended land: two 5.5 × 1.45 mm pads with a 2.55 mm gap (centres 4.0 mm apart, 5.45 × 5.5 mm copper area); solder resist and \"no vias and traces in restricted area\" between the pads. A dot marks the start of winding. Pin numbers are this record's convention (pin 1 = start of winding).", "AEC-Q200; MSL 1; storage < 40 °C, < 75 % rH in original packaging. Datasheet retrieved with the WebFetch tool (plain curl was refused by the we-online.com CDN with HTTP 403); sha256 is of the bytes received.", "Würth does not state whether the L vs I curve is incremental or secant inductance."]
+}
