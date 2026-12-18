@@ -1,0 +1,1204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2315GJ-Z",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2315: 4.5-24 V input, 3 A synchronous buck, 90/40 mohm internal switches, fixed 500 kHz (sync 0.2-2 MHz on EN/SYNC), internal compensation, AAM light-load mode, VFB 0.791 V, TSOT23-8. Datasheet copy watermarked NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2393.",
+ "family": "MP2315 (MP2315GJ TSOT23-8, top mark AGC); -Z tape and reel. MP2315S (MP2315SGJ) is a different part number, not covered.",
+ "variants": [
+  {
+   "mpn": "MP2315GJ-Z",
+   "note": "TSOT23-8, tape and reel; JLC C45889"
+  },
+  {
+   "mpn": "MP2315GJ-P",
+   "note": "other packing; JLC C3194326 (0 stock)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586202514341974016-C45889.pdf",
+   "revision": "MP2315 Rev. 1.01, 1/8/2014 (pages watermarked NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2393)",
+   "retrieved": "2026-12-18",
+   "sha256": "d6b7273aa78f73d302202f0b44cc97fab17be177222ec00f0add0b8828ee6c30",
+   "note": "JLCPCB-hosted copy linked from the C45889 listing (signed expiring link; object path given without the signature). JLC also names the LCSC copy https://www.lcsc.com/datasheet/lcsc_datasheet_2403151708_Monolithic-Power-Systems-MP2315GJ-Z_C45889.pdf (not fetched; www.lcsc.com redirected datasheet requests to its home page on 2026-12-18). www.monolithicpower.com served a JavaScript challenge, so newer MPS revisions were not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C45889",
+   "revision": "JLCPCB assembly parts library search \"MP2315\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "23e0cfdcbcc81877f0a6cd3430285a6c4da7651a5a59f9c831bc269e7e680e80",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-8 (JEDEC MO-193 variation BA), no exposed pad",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "AAM",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "BST",
+   "6": "EN/SYNC",
+   "7": "VCC",
+   "8": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.975,
+    1.2,
+    0.4
+   ],
+   [
+    2,
+    -1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    3,
+    -1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    4,
+    -1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    5,
+    1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    6,
+    1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    7,
+    1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    8,
+    1.3,
+    -0.975,
+    1.2,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 18 Package Information: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.65 BSC. Recommended Land Pattern: pads 0.40 max wide x 1.20 typ long, 0.65 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 24,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 2 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28,
+   "cond": "VSW DC; transients -5 V and +30 V allowed for < 10 ns",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "max": 6,
+   "cond": "VBST = VSW + 6 V",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "other_pins_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "all other pins",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_min_V": {
+   "min": 0.8,
+   "cond": "VOUT from 0.8 V to VIN*DMAX",
+   "src": "ds",
+   "loc": "p. 2 Recommended Operating Conditions"
+  },
+  "output_current_A": {
+   "typ": 3,
+   "cond": "continuous load current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.779,
+   "typ": 0.791,
+   "max": 0.803,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), VFB",
+   "note": "Application text and Table 1 use 0.8 V"
+  },
+  "fb_current_nA": {
+   "typ": 10,
+   "max": 50,
+   "cond": "VFB 820 mV",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), IFB"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90,
+   "cond": "VBST - VSW = 5 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), HSRDS-ON"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), LSRDS-ON"
+  },
+  "switch_leakage_uA": {
+   "max": 1,
+   "cond": "VEN 0 V, VSW 12 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), SWLKG"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.5,
+   "max": 6.5,
+   "cond": "duty cycle 40 %, VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), ILIMIT",
+   "type": "peak",
+   "note": "cycle-by-cycle limit on the inductor (high-side) peak current; falls with duty cycle (curve current_limit_vs_duty); hiccup when FB < 50 % of VREF"
+  },
+  "clock_kHz": {
+   "min": 420,
+   "typ": 500,
+   "max": 620,
+   "cond": "VFB 750 mV, VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), fSW",
+   "note": "fixed frequency; no RT pin"
+  },
+  "foldback_clock_fraction": {
+   "typ": 0.5,
+   "cond": "VFB 200 mV",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), fFB (printed 0.5 fSW)",
+   "note": "p. 8 FB pin: fold-back comparator lowers the frequency when VFB < 400 mV"
+  },
+  "duty_max_pct": {
+   "min": 90,
+   "typ": 95,
+   "cond": "VFB 750 mV",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), DMAX",
+   "note": "p. 10: the switch is forced off if the current does not reach the COMP level within 95 % of a period"
+  },
+  "on_time_min_ns": {
+   "typ": 60,
+   "cond": "guaranteed by design (Note 5)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), TON_MIN"
+  },
+  "sync_range_MHz": {
+   "min": 0.2,
+   "max": 2,
+   "cond": "external clock on EN/SYNC",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), fSYNC"
+  },
+  "sync_high_V": {
+   "min": 2,
+   "cond": "EN/SYNC logic high; high pulse width < 1.6 us",
+   "src": "ds",
+   "loc": "p. 10 Enable/SYNC control",
+   "method": "text"
+  },
+  "sync_low_V": {
+   "max": 0.4,
+   "cond": "EN/SYNC logic low; low pulse width < 6 us or the part shuts down",
+   "src": "ds",
+   "loc": "p. 10 Enable/SYNC control",
+   "method": "text"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), VEN_RISING"
+  },
+  "en_hysteresis_mV": {
+   "min": 80,
+   "typ": 150,
+   "max": 220,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), VEN_HYS"
+  },
+  "en_current_uA": {
+   "min": 1.5,
+   "typ": 2,
+   "max": 2.5,
+   "cond": "VEN 2 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), IEN",
+   "note": "internal 1 Mohm EN-to-GND resistor (p. 10)"
+  },
+  "en_current_off_nA": {
+   "typ": 0,
+   "max": 50,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), IEN"
+  },
+  "en_turnoff_delay_us": {
+   "min": 6,
+   "typ": 10,
+   "max": 14,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), ENTd-off"
+  },
+  "en_clamp_V": {
+   "typ": 6.5,
+   "cond": "internal zener clamp on EN; limit EN current below 100 uA (about 100 kohm pull-up from VIN)",
+   "src": "ds",
+   "loc": "p. 10 Enable/SYNC control",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VIN 12 V, TA 25 C; UVLO monitors VCC",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), INUVVth"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 550,
+   "typ": 650,
+   "max": 750,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), INUVHYS"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.25,
+   "cond": "text value",
+   "src": "ds",
+   "loc": "p. 10-11 Under-Voltage Lockout",
+   "method": "text"
+  },
+  "vcc_V": {
+   "min": 4.65,
+   "typ": 4.9,
+   "max": 5.15,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), VCC Regulator"
+  },
+  "vcc_load_regulation_pct": {
+   "min": 0,
+   "typ": 1,
+   "max": 3,
+   "cond": "ICC 5 mA",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), VCC Load Regulation"
+  },
+  "vcc_cap_uF": {
+   "min": 0.1,
+   "max": 0.22,
+   "cond": "VCC decoupling 0.1-0.22 uF, no more than 0.22 uF",
+   "src": "ds",
+   "loc": "p. 8 Pin Functions, VCC",
+   "method": "text"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.5,
+   "max": 2.2,
+   "cond": "10 % to 90 %",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), TSS",
+   "note": "internal; no SS pin"
+  },
+  "quiescent_uA": {
+   "min": 130,
+   "typ": 180,
+   "max": 240,
+   "cond": "VEN 2 V, VFB 1 V, AAM 0.5 V (not switching)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), Iq"
+  },
+  "shutdown_uA": {
+   "max": 1,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), IIN shutdown"
+  },
+  "aam_source_uA": {
+   "min": 5.6,
+   "typ": 6.2,
+   "max": 6.8,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), IAAM"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), Thermal Shutdown"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, TA 25 C), Thermal Hysteresis (text: restarts below about 130 C)"
+  },
+  "uv_hiccup_pct": {
+   "typ": 50,
+   "cond": "FB under-voltage threshold for hiccup, percent of reference",
+   "src": "ds",
+   "loc": "p. 11 Over-Current-Protection and Hiccup (\"typically 50% below the reference\")",
+   "method": "text"
+  },
+  "bst_uvlo_rising_V": {
+   "typ": 2.2,
+   "cond": "floating-driver UVLO",
+   "src": "ds",
+   "loc": "p. 11 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_uvlo_hysteresis_mV": {
+   "typ": 150,
+   "cond": "floating-driver UVLO",
+   "src": "ds",
+   "loc": "p. 11 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_regulation_V": {
+   "typ": 5,
+   "cond": "BST regulated to 5 V when VIN - VSW > 5 V",
+   "src": "ds",
+   "loc": "p. 11 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_resistor_ohm": {
+   "typ": 20,
+   "cond": "series resistor BST-to-cap required with the BST capacitor",
+   "src": "ds",
+   "loc": "p. 8 Pin Functions, BST",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "Recommended Operating Conditions, TJ -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 2 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "TSOT23-8, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 55,
+   "cond": "TSOT23-8, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 1.25,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "inductance_recommended_uH": {
+   "min": 1,
+   "max": 10,
+   "cond": "1-10 uH, DC rating >= 1.25 x max load, DCR < 15 mohm for best efficiency",
+   "src": "ds",
+   "loc": "p. 12 Selecting the Inductor",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_limit_A",
+   "points": [
+    [
+     19.415,
+     6.1731
+    ],
+    [
+     24.401,
+     6.0322
+    ],
+    [
+     29.569,
+     5.8914
+    ],
+    [
+     34.369,
+     5.7152
+    ],
+    [
+     39.72,
+     5.5655
+    ],
+    [
+     45.997,
+     5.4863
+    ],
+    [
+     52.827,
+     5.4246
+    ]
+   ],
+   "cond": "VIN 19 V, VOUT 5 V, L 6.5 uH, TA 25 C (peak current vs duty cycle)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Peak Current vs. Duty Cycle",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.01 A)",
+   "note": "40 % reads 5.56 A, EC typ 5.5 A at D 40 %"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.462,
+     0.78669
+    ],
+    [
+     -20.575,
+     0.78788
+    ],
+    [
+     -0.21975,
+     0.78914
+    ],
+    [
+     20.135,
+     0.79021
+    ],
+    [
+     38.175,
+     0.79057
+    ],
+    [
+     55.291,
+     0.79075
+    ],
+    [
+     71.946,
+     0.79093
+    ],
+    [
+     88.6,
+     0.79113
+    ],
+    [
+     104.79,
+     0.79146
+    ],
+    [
+     125.15,
+     0.79158
+    ]
+   ],
+   "cond": "VIN 19 V (ambient temperature)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Feedback Voltage vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 6 mV, so +/-0.03 mV)"
+  },
+  "supply_current_enabled_vs_vin": {
+   "x": "vin_V",
+   "y": "supply_current_uA",
+   "points": [
+    [
+     4.4882,
+     159.0
+    ],
+    [
+     4.7735,
+     159.51
+    ],
+    [
+     6.5824,
+     162.58
+    ],
+    [
+     7.4872,
+     163.33
+    ],
+    [
+     8.6301,
+     163.92
+    ],
+    [
+     10.582,
+     164.61
+    ],
+    [
+     12.819,
+     165.23
+    ],
+    [
+     18.152,
+     166.26
+    ],
+    [
+     19.675,
+     166.5
+    ],
+    [
+     21.579,
+     166.71
+    ],
+    [
+     23.96,
+     166.91
+    ]
+   ],
+   "cond": "enabled, VIN 5-24 V (switching state not stated; magnitude matches IQ)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Enabled Supply Current vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "shutdown_current_vs_vin": {
+   "x": "vin_V",
+   "y": "shutdown_current_nA",
+   "points": [
+    [
+     4.5318,
+     4.9941
+    ],
+    [
+     4.9657,
+     6.2883
+    ],
+    [
+     7.5702,
+     14.057
+    ],
+    [
+     8.4381,
+     15.651
+    ],
+    [
+     11.332,
+     17.643
+    ],
+    [
+     14.443,
+     19.535
+    ],
+    [
+     17.265,
+     21.129
+    ],
+    [
+     19.652,
+     22.424
+    ],
+    [
+     21.533,
+     23.619
+    ],
+    [
+     23.92,
+     25.013
+    ]
+   ],
+   "cond": "EN low (disabled supply current)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Disabled Supply Current vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vs_iout_6V5_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.010485,
+     78.504
+    ],
+    [
+     0.02036,
+     80.192
+    ],
+    [
+     0.030633,
+     81.035
+    ],
+    [
+     0.045314,
+     84.268
+    ],
+    [
+     0.064769,
+     87.221
+    ],
+    [
+     0.09581,
+     92.001
+    ],
+    [
+     0.13932,
+     94.531
+    ],
+    [
+     0.20961,
+     95.798
+    ],
+    [
+     0.31537,
+     96.781
+    ],
+    [
+     0.52538,
+     97.484
+    ],
+    [
+     0.73849,
+     97.484
+    ],
+    [
+     1.0204,
+     97.202
+    ],
+    [
+     1.5091,
+     96.359
+    ],
+    [
+     2.0501,
+     95.374
+    ],
+    [
+     2.6013,
+     93.969
+    ],
+    [
+     3.246,
+     91.578
+    ]
+   ],
+   "cond": "VIN 6.5 V, VOUT 5 V, L 4.9 uH, RAAM 75 kohm, TA 25 C, fixed 500 kHz; log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Typical Performance Characteristics, Efficiency vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vs_iout_12V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0099613,
+     83.706
+    ],
+    [
+     0.018075,
+     85.956
+    ],
+    [
+     0.030633,
+     87.782
+    ],
+    [
+     0.051044,
+     89.048
+    ],
+    [
+     0.10255,
+     90.595
+    ],
+    [
+     0.20961,
+     91.157
+    ],
+    [
+     0.31537,
+     92.142
+    ],
+    [
+     0.52538,
+     93.407
+    ],
+    [
+     0.84609,
+     93.828
+    ],
+    [
+     1.2303,
+     94.531
+    ],
+    [
+     2.0156,
+     94.531
+    ],
+    [
+     2.6916,
+     93.828
+    ],
+    [
+     3.246,
+     93.126
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, L 4.9 uH, RAAM 75 kohm, TA 25 C, fixed 500 kHz; log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Typical Performance Characteristics, Efficiency vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vs_iout_19V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.010485,
+     77.802
+    ],
+    [
+     0.014735,
+     80.332
+    ],
+    [
+     0.021067,
+     82.02
+    ],
+    [
+     0.033356,
+     83.706
+    ],
+    [
+     0.051928,
+     84.971
+    ],
+    [
+     0.10255,
+     86.939
+    ],
+    [
+     0.20604,
+     88.346
+    ],
+    [
+     0.31537,
+     89.47
+    ],
+    [
+     0.47438,
+     90.455
+    ],
+    [
+     0.63361,
+     92.423
+    ],
+    [
+     0.84609,
+     93.546
+    ],
+    [
+     1.0204,
+     93.969
+    ],
+    [
+     1.3397,
+     94.531
+    ],
+    [
+     2.1943,
+     94.531
+    ],
+    [
+     2.7376,
+     94.109
+    ],
+    [
+     3.246,
+     93.546
+    ]
+   ],
+   "cond": "VIN 19 V, VOUT 5 V, L 4.9 uH, RAAM 75 kohm, TA 25 C, fixed 500 kHz; log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Typical Performance Characteristics, Efficiency vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vs_iout_24V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.010485,
+     73.303
+    ],
+    [
+     0.014735,
+     76.396
+    ],
+    [
+     0.021067,
+     78.786
+    ],
+    [
+     0.042335,
+     82.3
+    ],
+    [
+     0.06051,
+     83.847
+    ],
+    [
+     0.10083,
+     85.393
+    ],
+    [
+     0.20604,
+     87.221
+    ],
+    [
+     0.31537,
+     88.205
+    ],
+    [
+     0.52538,
+     89.189
+    ],
+    [
+     0.73849,
+     91.157
+    ],
+    [
+     1.0204,
+     92.423
+    ],
+    [
+     1.5091,
+     93.266
+    ],
+    [
+     2.1575,
+     93.266
+    ],
+    [
+     2.6916,
+     92.282
+    ],
+    [
+     3.246,
+     91.719
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, L 4.9 uH, RAAM 75 kohm, TA 25 C, fixed 500 kHz; log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Typical Performance Characteristics, Efficiency vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "case_temperature_rise_vs_iout_19V_5V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_C",
+   "points": [
+    [
+     0.50335,
+     5.2506
+    ],
+    [
+     0.99798,
+     6.2983
+    ],
+    [
+     1.2502,
+     7.8717
+    ],
+    [
+     1.5023,
+     10.229
+    ],
+    [
+     1.7448,
+     13.638
+    ],
+    [
+     1.997,
+     17.306
+    ],
+    [
+     2.2492,
+     20.715
+    ],
+    [
+     2.5014,
+     24.12
+    ],
+    [
+     2.7536,
+     28.315
+    ],
+    [
+     2.996,
+     33.033
+    ]
+   ],
+   "cond": "VIN 19 V, VOUT 5 V, 2-layer PCB 6.35 x 4.84 cm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Case Temperature Rise vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.3 C)"
+  },
+  "case_temperature_rise_vs_iout_24V_5V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_C",
+   "points": [
+    [
+     0.50335,
+     9.4432
+    ],
+    [
+     0.99798,
+     14.685
+    ],
+    [
+     1.2502,
+     17.306
+    ],
+    [
+     1.5023,
+     20.189
+    ],
+    [
+     1.7448,
+     23.334
+    ],
+    [
+     1.997,
+     26.741
+    ],
+    [
+     2.3753,
+     33.033
+    ],
+    [
+     2.5014,
+     35.654
+    ],
+    [
+     2.7536,
+     41.418
+    ],
+    [
+     2.996,
+     47.71
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, 2-layer PCB 6.35 x 4.84 cm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Case Temperature Rise vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.3 C)"
+  },
+  "case_temperature_rise_vs_iout_6V5_5V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_C",
+   "points": [
+    [
+     0.50335,
+     4.7249
+    ],
+    [
+     0.74581,
+     5.7744
+    ],
+    [
+     0.99798,
+     7.6098
+    ],
+    [
+     1.2502,
+     11.017
+    ],
+    [
+     1.5023,
+     15.209
+    ],
+    [
+     1.7448,
+     19.666
+    ],
+    [
+     1.997,
+     24.646
+    ],
+    [
+     2.2492,
+     29.886
+    ],
+    [
+     2.5014,
+     36.178
+    ],
+    [
+     2.7536,
+     44.825
+    ],
+    [
+     2.996,
+     54.523
+    ]
+   ],
+   "cond": "VIN 6.5 V, VOUT 5 V, 2-layer PCB 6.35 x 4.84 cm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Case Temperature Rise vs. Output Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.3 C)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fSW fixed 500 kHz (420-620 kHz); no RT resistor. Optional external clock 0.2-2 MHz on EN/SYNC (high > 2 V, low < 0.4 V, high pulse < 1.6 us, low pulse < 6 us), applied from 2 ms after VOUT is set; fSW folds back to 0.5*fSW when VFB < 0.4 V",
+   "src": "ds",
+   "loc": "p. 3 EC fSW, fSYNC; p. 10 Enable/SYNC control",
+   "check": "Default: 500 kHz typ (EC at VFB 750 mV). A 1 MHz SYNC clock has a 1 us period, so its high pulse must stay below 1.6 us (any duty up to 100 %) and its low pulse below 6 us."
+  },
+  "output_setting": {
+   "expr": "R2 = R1/(VOUT/0.8 V - 1), R1 VOUT to the T-network node, R2 node to GND, Rt node to FB (T-type network recommended); VOUT = 0.8*(1 + R1/R2)",
+   "src": "ds",
+   "loc": "p. 12 Setting the Output Voltage, Figure 4, Table 1",
+   "check": "Table 1 5 V: R1 40.2k, R2 7.5k gives 5.09 V with 0.8 V (5.03 V with EC typ 0.791 V); 3.3 V: R1 40.2k, R2 12.7k gives 3.33 V (3.30 V with 0.791 V); 1.05 V: R1 20.5k, R2 62k gives 1.06 V"
+  },
+  "aam_setting": {
+   "expr": "VAAM = R4*6.2 uA, R4 AAM to GND; AAM tied to VCC forces CCM",
+   "src": "ds",
+   "loc": "p. 12 Setting the AAM Voltage, Figure 5",
+   "check": "R4 75 kohm (Figure 9, VOUT 5 V): VAAM = 0.465 V; R4 64.9 kohm (3.3 V): 0.402 V"
+  },
+  "inductor": {
+   "expr": "L1 = VOUT*(VIN - VOUT)/(VIN*dIL*fOSC), dIL about 30 % of max load; IL(MAX) = ILOAD + dIL/2",
+   "src": "ds",
+   "loc": "p. 12 Selecting the Inductor",
+   "check": "VIN 19 V, VOUT 5 V, dIL 0.9 A, 500 kHz: L1 = 8.2 uH and IL(MAX) = 3.45 A (computed; Table 1 lists 5.5 uH for 5 V)",
+   "method": "computed"
+  },
+  "input_rms": {
+   "expr": "IC1 = ILOAD*sqrt(VOUT/VIN*(1 - VOUT/VIN)); worst case ILOAD/2 at VIN = 2*VOUT; dVIN = ILOAD/(fS*C1)*VOUT/VIN*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 13 Selecting the Input Capacitor",
+   "check": "ILOAD 3 A, VIN 19 V, VOUT 5 V: IC1 = 1.32 A rms; C1 22 uF, 500 kHz: dVIN = 52 mV (computed, no DC-bias derating)"
+  },
+  "output_ripple": {
+   "expr": "dVOUT = VOUT/(fS*L1)*(1 - VOUT/VIN)*(RESR + 1/(8*fS*C2)); ceramic: VOUT/(8*fS**2*L1*C2)*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 13 Selecting the Output Capacitor",
+   "check": "VOUT 5 V, VIN 19 V, 500 kHz, L1 5.5 uH, C2 44 uF ceramic: dVOUT = 7.6 mV (computed, no DC-bias derating)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.monolithicpower.com/en/mp2315.html",
+   "note": "MPS product page, where MPS lists SIMPLIS/PSpice models when they exist. One test fetch on 2026-12-18 returned a JavaScript client-challenge page (3038 bytes), so the model list could not be read. The datasheet names no model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Only a typical 60 ns (guaranteed by design) is published."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "No minimum off time is given; DMAX 90 % min at 500 kHz implies an off time of at least about 200 ns (computed, not published)."
+  },
+  {
+   "key": "switch_mohm_limits",
+   "reason": "HS 90 and LS 40 mohm are typicals only; no max and no temperature curve."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Internally compensated; no error-amplifier gm, gain or current-sense gain published."
+  },
+  {
+   "key": "reference_V_over_temperature",
+   "reason": "VFB 779-803 mV limits are at TA 25 C; only the typical curve (reference_vs_temperature) covers -40 to 125 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  }
+ ],
+ "notes": [
+  "Status: the JLC datasheet copy is MP2315 Rev. 1.01 (1/8/2014) with every page watermarked \"NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2393\". JLC stocks 3302 (2026-12-18).",
+  "Current limit 4.5/5.5/6.5 A is a cycle-by-cycle PEAK inductor-current limit at D = 40 %, 25 C; the typical peak limit falls from 6.17 A at D 19 % to 5.42 A at D 53 % (curve current_limit_vs_duty). Use the duty-dependent value with the 4.5 A minimum scaled accordingly.",
+  "Reference: EC VFB 0.791 V typ (0.779-0.803 V at 25 C) but every application formula and Table 1 use 0.8 V; designs from Table 1 land about 1 % above the nominal output.",
+  "Feedback: T-type network (R1, R2 and Rt to FB) recommended; R1 sets loop bandwidth with the internal compensation (p. 12). Figure 2 (AAM logic) shows internal 1.1 pF, 50 pF, 400 kohm and 20 kohm elements; their roles are not described.",
+  "Light load: AAM (advanced asynchronous modulation): when VCOMP < VAAM the clock is blocked and pulses are skipped; AAM tied to VCC forces CCM. Efficiency curves use RAAM 47-75 kohm.",
+  "Bootstrap: 20 ohm series resistor (R5) and 0.1-1 uF capacitor required; add an external BST diode (IN4148) from VCC when VOUT is 5 or 3.3 V and D > 65 %.",
+  "Thermal: theta_ja 100 C/W (JESD51-7); the case-temperature-rise curves are measured on a 2-layer 6.35 x 4.84 cm board (VOUT 5 V, 3 A: 33 C at 19 V in, 48 C at 24 V, 55 C at 6.5 V).",
+  "Table 1 (VOUT: R1/R2/Rt kohm, Lo uH, Co uF): 1.05 V: 20.5/62/100, 1.5, 44; 1.2 V: 20.5/39.2/75, 1.8, 44; 1.8 V: 40.2/31.6/59, 2.2, 44; 2.5 V: 40.2/18.7/40.2, 3.3, 44; 3.3 V: 40.2/12.7/33, 4.2, 44; 5 V: 40.2/7.5/20, 5.5, 44.",
+  "Typical application Figure 9 (VIN 6-24 V, 5 V 3 A): C1 22 uF 25 V + 0.1 uF, VCC 0.1 uF, L1 5.5 uH, C2 + C2A 2 x 22 uF, R1 40.2k, R2 7.5k, Rt (R9) 20k, C3 33 pF across R1, RAAM 75k + 1 nF, BST 20 ohm + 0.1 uF, EN pull-up 100k."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C45889",
+   "library": "extended",
+   "count": 3302,
+   "url": "https://jlcpcb.com/partdetail/C45889",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
