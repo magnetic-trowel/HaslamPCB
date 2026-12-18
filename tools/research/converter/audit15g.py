@@ -19,6 +19,7 @@ def stats(x):
     x = list(x)
     if not x:
         return None
+    require(np.isfinite(x).all(),'nonfinite comparison')
     return dict(n=len(x),median=float(np.median(x)),p95=float(np.percentile(x,95)),maximum=float(max(x)))
 
 
@@ -123,12 +124,13 @@ def evaluate(out,ledger):
             adaptive_worker_s=sum(x[3] for x in selected.values()),
             full_recheck_upper_worker_s=sum(cold[n]['seconds'] for n,x in selected.items() if x[0]!='defer'),
             all=compare(verified,truth),operating=compare(op,eligible))
+        require(not invalid,'failed pruning witness '+label)
         if not certify:
             exploratory = selected
     checks = []
     for n in common:
-        d = {(x['vin'],x['stress']):x for x in cold[n]['rows']}
-        checks.extend((x,d[x['vin'],x['stress']]) for x in ac[n]['rows'])
+        d = {(x['vin'],x['stress'],x.get('current_A')):x for x in cold[n]['rows']}
+        checks.extend((x,d[x['vin'],x['stress'],x.get('current_A')]) for x in ac[n]['rows'])
     def memory(n):
         # Include the previous dense kernel only when it fits alongside
         # the new allocation. Interactions.stage evicts it otherwise.
@@ -197,7 +199,7 @@ def verify_selection(out):
     live = schedule['results']
     ac = {n:read(out/(n+'.ac')) for n in names}
     cold = {n:read(out/(n+'.cold')) for n in names}
-    expected = replay(names,ac,cold.__getitem__,schedule['certify'],schedule['workers'])
+    expected = replay(names,ac,cold.__getitem__,schedule['certify'],schedule.get('batch_size',schedule['workers']))
     direct = {}
     truth = {n:vector(c['rows']) for n,c in cold.items() if 'rows' in c}
     for n,x in live.items():
@@ -216,6 +218,7 @@ def verify_selection(out):
         operating=compare({n:v for n,v in direct.items() if not live[n]['flags']},
                           {n:v for n,v in truth.items() if not cold[n]['flags']}))
     save(out/'verified.json',report)
+    require(not report['decision_mismatch'] and not report['flag_mismatch'],'selection mismatch')
     return report
 
 

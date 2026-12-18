@@ -141,21 +141,32 @@ def fronts(verified):
     return {view:sorted(prune({k:v[:d] for k,v in points.items()})) for view,d in VIEWS.items()}
 
 
+def try_full_board(task):
+    from shapely.errors import GEOSException
+    try:
+        return full_board(task)
+    except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
+        return task[2]['name'],None,str(exc)
+
+
 def verify(out,executor,models,records):
     start = perf_counter()
     pool = {r['name']:r for r in records}
     checked,witnesses = {},{}
-    durations = {}
+    durations,unresolved = {},{}
     def complete(keys):
         tasks = [(out,models[pool[k]['card']],pool[k]) for k in sorted(keys)]
-        for k,result,seconds in executor.map(full_board,tasks):
+        for k,result,seconds in executor.map(try_full_board,tasks):
+            if result is None:
+                unresolved[k] = seconds
+                continue
             checked[k] = result
             durations[k] = seconds
     complete(initial_front(pool))
     # When workloads differ, worst loss alone does not order efficiency.
     efficiency = {k:min(p['efficiency'] for _,p in read(out/(k+'.full'))['rows']) for k in checked}
     pending = []
-    for k in sorted(pool.keys()-checked.keys()):
+    for k in sorted(pool.keys()-checked.keys()-unresolved.keys()):
         marker = witness(pool[k]['fast']['results'],checked)
         if marker in efficiency and efficiency[marker] <= min(
                 p['efficiency'] for _,p in pool[k]['fast']['rows']):
@@ -166,9 +177,9 @@ def verify(out,executor,models,records):
             pending.append(k)
     complete(pending)
     front = fronts(checked)
-    require(front['thermal'],'no feasible complete board')
     save(out/'selection.json',dict(fronts=front,witnesses=witnesses,complete_s=durations,
-                                   wall_s=perf_counter()-start))
+                                   unresolved=unresolved,wall_s=perf_counter()-start))
+    require(front['thermal'],'no feasible complete board')
     return front
 
 
@@ -214,7 +225,7 @@ def publish(out,models,records,front):
             writer.writerow(dict(entry,**{k:entry['board'] in v for k,v in front.items()}))
     run = read(out/'search.json')
     feasible = {c['board'] for c in cards.values()}
-    summary = dict(recommendation=best,feasible_verified=len(feasible),fronts=front,geometries=run['unique'],target=run['target'],
+    summary = dict(recommendation=best,unresolved=selection.get('unresolved',{}),feasible_verified=len(feasible),fronts=front,geometries=run['unique'],target=run['target'],
                    attempts=run['attempts'],screened=len(records),verified=len(selection['complete_s']),
                    target_met=run['unique']>=run['target'],pruned=len(selection['witnesses']),seconds=run['seed_s']+run['evolve_s']+selection['wall_s'],
                    scope='Exploratory worst-case efficiency over sampled, routed applications. '

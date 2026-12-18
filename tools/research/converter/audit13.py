@@ -74,10 +74,14 @@ def audit(out):
     tracking = False
     permitted = {f.name for f in job.glob('*.json')} | {'discrete.json','integrated.json',
         'discrete.kicad_pcb','integrated.kicad_pcb','report.json','library13.json','catalog13.json','reviews13.json','drc.json'}
+    permitted.update('evidence15-'+family+suffix+'.json' for family in ('boost','bridge','buck')
+                     for suffix in ('','-gaps'))
     require(not accessed-permitted,'unexpected data read '+str(accessed-permitted))
     require(runs[0][0]==runs[1][0],'nonrepeatable report, evidence or results')
     expected = read(job/'manifest.json')['inputs']
-    require(set(runs[0][0]['reads'])=={scope+'.'+k for scope,v in expected.items() for k in v},
+    declared = {scope+'.'+k for scope,v in expected.items() for k in v}
+    optional = {'request.current_out_A','request.controller'}
+    require(set(runs[0][0]['reads'])==declared-optional,
             'unknown or unexercised adapter fields')
     # Rebuild from the original M12 worker and challenge file, independently
     # of the submitted component/geometry records and decoded operating cards.

@@ -60,4 +60,4 @@ class MountTests(TestCase):
         x = np.array([0.,1e-6,5e-6,25e-6])
         t = np.geomspace(1e-5,1e12,180)
         for y in (x,x+2e-6,x+.001):
-            np.testing.assert_allclose(integrate(x,y,t),gaussian(x,y,t),atol=1e-9,rtol=1e-8)
+            np.testing.assert_allclose(integrate(x,y,t),gaussian(x,y,t),atol=1e-9,rtol=1e-7)

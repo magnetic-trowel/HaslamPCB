@@ -11,16 +11,16 @@ def parameters(m,row):
     c = network(m)
     v = m['vo']
     vin = row['vin']
-    i = m['io']
+    i = row.get('current_A',m['io'])
     four = m['kind']=='four'
     diode = m['kind']=='diode'
     # Match the operating power dissipated in winding, silicon and layout.
     # Use an equivalent series drop in the averaged startup experiment.
     current = max(i,(i*v+row['loss_W']-row['edge_W'])/vin)
     ohm = (row['loss_W']-row['edge_W'])/current**2
-    return np.array([vin,v,i/v,m['C']*(.8 if row['stress']>1 else 1),m['L'],ohm,
+    return np.array([vin,v,i/v,m['C']*(.8 if row['stress']>1 else 1),row.get('effective_L_H',m['L']),ohm,
                      c['gm'],c['gain'],c['beta'],c['rc'],c['cc'],c['cp'],c['soft_s'],
-                     m['limit'],2*np.pi*m['fs']/5,float(four),float(diode)])
+                     m['limit'],2*np.pi*row.get('frequency_Hz',m['fs'])/5,float(four),float(diode)])
 
 
 def loop(m,row):
@@ -31,7 +31,7 @@ def loop(m,row):
     if row['mode']=='buck':
         plant = 1/(s*C+y)
     else:
-        i = (m['io']*v+row['loss_W']-row['edge_W'])/vin
+        i = (row.get('current_A',m['io'])*v+row['loss_W']-row['edge_W'])/vin
         plant = (vin-2*i*r-s*L*i)/(v*(s*C+2*y))
     h = gm*beta*ze*g*plant/(1+s/w)
     mag = 20*np.log10(abs(h))

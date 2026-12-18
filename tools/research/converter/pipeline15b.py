@@ -199,7 +199,7 @@ def evolve(out,h,executor):
 
 def diagnostics(m,rows,trace=False,refinement=1):
     from control15b import loop,startup
-    cases = [dict(vin=r['vin'],stress=r['stress'],loop=loop(m,r),
+    cases = [dict(vin=r['vin'],stress=r['stress'],current_A=r.get('current_A',m['io']),loop=loop(m,r),
                   startup=startup(m,r,refinement,trace)) for r in rows]
     notes = filter_limits(m)
     if any(x.get('transition_unresolved') for x in rows):
@@ -230,7 +230,7 @@ def publish(out):
     from switch15 import metrics
     # A raw-objective pruning witness may itself violate application limits.
     # Re-certify every skip with a complete, in-domain witness or finish it.
-    eligible,skipped,recovered = {},{},[]
+    eligible,skipped,recovered,unresolved = {},{},[],{}
     records = [read(out/(n+'.json')) for n in result['names']]
     for r in sorted(records,key=lambda x:bool(x['witness'])):
         n = r['name']
@@ -241,13 +241,25 @@ def publish(out):
             if w:
                 skipped[n] = w
                 continue
-            field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False),**field_options(r))
-            r['rows'].extend(simulate(m,field,[1.],retry_transition=True))
-            del field
-            r.update(metrics=metrics(r['rows']),witness=None)
-            save(out/(n+'.completed'),r)
-            recovered.append(n)
-        d = diagnostics(m,r['rows'])
+            try:
+                field = extract(out/(n+'.kicad_pcb'),m,repair_seams=r.get('repair_seams',False),**field_options(r))
+                r['rows'].extend(simulate(m,field,[1.],retry_transition=True))
+                del field
+                r.update(metrics=metrics(r['rows']),witness=None)
+                save(out/(n+'.completed'),r)
+                recovered.append(n)
+                d = diagnostics(m,r['rows'])
+            except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
+                unresolved[n] = str(exc)
+                save(out/(n+'.control'),dict(flags=['unresolved'],error=str(exc)))
+                continue
+        else:
+            try:
+                d = diagnostics(m,r['rows'])
+            except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
+                unresolved[n] = str(exc)
+                save(out/(n+'.control'),dict(flags=['unresolved'],error=str(exc)))
+                continue
         if not d['flags']:
             eligible[n] = r
         save(out/(n+'.control'),d)
@@ -255,11 +267,11 @@ def publish(out):
             width=r['width'],path_mohm=path_mohm(m,r['R']),**r['metrics'],**{v:n in f for v,f in result['fronts'].items()},
             **{k:v for k,v in d.items() if k not in ('cases','flags')},flags=' | '.join(d['flags'])))
     result.update(operating_fronts=summarize(eligible) if eligible else {v:[] for v in VIEWS},
-                  operating_witness=skipped,recovered=recovered)
+                  unresolved_publish=unresolved,operating_witness=skipped,recovered=recovered)
     for x in alternatives:
         x.update({'operating_'+v:x['board'] in f for v,f in result['operating_fronts'].items()})
     with (out/'alternatives.csv').open('w',newline='') as stream:
-        writer = csv.DictWriter(stream,fieldnames=list(alternatives[0]))
+        writer = csv.DictWriter(stream,fieldnames=list(alternatives[0]) if alternatives else ['board'])
         writer.writeheader()
         writer.writerows(alternatives)
     from winners15d import extrema

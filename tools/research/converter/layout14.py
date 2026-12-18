@@ -18,7 +18,7 @@ from run12 import version
 from fresh12 import digest as file_hash
 
 
-def compile_jobs(request,eligible):
+def compile_jobs(request,eligible,*,option_index=0):
     db,_ = reviewed()
     lib = library()
     require(version()==lib['model_revision'],'stale solver')
@@ -26,7 +26,7 @@ def compile_jobs(request,eligible):
     models = {}
     for key in eligible:
         card = db['controllers'][key]
-        app = plan(problem,card,db,lib)
+        app = plan(problem,card,db,lib,option_index=option_index)
         base = lib['fixtures'][app['fixture']]['inputs']
         basis = Choice(**base['choice'])
         option = app['selected']

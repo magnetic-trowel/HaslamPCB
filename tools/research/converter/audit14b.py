@@ -156,6 +156,7 @@ def summarize(out):
             for axis in (*FIELDS,'efficiency','peak_A','copper_W','cu_C'):
                 delta = abs(r[axis]-s[axis])
                 require(isfinite(delta),'nonfinite error')
+                require(isfinite(delta),'nonfinite matched error')
                 errors[axis] = max(errors[axis],delta)
             repeated += 1
         paired[n] = (record['fast']['seconds'],selected['complete_s'].get(n,0),control['seconds'])
@@ -174,6 +175,7 @@ def summarize(out):
         if verified:
             online[n] = extrema(actual)
             for axis,x,y in zip(FIELDS,online[n],scores):
+                require(isfinite(x-y),'nonfinite completed error')
                 completed_errors[axis] = max(completed_errors[axis],abs(x-y))
         fast[n] = stressed
         exact[n] = scores

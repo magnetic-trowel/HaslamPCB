@@ -30,6 +30,7 @@ from mount5 import load,saved_fills
 def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     import maze10
     from place10 import BODY
+    BODY['XGL6060'] = (6.71,6.91)
     BODY['REFERENCE6'] = (7.4,5.2)
     if m.get('package_model'):
         from package15b import parts as package_parts,BODIES
@@ -74,8 +75,26 @@ def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
     return dict(**info,**emit(path,parts,pos,stack,lines,pour))
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
+def thermal_zone(bus,center,radius):
+    """Grow only near the controller. Keep the routed corridor as the DRC witness."""
+    from dataclasses import replace
+    from shapely.geometry import Polygon,box
+    if not bus or not radius:
+        return None
+    x,y = center
+    wing = box(x-radius,y-radius,x+radius,y+radius).intersection(box(11,11,69,59))
+    core = Polygon(bus.outline)
+    merged = core.union(wing)
+    if merged.geom_type!='Polygon' or merged.interiors or merged.area<=core.area:
+        return None
+    return replace(bus,outline=tuple(merged.exterior.coords[:-1]))
+
+
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
+    if angles:
+        from evolve16d import render_angles
+        plain = render_angles(plain,angles)
     if bus:
         code = 1+sorted(nets_for(parts)).index(bus.net)
         plain = plain.rstrip()[:-1]+(spread or bus).zone(code,.25,.25)+'\n)'
@@ -103,6 +122,9 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
             for v in drc['violations']),'connectivity or DRC failure')
     board = load(path)
     check_parts(board,parts,stack)
+    if angles:
+        from evolve16d import check_angles
+        check_angles(board,angles)
     fills = list(saved_fills(path))
     if bus:
         bus.verify(fills,board.vias)
@@ -110,7 +132,33 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
         require(any(net==pour['net'] and l=='F.Cu' for net,l,g in fills),'empty front pour')
     return dict(pos=pos,sha=file_hash(path),copper=copper(path,board=board,fills=fills),warnings=len(drc['violations']),
                 widths=sorted(set(t.width for t in board.tracks)),
+                thermal_outline=spread.outline if spread else None,
                 fills_mm2=sum(g.area for _,_,g in fills))
+
+
+PLATING_M = .020e-3
+
+
+def align_contacts(sheets,contacts):
+    """Node coincident pad/trace boundaries in SI, with the M2 seam tolerance."""
+    from dataclasses import replace
+    by_net = {(c.net,c.z):c.shape for c in sheets}
+    result = []
+    for pad in contacts:
+        area = by_net[pad.net,pad.z]
+        original = pad.shape
+        if area.covers(original):
+            result.append(pad)
+            continue
+        # Overlay can split a rotated edge at a point a few ulps off its line.
+        # Neither buffer nor enlarge any copper. Reject material area changes.
+        eps = 1e-14
+        g = sh.snap(original,area,eps)
+        require(g.is_valid and g.geom_type=='Polygon' and area.covers(g)
+                and g.symmetric_difference(original).area<=eps*original.length
+                and g.hausdorff_distance(original)<=eps,'pad outside copper')
+        result.append(replace(pad,shape=g))
+    return result
 
 
 class StageBoard(Domain):
@@ -132,9 +180,16 @@ class StageBoard(Domain):
         nets = {c.net for c in contacts}
         sheets = [Copper(n,z[l],si(g),self.thickness[int(l=='B.Cu')])
                   for (n,l),g in cu.items() if n in nets]
-        vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,.020e-3,8)
+        vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,PLATING_M,8)
                 for n,x,y,r in holes if n in nets]
-        self.mesh = condition(build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams))
+        try:
+            mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams)
+        except ValueError as exc:
+            if not packaged or not repair_seams or str(exc)!='pad outside copper':
+                raise
+            contacts = align_contacts(sheets,contacts)
+            mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=True)
+        self.mesh = condition(mesh)
         if groups:
             from dataclasses import replace
             mapping = {n:g[0] for g in groups for n in g}
@@ -147,7 +202,7 @@ class StageBoard(Domain):
         self.holes = sh.union_all(disks)
         self.rim = np.array([[a,b] for g in disks for a,b in
             zip(g.exterior.coords,list(g.exterior.coords)[1:])]).reshape(-1,2,2)
-        self.plating = np.full(len(self.rim),.020)
+        self.plating = np.full(len(self.rim),PLATING_M)
         self.foils = [sh.union_all([g for (n,l),g in cu.items() if l==layer]).difference(self.holes)
                       for layer in z]
         self.patches = [len(sh.get_parts(g)) for g in self.foils]

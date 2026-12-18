@@ -52,6 +52,16 @@ class Joint(TestCase):
         self.assertEqual(set(pos),set(names.values()))
         self.assertLess(pos[names['J1']][0],pos[names['J2']][0])
 
+    def test_auto_and_explicit_ground_policy(self):
+        four = {k:v for k,v in self.families.items() if v[0]['kind']=='four'}
+        self.assertEqual(len(four),1)
+        def pours(mode):
+            jobs = schedule(four,self.pilots,{},{},DEFAULT,6,0,8,[1.],mode,['heavy'])
+            return [j[-1] for j in jobs]
+        self.assertEqual(sum(pours('auto')),4)
+        self.assertTrue(all(pours('on')))
+        self.assertFalse(any(pours('off')))
+
     def test_recombination(self):
         def jobs(records,layouts):
             return list(schedule(self.families,self.pilots,records,layouts,DEFAULT,6,6,8,[1.],'auto',['heavy']))

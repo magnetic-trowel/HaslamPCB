@@ -144,6 +144,10 @@ class Run:
                     self.extra[n] = result
 
     def population(self,limits=None,controller=None):
+        # A near-limit reference replacement can invalidate any pruning
+        # witness. Recover all suppressed layouts for constrained requests.
+        if limits and self.audit.get('resolved') and self.manifest.get('accelerated'):
+            self.complete(controller)
         for name in self.summary['names']:
             if not name:
                 continue

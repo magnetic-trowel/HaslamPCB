@@ -220,7 +220,15 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     L = rated*c.l_scale*np.interp(io,knots,[1,.9,.8,.7])
     rd = c.dcr*(1+.00393*(t['L1']-25))
     on = c.rds*np.interp(t['U1'],[-55,25,75,125,150],[.76,1,1.19,1.43,1.55])
-    duty = (vo+io*(rd+on+R[-1,-1])+2*c.dead*fs*.7)/(vin-io*(R[0,0]+source_R))
+    def balance(low,high):
+        # The source sees average input current. Use the stable low duty root.
+        need = vo+io*(rd+low+R[-1,-1])+2*c.dead*fs*.7
+        supply = vin-io*(R[0,0]+high-low)
+        disc = supply**2-4*io*source_R*need
+        if supply<=0 or disc<0:
+            raise ArithmeticError('source dropout')
+        return 2*need/(supply+np.sqrt(disc))
+    duty = None if integrated else balance(on,on)
     if integrated:
         from parts5 import channels
         high,low = channels(t['U1'])
@@ -230,9 +238,9 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
             low *= l25/32
         high *= r.get('switch_scale',1.)
         low *= r.get('switch_scale',1.)
-        duty = (vo+io*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-io*(R[0,0]+source_R+high-low))
+        duty = balance(low,high)
         on = duty*high+(1-duty)*low
-    pp = vo*(1-duty)/L/fs
+    pp = vin*duty*(1-duty)/L/fs
     if pp>=2*io or not 0<duty<1:
         raise ArithmeticError('outside CCM')
     tr = 2.8e-9*(1.7+1.4)/(4.5-c.plateau)
@@ -296,6 +304,15 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     u = s/(2*np.pi*20e6)
     ripple = np.ptp(wave(v/((1+.765366865*u+u*u)*(1+1.847759065*u+u*u))))
     il = io+wave(winding_i)
+    sense = {}
+    if 'sense_tau_s' in r:
+        # R10/C15 sees terminal voltage including winding impedance. Express
+        # filtered voltage as equivalent amps using hot DC winding resistance.
+        tau = r['sense_tau_s']
+        if not np.isfinite(tau) or tau<=0:
+            raise ValueError('invalid sense time constant')
+        replica = wave(winding_i*winding/(1+s*tau))
+        sense = dict(sensed_peak_A=io+max(replica)/rd,sense_dcr_ohm=rd)
     dc = np.zeros(size)
     dc[0],dc[-1] = io*duty,io
     cu = dc @ R @ dc+np.real(np.sum((i @ R)*i.conj()))
@@ -332,6 +349,6 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
                   cap_A=max(np.linalg.norm(i[:,2:-1],axis=0)),efficiency=power/(power+loss),**control)
     if min(il)<=0 or max(il)>knots[-1] or not np.isfinite([x for x in values.values() if x is not None]).all():
         raise ArithmeticError('invalid operating point')
-    return dict(values,vin=vin,watts=breakdown,duty=duty,fs_Hz=fs,cout_F=sum(cout),
+    return dict(values,**sense,vin=vin,watts=breakdown,duty=duty,fs_Hz=fs,cout_F=sum(cout),
                 ripple_A=np.ptp(il),
                 currents_A=np.linalg.norm(i[:,2:-1],axis=0).tolist())

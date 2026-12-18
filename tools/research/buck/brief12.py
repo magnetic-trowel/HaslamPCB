@@ -4,7 +4,7 @@
 from decimal import Decimal
 import re
 
-NUMBER = r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)'
+NUMBER = r'(?<![\d.,+\u00b1])[+-]?(?:\d+(?:\.\d+)?|\.\d+)'
 SEP = r'\s*(?:is\s+|of\s+|from\s+|to\s+|[:=]\s*)?'
 RANGE = rf'({NUMBER})\s*(m?V)?\s*(?:[-–—]|to)\s*({NUMBER})\s*(m?[VAW])\b'
 VALUE = rf'({NUMBER})\s*(m?[VAW])\b'
@@ -14,6 +14,9 @@ LIMIT = r'(?:<=|≤|at most|no more than|must not exceed)'
 def conflicts(brief,required):
     """Return only suspect fields. Never construct a requirement from prose."""
     issues = set()
+    brief = brief.replace('\u2212','-')
+    if re.search(r'\u00b1|\d,\d{3}\b|\d\s*M[VAW]\b',brief):
+        issues.add('other')
 
     def check(field,number,unit,expected,index=None):
         value = required.get(field)
@@ -42,10 +45,13 @@ def conflicts(brief,required):
                     check('power_out_W',number,u,'W')
                 else:
                     check(field,number,u,unit)
+    for number,u in re.findall(rf'(?:\bout|\boutput|V)\s+at\s+({NUMBER})\s*(m?A)\b',brief,re.I):
+        check('current_out_A',number,u,'A')
     for number,u in re.findall(rf'(?:\bout|\boutput|V)\s+at\s+({NUMBER})\s*(m?W)\b',brief,re.I):
         check('power_out_W',number,u,'W')
-    if re.search(r'\basynchronous buck\b|(?<!non-)(?<!non )(?<!not )\bisolated (?:synchronous )?buck\b',
-                 brief,re.I):
+    if required.get('topology','single_nonisolated_synchronous_buck')=='single_nonisolated_synchronous_buck' and re.search(
+            r'\b(?:asynchronous|non[- ]?sync(?:hronous)?) buck\b|\bbuck[- ]?boost\b|'
+            r'(?<!non-)(?<!non )(?<!not )\bisolated (?:synchronous )?buck\b',brief,re.I):
         issues.add('topology')
     for part in re.findall(r'\bmust use (?:controller )?([a-z]+\d[\w/-]+)',brief,re.I):
         if required.get('controller','').casefold()!=part.casefold():

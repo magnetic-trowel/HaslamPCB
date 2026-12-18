@@ -18,6 +18,8 @@ def watts(m,row,f):
     # power with local field heating without using the production Fourier code.
     stress,fac = row['stress'],row['factors']
     rho = stress*fac['copper']
+    m = dict(m,fs=row.get('frequency_Hz',m['fs']),L=row.get('effective_L_H',m['L']),
+             io=row.get('current_A',m['io']))
     model = dict(m,dcr=m['dcr']*fac['winding'],switch_factor=fac['switch'])
     n = np.arange(1,1+int(BAND/m['fs']))
     u,weights = roots_legendre(2*len(n)+32)
@@ -32,10 +34,12 @@ def watts(m,row,f):
         j += np.exp((-2j*np.pi*n[:,None])*(elapsed+dt)) @ (current*(d/2*weights[:,None]))
         elapsed += d
     freq = n*m['fs']
+    raw = j*np.sqrt(2)
     j *= (np.sqrt(2)*np.sinc(freq*ASSUMPTIONS['edge_s']))[:,None]
     model = f['sources'].model
     z = model.impedance(freq/rho).real
-    extra = np.einsum('ni,nij,nj->',j.conj(),z-model.R,j).real*rho
+    extra = np.einsum('ni,nij,nj->',j.conj(),z,j).real*rho
+    extra -= np.einsum('ni,ij,nj->',raw.conj(),model.R,raw).real*rho
     # Independently apply the real slab factor via sinh/sin. Equal-depth
     # elements share one scale, including the via wall depth group.
     q = 1/(1+rho/(2j*np.pi*freq[:,None]*model.tau))

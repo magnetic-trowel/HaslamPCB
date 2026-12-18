@@ -65,7 +65,7 @@ def weights(m,p,parent):
 
 
 def pins(p):
-    return {k:{r[0]:r[1:] for r in a['lands']} for k,a in p.items()}
+    return {k:{r[0]:r[1:] for r in sorted(a['lands'],key=lambda x:x[3]*x[4])} for k,a in p.items()}
 
 
 def plan(m,p,rng,parent,loads):
@@ -89,6 +89,8 @@ def plan(m,p,rng,parent,loads):
         cap = next(r for r in refs if r!=connector)
         net = p[a.split('.')[0]]['pins'][a.split('.')[1]]
         ends = [pads[hub][int(i)] for i,n in p[hub]['pins'].items() if n==net]
+        if not ends:
+            ends = [pads[hub][int(i)] for i,n in p[hub]['pins'].items() if n=='SW']
         interfaces.append((float(np.mean([q[0] for q in ends])),net,connector,cap))
     sides = list(zip([-1,1],sorted(interfaces)))
     if parent:
@@ -100,7 +102,11 @@ def plan(m,p,rng,parent,loads):
     # the exposed pad. Keep all five stitches collinear to avoid via detours.
     sign = rng.choice([-1,1])
     dx,dy,w,h = pads[hub][ground]
-    y = round(cy+dy+sign*(h/2+.8),1)
+    # A repeated pad number can have fingers extending beyond the paddle.
+    # Clear the complete projection along the stitch launch, on either side.
+    edge = max(sign*b+height/2 for _,a,b,width,height in p[hub]['lands']
+               if abs(a-dx)<=width/2+w/2+.3)
+    y = round(cy+sign*(edge+.8),1)
     fixed = {hub:(float(cx),float(cy))}
     sites = {f'{hub}.{ground}':(float(cx+dx),y)}
     for side,(_,net,edge,cap) in sides:
@@ -116,7 +122,7 @@ def plan(m,p,rng,parent,loads):
         px = cx+side*offsets
         py = round(y-sign*(pads[cap][2][3]/2+.7),1)
         rail = px+pads[cap][1][0]
-        target = np.mean([cx+pads[hub][int(i)][0] for i,n in p[hub]['pins'].items() if n==net])
+        target = cx+next(offset for offset,n,_,_ in interfaces if n==net)
         score = loads[net]*abs(rail-target)+loads['GND']*abs(px+pads[cap][2][0]-cx)
         score += loads[net]/2*abs(rail-fixed[edge][0]-pads[edge][1][0])
         index = rng.choices(list(range(len(px))),np.exp(-(score-score.min())/score.mean()*5))[0]
@@ -131,6 +137,10 @@ def plan(m,p,rng,parent,loads):
         landing = free+np.array(pads[choke][int(i)][:2])
         ends = np.array([(cx+seq[-1][1][0]/10,cy+seq[-1][1][1]/10)
                          for pin,seq in escapes.items() if p[hub]['pins'][str(pin)]==net])
+        if not len(ends):
+            ends = np.array([np.array(fixed[cap])+pads[cap][1][:2]
+                             for _,n,_,cap in interfaces if n==net])
+        require(len(ends),'no magnetic terminal')
         cost += loads[net]*np.abs(landing[:,None]-ends).sum(axis=2).min(axis=1)
     # Avoid the central thermal stitch and permit a cooler alternate side.
     cost[abs(free[:,1]-y)<sy+.7] = np.inf
@@ -176,14 +186,18 @@ class Distribution(Policy):
             tracks=[t for t in tracks[self.prefix:] if t[5]!=ground],
             vias=[v for v in vias if v[2]!=ground])
         # Length times I^2 per original width estimates recoverable loss.
-        power = [t for t in tracks if t[5] in self.weight]
+        def widen(i,t):
+            return i>=self.prefix and t[5] in self.weight and (t[0]==t[2] or t[1]==t[3])
+        power = [t for i,t in enumerate(tracks) if widen(i,t)]
         fixed = self.pads+[box(t) for t in tracks]+[drill(v) for v in vias]
+        if not power:
+            return tracks,vias
         power.sort(key=lambda t:-self.weight[t[5]]*(abs(t[0]-t[2])+abs(t[1]-t[3]))/t[-1])
-        return ([t for t in tracks if t[5] not in self.weight]+
+        return ([t for i,t in enumerate(tracks) if not widen(i,t)]+
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -226,5 +240,8 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None):
     if not pour:
         grid = lambda v:round(10*(v-11))
         tracks.append((grid(min(x)),grid(y),grid(max(x)),grid(y),1,1+sorted(nets_for(p)).index('GND'),width))
-    result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None)
+    from board15 import thermal_zone
+    hub = next(k for k,v in p.items() if 'exits' in v)
+    spread = thermal_zone(bus if pour else None,pos[hub],thermal_radius)
+    result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None,spread=spread)
     return dict(**result,distribution_bus=asdict(bus),loads=loads,passes=j+1,reused=policy.kept,skeleton=policy.skeleton)

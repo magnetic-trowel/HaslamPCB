@@ -111,13 +111,15 @@ def evaluate(job):
     return dict(result,name=n,sha=r['sha'],levels=len(history),adaptive_s=elapsed,reason=reason)
 
 
-def search(out,names,workers,*,replay=False,certify=False):
+def search(out,names,workers,*,replay=False,certify=False,batch_size=8):
+    if batch_size<=0:
+        raise ValueError('positive batch size required')
     known = {}
     t = perf_counter()
     results = {}
     with ProcessPoolExecutor(workers) as pool:
-        for start in range(0,len(names),workers):
-            chunk = names[start:start+workers]
+        for start in range(0,len(names),batch_size):
+            chunk = names[start:start+batch_size]
             # Freeze witnesses for each batch. Only fully verified operating
             # designs can suppress further work, even in the unconstrained view.
             jobs = [(out,n,known.copy(),replay,certify) for n in chunk]
@@ -127,7 +129,7 @@ def search(out,names,workers,*,replay=False,certify=False):
                 if r['action']=='direct' and not r['flags']:
                     known[n] = objectives(r['metrics'])
             save(out/'selection.json',dict(results=results,certify=certify,replay=replay,
-                 elapsed=perf_counter()-t,workers=workers,order=digest(names)))
+                 elapsed=perf_counter()-t,workers=workers,batch_size=batch_size,order=digest(names)))
             print(len(results),len(known),flush=True)
     def front(operating):
         return summarize({n:dict(r,witness=None) for n,r in results.items()

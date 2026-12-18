@@ -99,7 +99,7 @@ class Coupled:
         current = IO if operating is None else operating.current_A
         if operating is not None:
             if not d.integrated:
-                c = replace(c,qrr=c.qrr*current/IO)
+                c = replace(c,qrr=min(8.2e-9,c.qrr*current/IO))
             if integrated:
                 spec = self.application['magnet']
                 c = replace(c,nominal_uH=spec['nominal_uH'],dcr=spec['dcr_mohm'][0]*.001*
@@ -122,6 +122,8 @@ class Coupled:
                 raise ValueError('invalid temperature seed')
             state = np.asarray(initial,float)
         capture = probe
+        feedback = (self.application or {}).get('kelvin')
+        duty = operating.output_V/vin if feedback is not None else None
         for iteration in range(40):
             count = n if acceleration is None else acceleration.harmonics(n,fs,iteration)
             temps = dict.fromkeys(self.names_all,ambient)
@@ -133,17 +135,23 @@ class Coupled:
             r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
                      routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch,controller=profile,operating=operating)
             probe = {}
+            if feedback is not None:
+                sensed = feedback(operating,duty,a)
+                r['operating'] = replace(operating,output_V=sensed)
+            if not d.integrated:
+                r['sense_tau_s'] = p['R10']['ohm']*p['C15']['F']
             v = simulate(r,c,count,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
+            if feedback is not None:
+                duty = v['duty']
+                sense_error = abs(feedback(operating,duty,a)-sensed)
             dc = np.zeros(len(self.idx))
             dc[0],dc[-1] = current*v['duty'],current
             watts = hot.joule(f[:count],probe['amps'][:,self.idx],dc)
             w = v['watts']
             if abs(watts.sum()-w['copper'])>1e-9:
                 raise ArithmeticError('electrical heat imbalance')
-            w['overlap'] = self.domain.switch_F*vin**2*fs
+            w['overlap'] = .5*self.domain.switch_F*vin**2*fs
             w['auxiliary'] = vin**2/(p['R7']['ohm']+p['R8']['ohm'])
-            if not d.integrated:
-                w['auxiliary'] += (c.iq+2*c.qg*fs)**2*p['R6']['ohm']
             heat = {k:probe['cap_watts'][k] for k in d.bank}
             heat['L1'] = w['core']+w['winding_ac']+w['winding_dc']
             heat['U1'] = w['gate']+w['bias']+w['auxiliary']+w['divider']
@@ -163,7 +171,7 @@ class Coupled:
             target = np.r_[junction,cu]+ambient
             residual = max(abs(target-state))
             state = target if acceleration is None else acceleration.step(state,target,count==n)
-            if count==n and residual<(1e-8 if self.reference else 1e-5):
+            if count==n and residual<(1e-8 if self.reference else 1e-5) and (feedback is None or sense_error<1e-10):
                 state = target
                 break
         else:
@@ -174,7 +182,7 @@ class Coupled:
             high,low = (profile['high_min_A'],profile['low_min_A']) if profile else (4.2,2.9)
             margin = min(high-v['peak_A'],low-v['peak_A']+v['ripple_A'])
         else:
-            margin = (.99*p['R11']['ohm']*9.5e-6-.005)/(c.dcr*(1+.00393*(temps['L1']-25)))-v['peak_A']
+            margin = (.99*p['R11']['ohm']*9.5e-6-.005)/(c.dcr*(1+.00393*(temps['L1']-25)))-v['sensed_peak_A']
         reasons = []
         if margin<=0:
             reasons.append('current trip')
@@ -193,6 +201,11 @@ class Coupled:
             detail = dict(harmonics=n,output_V=operating.output_V,current_A=current,frequency_Hz=fs,
                           duty=v['duty'],effective_C_F=v['cout_F'],
                           efficiency=operating.output_V*current/(operating.output_V*current+loss))
+        if feedback is not None:
+            detail.update(output_V=sensed,efficiency=sensed*current/(sensed*current+loss),
+                          sense_residual_V=sense_error,reference_shift_V=sensed-operating.output_V)
+        if not d.integrated:
+            detail.update(sensed_peak_A=v['sensed_peak_A'],sense_dcr_ohm=v['sense_dcr_ohm'])
         return dict(**detail,loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
                     ripple_A=v['ripple_A'],
                     max_C=ambient+max(board.max(),junction.max()),copper_W=w['copper'],

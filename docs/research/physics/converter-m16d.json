@@ -1,0 +1,532 @@
+{
+ "boost": {
+  "vector_order": [
+   "loss_W",
+   "ripple_V",
+   "max_C",
+   "negative_headroom_A"
+  ],
+  "unique_designs": 120,
+  "unique_placements": 75,
+  "pooled_front": 6,
+  "arms": {
+   "base": {
+    "wall_s": 77.63011610001558,
+    "peak_RSS_MiB": 1122.56640625,
+    "samples": 695,
+    "source": ".m16d/base-boost",
+    "attempts": 36,
+    "routed": 33,
+    "assignments": 31,
+    "valid": 31,
+    "field_failures": {
+     "thermal copper topology changed": 1,
+     "mutual exceeds self-energy bound": 1
+    },
+    "exclusions": {},
+    "controls": 310,
+    "matched": 260,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 5,
+    "directions": {
+     "same": 840
+    },
+    "children": {
+     "same": 12
+    },
+    "best": [
+     0.46919624823615835,
+     0.10862668407966325,
+     41.64727206157222,
+     -4.257881537371833
+    ],
+    "angles": {},
+    "methods": {
+     "none": 33
+    },
+    "max_depth": 1,
+    "steps": 52,
+    "tracks": 206,
+    "time_cut_s": 63.86288530001184,
+    "early": 18,
+    "early_best": [
+     0.46919624823615835,
+     0.10862668407966325,
+     41.64727206157222,
+     -4.257881537371833
+    ],
+    "pooled": 1,
+    "early_pooled": 1
+   },
+   "deep": {
+    "wall_s": 63.86288530001184,
+    "peak_RSS_MiB": 1203.5390625,
+    "samples": 580,
+    "source": ".m16d/deep-boost",
+    "attempts": 36,
+    "routed": 35,
+    "assignments": 35,
+    "valid": 34,
+    "field_failures": {},
+    "exclusions": {
+     "dropout or pulse limit": 1
+    },
+    "controls": 340,
+    "matched": 230,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 6,
+    "directions": {
+     "same": 264
+    },
+    "children": {
+     "same": 20
+    },
+    "best": [
+     0.4692006340192597,
+     0.05818010469750057,
+     41.647304393549405,
+     -4.257688707627708
+    ],
+    "angles": {},
+    "methods": {
+     "none": 35
+    },
+    "max_depth": 2,
+    "steps": 77,
+    "tracks": 205,
+    "time_cut_s": 63.86288530001184,
+    "early": 12,
+    "early_best": [
+     0.4692006340192597,
+     0.05818010469750057,
+     41.647304393549405,
+     -4.257688707627708
+    ],
+    "pooled": 0,
+    "early_pooled": 0
+   },
+   "local": {
+    "wall_s": 64.14477089996217,
+    "peak_RSS_MiB": 1100.03125,
+    "samples": 580,
+    "source": "registered/local-boost",
+    "attempts": 36,
+    "routed": 34,
+    "assignments": 31,
+    "valid": 31,
+    "field_failures": {
+     "DC loss mismatch": 1,
+     "thermal copper topology changed": 1,
+     "unconnected terminal or empty mesh": 1
+    },
+    "exclusions": {},
+    "controls": 310,
+    "matched": 270,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 6,
+    "directions": {
+     "same": 1012
+    },
+    "children": {
+     "same": 24
+    },
+    "best": [
+     0.44907307066332613,
+     0.10741041888436165,
+     40.5050085932125,
+     -4.261379512913078
+    ],
+    "angles": {
+     "337.5": 2,
+     "292.5": 2,
+     "315.0": 2,
+     "45.0": 1
+    },
+    "methods": {
+     "all": 2,
+     "rotate": 4,
+     "stitch": 4,
+     "shortcut": 6,
+     "sharp": 11,
+     "slide": 3,
+     "pose": 3,
+     "none": 1
+    },
+    "max_depth": 1,
+    "steps": 27,
+    "tracks": 178,
+    "time_cut_s": 63.86288530001184,
+    "early": 23,
+    "early_best": [
+     0.44907307066332613,
+     0.10741041888436165,
+     40.5050085932125,
+     -4.261379512913078
+    ],
+    "pooled": 1,
+    "early_pooled": 1
+   },
+   "combo": {
+    "wall_s": 73.53978250001092,
+    "peak_RSS_MiB": 1201.12890625,
+    "samples": 664,
+    "source": "registered/combo-boost",
+    "attempts": 36,
+    "routed": 36,
+    "assignments": 35,
+    "valid": 35,
+    "field_failures": {
+     "DC loss mismatch": 1
+    },
+    "exclusions": {},
+    "controls": 350,
+    "matched": 275,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 4,
+    "directions": {
+     "same": 760
+    },
+    "children": {
+     "same": 52
+    },
+    "best": [
+     0.43757763635797775,
+     0.10734212154377865,
+     40.02717531109931,
+     -4.263791326520435
+    ],
+    "angles": {
+     "337.5": 8,
+     "292.5": 3,
+     "67.5": 2
+    },
+    "methods": {
+     "all": 3,
+     "rotate": 4,
+     "stitch": 6,
+     "shortcut": 3,
+     "sharp": 11,
+     "pose": 3,
+     "slide": 3,
+     "swap": 3
+    },
+    "max_depth": 4,
+    "steps": 30,
+    "tracks": 185,
+    "time_cut_s": 63.86288530001184,
+    "early": 18,
+    "early_best": [
+     0.43795453402511675,
+     0.056977356535533374,
+     40.04027430334309,
+     -4.263523944414935
+    ],
+    "pooled": 4,
+    "early_pooled": 2
+   }
+  }
+ },
+ "crossing": {
+  "vector_order": [
+   "loss_W",
+   "ripple_V",
+   "max_C",
+   "negative_headroom_A"
+  ],
+  "unique_designs": 125,
+  "unique_placements": 67,
+  "pooled_front": 5,
+  "arms": {
+   "base": {
+    "wall_s": 198.17298099998152,
+    "peak_RSS_MiB": 2046.015625,
+    "samples": 1746,
+    "source": ".m16d/base-crossing",
+    "attempts": 36,
+    "routed": 36,
+    "assignments": 34,
+    "valid": 12,
+    "field_failures": {
+     "thermal copper topology changed": 1,
+     "dense workspace needs an estimated 4533002352 bytes": 1
+    },
+    "exclusions": {
+     "estimated controller temperature exceeds operating range": 12,
+     "dropout or pulse limit": 7,
+     "thermal feedback unresolved": 2,
+     "unresolved switching mode at thermal equilibrium": 1
+    },
+    "controls": 450,
+    "matched": 378,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 4,
+    "directions": {
+     "same": 144
+    },
+    "children": {
+     "same": 8
+    },
+    "best": [
+     2.169074786641664,
+     0.10530875705159204,
+     94.32565557756774,
+     -3.3645725904694355
+    ],
+    "angles": {},
+    "methods": {
+     "none": 36
+    },
+    "max_depth": 1,
+    "steps": 113.5,
+    "tracks": 333.5,
+    "time_cut_s": 198.17298099998152,
+    "early": 9,
+    "early_best": [
+     2.169074786641664,
+     0.10530875705159204,
+     94.32565557756774,
+     -3.3645725904694355
+    ],
+    "pooled": 0,
+    "early_pooled": 0
+   },
+   "deep": {
+    "wall_s": 283.303229800018,
+    "peak_RSS_MiB": 1892.82421875,
+    "samples": 2476,
+    "source": ".m16d/deep-crossing",
+    "attempts": 36,
+    "routed": 36,
+    "assignments": 36,
+    "valid": 12,
+    "field_failures": {},
+    "exclusions": {
+     "estimated controller temperature exceeds operating range": 14,
+     "dropout or pulse limit": 8,
+     "thermal feedback unresolved": 2
+    },
+    "controls": 468,
+    "matched": 360,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 5,
+    "directions": {
+     "same": 60
+    },
+    "children": {
+     "same": 12
+    },
+    "best": [
+     2.0598023801247782,
+     0.14405672656126178,
+     94.1564093011542,
+     -3.1885432999707284
+    ],
+    "angles": {},
+    "methods": {
+     "none": 36
+    },
+    "max_depth": 2,
+    "steps": 120.5,
+    "tracks": 343.0,
+    "time_cut_s": 198.17298099998152,
+    "early": 5,
+    "early_best": [
+     2.0598023801247782,
+     0.14405672656126178,
+     94.1564093011542,
+     -3.1885432999707284
+    ],
+    "pooled": 0,
+    "early_pooled": 0
+   },
+   "local": {
+    "wall_s": 214.73858020000625,
+    "peak_RSS_MiB": 1890.08984375,
+    "samples": 1897,
+    "source": ".m16d/local-crossing",
+    "attempts": 36,
+    "routed": 36,
+    "assignments": 35,
+    "valid": 17,
+    "field_failures": {
+     "dense workspace needs an estimated 4437066096 bytes": 1
+    },
+    "exclusions": {
+     "dropout or pulse limit": 8,
+     "estimated controller temperature exceeds operating range": 10
+    },
+    "controls": 486,
+    "matched": 405,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 1,
+    "directions": {
+     "same": 264
+    },
+    "children": {
+     "same": 16
+    },
+    "best": [
+     2.038722515122063,
+     0.05909433774773021,
+     90.04613607142883,
+     -3.3813196554969087
+    ],
+    "angles": {
+     "292.5": 1,
+     "90.0": 1
+    },
+    "methods": {
+     "all": 1,
+     "sharp": 17,
+     "stitch": 4,
+     "swap": 4,
+     "slide": 6,
+     "shortcut": 1,
+     "none": 1,
+     "rotate": 1,
+     "pose": 1
+    },
+    "max_depth": 1,
+    "steps": 63,
+    "tracks": 296,
+    "time_cut_s": 198.17298099998152,
+    "early": 11,
+    "early_best": [
+     2.038722515122063,
+     0.05909433774773021,
+     90.04613607142883,
+     -3.3813196554969087
+    ],
+    "pooled": 1,
+    "early_pooled": 1
+   },
+   "combo": {
+    "wall_s": 254.62948099995265,
+    "peak_RSS_MiB": 1952.75390625,
+    "samples": 2260,
+    "source": ".m16d/combo-crossing",
+    "attempts": 36,
+    "routed": 36,
+    "assignments": 35,
+    "valid": 19,
+    "field_failures": {},
+    "exclusions": {
+     "dropout or pulse limit": 6,
+     "estimated controller temperature exceeds operating range": 7,
+     "current limit": 1,
+     "unresolved switching mode at thermal equilibrium": 2
+    },
+    "controls": 504,
+    "matched": 414,
+    "errors": {
+     "loss_W": 0,
+     "ripple_V": 0,
+     "max_C": 0,
+     "headroom_A": 0,
+     "copper_W": 0,
+     "efficiency": 0,
+     "output_V": 0
+    },
+    "front": 4,
+    "directions": {
+     "same": 420
+    },
+    "children": {
+     "same": 36
+    },
+    "best": [
+     1.8591187774033355,
+     0.13996451622430683,
+     87.74563408554386,
+     -3.212300512965407
+    ],
+    "angles": {
+     "292.5": 5,
+     "22.5": 1,
+     "90.0": 4,
+     "45.0": 1,
+     "315.0": 1
+    },
+    "methods": {
+     "all": 4,
+     "sharp": 13,
+     "stitch": 5,
+     "swap": 4,
+     "pose": 4,
+     "slide": 2,
+     "rotate": 3,
+     "shortcut": 1
+    },
+    "max_depth": 5,
+    "steps": 44,
+    "tracks": 251,
+    "time_cut_s": 198.17298099998152,
+    "early": 10,
+    "early_best": [
+     1.8721287556292934,
+     0.07554241296663555,
+     87.88712926622503,
+     -3.209881519512155
+    ],
+    "pooled": 4,
+    "early_pooled": 0
+   }
+  }
+ }
+}

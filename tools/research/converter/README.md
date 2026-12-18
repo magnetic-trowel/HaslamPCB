@@ -249,3 +249,82 @@ python audit16.py WORK 3 auto crossing
 ```
 
 See [M16a](../../../docs/research/physics/converter-synthesis.md#m16a-joint-package-search) for assumptions and limits.
+
+
+### M16b joint buck search
+
+Run in this directory with the same dependencies and reviewed job format as M14b. Include each additional steady load in request scenarios with input, output, vin_V, vout_V and either current_A or power_W. Set the requirement to the rated value. Power requests become constant currents at nominal voltage. A partial load must be positive, within rating and in the supported continuous-conduction domain. Boost and four-switch jobs also evaluate requested partial loads. The converter does not infer time weights or simulate load steps.
+
+```
+python converter.py solve JOB --joint --layouts 40 --out OUT --workers 3
+python converter.py alternatives OUT 3
+python converter.py alternatives OUT front
+python converter.py alternatives OUT all
+```
+
+The buck defaults are loss_W, ripple_V, max_C, headroom_A and regulation_V (absolute DC error at load terminals). Without explicit axes, the per-family parent and final recommendation minimize the worst fractional gap to the observed Pareto ideal, ignoring constant axes. Ties use the sum of gaps then the assignment ID. This ordering depends on the candidates found. It imposes no ripple or regulation cutoff. The response includes the ranking policy, DC range and power range at the highest tested load. Use `--axes efficiency regulation_V max_C` to prioritize minimum efficiency instead. Additional keys are copper_W, sense_mm (total routed sense track length excluding vertical barrels), area_mm2 (component envelope) and cost. An assembly quote covers the entire populated board. Use a fresh output folder for a rerun with cost and `--quotes FILE`. Fill every null in quotes-template.json in one currency. Each key hashes the assembled parts including compensation values. Match keys to the recorded bom on checked circuits or call assembly(model,d) and digest on each options(model['choice']) from restore(OUT). No estimated prices are substituted. With `--pours off` the search omits applications requiring a corridor or spread copper.
+
+Inspect input.json for the evidence packet, screen.json for promotions and exclusions, joint.json for checked assignments and corner witnesses, .route for sense geometry, .fast and .cold for per-condition fields and switching results. The first requested axis sets recommendation priority. All alternatives are drawn from directly checked candidates. Unresolved applications and deferred screens remain visible in the files. Separate compensation networks on identical copper can tie.
+
+Reproduce the full audit in a new directory. Use the same code and data throughout. The control step checks every routed layout and can resume interrupted direct solves with matching saved inputs. Do not rerun routing in an existing campaign.
+
+```
+python study16b.py WORK route 3
+python study16b.py WORK fast 3
+python study16b.py WORK evolve 3
+python study16b.py WORK control 3
+```
+
+Read audit.json and ledger.csv in each rail's run directory. Headroom is positive in the CSV and negated internally for dominance. Blank objectives denote exclusions or unresolved solves. Timing uses accumulated worker seconds. Keep the KiCad environment, thread limits and hardware constant for comparisons. See [M16b](../../../docs/research/physics/converter-synthesis.md#m16b-joint-buck-search) for limitations.
+
+
+### Post-M16b review checks
+
+The review changed the thermal and electrical models, catalog bindings, accepted inputs and diode pinout. Use new campaign directories. Retain older studies as historical controls. Regenerate the job and manifest when the input contract changes.
+
+```
+python -m unittest discover
+python audit13.py WORK/offline
+python audit13b.py WORK/catalog
+python study_review.py WORK/corrected 3
+```
+
+The last command runs the eight-layout buck experiment, two small package searches and exhaustive checks of the new pools. It also uses ngspice for the switched power-stage comparisons. Set NGSPICE to the executable path when it is outside PATH. Read review.json for errors, coverage, unresolved cases and direct fronts. To repeat the SPICE and physical checks on saved package controls, run `python review_checks.py WORK/corrected/boost WORK/corrected/crossing`.
+
+For acceptance tests, use `python audit_limits.py REPORT.json BUDGETS.json` with a JSON object of absolute error limits by dotted report path. For example, a project requiring 1 microvolt numerical agreement in output voltage would use `{"buck.corner_errors.output_V.max": 0.000001}` for review.json. Choose limits for the intended experiment. The command fails on a missing measurement, nonfinite value, empty budget or exceeded limit. This tests solver agreement and does not constrain the PCB design objectives.
+
+See the [review disposition](../../../docs/research/physics/converter-synthesis.md#post-m16b-model-corrections).
+
+
+### M16c placement and spreading checks
+
+Run in a fresh directory using the same environment as M16b. The first command includes an exhaustive direct control. Pass buck, boost or crossing after OUT to run a single campaign. The comparison and ngspice checks require both packaged campaigns.
+
+```
+python study16c.py OUT
+python study16c.py OUT compare
+python study16c.py OUT spice
+```
+
+Read audit.json in each rail directory. For each expanded ground zone, ablation.json compares the seed BOM with the mandatory ground corridor alone on identical tracks and vias. The test includes solved boards outside operating limits. The leader-checks.json files record ngspice, AC loss and via checks on the packaged recommendations. See [M16c](../../../docs/research/physics/converter-synthesis.md#m16c-regulation-placement-and-cooling) for the measured trade-offs.
+
+### M16d packaged joint evolution
+
+Use `converter.py solve JOB --joint --improve --out OUT --layouts 36` on packaged boost or buck-boost jobs. This flag enables edits of fresh routes and mutations of verified parents. Omit it to reproduce M16c. Specify one or more `--protect-net NAME` arguments to preserve selected copper during local edits. Net names must match the synthesized circuit. They do not freeze placement across independent fresh starts. Sharp transitions remain legal by default. The switch models do not qualify RF structures.
+
+The placement operator checks multiples of 22.5 degrees on two-land devices other than connectors. The controller escape pattern and edge ports are fixed. The area metric uses rotated body envelopes. Read `.route` for actual angles, edited parts, heat sample count, changed segment and via counts, requested strategy and failed edits. A strategy can produce only a subset of its proposed edits. Only the refilled, checked board enters evaluation.
+
+To reproduce the comparison, use a fresh directory. Each arm requests 36 attempts, one electrical assignment per layout and four workers. Run serially for timing. Search and audit are separate commands.
+
+```
+python study16d.py OUT base-boost deep-boost local-boost combo-boost
+python study16d.py OUT base-crossing deep-crossing local-crossing combo-crossing
+python study16d.py OUT audit-base-boost audit-deep-boost audit-local-boost audit-combo-boost
+python study16d.py OUT audit-base-crossing audit-deep-crossing audit-local-crossing audit-combo-crossing
+python compare16d.py OUT
+python -c "from review_checks import replay,Path; replay(Path('OUT/combo-boost'),leader=True); replay(Path('OUT/combo-crossing'),leader=True)"
+```
+
+Use `comparison.csv` for per-design metrics. The JSON distinguishes the published front within each arm from coverage of the pooled front. The time-limited comparison uses the timestamp of each saved assignment and the fastest arm's wall time on that rail, so preserve file timestamps. The harness can use a timing-only repeat from `OUT/isolated/ARM-RAIL` after checking identical search evidence. A complete repeat under `OUT/registered/ARM-RAIL` supersedes the original search and audit. Use these directories only when deliberately repeating a study. Elapsed time affects adaptation, so repeat runs can differ even with a fixed seed.
+
+Memory is the largest sampled sum of resident memory in the parent and Python worker processes every 100 ms on Windows or Linux. Shared pages can count more than once and separate KiCad processes are excluded. Timing includes placement, routing, DRC, field extraction, simulation and publication. Cold control times are separate. See [M16d](../../../docs/research/physics/converter-synthesis.md#m16d-local-routing-and-adaptive-evolution).

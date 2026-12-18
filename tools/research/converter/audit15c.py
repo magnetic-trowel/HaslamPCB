@@ -141,11 +141,14 @@ def previous_leader(base,wide,rail):
 def population(folder):
     out = read(folder/'result.json')
     a = audit(folder,1,resume=True)
-    if not (folder/'controls.json').exists():
+    from audit15 import population_stamp
+    stamp = population_stamp(folder)
+    if not (folder/'controls.json').exists() or read(folder/'controls.json').get('replay_stamp')!=stamp:
         controls(folder)
     a['operating'] = operating_fronts(folder)
     if (folder/'sweep.json').exists():
         sweep = read(folder/'sweep.json')
+        require(sweep.get('replay_stamp')==stamp,'stale SPICE sweep, rerun sweep15')
         require([x['board'] for x in sweep.pop('rows')]==out['names'],'wrong ngspice population')
         a['spice'] = sweep
     a['reinforcement'] = out['reinforcement']

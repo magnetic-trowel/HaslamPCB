@@ -18,7 +18,7 @@ def deck(board,row,resolution):
     factors = row.get('factors',dict(copper=1,winding=1,switch=1))
     R = np.array(board['R'])*row['stress']*factors['copper']
     t = row['stress']
-    period = 1/m['fs']
+    period = 1/row.get('frequency_Hz',m['fs'])
     h = period/resolution
     i,ci,co = row['events'][0]['start']
     cscale = 1 if t==1 else .8
@@ -38,9 +38,9 @@ Rin in ci {A['esr_in']*t}
 Cin ci 0 {A['cin_F']*cscale} IC={ci}
 Rout out co {A['esr_out']*t}
 Cout co 0 {m['C']*cscale} IC={co}
-Iload load 0 {m['io']}
+Iload load 0 {row.get('current_A',m['io'])}
 Rcoil coil li {m['dcr']*t*factors['winding']}
-Lcoil li right {m['L']+board['L'][4][4]} IC={i}
+Lcoil li right {row.get('effective_L_H',m['L'])+board['L'][4][4]} IC={i}
 Va ga 0 {gate(dutyA)}
 Vb gb 0 {gate(dutyB)}"""]
     for j,(a,b) in enumerate([('src','in'),('out','load'),('in','leftbus'),
@@ -83,13 +83,13 @@ def check(board,row,resolution):
                            capture_output=True,timeout=90)
         require(not p.returncode and (folder/'samples.txt').exists(),str(p.stdout[-300:]+p.stderr[-300:]))
         t,v,i,s = np.loadtxt(folder/'samples.txt').T
-    end = 4/board['model']['fs']
+    end = 4/row.get('frequency_Hz',board['model']['fs'])
     require(t[-1]>=end*(1-1e-8) and t[0]<.75*end,'incomplete transient')
     x = np.r_[.75*end,t[(t>.75*end)&(t<end)],end]
     v,i,s = (np.interp(x,t,z) for z in (v,i,s))
     def mean(y):
         return np.dot(y[1:]+y[:-1],np.diff(x))/(.5*end)
-    loss = -mean(s)*row['vin']-mean(v)*board['model']['io']-A['source_ohm']*mean(s*s)
+    loss = -mean(s)*row['vin']-mean(v)*row.get('current_A',board['model']['io'])-A['source_ohm']*mean(s*s)
     return dict(output_V=mean(v),peak_A=max(i),min_A=min(i),ripple_V=np.ptp(v),conduction_W=loss)
 
 
@@ -105,6 +105,7 @@ def compare(out,names,resolution):
             measured = check(board,row,resolution)
             ref = dict(row,conduction_W=row['loss_W']-row['edge_W']-row.get('ac_increment_W',0))
             diff = {k:abs(v-ref[k]) for k,v in measured.items()}
+            require(all(np.isfinite(x) for x in diff.values()),'nonfinite SPICE comparison')
             results.append(dict(name=name,vin=row['vin'],stress=row['stress'],mode=row['mode'],
                                 measured=measured,delta=diff))
     report = dict(resolution=resolution,seconds=perf_counter()-start,rows=results,

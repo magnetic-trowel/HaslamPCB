@@ -36,7 +36,7 @@ def reference_sweep():
     def point(r,c,n,reference,*,network,population,integrated_hz):
         if not reference or integrated_hz:
             raise ValueError('discrete reference only')
-        key = id(r),c,n,population
+        key = r.get('point_id',id(r)),r['vin'],c,n,population,r.get('sense_tau_s')
         if key not in cache:
             probe = {}
             v = simulate(r,c,n,True,probe=probe,network=network,population=population)

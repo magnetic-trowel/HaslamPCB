@@ -41,6 +41,8 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--improve',action='store_true',help='M16d local evolution for packaged joint searches')
+            p.add_argument('--protect-net',action='append',default=[],help='exclude net from local geometry edits')
             p.add_argument('--axes',nargs='+',help='ordered objective keys for --joint')
             p.add_argument('--alternatives',help='positive count, front or all for --joint')
             p.add_argument('--quotes',type=Path,help='assembly prices by model hash and stack for --joint')
@@ -52,8 +54,12 @@ def main():
     rc = 0
     try:
         if a.command=='alternatives':
-            from joint16 import response
-            result = response(a.out,read(a.out/'joint.json'),selection_count(a.selection))
+            campaign = read(a.out/'joint.json')
+            if campaign.get('provider')=='buck16b':
+                from buck16b import response
+            else:
+                from joint16 import response
+            result = response(a.out,campaign,selection_count(a.selection))
         elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
@@ -68,11 +74,14 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if a.protect_net and not a.improve:
+                    raise ValueError('--protect-net requires --improve')
+                if a.improve and (not a.joint or data['request']['requirements']['topology']['value'] not in ('boost','buck_boost','auto')):
+                    raise ValueError('--improve requires a packaged joint search')
                 if not a.joint and (a.axes or a.alternatives or a.quotes):
                     raise ValueError('joint search options require --joint')
-                if a.joint and (a.single or data['request']['requirements']['topology']['value']
-                                not in ('boost','buck_boost','auto')):
-                    raise ValueError('joint package search requires boost, buck_boost or auto')
+                if a.joint and a.single:
+                    raise ValueError('joint and fixed layout are mutually exclusive')
                 if a.single and (a.widths or a.pours!='auto'):
                     raise ValueError('fixed reference cannot override routing')
                 if data['request']['requirements']['topology']['value'] in ('boost','buck_boost','auto'):
@@ -86,11 +95,18 @@ def main():
                         from joint16 import DEFAULT,search,response
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                          axes=a.axes or DEFAULT,quotes=read(a.quotes) if a.quotes else None,**options)
+                                          axes=a.axes or DEFAULT,improve=a.improve,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
                         result = response(a.out,campaign,count)
                     else:
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)
+                elif a.joint:
+                    from buck16b import search,response
+                    count = selection_count(a.alternatives or '1')
+                    campaign = search(a.job,a.out,a.packet,budget=a.layouts,workers=a.workers,seed=a.seed,
+                                      widths=a.widths,pours=a.pours,axes=a.axes,
+                                      quotes=read(a.quotes) if a.quotes else None)
+                    result = response(a.out,campaign,count)
                 elif a.single:
                     from replay13 import execute
                     result = execute(a.job,data,result,a.out)

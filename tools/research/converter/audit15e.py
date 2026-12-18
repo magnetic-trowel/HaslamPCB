@@ -146,9 +146,11 @@ def report(base,d,out,workers):
     names = [n for n in source['names'] if n not in old['names'] and 'spread_mm' in read(d/(n+'.json'))]
     recover(d,names,workers)
     audit(d,workers,resume=True)
-    if not (d/'controls.json').exists():
+    from audit15 import population_stamp
+    stamp = population_stamp(d)
+    if not (d/'controls.json').exists() or read(d/'controls.json').get('replay_stamp')!=stamp:
         controls(d)
-    if not (d/'sweep.json').exists():
+    if not (d/'sweep.json').exists() or read(d/'sweep.json').get('replay_stamp')!=stamp:
         sweep(d,workers,768)
     result,rows = population(d)
     # Keep local process paths out of published evidence.
