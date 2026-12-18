@@ -192,6 +192,18 @@ def test_a_run_on_a_task_of_other_content_is_not_reused(tmp_path, monkeypatch):
     assert haslamres.find_run("b1", "m", 0, "old000000000")[1] is not None  # still on its own task
 
 
+def test_the_human_is_scored_again_on_a_task_of_new_content(tmp_path, monkeypatch):
+    """A job added the human reference only when the board had no human run at all, so after a task spec
+    whose inputs changed (spec 12 stripped the human's pours) the old run blocked a fresh one and the
+    experiment's human stayed unscored on its task. Now the experiment's route task decides."""
+    human = dict(id="m", name="human")
+    monkeypatch.setattr(haslamres, "exp_task_id", lambda e, bid, kind: "new000000000")
+    _store(tmp_path, monkeypatch, "v1:with-pours", "v1:stripped")
+    assert haslamres.human_missing({}, "b1", human)          # an old run exists, but on other content
+    _store(tmp_path / "eq", monkeypatch, "v1:same", "v1:same")
+    assert not haslamres.human_missing({}, "b1", human)      # equal content: the old run counts
+
+
 def test_content_of_another_harness_or_board_file_is_not_an_alias(tmp_path, monkeypatch):
     import json
     _store(tmp_path, monkeypatch, "v1:same", "v1:same")
