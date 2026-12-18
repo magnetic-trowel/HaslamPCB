@@ -45,8 +45,9 @@ def vector(values,axes):
 
 def envelope(r):
     sizes = {**BODY,**BODIES}
+    from evolve16d import extent
     def span(axis):
-        ends = [r['pos'][k][axis]+s*sizes[p['package']][axis]/2
+        ends = [r['pos'][k][axis]+s*extent(sizes[p['package']],r.get('angles',{}).get(k,0))[axis]/2
                 for k,p in parts(r['model']).items() for s in (-1,1)]
         return max(ends)-min(ends)
     return span(0)*span(1)
@@ -77,7 +78,7 @@ def solve(job):
     t = perf_counter()
     records = {}
     try:
-        f = extract(path,r['model'],True,repair_seams=True)
+        f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
         require(f['modes']==f['cycles'],'incomplete direct field')
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
@@ -88,6 +89,10 @@ def solve(job):
         key = name+'-'+digest(m)[:12]
         price = quotes.get(digest(m),{}).get(r['stack'])
         data = dict(layout=name,model=m,compensation=network(m))
+        f.pop('hot',None)
+        if 'requested' in r:
+            import numpy as np
+            f['element_peak'] = np.zeros(f['faces'])
         try:
             rows = simulate(m,f,[1.25],True,retry_transition=True)
             partial = diagnostics(m,rows,refinement=2)
@@ -108,6 +113,9 @@ def solve(job):
                 data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
                             metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
                             diagnostics=[partial,nominal])
+                if 'hot' in f and data['status']=='verified':
+                    from evolve16d import flux,tracks_of,load
+                    data['intent']['heat'] = flux(f,tracks_of(load(path)))
         except (ValueError,ArithmeticError,MemoryError) as exc:
             data.update(status='unresolved',reason=str(exc))
         save(out/(key+'.json'),data)
@@ -131,6 +139,9 @@ def export(out,key):
     dest = out/(key+'.kicad_pcb')
     dest.write_text(text,encoding='utf8')
     inspect(dest,p,r['stack'])
+    if 'angles' in r:
+        from evolve16d import check_angles,load
+        check_angles(load(dest),r['angles'])
     require(copper(dest)==r['copper'],'materialization altered copper')
     return dict(board=dest.name,sha=file_hash(dest),copper=r['copper'],parts=p,release=False)
 
@@ -227,7 +238,7 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
-           extra_lines=(),quotes=None,audit_rate=.1,packet=None):
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=()):
     require(all(type(x)==int and x>0 for x in (budget,batch,workers,variants)),'positive budgets required')
     require(isinstance(axes,(list,tuple)) and axes and len(axes)==len(set(axes)) and set(axes)<=AXES.keys(),'unsupported objective')
     require(stacks and set(stacks)<={'thin','standard','heavy'} and 0<=audit_rate<=1,'stack or audit rate')
@@ -239,6 +250,10 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
     pilots = {}
     families = prepare(h['options'],pilots)
     require(families,'no compatible package models')
+    if protected:
+        from board15 import nets_for
+        available = {n for family in families.values() for n in nets_for(parts(family[0]))}
+        require(improve and set(protected)<=available,'unknown protected net or local search disabled')
     if 'cost' in axes:
         for models in families.values():
             for m in models:
@@ -251,6 +266,8 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
     seen = set()
     policy = dict(axes=axes,stacks=stacks,batch=batch,workers=workers,variants=variants,
                   audit_rate=audit_rate,quotes=quotes,definitions=AXES)
+    if improve:
+        policy.update(improve=True,protected=sorted(protected))
     save(out/'policy.json',policy)
     rng = Random(seed)
     with ProcessPoolExecutor(workers) as pool:
@@ -258,7 +275,14 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
             jobs = list(schedule(families,pilots,records,layouts,axes,min(batch,budget-offset),offset,
                                  seed,h['routing']['widths'] or WIDTHS,pours,stacks))
             pending = []
-            for job,r in zip(jobs,pool.map(route,[(out,*j) for j in jobs]),strict=True):
+            if improve:
+                from evolve16d import select,improve_route
+                selected = select(jobs,records,axes,layouts,protected)
+                jobs = [task[0] for task in selected]
+                routed = pool.map(improve_route,[(out,*task) for task in selected])
+            else:
+                routed = pool.map(route,[(out,*j) for j in jobs])
+            for job,r in zip(jobs,routed,strict=True):
                 name,m,_,_,parent,stack,width,pour = job
                 item = ledger[name] = dict(model=digest(m),stack=stack,width=width,pour=pour,
                                             parent=parent and parent['name'])
@@ -267,7 +291,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                     continue
                 sig = signature(m)
                 item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'])
-                identity = (sig,stack,r['copper'])
+                if improve:
+                    item.update(parent=r['parent'],mutation=r.get('mutation'),requested=r['requested'])
+                identity = (sig,stack,r['copper'],digest(r.get('angles',{})))
                 if identity in seen:
                     item.update(status='duplicate_layout')
                     continue
@@ -288,6 +314,8 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
             for task,solved in zip(pending,pool.map(solve,pending),strict=True):
                 group = solved.pop('records')
                 ledger[task[1]['name']].update(solved)
+                if improve:
+                    task[1]['solve_s'] = solved['seconds']
                 records.update(group)
                 for k,x in group.items():
                     if x['status']=='verified':

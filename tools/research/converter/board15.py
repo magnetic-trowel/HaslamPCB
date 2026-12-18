@@ -90,8 +90,11 @@ def thermal_zone(bus,center,radius):
     return replace(bus,outline=tuple(merged.exterior.coords[:-1]))
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
+    if angles:
+        from evolve16d import render_angles
+        plain = render_angles(plain,angles)
     if bus:
         code = 1+sorted(nets_for(parts)).index(bus.net)
         plain = plain.rstrip()[:-1]+(spread or bus).zone(code,.25,.25)+'\n)'
@@ -119,6 +122,9 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
             for v in drc['violations']),'connectivity or DRC failure')
     board = load(path)
     check_parts(board,parts,stack)
+    if angles:
+        from evolve16d import check_angles
+        check_angles(board,angles)
     fills = list(saved_fills(path))
     if bus:
         bus.verify(fills,board.vias)
@@ -131,6 +137,28 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None):
 
 
 PLATING_M = .020e-3
+
+
+def align_contacts(sheets,contacts):
+    """Node coincident pad/trace boundaries in SI, with the M2 seam tolerance."""
+    from dataclasses import replace
+    by_net = {(c.net,c.z):c.shape for c in sheets}
+    result = []
+    for pad in contacts:
+        area = by_net[pad.net,pad.z]
+        original = pad.shape
+        if area.covers(original):
+            result.append(pad)
+            continue
+        # Overlay can split a rotated edge at a point a few ulps off its line.
+        # Neither buffer nor enlarge any copper. Reject material area changes.
+        eps = 1e-14
+        g = sh.snap(original,area,eps)
+        require(g.is_valid and g.geom_type=='Polygon' and area.covers(g)
+                and g.symmetric_difference(original).area<=eps*original.length
+                and g.hausdorff_distance(original)<=eps,'pad outside copper')
+        result.append(replace(pad,shape=g))
+    return result
 
 
 class StageBoard(Domain):
@@ -154,7 +182,14 @@ class StageBoard(Domain):
                   for (n,l),g in cu.items() if n in nets]
         vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,PLATING_M,8)
                 for n,x,y,r in holes if n in nets]
-        self.mesh = condition(build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams))
+        try:
+            mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams)
+        except ValueError as exc:
+            if not packaged or not repair_seams or str(exc)!='pad outside copper':
+                raise
+            contacts = align_contacts(sheets,contacts)
+            mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=True)
+        self.mesh = condition(mesh)
         if groups:
             from dataclasses import replace
             mapping = {n:g[0] for g in groups for n in g}

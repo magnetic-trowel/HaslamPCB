@@ -138,6 +138,10 @@ def coupled(m,f,vin,stress,direct=False,tol=.002,*,retry_transition=False,crossi
         if err<tol:
             row.update(iterations=iteration+1,thermal_residual_C=err,
                        factors=dict(copper=cu,winding=coil,switch=switch))
+            if 'element_peak' in f:
+                # Proposal scores only. No combination of unrelated maxima is
+                # ever used to report electrical loss or temperature.
+                np.maximum(f['element_peak'],f['distribution'],out=f['element_peak'])
             if f.get('domain') is not None and ('hot' not in f or f['hot'][0]<row['max_C']):
                 f['hot'] = (row['max_C'],f['distribution'],stress*cu,vin,stress)
             return row

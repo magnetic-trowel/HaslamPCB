@@ -307,3 +307,24 @@ python study16c.py OUT spice
 ```
 
 Read audit.json in each rail directory. For each expanded ground zone, ablation.json compares the seed BOM with the mandatory ground corridor alone on identical tracks and vias. The test includes solved boards outside operating limits. The leader-checks.json files record ngspice, AC loss and via checks on the packaged recommendations. See [M16c](../../../docs/research/physics/converter-synthesis.md#m16c-regulation-placement-and-cooling) for the measured trade-offs.
+
+### M16d packaged joint evolution
+
+Use `converter.py solve JOB --joint --improve --out OUT --layouts 36` on packaged boost or buck-boost jobs. This flag enables edits of fresh routes and mutations of verified parents. Omit it to reproduce M16c. Specify one or more `--protect-net NAME` arguments to preserve selected copper during local edits. Net names must match the synthesized circuit. They do not freeze placement across independent fresh starts. Sharp transitions remain legal by default. The switch models do not qualify RF structures.
+
+The placement operator checks multiples of 22.5 degrees on two-land devices other than connectors. The controller escape pattern and edge ports are fixed. The area metric uses rotated body envelopes. Read `.route` for actual angles, edited parts, heat sample count, changed segment and via counts, requested strategy and failed edits. A strategy can produce only a subset of its proposed edits. Only the refilled, checked board enters evaluation.
+
+To reproduce the comparison, use a fresh directory. Each arm requests 36 attempts, one electrical assignment per layout and four workers. Run serially for timing. Search and audit are separate commands.
+
+```
+python study16d.py OUT base-boost deep-boost local-boost combo-boost
+python study16d.py OUT base-crossing deep-crossing local-crossing combo-crossing
+python study16d.py OUT audit-base-boost audit-deep-boost audit-local-boost audit-combo-boost
+python study16d.py OUT audit-base-crossing audit-deep-crossing audit-local-crossing audit-combo-crossing
+python compare16d.py OUT
+python -c "from review_checks import replay,Path; replay(Path('OUT/combo-boost'),leader=True); replay(Path('OUT/combo-crossing'),leader=True)"
+```
+
+Use `comparison.csv` for per-design metrics. The JSON distinguishes the published front within each arm from coverage of the pooled front. The time-limited comparison uses the timestamp of each saved assignment and the fastest arm's wall time on that rail, so preserve file timestamps. The harness can use a timing-only repeat from `OUT/isolated/ARM-RAIL` after checking identical search evidence. A complete repeat under `OUT/registered/ARM-RAIL` supersedes the original search and audit. Use these directories only when deliberately repeating a study. Elapsed time affects adaptation, so repeat runs can differ even with a fixed seed.
+
+Memory is the largest sampled sum of resident memory in the parent and Python worker processes every 100 ms on Windows or Linux. Shared pages can count more than once and separate KiCad processes are excluded. Timing includes placement, routing, DRC, field extraction, simulation and publication. Cold control times are separate. See [M16d](../../../docs/research/physics/converter-synthesis.md#m16d-local-routing-and-adaptive-evolution).

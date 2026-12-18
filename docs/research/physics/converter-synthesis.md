@@ -637,6 +637,70 @@ The packaged leaders agreed with 28 ngspice replays within 0.278 µV output, 0.1
 
 See [reproduction instructions](../../../tools/research/converter/README.md#m16c-placement-and-spreading-checks). **TODO.** Explore low-drop placement and discrete divider retuning across the entire load envelope with BOM and tolerance checks. Increase seed coverage, compare against the union of earlier and new fronts, and validate the thermal boundaries on hardware.
 
+### M16d proposal. Improve routes locally before increasing the search budget
+
+**Observation.** The M16c boost search routed eight boards in two batches. Only two had a parent, both from the first batch. There was no grandchild. The terminal placer changes coordinates but lacks orientation variables. The search cannot discover a rotated passive by waiting longer.
+
+The exported boost loss leader (`g00006-a9fe0b9391b3`) has five ground stitches, each with a 0.30 mm wide front connection, 1.45–3.13 mm centerline length. These lengths include pad and via overlap. Neither drawn width nor net current establishes local current density. The straight-join screen counted 49 ground, 17 input, 15 switch and 14 output width changes. It found no exposed free ends. A centerline end under same-net copper may still be redundant. A branch that looks like a stub may tie another layer or serve a sense terminal.
+
+- In `buck/maze10.py` the plane stitches use 0.30 mm and controller fanout uses 0.20 mm. The packaged maze policy uses a preferred-width mask to pick paths, then emits 0.20 mm skeletons. The separate buck path does not use this same policy.
+- `geometry16.Driven.finish` excludes the launch and fanout prefix from growth. `density15d.Distribution.finish` likewise excludes its prefix. This protects fractional coordinates and angled connections from a Manhattan-only routine. Removing the guard can damage the geometry.
+- `route15c.expand` samples clearance every 0.1 mm against bounding boxes and allocates quantized widths greedily. It merges identical adjacent widths. Neither a width change nor a tiny wide island has a cost. Earlier traces spend clearance that a later high-current branch might use better. The terminal path orders widening by length. The spine path incorporates net load, still a coarse approximation to branch current.
+
+**Paired experiment.** Run after the M16c direct controls, with fresh destination folders.
+
+```
+python study_launches.py OUT/boost TEST/boost
+python study_launches.py OUT/crossing TEST/crossing
+```
+
+For every poured layout, use its seed assignment. Test straight front ground tracks ending at ground vias, including ordinary transitions. Compute the legal constant width from centerline distance to other nets' rectangular lands, capsules and drills, retaining the research clearance of 0.20 mm and each layout's width ceiling. Do not narrow. Refill, check KiCad DRC, connected return and identical track centerlines, layers and via positions, then rerun all direct cases. This prototype assumes the existing unrotated two-layer packages.
+
+Of 128 such tracks, 108 widened. All nine boards passed the geometry checks across four boost and five four-switch layouts, with 130 paired operating cases. Worst loss fell by 5.1–52.9 mW (median 24.3 mW), peak temperature by 0.12–3.27 °C (median 0.34 °C). Eight boards improved ripple, one increased by 0.015 mV. Operating-limit flags were unchanged, including several invalid boards. On the boost leader the widths grew to 0.80–1.80 mm, reducing worst copper loss from 103.3 to 97.3 mW and total loss from 465.3 to 458.3 mW. This is a small numerical experiment using the same physics model, without physical correlation, mesh convergence or a new frontier audit.
+
+**Implementation order**
+
+1. Instrument pin, branch and via currents across operating corners. Integrate flux through physical cross sections and dissipation over finite neighborhoods. Check current conservation and convergence near the via land. Avoid ranking by a singular corner maximum. Track local loss, available clearance and potential savings for each proposed move. Start with RMS current squared times recoverable resistance. Re-solve shared paths after editing. [SPROUT](https://www.hajim.rochester.edu/ece/sites/friedman/papers/DAC_22.pdf) motivates reinforcement around current crowding.
+2. Preserve exact centerlines for fractional and angled escapes. Optimize whole runs between true junctions with a small dynamic program over legal width states, keeping alternatives for loss and number of transitions. Compare constant widths, tapers, moving the via, distributing vias and a short local pour. Account for drill, solder and assembly restrictions. Recheck neighbors after each change. Avoid expanding fast switch nodes indiscriminately. [TI's TPS61088 study](https://www.ti.com/lit/an/slva790a/slva790a.pdf) puts the critical switching loop at the output capacitor.
+3. Build a multilayer copper connectivity graph including pad and fill overlaps. Test removal of redundant segments, sliding corners, shortcuts and rerouting pad exits. Preserve return stitches, Kelvin pickup isolation and intentional parallel paths. Compare [KiCad's route optimizer](https://docs.kicad.org/doxygen/classPNS_1_1OPTIMIZER.html). Review HaslamPCB's [earlier necking experiments](../routing/power-net-necking-2611.md) before transferring any changes to the separate host router.
+4. Add allowed rotations to footprint geometry, pin exits, keepouts, serialization, cache keys and reimport checks. Enumerate legal orientations locally with pin-aware distance, loop area and congestion estimates. Include small translations and rip up only affected branches and blockers. [Cypress](https://www.csl.cornell.edu/~zhiruz/pdfs/cypress-ispd2025.pdf) models orientation and crossings. HaslamPCB's [swap experiments](../placement/pair-swaps-margin-2611.md) caution against relying on wirelength alone.
+5. Maintain diverse front members and fresh seeds. Spend successive rounds on bottlenecks of each parent and record the change in verified frontier coverage per second by move type. Keep both parent and child until checked. Compare deeper evolution alone, local copper repair, rotation with local reroute, and their combination at equal wall time and equal candidate counts. On hundreds of held-out designs, compare against direct evaluation of the pooled candidates. Report misses, direction reversals, failed routes, thermal and electrical changes, speed and peak memory. Count cosmetic changes separately. No added ripple cutoff.
+
+### M16d. Local routing and adaptive evolution
+
+The packaged joint search now provides `--improve`. It is opt-in so the M16c controls remain available. [Run instructions](../../../tools/research/converter/README.md#m16d-packaged-joint-evolution) and [recorded results](converter-m16d.json) cover the 5–9 V boost and 8–16 V four-switch examples above. The integrated and discrete buck routers remain separate.
+
+- **Copper.** Use the largest converged Joule heating of each mesh element over operating conditions to prioritize nearby segments on the same net and layer. These local scores are proxies for recoverable loss, not individual branch amperes. Unrelated maxima are never summed to report physical loss. With no parent field, use the circuit current estimates. Measure continuous centerline clearance against segments, drills, lands and the protected corridor. Try widened fanout, relocated or parallel stitches and local ground spreading.
+- **Width profiles.** Dynamic programming along runs trades sheet squares against the number of changes. A zero change penalty explicitly explores sharp steps. Other profiles can reduce a plateau if total sheet squares do not increase. `--protect-net` excludes specified nets from local edits, including checking their saved fills. RF matching and radiated emissions still require other models.
+- **Placement.** Test all 16 orientations in multiples of 22.5° on eligible two-land components, small translations and same-package exchanges. Reconnect affected pad exits at fixed downstream vertices. Serialize footprint and pad orientation, reimport and verify it. Controllers and external connectors retain their original orientation. All 16 angles passed round-trip tests. Seven distinct nonzero angles appeared in the final searches. No actual two-component swap survived these campaigns. A separate regression exercised a successful exchange.
+- **Cleanup.** Test shorter collision-free runs, protect junctions, remove fully contained segments and consider redundant one-sided drills on boards without zones. Refill and check actual geometry, return continuity and connectivity. Preserve the parent. A failed edit can fall back to a different width choice or a fresh route. Strategy labels describe bundles of attempted edits. Check their measured effects separately.
+- **Search.** Alternate fresh proposals and diverse parents. Allocate local moves by observed frontier contributions per worker second plus an exploration bonus. Full evaluations determine dominance. This is time-dependent even with fixed random seeds. Six rounds reached up to four generations of ancestry on boost and five on four-switch. Two rounds reached one.
+
+**Four-way experiment.** Each row uses 36 attempts, four workers, one assignment per physical proposal and seeds 161207 and 161209 by rail. Base and local have two batches of 18, deep and combined six of six. Depth also changes the fresh-start and parent schedule. This is an equal-attempt comparison with a separate elapsed-time check. The table gives the minimum worst loss and the temperature and ripple of that same design. Steps are median straight-run width changes across assigned boards. Pool counts are contributions to the nondominated union of the four arms for that rail.
+
+| Rail | Arm | Valid / assigned | Seconds | Peak MiB | Loss W | °C | Ripple mV | Steps | Pool |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Boost | M16c | 31/31 | 77.6 | 1123 | 0.4692 | 41.65 | 108.6 | 52 | 1/6 |
+| Boost | Deep | 34/35 | 63.9 | 1204 | 0.4692 | 41.65 | 58.2 | 77 | 0/6 |
+| Boost | Local | 31/31 | 64.1 | 1100 | 0.4491 | 40.51 | 107.4 | 27 | 1/6 |
+| Boost | Combined | 35/35 | 73.5 | 1201 | 0.4376 | 40.03 | 107.3 | 30 | 4/6 |
+| Four-switch | M16c | 12/34 | 198.2 | 2046 | 2.1691 | 94.33 | 105.3 | 113.5 | 0/5 |
+| Four-switch | Deep | 12/36 | 283.3 | 1893 | 2.0598 | 94.16 | 144.1 | 120.5 | 0/5 |
+| Four-switch | Local | 17/35 | 214.7 | 1890 | 2.0387 | 90.05 | 59.1 | 63 | 1/5 |
+| Four-switch | Combined | 19/35 | 254.6 | 1953 | 1.8591 | 87.75 | 140.0 | 44 | 4/5 |
+
+Within the combined searches, boost g00028 traded 0.38 mW for 57.0 mV ripple and four-switch g00024 traded 3.24 mW for 75.5 mV. The comparison saves all 11 pooled choices with board hashes in `frontier.json`. Keep competing strategies available. The combined arm missed three pooled designs.
+
+At 63.86 seconds, the best available losses in table order were 0.4692, 0.4692, 0.4491 and 0.4380 W. At 198.17 seconds they were 2.1691, 2.0598, 2.0387 and 1.8721 W. These are timestamp cutoffs for saved verified assignments. Timings are single-run observations. Peak memory samples the Python parent and workers, excluding KiCad. A contended four-switch baseline took 437 s. The isolated repeat reproduced the exact layout identities, metrics and statuses and supplies the table timing.
+
+**Verification.** Across 288 attempts, 282 routes and 272 assigned boards, the study covered 245 distinct copper/stack/model designs and 142 placement identities. One duplicate and nine field failures were excluded before assignment. These failures comprised three thermal topology changes, two workspace limits, two DC energy discrepancies, one mutual bound failure and one terminal/mesh failure. Among assignments, 191 passed modeled limits. Keep exclusions visible. Independent extraction and reverse-order direct replay solved 3,218 operating points. Over 2,592 shared cases all seven compared metrics matched at stored precision. All 3,764 objective-direction checks agreed, including 180 parent-child comparisons. All eight fronts matched exhaustive controls over the assignments in each arm with no missing or extra entries. This does not certify global optimality.
+
+Ngspice replays of both combined loss leaders at 28 operating points differed by at most 0.555 µV output, 0.345 µV ripple, 2.70 µA peak and 30.0 µW conduction loss. The decks use the extracted network and steady operating duty. They do not establish absolute electromagnetic, controller or thermal accuracy.
+
+**Numerical retry.** Four rotated boost boards in the first run failed exact pad containment after SI conversion. On this specific failure, insert coincident sheet vertices on the pad using the existing 10⁻¹⁴ m seam tolerance. Reject shape, coverage, distance or area discrepancies. Rebuild and apply all original checks. Both affected arms were rerun in full. The initial combined run found a 0.4114 W fallback design. Changed solver coverage and time-dependent selection did not rediscover it. The table uses the corrected campaigns only.
+
+**TODO.** Pool archives across seeds and methods. Repeat timings to estimate variance, resolve field failures and validate with independent meshes. Extend local repair beyond the first fixed vertex so swaps can displace blocking nets. Add multi-pin escape rotation, explicit cross-section current measurements, RF impedance and emissions verification, and validation in the separate Kelvin buck path.
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.
