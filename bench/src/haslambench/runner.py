@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import __version__, stopping, tools
 from .deadline import deadline_env
-from .boardfiles import board_path, copy_board, install_rules
+from .boardfiles import board_path, copy_board, install_rules, stage_input
 from .prepare import INPUT_KIND, MIN_TASK_SPEC, OPTIONAL_INPUTS, PLACE_INPUTS, TASK_SPEC, load_tasks
 from .score import SCORE_VERSION, inherited_from, score_joint_task, score_place_task, score_route_task, score_routing
 
@@ -42,7 +42,7 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
         shutil.rmtree(adir)
     work = adir / "work"
     inp = work / "input"
-    copy_board(task_dir / INPUT_KIND[kind] / "input", inp)
+    stage_input(task_dir / INPUT_KIND[kind] / "input", inp)
     reference = None
     if adapter.needs_reference:
         reference = {"route": board_path(task_dir / "reference"), "joint": board_path(task_dir / "reference"),
