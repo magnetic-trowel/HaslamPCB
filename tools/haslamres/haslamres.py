@@ -2601,6 +2601,72 @@ def _json_or_none(x):
     return None if x is None else json.dumps(x, sort_keys=True)
 
 
+_FR_LOG_LINE = re.compile(r"\] (?:bridge: )?freerouting: rc=\S+ [0-9.]+s state=(\S+)(?: stop=(\S+) passes=(\S+))?")
+CUT_STOPS = ("WORK_BUDGET", "TIMED_OUT")
+
+
+def _first_pass_cut(stop, passes, unrouted0):
+    """haslam.route.freerouting.first_pass_cut on a stored run's numbers: its autorouter budget ran out before the
+    first pass finished (its job's final_state still says COMPLETED for a work-budget stop)."""
+    return stop in CUT_STOPS and passes == 0 and bool(unrouted0)
+
+
+@functools.lru_cache(maxsize=4096)
+def _router_from_log(path, mtime):
+    """The first Freerouting run of a command method's run, from its archived log (adapter.log.gz): the bridge's
+    route report (`router.report`: final state, stop reason, passes, connections left), else a joint report's
+    first `stops.autorouter`, else the bridge's `freerouting:` log line. {} without any. `mtime` keys the cache."""
+    try:
+        text = gzip.open(path, "rt", errors="replace").read()
+    except (OSError, EOFError):
+        return {}
+    out = {}
+    if (m := _FR_LOG_LINE.search(text)):
+        out = dict(final_state=m.group(1), autorouter_stop=m.group(2),
+                   route_passes=int(m.group(3)) if m.group(3) and m.group(3).isdigit() else None)
+    for line in text.splitlines():
+        if not line.startswith("{") or ('"router"' not in line and '"stops"' not in line):
+            continue
+        try:
+            rep = json.loads(line)
+        except ValueError:
+            continue
+        rr = (rep.get("router") or {}).get("report") if isinstance(rep.get("router"), dict) else None
+        if rr:
+            ph = rr.get("phases") or {}
+            after = ph.get("unrouted_after") or []
+            inc = rr.get("incomplete")
+            if inc is None:
+                inc = ph.get("unrouted_end") if ph.get("unrouted_end") is not None else (after[-1] if after else None)
+            return dict(final_state=rr.get("final_state") or out.get("final_state"),
+                        autorouter_stop=rr.get("autorouter_stop"), route_passes=ph.get("route_passes"),
+                        unrouted0=ph.get("unrouted0"), incomplete=inc)
+        if not out.get("autorouter_stop"):
+            stops = re.search(r'"autorouter": "(\w+)"', line)
+            if stops:
+                out["autorouter_stop"] = stops.group(1)
+    return out
+
+
+def router_of(d, r):
+    """A run's router columns: `final_state` (Freerouting's job state), `router_incomplete` (the connections its
+    router left unrouted) and `router_stop` (why its autorouter stopped; `<reason> in pass 1` when its budget ran
+    out before the first pass finished, which final_state reports as COMPLETED). From the adapter's router report,
+    or, for a command method (haslam's bridge), from its archived log."""
+    rep = (r.get("adapter_meta") or {}).get("router_report") or {}
+    if rep:
+        return dict(final_state=rep.get("final_state"), router_stop=rep.get("autorouter_stop"),
+                    router_incomplete=((rep.get("board_statistics") or {}).get("connections") or {}).get("incomplete_count"))
+    log = Path(d) / "adapter.log.gz" if d else None
+    if not log or not log.is_file():
+        return dict(final_state=None, router_stop=None, router_incomplete=None)
+    fr = _router_from_log(str(log), log.stat().st_mtime_ns)
+    stop = fr.get("autorouter_stop")
+    if stop and _first_pass_cut(stop, fr.get("route_passes"), fr.get("unrouted0", 1)):
+        stop = f"{stop} in pass 1"
+    return dict(final_state=fr.get("final_state"), router_stop=stop, router_incomplete=fr.get("incomplete"))
+
+
 def run_view(bid, d, r, evs, human_phys=None):
     """One flat row: a run with the given evaluators' results."""
     ed = evals_of(d) if d else {}   # no run dir: a placeholder of exp_rows for an attempt without a run
@@ -2629,8 +2695,7 @@ def run_view(bid, d, r, evs, human_phys=None):
                runtime_s=r.get("runtime_s"), cpu_s=method_cpu_s(r),
                max_rss_mb=(r.get("work") or {}).get("peak_rss_mb") or mu.get("max_rss_mb"),
                attempts=(r.get("work") or {}).get("attempts"), wall_to_best_s=(r.get("work") or {}).get("wall_to_best_s"),
-               timed_out=meta.get("timed_out"), partial=meta.get("partial"), final_state=rep.get("final_state"),
-               router_incomplete=((rep.get("board_statistics") or {}).get("connections") or {}).get("incomplete_count"),
+               timed_out=meta.get("timed_out"), partial=meta.get("partial"), **router_of(d, r),
                router_introduced_violations=((rep.get("board_statistics") or {}).get("clearance_violations") or {}).get("router_introduced_count"),
                physics_total=ph.get("physics_total"), physics_modules=ph.get("n_modules"), physics_missing=ph.get("n_missing"),
                physics_open=ph.get("n_open"), worst_rail_mohm=ph.get("worst_rail_mohm"), physics_error=ph.get("error"),
@@ -3464,11 +3529,15 @@ def cmd_exp_report(a):
     for typ in sorted(set().union(*per.values()), key=lambda t: -sum(per[n][t] for n in names))[:25]:
         rep.append(f"| {typ} | " + " | ".join(str(per[n][typ]) for n in names) + " |")
     rep += _bus_section(rows, a.name)
-    rep += ["", "### Router final states", "", "| method | COMPLETED | TIMED_OUT | other | none |", "|---|---|---|---|---|"]
+    # a run whose autorouter budget ran out inside its first pass ends COMPLETED or TIMED_OUT, with most connections
+    # never tried: it is counted apart (router_stop "... in pass 1"), not as a completion
+    rep += ["", "### Router final states", "", "| method | COMPLETED | cut in pass 1 | TIMED_OUT | other | none |",
+            "|---|---|---|---|---|---|"]
     for m in ms.values():
-        fs = Counter((r["final_state"] or "none") for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0 and r["run"])
-        other = sum(v for k, v in fs.items() if k not in ("COMPLETED", "TIMED_OUT", "none"))
-        rep.append(f"| {label[m['id']]} | {fs['COMPLETED']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
+        fs = Counter("cut" if (r.get("router_stop") or "").endswith(" in pass 1") else (r["final_state"] or "none")
+                     for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0 and r["run"])
+        other = sum(v for k, v in fs.items() if k not in ("COMPLETED", "cut", "TIMED_OUT", "none"))
+        rep.append(f"| {label[m['id']]} | {fs['COMPLETED']} | {fs['cut']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
     rep += ["", "### Bugs", "", f"{len(bugs)} records, {len(groups)} signatures; top 15 (all: `bugs/BY-SIGNATURE.md`):", ""]
     head = bl.index("| signature | boards | records | count | example boards | example detail |")
     rep += bl[head:head + 2 + 15]
