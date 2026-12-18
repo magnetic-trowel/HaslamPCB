@@ -10,7 +10,7 @@ from scipy.sparse.csgraph import dijkstra
 from evolve16d import Track,BOARD,guard,obstacle
 
 
-def sections(ts,field,rows):
+def sections(ts,field,rows,*,fractions=(.500001,)):
     """RMS of the quasi-DC port solution across a transverse track cut.
 
     The first two loss channels are the mean sheet current density scaled
@@ -29,11 +29,13 @@ def sections(ts,field,rows):
     triangles = sh.polygons(xy[flat,:,:2])
     ids = np.flatnonzero(flat)
     tree = sh.STRtree(triangles)
+    count = len(ts)
+    ts = ts*len(fractions)
     a,b = np.asarray([t.a for t in ts]),np.asarray([t.b for t in ts])
     unit = (b-a)/np.linalg.norm(b-a,axis=1)[:,None]
     half = unit[:,::-1]*[-.5,.5]*np.asarray([t.width for t in ts])[:,None]
     # Avoid coincident internal mesh edges on symmetric layouts.
-    mid = a+.500001*(b-a)
+    mid = a+np.repeat(fractions,count)[:,None]*(b-a)
     cuts = sh.linestrings(np.stack((mid-half,mid+half),axis=1))
     i,j = tree.query(cuts,predicate='intersects')
     match = (nets[ids[j]]==np.asarray([t.net for t in ts])[i]) & (bottom[ids[j]]==np.asarray([t.layer for t in ts])[i])
@@ -43,7 +45,10 @@ def sections(ts,field,rows):
     np.add.at(coefs,i,lengths[:,None]*.001*np.einsum('ij,ijk->ik',unit[i],K[ids[j]]))
     amps = np.sqrt(np.maximum(0,np.einsum('ij,kjl,il->ik',coefs,moments,coefs).max(axis=1)))
     covered = np.bincount(i,weights=lengths,minlength=len(ts))
-    return [float(v) if abs(c-t.width)<1e-4 else None for t,v,c in zip(ts,amps,covered)]
+    samples = [float(v) if abs(c-t.width)<1e-4 else None for t,v,c in zip(ts,amps,covered)]
+    if len(fractions)==1:
+        return samples
+    return [samples[i::count] for i in range(count)]
 
 
 def visible(net,start,goals,obs,width,cache):

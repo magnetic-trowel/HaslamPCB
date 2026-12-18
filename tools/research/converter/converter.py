@@ -41,7 +41,7 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
-            p.add_argument('--relax',type=int,choices=(1,2),help='field-guided portfolio revision')
+            p.add_argument('--relax',type=int,choices=(1,2,3),help='field-guided portfolio revision (3 enables adaptive electrical crossover)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
             p.add_argument('--portfolio',action='store_true',help='M16e shared archive and adaptive routing strategies')
             p.add_argument('--improve',action='store_true',help='M16d local evolution for packaged joint searches')

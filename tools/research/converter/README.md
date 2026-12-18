@@ -384,3 +384,19 @@ python present16f2.py OUT
 ```
 
 `boards.zip` contains the pooled default and expanded frontiers with cold exports. `all.csv` lists the timed assignments. `variants.zip` is the separate, untimed electrical sweep on the loss-winning copper. It compares compatible model values and compensation networks and cannot qualify real hardware. Presentation highlights maximum modeled output capacitance at minimum frequency with loss as tiebreaker. The serial challenge uses ngspice and a 6 GiB workspace limit for the finer mesh. See [the study](../../../docs/research/physics/converter-synthesis.md#m16f2-field-guided-evolution).
+
+## M16g joint adaptation
+
+Use `python converter.py solve JOB --joint --relax 3 --out RUN --layouts 144 --workers 4` for a packaged boost or buck-boost job. See [M16g](../../../docs/research/physics/converter-synthesis.md#m16g-allocate-search-time-between-copper-and-components) for objective semantics, limits and the equal-time protocol.
+
+For the paired comparison use a fresh output directory, one BLAS thread per process, and run these steps sequentially.
+
+```
+python study16g.py OUT r2-boost r2-crossing
+python study16g.py OUT g-boost g-crossing
+python study16g.py OUT replay-boost replay-crossing
+python audit16.py OUT 7 r2-boost g-boost r2-crossing g-crossing
+python compare16g.py OUT
+```
+
+The separate cold audit can use fewer workers on small machines. `comparison.json` adds controls and diagnostics to the time-window results. `boards.zip` contains the pooled four- and six-axis frontiers from direct evaluation. `g.png` and `r2.png` compare per-arm loss leaders. The other panels compare pooled electrical extremes. Use `--no-spice` on the comparison command for a preliminary report without the mesh, circuit and frequency controls.

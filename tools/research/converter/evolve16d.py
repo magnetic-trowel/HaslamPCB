@@ -405,10 +405,15 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
     ctx = None
-    if r.get('relax') and (settling or method in ('flow','reinforce')):
+    if r.get('relax') and (settling or method in ('flow','reinforce','shove')):
         from relax16f2 import plan,relax
         original = list(tracks)
         ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
+    if ctx and method=='shove':
+        from corridor16g import shove
+        pos,tracks,vias,bus,moved = shove(p,pos,angles,tracks,vias,bus,ctx,limit,protected)
+        if spread:
+            spread = replace(spread,sites=bus.sites)
     if ctx and method=='flow':
         from relax16f2 import drift
         pos,tracks,moved = drift(p,pos,angles,tracks,vias,bus,ctx,protected)
@@ -454,7 +459,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             spread = wing
     obs = obstacles(p,pos,angles,vias,bus)
     if ctx:
-        if ctx['level']==2:
+        if ctx['level']>=2:
             from relax16f2 import reinforce
             tracks = reinforce(tracks,obs,ctx,limit,protected)
         tracks = relax(tracks,obs,vias,ctx,protected)

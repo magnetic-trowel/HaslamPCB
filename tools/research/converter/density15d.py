@@ -173,6 +173,7 @@ class Distribution(Policy):
                     obstacles.extend(obs)
                     vias.append(via)
                     tracks.append(track)
+        self.route_context = tracks,codes
         order = super().prepare(order,first,pads,codes,tracks,vias,obstacles)
         self.pads.extend(b for b in obstacles if b[4]==1 and b[6]==0)
         self.weight = {codes[n]:x for n,x in self.loads.items()}
@@ -197,7 +198,7 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0,reservation=None):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -216,6 +217,10 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
     if not local:
         fixed,sites,anchor = plan(m,p,rng,parent,loads)
         pos = place(p,seed,anchors_mm=fixed)
+    initial = pos
+    if reservation:
+        from corridor16g import place_clear
+        pos = place_clear(p,pos,reservation,width)
     x = [round(pt[0],1) for pt in sites.values()]
     y = sites[anchor][1]
     # Allocate return copper by RMS demand. A track-only run honors the
@@ -229,7 +234,12 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
     for j in range(4):
         try:
             policy = Distribution(p,pos,width,j,loads,local,bus)
-            tracks,vias = maze10.route(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy)
+            search = maze10.route
+            if reservation:
+                from corridor16g import router
+                policy.reserve_loads = loads
+                search = router(policy)
+            tracks,vias = search(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy)
             break
         except ValueError as exc:
             if not str(exc).startswith('unrouted '):
@@ -244,4 +254,6 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
     hub = next(k for k,v in p.items() if 'exits' in v)
     spread = thermal_zone(bus if pour else None,pos[hub],thermal_radius)
     result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None,spread=spread)
+    if reservation:
+        result.update(reservation_pass=j,moved_for_width=[k for k in pos if tuple(pos[k])!=tuple(initial[k])])
     return dict(**result,distribution_bus=asdict(bus),loads=loads,passes=j+1,reused=policy.kept,skeleton=policy.skeleton)

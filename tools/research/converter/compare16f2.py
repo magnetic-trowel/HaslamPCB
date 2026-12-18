@@ -13,7 +13,7 @@ from compare16d import brute,raw
 from compact16f import load,describe,tracks_of
 from render16e import panel
 
-NAMES = dict(e='M16e',f='M16f',r1='Round 1',r2='Round 2')
+NAMES = dict(e='M16e',f='M16f',r1='Round 1',r2='Round 2',g='M16g')
 
 
 def window(d):
@@ -107,7 +107,7 @@ def study(d,cold=True):
     return report,rows,valid
 
 
-def run(root,arms,cold):
+def run(root,arms,cold,revision='M16f.2'):
     summary,records,choices = {},[],[]
     direction,expanded = {},[]
     for rail in ('boost','crossing'):
@@ -155,7 +155,7 @@ def run(root,arms,cold):
     label = 'verified' if cold else 'pilot'
     save(root/(label+'.json'),dict(summary=summary,choices=choices,expanded=expanded,length_order=direction,unique=len({x['key'] for x in records})))
     def render(pair,title,slug):
-        panel([(root/(x['arm']+'-'+x['rail']),x) for x in pair],title,root/(slug+'.png'),revision='M16f.2')
+        panel([(root/(x['arm']+'-'+x['rail']),x) for x in pair],title,root/(slug+'.png'),revision=revision)
     for arm in arms:
         pair = [next(x for x in records if x['arm']==arm and x['rail']==rail and
                      x['id']==summary[arm+'-'+rail]['winner']) for rail in ('boost','crossing')]
@@ -174,7 +174,9 @@ def run(root,arms,cold):
             for x in {(r['arm'],r['id'],r['rail']):r for r in choices+expanded}.values():
                 d = root/(x['arm']+'-'+x['rail'])
                 for name in [x['layout']+'.route',x['board'],x['id']+'.cold',x['id']+'.json']:
-                    z.write(d/name,d.name+'/'+name)
+                    arc = d.name+'/'+name
+                    if arc not in z.namelist():
+                        z.write(d/name,arc)
 
 
 if __name__=='__main__':

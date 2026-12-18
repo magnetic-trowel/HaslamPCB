@@ -89,6 +89,7 @@ class Driven(Policy):
         self.active = {pin.split('.')[0] for a,b,_ in intent['links'] for pin in (a,b)}
 
     def prepare(self,order,first,pads,codes,tracks,vias,obstacles):
+        self.route_context = tracks,codes
         order = super().prepare(order,first,pads,codes,tracks,vias,obstacles)
         self.pads.extend(o for o in obstacles if o[4]==1 and o[6]==0)
         if self.attempt%2==0:
@@ -126,14 +127,25 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
     links = local_links(demand['links'],connectors) if local else demand['links']
     pos = terminal_layout(p,seed,links,terminals(kind),hub,connectors,
                           parent=parent['pos'] if parent else None)
+    initial = pos
+    if demand.get('reserve_width'):
+        from corridor16g import place_clear
+        pos = place_clear(p,pos,demand,width)
     bus = corridor(p,pos,kind,demand['links'],max(.6,width)) if pour else None
     first = None
     for j in range(4):
         policy = Driven(p,pos,width,j,demand)
+        search = maze10.route
+        if demand.get('reserve_width'):
+            from corridor16g import router
+            policy.reserve_loads = demand['loads']
+            search = router(policy)
         try:
-            lines = maze10.route(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)
+            lines = search(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)
             spread = thermal_zone(bus,pos[hub],thermal_radius)
             info = emit(path,p,pos,stack,lines,None,bus=bus,spread=spread)
+            if demand.get('reserve_width'):
+                info.update(reservation_pass=j,moved_for_width=[k for k in pos if tuple(pos[k])!=tuple(initial[k])])
             info['local_filters'] = local
             if bus:
                 info['distribution_bus'] = asdict(bus)
@@ -157,7 +169,8 @@ def route(job):
             if m['kind']=='four' and (j>=2 or seed%2):
                 from density15d import generate
                 style = 'spine'
-                g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'],thermal_radius=radius)
+                g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'],thermal_radius=radius,
+                             reservation=demand if demand.get('reserve_width') else None)
             else:
                 style = 'terminal'
                 g = construct(path,m,demand,seed+j,parent,stack,width,pour,local=j<5,thermal_radius=radius)

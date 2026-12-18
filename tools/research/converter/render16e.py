@@ -70,7 +70,11 @@ def panel(winners,label,path,components=True,revision='M16e'):
         text(xx+47,47,title,28,SUB,True)
     for i,(folder,r) in enumerate(winners):
         x = 45+i*1250
+        spec = read(folder/'input.json')['spec'] if (folder/'input.json').exists() else None
         title = ['Boost    /    5-9 V to 12 V, 1 A','Buck-boost    /    8-16 V to 12 V, 2 A'][i]
+        if spec and len(spec.get('vin_V',[]))==2 and 'vout_nominal_V' in spec and 'current_out_A' in spec:
+            title = ('Boost' if i==0 else 'Buck-boost')+'    /    %g-%g V to %g V, %g A' % (
+                *spec['vin_V'],spec['vout_nominal_V'],spec['current_out_A'])
         text(x,124,title,40,INK,True)
         text(x,180,r['controller']+'    /    '+r.get('display',r['layout'])+'    /    '+r['stack']+'    /    '+str(r['vias'])+' vias',30,SUB)
         draw(folder,r,d,x,220,components)

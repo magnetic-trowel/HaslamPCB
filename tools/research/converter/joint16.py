@@ -99,6 +99,7 @@ def solve(job):
         from compact16f import indicators
         geometry = indicators(path,r)
     for m in models:
+        trial_start = perf_counter()
         key = name+'-'+digest(m)[:12]
         price = quotes.get(digest(m),{}).get(r['stack'])
         data = dict(layout=name,model=m,compensation=network(m))
@@ -112,7 +113,7 @@ def solve(job):
             values = measures(rows,m,area,partial,price)
             values.update(geometry)
             # Keep stepping stones available in a separate breeding pool.
-            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce') else dominates(known,values,axes)
+            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove') else dominates(known,values,axes)
             if by and key not in audits:
                 data.update(status='dominated',by=by,bound=values,rows=rows)
             else:
@@ -131,13 +132,19 @@ def solve(job):
                             diagnostics=[partial,nominal])
                 if 'hot' in f and data['status']=='verified':
                     from evolve16d import flux,tracks_of,load
-                    ts = tracks_of(load(path))
+                    board = load(path)
+                    ts = tracks_of(board)
                     data['intent']['heat'] = flux(f,ts)
-                    if r.get('relax'):
+                    if r.get('relax')==3:
+                        from branch16g import estimate
+                        data['intent'].update(estimate(ts,f,rows,parts(m),r,[(v.x,v.y,v.net) for v in board.vias]))
+                    elif r.get('relax'):
                         from relax16f2 import sections
                         data['intent']['section_A'] = sections(ts,f,rows)
         except (ValueError,ArithmeticError,MemoryError) as exc:
             data.update(status='unresolved',reason=str(exc))
+        if r.get('relax')==3:
+            data['trial_s'] = perf_counter()-trial_start
         save(out/(key+'.json'),data)
         records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows')}
     return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],retry=f.get('retry'),
@@ -263,7 +270,7 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
            extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
-    require(relax in (0,1,2),'unknown relaxation mode')
+    require(relax in (0,1,2,3),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -298,6 +305,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
         policy.update(improve=True,protected=sorted(protected),portfolio=portfolio,settle=settle)
     if relax:
         policy.update(relax=relax)
+    if relax==3:
+        import adaptive16g as adaptive
+        bank = adaptive.archive(records,ledger,axes)
     save(out/'policy.json',policy)
     rng = Random(seed)
     with ProcessPoolExecutor(workers) as pool:
@@ -310,7 +320,11 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
             strategies = {}
             if portfolio:
                 from portfolio16e import schedule_portfolio,propose
-                selected = schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle,relax,h['routing']['widths'] or WIDTHS)
+                sizes = h['routing']['widths'] or WIDTHS
+                if relax==3:
+                    selected = adaptive.schedule(jobs,records,axes,layouts,ledger,protected,sizes,bank)
+                else:
+                    selected = schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle,relax,sizes)
                 jobs = [task[0] for task in selected]
                 strategies = {task[0][0]:task[1] for task in selected}
                 routed = pool.map(propose,[(out,*task) for task in selected])
@@ -351,8 +365,11 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                     return counts[k],not p.get('positive_margin',False),max(
                         (v['loss_W'] for v in p.get('rows',[])),default=float('inf'))
                 ordered = [m]+sorted([x for x in families[sig] if x!=m],key=rank)
-                sample = ordered[:variants]
-                item['budget_stops'] = [digest(x) for x in ordered[variants:]]
+                take = variants
+                if relax==3:
+                    ordered,take = adaptive.crossovers(ordered,records,ledger,bank,axes,variants,counts,pilots)
+                sample = ordered[:take]
+                item['budget_stops'] = [digest(x) for x in ordered[take:]]
                 for x in sample:
                     counts[digest(x)] += 1
                 audits = {name+'-'+digest(x)[:12] for x in sample if rng.random()<audit_rate}
@@ -366,6 +383,11 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                 for k,x in group.items():
                     if x['status']=='verified':
                         known[k] = vector(x['metrics'],axes)
+            if relax==3:
+                bank = adaptive.archive(records,ledger,axes)
+                counts_by_action,worker_s,credit = adaptive.rates(records,ledger,axes,bank)
+                save(out/f'bank-{len(ledger):04}.json',dict(bank,trials=counts_by_action,
+                     worker_s=worker_s,credit=credit))
             if portfolio:
                 save(out/f'round-{len(ledger):04}.json',dict(seconds=perf_counter()-start,front=sorted(prune(known)),
                     strategies=dict(Counter(x['strategy'] for x in ledger.values()))))
