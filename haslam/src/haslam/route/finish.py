@@ -319,12 +319,16 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                        margin=o["margin"] if o["margin"] is not None else J.clearance_margin(project))
         cur = staged
         # each part starts when what is left below the margin holds its fitted need and the gate's (part_need: the
-        # rows need() sums, so a caller that gave finish its need() never sees a part skipped for time)
+        # rows need() sums, so a caller that gave finish its need() never sees a part skipped for time). The rows were
+        # fitted on the parts and the gate alone: the setup above (staging, the estimate) is not held against the
+        # parts' test (finish-budget-5: joint power copper given exactly need() was skipped at "493 s left, 493 s
+        # estimated", short by the setup's fraction of a second)
         pads = size_of(staged)["pads"]
         gate_need = part_need("gate", pads)
+        setup = clock_now() - t0
         for part in o["parts"]:
             need = part_need(part, pads) + gate_need
-            if left() < need:
+            if left() + setup < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
                 log(f"[finish] {part}: skipped ({rep['parts']['skipped'][part]})")

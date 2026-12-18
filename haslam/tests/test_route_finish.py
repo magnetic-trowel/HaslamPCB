@@ -618,3 +618,37 @@ def test_the_joint_loops_power_copper_gets_finishs_own_need(tmp_path):
         src = _pads_board(tmp_path, pads)
         t = stages.power_copper_need(src)
         assert t == pytest.approx(finish.need(src, ("power",))) and finish.can_start(src, ("power",), t)
+
+
+def test_a_budget_of_need_starts_the_part_however_long_the_setup_took(tmp_path, monkeypatch):
+    """finish-budget-5: the joint loop gave power copper exactly need(board, ("power",)) and finish skipped it at
+    "493 s left, 493 s estimated": its setup (staging) had used a fraction of a second. The fitted needs cover the
+    parts and the gate, so the setup is not held against the parts' test."""
+    import time as _t
+    from haslam.route import finish, drc
+    src = tmp_path / "in.kicad_pcb"
+    src.write_text(_board(_seg("A", "N1", (0, 0), (5, 0))))
+    ran = []
+
+    def one_pass(part, s, dst, o, wd, timeout, log):
+        ran.append(part)
+        J.write(Path(s).read_text(), dst, s)
+        return dict(_entries=[])
+    monkeypatch.setattr(finish, "_pass", one_pass)
+    stage = drc.stage_board
+    first = [True]
+
+    def slow_stage(*a, **k):
+        if first[0]:
+            first[0] = False
+            _t.sleep(1.0)
+        return stage(*a, **k)
+    monkeypatch.setattr(drc, "stage_board", slow_stage)
+
+    def no_drc(board, out_json, timeout=900, cache=True):
+        Path(out_json).write_text(json.dumps(_rep()))
+        return _rep()
+    monkeypatch.setattr(drc, "run", no_drc)
+    rep = finish.run(src, tmp_path / "out" / "board.kicad_pcb", opts=dict(parts=("power",)),
+                     time_s=finish.need(src, ("power",)), workdir=tmp_path / "w", log=lambda *a: None)
+    assert ran == ["power"] and not rep["parts"]["skipped"]
