@@ -125,9 +125,6 @@ host and per start, so nothing else writing into a shared home can end a job.
 (command name, rc, runtime, peak/declared memory, earlier error lines, log tail, log path),
 and exits 1/0 (2 = timeout, call again). Successes are never printed individually.
 The session fixes the code and runs `haslamq retry [ids]`; it reuses the same command and cwd.
-`--retries N` requeues a failed job (not a timeout) up to N times by itself; a job that exits 65 (sysexits
-`EX_DATAERR`) says its failure is deterministic (its input is wrong, a retry would fail the same way) and is not
-auto-retried (`haslamq retry` still requeues it by hand).
 A bare `haslamq retry` (no ids, `--owner` or `--tag`) requeues the session's failures only while they belong
 to one owner and all failed within the last 12 hours; otherwise it refuses and prints, per owner, the
 `haslamq retry --owner O` and `haslamq retry <ids>` commands to choose from (old failures are usually obsolete,

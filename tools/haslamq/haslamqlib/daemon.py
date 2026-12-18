@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 import traceback
-from .consts import CANCELLING, FINAL_RC, GB, MEM_BINS, TICK
+from .consts import CANCELLING, GB, MEM_BINS, TICK
 from .cpu import adapt_runq_q, burst_fits, quantile
 from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
@@ -1269,9 +1269,7 @@ class Daemon:
         dying = self.stopping(j["id"])     # a killed job: stop_job salvages and deletes its scratch and worktree
         if not dying:
             drop_scratch(config(), j["id"])
-        retry = j["retries_left"] > 0 and state != "timeout" and rc != FINAL_RC
-        if rc == FINAL_RC:
-            note += f" (final: exit {FINAL_RC} says a retry would fail the same way; not auto-retried)"
+        retry = j["retries_left"] > 0 and state != "timeout"
         self.account(j, time.time(), lost=retry, end=state)
         if retry:
             c.execute("UPDATE jobs SET state='queued',pid=NULL,attempt=attempt+1,retries_left=retries_left-1,note=? WHERE id=?",

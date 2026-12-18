@@ -92,9 +92,10 @@ haslambench's resume skips.
 A task's id is the hash of one recipe, built by `task_recipe` alone (the board file's sha256, the harness's task spec,
 the kind, KiCad, the corpus's `dru_fix` and the experiment's constraint override): the experiment that looks for runs
 and the job that stores them name the task the same way (`tests/test_task_identity.py` fails on a second construction).
-Right after preparing, a job of an experiment compares the task it prepared with the one the experiment counts; if
-they differ (another KiCad on the host, say) it names both recipes and the differing fields and exits 65 before any
-method runs. haslamq does not auto-retry exit 65: the same preparation gives the same task.
+`haslamres exp submit` (also with `--dry-run`) predicts, for every board and every task its job would prepare, the
+recipe from the corpus row, the experiment's rule changes, the preparing harness's task spec and this host's KiCad, and
+refuses to queue anything if one is not the task the experiment counts (naming board, kind and differing field). Right
+after preparing, a job compares the tasks it actually prepared the same way and stops before any method runs.
 
 ## Commands
 

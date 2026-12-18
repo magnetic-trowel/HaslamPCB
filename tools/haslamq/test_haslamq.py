@@ -1913,19 +1913,3 @@ def test_down_signals_only_the_daemon_its_heartbeat_names(kq, monkeypatch):
         json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": time.time()}, f)
     kq.cmd_down(None)
     assert sent == [os.getpid()]
-
-
-def test_a_job_that_exits_final_is_not_auto_retried(kq):
-    """--retries requeues a failed job, but a job exiting FINAL_RC (65) says a retry would fail the same way (haslamres:
-    the job prepared another task than its experiment counts): it fails at once, its note says why."""
-    submit(kq, "exit 65", name="final", retries=1)
-    submit(kq, "exit 1", name="flaky", retries=1)
-    c = kq.db()
-    d = kq.Daemon(host=kq.Host())
-    for name, rc in (("final", 65), ("flaky", 1)):
-        j = c.execute("SELECT * FROM jobs WHERE name=?", (name,)).fetchone()
-        d.finish_fail(j, "failed", f"rc={rc}", peak=0, rc=rc)
-    final = c.execute("SELECT state, attempt, rc, note FROM jobs WHERE name='final'").fetchone()
-    flaky = c.execute("SELECT state, attempt FROM jobs WHERE name='flaky'").fetchone()
-    assert (final["state"], final["attempt"], final["rc"]) == ("failed", 1, 65) and "not auto-retried" in final["note"]
-    assert (flaky["state"], flaky["attempt"]) == ("queued", 2)

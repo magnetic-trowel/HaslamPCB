@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A task's identity has one source (haslamres.task_recipe): the id an experiment looks for its runs under is the id the
-job's preparation stores them under, for every kind of corpus row, and a job whose prepared task is not the
-experiment's stops before it runs anything, with an exit code haslamq does not retry.
+job's preparation stores them under, for every kind of corpus row; exp submit refuses to queue a job whose tasks would
+not be the experiment's, and a job whose prepared task is not the experiment's stops before it runs anything.
 
 Earlier, the recipe was built in more than one place and the copies drifted: exp_task_id left out the corpus's
 dru_fix, so on such a board a job ran 30 minutes, stored its runs under one id, the experiment looked under another, the
@@ -151,26 +151,24 @@ def test_the_experiment_looks_for_runs_under_the_id_the_job_stores_them_under(wo
     _job(world, row, e)      # and the job's check agrees: nothing to stop for
 
 
-def test_a_job_whose_task_is_not_the_experiments_stops_before_running_and_is_final(world, monkeypatch):
+def test_a_job_whose_task_is_not_the_experiments_stops_before_running(world, monkeypatch):
     """Drift reintroduced (the experiment's side leaves out the corpus row, as before the fix): the job stops after
-    preparing, before any method runs or a task is stored, with TASK_MISMATCH_RC and both recipes named."""
+    preparing, before any method runs or a task is stored, naming both recipes and the differing field."""
     row, e = _setup(world, monkeypatch, "dru_fix")
     real = haslamres._exp_task_args
     monkeypatch.setattr(haslamres, "_exp_task_args", lambda e, bid, kind: (lambda a: a[:2] + ({},) + a[3:])(real(e, bid, kind)))
     with pytest.raises(SystemExit) as x:
         _job(world, row, e, content_only=False)
-    assert x.value.code == haslamres.TASK_MISMATCH_RC == 65
+    assert "task mismatch" in str(x.value.code) and "dru_fix: experiment None, job 'ddd" in str(x.value.code)
     assert world.ran == [] and not (haslamres.board_dir("b1") / "tasks").exists()
 
 
-def test_a_kicad_other_than_the_experiments_stops_the_job(world, monkeypatch, capsys):
+def test_a_kicad_other_than_the_experiments_stops_the_job(world, monkeypatch):
     """The host's KiCad changed since the experiment was made: its runs would be on another task, never counted."""
     row, e = _setup(world, monkeypatch, "plain")
     with pytest.raises(SystemExit) as x:
         _job(world, row, dict(e, kicad="10.0.6"), content_only=False)
-    assert x.value.code == haslamres.TASK_MISMATCH_RC and world.ran == []
-    out = capsys.readouterr().out
-    assert "task mismatch" in out and "kicad: experiment '10.0.6', prepared '10.0.7'" in out
+    assert world.ran == [] and "kicad: experiment '10.0.6', job '10.0.7'" in str(x.value.code)
 
 
 def test_an_older_harness_prepares_another_task_spec_by_design(world, monkeypatch):
@@ -181,5 +179,63 @@ def test_an_older_harness_prepares_another_task_spec_by_design(world, monkeypatc
     monkeypatch.setattr(haslamres, "_BOARD_SHAS", {"b1": "s" * 64})
     monkeypatch.setattr(haslamres, "_TASK_SPECS", {"c" * 40: 12, "o" * 40: 11})
     assert haslamres.task_mismatch(e, "b1", "o" * 40, args) is None
-    assert "task_spec: experiment 12, prepared 11" in haslamres.task_mismatch(e, "b1", "c" * 40, args)
+    assert "task_spec: experiment 12, job 11" in haslamres.task_mismatch(e, "b1", "c" * 40, args)
     assert "dru_fix" in haslamres.task_mismatch(e, "b1", "o" * 40, args[:2] + ({},) + args[3:])
+
+
+# ------------------------------------------------------------------ exp submit checks before queuing
+def _method(kind="joint-fixed", harness=None):
+    return dict(id="abcdef0123456789", name="m", code=dict(harness=dict(commit=harness)) if harness else {},
+                recipe=dict(kind=kind, runner=dict(type="command", template="t"), params={}))
+
+
+@pytest.mark.parametrize("case", sorted(ROWS))
+def test_submit_predicts_the_tasks_the_job_prepares(world, monkeypatch, case):
+    """What exp submit predicts for a job (no preparation, no KiCad run) is what the job then prepares and stores."""
+    row, e = _setup(world, monkeypatch, case)
+    monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
+    assert haslamres.job_tasks(e, "b1", [_method()]) == {("c" * 40, "route"), ("c" * 40, "joint-fixed")}
+    assert haslamres.submit_task_mismatches(e, "b1", [_method()], human=dict(id="h")) == []
+    _job(world, row, None)
+    stored = {p.parent.name for p in (haslamres.board_dir("b1") / "tasks").glob("*/task.json")}
+    assert stored == {haslamres.exp_task_id(e, "b1", k) for k in KINDS}
+
+
+def test_submit_names_board_kind_and_field_of_a_mismatch(world, monkeypatch):
+    row, e = _setup(world, monkeypatch, "dru_fix")
+    monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.8")     # the host's KiCad moved on
+    got = haslamres.submit_task_mismatches(e, "b1", [_method()])
+    assert len(got) == 2 and all(g.startswith("b1: task mismatch: the job's ") for g in got)
+    assert any("joint-fixed task" in g for g in got) and any("route task" in g for g in got)
+    assert all("kicad: experiment '10.0.7', job '10.0.8'" in g for g in got)
+    monkeypatch.setattr(haslamres, "kicad_version", lambda: None)         # kicad-cli not here: KiCad not compared
+    assert haslamres.submit_task_mismatches(e, "b1", [_method()]) == []
+
+
+def test_exp_submit_refuses_to_queue_anything_on_a_mismatch(world, monkeypatch):
+    """exp submit (and --dry-run) checks every board before writing or queuing a job: one board whose task would not be
+    the experiment's refuses the whole submit."""
+    row, e = _setup(world, monkeypatch, "dru_fix")
+    rows = {"b1": row, "b2": dict(path="boards/b1")}
+    monkeypatch.setattr(haslamres, "corpus_rows", lambda: rows)
+    exp = world.tmp / "store" / "experiments" / "x"
+    exp.mkdir(parents=True)
+    (exp / "boards.txt").write_text("b1\nb2\n")
+    m = _method()
+    e = dict(e, methods=[dict(id=m["id"], name="m")], tier="ladder")
+    monkeypatch.setattr(haslamres, "load_exp", lambda name: e)
+    monkeypatch.setattr(haslamres, "find_method", lambda k: m)
+    monkeypatch.setattr(haslamres, "methods", lambda: {})
+    monkeypatch.setattr(haslamres, "missing", lambda e, bid: [(m["id"], 0)])
+    monkeypatch.setattr(haslamres, "prepare_failed", lambda e, bid: False)
+    monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.8")
+    queued = []
+    monkeypatch.setattr(haslamres.subprocess, "run", lambda *a, **k: queued.append(a))
+    for dry in (True, False):
+        with pytest.raises(SystemExit) as x:
+            haslamres.cmd_exp_submit(SimpleNamespace(name="x", only=None, limit=None, redo=False, dry_run=dry,
+                                                     tier=None, cpu_cap=None, prio=None))
+        msg = str(x.value.code)
+        assert msg.startswith("refused: 4 task(s)") and "nothing queued" in msg
+        assert "b1: task mismatch" in msg and "b2: task mismatch" in msg and "kicad: experiment '10.0.7', job '10.0.8'" in msg
+    assert queued == [] and not list(exp.glob("jobs-*.jsonl"))
