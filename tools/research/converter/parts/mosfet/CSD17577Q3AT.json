@@ -1,0 +1,1603 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSD17577Q3AT",
+ "manufacturer": "Texas Instruments",
+ "class": "mosfet",
+ "status": "research record",
+ "summary": "CSD17577Q3A: 30 V, 5.3 mohm (4.5 V) / 4.0 mohm (10 V) N-channel NexFET in the 3.3 x 3.3 mm SON Q3A (VSONP DNH, 8 pins + drain pad); Qg 13 nC at 4.5 V, Qgd 2.8 nC, Qrr 8.2 nC, RG 1.4 ohm typ. Used as both switches of the LM27402 discrete buck stage. CSD17577Q3AT is the 250-piece 7-inch reel orderable.",
+ "family": "CSD17577Q3A",
+ "variants": [
+  {
+   "mpn": "CSD17577Q3AT",
+   "note": "250 pcs, 7-inch reel (SMALL T&R); package addendum 7-Oct-2025: Active"
+  },
+  {
+   "mpn": "CSD17577Q3A",
+   "note": "2500 pcs, 13-inch reel; same die and package"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf",
+   "revision": "SLPS515A - AUGUST 2014 - REVISED JANUARY 2016 (package option addendum dated 7-Oct-2025)",
+   "retrieved": "2026-12-18",
+   "sha256": "9fb47bb9c9b7eb33b6b6497327cb828480937c30c5f59e66ac53704d3f3fd6f7"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/CSD17577Q3A",
+   "revision": "product page, status ACTIVE, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "e937cf2eca6f1b7d4f3e8ac9c1c92d0ea5a8fb4b5c3870013965bfe29ab22d2b"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLPM139",
+   "revision": "CSD17577Q3A Unencrypted PSpice Model (Rev. B), served as slpm139b.zip; CSD17577Q3A.lib Final 1.00 dated 09/05/2014, refs SLPS515 (August 2014)",
+   "retrieved": "2026-12-18",
+   "sha256": "ed74dd5a61110079c1ee160932bd9fb95a133a590d9e6115cad9af7129171e06",
+   "note": "inner CSD17577Q3A.lib sha256 c9005c860dcb55e2d24b8a3df9c2d2bde20bde9a5062cfae4e299d58003b682f; not committed"
+  }
+ ],
+ "package": {
+  "name": "Q3A (VSONP DNH, SON 3.3 x 3.3 mm, 8 pins + exposed drain pad; outline 4222499/A 12/2015)",
+  "body_mm": [
+   3.0,
+   3.15,
+   0.9
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (exposed thermal pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.55,
+    -0.975,
+    0.6,
+    0.3
+   ],
+   [
+    2,
+    -1.55,
+    -0.325,
+    0.6,
+    0.3
+   ],
+   [
+    3,
+    -1.55,
+    0.325,
+    0.6,
+    0.3
+   ],
+   [
+    4,
+    -1.55,
+    0.975,
+    0.6,
+    0.3
+   ],
+   [
+    5,
+    1.5325,
+    0.975,
+    0.635,
+    0.3
+   ],
+   [
+    6,
+    1.5325,
+    0.325,
+    0.635,
+    0.3
+   ],
+   [
+    7,
+    1.5325,
+    -0.325,
+    0.635,
+    0.3
+   ],
+   [
+    8,
+    1.5325,
+    -0.975,
+    0.635,
+    0.3
+   ],
+   [
+    9,
+    0.3275,
+    0,
+    1.775,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] in land coordinates: midpoints of 2.9-3.1 (x, across the pin rows) and 3.05-3.25 (y), height 0.9 max; lead span 3.1-3.5, pad 1.74+/-0.1 x 2.45+/-0.1 (7.1 Q3A Package Dimensions, p. 8). Lands from 7.2 Q3A Recommended PCB Pattern, p. 9: pins 1-4 4X (0.6) x (0.3) on a column (1.55) left of centre, pitch 0.65 ((0.975) TYP to the outer pins); pins 5-8 (0.635) x (0.3); pad 9 (1.775) x (2.45) with its left edge (0.56) left of centre, so pad 9 abuts the pin 5-8 lands (all drain). Pin 1 at top left, y down; identical to library13 components.CSD17577Q3AT."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "bvdss_V": {
+   "min": 30,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "typ": 1.4,
+   "max": 1.8,
+   "cond": "VDS = VGS, ID 250 uA, TA 25 C",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "rds_on_mohm": {
+   "typ": 5.3,
+   "max": 6.4,
+   "cond": "VGS 4.5 V, ID 10 A, TA 25 C (the LM27402 drives about 4.5 V)",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "rds_on_vgs10V_mohm": {
+   "typ": 4.0,
+   "max": 4.8,
+   "cond": "VGS 10 V, ID 16 A, TA 25 C",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "gfs_S": {
+   "typ": 76,
+   "cond": "VDS 15 V, ID 16 A",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VGS 0 V, VDS 24 V",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "igss_nA": {
+   "max": 100,
+   "cond": "VDS 0 V, VGS 20 V",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "ciss_pF": {
+   "typ": 1780,
+   "max": 2310,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "coss_pF": {
+   "typ": 208,
+   "max": 270,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "crss_pF": {
+   "typ": 79,
+   "max": 103,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "rg_ohm": {
+   "typ": 1.4,
+   "max": 2.8,
+   "cond": "series gate resistance",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qg_nC": {
+   "typ": 13,
+   "max": 17,
+   "cond": "VDS 15 V, ID 16 A, VGS 0 to 4.5 V",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qg_vgs10V_nC": {
+   "typ": 27,
+   "max": 35,
+   "cond": "VDS 15 V, ID 16 A, VGS 0 to 10 V",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qgd_nC": {
+   "typ": 2.8,
+   "cond": "VDS 15 V, ID 16 A",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qgs_nC": {
+   "typ": 5.1,
+   "cond": "VDS 15 V, ID 16 A",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qg_th_nC": {
+   "typ": 2.5,
+   "cond": "VDS 15 V, ID 16 A, charge at Vth",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qoss_nC": {
+   "typ": 6,
+   "cond": "VDS 15 V, VGS 0 V",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "td_on_ns": {
+   "typ": 4,
+   "cond": "VDS 15 V, VGS 10 V, IDS 16 A, RG 0 ohm",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "tr_ns": {
+   "typ": 31,
+   "cond": "VDS 15 V, VGS 10 V, IDS 16 A, RG 0 ohm",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "td_off_ns": {
+   "typ": 20,
+   "cond": "VDS 15 V, VGS 10 V, IDS 16 A, RG 0 ohm",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "tf_ns": {
+   "typ": 4,
+   "cond": "VDS 15 V, VGS 10 V, IDS 16 A, RG 0 ohm",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "ISD 16 A, VGS 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "qrr_nC": {
+   "typ": 8.2,
+   "cond": "VDS 15 V, IF 16 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "trr_ns": {
+   "typ": 8.6,
+   "cond": "VDS 15 V, IF 16 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "5.1 Electrical Characteristics, p. 3"
+  },
+  "id_package_A": {
+   "max": 35,
+   "cond": "continuous, package limited",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "id_silicon_A": {
+   "max": 83,
+   "cond": "continuous, silicon limited, TC 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "id_board_A": {
+   "max": 19,
+   "cond": "continuous, typical RθJA 50 C/W on 1 in2 2-oz Cu, 0.06 in FR4 (note 1)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "idm_A": {
+   "max": 239,
+   "cond": "pulsed, max RθJC 3.0 C/W, pulse <= 100 us, duty <= 1 % (note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "pd_W": {
+   "max": 2.5,
+   "cond": "typical RθJA 50 C/W board (note 1)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "pd_tc25_W": {
+   "max": 53,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "eas_J": {
+   "max": 0.039,
+   "cond": "single pulse, ID 28 A, L 0.1 mH, RG 25 ohm (table value 39 mJ)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "theta_jc_K_W": {
+   "max": 3.0,
+   "cond": "device on a 1 in2 2-oz Cu pad on a 1.5 x 1.5 in, 0.06 in FR4 board; specified by design",
+   "src": "ds",
+   "loc": "5.2 Thermal Information, p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "max": 55,
+   "cond": "1 in2 (6.45 cm2) 2-oz Cu pad on 0.06 in FR4; typ from Absolute Maximum Ratings note 1, max from 5.2",
+   "src": "ds",
+   "loc": "5.2 Thermal Information and Absolute Maximum Ratings note 1"
+  },
+  "theta_ja_min_pad_K_W": {
+   "max": 190,
+   "cond": "minimum pad area of 2-oz Cu",
+   "src": "ds",
+   "loc": "package thermal graphic above 5.3, p. 4"
+  },
+  "vgs_plateau_V": {
+   "typ": 2.7,
+   "cond": "VDS 15 V, ID 16 A; Figure 4 VGS at Qg = Qgs + Qgd/2 = 6.5 nC (the plateau rises from about 2.5 to 2.8 V)",
+   "src": "ds",
+   "loc": "Figure 4, p. 5",
+   "method": "digitized"
+  },
+  "qoss_fig5_nC": {
+   "typ": 5.6,
+   "cond": "integral of the Figure 5 Coss curve from 0 to 15 V (EC: 6 nC)",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "method": "computed"
+  },
+  "eoss_fig5_nJ": {
+   "typ": 30.5,
+   "cond": "integral of Coss*V from 0 to 15 V on the Figure 5 curve (21.5 nJ at 12 V)",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "method": "computed"
+  },
+  "rg_model_ohm": {
+   "typ": 1.8,
+   "cond": "RGG, with 100 pF (cgg) across it (data sheet RG 1.4 typ / 2.8 max)",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "lg_model_nH": {
+   "typ": 2.1,
+   "cond": "LGG gate lead inductance",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "ls_model_nH": {
+   "typ": 0.47,
+   "cond": "LSS source inductance (0.5 ohm RSL in parallel)",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "ld_model_nH": {
+   "typ": 0.05,
+   "cond": "LDD drain inductance",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "rdd_model_mohm": {
+   "typ": 4.237,
+   "cond": "RDD = 0.43 mohm*11.16/1.82 + 1.6 mohm (temperature-dependent RTEMP); plus RSP 0.5 mohm and RDP 0.05 mohm in series with the BSIM3 channel",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "rtemp_tc1_ppm_C": {
+   "typ": 4000,
+   "cond": "RTEMP TC1 4.00e-3 /C, TC2 5.00e-6 /C^2 applied to RDD, RSB, RSS",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "diode_bv_model_V": {
+   "typ": 31,
+   "cond": "body diode DBD BV",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "diode_tt_model_ns": {
+   "typ": 2,
+   "cond": "body diode DBD transit time TT",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  },
+  "diode_cjo_model_pF": {
+   "typ": 570,
+   "cond": "DBD CJO 3500 pF times area factor 1.82/11.16 = 0.163 (VJ 1.0, M 0.625); IS 6.0e-11 A x 0.163, N 1.07, RS 0.25 mohm",
+   "src": "model",
+   "loc": "SLPM139B CSD17577Q3A.lib",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -55.0,
+     0.7545
+    ],
+    [
+     -25.0,
+     0.8374
+    ],
+    [
+     25.0,
+     1.0003
+    ],
+    [
+     75.0,
+     1.1962
+    ],
+    [
+     125.0,
+     1.4194
+    ],
+    [
+     150.0,
+     1.5356
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 16 A; x = case temperature TC; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_vgs10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -55.0,
+     0.7191
+    ],
+    [
+     -25.0,
+     0.8143
+    ],
+    [
+     25.0,
+     1.0003
+    ],
+    [
+     75.0,
+     1.2264
+    ],
+    [
+     125.0,
+     1.4601
+    ],
+    [
+     150.0,
+     1.5953
+    ]
+   ],
+   "cond": "VGS 10 V, ID 16 A; x = case temperature TC; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     1232.0
+    ],
+    [
+     0.5,
+     1062.0
+    ],
+    [
+     1.0,
+     855.4
+    ],
+    [
+     1.5,
+     702.2
+    ],
+    [
+     2.0,
+     591.0
+    ],
+    [
+     2.5,
+     510.0
+    ],
+    [
+     3.0,
+     449.9
+    ],
+    [
+     3.5,
+     407.8
+    ],
+    [
+     4.0,
+     376.6
+    ],
+    [
+     5.0,
+     334.5
+    ],
+    [
+     6.0,
+     307.6
+    ],
+    [
+     7.0,
+     287.5
+    ],
+    [
+     8.0,
+     271.5
+    ],
+    [
+     9.0,
+     259.5
+    ],
+    [
+     10.0,
+     248.3
+    ],
+    [
+     12.0,
+     231.4
+    ],
+    [
+     14.0,
+     218.3
+    ],
+    [
+     15.0,
+     212.3
+    ],
+    [
+     16.0,
+     207.4
+    ],
+    [
+     18.0,
+     198.4
+    ],
+    [
+     20.0,
+     191.3
+    ],
+    [
+     22.0,
+     185.3
+    ],
+    [
+     24.0,
+     179.3
+    ],
+    [
+     25.0,
+     174.3
+    ],
+    [
+     26.0,
+     171.2
+    ],
+    [
+     28.0,
+     167.2
+    ],
+    [
+     30.0,
+     164.2
+    ]
+   ],
+   "cond": "Coss = Cds + Cgd; the figure states no bias or frequency (page note TA 25 C); the EC rows are at VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the log plot frame; about +/-0.3 % of the axis span, i.e. about +/-2 % of value on the 3-decade capacitance axis",
+   "note": "at 15 V the curve reads 212 pF vs EC typ 208"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     2114.0
+    ],
+    [
+     0.5,
+     2054.0
+    ],
+    [
+     1.0,
+     1974.0
+    ],
+    [
+     1.5,
+     1933.0
+    ],
+    [
+     2.0,
+     1913.0
+    ],
+    [
+     2.5,
+     1904.0
+    ],
+    [
+     3.0,
+     1894.0
+    ],
+    [
+     4.0,
+     1883.0
+    ],
+    [
+     5.0,
+     1874.0
+    ],
+    [
+     6.0,
+     1864.0
+    ],
+    [
+     7.0,
+     1853.0
+    ],
+    [
+     8.0,
+     1853.0
+    ],
+    [
+     9.0,
+     1833.0
+    ],
+    [
+     10.0,
+     1833.0
+    ],
+    [
+     12.0,
+     1823.0
+    ],
+    [
+     13.0,
+     1813.0
+    ],
+    [
+     15.0,
+     1794.0
+    ],
+    [
+     16.0,
+     1794.0
+    ],
+    [
+     17.0,
+     1783.0
+    ],
+    [
+     18.5,
+     1773.0
+    ],
+    [
+     20.0,
+     1763.0
+    ],
+    [
+     22.0,
+     1743.0
+    ],
+    [
+     24.0,
+     1734.0
+    ],
+    [
+     25.0,
+     1723.0
+    ],
+    [
+     26.0,
+     1713.0
+    ],
+    [
+     28.0,
+     1693.0
+    ],
+    [
+     30.0,
+     1683.0
+    ]
+   ],
+   "cond": "Ciss = Cgd + Cgs; figure conditions as capacitance_vs_vds",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the log plot frame; about +/-0.3 % of the axis span, i.e. about +/-2 % of value on the 3-decade capacitance axis",
+   "note": "at 15 V the curve reads 1794 pF vs EC typ 1780"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     367.6
+    ],
+    [
+     0.5,
+     303.6
+    ],
+    [
+     1.0,
+     213.4
+    ],
+    [
+     1.5,
+     164.2
+    ],
+    [
+     2.0,
+     132.2
+    ],
+    [
+     2.5,
+     113.2
+    ],
+    [
+     3.0,
+     103.2
+    ],
+    [
+     3.5,
+     96.44
+    ],
+    [
+     4.0,
+     92.86
+    ],
+    [
+     5.0,
+     89.02
+    ],
+    [
+     6.0,
+     87.23
+    ],
+    [
+     7.0,
+     86.05
+    ],
+    [
+     8.0,
+     85.34
+    ],
+    [
+     10.0,
+     84.23
+    ],
+    [
+     12.0,
+     83.71
+    ],
+    [
+     14.5,
+     83.35
+    ],
+    [
+     30.0,
+     83.35
+    ]
+   ],
+   "cond": "Crss = Cgd; figure conditions as capacitance_vs_vds",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the log plot frame; about +/-0.3 % of the axis span, i.e. about +/-2 % of value on the 3-decade capacitance axis",
+   "note": "the vendor trace is a straight flat line from 14.5 to 30 V; at 15 V it reads 83 pF vs EC typ 79"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.052,
+     1.092
+    ],
+    [
+     2.902,
+     1.586
+    ],
+    [
+     3.352,
+     1.812
+    ],
+    [
+     3.952,
+     2.073
+    ],
+    [
+     4.353,
+     2.232
+    ],
+    [
+     4.753,
+     2.382
+    ],
+    [
+     5.153,
+     2.493
+    ],
+    [
+     5.652,
+     2.593
+    ],
+    [
+     6.153,
+     2.652
+    ],
+    [
+     6.552,
+     2.693
+    ],
+    [
+     7.053,
+     2.732
+    ],
+    [
+     7.503,
+     2.782
+    ],
+    [
+     7.952,
+     2.832
+    ],
+    [
+     8.352,
+     2.921
+    ],
+    [
+     8.803,
+     3.032
+    ],
+    [
+     9.403,
+     3.222
+    ],
+    [
+     16.0,
+     5.682
+    ],
+    [
+     18.15,
+     6.472
+    ],
+    [
+     23.3,
+     8.353
+    ],
+    [
+     27.5,
+     9.853
+    ]
+   ],
+   "cond": "VDS 15 V, ID 16 A, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale",
+   "note": "linear interpolation gives 12.8 nC at 4.5 V and about 27.9 nC at 10 V (EC 13 and 27 typ); the last trace vertex (28.6 nC, 10.25 V) lies outside the frame and is omitted"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.9,
+     17.21
+    ],
+    [
+     3.0,
+     13.2
+    ],
+    [
+     3.1,
+     10.9
+    ],
+    [
+     3.2,
+     9.436
+    ],
+    [
+     3.3,
+     8.394
+    ],
+    [
+     3.4,
+     7.665
+    ],
+    [
+     3.5,
+     7.105
+    ],
+    [
+     3.6,
+     6.645
+    ],
+    [
+     3.7,
+     6.305
+    ],
+    [
+     3.8,
+     6.014
+    ],
+    [
+     3.9,
+     5.774
+    ],
+    [
+     4.0,
+     5.574
+    ],
+    [
+     4.5,
+     5.044
+    ],
+    [
+     5.0,
+     4.804
+    ],
+    [
+     5.5,
+     4.625
+    ],
+    [
+     6.0,
+     4.504
+    ],
+    [
+     6.5,
+     4.415
+    ],
+    [
+     7.0,
+     4.325
+    ],
+    [
+     7.5,
+     4.255
+    ],
+    [
+     8.0,
+     4.204
+    ],
+    [
+     8.5,
+     4.164
+    ],
+    [
+     9.0,
+     4.125
+    ],
+    [
+     10.0,
+     4.064
+    ],
+    [
+     11.0,
+     4.026
+    ],
+    [
+     12.0,
+     3.994
+    ],
+    [
+     13.0,
+     3.97
+    ],
+    [
+     14.0,
+     3.951
+    ],
+    [
+     15.0,
+     3.934
+    ],
+    [
+     16.0,
+     3.923
+    ],
+    [
+     17.0,
+     3.912
+    ],
+    [
+     18.0,
+     3.904
+    ],
+    [
+     19.0,
+     3.896
+    ],
+    [
+     20.0,
+     3.891
+    ]
+   ],
+   "cond": "ID 16 A, TC 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale; x rounded to 0.01 V",
+   "note": "trace vertex above the 20-mohm frame (2.86 V) omitted; 4.5 V reads 5.04 mohm at 16 A vs EC 5.3 typ at 10 A"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.8,
+     18.21
+    ],
+    [
+     2.9,
+     15.71
+    ],
+    [
+     3.0,
+     14.11
+    ],
+    [
+     3.1,
+     12.9
+    ],
+    [
+     3.2,
+     12.1
+    ],
+    [
+     3.3,
+     11.4
+    ],
+    [
+     3.4,
+     10.9
+    ],
+    [
+     3.5,
+     10.5
+    ],
+    [
+     3.6,
+     10.21
+    ],
+    [
+     3.7,
+     9.915
+    ],
+    [
+     3.8,
+     9.685
+    ],
+    [
+     3.9,
+     9.464
+    ],
+    [
+     4.0,
+     9.305
+    ],
+    [
+     4.5,
+     8.684
+    ],
+    [
+     5.0,
+     8.296
+    ],
+    [
+     5.5,
+     8.015
+    ],
+    [
+     6.0,
+     7.845
+    ],
+    [
+     6.5,
+     7.705
+    ],
+    [
+     7.0,
+     7.595
+    ],
+    [
+     7.5,
+     7.514
+    ],
+    [
+     8.0,
+     7.435
+    ],
+    [
+     8.5,
+     7.395
+    ],
+    [
+     9.0,
+     7.326
+    ],
+    [
+     10.0,
+     7.265
+    ],
+    [
+     11.0,
+     7.192
+    ],
+    [
+     12.0,
+     7.154
+    ],
+    [
+     13.0,
+     7.117
+    ],
+    [
+     14.0,
+     7.086
+    ],
+    [
+     15.0,
+     7.067
+    ],
+    [
+     16.0,
+     7.036
+    ],
+    [
+     17.0,
+     7.023
+    ],
+    [
+     18.0,
+     7.005
+    ],
+    [
+     19.0,
+     7.005
+    ],
+    [
+     20.0,
+     6.992
+    ]
+   ],
+   "cond": "ID 16 A, TC 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale; x rounded to 0.01 V"
+  },
+  "threshold_vs_temperature": {
+   "x": "temperature_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55.0,
+     1.7574
+    ],
+    [
+     -25.0,
+     1.6304
+    ],
+    [
+     25.0,
+     1.4003
+    ],
+    [
+     75.0,
+     1.1704
+    ],
+    [
+     125.0,
+     0.9293
+    ],
+    [
+     150.0,
+     0.7993
+    ]
+   ],
+   "cond": "ID 250 uA; x = case temperature TC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.4341,
+     0.0001
+    ],
+    [
+     0.5001,
+     0.001
+    ],
+    [
+     0.564,
+     0.01
+    ],
+    [
+     0.628,
+     0.1
+    ],
+    [
+     0.675,
+     0.5
+    ],
+    [
+     0.696,
+     1.0
+    ],
+    [
+     0.7191,
+     2.0
+    ],
+    [
+     0.733,
+     3.0
+    ],
+    [
+     0.7441,
+     4.0
+    ],
+    [
+     0.752,
+     5.0
+    ],
+    [
+     0.76,
+     6.0
+    ],
+    [
+     0.773,
+     8.0
+    ],
+    [
+     0.785,
+     10.0
+    ],
+    [
+     0.808,
+     15.0
+    ],
+    [
+     0.827,
+     20.0
+    ],
+    [
+     0.869,
+     30.0
+    ],
+    [
+     0.9,
+     40.0
+    ],
+    [
+     0.929,
+     50.0
+    ],
+    [
+     0.956,
+     60.0
+    ]
+   ],
+   "cond": "TC 25 C (typical)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 6",
+   "uncertainty": "vector path vertices from the PDF figure; x read at chosen currents on the log current axis; about +/-0.003 V",
+   "note": "trace leaves the 1-V frame above 60 A"
+  },
+  "body_diode_125C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.1821,
+     0.0001
+    ],
+    [
+     0.2651,
+     0.001
+    ],
+    [
+     0.3471,
+     0.01
+    ],
+    [
+     0.4291,
+     0.1
+    ],
+    [
+     0.489,
+     0.5
+    ],
+    [
+     0.5171,
+     1.0
+    ],
+    [
+     0.5481,
+     2.0
+    ],
+    [
+     0.5671,
+     3.0
+    ],
+    [
+     0.5821,
+     4.0
+    ],
+    [
+     0.594,
+     5.0
+    ],
+    [
+     0.6051,
+     6.0
+    ],
+    [
+     0.623,
+     8.0
+    ],
+    [
+     0.6401,
+     10.0
+    ],
+    [
+     0.6721,
+     15.0
+    ],
+    [
+     0.7,
+     20.0
+    ],
+    [
+     0.755,
+     30.0
+    ],
+    [
+     0.8,
+     40.0
+    ],
+    [
+     0.84,
+     50.0
+    ],
+    [
+     0.8781,
+     60.0
+    ],
+    [
+     0.953,
+     80.0
+    ]
+   ],
+   "cond": "TC 125 C (typical)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 6",
+   "uncertainty": "vector path vertices from the PDF figure; x read at chosen currents on the log current axis; about +/-0.003 V"
+  },
+  "drain_current_vs_case_temperature": {
+   "x": "case_temperature_C",
+   "y": "id_max_A",
+   "points": [
+    [
+     -55.0,
+     35.0
+    ],
+    [
+     127.7,
+     35.0
+    ],
+    [
+     130.0,
+     33.17
+    ],
+    [
+     135.0,
+     28.73
+    ],
+    [
+     140.0,
+     23.46
+    ],
+    [
+     145.0,
+     16.59
+    ],
+    [
+     150.0,
+     0.0
+    ]
+   ],
+   "cond": "maximum continuous drain current (package limit 35 A)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "transfer_25C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     2.129,
+     1.02
+    ],
+    [
+     2.21,
+     2.02
+    ],
+    [
+     2.326,
+     5.02
+    ],
+    [
+     2.428,
+     10.02
+    ],
+    [
+     2.54,
+     20.02
+    ],
+    [
+     2.66,
+     40.03
+    ],
+    [
+     2.76,
+     60.02
+    ],
+    [
+     2.85,
+     80.03
+    ],
+    [
+     2.94,
+     100.0
+    ]
+   ],
+   "cond": "VDS 5 V, TC 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 5",
+   "uncertainty": "vector path vertices from the PDF figure; VGS read at chosen currents on the linear 0-100 A axis; about +/-0.01 V",
+   "note": "red trace (TC 25 C); the figure also has 125 C and -55 C traces, not recorded"
+  }
+ },
+ "loss_model": {
+  "expr": "P_cond_W = I_rms_A^2 * 1e-3*r25_mohm*(1 + a1*(Tj_C - 25) + a2*(Tj_C - 25)^2)",
+  "coefficients": {
+   "r25_mohm": 5.3,
+   "a1": 0.003561,
+   "a2": 5.99e-06
+  },
+  "valid": "VGS 4.5 V, Tj -55 to 150 C; r25 is the EC typ at ID 10 A (max 6.4 mohm); a1, a2 fit to Figure 8 (VGS 4.5 V, ID 16 A), max residual 0.0034 of the normalized value",
+  "method": "fit",
+  "src": "ds",
+  "loc": "5.1 RDS(on) row and Figure 8, p. 6",
+  "note": "For VGS 10 V the same fit gives a1 4.019e-3, a2 6.03e-6 (residual 0.010), close to the PSpice model RTEMP TC1 4.0e-3, TC2 5.0e-6. Switching, gate and recovery terms: equations.switching_loss."
+ },
+ "equations": {
+  "switching_loss": {
+   "expr": "LM27402 loss terms with this FET (SNVS615K Eqs. 25-27): P_SW_HS = V_IN*I_OUT*f_SW*(t_r + t_f)/2; P_RR = Q_rr*f_SW*V_IN; P_D = T_deadtime*f_SW*I_OUT*V_FD; P_QG = V_IN*(Q_GHS + Q_GLS)*f_SW. First-order plateau estimate of the transitions: t_r ~ Q_gd*(R_pullup + R_G)/(V_DD - V_pl), t_f ~ Q_gd*(R_pulldown + R_G)/V_pl",
+   "src": "ds",
+   "loc": "5.1 (Qgd, RG, Qrr, VSD), Figure 4 (plateau) and LM27402 SNVS615K 6.5 driver resistances",
+   "check": "VDD 4.5 V, V_pl 2.7 V, Qgd 2.8 nC, RG 1.4 ohm, HG pull-up 1.7 / pull-down 1.2 ohm: t_r ~ 4.8 ns, t_f ~ 2.7 ns (excludes Coss and loop inductance); P_RR at 12 V, 500 kHz = 49 mW",
+   "method": "computed",
+   "note": "Estimate only; the data sheet switching times are at VGS 10 V with RG 0 ohm."
+  },
+  "self_turn_on_ratio": {
+   "expr": "dv/dt gate kick estimate: dV_GS ~ (Crss/Ciss)*dV_DS; Crss/Ciss at 12-15 V from Figure 5",
+   "src": "ds",
+   "loc": "Figure 5, p. 5",
+   "check": "Crss/Ciss = 83.4/1794 = 0.046 at 15 V, so a 12-V switch-node edge couples at most about 0.56 V as a pure capacitive divider (ignores RG and the 1-ohm LG pull-down); Vth is 1.1 V min at 25 C and about 0.8 V typ at TC 150 C (Figure 6)",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLPM139",
+   "kind": "spice",
+   "note": "CSD17577Q3A Unencrypted PSpice Model (Rev. B), zip slpm139b.zip (sha256 ed74dd5a61110079c1ee160932bd9fb95a133a590d9e6115cad9af7129171e06); CSD17577Q3A.lib (sha256 c9005c860dcb55e2d24b8a3df9c2d2bde20bde9a5062cfae4e299d58003b682f) subckt CSD17577Q3A D G S, BSIM3 (LEVEL 7) channel with W = 1.82/0.8*2 um scaling, RGG 1.8 ohm, LGG 2.1 nH, LSS 0.47 nH, LDD 0.05 nH, RDD 4.24 mohm with TC1 4e-3/TC2 5e-6, body diode DBD (IS 6e-11, N 1.07, TT 2 ns, CJO 3500 pF, BV 31, area 0.163) and Cgd diodes DDG1/DDG2. TI as-is disclaimer. Not committed."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLPM215",
+   "kind": "spice",
+   "note": "CSD17577Q3A TINA-TI Spice model listed on the product page; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "Figure 1 (normalized Zth vs pulse width) not digitized."
+  },
+  {
+   "key": "saturation_characteristics",
+   "reason": "Figure 2 (ID vs VDS at VGS 4.5/6/10 V) not recorded; Figure 3 transfer curve at 25 C is."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "Figures 10 and 11 (SOA, single-pulse UIS) not digitized."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr and trr only at IF 16 A, 300 A/us, VDS 15 V; no curve versus current, di/dt or temperature."
+  }
+ ],
+ "notes": [
+  "Product summary table (p. 1) lists Qg(4.5 V) 12 nC and Qgd 2.5 nC, but the 5.1 EC table gives 13 nC typ (17 max) and 2.8 nC; params use the EC table.",
+  "RG: EC 1.4 typ / 2.8 max ohm; the PSpice model uses 1.8 ohm in parallel with 100 pF.",
+  "Figure 5 at 15 V reads Ciss 1794, Coss 212, Crss 83 pF vs EC typ 1780, 208, 79 pF (within about 5 %); integrating the Figure 5 Coss curve gives Qoss 5.6 nC at 15 V vs EC 6 nC.",
+  "With the LM27402 (VDD 4.5 V typ, 4-5 V range) use the 4.5-V rows: RDS(on) 5.3/6.4 mohm at 25 C, about 1.42x at 125 C (Figure 8: 7.5 typ, 9.1 max mohm, computed); Qg 13/17 nC.",
+  "Threshold falls from 1.40 V at TC 25 C to 0.93 V at TC 125 C (Figure 6); the EC min 1.1 V is at TA 25 C only.",
+  "Package and lands agree with library13 components.CSD17577Q3AT (lands, functions S,S,S,G,D,D,D,D,D) and catalog13 components.CSD17577Q3AT (Q3A, 30 V). catalog13 networks.discrete maps Q1 drain (pins 5-9) to VIN and Q2 drain to SW, sources to SW/GND: consistent with the pinout.",
+  "Avalanche energy recorded as eas_J = 0.039 (39 mJ) because mJ is not a schema unit token."
+ ]
+}
