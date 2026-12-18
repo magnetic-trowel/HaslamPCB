@@ -238,7 +238,8 @@ def half_turn(p, k0):
     r0, r1 = p.rots[k0], p.rots[k1]
     same = r0.g_own == r1.g_own and r0.g_board == r1.g_board
     # the same rectangles in another order (a half turn swaps which pad's rectangle comes first)
-    for a, b in ((r0.g_own_rects, r1.g_own_rects), (r0.g_opp, r1.g_opp), (r0.g_boards, r1.g_boards)):
+    for a, b in ((r0.g_own_rects, r1.g_own_rects), (r0.g_opp, r1.g_opp), (r0.g_boards, r1.g_boards),
+                 (r0.g_thru, r1.g_thru)):
         if sorted(tuple(x) for x in (a or ())) != sorted(tuple(x) for x in (b or ())):
             same = False
     return k1, same

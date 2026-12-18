@@ -78,7 +78,13 @@ from .boardfiles import board_path, install_rules, unconnected_ignored
 #     input errors, reported as placement_errors_locked (user decision 2026-11-22)
 # 15: a footprint is named by its ref only where one footprint holds that ref: a violation among parts
 #     that share one (REF**, logos, copied mounting holes) is judged (13 let them stack for free)
-SCORE_VERSION = 15
+# 16: a method is judged on its own violations (user decision 2026-12-17). A violation the task input already has
+#     (its own DRC report: the same type between the same items by uuid, items no allowed change can move apart)
+#     is inherited: left out of errors, errors_by_type, placement errors, clean and legal, and reported as
+#     errors_inherited / errors_by_type_inherited / placement_errors_inherited. shorting_items between items that
+#     carry no net join no two nets and are dropped (netless_shorts). placement_errors_beyond_human: the
+#     method's placement-type errors the human layout does not have, item by item (haslamres legal_h)
+SCORE_VERSION = 16
 # KiCad 10's DRC report stops listing unconnected items at 499 and other violations at 199
 # per type (drc_engine ERROR_LIMIT / EXTENDED_ERROR_LIMIT).
 DRC_UNCONNECTED_CAP = 499
@@ -102,16 +108,69 @@ STRICT_CHECKS = ("shorting_items", "clearance", "hole_clearance", "copper_edge_c
                  "items_not_allowed")
 
 
-def _summarize(report, refs=None):
-    """tools.summarize_drc, plus the error counts split by scope (tools.drc_by_scope, given the board's
-    footprint_refs `refs`): errors_by_type_between (what a placement can change), errors_by_type_within
-    (inside one footprint) and errors_by_type_locked (locked parts only). Every other field is
-    summarize_drc's, unchanged."""
-    d = tools.summarize_drc(report)
-    sc = tools.drc_by_scope(report, refs=refs)
-    d.update(errors_by_type_between=sc["between"], errors_by_type_within=sc["within"],
-             errors_by_type_locked=sc["locked"])
+def _summarize(report, refs=None, base=None, fixed=None, human=None):
+    """tools.summarize_drc of the method's own violations (tools.split_drc against the task input's DRC report
+    `base`, under the caller's rule `fixed`; net-less shorts dropped), plus:
+      errors_by_type_between  own errors a placement can change (tools.drc_by_scope, given the board's
+                              footprint_refs `refs`);
+      errors_by_type_within / errors_by_type_locked   errors inside one footprint / of locked parts only, own
+                              or inherited (what the part or the input is, reported as before);
+      errors_inherited, errors_by_type_inherited, netless_shorts   what was left out (a type the report lists only
+                              up to its cap is never inherited: its unlisted violations may be the method's);
+      errors_by_type_beyond_human, errors_by_type_between_beyond_human   own errors the human layout's DRC
+                              report `human` does not have (None without it).
+    Without base every violation but a net-less short is the method's."""
+    sp = tools.split_drc(report, base, fixed, unsure=_report_capped(report))
+    own = dict(report, violations=sp["own"])
+    d = tools.summarize_drc(own)
+    sc = tools.drc_by_scope(own, refs=refs)
+    every = tools.drc_by_scope(dict(report, violations=sp["own"] + sp["inherited"]), refs=refs)
+    inh = tools.errors_by_type(sp["inherited"])
+    d.update(errors_by_type_between=sc["between"], errors_by_type_within=every["within"],
+             errors_by_type_locked=every["locked"], errors_inherited=sum(inh.values()), errors_by_type_inherited=inh,
+             netless_shorts=sum(tools.errors_by_type(sp["netless"]).values()),
+             errors_by_type_beyond_human=None, errors_by_type_between_beyond_human=None)
+    if human is not None:
+        beyond = tools.unmatched_errors(sp["own"], human)
+        d.update(errors_by_type_beyond_human=tools.errors_by_type(beyond),
+                 errors_by_type_between_beyond_human=tools.drc_by_scope(dict(violations=beyond), refs=refs)["between"])
     return d
+
+
+def _report_capped(report):
+    """Types a DRC report lists only up to its cap (DRC_TYPE_CAPS, any severity): the report may leave some out."""
+    n = {}
+    for v in report.get("violations", []):
+        n[v.get("type")] = n.get(v.get("type"), 0) + 1
+    return {t for t, c in n.items() if c in DRC_TYPE_CAPS}
+
+
+def _placement_types(by):
+    return None if by is None else {k: v for k, v in by.items() if k in PLACEMENT_ERROR_TYPES}
+
+
+def inherited_from(input_board, rigid, human_board=None):
+    """What a scored board's violations are compared with (score 16): the task input board it was made from (its DRC
+    report: drc.json beside it, written by prepare), whether only rigid violations (tools.rigid_violation) can be
+    inherited (tasks that move parts) or every matched one (route tasks: the placement is the input's, checked by
+    integrity), and the human layout's board (its drc.json) for placement_errors_beyond_human."""
+    return dict(board=Path(input_board), rigid=rigid, human=Path(human_board) if human_board else None)
+
+
+def _report_beside(board, scoring_dir, tag):
+    """The DRC report of a task board: drc.json beside it (prepare writes it with the board), else measured now."""
+    p = Path(board).parent / "drc.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    return tools.run_drc(board, Path(scoring_dir) / f"{tag}-drc.json")
+
+
+def _base_args(base, scoring_dir, refs):
+    if base is None:
+        return {}
+    fixed = (lambda v: tools.rigid_violation(v, refs)) if base["rigid"] else None
+    return dict(base=_report_beside(base["board"], scoring_dir, "input"), fixed=fixed,
+                human=_report_beside(base["human"], scoring_dir, "human") if base["human"] else None)
 
 
 def placement_errors(drc):
@@ -144,27 +203,88 @@ def footprint_refs(stats):
     return refs
 
 
-def _strict_drc(staged, scoring_dir, drc):
-    """DRC summary under the fixed-severity profile: `drc` itself when the staged board's project
-    downgrades none of STRICT_CHECKS, else a second DRC of a copy whose project has them all at
-    error (the board is not re-saved; only the copy's .kicad_pro changes)."""
-    pro = Path(staged).with_suffix(".kicad_pro")
+def _strict_profile(board):
+    """(project dict, its rule severities, the STRICT_CHECKS the board's project downgrades)."""
+    pro = Path(board).with_suffix(".kicad_pro")
     try:
         d = json.loads(pro.read_text(encoding="utf-8", errors="replace")) if pro.exists() else {}
     except ValueError:
         d = {}
     rs = ((d.get("board") or {}).get("design_settings") or {}).get("rule_severities") or {}
-    down = [c for c in STRICT_CHECKS if rs.get(c, "error") != "error"]
-    if not down:
-        return drc, []
-    sdir = _fresh_dir(Path(scoring_dir) / "strict")
+    return d, rs, [c for c in STRICT_CHECKS if rs.get(c, "error") != "error"]
+
+
+def _strict_report(board, sdir):
+    """DRC report of a copy of `board` in sdir whose project has every STRICT_CHECKS check at error (the board is not
+    re-saved; only the copy's .kicad_pro changes)."""
+    d, rs, down = _strict_profile(board)
+    sdir = _fresh_dir(sdir)
     sb = board_path(sdir)
-    shutil.copy2(staged, sb)
-    install_rules(Path(staged).parent, sdir)
+    shutil.copy2(board, sb)
+    install_rules(Path(board).parent, sdir)
     for c in down:
         rs[c] = "error"
     sb.with_suffix(".kicad_pro").write_text(json.dumps(d, indent=2))
-    return _summarize(tools.run_drc(sb, sdir / "drc.json"), drc.get("_refs")), down
+    return tools.run_drc(sb, sdir / "drc.json")
+
+
+def _strict_input_report(board, scoring_dir):
+    """The task input's DRC report under the fixed-severity profile, which a strict DRC's inherited violations are
+    matched against (a check the project ignores is not in the input's own report). Cached beside the input as
+    drc-strict.json: every output of the task shares it."""
+    cache = Path(board).parent / "drc-strict.json"
+    if cache.exists():
+        return json.loads(cache.read_text())
+    rep = _strict_report(board, Path(scoring_dir) / "strict-input")
+    tmp = Path(f"{cache}.{os.getpid()}.{threading.get_ident()}")
+    try:
+        tmp.write_text(json.dumps(rep))
+        os.replace(tmp, cache)  # atomic: arms scoring the same board at once
+    except OSError:
+        pass                    # a read-only task: measured again next time
+    return rep
+
+
+def blocking_errors(report, refs):
+    """{type: n} of a task input's error-level violations that keep every method from `clean` (score 16): no placement
+    can change them (tools.rigid_violation) and the scorer cannot inherit them, because an item has no uuid or their
+    type fills the DRC report's cap (the input's and the output's capped lists need not hold the same violations).
+    Net-less shorts are no errors."""
+    errs = tools.split_drc(report)["own"]
+    counts, out = tools.errors_by_type(errs), {}
+    for v in errs:
+        if v.get("severity") != "error" or not tools.rigid_violation(v, refs):
+            continue
+        if tools.violation_key(v) is None or counts.get(v["type"]) in DRC_TYPE_CAPS:
+            out[v["type"]] = out.get(v["type"], 0) + 1
+    return out
+
+
+def input_drc_record(input_board, scoring_dir):
+    """What the scorer judges a task's outputs against, for storing with the task so a later judgment needs no KiCad:
+    the input's DRC report, its strict-profile report (None when the project downgrades no STRICT_CHECKS check), its
+    footprint refs (footprint_refs) and blocking_errors."""
+    refs = footprint_refs(tools.run_ops("stats", input_board))
+    rep = _report_beside(input_board, scoring_dir, "input")
+    strict = _strict_input_report(input_board, scoring_dir) if _strict_profile(input_board)[2] else None
+    return dict(score_version=SCORE_VERSION, refs=refs, report=rep, strict_report=strict,
+                blocking=blocking_errors(rep, refs))
+
+
+def _strict_drc(staged, scoring_dir, drc):
+    """DRC summary under the fixed-severity profile: `drc` itself when the staged board's project
+    downgrades none of STRICT_CHECKS, else a second DRC of a copy whose project has them all at
+    error, judged against the task input under the same profile (score 16)."""
+    down = _strict_profile(staged)[2]
+    if not down:
+        return drc, []
+    rep = _strict_report(staged, Path(scoring_dir) / "strict")
+    base = drc.get("_base")
+    args = {}
+    if base is not None:
+        args = _base_args(dict(base, human=None), scoring_dir, drc.get("_refs"))
+        args["base"] = _strict_input_report(base["board"], scoring_dir)
+    return _summarize(rep, drc.get("_refs"), **args), down
 
 
 def _strict_fields(staged, scoring_dir, drc):
@@ -228,11 +348,12 @@ def _capped_types(drc):
     return sorted(t for t, n in drc["errors_by_type"].items() if n in DRC_TYPE_CAPS)
 
 
-def _measure(staged, scoring_dir):
+def _measure(staged, scoring_dir, base=None):
+    """(stats, DRC summary) of a staged board; base (inherited_from): what its violations are compared with."""
     st = tools.run_ops("stats", staged)
     refs = footprint_refs(st)
-    drc = _summarize(tools.run_drc(staged, Path(scoring_dir) / "drc.json"), refs)
-    drc["_refs"] = refs
+    drc = _summarize(tools.run_drc(staged, Path(scoring_dir) / "drc.json"), refs, **_base_args(base, scoring_dir, refs))
+    drc["_refs"], drc["_base"] = refs, base
     (Path(scoring_dir) / "stats.json").write_text(json.dumps(st, indent=1))  # full KiCad statistics
     return st, drc
 
@@ -248,14 +369,15 @@ def _copy_fields(tr, allow_copy):
 
 
 def score_routing(output_board, input_board, input_stats, start_unconnected, ref_stats,
-                  rules_dir, scoring_dir, reference_board=None, allow_copy=False, allow_zones=False):
+                  rules_dir, scoring_dir, reference_board=None, allow_copy=False, allow_zones=False, base=None):
     """Score a routed board against its unrouted input and the human reference. allow_zones:
-    the method may add copper zones and set pads' zone connection (route tasks)."""
+    the method may add copper zones and set pads' zone connection (route tasks). base (inherited_from):
+    the task input whose violations are inherited, not the method's."""
     staged, tr = _rebuild("transplant-routing", output_board, input_board, rules_dir, scoring_dir,
                           reference_board, flags=("--zones",) if allow_zones else ())
     if not tr.get("loadable"):
         return _unloadable(tr, clean=False, completion=0.0)
-    st, drc = _measure(staged, scoring_dir)
+    st, drc = _measure(staged, scoring_dir, base)
     unconnected, out_capped = _uncapped(staged, drc["unconnected"])
     start, start_capped = _uncapped(input_board, start_unconnected,
                                     cache=Path(input_board).parent / "unconnected.json")
@@ -286,6 +408,9 @@ def score_routing(output_board, input_board, input_stats, start_unconnected, ref
         unconnected_capped=out_capped or start_capped, drc_capped=_capped_types(drc),
         errors=drc["errors"], warnings=drc["warnings"],
         errors_by_type=drc["errors_by_type"],
+        errors_inherited=drc["errors_inherited"], errors_by_type_inherited=drc["errors_by_type_inherited"],
+        netless_shorts=drc["netless_shorts"],
+        placement_errors_beyond_human=_placement_types(drc["errors_by_type_beyond_human"]),
         track_length_mm=st["track_length_mm"], vias=st["vias"],
         wl_ratio=round(st["track_length_mm"] / ref_wl, 4) if ref_wl else None,
         via_delta=st["vias"] - ref_stats.get("vias", 0),
@@ -296,11 +421,12 @@ def score_routing(output_board, input_board, input_stats, start_unconnected, ref
 def score_route_task(task_dir, output_board, scoring_dir, record, allow_copy=False):
     task_dir = Path(task_dir)
     t = record["tasks"]["route"]
-    return score_routing(output_board, board_path(task_dir / "route" / "input"), t["input_stats"],
+    inp, ref = board_path(task_dir / "route" / "input"), board_path(task_dir / "reference")
+    return score_routing(output_board, inp, t["input_stats"],
                          t["input_drc"]["unconnected"], record["reference"]["stats"],
                          task_dir / "reference", scoring_dir,
-                         reference_board=board_path(task_dir / "reference"), allow_copy=allow_copy,
-                         allow_zones=True)
+                         reference_board=ref, allow_copy=allow_copy,
+                         allow_zones=True, base=inherited_from(inp, rigid=False, human_board=ref))
 
 
 def score_place_task(task_dir, placed_board, scoring_dir, record, allow_copy=False, kind="place"):
@@ -309,11 +435,11 @@ def score_place_task(task_dir, placed_board, scoring_dir, record, allow_copy=Fal
     the rebuilt board itself is board.kicad_pcb in scoring_dir. kind: the place task
     (place or place-fixed) whose input and record the output is judged against."""
     task_dir = Path(task_dir)
-    staged, tr = _rebuild("transplant-placement", placed_board, board_path(task_dir / kind / "input"),
-                          task_dir / "reference", scoring_dir, board_path(task_dir / "reference"))
+    inp, ref = board_path(task_dir / kind / "input"), board_path(task_dir / "reference")
+    staged, tr = _rebuild("transplant-placement", placed_board, inp, task_dir / "reference", scoring_dir, ref)
     if not tr.get("loadable"):
         return _unloadable(tr, legal=False), None
-    st, drc = _measure(staged, scoring_dir)
+    st, drc = _measure(staged, scoring_dir, inherited_from(inp, rigid=True, human_board=ref))
     tin = record["tasks"][kind]["input_stats"]
     foreign = tr["foreign"]
     integrity = dict(
@@ -335,7 +461,9 @@ def score_place_task(task_dir, placed_board, scoring_dir, record, allow_copy=Fal
         legal_strict=valid and outside == 0 and not place_errors and not place_errors_strict,
         placement_errors_strict=place_errors_strict, strict_promoted=strict["strict_promoted"],
         outside=outside, placement_errors=place_errors, placement_errors_library=library_errors(drc),
-        placement_errors_locked=locked_errors(drc),
+        placement_errors_locked=locked_errors(drc), placement_errors_inherited=_placement_types(drc["errors_by_type_inherited"]),
+        placement_errors_beyond_human=_placement_types(drc["errors_by_type_between_beyond_human"]),
+        netless_shorts=drc["netless_shorts"],
         hpwl_mm=st["hpwl_mm"],
         hpwl_ratio=round(st["hpwl_mm"] / ref["hpwl_mm"], 4) if ref["hpwl_mm"] else None,
         unconnected=_uncapped(staged, drc["unconnected"])[0], drc_unconnected=drc["unconnected"],
@@ -353,11 +481,13 @@ def score_joint_task(task_dir, output_board, scoring_dir, record, allow_copy=Fal
     task_dir, scoring_dir = Path(task_dir), Path(scoring_dir)
     ref_board = board_path(task_dir / "reference")
     placed_dir = scoring_dir / "placement"
-    staged_p, tp = _rebuild("transplant-placement", output_board, board_path(task_dir / input_kind / "input"),
+    inp = board_path(task_dir / input_kind / "input")
+    base = inherited_from(inp, rigid=True, human_board=ref_board)   # parts move: only rigid violations are inherited
+    staged_p, tp = _rebuild("transplant-placement", output_board, inp,
                             task_dir / "reference", placed_dir, ref_board, flags=("--zones",))
     if not tp.get("loadable"):
         return _unloadable(tp, clean=False, legal=False, completion=0.0)
-    pst, pdrc = _measure(staged_p, placed_dir)
+    pst, pdrc = _measure(staged_p, placed_dir, base)
     start, _ = _uncapped(staged_p, pdrc["unconnected"], cache=placed_dir / "unconnected.json")
     tin = record["tasks"][input_kind]["input_stats"]
     place_integrity = dict(
@@ -367,7 +497,8 @@ def score_joint_task(task_dir, output_board, scoring_dir, record, allow_copy=Fal
         untouched=tp["foreign"]["count"] == 0,
     )
     s = score_routing(output_board, staged_p, pst, start, record["reference"]["stats"], task_dir / "reference",
-                      scoring_dir / "routing", reference_board=ref_board, allow_copy=allow_copy, allow_zones=True)
+                      scoring_dir / "routing", reference_board=ref_board, allow_copy=allow_copy, allow_zones=True,
+                      base=base)
     if not s.get("valid") and s.get("integrity", {}).get("loadable") is False:
         return s
     outside = outside_count(pst["placement"], record["reference"].get("pads_outside", {}))
@@ -386,6 +517,9 @@ def score_joint_task(task_dir, output_board, scoring_dir, record, allow_copy=Fal
         locked_moved=tp["locked_moved"], valid=valid, legal=legal, outside=outside,
         placement_errors=place_errors, placement_errors_library=library_errors(pdrc),
         placement_errors_locked=locked_errors(pdrc), hpwl_mm=pst["hpwl_mm"],
+        placement_errors_inherited=_placement_types(pdrc["errors_by_type_inherited"]),
+        placement_errors_beyond_human=_placement_types(pdrc["errors_by_type_between_beyond_human"]),
+        place_netless_shorts=pdrc["netless_shorts"],
         hpwl_ratio=round(pst["hpwl_mm"] / ref["hpwl_mm"], 4) if ref["hpwl_mm"] else None,
         clean=legal and s["unconnected"] == 0 and s["errors"] == 0,
         legal_strict=legal_strict, placement_errors_strict=place_errors_strict,

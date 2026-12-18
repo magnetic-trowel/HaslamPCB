@@ -146,7 +146,7 @@ Ids are the [bme280-array friction log](../../../tools/research/llm-design/desig
 4. Smoke one seed per arm, read `blocked:` lines and the DRC by type, fix, then run the campaign.
 5. Keep failed runs: a new run directory per round; the old boards reproduce the bugs (the stuck last-mile call was replayed from its saved board in 18 s).
 6. A router's log is not a score: judge the re-opened board with `kicad-cli` and the physics evaluator, every arm the same way.
-7. A haslam fix a design run exposes is tested as its own experiment: a branch off the weekly baseline tag with that one change, `PLAN.md` in `$HASLAM_RESULTS/experiments/<name>/`, then `haslamres sprint` against the stored control, or the mechanism suite of what it changes (`docs/topics/verification/experiment-tiers.md`). Re-check the bug on the tag first: two of the four solar-small haslam bugs (the last-mile loop, its undercharge) were already fixed there.
+7. A haslam fix a design run exposes is tested as its own experiment: a branch off current main with that one change, `PLAN.md` in `$HASLAM_RESULTS/experiments/<name>/`, then `haslamres sprint` against main's control, or the mechanism suite of what it changes (`docs/topics/verification/experiment-tiers.md`). Re-check the bug on main first: two of the four solar-small haslam bugs (the last-mile loop, its undercharge) were already fixed there.
 8. Score every arm under the same intent file and check the evaluation is complete (`haslam.intent status`: `complete`, `why_incomplete`) before reading its tiers: an incomplete one prices none of the terms its missing sources feed.
 
 ## Sources

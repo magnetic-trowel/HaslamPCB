@@ -210,7 +210,7 @@ def test_macro_members_may_sit_in_different_cover_rectangles():
     from haslam.place.cpsat import Item, _rects_of, allowed_boxes
 
     def part(w, h):
-        r = NS(g_own_rects=((0, w, 0, h),), g_own=(0, w, 0, h), g_opp=(), g_boards=((0, w, 0, h),),
+        r = NS(g_own_rects=((0, w, 0, h),), g_own=(0, w, 0, h), g_opp=(), g_boards=((0, w, 0, h),), g_thru=(),
                g_board=(0, w, 0, h))
         return NS(rots=[r], s=1)
     # an L: a wide bottom bar and a tall left bar (cover rectangles i0, i1, j0, j1)

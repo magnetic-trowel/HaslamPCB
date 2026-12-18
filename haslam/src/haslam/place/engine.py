@@ -1220,6 +1220,14 @@ def build(ann, hash_cap=None):
             # the courtyard box inside the part's hard keep-in: its own table, 1 + kt
             brd_list.append([tuple(p.rots[min(k, nk - 1)].g_kin) + (1 + kt,) for k in range(NR)])
             nb_ += 1
+        if getattr(p, "movable", True):
+            # drilled pads and via sites off other nets' inner copper (Problem._inner_copper): table
+            # 1 + (number of keep-ins) + t
+            nkin = len(getattr(P, "kin_tabs", ()))
+            for m in range(len(p.rots[0].g_thru)):
+                brd_list.append([tuple(p.rots[min(k, nk - 1)].g_thru[m][:4]) + (1 + nkin + p.rots[min(k, nk - 1)].g_thru[m][4],)
+                                 for k in range(NR)])
+                nb_ += 1
         opp_ptr[p.i + 1] = opp_ptr[p.i] + no
         brd_ptr[p.i + 1] = brd_ptr[p.i] + nb_
     opp_r = np.array(opp_list, np.int64).reshape(-1, NR, 4) if opp_list else np.zeros((0, NR, 4), np.int64)
@@ -1417,7 +1425,8 @@ def build(ann, hash_cap=None):
         own=own, gbrd=gbrd, opp_ptr=opp_ptr, opp_r=opp_r, brd_ptr=brd_ptr, brd_r=brd_r,
         part_r0=part_r0, part_rn=part_rn, r_box=r_box, r_side=r_side, r_owner=r_owner,
         r_span=np.zeros((R + nob, 4), np.int64), r_seen=np.zeros(R + nob, np.int64), hcnt=hcnt, hids=hids,
-        SO=np.ascontiguousarray(np.stack([P.sat_out] + list(getattr(P, "kin_tabs", ()))).astype(np.int64)),
+        SO=np.ascontiguousarray(np.stack([P.sat_out] + list(getattr(P, "kin_tabs", ())) +
+                                         list(getattr(P, "thru_tabs", ()))).astype(np.int64)),
         pin_part=np.array(pin_part, np.int64), part_pin_ptr=part_pin_ptr, pin_off=pin_off, px=px, py=py,
         net_ptr=net_ptr, net_pins=np.array(net_pins, np.int64), w=w, frozen=frozen,
         part_net_ptr=part_net_ptr, part_nets=np.array(part_nets, np.int64), nb=np.zeros((max(1, len(nets)), 4)),
