@@ -87,14 +87,17 @@ COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 
 # What finish needs as a stage budget of its own (`need`), per part and for the gate: rows (coef, feature, exponent,
-# q) of haslam.budget's stage-need form (as joint.stages.PC_NEED): coef * pads ** exponent seconds is the fit, q the
+# q) of haslam.budget's stage-need form: coef * pads ** exponent seconds is the fit, q the
 # 95th percentile of measured / fit. Fitted 2026-12-17 on the 267 bridge runs with finish of 2026-12-05..17 (35-795
 # pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
 # and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
 # its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
-# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted.
+# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
+# finish does before its first part (staging the input, the estimate, the journal): the report's total less every
+# timed stage, on the same 267 runs (median 0.0 s, 95th percentile 0.1 s, at most 0.2 s of counted work); the parts'
+# rows do not include it (a part's seconds start at that part), so need() adds it.
 NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57), power=(1.442, "pads", 0.304, 2.17),
-            gate=(1.096, "pads", 0.373, 17.33))
+            gate=(1.096, "pads", 0.373, 17.33), setup=(0.0907, "pads", 0.024, 1.00))
 
 
 def safety_margin(board_path):
@@ -134,7 +137,7 @@ def need(board_path, parts=PARTS):
     the margin it keeps below its budget (safety_margin, one DRC), so a caller gives it a budget of its own instead of
     the time another stage left."""
     pads = size_of(board_path)["pads"]
-    work = sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    work = part_need("setup", pads) + sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
     return math.ceil((work + safety_margin(board_path)) * 10) / 10       # up: a budget of need() starts every part
 
 
@@ -318,17 +321,15 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         jr = J.Journal(staged.read_text(encoding="utf-8"),
                        margin=o["margin"] if o["margin"] is not None else J.clearance_margin(project))
         cur = staged
-        # each part starts when what is left below the margin holds its fitted need and the gate's (part_need: the
-        # rows need() sums, so a caller that gave finish its need() never sees a part skipped for time). The rows were
-        # fitted on the parts and the gate alone: the setup above (staging, the estimate) is not held against the
-        # parts' test (finish-budget-5: joint power copper given exactly need() was skipped at "493 s left, 493 s
-        # estimated", short by the setup's fraction of a second)
+        # each part starts when what is left below the margin, after the setup above, holds its fitted need and the
+        # gate's (part_need: the rows need() sums with the setup's own, so a caller that gave finish its need() never
+        # sees a part skipped for time; finish-budget-5: joint power copper given a need without the setup was
+        # skipped at "493 s left, 493 s estimated")
         pads = size_of(staged)["pads"]
         gate_need = part_need("gate", pads)
-        setup = clock_now() - t0
         for part in o["parts"]:
             need = part_need(part, pads) + gate_need
-            if left() + setup < need:
+            if left() < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
                 log(f"[finish] {part}: skipped ({rep['parts']['skipped'][part]})")

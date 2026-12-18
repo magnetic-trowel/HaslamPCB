@@ -621,9 +621,9 @@ def test_the_joint_loops_power_copper_gets_finishs_own_need(tmp_path):
 
 
 def test_a_budget_of_need_starts_the_part_however_long_the_setup_took(tmp_path, monkeypatch):
-    """finish-budget-5: the joint loop gave power copper exactly need(board, ("power",)) and finish skipped it at
-    "493 s left, 493 s estimated": its setup (staging) had used a fraction of a second. The fitted needs cover the
-    parts and the gate, so the setup is not held against the parts' test."""
+    """finish-budget-5: the joint loop gave power copper a need without finish's setup, and finish skipped it at
+    "493 s left, 493 s estimated": staging had used a fraction of a second. need() now includes the setup's own fitted
+    need, so a budget of need() covers setup and part. (The sleep stands for a setup at its fitted need.)"""
     import time as _t
     from haslam.route import finish, drc
     src = tmp_path / "in.kicad_pcb"
@@ -641,7 +641,7 @@ def test_a_budget_of_need_starts_the_part_however_long_the_setup_took(tmp_path, 
     def slow_stage(*a, **k):
         if first[0]:
             first[0] = False
-            _t.sleep(1.0)
+            _t.sleep(finish.part_need("setup", 1))
         return stage(*a, **k)
     monkeypatch.setattr(drc, "stage_board", slow_stage)
 
