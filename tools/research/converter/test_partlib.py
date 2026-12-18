@@ -98,6 +98,23 @@ class PartLib(unittest.TestCase):
         self.assertIn('| –/31.5/34.7 |',row)
         recs = list(partlib.records().values())
         self.assertEqual(partlib.index(recs).count('\n| `'),len(recs))
+        width = None
+        for line in partlib.index(recs).splitlines():
+            if line.startswith('| MPN'):
+                width = line.count('|')
+            elif line.startswith('|'):
+                self.assertEqual(line.count('|'),width,line)
+
+    def test_topology(self):
+        for summary,kind in (
+                ('4.5-28 V input, 3 A synchronous buck converter with integrated switches','sync buck'),
+                ('2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated switch','async boost'),
+                ('18 V, 5 A monolithic four-switch buck-boost converter','sync buck-boost'),
+                ('Asynchronous boost/SEPIC/inverting current-mode converter with internal switch','async boost/SEPIC/inverting'),
+                ('3-20 V input synchronous buck controller, voltage mode','sync buck controller'),
+                ('4-36 V input, 2.5 A non-synchronous step-down regulator with internal P-channel DMOS','async buck'),
+                ('3-40 V input bipolar DC-DC converter control circuit, buck/boost/inverting','async buck/boost/inverting')):
+            self.assertEqual(partlib.topology(summary),kind,summary)
 
     def test_duplicate_keys_and_nan_rejected(self):
         with tempfile.TemporaryDirectory() as d:
