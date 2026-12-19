@@ -1,0 +1,677 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX17504ATP+T",
+ "manufacturer": "Analog Devices (Maxim Integrated)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MAX17504: 4.5-60 V input, 3.5 A synchronous monolithic buck (165 mohm high-side / 80 mohm low-side NMOS typ), peak current mode with internal compensation, 100 kHz-2.2 MHz by RT (500 kHz with RT open), VFB 0.9 V, PWM/PFM/DCM by MODE, hiccup current limit; 20-pin 5 x 5 mm TQFN-EP.",
+ "family": "MAX17504 / MAX17504S (S: lower minimum on-time 55/80 ns for higher frequency); siblings MAX17501/2/3/5/6 cover other currents in the same family",
+ "variants": [
+  {
+   "mpn": "MAX17504ATP+T",
+   "note": "20 TQFN-EP 5x5 (T2055+4), tape and reel"
+  },
+  {
+   "mpn": "MAX17504ATP+",
+   "note": "same, tube/tray"
+  },
+  {
+   "mpn": "MAX17504SATP+",
+   "note": "MAX17504S: tON(MIN) 55 typ / 80 max ns instead of 135 ns max"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/252d26e03dfc07f737d43602661bb9b0.pdf?productCode=C516781",
+   "revision": "19-6844; Rev 3; 5/17 (MAX17504, Maxim Integrated), 26 pages",
+   "retrieved": "2026-12-18",
+   "sha256": "501033d8a0586d7b09d48469460c6b1584cf621dc64e83e1780c11de93b56c51",
+   "note": "LCSC mirror (PDFium re-render, 2020) linked from the LCSC product page of C516781; www.analog.com reset every HTTP/2 stream from this host on 2026-12-18. A later ADI revision was not checked."
+  },
+  {
+   "id": "lcsc",
+   "kind": "web",
+   "url": "https://www.lcsc.com/product-detail/C516781.html",
+   "revision": "LCSC product page C516781, viewed 2026-12-18 (used only for the datasheet link)",
+   "retrieved": "2026-12-18",
+   "sha256": "4a14a10cd138f856763f65a2fb82d146e99012136e0e3c6338e60e7b0145a5e8"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C516781",
+   "revision": "JLCPCB assembly parts search, keyword MAX1750, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "7d1ef1803e176e99c77e5616056f2e7b63a121670d75179652f460cab030b9c9",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"MAX1750\""
+  }
+ ],
+ "package": {
+  "name": "20 TQFN-EP 5 mm x 5 mm (package code T2055+4, outline 21-0140, land pattern 90-0009)",
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "RESET (open drain)",
+   "6": "SYNC",
+   "7": "SS",
+   "8": "CF (capacitor C6 to FB when fSW < 500 kHz)",
+   "9": "FB",
+   "10": "RT (open: 500 kHz)",
+   "11": "MODE (GND: PWM; open: PFM; VCC: DCM)",
+   "12": "VCC (5 V LDO, 2.2 uF to SGND)",
+   "13": "SGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "LX",
+   "18": "LX",
+   "19": "LX",
+   "20": "BST (0.1 uF to LX)",
+   "21": "EP exposed pad (connect to SGND; thermal vias)"
+  },
+  "src": "ds",
+  "loc": "p. 2 Package Information; p. 15-16 Pin Description (EP numbered 21 here); outline 21-0140 and land pattern 90-0009 are not in the data sheet"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 60,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, Input Voltage Range"
+  },
+  "vin_abs_max_V": {
+   "max": 65,
+   "cond": "VIN to PGND, EN/UVLO to SGND",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "bst_lx_abs_max_V": {
+   "max": 6.5,
+   "cond": "BST to LX; FB, CF, RESET, SS, MODE, SYNC, RT, VCC to SGND also 6.5 V",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "lx_rms_abs_max_A": {
+   "max": 5.6,
+   "cond": "LX total RMS current (+/-5.6 A)",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_range_V": {
+   "min": 0.9,
+   "cond": "output 0.9 V to 90 % of VIN",
+   "src": "ds",
+   "loc": "p. 1 General Description",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3.5,
+   "cond": "delivers up to 3.5 A over temperature",
+   "src": "ds",
+   "loc": "p. 1 Benefits and Features",
+   "method": "text"
+  },
+  "shutdown_uA": {
+   "typ": 2.8,
+   "max": 4.5,
+   "cond": "VEN/UVLO = 0 V",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IIN-SH"
+  },
+  "quiescent_uA": {
+   "typ": 118,
+   "cond": "IQ_PFM: VFB = 1 V (not switching), MODE = RT = open",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IQ_PFM"
+  },
+  "quiescent_pfm_alt_uA": {
+   "typ": 162,
+   "cond": "IQ_PFM second row: VFB = 1 V, MODE = open (RT 40.2 kohm per table header)",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IQ_PFM"
+  },
+  "quiescent_dcm_mA": {
+   "typ": 1.16,
+   "max": 1.8,
+   "cond": "DCM mode, VLX = 0.1 V",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IQ_DCM"
+  },
+  "quiescent_pwm_mA": {
+   "typ": 9.5,
+   "cond": "normal switching, fSW 500 kHz, VFB 0.8 V",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IQ_PWM"
+  },
+  "en_rising_V": {
+   "min": 1.19,
+   "typ": 1.215,
+   "max": 1.24,
+   "cond": "VEN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, VENR"
+  },
+  "en_falling_V": {
+   "min": 1.068,
+   "typ": 1.09,
+   "max": 1.111,
+   "cond": "VEN/UVLO falling",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, VENF"
+  },
+  "en_leakage_nA": {
+   "min": -50,
+   "typ": 0,
+   "max": 50,
+   "cond": "VEN/UVLO = 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "vcc_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "6 V < VIN < 60 V, IVCC 1 mA; 1 mA <= IVCC <= 25 mA",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, VCC"
+  },
+  "vcc_current_limit_mA": {
+   "min": 26.5,
+   "typ": 54,
+   "max": 100,
+   "cond": "VCC 4.3 V, VIN 6 V",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "vcc_dropout_V": {
+   "min": 4.2,
+   "cond": "VIN 4.5 V, IVCC 20 mA (VCC output)",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "vcc_uvlo_rising_V": {
+   "min": 4.05,
+   "typ": 4.2,
+   "max": 4.3,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "vcc_uvlo_falling_V": {
+   "min": 3.65,
+   "typ": 3.8,
+   "max": 3.9,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 165,
+   "max": 325,
+   "cond": "ILX 0.3 A, TA -40..125 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, RDS-ONH"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80,
+   "max": 150,
+   "cond": "ILX 0.3 A, TA -40..125 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, RDS-ONL"
+  },
+  "lx_leakage_uA": {
+   "min": -2,
+   "max": 2,
+   "cond": "VLX = VIN - 1 V and VPGND + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "soft_start_uA": {
+   "min": 4.7,
+   "typ": 5,
+   "max": 5.3,
+   "cond": "VSS 0.5 V",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, ISS"
+  },
+  "reference_V": {
+   "min": 0.89,
+   "typ": 0.9,
+   "max": 0.91,
+   "cond": "FB regulation, MODE = SGND (PWM) or VCC (DCM), TA -40..125 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, VFB_REG"
+  },
+  "reference_pfm_V": {
+   "min": 0.89,
+   "typ": 0.915,
+   "max": 0.936,
+   "cond": "MODE open (PFM)",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, VFB_REG"
+  },
+  "fb_bias_nA": {
+   "min": -50,
+   "max": 50,
+   "cond": "0 < VFB < 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "mode_pwm_threshold_V": {
+   "max": 1.4,
+   "cond": "MODE = GND selects PWM",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 4.4,
+   "typ": 5.1,
+   "max": 5.85,
+   "cond": "high-side peak current-limit threshold, TA -40..125 C",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IPEAK-LIMIT",
+   "note": "peak, cycle by cycle; inductor ISAT should exceed 5.1 A (p. 19)"
+  },
+  "current_limit_runaway_A": {
+   "min": 4.9,
+   "typ": 5.7,
+   "max": 6.7,
+   "cond": "runaway high-side limit; one occurrence starts hiccup",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IRUNAWAY-LIMIT"
+  },
+  "current_limit_valley_sink_A": {
+   "typ": -1.8,
+   "cond": "low-side sink (negative) limit, MODE = GND (PWM); -0.16/0/+0.16 A in PFM/DCM (zero-cross)",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, ISINK-LIMIT"
+  },
+  "current_limit_pfm_A": {
+   "min": 0.6,
+   "typ": 0.75,
+   "max": 0.9,
+   "cond": "PFM peak, MODE open",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, IPFM"
+  },
+  "clock_kHz": {
+   "min": 475,
+   "typ": 500,
+   "max": 525,
+   "cond": "RRT 40.2 kohm",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, fSW"
+  },
+  "clock_rt210k_kHz": {
+   "min": 90,
+   "typ": 100,
+   "max": 110,
+   "cond": "RRT 210 kohm",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, fSW"
+  },
+  "clock_rt102k_kHz": {
+   "min": 180,
+   "typ": 200,
+   "max": 220,
+   "cond": "RRT 102 kohm",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, fSW"
+  },
+  "clock_rt8k06_kHz": {
+   "min": 1950,
+   "typ": 2200,
+   "max": 2450,
+   "cond": "RRT 8.06 kohm",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, fSW"
+  },
+  "clock_rt_open_kHz": {
+   "min": 460,
+   "typ": 500,
+   "max": 540,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, fSW"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2200,
+   "cond": "programmable range",
+   "src": "ds",
+   "loc": "p. 17 Setting the Switching Frequency (RT)",
+   "method": "text"
+  },
+  "sync_range_ratio": {
+   "min": 1.1,
+   "max": 1.4,
+   "cond": "SYNC capture range as a multiple of the RT frequency",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, SYNC Frequency Capture Range"
+  },
+  "sync_pulse_min_ns": {
+   "min": 50,
+   "cond": "SYNC pulse width",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "sync_high_V": {
+   "min": 2.1,
+   "cond": "VIH",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "sync_low_V": {
+   "max": 0.8,
+   "cond": "VIL",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "hiccup_fb_V": {
+   "min": 0.56,
+   "typ": 0.58,
+   "max": 0.6,
+   "cond": "VFB undervoltage trip level to cause hiccup",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "hiccup_timeout_count": {
+   "typ": 32768,
+   "cond": "clock cycles",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics (Note 3)"
+  },
+  "on_time_min_ns": {
+   "max": 135,
+   "cond": "MAX17504 (no typical printed)",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, tON-MIN"
+  },
+  "on_time_min_s_variant_ns": {
+   "typ": 55,
+   "max": 80,
+   "cond": "MAX17504S",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, tON-MIN"
+  },
+  "off_time_min_ns": {
+   "min": 140,
+   "max": 160,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics, tOFF-MIN"
+  },
+  "dead_time_ns": {
+   "typ": 5,
+   "cond": "LX dead time",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "reset_falling_pct": {
+   "min": 90.5,
+   "typ": 92,
+   "max": 94,
+   "cond": "VFB falling, % of regulation",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "reset_rising_pct": {
+   "min": 93.8,
+   "typ": 95,
+   "max": 97.2,
+   "cond": "VFB rising; deassert 1024 cycles later",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2-4 Electrical Characteristics"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "junction temperature abs max and operating range -40..150 C (TA -40..125 C); above 125 C lifetime degrades (Note 1)",
+   "src": "ds",
+   "loc": "p. 1 Benefits and Features; p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30,
+   "cond": "four-layer board, JESD51-7",
+   "src": "ds",
+   "loc": "p. 2 Package Information; p. 21 Power Dissipation"
+  },
+  "theta_jc_K_W": {
+   "typ": 2,
+   "cond": "junction to case (exposed pad)",
+   "src": "ds",
+   "loc": "p. 2 Package Information"
+  },
+  "power_dissipation_70C_mW": {
+   "max": 2666.7,
+   "cond": "TA 70 C, multilayer board, derate 33.3 mW/C above 70 C",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "cin_recommended_uF": {
+   "typ": 4.4,
+   "cond": "two 2.2 uF ceramics close to VIN/PGND",
+   "src": "ds",
+   "loc": "p. 15 Pin Description VIN",
+   "method": "text"
+  },
+  "cvcc_uF": {
+   "typ": 2.2,
+   "cond": "VCC bypass to SGND",
+   "src": "ds",
+   "loc": "p. 15-16 Pin Description",
+   "method": "text"
+  },
+  "cbst_uF": {
+   "typ": 0.1,
+   "cond": "BST to LX",
+   "src": "ds",
+   "loc": "p. 16 Pin Description",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "rt_vs_clock": {
+   "x": "clock_kHz",
+   "y": "rt_kohm",
+   "points": [
+    [
+     100,
+     210
+    ],
+    [
+     200,
+     102
+    ],
+    [
+     400,
+     49.9
+    ],
+    [
+     1000,
+     19.1
+    ],
+    [
+     2200,
+     8.06
+    ]
+   ],
+   "cond": "recommended RT; RT open = 500 kHz",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 18 Table 1. Switching Frequency vs. RT Resistor"
+  },
+  "cf_capacitor_vs_clock": {
+   "x": "clock_kHz",
+   "y": "cf_pF",
+   "points": [
+    [
+     250,
+     2.2
+    ],
+    [
+     350,
+     1.2
+    ],
+    [
+     450,
+     0.75
+    ]
+   ],
+   "cond": "C6 from CF to FB; table ranges 200-300, 300-400, 400-500 kHz plotted at range centres (none at >= 500 kHz)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 20 Table 2. C6 Capacitor Value"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT_kohm ~= 21e3/f_SW_kHz - 1.7 (RT to SGND; RT open gives 500 kHz); inverse f_SW_kHz = 21e3/(R_RT_kohm + 1.7)",
+   "src": "ds",
+   "loc": "p. 17 Setting the Switching Frequency (RT)",
+   "check": "EC rows: 210k -> 99.2 kHz (EC 90/100/110), 102k -> 202.5 kHz (180/200/220), 40.2k -> 501.2 kHz (475/500/525), 8.06k -> 2152 kHz (1950/2200/2450); Table 1 400 kHz -> 50.8k (table 49.9k), 1000 kHz -> 19.3k (19.1k)."
+  },
+  "output_setting": {
+   "expr": "R4 = R3*0.9/(VOUT - 0.9) (R3 VOUT to FB, R4 FB to SGND), i.e. VOUT = 0.9*(1 + R3/R4); R3_kohm = 216e3/(fC_kHz*COUT_uF) with fC = fSW/9 for fSW <= 500 kHz else 55 kHz",
+   "src": "ds",
+   "loc": "p. 20 Adjusting Output Voltage",
+   "check": "Figure 3: R3 100k, R4 22.1k gives 4.972 V (5 V design); Figure 4: 82.5k/30.9k gives 3.303 V. With R3 = 100k and fC = 55.6 kHz the R3 formula implies an effective COUT of 38.9 uF (2 x 22 uF X7R derated)."
+  },
+  "soft_start": {
+   "expr": "tSS = CSS/5.55e-6 (s, F); CSS >= 28e-6*CSEL*VOUT",
+   "src": "ds",
+   "loc": "p. 20 Soft-Start Capacitor Selection",
+   "check": "12 nF gives 2.16 ms (text: 12 nF for 2 ms). Note the EC charging current is 4.7/5/5.3 uA at VSS 0.5 V; 12 nF*0.9 V/5 uA = 2.16 ms, so the equation corresponds to a 0.9 V ramp at 5 uA."
+  },
+  "uvlo_setting": {
+   "expr": "R2 = R1*1.215/(VINU - 1.215), R1 = 3.3 Mohm (VIN to EN/UVLO), R2 EN/UVLO to SGND; VINU > 0.8*VOUT",
+   "src": "ds",
+   "loc": "p. 20 Setting the Input Undervoltage Lockout Level",
+   "check": "VINU 4.5 V: R2 = 3.3M*1.215/3.285 = 1.22 Mohm (computed); falling threshold 1.09 V gives turn-off at 4.04 V."
+  },
+  "vin_range": {
+   "expr": "VIN(MIN) = (VOUT + IOUT(MAX)*(RDCR + 0.15))/(1 - fSW(MAX)*tOFF(MAX)) + IOUT(MAX)*0.175; VIN(MAX) = VOUT/(fSW(MAX)*tON(MIN)), tOFF(MAX) 160 ns, tON(MIN) 135 ns (80 ns MAX17504S)",
+   "src": "ds",
+   "loc": "p. 18 Operating Input Voltage Range",
+   "check": "5 V, 3.5 A, RDCR 0.03 ohm (assumed), fSW 500 kHz (525 max): VIN(MIN) = (5 + 0.63)/(1 - 0.084) + 0.61 = 6.76 V; VIN(MAX) = 5/(525e3*135e-9) = 70.5 V (> 60 V limit)."
+  },
+  "inductor_selection": {
+   "expr": "L = VOUT/fSW (nominal values); ISAT above the 5.1 A peak current limit",
+   "src": "ds",
+   "loc": "p. 19 Inductor Selection",
+   "check": "5 V at 500 kHz: L = 10 uH (Figure 3 uses SLF12575T-100M5R4); 3.3 V: 6.6 uH (Figure 4 uses 6.8 uH)."
+  },
+  "input_capacitor": {
+   "expr": "IRMS = IOUT(MAX)*sqrt(VOUT*(VIN - VOUT))/VIN; CIN = IOUT(MAX)*D*(1 - D)/(eta*fSW*dVIN)",
+   "src": "ds",
+   "loc": "p. 19 Input Capacitor Selection",
+   "check": "24 V to 5 V, 3.5 A, 500 kHz, eta 0.9, dVIN 0.24 V: IRMS = 1.42 A, CIN = 5.3 uF."
+  },
+  "output_capacitor": {
+   "expr": "COUT = 0.5*ISTEP*tRESPONSE/dVOUT, tRESPONSE ~= 0.33/fC + 1/fSW",
+   "src": "ds",
+   "loc": "p. 19 Output Capacitor Selection",
+   "check": "ISTEP 1.75 A, fC 55.6 kHz, fSW 500 kHz, dVOUT 150 mV: tRESPONSE = 7.9 us, COUT = 46 uF."
+  },
+  "power_dissipation": {
+   "expr": "PLOSS = POUT*(1/eta - 1) - IOUT**2*RDCR; TJ = TA + theta_JA*PLOSS (30 C/W) or TJ = TEP + theta_JC*PLOSS (2 C/W)",
+   "src": "ds",
+   "loc": "p. 21 Power Dissipation",
+   "check": "POUT 17.5 W at eta 0.90, RDCR 0.03 ohm: PLOSS = 1.94 - 0.37 = 1.58 W, TJ rise 47 K on the four-layer board."
+  }
+ },
+ "models": [
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.analog.com/en/products/max17504.html",
+   "note": "The data sheet states \"Simulation models are available\" (p. 1); Maxim publishes EE-Sim/SIMPLIS models and an EV kit (MAX17504EVKIT) on the product page. Not retrieved: www.analog.com reset every HTTP/2 stream from this host on 2026-12-18, so no element values were extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Internally compensated; error-amplifier gm and the internal compensation network are not published (only the CF capacitor Table 2 and the R3 = 216e3/(fC*COUT) design rule)."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "Internal slope compensation not quantified."
+  },
+  {
+   "key": "current_sense_gain_A_V",
+   "reason": "Peak current-mode sense gain not published."
+  },
+  {
+   "key": "on_time_min_ns.typ",
+   "reason": "Only a 135 ns maximum is printed for the MAX17504 (55 typ / 80 max for MAX17504S)."
+  },
+  {
+   "key": "efficiency_vs_load",
+   "reason": "Typical efficiency curves (p. 5-6, toc01-toc07) are four overlapping black traces per plot in a PDFium re-rendered mirror without separable vector paths; not digitized in this pass."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Outline 21-0140 and land pattern 90-0009 are separate Maxim documents not included in the data sheet; maximintegrated.com/analog.com unreachable."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "5 mm x 5 mm body stated (Ordering Information); package height is only in outline 21-0140, not retrieved."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "Vendor simulation model not retrieved (analog.com unreachable)."
+  }
+ ],
+ "notes": [
+  "Current limit is a peak high-side cycle-by-cycle limit (4.4/5.1/5.85 A); a runaway limit (4.9/5.7/6.7 A) or FB below 0.58 V after soft-start starts hiccup (32768-cycle timeout). In PWM mode the low-side switch can sink to -1.8 A typ; PFM/DCM stop at zero current.",
+  "Synchronous with internal high- and low-side NMOS; RDS(on) 165/325 mohm and 80/150 mohm (typ/max over -40..125 C) at 0.3 A. No temperature curve for RDS(on) is printed.",
+  "MODE is latched at start-up: GND = forced PWM (CCM at all loads), open = PFM (750 mA fixed peak pulses at light load), VCC = DCM.",
+  "Loop: internal compensation; for fSW < 500 kHz add C6 from CF to FB per Table 2; crossover target fSW/9 (<= 500 kHz) or 55 kHz above 500 kHz for the MAX17504.",
+  "Soft-start equation tSS = CSS/5.55 uA is consistent with a 0.9 V ramp at the 5 uA EC charging current.",
+  "theta_JA 30 C/W and theta_JC 2 C/W are four-layer JEDEC values."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C516781",
+   "library": "extended",
+   "count": 26405,
+   "url": "https://jlcpcb.com/partdetail/C516781",
+   "retrieved": "2026-12-18",
+   "note": "record mpn MAX17504ATP+T"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C1356029",
+   "library": "extended",
+   "count": 47,
+   "url": "https://jlcpcb.com/partdetail/C1356029",
+   "retrieved": "2026-12-18",
+   "note": "variant MAX17504ATP+"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C1356307",
+   "library": "extended",
+   "count": 7,
+   "url": "https://jlcpcb.com/partdetail/C1356307",
+   "retrieved": "2026-12-18",
+   "note": "variant MAX17504SATP+ (S: shorter minimum on-time)"
+  }
+ ]
+}
