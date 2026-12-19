@@ -1,0 +1,1178 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61021ADSGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61021A: 0.5-4.4 V input (0.9 V start-up), 1.8-4.0 V output fully integrated synchronous boost, 58 mohm NMOS low-side and 51 mohm PMOS rectifier, adaptive constant on-time valley current mode (quasi-fixed 2 MHz above VIN 1.5 V, folding to 1 MHz below 1 V), 3.0 A minimum valley switch current limit (not adjustable), internal compensation (feed-forward capacitor recommended), PFM at light load, 17 uA IQ from VOUT, true load disconnect in shutdown, pass-through when VIN > VOUT, 4.35 V OVP. 2 x 2 mm WSON DSG 8-pin.",
+ "family": "TPS61021A only (single orderable family: DSGR 3000 reel, DSGT 250 reel)",
+ "variants": [
+  {
+   "mpn": "TPS61021ADSGR",
+   "note": "3000 reel; JLC C193037"
+  },
+  {
+   "mpn": "TPS61021ADSGT",
+   "note": "250 reel; JLC C2070598 (0 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61021a.pdf",
+   "revision": "SLVSDM0 - JUNE 2016 (appended package drawings DSG0008A 4218900/E 08/2022)",
+   "retrieved": "2026-12-18",
+   "sha256": "2e57e14e54633921394e4970b3703f7a824d0dd1231d80241acbdf915dea2f11"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS61021A",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "5ba89835de1214325ec222f1fdeaf4ec7c2bfc5ba4f18b0c5922d2ca10814190"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBI5",
+   "revision": "TPS61021A Unencrypted PSpice Transient Model Package (Rev. B); TPS61021A_TRANS.LIB Final 1.10 dated 29JULY2016, references SLVSDM0 (June 2016), EVM TPS61021EVM-723",
+   "retrieved": "2026-12-18",
+   "sha256": "3469990fd8d25d93b3ae08f1bf81edc398e64460b3982fd4225b53b271748e12",
+   "note": "sha256 of the zip; inner TPS61021A_TRANS.LIB sha256 d590eb7c090b69d33a42d3613b4597d273f090d9eeb9e5f900e5635a483e4d55; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C193037",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DSG0008A (WSON, 8 pins + exposed pad, 2.0 x 2.0 mm, 0.8 mm max height)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "FB",
+   "3": "VOUT",
+   "4": "VOUT",
+   "5": "EN",
+   "6": "SW",
+   "7": "SW",
+   "8": "VIN",
+   "9": "PGND (exposed thermal pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    4,
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    9,
+    0.0,
+    0.0,
+    0.9,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "DSG0008A Example Board Layout (4218900/E 08/2022), p. 32: pads 8X (0.5) x 8X (0.25), 6X (0.5) pitch, (1.9) between column centres, non-solder-mask-defined preferred (mask 0.07 max larger all round); thermal pad 9 (0.9) x (1.6) with two optional 0.2 mm vias at (0, +/-0.55). Top view, x right, y up, origin at the package centre, pin 1 upper left. Pins from Pin Functions p. 3. Body 1.9-2.1 x 1.9-2.1, 0.7-0.8 high (p. 31)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.5,
+   "max": 4.4,
+   "cond": "TJ -40 to 125 C, VIN 2.4 V, VOUT 3.3 V; typ at TJ 25 C; operation after start-up (VOUT > 1.6 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, POWER SUPPLY VIN (also 6.3 ROC)"
+  },
+  "vin_startup_V": {
+   "max": 0.9,
+   "cond": "minimum input for start-up (= UVLO rising max)",
+   "src": "ds",
+   "loc": "1 Features; 6.5 VIN_UVLO rising; 7.3.1"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 4.6,
+   "cond": "VIN, SW, VOUT, DC",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vin_abs_max_pulse_V": {
+   "min": -0.3,
+   "max": 4.8,
+   "cond": "VIN, SW, VOUT, 10 % duty cycle",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "en_fb_abs_max_V": {
+   "min": -0.3,
+   "max": 3.6,
+   "cond": "EN, FB",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 4.0,
+   "cond": "output voltage setting range",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, OUTPUT VOUT (also 6.3 ROC)"
+  },
+  "uvlo_rising_V": {
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "uvlo_falling_V": {
+   "min": 0.28,
+   "typ": 0.4,
+   "max": 0.5,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "vout_full_operation_V": {
+   "typ": 1.6,
+   "cond": "above this VOUT the error amplifier sets the current and VIN may fall to 0.5 V; below it output current is limited (short protection)",
+   "src": "ds",
+   "loc": "7.3.1, 7.3.2, 7.3.7"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "into VIN pin; IC enabled, no load, no switching, VIN 1.8-3.6 V, VFB = VREF + 0.1 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQ",
+   "note": "most bias comes from VOUT: see quiescent_vout_pin_uA; Figure 6 shows about 0.2 uA into VIN"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 17,
+   "max": 30,
+   "cond": "into VOUT pin; IC enabled, no load, no switching, VOUT 1.8-4.0 V, VFB = VREF + 0.1 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 3.0,
+   "cond": "into VIN and SW pins, IC disabled, VIN 1.8-3.6 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISD"
+  },
+  "sw_leakage_uA": {
+   "max": 3.0,
+   "cond": "into SW, IC disabled, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISW_LKG"
+  },
+  "vout_leakage_uA": {
+   "typ": 1,
+   "max": 2,
+   "cond": "into VOUT, IC disabled, VOUT 4.0 V, TJ up to 85 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IVOUT_LKG"
+  },
+  "reference_V": {
+   "min": 0.775,
+   "typ": 0.795,
+   "max": 0.815,
+   "cond": "PWM mode; TJ -40 to 125 C, VIN 2.4 V, VOUT 3.3 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VREF"
+  },
+  "reference_pfm_V": {
+   "typ": 0.801,
+   "cond": "PFM mode (output regulates 0.8 % high, Figure 10)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VREF"
+  },
+  "fb_leakage_nA": {
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IFB_LKG"
+  },
+  "ovp_V": {
+   "min": 4.15,
+   "typ": 4.35,
+   "max": 4.6,
+   "cond": "VOUT rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOVP"
+  },
+  "ovp_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOVP_HYS"
+  },
+  "switch_high_side_mohm": {
+   "typ": 51,
+   "cond": "PMOS rectifier, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 58,
+   "cond": "NMOS main switch, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)"
+  },
+  "clock_kHz": {
+   "typ": 2000,
+   "cond": "VIN 2.4 V, VOUT 3.3 V, PWM mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fSW",
+   "note": "quasi-constant; on time predicted from VIN/VOUT (7.4.1). No min/max published."
+  },
+  "clock_low_vin_kHz": {
+   "typ": 1000,
+   "cond": "VIN < 1 V (folds gradually from 2 MHz between VIN 1.5 V and 1 V)",
+   "src": "ds",
+   "loc": "7.3.3 Switching Frequency"
+  },
+  "off_time_min_ns": {
+   "typ": 80,
+   "max": 120,
+   "cond": "TJ -40 to 125 C, VIN 2.4 V, VOUT 3.3 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tOFF_min"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 4.3,
+   "cond": "VIN 2.4 V, VOUT 3.3 V; TJ -40 to 125 C, VIN 2.4 V, VOUT 3.3 V; typ at TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ILIM_SW",
+   "type": "valley",
+   "note": "VALLEY switch current, sensed across the synchronous rectifier during the off time (7.3.4); when exceeded the off time is extended (frequency fold-back). Not adjustable. No maximum published."
+  },
+  "current_limit_ovp_mA": {
+   "typ": 100,
+   "cond": "approximate valley limit when VFB < 0.2 V and VOUT > 2.9 V",
+   "src": "ds",
+   "loc": "7.3.6"
+  },
+  "short_circuit_current_mA": {
+   "typ": 100,
+   "cond": "approximate output current limit with VOUT < 1 V",
+   "src": "ds",
+   "loc": "7.3.7"
+  },
+  "pfm_valley_current_mA": {
+   "typ": 100,
+   "cond": "approximate low limit of the valley current before PFM",
+   "src": "ds",
+   "loc": "7.4.2"
+  },
+  "passthrough_enter_pct": {
+   "typ": 101,
+   "cond": "VOUT as % of the set value at which switching stops and the PMOS stays on",
+   "src": "ds",
+   "loc": "7.3.5"
+  },
+  "passthrough_exit_pct": {
+   "typ": 98,
+   "cond": "VOUT as % of the set value at which switching resumes",
+   "src": "ds",
+   "loc": "7.3.5"
+  },
+  "soft_start_us": {
+   "typ": 200,
+   "cond": "typical start-up time, 44 uF output, no load; varies with output capacitance and load",
+   "src": "ds",
+   "loc": "7.3.2"
+  },
+  "en_high_V": {
+   "max": 0.84,
+   "cond": "VIN > 1.2 V (VIN <= 1.2 V: 0.7 x VIN)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN_H"
+  },
+  "en_low_V": {
+   "min": 0.36,
+   "cond": "VIN > 1.2 V (VIN <= 1.2 V: 0.3 x VIN)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN_L"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "TJ falling below TSD",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSD_HYS"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.1,
+   "cond": "JEDEC (SPRA953 metrics)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 95.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 42.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "inductor_effective_uH": {
+   "min": 0.2,
+   "typ": 0.47,
+   "max": 1.3,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "6.3 ROC, L (8.2.2.2 text: 0.33-1.0 uH)"
+  },
+  "cin_effective_uF": {
+   "min": 1.0,
+   "typ": 4.7,
+   "cond": "effective input capacitance",
+   "src": "ds",
+   "loc": "6.3 ROC, CIN"
+  },
+  "cout_effective_uF": {
+   "min": 10,
+   "typ": 20,
+   "max": 200,
+   "cond": "IOUT > 0.3 A, effective",
+   "src": "ds",
+   "loc": "6.3 ROC, COUT"
+  },
+  "cout_effective_light_uF": {
+   "min": 3.0,
+   "typ": 10,
+   "max": 200,
+   "cond": "IOUT <= 0.3 A, effective",
+   "src": "ds",
+   "loc": "6.3 ROC, COUT"
+  },
+  "fb_low_resistor_kohm": {
+   "max": 400,
+   "cond": "R2 for >= 100 x FB leakage",
+   "src": "ds",
+   "loc": "8.2.2.1"
+  },
+  "switch_model_mohm": {
+   "typ": 60,
+   "cond": "all four power VSWITCH elements in the PSpice model; no temperature",
+   "src": "model",
+   "loc": "TPS61021A_TRANS.LIB, models _U2_S1.._U2_S4 Ron=60m",
+   "method": "vendor-data"
+  },
+  "ea_gm_model_uS": {
+   "typ": 4,
+   "cond": "model error amplifier, output limited to +/-10 uA, 8 Gohm || to rails, 350 kohm + 48 pF internal compensation",
+   "src": "model",
+   "loc": "TPS61021A_TRANS.LIB, G_ABM2I1 (V(VREF)-V(FB))*4u",
+   "method": "vendor-data"
+  }
+ },
+ "curves": {
+  "efficiency_vs_iout_vin2V4": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0001032,
+     69.47
+    ],
+    [
+     0.0002073,
+     81.2
+    ],
+    [
+     0.0004285,
+     87.19
+    ],
+    [
+     0.0008872,
+     90.26
+    ],
+    [
+     0.001839,
+     91.8
+    ],
+    [
+     0.003802,
+     92.57
+    ],
+    [
+     0.007861,
+     92.95
+    ],
+    [
+     0.01625,
+     93.14
+    ],
+    [
+     0.03365,
+     93.21
+    ],
+    [
+     0.06957,
+     93.5
+    ],
+    [
+     0.1001,
+     93.58
+    ],
+    [
+     0.3001,
+     93.92
+    ],
+    [
+     0.6,
+     94.39
+    ],
+    [
+     1.299,
+     91.99
+    ],
+    [
+     2.697,
+     82.42
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 3.3 V; TJ 25 C (6.6 header); inductor and board not stated for these figures (typical application Figure 11 uses 0.47 uH)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 6 (blue trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.4 %-points efficiency)"
+  },
+  "efficiency_vs_iout_vin1V8": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0001032,
+     68.22
+    ],
+    [
+     0.0002073,
+     78.67
+    ],
+    [
+     0.0004285,
+     84.2
+    ],
+    [
+     0.0008872,
+     87.15
+    ],
+    [
+     0.001839,
+     88.52
+    ],
+    [
+     0.003802,
+     89.34
+    ],
+    [
+     0.007861,
+     89.99
+    ],
+    [
+     0.01625,
+     90.29
+    ],
+    [
+     0.02338,
+     89.87
+    ],
+    [
+     0.04842,
+     90.26
+    ],
+    [
+     0.1001,
+     91.06
+    ],
+    [
+     0.2001,
+     91.06
+    ],
+    [
+     0.4997,
+     91.96
+    ],
+    [
+     0.8998,
+     89.57
+    ],
+    [
+     1.898,
+     75.9
+    ]
+   ],
+   "cond": "VIN 1.8 V, VOUT 3.3 V; TJ 25 C (6.6 header); inductor and board not stated for these figures (typical application Figure 11 uses 0.47 uH)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 6 (grey trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.4 %-points efficiency)"
+  },
+  "efficiency_vs_iout_vin3V": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0001032,
+     70.29
+    ],
+    [
+     0.0002073,
+     82.96
+    ],
+    [
+     0.0004285,
+     89.46
+    ],
+    [
+     0.0008872,
+     92.69
+    ],
+    [
+     0.001839,
+     94.3
+    ],
+    [
+     0.003802,
+     95.09
+    ],
+    [
+     0.007861,
+     95.47
+    ],
+    [
+     0.01625,
+     95.68
+    ],
+    [
+     0.03365,
+     95.89
+    ],
+    [
+     0.1001,
+     96.23
+    ],
+    [
+     0.2001,
+     95.97
+    ],
+    [
+     0.4003,
+     96.62
+    ],
+    [
+     0.7997,
+     96.58
+    ],
+    [
+     1.7,
+     94.38
+    ],
+    [
+     3.602,
+     86.65
+    ]
+   ],
+   "cond": "VIN 3.0 V, VOUT 3.3 V; TJ 25 C (6.6 header); inductor and board not stated for these figures (typical application Figure 11 uses 0.47 uH)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 6 (green trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.4 %-points efficiency)"
+  },
+  "efficiency_vs_iout_vout2V5": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0001032,
+     70.16
+    ],
+    [
+     0.0002073,
+     82.84
+    ],
+    [
+     0.0004285,
+     89.13
+    ],
+    [
+     0.0008872,
+     92.33
+    ],
+    [
+     0.001839,
+     93.93
+    ],
+    [
+     0.003802,
+     95.13
+    ],
+    [
+     0.007861,
+     95.49
+    ],
+    [
+     0.01625,
+     95.68
+    ],
+    [
+     0.03365,
+     95.89
+    ],
+    [
+     0.06957,
+     96.37
+    ],
+    [
+     0.2006,
+     96.39
+    ],
+    [
+     0.4008,
+     97.04
+    ],
+    [
+     0.8007,
+     96.44
+    ],
+    [
+     1.602,
+     93.42
+    ],
+    [
+     3.396,
+     81.12
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 2.5 V; TJ 25 C (6.6 header); inductor and board not stated for these figures (typical application Figure 11 uses 0.47 uH)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 6 (black trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.4 %-points efficiency)"
+  },
+  "efficiency_vs_iout_vout4V": {
+   "x": "iout_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0001032,
+     68.08
+    ],
+    [
+     0.0002073,
+     79.08
+    ],
+    [
+     0.0004285,
+     84.85
+    ],
+    [
+     0.0008872,
+     87.83
+    ],
+    [
+     0.001839,
+     89.32
+    ],
+    [
+     0.003802,
+     90.04
+    ],
+    [
+     0.007861,
+     89.95
+    ],
+    [
+     0.01625,
+     90.47
+    ],
+    [
+     0.03365,
+     90.89
+    ],
+    [
+     0.06957,
+     91.0
+    ],
+    [
+     0.1001,
+     91.31
+    ],
+    [
+     0.3001,
+     91.63
+    ],
+    [
+     0.6,
+     92.88
+    ],
+    [
+     1.098,
+     91.6
+    ],
+    [
+     2.301,
+     83.32
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 4.0 V; TJ 25 C (6.6 header); inductor and board not stated for these figures (typical application Figure 11 uses 0.47 uH)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 6 (grey trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.4 %-points efficiency)"
+  },
+  "max_iout_vs_vin_vout3V3": {
+   "x": "vin_V",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.6991,
+     0.4016
+    ],
+    [
+     0.8994,
+     0.7021
+    ],
+    [
+     1.2,
+     1.101
+    ],
+    [
+     1.499,
+     1.402
+    ],
+    [
+     1.8,
+     1.801
+    ],
+    [
+     2.1,
+     2.221
+    ],
+    [
+     2.4,
+     2.621
+    ],
+    [
+     2.7,
+     3.029
+    ],
+    [
+     3.0,
+     3.499
+    ],
+    [
+     3.3,
+     4.049
+    ]
+   ],
+   "cond": "VOUT 3.3 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 6 (red trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.015 A)"
+  },
+  "max_iout_vs_vin_vout2V5": {
+   "x": "vin_V",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.6991,
+     0.4722
+    ],
+    [
+     0.8994,
+     0.772
+    ],
+    [
+     1.2,
+     1.201
+    ],
+    [
+     1.499,
+     1.631
+    ],
+    [
+     1.8,
+     2.151
+    ],
+    [
+     2.1,
+     2.66
+    ],
+    [
+     2.4,
+     3.4
+    ],
+    [
+     2.5,
+     3.579
+    ]
+   ],
+   "cond": "VOUT 2.5 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 6 (black trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.015 A)"
+  },
+  "max_iout_vs_vin_vout4V": {
+   "x": "vin_V",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.6991,
+     0.382
+    ],
+    [
+     0.8994,
+     0.5913
+    ],
+    [
+     1.2,
+     0.9008
+    ],
+    [
+     1.8,
+     1.53
+    ],
+    [
+     2.1,
+     1.89
+    ],
+    [
+     2.4,
+     2.24
+    ],
+    [
+     2.7,
+     2.581
+    ],
+    [
+     3.0,
+     2.92
+    ],
+    [
+     3.3,
+     3.3
+    ],
+    [
+     3.592,
+     3.688
+    ]
+   ],
+   "cond": "VOUT 4.0 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 6 (grey trace)",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.015 A)"
+  },
+  "reference_vs_temperature": {
+   "x": "tj_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -39.59,
+     0.7908
+    ],
+    [
+     -20.02,
+     0.7905
+    ],
+    [
+     -0.012,
+     0.7906
+    ],
+    [
+     24.98,
+     0.7909
+    ],
+    [
+     84.99,
+     0.7919
+    ],
+    [
+     125.0,
+     0.7933
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 6",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.0002 V)",
+   "note": "the curve sits about 4 mV below the EC typical 0.795 V"
+  },
+  "quiescent_vout_pin_vs_temperature": {
+   "x": "tj_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -39.68,
+     15.43
+    ],
+    [
+     -20.0,
+     15.95
+    ],
+    [
+     -0.005,
+     16.73
+    ],
+    [
+     24.99,
+     17.32
+    ],
+    [
+     84.96,
+     19.49
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 3.3 V, no switching",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.03 uA)"
+  },
+  "shutdown_vs_temperature": {
+   "x": "tj_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -39.7,
+     0.2971
+    ],
+    [
+     -20.02,
+     0.3545
+    ],
+    [
+     -0.033,
+     0.4015
+    ],
+    [
+     24.98,
+     0.4804
+    ],
+    [
+     44.97,
+     0.5354
+    ],
+    [
+     59.99,
+     0.7704
+    ],
+    [
+     84.96,
+     1.552
+    ]
+   ],
+   "cond": "VIN 2.4 V, into VIN and SW",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo -svg) mapped through the plot frame using the axis end labels; about +/-0.3 % of full scale (+/-0.006 uA)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No external frequency setting: adaptive constant on-time, t_ON predicted from VIN/VOUT for a quasi-constant f_SW = 2 MHz (VIN > 1.5 V), falling gradually to 1 MHz (VIN 1.5 -> 1 V), 1 MHz below VIN 1 V; t_ON = D/f_SW with D = 1 - VIN*eta/VOUT",
+   "src": "ds",
+   "loc": "7.3.3; 7.4.1; Equation 2",
+   "check": "VIN 2.4 V, VOUT 3.3 V, eta 0.9 (the value 7.3.4 says to use): D 0.3455, t_ON 173 ns at 2 MHz (computed).",
+   "method": "computed"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT/V_REF - 1)*R2, V_REF 0.795 V; R2 < 400 kohm",
+   "src": "ds",
+   "loc": "8.2.2.1 Equation 4",
+   "check": "R1 316 kohm, R2 100 kohm (Figure 11): VOUT = 0.795*(1 + 3.16) = 3.307 V (design 3.3 V) (computed)."
+  },
+  "current_limit_setting": {
+   "expr": "Fixed valley limit (ILIM 3.0 min, 4.3 typ). Maximum output current before limit: I_OUT(CL) = (1 - D)*(I_LIM + dI_L(P-P)/2); D = 1 - V_IN*eta/V_OUT (eta 0.9); dI_L(P-P) = V_IN*D/(L*f_SW)",
+   "src": "ds",
+   "loc": "7.3.4 Equations 1-3",
+   "check": "VIN 1.8 V, VOUT 3.3 V, L 0.47 uH, 2 MHz, eta 0.9: D 0.509, ripple 0.975 A, I_OUT(CL) 1.71 A with ILIM 3.0 A (min) and 2.35 A with 4.3 A (typ); Figure 3 reads 1.80 A at VIN 1.8 V, VOUT 3.3 V, close to the minimum-limit value (computed)."
+  },
+  "inductor_peak_current": {
+   "expr": "I_L(DC) = V_OUT*I_OUT/(V_IN*eta); dI_L(P-P) = V_IN*D/(L*f_SW); I_L(P) = I_L(DC) + dI_L(P-P)/2; ripple < 40 % of the average current advised",
+   "src": "ds",
+   "loc": "8.2.2.2 Equations 5-7",
+   "check": "VIN 1.8 V, VOUT 3.3 V, IOUT 1.5 A, eta 0.9, 0.47 uH, 2 MHz: I_L(DC) 3.06 A, I_L(P) 3.54 A (computed).",
+   "method": "computed"
+  },
+  "output_ripple": {
+   "expr": "C_OUT = I_OUT*D_MAX/(f_SW*V_RIPPLE); V_RIPPLE(ESR) = I_L(P)*R_ESR",
+   "src": "ds",
+   "loc": "8.2.2.3 Equations 8-9",
+   "check": "IOUT 1.5 A, D 0.509 (VIN 1.8 V), 2 MHz, 100 mV p-p: C_OUT >= 3.82 uF effective (computed); the ROC minimum of 10 uF for IOUT > 0.3 A governs.",
+   "method": "computed"
+  },
+  "feedforward_capacitor": {
+   "expr": "C3 = 1/(2 pi f_FFZ R1); f_FFZ 50 kHz when C_OUT(eff) < 40 uF, 5 kHz above",
+   "src": "ds",
+   "loc": "8.2.2.4 Equation 10",
+   "check": "R1 316 kohm, f_FFZ 50 kHz: 10.07 pF (Figure 11 uses 10 pF) (computed)."
+  },
+  "soft_start": {
+   "expr": "Internal: switching frequency and current limit internally controlled until VOUT > 1.6 V, then the error-amplifier output sets the current limit; start-up about 200 us with 44 uF and no load",
+   "src": "ds",
+   "loc": "7.3.2",
+   "check": "Not adjustable; the time scales with COUT and load (text). Model SLVMBI5 models the two start-up phases (VIN < 1.6 V and > 1.6 V)."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVMBI5",
+   "note": "Unencrypted TPS61021A PSpice transient model Final 1.10 (29JULY2016), TI as-is disclaimer, not committed. Models start-up phases, PFM, current limit, 100 % duty (pass-through), OVP; no input/quiescent current, no temperature. Extracted: all power switches Ron 60 mohm; VREF 0.796 V; EA 4 uA/V limited to +/-10 uA with 350 kohm + 48 pF internal compensation and 5 pF on COMP; OVP 4.35 V with 110 kohm x 1 uA hysteresis (0.11 V); minimum off-time delay R = 80/0.69 into 1 nF (80 ns); UVLO 0.8 V with 100 kohm x 4 uA hysteresis (0.4 V); PFM entry when FB > 0.81 V; on-time block revised in 1.10 for low VIN."
+  },
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.ti.com/product/TPS61021A",
+   "note": "WEBENCH Power Designer listed on the product page; not used."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not published: the device is adaptive constant on-time with only tOFF_min (80/120 ns) specified; with eta 0.9, t_ON = D/f_SW at 2 MHz is 68 ns at VIN 2.4 V/VOUT 2.5 V and 331 ns at VIN 1.5 V/VOUT 4.0 V (computed), so no minimum on-time limit appears in normal operation."
+  },
+  {
+   "key": "current_limit_max_A",
+   "reason": "Valley limit has min 3.0 and typ 4.3 A only; no maximum."
+  },
+  {
+   "key": "clock_tolerance",
+   "reason": "fSW 2.0 MHz typical only."
+  },
+  {
+   "key": "switch_rds_on_vs_temperature",
+   "reason": "No Rds(on) limits or temperature curve; only typical 51/58 mohm at VOUT 3.3 V."
+  }
+ ],
+ "notes": [
+  "Current limit is VALLEY (sensed on the synchronous rectifier during the off time); average inductor current at the limit is ILIM + ripple/2, output current (1 - D) times that (Equation 1).",
+  "Control is adaptive constant ON-time valley current mode with quasi-fixed 2 MHz; frequency folds to 1 MHz between VIN 1.5 V and 1.0 V.",
+  "Rectifier is a PMOS: true disconnect in shutdown and pass-through (PMOS held on) when VOUT exceeds 101 % of the setting, resuming below 98 %.",
+  "Out of the library's usual 3-36 V window: it is a 0.5-4.4 V input, 1.8-4.0 V output boost (single-cell / 2-cell alkaline, Li-ion to 3.3 V); included because the task names it and it is JLC-stocked in volume.",
+  "Figure 5 reads VREF 0.791 V at 25 C, about 4 mV below the EC typical 0.795 V.",
+  "Datasheet revision SLVSDM0 (June 2016) is the only revision; the appended DSG0008A package drawings are 08/2022."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C193037",
+   "library": "extended",
+   "count": 64917,
+   "url": "https://jlcpcb.com/partdetail/C193037",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
