@@ -4,6 +4,7 @@
 from types import SimpleNamespace
 
 import math
+from pathlib import Path
 
 import pytest
 from shapely.geometry import box
@@ -153,12 +154,31 @@ def test_routing_room_counts_the_tracks_a_cut_passes(monkeypatch):
     none = R.routing_room(b)
     planes = R.routing_room(b, {"GND"}, ["In1.Cu", "In2.Cu"])
     assert none["connections"] == 10 and none["bin_mm"] == pytest.approx(8.0)
-    assert none["open"] == pytest.approx(10 - 4)               # four routing layers, one track each
-    assert planes["open"] == pytest.approx(10 - 2)             # the planes leave two
+    # one track per layer, each at the router's price of a horizontal track there (router_costs)
+    c = R.router_costs(R.copper_order(b), 10.0, 2.0)
+    assert none["open"] == pytest.approx(10 - sum(1 / c[l][0] for l in c))
+    assert planes["open"] == pytest.approx(10 - 1 / c["F.Cu"][0] - 1 / c["B.Cu"][0])   # the planes leave two
     assert R.routing_room(b, {f"N{k}" for k in range(10)})["connections"] == 0
 
 
+def test_router_costs_follow_the_router_preferred_directions():
+    cu = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    c = R.router_costs(cu, 40.0, 20.0)          # a wide board: the first layer runs along x
+    # preferred 1; against it 1 + the preferred direction's board width over the other's (a vertical track on an
+    # x layer 1 + 2, a horizontal one on a y layer 1 + 0.5); outer layers 0.2 x 4 more in both directions
+    assert c == {"F.Cu": (1.8, 3.8), "In1.Cu": (1.5, 1.0), "In2.Cu": (1.0, 3.0), "B.Cu": (2.3, 1.8)}
+    assert R.router_costs(cu, 20.0, 40.0)["F.Cu"] == (3.8, 1.8)                   # a tall board: along y first
+    assert R.router_costs(["F.Cu", "B.Cu"], 40.0, 20.0) == {"F.Cu": (1.0, 3.0), "B.Cu": (1.5, 1.0)}
+
+
+def _no_physics(monkeypatch):
+    import haslam.physics.provisional_brief as PB
+    monkeypatch.setattr(PB, "provisional_brief", lambda board: {})
+    monkeypatch.setattr(R, "_plane_physics", lambda board, pours, pb: [])
+
+
 def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatch):
+    _no_physics(monkeypatch)
     b = _fp_board([])
     rails = {"+5V": (0.30, False), "+3V3": (0.05, False)}
     monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: (rails, ""))
@@ -232,17 +252,77 @@ def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, mon
 
 
 def test_plane_choice_fills_the_second_layer_when_a_second_plane_costs_connections(monkeypatch):
+    _no_physics(monkeypatch)
     b = _fp_board([])
     monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: ({}, ""))
     monkeypatch.setattr(R, "_fill_hops", lambda *a: [dict(net="S", u=0.2)])
-    opens = {2: 5.0, 1: 0.0, 0: 0.0}           # by the number of plane layers
+    opens = {("In1.Cu", "In2.Cu"): 5.0, ("In1.Cu",): 3.0, ("In2.Cu",): 0.0, (): 0.0}   # by the plane layers
     monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(), maps=False: dict(
-        open=opens[len(layers)], bin_mm=1.0, connections=1))
+        open=opens[tuple(sorted(layers))], bin_mm=1.0, connections=1))
     cfg, why = R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])
-    assert cfg == dict(planes=[("In1.Cu", "GND")], name="gnd-fill")
-    assert why["score"]["gnd-fill"] == [0, 0.0, 0.2]
-    opens[2] = 0.0                                # no connection lost: both planes (no hop spend) win
+    # the plane goes on the layer whose routing the board can spare (the router's directions differ per layer)
+    assert cfg == dict(planes=[("In2.Cu", "GND")], name="gnd-fill:In2.Cu")
+    assert why["score"]["gnd-fill:In2.Cu"] == [0, 0.0, 0.2] and why["score"]["gnd-fill:In1.Cu"][0] == 3
+    opens.update({("In1.Cu", "In2.Cu"): 0.0})       # no connection lost: both planes (no hop spend) win
     assert R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])[0]["name"] == "gnd"
+
+
+def test_plane_choice_prices_a_power_plane_against_a_fill_by_the_board_physics(monkeypatch):
+    """A fill (rail as tracks) and a power plane leave the same connections open: the board's physics with each
+    candidate's pours decides, e.g. a decap loop that closes through a rail/ground plane pair only with the power
+    plane."""
+    import haslam.physics.provisional_brief as PB
+    monkeypatch.setattr(PB, "provisional_brief", lambda board: {})
+    b = _fp_board([])
+    monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: ({"+3V3": (0.01, False)}, ""))
+    monkeypatch.setattr(R, "supply_headroom", lambda board, brief, n: (0.3, "test"))
+    monkeypatch.setattr(R, "_reference_changes", lambda *a: [dict(net="S", u=0.05)])
+    monkeypatch.setattr(R, "_fill_hops", lambda *a: [])
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(), maps=False: dict(
+        open=0.0, bin_mm=1.0, connections=1))
+    seen = []
+
+    def phys(board, pours, pb):
+        seen.append(sorted(pours))
+        return [dict(id="decap:U1:+3V3", u=0.3 if ("In2.Cu", "+3V3") in pours else 1.4)]
+    monkeypatch.setattr(R, "_plane_physics", phys)
+    cfg, why = R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])
+    assert cfg["name"] == "gnd-pwr:+3V3" and why["detail"]["gnd-pwr:+3V3"]["u_physics"] == 0.3
+    # a fill candidate is priced with its fill as a ground pour on the routed layer
+    assert [("In1.Cu", "GND"), ("In2.Cu", "GND")] in seen
+    # without that loop the power plane only pays its reference changes: ground on both layers (tied with a fill,
+    # which ties go to) wins
+    monkeypatch.setattr(R, "_plane_physics", lambda board, pours, pb: [dict(id="d", u=0.3)])
+    assert R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])[0]["name"] == "gnd"
+
+
+def test_pre_route_chooses_again_from_the_board_without_its_earlier_planes(tmp_path, monkeypatch):
+    """The joint loop routes its kept board again: the reference zones an earlier pass drew are taken off first, so
+    the choice sees both inner layers free, as the first pass did, and the routing gets the board without them."""
+    import critical_fixtures as F
+    from haslam.board.kicad_file import load
+    from haslam.route import critical_write as W
+    p = F.write_board(tmp_path / "in")
+    x0, y0, x1, y1 = load(p).outline[0].bounds
+    ring = [(x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x1 - 1, y1 - 1), (x0 + 1, y1 - 1)]
+    text = p.read_text(encoding="utf-8")
+    p.write_text(W._insert(text, [W.zone_sexpr("GND", "B.Cu", [ring], R.NAME + "GND", uid=W.new_uuid())]),
+                 encoding="utf-8")
+    others = len(load(p).zones) - 1
+    monkeypatch.setattr(R, "copper_order", lambda board: ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"])
+    monkeypatch.setattr(R, "inner_plane_layers", lambda cu, mode="adjacent", pads=None: ["In1.Cu", "In2.Cu"])
+    monkeypatch.setattr(R, "reference_net", lambda brief, nets=None: ("GND", "test"))
+    seen = []
+    monkeypatch.setattr(R, "plane_choice", lambda path, board, brief, gnd, free, mode="choose": (
+        seen.append((list(free), len(board.zones))) or (dict(planes=[], name="none"), dict(choice="none"))))
+    rep = R.pre_route(p, tmp_path / "work", brief={})
+    assert seen == [(["In1.Cu", "In2.Cu"], others)]
+    out = Path(rep["board"])
+    assert out != p and f'(name "{R.NAME}' not in out.read_text(encoding="utf-8")
+    assert len(load(out).zones) == others
+    # a board without reference zones is routed as it is
+    q = F.write_board(tmp_path / "plain")
+    assert R.strip_own(q, tmp_path / "w2") is None
 
 
 def test_fill_hops_price_the_return_moving_to_the_far_plane(monkeypatch):
@@ -280,3 +360,35 @@ def test_fill_layers_fill_inner_layers_without_a_plane_below_rail_pours():
     assert R.fill_layers(b, {"inner": "off"}) == []
     b.stackup.copper = ["F.Cu", "B.Cu"]
     assert R.fill_layers(b) == ["F.Cu", "B.Cu"] and R.fill_layers(b, {"outer": False}) == []
+
+
+def test_plane_choice_takes_no_plane_within_the_estimate_error_when_its_budgets_rank_first(monkeypatch):
+    """No plane routes both inner layers and fills them after routing: it is priced like a fill (its physics with
+    both fills, each fill's slots in its preferred direction). Within routing_room's uncertainty the budgets decide;
+    beyond it, the open connections."""
+    import haslam.physics.provisional_brief as PB
+    monkeypatch.setattr(PB, "provisional_brief", lambda board: {})
+    b = _fp_board([], outline=box(0, 0, 40, 20))
+    monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: ({}, ""))
+    monkeypatch.setattr(R, "_reference_changes", lambda *a: [])
+    opens = {0: 1.0, 1: 4.0, 2: 9.0}            # by the number of plane layers
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(), maps=False: dict(
+        open=opens[len(layers)], bin_mm=1.0, connections=1))
+    carried = []
+    monkeypatch.setattr(R, "_fill_hops", lambda board, brief, room, fl, pl, carries="HV": carried.append(
+        (fl, carries)) or [dict(net="S", u=0.1)])
+    monkeypatch.setattr(R, "_plane_physics", lambda board, pours, pb: [dict(id="d", u=0.5)])
+    cfg, why = R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])
+    # 4 against 1 open is within 3.088 sqrt(5): no plane pays two fills' slots (0.2) against one (0.1)
+    assert cfg["name"].startswith("gnd-fill:") and why["score"]["none"] == [1, 0.0, 0.7]
+    # each of the two routed layers carries its preferred direction (a wide board: In1 vertical, In2 horizontal)
+    assert ("In1.Cu", "V") in carried and ("In2.Cu", "H") in carried
+    # a layer routing alone carries both directions' overflow and its slots cost more: no plane wins within the error
+    monkeypatch.setattr(R, "_fill_hops", lambda board, brief, room, fl, pl, carries="HV": [
+        dict(net="S", u=0.5 if carries == "HV" else 0.1)])
+    assert R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])[0]["name"] == "none"
+    # beyond the error the open connections decide, whatever the budgets
+    monkeypatch.setattr(R, "_fill_hops", lambda board, brief, room, fl, pl, carries="HV": [
+        dict(net="S", u=0.5 if carries == "HV" else 0.0)])
+    opens.update({0: 30.0, 1: 0.0})
+    assert R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])[0]["name"].startswith("gnd-fill:")
