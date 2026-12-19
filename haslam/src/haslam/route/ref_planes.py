@@ -908,6 +908,26 @@ def _owned(pieces, sp, net):
     return out
 
 
+POWER_POUR = "haslam-pc:"     # name prefix of the finish part "power"'s rail pours (haslam.route.power_copper)
+
+
+def fill_layers(board, opts=None):
+    """The layers the reference fills after routing: both outer layers of a two-layer board (outer); on four or more
+    layers, each inner layer next to an outer one that got no plane before routing (plane_choice "none" or
+    "gnd-fill"; inner not off): the reference fills the room the routing left, the outer layer's nearest reference
+    where it is. A layer with a plane of any net (a pre-route plane, a designer's zone) keeps it; a rail pour of the
+    power part (POWER_POUR) is no plane: the fill goes below it, as on the outer layers."""
+    o = _settings.merge("ref_planes", DEFAULTS, opts)
+    cu = copper_order(board)
+    if len(cu) == 2:
+        return list(cu) if o.get("outer") else []
+    if len(cu) < 4 or o.get("inner") in (None, "off", False):
+        return []
+    planes = {l for z in board.zones or [] if z.net and not str(getattr(z, "name", "") or "").startswith(POWER_POUR)
+              for l in (z.layers or [])}
+    return [l for l in dict.fromkeys([cu[1], cu[-2]]) if l not in planes]
+
+
 def plan(board_path, opts=None, log=print, deadline=None):
     """The finish part's plan on a routed board: (zones [(uuid, sexpr, layer)], vias [(net, x, y, D, d, uuid, False)],
     report)."""
@@ -930,14 +950,7 @@ def plan(board_path, opts=None, log=print, deadline=None):
     hand = _hand(path)
     zones = []
     planned = []        # (layer, polys, params) of the pours, for relieve_starved
-    fill = []
-    if o.get("outer") and len(cu) == 2:
-        fill = list(cu)
-    elif len(cu) >= 4 and o.get("inner") not in (None, "off", False):
-        # inner layers next to an outer one that got no plane before routing (plane_choice "none" or "gnd-fill"):
-        # the reference fills the room the routing left, the outer layer's nearest reference where it is
-        zoned = {l for z in board.zones or [] if z.net for l in (z.layers or [])}
-        fill = [l for l in dict.fromkeys([cu[1], cu[-2]]) if l not in zoned]
+    fill = fill_layers(board, o)
     if fill:
         have = {l for z in board.zones or [] if z.net == net for l in (z.layers or [])}
         for layer in fill:
