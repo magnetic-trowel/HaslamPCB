@@ -4,7 +4,7 @@
 
     from haslam.route import ref_planes
     got = ref_planes.pre_route(input_path, workdir)                 # inner planes, before routing (bridge)
-    rep = ref_planes.run("routed.kicad_pcb", "out.kicad_pcb", gate=False)   # outer pours + stitching (finish part)
+    rep = ref_planes.run("routed.kicad_pcb", "out.kicad_pcb", gate=False)   # pours after routing + stitching (finish part)
 
     python -m haslam.route.ref_planes IN OUT [--report R.json] [--pre-route]
 
@@ -39,7 +39,10 @@ docs/topics/physics/fields-si-emi.md section 5):
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
    layers in the room the routing left (R27: the pour becomes the return plane where it is stitched and continuous),
    below every other zone; KiCad's fill keeps the clearances. It comes after routing: a pour drawn first is cut into
-   pieces by the routing it does not know, while a pour added to a routed ground only adds copper.
+   pieces by the routing it does not know, while a pour added to a routed ground only adds copper. On four or more
+   layers, the inner layers the plane choice left without a plane ("none": they route) are filled the same way
+   (fill_layers): the fill is the nearest reference of the outer layer's tracks where it is, and the stitching
+   below joins its pieces (R28's verdict was for fill next to existing planes).
 4. Stitching. Vias of the reference join its fills on two layers: (a) each fill piece no copper of the net touches
    (an island KiCad would remove) to fill of the net on another layer, one via; (b) a lattice whose pitch keeps the
    parallel-plate cavity between the fills cut off up to the board's knee frequency: Belov's wire-medium cut-off,
@@ -758,6 +761,22 @@ def _brief(board):
 
 
 # ----------------------------------------------------------------------------- before routing
+def strip_own(input_path, workdir):
+    """A work copy of `input_path` without the reference zones (named haslam-ref:...) an earlier pass drew on it (a
+    plane before routing, the fill after it), so a later routing of the same board chooses from the same candidates
+    as the first: `workdir`/unplanned.kicad_pcb, else None when the board has none."""
+    text = Path(input_path).read_text(encoding="utf-8")
+    if f'(name "{NAME}' not in text:
+        return None
+    cut = [(a, b) for _h, a, b in W._blocks(text, ("zone",)) if f'(name "{NAME}' in text[a:b]]
+    for a, b in reversed(cut):
+        e = b + 1 if text[b:b + 1] == "\n" else b
+        text = text[:a] + text[e:]
+    out = W.stage(input_path, Path(workdir), "unplanned")
+    out.write_text(text, encoding="utf-8")
+    return out
+
+
 def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None):
     """Inner reference planes on a work copy of `input_path` (see the module docstring, rule 2). Returns
     {board: path or None, net, layers, skipped, params}; board None when nothing was added."""
@@ -769,6 +788,12 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     if len(cu) < 4 or o.get("inner") in (None, "off", False):
         rep["skipped"]["all"] = "no inner layers" if len(cu) < 4 else "inner planes off"
         return rep
+    bare = strip_own(input_path, workdir)
+    if bare is not None:
+        # an earlier pass's planes and fills (the joint loop routes its kept board again): the choice starts from
+        # the board without them, and the routing gets this copy, with the chosen planes or without any
+        rep["board"] = rep["stripped"] = str(bare)
+        input_path, board = bare, load(bare)
     brief = brief or _brief(board)
     net, why = reference_net(brief, board.nets)
     rep.update(net=net, why=why)
@@ -841,6 +866,27 @@ def _owned(pieces, sp, net):
     return out
 
 
+POWER_POUR = "haslam-pc:"     # name prefix of the finish part "power"'s rail pours (haslam.route.power_copper)
+
+
+def fill_layers(board, opts=None):
+    """The layers the reference fills after routing: both outer layers of a two-layer board (outer); on four or more
+    layers, each inner layer next to an outer one that got no plane before routing (plane_choice "none"; inner not
+    off): the reference fills the room the routing left there, the nearest reference of the outer layer's tracks
+    where it is (on the 30 four-layer boards of plane-continuum30c that the choice left without planes, physics was
+    lower on all 6 at the same routing). A layer with a plane of any net (a pre-route plane, a designer's zone) keeps
+    it; a rail pour of the power part (POWER_POUR) is no plane: the fill goes below it, as on the outer layers."""
+    o = _settings.merge("ref_planes", DEFAULTS, opts)
+    cu = copper_order(board)
+    if len(cu) == 2:
+        return list(cu) if o.get("outer") else []
+    if len(cu) < 4 or o.get("inner") in (None, "off", False):
+        return []
+    planes = {l for z in board.zones or [] if z.net and not str(getattr(z, "name", "") or "").startswith(POWER_POUR)
+              for l in (z.layers or [])}
+    return [l for l in dict.fromkeys([cu[1], cu[-2]]) if l not in planes]
+
+
 def plan(board_path, opts=None, log=print, deadline=None):
     """The finish part's plan on a routed board: (zones [(uuid, sexpr, layer)], vias [(net, x, y, D, d, uuid, False)],
     report)."""
@@ -863,9 +909,10 @@ def plan(board_path, opts=None, log=print, deadline=None):
     hand = _hand(path)
     zones = []
     planned = []        # (layer, polys, params) of the pours, for relieve_starved
-    if o.get("outer") and len(cu) == 2:
+    fill = fill_layers(board, o)
+    if fill:
         have = {l for z in board.zones or [] if z.net == net for l in (z.layers or [])}
-        for layer in cu:
+        for layer in fill:
             if layer in have:
                 rep["zones"].append(dict(layer=layer, skipped="the net already has a zone there"))
                 continue

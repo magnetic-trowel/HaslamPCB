@@ -20,8 +20,8 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (c) `power`: power copper (haslam.route.power_copper): widening with current-proportional sharing
       and necks at small lands, rails above `zone_above_a` (5 A) as pours, ground vias at decap
       and IC ground pads, stitching;
-  (d) `planes`: the circuit's ground poured on both outer layers of a two-layer board in the room the
-      routing left, and stitching vias between its fills (islands, and a lattice at the knee frequency
+  (d) `planes`: the circuit's ground poured on both outer layers of a two-layer board, and on the inner
+      layers a four-layer board routes (no plane before routing), in the room the routing left, and stitching vias between its fills (islands, and a lattice at the knee frequency
       of the fastest known edge) on every board (haslam.route.ref_planes; inner planes come before routing);
   (e) `return_vias`: a ground via next to each signal layer change between two planes of one net that has
       none nearby (haslam.route.return_vias, from haslam.physics.return_path's findings);

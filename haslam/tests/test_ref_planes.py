@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.route.ref_planes: which net and layers become reference planes, the stitching lattice, the zone text."""
 from types import SimpleNamespace
+from pathlib import Path
 
 import pytest
 from shapely.geometry import box
@@ -226,3 +227,49 @@ def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, mon
     before = p.read_bytes()
     monkeypatch.setattr(drc, "run", lambda *a, **k: pytest.fail("no DRC without reference planes"))
     assert R.relieve_reference(p) == ({}, {}) and p.read_bytes() == before
+
+
+def test_fill_layers_fill_inner_layers_without_a_plane_below_rail_pours():
+    z = lambda net, layer, name: SimpleNamespace(net=net, layers=[layer], name=name)
+    b = _fp_board([])
+    b.zones = []
+    assert R.fill_layers(b) == ["In1.Cu", "In2.Cu"]                       # "none": both inner layers
+    b.zones = [z("GND", "In1.Cu", "haslam-ref:GND")]
+    assert R.fill_layers(b) == ["In2.Cu"]                                 # one plane: the other layer only
+    b.zones += [z("+3V3", "In2.Cu", "haslam-pc:+3V3")]
+    assert R.fill_layers(b) == ["In2.Cu"]                                 # a rail pour is no plane: fill below it
+    b.zones += [z("+5V", "In2.Cu", "haslam-ref:+5V")]
+    assert R.fill_layers(b) == []                                         # "gnd-pwr": both planes
+    b.zones = []
+    assert R.fill_layers(b, {"inner": "off"}) == []
+    b.stackup.copper = ["F.Cu", "B.Cu"]
+    assert R.fill_layers(b) == ["F.Cu", "B.Cu"] and R.fill_layers(b, {"outer": False}) == []
+
+
+def test_pre_route_chooses_again_from_the_board_without_its_earlier_planes(tmp_path, monkeypatch):
+    """The joint loop routes its kept board again: the reference zones an earlier pass drew are taken off first, so
+    the choice sees both inner layers free, as the first pass did, and the routing gets the board without them."""
+    import critical_fixtures as F
+    from haslam.board.kicad_file import load
+    from haslam.route import critical_write as W
+    p = F.write_board(tmp_path / "in")
+    x0, y0, x1, y1 = load(p).outline[0].bounds
+    ring = [(x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x1 - 1, y1 - 1), (x0 + 1, y1 - 1)]
+    text = p.read_text(encoding="utf-8")
+    p.write_text(W._insert(text, [W.zone_sexpr("GND", "B.Cu", [ring], R.NAME + "GND", uid=W.new_uuid())]),
+                 encoding="utf-8")
+    others = len(load(p).zones) - 1
+    monkeypatch.setattr(R, "copper_order", lambda board: ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"])
+    monkeypatch.setattr(R, "inner_plane_layers", lambda cu, mode="adjacent", pads=None: ["In1.Cu", "In2.Cu"])
+    monkeypatch.setattr(R, "reference_net", lambda brief, nets=None: ("GND", "test"))
+    seen = []
+    monkeypatch.setattr(R, "plane_choice", lambda path, board, brief, gnd, free, mode="choose": (
+        seen.append((list(free), len(board.zones))) or (dict(planes=[], name="none"), dict(choice="none"))))
+    rep = R.pre_route(p, tmp_path / "work", brief={})
+    assert seen == [(["In1.Cu", "In2.Cu"], others)]
+    out = Path(rep["board"])
+    assert out != p and f'(name "{R.NAME}' not in out.read_text(encoding="utf-8")
+    assert len(load(out).zones) == others
+    # a board without reference zones is routed as it is
+    q = F.write_board(tmp_path / "plain")
+    assert R.strip_own(q, tmp_path / "w2") is None
