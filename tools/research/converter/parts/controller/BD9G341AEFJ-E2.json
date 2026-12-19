@@ -1,0 +1,2077 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9G341AEFJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9G341AEFJ: 12-76 V input, 3 A non-synchronous (external Schottky) current-mode buck, 80 V / 3.5 A / 150 mohm integrated high-side NMOS, 50-750 kHz set by RT, gm EA on VC, internal 20 ms soft start, FB 1.0 V, HTSOP-J8 with GND thermal pad.",
+ "family": "BD9G341AEFJ (-E2 reel; -LB automotive/industrial long-supply variant BD9G341AEFJ-LBE2)",
+ "variants": [
+  {
+   "mpn": "BD9G341AEFJ-E2",
+   "note": "HTSOP-J8, embossed tape reel"
+  },
+  {
+   "mpn": "BD9G341AEFJ-LBE2",
+   "note": "long-term-supply industrial grade of the same die; separate data sheet not used (JLC C2072119, 1821 in stock)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9g341aefj-e.pdf",
+   "revision": "TSZ02201-0Q3Q0AJ00480-1-2, 24.Dec.2020 Rev.005",
+   "retrieved": "2026-12-18",
+   "sha256": "df3f674385a1f2bd7db8410783d6bbfdee97e51d5dcc80e15378ae4ff585db6a"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.rohm.com/products/power-management/switching-regulators/integrated-fet/buck-converters-nonsynchronous/bd9g341aefj-product",
+   "revision": "product page viewed 2026-12-19 (links data sheet, EVK-101 user guide and technical data)",
+   "retrieved": "2026-12-18",
+   "sha256": "d6aaa49a2a56e8aa10afdab748e72919ec42520a0742d3eedee9cbc7e3053f9c"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2981600",
+   "revision": "JLCPCB assembly parts library, search API result for BD9G341, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 8627230e28d561cb098115592efc3fcf4268672af5ad81f46b25ee95a912318a; JLC lists the package as SOIC-8"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8 (thermal pad = GND)",
+  "body_mm": [
+   4.9,
+   6.0,
+   1.0
+  ],
+  "pins": {
+   "1": "LX (switch node; Schottky cathode and inductor)",
+   "2": "GND",
+   "3": "VC (EA output, compensation to GND)",
+   "4": "FB (1.0 V)",
+   "5": "RT (resistor to GND sets frequency)",
+   "6": "EN (shutdown < 1.3 V, standby 1.3-2.4 V, on > 2.6 V; 10 uA source)",
+   "7": "BST (0.1 uF to LX)",
+   "8": "VCC",
+   "9": "thermal pad (connect to GND)"
+  },
+  "src": "ds",
+  "loc": "p. 1 Package(s): HTSOP-J8 4.90 mm x 6.00 mm x 1.00 mm (as printed, 6.00 includes the leads); pins from p. 2 Pin Description. The p. 26 outline is a raster image and the data sheet has no land pattern."
+ },
+ "params": {
+  "vin_V": {
+   "min": 12,
+   "max": 76,
+   "cond": "recommended operating, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5 Recommended Operating Ratings VCC"
+  },
+  "vin_abs_max_V": {
+   "max": 80,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "lx_abs_max_V": {
+   "max": 80,
+   "cond": "LX to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "max": 80,
+   "cond": "EN to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "bst_abs_max_V": {
+   "max": 85,
+   "cond": "BST to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "bst_lx_abs_max_V": {
+   "max": 15,
+   "cond": "BST to LX",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "signal_abs_max_V": {
+   "max": 7,
+   "cond": "VC, FB, RT to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "switch_current_abs_max_A": {
+   "max": 3.5,
+   "cond": "maximum input current Imax; use within 3.5 A including DC and ripple (p. 3 block 7)",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating temperature Topr",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "cond": "min restricted by VCC*f*min on-time (Note 6); max (VCC - Iout*Ron)*maxduty (Note 7)",
+   "src": "ds",
+   "loc": "p. 5 Recommended Operating Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Recommended Operating Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 750,
+   "cond": "recommended oscillator frequency",
+   "src": "ds",
+   "loc": "p. 5 Recommended Operating Ratings Fosc"
+  },
+  "standby_uA": {
+   "typ": 0,
+   "max": 10,
+   "cond": "VEN = 0 V; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Ist"
+  },
+  "quiescent_uA": {
+   "typ": 1500,
+   "max": 2000,
+   "cond": "FB = 1.5 V (not switching); Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Icc (printed 1.5 / 2.0 mA)"
+  },
+  "uvlo_V": {
+   "min": 10.4,
+   "typ": 11,
+   "max": 11.6,
+   "cond": "VCC detect voltage (UVLO off at 11 V falling, p. 3); Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Vccuv"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200,
+   "max": 300,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Vuvhy"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "Ta -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics VFBA"
+  },
+  "reference_25C_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics VFBN"
+  },
+  "fb_bias_uA": {
+   "min": -1,
+   "typ": 0,
+   "max": 1,
+   "cond": "VFB = 2.0 V; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics IFB"
+  },
+  "comp_source_uA": {
+   "min": 15,
+   "typ": 40,
+   "max": 65,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics VC source current"
+  },
+  "comp_sink_uA": {
+   "min": -65,
+   "typ": -40,
+   "max": -15,
+   "cond": "sign as printed (sink); Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics VC sink current"
+  },
+  "soft_start_ms": {
+   "min": 15,
+   "typ": 20,
+   "max": 25,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Tsoft"
+  },
+  "ea_dc_gain_V_V": {
+   "typ": 10000,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics AVEA"
+  },
+  "ea_gm_uS": {
+   "typ": 300,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics GEA"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 10,
+   "cond": "VC to switch current transconductance; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics GCS"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 6.0,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm; peak switch current, pulse by pulse",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Iocp; type from p. 4 block 10",
+   "type": "peak",
+   "note": "pulse-by-pulse on the power MOSFET current; 2 consecutive OCP detections stop the IC for 20 ms then restart (hiccup). Absolute max switch current 3.5 A equals the OCP min."
+  },
+  "ocp_latch_count_count": {
+   "typ": 2,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics NOCP"
+  },
+  "ocp_hold_ms": {
+   "min": 15,
+   "typ": 20,
+   "max": 25,
+   "cond": "OCP latch hold time before restart; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics TOCP"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150,
+   "cond": "Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics RonH"
+  },
+  "en_reg_on_V": {
+   "min": 1.3,
+   "max": 2.4,
+   "cond": "EN pin inner regulator on voltage (shutdown below, standby between this and 2.6 V); Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics VENON"
+  },
+  "en_uvlo_V": {
+   "min": 2.52,
+   "typ": 2.6,
+   "max": 2.68,
+   "cond": "EN IC on/off threshold; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Venuv"
+  },
+  "en_current_uA": {
+   "min": 9,
+   "typ": 10,
+   "max": 11,
+   "cond": "VEN = 3 V, source; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics IEN"
+  },
+  "clock_kHz": {
+   "min": 180,
+   "typ": 200,
+   "max": 220,
+   "cond": "RT = 47 kohm; Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Fosc"
+  },
+  "off_time_min_ns": {
+   "max": 500,
+   "cond": "forced off time (sets max duty = 1 - f*Toff); Ta 25 C, VCC 48 V, Vo 5 V, EN 3 V, RT 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics Toff"
+  },
+  "ovp_pct": {
+   "typ": 120,
+   "cond": "FB above 120 % of set point turns the FET off",
+   "src": "ds",
+   "loc": "p. 4 block 12",
+   "method": "text"
+  },
+  "bst_reg_V": {
+   "typ": 8,
+   "cond": "internal regulator for bootstrap",
+   "src": "ds",
+   "loc": "p. 3 block 2",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings Tjmax; p. 1 Key specifications"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "thermal shutdown at the maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 block 11",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.6,
+   "cond": "2s2p board JESD51-5/7 (4 layers, 74.2 mm square inner planes, thermal vias)",
+   "src": "ds",
+   "loc": "p. 5 Thermal Resistance"
+  },
+  "theta_ja_1s_K_W": {
+   "typ": 125.3,
+   "cond": "1s board JESD51-3",
+   "src": "ds",
+   "loc": "p. 5 Thermal Resistance"
+  },
+  "psi_jt_K_W": {
+   "typ": 13,
+   "cond": "2s2p board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Resistance"
+  },
+  "psi_jt_1s_K_W": {
+   "typ": 21,
+   "cond": "1s board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Resistance"
+  },
+  "switching_loss_time_ns": {
+   "typ": 16,
+   "cond": "coefficient in Psw = 16n*VCC*IOUT*fsw",
+   "src": "ds",
+   "loc": "p. 21 Power Dissipation Estimate",
+   "method": "text"
+  },
+  "gate_charge_cap_pF": {
+   "typ": 500,
+   "cond": "coefficient in Pgc = 500p*7*7*fsw (7 V drive)",
+   "src": "ds",
+   "loc": "p. 21 Power Dissipation Estimate",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vin24_vout5": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     7.566
+    ],
+    [
+     1.981,
+     13.5479
+    ],
+    [
+     2.988,
+     18.4215
+    ],
+    [
+     3.97,
+     22.8512
+    ],
+    [
+     5.005,
+     26.6183
+    ],
+    [
+     5.987,
+     29.9414
+    ],
+    [
+     7.012,
+     32.8205
+    ],
+    [
+     7.957,
+     35.7013
+    ],
+    [
+     10.032,
+     40.131
+    ],
+    [
+     19.894,
+     54.3097
+    ],
+    [
+     30.001,
+     61.3999
+    ],
+    [
+     39.871,
+     66.4955
+    ],
+    [
+     50.265,
+     69.8186
+    ],
+    [
+     60.124,
+     72.0334
+    ],
+    [
+     70.414,
+     73.806
+    ],
+    [
+     79.903,
+     74.6923
+    ],
+    [
+     89.719,
+     75.7988
+    ],
+    [
+     99.685,
+     76.4648
+    ],
+    [
+     199.772,
+     82.2247
+    ],
+    [
+     301.272,
+     84.6616
+    ],
+    [
+     400.385,
+     86.2121
+    ],
+    [
+     504.806,
+     87.0984
+    ],
+    [
+     603.762,
+     87.7627
+    ],
+    [
+     707.154,
+     88.2067
+    ],
+    [
+     802.387,
+     88.4269
+    ],
+    [
+     900.964,
+     88.6489
+    ],
+    [
+     1402.296,
+     88.6489
+    ],
+    [
+     1509.64,
+     88.4269
+    ],
+    [
+     1608.147,
+     88.4269
+    ],
+    [
+     1713.082,
+     88.2067
+    ],
+    [
+     1805.716,
+     88.2067
+    ],
+    [
+     2114.769,
+     87.5407
+    ],
+    [
+     2205.733,
+     87.5407
+    ],
+    [
+     2325.006,
+     87.3204
+    ],
+    [
+     2529.32,
+     86.8764
+    ],
+    [
+     2610.644,
+     86.6544
+    ],
+    [
+     2722.937,
+     86.4341
+    ],
+    [
+     2810.486,
+     86.4341
+    ],
+    [
+     2931.375,
+     86.2121
+    ],
+    [
+     3025.38,
+     85.9901
+    ]
+   ],
+   "cond": "VCC 24 V, VOUT 5 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 9)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig.15 Efficiency - Output Current, blue series (VCC=24V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %"
+  },
+  "efficiency_vin48_vout5": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     4.9071
+    ],
+    [
+     1.981,
+     9.1165
+    ],
+    [
+     2.988,
+     12.6616
+    ],
+    [
+     3.97,
+     15.7627
+    ],
+    [
+     5.005,
+     18.6418
+    ],
+    [
+     5.987,
+     21.3006
+    ],
+    [
+     7.012,
+     23.7375
+    ],
+    [
+     7.957,
+     25.9523
+    ],
+    [
+     8.934,
+     27.9468
+    ],
+    [
+     10.032,
+     29.7194
+    ],
+    [
+     19.894,
+     42.7898
+    ],
+    [
+     30.001,
+     50.1003
+    ],
+    [
+     39.871,
+     54.7537
+    ],
+    [
+     50.265,
+     58.2987
+    ],
+    [
+     60.124,
+     60.2916
+    ],
+    [
+     70.414,
+     62.7284
+    ],
+    [
+     79.903,
+     64.279
+    ],
+    [
+     89.719,
+     64.9449
+    ],
+    [
+     99.685,
+     67.1598
+    ],
+    [
+     199.772,
+     72.4757
+    ],
+    [
+     301.272,
+     76.0208
+    ],
+    [
+     400.385,
+     78.2374
+    ],
+    [
+     504.806,
+     80.2302
+    ],
+    [
+     603.762,
+     81.5605
+    ],
+    [
+     707.154,
+     82.445
+    ],
+    [
+     802.387,
+     82.889
+    ],
+    [
+     900.964,
+     83.3313
+    ],
+    [
+     1001.037,
+     83.5533
+    ],
+    [
+     1100.642,
+     83.9973
+    ],
+    [
+     1210.061,
+     83.9973
+    ],
+    [
+     1302.584,
+     84.2176
+    ],
+    [
+     1903.359,
+     84.2176
+    ],
+    [
+     2006.281,
+     83.9973
+    ],
+    [
+     2114.769,
+     83.9973
+    ],
+    [
+     2205.733,
+     83.7753
+    ],
+    [
+     2325.006,
+     83.7753
+    ],
+    [
+     2425.012,
+     83.5533
+    ],
+    [
+     2529.32,
+     83.5533
+    ],
+    [
+     2610.644,
+     83.3313
+    ],
+    [
+     2722.937,
+     83.111
+    ],
+    [
+     2810.486,
+     83.111
+    ],
+    [
+     2931.375,
+     82.889
+    ],
+    [
+     3025.38,
+     82.667
+    ]
+   ],
+   "cond": "VCC 48 V, VOUT 5 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 9)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig.15, red series (48V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %",
+   "note": "repeated x data points (same load measured twice in the series) are dropped, keeping the first"
+  },
+  "efficiency_vin60_vout5": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     4.0209
+    ],
+    [
+     1.981,
+     7.566
+    ],
+    [
+     2.988,
+     10.6671
+    ],
+    [
+     3.97,
+     13.5479
+    ],
+    [
+     5.005,
+     15.983
+    ],
+    [
+     5.987,
+     18.1995
+    ],
+    [
+     7.012,
+     20.4144
+    ],
+    [
+     7.957,
+     22.4089
+    ],
+    [
+     8.934,
+     24.1815
+    ],
+    [
+     10.032,
+     25.9523
+    ],
+    [
+     19.894,
+     38.1381
+    ],
+    [
+     30.001,
+     45.8909
+    ],
+    [
+     39.871,
+     50.9866
+    ],
+    [
+     50.265,
+     54.5317
+    ],
+    [
+     60.124,
+     57.1905
+    ],
+    [
+     70.414,
+     59.4053
+    ],
+    [
+     79.903,
+     60.9559
+    ],
+    [
+     89.719,
+     61.8421
+    ],
+    [
+     99.685,
+     63.3927
+    ],
+    [
+     199.772,
+     68.7103
+    ],
+    [
+     301.272,
+     71.8114
+    ],
+    [
+     400.385,
+     74.4703
+    ],
+    [
+     504.806,
+     76.9071
+    ],
+    [
+     603.762,
+     78.4576
+    ],
+    [
+     707.154,
+     79.5659
+    ],
+    [
+     802.387,
+     80.2302
+    ],
+    [
+     900.964,
+     80.6742
+    ],
+    [
+     1001.037,
+     80.8945
+    ],
+    [
+     1100.642,
+     81.1165
+    ],
+    [
+     1210.061,
+     81.3385
+    ],
+    [
+     1302.584,
+     81.5605
+    ],
+    [
+     1402.296,
+     81.7807
+    ],
+    [
+     2114.769,
+     81.7807
+    ],
+    [
+     2205.733,
+     81.5605
+    ],
+    [
+     2325.006,
+     81.5605
+    ],
+    [
+     2425.012,
+     81.3385
+    ],
+    [
+     2529.32,
+     81.3385
+    ],
+    [
+     2610.644,
+     81.1165
+    ],
+    [
+     2722.937,
+     81.1165
+    ],
+    [
+     2810.486,
+     80.8945
+    ],
+    [
+     2931.375,
+     80.8945
+    ],
+    [
+     3025.38,
+     80.6742
+    ]
+   ],
+   "cond": "VCC 60 V, VOUT 5 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 9)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig.15, green series (60V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %"
+  },
+  "efficiency_vin76_vout5": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     3.1346
+    ],
+    [
+     1.981,
+     6.0154
+    ],
+    [
+     2.988,
+     8.6725
+    ],
+    [
+     3.97,
+     11.1111
+    ],
+    [
+     5.005,
+     13.3259
+    ],
+    [
+     5.987,
+     15.3187
+    ],
+    [
+     7.012,
+     17.3133
+    ],
+    [
+     7.957,
+     19.0858
+    ],
+    [
+     8.934,
+     20.6364
+    ],
+    [
+     10.032,
+     22.4089
+    ],
+    [
+     19.894,
+     33.9288
+    ],
+    [
+     30.001,
+     41.2393
+    ],
+    [
+     39.871,
+     46.3349
+    ],
+    [
+     50.265,
+     50.1003
+    ],
+    [
+     60.124,
+     52.5371
+    ],
+    [
+     70.414,
+     55.1959
+    ],
+    [
+     79.903,
+     56.7465
+    ],
+    [
+     89.719,
+     58.0768
+    ],
+    [
+     99.685,
+     59.4053
+    ],
+    [
+     199.772,
+     65.8295
+    ],
+    [
+     301.272,
+     66.2735
+    ],
+    [
+     400.385,
+     69.3746
+    ],
+    [
+     504.806,
+     72.0334
+    ],
+    [
+     603.762,
+     74.028
+    ],
+    [
+     707.154,
+     75.1345
+    ],
+    [
+     802.387,
+     76.0208
+    ],
+    [
+     900.964,
+     76.6851
+    ],
+    [
+     1001.037,
+     77.3511
+    ],
+    [
+     1100.642,
+     77.7934
+    ],
+    [
+     1210.061,
+     77.5714
+    ],
+    [
+     1302.584,
+     77.7934
+    ],
+    [
+     1509.64,
+     78.2374
+    ],
+    [
+     1713.082,
+     78.2374
+    ],
+    [
+     1805.716,
+     78.4576
+    ],
+    [
+     1903.359,
+     78.4576
+    ],
+    [
+     2006.281,
+     78.2374
+    ],
+    [
+     2325.006,
+     78.2374
+    ],
+    [
+     2425.012,
+     78.0154
+    ],
+    [
+     2529.32,
+     78.0154
+    ],
+    [
+     2610.644,
+     77.7934
+    ],
+    [
+     2810.486,
+     77.7934
+    ],
+    [
+     2931.375,
+     77.5714
+    ],
+    [
+     3025.38,
+     77.3511
+    ]
+   ],
+   "cond": "VCC 76 V, VOUT 5 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 9)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig.15, purple series (76V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %",
+   "note": "repeated x data points (same load measured twice in the series) are dropped, keeping the first"
+  },
+  "efficiency_vin24_vout3p3": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     6.0147
+    ],
+    [
+     1.981,
+     10.4451
+    ],
+    [
+     2.987,
+     14.6552
+    ],
+    [
+     3.97,
+     18.6416
+    ],
+    [
+     5.006,
+     22.1873
+    ],
+    [
+     5.987,
+     25.5092
+    ],
+    [
+     7.012,
+     28.3906
+    ],
+    [
+     7.957,
+     30.8261
+    ],
+    [
+     8.934,
+     33.2633
+    ],
+    [
+     10.032,
+     35.2582
+    ],
+    [
+     19.894,
+     48.7715
+    ],
+    [
+     30.0,
+     55.6392
+    ],
+    [
+     39.871,
+     59.8493
+    ],
+    [
+     50.268,
+     62.5068
+    ],
+    [
+     60.126,
+     64.9441
+    ],
+    [
+     70.415,
+     66.7169
+    ],
+    [
+     79.903,
+     68.0457
+    ],
+    [
+     89.718,
+     69.1525
+    ],
+    [
+     99.69,
+     67.6016
+    ],
+    [
+     199.78,
+     75.5778
+    ],
+    [
+     301.267,
+     79.7879
+    ],
+    [
+     400.395,
+     81.7811
+    ],
+    [
+     504.803,
+     82.8895
+    ],
+    [
+     603.793,
+     83.5539
+    ],
+    [
+     707.118,
+     83.7742
+    ],
+    [
+     802.398,
+     83.9963
+    ],
+    [
+     900.962,
+     84.2183
+    ],
+    [
+     1210.01,
+     84.2183
+    ],
+    [
+     1302.623,
+     83.9963
+    ],
+    [
+     1402.323,
+     83.9963
+    ],
+    [
+     1509.655,
+     83.7742
+    ],
+    [
+     1608.15,
+     83.5539
+    ],
+    [
+     1713.071,
+     83.3319
+    ],
+    [
+     1805.691,
+     83.1098
+    ],
+    [
+     1903.318,
+     82.8895
+    ],
+    [
+     2114.694,
+     82.4454
+    ],
+    [
+     2205.641,
+     82.2234
+    ],
+    [
+     2325.084,
+     82.0031
+    ],
+    [
+     2529.375,
+     81.559
+    ],
+    [
+     2610.691,
+     81.3387
+    ],
+    [
+     2722.97,
+     81.1167
+    ],
+    [
+     2810.278,
+     80.8946
+    ],
+    [
+     2931.382,
+     80.6726
+    ],
+    [
+     3025.373,
+     80.2302
+    ]
+   ],
+   "cond": "VCC 24 V, VOUT 3.3 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11 Fig.22 Efficiency - Output Current, blue series (VCC=24V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %"
+  },
+  "efficiency_vin48_vout3p3": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     3.1351
+    ],
+    [
+     1.981,
+     5.3503
+    ],
+    [
+     2.987,
+     7.3435
+    ],
+    [
+     3.97,
+     9.1164
+    ],
+    [
+     5.006,
+     10.6672
+    ],
+    [
+     5.987,
+     12.44
+    ],
+    [
+     7.012,
+     14.4332
+    ],
+    [
+     7.957,
+     16.8705
+    ],
+    [
+     8.934,
+     19.0857
+    ],
+    [
+     10.032,
+     20.8585
+    ],
+    [
+     19.894,
+     31.9346
+    ],
+    [
+     30.0,
+     39.0243
+    ],
+    [
+     39.871,
+     43.897
+    ],
+    [
+     50.268,
+     47.6648
+    ],
+    [
+     60.126,
+     50.3223
+    ],
+    [
+     70.415,
+     52.5375
+    ],
+    [
+     79.903,
+     54.3104
+    ],
+    [
+     89.718,
+     55.4171
+    ],
+    [
+     99.69,
+     56.7476
+    ],
+    [
+     199.78,
+     61.8425
+    ],
+    [
+     301.267,
+     68.0457
+    ],
+    [
+     400.395,
+     71.8118
+    ],
+    [
+     504.803,
+     74.249
+    ],
+    [
+     603.793,
+     75.5778
+    ],
+    [
+     707.118,
+     76.6862
+    ],
+    [
+     802.398,
+     77.3506
+    ],
+    [
+     900.962,
+     77.793
+    ],
+    [
+     1001.02,
+     78.2371
+    ],
+    [
+     1100.611,
+     78.4574
+    ],
+    [
+     1210.01,
+     78.2371
+    ],
+    [
+     1302.623,
+     78.2371
+    ],
+    [
+     1402.323,
+     78.4574
+    ],
+    [
+     1608.15,
+     78.4574
+    ],
+    [
+     1713.071,
+     78.2371
+    ],
+    [
+     1805.691,
+     78.2371
+    ],
+    [
+     1903.318,
+     78.015
+    ],
+    [
+     2006.224,
+     78.015
+    ],
+    [
+     2114.694,
+     77.793
+    ],
+    [
+     2205.641,
+     77.793
+    ],
+    [
+     2325.084,
+     77.5709
+    ],
+    [
+     2425.079,
+     77.3506
+    ],
+    [
+     2529.375,
+     77.1286
+    ],
+    [
+     2610.691,
+     77.1286
+    ],
+    [
+     2722.97,
+     76.9066
+    ],
+    [
+     2810.278,
+     76.6862
+    ],
+    [
+     2931.382,
+     76.4642
+    ],
+    [
+     3025.373,
+     76.2422
+    ]
+   ],
+   "cond": "VCC 48 V, VOUT 3.3 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11 Fig.22, red series (48V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %",
+   "note": "repeated x data points (same load measured twice in the series) are dropped, keeping the first"
+  },
+  "efficiency_vin60_vout3p3": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     2.691
+    ],
+    [
+     1.981,
+     4.6859
+    ],
+    [
+     2.987,
+     6.6791
+    ],
+    [
+     3.97,
+     8.674
+    ],
+    [
+     5.006,
+     10.4451
+    ],
+    [
+     5.987,
+     12.218
+    ],
+    [
+     7.012,
+     13.7688
+    ],
+    [
+     7.957,
+     15.3196
+    ],
+    [
+     8.934,
+     16.8705
+    ],
+    [
+     10.032,
+     18.1992
+    ],
+    [
+     19.894,
+     28.1685
+    ],
+    [
+     30.0,
+     34.8141
+    ],
+    [
+     39.871,
+     39.6886
+    ],
+    [
+     50.268,
+     43.2326
+    ],
+    [
+     60.126,
+     46.114
+    ],
+    [
+     70.415,
+     47.8851
+    ],
+    [
+     79.903,
+     50.5444
+    ],
+    [
+     89.718,
+     51.2088
+    ],
+    [
+     99.69,
+     53.2019
+    ],
+    [
+     199.78,
+     58.9629
+    ],
+    [
+     301.267,
+     62.7289
+    ],
+    [
+     400.395,
+     66.9373
+    ],
+    [
+     504.803,
+     69.8186
+    ],
+    [
+     603.793,
+     71.5897
+    ],
+    [
+     707.118,
+     72.6982
+    ],
+    [
+     802.398,
+     73.5846
+    ],
+    [
+     900.962,
+     74.249
+    ],
+    [
+     1001.02,
+     74.6913
+    ],
+    [
+     1100.611,
+     74.9134
+    ],
+    [
+     1210.01,
+     75.1354
+    ],
+    [
+     1302.623,
+     75.3557
+    ],
+    [
+     1402.323,
+     75.1354
+    ],
+    [
+     1903.318,
+     75.1354
+    ],
+    [
+     2006.224,
+     74.9134
+    ],
+    [
+     2114.694,
+     74.9134
+    ],
+    [
+     2205.641,
+     74.6913
+    ],
+    [
+     2325.084,
+     74.6913
+    ],
+    [
+     2425.079,
+     74.471
+    ],
+    [
+     2529.375,
+     74.249
+    ],
+    [
+     2610.691,
+     74.249
+    ],
+    [
+     2722.97,
+     74.027
+    ],
+    [
+     2810.278,
+     73.8049
+    ],
+    [
+     2931.382,
+     73.5846
+    ],
+    [
+     3025.373,
+     73.5846
+    ]
+   ],
+   "cond": "VCC 60 V, VOUT 3.3 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11 Fig.22, green series (60V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %",
+   "note": "repeated x data points (same load measured twice in the series) are dropped, keeping the first"
+  },
+  "efficiency_vin76_vout3p3": {
+   "x": "load_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.999,
+     2.2487
+    ],
+    [
+     1.981,
+     3.7995
+    ],
+    [
+     2.987,
+     5.3503
+    ],
+    [
+     3.97,
+     6.9012
+    ],
+    [
+     5.006,
+     8.452
+    ],
+    [
+     5.987,
+     9.7807
+    ],
+    [
+     7.012,
+     11.1095
+    ],
+    [
+     7.957,
+     12.218
+    ],
+    [
+     8.934,
+     13.5468
+    ],
+    [
+     10.032,
+     14.6552
+    ],
+    [
+     19.894,
+     23.294
+    ],
+    [
+     30.0,
+     29.055
+    ],
+    [
+     39.871,
+     33.043
+    ],
+    [
+     50.268,
+     35.7006
+    ],
+    [
+     60.126,
+     38.8022
+    ],
+    [
+     70.415,
+     41.2395
+    ],
+    [
+     79.903,
+     43.897
+    ],
+    [
+     89.718,
+     46.7783
+    ],
+    [
+     99.69,
+     47.4427
+    ],
+    [
+     199.78,
+     56.0833
+    ],
+    [
+     301.267,
+     58.5188
+    ],
+    [
+     400.395,
+     61.4001
+    ],
+    [
+     504.803,
+     63.8356
+    ],
+    [
+     603.793,
+     65.8305
+    ],
+    [
+     707.118,
+     67.3813
+    ],
+    [
+     802.398,
+     68.2678
+    ],
+    [
+     900.962,
+     69.1525
+    ],
+    [
+     1001.02,
+     69.5965
+    ],
+    [
+     1100.611,
+     70.0389
+    ],
+    [
+     1210.01,
+     70.2609
+    ],
+    [
+     1302.623,
+     70.483
+    ],
+    [
+     1402.323,
+     70.7033
+    ],
+    [
+     1509.655,
+     70.7033
+    ],
+    [
+     1608.15,
+     70.9253
+    ],
+    [
+     1713.071,
+     70.483
+    ],
+    [
+     2114.694,
+     70.483
+    ],
+    [
+     2205.641,
+     70.2609
+    ],
+    [
+     2325.084,
+     70.2609
+    ],
+    [
+     2425.079,
+     70.0389
+    ],
+    [
+     2529.375,
+     70.0389
+    ],
+    [
+     2610.691,
+     69.8186
+    ],
+    [
+     2722.97,
+     69.5965
+    ],
+    [
+     2810.278,
+     69.5965
+    ],
+    [
+     2931.382,
+     69.3745
+    ],
+    [
+     3025.373,
+     69.1525
+    ]
+   ],
+   "cond": "VCC 76 V, VOUT 3.3 V, f 200 kHz, Ta 25 C; L 33 uH SUMIDA CDRH129HF, C1 10 uF/100 V, C2 100 uF/6.3 V, D1 ROHM RB095BGE-90TL (p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11 Fig.22, purple series (76V)",
+   "uncertainty": "vertices of the plotted data series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points, x +/-1 %",
+   "note": "repeated x data points (same load measured twice in the series) are dropped, keeping the first"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.12,
+     201.1168
+    ],
+    [
+     -34.13,
+     200.9367
+    ],
+    [
+     -25.1,
+     200.731
+    ],
+    [
+     -0.69,
+     200.3656
+    ],
+    [
+     24.97,
+     200.0489
+    ],
+    [
+     38.43,
+     200.0057
+    ],
+    [
+     50.02,
+     200.0489
+    ],
+    [
+     66.91,
+     200.0489
+    ],
+    [
+     85.07,
+     200.0489
+    ]
+   ],
+   "cond": "RT 47 kohm, VCC 24 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig.4 Oscillator Frequency - Temperature",
+   "uncertainty": "curve vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.39,
+     7.0491
+    ],
+    [
+     -24.96,
+     6.6938
+    ],
+    [
+     -0.09,
+     6.3828
+    ],
+    [
+     24.78,
+     6.072
+    ],
+    [
+     49.66,
+     5.8055
+    ],
+    [
+     84.82,
+     5.6056
+    ]
+   ],
+   "cond": "OCP detect current, VCC 24 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig.9 OCP Detect Current - Temperature",
+   "uncertainty": "curve vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.5 % of full scale"
+  },
+  "off_time_min_vs_temperature": {
+   "x": "temperature_C",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     -40.01,
+     390.1662
+    ],
+    [
+     -33.16,
+     391.5261
+    ],
+    [
+     -19.53,
+     394.1968
+    ],
+    [
+     -0.15,
+     398.0443
+    ],
+    [
+     12.31,
+     400.9306
+    ],
+    [
+     24.78,
+     403.9449
+    ],
+    [
+     42.77,
+     408.0884
+    ],
+    [
+     66.52,
+     414.5094
+    ],
+    [
+     84.59,
+     419.6584
+    ]
+   ],
+   "cond": "forced off time, VCC 24 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig.7 Forced off time - Temperature",
+   "uncertainty": "curve vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT_ohm = (1/f_Hz - 400e-9)/96.48e-12; inverse f_Hz = 1/(RT_ohm*96.48e-12 + 400e-9)",
+   "src": "ds",
+   "loc": "p. 13 Frequency setting formula, Fig.29",
+   "check": "f 200 kHz: RT = 47.68 kohm (text: 47 kohm); RT 47 kohm gives 202.7 kHz vs EC 180/200/220 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(R1 + R2)/R2, R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17 (3) Output voltage setting, Eq. (4)",
+   "check": "typical application R1 3.0 kohm, R2 0.75 kohm: V_OUT = 5.0 V"
+  },
+  "compensation": {
+   "expr": "R3 = 2*pi*C_OUT*f_c/(G_EA*G_CS)*V_OUT/V_FB (Eq. 14, f_c about f_s/20 or below); C1 > 4/(2*pi*R3*f_c) (Eq. 15); if 1/(2*pi*C_OUT*R_ESR) < f_s/2 add C2 = C_OUT*R_ESR/R3 (Eq. 16-17); G_EA 300 uA/V, G_CS 10 A/V",
+   "src": "ds",
+   "loc": "p. 19 Eq. 14-17",
+   "check": "C_OUT 100 uF, f_c 10 kHz (200 kHz/20), V_OUT 5 V: R3 = 10.47 kohm, C1 > 6.08 nF (6.37 nF with R3 10 kohm); the typical application uses 10 kohm and 6800 pF"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = V_uvhys/I_EN; R2 = V_EN*R1/(V_uv - V_EN); I_EN 10 uA, V_EN 2.6 V (R1 VCC-EN, R2 EN-GND)",
+   "src": "ds",
+   "loc": "p. 13 External UVLO threshold",
+   "check": "V_uv 15 V, hysteresis 1 V: R1 = 100 kohm, R2 = 20.97 kohm (text: R1 100 k, R2 20 k)"
+  },
+  "inductor_ripple": {
+   "expr": "dI_L = (V_CC - V_OUT)/L*V_OUT/V_CC/f (Eq. 2); I_peak = I_OUT + dI_L/2 (Eq. 1); dI_L 20-50 % of I_OUT,max",
+   "src": "ds",
+   "loc": "p. 16 (1) Inductors",
+   "check": "24 V to 5 V, L 33 uH, 200 kHz: dI_L = 0.600 A, I_peak 3.30 A at 3 A (below the 3.5 A OCP min) (computed)"
+  },
+  "power_dissipation": {
+   "expr": "Pd = I_OUT**2*R_onH*V_OUT/V_CC + 16e-9*V_CC*I_OUT*f_sw + 500e-12*7*7*f_sw + 1.5e-3*V_CC; T_j = T_a + theta_ja*Pd (CCM only)",
+   "src": "ds",
+   "loc": "p. 21 Power Dissipation Estimate",
+   "check": "V_CC 24 V, V_OUT 5 V, 3 A, 200 kHz, R_onH 0.15 ohm: Pcon 0.281 + Psw 0.230 + Pgc 0.005 + Pq 0.036 = 0.553 W; 15.3 K rise at 27.6 K/W (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "reference-design",
+   "url": "https://fscdn.rohm.com/en/products/library/design/ic/power/switching_regulator/BD9G341AEFJ-EVK-101_Technical_Data_E.zip",
+   "note": "BD9G341AEFJ-EVK-101 technical data linked from the product page; not downloaded."
+  },
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.rohm.com/solution-simulator",
+   "note": "product page links ROHM Solution Simulator, LTspice and design-model pages generically; no BD9G341AEFJ SPICE file link was found in the static product page HTML; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The data sheet uses a minimum on-time in Note 6 (VOUT min = VCC*f*min on-time) but gives no value."
+  },
+  {
+   "key": "models.spice",
+   "reason": "No BD9G341AEFJ SPICE model link in the product page HTML (dynamic download list not fetched)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The data sheet gives no land pattern; the p. 26 outline is a raster image."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "OCP detect current is 3.5 A min, 6.0 A typ; no max."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Fig.14 NMOS ON Resistance - Temperature (p. 8) is a raster image; not digitized."
+  }
+ ],
+ "notes": [
+  "Current limit is a peak, pulse-by-pulse limit on the power MOSFET current: 3.5 A min, 6.0 A typ (Fig.9: 7.05 A at -40 C to 5.6 A at 85 C). Two consecutive detections stop switching for 20 ms (hiccup). The 3.5 A absolute maximum switch current equals the OCP minimum.",
+  "Input range starts at 12 V (UVLO 10.4-11.6 V): suitable for 12-76 V rails only, not 5 V inputs.",
+  "Maximum duty is set by a forced off time (500 ns max): D_max = 1 - f*Toff, so 90 % at 200 kHz (computed).",
+  "Asynchronous: needs an external Schottky from LX to GND rated above VCC max + 0.5 V (p. 17 (5)).",
+  "Soft start is internal and fixed at 15/20/25 ms; inrush must stay below the 3.5 A OCP min (p. 16).",
+  "Pre-bias start-up: the IC discharges a pre-biased output above 7.5 V by turning the FET on for 300 ns to charge the bootstrap capacitor (p. 15).",
+  "JLC lists C2981600 as SOIC-8; the part is HTSOP-J8 with an exposed thermal pad."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2981600",
+   "library": "extended",
+   "count": 7183,
+   "url": "https://jlcpcb.com/partdetail/C2981600",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
