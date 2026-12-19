@@ -5,7 +5,7 @@
 Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`), what each class must supply, and the records collected so far. Not here: how the solvers use part data -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md); review findings that motivated several records -> [converter-synthesis-audit](converter-synthesis-audit.md).
 Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps
 
-- Provenance: 2026-12-18, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
+- Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -21,10 +21,12 @@ One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MP
 | `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
-| `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, `src`, `loc` |
+| `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
 | `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
 | `gaps[]` | `{key, reason}` for every required fact that could not be sourced |
 | `notes` | modelling caveats |
+
+Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
 
 Units: the name of every quantity ends in a unit token from `partlib.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`).
 
@@ -71,8 +73,16 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 ### JLCPCB availability
 
 - Every record carries a `stock` entry for JLCPCB (tier, LCSC code, count, retrieval date). Tiers change; the date is the retrieval date.
-- Basic or Preferred: 19 Samsung MLCCs (0603–1206, 1–100 µF), the regulators `XL1509-5.0E1` (Basic), `XL1509-ADJE1`, `TPS61040DBVR` and `MC34063ADR2G` (Preferred), the diodes `SS14`, `SS34`, `SS54`, `SS210` and `B5819W`, and the MOSFET `AO3400A`. Everything else is Extended.
-- JLC has no power inductor in Basic or Preferred: a Basic search returns only the SDFL chip inductors C1035 and C1046.
+- Basic or Preferred (47 records, retrieved 2026-12-18/19; everything else is Extended):
+
+| Class | Basic | Preferred |
+|---|---|---|
+| capacitor | 30 Samsung MLCCs (0402–1206, 0.1–100 µF), `1206B475K500NT` (Fenghua), `TAJA106K016RNJ`, `TAJB107K006RNJ` (AVX tantalum) | `CL31A226KPHNNNE` |
+| controller | `TPS5430DDAR`, `XL1509-5.0E1` | `TPS54331DR`, `TPS61040DBVR`, `MC34063ADR2G`, `XL1509-ADJE1` |
+| diode | `SS14`, `SS34`, `SS54`, `SS210`, `B5819W` | `SS36-E3/57T` |
+| mosfet | `AO3400A` | none |
+
+- JLC has no power inductor in Basic or Preferred: a Basic search returns only the SDFL chip inductors C1035 and C1046. The only Basic MOSFETs are SOT-23 parts (2N7002, AO3400A, AO3401A, SI2301CDS); no SOP-8 or DFN MOSFET is Basic or Preferred.
 - JLC listing text mixes value types and is not a source: several Sunlord listings pair the rated Irms with the typical Isat, and C135262 prints "3.4A 3.4A 46mΩ" where the SMNR4020 data sheet gives 0.040 Ω and one undefined current.
 
 ### Controllers
@@ -82,18 +92,23 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - `XL1509-*` and `MC34063ADR2G` switch with a bipolar Darlington: the records give VCE(sat), not Rds(on).
 - Clones: `SX1308` and `LN2220PAR` have MT3608's electrical table and pinout. LN2220's efficiency curves reproduce MT3608's within 0.1 %, but it is rated Dmax 85 % and SW 28 V (no margin over its 28 V maximum output). The schema has no clone link; this is in `notes`.
 - `TMI3253S`: the data sheet's Table 1 and application circuits are for the 0.8 V-reference TMI3253. On the S part they give 75 % of the labelled output, and the pinouts differ.
+- Data-sheet errors that change a design number (details in each record's `notes`): `TPS63060DSCR` Eq. 1 (boost duty) is wrong; `TPS61230ARNSR` Table 4 swaps R1 and R2; `TPS61178RNWR`'s slope-compensation equation is under-scaled; `L7987TR`'s RILIM equation, table and Fig. 9 disagree; `LTC3115EDHD-1#TRPBF` gives Burst Mode current as 30 µA (p. 1) and 50 µA (table); `LT3757IMSE#PBF` publishes only an RT table (the record's fit is within −4.7/+2.9 %). `RT6253BHGJ6F` (VFB 765 mV) shares its data sheet with a SOT-563 version at 807 mV.
+- Vendor models differ from the electrical tables: `TPS63802DLAR` current limit 4.5 A (model) against 5 A; the `LM5146RGYR` model is the -Q1 model (PGOOD 0.852/0.748 V against 0.864/0.736 V, drivers 1.42/0.85 Ω against 1.5/0.9 Ω); `TPS40210DGQR` model gate driver 5 Ω.
 
 ### Inductors
 
 - Isat and Irms definitions differ by maker: Coilcraft uses a 10/20/30 % inductance drop and a 20 K or 40 K temperature rise. Sunlord SWPA and cjiang FNR tables print a "Typ." column and a lower "Max." (rated) column; these are stored separately as `isat_rated_A` and `irms_rated_A`. MWSA0603S tables give Irms(typ) at a 40 K rise and Irms(max) at 20 K. `cond` names the definition in every record.
 - The XAL `loss_model` is a fit to the Coilcraft small-signal SPICE model (Doc 267), not a large-signal core-loss measurement. No Sunlord, cjiang, SXN, Bourns or TDK record has a loss model or vendor SPICE model: `loss_model` is a gap.
-- Some vendor curves disagree with the vendor's own table. MWSA0603S-100MT's temperature curve reaches 20 K at 3.14 A, while the table gives 3.8 A for 20 K. SWPA6045S100MT's 2026 curve reaches 40 K at 2.96 A against 2.70 A typ. SWPA4030S4R7MT's 2023 curve has its 30 % drop at 3.42 A against 3.20 A typ. `DFE322520F-2R2M=P2`'s netlist DCR (41.3 mΩ) exceeds its 40 mΩ maximum.
+- Some vendor curves disagree with the vendor's own table. MWSA0603S-100MT's temperature curve reaches 20 K at 3.14 A, while the table gives 3.8 A for 20 K. SWPA6045S100MT's 2026 curve reaches 40 K at 2.96 A against 2.70 A typ. SWPA4030S4R7MT's 2023 curve has its 30 % drop at 3.42 A against 3.20 A typ. `DFE322520F-2R2M=P2`'s netlist DCR (41.3 mΩ) exceeds its 40 mΩ maximum. `MSS7341-332NLD`'s SPICE R2 (20 mΩ) exceeds its 18 mΩ maximum DCR, and the model SRF is 76.9 MHz against 85 MHz.
+- Several DC-bias curves fall less at the table Isat than the Isat definition: `SPM5030` reaches 20 % at 3.71 A against a 4.0 A Isat, `SRP4020` 16.5 % at 2.3 A, and `MSS7341-332NLD` 10/20/30 % at 3.12/3.52/3.77 A against 2.74/3.28/3.72 A. The reverse also occurs: `XAL1010-472MED` reaches 30 % at 23.3 A against a 25.4 A table Isat. Plotted temperature rise at rated Irms is 19–22 K against a 40 K definition (SRN, SRP4020, DFE322520F). Records keep both; the table is the rating.
 
 ### MOSFETs
 
 - Primary `rds_on_mohm` and gate charges are at VGS 4.5 V (the LM27402 drive); the 10 V values carry a `_10V_` name.
-- Check: integrating each digitized Coss curve from 0 to 15 V gives Qoss 20.3 nC (BSZ050N03LS, table 20), 30.4 nC (SiSA04DN, table 30.5) and 18.0 nC (NTTFS4C06N, no table value).
+- Check: integrating each digitized Coss curve from 0 to 15 V gives Qoss 20.3 nC (BSZ050N03LS, table 20), 30.4 nC (SiSA04DN, table 30.5) and 18.0 nC (NTTFS4C06N, no table value). Where a model exists too (table / curve integral / model): `BSC0902NS` 16 / 15.74 / 15.28 nC, `BSZ019N03LS` 25 / 25.15 / 24.36 nC, `BSC010N04LS` 84 / 84.5 / 84.3 nC (at 20 V).
+- Vendor models can sit outside the table: the `IRLML6344TRPBF` level-1 model has VTO 1.276 V (above the 1.1 V maximum Vth), RG 3.53 Ω against 1.7 Ω, and Rds(on) 19.8 mΩ against 22 mΩ at 4.5 V.
 - Alpha & Omega publishes no SPICE models. Its Miller plateaus (3.3–4.0 V) and Qoss (8.5–20 nC) differ from the CSD17577 constants in `buck/real8c.py` (finding 13). `AON7264E` Qrr is 65 nC, and `AO3400A` VGS max is ±12 V.
+- NCE, Winsok, HUAYI and the other Chinese makers publish no SPICE model, and only `NCEP3065QU` prints a land pattern. Their capacitance tables often disagree with their own figures: Crss 15.3 vs 39 pF (`NCEP3040Q`), 164.4 vs 88 pF (`NCE3020Q`), 15.5 vs 51 pF (`NCEP3065QU`), Coss 220 vs 521 pF (`WSD4070DN33`), Crss 10.2 vs about 64 pF (`HYG025N06LS1C2`, 200 kHz vs 1 MHz). Records keep the table value and note the figure; Qoss comes from the figure.
 
 ### Diodes
 
@@ -102,12 +117,18 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - Each record fits VF = `vf_knee_fit_V` + `rd_fit_ohm`·IF to its forward curve, with `_100C_`/`_125C_` variants where hot curves are published. At 25 °C the 3 A parts give 0.032–0.057 Ω (finding 15). ST publishes only maximum forward curves, so ST fits use the `max` field.
 - MDD and CJ publish no junction-to-lead or junction-to-case resistance: `theta_K_W` is a gap for `SS14`, `SS34`, `SS54`, `SS210` and `B5819W`.
 - `SBR3U40P1-7` is a Super Barrier Rectifier, not a metal-semiconductor Schottky. Its SPICE `CJO` (500 pF) is a quarter of its Fig. 4 junction capacitance at 0 V (about 2.2 nF).
+- A VF line fitted over 0.5–3 A misses by 34–72 mV at 6 A (`STPS3L40S`, `PDS340`). Refit over the current range in use, as `SS54` is fitted over 1–5 A.
+- `cj_pF` is at 4 V reverse bias except `MBRS340T3G` (12 V; 215.5 pF at 4 V).
 - File names are the MPN alone, so the generic `SS34` from a second maker (onsemi C154551) collides with the MDD record; it was skipped.
 
 ### Capacitors
 
 - Availability: every 47 µF part in 1206/1210 from Murata and Samsung is rated 16 V or less; Murata's 47 µF parts at ≥ 25 V are 2220. TDK lists one 25 V 47 µF 1206 (`C3216X5R1E476M160AC`, catalogue facts only). The highest rating at 22 µF in 1206/1210 is 35 V (`CL32B226KLV6PNE`, `C3216X5R1V226M160AC`); none is rated 50 V.
 - Checks: the netlist ESR(f) and |Z|(f) match the vendor curves within 0.8 % (Murata, 0 V and 12 V) and 0.6 % (Samsung, 0 V). Recomputing the Murata `GRM32ER71E226KE15` 12 V netlist gives ESR 2.10 mΩ at 500 kHz.
+- Where a data sheet prints only a tolerance, `capacitance_uF` min/max are typ × (1 ± `capacitance_tolerance_pct`/100); most records do not mark this `computed`.
+- Catalogue capacitance (1 kHz, 1 Vrms) overstates small-signal capacitance at 0 V by up to 1.8× in the Murata netlists; 0603/0805 10 µF 25 V parts keep 1.5–1.7 µF at 12 V.
+- KEMET K-SIM scales ESR with capacitance under bias (0.32× at 12 V); Murata netlists keep ESR flat or rising with bias. K-SIM's 20 K ripple rating for `C1206C106K3RACAUTO` (11.7 A, Rθ 18 K/W) is about 2.8× what Murata's measured heating implies (150–380 K/W, frequency dependent): small-signal ESR does not predict self-heating.
+- Samsung serves one netlist for several parts (`CL32A107MPV`/`MQV`; `CL10A105KB8`, `CL10B105KA8`, `CL10B105KO8`); those records say so, and their curves are not part-specific.
 - Curve units differ by vendor: Samsung DC-bias and temperature curves are `capacitance_change_pct`, Murata `capacitance_uF`, the TDK read-offs `capacitance_fraction`. Check the `y` unit before combining curves.
 - Lands: Samsung records carry the Product Manual §5-4 reflow lands (3216: ±1.475 mm, 1.25×1.80 mm; 3225: ±1.565 mm, 1.38×2.80 mm). Murata and TDK records have none: Murata publishes only the S-parameter fixture, TDK no land pattern.
 - The TDK curves are the `catalog13`/`caps5` read-offs, carried over as `digitized` and unverified: `product.tdk.com` refused every request. The 1.51 mΩ ESR of the 10 µF part is below every netlist value recorded here, including larger parts.
@@ -133,7 +154,7 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 15. `stage15` `ASSUMPTIONS` diode model 0.36 V + 0.018 Ω understates the slope: the 3 A parts fit about 0.05 Ω at 25 °C over 0.5–3 A.
 16. `stage15.py:112-113` offers output C 22 or 47 µF, and `switch15.py:58` integrates with that nominal value (`control15b.py:21` derates it to 0.8 only in stress rows). At a 12 V output the real small-signal capacitance of 1206/1210 parts is 4.87–13.6 µF at 22 µF nominal and 9.68–11.4 µF at 47 µF nominal: 1.6–4.9 times less.
 17. The 47 µF parts that exist in 1206/1210 are rated 16 V, 1.33 times a 12 V output; only TDK lists a 25 V one, without curves.
-18. `stage15` `ASSUMPTIONS` ESR 3 mΩ (input) and 4 mΩ (output) are above every netlist value at 400–600 kHz and 0 V (2.04–3.14 mΩ). At 12 V bias `CL31A226KAHNNNE` reaches 4.10 mΩ at 500 kHz.
+18. `stage15` `ASSUMPTIONS` ESR 3 mΩ (input) and 4 mΩ (output) are above every 22 and 47 µF netlist value at 400–600 kHz and 0 V (1.89–3.14 mΩ), but below the 10 and 4.7 µF parts at 500 kHz and 0 V: 3.6–6.9 mΩ (Murata), 8.1 mΩ (`C1206C106K3RACAUTO`). At 12 V bias `CL31A226KAHNNNE` reaches 4.10 mΩ at 500 kHz.
 19. `library13.json` gives the TDK 1206 lands as ±1.475 mm, 1.15×1.8 mm without a source; Samsung's 3216 table has the same centres with lands 0.10 mm longer.
 20. `haslam/src/haslam/excite/parts.json` entry `(?i)^SY8089` (sourced to the SY8089 data sheet: 1.2–1.8 MHz, 0.15 Ω, `v_sw_max_V` 8.5) also matches `SY8089A1AAC`, whose data sheet gives 1.5 MHz, 130 mΩ high side and LX absolute maximum 6.0 V. The pattern should match only the variant its source covers.
 21. `parts.json` has three MT3608 entries: the first gives `v_sw_max_V` 28, the other two 30. The `MT3608` record gives SW absolute maximum 30 V; 28 V is the maximum output voltage.
@@ -147,7 +168,7 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 | `www.analog.com` | HTTP/2 errors and connection resets | LTC3119 and LT3959 data sheets came from the `docs.ampnuts.ru` mirror; the PDFs carry ADI's revision marks and their sha256 is recorded. Re-check against analog.com. |
 | `www.monolithicpower.com` | JavaScript challenge | MP3437 and MP28167-A data sheets came from `docs.rs-online.com` |
 | `www.ti.com` | 404 for the TPS61088 non-Q1 data sheet and product page | TPS61088 facts are from the -Q1 data sheet plus the non-Q1 model |
-| `assets.nexperia.com` | 403 | no Nexperia part |
+| `assets.nexperia.com` | 403 | Nexperia data sheets came from `datasheet.lcsc.com` copies; no Nexperia MOSFET model was reached |
 | `www.rohm.com` SPICE | login required | RBR3MM40B has no model |
 | Coilcraft HTML, REDEXPERT | bot challenge | Coilcraft PDFs and models were reachable; WE loss data was not |
 | `product.tdk.com` | 403 for characteristic sheets, product pages and catalogues | TDK catalogue facts came from `datasheet.lcsc.com` copies (C series Mar 2023, CGA Aug 2019); no TDK curves |
@@ -157,11 +178,20 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 | `www.onsemi.com` | a data-sheet URL served HTML; model pages are dynamic | no onsemi SPICE model (MBRS340T3G, MC34063A) |
 | `www.diodes.com` | 404 for older data-sheet and SPICE text paths, 403 on the SPICE listing | data sheets found under `ds*.pdf` names; B340A, PDS340 and DFLS240L models listed but not reached |
 | `www.silergy.com` | product pages answer "Can not show this product info." | Silergy facts from `datasheet.lcsc.com` copies |
+| `pim.murata.com`, `search.murata.co.jp` | 403 for 3 of 9 spec sheets; 404 | those Murata records cite `datasheet.lcsc.com` copies; their page references were not re-checked (the `pim` sheets come in 30- and 33-page editions, one page apart) |
+| SimSurfing (`ds.murata.co.jp`) | HTTP 500 for `GRM32ER71H106KA12` | no record for that part |
+| `ds.yuden.co.jp` | 404 for spec-sheet PDFs | Taiyo Yuden facts from `datasheet.lcsc.com` copies plus the reachable models |
+| `ksim3.kemet.com` SPICE export | "ModelState Invalid" | KEMET frequency-dependent RLC is described in `models` notes only |
+| `toshiba.semicon-storage.com` | 403 | data sheets from `datasheet.lcsc.com`; no Toshiba model or land pattern |
+| `www.infineon.com` part page for IRLML6344TRPBF | 404 | data sheet and model came from `www.infineon.com/assets/...` paths |
+| `www.ncepower.com`, `www.winsok.com.cn` | slider captcha; proxy 502 | NCE and Winsok data sheets from `datasheet.lcsc.com` |
 | `www.lcsc.com/datasheet/...` | HTML viewer, not the PDF | the PDF is behind `wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/<name>.pdf`, which redirects to `datasheet.lcsc.com/datasheet/pdf/<hash>.pdf` |
 
 ## Open questions
 
 - No solver reads these records yet. `stage15.synthesize` still takes its L, DCR, C and ESR choices from constants, and `buck/caps5.py` and `catalog13.json` keep their own copies of curves. Wiring `partlib` into `stage15` and `caps5` (L(I), C(V), ESR(f), diode VF line, land sizes) is the next step.
 - TDK curves for the two in-use capacitors remain unverified read-offs; they need TDK's characteristic data or SEAT models.
-- Qrr is unpublished for all four diodes. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the three alternative MOSFETs and the two MPS controllers.
+- Qrr is unpublished for every Schottky record. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the AOS, NCE, Winsok, Toshiba and Nexperia MOSFETs and most MPS and Chinese controllers.
+- Schema limits the records work around (each noted where it applies): no rated-vs-typical field (Sunlord "Max." columns are stored as `isat_rated_A`, `irms_rated_A`); no clone or second-source link (`SX1308`, `LN2220PAR` → `MT3608`); no Darlington VCE(sat) switch field (`XL1509-*`); one `lands_mm` rectangle cannot carry a solder-mask opening and the copper under it separately, nor a C-shaped pad (`MSS7341-332NLD` uses three rectangles); file names are MPN only, so generic MPNs collide across makers; no `pA`, `mV/°C`, `V/°C`, `cm2` or `mJ` units.
+- Slot conventions still differ: `esd_hbm_V` appears as min, typ, max or ± across controller records (a withstand rating belongs in `min`); `body_mm` is [D, E1, A] in the ST and MC34063 records but [L, W, H] along the lands elsewhere.
 - The ADI data sheets came from a mirror; confirm the revisions against analog.com.

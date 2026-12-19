@@ -11,40 +11,78 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (66)
+### Controllers (117)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 10/10 | 2 |
+| `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 10/10 | 2 |
+| `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 10/10 | 2 |
+| `LT3757IMSE#PBF` | Analog Devices | MSE10 | boost/SEPIC/inverting controller | 2.9/–/40 | 270/300/330 |  | 1.569/1.6/1.631 | 220 | extended C117124 | 9/10 | 1 |
 | `LT3959EFE#PBF` | Analog Devices | FE38 | async boost/SEPIC/inverting | 1.6/–/40 | 250/300/340 | 6/7/8 | 1.58/1.6/1.62 | –/150/200 | extended C671708 | 10/10 | 1 |
+| `LT8330ES6#TRMPBF` | Analog Devices | S6 | boost/SEPIC/inverting | 3/–/40 | 1850/2000/2150 | 1/1.2/1.4 | 1.568/1.6/1.632 | –/65/105 | extended C580285 | 9/10 | 1 |
+| `LT8609EMSE#TRPBF` | Analog Devices | MSE10 | sync buck | 3/–/42 | 640/700/760 | 3.4/4.5/5.7 | 0.77/0.782/0.794 | –/45/75 | extended C459916 | 10/10 | 2 |
+| `LT8640SEV#PBF` | Analog Devices | LQFN-24 | sync buck | 3.4/–/42 | 665/700/735 | 7.5/10/12.5 | 0.958/0.97/0.982 | –/30/50 | extended C514429 | 10/10 | 1 |
+| `LTC3115EDHD-1#TRPBF` | Analog Devices | DHD16 | sync buck-boost | 2.7/–/40 | 900/1000/1100 | 2.4/3/3.7 | 0.977/1/1.017 |  | extended C684125 | 9/10 | 1 |
 | `LTC3119EFE#PBF` | Analog Devices | FE28 | sync buck-boost | 2.5/–/18 | 900/1000/1100 | 7/8/– | 0.787/0.795/0.803 |  | extended C131299 | 9/10 | 2 |
+| `MAX17504ATP+T` | Analog Devices | 20 TQFN-EP 5 mm x 5 mm | sync buck | 4.5/–/60 | 475/500/525 | 4.4/5.1/5.85 | 0.89/0.9/0.91 | ≤135 | extended C516781 | 10/10 | 1 |
 | `AP3012KTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 2.6/–/16 | 1100/1500/1900 | 0.5 | 1.17/1.25/1.33 |  | extended C102618 | 9/10 | 1 |
+| `AP3429AKTTR-G1` | Diodes Incorporated | TSOT25 | sync buck | 2.7/–/5.5 | 1000 | ≥3 | 0.588/0.6/0.612 |  | extended C441814 | 9/10 | 1 |
+| `AP61100Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.3/–/5.5 | 1700/2200/2700 | 1.7/2.5/– | 0.588/0.6/0.612 | 70 | extended C1858397 | 10/10 | 1 |
+| `AP62200TWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.747/0.763/0.778 | 90 | extended C2895288 | 10/10 | 1 |
+| `AP62201WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.784/0.8/0.816 | 90 | extended C3194236 | 10/10 | 1 |
 | `AP62300TWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.747/0.763/0.778 | 90 | extended C1883519 | 10/10 | 2 |
+| `AP62300Z6-7` | Diodes Incorporated | SOT563 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.784/0.8/0.816 | 90 | extended C5250745 | 10/10 | 1 |
+| `AP62301WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.784/0.8/0.816 | 90 | extended C3194340 | 10/10 | 1 |
 | `AP62600SJ-7` | Diodes Incorporated | V-QFN2030-12 | sync buck | 4.5/–/18 | 800 | 7.5/8.5/9.5 | 0.594/0.6/0.606 | 70 | extended C4748917 | 10/10 | 1 |
+| `AP63200WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 500 | 2.5/2.8/3.1 | 0.792/0.8/0.808 | 80 | extended C2071868 | 10/10 | 1 |
 | `AP63203WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 1100 | 2.5/2.8/3.1 | 3.27/3.3/3.33 | 80 | extended C780769 | 10/10 | 1 |
 | `AP63205WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 1100 | 2.5/2.8/3.1 | 4.95/5/5.05 | 80 | extended C2071056 | 10/10 | 1 |
 | `AP63300WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 450/500/550 | 4.1/4.5/4.9 | 0.792/0.8/0.808 | 80 | extended C2158012 | 10/10 | 1 |
+| `AP63301WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 450/500/550 | 4.1/4.5/4.9 | 0.792/0.8/0.808 | 80 | extended C2158003 | 10/10 | 1 |
 | `AP64350SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 | extended C2071691 | 10/10 | 1 |
+| `AP64352SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 | extended C2071665 | 10/10 | 1 |
 | `AP64501SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 510/570/630 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 | extended C2071517 | 10/10 | 1 |
+| `AP65111AWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3/– | 0.776/0.8/0.824 | 90 | extended C441826 | 9/10 | 1 |
 | `AP3015AKTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 1/–/12 |  | 0.075/0.1/0.125 | 1.205/1.23/1.255 |  | extended C154879 | 8/10 | 1 |
+| `ETA1090D3M` | ETA Solutions | DFN3x3-12 | sync boost | 1.9/–/5.5 | 750/1000/1250 | 2.6/3.6/4.6 | 0.588/0.6/0.612 |  | extended C7465525 | 8/10 | 0 |
+| `ETA1611S2G` | ETA Solutions | SOT23-6 | async boost | 2.7/–/6 | 800/1000/1200 | 2.8 | 0.194/0.2/0.206 |  | extended C22362740 | 9/10 | 0 |
+| `EUP3458VIR1` | Eutech Microelectronics | SOT23-6 | async buck | 4.5/–/30 | 1000/1200/1400 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C89300 | 10/10 | 0 |
+| `EUP3484DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 3.8/5.5/– | 0.907/0.925/0.943 | 220 | extended C47740 | 10/10 | 0 |
+| `JW5017SSOTB#TRPBF` | JoulWatt Technology | SOT23-6 | sync buck | 4.5/–/26 | 1200 | 2 | 0.776/0.8/0.824 | 80 | extended C371172 | 10/10 | 0 |
+| `JW5026SOTB#TRPBF` | JoulWatt Technology | SOT23-6 | sync buck | 4.7/–/40 | 750/1100/1250 | 1.7/2.04/– | 0.78/0.8/0.82 | –/80/96 | extended C185109 | 10/10 | 0 |
+| `JW5116FESOP#TRPBF` | JoulWatt Technology | ESOP8 | async buck | 4.7/–/40 | 100/160/220 | 3.6/4.5/– | 0.78/0.8/0.82 | 120 | extended C5121634 | 10/10 | 0 |
 | `MCP16311T-E/MNY` | Microchip Technology | TDFN-8 2x3 mm | sync buck | 4.4/–/30 | 425/500/575 | 1.8 | 0.784/0.8/0.816 | 40 | extended C510882 | 10/10 | 0 |
 | `MCP16331T-E/CH` | Microchip Technology | SOT-23-6 | async buck | 4.4/–/50 | 425/500/550 | 1.3 | 0.784/0.8/0.816 | 20 | extended C105695 | 10/10 | 0 |
 | `MCP1640BT-I/CHY` | Microchip Technology | SOT-23-6 | sync boost | 0.8/–/5.5 | 425/500/575 | 0.6/0.85/– | 1.175/1.21/1.245 |  | extended C478087 | 9/10 | 0 |
 | `MIC2876-AYMT-TR` | Microchip Technology | UDFN-8 2x2 mm | sync boost | 2.5/–/5.5 | 1600/2000/2400 | 3.8/4.8/5.8 | 0.8865/0.9/0.9135 | 32.5 | extended C515514 | 10/10 | 0 |
 | `MP1471AGJ-Z` | Monolithic Power Systems | TSOT23-6 | sync buck | 4.5/–/16 | 410/500/590 | 3.9/4.6/– | 0.788/0.804/0.82 | 60 | extended C58565 | 10/10 | 1 |
+| `MP1482DS-LF-Z` | Monolithic Power Systems | SOIC8 | sync buck | 4.75/–/18 | 305/340/375 | 2.4/3.4/– | 0.9/0.923/0.946 | 220 | extended C14867 | 10/10 | 1 |
+| `MP1495SGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/16 | 410/500/580 | 4.5/6/– | 0.791/0.807/0.823 | 60 | extended C371525 | 10/10 | 1 |
 | `MP1584EN-LF-Z` | Monolithic Power Systems | SOIC8E | async buck | 4.5/–/28 | 900 | 4/4.7/– | 0.776/0.8/0.824 | 100 | extended C15051 | 10/10 | 1 |
 | `MP2143DJ-LF-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 2.5/–/5.5 | 960/1200/1440 | 4.2/4.8/– | 0.591/0.6/0.609 |  | extended C43427 | 9/10 | 1 |
+| `MP2161GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 2.5/–/6 | 1200/1500/1800 | 2.7/3.2/4 | 0.582/0.6/0.618 |  | extended C84831 | 9/10 | 1 |
+| `MP2225GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/18 | 380/500/580 | 6.5/9/– | 0.594/0.6/0.606 | 50 | extended C133066 | 10/10 | 1 |
 | `MP2307DN-LF-Z` | Monolithic Power Systems | SOIC8N with exposed pad | sync buck | 4.75/–/23 | 300/340/380 | 4/5.8/– | 0.9/0.925/0.95 | 220 | extended C18921 | 10/10 | 1 |
 | `MP2315GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/24 | 420/500/620 | 4.5/5.5/6.5 | 0.779/0.791/0.803 | 60 | extended C45889 | 10/10 | 1 |
 | `MP2359DJ-LF-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/24 | 1200/1400/1700 | 1.8 | 0.79/0.81/0.83 | 100 | extended C14259 | 10/10 | 1 |
 | `MP2451DT-LF-Z` | Monolithic Power Systems | SOT23-6 | async buck | 3.3/–/36 | 1600/2000/2400 | 1 | 0.778/0.794/0.81 | 100 | extended C14123 | 10/10 | 1 |
+| `MP2456GJ-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/50 | 950/1200/1450 | 1/1.25/1.5 | 0.792/0.812/0.832 | 50 | extended C88045 | 10/10 | 1 |
+| `MP2459GJ-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/55 | 380/480/580 | 1/1.25/1.5 | 0.792/0.812/0.832 | 100 | extended C39578 | 10/10 | 1 |
 | `MP28167GQ-A` | Monolithic Power Systems | QFN-16 | sync buck-boost | 2.8/–/22 | 416/520/624 | 6/8/10 | 0.985/1/1.015 | 160 | extended C3445916 | 10/10 | 1 |
 | `MP3414AGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync boost | 1.8/–/5.5 | 800/1000/1200 | 3/3.6/– | 0.594/0.6/0.606 |  | extended C111682 | 9/10 | 1 |
 | `MP3437GRP` | Monolithic Power Systems | QFN-10 | sync boost | 0.8/–/16 | 500/600/700 | 8.5/9.5/11 | 0.985/1/1.015 | 130 | extended C6097138 | 10/10 | 2 |
 | `MC34063ADR2G` | onsemi | SOIC-8 NB | async buck/boost/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  | preferred C32078 | 8/10 | 0 |
 | `RT6150AGQW` | Richtek Technology | WDFN-10L 3x3 | sync buck-boost | 1.8/–/5.5 | 800/1000/1200 | ≥1.6 | 0.495/0.5/0.505 |  | extended C147971 | 9/10 | 0 |
+| `RT6214BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/18 | 420/500/– | 4/4.5/– | 0.788/0.8/0.812 | 60 | extended C411868 | 10/10 | 0 |
+| `RT6253BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/17 | 580 | 3.2/4.2/5.2 | 0.758/0.765/0.772 | 60 | extended C2976605 | 10/10 | 0 |
+| `RT8010GQW` | Richtek Technology | WDFN-6L 2x2 | sync buck | 2.5/–/5.5 | 1200/1500/1800 | 1.4/1.5/– | 0.588/0.6/0.612 |  | extended C130803 | 9/10 | 0 |
 | `RT8059GJ5` | Richtek Technology | TSOT-23-5 | sync buck | 2.8/–/5.5 | 1200/1500/1800 | 1.5 | 0.588/0.6/0.612 |  | extended C20542 | 9/10 | 0 |
+| `RT8259GJ6` | Richtek Technology | TSOT-23-6 | async buck | 4.5/–/24 | 1200/1400/1600 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C425775 | 10/10 | 0 |
 | `RT8289GSP` | Richtek Technology | SOP-8 exposed pad | async buck | 5.5/–/32 | 500 | 6.8 | 1.202/1.222/1.239 | 100 | extended C39202 | 10/10 | 0 |
 | `RT8299ZQW` | Richtek Technology | WDFN-10L 3x3 | sync buck | 3/–/24 | 425/500/575 | 5.5 | 0.788/0.8/0.812 | 100 | extended C3187672 | 10/10 | 0 |
+| `BD9D321EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  | extended C2070889 | 9/10 | 0 |
+| `BD9G341AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | async buck | 12/–/76 | 180/200/220 | 3.5/6/– | 0.98/1/1.02 |  | extended C2981600 | 9/10 | 2 |
 | `LN2220PAR` | Shanghai Natlinear Electronics | SOT-23-6L | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C2833712 | 7/10 | 0 |
 | `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 8/10 | 0 |
 | `SY8089A1AAC` | Silergy | SOT23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥3.5 | 0.591/0.6/0.609 | 60 | extended C479074 | 10/10 | 0 |
@@ -57,20 +95,32 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
+| `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
+| `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
+| `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
 | `LMR14030SDDAR` | Texas Instruments | DDA0008B | async buck | 4/–/40 | 400/500/600 | 4.4/5.5/6.6 | 0.735/0.75/0.765 | 75 | extended C182078 | 10/10 | 1 |
 | `LMR33630ADDAR` | Texas Instruments | DDA0008B / DDA0008J | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/75/108 | extended C841384 | 10/10 | 1 |
+| `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
+| `TPS5430DDAR` | Texas Instruments | DDA0008B | async buck | 5.5/–/36 | 400/500/600 | 4/5/6 | 1.196/1.221/1.245 | –/150/200 | basic C9864 | 10/10 | 1 |
+| `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
+| `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
+| `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
 | `TPS61040DBVR` | Texas Instruments | DBV0005A | async boost | 1.8/–/6 | ≤1000 | 0.35/0.4/0.45 | 1.208/1.233/1.258 |  | preferred C7722 | 9/10 | 3 |
 | `TPS61085DGKR` | Texas Instruments | DGK0008A | async boost | 2.3/–/6 | 900/1200/1500 | 2/2.6/3.2 | 1.23/1.238/1.246 | 88 | extended C113659 | 10/10 | 2 |
 | `TPS61088RHLR` | Texas Instruments | RHL0020A | sync boost | 2.7/–/12 | 500 | 10/11.4/13 | 1.186/1.204/1.222 | –/90/160 | extended C87357 | 10/10 | 1 |
+| `TPS61089RNRR` | Texas Instruments | RNR0011A | sync boost | 2.7/–/12 | 500 | 7.3/8.1/8.9 | 1.188/1.212/1.236 | –/90/180 | extended C165129 | 10/10 | 2 |
+| `TPS61170DRVR` | Texas Instruments | DRV0006A | async boost/SEPIC | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 1.204/1.229/1.254 | 40 | extended C15163 | 10/10 | 2 |
 | `TPS61178RNWR` | Texas Instruments | RNW0013A | sync boost | 2.7/–/20 | 400/500/600 | 6.4/8/9.4 | 1.18/1.198/1.21 | –/105/135 | extended C127918 | 10/10 | 2 |
 | `TPS61230ARNSR` | Texas Instruments | RNS0007A | sync boost | 2.5/–/4.5 | 805/1150/1495 | 4.8/6.3/7.8 | 1.171/1.195/1.219 | ≤180 | extended C376005 | 10/10 | 1 |
+| `TPS62130RGTR` | Texas Instruments | RGT0016C | sync buck | 3/–/17 | 2500 | 3.6/4.2/4.9 | 0.7856/0.8/0.8144 | 80 | extended C43590 | 10/10 | 1 |
+| `TPS62160DGKR` | Texas Instruments | DGK0008A | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.776/0.8/0.824 | 80 | extended C60726 | 10/10 | 1 |
 | `TPS62932DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 2.8/3.4/4 | 0.784/0.8/0.816 | 70 | extended C3032935 | 10/10 | 1 |
 | `TPS62933DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 4.2/5/5.8 | 0.784/0.8/0.816 | 70 | extended C3200405 | 10/10 | 2 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |
@@ -78,14 +128,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
+| `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |
 | `MT3608` | Xi'an Aerosemi Technology | SOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C84817 | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Inductors (69)
+### Inductors (119)
 
 | MPN | Maker | Package | L µH | DCR mΩ | Isat A | Irms A | SRF MHz | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
+| `ASPI-0630LR-4R7M-T15` | Abracon LLC | ASPI-0630LR | 4.7 | ≤35 | 6.5 | 5.5 |  | extended C2052652 | 6/8 | 0 |
 | `SRN6045TA-100M` | Bourns | SRN6045TA | 10 | 41.6/52/62.4 | 4.6 | 3.2 | 25 | extended C2046332 | 7/8 | 0 |
 | `SRN6045TA-220M` | Bourns | SRN6045TA | 22 | 76.8/96/115.2 | 3.3 | 2.3 | 17 | extended C2044314 | 7/8 | 0 |
 | `SRN6045TA-4R7M` | Bourns | SRN6045TA | 4.7 | 20.8/26/31.2 | 6.8 | 4.5 | 40 | extended C2044594 | 7/8 | 0 |
@@ -93,6 +145,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SRP4020TA-2R2M` | Bourns | SRP4020TA | 2.2 | –/51/61 | 6 | 4 | 45 | extended C719179 | 7/8 | 0 |
 | `FNR4030S100MT` | Changjiang Microelectronics Tech | FNR4030S | 10 | –/100/130 | 2.4 | 1.6 | ≥21 | extended C167879 | 6/8 | 0 |
 | `FNR4030S4R7MT` | Changjiang Microelectronics Tech | FNR4030S | 4.7 | –/60/78 | 3.2 | 2.3 | ≥31 | extended C167874 | 6/8 | 0 |
+| `MHCI06030-4R7M-R8` | Chilisin Electronics | MHCI06030 | 4.7 | ≤40 | 9 | 5.5 |  | extended C108295 | 6/8 | 0 |
 | `LPS4018-103MRC` | Coilcraft | LPS4018 | 10 | ≤200 | 1.3 | 1.25 | 40 | extended C6127589 | 8/8 | 2 |
 | `LPS4018-153MRC` | Coilcraft | LPS4018 | 15 | ≤260 | 0.94 | 1.12 | 32 | extended C3725409 | 8/8 | 2 |
 | `LPS4018-183MRC` | Coilcraft | LPS4018 | 18 | ≤270 | 0.85 | 1 | 27 | extended C17248524 | 8/8 | 2 |
@@ -101,14 +154,39 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LPS4018-332MRC` | Coilcraft | LPS4018 | 3.3 | ≤80 | 2 | 1.9 | 75 | extended C5350136 | 8/8 | 2 |
 | `LPS4018-472MRC` | Coilcraft | LPS4018 | 4.7 | ≤125 | 1.9 | 1.8 | 65 | extended C4153163 | 8/8 | 2 |
 | `LPS4018-682MRC` | Coilcraft | LPS4018 | 6.8 | ≤150 | 1.3 | 1.5 | 50 | extended C17633972 | 8/8 | 2 |
+| `LPS5030-103MRC` | Coilcraft | LPS5030 | 10 | ≤127 | 1.4 | 1.5 | 30 | extended C20417074 | 8/8 | 2 |
+| `LPS5030-123MRC` | Coilcraft | LPS5030 | 12 | ≤155 | 1.4 | 1.4 | 24 | extended C22385343 | 8/8 | 2 |
+| `LPS5030-222MRC` | Coilcraft | LPS5030 | 2.2 | ≤57 | 3.2 | 2.15 | 168 | extended C20417021 | 8/8 | 2 |
+| `LPS5030-682MRC` | Coilcraft | LPS5030 | 6.8 | ≤99 | 1.7 | 1.6 | 56 | extended C22421763 | 8/8 | 2 |
+| `LPS5030-822MRC` | Coilcraft | LPS5030 | 8.2 | ≤125 | 1.7 | 1.55 | 45 | extended C22421831 | 8/8 | 2 |
+| `LPS6235-103MRC` | Coilcraft | LPS6235 | 10 | ≤100 | 2.5 | 1.8 | 37 | extended C3911615 | 8/8 | 2 |
+| `LPS6235-153MRC` | Coilcraft | LPS6235 | 15 | ≤125 | 2 | 1.7 | 25 | extended C3033031 | 8/8 | 2 |
+| `LPS6235-183MRC` | Coilcraft | LPS6235 | 18 | ≤140 | 1.9 | 1.65 | 24 | extended C88023 | 8/8 | 2 |
+| `LPS6235-223MRC` | Coilcraft | LPS6235 | 22 | ≤145 | 1.7 | 1.6 | 24 | extended C3911466 | 8/8 | 2 |
+| `LPS6235-682MRC` | Coilcraft | LPS6235 | 6.8 | ≤75 | 2.8 | 1.9 | 55 | extended C19272844 | 8/8 | 2 |
 | `MSS1048-103MLC` | Coilcraft | MSS1048 | 10 | ≤23 | 4.32 | 4.79 | 24 | extended C39544543 | 8/8 | 2 |
 | `MSS1048-153MLC` | Coilcraft | MSS1048 | 15 | ≤36 | 3.44 | 4.26 | 20 | extended C39650452 | 8/8 | 2 |
 | `MSS1048-222NLC` | Coilcraft | MSS1048 | 2.2 | ≤7.2 | 8.4 | 9.78 | 70 | extended C364452 | 8/8 | 2 |
 | `MSS1048-472NLC` | Coilcraft | MSS1048 | 4.7 | ≤11.5 | 6.46 | 6.9 | 38 | extended C19276046 | 8/8 | 2 |
+| `MSS1048-822NLC` | Coilcraft | MSS1048 | 8.2 | ≤20 | 4.84 | 5.71 | 28 | extended C38220170 | 8/8 | 2 |
+| `MSS7341-332NLD` | Coilcraft | MSS7341 | 3.3 | –/14/18 | 3.72 | 5 | 85 | extended C17316261 | 8/8 | 2 |
+| `XAL1010-103MED` | Coilcraft | XAL1010 | 10 | –/13.4/14.75 | 17.5 | 15.5 | 11 | extended C6358489 | 8/8 | 2 |
+| `XAL1010-153MED` | Coilcraft | XAL1010 | 15 | –/16.9/18.6 | 15.5 | 13.8 | 9 | extended C2802562 | 8/8 | 2 |
+| `XAL1010-222MED` | Coilcraft | XAL1010 | 2.2 | –/2.55/2.8 | 34 | 32 | 22 | extended C5125746 | 8/8 | 2 |
+| `XAL1010-332MED` | Coilcraft | XAL1010 | 3.3 | –/3.7/4.1 | 27.4 | 25 | 21 | extended C3911672 | 8/8 | 2 |
+| `XAL1010-472MED` | Coilcraft | XAL1010 | 4.7 | –/5.2/5.7 | 25.4 | 24 | 19 | extended C19271849 | 8/8 | 2 |
+| `XAL1010-562MED` | Coilcraft | XAL1010 | 5.6 | –/6.3/6.93 | 23.6 | 21.2 | 16 | extended C3911493 | 8/8 | 2 |
+| `XAL1010-682MED` | Coilcraft | XAL1010 | 6.8 | –/8.1/8.9 | 21.8 | 18.5 | 14 | extended C3911637 | 8/8 | 2 |
+| `XAL1010-822MED` | Coilcraft | XAL1010 | 8.2 | –/11.7/12.9 | 18.3 | 17.1 | 12 | extended C3911590 | 8/8 | 2 |
 | `XAL4020-222MEC` | Coilcraft | XAL4020 | 2.2 | –/35.2/38.7 | 5.6 | 5.5 | 52 | extended C3151182 | 8/8 | 2 |
 | `XAL5030-222MEC` | Coilcraft | XAL5030 | 2.2 | –/13.2/14.5 | 9.2 | 9.7 | 38 | extended C920280 | 8/8 | 2 |
 | `XAL5030-332MEC` | Coilcraft | XAL5030 | 3.3 | –/21.2/23.3 | 8.7 | 8.1 | 28 | extended C5342047 | 8/8 | 2 |
 | `XAL5030-472MEC` | Coilcraft | XAL5030 | 4.7 | –/36/40 | 6.7 | 5.9 | 23 | extended C7432409 | 8/8 | 2 |
+| `XAL5050-103MEC` | Coilcraft | XAL5050 | 10 | –/40.9/45 | 4.9 | 4.9 | 15 | extended C5441578 | 8/8 | 2 |
+| `XAL5050-153MEC` | Coilcraft | XAL5050 | 15 | –/69.7/76.7 | 3.7 | 3.9 | 13 | extended C5291298 | 8/8 | 2 |
+| `XAL5050-223MEC` | Coilcraft | XAL5050 | 22 | –/90.6/99.65 | 3.6 | 3.4 | 11 | extended C5148443 | 8/8 | 2 |
+| `XAL5050-682MEC` | Coilcraft | XAL5050 | 6.8 | –/26.75/29.45 | 6 | 6.4 | 21 | extended C2942217 | 8/8 | 2 |
+| `XAL5050-822MEC` | Coilcraft | XAL5050 | 8.2 | –/31.75/34.95 | 5.6 | 6.1 | 18 | extended C5309356 | 8/8 | 2 |
 | `XAL6030-222MEC` | Coilcraft | XAL6030 | 2.2 | –/12.7/13.97 | 15.9 | 10 | 30 | extended C5440776 | 8/8 | 2 |
 | `XAL6030-332MEC` | Coilcraft | XAL6030 | 3.3 | –/19.92/20.81 | 12.2 | 8 | 26 | extended C19191620 | 8/8 | 2 |
 | `XAL6060-103MEC` | Coilcraft | XAL6060 | 10 | –/27/29.82 | 7.6 | 7 | 14 | extended C5329540 | 8/8 | 2 |
@@ -118,7 +196,21 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XAL6060-562MEC` | Coilcraft | XAL6060 | 5.6 | –/14.46/15.9 | 9.9 | 10 | 20 | extended C7419740 | 8/8 | 2 |
 | `XAL6060-682MEC` | Coilcraft | XAL6060 | 6.8 | –/18.9/20.8 | 9.2 | 9 | 18 | extended C5355913 | 8/8 | 2 |
 | `XAL6060-822MEC` | Coilcraft | XAL6060 | 8.2 | –/24/26.4 | 8.4 | 8 | 16 | extended C19191627 | 8/8 | 2 |
+| `XAL7030-103MEC` | Coilcraft | XAL7030 | 10 | –/60.4/69.46 | 7.7 | 5.3 | 12 | extended C19191652 | 8/8 | 2 |
+| `XAL7030-222MEC` | Coilcraft | XAL7030 | 2.2 | –/13.7/15.07 | 18 | 12.9 | 29 | extended C19191686 | 8/8 | 2 |
+| `XAL7030-332MEC` | Coilcraft | XAL7030 | 3.3 | –/19.5/21.45 | 12.3 | 10 | 25 | extended C5448588 | 8/8 | 2 |
+| `XAL7030-472MEC` | Coilcraft | XAL7030 | 4.7 | –/26.1/30 | 10.1 | 9 | 21 | extended C19191671 | 8/8 | 2 |
+| `XAL7030-562MEC` | Coilcraft | XAL7030 | 5.6 | –/28.1/32.32 | 9.8 | 7.3 | 17 | extended C22410833 | 8/8 | 2 |
 | `XAL7070-153MEC` | Coilcraft | XAL7070 | 15 | –/25.67/29.52 | 7 | 7.4 | 9.7 | extended C56136460 | 8/8 | 2 |
+| `XAL7070-222MEC` | Coilcraft | XAL7070 | 2.2 | –/5.73/6.33 | 19.6 | 17.8 | 35 | extended C3911470 | 8/8 | 2 |
+| `XAL7070-332MEC` | Coilcraft | XAL7070 | 3.3 | –/8.56/9.42 | 19.4 | 15.1 | 32 | extended C3911435 | 8/8 | 2 |
+| `XAL7070-472MEC` | Coilcraft | XAL7070 | 4.7 | –/12.96/14.26 | 15.2 | 13.6 | 26 | extended C3911513 | 8/8 | 2 |
+| `XAL7070-562MEC` | Coilcraft | XAL7070 | 5.6 | –/13.67/15.03 | 13 | 11.4 | 21 | extended C3911666 | 8/8 | 2 |
+| `XAL7070-682MEC` | Coilcraft | XAL7070 | 6.8 | –/17.84/19.62 | 12.8 | 9.2 | 20 | extended C3911753 | 8/8 | 2 |
+| `XAL8080-222MED` | Coilcraft | XAL8080 | 2.2 | –/4.08/4.49 | 24 | 21.5 | 36.7 | extended C20417081 | 7/8 | 1 |
+| `XAL8080-223MED` | Coilcraft | XAL8080 | 22 | –/29.6/32.9 | 6.4 | 7.6 | 8.2 | extended C40897141 | 7/8 | 1 |
+| `XAL8080-472MED` | Coilcraft | XAL8080 | 4.7 | –/8.89/9.77 | 17.4 | 14.6 | 24.1 | extended C7432408 | 7/8 | 1 |
+| `XAL8080-682MED` | Coilcraft | XAL8080 | 6.8 | –/13.2/14.5 | 14 | 11.3 | 20.6 | extended C7495106 | 7/8 | 1 |
 | `XEL4020-222MEC` | Coilcraft | XEL4020 | 2.2 | –/35.2/38.7 | 5.9 | 5.5 | 41 | extended C5369025 | 8/8 | 2 |
 | `XEL4030-222MEC` | Coilcraft | XEL4030 | 2.2 | –/20.1/22.1 | 6.1 | 7.8 | 40 | extended C19191629 | 7/8 | 1 |
 | `XEL4030-332MEC` | Coilcraft | XEL4030 | 3.3 | –/26.1/28.6 | 5.9 | 6.6 | 35 | extended C19191691 | 7/8 | 1 |
@@ -128,7 +220,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XGL4020-222MEC` | Coilcraft | XGL4020 | 2.2 | –/19.5/21.5 | 6.2 | 8.9 | 40 | extended C6012410 | 8/8 | 2 |
 | `XGL4020-332MEC` | Coilcraft | XGL4020 | 3.3 | –/30.8/34 | 4.8 | 6.6 | 30 | extended C6937839 | 8/8 | 2 |
 | `XGL4020-472MEC` | Coilcraft | XGL4020 | 4.7 | –/43/47.3 | 4.1 | 5.6 | 23 | extended C6012418 | 8/8 | 2 |
+| `XGL4020-562MEC` | Coilcraft | XGL4020 | 5.6 | –/48.7/53.6 | 3.7 | 5.3 | 22 | extended C6362334 | 8/8 | 2 |
 | `XGL4020-682MEC` | Coilcraft | XGL4020 | 6.8 | –/63.6/70 | 3.4 | 4.2 | 21 | extended C7159268 | 8/8 | 2 |
+| `XGL4020-822MEC` | Coilcraft | XGL4020 | 8.2 | –/71/78.1 | 3.2 | 4.1 | 20 | extended C7159269 | 8/8 | 2 |
 | `XGL4030-222MEC` | Coilcraft | XGL4030 | 2.2 | –/13.5/15 | 7 | 8.7 | 40 | extended C6616463 | 7/8 | 3 |
 | `XGL4030-332MEC` | Coilcraft | XGL4030 | 3.3 | –/19.9/21.9 | 5.3 | 7.5 | 30 | extended C5837789 | 7/8 | 3 |
 | `XGL4030-472MEC` | Coilcraft | XGL4030 | 4.7 | –/28.5/31.5 | 4.4 | 6.6 | 26 | extended C7159276 | 7/8 | 3 |
@@ -140,6 +234,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XGL6060-332MEC` | Coilcraft | XGL6060 | 3.3 | –/5.9/6.5 | 13.4 | 17.2 | 24 | extended C3911776 | 8/8 | 2 |
 | `XGL6060-472MEC` | Coilcraft | XGL6060 | 4.7 | –/9.1/10.1 | 10.2 | 14.3 | 19 | extended C3911555 | 8/8 | 2 |
 | `XGL6060-682MEC` | Coilcraft | XGL6060 | 6.8 | –/12.7/14 | 8.9 | 11.5 | 16 | extended C3911827 | 8/8 | 2 |
+| `HCM1A0703V2-100-R` | Eaton | HCM1A0703V2 | 10 | –/65/75 | 4.4 | 3.3 | 12 | extended C2618827 | 8/8 | 0 |
 | `DFE322520F-2R2M=P2` | Murata | DFE322520F | 2.2 | –/33/40 | ≤4.4 | ≤3.3 | 36.7 | extended C6021483 | 8/8 | 3 |
 | `LQH44PN4R7MPRL` | Murata | LQH44PN | 4.7 | 52/65/78 | ≤2.05 | ≤1.9 | ≥40 | extended C5752196 | 8/8 | 2 |
 | `MWSA0603S-100MT` | Sunlord | MWSA0603S | 10 | ≤68 | 5.5 | 4.5 |  | extended C132141 | 6/8 | 0 |
@@ -153,35 +248,74 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SPM5030T-4R7M-HZ` | TDK | SPM5030-HZ | 4.7 | –/45/49.5 | 4 | 4.7 | ≥23.4 | extended C435271 | 7/8 | 0 |
 | `VLS5045EX-100M` | TDK | VLS5045EX | 10 | 42.7/61/79.3 | ≤3.1 | 2.5 | ≥20.2 | extended C404485 | 7/8 | 0 |
 | `VLS6045EX-100M` | TDK | VLS6045EX | 10 | 32.9/47/61.1 | ≤3.9 | 3.4 | ≥22.6 | extended C360734 | 7/8 | 0 |
+| `IHLP2020CZER3R3M01` | Vishay Dale | IHLP-2020 | 3.3 | –/52.1/54.7 | 8.5 | 5 | 31 | extended C553993 | 8/8 | 2 |
+| `IHLP2020CZER4R7M01` | Vishay Dale | IHLP-2020 | 4.7 | –/73.8/77.5 | 8.2 | 3.5 | 25 | extended C845006 | 8/8 | 2 |
+| `IHLP2525CZER100M01` | Vishay Dale | IHLP-2525 | 10 | –/102/105 | 7 | 3 | 16 | extended C540965 | 8/8 | 2 |
+| `IHLP2525CZER2R2M01` | Vishay Dale | IHLP-2525 | 2.2 | –/18/20 | 14 | 8 | 38 | extended C540967 | 8/8 | 2 |
+| `IHLP2525CZER3R3M01` | Vishay Dale | IHLP-2525 | 3.3 | –/28/30 | 13.5 | 6 | 30 | extended C506574 | 8/8 | 2 |
+| `IHLP2525CZER4R7M01` | Vishay Dale | IHLP-2525 | 4.7 | –/37/40 | 10 | 5.5 | 25 | extended C553961 | 8/8 | 2 |
 | `744393465100` | Würth Elektronik | WE-XHMI 6060 | 10 | –/18/19.4 | 9.9 | ≤10 | 12 | extended C49303197 | 7/8 | 2 |
 | `744393465150` | Würth Elektronik | WE-XHMI 6060 | 15 | –/28.6/31.1 | 7.8 | ≤8.5 | 8 | extended C49303145 | 7/8 | 2 |
 
-### Capacitors (38)
+### Capacitors (75)
 
 | MPN | Maker | Package | C µF | rated V | C(5 V) µF | C(12 V) µF | ESR 500 kHz mΩ | ESL nH | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `C1206C106K3RACAUTO` | KEMET | 1206 | 9/10/11 | 25 |  |  | 8.102 | 0.651 | extended C2171160 | 8/8 | 1 |
+| `1206B106K250NT` | Guangdong Fenghua Advanced Technology | 1206 | 9/10/11 | ≤25 |  |  |  |  | extended C90538 | 3/8 | 0 |
+| `1206B106K500NT` | Guangdong Fenghua Advanced Technology | 1206 | 9/10/11 | ≤50 |  |  |  |  | extended C303950 | 3/8 | 0 |
+| `1206B475K500NT` | Guangdong Fenghua Advanced Technology | 1206 | 4.23/4.7/5.17 | ≤50 |  |  |  |  | basic C29823 | 3/8 | 0 |
+| `1210B226K160NT` | Guangdong Fenghua Advanced Technology | 1210 | 19.8/22/24.2 | ≤16 |  |  |  |  | extended C20616236 | 3/8 | 0 |
+| `C1206C106K3RACAUTO` | KEMET | 1206 | 9/10/11 | ≤25 |  |  | 8.102 | 0.651 | extended C2171160 | 8/8 | 1 |
+| `A765EB476M1ELAE040` | KEMET | KEMET A765 size code EB | 37.6/47/56.4 | ≤25 |  |  |  |  | extended C2161586 | 3/8 | 1 |
+| `T491B107M010AT` | KEMET | KEMET case B | 80/100/120 | ≤10 |  |  | 195.8 | 1.213 | extended C90975 | 7/8 | 1 |
+| `T491X476K035AT` | KEMET | KEMET case X | 42.3/47/51.7 | ≤35 |  |  | 106.4 | 1.764 | extended C87110 | 7/8 | 1 |
+| `T520B107M006ATE040` | KEMET | KEMET case B | 80/100/120 | ≤6.3 |  |  | 26.38 | 1.091 | extended C116740 | 7/8 | 1 |
+| `T520B107M010ATE070` | KEMET | KEMET case B | 80/100/120 | ≤10 |  |  | 19.01 | 1.588 | extended C600583 | 7/8 | 1 |
+| `T520D227M010ATE025` | KEMET | KEMET case D | 176/220/264 | ≤10 |  |  | 18.09 | 1.466 | extended C116743 | 7/8 | 1 |
+| `12065C475KAT2A` | KYOCERA AVX | 1206 | 4.23/4.7/5.17 | ≤50 |  |  | 3.8208 | 0.8702 | extended C141667 | 8/8 | 3 |
+| `TAJA106K016RNJ` | KYOCERA AVX | KYOCERA AVX case A | 9/10/11 | ≤16 |  |  |  |  | basic C7171 | 3/8 | 0 |
+| `TAJB107K006RNJ` | KYOCERA AVX | KYOCERA AVX case B | 90/100/110 | ≤6.3 |  |  |  |  | basic C16133 | 3/8 | 0 |
 | `GRM188R61A226ME15` | Murata | 0603 | 17.6/22/26.4 | ≤10 | 5.222 |  | 2.642 | 0.355 | extended C84419 | 8/8 | 2 |
 | `GRM188R61E106KA73` | Murata | 0603 | 9/10/11 | ≤25 | 3.55 | 1.494 | 3.615 | 0.356 | extended C344022 | 8/8 | 2 |
 | `GRM21BR61C226ME44` | Murata | 0805 | 17.6/22/26.4 | ≤16 | 9.545 | 3.922 | 2.374 | 0.36 | extended C86817 | 8/8 | 2 |
 | `GRM21BR61E106KA73` | Murata | 0805 | 9/10/11 | ≤25 | 3.895 | 1.71 | 4.032 | 0.396 | extended C3909351 | 8/8 | 2 |
+| `GRM21BR71E475KA73` | Murata | 0805 | 4.23/4.7/5.17 | ≤25 | 2.606 | 1.412 | 6.896 | 0.374 | extended C162427 | 8/8 | 2 |
+| `GRM31CR61A476KE15` | Murata | 1206 | 42.3/47/51.7 | ≤10 | 17.64 |  | 2.246 | 0.602 | extended C426659 | 8/8 | 2 |
 | `GRM31CR61C476ME44` | Murata | 1206 | 37.6/47/56.4 | ≤16 | 21.58 | 9.679 | 2.166 | 0.523 | extended C385047 | 8/8 | 2 |
 | `GRM31CR61E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.688 | 3.702 | 3.64 | 0.623 | extended C77090 | 8/8 | 2 |
+| `GRM31CR61E226KE15` | Murata | 1206 | 19.8/22/24.2 | ≤25 | 11.97 | 5.147 | 2.739 | 0.599 | extended C77091 | 8/8 | 2 |
+| `GRM31CR71E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.293 | 3.722 | 4.365 | 0.606 | extended C77093 | 8/8 | 2 |
 | `GRM31CR71H475KA12` | Murata | 1206 | 4.23/4.7/5.17 | ≤50 | 4.446 | 3.9 | 3.143 | 0.544 | extended C77096 | 8/8 | 2 |
 | `GRM32ER61E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.15 | 8.439 | 1.889 | 0.481 | extended C65428 | 8/8 | 2 |
 | `GRM32ER71E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.54 | 9.082 | 2.073 | 0.484 | extended C21397 | 8/8 | 2 |
+| `CL05A105KA5NQNC` | Samsung Electro-Mechanics | 0402 | 0.9/1/1.1 | ≤25 | 0.5332 | 0.2204 | 14.53 | 0.183 | basic C52923 | 8/8 | 2 |
+| `CL05A106MQ5NUNC` | Samsung Electro-Mechanics | 0402 | 8/10/12 | ≤6.3 | 1.989 |  | 3.471 | 0.196 | basic C15525 | 8/8 | 2 |
+| `CL05A225MQ5NSNC` | Samsung Electro-Mechanics | 0402 | 1.76/2.2/2.64 | ≤6.3 | 0.4858 |  | 11.52 | 0.206 | basic C12530 | 8/8 | 2 |
+| `CL05A475MP5NRNC` | Samsung Electro-Mechanics | 0402 | 3.76/4.7/5.64 | ≤10 | 0.9431 |  | 6.163 | 0.206 | basic C23733 | 8/8 | 2 |
+| `CL05B104KB54PNC` | Samsung Electro-Mechanics | 0402 | 0.09/0.1/0.11 | ≤50 | 0.09313 | 0.07252 | 83.41 | 0.171 | basic C307331 | 8/8 | 2 |
+| `CL05B104KO5NNNC` | Samsung Electro-Mechanics | 0402 | 0.09/0.1/0.11 | ≤16 | 0.08338 | 0.06595 | 85.61 | 0.171 | basic C1525 | 8/8 | 2 |
+| `CL05B224KO5NNNC` | Samsung Electro-Mechanics | 0402 | 0.198/0.22/0.242 | ≤16 | 0.1626 | 0.09958 | 37.25 | 0.167 | basic C16772 | 8/8 | 2 |
 | `CL10A105KB8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤50 | 0.7052 | 0.4453 | 15.77 | 0.255 | basic C15849 | 8/8 | 2 |
 | `CL10A106KP8NNNC` | Samsung Electro-Mechanics | 0603 | 9/10/11 | ≤10 | 2.504 |  | 3.577 | 0.273 | basic C19702 | 8/8 | 2 |
 | `CL10A106MA8NRNC` | Samsung Electro-Mechanics | 0603 | 8/10/12 | ≤25 | 4.225 | 1.566 | 2.719 | 0.275 | basic C96446 | 8/8 | 2 |
 | `CL10A225KO8NNNC` | Samsung Electro-Mechanics | 0603 | 1.98/2.2/2.42 | ≤16 | 1.137 | 0.4318 | 10.02 | 0.309 | basic C23630 | 8/8 | 2 |
 | `CL10A226MQ8NRNC` | Samsung Electro-Mechanics | 0603 | 17.6/22/26.4 | ≤6.3 | 4.395 |  | 2.428 | 0.303 | basic C59461 | 8/8 | 2 |
 | `CL10A475KO8NNNC` | Samsung Electro-Mechanics | 0603 | 4.23/4.7/5.17 | ≤16 | 1.693 | 0.6068 | 7.391 | 0.286 | basic C19666 | 8/8 | 2 |
+| `CL10B104KB8NNNC` | Samsung Electro-Mechanics | 0603 | 0.09/0.1/0.11 | ≤50 | 0.09677 | 0.0919 | 64.45 | 0.256 | extended C1591 | 8/8 | 2 |
+| `CL10B105KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤25 | 0.7052 | 0.4453 | 15.77 | 0.255 | extended C29936 | 8/8 | 2 |
+| `CL10B105KO8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤16 | 0.7052 | 0.4453 | 15.77 | 0.255 | extended C59782 | 8/8 | 2 |
+| `CL10B224KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.198/0.22/0.242 | ≤25 | 0.202 | 0.1757 | 33.27 | 0.244 | basic C21120 | 8/8 | 2 |
+| `CL10B474KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.423/0.47/0.517 | ≤25 | 0.3983 | 0.2999 | 18.55 | 0.224 | basic C1623 | 8/8 | 2 |
 | `CL21A106KAYNNNE` | Samsung Electro-Mechanics | 0805 | 9/10/11 | ≤25 | 4.979 | 1.897 | 2.967 | 0.259 | basic C15850 | 8/8 | 2 |
 | `CL21A225KBQNNNE` | Samsung Electro-Mechanics | 0805 | 1.98/2.2/2.42 | ≤50 | 1.836 | 1.311 | 5.337 | 0.299 | basic C377773 | 8/8 | 2 |
 | `CL21A226MAQNNNE` | Samsung Electro-Mechanics | 0805 | 17.6/22/26.4 | ≤25 | 9.126 | 3.373 | 2.681 | 0.309 | basic C45783 | 8/8 | 2 |
 | `CL21A475KAQNNNE` | Samsung Electro-Mechanics | 0805 | 4.23/4.7/5.17 | ≤25 | 2.797 | 1.445 | 5.482 | 0.278 | basic C1779 | 8/8 | 2 |
 | `CL21A476MQYNNNE` | Samsung Electro-Mechanics | 0805 | 37.6/47/56.4 | ≤6.3 | 12.51 |  | 2.129 | 0.28 | basic C16780 | 8/8 | 2 |
+| `CL21B104KCFNNNE` | Samsung Electro-Mechanics | 0805 | 0.09/0.1/0.11 | ≤100 | 0.08975 | 0.08669 | 78.5 | 0.464 | basic C28233 | 8/8 | 2 |
 | `CL21B105KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.9/1/1.1 | ≤50 | 0.8765 | 0.7779 | 9.546 | 0.254 | basic C28323 | 8/8 | 2 |
+| `CL21B106KOQNNNE` | Samsung Electro-Mechanics | 0805 | 9/10/11 | ≤16 | 4.401 | 1.744 | 3.464 | 0.292 | extended C95841 | 8/8 | 2 |
+| `CL21B224KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.198/0.22/0.242 | ≤50 | 0.2169 | 0.2075 | 29.59 | 0.348 | basic C5378 | 8/8 | 2 |
+| `CL21B474KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.423/0.47/0.517 | ≤50 | 0.4812 | 0.4193 | 18.86 | 0.255 | basic C13967 | 8/8 | 2 |
 | `CL31A106KBHNNNE` | Samsung Electro-Mechanics | 1206 | 9/10/11 | ≤50 | 6.774 | 3.3 | 3.562 | 0.474 | basic C13585 | 8/8 | 2 |
 | `CL31A107MQHNNNE` | Samsung Electro-Mechanics | 1206 | 80/100/120 | ≤6.3 | 28.09 |  | 2.621 | 0.448 | basic C15008 | 8/8 | 2 |
 | `CL31A226KAHNNNE` | Samsung Electro-Mechanics | 1206 | 19.8/22/24.2 | ≤25 | 11.87 | 4.866 | 3.142 | 0.49 | basic C12891 | 8/8 | 2 |
@@ -195,11 +329,15 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CL32A107MQVNNNE` | Samsung Electro-Mechanics | 1210 | 80/100/120 | ≤6.3 | 38.56 |  | 2.356 | 0.438 | extended C49066 | 8/8 | 2 |
 | `CL32A476KOJNNNE` | Samsung Electro-Mechanics | 1210 | 42.3/47/51.7 | ≤16 | 26.22 | 11.36 | 2.426 | 0.397 | extended C2932477 | 8/8 | 2 |
 | `CL32B226KLV6PNE` | Samsung Electro-Mechanics | 1210 | 19.8/22/24.2 | ≤35 | 19.29 | 13.63 | 2.317 | 0.413 | extended C52749910 | 8/8 | 2 |
+| `EMK316BJ226ML-T` | Taiyo Yuden | 1206 | 17.6/22/26.4 | ≤16 |  |  |  |  | extended C87162 | 3/8 | 2 |
+| `LMK316ABJ476ML-T` | Taiyo Yuden | 1206 | 37.6/47/56.4 | ≤10 |  |  |  |  | extended C268024 | 3/8 | 2 |
+| `TMK316BJ106KL-T` | Taiyo Yuden | 1206 | 9/10/11 | ≤25 |  |  |  |  | extended C87161 | 3/8 | 2 |
 | `C3216X5R1E476M160AC` | TDK | 1206 | 37.6/47/56.4 | ≤25 |  |  |  |  | extended C2167787 | 3/8 | 1 |
 | `C3216X5R1V226M160AC` | TDK | 1206 | 17.6/22/26.4 | ≤35 |  |  | 2.17 |  | extended C69612 | 5/8 | 1 |
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
+| `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (22)
+### MOSFETs (39)
 
 | MPN | Maker | Package | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -213,36 +351,60 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
 | `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
 | `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
+| `DMN3404L-7` | Diodes Incorporated | SOT23 | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
+| `DMN6075S-7` | Diodes Incorporated | SOT23 | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
+| `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
+| `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
 | `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
 | `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
 | `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
 | `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
 | `IRLML6344TRPBF` | Infineon Technologies | Micro3 | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
+| `PMV16XNR` | Nexperia | TO-236AB | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
+| `PMV20XNER` | Nexperia | TO-236AB | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
+| `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
 | `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
 | `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
 | `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
+| `RQ3E130MNTB1` | ROHM | HSMT8 | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
 | `CSD17577Q3AT` | Texas Instruments | Q3A | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
+| `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
+| `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
 | `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
 | `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
+| `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
+| `WSD4070DN33` | Winsok Semiconductor | DFN3X3-8L | ≤40 | –/5.3/7.6 | –/4.5/5.5 | 12.9 | 6 | 16.83 |  | extended C719095 | 14/15 | 1 |
 | `NCEP3040Q` | Wuxi NCE Power Co., Ltd | DFN3.3X3.3-8L | ≤30 | –/9.5/11 | –/6.8/7.1 | 7.24 | 2.1 | 8.23 | 19 | extended C502961 | 14/15 | 1 |
+| `NCE3010S` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | ≤30 | –/11/16 | –/8/12 | 11.4 | 3.5 | 7.23 |  | extended C126152 | 13/15 | 1 |
+| `NCE3020Q` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | ≤30 | –/8.8/12 | –/6.8/8 | 9.9 | 3.9 | 5.03 | 10 | extended C918240 | 14/15 | 1 |
+| `NCE6005AS` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | ≤60 | –/32/45 | –/26/35 | 13.7 | 5.2 | 4.15 |  | extended C126151 | 12/15 | 1 |
+| `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
+| `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Diodes (16)
+### Diodes (23)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `B340A-13-F` | Diodes Incorporated | SMA | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤80 | extended C85098 | 11/11 | 1 |
 | `DFLS240L-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤2 | –/0.45/0.5 | ≤100 | ≤50 | extended C74179 | 11/11 | 1 |
 | `PDS340-13` | Diodes Incorporated | POWERDI 5 | ≤40 | ≤3 | –/0.45/0.49 | –/15/500 | ≤90 | extended C332294 | 11/11 | 1 |
+| `SBR10U45SP5-13` | Diodes Incorporated | PowerDI5 | ≤45 | ≤10 | –/0.42/0.47 | –/50/300 | ≤275 | extended C94853 | 10/11 | 1 |
 | `SBR3U40P1-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤3 | –/0.42/0.47 | –/70/400 | ≤75 | extended C97127 | 11/11 | 1 |
 | `B5819W` | Jiangsu Changjiang Electronics Technology | SOD-123 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 | basic C8598 | 10/11 | 0 |
 | `SS14` | MDD | SMA | ≤40 | ≤1 | ≤0.55 | ≤300 | ≤25 | basic C2480 | 10/11 | 0 |
 | `SS210` | MDD | SMA | ≤100 | ≤2 | ≤0.85 | ≤300 | ≤50 | basic C14996 | 10/11 | 0 |
 | `SS34` | MDD | SMA | ≤40 | ≤3 | ≤0.55 | ≤500 | ≤80 | basic C8678 | 10/11 | 0 |
 | `SS54` | MDD | SMA | ≤40 | ≤5 | ≤0.55 | ≤1000 | ≤120 | basic C22452 | 10/11 | 0 |
+| `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 11/11 | 1 |
+| `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
+| `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 11/11 | 1 |
+| `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 11/11 | 1 |
 | `MBR0540T1G` | onsemi | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 | extended C21353 | 11/11 | 0 |
 | `MBRA340T3G` | onsemi | SMA | ≤40 | ≤3 | ≤0.45 | ≤300 | ≤100 | extended C26178 | 11/11 | 0 |
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
+| `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 11/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 11/11 | 0 |
 | `SS34-E3/57T` | Vishay General Semiconductor | SMC | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 | extended C13354 | 11/11 | 1 |
+| `SS36-E3/57T` | Vishay General Semiconductor | SMC | ≤60 | ≤3 | ≤0.75 | ≤500 | ≤100 | preferred C35722 | 11/11 | 2 |
