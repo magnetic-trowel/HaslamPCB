@@ -3,6 +3,8 @@
 """haslam.route.ref_planes: which net and layers become reference planes, the stitching lattice, the zone text."""
 from types import SimpleNamespace
 
+import math
+
 import pytest
 from shapely.geometry import box
 
@@ -163,8 +165,9 @@ def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatc
     monkeypatch.setattr(R, "supply_headroom", lambda board, brief, n: (0.25, "test"))
     monkeypatch.setattr(R, "_reference_changes", lambda *a: [])
     room = {(): 0.0}
-    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(): dict(
-        open=room.get(tuple(sorted(nets)), 0.0), bin_mm=1.0, connections=1))
+    monkeypatch.setattr(R, "_fill_hops", lambda *a: [])
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(), maps=False: dict(
+        open=room.get((tuple(sorted(nets)), len(layers)), room.get(tuple(sorted(nets)), 0.0)), bin_mm=1.0, connections=1))
     free = ["In1.Cu", "In2.Cu"]
     # equal open connections: +5V exceeds its tolerance as a track (u 1.2), a power plane of it removes that
     cfg, why = R.plane_choice("x", b, {}, "GND", free)
@@ -226,3 +229,37 @@ def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, mon
     before = p.read_bytes()
     monkeypatch.setattr(drc, "run", lambda *a, **k: pytest.fail("no DRC without reference planes"))
     assert R.relieve_reference(p) == ({}, {}) and p.read_bytes() == before
+
+
+def test_plane_choice_fills_the_second_layer_when_a_second_plane_costs_connections(monkeypatch):
+    b = _fp_board([])
+    monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: ({}, ""))
+    monkeypatch.setattr(R, "_fill_hops", lambda *a: [dict(net="S", u=0.2)])
+    opens = {2: 5.0, 1: 0.0, 0: 0.0}           # by the number of plane layers
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(), maps=False: dict(
+        open=opens[len(layers)], bin_mm=1.0, connections=1))
+    cfg, why = R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])
+    assert cfg == dict(planes=[("In1.Cu", "GND")], name="gnd-fill")
+    assert why["score"]["gnd-fill"] == [0, 0.0, 0.2]
+    opens[2] = 0.0                                # no connection lost: both planes (no hop spend) win
+    assert R.plane_choice("x", b, {}, "GND", ["In1.Cu", "In2.Cu"])[0]["name"] == "gnd"
+
+
+def test_fill_hops_price_the_return_moving_to_the_far_plane(monkeypatch):
+    import numpy as np
+    monkeypatch.setattr(R, "_net_class", lambda board, net: (0.2, 0.2))
+    monkeypatch.setattr(R, "_io_margin", lambda board, brief, net, edge: (0.1, "test"))
+    pads = [_sized("S", 2.0, 2.0, 0.5, 0.5, layers=("B.Cu",)), _sized("S", 18.0, 2.0, 0.5, 0.5, layers=("B.Cu",)),
+            _sized("T", 2.0, 5.0, 0.5, 0.5, layers=("F.Cu",)), _sized("T", 18.0, 5.0, 0.5, 0.5, layers=("F.Cu",))]
+    b = _fp_board(pads)
+    b.stackup.gaps = [0.2, 1.0, 0.2]
+    brief = {"nets": {"S": {"edge": {"t_r_ns": 1.0}}, "T": {"edge": {"t_r_ns": 1.0}}}}
+    room = dict(dV=np.array([[3.0]]), capV=np.array([[1.0]]), dH=np.zeros((0, 1)), capH=np.zeros((0, 1)), bin_mm=5.0)
+    h = R._fill_hops(b, brief, room, "In2.Cu", "In1.Cu")
+    assert [x["net"] for x in h] == ["S"]                # T is on F.Cu, over the solid plane
+    from haslam.physics import return_path as RP
+    k = 2 * 16.0 * (2 * 5.0) / (math.pi * 400.0)          # Buffon: 16 mm of S against 10 mm of fill-layer track
+    dl = (RP.lprime(0.2, 1.2) - RP.lprime(0.2, 0.2)) * 0.6e-3
+    assert h[0]["u"] == pytest.approx(k * RP.dv(dl, 1.0) / 0.1)
+    room["dV"] = np.array([[1.0]])                       # nothing overflows: the fill layer carries nothing
+    assert R._fill_hops(b, brief, room, "In2.Cu", "In1.Cu") == []
