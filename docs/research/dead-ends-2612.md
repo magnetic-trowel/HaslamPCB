@@ -6,7 +6,7 @@ Lines tried and dropped in December 2026: what was tried, the evidence, why each
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
 Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate,
-neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru
+neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -144,3 +144,77 @@ router current-width change (supply and return current laid at the neck width).
   fold keyed by the properties a condition actually reads (not the whole item) would then be the next step.
 - **Code:** tag `dead-end/rule-fold-cache` 3cb38374 (rules.py `_fold`, `_live`, the per-item caches, and the
   equivalence test). Host-only: the `bridge-diag` scratch folder (steps2.py, prof.py and their logs).
+
+## 5. Plane continuum: one plane plus a routed, ground-filled inner layer
+
+**Lost on outcomes (not adopted)**; experiments `plane-continuum30b` (round 1) and `plane-continuum30c` (round 2),
+2026-12-18..19. Base: feat/plane-choice a58fdb0, the plane choice of #296.
+
+- **Tried:** a middle ground between a full plane and no plane on four-layer boards. Candidate `gnd-fill`: a ground
+  plane on one inner layer before routing; the other inner layer routes and is filled with ground after routing
+  (`fill_layers`, below rail pours). Its returns that hop to the far plane at the fill's slots were priced from physics
+  (`_fill_hops`: L' difference over the slot width, Buffon crossings with the outer-only overflow, over the receivers'
+  noise margin). Round 2 (745c668) added:
+  - `routing_room` capacity at the router's own per-layer direction costs (`router_costs`, the fork's
+    RouterSettings);
+  - `gnd-fill` on either inner layer;
+  - every candidate priced by the placer's physics with its pours (`_plane_physics`);
+  - no plane priced with its own post-route fills on both inner layers, and taken within the estimate's
+    uncertainty when its budgets rank first;
+  - ROOM_SIGMA refitted to 3.088 (in-sample);
+  - `strip_own`: an earlier pass's reference zones are removed before the joint loop routes again.
+- **Bugs found and fixed in round 2:**
+  - The estimate let one plane tie "none" on boards that need both inner layers. The router keeps each inner layer
+    to its preferred direction (circuitly control: In1 4.8 m vertical, 0.1 m horizontal; In2 10.7 m horizontal,
+    0.06 m vertical), and the estimate counted every layer in both directions. With per-direction costs, a plane on
+    In1 is estimated 3 -> 33 open on circuitly, 5 -> 12 on open-thngs and 3 -> 5 on gab-k.
+  - The joint loop's second routing saw its own first-pass plane as a taken layer, and turned gnd-fill into two
+    ground planes.
+- **Evidence:** 30 four-layer boards, seeds 0-1, route and joint-fixed, against stored arms. All physics is on one
+  evaluator, 66583c57d3df (main 8fd72a3d). Sums over the boards, mean of the seeds, complete out of 60.
+
+  | Kind | Arm | Complete | Unconnected | Errors | Physics | Runtime (h) |
+  |---|---|---|---|---|---|---|
+  | route | control | 44 | 50.0 | 3 | 1181.4 | 12.4 |
+  | route | ROOM_SIGMA choose (#296) | 47 | **49.5** | 4 | 737.0 | **10.7** |
+  | route | gnd-pwr | 46 | 272.0 | 4 | **683.3** | 12.1 |
+  | route | continuum round 1 (ac6adb7) | 46 | 107.5 | 4 | 685.5 | 13.0 |
+  | route | continuum round 2 (745c668) | 45 | 53.0 | 4 | 820.8 | 19.8 |
+  | joint-fixed | control | **39** | 1078.0 | 6 | 1210.1 | 12.1 |
+  | joint-fixed | ROOM_SIGMA choose (#296) | 37 | 917.0 | 6 | 696.6 | **11.5** |
+  | joint-fixed | gnd-pwr | 36 | **896.5** | 6 | **647.6** | 12.1 |
+  | joint-fixed | continuum round 1 | 36 | 1038.0 | 6 | 651.7 | 11.8 |
+  | joint-fixed | continuum round 2 | 38 | 900.0 | 6 | 705.3 | 18.1 |
+
+  The human layouts score 647.4. The fill added no DRC errors in either round: the only errors are the same
+  diff_pair, clearance and silk_overlap entries every arm has.
+- **Why it stopped:**
+  - On route, round 2 is dominated by the ROOM_SIGMA choose: more open connections, equal errors, higher physics,
+    1.85x the runtime.
+  - On joint-fixed it opens 17 fewer connections than ROOM_SIGMA (900 against 917) and completes one more run, but
+    its physics is higher than ROOM_SIGMA's and gnd-pwr's, and it takes 1.6x the runtime.
+  - The fill still costs connections where it takes a layer: gab-k route 17.5 against 13, jordanaceto joint-fixed
+    46.5 against 24, open-thngs joint-fixed 28.5 against 21.
+  - Where it takes the place of a power plane, physics is usually worse: heypcb-whisker route 112.4 against 59.2,
+    plinkysynth 106.3 against 74.1, foxcutter 3.0 against 0.8. The placer's pre-route physics did not price the power
+    plane's benefit as the evaluator measures it.
+  - The runtime increase was measured but not traced; most likely it is the per-candidate physics pricing, repeated
+    on every routing of the joint loop.
+- **What held:** filling the routed inner layers with ground after routing, on a board left without planes, at equal
+  routing. On the 6 route boards round 2 left plane-free, the routing is the control's, and every board's physics is
+  lower with the fill:
+  - circuitly 80.8 -> 72.8;
+  - eivindbohler 50.6 -> 35.4;
+  - heypcb-iris 99.6 -> 86.0;
+  - heypcb-whisker 125.5 -> 112.4;
+  - open-thngs 5.8 -> 4.3;
+  - plinkysynth 114.7 -> 106.3.
+
+  This is evidence against rule R28's advice not to fill (docs/topics/physics, rule genealogy). It is a separate,
+  single change for the boards the plane choice leaves plane-free.
+- **Reopen if:** a routing estimate resolves single-layer losses at the escape scale (the opens sit at fine-pitch
+  escapes and connector fields), or the pre-route physics prices a power plane's decap loops as the evaluator does.
+- **Code:** tag `dead-end/plane-continuum` 745c66809264670f114da97ae738138acf05cb59 (test/plane-continuum-a58: both
+  rounds on a58fdb0; the same on #296's base is feat/plane-continuum a2688ab1). Host-only:
+  the `planes-dev` scratch folder (refit.py, cont30.py, r2verdict.py, est_*.py).
+
