@@ -214,19 +214,19 @@
    "max": 10,
    "cond": "120+/-24Hz, 0.5+/-0.1Vrms, room temperature",
    "src": "spec",
-   "loc": "p. 1 \"Rated Value\" (Capacitance Tolerance) and p. 2 item 6 (measurement conditions)"
+   "loc": "p. 2 \"Rated Value\" (Capacitance Tolerance) and p. 3 item 6 (measurement conditions)"
   },
   "rated_V": {
    "max": 25.0,
    "cond": "rated DC voltage; with AC superimposed, V(peak-to-peak) or V(zero-to-peak), whichever is larger, within rating",
    "src": "spec",
-   "loc": "p. 1 \"Rated Value\", p. 2 item 1"
+   "loc": "p. 2 \"Rated Value\", p. 3 item 1"
   },
   "voltage_proof_pct": {
    "typ": 250,
    "cond": "test voltage as % of rated, 1-5 s, no defects",
    "src": "spec",
-   "loc": "p. 2 item 4 \"Voltage proof\""
+   "loc": "p. 3 item 4 \"Voltage proof\""
   },
   "endurance_test_voltage_pct": {
    "typ": 150,
@@ -238,20 +238,20 @@
    "min": -55.0,
    "cond": "operating temperature, X5R",
    "src": "list",
-   "loc": "mlcc.csv columns opetemp-min, tempchar; spec p. 1 \"Operating Temp. Range\""
+   "loc": "mlcc.csv columns opetemp-min, tempchar; spec p. 2 \"Operating Temp. Range\""
   },
   "temperature_max_C": {
    "max": 85.0,
    "cond": "operating temperature, X5R",
    "src": "list",
-   "loc": "mlcc.csv column opetemp-max; spec p. 1 \"Operating Temp. Range\""
+   "loc": "mlcc.csv column opetemp-max; spec p. 2 \"Operating Temp. Range\""
   },
   "capacitance_temperature_change_pct": {
    "min": -15,
    "max": 15,
    "cond": "X5R over -55 to 85 C, no DC bias, reference 25 C",
    "src": "spec",
-   "loc": "p. 1 \"Rated Value\" (Temp. coeff. or Cap. Change)"
+   "loc": "p. 2 \"Rated Value\" (Temp. coeff. or Cap. Change)"
   },
   "dissipation_factor_fraction": {
    "max": 0.1,
@@ -535,7 +535,7 @@
    "max": 3.5,
    "cond": "",
    "src": "spec",
-   "loc": "p. 1 \"Type & Dimension\", Size Code 3225M(1210)"
+   "loc": "p. 2 \"Type & Dimension\", Size Code 3225M(1210)"
   },
   "body_width_mm": {
    "min": 2.3,
@@ -543,7 +543,7 @@
    "max": 2.7,
    "cond": "",
    "src": "spec",
-   "loc": "p. 1 \"Type & Dimension\", Size Code 3225M(1210)"
+   "loc": "p. 2 \"Type & Dimension\", Size Code 3225M(1210)"
   },
   "body_thickness_mm": {
    "min": 2.3,
@@ -551,19 +551,19 @@
    "max": 2.7,
    "cond": "",
    "src": "spec",
-   "loc": "p. 1 \"Type & Dimension\", Size Code 3225M(1210)"
+   "loc": "p. 2 \"Type & Dimension\", Size Code 3225M(1210)"
   },
   "terminal_e_mm": {
    "min": 0.3,
    "cond": "termination band length e",
    "src": "spec",
-   "loc": "p. 1 \"Type & Dimension\" column e"
+   "loc": "p. 2 \"Type & Dimension\" column e"
   },
   "terminal_gap_g_mm": {
    "min": 1.0,
    "cond": "gap between terminations g",
    "src": "spec",
-   "loc": "p. 1 \"Type & Dimension\" column g"
+   "loc": "p. 2 \"Type & Dimension\" column g"
   },
   "land_gap_a_mm": {
    "min": 2.0,
@@ -814,7 +814,7 @@
   }
  ],
  "gaps": [],
- "notes": ["Class II AC-level dependence: at 0 V and 25 C the catalogue condition (120Hz, 0.5 Vrms) gives 22.27 uF but the 0.01 Vrms curve gives 18.25 uF (82 %). Converter ripple of tens of mV is nearer the 0.01 Vrms (small-signal) condition (engineering judgement, not a vendor statement); the netlists' main capacitor C1 tracks the 0.01 Vrms curve (0 V: C1 20.5 uF). Use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple; the catalogue values for comparison with other vendors' catalogue curves.", "The ESR curves have narrow local peaks between 1 and 30 MHz, and the peaks move with bias (largest local maximum per condition: 0 V: 10.8 mohm at 2.04 MHz; dc3p3V: 11.4 mohm at 3.45 MHz; dc5V: 12.2 mohm at 2.24 MHz; dc9V: 15.5 mohm at 2.63 MHz; dc12V: 18.7 mohm at 2.99 MHz; dc16V: 23.7 mohm at 3.45 MHz; dc12V_85C: 18 mohm at 2.92 MHz). The netlists reproduce the SimSurfing measured curves within the stated deviation, so these are features of the measured part, not of the fitting. A switching-edge spectrum there sees several times the 500 kHz ESR.", "Netlists are static small-signal models per DC bias and temperature (one file per condition); they do not model large-signal ripple, ageing or the capacitance-tolerance spread. They describe the component alone: add the land pattern, via and plane inductance of the real board.", "Ripple-current temperature rise is measured at 50 % of rated voltage (12.5 V; tech PDF section 7 legend \"0.5 Rated Voltage\"). Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11), so the ripple_current_20K_* params are the currents at that limit on Murata's board.", "Lands are the reflow land pattern of the Murata reference sheet (spec Table 2) at the middle of each published range; the SimSurfing measurement document gives a different S-parameter fixture land (meas p. 5 Fig. 2), which is not a production footprint. The spec's substrate-bending and test-substrate lands (Specifications and Test Methods) are test lands as well and are not used.", "stage15 ASSUMPTIONS (22 uF input with 3 mohm ESR, 22 or 47 uF output with 4 mohm ESR) compared with this part at 0 V: ESR 1.86 / 1.89 / 1.95 mohm at 400 / 500 / 600 kHz.", "Effective small-signal capacitance (25 C, AC 0.01 Vrms): 3.3 V 17 uF, 5 V 15.2 uF, 9 V 10.9 uF, 12 V 8.44 uF, 16 V 6.22 uF; catalogue condition (120Hz, 0.5 Vrms): 3.3 V 19.8 uF, 5 V 17.1 uF, 9 V 11.6 uF, 12 V 8.7 uF, 16 V 6.21 uF.", "Check of the ripple-heating data against the small-signal netlist ESR at 12 V (nearest fetched bias to the 12.5 V test bias): 20 K / (I^2 ESR) = 80 kHz: I 4.36 A, ESR 3.83 mohm, 275 K/W; 400 kHz: I 5.4 A, ESR 1.97 mohm, 348 K/W; 800 kHz: I 3.86 A, ESR 1.95 mohm, 690 K/W. The implied thermal resistance changes with frequency, so the small-signal ESR does not predict the measured self-heating on its own (Murata gives no reason; engineering reading: large-signal loss and heat paths differ from the small-signal model); use the measured temperature-rise curves for electrothermal limits.", "Mounting method per the reference sheet (p. 1 \"Rated Value\"): Reflow.", "Murata production status in mlcc.csv (2026-12-18): N (SimSurfing sorts N between B and C; its label was not decoded)."],
+ "notes": ["Class II AC-level dependence: at 0 V and 25 C the catalogue condition (120Hz, 0.5 Vrms) gives 22.27 uF but the 0.01 Vrms curve gives 18.25 uF (82 %). Converter ripple of tens of mV is nearer the 0.01 Vrms (small-signal) condition (engineering judgement, not a vendor statement); the netlists' main capacitor C1 tracks the 0.01 Vrms curve (0 V: C1 20.5 uF). Use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple; the catalogue values for comparison with other vendors' catalogue curves.", "The ESR curves have narrow local peaks between 1 and 30 MHz, and the peaks move with bias (largest local maximum per condition: 0 V: 10.8 mohm at 2.04 MHz; dc3p3V: 11.4 mohm at 3.45 MHz; dc5V: 12.2 mohm at 2.24 MHz; dc9V: 15.5 mohm at 2.63 MHz; dc12V: 18.7 mohm at 2.99 MHz; dc16V: 23.7 mohm at 3.45 MHz; dc12V_85C: 18 mohm at 2.92 MHz). The netlists reproduce the SimSurfing measured curves within the stated deviation, so these are features of the measured part, not of the fitting. A switching-edge spectrum there sees several times the 500 kHz ESR.", "Netlists are static small-signal models per DC bias and temperature (one file per condition); they do not model large-signal ripple, ageing or the capacitance-tolerance spread. They describe the component alone: add the land pattern, via and plane inductance of the real board.", "Ripple-current temperature rise is measured at 50 % of rated voltage (12.5 V; tech PDF section 7 legend \"0.5 Rated Voltage\"). Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11), so the ripple_current_20K_* params are the currents at that limit on Murata's board.", "Lands are the reflow land pattern of the Murata reference sheet (spec Table 2) at the middle of each published range; the SimSurfing measurement document gives a different S-parameter fixture land (meas p. 5 Fig. 2), which is not a production footprint. The spec's substrate-bending and test-substrate lands (Specifications and Test Methods) are test lands as well and are not used.", "stage15 ASSUMPTIONS (22 uF input with 3 mohm ESR, 22 or 47 uF output with 4 mohm ESR) compared with this part at 0 V: ESR 1.86 / 1.89 / 1.95 mohm at 400 / 500 / 600 kHz.", "Effective small-signal capacitance (25 C, AC 0.01 Vrms): 3.3 V 17 uF, 5 V 15.2 uF, 9 V 10.9 uF, 12 V 8.44 uF, 16 V 6.22 uF; catalogue condition (120Hz, 0.5 Vrms): 3.3 V 19.8 uF, 5 V 17.1 uF, 9 V 11.6 uF, 12 V 8.7 uF, 16 V 6.21 uF.", "Check of the ripple-heating data against the small-signal netlist ESR at 12 V (nearest fetched bias to the 12.5 V test bias): 20 K / (I^2 ESR) = 80 kHz: I 4.36 A, ESR 3.83 mohm, 275 K/W; 400 kHz: I 5.4 A, ESR 1.97 mohm, 348 K/W; 800 kHz: I 3.86 A, ESR 1.95 mohm, 690 K/W. The implied thermal resistance changes with frequency, so the small-signal ESR does not predict the measured self-heating on its own (Murata gives no reason; engineering reading: large-signal loss and heat paths differ from the small-signal model); use the measured temperature-rise curves for electrothermal limits.", "Mounting method per the reference sheet (p. 2 \"Rated Value\"): Reflow.", "Murata production status in mlcc.csv (2026-12-18): N (SimSurfing sorts N between B and C; its label was not decoded)."],
  "stock": [
   {
    "distributor": "JLCPCB",

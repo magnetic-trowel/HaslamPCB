@@ -193,13 +193,14 @@
    "method": "computed"
   },
   "capacitance_tolerance_pct": {
-   "typ": 10,
+   "min": -10,
+   "max": 10,
    "cond": "",
    "src": "spec",
    "loc": "p. 1 Specifications: Tolerance"
   },
   "rated_V": {
-   "typ": 25,
+   "max": 25,
    "cond": "DC",
    "src": "spec",
    "loc": "p. 1 Specifications: Voltage DC 25 VDC"
@@ -211,18 +212,19 @@
    "loc": "p. 4 Electrical Parameters/Characteristics, Dielectric Withstanding Voltage (DWV); spec p. 1 gives 62.5 VDC"
   },
   "temperature_min_C": {
-   "typ": -55,
+   "min": -55,
    "cond": "operating",
    "src": "spec",
    "loc": "p. 1 Specifications: Temperature Range -55/+125 C"
   },
   "temperature_max_C": {
-   "typ": 125,
+   "max": 125,
    "cond": "operating",
    "src": "spec",
    "loc": "p. 1 Specifications: Temperature Range -55/+125 C"
   },
   "capacitance_temperature_change_pct": {
+   "min": -15,
    "max": 15,
    "cond": "-55 to +125 C, reference +25 C and 0 V DC, 1 kHz 1.0 Vrms (X7R)",
    "src": "spec",
