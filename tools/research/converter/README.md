@@ -491,3 +491,16 @@ python extend16m.py OUTPUT 640 72 m-boost m-crossing
 python audit_long16m.py OUTPUT 5 780
 python report_long16m.py OUTPUT
 ```
+
+### M16n
+
+Select `--joint --relax 10` for adaptive populations with network gradients, topology edits and matched uncertainty estimates. Keep all route, ledger, control and NPZ files together. For the matched study use a fresh OUTPUT directory and single-threaded BLAS. Run the following in order.
+
+```
+python study16n.py OUTPUT m-boost m-crossing n-boost n-crossing
+python audit16l.py OUTPUT 5 m-boost n-boost m-crossing n-crossing
+python replay16n.py OUTPUT
+python compare16n.py OUTPUT 3
+```
+
+The replay checks the reduced graph against independent nodal equations. The comparison includes cold board extraction, higher resolution fields and transient SPICE checks on finalists. The paired reserve affects breeding. The conservative interval frontier remains available for publication.

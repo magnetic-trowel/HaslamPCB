@@ -139,7 +139,18 @@ def candidates(p,parent,method,seed):
     orig = parent['pos']
     angles = parent.get('angles',{})
     hub = next(k for k,v in p.items() if 'exits' in v)
-    if method=='rewire':
+    if method=='migrate':
+        donor = parent['donor']
+        refs = [k for k,v in p.items() if len(v['lands'])==2 and v['package']!='wire']
+        rng.shuffle(refs)
+        for first in refs[:5]:
+            group = sorted(refs,key=lambda k:dist(donor['pos'][first],donor['pos'][k]))[:3]
+            pos,rot = dict(orig),dict(angles)
+            for k in group:
+                pos[k] = [a+b-c for a,b,c in zip(orig[hub],donor['pos'][k],donor['pos'][hub])]
+                rot[k] = donor.get('angles',{}).get(k,0)
+            yield pos,rot,[hub,first]
+    elif method=='rewire':
         for _ in range(3):
             yield orig,angles,[]
     elif method=='controller':
@@ -174,7 +185,7 @@ def reconnect(out,job,method):
                 policy = Driven(p,pos,width,attempt,demand)
                 try:
                     search = maze10.route
-                    if method=='rewire':
+                    if method in ('rewire','migrate'):
                         from corridor16g import router
                         policy.graded = policy.quiet = True
                         policy.reserve_loads = demand['loads']

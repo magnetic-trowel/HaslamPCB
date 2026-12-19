@@ -418,6 +418,10 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             predict = screen(source,p,pos,angles,tracks,r['intent'],predict,ctx)
         if method=='descent':
             from descent16m import optimize
+            if ctx['level']==10:
+                from network16n import network
+                ctx['network'] = network(tracks,vias,bus,r['intent'],ctx['calls'],
+                                         obstacles(p,pos,angles,vias,bus))
             pos,tracks,vias,bus,moved = optimize(p,pos,angles,tracks,vias,bus,ctx,limit,protected,
                                                   predict,seed,**r['descent'])
             if spread:
@@ -463,11 +467,22 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if method in ('pose','rotate','swap','all'):
         pos,angles,tracks,moved,attempted = move(p,pos,angles,tracks,vias,bus,loads,rng,method=='swap',protected,method=='rotate')
     obs = obstacles(p,pos,angles,vias,bus)
-    if method in ('shortcut','all','pose','swap'):
+    # Alternate continuous and graph-changing steps. Re-extract the emitted
+    # graph before using its currents for another gradient iteration.
+    multi = method=='descent' and ctx and ctx['level']==10
+    if multi:
+        graph = r['graph_step']
+        ctx['calls']['graph_'+str(graph)] += 1
+        if graph==1:
+            from shift16j import detour
+            tracks,holes = detour(tracks,obs,loads,protected,ctx['calls'])
+            vias.extend(holes)
+            obs = obstacles(p,pos,angles,vias,bus)
+    if method in ('shortcut','all','pose','swap') or multi and graph==0:
         tracks = shortcut(tracks,obs,vias,protected)
         tracks = redundant_tracks(tracks,protected)
         vias = remove_redundant(tracks,vias,bus,protected)
-    if method in ('stitch','slide','all') and bus and bus.net not in protected:
+    if (method in ('stitch','slide','all') or multi and graph==2) and bus and bus.net not in protected:
         old = set(vias)
         tracks,vias = stitch(tracks,vias,bus,obs,heat,rng,method=='slide')
         if method=='slide' and old!=set(vias):
@@ -476,7 +491,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             bus = replace(bus,sites={k:added if tuple(xy)==removed else xy for k,xy in bus.sites.items()})
             if spread:
                 spread = replace(spread,sites=bus.sites)
-    if bus and method in ('all','stitch') and bus.net not in protected:
+    if bus and (method in ('all','stitch') or multi and graph==2) and bus.net not in protected:
         from board15 import thermal_zone
         hub = next(k for k,v in p.items() if 'exits' in v)
         wing = thermal_zone(bus,pos[hub],rng.choice([5,7,9]))
@@ -497,7 +512,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if settling:
         penalty = 1.
     before = tracks
-    if method not in ('tighten','joint','descent'):
+    if multi or method not in ('tighten','joint','descent'):
         tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
     if ctx and method=='paths':
         from paths16k import paths

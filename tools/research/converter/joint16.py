@@ -91,7 +91,7 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
-    local = r.get('relax')==9
+    local = r.get('relax') in (9,10)
     guided = local or r.get('relax')==8
     fast = guided or r.get('relax')==7
     coupled = fast or r.get('relax')==6
@@ -163,6 +163,8 @@ def solve(job):
                 if local:
                     from bounds16m import widen
                     widen(path,revisions[prior],*args,aux,f)
+                    if r.get('relax')==10:
+                        revisions[prior]['uncertainty']['coarse'] = {k:first[k] for k in ('noise_V','phase_deg')}
                 if guided:
                     revisions[prior]['intent'] = dict(previous['intent'],sensitivity=sensitivities(*args,aux[1],aux[2],external_rows))
         require(f['modes']==f['cycles'],'incomplete direct field')
@@ -228,6 +230,8 @@ def solve(job):
                 if local:
                     from bounds16m import widen
                     widen(path,data,m,rows,aux,f)
+                    if r.get('relax')==10:
+                        data['uncertainty']['coarse'] = {k:base[k] for k in ('noise_V','phase_deg')}
                 if guided and data['status']=='verified':
                     data['adaptive_core'] = True
                     data['intent']['sensitivity'] = sensitivities(m,rows,fine,probe,data['external'])
@@ -378,7 +382,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
             axes = external_axes
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
-    require(relax in (0,1,2,3,4,5,6,7,8,9),'unknown relaxation mode')
+    require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -518,6 +522,9 @@ def finish(out,known,axes,records,pilots,counts,start):
                   status='verified_candidates' if front else 'search_exhausted',
                   untested_models=[k for k,v in pilots.items() if v['status']!='incompatible' and not counts[k]],
                   exports={k:export(out,k) for k in front})
+    if any('coarse' in records[k].get('uncertainty',{}) for k in front):
+        from islands16n import reserve
+        result['paired_reserve'] = reserve(records,front,axes)
     result['recommendation'] = alternatives(result)
     result['ranges'] = {axis:[min(records[k]['metrics'][axis] for k in front),
                               max(records[k]['metrics'][axis] for k in front)] for axis in axes} if front else {}

@@ -70,7 +70,8 @@ def divider_paths(p,pos,angles,ts,vs,model):
 def estimate(ts,field,rows,p,r,vs):
     # One face may cover both a pour and one or more drawn tracks. Integrate
     # each transverse section once, never sum branch proxies as net loss.
-    samples = sections(ts,field,rows,fractions=(.500001,.211327,.788673,.076949,.923051))
+    capture = {} if r.get('relax')==10 else None
+    samples = sections(ts,field,rows,capture=capture,fractions=(.500001,.211327,.788673,.076949,.923051))
     aux = divider_paths(p,r['pos'],r.get('angles',{}),ts,vs,r['model'])
     coverage = Counter()
     output = []
@@ -86,4 +87,4 @@ def estimate(ts,field,rows,p,r,vs):
             coverage['auxiliary'] += 1
             coverage['divider'] += i in aux
             output.append(aux.get(i))
-    return dict(section_A=output,section_coverage=dict(coverage),divider_indices=sorted(aux))
+    return dict(**({'port_sections':capture} if capture else {}),section_A=output,section_coverage=dict(coverage),divider_indices=sorted(aux))

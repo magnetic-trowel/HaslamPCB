@@ -34,7 +34,15 @@ def optimize(p,pos,angles,tracks,vias,bus,ctx,limit,protected,predict,seed,
         if not weights.any() or noise:
             weights = np.ones(len(tracks))
         x = np.zeros((len(keys),2))
-        baseline,_ = energy(x,edges,incidence,weights)
+        model = ctx.get('network') if not noise else None
+        widths = np.array([t.width for t in tracks])
+        def objective(y):
+            if model is None:
+                return energy(y,edges,incidence,weights)
+            from network16n import gradient
+            calls['network_solves'] += 1
+            return gradient(y,edges,incidence,widths,model)
+        baseline,_ = objective(x)
         value = 0.
         best = None
         scale = None
@@ -49,11 +57,11 @@ def optimize(p,pos,angles,tracks,vias,bus,ctx,limit,protected,predict,seed,
                 return
             calls['legal'] += 1
             score = (predict(state[1],state[0],angles)['noise_V'] if noise else
-                     energy(y,edges,incidence,weights)[0]-baseline)
+                     objective(y)[0]-baseline)
             return score,state
         for it in range(iterations):
             calls['iterations'] += 1
-            _,grad = energy(x,edges,incidence,weights)
+            _,grad = objective(x)
             priority = np.linalg.norm(grad,axis=1)
             size = rng.integers(1,min(block,len(keys))+1)
             prob = priority+max(priority.mean(),1e-12)
@@ -100,6 +108,8 @@ def optimize(p,pos,angles,tracks,vias,bus,ctx,limit,protected,predict,seed,
         if best is None:
             raise ValueError('no feasible perturbation')
         score,state,it = best
+        if model is not None:
+            calls['network_delta'] = score
         calls.update(best_iteration=it+1,moved_vias=sum(a!=b for a,b in zip(vias,state[2])))
         return state
     return coordinated(p,pos,angles,tracks,vias,bus,ctx,limit,protected,explore)

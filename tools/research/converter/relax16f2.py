@@ -10,7 +10,7 @@ from scipy.sparse.csgraph import dijkstra
 from evolve16d import Track,BOARD,guard,obstacle
 
 
-def sections(ts,field,rows,*,fractions=(.500001,)):
+def sections(ts,field,rows,*,fractions=(.500001,),capture=None):
     """RMS of the quasi-DC port solution across a transverse track cut.
 
     The first two loss channels are the mean sheet current density scaled
@@ -45,6 +45,13 @@ def sections(ts,field,rows,*,fractions=(.500001,)):
     np.add.at(coefs,i,lengths[:,None]*.001*np.einsum('ij,ijk->ik',unit[i],K[ids[j]]))
     amps = np.sqrt(np.maximum(0,np.einsum('ij,kjl,il->ik',coefs,moments,coefs).max(axis=1)))
     covered = np.bincount(i,weights=lengths,minlength=len(ts))
+    if capture is not None:
+        # Take one fully covered cut per edge, preserving the signed five-port map.
+        valid = np.abs(covered-np.array([t.width for t in ts]))<1e-4
+        pick = np.argmax(valid.reshape(-1,count),axis=0)*count+np.arange(count)
+        ok = valid[pick]
+        capture.update(ports=np.where(ok[:,None],coefs[pick],0.).tolist(),
+                       covered=ok.tolist(),moments=moments.tolist())
     samples = [float(v) if abs(c-t.width)<1e-4 else None for t,v,c in zip(ts,amps,covered)]
     if len(fractions)==1:
         return samples

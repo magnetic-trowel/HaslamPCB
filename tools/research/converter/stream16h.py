@@ -191,6 +191,8 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
     name,m,_,_,parent,stack,width,pour = job
     item = dict(model=digest(m),parent=parent and parent['name'],stack=stack,
                 width=width,pour=pour,strategy=strategy)
+    if level==10:
+        item.update(island=job[2]['island'],donor=parent and parent.get('donor_name'))
     r = propose((out,*task))
     if not r:
         item.update(status='routing_failure',**read(out/(name+'.failed')))
@@ -273,9 +275,15 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     slot = index%4
                     job = list(schedule(families,pilots,records,layouts,axes,slot+1,index-slot,
                                         seed,widths,pours,stacks))[-1]
-                    task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level)
+                    if level==10:
+                        from islands16n import schedule_island
+                        task = schedule_island(job,index,records,ledger,layouts,bank,active,widths,protected,axes)
+                    else:
+                        task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level)
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
+                    if level==10:
+                        meta.update(island=task[0][2]['island'])
                     fn,args = candidate,(out,task,axes,known.copy(),quotes,rng.random()<audit_rate)
                     index += 1
                 else:
