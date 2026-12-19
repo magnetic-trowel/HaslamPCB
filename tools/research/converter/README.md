@@ -504,3 +504,18 @@ python compare16n.py OUTPUT 3
 ```
 
 The replay checks the reduced graph against independent nodal equations. The comparison includes cold board extraction, higher resolution fields and transient SPICE checks on finalists. The paired reserve affects breeding. The conservative interval frontier remains available for publication.
+
+### M16o.1 and M16o.2
+
+For packaged modules, select `--joint --relax 9 --evaluation adaptive` to schedule fresh starts, local edits and electrical assignments together. The independent control uses `--evaluation starts`. The default `legacy` keeps the scheduling of the selected relaxation level. This is a research submodule. Host-board boundary checks and hardware qualification remain separate.
+
+Use a new OUTPUT directory and single-threaded BLAS for the five-arm comparison. Keep raw runs together for replay. Search consumes the wall-time windows. The next three commands run outside those windows and can be expensive.
+
+```
+python study16o.py OUTPUT
+python audit16o.py OUTPUT 5
+python benchmark16o.py OUTPUT
+python matrix16o.py OUTPUT 4
+```
+
+`manifest.json` fixes jobs, resources and order. For a subset, append job names such as `boost-314159-l` to the first command. Completed jobs can be resumed under the same code and manifest. Use a new directory for changed code or incomplete job directories. `scores.json` contains direct-control metrics in minimization order, including negated headroom and phase, plus per-run histories, publication checks and aggregate coverage. `matrix.json` holds the bounded exhaustive experiment with all 24 starting matchings per bank. See [the project focus and decision log](../../../docs/research/physics/converter-synthesis.md#project-focus-and-decision-log).

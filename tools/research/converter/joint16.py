@@ -374,7 +374,7 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
-           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0,evaluation='legacy'):
     if axes is None:
         axes = DEFAULT
         if relax>=5:
@@ -383,6 +383,8 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
+    require(evaluation=='legacy' or evaluation in ('starts','adaptive') and relax==9,
+            'new evaluation policies require level 9')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -411,7 +413,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     records,layouts,ledger,known = {},{},{},{}
     counts = defaultdict(int)
     seen = set()
-    policy = dict(axes=axes,stacks=stacks,batch=batch,workers=workers,variants=variants,
+    policy = dict(evaluation=evaluation,axes=axes,stacks=stacks,batch=batch,workers=workers,variants=variants,
                   audit_rate=audit_rate,quotes=quotes,definitions=AXES)
     if improve:
         policy.update(improve=True,protected=sorted(protected),portfolio=portfolio,settle=settle)
@@ -426,7 +428,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
         from stream16h import stream
         stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
                variants,seed,h['routing']['widths'] or WIDTHS,pours,stacks,protected,quotes,rng,
-               audit_rate,start,seconds,level=relax)
+               audit_rate,start,seconds,level=relax,evaluation=evaluation)
         return finish(out,known,axes,records,pilots,counts,start)
     with ProcessPoolExecutor(workers) as pool:
         for offset in range(0,budget,batch):

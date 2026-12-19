@@ -41,6 +41,8 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--evaluation',choices=('legacy','starts','adaptive'),default='legacy',
+                           help='packaged joint search policy, starts and adaptive use --relax 9')
             p.add_argument('--relax',type=int,choices=(1,2,3,4,5,6,7,8,9,10),help='field-guided portfolio revision (10 adds network descent and adaptive islands)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
             p.add_argument('--portfolio',action='store_true',help='M16e shared archive and adaptive routing strategies')
@@ -77,6 +79,8 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if a.evaluation!='legacy' and (not a.joint or a.relax!=9):
+                    raise ValueError('--evaluation requires --joint --relax 9')
                 a.settle = a.settle or bool(a.relax)
                 a.portfolio = a.portfolio or a.settle
                 a.improve = a.improve or a.portfolio
@@ -101,7 +105,7 @@ def main():
                         from joint16 import search,response
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                          axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
+                                          axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,evaluation=a.evaluation,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
                         result = response(a.out,campaign,count)
                     else:
                         from pipeline15b import search

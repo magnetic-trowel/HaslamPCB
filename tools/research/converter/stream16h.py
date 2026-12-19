@@ -105,7 +105,7 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted,leve
             return layouts[name],min(options,key=rank),k
 
 
-def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,level=4):
+def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,level=4,edit_only=False):
     name,m,demand,seed,_,stack,width,pour = job
     parent = method = None
     active = Counter(x['strategy'] for x in inflight if x['strategy']!='electrical')
@@ -143,6 +143,8 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
             a = ('bypass','settle','branch','shoulder')[(index//12)%4]
     if level==5 and not protected and bank['front'] and index%6==2:
         a = 'rewire'
+    if edit_only and bank['front'] and a in ('fresh','graded'):
+        a = ('paths','joint','cluster','tighten')[(index//4)%4]
     if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
         islands = list(bank['methods'].values())
         pool = islands[index%len(islands)] if index%5==3 else bank['front']
@@ -218,7 +220,7 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
 
 
 def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
-           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds,level=4):
+           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds,level=4,evaluation='legacy'):
     """Commit immutable completed tasks on the coordinator. No worker can
     see another's unverified result. Overruns never become parents or witnesses.
     """
@@ -228,6 +230,10 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         return seconds is not None and elapsed()>=seconds
     def state():
         return archive(records,ledger,axes),learning(records,ledger,axes)
+    scheduler = None
+    if evaluation!='legacy':
+        from scheduler16o import Scheduler
+        scheduler = Scheduler(families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     bank,stats = state()
     futures,attempted,seen = {},set(),set()
     completed,late,crosses = [],[],[]
@@ -253,7 +259,12 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 # the newest missing entries. No untimed work enters ranking.
                 final = index>=budget or reserve
                 cross = None
-                if final or launches%(workers+1)==workers or (bank['front'] and not attempted):
+                decision = {}
+                if scheduler:
+                    warm = {name for w in free for name in resident[w]}
+                    cross,decision = scheduler.select(records,layouts,bank,completed,active,
+                                                      attempted,warm,index>=budget,reserve)
+                elif final or launches%(workers+1)==workers or (bank['front'] and not attempted):
                     if level>=5:
                         warm = {name for w in free for name in resident[w]}
                         cross = finalist(records,layouts,bank,families,pilots,axes,variants,
@@ -275,11 +286,13 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     slot = index%4
                     job = list(schedule(families,pilots,records,layouts,axes,slot+1,index-slot,
                                         seed,widths,pours,stacks))[-1]
-                    if level==10:
+                    if scheduler and decision['action']=='start':
+                        task = scheduler.start(index,protected)
+                    elif level==10:
                         from islands16n import schedule_island
                         task = schedule_island(job,index,records,ledger,layouts,bank,active,widths,protected,axes)
                     else:
-                        task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level)
+                        task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level,edit_only=bool(scheduler))
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
                     if level==10:
@@ -295,6 +308,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     worker = preferred if preferred in free else free[0]
                     meta['worker'] = affinity[name] = worker
                     pool = pools[worker]
+                if decision:
+                    meta['decision'] = decision
                 meta['start'] = elapsed()
                 futures[pool.submit(fn,*args)] = meta
                 launches += 1

@@ -2,9 +2,31 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Proposed implementation plan.** Keep development in the physics submodule. The existing M12e buck remains a reproducible control. The next deliverable is one complete research handoff for a family of parts, followed by deterministic exploration of multiple converter implementations. No new runtime capability is implied by this plan.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o](#m16o1-and-m16o2-matched-benchmark-and-evaluation-scheduling) for the latest matched module benchmark. Host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
+
+## Project focus and decision log
+
+**Deliverable.** A reusable switching converter submodule. Given an electrical request and board context, generate a small set of efficient, placeable physical implementations plus their evidence. Keep the engine capable of returning the remaining Pareto alternatives. Measure how useful those implementations are when placed in the host board. The larger HaslamPCB system owns global placement, interconnects and allocation of board area.
+
+**Boundary to develop.** This is the proposed contract for future integration. The timed studies below cover isolated converter stages only.
+
+| Host supplies | Module returns | Recheck after placement |
+|---|---|---|
+| Rail ranges, load cases, source and load impedances, allowable port regions and orientation | Port geometry, polarity, current waveforms and validity range | Host path drop, source interaction, return continuity and regulation at the load |
+| Stackup, copper rules, available outline, keepouts and escape corridors | Component and copper geometry, occupied layers, allowed transformations and reserved access | Clearances, access, joins, unintended loops and nearby copper |
+| Shared return and nearby sensitive nets, thermal spreading and ambient conditions | Return and stitching requirements, coupling sensitivities, dissipation map and assumptions | Boundary-dependent pickup, cross-module interference and thermal interaction |
+
+Resolve local physics once where valid, then reuse it across host placements. Keep a dependency key for the module and its boundary conditions. Re-evaluate changed interfaces and rerun local extraction where the assumptions fail. Validate that approximation against small fully coupled boards before relying on it for production. Do not assume a stand-alone winner is the best embedded module.
+
+**Working practice.** Keep the benchmark manifest, protocol, source revision, raw results and short decision together. Before changing the optimizer, identify the module-level outcome expected to improve and the control that could disprove it. Keep a single integration owner. Independent reviews can check benchmark leakage, numerical assumptions or host interfaces against a specific revision. Record unresolved disagreements here. Chat history is optional for reproducibility.
+
+| Decision | Basis | Reopen when |
+|---|---|---|
+| Keep M16n opt-in | Improved the four-switch trade-off set but lost throughput and both efficiency races in the first comparison | Matched multi-seed comparisons show reproducible benefit |
+| Keep publication separate from breeding | Correlated error estimates have limited evidence | Cold checks support tighter publication across independent cases |
+| Run M16o.1 and M16o.2 on packaged converter stages | A new scheduler needs a common live comparison and a complete bounded control | Evidence below and subsequent host-context tests |
 
 ## Division of responsibility
 
@@ -1140,6 +1162,49 @@ Across 16 finalists and this outlier, 242 transient SPICE replays differed by at
 
 **Decision and TODO.** Keep level 10 opt-in. Protect controller, stack and return topology diversity when allocating time. Compare migration and descent separately at matched seeds. Retry infeasible group moves on smaller subsets before fallback. Improve detour yield. A separate [detour replay](converter-m16n-detours.json) on the nine successful descent parents passed seven boards through DRC, replacing 45 segments. Two proposals failed and none added a layer transition. These replay boards are excluded from the campaign and performance claims. Benchmark paired retirement on denser, similarly performing populations before removing any interval candidates. Confirm the high pickup sensitivity to depth and return geometry against an independent field model.
 
+### M16o.1 and M16o.2. Matched benchmark and evaluation scheduling
+
+**Question.** Given the same elapsed budget and worker count for an isolated converter module, when should the engine generate fresh copper, edit a previous design, or evaluate a different compatible component configuration? One search unit is a complete routed layout and component assignment. The original coupled solver and verification requirements remain in place. Different component values can change the best layout. Reuse the fields only for matching physical signatures and stacks.
+
+**Live policy.** [scheduler16o.py](../../../tools/research/converter/scheduler16o.py) runs through the streaming coordinator. Both new policies use level 9. The independent control chooses starts without using outcomes or existing copper. It cycles footprint families, shuffles component choices within each family and varies stack, width, spreading and routing policy. The adaptive policy begins with two starts per footprint family where time allows, then selects actions by observed interval-front membership per attempt and typical worker cost with an exploration bonus. Charge failures and pending jobs to the requesting action. The edit arm uses M16m's operator selection. Candidate electrical assignments are prioritized by potential improvements to current objective extremes, worker-local reuse, coverage and predicted dominance. The estimate applies pilot differences in loss, ripple and headroom to a compatible parent. Other objectives remain at the parent's value for ordering only. Every reported design must be solved. Preserve the existing late completion window. Record decisions separately from actual fallback operators.
+
+**Benchmark design.** [study16o.py](../../../tools/research/converter/study16o.py) fixes two previously unused requests, three seeds (314159, 271828, 161803), five policies, single-threaded BLAS, three workers, four assignments per layout at most and 256 geometry proposals at most. Rotate the starting policy and reverse alternate blocks. The boost takes 5.85–9.45 V to 12 V at 1.13 A in 65 s. The four-switch converter takes 8.55–15.35 V to 12 V at 1.57 A in 90 s. Both use 76% endpoint loads plus the full rated sweep and the existing two stress levels. Each run uses an empty directory and new worker processes. Setup counts. Unfinished jobs, export and later checks cannot enter the timed ranking. Elapsed windows and workers match within each comparison. CPU consumption, process drain, export cost, parallel task order and machine load can vary. The same seed does not imply an identical trajectory. Three seeds measure dispersion on two briefs, not generality to all module contexts.
+
+**Scoring.** [audit16o.py](../../../tools/research/converter/audit16o.py) materializes each assignment, checks DRC and copper identity and recomputes full electrothermal operation in reverse continuation order. A separate 0.24 mm electrostatic solve with reversed elimination order and 256 phases supplies the common coupling reference per physical layout. These are numerical checks with shared physical assumptions. [benchmark16o.py](../../../tools/research/converter/benchmark16o.py) credits these values to the original completion times after the searches finish. It computes an independent exhaustive nondominated set for each run and compares the actual published frontier. Retrospective coverage uses all eligible completed assignments, including unpublished ones. Publication coverage is reported separately.
+
+Minimize loss, ripple, peak temperature and pickup. Maximize current headroom and averaged phase margin. Pool all eligible assignments per brief across all arms and seeds. Normalize each axis by its observed range and compare the fraction of the pooled final dominated volume attained by each arm. The primary diagnostic uses log pickup and reference 1.1 in each normalized coordinate, with linear pickup and a more distant reference as sensitivity checks. Use 131,072 fixed scrambled Sobol samples and integrate time to first attainment per sample. Report average coverage throughout the window, fraction at each quarter, and time to fractions of the union. These benchmarks use no user's trade-off weights or ripple cutoffs. The observed union is a relative yardstick. No claim of global optimality follows.
+
+**Finite control.** [matrix16o.py](../../../tools/research/converter/matrix16o.py) selects independent-start copper by seed and launch order, then covers all combinations of four layouts and four compatible component configurations per footprint signature. The configurations spread over available L, C and frequency values. Begin with one known cell per layout and one per configuration. Replay all 24 possible matchings with either the assignment priority or a seeded shuffled order. Both see the same initialization. Reveal only completed cell values to the policy and score against the direct control afterward. Use shuffled fallback when no eligible frontier row remains expandable. Count evaluations in this experiment. The full live runs measure time. The matrix isolates assignment ordering and cannot predict an evolving geometry trajectory.
+
+**Results and decision.** [Manifest](converter-m16o-manifest.json), [individual runs and scores](converter-m16o-scores.json) and [exhaustive matrices](converter-m16o-matrix.json). The 30 timed searches completed 719 assignments across 631 distinct copper and model pairs and 336 distinct copper layouts. Repeated starts are expected in paired runs. Exclude 90 late jobs. The cold audit covered 10,760 resolved operating points. 682 assignments were eligible, 30 exceeded model limits and seven could not resolve dropout or minimum pulse conditions. The latter remain unranked. No resolved eligibility decisions changed and no invalid assignments were published. All 512 within-run fine-front memberships were retained. That last number measures preservation within sampled sets, not search completeness or global optimality.
+
+| Stage | Policy | Completed / eligible | Mean coverage over time | Mean final coverage | Peak Python MiB | Median best loss W |
+|---|---|---:|---:|---:|---:|---:|
+| Boost | M16l | 82 / 82 | 46.1% | 70.3% | 2161 | 0.3883 |
+| Boost | M16m | 76 / 76 | 43.5% | 57.1% | 1806 | 0.3811 |
+| Boost | M16n | 70 / 70 | 32.8% | 45.1% | 1990 | 0.4308 |
+| Boost | Independent | 63 / 59 | 36.5% | 58.3% | 1420 | 0.4633 |
+| Boost | Adaptive | 58 / 58 | 20.5% | 41.3% | 1974 | 0.4985 |
+| Four-switch | M16l | 90 / 85 | 20.2% | 52.2% | 2485 | 0.9209 |
+| Four-switch | M16m | 68 / 66 | 20.5% | 45.9% | 2628 | 0.9402 |
+| Four-switch | M16n | 62 / 55 | 28.5% | 49.5% | 2165 | 1.0002 |
+| Four-switch | Independent | 71 / 56 | 42.5% | 56.0% | 1845 | 1.0444 |
+| Four-switch | Adaptive | 79 / 75 | 47.3% | 69.3% | 2030 | 0.9983 |
+
+Coverage averages weight each seed equally. Peak memory is the largest sampled Python coordinator and worker RSS sum across three seeds. This can double-count shared pages and excludes KiCad and disk caches. Mean final coverage uses eligible completed trials. Published coverage matched at the observed resolution. Time to first feasible outcome and individual objective values are in the run records. In seed order 314159, 271828, 161803 the adaptive time averages were 25.1%, 9.6%, 26.7% for boost and 43.4%, 54.8%, 43.7% for four-switch. Independent starts achieved 39.7%, 33.1%, 36.7% and 31.7%, 49.1%, 46.7%. The adaptive policy led four-switch on average under both alternative scalings too, but still lost one seed to independent starts. On boost its loss of coverage persisted. M16m led boost time coverage with linear pickup, whereas M16l led with the primary log scaling. Do not use a single scalar to pick the host's physical module.
+
+The new policy requested 33 starts, 27 edits and 79 assignments across six campaigns. It never completed a boost assignment combining TPS61088, heavy stack and pour. M16l completed 36. Cycling each factor separately did not guarantee useful combined coverage before the policy concentrated on alternatives. This is an observed coverage gap, not proof of causality. The bounded experiment separates this problem from the choice of electrical columns.
+
+| Complete bank | Eligible / total | Fine frontier | Scheduled vs shuffled hits at 8 | Scheduled vs shuffled hits at 12 |
+|---|---:|---:|---:|---:|
+| TPS55340 | 16 / 16 | 12 | 7.00 vs 6.08 | 11.00 vs 9.13 |
+| TPS61088 | 16 / 16 | 12 | 6.67 vs 6.00 | 9.79 vs 8.88 |
+| LTC3119 | 12 / 16 | 9 | 5.83 vs 4.42 | 8.79 vs 6.75 |
+
+Across the 72 paired replays, weighting by frontier memberships, scheduled assignment recovered 59.1% versus 50.0% at eight evaluations and 89.6% versus 75.0% at twelve. Both reach the full bounded frontier after sixteen. These replays share the same 48 cells. They measure ordering, not independent timing or statistical replication.
+
+**Next decision.** Keep adaptive scheduling opt-in and preserve all four controls. Test whether M16l or M16m geometry exploration with only the new assignment priority retains the matrix benefit. Independently test a sparse coverage schedule over compatible package, stack and return combinations. Give the host's boundary constraints precedence over exploration. Before adding more local operators, measure the effect of moving one generated module among constrained port locations on a small host board and compare predicted boundary corrections against a coupled solve.
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.
@@ -1150,7 +1215,3 @@ Across 16 finalists and this outlier, 242 transient SPICE replays differed by at
 
 - [ ] Introduce isolated flyback first, followed by forward, bridges and resonant stages. Add transformer construction, leakage and interwinding models, flux balance, reset and clamps, isolation feedback, common-mode coupling, barrier geometry and dielectric review. Treat switched-capacitor architectures as a separate provider family.
 - [ ] Scope offline AC input, power factor correction, high-energy storage and mains isolation as separate qualification programs. Require application-specific safety evidence and independent review before any fabrication claim. Earlier low-voltage validation does not cover these classes.
-
-## Next implementation slice
-
-M13b starts with independently reviewed, revision-bound component facts and application compatibility. Qualify a third controller through the catalog and compare its compiled netlist and model domain before expanding operating points in M14.
