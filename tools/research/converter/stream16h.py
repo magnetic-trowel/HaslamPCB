@@ -54,7 +54,7 @@ def learning(records,ledger,axes):
     for k,value in merit.items():
         name = records[k]['layout']
         x = ledger[name]
-        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder','paths') and (x.get('mutation') or {}).get('method')!=x['strategy']:
+        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder','paths','tighten') and (x.get('mutation') or {}).get('method')!=x['strategy']:
             continue
         scores[name].append(value)
     for name,v in scores.items():
@@ -116,11 +116,13 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         if level>=6:
             options.extend(['shoulder','branch'])
         if not protected:
-            if level in (5,7):
+            if level in (5,7,8):
                 options.append('rewire')
             options.extend(['evolve','exchange','controller'])
-    if level==7 and bank['front']:
+    if level>=7 and bank['front']:
         options.append('paths')
+    if level>=8 and bank['front']:
+        options.append('tighten')
     a = max(options,key=lambda x:utility(x,n,stats['worker_s'],stats['credit']))
     if index%4==0:
         a = 'graded' if (index//4)%2 else 'fresh'
@@ -128,13 +130,24 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         a = 'cluster'
     if level>=6 and bank['front'] and index%5==2:
         a = 'shoulder' if index%2 else 'branch'
-    if level==7 and bank['front'] and index%6==3:
+    if level>=7 and bank['front'] and index%6==3:
         a = 'paths'
+    if level>=8 and bank['front']:
+        if index%6==5:
+            a = 'tighten'
+        elif index%12==6:
+            # Grow an unwidened lineage with the local operators available
+            # to M16j. It can still win the common archive on any axis.
+            a = ('bypass','settle','branch','shoulder')[(index//12)%4]
     if level==5 and not protected and bank['front'] and index%6==2:
         a = 'rewire'
     if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
         islands = list(bank['methods'].values())
         pool = islands[index%len(islands)] if index%5==3 else bank['front']
+        if level>=8 and index%12==6:
+            seeds = [k for k in records if records[k]['status']=='verified' and
+                     layouts[records[k]['layout']].get('lineage')=='unshifted']
+            pool = seeds or pool
         used = Counter(x['parent'] for x in [*ledger.values(),*inflight] if x['strategy']==a)
         def score(k):
             r = records[k]
@@ -152,15 +165,19 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         if a not in ('fresh','graded'):
             parent = dict(base,model=m,intent=demand,relax=level,
                           stalls=base.get('stalls',0)+used[base['name']])
+            if level>=8:
+                parent['target'] = sum(used.values())%3
             if a=='paths':
                 # The six-slot cadence preserves seed parity. Alternate by visit.
                 parent['path_grade'] = bool(sum(used.values())%2)
             pour = base['pour']
-    if a in (*LOCAL,'shoulder','branch','paths'):
+    if a in (*LOCAL,'shoulder','branch','paths','tighten'):
         method = a
         width = max(widths)
-    if level==7 and not protected and a in ('fresh','graded','evolve'):
-        demand = dict(demand,early=True,reserve_width=True,graded=a!='fresh',quiet=True)
+    if level>=7 and not protected and a in ('fresh','graded','evolve'):
+        # Retain a placement and routing island using the M16j policy.
+        if level==7 or index%8!=0:
+            demand = dict(demand,early=True,reserve_width=True,graded=a!='fresh',quiet=True)
     if a in ('graded','rewire'):
         width = max(widths)
         demand = dict(demand,graded=True,reserve_width=True,quiet=level>=5)
@@ -176,8 +193,15 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
     if not r:
         item.update(status='routing_failure',**read(out/(name+'.failed')))
         return None,item,{}
+    if level>=8:
+        r['lineage'] = (parent.get('lineage','unshifted') if parent and r.get('parent') else
+                        'early' if job[2].get('early') else 'unshifted')
     r.update(settle=True,relax=level)
     save(out/(name+'.route'),r)
+    if level>=8 and (r.get('mutation') or {}).get('method')==strategy and 'prediction' in r:
+        item['prediction'] = r['prediction']
+    if level>=8:
+        item['lineage'] = r['lineage']
     item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'],
                 parent=r['parent'],mutation=r.get('mutation'),requested=r['requested'])
     key = name+'-'+digest(m)[:12]
@@ -237,7 +261,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     name = r['name']
                     attempted.add((name,digest(m)))
                     meta = dict(strategy='electrical',parent=name,name=name,model=digest(m),donor=k)
-                    if level==7:
+                    if level>=7:
                         r = dict(r,refine_keys=[key for key,v in records.items() if v['layout']==name
                                  and v.get('pitch_mm')==.48 and v['status']=='verified'])
                     fn,args = solve,((out,r,[m],axes,{},quotes,set()),)
@@ -279,7 +303,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 if x['strategy']=='electrical':
                     group = result.pop('records')
                     x.update(status=result['status'],seconds=result['seconds'])
-                    if level==7:
+                    if level>=7:
                         x['promoted'] = sorted(result.get('revisions',{}))
                         for key,update in result.get('revisions',{}).items():
                             save(out/(key+'.json'),dict(read(out/(key+'.json')),**update))

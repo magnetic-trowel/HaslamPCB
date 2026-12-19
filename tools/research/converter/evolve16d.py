@@ -405,10 +405,18 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
     ctx = None
-    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder','paths')):
+    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder','paths','tighten')):
         from relax16f2 import plan,relax
         original = list(tracks)
         ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
+    predict = None
+    if ctx and ctx['level']>=8:
+        from guide16l import predictor,tighten
+        predict = predictor(p,pos,angles,tracks,r['intent'])
+        if method=='tighten':
+            pos,angles,tracks,vias,moved = tighten(p,pos,angles,tracks,vias,bus,r['intent'],protected,
+                                                    ctx,predict,r.get('target',0))
+            require(moved,'no movable support group')
     if ctx and method in ('shove','cluster'):
         if method=='cluster':
             from cluster16h import coordinated as shove
@@ -466,7 +474,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         tracks,holes = detour(tracks,obs,loads,protected,ctx['calls'])
         vias.extend(holes)
         obs = obstacles(p,pos,angles,vias,bus)
-    if ctx and method not in ('branch','shoulder','paths'):
+    if ctx and method not in ('branch','shoulder','paths','tighten'):
         if ctx['level']>=2:
             from relax16f2 import reinforce
             tracks = reinforce(tracks,obs,ctx,limit,protected)
@@ -475,10 +483,23 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if settling:
         penalty = 1.
     before = tracks
-    tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
+    if method!='tighten':
+        tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
     if ctx and method=='paths':
         from paths16k import paths
-        tracks = paths(tracks,obs,vias,limit,loads,protected,ctx['calls'],r.get('path_grade',bool(seed%2)))
+        grade = r.get('path_grade',bool(seed%2))
+        if predict:
+            options = []
+            for style in (grade,not grade):
+                calls = Counter()
+                trial = paths(tracks,obs,vias,limit,loads,protected,calls,style)
+                estimate = predict(trial,pos,angles)
+                axis = 'noise_V' if r.get('target',0)==0 else 'weighted_squares'
+                options.append((estimate[axis],trial,calls))
+            _,tracks,calls = min(options,key=lambda row:row[0])
+            ctx['calls'].update(calls)
+        else:
+            tracks = paths(tracks,obs,vias,limit,loads,protected,ctx['calls'],grade)
     if ctx and ctx['level']>=6 and method in ('shoulder','branch','flow','cluster','relieve'):
         from shift16j import open_side
         tracks = open_side(tracks,obs,limit,loads,protected,ctx['calls'],ctx['amps'])
@@ -503,6 +524,8 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         calls.update(retained=sum((Counter(original)&Counter(tracks)).values()),original=len(original),
                      radius_mm=ctx['radius'],groups=ctx['groups'])
         result.update(pressure=ctx['pressure'],stalls=0 if moved or calls['bends'] else ctx['stalls']+1)
+    if predict:
+        result['prediction'] = predict(tracks,pos,angles)
     return dict(result,angles=angles,mutation=dict(method=method,work=dict(ctx['calls']) if ctx else {},moved=moved,angles_tested=attempted,
            transition_cost=penalty,heat_cells=len(heat),segments_removed=len(board.tracks)-len(tracks),
            via_change=len(vias)-len(board.vias),grown=int(sum(t.width>v.width for v,t in zip(before,tracks)))))

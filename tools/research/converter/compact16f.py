@@ -106,7 +106,7 @@ def detach(ts,vs,pads,moving,signal,bus):
     return tracks,vias
 
 
-def positions(part,signal,anchor,other,obs,bodies,step=.5,radius=10.):
+def positions(part,signal,anchor,other,obs,bodies,step=.5,radius=10.,steer=None):
     # Evaluate the complete orientation grid together. Order by pin distances,
     # with exact polygon checks before routing.
     rows = sorted(part['lands'],key=lambda x:part['pins'][str(x[0])]!=signal)
@@ -114,6 +114,19 @@ def positions(part,signal,anchor,other,obs,bodies,step=.5,radius=10.):
     xy = np.mgrid[-radius:radius+.01:step,-radius:radius+.01:step].reshape(2,-1).T+anchor
     q = xy[:,None,None,:]+offsets
     cost = np.linalg.norm(q[:,:,0]-anchor,axis=-1)+np.linalg.norm(q[:,:,1]-other,axis=-1)
+    if steer is not None:
+        # Bias the sensitive end toward its anchor. Fit coupling hints in
+        # distance units by scaling to the half-grid displacement.
+        cost += np.linalg.norm(q[:,:,0]-anchor,axis=-1)
+        norm = sum(abs(v) for v in steer.values())
+        for src in ('SW','LX'):
+            w = steer.get(signal+'/'+src,0.)
+            if not w:
+                continue
+            pieces = [g for g,l,n,r in obs if n==src and l==0]
+            if pieces:
+                xy_src = sh.get_coordinates(sh.union_all(pieces).convex_hull.centroid)[0]
+                cost += (w/norm)*radius/(1+np.linalg.norm(q[:,:,0]-xy_src,axis=-1))
     index = sh.STRtree(bodies)
     front = [(g,n,r,l) for g,l,n,r in obs if l!=1]
     tree = sh.STRtree([x[0] for x in front])
@@ -186,6 +199,12 @@ def clearance_mask(net,obs,width):
 
 def connect(net,start,goals,obs,extra,cache,width=.2,ctx=None):
     if ctx:
+        if ctx.get('level',0)>=8:
+            from guide16l import straight
+            line = straight(net,start,goals,obs+extra,width)
+            if line is not None:
+                ctx['calls']['direct_fast'] += 1
+                return line
         from relax16f2 import visible
         direct = visible(net,start,goals,obs+extra,width,ctx['calls'])
         if direct is not None:
@@ -313,6 +332,10 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
     pads = pins(p,pos,angles)
     tracks,vias = detach(ts,vs,pads,keys,None if rail else n,bus)
     fixed = {k:v for k,v in p.items() if k not in keys}
+    launches = []
+    if ctx and ctx.get('method')=='tighten':
+        from guide16l import launch_targets
+        launches = launch_targets(bus,protected,ts,tracks,pads,{k:pads[k] for k in fixed},vias)
     targets = defaultdict(list)
     for k in fixed:
         for net,_,pt in pads[k]:
@@ -326,6 +349,12 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
         targets[n] = [anchor]
     for k in keys[::(-1 if variant%2 else 1)]:
         partner = next(a for a,_,_ in pads[k] if a!=n)
+        if launches and partner==bus.net:
+            pt = next(pt for a,_,pt in pads[k] if a==partner)
+            site = min(launches,key=lambda xy:dist(xy,pt))
+            targets[partner] = [site]
+            launches.remove(site)
+            ctx['calls']['reconnected_launches'] += 1
         if not targets[partner]:
             return None
         hub = [pt for key in fixed if 'exits' in p[key] for a,_,pt in pads[key] if a==partner]
@@ -341,8 +370,8 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
         bodies = [body(v,placed[j],rot.get(j,0)) for j,v in fixed.items()]
         cache = {}
         best = None
-        for j,(xy,a,lands) in enumerate(positions(p[k],n,anchor,target,obs,bodies,radius=ctx['radius'] if ctx else 10.)):
-            if j>=18 or (j>=5 and best):
+        for j,(xy,a,lands) in enumerate(positions(p[k],n,anchor,target,obs,bodies,radius=ctx['radius'] if ctx else 10.,steer=ctx.get('steer') if ctx else None)):
+            if j>=18 or (j>=(3 if ctx and ctx.get('level',0)>=8 else 5) and best):
                 break
             if j<variant%3:
                 continue
@@ -362,6 +391,13 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
                 extra.extend((sh.Point(x,y),2,v,.3) for x,y,v in drills)
             else:
                 cost = sum(dist(e.a,e.b) for e in new)+3*len(holes)
+                if ctx and 'predict' in ctx:
+                    # Compare actual escape paths, not just the distance
+                    # between terminals. The partial group is common to
+                    # all poses, so only compare inside this iteration.
+                    hint = ctx['predict'](tracks+new,dict(placed,**{k:xy}),dict(rot,**{k:a}))
+                    cost = (hint['noise_V'],cost)
+                    ctx['calls']['guided_poses'] += 1
                 if not best or cost<best[0]:
                     best = cost,xy,a,lands,new,holes
         if not best:
@@ -379,6 +415,8 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
                 targets[n].extend(t[:2])
     before,after = (describe(t,v,loads) for t,v in ((ts,vs),(tracks,vias)))
     if rail:
+        return placed,rot,tracks,vias
+    if ctx and ctx.get('method')=='tighten':
         return placed,rot,tracks,vias
     if after['length_mm']>=before['length_mm'] or after['nets'].get(n,0)>=before['nets'][n]:
         return None

@@ -70,7 +70,7 @@ def summarize(root,arms=('i','j')):
     return campaigns
 
 
-def refine(job,cut=False):
+def refine(job,cut=False,adaptive=False):
     d,k = job
     path = d/(k+'.kicad_pcb')
     cold = read(d/(k+'.cold'))
@@ -79,14 +79,26 @@ def refine(job,cut=False):
     from recover16e import checked
     from broad15b import extract,simulate
     base = checked(path,m,density=True)
-    if cut:
+    if adaptive:
+        from field16l import adaptive_pair
+        fine = adaptive_pair(path,.18,single=True)
+    elif cut:
         from surface16k import network_pair
         fine = network_pair(path,.18)[1]
     else:
         fine = field(path,.08,adaptive=True)
     probe = pickup(path,base,step=.00020)
     active,samples = coupled(m,cold['rows'],fine,probe,512)
-    if cut:
+    if adaptive:
+        for label,h,args in [
+            ('shifted',.18,dict(shift=(.09,.09))),
+            ('reference',.30,{}),
+            ('uniform',.30,dict(uniform=True)),
+            ('vertical',.30,dict(depth=6))]:
+            matrix = adaptive_pair(path,h,single=True,**args)
+            delta,_ = coupled(m,cold['rows'],matrix,probe,512)
+            active[label+'_noise_V'] = delta['noise_V']
+    elif cut:
         shifted = network_pair(path,.18,shift=(.09,.09))[1]
         delta,_ = coupled(m,cold['rows'],shifted,probe,512)
         active['shifted_noise_V'] = delta['noise_V']

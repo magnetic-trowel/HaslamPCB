@@ -91,15 +91,21 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
-    fast = r.get('relax')==7
+    guided = r.get('relax')==8
+    fast = guided or r.get('relax')==7
     coupled = fast or r.get('relax')==6
     revisions = {}
     if fast:
         from surface16k import incremental,compress,network_pair,stats
         start_stats = stats.copy()
+    if guided:
+        from field16l import adaptive_pair,trim
+        from guide16l import sensitivities
     external = coupled or r.get('relax')==5
     token = (r['sha'],sig,r['stack'],r.get('relax'))
     hit = external and token in _CACHE
+    if guided and not hit:
+        trim(_CACHE,48<<20)
     try:
         if hit:
             f,aux = _CACHE[token]
@@ -112,7 +118,22 @@ def solve(job):
             from noise16i import field
             if coupled:
                 from interference16j import pickup
-                if fast:
+                if guided:
+                    compress(f,6)
+                    probe = pickup(path,f)
+                    # The probe now owns the full modal transfer. Subsequent
+                    # heat and section queries need only the projected factors
+                    # and their unchanged first five (DC) columns.
+                    if 'heater' in f:
+                        f['sources'] = f.pop('heater')
+                    if 'refine_keys' in r:
+                        # An electrical crossover on a cold worker will
+                        # immediately request the promoted field.
+                        aux = (*adaptive_pair(path,.30,shift=(.15,.15)),probe)
+                        f['elite'] = aux
+                    else:
+                        aux = (*adaptive_pair(path),probe)
+                elif fast:
                     compress(f)
                     aux = (*network_pair(path,reuse=True),pickup(path,f))
                 else:
@@ -122,10 +143,13 @@ def solve(job):
             if len(_CACHE)>=2:
                 _CACHE.pop(next(iter(_CACHE)))
             _CACHE[token] = f,aux
+            if guided:
+                trim(_CACHE)
         if fast and 'refine_keys' in r:
             from interference16j import score
             if 'elite' not in f:
-                f['elite'] = (*network_pair(path,.30),aux[2])
+                pair = adaptive_pair(path,.30,shift=(.15,.15)) if guided else network_pair(path,.30)
+                f['elite'] = (*pair,aux[2])
             aux = f['elite']
             for prior in r['refine_keys']:
                 previous = read(out/(prior+'.json'))
@@ -135,6 +159,8 @@ def solve(job):
                 new,external_rows = score(*args,aux[1],aux[2],128)
                 revisions[prior] = dict(metrics=dict(previous['metrics'],**new),
                     radius={a:abs(new[a]-first[a]) for a in new},pitch_mm=.30,external=external_rows)
+                if guided:
+                    revisions[prior]['intent'] = dict(previous['intent'],sensitivity=sensitivities(*args,aux[1],aux[2],external_rows))
         require(f['modes']==f['cycles'],'incomplete direct field')
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
@@ -195,6 +221,9 @@ def solve(job):
                 data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
                             metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
                             diagnostics=[partial,nominal])
+                if guided and data['status']=='verified':
+                    data['adaptive_core'] = True
+                    data['intent']['sensitivity'] = sensitivities(m,rows,fine,probe,data['external'])
                 if 'hot' in f and data['status']=='verified':
                     from evolve16d import flux,tracks_of,load
                     board = load(path)
@@ -342,7 +371,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
             axes = external_axes
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
-    require(relax in (0,1,2,3,4,5,6,7),'unknown relaxation mode')
+    require(relax in (0,1,2,3,4,5,6,7,8),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio

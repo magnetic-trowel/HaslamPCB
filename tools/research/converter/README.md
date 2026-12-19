@@ -458,3 +458,16 @@ python profile16k.py OUTPUT j
 python profile16k.py OUTPUT k
 python convergence16k.py PREVIOUS_M16J OUTPUT/sweep.json
 ```
+
+### M16l
+
+Use `--joint --relax 8` for signed placement guidance, support branches and adaptive dielectric fields. Run in a fresh output directory. Replays and profiling stay outside search windows. PREVIOUS_M16K is the prior study directory.
+
+```
+python study16l.py OUTPUT k-boost k-crossing l-boost l-crossing
+python audit16l.py OUTPUT 6 k-boost l-boost k-crossing l-crossing
+python compare16l.py OUTPUT 3
+python replay16l.py OUTPUT
+python support16l.py OUTPUT
+python profile16l.py OUTPUT PREVIOUS_M16K
+```

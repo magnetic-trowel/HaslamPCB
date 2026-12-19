@@ -122,17 +122,22 @@ def skeleton(shape,h,d,er,count):
     return list(links),faces,count
 
 
-def surface(grid,h,gap,er,backend='COLAMD',level=None):
+def surface(grid,h,gap,er,backend='COLAMD',level=None,adaptive=None):
     names,shape,levels = grid
     n = len(names)
-    fixed,faces,count = skeleton(shape,h,gap,er,n)
+    if adaptive is None:
+        fixed,faces,count = skeleton(shape,h,gap,er,n)
+    else:
+        fixed,faces,count,half = adaptive
     links = fixed.copy()
     for (core,air),(j,i,net,f) in zip(faces,levels):
         uncovered = np.ones(shape)
         np.add.at(uncovered,(j,i),-f)
         require(uncovered.min()>-1e-8,'overlapping surface charge')
-        links += [(core[j,i],net,f*(4*er*h*h/gap)),(air[j,i],net,f*h),
-                  (core.ravel(),air.ravel(),np.maximum(0.,uncovered.ravel())*h*h/(gap/(4*er)+h))]
+        boundary = f*(4*er*h*h/gap) if adaptive is None else f*h*h/half[j,i]
+        series = gap/(4*er)+h if adaptive is None else half.ravel()+h
+        links += [(core[j,i],net,boundary),(air[j,i],net,f*h),
+                  (core.ravel(),air.ravel(),np.maximum(0.,uncovered.ravel())*h*h/series)]
     i,j,w = map(np.concatenate,zip(*links))
     mat = sparse.coo_matrix((w,(i,j)),shape=(count,count)).tocsc()
     mat += mat.T
@@ -205,6 +210,9 @@ def update(A,B,backend,level):
                 return Y
     if level is not None:
         _FACTORS.pop(level,None)
+    if backend=='reverse':
+        # Independent control ordering for a fresh factorization.
+        return update(A[::-1,::-1].tocsc(),B[::-1],'COLAMD',None)[::-1]
     lu = sparse.linalg.splu(A,permc_spec=backend,diag_pivot_thresh=0.,options=dict(SymmetricMode=True))
     X = lu.solve(B)
     if level is not None and lu.nnz<=4_000_000:

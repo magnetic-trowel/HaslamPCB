@@ -21,6 +21,9 @@ def split_tips(d,radius):
         tips = [x.intersection(y) for i,x in enumerate(parts) for y in parts[i+1:] if x.intersects(y)]
         if not tips:
             continue
+        # Two islands can touch at several isolated vertices. Flatten
+        # only zero-dimensional intersections, never a shared edge.
+        tips = [part for t in tips for part in sh.get_parts(t)]
         require(all(t.geom_type=='Point' for t in tips),'nonpoint thermal seam')
         cut = sh.union_all([t.buffer(radius,quad_segs=2) for t in tips])
         new = g.difference(cut)

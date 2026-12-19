@@ -75,7 +75,7 @@ def panel(winners,label,path,components=True,revision='M16e'):
         if spec and len(spec.get('vin_V',[]))==2 and 'vout_nominal_V' in spec and 'current_out_A' in spec:
             title = ('Boost' if i==0 else 'Buck-boost')+'    /    %g-%g V to %g V, %g A' % (
                 *spec['vin_V'],spec['vout_nominal_V'],spec['current_out_A'])
-        text(x,124,title,40,INK,True)
+        text(x,124,r.get('title',title),40,INK,True)
         text(x,180,r['controller']+'    /    '+r.get('display',r['layout'])+'    /    '+r['stack']+'    /    '+str(r['vias'])+' vias',30,SUB)
         draw(folder,r,d,x,220,components)
         text(x,1262,('%.2f%% min efficiency      %.3f W      %.1f mV      %.1f ' % (
