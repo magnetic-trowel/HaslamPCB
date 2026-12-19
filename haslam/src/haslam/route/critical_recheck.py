@@ -546,11 +546,13 @@ def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
             hi = lb.hz(rb.cu[0] if fic.side == "F" else rb.cu[-1])
         lb.lp.body((tG["x"], tG["y"]), (tp["x"], tp["y"]), hi, body_z(fic.lib_id, fic.value),
                    0.3 if len(fic.pads) > 4 else 0.5)
-    else:
-        # no return pin (inductor, diode, connector): the return closes under the
-        # power pin, straight back over the plane
+    elif gl is None:
+        # no return pin (inductor, diode, connector, a split-supply op-amp) and no plane: the return closes
+        # under the power pin, straight back
         h = rb.strip_h(layer, (tg["x"], tg["y"]), (tp["x"], tp["y"]))
         lb.lp.strip((tg["x"], tg["y"]), (tp["x"], tp["y"]), 0.5, h)
+    # else: no return pin over a plane: the return is the plane's image current under the strips (a strip
+    # back along them at the same height cancelled the forward path: an in-line capacitor's loop read <= 0)
     v = lb.lp.value()
     return v, lb.open
 

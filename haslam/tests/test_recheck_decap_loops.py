@@ -100,3 +100,17 @@ def test_unowned_capacitors_are_measured_as_their_nearest_load_structures():
         assert dec[k]['value'] > 0 and dec[k]['u'] == pytest.approx(dec[k]['value'] / dec[k]['alloc'], rel=1e-3)
     # the two layouts are the same: so are their loops
     assert dec['decap:3V3:C1:nearest']['value'] == pytest.approx(dec['decap:3V3:C2:nearest']['value'], rel=1e-6)
+
+
+def test_load_without_a_return_pin_closes_its_loop_through_the_plane():
+    """A split-supply op-amp (zoxnoxious poledancer U1: +12 V pin, no ground pin) with its 0603 in line beside the
+    pin over the In1 ground plane: the return is the plane's image under the strips; a strip drawn back along them
+    cancelled the loop (degenerate)."""
+    from place_terms_fixtures import cap0402, fp
+    u1 = fp('U1', 'Package_SO:TSSOP-14', [('4', '3V3', 0.0, 0.0, 1.0, 0.3), ('11', 'VEE', 0.0, 3.0, 1.0, 0.3)], 20.0, 20.0)
+    c3 = cap0402('C3', '3V3', 'GND', 17.5, 20.0, 180.0)
+    b = board([u1, c3], planes=(('GND', 'In1.Cu'),))
+    b.tracks = [Track(uuid='t', net='3V3', layer='F.Cu', width=0.3, start=(20.0, 20.0), end=(18.0, 20.0))]
+    rb = CR.RoutedBoard(b, fills={'GND': {'In1.Cu': [box(0, 0, 60, 40)]}}, brief=dict(nets=NETS, parts={}))
+    v, opens = CR.pair_loop(rb, 'uuid-U1', ['4'], 'uuid-C3', '3V3', 'GND', [])
+    assert opens == 0 and math.isfinite(v) and v > 0
