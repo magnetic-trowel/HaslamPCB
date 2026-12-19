@@ -1,0 +1,254 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Bounded asynchronous geometry search and timed electrical crossover."""
+from collections import Counter,defaultdict
+from concurrent.futures import ProcessPoolExecutor,wait,FIRST_COMPLETED
+from statistics import median
+from time import perf_counter
+import sys
+
+from adaptive16g import archive,utility
+from joint16 import digest,read,save,require,signature,vector,solve,schedule
+from portfolio16e import propose
+
+
+LOCAL = ('cluster','reinforce','bypass','flow','relieve','settle','all','slide')
+
+
+def relative(records,ledger,axes):
+    """Only compare geometry under the same model, switching point and stack.
+    Use relative ordering within each cohort, not absolute efficiency across
+    operating points. Prefer direct paired parent evidence when available.
+    """
+    groups = defaultdict(dict)
+    keys = list(dict.fromkeys([*axes,'loss_W','max_C','copper_W','emi_J']))
+    for k,r in records.items():
+        if r['status']=='verified':
+            group = digest(r['model']),ledger[r['layout']]['stack']
+            groups[group][r['layout']] = k,vector(r['metrics'],keys)
+    merit,paired = {},{}
+    for group in groups.values():
+        for name,(k,u) in group.items():
+            def effect(v):
+                return sum(int(a<b)-int(a>b) for a,b in zip(u,v,strict=True))/len(u)
+            values = [effect(v) for other,(_,v) in group.items() if other!=name]
+            merit[k] = sum(values)/max(1,len(values))
+            parent = ledger[name]['parent']
+            if parent in group:
+                paired[k] = effect(group[parent][1])
+                merit[k] = (merit[k]+paired[k])/2
+    return merit,paired
+
+
+def learning(records,ledger,axes):
+    merit,paired = relative(records,ledger,axes)
+    credit,n,cost = Counter(),Counter(),Counter()
+    for x in ledger.values():
+        a = x['strategy']
+        n[a] += 1
+        cost[a] += x['route_s']+x.get('seconds',0.)
+    scores = defaultdict(list)
+    for k,value in merit.items():
+        name = records[k]['layout']
+        x = ledger[name]
+        if x['strategy'] in LOCAL and (x.get('mutation') or {}).get('method')!=x['strategy']:
+            continue
+        scores[name].append(value)
+    for name,v in scores.items():
+        credit[ledger[name]['strategy']] += sum(v)/len(v)
+    return dict(credit=credit,trials=n,worker_s=cost,merit=merit,paired=paired)
+
+
+def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted):
+    """Choose a missing entry from the finalist geometry by circuit matrix."""
+    if limit<2 or not bank['front']:
+        return
+    done = defaultdict(set)
+    for x in records.values():
+        done[x['layout']].add(digest(x['model']))
+    def metric(k):
+        return vector(records[k]['metrics'],axes)
+    leaders = sorted(bank['front'],key=metric)
+    extremes = [min(leaders,key=lambda k:metric(k)[i]) for i in range(len(axes))]
+    side = [min(v,key=metric) for v in bank['methods'].values() if v]
+    order = list(dict.fromkeys(extremes+leaders+side))
+    donors = [digest(records[k]['model']) for k in order]
+    for k in order:
+        r = records[k]
+        name = r['layout']
+        if name in busy or len(done[name])>=limit:
+            continue
+        m = r['model']
+        options = [x for x in families[signature(m)] if digest(x) not in done[name]
+                   and (name,digest(x)) not in attempted]
+        def rank(x):
+            key = digest(x)
+            pilot = pilots[key]
+            loss = max((v['loss_W'] for v in pilot.get('rows',[])),default=float('inf'))
+            # First isolate switching frequency at identical passive values,
+            # then transfer a frontier model or the best eligible pilot.
+            return (x['L']!=m['L'] or x['C']!=m['C'],key not in donors,
+                    donors.index(key) if key in donors else len(donors),loss,key)
+        if options:
+            return layouts[name],min(options,key=rank),k
+
+
+def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected):
+    name,m,demand,seed,_,stack,width,pour = job
+    parent = method = None
+    active = Counter(x['strategy'] for x in inflight if x['strategy']!='electrical')
+    n = stats['trials']+active
+    options = ['fresh','graded']
+    if bank['front']:
+        options.extend(LOCAL)
+        if not protected:
+            options.extend(['evolve','exchange','controller'])
+    a = max(options,key=lambda x:utility(x,n,stats['worker_s'],stats['credit']))
+    if index%4==0:
+        a = 'graded' if (index//4)%2 else 'fresh'
+    if bank['front'] and index%7==1:
+        a = 'cluster'
+    if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
+        islands = list(bank['methods'].values())
+        pool = islands[index%len(islands)] if index%5==3 else bank['front']
+        used = Counter(x['parent'] for x in [*ledger.values(),*inflight] if x['strategy']==a)
+        def score(k):
+            r = records[k]
+            x = r['metrics']
+            merit = stats['merit'][k]
+            # Keep low-resistance and low-loop alternatives alive.
+            key = ('loss_W','copper_W','emi_J','max_C')[n[a]%4]
+            return (used[r['layout']],-merit if index%2 else x[key],x[key],x['loss_W'],k)
+        chosen = records[min(pool,key=score)]
+        base = layouts[chosen['layout']]
+        m,demand,stack = chosen['model'],chosen['intent'],base['stack']
+        if a not in ('fresh','graded'):
+            parent = dict(base,model=m,intent=demand,relax=4,
+                          stalls=base.get('stalls',0)+used[base['name']])
+            pour = base['pour']
+    if a in LOCAL:
+        method = a
+        width = max(widths)
+    if a=='graded':
+        width = max(widths)
+        demand = dict(demand,graded=True,reserve_width=True)
+    return (name,m,demand,seed,parent,stack,width,pour),a,method,protected
+
+
+def candidate(out,task,axes,known,quotes,audit):
+    job,strategy,method,protected = task
+    name,m,_,_,parent,stack,width,pour = job
+    item = dict(model=digest(m),parent=parent and parent['name'],stack=stack,
+                width=width,pour=pour,strategy=strategy)
+    r = propose((out,*task))
+    if not r:
+        item.update(status='routing_failure',**read(out/(name+'.failed')))
+        return None,item,{}
+    r.update(settle=True,relax=4)
+    save(out/(name+'.route'),r)
+    item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'],
+                parent=r['parent'],mutation=r.get('mutation'),requested=r['requested'])
+    key = name+'-'+digest(m)[:12]
+    result = solve((out,r,[m],axes,known,quotes,{key} if audit else set()))
+    group = result.pop('records')
+    item.update(result)
+    r['solve_s'] = item['seconds']
+    return r,item,group
+
+
+def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
+           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds):
+    """Commit immutable completed tasks on the coordinator. No worker can
+    see another's unverified result. Overruns never become parents or witnesses.
+    """
+    def elapsed():
+        return perf_counter()-start
+    def expired():
+        return seconds is not None and elapsed()>=seconds
+    def state():
+        return archive(records,ledger,axes),learning(records,ledger,axes)
+    bank,stats = state()
+    futures,attempted,seen = {},set(),set()
+    completed,late,crosses = [],[],[]
+    launches = index = 0
+    last = 0.
+    with ProcessPoolExecutor(workers) as pool:
+        while True:
+            while len(futures)<workers and not expired():
+                active = list(futures.values())
+                busy = {x['name'] for x in active}
+                duration = [v['duration'] for v in completed if v['strategy']!='electrical']
+                reserve = (seconds is not None and duration and
+                           seconds-elapsed()<=max(.2*seconds,2*median(duration)))
+                # Interleave one crossover per wave and reserve the tail for
+                # the newest missing entries. No untimed work enters ranking.
+                final = index>=budget or reserve
+                cross = None
+                if final or launches%(workers+1)==workers or (bank['front'] and not attempted):
+                    cross = finalist(records,layouts,bank,families,pilots,axes,variants,busy,attempted)
+                if cross:
+                    r,m,k = cross
+                    name = r['name']
+                    attempted.add((name,digest(m)))
+                    meta = dict(strategy='electrical',parent=name,name=name,model=digest(m),donor=k)
+                    fn,args = solve,((out,r,[m],axes,{},quotes,set()),)
+                elif index<budget:
+                    # Include parent and independent sampling slots from the
+                    # existing joint generator without a submission barrier.
+                    slot = index%4
+                    job = list(schedule(families,pilots,records,layouts,axes,slot+1,index-slot,
+                                        seed,widths,pours,stacks))[-1]
+                    task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected)
+                    (name,m,_,_,parent,*_),a,_,_ = task
+                    meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
+                    fn,args = candidate,(out,task,axes,known.copy(),quotes,rng.random()<audit_rate)
+                    index += 1
+                else:
+                    break
+                meta['start'] = elapsed()
+                futures[pool.submit(fn,*args)] = meta
+                launches += 1
+            if not futures:
+                break
+            ready,_ = wait(futures,return_when=FIRST_COMPLETED)
+            for future in ready:
+                x = futures.pop(future)
+                result = future.result()
+                x['finish'] = elapsed()
+                x['duration'] = x['finish']-x['start']
+                if seconds is not None and x['finish']>seconds:
+                    late.append(x)
+                    continue
+                name = x['name']
+                if x['strategy']=='electrical':
+                    group = result.pop('records')
+                    x.update(status=result['status'],seconds=result['seconds'])
+                    crosses.append(x)
+                else:
+                    r,item,group = result
+                    ledger[name] = item
+                    if r:
+                        ident = (signature(r['model']),r['stack'],r['copper'],digest(r.get('angles',{})),x['model'])
+                        if ident in seen:
+                            item['status'] = 'duplicate_layout'
+                            group = {}
+                        else:
+                            seen.add(ident)
+                            layouts[name] = r
+                for k,v in group.items():
+                    require(k not in records,'repeated assignment')
+                    records[k] = v
+                    counts[digest(v['model'])] += 1
+                    if v['status']=='verified':
+                        known[k] = vector(v['metrics'],axes)
+                completed.append(x)
+                last = x['finish']
+                bank,stats = state()
+                if len(completed)%4==0:
+                    print(out.name,len(ledger),len(crosses),len(known),flush=True,file=sys.stderr)
+    require(len(completed)+len(late)==launches,'lost worker result')
+    save(out/'ledger.json',ledger)
+    save(out/'timeline.json',dict(completed=completed,late=late,finalists=crosses,submitted=launches))
+    save(out/f'bank-{len(ledger):04}.json',dict(bank,**stats))
+    save(out/f'round-{len(ledger):04}.json',dict(seconds=last,front=bank['front'],accepted=sorted(ledger),
+         strategies=dict(Counter(x['strategy'] for x in ledger.values()))))

@@ -31,7 +31,12 @@ def router(policy):
 
     if 'mask' not in route.__code__.co_names:
         raise RuntimeError('review the updated router mask interface')
-    bound = FunctionType(route.__code__,dict(route.__globals__,mask=mask),
+    namespace = dict(route.__globals__,mask=mask)
+    if getattr(policy,'graded',False):
+        from weighted16h import overlay
+        namespace = dict(route.__globals__)
+        overlay(policy,namespace)
+    bound = FunctionType(route.__code__,namespace,
                          route.__name__,route.__defaults__,route.__closure__)
     bound.__kwdefaults__ = route.__kwdefaults__
     return bound

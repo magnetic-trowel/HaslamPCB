@@ -238,6 +238,7 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
             if reservation:
                 from corridor16g import router
                 policy.reserve_loads = loads
+                policy.graded = reservation.get('graded',False)
                 search = router(policy)
             tracks,vias = search(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy)
             break

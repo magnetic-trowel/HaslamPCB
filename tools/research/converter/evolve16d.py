@@ -405,12 +405,15 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
     ctx = None
-    if r.get('relax') and (settling or method in ('flow','reinforce','shove')):
+    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster')):
         from relax16f2 import plan,relax
         original = list(tracks)
         ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
-    if ctx and method=='shove':
-        from corridor16g import shove
+    if ctx and method in ('shove','cluster'):
+        if method=='cluster':
+            from cluster16h import coordinated as shove
+        else:
+            from corridor16g import shove
         pos,tracks,vias,bus,moved = shove(p,pos,angles,tracks,vias,bus,ctx,limit,protected)
         if spread:
             spread = replace(spread,sites=bus.sites)

@@ -9,7 +9,7 @@ from spice15 import check
 from audit15 import vector
 
 
-def challenge(d,key):
+def challenge(d,key,*,details=False,filename='challenge.json'):
     path = d/(key+'.kicad_pcb')
     cold = read(d/(key+'.cold'))
     require(file_hash(path)==cold['sha'],'stale board')
@@ -17,10 +17,14 @@ def challenge(d,key):
     f = checked(path,m)
     data = dict(model=m,R=f['R'],L=f['L'])
     del f
-    rows = []
+    rows,comparisons = [],[]
     for x in cold['rows']:
         ref = dict(x,conduction_W=x['loss_W']-x['edge_W']-x['ac_increment_W'])
-        rows.append({k:abs(y-ref[k]) for k,y in check(data,x,2048).items()})
+        actual = check(data,x,2048)
+        rows.append({k:abs(y-ref[k]) for k,y in actual.items()})
+        if details:
+            comparisons.append(dict(case=[x['vin'],x['current_A'],x['stress']],spice=actual,
+                                    model={k:ref[k] for k in actual}))
     result = dict(cases=len(rows),id=key,errors={k:max(x[k] for x in rows) for k in rows[0]})
     try:
         fine = extract(path,m,True,span=1.35,repair_seams=True,grant=6<<30)
@@ -28,8 +32,10 @@ def challenge(d,key):
         result.update(refined=vector(cases),original=cold['values'],flags=diagnostics(m,cases,refinement=2)['flags'])
     except (ArithmeticError,ValueError,MemoryError) as exc:
         result.update(unresolved=str(exc))
-    save(d/'challenge.json',result)
     print(d.name,result,flush=True)
+    if details:
+        result['corners'] = comparisons
+    save(d/filename,result)
 
 
 if __name__=='__main__':

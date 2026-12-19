@@ -50,12 +50,12 @@ def telemetry(d,report,rows):
     methods,coverage,edits,verified = Counter(),Counter(),defaultdict(Counter),{}
     geometries = set()
     for name,item in ledger.items():
-        if int(name[1:])>=report['completed']:
+        if not d.name.startswith('h-') and int(name[1:])>=report['completed']:
             continue
         methods[item['strategy']] += 1
         if 'copper' in item:
             geometries.add(item['copper'])
-        if item['strategy']=='reserve' and 'copper' in item:
+        if item['strategy'] in ('reserve','graded') and 'copper' in item:
             route = read(d/(name+'.route'))
             methods['pass_'+str(route.get('reservation_pass','unknown'))] += 1
             methods['support_displacements'] += len(route.get('moved_for_width',[]))
@@ -74,7 +74,7 @@ def telemetry(d,report,rows):
             method = x['method'] or x['strategy']
         if not base or base['stack']!=x['stack']:
             continue
-        if method=='shove' and (row.get('mutation') or {}).get('work',{}).get('opened_mm',0):
+        if method in ('shove','cluster') and (row.get('mutation') or {}).get('work',{}).get('opened_mm',0):
             method = 'opened'
         for axis in ('loss_W','copper_W','max_C','loop_nJ','ripple_V'):
             label = 'improved' if x[axis]<base[axis] else 'worse' if x[axis]>base[axis] else 'tie'
@@ -83,7 +83,7 @@ def telemetry(d,report,rows):
                            delta_W=x['loss_W']-base['loss_W'],delta_copper_W=x['copper_W']-base['copper_W'])
     detail = dict(actions=methods,sections=coverage,edits=edits,matched=verified,
                   unique_copper=len(geometries),verified_physical=len({x['key'] for x in by.values()}))
-    if d.name.startswith('g-'):
+    if d.name.startswith(('g-','h-')):
         bank = read(d/('bank-%04d.json'%report['completed']))
         require(set(bank['front'])==set(read(d/('round-%04d.json'%report['completed']))['front']),
                 'strategy and publication archive differ')

@@ -113,7 +113,7 @@ def solve(job):
             values = measures(rows,m,area,partial,price)
             values.update(geometry)
             # Keep stepping stones available in a separate breeding pool.
-            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove') else dominates(known,values,axes)
+            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove','cluster') else dominates(known,values,axes)
             if by and key not in audits:
                 data.update(status='dominated',by=by,bound=values,rows=rows)
             else:
@@ -135,7 +135,7 @@ def solve(job):
                     board = load(path)
                     ts = tracks_of(board)
                     data['intent']['heat'] = flux(f,ts)
-                    if r.get('relax')==3:
+                    if r.get('relax',0)>=3:
                         from branch16g import estimate
                         data['intent'].update(estimate(ts,f,rows,parts(m),r,[(v.x,v.y,v.net) for v in board.vias]))
                     elif r.get('relax'):
@@ -143,7 +143,7 @@ def solve(job):
                         data['intent']['section_A'] = sections(ts,f,rows)
         except (ValueError,ArithmeticError,MemoryError) as exc:
             data.update(status='unresolved',reason=str(exc))
-        if r.get('relax')==3:
+        if r.get('relax',0)>=3:
             data['trial_s'] = perf_counter()-trial_start
         save(out/(key+'.json'),data)
         records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows')}
@@ -270,7 +270,7 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
            extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
-    require(relax in (0,1,2,3),'unknown relaxation mode')
+    require(relax in (0,1,2,3,4),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -310,6 +310,12 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
         bank = adaptive.archive(records,ledger,axes)
     save(out/'policy.json',policy)
     rng = Random(seed)
+    if relax==4:
+        from stream16h import stream
+        stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
+               variants,seed,h['routing']['widths'] or WIDTHS,pours,stacks,protected,quotes,rng,
+               audit_rate,start,seconds)
+        return finish(out,known,axes,records,pilots,counts,start)
     with ProcessPoolExecutor(workers) as pool:
         for offset in range(0,budget,batch):
             if offset and seconds is not None and perf_counter()-start>=seconds:
@@ -393,6 +399,10 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
                     strategies=dict(Counter(x['strategy'] for x in ledger.values()))))
             save(out/'ledger.json',ledger)
             print(out.name,len(ledger),len(known),flush=True,file=sys.stderr)
+    return finish(out,known,axes,records,pilots,counts,start)
+
+
+def finish(out,known,axes,records,pilots,counts,start):
     front = sorted(prune(known),key=lambda k:(known[k],k))
     ranked = front+sorted(set(known)-set(front),key=lambda k:(known[k],k))
     result = dict(front=front,ranked=ranked,axes=axes,records=records,scope=SCOPE,release=False,

@@ -13,7 +13,7 @@ from compare16d import brute,raw
 from compact16f import load,describe,tracks_of
 from render16e import panel
 
-NAMES = dict(e='M16e',f='M16f',r1='Round 1',r2='Round 2',g='M16g')
+NAMES = dict(e='M16e',f='M16f',r1='Round 1',r2='Round 2',g='M16g',h='M16h')
 
 
 def window(d):
@@ -28,7 +28,7 @@ def study(d,cold=True):
     j = read(d/'joint.json')
     ledger = read(d/'ledger.json')
     def inside(name):
-        return int(name[1:])<count
+        return name in last['accepted'] if 'accepted' in last else int(name[1:])<count
     items = {k:r for k,r in j['records'].items() if inside(r['layout'])}
     expected = {k:vector(x['metrics'],DEFAULT) for k,x in items.items() if x['status']=='verified'}
     require(set(brute(expected,4))==set(last['front']),'saved frontier mismatch')

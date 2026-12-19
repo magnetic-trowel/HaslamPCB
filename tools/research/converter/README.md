@@ -400,3 +400,20 @@ python compare16g.py OUT
 ```
 
 The separate cold audit can use fewer workers on small machines. `comparison.json` adds controls and diagnostics to the time-window results. `boards.zip` contains the pooled four- and six-axis frontiers from direct evaluation. `g.png` and `r2.png` compare per-arm loss leaders. The other panels compare pooled electrical extremes. Use `--no-spice` on the comparison command for a preliminary report without the mesh, circuit and frequency controls.
+
+## M16h coordinated and asynchronous search
+
+Use `python converter.py solve JOB --joint --relax 4 --out RUN --layouts 144 --workers 4` for packaged converters. Results include the completed layout ledger, strategy evidence, accepted IDs, crossover jobs and deadline overruns. See [M16h](../../../docs/research/physics/converter-synthesis.md#m16h-coordinated-clearance-and-asynchronous-evolution).
+
+Run the paired comparison in a new folder with one BLAS thread per process. Keep timed searches serial and run direct controls after timing.
+
+```
+python study16h.py OUT r2-boost g-boost g-crossing r2-crossing
+python study16h.py OUT h-boost h-crossing
+python audit16.py OUT 7 h-boost h-crossing g-boost r2-boost g-crossing r2-crossing
+python compare16h.py OUT
+python compare16h.py OUT --check-capacitance
+```
+
+The audit accepts a different worker count on smaller machines. The comparison exports the pooled fronts in `boards.zip`, M16h loss and ripple leaders in `winners.zip`, the comparison and independent controls in `comparison.json`, and a timed assignment table in `all.csv`. The fixed-circuit controls use the M16h loss leader's L and C across the three winning boards and vary only the frequency and associated support network within the eligible family.
+The optional final command checks maximum compatible capacitance at fixed frequency on the same two boards and writes a separate archive. It does not modify timed results.
