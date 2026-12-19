@@ -1176,7 +1176,7 @@
    "expr": "P_DIS = V_OUT*I_OUT/Efficiency - V_OUT*I_OUT; P_L = I_OUT**2*L_DCR; device dissipation about P_DIS - P_L - P_Diode; T_J rise = thetaJA*(P_DIS - P_L - P_Diode)",
    "src": "ds",
    "loc": "Section 5.10 Equations 5-7, 5-8, Example 5-5",
-   "check": "Example 5-5 (10 V to 5 V, 0.4 A, 90 %): 222 mW total, 24 mW inductor, 125 mW diode (VF 0.5 V, D 50 %), 73 mW device, 198 C/W gives +14.5 C"
+   "check": "Example 5-5 (10 V to 5 V, 0.4 A, 90 %): 222 mW total, 24 mW inductor, 125 mW diode (VF 0.5 V, D 50 %), 73 mW device, 198 C/W gives +14.5 C. The example's arithmetic is wrong: Equation 5-8 gives P_Diode = 0.5 V * (1 - 0.5) * 0.4 A = 100 mW, so the device loss is 222 - 24 - 100 = 98 mW and the rise +19.4 C at 198 C/W (+18.7 C at the 190.5 C/W table value)"
   }
  },
  "models": [],
