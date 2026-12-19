@@ -78,6 +78,7 @@ def measure(path, brief, terms):
         n_modules=len(mods), n_missing=sum(1 for u in us.values() if u is None),
         n_open=sum(1 for v in mods.values() if v.get("open_hops")),
         pooled=ph.get("_pooled") or {},
+        assumed=ph.get("_assumed") or [],
         worst_rail_mohm=round(max(rails), 3) if rails else None, place_terms=pt)
 
 

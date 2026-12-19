@@ -92,9 +92,41 @@ class RoutedBoard:
         self.gnd = {n for n, r in nets.items() if (r or {}).get("role") == "ground"}
         self._graphs = {}
         self._pads = {}
+        self._drill = {}
+        self.assumed = set()          # values the board does not give, estimated (board_physics: '_assumed')
         self._planes = None
         self.thickness = self.z[self.cu[-1]] if self.cu else 1.6
         self.er = (self.board.stackup.er or [ER_DEFAULT])[0] if self.board.stackup else ER_DEFAULT
+
+    # ---- vias
+    def via_drill(self, net=None):
+        """Drill (mm) of the via a connection of `net` uses: the median of the board's vias on the net, else its
+        net class's via drill, else the median of all the board's vias, else the JLCPCB standard via for the
+        layer count (haslam.route.fab, recorded in self.assumed). The barrel's length is the stackup's layer
+        separation; a stackup the board does not give (KiCad's default over its thickness) is recorded too."""
+        key = net or ""
+        if key in self._drill:
+            return self._drill[key]
+        b = self.board
+        if b.stackup is None or getattr(b.stackup, "source", "file") != "file":
+            self.assumed.add(f"layer separation: KiCad's default stackup over {self.thickness:g} mm "
+                             "(the board gives none)")
+        ds = sorted(v.drill for v in b.vias if v.net == net and v.drill > 0)
+        if not ds and net and b.rules is not None:
+            nc = (getattr(b.rules, "netclasses", {}) or {}).get(getattr((b.nets or {}).get(net), "netclass", None)
+                                                                  or "Default")
+            if nc is not None and nc.via_drill:
+                ds = [nc.via_drill]
+        if not ds:
+            ds = sorted(v.drill for v in b.vias if v.drill > 0)
+        if ds:
+            d = ds[len(ds) // 2]
+        else:
+            from .fab import PROFILES, classes
+            d = classes(PROFILES["jlcpcb"], len(self.cu))[0][1]["via"][1]
+            self.assumed.add(f"via drill {d:g} mm: JLCPCB standard (the board has no vias or via rules)")
+        self._drill[key] = d
+        return d
 
     # ---- pads
     def pads(self, net):
@@ -225,6 +257,27 @@ def hop_pieces(rb, net, ta, tb):
     return out
 
 
+def _free_verticals(V):
+    """Partial inductance (nH) of vertical pieces (x, y, z0, z1, r) in free space: self terms and the mutuals of
+    the pairs that overlap in z (fastloop._vertical_terms without the plane images)."""
+    import haslam.physics.fastloop as FL
+    L = 0.0
+    for a, (xa, ya, za0, za1, ra) in enumerate(V):
+        la = abs(za1 - za0)
+        if la < 1e-12:
+            continue
+        sa = 1.0 if za1 > za0 else -1.0
+        L += FL.m_self(la, ra)
+        for xb, yb, zb0, zb1, rb_ in V[a + 1:]:
+            lb = abs(zb1 - zb0)
+            if lb < 1e-12:
+                continue
+            sb = 1.0 if zb1 > zb0 else -1.0
+            d = max(math.hypot(xa - xb, ya - yb), ra, rb_)
+            L += 2.0 * sa * sb * FL.m_par(la, lb, min(zb0, zb1) - min(za0, za1), d)
+    return L
+
+
 class LoopBuilder:
     """Builds critical_physics.Loop from terminals and hop paths on a RoutedBoard, with each
     strip's own plane height (see the module docstring)."""
@@ -235,6 +288,7 @@ class LoopBuilder:
         self.gl = gnd_layer           # the ground plane's layer (pieces on it are the image)
         self.lp = Loop()
         self.open = 0
+        self.vfree = []               # vias without a plane: (x, y, z0, z1, r) in board z
 
     def h(self, layer, a, b):
         return self.rb.strip_h(layer, a, b)
@@ -245,24 +299,50 @@ class LoopBuilder:
             return INF
         return abs(self.rb.z[layer] - self.rb.z[self.gl])
 
+    def via(self, x, y, la, lb, net, el="A"):
+        """A via of `net` from layer la to lb at (x, y): its barrel (the board's via drill for the net,
+        RoutedBoard.via_drill) as a vertical piece over the ground plane, or, without a plane, as a free vertical
+        whose partial inductance adds to the planar loop's (a vertical and a horizontal filament have none)."""
+        if la == lb or la not in self.rb.z or lb not in self.rb.z:
+            return
+        r = 0.5 * self.rb.via_drill(net)
+        za, zb = self.hz(la), self.hz(lb)
+        if za != INF and zb != INF:
+            self.lp.vert(x, y, za, zb, r, el)
+        elif el == "A":
+            self.vfree.append((x, y, self.rb.z[la], self.rb.z[lb], r))
+
     def hop(self, pieces, ta, tb, el="A"):
         if pieces is None:
+            # unrouted: a straight strip on ta's layer, and where the terminals share no layer the via the missing
+            # copper needs to reach tb's layer, so an open hop never reads cheaper than the routed one would
             self.open += 1
-            h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
+            la = ta["layers"][0]
+            h = self.rb.strip_h(la, (ta["x"], ta["y"]), (tb["x"], tb["y"]))
             self.lp.strip((ta["x"], ta["y"]), (tb["x"], tb["y"]), max(min(ta["width"], tb["width"]), 0.25), h, el)
+            if la not in tb["layers"] and la in self.rb.z:
+                lb = min((l for l in tb["layers"] if l in self.rb.z), key=lambda l: abs(self.rb.z[l] - self.rb.z[la]),
+                         default=None)
+                if lb is not None:
+                    self.via(tb["x"], tb["y"], la, lb, ta.get("net"), el)
             return
         for pc in pieces:
             if pc[0] == "via":
                 _, la, lb, x, y = pc
-                za, zb = self.hz(la), self.hz(lb)
-                if za != INF and zb != INF:
-                    self.lp.vert(x, y, za, zb, 0.15, el)
+                self.via(x, y, la, lb, ta.get("net"), el)
                 continue
             kind, l, a, c, w = pc
             if l == self.gl:
                 continue                      # on the ground plane: the image current
             h = self.h(l, a, c)
             self.lp.strip(a, c, w, h, el)
+
+    def value(self):
+        """The loop's inductance (nH): the Loop's, plus the free verticals' partial inductance (no plane)."""
+        v = self.lp.value()
+        if self.vfree and v is not None:
+            v += _free_verticals(self.vfree)
+        return v
 
     def body(self, ta, tb, zb, w, el="A"):
         h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
@@ -387,7 +467,7 @@ def _cell_loop(rb, T, nets=None):
     pts = [(t["x"], t["y"]) for t in T] + [p for H, _ in lb.lp.el.values() for h in H for p in (h[:2], h[2:4])]
     region = shapely.MultiPoint(pts).convex_hull.buffer(0.5)
     cover = plane_cover(rb, gl, region, nets)
-    return lb.lp.value(), dict(open_hops=lb.open, gnd_layer=gl,
+    return lb.value(), dict(open_hops=lb.open, gnd_layer=gl,
                                plane_cover=round(cover, 4) if cover is not None else None)
 
 
@@ -553,7 +633,7 @@ def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
         lb.lp.strip((tg["x"], tg["y"]), (tp["x"], tp["y"]), 0.5, h)
     # else: no return pin over a plane: the return is the plane's image current under the strips (a strip
     # back along them at the same height cancelled the forward path: an in-line capacitor's loop read <= 0)
-    v = lb.lp.value()
+    v = lb.value()
     return v, lb.open
 
 
@@ -788,6 +868,8 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
                           u=round(v / a.value, 4) if a.value > 0 else None, pairing="nearest_load", **extra)
     if pooled:
         out["_pooled"] = pooled
+    if rb.assumed:
+        out["_assumed"] = sorted(rb.assumed)
     if rails:
         out["_rails"] = rail_drops(rb, brief)
     if pdn:
