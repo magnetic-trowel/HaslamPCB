@@ -1,0 +1,2800 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HYG025N06LS1C2",
+ "manufacturer": "Huayi Microelectronics Co., Ltd (HUAYI)",
+ "class": "mosfet",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in PDFN8L 5x6; 2.1/2.5 mΩ typ/max at VGS 10 V and 3.2/3.8 mΩ at 4.5 V (ID 20 A); Qg 28.2 nC to 4.5 V and 59.5 nC to 10 V, Qgs 15.9, Qgd 9.6 nC (VDS 48 V); Rg 0.58 Ω; Ciss/Coss/Crss 3915/1310/10.2 pF at 25 V; Qrr 55.3 nC, trr 43.6 ns; RθJC 1.15 °C/W; TJ max 175 °C. JLCPCB extended part C2827231.",
+ "family": "HYG025N06LS1 (HUAYI 60 V, single N-channel); package code C2 = PDFN8L(5x6); datasheet V1.0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d34d0afbc6cbe53915f7ff31b0f3195c.pdf?productCode=C2827231",
+   "revision": "HUAYI datasheet V1.0 (page footer, www.hymexa.com); PDF created 2020-01-13; LCSC mirror reached from https://www.lcsc.com/datasheet/lcsc_datasheet_2105242011_HUAYI-HYG025N06LS1C2_C2827231.pdf",
+   "retrieved": "2026-12-18",
+   "sha256": "b0c32514d2ee214d198374ea5186ff78675e40b27789c4faa38114a05e893426"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2827231",
+   "revision": "JLCPCB assembly parts search API response for keyword HYG (page 1), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "e0e84ed642c5a2ff3935554c878b1f6f7a046239d6ebd99168067217ac65df13"
+  }
+ ],
+ "package": {
+  "name": "PDFN8L (5x6) (HUAYI package code C2)",
+  "body_mm": [
+   5.2,
+   5.86,
+   1.1
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "src": "ds",
+  "loc": "p.1 Pin Description (top view rows D D D D / S S S G with the Pin1 mark at the first S; bottom view mirrored); p.7 Package Information PDFN8L(5x6), drawing dimensions in mm: D1 5.2±0.2, E1 6.15±0.2, E2 5.86±0.2 (top view), A 1.1±0.1, C 0.254±0.1, L1 max 0.12; bottom view: H 0.5±0.1, b 0.4±0.1, E2 3.82±0.2 (pad), D2 4.25 +0.15/-0.30 (pad), K 1.26±0.15, L 0.58±0.1, e 1.27±0.1",
+  "note": "body_mm = D1 × E2(top view) × A nominal; E1 6.15 spans the terminal ends. The drawing uses the label E2 twice (5.86 body and 3.82 exposed pad). Pin numbers 1-8 are not printed; they follow from the Pin1 mark and the usual counter-clockwise order (S 1-3, G 4, D 5-8). The exposed pad D2 × E2 = 4.25 × 3.82 mm lies on the drain row side and is not labelled. No land pattern is given, so no lands_mm."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60,
+   "cond": "TC 25 °C",
+   "src": "ds",
+   "loc": "p.2 Absolute Maximum Ratings, VDSS"
+  },
+  "bvdss_V": {
+   "min": 60,
+   "cond": "VGS 0 V, IDS 250 µA",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, BVDSS"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "TC 25 °C",
+   "src": "ds",
+   "loc": "p.2, VGSS (printed ±20)"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 2.1,
+   "max": 3.0,
+   "cond": "VDS = VGS, IDS 250 µA, TC 25 °C",
+   "src": "ds",
+   "loc": "p.2, VGS(th)"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "idss_100C_uA": {
+   "max": 50,
+   "cond": "VDS 60 V, VGS 0 V, TJ 100 °C",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "igss_nA": {
+   "max": 100,
+   "cond": "VGS ±20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p.2, IGSS"
+  },
+  "rds_on_mohm": {
+   "typ": 3.2,
+   "max": 3.8,
+   "cond": "VGS 4.5 V, IDS 20 A, TC 25 °C, pulsed ≤ 300 µs, duty ≤ 2 %",
+   "src": "ds",
+   "loc": "p.2, RDS(ON)"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 2.1,
+   "max": 2.5,
+   "cond": "VGS 10 V, IDS 20 A, TC 25 °C, pulsed",
+   "src": "ds",
+   "loc": "p.2, RDS(ON)"
+  },
+  "rg_ohm": {
+   "typ": 0.58,
+   "cond": "VGS 0 V, VDS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p.3 Dynamic Characteristics, RG"
+  },
+  "ciss_pF": {
+   "typ": 3915,
+   "cond": "VGS 0 V, VDS 25 V, f 1.0 MHz",
+   "src": "ds",
+   "loc": "p.3, Ciss",
+   "note": "Figure 9 (200 kHz) reads 4032 pF at 25 V"
+  },
+  "coss_pF": {
+   "typ": 1310,
+   "cond": "VGS 0 V, VDS 25 V, f 1.0 MHz",
+   "src": "ds",
+   "loc": "p.3, Coss",
+   "note": "Figure 9 (200 kHz) reads 1338 pF at 25 V"
+  },
+  "crss_pF": {
+   "typ": 10.2,
+   "cond": "VGS 0 V, VDS 25 V, f 1.0 MHz",
+   "src": "ds",
+   "loc": "p.3, Crss",
+   "note": "Figure 9 (200 kHz) reads 64 pF at 25 V, about 6× the table"
+  },
+  "td_on_ns": {
+   "typ": 15.3,
+   "cond": "VDD 30 V, RG 4 Ω, IDS 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p.3, td(ON)"
+  },
+  "tr_ns": {
+   "typ": 34,
+   "cond": "VDD 30 V, RG 4 Ω, IDS 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p.3, Tr"
+  },
+  "td_off_ns": {
+   "typ": 33,
+   "cond": "VDD 30 V, RG 4 Ω, IDS 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p.3, td(OFF)"
+  },
+  "tf_ns": {
+   "typ": 9.4,
+   "cond": "VDD 30 V, RG 4 Ω, IDS 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p.3, Tf"
+  },
+  "qg_nC": {
+   "typ": 28.2,
+   "cond": "VDS 48 V, ID 20 A, VGS 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.3 Gate Charge Characteristics, Qg(4.5V)",
+   "note": "Figure 10 reads 29.0 nC at 4.5 V"
+  },
+  "qg_10V_nC": {
+   "typ": 59.5,
+   "cond": "VDS 48 V, ID 20 A, VGS 0 to 10 V",
+   "src": "ds",
+   "loc": "p.3, Qg(10V)",
+   "note": "Figure 10 reads 58.9 nC at 9.9 V"
+  },
+  "qgs_nC": {
+   "typ": 15.9,
+   "cond": "VDS 48 V, VGS 10 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.3, Qgs"
+  },
+  "qgd_nC": {
+   "typ": 9.6,
+   "cond": "VDS 48 V, VGS 10 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.3, Qgd"
+  },
+  "vgs_plateau_V": {
+   "typ": 3.85,
+   "cond": "VDS 48 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.5 Figure 10, flat part of the trace from about 16 to 25.5 nC",
+   "method": "digitized",
+   "uncertainty": "±0.03 V"
+  },
+  "qoss_nC": {
+   "typ": 36.04,
+   "cond": "VGS 0 V, 0 to 15 V; no table value is published",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (p.5 Figure 9 Coss trace, 200 kHz) from 0 to 15 V, trapezoidal; 0-0.25 V held at the first read value",
+   "method": "computed"
+  },
+  "qoss_12V_nC": {
+   "typ": 30.18,
+   "cond": "VGS 0 V, 0 to 12 V",
+   "src": "ds",
+   "loc": "integral of Figure 9 Coss from 0 to 12 V",
+   "method": "computed"
+  },
+  "qoss_24V_nC": {
+   "typ": 50.67,
+   "cond": "VGS 0 V, 0 to 24 V",
+   "src": "ds",
+   "loc": "integral of Figure 9 Coss from 0 to 24 V",
+   "method": "computed"
+  },
+  "qoss_48V_nC": {
+   "typ": 74.23,
+   "cond": "VGS 0 V, 0 to 48 V",
+   "src": "ds",
+   "loc": "integral of Figure 9 Coss from 0 to 48 V",
+   "method": "computed"
+  },
+  "eoss_nJ": {
+   "typ": 246.3,
+   "cond": "VGS 0 V, 0 to 15 V",
+   "src": "ds",
+   "loc": "integral of Coss·V over Figure 9 from 0 to 15 V",
+   "method": "computed"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.3,
+   "cond": "ISD 20 A, VGS 0 V, pulsed",
+   "src": "ds",
+   "loc": "p.2 Diode Characteristics, VSD",
+   "note": "Figure 8 (25 °C) reads 0.89 V at 20 A"
+  },
+  "trr_ns": {
+   "typ": 43.6,
+   "cond": "ISD 20 A, dISD/dt 100 A/µs",
+   "src": "ds",
+   "loc": "p.2, trr"
+  },
+  "qrr_nC": {
+   "typ": 55.3,
+   "cond": "ISD 20 A, dISD/dt 100 A/µs",
+   "src": "ds",
+   "loc": "p.2, Qrr"
+  },
+  "is_A": {
+   "max": 170,
+   "cond": "continuous body diode, TC 25 °C",
+   "src": "ds",
+   "loc": "p.2, IS"
+  },
+  "id_A": {
+   "max": 170,
+   "cond": "continuous, TC 25 °C, mounted on large heat sink",
+   "src": "ds",
+   "loc": "p.2, ID"
+  },
+  "id_tc100_A": {
+   "max": 120,
+   "cond": "continuous, TC 100 °C",
+   "src": "ds",
+   "loc": "p.2, ID"
+  },
+  "idm_A": {
+   "max": 610,
+   "cond": "pulsed, TC 25 °C (repetitive, limited by TJ max)",
+   "src": "ds",
+   "loc": "p.2, IDM"
+  },
+  "pd_W": {
+   "max": 130,
+   "cond": "TC 25 °C",
+   "src": "ds",
+   "loc": "p.2, PD"
+  },
+  "pd_tc100_W": {
+   "max": 65.2,
+   "cond": "TC 100 °C",
+   "src": "ds",
+   "loc": "p.2, PD"
+  },
+  "eas_J": {
+   "max": 0.3018,
+   "cond": "single pulse, L 0.3 mH, VDS 48 V, VGS 10 V, starting TJ 25 °C",
+   "src": "ds",
+   "loc": "p.2, EAS (printed 301.8 mJ)"
+  },
+  "tj_max_C": {
+   "max": 175,
+   "cond": "maximum junction temperature; TSTG -55 to 175 °C",
+   "src": "ds",
+   "loc": "p.2, TJ"
+  },
+  "theta_jc_K_W": {
+   "max": 1.15,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p.2, RθJC (single value, no min/typ/max column)"
+  },
+  "theta_ja_K_W": {
+   "max": 47,
+   "cond": "surface mounted on FR-4 board (note **)",
+   "src": "ds",
+   "loc": "p.2, RθJA (single value)"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     2.5,
+     0.8888
+    ],
+    [
+     5.0,
+     0.9023
+    ],
+    [
+     7.5,
+     0.9132
+    ],
+    [
+     10.0,
+     0.924
+    ],
+    [
+     12.5,
+     0.9132
+    ],
+    [
+     15.0,
+     0.9484
+    ],
+    [
+     17.5,
+     0.9619
+    ],
+    [
+     20.0,
+     0.9714
+    ],
+    [
+     22.5,
+     0.985
+    ],
+    [
+     25.0,
+     0.9958
+    ],
+    [
+     27.5,
+     1.008
+    ],
+    [
+     30.0,
+     1.02
+    ],
+    [
+     32.5,
+     1.031
+    ],
+    [
+     35.0,
+     1.043
+    ],
+    [
+     37.5,
+     1.038
+    ],
+    [
+     40.0,
+     1.068
+    ],
+    [
+     42.5,
+     1.078
+    ],
+    [
+     45.0,
+     1.091
+    ],
+    [
+     47.5,
+     1.103
+    ],
+    [
+     50.0,
+     1.111
+    ],
+    [
+     52.5,
+     1.127
+    ],
+    [
+     55.0,
+     1.139
+    ],
+    [
+     57.5,
+     1.15
+    ],
+    [
+     60.0,
+     1.162
+    ],
+    [
+     62.5,
+     1.173
+    ],
+    [
+     65.0,
+     1.184
+    ],
+    [
+     67.5,
+     1.198
+    ],
+    [
+     70.0,
+     1.208
+    ],
+    [
+     72.5,
+     1.221
+    ],
+    [
+     75.0,
+     1.236
+    ],
+    [
+     77.5,
+     1.242
+    ],
+    [
+     80.0,
+     1.256
+    ],
+    [
+     82.5,
+     1.268
+    ],
+    [
+     85.0,
+     1.28
+    ],
+    [
+     87.5,
+     1.291
+    ],
+    [
+     90.0,
+     1.303
+    ],
+    [
+     92.5,
+     1.315
+    ],
+    [
+     95.0,
+     1.326
+    ],
+    [
+     97.5,
+     1.338
+    ],
+    [
+     100.0,
+     1.33
+    ],
+    [
+     102.5,
+     1.362
+    ],
+    [
+     105.0,
+     1.375
+    ],
+    [
+     107.5,
+     1.386
+    ],
+    [
+     110.0,
+     1.398
+    ],
+    [
+     112.5,
+     1.404
+    ],
+    [
+     115.0,
+     1.422
+    ],
+    [
+     117.5,
+     1.435
+    ],
+    [
+     120.0,
+     1.445
+    ],
+    [
+     122.5,
+     1.462
+    ],
+    [
+     125.0,
+     1.455
+    ],
+    [
+     127.5,
+     1.49
+    ],
+    [
+     130.0,
+     1.506
+    ],
+    [
+     132.5,
+     1.52
+    ],
+    [
+     135.0,
+     1.535
+    ],
+    [
+     137.5,
+     1.548
+    ],
+    [
+     140.0,
+     1.565
+    ],
+    [
+     142.5,
+     1.58
+    ],
+    [
+     145.0,
+     1.594
+    ],
+    [
+     147.5,
+     1.609
+    ],
+    [
+     150.0,
+     1.6
+    ],
+    [
+     152.5,
+     1.638
+    ],
+    [
+     155.0,
+     1.655
+    ],
+    [
+     157.5,
+     1.674
+    ],
+    [
+     160.0,
+     1.693
+    ],
+    [
+     162.5,
+     1.684
+    ],
+    [
+     165.0,
+     1.729
+    ],
+    [
+     167.5,
+     1.748
+    ],
+    [
+     170.0,
+     1.765
+    ],
+    [
+     172.5,
+     1.783
+    ]
+   ],
+   "cond": "VGS 10 V, IDS 20 A; normalized to 2.1 mΩ at 25 °C (figure note); the only trace (no 4.5 V curve)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 7 On-Resistance vs. Temperature (0-175 °C, 0.4-2.4)",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.25,
+     3244.0
+    ],
+    [
+     0.75,
+     3112.0
+    ],
+    [
+     1.25,
+     3032.0
+    ],
+    [
+     1.75,
+     2940.0
+    ],
+    [
+     2.25,
+     2850.0
+    ],
+    [
+     2.75,
+     2777.0
+    ],
+    [
+     3.25,
+     2734.0
+    ],
+    [
+     3.75,
+     2678.0
+    ],
+    [
+     4.25,
+     2637.0
+    ],
+    [
+     4.75,
+     2569.0
+    ],
+    [
+     5.25,
+     2517.0
+    ],
+    [
+     5.75,
+     2491.0
+    ],
+    [
+     6.25,
+     2440.0
+    ],
+    [
+     6.75,
+     2414.0
+    ],
+    [
+     7.25,
+     2353.0
+    ],
+    [
+     7.75,
+     2293.0
+    ],
+    [
+     8.25,
+     2269.0
+    ],
+    [
+     8.75,
+     2246.0
+    ],
+    [
+     9.25,
+     2222.0
+    ],
+    [
+     9.75,
+     2154.0
+    ],
+    [
+     10.25,
+     2154.0
+    ],
+    [
+     10.75,
+     2132.0
+    ],
+    [
+     11.25,
+     2067.0
+    ],
+    [
+     11.75,
+     2035.0
+    ],
+    [
+     12.25,
+     2025.0
+    ],
+    [
+     12.75,
+     2004.0
+    ],
+    [
+     13.25,
+     1963.0
+    ],
+    [
+     13.75,
+     1932.0
+    ],
+    [
+     14.25,
+     1912.0
+    ],
+    [
+     14.75,
+     1903.0
+    ],
+    [
+     15.25,
+     1844.0
+    ],
+    [
+     15.75,
+     1816.0
+    ],
+    [
+     16.25,
+     1788.0
+    ],
+    [
+     16.75,
+     1760.0
+    ],
+    [
+     17.25,
+     1733.0
+    ],
+    [
+     17.75,
+     1724.0
+    ],
+    [
+     18.25,
+     1707.0
+    ],
+    [
+     18.75,
+     1654.0
+    ],
+    [
+     19.25,
+     1629.0
+    ],
+    [
+     19.75,
+     1604.0
+    ],
+    [
+     20.25,
+     1579.0
+    ],
+    [
+     20.75,
+     1579.0
+    ],
+    [
+     21.25,
+     1555.0
+    ],
+    [
+     21.75,
+     1507.0
+    ],
+    [
+     22.25,
+     1484.0
+    ],
+    [
+     22.75,
+     1453.0
+    ],
+    [
+     23.25,
+     1416.0
+    ],
+    [
+     23.75,
+     1409.0
+    ],
+    [
+     24.25,
+     1373.0
+    ],
+    [
+     24.75,
+     1352.0
+    ],
+    [
+     25.25,
+     1324.0
+    ],
+    [
+     25.75,
+     1310.0
+    ],
+    [
+     26.25,
+     1270.0
+    ],
+    [
+     26.75,
+     1264.0
+    ],
+    [
+     27.25,
+     1231.0
+    ],
+    [
+     27.75,
+     1194.0
+    ],
+    [
+     28.25,
+     1169.0
+    ],
+    [
+     28.75,
+     1157.0
+    ],
+    [
+     29.25,
+     1134.0
+    ],
+    [
+     29.75,
+     1116.0
+    ],
+    [
+     30.25,
+     1099.0
+    ],
+    [
+     30.75,
+     1065.0
+    ],
+    [
+     31.25,
+     1054.0
+    ],
+    [
+     31.75,
+     1027.0
+    ],
+    [
+     32.25,
+     1022.0
+    ],
+    [
+     32.75,
+     1001.0
+    ],
+    [
+     33.25,
+     1001.0
+    ],
+    [
+     33.75,
+     990.7
+    ],
+    [
+     34.25,
+     970.4
+    ],
+    [
+     34.75,
+     940.7
+    ],
+    [
+     35.25,
+     940.7
+    ],
+    [
+     35.75,
+     926.2
+    ],
+    [
+     36.25,
+     921.4
+    ],
+    [
+     36.75,
+     911.9
+    ],
+    [
+     37.25,
+     902.5
+    ],
+    [
+     37.75,
+     902.5
+    ],
+    [
+     38.25,
+     884.0
+    ],
+    [
+     38.75,
+     874.9
+    ],
+    [
+     39.25,
+     874.9
+    ],
+    [
+     39.75,
+     874.9
+    ],
+    [
+     40.25,
+     857.0
+    ],
+    [
+     40.75,
+     848.2
+    ],
+    [
+     41.25,
+     848.2
+    ],
+    [
+     41.75,
+     830.8
+    ],
+    [
+     42.25,
+     826.5
+    ],
+    [
+     42.75,
+     826.5
+    ],
+    [
+     43.25,
+     822.2
+    ],
+    [
+     43.75,
+     822.2
+    ],
+    [
+     44.25,
+     805.3
+    ],
+    [
+     44.75,
+     805.3
+    ],
+    [
+     45.25,
+     805.3
+    ],
+    [
+     45.75,
+     797.0
+    ],
+    [
+     46.25,
+     797.0
+    ],
+    [
+     46.75,
+     797.0
+    ],
+    [
+     47.25,
+     780.7
+    ],
+    [
+     47.75,
+     780.7
+    ],
+    [
+     48.25,
+     780.7
+    ],
+    [
+     48.75,
+     780.7
+    ],
+    [
+     49.25,
+     776.7
+    ],
+    [
+     49.75,
+     776.7
+    ]
+   ],
+   "cond": "Coss, TJ 25 °C, f 200 kHz (figure note; the table uses 1 MHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 9 Capacitance Characteristics (log 1e-11 to 5e-8 F, 0-50 V), Coss trace; converted F to pF",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.25,
+     4426.0
+    ],
+    [
+     0.75,
+     4357.0
+    ],
+    [
+     1.25,
+     4357.0
+    ],
+    [
+     1.75,
+     4357.0
+    ],
+    [
+     2.25,
+     4357.0
+    ],
+    [
+     2.75,
+     4312.0
+    ],
+    [
+     3.25,
+     4290.0
+    ],
+    [
+     3.75,
+     4290.0
+    ],
+    [
+     4.25,
+     4290.0
+    ],
+    [
+     4.75,
+     4224.0
+    ],
+    [
+     5.25,
+     4224.0
+    ],
+    [
+     5.75,
+     4224.0
+    ],
+    [
+     6.25,
+     4224.0
+    ],
+    [
+     6.75,
+     4224.0
+    ],
+    [
+     7.25,
+     4224.0
+    ],
+    [
+     7.75,
+     4224.0
+    ],
+    [
+     8.25,
+     4116.0
+    ],
+    [
+     8.75,
+     4116.0
+    ],
+    [
+     9.25,
+     4116.0
+    ],
+    [
+     9.75,
+     4137.0
+    ],
+    [
+     10.25,
+     4159.0
+    ],
+    [
+     10.75,
+     4159.0
+    ],
+    [
+     11.25,
+     4137.0
+    ],
+    [
+     11.75,
+     4116.0
+    ],
+    [
+     12.25,
+     4116.0
+    ],
+    [
+     12.75,
+     4116.0
+    ],
+    [
+     13.25,
+     4159.0
+    ],
+    [
+     13.75,
+     4159.0
+    ],
+    [
+     14.25,
+     4159.0
+    ],
+    [
+     14.75,
+     4137.0
+    ],
+    [
+     15.25,
+     4095.0
+    ],
+    [
+     15.75,
+     4095.0
+    ],
+    [
+     16.25,
+     4095.0
+    ],
+    [
+     16.75,
+     4095.0
+    ],
+    [
+     17.25,
+     4095.0
+    ],
+    [
+     17.75,
+     4095.0
+    ],
+    [
+     18.25,
+     4095.0
+    ],
+    [
+     18.75,
+     4095.0
+    ],
+    [
+     19.25,
+     4095.0
+    ],
+    [
+     19.75,
+     4095.0
+    ],
+    [
+     20.25,
+     4095.0
+    ],
+    [
+     20.75,
+     4095.0
+    ],
+    [
+     21.25,
+     4095.0
+    ],
+    [
+     21.75,
+     4095.0
+    ],
+    [
+     22.25,
+     4095.0
+    ],
+    [
+     22.75,
+     4095.0
+    ],
+    [
+     23.25,
+     4095.0
+    ],
+    [
+     23.75,
+     4095.0
+    ],
+    [
+     24.25,
+     4032.0
+    ],
+    [
+     24.75,
+     4032.0
+    ],
+    [
+     25.25,
+     4032.0
+    ],
+    [
+     25.75,
+     4032.0
+    ],
+    [
+     26.25,
+     4032.0
+    ],
+    [
+     26.75,
+     4032.0
+    ],
+    [
+     27.25,
+     4032.0
+    ],
+    [
+     27.75,
+     4032.0
+    ],
+    [
+     28.25,
+     4032.0
+    ],
+    [
+     28.75,
+     4032.0
+    ],
+    [
+     29.25,
+     4032.0
+    ],
+    [
+     29.75,
+     4032.0
+    ],
+    [
+     30.25,
+     4032.0
+    ],
+    [
+     30.75,
+     4032.0
+    ],
+    [
+     31.25,
+     4032.0
+    ],
+    [
+     31.75,
+     4032.0
+    ],
+    [
+     32.25,
+     4032.0
+    ],
+    [
+     32.75,
+     4032.0
+    ],
+    [
+     33.25,
+     4032.0
+    ],
+    [
+     33.75,
+     4032.0
+    ],
+    [
+     34.25,
+     4032.0
+    ],
+    [
+     34.75,
+     4032.0
+    ],
+    [
+     35.25,
+     4032.0
+    ],
+    [
+     35.75,
+     4032.0
+    ],
+    [
+     36.25,
+     4032.0
+    ],
+    [
+     36.75,
+     4032.0
+    ],
+    [
+     37.25,
+     4032.0
+    ],
+    [
+     37.75,
+     4032.0
+    ],
+    [
+     38.25,
+     4032.0
+    ],
+    [
+     38.75,
+     4032.0
+    ],
+    [
+     39.25,
+     4032.0
+    ],
+    [
+     39.75,
+     4032.0
+    ],
+    [
+     40.25,
+     4032.0
+    ],
+    [
+     40.75,
+     4032.0
+    ],
+    [
+     41.25,
+     4032.0
+    ],
+    [
+     41.75,
+     4032.0
+    ],
+    [
+     42.25,
+     4032.0
+    ],
+    [
+     42.75,
+     4032.0
+    ],
+    [
+     43.25,
+     4032.0
+    ],
+    [
+     43.75,
+     4032.0
+    ],
+    [
+     44.25,
+     4032.0
+    ],
+    [
+     44.75,
+     4032.0
+    ],
+    [
+     45.25,
+     4032.0
+    ],
+    [
+     45.75,
+     4032.0
+    ],
+    [
+     46.25,
+     4032.0
+    ],
+    [
+     46.75,
+     4032.0
+    ],
+    [
+     47.25,
+     4032.0
+    ],
+    [
+     47.75,
+     4032.0
+    ],
+    [
+     48.25,
+     4032.0
+    ],
+    [
+     48.75,
+     4032.0
+    ],
+    [
+     49.25,
+     4032.0
+    ],
+    [
+     49.75,
+     4032.0
+    ]
+   ],
+   "cond": "Ciss, TJ 25 °C, f 200 kHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 9, Ciss trace",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.25,
+     349.8
+    ],
+    [
+     0.75,
+     335.6
+    ],
+    [
+     1.25,
+     322.0
+    ],
+    [
+     1.75,
+     308.9
+    ],
+    [
+     2.25,
+     297.9
+    ],
+    [
+     2.75,
+     287.3
+    ],
+    [
+     3.25,
+     274.3
+    ],
+    [
+     3.75,
+     265.9
+    ],
+    [
+     4.25,
+     259.1
+    ],
+    [
+     4.75,
+     249.8
+    ],
+    [
+     5.25,
+     242.2
+    ],
+    [
+     5.75,
+     237.2
+    ],
+    [
+     6.25,
+     227.6
+    ],
+    [
+     6.75,
+     220.6
+    ],
+    [
+     7.25,
+     215.0
+    ],
+    [
+     7.75,
+     210.6
+    ],
+    [
+     8.25,
+     201.0
+    ],
+    [
+     8.75,
+     195.9
+    ],
+    [
+     9.25,
+     193.8
+    ],
+    [
+     9.75,
+     186.0
+    ],
+    [
+     10.25,
+     181.2
+    ],
+    [
+     10.75,
+     173.9
+    ],
+    [
+     11.25,
+     169.4
+    ],
+    [
+     11.75,
+     165.1
+    ],
+    [
+     12.25,
+     158.4
+    ],
+    [
+     12.75,
+     153.5
+    ],
+    [
+     13.25,
+     150.4
+    ],
+    [
+     13.75,
+     147.3
+    ],
+    [
+     14.25,
+     143.5
+    ],
+    [
+     14.75,
+     138.4
+    ],
+    [
+     15.25,
+     131.4
+    ],
+    [
+     15.75,
+     127.4
+    ],
+    [
+     16.25,
+     123.5
+    ],
+    [
+     16.75,
+     119.7
+    ],
+    [
+     17.25,
+     116.1
+    ],
+    [
+     17.75,
+     113.7
+    ],
+    [
+     18.25,
+     108.0
+    ],
+    [
+     18.75,
+     103.6
+    ],
+    [
+     19.25,
+     101.5
+    ],
+    [
+     19.75,
+     97.85
+    ],
+    [
+     20.25,
+     93.39
+    ],
+    [
+     20.75,
+     90.53
+    ],
+    [
+     21.25,
+     86.86
+    ],
+    [
+     21.75,
+     83.77
+    ],
+    [
+     22.25,
+     80.37
+    ],
+    [
+     22.75,
+     77.11
+    ],
+    [
+     23.25,
+     73.98
+    ],
+    [
+     23.75,
+     71.34
+    ],
+    [
+     24.25,
+     68.45
+    ],
+    [
+     24.75,
+     64.99
+    ],
+    [
+     25.25,
+     62.03
+    ],
+    [
+     25.75,
+     60.45
+    ],
+    [
+     26.25,
+     57.99
+    ],
+    [
+     26.75,
+     55.35
+    ],
+    [
+     27.25,
+     53.11
+    ],
+    [
+     27.75,
+     50.43
+    ],
+    [
+     28.25,
+     48.63
+    ],
+    [
+     30.25,
+     42.07
+    ],
+    [
+     30.75,
+     40.57
+    ],
+    [
+     31.25,
+     39.33
+    ],
+    [
+     31.75,
+     38.72
+    ],
+    [
+     32.25,
+     37.15
+    ],
+    [
+     32.75,
+     36.2
+    ],
+    [
+     33.25,
+     35.64
+    ],
+    [
+     33.75,
+     34.55
+    ],
+    [
+     34.25,
+     33.84
+    ],
+    [
+     34.75,
+     33.49
+    ],
+    [
+     35.25,
+     32.47
+    ],
+    [
+     35.75,
+     32.13
+    ],
+    [
+     36.25,
+     31.48
+    ],
+    [
+     36.75,
+     30.83
+    ],
+    [
+     37.25,
+     30.51
+    ],
+    [
+     37.75,
+     29.89
+    ],
+    [
+     38.25,
+     29.58
+    ],
+    [
+     38.75,
+     28.97
+    ],
+    [
+     39.25,
+     28.97
+    ],
+    [
+     39.75,
+     28.97
+    ],
+    [
+     40.25,
+     28.53
+    ],
+    [
+     40.75,
+     28.09
+    ],
+    [
+     41.25,
+     27.65
+    ],
+    [
+     41.75,
+     27.37
+    ],
+    [
+     42.25,
+     27.23
+    ],
+    [
+     42.75,
+     27.23
+    ],
+    [
+     43.25,
+     26.81
+    ],
+    [
+     43.75,
+     26.81
+    ],
+    [
+     44.25,
+     26.39
+    ],
+    [
+     44.75,
+     26.26
+    ],
+    [
+     45.25,
+     25.99
+    ],
+    [
+     45.75,
+     25.99
+    ],
+    [
+     46.25,
+     25.59
+    ],
+    [
+     46.75,
+     25.59
+    ],
+    [
+     47.25,
+     25.19
+    ],
+    [
+     47.75,
+     25.19
+    ],
+    [
+     48.25,
+     25.19
+    ],
+    [
+     48.75,
+     25.19
+    ],
+    [
+     49.25,
+     24.8
+    ],
+    [
+     49.75,
+     24.8
+    ]
+   ],
+   "cond": "Crss, TJ 25 °C, f 200 kHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 9, Crss trace (28.3-30 V not read: a dotted gridline crosses there; above 30 V tracked from the right)",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.5,
+     0.1127
+    ],
+    [
+     1.0,
+     0.2315
+    ],
+    [
+     1.5,
+     0.3504
+    ],
+    [
+     2.0,
+     0.4811
+    ],
+    [
+     2.5,
+     0.5999
+    ],
+    [
+     3.0,
+     0.7187
+    ],
+    [
+     3.5,
+     0.8376
+    ],
+    [
+     4.0,
+     0.9623
+    ],
+    [
+     4.5,
+     1.081
+    ],
+    [
+     5.0,
+     1.087
+    ],
+    [
+     5.5,
+     1.325
+    ],
+    [
+     6.0,
+     1.444
+    ],
+    [
+     6.5,
+     1.562
+    ],
+    [
+     7.0,
+     1.681
+    ],
+    [
+     7.5,
+     1.8
+    ],
+    [
+     8.0,
+     1.919
+    ],
+    [
+     8.5,
+     2.038
+    ],
+    [
+     9.0,
+     2.163
+    ],
+    [
+     9.5,
+     2.281
+    ],
+    [
+     10.0,
+     2.269
+    ],
+    [
+     10.5,
+     2.537
+    ],
+    [
+     11.0,
+     2.65
+    ],
+    [
+     11.5,
+     2.775
+    ],
+    [
+     12.0,
+     2.893
+    ],
+    [
+     12.5,
+     3.012
+    ],
+    [
+     13.0,
+     3.131
+    ],
+    [
+     13.5,
+     3.25
+    ],
+    [
+     14.0,
+     3.369
+    ],
+    [
+     14.5,
+     3.488
+    ],
+    [
+     15.0,
+     3.452
+    ],
+    [
+     15.5,
+     3.731
+    ],
+    [
+     16.0,
+     3.832
+    ],
+    [
+     16.5,
+     3.85
+    ],
+    [
+     17.0,
+     3.85
+    ],
+    [
+     17.5,
+     3.85
+    ],
+    [
+     18.0,
+     3.85
+    ],
+    [
+     18.5,
+     3.85
+    ],
+    [
+     19.0,
+     3.85
+    ],
+    [
+     19.5,
+     3.85
+    ],
+    [
+     20.0,
+     3.862
+    ],
+    [
+     20.5,
+     3.85
+    ],
+    [
+     21.0,
+     3.85
+    ],
+    [
+     21.5,
+     3.85
+    ],
+    [
+     22.0,
+     3.85
+    ],
+    [
+     22.5,
+     3.85
+    ],
+    [
+     23.0,
+     3.85
+    ],
+    [
+     23.5,
+     3.85
+    ],
+    [
+     24.0,
+     3.85
+    ],
+    [
+     24.5,
+     3.85
+    ],
+    [
+     25.0,
+     3.862
+    ],
+    [
+     25.5,
+     3.862
+    ],
+    [
+     26.0,
+     3.957
+    ],
+    [
+     26.5,
+     4.04
+    ],
+    [
+     27.0,
+     4.135
+    ],
+    [
+     27.5,
+     4.23
+    ],
+    [
+     28.0,
+     4.313
+    ],
+    [
+     28.5,
+     4.403
+    ],
+    [
+     29.0,
+     4.492
+    ],
+    [
+     29.5,
+     4.587
+    ],
+    [
+     30.0,
+     4.521
+    ],
+    [
+     30.5,
+     4.753
+    ],
+    [
+     31.0,
+     4.848
+    ],
+    [
+     31.5,
+     4.949
+    ],
+    [
+     32.0,
+     5.026
+    ],
+    [
+     32.5,
+     5.121
+    ],
+    [
+     33.0,
+     5.205
+    ],
+    [
+     33.5,
+     5.312
+    ],
+    [
+     34.0,
+     5.407
+    ],
+    [
+     34.5,
+     5.49
+    ],
+    [
+     35.0,
+     5.484
+    ],
+    [
+     35.5,
+     5.668
+    ],
+    [
+     36.0,
+     5.763
+    ],
+    [
+     36.5,
+     5.846
+    ],
+    [
+     37.0,
+     5.935
+    ],
+    [
+     37.5,
+     6.025
+    ],
+    [
+     38.0,
+     6.114
+    ],
+    [
+     38.5,
+     6.203
+    ],
+    [
+     39.0,
+     6.298
+    ],
+    [
+     39.5,
+     6.381
+    ],
+    [
+     40.0,
+     6.47
+    ],
+    [
+     40.5,
+     6.571
+    ],
+    [
+     41.0,
+     6.654
+    ],
+    [
+     41.5,
+     6.755
+    ],
+    [
+     42.0,
+     6.845
+    ],
+    [
+     42.5,
+     6.94
+    ],
+    [
+     43.0,
+     7.023
+    ],
+    [
+     43.5,
+     7.112
+    ],
+    [
+     44.0,
+     7.207
+    ],
+    [
+     44.5,
+     7.29
+    ],
+    [
+     45.0,
+     7.361
+    ],
+    [
+     45.5,
+     7.474
+    ],
+    [
+     46.0,
+     7.558
+    ],
+    [
+     46.5,
+     7.653
+    ],
+    [
+     47.0,
+     7.748
+    ],
+    [
+     47.5,
+     7.831
+    ],
+    [
+     48.0,
+     7.926
+    ],
+    [
+     48.5,
+     8.015
+    ],
+    [
+     49.0,
+     8.104
+    ],
+    [
+     49.5,
+     8.199
+    ],
+    [
+     50.0,
+     8.17
+    ],
+    [
+     50.5,
+     8.383
+    ],
+    [
+     51.0,
+     8.461
+    ],
+    [
+     51.5,
+     8.556
+    ],
+    [
+     52.0,
+     8.651
+    ],
+    [
+     52.5,
+     8.734
+    ],
+    [
+     53.0,
+     8.829
+    ],
+    [
+     53.5,
+     8.924
+    ],
+    [
+     54.0,
+     9.007
+    ],
+    [
+     54.5,
+     9.102
+    ],
+    [
+     55.0,
+     9.025
+    ],
+    [
+     55.5,
+     9.281
+    ],
+    [
+     56.0,
+     9.37
+    ],
+    [
+     56.5,
+     9.459
+    ],
+    [
+     57.0,
+     9.548
+    ],
+    [
+     57.5,
+     9.637
+    ],
+    [
+     58.0,
+     9.732
+    ],
+    [
+     58.5,
+     9.827
+    ],
+    [
+     59.0,
+     9.91
+    ]
+   ],
+   "cond": "VDS 48 V, ID 20 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 10 Gate Charge Characteristics (0-60 nC, 0-10 V)",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.00025119,
+     0.4588
+    ],
+    [
+     0.00031623,
+     0.4654
+    ],
+    [
+     0.00039811,
+     0.4726
+    ],
+    [
+     0.00050119,
+     0.4785
+    ],
+    [
+     0.00063096,
+     0.4863
+    ],
+    [
+     0.00079433,
+     0.4833
+    ],
+    [
+     0.001,
+     0.4995
+    ],
+    [
+     0.0012589,
+     0.5072
+    ],
+    [
+     0.0015849,
+     0.5132
+    ],
+    [
+     0.0019953,
+     0.5198
+    ],
+    [
+     0.0025119,
+     0.5276
+    ],
+    [
+     0.0031623,
+     0.5336
+    ],
+    [
+     0.0039811,
+     0.5402
+    ],
+    [
+     0.0050119,
+     0.5479
+    ],
+    [
+     0.0063096,
+     0.5545
+    ],
+    [
+     0.0079433,
+     0.5611
+    ],
+    [
+     0.01,
+     0.5689
+    ],
+    [
+     0.012589,
+     0.5754
+    ],
+    [
+     0.015849,
+     0.5814
+    ],
+    [
+     0.019953,
+     0.5886
+    ],
+    [
+     0.025119,
+     0.5964
+    ],
+    [
+     0.031623,
+     0.6024
+    ],
+    [
+     0.039811,
+     0.609
+    ],
+    [
+     0.050119,
+     0.6167
+    ],
+    [
+     0.063096,
+     0.6215
+    ],
+    [
+     0.079433,
+     0.6299
+    ],
+    [
+     0.1,
+     0.6383
+    ],
+    [
+     0.12589,
+     0.6454
+    ],
+    [
+     0.15849,
+     0.6532
+    ],
+    [
+     0.19953,
+     0.661
+    ],
+    [
+     0.25119,
+     0.6682
+    ],
+    [
+     0.31623,
+     0.676
+    ],
+    [
+     0.39811,
+     0.6831
+    ],
+    [
+     0.50119,
+     0.6903
+    ],
+    [
+     0.63096,
+     0.6975
+    ],
+    [
+     0.79433,
+     0.6987
+    ],
+    [
+     1.0,
+     0.713
+    ],
+    [
+     1.2589,
+     0.7214
+    ],
+    [
+     1.5849,
+     0.7292
+    ],
+    [
+     1.9953,
+     0.74
+    ],
+    [
+     2.5119,
+     0.7507
+    ],
+    [
+     3.1623,
+     0.7621
+    ],
+    [
+     3.9811,
+     0.7723
+    ],
+    [
+     5.0119,
+     0.783
+    ],
+    [
+     6.3096,
+     0.7962
+    ],
+    [
+     7.9433,
+     0.8052
+    ],
+    [
+     10.0,
+     0.8273
+    ],
+    [
+     12.589,
+     0.8482
+    ],
+    [
+     15.849,
+     0.8668
+    ],
+    [
+     19.953,
+     0.8889
+    ],
+    [
+     25.119,
+     0.9153
+    ],
+    [
+     31.623,
+     0.9386
+    ],
+    [
+     39.811,
+     0.9613
+    ],
+    [
+     50.119,
+     0.9882
+    ]
+   ],
+   "cond": "TJ 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 8 Source-Drain Diode Forward (log IS 1e-4 to 100 A), 25 °C trace; row scan (x = scanned current, y = trace VSD)",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  },
+  "body_diode_vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.00031623,
+     0.2165
+    ],
+    [
+     0.00039811,
+     0.2255
+    ],
+    [
+     0.00050119,
+     0.235
+    ],
+    [
+     0.00063096,
+     0.2446
+    ],
+    [
+     0.00079433,
+     0.2536
+    ],
+    [
+     0.001,
+     0.2638
+    ],
+    [
+     0.0012589,
+     0.2733
+    ],
+    [
+     0.0015849,
+     0.2817
+    ],
+    [
+     0.0019953,
+     0.2907
+    ],
+    [
+     0.0025119,
+     0.3009
+    ],
+    [
+     0.0031623,
+     0.3092
+    ],
+    [
+     0.0039811,
+     0.3188
+    ],
+    [
+     0.0050119,
+     0.3284
+    ],
+    [
+     0.0063096,
+     0.3373
+    ],
+    [
+     0.0079433,
+     0.3469
+    ],
+    [
+     0.01,
+     0.3565
+    ],
+    [
+     0.012589,
+     0.3655
+    ],
+    [
+     0.015849,
+     0.3738
+    ],
+    [
+     0.019953,
+     0.3834
+    ],
+    [
+     0.025119,
+     0.393
+    ],
+    [
+     0.031623,
+     0.4014
+    ],
+    [
+     0.039811,
+     0.4109
+    ],
+    [
+     0.050119,
+     0.4211
+    ],
+    [
+     0.063096,
+     0.4223
+    ],
+    [
+     0.079433,
+     0.4396
+    ],
+    [
+     0.1,
+     0.4492
+    ],
+    [
+     0.12589,
+     0.4582
+    ],
+    [
+     0.15849,
+     0.4672
+    ],
+    [
+     0.19953,
+     0.4767
+    ],
+    [
+     0.25119,
+     0.4851
+    ],
+    [
+     0.31623,
+     0.4953
+    ],
+    [
+     0.39811,
+     0.5043
+    ],
+    [
+     0.50119,
+     0.5132
+    ],
+    [
+     0.63096,
+     0.5222
+    ],
+    [
+     0.79433,
+     0.533
+    ],
+    [
+     1.0,
+     0.5425
+    ],
+    [
+     1.2589,
+     0.5527
+    ],
+    [
+     1.5849,
+     0.5641
+    ],
+    [
+     1.9953,
+     0.576
+    ],
+    [
+     2.5119,
+     0.5868
+    ],
+    [
+     3.1623,
+     0.5988
+    ],
+    [
+     3.9811,
+     0.6107
+    ],
+    [
+     5.0119,
+     0.6239
+    ],
+    [
+     6.3096,
+     0.6431
+    ],
+    [
+     7.9433,
+     0.6472
+    ],
+    [
+     10.0,
+     0.6772
+    ],
+    [
+     12.589,
+     0.6969
+    ],
+    [
+     15.849,
+     0.7196
+    ],
+    [
+     19.953,
+     0.7448
+    ],
+    [
+     25.119,
+     0.7735
+    ],
+    [
+     31.623,
+     0.7998
+    ],
+    [
+     39.811,
+     0.8249
+    ],
+    [
+     50.119,
+     0.8506
+    ]
+   ],
+   "cond": "TJ 175 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Figure 8, 175 °C trace",
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+  }
+ },
+ "models": [
+  {
+   "kind": "other",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2105242011_HUAYI-HYG025N06LS1C2_C2827231.pdf",
+   "note": "No SPICE model found: the LCSC/JLC listing links only the datasheet; www.hymexa.com was not tried in this session."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No model on the LCSC/JLC listing."
+  },
+  {
+   "key": "recommended_land_pattern",
+   "reason": "The package page gives the outline only."
+  },
+  {
+   "key": "rds_on_vs_temperature_4V5",
+   "reason": "Figure 7 is drawn for VGS 10 V only."
+  },
+  {
+   "key": "rds_on_vs_id_4V5",
+   "reason": "Figure 6 (RDS(ON) vs ID) was not digitized in this record."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr is given at 100 A/µs only."
+  }
+ ],
+ "notes": [
+  "Gate drive: rds_on_mohm and qg_nC are the table VGS 4.5 V values; Qg(4.5V) and Qg(10V) are both tabulated (VDS 48 V, ID 20 A).",
+  "Qoss is not tabulated; integrating the Figure 9 Coss trace (200 kHz) gives 36.04 nC at 15 V (30.18 at 12 V, 50.67 at 24 V, 74.23 at 48 V), Eoss 246.3 nJ at 15 V.",
+  "Internal consistency: Figure 9 at 25 V reads Ciss 4032, Coss 1338, Crss 64 pF against the table 3915, 1310, 10.2 pF: Ciss and Coss agree within 3 %, Crss differs about 6× (the figure is at 200 kHz, the table at 1 MHz; neither says which is right). Figure 10 reads 29.0 nC at 4.5 V (table 28.2) and a plateau at 3.85 V from about 15.9 nC (Qgs 15.9) to 25.5 nC (Qgd about 9.6). Figure 8 reads 0.89 V at 20 A, 25 °C (table typ 0.8, max 1.3).",
+  "Figure 7 ratio: 1.330 at 100 °C, 1.455 at 125 °C, 1.600 at 150 °C.",
+  "RθJC 1.15 and RθJA 47 °C/W are printed as single values without a min/typ/max column; recorded as max.",
+  "Switching times are at VDD 30 V, RG 4 Ω, IDS 20 A, VGS 10 V."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2827231",
+   "library": "extended",
+   "count": 35055,
+   "url": "https://jlcpcb.com/partdetail/C2827231",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}
