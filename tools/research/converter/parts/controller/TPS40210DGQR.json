@@ -1,0 +1,931 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40210DGQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40210: 4.5-52 V non-synchronous low-side N-MOSFET current-mode controller for boost, flyback, SEPIC and LED drivers; RC-set oscillator 35-1000 kHz (sync by pulling RC low), 700 mV reference (TPS40211: 260 mV), fixed slope ramp VDD/20 per cycle, current-sense gain 5.6 with 150 mV overcurrent threshold and hiccup restart timed by the SS capacitor, 8 V BP regulator driving a 400 mA gate driver, closed-loop soft start, DIS/EN shutdown. HVSSOP-10 PowerPAD (DGQ) or VSON-10 (DRC). No thermal shutdown.",
+ "family": "TPS40210 (700 mV reference), TPS40211 (260 mV, LED current), -Q1 and -EP versions",
+ "variants": [
+  {
+   "mpn": "TPS40210DGQR",
+   "note": "HVSSOP-10, 2500 reel; JLC C14728"
+  },
+  {
+   "mpn": "TPS40210DRCR",
+   "note": "VSON-10 3 x 3 (DRC, theta_JA 47.2 K/W, different land pattern); JLC C165161 (297 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS40210DGQ",
+   "note": "HVSSOP-10 tube; JLC C1519417 (70)"
+  },
+  {
+   "mpn": "TPS40210QDGQRQ1",
+   "note": "automotive; JLC C363281 (5)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40210.pdf",
+   "revision": "SLUS772G - MARCH 2008 - REVISED JUNE 2020 (page footers Copyright 2023; DGQ0010D drawings 4226759/A 04/2021)",
+   "retrieved": "2026-12-18",
+   "sha256": "7694176adbfaa66efb7dab20e81639c267c5a9f0f87edee699bfa0780ffc9abc"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS40210",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "b2c5b74273a9e468d631b1dd981b17f70324d022f7bf6a70b90486c19764dd8b"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUC101",
+   "revision": "TPS40210 Unencrypted PSpice Transient Model Package (Rev. I) per product page; TPS40210_TRANS.LIB Final 1.10 dated 11DEC2017, cites SLUS772F (March 2015), EVM TPS40210EVM (SLUU308)",
+   "retrieved": "2026-12-18",
+   "sha256": "ba477714784f072d705ba62da654e284288eee4bd6fadf7a78ad5a9e85846808",
+   "note": "sha256 of the zip; inner TPS40210_TRANS.LIB sha256 22ac5cd975f3392f64133f976da67e3215ec7f7471481a600f8d56037721398c; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C14728",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DGQ0010D (HVSSOP-10 PowerPAD, 3 x 3 mm, 0.5 mm pitch, 1.1 mm max)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "RC",
+   "2": "SS",
+   "3": "DIS/EN",
+   "4": "COMP",
+   "5": "FB",
+   "6": "GND",
+   "7": "ISNS",
+   "8": "GDRV",
+   "9": "BP",
+   "10": "VDD",
+   "11": "exposed thermal pad (connect to GND)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    2,
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    3,
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    4,
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    5,
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    6,
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    7,
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    8,
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    9,
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    10,
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    11,
+    0.0,
+    0.0,
+    1.83,
+    2.22
+   ]
+  ],
+  "src": "ds",
+  "loc": "DGQ0010D Example Board Layout (4226759/A 04/2021), p. 43: 10X (1.45) x 10X (0.3), 8X (0.5) pitch, (4.4) between pad-row centres; thermal land listed as the solder-mask-defined opening (1.83) x (2.22) (aspect ratio checked on the vector drawing), metal under the mask (2.2) x (3.1), 0.2 mm vias at (1.3) TYP; thermal pad size may vary by site (note 6). Top view, x right, y up, pin 1 upper left. Pin Functions p. 4. Body 2.9-3.1 x 2.9-3.1, leads 4.75-5.05 tip to tip, exposed pad 1.45-1.83 x 1.69-2.22, 1.1 max (p. 42)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 52,
+   "cond": "VDD input voltage",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions; 6.5 Electrical Characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 52,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "pin_abs_max_V": {
+   "min": -0.3,
+   "max": 10,
+   "cond": "RC, SS, FB, DIS/EN (ISNS 8 V; COMP, BP, GDRV 9 V)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.686,
+   "typ": 0.7,
+   "max": 0.714,
+   "cond": "TPS40210, COMP = FB, 4.5 <= VDD <= 52 V, Tj -40 to 125 C (25 C: 0.693/0.700/0.707 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB"
+  },
+  "reference_tps40211_V": {
+   "min": 0.25,
+   "typ": 0.26,
+   "max": 0.27,
+   "cond": "TPS40211, full temperature (25 C: 0.254/0.260/0.266 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB"
+  },
+  "quiescent_uA": {
+   "typ": 1500,
+   "max": 2500,
+   "cond": "4.5 <= VDD <= 52 V, no switching, VDIS < 0.8 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IDD"
+  },
+  "shutdown_uA": {
+   "typ": 10,
+   "max": 20,
+   "cond": "2.5 <= VDIS <= 7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IDD"
+  },
+  "uvlo_current_uA": {
+   "max": 530,
+   "cond": "VDD < VUVLO(on), VDIS < 0.8 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IDD"
+  },
+  "uvlo_on_V": {
+   "min": 4.0,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "turn-on threshold",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VUVLO(on)"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 140,
+   "typ": 195,
+   "max": 240,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VUVLO(hyst)"
+  },
+  "clock_range_kHz": {
+   "min": 35,
+   "max": 1000,
+   "cond": "oscillator frequency range (by design)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fOSC"
+  },
+  "clock_kHz": {
+   "min": 260,
+   "typ": 300,
+   "max": 340,
+   "cond": "RRC 182 kohm, CRC 330 pF; Tj -40 to 125 C, VDD 12 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fOSC"
+  },
+  "clock_line_regulation_pct": {
+   "min": -20,
+   "max": 7,
+   "cond": "4.5 <= VDD <= 52 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "slope_ramp_mV": {
+   "min": 520,
+   "typ": 620,
+   "max": 720,
+   "cond": "slope compensation ramp (oscillator amplitude, about VDD/20 at 12 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VSLP"
+  },
+  "on_time_min_ns": {
+   "typ": 275,
+   "max": 400,
+   "cond": "minimum pulse width, VDD 12 V (by design); VDD 30 V: 90 typ / 200 max",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tON(min)"
+  },
+  "off_time_min_ns": {
+   "typ": 170,
+   "max": 200,
+   "cond": "minimum off time",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tOFF(min)"
+  },
+  "valley_V": {
+   "typ": 1.2,
+   "cond": "valley voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VVLY"
+  },
+  "ss_offset_mV": {
+   "typ": 700,
+   "cond": "offset from SS pin to error amplifier input",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VSS(ofst)"
+  },
+  "ss_charge_kohm": {
+   "min": 320,
+   "typ": 430,
+   "max": 600,
+   "cond": "soft-start charge resistance (from BP); text uses 500 kohm typical",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RSS(chg)"
+  },
+  "ss_discharge_kohm": {
+   "min": 840,
+   "typ": 1200,
+   "max": 1600,
+   "cond": "soft-start discharge resistance",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RSS(dchg)"
+  },
+  "ea_bandwidth_MHz": {
+   "min": 1.5,
+   "typ": 3.0,
+   "cond": "unity gain bandwidth product (by design)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, GBWP"
+  },
+  "ea_gain_dB": {
+   "min": 60,
+   "typ": 80,
+   "cond": "open loop gain (by design)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, AOL"
+  },
+  "fb_bias_nA": {
+   "typ": 100,
+   "max": 300,
+   "cond": "current out of FB",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IIB(FB)"
+  },
+  "ea_source_uA": {
+   "min": 100,
+   "typ": 250,
+   "cond": "VFB 0.6 V, VCOMP 1 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ICOMP(src)"
+  },
+  "ea_sink_mA": {
+   "min": 1.2,
+   "typ": 2.5,
+   "cond": "VFB 1.2 V, VCOMP 1 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ICOMP(snk)"
+  },
+  "current_sense_threshold_mV": {
+   "min": 120,
+   "typ": 150,
+   "max": 180,
+   "cond": "overcurrent detection at ISNS, 4.5 <= VDD < 52 V, Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VISNS(oc)"
+  },
+  "overcurrent_duty_pct": {
+   "max": 2,
+   "cond": "overcurrent duty cycle (by design)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, DOC"
+  },
+  "ss_reset_mV": {
+   "min": 100,
+   "typ": 150,
+   "max": 350,
+   "cond": "overcurrent reset threshold at SS",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VSS(rst)"
+  },
+  "blanking_ns": {
+   "typ": 75,
+   "cond": "leading-edge blanking (by design)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TBLNK"
+  },
+  "current_sense_gain_V_V": {
+   "min": 4.2,
+   "typ": 5.6,
+   "max": 7.2,
+   "cond": "current sense amplifier gain (min printed \"4..2\")",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ACS"
+  },
+  "isns_bias_uA": {
+   "typ": 1,
+   "max": 3,
+   "cond": "ISNS input bias",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IB(ISNS)"
+  },
+  "gate_source_mA": {
+   "min": 375,
+   "typ": 400,
+   "cond": "VGDRV 4 V, 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IGDRV(src)"
+  },
+  "gate_sink_mA": {
+   "min": 330,
+   "typ": 400,
+   "cond": "VGDRV 4 V, 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IGDRV(snk)"
+  },
+  "gate_pullup_ohm": {
+   "typ": 10,
+   "max": 10.7,
+   "cond": "(VBP - 4 V)/IGDRV(src) with VBP 8 V typ: 10 typ, 10.7 at the 375 mA minimum",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IGDRV(src), VBP",
+   "method": "computed",
+   "note": "assumes BP at its 8 V typical; not a published resistance"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 10,
+   "max": 12.1,
+   "cond": "4 V/IGDRV(snk): 10 typ, 12.1 at the 330 mA minimum",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IGDRV(snk)",
+   "method": "computed",
+   "note": "not a published resistance"
+  },
+  "bp_V": {
+   "min": 7,
+   "typ": 8,
+   "max": 9,
+   "cond": "bypass regulator output, 0 < IBP < 15 mA (gate-drive supply; follows VDD below 8 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VBP"
+  },
+  "dis_threshold_V": {
+   "min": 0.7,
+   "max": 1.3,
+   "cond": "DIS/EN turn-on voltage (pull above 1.2 V to shut down)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VDIS(en)"
+  },
+  "dis_hysteresis_mV": {
+   "min": 25,
+   "typ": 130,
+   "max": 220,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VDIS(hys)"
+  },
+  "dis_pulldown_Mohm": {
+   "min": 0.7,
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "internal DIS pull-down",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDIS"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "operating junction temperature -40 to 125 C (no thermal shutdown)",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.2,
+   "cond": "HVSSOP 10 pins (VSON: 47.2)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 50.5,
+   "cond": "HVSSOP (VSON: 74.6)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.0,
+   "cond": "HVSSOP (VSON: 22.2)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 15.6,
+   "cond": "HVSSOP (VSON: 8.8)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.4,
+   "cond": "HVSSOP (VSON: 2.9)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 40.7,
+   "cond": "HVSSOP (VSON: 22.4)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "gate_driver_model_ohm": {
+   "typ": 5,
+   "cond": "model VSWITCH: BP-GDRV 5 ohm on, GDRV-GND 5 ohm on",
+   "src": "model",
+   "loc": "SLUC101 TPS40210_TRANS.LIB, _S2, _S3",
+   "method": "model"
+  },
+  "on_time_min_model_ns": {
+   "typ": 274,
+   "cond": "model: 90 ns for VDD > 30 V else 396.6 - 10.21 x VDD ns (274 ns at 12 V)",
+   "src": "model",
+   "loc": "SLUC101 TPS40210_TRANS.LIB, U_min_on_off ABM2",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "clock_vs_rt_470pF": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     130,
+     293.9
+    ],
+    [
+     150,
+     261.8
+    ],
+    [
+     182,
+     219.1
+    ],
+    [
+     200,
+     196.9
+    ],
+    [
+     250,
+     153.4
+    ],
+    [
+     300,
+     130.9
+    ],
+    [
+     400,
+     100.3
+    ],
+    [
+     500,
+     80.2
+    ],
+    [
+     600,
+     66.2
+    ],
+    [
+     700,
+     58.4
+    ],
+    [
+     800,
+     52.6
+    ],
+    [
+     1000,
+     42.7
+    ]
+   ],
+   "cond": "CT 470 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-1, p. 7 (navy)",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  },
+  "clock_vs_rt_220pF": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     130,
+     573.3
+    ],
+    [
+     150,
+     512.1
+    ],
+    [
+     182,
+     426.0
+    ],
+    [
+     200,
+     385.2
+    ],
+    [
+     250,
+     308.0
+    ],
+    [
+     300,
+     258.0
+    ],
+    [
+     400,
+     199.1
+    ],
+    [
+     500,
+     161.8
+    ],
+    [
+     600,
+     134.0
+    ],
+    [
+     700,
+     114.8
+    ],
+    [
+     800,
+     102.6
+    ],
+    [
+     1000,
+     83.6
+    ]
+   ],
+   "cond": "CT 220 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-1, p. 7 (purple)",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  },
+  "clock_vs_rt_100pF": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     130,
+     1119.9
+    ],
+    [
+     150,
+     1017.3
+    ],
+    [
+     182,
+     843.8
+    ],
+    [
+     200,
+     769.1
+    ],
+    [
+     250,
+     619.9
+    ],
+    [
+     300,
+     523.6
+    ],
+    [
+     400,
+     406.7
+    ],
+    [
+     500,
+     327.9
+    ],
+    [
+     600,
+     275.6
+    ],
+    [
+     700,
+     237.2
+    ],
+    [
+     800,
+     210.2
+    ],
+    [
+     1000,
+     168.6
+    ]
+   ],
+   "cond": "CT 100 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-1, p. 7 (red)",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  },
+  "clock_vs_rt_68pF": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     250,
+     855.9
+    ],
+    [
+     300,
+     737.4
+    ],
+    [
+     400,
+     573.4
+    ],
+    [
+     500,
+     462.6
+    ],
+    [
+     600,
+     390.5
+    ],
+    [
+     700,
+     337.6
+    ],
+    [
+     800,
+     301.9
+    ],
+    [
+     1000,
+     240.9
+    ]
+   ],
+   "cond": "CT 68 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-1, p. 7 (green)",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  },
+  "clock_vs_rt_33pF": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     400,
+     991.7
+    ],
+    [
+     500,
+     807.4
+    ],
+    [
+     600,
+     683.0
+    ],
+    [
+     700,
+     591.7
+    ],
+    [
+     800,
+     528.7
+    ],
+    [
+     1000,
+     422.8
+    ]
+   ],
+   "cond": "CT 33 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-1, p. 7 (black)",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  },
+  "clock_max_vs_duty": {
+   "x": "duty_fraction",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.01,
+     37.9
+    ],
+    [
+     0.05,
+     169.0
+    ],
+    [
+     0.1,
+     336.7
+    ],
+    [
+     0.2,
+     666.1
+    ],
+    [
+     0.28,
+     935.3
+    ],
+    [
+     0.3,
+     998.2
+    ],
+    [
+     0.32,
+     1000
+    ],
+    [
+     0.5,
+     1000
+    ],
+    [
+     0.78,
+     1000
+    ],
+    [
+     0.8,
+     1001
+    ],
+    [
+     0.82,
+     900.2
+    ],
+    [
+     0.9,
+     505.7
+    ],
+    [
+     0.95,
+     246.7
+    ]
+   ],
+   "cond": "maximum switching frequency for a duty cycle (minimum on 300 ns, off 200 ns)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-2, p. 7",
+   "uncertainty": "vertices of the plotted polylines (pdftocairo SVG) mapped through the axis tick labels, linearly interpolated at the listed x; about +/-1 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T [kohm] = 1/(5.8e-8*f_SW*C_T + 8e-10*f_SW^2 + 1.4e-7*f_SW - 1.5e-4 + 1.7e-6*C_T - 4e-9*C_T^2), f_SW in kHz, C_T in pF; R_T from RC to VDD, C_T from RC to GND; C_T 68-120 pF and R_T 100 kohm-1 Mohm preferred; sync by pulling RC below 150 mV for >= 20 ns at a frequency above free running",
+   "src": "ds",
+   "loc": "7.3.5 Equation 14; 7.3.6",
+   "check": "CT 100 pF, 524 kHz: RT 301.9 kohm, Figure 6-1 reads 523.6 kHz at 300 kohm. EC point 300 kHz with 330 pF: Eq 14 gives 171.5 kohm vs the 182 kohm test value (computed)."
+  },
+  "output_setting": {
+   "expr": "R_BIAS = V_FB*R_FB/(V_OUT - V_FB), R_FB (VOUT to FB) 10-100 kohm, V_FB 0.700 V",
+   "src": "ds",
+   "loc": "8.2.1.2.10 Equation 57",
+   "check": "RFB 51.1 kohm, VOUT 24 V: RBIAS = 1.535 kohm, datasheet prints 1.53 kohm (computed)."
+  },
+  "current_limit_setting": {
+   "expr": "CCM: R_ISNS = V_ISNS(oc)/(I_OUT/(1 - D) + D*V_IN/(2*f_SW*L)), D = 1 - V_IN/(V_OUT + V_D); DCM: Equation 15; use the VIN reached at the end of start-up",
+   "src": "ds",
+   "loc": "7.3.7 Equations 15-16; 7.3.4 Equation 11",
+   "check": "VIN 12 V, VOUT 24 V, VD 0.5 V, IOUT(oc) 2 A, 300 kHz, 22 uH: D 0.51, RISNS = 0.15/(4.08 + 0.46) = 33 mohm (computed)."
+  },
+  "slope_compensation": {
+   "expr": "S_e = f_SW*V_DD/20; m2 = A_CS*R_ISNS*(V_OUT + V_D - V_IN)/L; need S_e >= m2/2, i.e. R_ISNS(max) = V_VDD*L*f_SW/(60*(V_OUT + V_D - V_IN)); use <= 80 % of it; VDD may be tied to VOUT for more ramp",
+   "src": "ds",
+   "loc": "7.3.8 Equations 17-19",
+   "check": "VDD 12 V, 22 uH, 300 kHz, VOUT 24 V, VD 0.5 V, VIN 12 V: RISNS(max) 106 mohm, so 33 mohm is fine (computed)."
+  },
+  "soft_start": {
+   "expr": "C_SS = t_SS/(R_SS(chg)*ln((V_BP - V_SS(ofst))/(V_BP - (V_SS(ofst) + V_FB)))); require t_SS > C_OUT*V_OUT/(I_OUT(oc) - I_EXT); hiccup restart t_DCHG = R_SS(dchg)*C_SS*ln(V_SS(ofst)/V_SS(rst)), t_CHG = R_SS(chg)*C_SS*ln((V_BP - V_SS(rst))/(V_BP - V_SS(ofst)))",
+   "src": "ds",
+   "loc": "7.3.1 Equations 1-6",
+   "check": "tSS 5 ms, RSS 500 kohm, VBP 8 V: CSS = 99 nF. With 100 nF: tDCHG = 1.2 Mohm x 100 nF x ln(0.7/0.15) = 185 ms, tCHG 3.1 ms (computed)."
+  },
+  "compensation": {
+   "expr": "K_CO = g_M*Z_OUT(f_CO) with the modulator transconductance g_M from Eq 23 (DCM, resistive load; not reproduced here); K_COMP = 1/K_CO; R_FB = R1*K_COMP; C_FB = 1/(2*pi*f_L/10*R_FB) (zero at f_L/10); C_HF = 1/(20*pi*f_L*R_FB); keep K_COMP*f_L < 750 kHz; f_L 10-20 % of f_SW",
+   "src": "ds",
+   "loc": "7.3.10 Equations 22-29",
+   "check": "Not recomputed here; Equation 23 is printed incompletely in the text layer."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLUC101",
+   "note": "Unencrypted PSpice transient model Final 1.10 (11DEC2017), TI as-is disclaimer, not committed. Models switching, minimum off-time, soft start, UVLO, leading-edge blanking; no temperature effects. Oscillator ramp peak VDD x 17.75k/(337k + 17.75k) = VDD/20 with 15 pF on RC; current-sense amplifier 290 uS into 20 kohm (5.8 V/V); minimum on-time 396.6 - 10.21 x VDD ns (90 ns above 30 V); UVLO 4.25 V; DIS pull-down 1.1 Mohm with 1 V threshold; SS charge 500 kohm, discharge 1.5 Mohm, SS offset 0.7 V; gate driver 5 ohm up and down from BP; BP follows VDD below 8 V."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLUM712",
+   "note": "TPS40210 Unencrypted PSpice Transient Model, listed on the product page; not downloaded."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLUC088",
+   "note": "TPS40210 Unencrypted PSpice Average Model Package (Rev. B), listed; not downloaded."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLUM028",
+   "note": "TPS40210 TINA-TI Average Spice Model (Rev. B), listed; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: 150 mV (120-180 mV) at ISNS across the user shunt RISNS triggers hiccup (Eq 15-16); see params current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "gate_driver_resistance",
+   "reason": "Only peak source/sink currents at VGDRV 4 V are published; resistances are computed assuming VBP 8 V."
+  },
+  {
+   "key": "tsd_C",
+   "reason": "No thermal shutdown in this controller (7.3.2)."
+  },
+  {
+   "key": "lands_mm.DRC",
+   "reason": "Only the DGQ0010D (HVSSOP) land pattern is in this datasheet revision; the VSON DRC variant pattern is not recorded."
+  }
+ ],
+ "notes": [
+  "Overcurrent is a hiccup, not cycle-by-cycle: at VISNS(oc) the SS capacitor discharges through RSS(dchg) to VSS(rst) and the converter restarts with a new soft start.",
+  "Soft-start charge resistance: EC 320/430/600 kohm, text uses 500 kohm typical, model 500 kohm; discharge EC 1.2 Mohm typ vs model 1.5 Mohm.",
+  "A boost converter has no way to limit current from input to output on an output short; use a fuse or the upstream source limit.",
+  "The slope ramp is fixed at about VDD/20 per cycle, which caps RISNS at duty >= 50 % (Eq 19); tying VDD to VOUT raises the ramp but raises the start-up voltage by a diode drop.",
+  "Block diagram shows current-sense gain 6; EC ACS 5.6 typ (4.2-7.2); Eq 19 uses 6 (the 60 = 10 x 6)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C14728",
+   "library": "extended",
+   "count": 14454,
+   "url": "https://jlcpcb.com/partdetail/C14728",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
