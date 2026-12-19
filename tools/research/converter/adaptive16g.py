@@ -13,6 +13,12 @@ def source(row):
     return (row.get('mutation') or {}).get('method',row['strategy'])
 
 
+def radii(records,scores,axes):
+    if not any('radius' in records[k] for k in scores):
+        return None
+    return {k:tuple(records[k].get('radius',{}).get(a,0.) for a in axes) for k in scores}
+
+
 def archive(records,ledger,axes):
     """Carry verified extremes of every successful method across generations."""
     groups = defaultdict(dict)
@@ -24,7 +30,7 @@ def archive(records,ledger,axes):
             groups[source(row)][k] = all_scores[k]
             if digest(r['model'])!=row['model']:
                 groups['electrical'][k] = all_scores[k]
-    leaders = sorted(prune(all_scores)) if all_scores else []
+    leaders = sorted(prune(all_scores,radii(records,all_scores,axes))) if all_scores else []
     return dict(front=leaders,methods={a:sorted(prune(v)) for a,v in groups.items()})
 
 

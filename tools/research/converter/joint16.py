@@ -35,6 +35,10 @@ EXTERNAL = dict(noise_V='worst input-referred RMS pickup at clock and adjacent p
                 phase_deg='minimum layout-adjusted averaged phase margin',
                 clock_V='worst RMS pickup at clock',harmonics_V='RMS pickup through ninth harmonic',
                 susceptibility_V_V='maximum near-clock transfer norm',aux_W='external divider and compensation loss')
+INTERFERENCE = dict(ground_V='shared return RMS voltage',magnetic_V='loop induction RMS voltage',
+                    electric_V='electric-only pickup',edge_shift_s='worst comparator edge displacement',
+                    duty_span='phase-swept comparator duty span',clip_fraction='current command clipping fraction')
+AXES.update(INTERFERENCE)
 AXES.update(EXTERNAL)
 MAXIMIZE = {'headroom_A','efficiency','phase_deg'}
 _CACHE = {}
@@ -87,8 +91,9 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
-    external = r.get('relax')==5
-    token = (r['sha'],sig,r['stack'])
+    coupled = r.get('relax')==6
+    external = coupled or r.get('relax')==5
+    token = (r['sha'],sig,r['stack'],coupled)
     hit = external and token in _CACHE
     try:
         if hit:
@@ -100,7 +105,11 @@ def solve(job):
             f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
         if external and not hit:
             from noise16i import field
-            aux = field(path)
+            if coupled:
+                from interference16j import pickup
+                aux = (field(path,.18,adaptive=True),field(path,.135,adaptive=True),pickup(path,f))
+            else:
+                aux = field(path)
             if len(_CACHE)>=2:
                 _CACHE.pop(next(iter(_CACHE)))
             _CACHE[token] = f,aux
@@ -142,8 +151,16 @@ def solve(job):
                 values = measures(rows,m,area,control,price)
                 values.update(geometry)
                 if external:
-                    from noise16i import score
-                    adjusted,data['external'] = score(m,rows,aux)
+                    if coupled:
+                        from interference16j import score
+                        coarse,fine,probe = aux
+                        base,_ = score(m,rows,coarse,probe,64)
+                        adjusted,data['external'] = score(m,rows,fine,probe)
+                        data['radius'] = {k:abs(adjusted[k]-base[k]) for k in adjusted}
+                        data['return_ohm'] = probe[3]
+                    else:
+                        from noise16i import score
+                        adjusted,data['external'] = score(m,rows,aux)
                     values.update(adjusted)
                     data['cache_hit'] = hit
                 if by:
@@ -294,11 +311,12 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
            extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
     if axes is None:
         axes = DEFAULT
-        if relax==5:
+        if relax>=5:
             from noise16i import AXES as external_axes
             axes = external_axes
-    require(relax==5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
-    require(relax in (0,1,2,3,4,5),'unknown relaxation mode')
+    require(relax==6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
+    require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
+    require(relax in (0,1,2,3,4,5,6),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -431,7 +449,8 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
 
 
 def finish(out,known,axes,records,pilots,counts,start):
-    front = sorted(prune(known),key=lambda k:(known[k],k))
+    from adaptive16g import radii
+    front = sorted(prune(known,radii(records,known,axes)),key=lambda k:(known[k],k))
     ranked = front+sorted(set(known)-set(front),key=lambda k:(known[k],k))
     result = dict(front=front,ranked=ranked,axes=axes,records=records,scope=SCOPE,release=False,
                   status='verified_candidates' if front else 'search_exhausted',
@@ -463,6 +482,12 @@ def response(out,result,selection=1):
             loss='Adds divider and compensation losses after electrothermal iteration. No internal gate charge.',
             unknown='Magnetic pickup, package, common ground impedance, controller PSRR and nonlinear response',
             verification='Refine close decisions and correlate with hardware. See per-case external arrays.'))
+    if any('radius' in x for x in result['records'].values()):
+        assumptions['external_control'].update(
+            coupling='Local core refinement, exterior air, lower divider return FEM and modal magnetic pickup',
+            timing='Idealized current ramp, clipping and phase sweep. No measured internal comparator model.',
+            uncertainty='Retain overlapping mesh and comparator intervals. Empirical, not certified bounds.',
+            unknown='Package closure, upper sense loop, controller rejection, nonlinear feedback and blanking')
     return dict(status=result['status'],scope=result['scope'],release=False,
                 axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
                 ranges=result['ranges'],choices=choices,

@@ -23,6 +23,8 @@ def relative(records,ledger,axes):
     """
     groups = defaultdict(dict)
     keys = list(dict.fromkeys([*axes,'loss_W','max_C','copper_W','emi_J']))
+    if any('radius' in r for r in records.values()) and 'edge_shift_s' not in keys:
+        keys.append('edge_shift_s')
     for k,r in records.items():
         if r['status']=='verified':
             group = digest(r['model']),ledger[r['layout']]['stack']
@@ -52,7 +54,7 @@ def learning(records,ledger,axes):
     for k,value in merit.items():
         name = records[k]['layout']
         x = ledger[name]
-        if x['strategy'] in (*LOCAL,'rewire') and (x.get('mutation') or {}).get('method')!=x['strategy']:
+        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder') and (x.get('mutation') or {}).get('method')!=x['strategy']:
             continue
         scores[name].append(value)
     for name,v in scores.items():
@@ -86,7 +88,7 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted,leve
             key = digest(x)
             pilot = pilots[key]
             loss = max((v['loss_W'] for v in pilot.get('rows',[])),default=float('inf'))
-            if level==5:
+            if level>=5:
                 original = layouts[name]['model']
                 fields = ('fs','C','L')
                 # Rotate the first perturbation, then maximize coverage.
@@ -111,6 +113,8 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
     options = ['fresh','graded']
     if bank['front']:
         options.extend(LOCAL)
+        if level==6:
+            options.extend(['shoulder','branch'])
         if not protected:
             if level==5:
                 options.append('rewire')
@@ -120,6 +124,8 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         a = 'graded' if (index//4)%2 else 'fresh'
     if bank['front'] and index%7==1:
         a = 'cluster'
+    if level==6 and bank['front'] and index%5==2:
+        a = 'shoulder' if index%2 else 'branch'
     if level==5 and not protected and bank['front'] and index%6==2:
         a = 'rewire'
     if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
@@ -132,7 +138,7 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
             merit = stats['merit'][k]
             # Keep low-resistance and low-loop alternatives alive.
             keys = ('loss_W','copper_W','emi_J','max_C')
-            if level==5:
+            if level>=5:
                 keys += ('noise_V','harmonics_V')
             key = keys[n[a]%len(keys)]
             return (used[r['layout']],-merit if index%2 else x[key],x[key],x['loss_W'],k)
@@ -143,12 +149,12 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
             parent = dict(base,model=m,intent=demand,relax=level,
                           stalls=base.get('stalls',0)+used[base['name']])
             pour = base['pour']
-    if a in LOCAL:
+    if a in (*LOCAL,'shoulder','branch'):
         method = a
         width = max(widths)
     if a in ('graded','rewire'):
         width = max(widths)
-        demand = dict(demand,graded=True,reserve_width=True,quiet=level==5)
+        demand = dict(demand,graded=True,reserve_width=True,quiet=level>=5)
     return (name,m,demand,seed,parent,stack,width,pour),a,method,protected
 
 
@@ -192,7 +198,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
     affinity = {}
     resident = defaultdict(list)
     with ExitStack() as stack:
-        if level==5:
+        if level>=5:
             pools = [stack.enter_context(ProcessPoolExecutor(1)) for _ in range(workers)]
         else:
             pool = stack.enter_context(ProcessPoolExecutor(workers))
@@ -200,7 +206,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
             while len(futures)<workers and not expired():
                 active = list(futures.values())
                 busy = {x['name'] for x in active}
-                if level==5:
+                if level>=5:
                     free = sorted(set(range(workers))-{x['worker'] for x in active})
                 duration = [v['duration'] for v in completed if v['strategy']!='electrical']
                 reserve = (seconds is not None and duration and
@@ -210,7 +216,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 final = index>=budget or reserve
                 cross = None
                 if final or launches%(workers+1)==workers or (bank['front'] and not attempted):
-                    if level==5:
+                    if level>=5:
                         warm = {name for w in free for name in resident[w]}
                         cross = finalist(records,layouts,bank,families,pilots,axes,variants,
                                          busy | (layouts.keys()-warm),attempted,level)
@@ -235,7 +241,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     index += 1
                 else:
                     break
-                if level==5:
+                if level>=5:
                     if not cross:
                         args += (level,)
                     preferred = next((w for w in free if name in resident[w]),affinity.get(name))
@@ -272,7 +278,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         else:
                             seen.add(ident)
                             layouts[name] = r
-                if level==5 and group:
+                if level>=5 and group:
                     cache = resident[x['worker']]
                     if name not in cache:
                         cache.append(name)

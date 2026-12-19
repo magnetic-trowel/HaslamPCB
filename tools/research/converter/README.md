@@ -429,3 +429,18 @@ python study16i.py OUTPUT h-boost h-crossing i-boost i-crossing
 python audit16i.py OUTPUT 7 h-boost i-boost h-crossing i-crossing
 python compare16i.py OUTPUT 3
 ```
+
+### M16j switching interference and local trace expansion
+
+Use `--joint --relax 6` on a packaged boost or buck-boost request. The default near-clock objective includes the feedback return and induction. Use `--axes noise_V loss_W ripple_V max_C headroom_A phase_deg edge_shift_s` to put pickup first and retain comparator sensitivity as another objective. The timing calculation estimates sensitivity under an assumed current comparator. See the converter roadmap for model limits.
+
+With a new output directory and the M16i prerequisites, run the campaigns serially. The separate offset check selects six M16i source layouts per rail at spaced loss ranks and varies only centerline expansion after symmetric width allocation.
+
+```
+python study16j.py OUTPUT i-boost i-crossing j-boost j-crossing
+python audit16j.py OUTPUT 7 i-boost j-boost i-crossing j-crossing
+python compare16j.py OUTPUT 3
+python offset16j.py OUTPUT 2
+python openview16j.py OUTPUT
+python sweep16j.py OUTPUT
+```

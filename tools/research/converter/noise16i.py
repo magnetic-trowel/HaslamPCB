@@ -17,7 +17,7 @@ RETURN = dict(BOOT='SW',BST1='LX',BST2='SW',VCC='GND')
 EPS = 8.8541878128e-15  # F/mm
 
 
-def maxwell(cu,gap,pitch,er):
+def maxwell(cu,gap,pitch,er,*,adaptive=False):
     """Kron reduction of two linked sheets. Neumann exterior. Linear vertical
     flux in the core, constant lateral field in each half and a fringe air
     volume stack. Aggregate empty cells away from copper to limit factor fill.
@@ -62,6 +62,31 @@ def maxwell(cu,gap,pitch,er):
     # Stack expanding control volumes above and below the metal. Each
     # parent receives vertical flux from the full area of its children.
     count = int(ids.max())+1
+    if adaptive:
+        # Resolve a third core potential where an auxiliary conductor
+        # meets a different potential across or beside the dielectric.
+        # A half-depth slab on each surface becomes a quarter-depth
+        # slab here. The remaining half belongs to the new midplane.
+        sensitive = np.isin(ids,[names.index(n) for n in ('FB','COMP','CZ') if n in names]).any(axis=0)
+        patch = maximum_filter(sensitive,size=2*max(1,round(gap/pitch))+1)
+        middle = np.full(patch.shape,-1,np.int32)
+        middle[patch] = np.arange(count,count+patch.sum())
+        count += patch.sum()
+        links = []
+        for face,size in zip(ids,widths):
+            links.append((face[patch],middle[patch],np.full(patch.sum(),2*er*pitch**2/gap)))
+            for axis in (0,1):
+                q = face.swapaxes(0,axis)
+                u = size.swapaxes(0,axis)
+                v = patch.swapaxes(0,axis)
+                keep = q[:-1]!=q[1:]
+                weight = er*gap/(u[:-1]+u[1:])*np.where(v[:-1]&v[1:],.5,1.)
+                links.append((q[:-1][keep],q[1:][keep],weight[keep]))
+        links.append((ids[0,~patch],ids[1,~patch],np.full((~patch).sum(),er*pitch**2/gap)))
+        for axis in (0,1):
+            q = middle.swapaxes(0,axis)
+            keep = (q[:-1]>=0)&(q[1:]>=0)
+            links.append((q[:-1][keep],q[1:][keep],np.full(keep.sum(),er*gap/2)))
     for face in ids:
         below = face
         h = 0.
@@ -102,11 +127,11 @@ def maxwell(cu,gap,pitch,er):
     return names,C
 
 
-def field(path,pitch=.125):
+def field(path,pitch=.125,*,adaptive=False):
     board = load(path)
     process = Process()
     _,cu,_,_,foil,gap = shape_board(path,process,board=board)
-    names,C = maxwell(cu,gap,pitch,process.er)
+    names,C = maxwell(cu,gap,pitch,process.er,adaptive=adaptive)
     # Series trace approximation for the external passive branches.
     rl = {n:np.zeros(2) for n in names}
     for t in board.tracks:
