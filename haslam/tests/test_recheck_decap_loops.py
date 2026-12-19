@@ -114,3 +114,43 @@ def test_load_without_a_return_pin_closes_its_loop_through_the_plane():
     rb = CR.RoutedBoard(b, fills={'GND': {'In1.Cu': [box(0, 0, 60, 40)]}}, brief=dict(nets=NETS, parts={}))
     v, opens = CR.pair_loop(rb, 'uuid-U1', ['4'], 'uuid-C3', '3V3', 'GND', [])
     assert opens == 0 and math.isfinite(v) and v > 0
+
+
+def _bga_cap_under(routed):
+    """U1 (BGA, F.Cu) with 3V3 on H4 and GND on H3 1 mm apart; C1 (0402) on B.Cu right under them; routed: a
+    via in each pad joins them (0.45/0.2 mm, the JLCPCB standard drill); unrouted: nothing between them."""
+    from place_terms_fixtures import cap0402, fp
+    from haslam.board.model import Via
+    u1 = fp('U1', 'Package_BGA:BGA-64', [('H4', '3V3', 0.0, 0.0, 0.3, 0.3), ('H3', 'GND', 1.0, 0.0, 0.3, 0.3)], 20.0, 20.0)
+    c1 = cap0402('C1', '3V3', 'GND', 20.5, 20.0)
+    for p in c1.pads:
+        p.layers = ['B.Cu']
+    c1.side = 'B'
+    b = board([u1, c1], planes=())
+    if routed:
+        b.vias = [Via(uuid='v1', net='3V3', x=20.0, y=20.0, size=0.45, drill=0.2, layers=list(ALL)),
+                  Via(uuid='v2', net='GND', x=21.0, y=20.0, size=0.45, drill=0.2, layers=list(ALL))]
+    return b
+
+
+@pytest.mark.parametrize("plane", [False, True])
+def test_an_unrouted_cap_under_a_bga_costs_at_least_the_routed_one(plane):
+    """A hop left open between layers is drawn with the via the missing copper needs (the barrel from the stackup,
+    the board's via drill): it never reads cheaper than the same connection routed with vias. Without the via the
+    stand-in was flat and read about 0 nH (LimeSDR-USB, trx055 bridge outputs)."""
+    vals, rbs = {}, {}
+    for routed in (False, True):
+        b = _bga_cap_under(routed)
+        fills = {}
+        if plane:
+            g = box(0, 0, 60, 40).difference(Point(20.0, 20.0).buffer(0.4)) if routed else box(0, 0, 60, 40)
+            fills = {'GND': {'In1.Cu': [g]}}
+        rb = CR.RoutedBoard(b, fills=fills, brief=dict(nets=NETS, parts={}))
+        vals[routed] = CR.pair_loop(rb, 'uuid-U1', ['H4'], 'uuid-C1', '3V3', 'GND', ['H3'])
+        rbs[routed] = rb
+    (v_open, n_open), (v_routed, n_routed) = vals[False], vals[True]
+    assert n_open == 2 and n_routed == 0                      # the open hops stay counted as open
+    assert math.isfinite(v_routed) and v_routed > 0
+    assert v_open >= v_routed * (1 - 1e-9)
+    assert any('JLCPCB' in a for a in rbs[False].assumed)    # no via on the board: the drill is assumed, and said so
+    assert not rbs[True].assumed

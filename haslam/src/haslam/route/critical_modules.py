@@ -862,12 +862,16 @@ def _return_vias(ctx, m, T, side, max_pairs=None):
         m.vias[key_a], m.vias[key_b] = [c[1]], [c[2]]
         return quote(ctx, m, store=False)
     best = EX.pick(cands, requote, what="cell return vias")
+    # the acceptance tests compare values in the fidelity the choice was made in (multi: PEEC;
+    # EX.decision_value), not the chosen candidate's PEEC rank against a closed-form threshold
+    cur = EX.decision_value(best[0], lambda: requote(best)) if best is not None else None
     m.vias[key_a], m.vias[key_b] = [], []
-    if best is None or (base is not None and best[0] >= base * 0.995):
+    if base is not None:
+        base = EX.decision_value(base, lambda: quote(ctx, m, store=False))
+    if best is None or (base is not None and cur >= base * 0.995):
         return
     _commit_vias(ctx, m, net, layer, ta, [best[1]], key_a)
     _commit_vias(ctx, m, net, layer, tb, [best[2]], key_b)
-    cur = best[0]
     # more vias while each one buys at least 2 %
     def requote_more(c):
         m.vias[c[2]].append(c[3])
@@ -882,13 +886,16 @@ def _return_vias(ctx, m, T, side, max_pairs=None):
                 m.vias[key].append(v)
                 q = quote(ctx, m, store=False)
                 m.vias[key].pop()
-                if q is not None and q < cur * 0.98:
+                if q is not None:
                     cands.append((q, t, key, v))
         gain = EX.pick(cands, requote_more, what="cell extra vias")
         if gain is None:
             break
+        g = EX.decision_value(gain[0], lambda: requote_more(gain))
+        if not g < cur * 0.98:
+            break
         _commit_vias(ctx, m, net, layer, gain[1], [gain[3]], gain[2])
-        cur = gain[0]
+        cur = g
 
 
 VIA_ARRAY_GAIN = 0.01      # an array via beyond the count the current needs must cut the cell's cost this much
@@ -2087,6 +2094,9 @@ def trim_widths(ctx, m, tol=None):
     v0 = quote(ctx, m, store=False)
     if v0 is None:
         return 0
+    # the tolerance compares values in the decision fidelity (multi: PEEC, EX.decision_value):
+    # a narrowing the closed form calls free can cost the exact loop more than tol
+    v0 = EX.decision_value(v0, lambda: quote(ctx, m, store=False))
     floors = m.spec.get("_floor") or {}
     n = 0
     for tag, rt in sorted(((t, r) for t, r in m.hops.items() if r is not None and r.segs),
@@ -2103,6 +2113,8 @@ def trim_widths(ctx, m, tol=None):
                 break
             rt.width = w
             v = quote(ctx, m, store=False)
+            if v is not None:
+                v = EX.decision_value(v, lambda: quote(ctx, m, store=False))
             if v is not None and v <= v0 * (1.0 + tol):
                 best = w
                 break
