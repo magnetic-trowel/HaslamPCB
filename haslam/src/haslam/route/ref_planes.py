@@ -89,13 +89,14 @@ IO_STANDARDS = {
     1.2: (1.14, 1.26, 0.12, "JESD8-12 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
 }
 
-# routing_room's uncertainty on the difference of two estimates (no plane against the best plane configuration):
-# its error, actual minus estimated difference in open connections, scales as sqrt(sum of the two estimates)
-# (counting noise of the overflowing connections), with this factor: the median absolute standardised error over 79
-# plane-choice30-e1a2 runs (30 four-layer boards, route and joint-fixed, seeds 0-1, both estimates > 0) over the
-# normal distribution's median absolute deviation (0.6745): 1.732 / 0.6745. Plain mean error is dominated by
-# router outliers (rms 24.9) and is no estimate of the spread.
-ROOM_SIGMA = 2.568
+# routing_room's uncertainty on the difference of two estimates (no plane against a plane configuration): its error,
+# actual minus estimated difference in open connections, scales as sqrt(sum of the two estimates) (counting noise of
+# the overflowing connections), with this factor: the median absolute standardised error over 80 route runs of
+# plane-choice30-e1a2 and plane-continuum30b (30 four-layer boards, seeds 0-1; no plane against two ground planes, a
+# ground and a power plane and one ground plane with a filled routed layer; both estimates > 0) over the normal
+# distribution's median absolute deviation (0.6745): 2.083 / 0.6745. Plain mean error is dominated by router outliers
+# and is no estimate of the spread.
+ROOM_SIGMA = 3.088
 
 DEFAULTS = dict(
     inner="choose",          # inner layers made planes before routing: "choose" (plane_choice: no plane, two ground
@@ -364,6 +365,26 @@ def _run_tracks(free, r, pitch, s):
     return np.bincount(rs, weights=tracks, minlength=n)
 
 
+def router_costs(cu, width, height):
+    """{layer: (cost of a horizontal track, cost of a vertical track)} per unit length, relative to the cheapest, as
+    the router prices them (the Freerouting fork's RouterSettings.applyBoardSpecificOptimizations, for the layer
+    order `cu` and a board `width` x `height` mm): the preferred direction alternates over the signal layers (every
+    copper layer: the bridge keeps planes as costed signal layers), the first one's along the board's longer side;
+    a track costs 1 per mm in its layer's preferred direction and 1 + the board's aspect ratio (that direction's
+    width over the other's, to 0.1) against it; with more than two signal layers the outer ones cost 0.2 per signal
+    layer more in both directions."""
+    n = len(cu)
+    if width <= 0 or height <= 0:
+        return {l: (1.0, 1.0) for l in cu}
+    out, horiz = {}, width < height
+    for i, l in enumerate(cu):
+        horiz = not horiz
+        add = 0.2 * n if n > 2 and i in (0, n - 1) else 0.0
+        against = 1.0 + 0.1 * round(10 * (width / height if horiz else height / width))
+        out[l] = ((1.0 if horiz else against) + add, (against if horiz else 1.0) + add)
+    return out
+
+
 def routing_room(board, plane_nets=(), plane_layers=(), maps=False):
     """Pre-route congestion: the connections a board's routing layers cannot carry when `plane_layers` are planes of
     `plane_nets`, as a global router counts them (each crossing between two regions takes one track of a cut's
@@ -372,7 +393,10 @@ def routing_room(board, plane_nets=(), plane_layers=(), maps=False):
       spanning tree edges; a connection then spans about one boundary).
     - Capacity of the boundary between two bins, per routing layer: a track from one to the other crosses every line
       between the two bins' centres, so the cut is the line of fewest tracks in that band, each line passing
-      floor((g - s) / (w + s)) tracks through each free stretch g (_run_tracks; w, s the Default class's). Copper on
+      floor((g - s) / (w + s)) tracks through each free stretch g (_run_tracks; w, s the Default class's), counted
+      at the router's price of a track in that direction on that layer (router_costs: Freerouting's preferred
+      direction per layer and its trace costs), relative to the cheapest track: a layer carries what the router
+      routes there before it pays for a detour elsewhere. Copper on
       a line: every pad on its layers (a through-hole pad on all), rule areas that forbid tracks, and, when there are
       planes, the escape via each surface-mount pad of a plane net needs next to it on every routing layer (its
       class's via diameter, one clearance off the pad's long side; through vias), as the bridge's plane escapes place
@@ -449,6 +473,7 @@ def routing_room(board, plane_nets=(), plane_layers=(), maps=False):
     B = k * r
     bx, by = int(math.ceil(nx / k)), int(math.ceil(ny / k))
     capV, capH = np.zeros((by, max(bx - 1, 0))), np.zeros((max(by - 1, 0), bx))
+    price = router_costs(cu, x1 - x0, y1 - y0)
     for l in sig:
         free = np.zeros((by * k, bx * k), bool)
         free[:ny, :nx] = ~blk[l]
@@ -459,10 +484,10 @@ def routing_room(board, plane_nets=(), plane_layers=(), maps=False):
         th = _run_tracks(rowseg, r, pitch, s0).reshape(by * k, bx)
         for c in range(bx - 1):
             lo, hi = c * k + k // 2, min(nx, (c + 1) * k + k // 2 + 1)
-            capV[:, c] += tv[:, lo:hi].min(axis=1) if hi > lo else 0
+            capV[:, c] += (tv[:, lo:hi].min(axis=1) if hi > lo else 0) / price[l][0]
         for q in range(by - 1):
             lo, hi = q * k + k // 2, min(ny, (q + 1) * k + k // 2 + 1)
-            capH[q, :] += th[lo:hi, :].min(axis=0) if hi > lo else 0
+            capH[q, :] += (th[lo:hi, :].min(axis=0) if hi > lo else 0) / price[l][1]
     dV, dH = np.zeros_like(capV), np.zeros_like(capH)
     boxes = []
     for a, b in edges:
@@ -544,13 +569,15 @@ def _reference_changes(board, brief, gnd, rail, pwr_layer, gnd_layer):
     return out
 
 
-def _fill_hops(board, brief, room, fill_layer, plane_layer):
+def _fill_hops(board, brief, room, fill_layer, plane_layer, carries="HV"):
     """[{net, u, ...}] of the judged signal nets on the outer layer next to `fill_layer` when that layer routes and is
     filled with the reference after routing (the "gnd-fill" candidate): where a track on the fill layer cuts the fill
     under one of their tracks, the return moves to the plane on `plane_layer` (return_path's "hop"):
     dL = (L'(w, h_far) - L'(w, h_near)) x the cut's width (a fill-layer track and its two clearances).
     How much the fill layer carries: the connections the outer layers cannot (`room`: routing_room with both inner
-    layers taken, its boundary overflow), each one bin long; a net's expected crossings with it are Buffon's
+    layers taken, its boundary overflow), each one bin long, in the directions `carries` ("H": the tracks across
+    vertical boundaries, "V", or both: a layer that routes alone carries both, one of two routed inner layers its
+    preferred direction, router_costs); a net's expected crossings with it are Buffon's
     2 L_net L_fill / (pi A) for its minimum spanning tree length L_net on that side (all of it for surface-mount
     pads on that side only, half for pads on both sides or through-hole only: assumed). Each crossing's dV/V over
     the net's receivers' noise margin (_io_margin), summed."""
@@ -565,7 +592,8 @@ def _fill_hops(board, brief, room, fill_layer, plane_layer):
         return []
     h1 = sum(gaps[k] for k in range(min(i_s, i_f), max(i_s, i_f)))
     hf = sum(gaps[k] for k in range(min(i_s, i_p), max(i_s, i_p)))
-    over = float(np.maximum(room["dV"] - room["capV"], 0).sum() + np.maximum(room["dH"] - room["capH"], 0).sum())
+    over = (float(np.maximum(room["dV"] - room["capV"], 0).sum()) if "H" in carries else 0.0) + \
+        (float(np.maximum(room["dH"] - room["capH"], 0).sum()) if "V" in carries else 0.0)
     l_fill = over * room["bin_mm"]
     area = sum(o.area for o in board.outline or [])
     if l_fill <= 0 or area <= 0 or h1 <= 0 or hf <= h1:
@@ -598,26 +626,52 @@ def _fill_hops(board, brief, room, fill_layer, plane_layer):
     return out
 
 
+def _plane_physics(board, planes, pbrief):
+    """[{id, u}] of the board's physics structures (haslam.physics.place_terms: decap loops, return paths, coupling,
+    thermal, ...: the placer's model, its budgets) with `planes` [(layer, net)] as whole-board pours of those nets,
+    at the current poses; None when the terms cannot be built."""
+    import copy
+    from types import SimpleNamespace
+    from haslam.physics.place_terms import Terms
+    shape = unary_union([g for g in board.outline or [] if g is not None and not g.is_empty])
+    b2 = copy.copy(board)
+    b2.zones = list(board.zones or []) + [SimpleNamespace(net=n, outline=shape, layers=[l], name=NAME + n)
+                                          for l, n in planes]
+    try:
+        return [dict(id=d["id"], u=float(d["util"])) for d in Terms(b2, pbrief).breakdown({})]
+    except Exception:  # noqa: BLE001 - no physics terms: the candidates are ranked without them
+        return None
+
+
 def plane_choice(path, board, brief, gnd, free, mode="choose"):
     """(config, why): what the free inner layers `free` (inner_plane_layers order: the one next to the outer layer
     with the most pads first) become before routing, each candidate scored by what it spends against its own budgets
     and ranked as the joint loop ranks boards: open connections first, then the budgets exceeded, then the budgets
     spent. config: {"planes": [(layer, net)], "name": ...}.
     Candidates: "none" (no inner plane; all layers route), "gnd" (ground planes on all free layers) and, with two
-    free layers, "gnd-fill" (a ground plane on the first; the other routes and is filled with ground after routing,
-    plan) and "gnd-pwr:<rail>" (ground on the first, a power plane of the rail on the other) for every rail with
-    a planned load (rail_drops). Every free layer that gets no plane is filled with ground after routing (plan). mode "gnd-pwr" restricts the candidates to the gnd-pwr ones (the rail by the same
+    free layers, "gnd-fill:<layer>" (a ground plane on that layer, either of the two; the other routes and is filled
+    with ground after routing, plan) and "gnd-pwr:<rail>" (ground on the first, a power plane of the rail on the
+    other) for every rail with a planned load (rail_drops). Every free layer that gets no plane is filled with ground
+    after routing (plan). mode "gnd-pwr" restricts the candidates to the gnd-pwr ones (the rail by the same
     objective).
-    - open connections: routing_room with the candidate's plane nets and layers, rounded to whole connections;
+    - open connections: routing_room with the candidate's plane nets and layers, rounded to whole connections (the
+      router's preferred direction per layer makes which layer a single plane takes matter);
+    - the board's physics with the candidate's pours, a fill layer counted as a whole pour (_plane_physics: the
+      placer's structures, each against its own budget): a power plane's decap loops and a fill's returns are priced
+      by the same model;
     - rails routed as tracks (every rail but a power plane's): its shortest-tree drop (rail_drops) over its loads'
       supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
     - reference changes (ground and power planes only; with ground planes on both, return_vias gives each change a
       return via within return_path's tolerance): _reference_changes;
-    - returns that hop under the fill layer's tracks ("gnd-fill"): _fill_hops;
-    - "none" has no reference plane to price return paths against, so it is taken only when it leaves fewer
-      connections open than the best plane configuration by more than routing_room's uncertainty on that
-      difference (ROOM_SIGMA x sqrt(sum of the two estimates)); a plane costs a routing layer but gives every
-      signal its return, and an estimate's lead within its own error is no evidence the routing layer is needed.
+    - returns that hop under the fill layer's tracks, the fill's slots ("gnd-fill"): _fill_hops;
+    - "none" with two free layers: both route and are filled with ground after routing, priced as a fill (the
+      board's physics with both fills, each fill's slots by _fill_hops in its preferred direction); with one, it has
+      no reference to price returns against (exceeded and spent infinite);
+    - "none" against the best plane configuration: taken when it leaves fewer connections open by more than
+      routing_room's uncertainty on that difference (ROOM_SIGMA x sqrt(sum of the two estimates)); within it, when
+      its budgets rank first (exceeded, then spent). An estimate's lead within its own error is no evidence either
+      way about the routing layers, so the physics decides.
+    Ties on all three go to "gnd", then by name.
     A budget's spend u = spend / budget; exceeded counts max(0, u - 1)."""
     drops, dwhy = rail_drops(path, board, brief)
     u_rail, heads = {}, {}
@@ -627,34 +681,68 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
             u_rail[n] = d / h
             heads[n] = dict(drop_mv=round(d * 1e3, 3), headroom_mv=round(h * 1e3, 2), u=round(d / h, 4),
                             why=hwhy + (" (drop assumed: class priors of the parts)" if assumed else ""))
-    cands = {}
+    cands, fills = {}, {}
     if mode != "gnd-pwr":
         cands["none"] = ([], set())
         cands["gnd"] = ([(l, gnd) for l in free], {gnd})
         if len(free) == 2:
-            cands["gnd-fill"] = ([(free[0], gnd)], {gnd})
+            for a, b in ((0, 1), (1, 0)):
+                k = f"gnd-fill:{free[a]}"
+                cands[k], fills[k] = ([(free[a], gnd)], {gnd}), (free[b], free[a])
     if len(free) == 2:
         for r in u_rail:
             cands[f"gnd-pwr:{r}"] = ([(free[0], gnd), (free[1], r)], {gnd, r})
     score, detail = {}, {}
-    taken = routing_room(board, {gnd}, list(free), maps=True) if "gnd-fill" in cands else None
+    taken = routing_room(board, {gnd}, list(free), maps=True) if fills else None
+    pbrief = None
+    try:
+        from haslam.physics.provisional_brief import provisional_brief
+        pbrief = provisional_brief(board)
+    except Exception:  # noqa: BLE001 - no physics brief: the candidates are ranked without the physics terms
+        pass
     for k, (planes, nets) in cands.items():
         room = taken if k == "gnd" and taken is not None else routing_room(board, nets, [l for l, _n in planes])
-        if k == "none":
+        if k == "none" and not (len(free) == 2 and taken is not None):
             ex = sp = math.inf
             info = {}
+        elif k == "none":
+            # no plane: both inner layers route and are filled with ground after routing (plan); each carries its
+            # preferred direction's share (router_costs) and its slots move returns to the other fill (taken as
+            # whole: assumed)
+            us = list(u_rail.values())
+            phys = _plane_physics(board, [(l, gnd) for l in free], pbrief) if pbrief is not None else None
+            info = {}
+            if phys:
+                us += [c["u"] for c in phys]
+                info["u_physics"] = round(sum(c["u"] for c in phys), 4)
+            x0, y0, x1, y1 = unary_union([g for g in board.outline or [] if g is not None]).bounds
+            cost = router_costs(copper_order(board), x1 - x0, y1 - y0)
+            hops = []
+            for a, b in ((0, 1), (1, 0)):
+                ch, cv = cost[free[a]]
+                hops += _fill_hops(board, brief, taken, free[a], free[b], "H" if ch <= cv else "V")
+            us += [c["u"] for c in hops]
+            info.update(hop_nets=len(hops), u_hops=round(sum(c["u"] for c in hops), 4))
+            ex, sp = sum(max(0.0, u - 1.0) for u in us), sum(us)
         else:
             us = [u for n, u in u_rail.items() if n not in nets]
             info = {}
-            if k == "gnd-fill":
-                hops = _fill_hops(board, brief, taken, free[1], free[0])
+            # the board's physics with these pours (a fill layer counted as a whole pour; its slots are the hops)
+            pours = planes + ([(fills[k][0], gnd)] if k in fills else [])
+            phys = _plane_physics(board, pours, pbrief) if pbrief is not None else None
+            if phys:
+                us += [c["u"] for c in phys]
+                info["u_physics"] = round(sum(c["u"] for c in phys), 4)
+            if k in fills:
+                fl, pl = fills[k]
+                hops = _fill_hops(board, brief, taken, fl, pl)
                 us += [c["u"] for c in hops]
-                info = dict(fill_layer=free[1], hop_nets=len(hops), u_hops=round(sum(c["u"] for c in hops), 4),
+                info.update(fill_layer=fl, hop_nets=len(hops), u_hops=round(sum(c["u"] for c in hops), 4),
                             worst=sorted(hops, key=lambda c: -c["u"])[:3])
             if k.startswith("gnd-pwr:"):
                 ch = _reference_changes(board, brief, gnd, k.split(":", 1)[1], free[1], free[0])
                 us += [c["u"] for c in ch]
-                info = dict(ref_changes=len(ch), u_ref_changes=round(sum(c["u"] for c in ch), 4),
+                info.update(ref_changes=len(ch), u_ref_changes=round(sum(c["u"] for c in ch), 4),
                             worst=sorted(ch, key=lambda c: -c["u"])[:3])
             ex, sp = sum(max(0.0, u - 1.0) for u in us), sum(us)
         score[k] = (int(round(room["open"])), round(ex, 6), round(sp, 6))
@@ -662,14 +750,15 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
     if not score:
         return dict(planes=[], name="none"), dict(why=dwhy or "no candidate")
     planed = [k for k in score if k != "none"]
-    pick = min(planed, key=lambda k: (score[k], k != "gnd", k != "gnd-fill")) if planed else "none"
+    pick = min(planed, key=lambda k: (score[k], k != "gnd", k)) if planed else "none"
     lead = sigma = None
     if "none" in score and planed:
-        # no plane only when it leads the best plane configuration by more than routing_room's uncertainty on a
-        # difference of two estimates (ROOM_SIGMA x sqrt of their sum)
+        # no plane when it leads the best plane configuration by more than routing_room's uncertainty on a
+        # difference of two estimates (ROOM_SIGMA x sqrt of their sum); within it the two leave the same connections
+        # open as far as the estimate can tell, and the budgets decide
         o_n, o_p = detail["none"]["open"], detail[pick]["open"]
         lead, sigma = o_p - o_n, ROOM_SIGMA * math.sqrt(o_n + o_p)
-        if lead > sigma:
+        if lead > sigma or (lead >= -sigma and score["none"][1:] < score[pick][1:]):
             pick = "none"
     planes = cands[pick][0]
     return dict(planes=planes, name=pick), dict(choice=pick, rails=heads, rails_why=dwhy,
@@ -825,6 +914,22 @@ def _brief(board):
 
 
 # ----------------------------------------------------------------------------- before routing
+def strip_own(input_path, workdir):
+    """A work copy of `input_path` without the reference zones (named haslam-ref:...) an earlier pass drew on it (a
+    plane before routing, the fill after it), so a later routing of the same board chooses from the same candidates
+    as the first: `workdir`/unplanned.kicad_pcb, else None when the board has none."""
+    text = Path(input_path).read_text(encoding="utf-8")
+    if f'(name "{NAME}' not in text:
+        return None
+    cut = [(a, b) for _h, a, b in W._blocks(text, ("zone",)) if f'(name "{NAME}' in text[a:b]]
+    for a, b in reversed(cut):
+        e = b + 1 if text[b:b + 1] == "\n" else b
+        text = text[:a] + text[e:]
+    out = W.stage(input_path, Path(workdir), "unplanned")
+    out.write_text(text, encoding="utf-8")
+    return out
+
+
 def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None):
     """Inner reference planes on a work copy of `input_path` (see the module docstring, rule 2). Returns
     {board: path or None, net, layers, skipped, params}; board None when nothing was added."""
@@ -836,6 +941,12 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     if len(cu) < 4 or o.get("inner") in (None, "off", False):
         rep["skipped"]["all"] = "no inner layers" if len(cu) < 4 else "inner planes off"
         return rep
+    bare = strip_own(input_path, workdir)
+    if bare is not None:
+        # an earlier pass's planes and fills (the joint loop routes its kept board again): the choice starts from
+        # the board without them, and the routing gets this copy, with the chosen planes or without any
+        rep["board"] = rep["stripped"] = str(bare)
+        input_path, board = bare, load(bare)
     brief = brief or _brief(board)
     net, why = reference_net(brief, board.nets)
     rep.update(net=net, why=why)
