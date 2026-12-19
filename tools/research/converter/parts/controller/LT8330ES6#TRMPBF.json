@@ -1,0 +1,1275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT8330ES6#TRMPBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LT8330: 3-40 V input, internal 60 V 1 A (min) low-side power switch (330 mohm), fixed 2 MHz peak-current-mode boost/SEPIC/inverting converter with internal compensation, single FBX pin (+1.60 V / -0.80 V), Burst Mode IQ 6 uA; external Schottky; TSOT-23-6.",
+ "family": "LT8330 (E/I grades -40..125 C, J/H grades -40..150 C); S6 TSOT-23-6 and DDB 3x2 DFN-8",
+ "variants": [
+  {
+   "mpn": "LT8330ES6#TRMPBF",
+   "note": "TSOT-23-6, E grade, 500-piece mini reel; marking LTGMQ"
+  },
+  {
+   "mpn": "LT8330ES6#TRPBF",
+   "note": "same, full reel"
+  },
+  {
+   "mpn": "LT8330IS6#TRMPBF",
+   "note": "I grade"
+  },
+  {
+   "mpn": "LT8330EDDB#TRPBF / LT8330HDDB#TRPBF",
+   "note": "DFN-8 3 x 2 mm with exposed pad, theta_JA 60 C/W, different pin numbers"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt8330/lt8330.pdf",
+   "revision": "LT8330 Rev. C (PDF dated 2021-04-30), 24 pages, Analog Devices",
+   "retrieved": "2026-12-18",
+   "sha256": "676d0101a2e0bf2f648badd54299e58e1959833990f475eba7139634436d412d",
+   "note": "Mirror of the ADI file lt8330.pdf (www.analog.com reset every HTTP/2 stream from this host on 2026-12-18). Rev. C printed on every page; a later ADI revision was not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C580285",
+   "revision": "JLCPCB assembly parts search, keyword LT8330, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "10ccd8ff31259d86875cddbebb7256686512691ffdee681decf0f8e6b65f7adc",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"LT8330\""
+  }
+ ],
+ "package": {
+  "name": "S6 (6-lead plastic TSOT-23, LTC DWG 05-08-1636, JEDEC MO-193)",
+  "body_mm": [
+   1.625,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "SW (switch drain, to inductor and Schottky anode)",
+   "2": "GND",
+   "3": "FBX",
+   "4": "EN/UVLO",
+   "5": "INTVCC (3 V LDO, 1 uF min, no external load)",
+   "6": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.31,
+    -0.95,
+    1.22,
+    0.62
+   ],
+   [
+    2,
+    -1.31,
+    0.0,
+    1.22,
+    0.62
+   ],
+   [
+    3,
+    -1.31,
+    0.95,
+    1.22,
+    0.62
+   ],
+   [
+    4,
+    1.31,
+    0.95,
+    1.22,
+    0.62
+   ],
+   [
+    5,
+    1.31,
+    0.0,
+    1.22,
+    0.62
+   ],
+   [
+    6,
+    1.31,
+    -0.95,
+    1.22,
+    0.62
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 S6 Package, Recommended Solder Pad Layout per IPC calculator: pads 0.62 max x 1.22 ref at 0.95 pitch, row centres 2.62 ref apart (3.85 max outer, 1.4 min inner). Drawing rotated so pins 1-3 run down the left side. body_mm = [1.50-1.75 body width (mid 1.625), 2.90 length, 1.00 max height]. Pins from p. 2."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3,
+   "max": 40,
+   "cond": "VIN operating range, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Operating Voltage Range"
+  },
+  "vin_abs_max_V": {
+   "max": 40,
+   "cond": "VIN, EN/UVLO",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "max": 60,
+   "cond": "SW abs max",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 5.5,
+   "max": 10,
+   "cond": "sleep mode (Burst), not switching, VIN 12 V, 25 C (8.5 typ, 15 max over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Quiescent Current"
+  },
+  "quiescent_overtemp_uA": {
+   "typ": 8.5,
+   "max": 15,
+   "cond": "sleep mode, not switching, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "quiescent_active_uA": {
+   "typ": 780,
+   "max": 1100,
+   "cond": "active mode, not switching, 25 C (840/1200 over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.9,
+   "max": 2,
+   "cond": "VEN/UVLO 0.2 V, 25 C (2 typ / 5 max over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Quiescent Current at Shutdown"
+  },
+  "standby_uA": {
+   "typ": 2,
+   "max": 5,
+   "cond": "VEN/UVLO 1.5 V (below threshold), 25 C (3.6/9.5 over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 1.568,
+   "typ": 1.6,
+   "max": 1.632,
+   "cond": "FBX > 0 (boost/SEPIC), full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, FBX Regulation Voltage"
+  },
+  "reference_negative_V": {
+   "min": -0.82,
+   "typ": -0.8,
+   "max": -0.78,
+   "cond": "FBX < 0 (inverting), full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, FBX Regulation Voltage"
+  },
+  "fb_line_regulation_pct_V": {
+   "typ": 0.005,
+   "max": 0.015,
+   "cond": "3 V < VIN < 40 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "min": -10,
+   "max": 10,
+   "cond": "FBX 1.6 V and -0.8 V, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1850,
+   "typ": 2000,
+   "max": 2150,
+   "cond": "fixed oscillator, VIN 24 V, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Switching Frequency (fOSC)"
+  },
+  "on_time_min_ns": {
+   "typ": 65,
+   "max": 105,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum On-Time"
+  },
+  "off_time_min_ns": {
+   "typ": 47,
+   "max": 65,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum Off-Time"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "maximum switch current limit threshold, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Maximum Switch Current Limit Threshold",
+   "note": "peak switch current; Fig. G07 shows it flat at 1.2 A from 8 % to 92 % duty"
+  },
+  "current_limit_burst_mA": {
+   "typ": 240,
+   "cond": "switch current limit in Burst Mode (\"approximately\")",
+   "src": "ds",
+   "loc": "p. 9 Achieving Ultralow Quiescent Current",
+   "method": "text"
+  },
+  "switch_mohm": {
+   "typ": 330,
+   "cond": "ISW 0.5 A",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Switch RDS(ON)"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VSW 60 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.62,
+   "typ": 1.68,
+   "max": 1.745,
+   "cond": "start switching, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.556,
+   "typ": 1.6,
+   "max": 1.644,
+   "cond": "stop switching, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_current_nA": {
+   "min": -40,
+   "max": 100,
+   "cond": "VEN/UVLO 1.6 V, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "internal soft-start time, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Soft-Start Time"
+  },
+  "intvcc_V": {
+   "typ": 3,
+   "cond": "INTVCC LDO output",
+   "src": "ds",
+   "loc": "p. 9 INTVCC Regulator",
+   "method": "text"
+  },
+  "intvcc_uvlo_rising_V": {
+   "typ": 2.6,
+   "cond": "INTVCC rising threshold to allow soft start and switching",
+   "src": "ds",
+   "loc": "p. 9 INTVCC Regulator",
+   "method": "text"
+  },
+  "intvcc_uvlo_falling_V": {
+   "typ": 2.5,
+   "cond": "INTVCC falling threshold",
+   "src": "ds",
+   "loc": "p. 9 INTVCC Regulator",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 170,
+   "cond": "thermal lockout",
+   "src": "ds",
+   "loc": "p. 10 Thermal Lockout",
+   "method": "text"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 5,
+   "cond": "resume after die cools 5 C (nominal)",
+   "src": "ds",
+   "loc": "p. 10 Thermal Lockout",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "E and I grades -40..125 C operating junction (J/H grades 150 C)",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings, Note 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 125,
+   "cond": "S6 TSOT-23",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_jc_K_W": {
+   "typ": 102,
+   "cond": "S6 TSOT-23",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_ja_dfn_K_W": {
+   "typ": 60,
+   "cond": "DDB DFN-8 3x2 with exposed pad",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "inductor_range_uH": {
+   "min": 0.68,
+   "max": 10,
+   "cond": "usual range at 2 MHz; ISAT >= 1.4 A; steady-state peak below 1 A",
+   "src": "ds",
+   "loc": "p. 11 Switching Frequency and Inductor Selection",
+   "method": "text"
+  },
+  "cin_recommended_uF": {
+   "min": 4.7,
+   "max": 10,
+   "cond": "X5R/X7R ceramic input bypass",
+   "src": "ds",
+   "loc": "p. 11 Input Capacitor",
+   "method": "text"
+  },
+  "cout_recommended_uF": {
+   "min": 4.7,
+   "max": 15,
+   "cond": "ceramic output capacitor for most applications (1-2.2 uF at very low current)",
+   "src": "ds",
+   "loc": "p. 11 Output Capacitor and Output Ripple",
+   "method": "text"
+  },
+  "cintvcc_min_uF": {
+   "min": 1,
+   "cond": "INTVCC bypass",
+   "src": "ds",
+   "loc": "p. 9 INTVCC Regulator",
+   "method": "text"
+  },
+  "phase_lead_zero_kHz": {
+   "min": 30,
+   "max": 60,
+   "cond": "target zero of the feedforward capacitor across R1",
+   "src": "ds",
+   "loc": "p. 11 Compensation",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_48V_12V": {
+   "x": "output_current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.2049,
+     53.0094
+    ],
+    [
+     2.0,
+     74.5535
+    ],
+    [
+     5.0,
+     80.0372
+    ],
+    [
+     10.0,
+     81.7348
+    ],
+    [
+     20.0,
+     84.0317
+    ],
+    [
+     30.0,
+     85.0292
+    ],
+    [
+     40.0,
+     85.9181
+    ],
+    [
+     50.0,
+     86.729
+    ],
+    [
+     60.0,
+     87.1288
+    ],
+    [
+     70.0,
+     87.5287
+    ],
+    [
+     80.0,
+     87.9286
+    ],
+    [
+     90.0,
+     88.429
+    ],
+    [
+     100.0,
+     88.9298
+    ],
+    [
+     110.0,
+     89.2292
+    ],
+    [
+     120.0,
+     89.4308
+    ],
+    [
+     135.0303,
+     89.7305
+    ]
+   ],
+   "cond": "front-page 48 V boost: VIN 12 V, VOUT 48 V, 6.8 uH, PMEG6010CEJ, 2 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency and Power Loss (8330 TA01b)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "power_loss_48V_12V": {
+   "x": "output_current_mA",
+   "y": "power_loss_mW",
+   "points": [
+    [
+     0.2049,
+     5.5363
+    ],
+    [
+     2.0,
+     33.3452
+    ],
+    [
+     5.0,
+     60.5826
+    ],
+    [
+     10.0,
+     108.0904
+    ],
+    [
+     20.0,
+     168.1863
+    ],
+    [
+     30.0,
+     252.1046
+    ],
+    [
+     40.0,
+     317.0879
+    ],
+    [
+     50.0,
+     367.0996
+    ],
+    [
+     60.0,
+     423.5569
+    ],
+    [
+     70.0,
+     480.0034
+    ],
+    [
+     80.0,
+     520.0808
+    ],
+    [
+     90.0,
+     564.0765
+    ],
+    [
+     100.0,
+     601.0971
+    ],
+    [
+     110.0,
+     639.0996
+    ],
+    [
+     120.0,
+     680.0901
+    ],
+    [
+     135.0303,
+     744.2266
+    ]
+   ],
+   "cond": "same circuit as efficiency_48V_12V (total converter loss)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency and Power Loss (8330 TA01b)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 1000 mW)",
+   "note": "check: at 135 mA, POUT 6.48 W and loss 744 mW give 89.7 %, matching the efficiency trace"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     1.6003
+    ],
+    [
+     -25.0,
+     1.6003
+    ],
+    [
+     0.0,
+     1.6003
+    ],
+    [
+     25.0,
+     1.6
+    ],
+    [
+     50.0,
+     1.6001
+    ],
+    [
+     75.0,
+     1.6004
+    ],
+    [
+     100.0,
+     1.6009
+    ],
+    [
+     125.0,
+     1.6015
+    ],
+    [
+     150.0,
+     1.6027
+    ],
+    [
+     155.3533,
+     1.6031
+    ]
+   ],
+   "cond": "FBX positive regulation, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G01",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 60 mV)"
+  },
+  "en_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_V",
+   "points": [
+    [
+     -50.0,
+     1.6793
+    ],
+    [
+     -40.0,
+     1.6789
+    ],
+    [
+     -25.0,
+     1.6792
+    ],
+    [
+     0.0,
+     1.6795
+    ],
+    [
+     25.0,
+     1.68
+    ],
+    [
+     50.0,
+     1.6796
+    ],
+    [
+     75.0,
+     1.6784
+    ],
+    [
+     100.0,
+     1.6769
+    ],
+    [
+     125.0,
+     1.6757
+    ],
+    [
+     150.0,
+     1.6741
+    ],
+    [
+     155.0532,
+     1.6753
+    ]
+   ],
+   "cond": "EN/UVLO rising (turn-on), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G03",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "en_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_V",
+   "points": [
+    [
+     -50.0,
+     1.5973
+    ],
+    [
+     -40.0,
+     1.598
+    ],
+    [
+     -25.0,
+     1.5987
+    ],
+    [
+     0.0,
+     1.5995
+    ],
+    [
+     25.0,
+     1.6
+    ],
+    [
+     50.0,
+     1.5997
+    ],
+    [
+     75.0,
+     1.5994
+    ],
+    [
+     100.0,
+     1.5989
+    ],
+    [
+     125.0,
+     1.5987
+    ],
+    [
+     150.0,
+     1.6011
+    ],
+    [
+     155.0532,
+     1.6028
+    ]
+   ],
+   "cond": "EN/UVLO falling (turn-off), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G03",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_MHz",
+   "points": [
+    [
+     -50.0,
+     2.0101
+    ],
+    [
+     -40.0,
+     2.0077
+    ],
+    [
+     -25.0,
+     2.0049
+    ],
+    [
+     0.0,
+     2.0019
+    ],
+    [
+     25.0,
+     2.0
+    ],
+    [
+     50.0,
+     2.0013
+    ],
+    [
+     75.0,
+     2.0021
+    ],
+    [
+     100.0,
+     2.0041
+    ],
+    [
+     125.0,
+     2.0047
+    ],
+    [
+     150.0,
+     1.996
+    ],
+    [
+     155.0732,
+     1.9894
+    ]
+   ],
+   "cond": "VIN 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G04",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 0.2 MHz)"
+  },
+  "clock_vs_vin": {
+   "x": "input_voltage_V",
+   "y": "clock_MHz",
+   "points": [
+    [
+     3.0065,
+     2.0051
+    ],
+    [
+     5.0,
+     2.0046
+    ],
+    [
+     10.0,
+     2.0034
+    ],
+    [
+     15.0,
+     2.0022
+    ],
+    [
+     20.0,
+     2.001
+    ],
+    [
+     25.0,
+     1.9997
+    ],
+    [
+     30.0,
+     1.9984
+    ],
+    [
+     35.0,
+     1.997
+    ],
+    [
+     40.0,
+     1.9957
+    ],
+    [
+     41.9996,
+     1.9951
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G05",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_fbx_foldback": {
+   "x": "fbx_V",
+   "y": "normalized_clock_pct",
+   "points": [
+    [
+     -0.7993,
+     100.0151
+    ],
+    [
+     -0.6,
+     100.0151
+    ],
+    [
+     -0.4,
+     80.0979
+    ],
+    [
+     -0.2,
+     50.1121
+    ],
+    [
+     0.0,
+     25.1033
+    ],
+    [
+     0.1,
+     25.0293
+    ],
+    [
+     0.2,
+     25.0293
+    ],
+    [
+     0.4,
+     49.9543
+    ],
+    [
+     0.6,
+     79.9562
+    ],
+    [
+     0.8,
+     99.9838
+    ],
+    [
+     1.0,
+     100.0151
+    ],
+    [
+     1.6,
+     100.0151
+    ]
+   ],
+   "cond": "VIN 24 V; foldback to 25 % when |FBX| is near 0",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G06",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_limit_A",
+   "points": [
+    [
+     8.0192,
+     1.2
+    ],
+    [
+     20.0,
+     1.2
+    ],
+    [
+     40.0,
+     1.2
+    ],
+    [
+     60.0,
+     1.2
+    ],
+    [
+     80.0,
+     1.2
+    ],
+    [
+     92.0021,
+     1.2
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G07",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "on_time_min_vs_temperature": {
+   "x": "temperature_C",
+   "y": "on_time_min_ns",
+   "points": [
+    [
+     -40.0,
+     58.9841
+    ],
+    [
+     -25.0,
+     61.9863
+    ],
+    [
+     0.0,
+     64.9927
+    ],
+    [
+     25.0,
+     66.0004
+    ],
+    [
+     50.0,
+     67.1517
+    ],
+    [
+     75.0,
+     68.0011
+    ],
+    [
+     100.0,
+     69.003
+    ],
+    [
+     125.0,
+     70.5024
+    ],
+    [
+     150.0,
+     75.9932
+    ],
+    [
+     155.039,
+     78.0088
+    ]
+   ],
+   "cond": "VIN 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G08",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "off_time_min_vs_temperature": {
+   "x": "temperature_C",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     -50.0,
+     46.902
+    ],
+    [
+     -40.0,
+     46.8642
+    ],
+    [
+     -25.0,
+     46.8055
+    ],
+    [
+     0.0,
+     46.6934
+    ],
+    [
+     25.0,
+     46.6081
+    ],
+    [
+     50.0,
+     46.6019
+    ],
+    [
+     75.0,
+     46.7029
+    ],
+    [
+     100.0,
+     47.0034
+    ],
+    [
+     125.0,
+     47.594
+    ],
+    [
+     150.0,
+     48.1845
+    ],
+    [
+     154.9178,
+     48.3026
+    ]
+   ],
+   "cond": "VIN 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 8330 G09",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -40.0,
+     4.5482
+    ],
+    [
+     -25.0,
+     4.7986
+    ],
+    [
+     0.0,
+     5.2485
+    ],
+    [
+     25.0,
+     5.4985
+    ],
+    [
+     50.0,
+     6.1183
+    ],
+    [
+     75.0,
+     6.7383
+    ],
+    [
+     100.0,
+     7.3586
+    ],
+    [
+     125.0,
+     7.8986
+    ],
+    [
+     150.0,
+     8.5886
+    ],
+    [
+     154.9831,
+     8.748
+    ]
+   ],
+   "cond": "sleep mode, not switching, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Fig. 8330 G10",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "quiescent_active_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_active_uA",
+   "points": [
+    [
+     -40.0,
+     734.8298
+    ],
+    [
+     -25.0,
+     749.8866
+    ],
+    [
+     0.0,
+     764.9163
+    ],
+    [
+     25.0,
+     779.9167
+    ],
+    [
+     50.0,
+     794.9172
+    ],
+    [
+     75.0,
+     809.9176
+    ],
+    [
+     100.0,
+     829.908
+    ],
+    [
+     125.0,
+     855.893
+    ],
+    [
+     150.0,
+     875.9151
+    ],
+    [
+     155.039,
+     879.9351
+    ]
+   ],
+   "cond": "active mode, not switching, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Fig. 8330 G11",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "burst_frequency_vs_load": {
+   "x": "load_current_mA",
+   "y": "clock_MHz",
+   "points": [
+    [
+     0.0095,
+     0.1299
+    ],
+    [
+     2.0,
+     0.3339
+    ],
+    [
+     5.0,
+     0.6246
+    ],
+    [
+     10.0,
+     1.104
+    ],
+    [
+     15.0,
+     1.4435
+    ],
+    [
+     20.0,
+     1.7523
+    ],
+    [
+     25.0,
+     1.9064
+    ],
+    [
+     30.0,
+     1.964
+    ],
+    [
+     40.0,
+     1.9935
+    ],
+    [
+     50.0,
+     1.9995
+    ]
+   ],
+   "cond": "front-page application, VIN 12 V, VOUT 48 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Fig. 8330 G12 (= p. 8 Fig. 1)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "Positive output: R1 = R2*(VOUT/1.60 V - 1); negative (inverting): R1 = R2*(|VOUT|/0.80 V - 1); R1 VOUT to FBX, R2 FBX to GND, usually 25k-1M, with a phase-lead capacitor across R1",
+   "src": "ds",
+   "loc": "p. 10 Setting the Output Voltage",
+   "check": "Front-page 48 V boost: R1 1M, R2 34.8k gives 1.6*(1 + 1000/34.8) = 47.58 V; p. 17 24 V boost: 1M/71.5k gives 23.98 V."
+  },
+  "uvlo_setting": {
+   "expr": "VIN(FALLING) = 1.60*(R3 + R4)/R4; VIN(RISING) = 1.68*(R3 + R4)/R4 (R3 VIN to EN/UVLO, R4 EN/UVLO to GND)",
+   "src": "ds",
+   "loc": "p. 9 Programming Input Turn-On and Turn-Off Thresholds",
+   "check": "p. 17 8-16 V input 24 V boost: R3 1M, R4 287k gives 7.17 V falling and 7.53 V rising."
+  },
+  "duty_limits": {
+   "expr": "Dmin_allowed = tON(MIN,MAX)*fOSC(MAX); Dmax_allowed = 1 - tOFF(MIN,MAX)*fOSC(MAX); boost CCM: DMIN = 1 - VIN(MAX)/(VOUT + VD), DMAX = 1 - VIN(MIN)/(VOUT + VD); SEPIC/inverting: D = (|VOUT| + VD)/(VIN + |VOUT| + VD)",
+   "src": "ds",
+   "loc": "p. 9 Duty Cycle Consideration; p. 13 and 15",
+   "check": "Limits: 105 ns*2.15 MHz = 0.226 and 1 - 65 ns*2.15 MHz = 0.860. 12 V to 48 V boost (VD 0.5 V): D = 0.753 (allowed); 3 V to 48 V needs 0.938 (exceeds 0.860, DCM only, cf. the p. 18 3-6 V application with 0.68 uH)."
+  },
+  "sepic_output_current": {
+   "expr": "IO(MAX) < (1 - DMAX)*(1 A - 0.5*dISW)*0.9; dISW = chi*ISW(MAX)(AVE), chi 0.2-0.6; L1 = L2 = VIN(MIN)*DMAX/(0.5*dISW*fOSC) (coupled: L = VIN(MIN)*DMAX/(dISW*fOSC))",
+   "src": "ds",
+   "loc": "p. 14 SEPIC Converter: Maximum Output Current Capability and Inductor Selection",
+   "check": "SEPIC 12 V to 12 V, VD 0.5 V: DMAX = 0.51; with dISW 0.4 A, IO(MAX) < 0.49*0.8*0.9 = 0.35 A and L1 = L2 = 12*0.51/(0.2*2e6) = 15.3 uH."
+  },
+  "junction_temperature": {
+   "expr": "TJ = TA + theta_JA*PDISS (PDISS = measured loss minus inductor and diode loss)",
+   "src": "ds",
+   "loc": "p. 13 Thermal Considerations",
+   "check": "PDISS 0.3 W in the TSOT-23 (theta_JA 125 C/W) gives a 37.5 K rise; the front-page circuit loses 744 mW in total at 135 mA (Fig. TA01b), part of it in the diode and inductor."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.analog.com/en/products/lt8330.html",
+   "note": "LTspice macromodel (symbol LT8330) in the LTspice component library; Linear Technology models are encrypted and run only in LTspice, so no element values were extracted. analog.com unreachable from this host on 2026-12-18. The mirror directory https://docs.ampnuts.ru/analog.com.datasheet/lt8330/related_data/ was not opened."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "equations.clock_setting",
+   "reason": "Fixed internal 2 MHz oscillator (1.85-2.15 MHz); no RT pin and no synchronization input, so there is no clock-setting equation."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Internal compensation; error-amplifier gm and VC network not published."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "Slope compensation is internal (block diagram) and not quantified."
+  },
+  {
+   "key": "current_sense_gain_A_V",
+   "reason": "Not published."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Only RDS(on) 330 mohm typ at 0.5 A, 25 C is printed; no curve or limits."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "LTspice model encrypted; analog.com unreachable."
+  }
+ ],
+ "notes": [
+  "Asynchronous: low-side switch only, needs an external Schottky (Table 3: PMEG6010CEJ 1 A 60 V, PMEG6030EP 3 A 60 V); boost outputs are not short-circuit protected (input-to-output path through L and D).",
+  "Current limit is a peak switch-current limit, 1.0 A min / 1.2 A typ / 1.4 A max, flat with duty (Fig. G07). Inductor peak current should stay below 1 A in steady state (p. 11).",
+  "Light load is Burst Mode (switch limit about 240 mA, sleep IQ 6 uA); the clock reaches 2 MHz above about 30 mA in the front-page 12 V to 48 V circuit (Fig. G12), so CCM models hold only above that load.",
+  "Frequency folds back to 25 % when |FBX| is near 0 V (start-up/short), recovering to 100 % at FBX +0.8 V or -0.6 V (Fig. G06).",
+  "Digitized typicals at 25 C agree with the EC table: fOSC 2.000 MHz, tON(MIN) 66 ns (EC 65), tOFF(MIN) 46.6 ns (EC 47), sleep IQ 5.5 uA, active IQ 780 uA.",
+  "TSOT-23 theta_JA is 125 C/W (theta_JC 102 C/W); the DFN-8 (60 C/W) is the better thermal choice at high power."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C580285",
+   "library": "extended",
+   "count": 1053,
+   "url": "https://jlcpcb.com/partdetail/C580285",
+   "retrieved": "2026-12-18",
+   "note": "record mpn LT8330ES6#TRMPBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673741",
+   "library": "extended",
+   "count": 323,
+   "url": "https://jlcpcb.com/partdetail/C673741",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8330ES6#TRPBF (full reel)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580286",
+   "library": "extended",
+   "count": 24,
+   "url": "https://jlcpcb.com/partdetail/C580286",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8330IS6#TRMPBF (I grade)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673740",
+   "library": "extended",
+   "count": 41,
+   "url": "https://jlcpcb.com/partdetail/C673740",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8330EDDB#TRPBF (DFN-8, different pinout)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673742",
+   "library": "extended",
+   "count": 65,
+   "url": "https://jlcpcb.com/partdetail/C673742",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8330HDDB#TRMPBF (DFN-8, H grade)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673743",
+   "library": "extended",
+   "count": 19,
+   "url": "https://jlcpcb.com/partdetail/C673743",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8330HDDB#TRPBF"
+  }
+ ]
+}

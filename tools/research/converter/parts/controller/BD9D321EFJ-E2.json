@@ -1,0 +1,868 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9D321EFJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9D321EFJ: 4.5-18 V input, 3 A synchronous buck with integrated 100/70 mohm MOSFETs, constant on-time control at about 700 kHz (on-time from VOUT/VIN), SLLM light-load mode, no external compensation, adjustable soft start, 0.765 V reference with a duty-dependent offset, HTSOP-J8 with exposed pad.",
+ "family": "BD9D32x (JLC lists BD9D320EFJ-E2, BD9D321EFJ-E2, BD9D322QWZ-E2, BD9D323QWZ-E2; siblings not checked against their data sheets)",
+ "variants": [
+  {
+   "mpn": "BD9D320EFJ-E2",
+   "note": "HTSOP-J8 sibling with its own data sheet (not used; ratings not checked); JLC C509760, 2414 in stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9d321efj-e.pdf",
+   "revision": "TSZ02201-0J3J0AC00490-1-2, 29.Jan.2015 Rev.002 (25 numbered pages; page numbers below are the printed n/25)",
+   "retrieved": "2026-12-18",
+   "sha256": "85d903121643a13e32425e39ed217dec4bbfbafa22c278ff1ece584f0649fd0e"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2070889",
+   "revision": "JLCPCB assembly parts library, search API result for BD9D3, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 71f3d4ba7fd2d93704ffef76a13d86944005c475e6b0e2ed43ba165b28597da5; JLC lists the package as SOP-8-EP"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8 (exposed FIN pad to ground plane)",
+  "body_mm": [
+   4.9,
+   6.0,
+   1.0
+  ],
+  "pins": {
+   "1": "EN (low <= 0.3 V shutdown, high >= 2.2 V enable; must not float)",
+   "2": "FB",
+   "3": "VREG (5.25 V internal regulator output, 1 uF to GND)",
+   "4": "SS (capacitor sets soft start)",
+   "5": "GND",
+   "6": "SW",
+   "7": "BOOT (0.1 uF to SW)",
+   "8": "VIN (20 uF (2 x 10 uF) + 0.1 uF ceramic to GND recommended)",
+   "9": "FIN exposed pad (connect to the internal ground plane with multiple vias)"
+  },
+  "src": "ds",
+  "loc": "p. 1 Package W x D x H(max) 4.90 x 6.00 x 1.00 mm (6.00 includes leads); p. 2 Pin Descriptions"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "typ": 12,
+   "max": 18,
+   "cond": "recommended operating",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions VIN"
+  },
+  "vin_abs_max_V": {
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings VIN"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings VSW"
+  },
+  "boot_abs_max_V": {
+   "max": 27,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings VBOOT"
+  },
+  "boot_sw_abs_max_V": {
+   "max": 7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings VBOOT-VSW"
+  },
+  "en_abs_max_V": {
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings VEN"
+  },
+  "vreg_abs_max_V": {
+   "max": 7,
+   "cond": "VREG and SS pins",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "power_dissipation_W": {
+   "max": 3.75,
+   "cond": "Ta 25 C, 4-layer 70 x 70 x 1.6 mm board; derate 30.08 mW/C above 25 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings Pd, Note 2"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "Topr",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings Tjmax"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.24,
+   "cond": "4-layer 70 x 70 x 1.6 mm board; 1/(30.08 mW/C derating)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings Note 2",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions IOUT"
+  },
+  "vout_V": {
+   "min": 0.765,
+   "max": 7,
+   "cond": "also 0.07 x VIN <= VOUT <= 0.65 x VIN (Notes 3-4)",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions VRANGE"
+  },
+  "duty_range_fraction": {
+   "min": 0.07,
+   "max": 0.65,
+   "cond": "VOUT/VIN operating condition",
+   "src": "ds",
+   "loc": "p. 17 (2) Output Voltage Setting; p. 4 Notes 3-4",
+   "method": "text"
+  },
+  "boot_sw_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "standby_uA": {
+   "typ": 2,
+   "max": 15,
+   "cond": "VEN = GND; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics ISTB"
+  },
+  "quiescent_uA": {
+   "typ": 700,
+   "max": 2000,
+   "cond": "VEN 3 V, IOUT 0 mA, not switching (printed 0.7 / 2 mA); Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics IVIN"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VENL"
+  },
+  "en_high_V": {
+   "min": 2.2,
+   "cond": "max VIN; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VENH"
+  },
+  "en_bias_uA": {
+   "typ": 1.5,
+   "max": 5,
+   "cond": "VEN 3 V; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics IEN"
+  },
+  "vreg_V": {
+   "min": 5,
+   "typ": 5.25,
+   "max": 5.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VVREG"
+  },
+  "vreg_current_mA": {
+   "typ": 10,
+   "cond": "maximum VREG current; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics IREG"
+  },
+  "uvlo_V": {
+   "min": 3.4,
+   "typ": 3.8,
+   "max": 4.2,
+   "cond": "VREG rising; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VVREG_UVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 200,
+   "typ": 300,
+   "max": 400,
+   "cond": "VREG falling; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics dVVREG_UVLO"
+  },
+  "reference_V": {
+   "min": 0.753,
+   "typ": 0.765,
+   "max": 0.777,
+   "cond": "VIN 12 V, VOUT 1.8 V, PWM mode; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VREF1",
+   "note": "The regulation point falls with duty: VREF2 0.741/0.757/0.773 V at VOUT 5 V; p. 17 gives VREF(VOUT/VIN), see equations.output_setting."
+  },
+  "reference_vout5_V": {
+   "min": 0.741,
+   "typ": 0.757,
+   "max": 0.773,
+   "cond": "VIN 12 V, VOUT 5.0 V, PWM mode; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics VREF2"
+  },
+  "fb_bias_uA": {
+   "max": 1,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics IFB"
+  },
+  "ss_charge_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics ISSC"
+  },
+  "ss_discharge_mA": {
+   "min": 0.1,
+   "typ": 0.2,
+   "cond": "VREG 5.25 V, VSS 0.5 V; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics ISSD"
+  },
+  "on_time_ns": {
+   "typ": 215,
+   "cond": "VIN 12 V, VOUT 1.8 V; Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics Ton"
+  },
+  "off_time_min_ns": {
+   "min": 100,
+   "typ": 200,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics Toffmin"
+  },
+  "clock_kHz": {
+   "typ": 700,
+   "cond": "constant on-time set internally from VOUT/VIN; PWM mode",
+   "src": "ds",
+   "loc": "p. 1 Key Specifications; p. 11 1-1 Constant On Time Control",
+   "method": "text",
+   "note": "No min/max: the EC specifies only Ton 215 ns typ at 12 V to 1.8 V. Fig. 16 shows 718 kHz at 5 V falling to 692 kHz at 16 V (VOUT 1.8 V, 1 A); SLLM lowers the frequency at light load (Fig. 17)."
+  },
+  "switch_high_side_mohm": {
+   "typ": 100,
+   "max": 200,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics RONH"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70,
+   "max": 140,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics RONL"
+  },
+  "current_limit_A": {
+   "typ": 5,
+   "cond": "not tested at outgoing inspection (Note 5); Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics Iocp; type from p. 13 2-1",
+   "type": "valley",
+   "note": "Low-side MOSFET current limit: while the inductor current exceeds IOCP during LG on, HG is not fired until it falls below IOCP (valley-type, non-latching; frequency and duty fluctuate)."
+  },
+  "tsd_C": {
+   "typ": 175,
+   "cond": "chip temperature; non-latching",
+   "src": "ds",
+   "loc": "p. 14 2-3 Thermal Shutdown Function",
+   "method": "text"
+  },
+  "ss_threshold_V": {
+   "typ": 0.7,
+   "cond": "internal MOS threshold VTH in the soft-start delay",
+   "src": "ds",
+   "loc": "p. 17 (3) Soft Start Setting",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vin12_vout7": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     40.9624
+    ],
+    [
+     0.002,
+     56.6467
+    ],
+    [
+     0.005,
+     74.7115
+    ],
+    [
+     0.01,
+     83.7562
+    ],
+    [
+     0.02,
+     88.9745
+    ],
+    [
+     0.05,
+     92.4994
+    ],
+    [
+     0.1,
+     93.745
+    ],
+    [
+     0.2,
+     94.3452
+    ],
+    [
+     0.3,
+     94.5661
+    ],
+    [
+     0.5,
+     94.8257
+    ],
+    [
+     0.7,
+     95.222
+    ],
+    [
+     1.0,
+     95.413
+    ],
+    [
+     1.5,
+     95.1338
+    ],
+    [
+     2.0,
+     94.5035
+    ],
+    [
+     2.5,
+     93.8227
+    ],
+    [
+     3.0,
+     92.9661
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 7.0 V, Ta 25 C (inductor not stated; Table 1 recommends 1.5-3.3 uH by VOUT)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 9 Efficiency vs Output Current, purple series (VOUT = 7.0 V)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.5 efficiency points, x +/-2 %",
+   "note": "series identified by vertical order, matching the stacked VOUT labels (labels use leader lines; higher VOUT is higher efficiency at 12 V)"
+  },
+  "efficiency_vin12_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     33.8518
+    ],
+    [
+     0.002,
+     49.7553
+    ],
+    [
+     0.005,
+     68.8918
+    ],
+    [
+     0.01,
+     79.1871
+    ],
+    [
+     0.02,
+     85.5982
+    ],
+    [
+     0.05,
+     90.107
+    ],
+    [
+     0.1,
+     91.6554
+    ],
+    [
+     0.2,
+     92.4843
+    ],
+    [
+     0.3,
+     92.7704
+    ],
+    [
+     0.5,
+     93.1619
+    ],
+    [
+     0.7,
+     93.5582
+    ],
+    [
+     1.0,
+     93.8151
+    ],
+    [
+     1.5,
+     93.4668
+    ],
+    [
+     2.0,
+     92.6673
+    ],
+    [
+     2.5,
+     91.7605
+    ],
+    [
+     3.0,
+     90.6237
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5.0 V, Ta 25 C (inductor not stated; Table 1 recommends 1.5-3.3 uH by VOUT)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 9, red series (VOUT = 5.0 V)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.5 efficiency points, x +/-2 %",
+   "note": "series identified by vertical order, matching the stacked VOUT labels (labels use leader lines; higher VOUT is higher efficiency at 12 V)"
+  },
+  "efficiency_vin12_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     26.1773
+    ],
+    [
+     0.002,
+     41.0168
+    ],
+    [
+     0.005,
+     60.482
+    ],
+    [
+     0.01,
+     72.593
+    ],
+    [
+     0.02,
+     80.483
+    ],
+    [
+     0.05,
+     86.1569
+    ],
+    [
+     0.1,
+     88.3279
+    ],
+    [
+     0.2,
+     89.4162
+    ],
+    [
+     0.3,
+     89.7844
+    ],
+    [
+     0.5,
+     90.12
+    ],
+    [
+     0.7,
+     90.6275
+    ],
+    [
+     1.0,
+     91.0087
+    ],
+    [
+     1.5,
+     90.725
+    ],
+    [
+     2.0,
+     89.7885
+    ],
+    [
+     2.5,
+     88.6285
+    ],
+    [
+     3.0,
+     87.2282
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, Ta 25 C (inductor not stated; Table 1 recommends 1.5-3.3 uH by VOUT)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 9, green series (VOUT = 3.3 V)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.5 efficiency points, x +/-2 %",
+   "note": "series identified by vertical order, matching the stacked VOUT labels (labels use leader lines; higher VOUT is higher efficiency at 12 V)"
+  },
+  "efficiency_vin12_vout1p8": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     16.7064
+    ],
+    [
+     0.002,
+     28.0023
+    ],
+    [
+     0.005,
+     46.9373
+    ],
+    [
+     0.01,
+     60.611
+    ],
+    [
+     0.02,
+     71.0231
+    ],
+    [
+     0.05,
+     79.1892
+    ],
+    [
+     0.1,
+     82.3829
+    ],
+    [
+     0.2,
+     84.1697
+    ],
+    [
+     0.3,
+     84.6929
+    ],
+    [
+     0.5,
+     85.707
+    ],
+    [
+     0.7,
+     86.3821
+    ],
+    [
+     1.0,
+     86.6351
+    ],
+    [
+     1.5,
+     85.6767
+    ],
+    [
+     2.0,
+     83.9785
+    ],
+    [
+     2.5,
+     82.0706
+    ],
+    [
+     3.0,
+     79.9242
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.8 V, Ta 25 C (inductor not stated; Table 1 recommends 1.5-3.3 uH by VOUT)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 9, magenta series (VOUT = 1.8 V)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.5 efficiency points, x +/-2 %",
+   "note": "series identified by vertical order, matching the stacked VOUT labels (labels use leader lines; higher VOUT is higher efficiency at 12 V)"
+  },
+  "efficiency_vin12_vout1p05": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     10.762
+    ],
+    [
+     0.002,
+     19.1379
+    ],
+    [
+     0.005,
+     34.9041
+    ],
+    [
+     0.01,
+     48.6318
+    ],
+    [
+     0.02,
+     60.4422
+    ],
+    [
+     0.05,
+     70.7902
+    ],
+    [
+     0.1,
+     75.0046
+    ],
+    [
+     0.2,
+     77.3126
+    ],
+    [
+     0.3,
+     78.0998
+    ],
+    [
+     0.5,
+     79.2453
+    ],
+    [
+     0.7,
+     80.182
+    ],
+    [
+     1.0,
+     80.299
+    ],
+    [
+     1.5,
+     78.5678
+    ],
+    [
+     2.0,
+     76.166
+    ],
+    [
+     2.5,
+     73.5931
+    ],
+    [
+     3.0,
+     70.8179
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.05 V, Ta 25 C (inductor not stated; Table 1 recommends 1.5-3.3 uH by VOUT)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 9, blue series (VOUT = 1.05 V)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), log x axis mapped through tick labels snapped to grid lines; about +/-0.5 efficiency points, x +/-2 %",
+   "note": "series identified by vertical order, matching the stacked VOUT labels (labels use leader lines; higher VOUT is higher efficiency at 12 V)"
+  },
+  "clock_vs_vin": {
+   "x": "input_voltage_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     5.0,
+     718.0326
+    ],
+    [
+     6.0,
+     711.8391
+    ],
+    [
+     8.0,
+     702.3303
+    ],
+    [
+     10.0,
+     703.0446
+    ],
+    [
+     12.0,
+     700.1067
+    ],
+    [
+     14.0,
+     694.2601
+    ],
+    [
+     16.0,
+     691.5735
+    ]
+   ],
+   "cond": "VOUT 1.8 V, IOUT 1 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 16 Switching Frequency vs Input Voltage",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes from tick labels snapped to grid lines; about +/-3 kHz"
+  },
+  "clock_vs_load": {
+   "x": "load_current_A",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.05,
+     62.9159
+    ],
+    [
+     0.1,
+     125.9446
+    ],
+    [
+     0.2,
+     271.4721
+    ],
+    [
+     0.3,
+     406.4088
+    ],
+    [
+     0.5,
+     610.521
+    ],
+    [
+     0.75,
+     700.3997
+    ],
+    [
+     1.0,
+     703.9766
+    ],
+    [
+     1.5,
+     709.9485
+    ],
+    [
+     2.0,
+     715.0977
+    ],
+    [
+     2.5,
+     717.7375
+    ],
+    [
+     3.0,
+     719.8519
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.8 V; below about 0.75 A SLLM lowers the frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 17 Switching Frequency vs Output Current",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes from tick labels snapped to grid lines; about +/-3 kHz"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: t_ON = V_OUT/(V_IN*700 kHz) is derived internally from VOUT/VIN, giving about 700 kHz in PWM mode",
+   "src": "ds",
+   "loc": "p. 11 1-1 Constant On Time Control",
+   "check": "VIN 12 V, VOUT 1.8 V: t_ON = 214.3 ns vs EC Ton 215 ns typ (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = (R1 + R2)/R2*V_REF; r = V_OUT_T/V_IN: 0.07 <= r <= 0.5: V_REF = -0.02*r + 0.765 V; 0.5 < r <= 0.65: V_REF = -0.22*r**2 + 0.2*r + 0.7105 V (R1 VOUT-FB, R2 FB-GND)",
+   "src": "ds",
+   "loc": "p. 17 (2) Output Voltage Setting",
+   "check": "Table 1 (p. 15) 12 V to 1.8 V, R1 30k, R2 22k: V_REF 0.7620 V, V_OUT 1.801 V; 12 V to 5 V, R1 120k+3.3k, R2 22k: V_REF 0.7567 V, V_OUT 4.997 V (computed)"
+  },
+  "soft_start": {
+   "expr": "T_d = C_SS*V_TH/I_SS; T_SS = C_SS*V_FB*1.15/I_SS; V_TH 0.7 V, V_FB 0.765 V, I_SS 2.0 uA",
+   "src": "ds",
+   "loc": "p. 17 (3) Soft Start Setting",
+   "check": "C_SS 3300 pF: T_d = 1.155 ms (text 1.16 ms), T_SS = 1.452 ms (text 1.45 ms)"
+  },
+  "inductor_ripple": {
+   "expr": "dI_L = V_OUT*(V_IN - V_OUT)/(V_IN*F_OSC*L); I_sat > I_OUT_MAX + dI_L/2",
+   "src": "ds",
+   "loc": "p. 16 (1) Output LC Filter Constant",
+   "check": "12 V to 1.8 V, L 2.2 uH, 700 kHz: dI_L = 0.994 A (text 1.0 A)"
+  },
+  "output_ripple": {
+   "expr": "dV_RPL = dI_L*(R_ESR + 1/(8*C_OUT*F_OSC)); ceramic C_OUT 22-100 uF recommended",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "dI_L 0.994 A, C_OUT 44 uF, ESR 2 mohm: dV = 6.02 mV (computed, example values)"
+  },
+  "startup_capacitance": {
+   "expr": "C_OUT + C_LOAD <= (I_OCP - I_OUT)*T_SS/V_OUT",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "I_OCP 5 A, I_OUT 1 A, T_SS 1.45 ms, V_OUT 1.8 V: C_OUT + C_LOAD <= 3222 uF (computed)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on-time is specified; the 0.07 <= VOUT/VIN limit at 700 kHz implies about 100 ns (computed, not a spec)."
+  },
+  {
+   "key": "models.spice",
+   "reason": "The ROHM product page was not fetched for a SPICE model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "current_limit_A.min",
+   "reason": "Iocp is 5 A typ only and not tested at outgoing inspection (Note 5)."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "Only Pd and its derating are given (p. 4, Fig. 35 boards)."
+  }
+ ],
+ "notes": [
+  "No external compensation: constant on-time control with SLLM; C1 5-100 pF across R1 is an optional feed-forward phase boost (Table 1 Note 6).",
+  "The FB regulation point depends on duty (VREF1 0.765 V at 1.8 V out, VREF2 0.757 V at 5 V out); size R1/R2 with the p. 17 VREF(VOUT/VIN) formula, not a fixed 0.765 V.",
+  "Current limit is a valley limit on the low-side MOSFET (5 A typ, untested); peak inductor current is about IOCP + dI_L.",
+  "Recommended inductors (Table 1): 1.5 uH for 1.0-1.2 V, 2.2 uH for 1.8-3.3 V, 3.3 uH for 5-7 V at 12 V in; ALPS GLMC or TDK SPM6530 series.",
+  "Ensure light load at startup (p. 14 Load at Startup).",
+  "JLC lists C2070889 as SOP-8-EP; the part is HTSOP-J8 with an exposed pad."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2070889",
+   "library": "extended",
+   "count": 3699,
+   "url": "https://jlcpcb.com/partdetail/C2070889",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

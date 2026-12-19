@@ -1,0 +1,707 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63060DSCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63060: 2.5-12 V input, 2.5-8 V output 4-switch synchronous buck-boost, 2.25 A average inductor current limit (input-voltage dependent), 2.4 MHz fixed clock with PLL sync, average current mode with internal compensation, power-save mode with dynamic voltage positioning, PG, load disconnect, VAUX bias pin. WSON-10 DSC 3 x 3 mm.",
+ "family": "TPS6306x: TPS63060 (adjustable, FB 500 mV), TPS63061 (fixed 5 V)",
+ "variants": [
+  {
+   "mpn": "TPS63060DSCR",
+   "note": "3000 reel; JLC C48567"
+  },
+  {
+   "mpn": "TPS63060DSCT",
+   "note": "250 reel; JLC C2070911 (0 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS63061DSCR",
+   "note": "fixed 5 V; JLC C2876326 (4412 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63060.pdf",
+   "revision": "SLVSA92C - NOVEMBER 2011 - REVISED SEPTEMBER 2020 (DSC outline 4207383/E 01/11, land pattern 4210390-5/K 08/15)",
+   "retrieved": "2026-12-18",
+   "sha256": "d2818015ba4b0d7c384e8a0b8a9ad04ebbabe9092aee89643715bcb88cd5af20"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS63060",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "eff5dfc023ed5128b2ad1dcbb48f8c2c4318f6885279aea650d5ce903143b7cc"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM477",
+   "revision": "TPS63060 Unencrypted PSpice Transient Model Package (Rev. A) per product page; TPS63060_TRANS.lib Final 1.00 dated 07/26/2011 (Analog eLab), cites SLVSA92 and EVM TPS63060EVM-619 (SLVU442)",
+   "retrieved": "2026-12-18",
+   "sha256": "c3c2f484e844258183cf38187cf680486dca2e8a030f06deb438794a6fad1769",
+   "note": "sha256 of the zip; inner TPS63060_TRANS.lib sha256 51dd5ca9eb3b5f3fcee5e93c76dfd721176530fddd7ab322cbdbeac49aadb94d; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C48567",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DSC (S-PWSON-N10), WSON-10 3 x 3 mm, 0.5 mm pitch, 0.8 mm max, exposed pad = PGND",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.8
+  ],
+  "pins": {
+   "1": "L1",
+   "2": "VIN",
+   "3": "EN",
+   "4": "PS/SYNC",
+   "5": "PG",
+   "6": "VAUX",
+   "7": "GND",
+   "8": "FB",
+   "9": "VOUT",
+   "10": "L2",
+   "11": "exposed thermal pad (PGND)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    2,
+    -1.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    3,
+    -1.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    4,
+    -1.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    5,
+    -1.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    6,
+    1.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    7,
+    1.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    8,
+    1.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    9,
+    1.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    10,
+    1.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    11,
+    0.0,
+    0.0,
+    1.7,
+    2.15
+   ],
+   [
+    11,
+    -0.6,
+    -1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    -0.2,
+    -1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    0.2,
+    -1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    0.6,
+    -1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    -0.6,
+    1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    -0.2,
+    1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    0.2,
+    1.425,
+    0.25,
+    0.7
+   ],
+   [
+    11,
+    0.6,
+    1.425,
+    0.25,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "DSC Land Pattern Data, Example Board Layout (4210390-5/K 08/15), p. 30: signal pads 0.28 x 0.85 obround (R0.14), 8x0.5 pitch, rows 2.1 apart inside and 3.8 outside (pad centres +/-1.475), non-solder-mask-defined with 0.07 mask clearance; thermal pad 2.15 x 1.70 with four 0.25 x 0.7 fingers on each short side at 0.4 pitch. Vector drawing (39.46 pt/mm from the 0.5 pitch) confirms the thermal pad (2.149 x 1.698, fingers 0.699 x 0.248 at +/-0.2, +/-0.6) but draws the signal rows at +/-1.45 (3.75 outside), 0.05 inside the labelled 3.8; labels used. Rotated from the drawing so pins 1-5 run down the left side, pin 1 upper left (top view, from the bottom-view outline p. 28). Pin Functions p. 3. Body 2.85-3.15 square, 0.6-0.8 high. Lands in top view, x right, y down."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 12,
+   "cond": "TA 25 C (table header: over operating free-air temperature range, TA = 25 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, DC/DC STAGE (also 7.3)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 17,
+   "cond": "EN, FB, PS/SYNC, VIN, VOUT, PG, L1, L2 (VAUX, FB: -0.3 to 7.5 V)",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "vin_startup_V": {
+   "max": 2.5,
+   "cond": "minimum input voltage for start-up",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIIN"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 8,
+   "cond": "TPS63060",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VOUT"
+  },
+  "duty_min_buck_pct": {
+   "typ": 10,
+   "max": 20,
+   "cond": "minimum duty cycle in step-down conversion",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, DMIN"
+  },
+  "output_current_buck_A": {
+   "typ": 2,
+   "cond": "5 V out, buck mode, VIN < 10 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IOUT"
+  },
+  "output_current_boost_A": {
+   "typ": 1.3,
+   "cond": "5 V out, boost mode, VIN > 4 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IOUT"
+  },
+  "output_current_rated_A": {
+   "max": 1,
+   "cond": "recommended maximum for 10 <= VIN <= 12 V",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "TPS63060 feedback voltage, PS/SYNC = VIN (PWM)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VFB"
+  },
+  "reference_ps_pct": {
+   "min": 0.6,
+   "max": 5,
+   "cond": "PS/SYNC = GND, referenced to 500 mV (dynamic voltage positioning)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VFB"
+  },
+  "clock_kHz": {
+   "min": 2200,
+   "typ": 2400,
+   "max": 2600,
+   "cond": "TA 25 C (table header: over operating free-air temperature range, TA = 25 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, fOSC"
+  },
+  "sync_kHz": {
+   "min": 2200,
+   "typ": 2400,
+   "max": 2600,
+   "cond": "synchronization range on PS/SYNC",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.25,
+   "max": 2.5,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISW",
+   "type": "average",
+   "note": "Average inductor current limit; varies with VIN (Figure 8-5: 3.1-3.4 A at VIN 2.5-3 V, 2.06 A minimum near 6.5 V), with temperature (dynamic current limit) and during start-up (from 400 mA until VOUT about 1.2 V); short circuit keeps it below 2 A typ."
+  },
+  "reverse_current_limit_mA": {
+   "max": 900,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, Ilim_neg"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(on)H"
+  },
+  "switch_low_side_mohm": {
+   "typ": 95,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(on)L"
+  },
+  "line_regulation_pct": {
+   "typ": 0.5,
+   "cond": "power save mode disabled",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "load_regulation_pct": {
+   "typ": 0.5,
+   "cond": "power save mode disabled",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 30,
+   "max": 60,
+   "cond": "into VIN; IOUT 0, VEN = VIN = 5 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 7,
+   "max": 15,
+   "cond": "into VOUT; same conditions",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 2,
+   "cond": "VEN 0 V, VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IS"
+  },
+  "vaux_max_V": {
+   "max": 7,
+   "cond": "VAUX bias = higher of VIN and VOUT, clamped",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VAUX"
+  },
+  "vaux_load_mA": {
+   "max": 1,
+   "cond": "load current at VAUX",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IAUX"
+  },
+  "uvlo_falling_V": {
+   "min": 1.8,
+   "typ": 1.9,
+   "max": 2.2,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, UVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 300,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 140,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, PS/SYNC",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIL"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN, PS/SYNC",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIH"
+  },
+  "pg_low_V": {
+   "typ": 0.04,
+   "max": 0.4,
+   "cond": "VOUT 5 V, IPGL 10 uA",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "ovp_V": {
+   "min": 12,
+   "max": 16,
+   "cond": "output overvoltage protection (EA regulates to this value)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "pfm_entry_us": {
+   "typ": 4.8,
+   "max": 10,
+   "cond": "time from PS/SYNC low to PFM operation; specified by design",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ttrans"
+  },
+  "soft_start_current_A": {
+   "typ": 0.4,
+   "cond": "initial average current limit at start-up; nominal at VOUT about 1.2 V; no timer",
+   "src": "ds",
+   "loc": "8.3.2",
+   "method": "text"
+  },
+  "ps_positioning_pct": {
+   "typ": 3,
+   "cond": "VOUT above nominal at light load in power-save mode",
+   "src": "ds",
+   "loc": "8.4.5",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 42,
+   "max": 83,
+   "cond": "minimum step-down duty x typical period: 10 % / 2.4 MHz = 42 ns, 20 % (max) gives 83 ns (computed)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics (DMIN, fOSC)",
+   "method": "computed",
+   "note": "not a published minimum on-time"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "operating virtual junction temperature (-40 to 125 C); also the absolute maximum",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions; 7.1"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.7,
+   "cond": "DSC 10 pins, JEDEC",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 4.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "inductor_uH": {
+   "min": 1.0,
+   "max": 1.5,
+   "cond": "effective inductance per Table 9-2 (1.0 or 1.5 uH with 44-100 uF output)",
+   "src": "ds",
+   "loc": "9.2.2.1 Table 9-2",
+   "method": "text"
+  },
+  "vaux_bypass_max_uF": {
+   "max": 0.22,
+   "cond": "VAUX to GND, 0.1 uF recommended",
+   "src": "ds",
+   "loc": "9.2.2.3.3",
+   "method": "text"
+  },
+  "switch_model_mohm": {
+   "typ": 80,
+   "cond": "all four switches VSWITCH Ron 80 mohm",
+   "src": "model",
+   "loc": "SLVM477 TPS63060_TRANS.lib, _U3_S2.._U3_S5",
+   "method": "model"
+  },
+  "ea_gm_model_uS_V": {
+   "typ": 10,
+   "cond": "voltage EA current = LIMIT(V(VOUT) x 10 uS x (0.5 V - FB), +/-2 uA)",
+   "src": "model",
+   "loc": "SLVM477 TPS63060_TRANS.lib, G_U4_ABM3I1",
+   "method": "model"
+  },
+  "current_sense_model_V_A": {
+   "typ": 0.4,
+   "cond": "average-current signal 5 A/A into 0.080 ohm",
+   "src": "model",
+   "loc": "SLVM477 TPS63060_TRANS.lib, G_U4_G8, R_U4_R2",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "current_limit_vs_vin": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     2.501,
+     3.101
+    ],
+    [
+     3.001,
+     3.364
+    ],
+    [
+     3.501,
+     2.933
+    ],
+    [
+     4.0,
+     2.61
+    ],
+    [
+     4.499,
+     2.389
+    ],
+    [
+     5.003,
+     2.255
+    ],
+    [
+     5.502,
+     2.168
+    ],
+    [
+     6.002,
+     2.101
+    ],
+    [
+     6.501,
+     2.056
+    ],
+    [
+     7.001,
+     2.081
+    ],
+    [
+     7.501,
+     2.105
+    ],
+    [
+     8.0,
+     2.121
+    ],
+    [
+     8.5,
+     2.129
+    ],
+    [
+     9.003,
+     2.145
+    ],
+    [
+     9.502,
+     2.165
+    ],
+    [
+     10.002,
+     2.179
+    ],
+    [
+     10.502,
+     2.205
+    ],
+    [
+     11.001,
+     2.221
+    ],
+    [
+     11.501,
+     2.229
+    ],
+    [
+     12.0,
+     2.241
+    ]
+   ],
+   "cond": "average inductance current limit vs VIN (conditions not printed)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-5, p. 12",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG); y axis read as 1.5-3.25 A in 0.25 A steps because the printed tick labels (1.5, 1.8, 2, 2.2, 2.5, 2.8, 3, 3.2) sit on equal spacing and are rounded; about +/-0.01 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal clock 2.4 MHz (2.2-2.6 MHz); a clock on PS/SYNC (2.2-2.6 MHz) synchronizes it through a PLL",
+   "src": "ds",
+   "loc": "7.5 fOSC; 8.4.4",
+   "check": "Model: clock source PULSE period 416 ns (2.40 MHz), 10 ns wide."
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT/V_FB - 1), V_FB = 500 mV, R2 < 500 kohm (about 200 kohm recommended); 10 pF (C4) recommended for power-save mode",
+   "src": "ds",
+   "loc": "9.2.2.4 Equation 6",
+   "check": "Figure 9-1: R1 1 Mohm, R2 111 kohm: 0.5*(1 + 1000/111) = 5.00 V (5 V)."
+  },
+  "max_output_current": {
+   "expr": "Boost: D = (V_IN - V_OUT)/V_OUT (printed), I_OUT = eta*I_SW*(1 - D); buck: D = V_OUT/V_IN, I_OUT = I_SW; I_SW from Figure 8-5, eta about 0.8",
+   "src": "ds",
+   "loc": "8.4.6 Equations 1-4",
+   "check": "VIN 3 V, VOUT 5 V, I_SW 3.36 A (Figure 8-5), eta 0.8, D = 0.4 (using (VOUT - VIN)/VOUT): I_OUT = 1.61 A (computed). Equation 1 is printed as (V_IN - V_OUT)/V_OUT, which is negative in boost; Equation 5 uses the same D."
+  },
+  "inductor_peak_current": {
+   "expr": "I_PEAK = I_OUT/(eta*(1 - D)) + V_IN*D/(2*f*L), D boost duty, f 2.4 MHz, eta about 0.8; saturation current 20 % above",
+   "src": "ds",
+   "loc": "9.2.2.2 Equation 5",
+   "check": "VIN 2.5 V, VOUT 5 V, IOUT 0.8 A, D 0.5, L 1 uH: 2.0 + 0.26 = 2.26 A (computed)."
+  },
+  "soft_start": {
+   "expr": "No timer: average current limit starts at 400 mA and rises with VOUT to nominal at VOUT about 1.2 V",
+   "src": "ds",
+   "loc": "8.3.2; 8.3.3",
+   "check": "Model: limit = min(LIMIT(1.54*VOUT + 0.4, 0.4, 2.25), LIMIT(2*VIN - 3.75, 0.25, 2.25)) A: full 2.25 A at VOUT >= 1.2 V and VIN >= 3 V (the model does not reproduce the higher limit below VIN 4.5 V in Figure 8-5)."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVM477",
+   "note": "Unencrypted PSpice transient model Final 1.00 (2011), TI as-is disclaimer, not committed. Average current mode like TPS63020: voltage EA LIMIT(VOUT x 10 uS x (0.5 - FB), +/-2 uA) into 250 kohm + 40 pF; current EA 10 uS with 400 kohm + 20 pF; current signal 0.4 V/A; all switches 80 mohm; buck/boost ramps 0.6 mS x VIN or VOUT into 1 nF with 30 mV offset; 2.40 MHz clock; current limit 2.25 A, reduced at VOUT < 1.2 V and VIN < 3 V; PFM threshold on FB 515 mV with 10 mV hysteresis; OVP clamps above VOUT 15 V; VAUX = min(7, max(VIN, VOUT)); EN/PS thresholds 1.19 V; no temperature model."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVM556",
+   "note": "TPS63060 TINA-TI Transient Spice Model; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns.datasheet",
+   "reason": "No minimum on-time published; computed from DMIN 10/20 % and the typical clock."
+  },
+  {
+   "key": "rdson.max",
+   "reason": "Switch on-resistances typical only."
+  },
+  {
+   "key": "error_amp",
+   "reason": "Internal compensation; gm and output resistance not published (model values only)."
+  },
+  {
+   "key": "current_limit_vs_vin.conditions",
+   "reason": "Figure 8-5 has no stated VOUT or temperature."
+  }
+ ],
+ "notes": [
+  "Current limit is an AVERAGE inductor-current limit, 2.0/2.25/2.5 A at VIN 5 V; Figure 8-5 shows it rising to about 3.4 A at VIN 3 V, which the SPICE model does not reproduce.",
+  "Figure 8-5 y-axis tick labels are rounded (1.5, 1.8, 2, 2.2, 2.5, 2.8, 3, 3.2 on equal spacing); read as 0.25 A steps, which puts VIN 5 V at 2.26 A, matching the EC typical 2.25 A.",
+  "Equation 1 prints the boost duty as (VIN - VOUT)/VOUT; the TPS63020 data sheet prints (VOUT - VIN)/VOUT.",
+  "C4 (10 pF) sits across R2 (FB to GND) in Figure 9-1 and the text, for power-save mode.",
+  "Model switches 80 mohm each vs EC typ 90 (high side) / 95 (low side) mohm."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C48567",
+   "library": "extended",
+   "count": 2541,
+   "url": "https://jlcpcb.com/partdetail/C48567",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

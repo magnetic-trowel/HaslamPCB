@@ -1,0 +1,1659 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MBRS340T3G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 3 A Schottky power rectifier in SMC (case 403AC), onsemi; JLC Extended C40326. Low VF (0.42 V typ, 0.50 V max at 3 A, 25 °C), RθJL 11 °C/W, TJ to 150 °C; large SMC land.",
+ "family": "MBRS320T3G / MBRS330T3G / MBRS340T3G (20/30/40 V); automotive SBRS8340T3G, NRVBS330T3G; marking B34; 2500 per reel",
+ "variants": [
+  "SBRS8340T3G: AEC-Q101 version of MBRS340T3G with the same ratings (p.1 ordering information)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mbrs340t3-d.pdf",
+   "revision": "MBRS340T3/D, August 2021 − Rev. 15 (case outline 98AON97675F, SMC 2-lead case 403AC issue B, 27 JUL 2017)",
+   "retrieved": "2026-12-18",
+   "sha256": "bb3305bb976cbaf42801c022e5626226c152b044b60613d3fff60e60bbb7f809"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C40326",
+   "revision": "JLCPCB assembly parts search API response for keyword MBRS340, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "f9106f693ec0476dde1dd198b0aea12f153028bd3714204f84a93b9ab17192bc"
+  }
+ ],
+ "package": {
+  "name": "SMC 2-lead (onsemi case 403AC, DO-214AB style)",
+  "body_mm": [
+   6.875,
+   5.9,
+   2.28
+  ],
+  "pins": {
+   "1": "K (cathode, polarity band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.25,
+    0.0,
+    2.25,
+    3.79
+   ],
+   [
+    2,
+    3.25,
+    0.0,
+    2.25,
+    3.79
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.4 case 403AC issue B, Recommended Soldering Footprint: 2X 2.250 × 3.790 mm pads, 8.750 mm overall; outline E 6.60–7.15, D 5.55–6.25, A 1.95–2.61, HE 7.75–8.15, b 2.90–3.20, L 0.75–1.60 mm",
+  "note": "Pad centres ±(8.750 − 2.250)/2 = ±3.25 mm, derived from the overall extent; body_mm is the mid-range of E, D and A. Pin numbers assigned here (cathode = 1)."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "peak repetitive reverse voltage, working peak reverse voltage and DC blocking voltage",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VRRM/VRWM/VR, MBRS340T3G column"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average rectified forward current at TL = 110 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IF(AV) \"3.0 @ TL = 110°C\""
+  },
+  "if_avg_tl105_A": {
+   "max": 4.0,
+   "cond": "average rectified forward current at TL = 105 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IF(AV) \"4.0 @ TL = 105°C\""
+  },
+  "ifsm_A": {
+   "max": 80,
+   "cond": "non-repetitive peak surge current, surge applied at rated load conditions, halfwave, single phase, 60 Hz",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IFSM"
+  },
+  "tj_max_C": {
+   "min": -65,
+   "max": 150,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, TJ"
+  },
+  "theta_K_W": {
+   "max": 11,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJL",
+   "note": "value printed without min/typ/max column; recorded as max"
+  },
+  "vf_V": {
+   "max": 0.5,
+   "cond": "iF = 3.0 A, TJ = 25 °C, pulse test 300 us, duty ≤ 2 %",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF (Note 1)"
+  },
+  "vf_1A_V": {
+   "typ": 0.3605,
+   "cond": "IF = 1.0 A, TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Figure 1 Typical Forward Voltage, TJ = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "vf_3A_typ_V": {
+   "typ": 0.422,
+   "cond": "IF = 3.0 A, TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "vf_3A_100C_V": {
+   "typ": 0.3573,
+   "cond": "IF = 3.0 A, TJ = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "vf_3A_125C_V": {
+   "typ": 0.3371,
+   "cond": "IF = 3.0 A, TJ = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "ir_uA": {
+   "max": 2000,
+   "cond": "rated dc voltage (40 V), TJ = 25 °C, pulse test (printed 2.0 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, iR (Note 1)"
+  },
+  "ir_100C_uA": {
+   "max": 20000,
+   "cond": "rated dc voltage (40 V), TJ = 100 °C (printed 20 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, iR (Note 1)"
+  },
+  "ir_typ_40V_uA": {
+   "typ": 49.18,
+   "cond": "VR = 40 V, TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Current, TJ = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 %"
+  },
+  "ir_100C_typ_40V_uA": {
+   "typ": 6878.0,
+   "cond": "VR = 40 V, TJ = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 3, TJ = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 %"
+  },
+  "ir_125C_typ_40V_uA": {
+   "typ": 21480.0,
+   "cond": "VR = 40 V, TJ = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 3, TJ = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 %"
+  },
+  "ir_125C_uA": {
+   "max": 79200.0,
+   "cond": "VR = 40 V, TJ = 125 °C, maximum curve",
+   "src": "ds",
+   "loc": "p.3 Figure 4 Maximum Reverse Current, TJ = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 %"
+  },
+  "cj_pF": {
+   "typ": 137.4,
+   "cond": "VR = 12 V, TJ = 25 °C, typical curve (frequency not stated)",
+   "src": "ds",
+   "loc": "p.3 Figure 7 Typical Capacitance at 12 V",
+   "method": "digitized",
+   "uncertainty": "±1 pF"
+  },
+  "cj_0V_pF": {
+   "typ": 658,
+   "cond": "VR = 0 V, TJ = 25 °C, typical",
+   "src": "ds",
+   "loc": "p.3 Figure 7 legend \"TYPICAL CAPACITANCE AT 0 V = 658 pF\"",
+   "method": "text"
+  },
+  "iso7637_pulses_count": {
+   "min": 5000,
+   "cond": "ISO 7637 pulse #1 (100 V, 10 Ω)",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings"
+  },
+  "mass_g": {
+   "typ": 0.217,
+   "cond": "weight 217 mg (approximately)",
+   "src": "ds",
+   "loc": "p.1 Mechanical Characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3239,
+   "cond": "least-squares line VF = V0 + Rd·IF, TJ = 25 °C typical, 10 points, max residual 5.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.03422,
+   "cond": "slope Rd of the same line, TJ = 25 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.2195,
+   "cond": "least-squares line VF = V0 + Rd·IF, TJ = 100 °C typical, 10 points, max residual 6.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.04782,
+   "cond": "slope Rd of the same line, TJ = 100 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1845,
+   "cond": "least-squares line VF = V0 + Rd·IF, TJ = 125 °C typical, 10 points, max residual 6.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.05284,
+   "cond": "slope Rd of the same line, TJ = 125 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.2976
+    ],
+    [
+     0.2,
+     0.3067
+    ],
+    [
+     0.3,
+     0.3194
+    ],
+    [
+     0.4,
+     0.3285
+    ],
+    [
+     0.5,
+     0.3358
+    ],
+    [
+     0.6,
+     0.3419
+    ],
+    [
+     0.7,
+     0.3472
+    ],
+    [
+     0.8,
+     0.352
+    ],
+    [
+     1.0,
+     0.3605
+    ],
+    [
+     1.2,
+     0.3683
+    ],
+    [
+     1.5,
+     0.3789
+    ],
+    [
+     2.0,
+     0.3951
+    ],
+    [
+     2.5,
+     0.4096
+    ],
+    [
+     3.0,
+     0.422
+    ],
+    [
+     3.5,
+     0.4331
+    ],
+    [
+     4.0,
+     0.4446
+    ],
+    [
+     5.0,
+     0.4682
+    ],
+    [
+     6.0,
+     0.4895
+    ],
+    [
+     7.0,
+     0.5099
+    ],
+    [
+     8.0,
+     0.5295
+    ],
+    [
+     9.0,
+     0.5497
+    ],
+    [
+     10.0,
+     0.5683
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 1 Typical Forward Voltage (log iF 0.1–10 A, VF 0–1.0 V), TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1877
+    ],
+    [
+     0.2,
+     0.1994
+    ],
+    [
+     0.3,
+     0.2159
+    ],
+    [
+     0.4,
+     0.2278
+    ],
+    [
+     0.5,
+     0.2372
+    ],
+    [
+     0.6,
+     0.2452
+    ],
+    [
+     0.7,
+     0.2523
+    ],
+    [
+     0.8,
+     0.2586
+    ],
+    [
+     1.0,
+     0.2702
+    ],
+    [
+     1.2,
+     0.2808
+    ],
+    [
+     1.5,
+     0.2956
+    ],
+    [
+     2.0,
+     0.3186
+    ],
+    [
+     2.5,
+     0.3395
+    ],
+    [
+     3.0,
+     0.3573
+    ],
+    [
+     3.5,
+     0.3733
+    ],
+    [
+     4.0,
+     0.39
+    ],
+    [
+     5.0,
+     0.4245
+    ],
+    [
+     6.0,
+     0.4558
+    ],
+    [
+     7.0,
+     0.4856
+    ],
+    [
+     8.0,
+     0.513
+    ],
+    [
+     9.0,
+     0.5399
+    ],
+    [
+     10.0,
+     0.5645
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1509
+    ],
+    [
+     0.2,
+     0.1636
+    ],
+    [
+     0.3,
+     0.1814
+    ],
+    [
+     0.4,
+     0.1942
+    ],
+    [
+     0.5,
+     0.2044
+    ],
+    [
+     0.6,
+     0.2131
+    ],
+    [
+     0.7,
+     0.2208
+    ],
+    [
+     0.8,
+     0.2277
+    ],
+    [
+     1.0,
+     0.2403
+    ],
+    [
+     1.2,
+     0.2519
+    ],
+    [
+     1.5,
+     0.2682
+    ],
+    [
+     2.0,
+     0.2938
+    ],
+    [
+     2.5,
+     0.3171
+    ],
+    [
+     3.0,
+     0.3371
+    ],
+    [
+     3.5,
+     0.3551
+    ],
+    [
+     4.0,
+     0.3739
+    ],
+    [
+     5.0,
+     0.412
+    ],
+    [
+     6.0,
+     0.4458
+    ],
+    [
+     7.0,
+     0.4775
+    ],
+    [
+     8.0,
+     0.505
+    ],
+    [
+     9.0,
+     0.5303
+    ],
+    [
+     10.0,
+     0.5531
+    ]
+   ],
+   "cond": "TJ = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = 125 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.3944
+    ],
+    [
+     0.2,
+     0.4013
+    ],
+    [
+     0.3,
+     0.4109
+    ],
+    [
+     0.4,
+     0.4178
+    ],
+    [
+     0.5,
+     0.4233
+    ],
+    [
+     0.6,
+     0.4279
+    ],
+    [
+     0.7,
+     0.4319
+    ],
+    [
+     0.8,
+     0.4354
+    ],
+    [
+     1.0,
+     0.4417
+    ],
+    [
+     1.2,
+     0.4475
+    ],
+    [
+     1.5,
+     0.4553
+    ],
+    [
+     2.0,
+     0.4668
+    ],
+    [
+     2.5,
+     0.477
+    ],
+    [
+     3.0,
+     0.4856
+    ],
+    [
+     3.5,
+     0.4934
+    ],
+    [
+     4.0,
+     0.5013
+    ],
+    [
+     5.0,
+     0.5171
+    ],
+    [
+     6.0,
+     0.5315
+    ],
+    [
+     7.0,
+     0.5453
+    ],
+    [
+     8.0,
+     0.5586
+    ],
+    [
+     9.0,
+     0.5723
+    ],
+    [
+     10.0,
+     0.5849
+    ]
+   ],
+   "cond": "TJ = −40 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 1, TJ = −40 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_max_vs_if_25C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.3225
+    ],
+    [
+     0.2,
+     0.3313
+    ],
+    [
+     0.3,
+     0.3436
+    ],
+    [
+     0.4,
+     0.3524
+    ],
+    [
+     0.5,
+     0.3595
+    ],
+    [
+     0.6,
+     0.3654
+    ],
+    [
+     0.7,
+     0.3706
+    ],
+    [
+     0.8,
+     0.3752
+    ],
+    [
+     1.0,
+     0.3837
+    ],
+    [
+     1.2,
+     0.3913
+    ],
+    [
+     1.5,
+     0.4021
+    ],
+    [
+     2.0,
+     0.4185
+    ],
+    [
+     2.5,
+     0.4334
+    ],
+    [
+     3.0,
+     0.4461
+    ],
+    [
+     3.5,
+     0.4574
+    ],
+    [
+     4.0,
+     0.4692
+    ],
+    [
+     5.0,
+     0.4937
+    ],
+    [
+     6.0,
+     0.516
+    ],
+    [
+     7.0,
+     0.538
+    ],
+    [
+     8.0,
+     0.5592
+    ],
+    [
+     9.0,
+     0.5811
+    ],
+    [
+     10.0,
+     0.6012
+    ]
+   ],
+   "cond": "TJ = 25 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 2 Maximum Forward Voltage, TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_max_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1954
+    ],
+    [
+     0.2,
+     0.2074
+    ],
+    [
+     0.3,
+     0.2242
+    ],
+    [
+     0.4,
+     0.2363
+    ],
+    [
+     0.5,
+     0.246
+    ],
+    [
+     0.6,
+     0.2542
+    ],
+    [
+     0.7,
+     0.2615
+    ],
+    [
+     0.8,
+     0.268
+    ],
+    [
+     1.0,
+     0.28
+    ],
+    [
+     1.2,
+     0.2911
+    ],
+    [
+     1.5,
+     0.3069
+    ],
+    [
+     2.0,
+     0.3315
+    ],
+    [
+     2.5,
+     0.3542
+    ],
+    [
+     3.0,
+     0.3737
+    ],
+    [
+     3.5,
+     0.3911
+    ],
+    [
+     4.0,
+     0.4095
+    ],
+    [
+     5.0,
+     0.4478
+    ],
+    [
+     6.0,
+     0.4819
+    ],
+    [
+     7.0,
+     0.5149
+    ],
+    [
+     8.0,
+     0.5448
+    ],
+    [
+     9.0,
+     0.5737
+    ],
+    [
+     10.0,
+     0.6001
+    ]
+   ],
+   "cond": "TJ = 100 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 2, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "vf_max_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.1589
+    ],
+    [
+     0.2,
+     0.1718
+    ],
+    [
+     0.3,
+     0.1898
+    ],
+    [
+     0.4,
+     0.2029
+    ],
+    [
+     0.5,
+     0.2133
+    ],
+    [
+     0.6,
+     0.2221
+    ],
+    [
+     0.7,
+     0.23
+    ],
+    [
+     0.8,
+     0.2371
+    ],
+    [
+     1.0,
+     0.2501
+    ],
+    [
+     1.2,
+     0.2625
+    ],
+    [
+     1.5,
+     0.2799
+    ],
+    [
+     2.0,
+     0.3074
+    ],
+    [
+     2.5,
+     0.3327
+    ],
+    [
+     3.0,
+     0.3543
+    ],
+    [
+     3.5,
+     0.3737
+    ],
+    [
+     4.0,
+     0.3944
+    ],
+    [
+     5.0,
+     0.4364
+    ],
+    [
+     6.0,
+     0.4723
+    ],
+    [
+     7.0,
+     0.506
+    ],
+    [
+     8.0,
+     0.5352
+    ],
+    [
+     9.0,
+     0.5613
+    ],
+    [
+     10.0,
+     0.5849
+    ]
+   ],
+   "cond": "TJ = 125 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Figure 2, TJ = 125 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.84,
+     2.151
+    ],
+    [
+     1.0,
+     2.182
+    ],
+    [
+     2.0,
+     2.383
+    ],
+    [
+     4.0,
+     2.832
+    ],
+    [
+     6.0,
+     3.345
+    ],
+    [
+     8.0,
+     3.92
+    ],
+    [
+     10.0,
+     4.574
+    ],
+    [
+     12.0,
+     5.337
+    ],
+    [
+     14.0,
+     6.257
+    ],
+    [
+     16.0,
+     7.358
+    ],
+    [
+     18.0,
+     8.645
+    ],
+    [
+     20.0,
+     10.11
+    ],
+    [
+     22.0,
+     11.72
+    ],
+    [
+     24.0,
+     13.46
+    ],
+    [
+     26.0,
+     15.27
+    ],
+    [
+     28.0,
+     17.37
+    ],
+    [
+     30.0,
+     20.04
+    ],
+    [
+     32.0,
+     23.39
+    ],
+    [
+     34.0,
+     27.63
+    ],
+    [
+     36.0,
+     33.03
+    ],
+    [
+     38.0,
+     39.99
+    ],
+    [
+     40.0,
+     49.18
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Current (log IR 1 uA–100 mA), TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.84,
+     823.4
+    ],
+    [
+     1.0,
+     832.6
+    ],
+    [
+     2.0,
+     890.2
+    ],
+    [
+     4.0,
+     999.9
+    ],
+    [
+     6.0,
+     1099.0
+    ],
+    [
+     8.0,
+     1187.0
+    ],
+    [
+     10.0,
+     1272.0
+    ],
+    [
+     12.0,
+     1368.0
+    ],
+    [
+     14.0,
+     1491.0
+    ],
+    [
+     16.0,
+     1625.0
+    ],
+    [
+     18.0,
+     1772.0
+    ],
+    [
+     20.0,
+     1946.0
+    ],
+    [
+     22.0,
+     2160.0
+    ],
+    [
+     24.0,
+     2430.0
+    ],
+    [
+     26.0,
+     2771.0
+    ],
+    [
+     28.0,
+     3177.0
+    ],
+    [
+     30.0,
+     3637.0
+    ],
+    [
+     32.0,
+     4155.0
+    ],
+    [
+     34.0,
+     4737.0
+    ],
+    [
+     36.0,
+     5385.0
+    ],
+    [
+     38.0,
+     6100.0
+    ],
+    [
+     40.0,
+     6878.0
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.84,
+     2905.0
+    ],
+    [
+     1.0,
+     2936.0
+    ],
+    [
+     2.0,
+     3135.0
+    ],
+    [
+     4.0,
+     3550.0
+    ],
+    [
+     6.0,
+     3990.0
+    ],
+    [
+     8.0,
+     4458.0
+    ],
+    [
+     10.0,
+     4974.0
+    ],
+    [
+     12.0,
+     5566.0
+    ],
+    [
+     14.0,
+     6249.0
+    ],
+    [
+     16.0,
+     6896.0
+    ],
+    [
+     18.0,
+     7477.0
+    ],
+    [
+     20.0,
+     8029.0
+    ],
+    [
+     22.0,
+     8615.0
+    ],
+    [
+     24.0,
+     9304.0
+    ],
+    [
+     26.0,
+     10150.0
+    ],
+    [
+     28.0,
+     11150.0
+    ],
+    [
+     30.0,
+     12320.0
+    ],
+    [
+     32.0,
+     13700.0
+    ],
+    [
+     34.0,
+     15290.0
+    ],
+    [
+     36.0,
+     17120.0
+    ],
+    [
+     38.0,
+     19200.0
+    ],
+    [
+     40.0,
+     21480.0
+    ]
+   ],
+   "cond": "TJ = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3, TJ = 125 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_max_vs_vr_25C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.22,
+     40.81
+    ],
+    [
+     2.0,
+     44.51
+    ],
+    [
+     4.0,
+     55.54
+    ],
+    [
+     6.0,
+     68.82
+    ],
+    [
+     8.0,
+     83.83
+    ],
+    [
+     10.0,
+     99.94
+    ],
+    [
+     12.0,
+     117.3
+    ],
+    [
+     14.0,
+     135.7
+    ],
+    [
+     16.0,
+     155.8
+    ],
+    [
+     18.0,
+     178.8
+    ],
+    [
+     20.0,
+     206.5
+    ],
+    [
+     22.0,
+     241.2
+    ],
+    [
+     24.0,
+     286.3
+    ],
+    [
+     26.0,
+     346.8
+    ],
+    [
+     28.0,
+     429.1
+    ],
+    [
+     30.0,
+     538.7
+    ],
+    [
+     32.0,
+     684.2
+    ],
+    [
+     34.0,
+     879.5
+    ],
+    [
+     36.0,
+     1146.0
+    ],
+    [
+     38.0,
+     1523.0
+    ],
+    [
+     40.0,
+     2081.0
+    ]
+   ],
+   "cond": "TJ = 25 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4 Maximum Reverse Current, TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_max_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.22,
+     1816.0
+    ],
+    [
+     2.0,
+     1904.0
+    ],
+    [
+     4.0,
+     2128.0
+    ],
+    [
+     6.0,
+     2339.0
+    ],
+    [
+     8.0,
+     2534.0
+    ],
+    [
+     10.0,
+     2737.0
+    ],
+    [
+     12.0,
+     2988.0
+    ],
+    [
+     14.0,
+     3279.0
+    ],
+    [
+     16.0,
+     3583.0
+    ],
+    [
+     18.0,
+     3915.0
+    ],
+    [
+     20.0,
+     4294.0
+    ],
+    [
+     22.0,
+     4741.0
+    ],
+    [
+     24.0,
+     5280.0
+    ],
+    [
+     26.0,
+     5942.0
+    ],
+    [
+     28.0,
+     6841.0
+    ],
+    [
+     30.0,
+     8028.0
+    ],
+    [
+     32.0,
+     9521.0
+    ],
+    [
+     34.0,
+     11380.0
+    ],
+    [
+     36.0,
+     13690.0
+    ],
+    [
+     38.0,
+     16580.0
+    ],
+    [
+     40.0,
+     20230.0
+    ]
+   ],
+   "cond": "TJ = 100 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "ir_max_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.22,
+     5674.0
+    ],
+    [
+     2.0,
+     5979.0
+    ],
+    [
+     4.0,
+     6830.0
+    ],
+    [
+     6.0,
+     7776.0
+    ],
+    [
+     8.0,
+     8790.0
+    ],
+    [
+     10.0,
+     9848.0
+    ],
+    [
+     12.0,
+     10960.0
+    ],
+    [
+     14.0,
+     12100.0
+    ],
+    [
+     16.0,
+     13240.0
+    ],
+    [
+     18.0,
+     14440.0
+    ],
+    [
+     20.0,
+     15780.0
+    ],
+    [
+     22.0,
+     17350.0
+    ],
+    [
+     24.0,
+     19230.0
+    ],
+    [
+     26.0,
+     21560.0
+    ],
+    [
+     28.0,
+     24690.0
+    ],
+    [
+     30.0,
+     29020.0
+    ],
+    [
+     32.0,
+     34720.0
+    ],
+    [
+     34.0,
+     42070.0
+    ],
+    [
+     36.0,
+     51480.0
+    ],
+    [
+     38.0,
+     63560.0
+    ],
+    [
+     40.0,
+     79200.0
+    ]
+   ],
+   "cond": "TJ = 125 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4, TJ = 125 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     606.1
+    ],
+    [
+     0.2,
+     519.6
+    ],
+    [
+     0.5,
+     421.4
+    ],
+    [
+     1.0,
+     347.6
+    ],
+    [
+     1.5,
+     300.3
+    ],
+    [
+     2.0,
+     272.2
+    ],
+    [
+     3.0,
+     237.6
+    ],
+    [
+     4.0,
+     215.5
+    ],
+    [
+     5.0,
+     199.4
+    ],
+    [
+     6.0,
+     186.7
+    ],
+    [
+     8.0,
+     166.5
+    ],
+    [
+     10.0,
+     150.5
+    ],
+    [
+     12.0,
+     137.4
+    ],
+    [
+     14.0,
+     126.5
+    ],
+    [
+     16.0,
+     117.8
+    ],
+    [
+     20.0,
+     106.7
+    ],
+    [
+     24.0,
+     98.88
+    ],
+    [
+     28.0,
+     93.47
+    ],
+    [
+     32.0,
+     90.51
+    ],
+    [
+     36.0,
+     89.43
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical (test frequency not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 7 Typical Capacitance (linear 0–40 V, 0–700 pF)",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: about ±0.5 mV in VF, ±0.5 % in log-axis values, ±1 pF in C"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/design/resources/design-resources/models?rpn=MBRS340",
+   "note": "onsemi model search page for the family; the page is rendered dynamically and no model file link was retrieved (same finding as the MBRA340T3G record). No parameters extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Only junction-to-lead (11 °C/W) is published; no junction-to-ambient value or board."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No static onsemi model file link was found; the models page is dynamic."
+  }
+ ],
+ "notes": [
+  "Figure 2 (maximum forward voltage) reads 0.446 V at 3 A and 25 °C, below the 0.50 V table maximum; use the table value for worst case.",
+  "Figure 4 maximum reverse current matches the table at 40 V: 2.08 mA (25 °C) and 20.2 mA (100 °C); typical (Figure 3) is 49 uA (25 °C), 6.9 mA (100 °C) and 21.5 mA (125 °C) at 40 V.",
+  "IF(AV) is printed as two pairs: 3.0 A at TL = 110 °C and 4.0 A at TL = 105 °C. Figure 5 (not digitized) derates dc and square-wave current against lead temperature for 20 kHz, RθJL = 11 °C/W: dc about 4.7 A flat to roughly 122 °C, square wave 3 A flat to about 130 °C, both to 0 A at 150 °C (visual reading, ±0.1 A, ±2 °C).",
+  "Figure 7 does not state the capacitance test frequency.",
+  "pdftotext renders µ as \"m\" in this onsemi PDF (e.g. \"300 ms\" pulse width is 300 µs); units were checked on the rendered page. iR units are mA as printed; Figure 4 confirms 2 mA at 40 V, 25 °C.",
+  "Package fit: SMC needs 2.25 × 3.79 mm pads at ±3.25 mm, much larger than the SOD-123/SMA lands of the other diode records."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C40326",
+   "library": "extended",
+   "count": 29952,
+   "url": "https://jlcpcb.com/partdetail/C40326",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

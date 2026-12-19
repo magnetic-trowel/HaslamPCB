@@ -1,0 +1,826 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP65111AWU-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP65111A (obsolete; Diodes names AP62200WU-7 as the replacement): 4.5-18 V input, 1.5 A synchronous buck converter with integrated 200/120 mohm switches, fixed 500 kHz (400-600 kHz) peak-current-mode clock, internal compensation, 0.8 V +/-3 % reference, automatic light-load mode, HS peak limit 2.5 A min / 3.0 A typ with hiccup below FB 0.4 V, 1 ms soft start, TSOT26.",
+ "family": "AP65111A (DS39760); no variants in the data sheet",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP65111A.pdf",
+   "revision": "DS39760 Rev. 3 - 4, August 2023",
+   "retrieved": "2026-12-18",
+   "sha256": "12c167247cd41f9940796eb8484875acfae7781b74ef7afd0bcc4be838b654ba",
+   "note": "Every page is marked \"OBSOLETE - PART DISCONTINUED\" and \"PART OBSOLETE - USE AP62200WU-7\"."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C441826",
+   "revision": "JLCPCB assembly parts library search \"AP6511\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "616d80eaad7c698e055757cb2311e8abe0520c10c6e94c4a778e208863091c4c",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT26 (WU), 6 leads, 0.95 mm pitch, 1.0 mm max height",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "SW",
+   "4": "BST",
+   "5": "EN",
+   "6": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.099,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.099,
+    0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.099,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.099,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.099,
+    0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.099,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 12 Package Outline Dimensions TSOT26 (D 2.800-3.000 typ 2.900, E1 1.500-1.700 typ 1.600, E 2.800 BSC, A 1.00 max, A1 0.010-0.100, A2 0.840-0.900, e 0.950 BSC, b 0.300-0.450, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-1.10 mm). body_mm = [E1, D, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pins 4-6 up the right column. Pin map p. 1-2."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "vout_min_V": {
+   "typ": 0.8,
+   "cond": "output adjustable from the 0.8 V feedback threshold",
+   "src": "ds",
+   "loc": "p. 1 Features; p. 9 Setting the Output Voltage",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "-1.0 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "bst_abs_max_V": {
+   "max": 6.0,
+   "cond": "relative to SW (VSW - 0.3 to VSW + 6.0 V)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "EN/UVLO pin",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 160,
+   "cond": "absolute maximum junction temperature; the data sheet gives no operating TJ range (operating TA -40 to +85 C)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating ambient",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "lead_temp_C": {
+   "max": 260,
+   "cond": "lead temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "HBM 2 kV",
+   "src": "ds",
+   "loc": "p. 3 ESD Susceptibility"
+  },
+  "esd_cdm_V": {
+   "typ": 1000,
+   "cond": "CDM 1 kV",
+   "src": "ds",
+   "loc": "p. 3 ESD Susceptibility"
+  },
+  "theta_ja_K_W": {
+   "typ": 120,
+   "cond": "TSOT26 on FR-4, single-layer PCB, 2 oz copper, minimum recommended pad layout (Note 6)",
+   "src": "ds",
+   "loc": "p. 3 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 30,
+   "cond": "same board (Note 6)",
+   "src": "ds",
+   "loc": "p. 3 Thermal Resistance"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VEN = 0 V; TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, ISHDN"
+  },
+  "quiescent_uA": {
+   "typ": 725,
+   "cond": "VEN = 2.0 V, VFB = 0.85 V (non-switching); printed as 0.725 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, IQ"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200,
+   "cond": "Note 8",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, RDS(ON)1"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120,
+   "cond": "Note 8",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, RDS(ON)2"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "typ": 3.0,
+   "cond": "HS peak current limit, minimum duty cycle, TA -40 to +85 C (Note 8)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, ILIMIT_PEAK",
+   "type": "peak"
+  },
+  "current_limit_blanking_ns": {
+   "typ": 30,
+   "cond": "HS voltage drop sensed about 30 ns after HS turn-on",
+   "src": "ds",
+   "loc": "p. 8 Current Limit Protection",
+   "method": "text"
+  },
+  "switch_leakage_uA": {
+   "max": 1,
+   "cond": "VEN = 0 V, VSW = 12 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, ISW_LKG"
+  },
+  "clock_kHz": {
+   "min": 400,
+   "typ": 500,
+   "max": 600,
+   "cond": "VFB = 0.75 V; TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, fSW"
+  },
+  "duty_max_pct": {
+   "min": 88,
+   "typ": 92,
+   "cond": "VFB = 700 mV",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, DMAX"
+  },
+  "on_time_min_ns": {
+   "typ": 90,
+   "cond": "typ only",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, tON"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "TA -40 to +85 C (Note 8); printed in mV",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VFB"
+  },
+  "en_rising_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VEN_RISING"
+  },
+  "en_falling_V": {
+   "min": 1.23,
+   "typ": 1.32,
+   "max": 1.41,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VEN_FALLING"
+  },
+  "en_current_uA": {
+   "typ": 2.85,
+   "cond": "VEN = 2 V (internal pull-down); 0 uA at VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, IEN"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.05,
+   "max": 4.4,
+   "cond": "VIN undervoltage threshold rising",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, INUVVTH"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 250,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, INUVHYS"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, tSS"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "Note 8",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, TSHDN"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "Note 8 (text p. 8: restart at about +120 C)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, THYS"
+  },
+  "ovp_fb_pct": {
+   "typ": 115,
+   "cond": "FB above 115 % of 0.8 V stops switching (text); the block diagram draws the OVP comparator at 1.1 V",
+   "src": "ds",
+   "loc": "p. 8 Overvoltage Protection; p. 2 Figure 2",
+   "method": "text"
+  },
+  "uvp_fb_V": {
+   "typ": 0.4,
+   "cond": "FB below 0.4 V during current limit enters hiccup",
+   "src": "ds",
+   "loc": "p. 8 Current Limit Protection; p. 2 Figure 2",
+   "method": "text"
+  },
+  "csa_gain_V_A": {
+   "typ": 0.22,
+   "cond": "current-sense amplifier gain",
+   "src": "ds",
+   "loc": "p. 8 Theory of Operation; p. 2 Figure 2",
+   "method": "text"
+  },
+  "slope_comp_V": {
+   "typ": 0.9,
+   "cond": "slope compensation ramp, printed as \"0.9V/T\" (per switching period)",
+   "src": "ds",
+   "loc": "p. 8 Theory of Operation; p. 2 Figure 2",
+   "method": "text"
+  },
+  "ea_comp_pF": {
+   "typ": 62,
+   "cond": "internal type II network drawn as 650 kohm + 62 pF with 1 pF across the error amplifier",
+   "src": "ds",
+   "loc": "p. 2 Figure 2",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "inductance_recommended_uH": {
+   "min": 1,
+   "max": 10,
+   "cond": "1-10 uH for most applications; Table 1 gives 2.2 uH (1.05-1.2 V), 3.3 uH (1.8 V), 4.7 uH (2.5 V), 6.5 uH (3.3-5 V)",
+   "src": "ds",
+   "loc": "p. 9 Inductor; p. 9 Table 1",
+   "method": "text"
+  },
+  "inductor_current_margin_pct": {
+   "min": 25,
+   "cond": "DC current rating at least 25 % above the maximum load",
+   "src": "ds",
+   "loc": "p. 9 Inductor",
+   "method": "text"
+  },
+  "inductor_dcr_max_mohm": {
+   "max": 20,
+   "cond": "for highest efficiency",
+   "src": "ds",
+   "loc": "p. 9 Inductor",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "min": 30,
+   "max": 40,
+   "cond": "delta IL as % of the maximum load",
+   "src": "ds",
+   "loc": "p. 9 Inductor",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 22,
+   "cond": "ceramic, \"sufficient for most applications\"",
+   "src": "ds",
+   "loc": "p. 9 Input Capacitor",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 22,
+   "cond": "ceramic, \"sufficient for most applications\"",
+   "src": "ds",
+   "loc": "p. 10 Output Capacitor",
+   "method": "text"
+  },
+  "bst_cap_uF": {
+   "min": 0.01,
+   "cond": "BST to SW",
+   "src": "ds",
+   "loc": "p. 2 Pin Descriptions",
+   "method": "text"
+  },
+  "ff_cap_pF": {
+   "min": 10,
+   "max": 100,
+   "cond": "optional CFF across R1 for phase margin",
+   "src": "ds",
+   "loc": "p. 9 Setting the Output Voltage",
+   "method": "text"
+  },
+  "fb_series_kohm": {
+   "typ": 59,
+   "cond": "series resistor RT between the divider tap and FB, recommended for VOUT < 3.3 V; Table 1: 150 (1.05 V), 130 (1.2 V), 100 (1.8 V), 59 (2.5-5 V)",
+   "src": "ds",
+   "loc": "p. 9 Table 1",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "quiescent_vs_vin": {
+   "x": "voltage_V",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     4.5,
+     708.8
+    ],
+    [
+     5.0,
+     712.0
+    ],
+    [
+     6.0,
+     719.4
+    ],
+    [
+     8.0,
+     731.1
+    ],
+    [
+     10.0,
+     734.2
+    ],
+    [
+     12.0,
+     734.9
+    ],
+    [
+     14.0,
+     736.8
+    ],
+    [
+     16.0,
+     738.7
+    ],
+    [
+     18.0,
+     740.3
+    ]
+   ],
+   "cond": "TA 25 C, VIN 4.5-18 V (EC: VEN 2 V, VFB 0.85 V)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 IQ vs Input Voltage",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-0.3 uA",
+   "note": "12 V reading 734.9 vs EC typ 725"
+  },
+  "shutdown_vs_vin": {
+   "x": "voltage_V",
+   "y": "shutdown_nA",
+   "points": [
+    [
+     4.5,
+     25.1
+    ],
+    [
+     5.0,
+     28.1
+    ],
+    [
+     6.0,
+     33.7
+    ],
+    [
+     8.0,
+     47.8
+    ],
+    [
+     10.0,
+     73.3
+    ],
+    [
+     12.0,
+     94.0
+    ],
+    [
+     14.0,
+     103.8
+    ],
+    [
+     16.0,
+     110.5
+    ],
+    [
+     18.0,
+     116.4
+    ]
+   ],
+   "cond": "TA 25 C, VIN 4.5-18 V, VEN 0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 ISHDN vs Input Voltage",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-1 nA"
+  },
+  "efficiency_vs_iout_4V5_3V3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     87.1
+    ],
+    [
+     0.02,
+     90.2
+    ],
+    [
+     0.05,
+     93.1
+    ],
+    [
+     0.1,
+     94.8
+    ],
+    [
+     0.2,
+     95.4
+    ],
+    [
+     0.3,
+     95.7
+    ],
+    [
+     0.5,
+     95.4
+    ],
+    [
+     0.7,
+     95.0
+    ],
+    [
+     1.0,
+     93.7
+    ],
+    [
+     1.2,
+     92.5
+    ],
+    [
+     1.5,
+     90.2
+    ]
+   ],
+   "cond": "TA 25 C, VOUT 3.3 V, L 6.5 uH, VIN 4.5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs Output Current (VOUT 3.3 V)",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-0.3 %; log x axis"
+  },
+  "efficiency_vs_iout_12V_3V3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     70.9
+    ],
+    [
+     0.02,
+     77.8
+    ],
+    [
+     0.05,
+     84.4
+    ],
+    [
+     0.1,
+     87.1
+    ],
+    [
+     0.2,
+     89.1
+    ],
+    [
+     0.3,
+     90.3
+    ],
+    [
+     0.5,
+     91.5
+    ],
+    [
+     0.7,
+     91.8
+    ],
+    [
+     1.0,
+     91.2
+    ],
+    [
+     1.2,
+     90.7
+    ],
+    [
+     1.5,
+     89.5
+    ]
+   ],
+   "cond": "TA 25 C, VOUT 3.3 V, L 6.5 uH, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs Output Current (VOUT 3.3 V)",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-0.3 %; log x axis"
+  },
+  "efficiency_vs_iout_18V_3V3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     63.5
+    ],
+    [
+     0.02,
+     72.0
+    ],
+    [
+     0.05,
+     80.3
+    ],
+    [
+     0.1,
+     83.6
+    ],
+    [
+     0.2,
+     85.9
+    ],
+    [
+     0.3,
+     87.1
+    ],
+    [
+     0.5,
+     88.6
+    ],
+    [
+     0.7,
+     89.2
+    ],
+    [
+     1.0,
+     89.2
+    ],
+    [
+     1.2,
+     88.7
+    ],
+    [
+     1.5,
+     87.6
+    ]
+   ],
+   "cond": "TA 25 C, VOUT 3.3 V, L 6.5 uH, VIN 18 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs Output Current (VOUT 3.3 V)",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-0.3 %; log x axis"
+  },
+  "efficiency_vs_iout_12V_5V": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     77.0
+    ],
+    [
+     0.02,
+     82.2
+    ],
+    [
+     0.05,
+     87.2
+    ],
+    [
+     0.1,
+     90.1
+    ],
+    [
+     0.2,
+     92.2
+    ],
+    [
+     0.3,
+     93.3
+    ],
+    [
+     0.5,
+     93.9
+    ],
+    [
+     0.7,
+     94.3
+    ],
+    [
+     1.0,
+     94.3
+    ],
+    [
+     1.2,
+     94.1
+    ],
+    [
+     1.5,
+     93.5
+    ]
+   ],
+   "cond": "TA 25 C, VIN 12 V, VOUT 5.0 V, L 6.5 uH",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs Output Current (VOUT 5.0 V)",
+   "uncertainty": "raster chart extracted with pdfimages (about 220 dpi), curve centre-line traced by colour, axes mapped through the gridlines; about +/-0.3 %; log x axis",
+   "note": "same chart: VIN 7 V reaches 96.8 % at 0.5 A, VIN 18 V 92.6 % at 1.0 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 500 kHz internal oscillator (400-600 kHz); no frequency-setting pin or sync input",
+   "src": "ds",
+   "loc": "p. 4 EC fSW; p. 8 Theory of Operation",
+   "check": "Not adjustable; at 500 kHz the 90 ns minimum on-time corresponds to VOUT 0.81 V from VIN 18 V and 0.54 V from VIN 12 V (computed)"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(VOUT/0.8 V - 1); R1 VOUT-to-divider tap, R2 tap-to-GND, optional series RT tap-to-FB",
+   "src": "ds",
+   "loc": "p. 9 Setting the Output Voltage, Figure 3, Table 1",
+   "check": "Table 1 with R1 40.2 kohm: VOUT = 0.8*(1 + R1/R2) gives 1.793 V (1.8 V row, R2 32.4k), 2.484 V (2.5 V, 19.1k), 3.274 V (3.3 V, 13k), 4.988 V (5 V, 7.68k); 1.05 V row (10k/32.4k) 1.047 V (computed)"
+  },
+  "inductor": {
+   "expr": "L = VOUT*(VIN - VOUT)/(VIN*dIL*fSW), dIL = 30-40 % of the maximum load; IL(MAX) = ILOAD + dIL/2",
+   "src": "ds",
+   "loc": "p. 9 Inductor",
+   "check": "VIN 12 V, VOUT 3.3 V, 500 kHz, 1.5 A: 9.1 uH at 35 %; the 6.5 uH of Table 1 gives dIL 0.74 A (49 %) (computed)"
+  },
+  "output_capacitor": {
+   "expr": "Co = L*(Iout + dI/2)^2/((dV + Vout)^2 - Vout^2), dV = maximum output overshoot; ripple = dI*ESR",
+   "src": "ds",
+   "loc": "p. 10 Output Capacitor",
+   "check": "L 6.5 uH, Iout 1.5 A, dI 0.74 A, dV 0.165 V (5 % of 3.3 V): 20.3 uF, matching the recommended 22 uF (computed)"
+  },
+  "light_load": {
+   "expr": "Enters light-load mode when the inductor valley current falls below 0 A; returns to continuous PWM when the valley current exceeds 0 A",
+   "src": "ds",
+   "loc": "p. 8 Automated No-Load and Light-Load Operation",
+   "check": "VIN 12 V, VOUT 3.3 V, 6.5 uH: boundary load = dIL/2 = 0.37 A (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/part/view/AP65111A",
+   "note": "Diodes product page. Not retrieved: www.diodes.com/part/view/* and the spice-models index returned HTTP 403 (Cloudflare challenge) on 2026-12-18. Whether a model exists for this obsolete part was not confirmed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "No operating junction-temperature range published: the Recommended Operating Conditions give TA -40 to +85 C only, and the Absolute Maximum Ratings give TJ +160 C (recorded as tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model obtained: product page and SPICE index blocked (403)."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Minimum on-time 90 ns typ only; no minimum off-time stated (DMAX 88 % min)."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "HS peak limit has min 2.5 A and typ 3.0 A only; no valley limit."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "Only rising threshold and 250 mV hysteresis; the text says the part disables below 4.05 V."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Dead time mentioned, value not published."
+  },
+  {
+   "key": "rds_on_limits",
+   "reason": "RDS(ON) 200/120 mohm typ only."
+  }
+ ],
+ "notes": [
+  "Obsolete: every page is marked \"OBSOLETE - PART DISCONTINUED\", with AP62200WU-7 named as the replacement. JLC listed 0 in stock on 2026-12-18.",
+  "Pinout differs from the AP63xxx/AP62xxx TSOT26 parts: 1 IN, 2 GND, 3 SW, 4 BST, 5 EN, 6 FB.",
+  "Peak current mode at fixed 500 kHz with internal compensation: CSA 0.22 V/A, slope compensation 0.9 V per period. Peak limit is cycle-by-cycle; hiccup only when FB falls below 0.4 V.",
+  "Data sheet internal conflicts: OVP is 115 % of 0.8 V (0.92 V) in the text but 1.1 V in the block diagram; thermal hysteresis is 20 C in the EC but the text restarts at about 120 C (40 C below 160 C); UVLO is 4.05 V rising with 250 mV hysteresis in the EC, but the text says it disables below 4.05 V.",
+  "EN is rated -0.3 to +6.0 V absolute maximum, yet the pin table suggests a 100 kohm pull-up to IN (up to 18 V) for automatic start-up; no EN clamp is specified. The internal pull-down draws 2.85 uA at 2 V (about 700 kohm, computed).",
+  "An external bootstrap diode (B130 or SK13) from a 5 V rail to BST is recommended when VIN is no greater than 5 V or D > 65 %.",
+  "Typical application (Figure 1): 12 V to 3.3 V, L1 6.5 uH, C1 22 uF, C2 22 uF, R1 40.2 kohm, R2 13 kohm, series R3 59 kohm, BST capacitor C5 printed as 1 uF.",
+  "theta_JA 120 C/W is on a single-layer 2 oz board. At 12 V to 3.3 V, 1.5 A the efficiency curve (89.5 %) implies about 0.58 W total loss including the inductor (computed)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C441826",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C441826",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

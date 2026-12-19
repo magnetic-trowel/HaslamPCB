@@ -1,0 +1,606 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L5973D013TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L5973D: 4-36 V input, 2.5 A (min switch limit) non-synchronous step-down regulator with internal P-channel DMOS switch (0.25 ohm typ), voltage mode with input feedforward and external compensation (transconductance E/A 2.3 mS), fixed 250 kHz, 1.235 V feedback, 3.3 V reference output, 0-100 % duty, sync and inhibit; external Schottky catch diode; HSOP8 exposed pad.",
+ "family": "L5973D (DS2671 Rev 17: L5973D tube, L5973D013TR tape and reel)",
+ "variants": [
+  {
+   "mpn": "L5973D013TR",
+   "note": "HSOP8 exposed pad, tape and reel (this record); JLC C54619"
+  },
+  {
+   "mpn": "L5973D",
+   "note": "same device in tube; JLC C21829, 0 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "L5973AD / L5973ADTR",
+   "note": "different device (own data sheet), not covered here"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l5973d.pdf",
+   "revision": "DS2671 Rev 17, September 2025",
+   "retrieved": "2026-12-18",
+   "sha256": "dd0fd69ca8f6009dea793e9a5d0566bf6e445a8751264c7baa5657577b9efe84"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C54619",
+   "revision": "JLCPCB assembly parts library search \"L5973\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "3959133fb6374819f5b3e7c6967ac723385545bc28070c4e1443d8cd40711412",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "HSOP8 exposed pad (SO-8 body, 1.27 mm pitch, exposed pad D1 3.1 x E2 2.41 mm)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "OUT (switch output, to inductor and catch-diode cathode)",
+   "2": "SYNC (master/slave synchronization)",
+   "3": "INH (active high inhibit; ground if unused; open = internal pull-up disables)",
+   "4": "COMP (E/A output, compensation network)",
+   "5": "FB",
+   "6": "VREF (3.3 V reference out, no capacitor needed)",
+   "7": "GND",
+   "8": "VCC",
+   "EP": "exposed pad (function not stated in Table 1; package thermal frame)"
+  },
+  "src": "ds",
+  "loc": "Table 1 pin description p. 3; body_mm = [D 4.90 typ, E1 3.90 typ, A max 1.70], exposed pad D1 3.1 x E2 2.41 typ, lead span E 5.80-6.20, L 0.40-1.27: Table 6 / Figure 20 p. 14. No recommended land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4,
+   "max": 36,
+   "cond": "Vo 1.235 V, Io 2 A; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40,
+   "cond": "V8 input voltage",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1,
+   "max": 40,
+   "cond": "V1 output DC voltage (peak -5 to 40 V for t = 0.1 us)",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "pin_abs_max_V": {
+   "max": 4,
+   "cond": "V4, V5 analog pins (COMP, FB); SYNC -0.3 to 4 V",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.235,
+   "max": 35,
+   "cond": "adjustable 1.235-35 V; down to 0.6 V with the Figure 19 circuit",
+   "src": "ds",
+   "loc": "Features; Section 6 Figure 19",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250,
+   "max": 500,
+   "cond": "RDS(on) P-channel DMOS; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "typ": 3,
+   "max": 3.5,
+   "cond": "Il maximum limiting current, VCC 4.4-36 V, TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics",
+   "type": "peak (switch), pulse by pulse",
+   "note": "Description: pulse-by-pulse limit with internal frequency modulation gives constant-current short-circuit protection"
+  },
+  "clock_kHz": {
+   "min": 225,
+   "typ": 250,
+   "max": 275,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "clock_temp_kHz": {
+   "min": 212,
+   "typ": 250,
+   "max": 280,
+   "cond": "TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "duty_range_pct": {
+   "min": 0,
+   "max": 100,
+   "cond": "duty cycle",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.198,
+   "typ": 1.235,
+   "max": 1.272,
+   "cond": "V5 feedback voltage, 4.4 V < VCC < 36 V, 20 mA < IO < 2 A; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "reference_25C_V": {
+   "min": 1.22,
+   "typ": 1.235,
+   "max": 1.25,
+   "cond": "V5 feedback voltage, 4.4 V < VCC < 36 V, 20 mA < IO < 2 A; TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "vref_out_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "VREF pin, IREF 0 mA, TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "vref_out_temp_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "VREF pin, VCC 4.4-36 V, IREF 0 mA; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "vref_load_regulation_mV": {
+   "typ": 8,
+   "max": 15,
+   "cond": "IREF 0-5 mA",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "vref_short_circuit_mA": {
+   "min": 10,
+   "typ": 18,
+   "max": 30,
+   "cond": "VREF short-circuit current",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3000,
+   "max": 5000,
+   "cond": "Iqop total operating quiescent current; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "quiescent_nonswitching_uA": {
+   "max": 2500,
+   "cond": "Iq, duty cycle 0, VFB 1.5 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 50,
+   "max": 100,
+   "cond": "Iqst-by, Vinh > 2.2 V; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "shutdown_36V_uA": {
+   "typ": 80,
+   "max": 150,
+   "cond": "Iqst-by, VCC 36 V, Vinh > 2.2 V; TJ -40 to 125 C (note 1: assured by design, characterization and statistical correlation)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "inh_on_V": {
+   "max": 0.8,
+   "cond": "INH threshold, device ON",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "inh_off_V": {
+   "min": 2.2,
+   "cond": "INH threshold, device OFF",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_gm_mS": {
+   "typ": 2.3,
+   "cond": "transconductance, Icomp -0.1 to 0.1 mA, VCOMP 1.9 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_gain_dB": {
+   "min": 50,
+   "typ": 57,
+   "cond": "DC open-loop gain, RL infinite",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_source_uA": {
+   "min": 200,
+   "typ": 300,
+   "cond": "VCOMP 1.9 V, VFB 1 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_sink_mA": {
+   "min": 1,
+   "typ": 1.5,
+   "cond": "VCOMP 1.9 V, VFB 1.5 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_voh_V": {
+   "min": 3.5,
+   "cond": "VFB 1 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "ea_vol_V": {
+   "max": 0.4,
+   "cond": "VFB 1.5 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "fb_bias_uA": {
+   "typ": 2.5,
+   "max": 4,
+   "cond": "Ib source bias current",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "sync_high_V": {
+   "min": 2.5,
+   "cond": "VCC 4.4-36 V (max = VREF)",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "sync_low_V": {
+   "max": 0.74,
+   "cond": "VCC 4.4-36 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "sync_master_amplitude_V": {
+   "min": 2.75,
+   "typ": 3,
+   "cond": "Isource 3 mA",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "sync_pulse_us": {
+   "min": 0.2,
+   "typ": 0.35,
+   "cond": "output pulse width, no load, Vsync 1.65 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "efficiency_pct": {
+   "typ": 90,
+   "cond": "VO 5 V, VCC 12 V",
+   "src": "ds",
+   "loc": "Table 4 Electrical characteristics"
+  },
+  "power_max_W": {
+   "max": 2.25,
+   "cond": "PTOT at TA <= 60 C",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "operating junction temperature range -40 to 150 C",
+   "src": "ds",
+   "loc": "Table 2 Absolute maximum ratings",
+   "note": "electrical characteristics are specified to TJ 125 C"
+  },
+  "theta_ja_K_W": {
+   "max": 40,
+   "cond": "maximum, package mounted on board (board not described)",
+   "src": "ds",
+   "loc": "Table 3 Thermal data"
+  },
+  "cin_uF": {
+   "typ": 10,
+   "cond": "ceramic input capacitor, 35 V (Figure 1) or 25 V GRM32DR61E106KA12L (demo board)",
+   "src": "ds",
+   "loc": "Figure 1; Table 5",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "typ": 15,
+   "cond": "Coilcraft DO3316P-153 15 uH 3 A (demo board, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "Figure 1; Table 5",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 330,
+   "cond": "POSCAP 6TPB330M 330 uF 6.3 V (demo board, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "Figure 1; Table 5",
+   "method": "text"
+  },
+  "comp_r_kohm": {
+   "typ": 4.7,
+   "cond": "R3 in series with C4 22 nF from COMP to GND, C3 220 pF in parallel (demo board)",
+   "src": "ds",
+   "loc": "Figure 1; Table 5",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.04,
+     245.1
+    ],
+    [
+     -25.0,
+     247.0
+    ],
+    [
+     -10.01,
+     251.1
+    ],
+    [
+     0.0,
+     251.1
+    ],
+    [
+     25.0,
+     250.3
+    ],
+    [
+     50.0,
+     247.2
+    ],
+    [
+     75.0,
+     243.0
+    ],
+    [
+     100.0,
+     237.9
+    ],
+    [
+     125.0,
+     233.4
+    ],
+    [
+     139.8,
+     230.0
+    ]
+   ],
+   "cond": "VCC 12 V, VO 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale; curve drawn with thick segments, sampled at round temperatures"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -39.77,
+     1.2343
+    ],
+    [
+     -25.0,
+     1.2335
+    ],
+    [
+     0.0,
+     1.2335
+    ],
+    [
+     25.0,
+     1.235
+    ],
+    [
+     50.0,
+     1.2354
+    ],
+    [
+     75.0,
+     1.2354
+    ],
+    [
+     100.0,
+     1.2357
+    ],
+    [
+     125.0,
+     1.2354
+    ],
+    [
+     140.0,
+     1.2354
+    ]
+   ],
+   "cond": "VCC 12 V (output voltage at FB, Vo = VFB)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale; about +/-0.3 mV"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -39.98,
+     51.4
+    ],
+    [
+     -25.0,
+     51.4
+    ],
+    [
+     0.0,
+     50.56
+    ],
+    [
+     25.0,
+     49.94
+    ],
+    [
+     50.0,
+     49.17
+    ],
+    [
+     75.0,
+     48.36
+    ],
+    [
+     100.0,
+     47.82
+    ],
+    [
+     125.0,
+     47.82
+    ],
+    [
+     139.7,
+     47.82
+    ]
+   ],
+   "cond": "VCC 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -39.93,
+     1.72
+    ],
+    [
+     -25.0,
+     1.733
+    ],
+    [
+     0.0,
+     1.751
+    ],
+    [
+     25.0,
+     1.748
+    ],
+    [
+     50.0,
+     1.727
+    ],
+    [
+     75.0,
+     1.689
+    ],
+    [
+     100.0,
+     1.659
+    ],
+    [
+     125.0,
+     1.603
+    ],
+    [
+     140.0,
+     1.579
+    ]
+   ],
+   "cond": "VCC 12 V, duty cycle 0 %",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 250 kHz internally fixed (no setting); SYNC pin synchronizes devices (master output 2.75-3 V pulses, slave thresholds 2.5 V / 0.74 V)",
+   "src": "ds",
+   "loc": "Features; Table 4 fs and sync function",
+   "check": "Table 4: 225/250/275 kHz at 25 C, 212/250/280 kHz over TJ; Figure 6 reads 250.3 kHz at 25 C and 233 kHz at 125 C"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB = 1.235 V (R1 from OUT to FB, R2 from FB to GND); below 1.235 V (Figure 19): V_OUT = V_FB - (V_REF - V_FB)*R2/R1, minimum 0.6 V, with a load resistor when no load is present",
+   "src": "ds",
+   "loc": "Pin 5 description, Figure 1/12 divider; Section 6 formula",
+   "check": "Figure 12 R1 5.6 kohm, R2 3.3 kohm: 1.235*(1 + 5.6/3.3) = 3.331 V (target 3.3 V); Figure 19 form with R2/R1 = 0.3075: 1.235 - 2.065*0.3075 = 0.600 V",
+   "method": "computed",
+   "note": "the divider form is the standard one implied by the 1.235 V feedback and the Figure 1/12 values; DS2671 prints only the below-reference formula"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "DS2671 Rev 17 publishes no minimum on-time or blanking time; duty is specified 0-100 %"
+  },
+  {
+   "key": "lands_mm",
+   "reason": "DS2671 publishes package dimensions (Table 6) but no recommended land pattern"
+  },
+  {
+   "key": "uvlo_V",
+   "reason": "no undervoltage lockout threshold published"
+  },
+  {
+   "key": "modulator_gain",
+   "reason": "voltage mode with input feedforward, but the ramp amplitude / modulator gain is not published, so the loop cannot be computed from the data sheet alone"
+  },
+  {
+   "key": "soft_start",
+   "reason": "no soft-start time or mechanism is published"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92)"
+  }
+ ],
+ "notes": [
+  "Non-synchronous: needs an external Schottky (STPS340U in Figure 1, STPS2L25U on the demo board).",
+  "Current limit: 2.5/3/3.5 A peak switch current at 25 C (pulse by pulse, with frequency reduction in short circuit); rated output about 2 A.",
+  "Voltage mode with feedforward and external type-II compensation on COMP (gm 2.3 mS); the demo board uses 4.7 kohm + 22 nF with 220 pF to GND and 15 uH / 330 uF POSCAP at 3.3 V out.",
+  "Quiescent current is mA class (3 mA typ operating); standby 50 uA typ with INH high. INH is active high and the device is off if INH floats.",
+  "RDS(on) 250 mohm typ, 500 mohm max over TJ; no curve vs temperature is published.",
+  "RthJA 40 C/W is a maximum with the package mounted on an undescribed board.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C54619",
+   "library": "extended",
+   "count": 9959,
+   "url": "https://jlcpcb.com/partdetail/C54619",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

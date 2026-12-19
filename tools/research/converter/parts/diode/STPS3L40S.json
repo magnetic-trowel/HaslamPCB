@@ -1,0 +1,845 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STPS3L40S",
+ "manufacturer": "STMicroelectronics",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 3 A low-drop Schottky rectifier in SMC, ST; JLC Extended C167445. VF 0.50 V max at 3 A 25 °C, 0.40 typ / 0.44 max at 3 A 125 °C; avalanche rated (PARM 95 W); Rth(j-l) 18 °C/W; Tj 150 °C.",
+ "family": "STPS3L40 in SMC (STPS3L40S, marking S3L4), SMB Flat (STPS3L40UF, JLC C167446) and SMB Flat Notch (STPS3L40UFN); automotive STPS3L40-Y",
+ "variants": [
+  "STPS3L40UF: SMB Flat, IF(AV) 3 A at TL = 120 °C, Rth(j-l) 15 °C/W, 0.050 g (p.2, p.11)",
+  "STPS3L40UFN: SMB Flat Notch, same ratings as UF, 0.056 g"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/stps3l40.pdf",
+   "revision": "DS1947 - Rev 5 - January 2020",
+   "retrieved": "2026-12-18",
+   "sha256": "acd88b8225070671e10ef5662bc35eb01ead8542796d06ef7928748561ff3dc0"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C167445",
+   "revision": "JLCPCB assembly parts search API response for keyword STPS3L40, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "213ae9e8daee73eb67083f5b00c458ab8920190d4a484f7d0bd299a1d51e4e48"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB)",
+  "body_mm": [
+   6.875,
+   5.9,
+   2.175
+  ],
+  "pins": {
+   "1": "K (cathode, band side)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.325,
+    0.0,
+    1.54,
+    3.14
+   ],
+   [
+    2,
+    3.325,
+    0.0,
+    1.54,
+    3.14
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.10 Figure 17 SMC recommended footprint: pads 1.54 × 3.14 mm, 5.11 mm between pads, 8.19 mm overall; p.9 Table 6: E1 6.60–7.15, D 5.55–6.25, A1 1.90–2.45, b 2.90–3.20, E 7.75–8.15 mm; p.1 K/A outline drawing",
+  "note": "Pad centres ±(5.11 + 1.54)/2 = ±3.325 mm, derived. body_mm is the mid-range of E1, D and A1. Pin numbers assigned here (cathode = 1)."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "repetitive peak reverse voltage",
+   "src": "ds",
+   "loc": "p.2 Table 1 Absolute ratings, VRRM"
+  },
+  "if_avg_A": {
+   "max": 3,
+   "cond": "average forward current, δ = 0.5 square wave, SMC at TL = 115 °C",
+   "src": "ds",
+   "loc": "p.2 Table 1, IF(AV) SMC row"
+  },
+  "ifsm_A": {
+   "max": 75,
+   "cond": "surge non repetitive forward current, tp = 10 ms sinusoidal",
+   "src": "ds",
+   "loc": "p.2 Table 1, IFSM"
+  },
+  "parm_W": {
+   "max": 95,
+   "cond": "repetitive peak avalanche power, tp = 10 us, Tj = 125 °C",
+   "src": "ds",
+   "loc": "p.2 Table 1, PARM"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "maximum operating junction temperature; storage −65 to +150 °C",
+   "src": "ds",
+   "loc": "p.2 Table 1, Tj"
+  },
+  "theta_K_W": {
+   "max": 18,
+   "cond": "junction to lead, SMC",
+   "src": "ds",
+   "loc": "p.2 Table 2, Rth(j-l) SMC"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.02,
+   "cond": "junction to ambient, SMC on FR4 epoxy board, 35 um copper, 1 cm² copper under each lead (curve)",
+   "src": "ds",
+   "loc": "p.4 Figure 11 Thermal resistance junction to ambient versus copper surface under each lead (SMC)",
+   "method": "digitized",
+   "uncertainty": "±1 °C/W"
+  },
+  "vf_V": {
+   "max": 0.5,
+   "cond": "IF = 3 A, Tj = 25 °C, pulse test tp = 380 us, δ < 2 %",
+   "src": "ds",
+   "loc": "p.2 Table 3, VF"
+  },
+  "vf_3A_125C_V": {
+   "typ": 0.4,
+   "max": 0.44,
+   "cond": "IF = 3 A, Tj = 125 °C",
+   "src": "ds",
+   "loc": "p.2 Table 3, VF"
+  },
+  "vf_6A_V": {
+   "max": 0.62,
+   "cond": "IF = 6 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Table 3, VF"
+  },
+  "vf_6A_125C_V": {
+   "typ": 0.52,
+   "max": 0.58,
+   "cond": "IF = 6 A, Tj = 125 °C",
+   "src": "ds",
+   "loc": "p.2 Table 3, VF"
+  },
+  "vf_1A_max_V": {
+   "max": 0.4216,
+   "cond": "IF = 1 A, Tj = 25 °C, maximum-values curve",
+   "src": "ds",
+   "loc": "p.4 Figure 9 Forward voltage drop versus forward current, Tj = 25 °C (maximum values)",
+   "method": "digitized",
+   "uncertainty": "±2 mV"
+  },
+  "vf_1A_125C_V": {
+   "typ": 0.2842,
+   "cond": "IF = 1 A, Tj = 125 °C, typical-values curve",
+   "src": "ds",
+   "loc": "p.4 Figure 9, Tj = 125 °C (typical values)",
+   "method": "digitized",
+   "uncertainty": "±2 mV"
+  },
+  "vf_knee_st_V": {
+   "typ": 0.3,
+   "cond": "threshold term of the ST conduction-loss equation P = 0.30 × IF(AV) + 0.047 × IF²(RMS) (ST does not state the temperature or whether typical or maximum)",
+   "src": "ds",
+   "loc": "p.2 below Table 3, conduction-loss equation"
+  },
+  "rd_st_ohm": {
+   "typ": 0.047,
+   "cond": "resistive term of the same ST conduction-loss equation",
+   "src": "ds",
+   "loc": "p.2 below Table 3, conduction-loss equation"
+  },
+  "ir_uA": {
+   "max": 100,
+   "cond": "VR = VRRM (40 V), Tj = 25 °C, pulse test",
+   "src": "ds",
+   "loc": "p.2 Table 3, IR"
+  },
+  "ir_125C_uA": {
+   "typ": 16000,
+   "max": 40000,
+   "cond": "VR = VRRM (40 V), Tj = 125 °C (printed 16 / 40 mA)",
+   "src": "ds",
+   "loc": "p.2 Table 3, IR"
+  },
+  "ir_typ_40V_uA": {
+   "typ": 34.14,
+   "cond": "VR = 39.9 V, Tj = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 7 Reverse leakage current versus reverse voltage applied (typical values), Tj = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_100C_typ_40V_uA": {
+   "typ": 4250.0,
+   "cond": "VR = 39.9 V, Tj = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 7, Tj = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_125C_typ_40V_uA": {
+   "typ": 15870.0,
+   "cond": "VR = 39.9 V, Tj = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 7, Tj = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "cj_pF": {
+   "typ": 190.7,
+   "cond": "VR = 4 V, F = 1 MHz, VOSC = 30 mVRMS, Tj = 25 °C, typical curve (no table value)",
+   "src": "ds",
+   "loc": "p.4 Figure 8 Junction capacitance versus reverse voltage applied (typical values)",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "cj_1V_pF": {
+   "typ": 355.2,
+   "cond": "VR = 1.01 V (left edge of the plot), F = 1 MHz, Tj = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 8",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "mass_g": {
+   "typ": 0.243,
+   "cond": "STPS3L40S (SMC) weight",
+   "src": "ds",
+   "loc": "p.11 Table 7 Ordering information"
+  },
+  "vf_knee_fit_max_V": {
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 25 °C maximum-values curve, 7 points, max residual 6.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_max_vs_if_25C over 0.5–3 A",
+   "method": "fit",
+   "max": 0.3759
+  },
+  "rd_fit_max_ohm": {
+   "cond": "slope Rd of the same line, Tj = 25 °C maximum-values curve",
+   "src": "ds",
+   "loc": "fit to curves.vf_max_vs_if_25C over 0.5–3 A",
+   "method": "fit",
+   "max": 0.04296
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2187,
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 125 °C typical, 7 points, max residual 9.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.06218,
+   "cond": "slope Rd of the same line, Tj = 125 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_max_V": {
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 125 °C maximum-values curve, 7 points, max residual 9.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_max_vs_if_125C over 0.5–3 A",
+   "method": "fit",
+   "max": 0.2517
+  },
+  "rd_fit_125C_max_ohm": {
+   "cond": "slope Rd of the same line, Tj = 125 °C maximum-values curve",
+   "src": "ds",
+   "loc": "fit to curves.vf_max_vs_if_125C over 0.5–3 A",
+   "method": "fit",
+   "max": 0.06417
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.2736
+    ],
+    [
+     0.02,
+     0.2912
+    ],
+    [
+     0.05,
+     0.3168
+    ],
+    [
+     0.1,
+     0.3358
+    ],
+    [
+     0.2,
+     0.3576
+    ],
+    [
+     0.3,
+     0.3723
+    ],
+    [
+     0.5,
+     0.3908
+    ],
+    [
+     0.7,
+     0.4057
+    ],
+    [
+     1.0,
+     0.4216
+    ],
+    [
+     1.5,
+     0.4463
+    ],
+    [
+     2.0,
+     0.4639
+    ],
+    [
+     2.5,
+     0.4837
+    ],
+    [
+     3.0,
+     0.5002
+    ],
+    [
+     4.0,
+     0.5332
+    ],
+    [
+     5.0,
+     0.5649
+    ],
+    [
+     6.0,
+     0.5922
+    ],
+    [
+     8.0,
+     0.6501
+    ],
+    [
+     10.0,
+     0.7069
+    ],
+    [
+     15.0,
+     0.8431
+    ],
+    [
+     20.0,
+     0.9653
+    ]
+   ],
+   "cond": "Tj = 25 °C, MAXIMUM values (no 25 °C typical curve is published)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 9 Forward voltage drop versus forward current (log IFM 0.01–100 A, VFM 0–1.0 V), Tj = 25 °C (maximum values), solid line",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.08622
+    ],
+    [
+     0.02,
+     0.1083
+    ],
+    [
+     0.05,
+     0.1421
+    ],
+    [
+     0.1,
+     0.168
+    ],
+    [
+     0.2,
+     0.1948
+    ],
+    [
+     0.3,
+     0.214
+    ],
+    [
+     0.5,
+     0.2405
+    ],
+    [
+     0.7,
+     0.2616
+    ],
+    [
+     1.0,
+     0.2842
+    ],
+    [
+     1.5,
+     0.321
+    ],
+    [
+     2.0,
+     0.3475
+    ],
+    [
+     2.5,
+     0.3736
+    ],
+    [
+     3.0,
+     0.3987
+    ],
+    [
+     4.0,
+     0.4463
+    ],
+    [
+     5.0,
+     0.4878
+    ],
+    [
+     6.0,
+     0.5249
+    ],
+    [
+     8.0,
+     0.5768
+    ],
+    [
+     10.0,
+     0.6353
+    ],
+    [
+     15.0,
+     0.7225
+    ],
+    [
+     20.0,
+     0.7772
+    ],
+    [
+     30.0,
+     0.8774
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 9 Forward voltage drop versus forward current (log IFM 0.01–100 A, VFM 0–1.0 V), Tj = 125 °C (typical values), dash-dot line",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "vf_max_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02,
+     0.1394
+    ],
+    [
+     0.05,
+     0.1729
+    ],
+    [
+     0.1,
+     0.1981
+    ],
+    [
+     0.2,
+     0.2263
+    ],
+    [
+     0.3,
+     0.2469
+    ],
+    [
+     0.5,
+     0.2746
+    ],
+    [
+     0.7,
+     0.2956
+    ],
+    [
+     1.0,
+     0.3196
+    ],
+    [
+     1.5,
+     0.3569
+    ],
+    [
+     2.0,
+     0.3848
+    ],
+    [
+     2.5,
+     0.412
+    ],
+    [
+     3.0,
+     0.4373
+    ],
+    [
+     4.0,
+     0.4878
+    ],
+    [
+     5.0,
+     0.5342
+    ],
+    [
+     6.0,
+     0.5696
+    ],
+    [
+     8.0,
+     0.6283
+    ],
+    [
+     10.0,
+     0.673
+    ],
+    [
+     15.0,
+     0.7563
+    ],
+    [
+     20.0,
+     0.8137
+    ],
+    [
+     30.0,
+     0.9111
+    ]
+   ],
+   "cond": "Tj = 125 °C, maximum",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 9 Forward voltage drop versus forward current (log IFM 0.01–100 A, VFM 0–1.0 V), Tj = 125 °C (maximum values), dotted line",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     3.822
+    ],
+    [
+     5.0,
+     5.032
+    ],
+    [
+     10.0,
+     6.997
+    ],
+    [
+     15.0,
+     8.725
+    ],
+    [
+     20.0,
+     11.17
+    ],
+    [
+     25.0,
+     13.93
+    ],
+    [
+     30.0,
+     17.77
+    ],
+    [
+     35.0,
+     23.98
+    ],
+    [
+     39.9,
+     34.14
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 7 Reverse leakage current versus reverse voltage applied, typical (log IR 1E-03–1E+02 mA converted to uA, VR 0–40 V), Tj = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     869.2
+    ],
+    [
+     5.0,
+     1086.0
+    ],
+    [
+     10.0,
+     1389.0
+    ],
+    [
+     15.0,
+     1642.0
+    ],
+    [
+     20.0,
+     1929.0
+    ],
+    [
+     25.0,
+     2279.0
+    ],
+    [
+     30.0,
+     2688.0
+    ],
+    [
+     35.0,
+     3341.0
+    ],
+    [
+     39.9,
+     4250.0
+    ]
+   ],
+   "cond": "Tj = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 7 Reverse leakage current versus reverse voltage applied, typical (log IR 1E-03–1E+02 mA converted to uA, VR 0–40 V), Tj = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     3727.0
+    ],
+    [
+     5.0,
+     4633.0
+    ],
+    [
+     10.0,
+     5629.0
+    ],
+    [
+     15.0,
+     6630.0
+    ],
+    [
+     20.0,
+     7817.0
+    ],
+    [
+     25.0,
+     8963.0
+    ],
+    [
+     30.0,
+     10570.0
+    ],
+    [
+     35.0,
+     12800.0
+    ],
+    [
+     39.9,
+     15870.0
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 7 Reverse leakage current versus reverse voltage applied, typical (log IR 1E-03–1E+02 mA converted to uA, VR 0–40 V), Tj = 125 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.01,
+     355.2
+    ],
+    [
+     1.5,
+     296.7
+    ],
+    [
+     2.0,
+     261.5
+    ],
+    [
+     3.0,
+     216.6
+    ],
+    [
+     4.0,
+     190.7
+    ],
+    [
+     5.0,
+     173.0
+    ],
+    [
+     7.0,
+     149.2
+    ],
+    [
+     10.0,
+     127.0
+    ],
+    [
+     15.0,
+     105.6
+    ],
+    [
+     20.0,
+     92.68
+    ],
+    [
+     25.0,
+     83.92
+    ],
+    [
+     30.0,
+     77.7
+    ],
+    [
+     35.0,
+     72.81
+    ],
+    [
+     39.5,
+     68.85
+    ]
+   ],
+   "cond": "F = 1 MHz, VOSC = 30 mVRMS, Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 8 (log VR 1–100 V, log C 10–1000 pF; curve drawn from 1 V)",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  },
+  "rth_ja_vs_copper": {
+   "x": "copper_mm2",
+   "y": "rth_ja_K_W",
+   "points": [
+    [
+     10.0,
+     139.8
+    ],
+    [
+     20.0,
+     127.3
+    ],
+    [
+     30.0,
+     118.6
+    ],
+    [
+     50.0,
+     105.2
+    ],
+    [
+     75.0,
+     95.41
+    ],
+    [
+     100.0,
+     90.02
+    ],
+    [
+     150.0,
+     82.59
+    ],
+    [
+     200.0,
+     78.68
+    ],
+    [
+     250.0,
+     76.33
+    ],
+    [
+     300.0,
+     74.41
+    ],
+    [
+     350.0,
+     72.85
+    ],
+    [
+     400.0,
+     71.56
+    ],
+    [
+     450.0,
+     70.36
+    ]
+   ],
+   "cond": "SMC on FR4 epoxy board, 35 um copper; x = copper area under each lead, read in cm² and converted to mm²",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 11 Thermal resistance junction to ambient versus copper surface under each lead (SMC), x 0–5 cm²",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg; dashed curves from the dash centroids), axes calibrated on the grid lines: about ±2 mV in VF, ±1 % in log-axis values, ±1 °C/W"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "vf_typ_25C",
+   "reason": "No 25 °C typical forward curve or table value; Figure 9 gives 25 °C maximum values only, so curves.vf_vs_if holds the maximum curve."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No ST model file was located: the st.com product pages are dynamic (an earlier product-page fetch on this host failed) and a web search found no direct model link."
+  }
+ ],
+ "notes": [
+  "Figure 9 agrees with Table 3: 125 °C typical 0.399 V at 3 A (0.40) and 0.525 V at 6 A (0.52); 125 °C maximum 0.437 V at 3 A (0.44) and 0.570 V at 6 A (0.58); 25 °C maximum 0.500 V at 3 A (0.50) but 0.592 V at 6 A against 0.62 in the table.",
+  "The product summary VF(typ.) 0.40 V is the 125 °C, 3 A typical.",
+  "Figure 7 typical leakage at 39.9 V: 34 uA (25 °C), 4.3 mA (100 °C), 15.9 mA (125 °C, table typ 16 mA).",
+  "Figure 2 (not digitized) derates IF(AV) against ambient for the SMC at Rth(j-a) = Rth(j-l) and at 75 °C/W.",
+  "ST loss equation P = 0.30 × IF(AV) + 0.047 × IF²(RMS) is the straight line through the 125 °C maximum table values (0.44 V at 3 A, 0.58 V at 6 A, computed here: 0.30 + 0.047 × 3 = 0.441, 0.30 + 0.047 × 6 = 0.582). The 0.5–3 A fit to the 125 °C maximum curve has a lower knee and steeper slope (0.252 V + 0.064 ohm); both give 0.44 V at 3 A."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C167445",
+   "library": "extended",
+   "count": 3584,
+   "url": "https://jlcpcb.com/partdetail/C167445",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

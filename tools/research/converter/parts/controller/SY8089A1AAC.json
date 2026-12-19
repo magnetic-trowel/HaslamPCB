@@ -1,0 +1,858 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY8089A1AAC",
+ "manufacturer": "Silergy",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SY8089A1: 2.5-5.5 V input, 2 A synchronous buck with integrated 130 mohm top and 85 mohm bottom FETs, 1.5 MHz, internally compensated, VREF 0.591/0.600/0.609 V, 3.5 A minimum top-FET peak current limit, 60 ns minimum on-time, 100 % duty dropout, 50 uA quiescent, 1 ms internal soft start, hiccup short-circuit protection (190 Hz, 50 %), LX output discharge. SOT23-5.",
+ "family": "SY8089A1 (AN_SY8089A1; SY8089AAAC, SY8089AAC and SY8089E1AAC are other Silergy parts with their own datasheets, not covered)",
+ "variants": [
+  {
+   "mpn": "SY8089A1AAC",
+   "note": "SOT23-5, top mark qHxyz (x year, y week, z lot); the only ordering number listed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ca32da5d5c125881791fee9f2de17c1.pdf?productCode=C479074",
+   "revision": "AN_SY8089A1 Rev. 0.0 \"Advanced Design Specification\" (Silergy, 10 pages, copyright 2018; PDF created 2018-08-27)",
+   "retrieved": "2026-12-18",
+   "sha256": "8587214d50cc945ae8bfa57439a47c50f9fb38f83f52eb1b8088e94c84e6d171",
+   "note": "LCSC mirror linked from the C479074 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2001171834_Silergy-Corp-SY8089A1AAC_C479074.pdf, sha256 a27d48e16f1040c71830779ceb5b567a60d0a65fe586fbef4e886e2100501855). Not fetched from www.silergy.com, whose product pages for the other SY8xxx parts in this batch returned \"Can not show this product info.\""
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C479074",
+   "revision": "JLCPCB assembly parts library search \"SY8089\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "929d9954e845ff689e9281568eb4c3fb63b4551e0ecb952c257db3237da29bd5",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-5 (body 2.80-3.10 x 1.50-1.70 mm, lead span 2.70-3.00 mm, 1.10-1.30 mm height, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.95,
+   1.3
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "LX",
+   "4": "IN",
+   "5": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    -0.95,
+    1.0,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.95 and 1.30 max height (p. 9 package outline). Lands from p. 9 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch, 1.90 mm between the two pads of the pin 4/5 row, rows 2.40 mm apart centre to centre. Pins from the p. 2 pinout (EN 1, GND 2, LX 3 on one side; IN 4 opposite LX, FB 5 opposite EN)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "input voltage range; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Recommended Operating Conditions p. 3"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "supply input",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "lx_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "LX DC; tested down to -3 V and up to +7 V for < 40 ns",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3 and footnotes (*1), (*2)"
+  },
+  "uvlo_V": {
+   "max": 2.5,
+   "cond": "input UVLO threshold (direction not stated); VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 150,
+   "cond": "VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 50,
+   "max": 70,
+   "cond": "VFB = 105 % of VREF (not switching); VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "IOUT 0.5 A, CCM; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C (+/-1.5 %, 25 C only)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "lx_discharge_ohm": {
+   "typ": 50,
+   "cond": "LX node discharge resistance (output auto discharge)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130,
+   "cond": "top FET RON; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 85,
+   "cond": "bottom FET RON; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN input high",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN input low",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 60,
+   "cond": "minimum on time; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "duty_max_pct": {
+   "min": 100,
+   "cond": "maximum duty cycle (100 % dropout operation)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "turn_on_delay_us": {
+   "typ": 350,
+   "cond": "from EN high to LX start switching",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "internal soft-start time",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "clock_kHz": {
+   "typ": 1500,
+   "cond": "switching frequency, IOUT 0.5 A, CCM; VIN 5 V, VOUT 1.8 V, L 1.0 uH, COUT 10 uF, TA 25 C; typical only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "cond": "top FET current limit (peak; the high-side FET turns off when its current exceeds the threshold); minimum only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; OCP and SCP Protection Method p. 7",
+   "type": "peak"
+  },
+  "uvp_threshold_pct": {
+   "typ": 50,
+   "cond": "output UVP: hiccup when VOUT falls below 50 % of regulation",
+   "src": "ds",
+   "loc": "OCP and SCP Protection Method pp. 7-8",
+   "method": "text"
+  },
+  "hiccup_frequency_Hz": {
+   "typ": 190,
+   "cond": "hiccup repetition frequency (duty 50 %)",
+   "src": "ds",
+   "loc": "OCP and SCP Protection Method p. 8",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "thermal shutdown temperature",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "thermal shutdown hysteresis",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "recommended junction temperature range -40 to 125 C",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "absolute maximum junction temperature range",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "ambient temperature range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 120,
+   "cond": "natural convection, TA 25 C, Silergy 2-layer 2 oz evaluation board (Note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3, Note 2 p. 4"
+  },
+  "theta_jc_K_W": {
+   "typ": 20,
+   "cond": "pin 3 (LX) taken as the case (Note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3, Note 2 p. 4"
+  },
+  "power_dissipation_W": {
+   "max": 0.83,
+   "cond": "PD at TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "inductor_uH": {
+   "min": 0.47,
+   "typ": 1.0,
+   "max": 2.2,
+   "cond": "recommended for VOUT 1.2/1.8/3.3 V (\"recommended for most applications\"); 0.47 and 2.2 uH also allowed with 10-44 uF COUT",
+   "src": "ds",
+   "loc": "Inductor and COUT Selection Table p. 1",
+   "method": "text"
+  },
+  "inductor_dcr_mohm": {
+   "max": 30,
+   "cond": "desirable inductor DCR for good efficiency",
+   "src": "ds",
+   "loc": "Output Inductor L item 3 p. 7",
+   "method": "text"
+  },
+  "cin_uF": {
+   "min": 10,
+   "cond": "X5R or better, 6.3 V rating, greater than 10 uF",
+   "src": "ds",
+   "loc": "Input Capacitor CIN p. 7",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 10,
+   "cond": "X5R or better, 10 V rating, greater than 10 uF; selection table lists 4.7-44 uF",
+   "src": "ds",
+   "loc": "Output Capacitor COUT p. 7; selection table p. 1",
+   "method": "text"
+  },
+  "rl_kohm": {
+   "min": 10,
+   "max": 200,
+   "cond": "recommended RL (FB to GND)",
+   "src": "ds",
+   "loc": "Feedback Resistor Dividers p. 7",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_3V3_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     82.33
+    ],
+    [
+     0.007,
+     86.74
+    ],
+    [
+     0.0132,
+     87.49
+    ],
+    [
+     0.0598,
+     89.21
+    ],
+    [
+     0.176,
+     90.25
+    ],
+    [
+     0.2705,
+     90.53
+    ],
+    [
+     0.501,
+     89.4
+    ],
+    [
+     0.6683,
+     88.2
+    ],
+    [
+     1.067,
+     84.24
+    ],
+    [
+     1.31,
+     81.81
+    ],
+    [
+     1.719,
+     77.23
+    ],
+    [
+     2.064,
+     73.59
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 1.2 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.2 V (left upper) (magenta trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_4V2_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     79.2
+    ],
+    [
+     0.0019,
+     81.26
+    ],
+    [
+     0.0037,
+     82.8
+    ],
+    [
+     0.0121,
+     84.81
+    ],
+    [
+     0.0388,
+     86.84
+    ],
+    [
+     0.2283,
+     88.98
+    ],
+    [
+     0.4098,
+     89.42
+    ],
+    [
+     0.6633,
+     88.14
+    ],
+    [
+     0.9595,
+     85.9
+    ],
+    [
+     1.492,
+     81.44
+    ],
+    [
+     2.064,
+     75.67
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 1.2 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.2 V (left upper) (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_5V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     75.08
+    ],
+    [
+     0.0023,
+     78.16
+    ],
+    [
+     0.0056,
+     80.94
+    ],
+    [
+     0.0175,
+     83.77
+    ],
+    [
+     0.0416,
+     85.4
+    ],
+    [
+     0.1911,
+     87.9
+    ],
+    [
+     0.3775,
+     88.64
+    ],
+    [
+     0.5132,
+     88.64
+    ],
+    [
+     1.049,
+     85.03
+    ],
+    [
+     1.639,
+     79.84
+    ],
+    [
+     2.064,
+     76.26
+    ]
+   ],
+   "cond": "VIN 5.0 V, VOUT 1.2 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.2 V (left upper) (green trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_3V3_1V8": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     85.37
+    ],
+    [
+     0.0027,
+     86.97
+    ],
+    [
+     0.0043,
+     87.6
+    ],
+    [
+     0.0121,
+     88.6
+    ],
+    [
+     0.0288,
+     89.54
+    ],
+    [
+     0.1214,
+     91.07
+    ],
+    [
+     0.2372,
+     92.55
+    ],
+    [
+     0.3996,
+     92.74
+    ],
+    [
+     0.6623,
+     91.24
+    ],
+    [
+     1.206,
+     86.99
+    ],
+    [
+     1.707,
+     82.45
+    ],
+    [
+     1.931,
+     79.89
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 1.8 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.8 V (right upper; also Figure 2 p. 1) (magenta trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_4V2_1V8": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     81.17
+    ],
+    [
+     0.0018,
+     82.67
+    ],
+    [
+     0.0033,
+     83.95
+    ],
+    [
+     0.0083,
+     85.37
+    ],
+    [
+     0.0351,
+     86.73
+    ],
+    [
+     0.0886,
+     87.97
+    ],
+    [
+     0.1219,
+     88.62
+    ],
+    [
+     0.2341,
+     90.53
+    ],
+    [
+     0.4545,
+     91.8
+    ],
+    [
+     0.7231,
+     90.81
+    ],
+    [
+     1.185,
+     87.92
+    ],
+    [
+     2.012,
+     81.91
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 1.8 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.8 V (right upper) (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_5V_1V8": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     75.0
+    ],
+    [
+     0.0042,
+     79.77
+    ],
+    [
+     0.0117,
+     82.16
+    ],
+    [
+     0.0431,
+     85.39
+    ],
+    [
+     0.1215,
+     87.02
+    ],
+    [
+     0.1438,
+     87.53
+    ],
+    [
+     0.2523,
+     89.52
+    ],
+    [
+     0.488,
+     90.89
+    ],
+    [
+     0.6396,
+     90.74
+    ],
+    [
+     1.041,
+     88.92
+    ],
+    [
+     1.675,
+     85.07
+    ],
+    [
+     2.03,
+     82.49
+    ]
+   ],
+   "cond": "VIN 5.0 V, VOUT 1.8 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 1.8 V (right upper) (green trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_4V2_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     85.05
+    ],
+    [
+     0.0043,
+     88.13
+    ],
+    [
+     0.0291,
+     90.44
+    ],
+    [
+     0.0716,
+     91.83
+    ],
+    [
+     0.1296,
+     94.75
+    ],
+    [
+     0.2788,
+     96.15
+    ],
+    [
+     0.4604,
+     95.86
+    ],
+    [
+     0.7631,
+     94.79
+    ],
+    [
+     1.393,
+     91.86
+    ],
+    [
+     2.011,
+     88.88
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 3.3 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 3.3 V (left lower) (magenta trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_5V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     80.69
+    ],
+    [
+     0.0049,
+     83.91
+    ],
+    [
+     0.0112,
+     84.78
+    ],
+    [
+     0.0346,
+     86.0
+    ],
+    [
+     0.0848,
+     87.29
+    ],
+    [
+     0.1294,
+     90.44
+    ],
+    [
+     0.2294,
+     93.5
+    ],
+    [
+     0.4138,
+     94.87
+    ],
+    [
+     0.6626,
+     94.54
+    ],
+    [
+     1.373,
+     92.01
+    ],
+    [
+     2.011,
+     88.88
+    ]
+   ],
+   "cond": "VIN 5.0 V, VOUT 3.3 V, TA 25 C assumed; Figure 1 circuit (L 1.0 uH) assumed, inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Output Current, VOUT 3.3 V (left lower) (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x, linear y); the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed (no RT/FREQ pin); IOUT 0.5 A, CCM",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Features p. 1",
+   "check": "Typical only, no tolerance. The 1.0 uH table choice agrees with the 40 % ripple rule at 1.5 MHz (see inductor_ripple). Light-load efficiency (82-85 % at 1 mA) implies pulse skipping, but no light-load mode is described."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + RH/RL); RH = (V_OUT - 0.6 V)*RL/0.6 V; RH from VOUT to FB, RL from FB to GND (RL 10-200 k)",
+   "src": "ds",
+   "loc": "Pin Description FB p. 2; Feedback Resistor Dividers p. 7; Table 1 p. 7; Figure 1 p. 1",
+   "check": "Figure 1: RH 100 k, RL 49.9 k gives 0.6*(1 + 2.004) = 1.802 V (label 1.8 V). Table 1: 49.9 k/49.9 k gives 1.200 V; 100 k/22.1 k gives 3.315 V (+0.45 % on 3.3 V). Consistent with VREF 0.6 V."
+  },
+  "inductor_ripple": {
+   "expr": "L = V_OUT*(1 - V_OUT/V_IN,MAX)/(F_SW*I_OUT,MAX*40 %)",
+   "src": "ds",
+   "loc": "Output Inductor L item 1 p. 7",
+   "check": "1.8 V, VIN,MAX 5.5 V, 2 A, 1.5 MHz: 1.009 uH; 1.2 V: 0.782 uH; 3.3 V: 1.100 uH (computed). All near the 1.0 uH starred entry of the p. 1 selection table. Consistent."
+  },
+  "inductor_saturation": {
+   "expr": "I_SAT,MIN > I_OUT,MAX + V_OUT*(1 - V_OUT/V_IN,MAX)/(2*F_SW*L)",
+   "src": "ds",
+   "loc": "Output Inductor L item 2 p. 7",
+   "check": "1.8 V, 5.5 V, 2 A, 1.5 MHz, 1.0 uH: 2 + 0.404 = 2.40 A (computed), below the 3.5 A minimum top-FET limit."
+  },
+  "thermal": {
+   "expr": "P_D,MAX = (T_J - T_A)/theta_JA",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3",
+   "method": "computed",
+   "check": "(125 - 25)/120 = 0.833 W matches the printed PD 0.83 W, i.e. it uses the 125 C operating TJ limit, not 150 C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model in the datasheet or the LCSC listing; Silergy product pages for this batch were not publicly viewable."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "1.5 MHz typical only."
+  },
+  {
+   "key": "current_limit_A.typ_max",
+   "reason": "Top-FET current limit 3.5 A minimum only; no typical, maximum or valley/bottom-FET limit."
+  },
+  {
+   "key": "reference_V.temperature",
+   "reason": "VREF limits at 25 C only."
+  },
+  {
+   "key": "rds_on_max",
+   "reason": "Top/bottom RON are 25 C typicals with no maximum or temperature curve."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "No minimum off-time (100 % duty dropout is stated instead)."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no error-amplifier, current-sense gain or slope values. The Cff 22 pF recommendation is the only loop-shaping data."
+  },
+  {
+   "key": "light_load_mode",
+   "reason": "No PFM/PSM description or threshold although light-load efficiency curves imply pulse skipping."
+  }
+ ],
+ "notes": [
+  "Topology: synchronous buck, peak current limit on the top FET (3.5 A min), output UVP below 50 % of regulation enters hiccup at 190 Hz, 50 % duty (about 2.6 ms on, 2.6 ms off; computed). Conduction loss: I^2*(D*130 + (1 - D)*85) mohm typical at 25 C.",
+  "Thermal: thetaJA 120 C/W on a 2-layer 2 oz Silergy EVB, thetaJC 20 C/W with pin 3 (LX) as case; PD 0.83 W = (125 - 25)/120.",
+  "Minimum on-time 60 ns at 1.5 MHz gives a 9 % minimum duty, i.e. VOUT >= 0.495 V at 5.5 V in (computed); below the 0.6 V reference, so not limiting.",
+  "UVLO: maximum 2.5 V equals the 2.5 V minimum input; with 150 mV hysteresis a part at the UVLO limit may not start at exactly 2.5 V. The datasheet does not state whether 2.5 V is the rising threshold.",
+  "Datasheet is an \"Advanced Design Specification\" Rev. 0.0: every electrical row except VIN, UVLO, IQ, ISHDN, VREF, EN and the current limit is typical-only.",
+  "Efficiency curves were digitized at the plotted vertices; the 1.2 V and 1.8 V curves fall to 73.6-82.5 % at 2 A, the 3.3 V curves peak at 96.2 % (4.2 V in, 0.28 A).",
+  "Layout (p. 8): CIN next to IN/GND, minimal LX copper, RH/RL/FB trace away from LX, large GND copper; 1 Mohm EN pull-down if the driver is high-impedance in shutdown."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C479074",
+   "library": "extended",
+   "count": 72793,
+   "url": "https://jlcpcb.com/partdetail/C479074",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

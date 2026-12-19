@@ -75,6 +75,47 @@ class PartLib(unittest.TestCase):
         r['gaps'] = []
         self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
 
+    def test_stock(self):
+        base = fix(example())
+        good = dict(distributor='JLCPCB',part='C97253',library='extended',count=39267,
+                    url='https://jlcpcb.com/partdetail/C97253',retrieved='2026-12-18')
+        r = deepcopy(base)
+        r['stock'] = [good]
+        self.assertEqual(partlib.check(r),[])
+        for field,value in (('library','cheap'),('distributor','shop'),('url','http://x'),
+                            ('retrieved','today'),('count',-1),('count',1.5),('colour','red')):
+            r = deepcopy(base)
+            r['stock'] = [dict(good,**{field:value})]
+            self.assertTrue(partlib.check(r),field)
+
+    def test_index(self):
+        r = fix(example())
+        r['params']['inductance_uH'] = dict(typ=10.,cond='',src='ds',loc='t')
+        text = partlib.index([r])
+        self.assertIn('### Inductors (1)',text)
+        row = next(l for l in text.splitlines() if l.startswith('| `TEST-1/X`'))
+        self.assertIn('| 10 |',row)
+        self.assertIn('| –/31.5/34.7 |',row)
+        recs = list(partlib.records().values())
+        self.assertEqual(partlib.index(recs).count('\n| `'),len(recs))
+        width = None
+        for line in partlib.index(recs).splitlines():
+            if line.startswith('| MPN'):
+                width = line.count('|')
+            elif line.startswith('|'):
+                self.assertEqual(line.count('|'),width,line)
+
+    def test_topology(self):
+        for summary,kind in (
+                ('4.5-28 V input, 3 A synchronous buck converter with integrated switches','sync buck'),
+                ('2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated switch','async boost'),
+                ('18 V, 5 A monolithic four-switch buck-boost converter','sync buck-boost'),
+                ('Asynchronous boost/SEPIC/inverting current-mode converter with internal switch','async boost/SEPIC/inverting'),
+                ('3-20 V input synchronous buck controller, voltage mode','sync buck controller'),
+                ('4-36 V input, 2.5 A non-synchronous step-down regulator with internal P-channel DMOS','async buck'),
+                ('3-40 V input bipolar DC-DC converter control circuit, buck/boost/inverting','async buck/boost/inverting')):
+            self.assertEqual(partlib.topology(summary),kind,summary)
+
     def test_duplicate_keys_and_nan_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'x.json'

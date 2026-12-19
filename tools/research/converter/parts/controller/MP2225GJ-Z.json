@@ -1,0 +1,3616 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2225GJ-Z",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2225: 4.5-18 V input, 5 A synchronous buck, 47/18 mohm, fixed 500 kHz (380-580 over TJ) peak-current mode, sync 0.2-2 MHz on EN/SYNC, AAM light-load mode, internal compensation, VFB 0.600 V +/-1 % (25 C), ILIMIT 6.5 A min, tON(min) 50 ns, 2.4 ms soft start, hiccup OCP, TSOT23-8.",
+ "family": "MP2225GJ (TSOT23-8, top mark AFR + year code); -Z tape and reel.",
+ "variants": [
+  {
+   "mpn": "MP2225GJ-Z",
+   "note": "TSOT23-8; JLC C133066"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586205124830375936-C133066.pdf",
+   "revision": "MP2225 Rev. 1.01, 4/13/2016",
+   "retrieved": "2026-12-18",
+   "sha256": "23611650c3dd8a4500ef1bbe17b56c0906c4bf8966ce39c66ed6740c60182038",
+   "note": "JLCPCB-hosted copy linked from the C133066 listing (signed expiring link; object path given without the signature). JLC also names https://www.lcsc.com/datasheet/lcsc_datasheet_2403151708_Monolithic-Power-Systems-MP2225GJ-Z_C133066.pdf (not fetched). No NRND watermark."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C133066",
+   "revision": "JLCPCB assembly parts library search \"MP2225\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "c598333c7279f344f82beaf209b9055bd557cdffa572c7e78b7e35feb05223e4",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-8 (JEDEC MO-193 variation BA), no exposed pad",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "BST",
+   "6": "EN/SYNC",
+   "7": "VCC",
+   "8": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.975,
+    1.2,
+    0.4
+   ],
+   [
+    2,
+    -1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    3,
+    -1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    4,
+    -1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    5,
+    1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    6,
+    1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    7,
+    1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    8,
+    1.3,
+    -0.975,
+    1.2,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 20 Package Information TSOT23-8: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.20-0.40, pitch 0.65 BSC. Recommended Land Pattern: pads 0.40 MAX wide (lands use the max) x 1.20 typ long, 0.65 pitch, rows 2.60 typ (pad centres taken at +/-1.30, as in the other MPS TSOT23 records). Pin map p. 2. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "VSW DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings",
+   "note": "upper limit is VIN + 0.3 V"
+  },
+  "sw_transient_abs_max_V": {
+   "min": -5,
+   "max": 23,
+   "cond": "VSW for < 10 ns",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "max": 5.5,
+   "cond": "VBST up to VSW + 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "other_pins_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "all other pins (Note 2: EN see p. 12)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "en_clamp_V": {
+   "typ": 5.6,
+   "cond": "internal series Zener on EN/SYNC; drive EN directly only up to 5 V",
+   "src": "ds",
+   "loc": "p. 12 Enable/SYNC Control, Figure 3",
+   "method": "text"
+  },
+  "en_pullup_current_max_uA": {
+   "max": 100,
+   "cond": "EN/SYNC current through a pull-up from VIN; RPULLUP >= (VIN - 5.6 V)/100 uA (64 kohm at 12 V)",
+   "src": "ds",
+   "loc": "p. 12 Enable/SYNC Control",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "0.6 V to VIN x DMAX",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "output_current_A": {
+   "max": 5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Description",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Feedback Voltage VFB (594/600/606 mV)"
+  },
+  "reference_overtemp_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Feedback Voltage VFB (591/600/609 mV)"
+  },
+  "fb_current_nA": {
+   "typ": 10,
+   "max": 50,
+   "cond": "VFB 620 mV",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 47,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), HS Switch-On Resistance"
+  },
+  "switch_low_side_mohm": {
+   "typ": 18,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), LS Switch-On Resistance"
+  },
+  "switch_leakage_uA": {
+   "max": 1,
+   "cond": "VEN 0 V, VSW 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Switch Leakage"
+  },
+  "current_limit_A": {
+   "min": 6.5,
+   "typ": 9,
+   "cond": "under 40 % duty cycle (Note 7: guaranteed by engineering sample characterization)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Current Limit ILIMIT",
+   "type": "peak",
+   "note": "cycle-by-cycle; p. 6 curves read 9.15 A at 40 % duty (25 C) and 9.83 A at 25 C with the output shorted"
+  },
+  "clock_kHz": {
+   "min": 380,
+   "typ": 500,
+   "max": 580,
+   "cond": "VFB 0.48 V, VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Oscillator Frequency FSW"
+  },
+  "clock_foldback_ratio": {
+   "typ": 0.56,
+   "cond": "VFB < 300 mV (fraction of FSW); p. 10 FB pin: fold-back below VFB 480 mV",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Fold-Back Frequency FFB"
+  },
+  "sync_kHz": {
+   "min": 200,
+   "max": 2000,
+   "cond": "external clock on EN/SYNC; high level > 250 ns, low level > 100 ns",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Sync Frequency Range FSYNC; p. 13"
+  },
+  "duty_max_pct": {
+   "min": 90,
+   "typ": 95,
+   "cond": "VFB 500 mV",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Maximum Duty Cycle DMAX"
+  },
+  "on_time_min_ns": {
+   "typ": 50,
+   "cond": "Note 8: guaranteed by design",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Minimum On Time TON_MIN"
+  },
+  "en_rising_V": {
+   "min": 1.15,
+   "typ": 1.4,
+   "max": 1.65,
+   "cond": "VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), EN Rising Threshold"
+  },
+  "en_hysteresis_mV": {
+   "typ": 160,
+   "cond": "VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), EN Hysteresis"
+  },
+  "en_current_uA": {
+   "typ": 1.85,
+   "cond": "VEN 2 V (0 at VEN 0 V); internal 1 Mohm EN/SYNC to GND",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), EN Input Current; p. 12"
+  },
+  "en_turnoff_delay_us": {
+   "min": 5,
+   "typ": 10,
+   "cond": "VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), EN Turn-Off Delay"
+  },
+  "uvlo_rising_V": {
+   "min": 3.85,
+   "typ": 4.1,
+   "max": 4.35,
+   "cond": "VIN under-voltage lockout rising (the comparator monitors VCC, p. 13)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), VIN Under-Voltage Lockout Threshold-Rising"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 735,
+   "cond": "VIN 12 V, TJ -40 to 125 C (Note 6: not tested in production, guaranteed by over-temperature correlation), typ at 25 C; p. 13 gives falling threshold 3.4 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), VIN Under-Voltage Lockout Threshold-Hysteresis"
+  },
+  "bst_uvlo_rising_V": {
+   "typ": 2.6,
+   "cond": "floating driver UVLO, hysteresis 350 mV",
+   "src": "ds",
+   "loc": "p. 13 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "soft_start_ms": {
+   "typ": 2.4,
+   "cond": "10 % to 90 % output voltage",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Soft-Start Time TSS"
+  },
+  "uvp_threshold_pct": {
+   "typ": 30,
+   "cond": "hiccup when FB drops below the UV threshold, \"typically 30% of the reference\"",
+   "src": "ds",
+   "loc": "p. 13 Over-Current-Protection and Hiccup",
+   "method": "text"
+  },
+  "light_load_peak_A": {
+   "typ": 0.8,
+   "cond": "AAM power-save mode: inductor peak current under light load \"fairly 800mA\" (VAAM fixed internally)",
+   "src": "ds",
+   "loc": "p. 12 AAM Operation",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "Note 8: guaranteed by design",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Thermal Shutdown TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "Note 8; p. 13 restart below about 130 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Thermal Hysteresis"
+  },
+  "shutdown_uA": {
+   "max": 3,
+   "cond": "VEN 0 V, over TJ -40 to 125 C (1 uA max at TJ 25 C)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Supply Current (Shutdown) IIN"
+  },
+  "quiescent_uA": {
+   "typ": 320,
+   "max": 400,
+   "cond": "VEN 2 V, VFB 0.7 V (not switching)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN 12 V, TJ -40 to +125 C, typ at TJ 25 C), Supply Current (Quiescent) IQ"
+  },
+  "vcc_cap_uF": {
+   "min": 0.1,
+   "max": 0.22,
+   "cond": "VCC bias decoupling",
+   "src": "ds",
+   "loc": "p. 10 Pin Functions VCC",
+   "method": "text"
+  },
+  "bst_cap_uF": {
+   "min": 0.1,
+   "max": 1,
+   "cond": "BST to SW",
+   "src": "ds",
+   "loc": "p. 15 External Bootstrap Diode",
+   "method": "text"
+  },
+  "input_cap_uF": {
+   "typ": 22,
+   "cond": "X5R/X7R ceramic \"for most applications\"",
+   "src": "ds",
+   "loc": "p. 14 Selecting the Input Capacitor",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "min": 1,
+   "max": 10,
+   "cond": "DC rating at least 25 % above maximum load; DCR < 15 mohm for highest efficiency",
+   "src": "ds",
+   "loc": "p. 14 Selecting the Inductor",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "Operating Junction Temp. -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "TSOT23-8 on JESD51-7 four-layer PCB (Note 5)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 55,
+   "cond": "TSOT23-8 (Note 5)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 1.25,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  }
+ },
+ "curves": {
+  "efficiency_vs_iout_6V5_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01015,
+     80.35
+    ],
+    [
+     0.0154,
+     83.5
+    ],
+    [
+     0.02396,
+     86.9
+    ],
+    [
+     0.02988,
+     88.47
+    ],
+    [
+     0.03637,
+     90.05
+    ],
+    [
+     0.04427,
+     91.36
+    ],
+    [
+     0.0513,
+     92.14
+    ],
+    [
+     0.05798,
+     92.66
+    ],
+    [
+     0.07599,
+     92.66
+    ],
+    [
+     0.08806,
+     92.14
+    ],
+    [
+     0.10204,
+     92.14
+    ],
+    [
+     0.12115,
+     92.66
+    ],
+    [
+     0.14745,
+     93.45
+    ],
+    [
+     0.17517,
+     94.24
+    ],
+    [
+     0.20286,
+     94.76
+    ],
+    [
+     0.22944,
+     95.02
+    ],
+    [
+     0.25313,
+     95.28
+    ],
+    [
+     0.30052,
+     95.55
+    ],
+    [
+     0.40354,
+     96.59
+    ],
+    [
+     0.42385,
+     96.59
+    ],
+    [
+     0.4452,
+     96.86
+    ],
+    [
+     0.55517,
+     96.86
+    ],
+    [
+     0.6279,
+     97.12
+    ],
+    [
+     0.72761,
+     97.38
+    ],
+    [
+     1.1044,
+     97.38
+    ],
+    [
+     1.2184,
+     97.12
+    ],
+    [
+     1.378,
+     97.12
+    ],
+    [
+     1.5202,
+     96.86
+    ],
+    [
+     2.0414,
+     96.34
+    ],
+    [
+     2.3074,
+     96.07
+    ],
+    [
+     2.5456,
+     95.55
+    ],
+    [
+     3.0241,
+     94.76
+    ],
+    [
+     3.5043,
+     94.24
+    ],
+    [
+     3.7711,
+     93.72
+    ],
+    [
+     4.0607,
+     92.93
+    ],
+    [
+     4.3699,
+     92.41
+    ],
+    [
+     4.59,
+     91.62
+    ],
+    [
+     4.8211,
+     90.83
+    ],
+    [
+     5.0638,
+     89.78
+    ]
+   ],
+   "cond": "VIN 6.5 V, VOUT 5 V, L 4.7 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_12V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01015,
+     71.7
+    ],
+    [
+     0.0154,
+     75.37
+    ],
+    [
+     0.02988,
+     80.88
+    ],
+    [
+     0.03637,
+     82.45
+    ],
+    [
+     0.04427,
+     83.76
+    ],
+    [
+     0.0513,
+     84.81
+    ],
+    [
+     0.05659,
+     85.33
+    ],
+    [
+     0.06401,
+     85.85
+    ],
+    [
+     0.08806,
+     85.85
+    ],
+    [
+     0.10204,
+     86.12
+    ],
+    [
+     0.12115,
+     86.64
+    ],
+    [
+     0.14745,
+     87.43
+    ],
+    [
+     0.17517,
+     88.21
+    ],
+    [
+     0.20286,
+     88.74
+    ],
+    [
+     0.22944,
+     89.26
+    ],
+    [
+     0.25313,
+     89.78
+    ],
+    [
+     0.30052,
+     90.57
+    ],
+    [
+     0.34824,
+     91.09
+    ],
+    [
+     0.40354,
+     91.36
+    ],
+    [
+     0.46761,
+     91.36
+    ],
+    [
+     0.50352,
+     91.62
+    ],
+    [
+     0.55517,
+     92.14
+    ],
+    [
+     0.6279,
+     92.66
+    ],
+    [
+     0.72761,
+     93.19
+    ],
+    [
+     0.80272,
+     93.72
+    ],
+    [
+     0.86384,
+     93.97
+    ],
+    [
+     0.90789,
+     93.97
+    ],
+    [
+     0.95303,
+     94.24
+    ],
+    [
+     1.001,
+     94.24
+    ],
+    [
+     1.2184,
+     94.76
+    ],
+    [
+     1.378,
+     95.02
+    ],
+    [
+     1.5202,
+     95.28
+    ],
+    [
+     2.3074,
+     95.28
+    ],
+    [
+     2.5456,
+     95.02
+    ],
+    [
+     3.0241,
+     94.5
+    ],
+    [
+     4.0607,
+     93.45
+    ],
+    [
+     4.59,
+     92.66
+    ],
+    [
+     5.0638,
+     91.88
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, L 4.7 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_18V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01015,
+     63.58
+    ],
+    [
+     0.0154,
+     67.25
+    ],
+    [
+     0.02396,
+     71.44
+    ],
+    [
+     0.02988,
+     73.28
+    ],
+    [
+     0.04427,
+     76.42
+    ],
+    [
+     0.0513,
+     77.73
+    ],
+    [
+     0.05659,
+     78.52
+    ],
+    [
+     0.06401,
+     79.04
+    ],
+    [
+     0.07599,
+     79.83
+    ],
+    [
+     0.10204,
+     80.88
+    ],
+    [
+     0.12115,
+     81.66
+    ],
+    [
+     0.14745,
+     82.45
+    ],
+    [
+     0.17517,
+     83.24
+    ],
+    [
+     0.20286,
+     84.02
+    ],
+    [
+     0.22944,
+     84.81
+    ],
+    [
+     0.25313,
+     85.33
+    ],
+    [
+     0.30052,
+     86.64
+    ],
+    [
+     0.34824,
+     87.43
+    ],
+    [
+     0.40354,
+     87.95
+    ],
+    [
+     0.4452,
+     88.21
+    ],
+    [
+     0.46761,
+     88.21
+    ],
+    [
+     0.50352,
+     88.47
+    ],
+    [
+     0.55517,
+     88.74
+    ],
+    [
+     0.6279,
+     89.26
+    ],
+    [
+     0.72761,
+     89.52
+    ],
+    [
+     0.80272,
+     90.05
+    ],
+    [
+     0.86384,
+     90.57
+    ],
+    [
+     0.90789,
+     90.83
+    ],
+    [
+     0.93018,
+     91.36
+    ],
+    [
+     1.001,
+     91.62
+    ],
+    [
+     1.1044,
+     91.88
+    ],
+    [
+     1.2184,
+     92.41
+    ],
+    [
+     1.378,
+     92.66
+    ],
+    [
+     1.5202,
+     92.93
+    ],
+    [
+     1.7616,
+     93.45
+    ],
+    [
+     2.0414,
+     93.72
+    ],
+    [
+     2.5456,
+     93.72
+    ],
+    [
+     3.0241,
+     93.45
+    ],
+    [
+     3.5043,
+     93.19
+    ],
+    [
+     4.0607,
+     92.66
+    ],
+    [
+     4.59,
+     92.14
+    ],
+    [
+     5.0638,
+     91.36
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 5 V, L 4.7 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_5V_3V3": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01013,
+     79.85
+    ],
+    [
+     0.01255,
+     81.43
+    ],
+    [
+     0.04302,
+     91.19
+    ],
+    [
+     0.05077,
+     92.24
+    ],
+    [
+     0.05715,
+     92.77
+    ],
+    [
+     0.07417,
+     92.77
+    ],
+    [
+     0.08758,
+     92.24
+    ],
+    [
+     0.09402,
+     91.98
+    ],
+    [
+     0.10093,
+     91.98
+    ],
+    [
+     0.12196,
+     92.24
+    ],
+    [
+     0.14401,
+     92.5
+    ],
+    [
+     0.17401,
+     93.03
+    ],
+    [
+     0.20066,
+     93.3
+    ],
+    [
+     0.22585,
+     93.56
+    ],
+    [
+     0.2542,
+     93.82
+    ],
+    [
+     0.30016,
+     94.35
+    ],
+    [
+     0.39891,
+     94.88
+    ],
+    [
+     0.41824,
+     95.14
+    ],
+    [
+     0.4385,
+     95.41
+    ],
+    [
+     0.45974,
+     95.41
+    ],
+    [
+     0.49355,
+     95.67
+    ],
+    [
+     0.54285,
+     95.93
+    ],
+    [
+     0.62562,
+     95.93
+    ],
+    [
+     0.72102,
+     96.19
+    ],
+    [
+     1.0792,
+     96.19
+    ],
+    [
+     1.1863,
+     95.93
+    ],
+    [
+     1.3352,
+     95.93
+    ],
+    [
+     1.4677,
+     95.67
+    ],
+    [
+     1.9506,
+     95.14
+    ],
+    [
+     2.4726,
+     94.08
+    ],
+    [
+     2.7179,
+     93.82
+    ],
+    [
+     2.9178,
+     93.3
+    ],
+    [
+     3.4453,
+     92.24
+    ],
+    [
+     3.6986,
+     91.72
+    ],
+    [
+     3.9706,
+     90.93
+    ],
+    [
+     4.3646,
+     88.82
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V, L 3.3 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 3.3 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_12V_3V3": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01013,
+     67.2
+    ],
+    [
+     0.02945,
+     76.43
+    ],
+    [
+     0.03644,
+     78.0
+    ],
+    [
+     0.04302,
+     79.59
+    ],
+    [
+     0.05077,
+     80.64
+    ],
+    [
+     0.05715,
+     81.43
+    ],
+    [
+     0.06285,
+     81.69
+    ],
+    [
+     0.07417,
+     82.49
+    ],
+    [
+     0.08758,
+     82.75
+    ],
+    [
+     0.10093,
+     83.02
+    ],
+    [
+     0.12196,
+     83.54
+    ],
+    [
+     0.14401,
+     84.07
+    ],
+    [
+     0.17401,
+     84.34
+    ],
+    [
+     0.20066,
+     84.86
+    ],
+    [
+     0.22585,
+     85.39
+    ],
+    [
+     0.2542,
+     86.18
+    ],
+    [
+     0.27306,
+     86.7
+    ],
+    [
+     0.30016,
+     87.23
+    ],
+    [
+     0.39891,
+     88.29
+    ],
+    [
+     0.4385,
+     88.55
+    ],
+    [
+     0.45974,
+     88.82
+    ],
+    [
+     0.49355,
+     89.08
+    ],
+    [
+     0.54285,
+     89.61
+    ],
+    [
+     0.62562,
+     89.87
+    ],
+    [
+     0.72102,
+     90.39
+    ],
+    [
+     0.79304,
+     90.93
+    ],
+    [
+     0.85136,
+     91.19
+    ],
+    [
+     0.8926,
+     91.45
+    ],
+    [
+     0.91397,
+     91.72
+    ],
+    [
+     0.98118,
+     91.98
+    ],
+    [
+     1.1863,
+     92.5
+    ],
+    [
+     1.3352,
+     92.77
+    ],
+    [
+     1.4677,
+     93.03
+    ],
+    [
+     1.6925,
+     93.3
+    ],
+    [
+     2.1955,
+     93.3
+    ],
+    [
+     2.4726,
+     93.03
+    ],
+    [
+     2.7179,
+     93.03
+    ],
+    [
+     2.9178,
+     92.77
+    ],
+    [
+     3.4453,
+     92.24
+    ],
+    [
+     3.9706,
+     91.72
+    ],
+    [
+     4.163,
+     91.19
+    ],
+    [
+     4.3646,
+     90.66
+    ],
+    [
+     4.9155,
+     89.61
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, L 3.3 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 3.3 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_18V_3V3": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01013,
+     59.82
+    ],
+    [
+     0.02945,
+     69.05
+    ],
+    [
+     0.03644,
+     70.63
+    ],
+    [
+     0.04302,
+     71.94
+    ],
+    [
+     0.05077,
+     73.26
+    ],
+    [
+     0.06285,
+     74.84
+    ],
+    [
+     0.07595,
+     75.63
+    ],
+    [
+     0.08758,
+     76.43
+    ],
+    [
+     0.10093,
+     76.95
+    ],
+    [
+     0.12196,
+     77.74
+    ],
+    [
+     0.14401,
+     78.27
+    ],
+    [
+     0.17401,
+     78.8
+    ],
+    [
+     0.20066,
+     79.33
+    ],
+    [
+     0.22585,
+     80.12
+    ],
+    [
+     0.2542,
+     80.91
+    ],
+    [
+     0.27306,
+     81.69
+    ],
+    [
+     0.30016,
+     82.49
+    ],
+    [
+     0.34613,
+     83.54
+    ],
+    [
+     0.39891,
+     84.34
+    ],
+    [
+     0.45974,
+     85.13
+    ],
+    [
+     0.49355,
+     85.39
+    ],
+    [
+     0.54285,
+     85.92
+    ],
+    [
+     0.62562,
+     86.44
+    ],
+    [
+     0.79304,
+     87.76
+    ],
+    [
+     0.85136,
+     88.03
+    ],
+    [
+     0.8926,
+     88.55
+    ],
+    [
+     0.98118,
+     89.08
+    ],
+    [
+     1.0792,
+     89.61
+    ],
+    [
+     1.1863,
+     90.13
+    ],
+    [
+     1.3352,
+     90.66
+    ],
+    [
+     1.4677,
+     90.93
+    ],
+    [
+     1.6925,
+     91.45
+    ],
+    [
+     1.9506,
+     91.72
+    ],
+    [
+     2.7179,
+     91.72
+    ],
+    [
+     2.9178,
+     91.45
+    ],
+    [
+     3.4453,
+     90.93
+    ],
+    [
+     3.9706,
+     90.39
+    ],
+    [
+     4.163,
+     90.13
+    ],
+    [
+     4.3646,
+     89.61
+    ],
+    [
+     4.9155,
+     88.82
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 3.3 V, L 3.3 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 3.3 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_5V_2V5": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     82.5
+    ],
+    [
+     0.01615,
+     85.39
+    ],
+    [
+     0.02016,
+     86.72
+    ],
+    [
+     0.02517,
+     87.77
+    ],
+    [
+     0.03067,
+     88.56
+    ],
+    [
+     0.03646,
+     89.35
+    ],
+    [
+     0.04334,
+     89.88
+    ],
+    [
+     0.05028,
+     90.41
+    ],
+    [
+     0.05687,
+     90.67
+    ],
+    [
+     0.06278,
+     91.2
+    ],
+    [
+     0.07462,
+     91.46
+    ],
+    [
+     0.0804,
+     91.46
+    ],
+    [
+     0.08445,
+     91.73
+    ],
+    [
+     0.10038,
+     91.73
+    ],
+    [
+     0.1164,
+     91.99
+    ],
+    [
+     0.14184,
+     92.25
+    ],
+    [
+     0.20042,
+     92.78
+    ],
+    [
+     0.22681,
+     93.05
+    ],
+    [
+     0.25038,
+     93.31
+    ],
+    [
+     0.29762,
+     93.57
+    ],
+    [
+     0.34509,
+     93.84
+    ],
+    [
+     0.42053,
+     93.84
+    ],
+    [
+     0.4417,
+     94.1
+    ],
+    [
+     0.55181,
+     94.1
+    ],
+    [
+     0.62411,
+     94.36
+    ],
+    [
+     0.86071,
+     94.36
+    ],
+    [
+     0.90404,
+     94.63
+    ],
+    [
+     1.2161,
+     94.63
+    ],
+    [
+     1.3425,
+     94.36
+    ],
+    [
+     1.482,
+     94.36
+    ],
+    [
+     1.9924,
+     93.84
+    ],
+    [
+     2.2548,
+     93.31
+    ],
+    [
+     2.4891,
+     92.78
+    ],
+    [
+     2.7478,
+     92.25
+    ],
+    [
+     2.9588,
+     91.73
+    ],
+    [
+     3.2643,
+     91.2
+    ],
+    [
+     3.7872,
+     90.14
+    ],
+    [
+     3.9803,
+     89.35
+    ],
+    [
+     4.5017,
+     87.5
+    ],
+    [
+     4.9695,
+     85.39
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 2.5 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 2.5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_12V_2V5": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     67.19
+    ],
+    [
+     0.01261,
+     69.31
+    ],
+    [
+     0.01615,
+     71.42
+    ],
+    [
+     0.02016,
+     73.53
+    ],
+    [
+     0.02517,
+     75.11
+    ],
+    [
+     0.03067,
+     76.43
+    ],
+    [
+     0.03646,
+     77.75
+    ],
+    [
+     0.04334,
+     78.54
+    ],
+    [
+     0.05028,
+     79.33
+    ],
+    [
+     0.05687,
+     79.85
+    ],
+    [
+     0.06278,
+     80.38
+    ],
+    [
+     0.07462,
+     80.91
+    ],
+    [
+     0.0804,
+     81.17
+    ],
+    [
+     0.08445,
+     81.44
+    ],
+    [
+     0.09094,
+     81.97
+    ],
+    [
+     0.10038,
+     82.23
+    ],
+    [
+     0.1164,
+     82.76
+    ],
+    [
+     0.14184,
+     83.02
+    ],
+    [
+     0.1686,
+     83.55
+    ],
+    [
+     0.20042,
+     84.08
+    ],
+    [
+     0.22681,
+     84.61
+    ],
+    [
+     0.27623,
+     86.19
+    ],
+    [
+     0.29762,
+     86.72
+    ],
+    [
+     0.40012,
+     87.77
+    ],
+    [
+     0.42053,
+     88.03
+    ],
+    [
+     0.4417,
+     88.03
+    ],
+    [
+     0.46422,
+     88.3
+    ],
+    [
+     0.49987,
+     88.56
+    ],
+    [
+     0.55181,
+     88.83
+    ],
+    [
+     0.62411,
+     89.35
+    ],
+    [
+     0.72408,
+     89.62
+    ],
+    [
+     0.79932,
+     89.88
+    ],
+    [
+     0.86071,
+     89.88
+    ],
+    [
+     0.90404,
+     90.14
+    ],
+    [
+     0.99798,
+     90.14
+    ],
+    [
+     1.1017,
+     90.41
+    ],
+    [
+     1.2161,
+     90.41
+    ],
+    [
+     1.482,
+     90.94
+    ],
+    [
+     1.9924,
+     91.46
+    ],
+    [
+     2.2548,
+     91.46
+    ],
+    [
+     2.4891,
+     91.2
+    ],
+    [
+     2.7478,
+     91.2
+    ],
+    [
+     2.9588,
+     90.94
+    ],
+    [
+     3.2643,
+     90.67
+    ],
+    [
+     3.5171,
+     90.14
+    ],
+    [
+     3.7872,
+     89.88
+    ],
+    [
+     3.9803,
+     89.35
+    ],
+    [
+     4.2833,
+     89.09
+    ],
+    [
+     4.5017,
+     88.56
+    ],
+    [
+     4.7284,
+     88.03
+    ],
+    [
+     4.9695,
+     87.24
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 2.5 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 2.5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_18V_2V5": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     57.96
+    ],
+    [
+     0.01261,
+     60.6
+    ],
+    [
+     0.02016,
+     65.62
+    ],
+    [
+     0.02517,
+     67.72
+    ],
+    [
+     0.03067,
+     69.57
+    ],
+    [
+     0.03646,
+     70.89
+    ],
+    [
+     0.04334,
+     71.94
+    ],
+    [
+     0.05028,
+     73.0
+    ],
+    [
+     0.05687,
+     73.79
+    ],
+    [
+     0.06278,
+     74.05
+    ],
+    [
+     0.07462,
+     74.58
+    ],
+    [
+     0.08445,
+     74.84
+    ],
+    [
+     0.09094,
+     75.11
+    ],
+    [
+     0.10038,
+     75.64
+    ],
+    [
+     0.1164,
+     76.43
+    ],
+    [
+     0.14184,
+     77.75
+    ],
+    [
+     0.1686,
+     78.8
+    ],
+    [
+     0.20042,
+     79.86
+    ],
+    [
+     0.22681,
+     80.38
+    ],
+    [
+     0.25038,
+     80.65
+    ],
+    [
+     0.27623,
+     81.18
+    ],
+    [
+     0.29762,
+     81.44
+    ],
+    [
+     0.34509,
+     82.5
+    ],
+    [
+     0.40012,
+     83.55
+    ],
+    [
+     0.42053,
+     83.81
+    ],
+    [
+     0.4417,
+     84.34
+    ],
+    [
+     0.46422,
+     84.61
+    ],
+    [
+     0.49987,
+     84.87
+    ],
+    [
+     0.55181,
+     85.39
+    ],
+    [
+     0.62411,
+     85.93
+    ],
+    [
+     0.72408,
+     86.45
+    ],
+    [
+     0.79932,
+     86.72
+    ],
+    [
+     0.86071,
+     86.98
+    ],
+    [
+     0.99798,
+     86.98
+    ],
+    [
+     1.1017,
+     87.24
+    ],
+    [
+     1.3425,
+     88.3
+    ],
+    [
+     1.482,
+     88.56
+    ],
+    [
+     1.7184,
+     89.09
+    ],
+    [
+     1.9924,
+     89.35
+    ],
+    [
+     2.2548,
+     89.62
+    ],
+    [
+     2.7478,
+     89.62
+    ],
+    [
+     2.9588,
+     89.35
+    ],
+    [
+     3.2643,
+     89.09
+    ],
+    [
+     3.7872,
+     88.56
+    ],
+    [
+     3.9803,
+     88.03
+    ],
+    [
+     4.2833,
+     87.77
+    ],
+    [
+     4.5017,
+     87.24
+    ],
+    [
+     4.7284,
+     86.72
+    ],
+    [
+     4.9695,
+     85.93
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 2.5 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 2.5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_5V_1V8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.00982,
+     78.97
+    ],
+    [
+     0.01625,
+     81.38
+    ],
+    [
+     0.02067,
+     82.46
+    ],
+    [
+     0.02566,
+     83.54
+    ],
+    [
+     0.03767,
+     85.42
+    ],
+    [
+     0.04457,
+     86.23
+    ],
+    [
+     0.05149,
+     86.76
+    ],
+    [
+     0.05805,
+     87.3
+    ],
+    [
+     0.06393,
+     87.57
+    ],
+    [
+     0.07562,
+     88.11
+    ],
+    [
+     0.08128,
+     88.37
+    ],
+    [
+     0.08527,
+     88.64
+    ],
+    [
+     0.0916,
+     88.64
+    ],
+    [
+     0.10087,
+     88.91
+    ],
+    [
+     0.11647,
+     89.18
+    ],
+    [
+     0.17108,
+     89.18
+    ],
+    [
+     0.20237,
+     89.45
+    ],
+    [
+     0.2573,
+     89.98
+    ],
+    [
+     0.30437,
+     90.26
+    ],
+    [
+     0.40624,
+     90.8
+    ],
+    [
+     0.42617,
+     91.06
+    ],
+    [
+     0.44709,
+     91.33
+    ],
+    [
+     0.46903,
+     91.6
+    ],
+    [
+     0.50413,
+     91.87
+    ],
+    [
+     0.55483,
+     92.14
+    ],
+    [
+     0.62562,
+     92.67
+    ],
+    [
+     0.72277,
+     92.94
+    ],
+    [
+     0.79545,
+     93.21
+    ],
+    [
+     1.4856,
+     93.21
+    ],
+    [
+     1.7163,
+     92.94
+    ],
+    [
+     1.9816,
+     92.41
+    ],
+    [
+     2.5195,
+     91.33
+    ],
+    [
+     2.7746,
+     90.8
+    ],
+    [
+     2.9822,
+     89.98
+    ],
+    [
+     3.2821,
+     89.45
+    ],
+    [
+     3.5256,
+     88.91
+    ],
+    [
+     3.7895,
+     88.11
+    ],
+    [
+     3.9779,
+     87.3
+    ],
+    [
+     4.4854,
+     85.42
+    ],
+    [
+     4.9365,
+     83.27
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 1.8 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1.8 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_12V_1V8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.00982,
+     61.5
+    ],
+    [
+     0.01248,
+     63.92
+    ],
+    [
+     0.01625,
+     66.61
+    ],
+    [
+     0.02067,
+     69.03
+    ],
+    [
+     0.02566,
+     71.17
+    ],
+    [
+     0.03108,
+     72.78
+    ],
+    [
+     0.03767,
+     73.86
+    ],
+    [
+     0.04457,
+     74.67
+    ],
+    [
+     0.05149,
+     75.47
+    ],
+    [
+     0.05805,
+     76.28
+    ],
+    [
+     0.06393,
+     76.82
+    ],
+    [
+     0.07562,
+     77.63
+    ],
+    [
+     0.08128,
+     78.16
+    ],
+    [
+     0.08527,
+     78.43
+    ],
+    [
+     0.0916,
+     78.7
+    ],
+    [
+     0.10087,
+     79.24
+    ],
+    [
+     0.11647,
+     79.77
+    ],
+    [
+     0.17108,
+     80.85
+    ],
+    [
+     0.20237,
+     81.38
+    ],
+    [
+     0.2573,
+     81.93
+    ],
+    [
+     0.30437,
+     82.46
+    ],
+    [
+     0.35164,
+     83.27
+    ],
+    [
+     0.40624,
+     83.81
+    ],
+    [
+     0.44709,
+     84.07
+    ],
+    [
+     0.46903,
+     84.07
+    ],
+    [
+     0.50413,
+     84.34
+    ],
+    [
+     0.55483,
+     84.88
+    ],
+    [
+     0.62562,
+     85.95
+    ],
+    [
+     0.72277,
+     86.76
+    ],
+    [
+     0.79545,
+     87.57
+    ],
+    [
+     0.85498,
+     87.84
+    ],
+    [
+     0.94154,
+     88.37
+    ],
+    [
+     1.0114,
+     88.64
+    ],
+    [
+     1.1138,
+     88.91
+    ],
+    [
+     1.3499,
+     89.98
+    ],
+    [
+     1.4856,
+     90.26
+    ],
+    [
+     2.2344,
+     90.26
+    ],
+    [
+     2.5195,
+     89.98
+    ],
+    [
+     2.7746,
+     89.72
+    ],
+    [
+     2.9822,
+     89.18
+    ],
+    [
+     3.2821,
+     88.91
+    ],
+    [
+     3.5256,
+     88.37
+    ],
+    [
+     3.7895,
+     87.84
+    ],
+    [
+     3.9779,
+     87.3
+    ],
+    [
+     4.4854,
+     85.95
+    ],
+    [
+     4.9365,
+     84.61
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.8 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1.8 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_18V_1V8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0103,
+     50.48
+    ],
+    [
+     0.0131,
+     53.7
+    ],
+    [
+     0.01665,
+     57.2
+    ],
+    [
+     0.02067,
+     60.43
+    ],
+    [
+     0.0233,
+     61.77
+    ],
+    [
+     0.02566,
+     63.11
+    ],
+    [
+     0.03108,
+     65.26
+    ],
+    [
+     0.03767,
+     66.87
+    ],
+    [
+     0.04457,
+     67.95
+    ],
+    [
+     0.05149,
+     69.03
+    ],
+    [
+     0.05805,
+     69.56
+    ],
+    [
+     0.06393,
+     69.83
+    ],
+    [
+     0.07036,
+     70.1
+    ],
+    [
+     0.07562,
+     70.37
+    ],
+    [
+     0.08124,
+     70.91
+    ],
+    [
+     0.08527,
+     71.17
+    ],
+    [
+     0.0916,
+     71.98
+    ],
+    [
+     0.10087,
+     72.52
+    ],
+    [
+     0.14115,
+     74.4
+    ],
+    [
+     0.17108,
+     75.47
+    ],
+    [
+     0.20237,
+     76.28
+    ],
+    [
+     0.22819,
+     76.82
+    ],
+    [
+     0.2573,
+     77.09
+    ],
+    [
+     0.30437,
+     77.89
+    ],
+    [
+     0.40599,
+     80.04
+    ],
+    [
+     0.42617,
+     80.58
+    ],
+    [
+     0.44709,
+     80.85
+    ],
+    [
+     0.46903,
+     81.12
+    ],
+    [
+     0.50413,
+     81.66
+    ],
+    [
+     0.55483,
+     82.19
+    ],
+    [
+     0.62562,
+     82.73
+    ],
+    [
+     0.72277,
+     83.27
+    ],
+    [
+     0.79545,
+     83.81
+    ],
+    [
+     0.85498,
+     84.34
+    ],
+    [
+     0.89694,
+     84.61
+    ],
+    [
+     0.94154,
+     84.88
+    ],
+    [
+     1.0114,
+     85.42
+    ],
+    [
+     1.4856,
+     87.57
+    ],
+    [
+     1.7163,
+     88.11
+    ],
+    [
+     2.2344,
+     88.11
+    ],
+    [
+     2.5195,
+     87.84
+    ],
+    [
+     2.7746,
+     87.57
+    ],
+    [
+     2.9822,
+     87.3
+    ],
+    [
+     3.2821,
+     87.03
+    ],
+    [
+     3.5256,
+     86.5
+    ],
+    [
+     3.7895,
+     86.23
+    ],
+    [
+     3.9779,
+     85.69
+    ],
+    [
+     4.273,
+     85.15
+    ],
+    [
+     4.4854,
+     84.34
+    ],
+    [
+     4.9365,
+     83.0
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 1.8 V, L 2.2 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1.8 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_5V_1V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     68.78
+    ],
+    [
+     0.01649,
+     71.54
+    ],
+    [
+     0.02057,
+     73.07
+    ],
+    [
+     0.02565,
+     74.3
+    ],
+    [
+     0.03706,
+     76.13
+    ],
+    [
+     0.044,
+     77.05
+    ],
+    [
+     0.05099,
+     77.67
+    ],
+    [
+     0.05763,
+     78.28
+    ],
+    [
+     0.06358,
+     78.9
+    ],
+    [
+     0.07549,
+     79.82
+    ],
+    [
+     0.08124,
+     79.82
+    ],
+    [
+     0.08533,
+     79.51
+    ],
+    [
+     0.1013,
+     79.51
+    ],
+    [
+     0.11739,
+     80.12
+    ],
+    [
+     0.14288,
+     81.04
+    ],
+    [
+     0.16953,
+     82.27
+    ],
+    [
+     0.20139,
+     83.19
+    ],
+    [
+     0.22764,
+     83.8
+    ],
+    [
+     0.25114,
+     84.72
+    ],
+    [
+     0.29816,
+     85.64
+    ],
+    [
+     0.32086,
+     85.94
+    ],
+    [
+     0.3453,
+     86.25
+    ],
+    [
+     0.40012,
+     86.56
+    ],
+    [
+     0.42027,
+     86.87
+    ],
+    [
+     0.44143,
+     87.48
+    ],
+    [
+     0.46366,
+     87.79
+    ],
+    [
+     0.49896,
+     88.4
+    ],
+    [
+     0.55047,
+     89.01
+    ],
+    [
+     0.62222,
+     89.32
+    ],
+    [
+     0.72102,
+     89.93
+    ],
+    [
+     0.79545,
+     90.24
+    ],
+    [
+     0.85602,
+     90.54
+    ],
+    [
+     1.0944,
+     90.54
+    ],
+    [
+     1.2066,
+     90.24
+    ],
+    [
+     1.3639,
+     90.24
+    ],
+    [
+     1.5047,
+     89.93
+    ],
+    [
+     2.0204,
+     88.71
+    ],
+    [
+     2.2837,
+     88.09
+    ],
+    [
+     2.5195,
+     87.17
+    ],
+    [
+     2.7779,
+     86.56
+    ],
+    [
+     2.9913,
+     85.94
+    ],
+    [
+     3.219,
+     85.02
+    ],
+    [
+     3.4641,
+     84.11
+    ],
+    [
+     4.0142,
+     82.27
+    ],
+    [
+     4.5374,
+     80.12
+    ],
+    [
+     5.0058,
+     77.67
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 1 V, L 1 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_12V_1V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.00961,
+     51.3
+    ],
+    [
+     0.01229,
+     54.68
+    ],
+    [
+     0.0157,
+     58.36
+    ],
+    [
+     0.02503,
+     64.18
+    ],
+    [
+     0.03047,
+     66.02
+    ],
+    [
+     0.03615,
+     67.55
+    ],
+    [
+     0.04295,
+     68.78
+    ],
+    [
+     0.04974,
+     69.7
+    ],
+    [
+     0.06358,
+     70.92
+    ],
+    [
+     0.07549,
+     71.54
+    ],
+    [
+     0.08124,
+     71.85
+    ],
+    [
+     0.08533,
+     72.15
+    ],
+    [
+     0.09182,
+     72.45
+    ],
+    [
+     0.1013,
+     72.76
+    ],
+    [
+     0.11739,
+     73.38
+    ],
+    [
+     0.14279,
+     74.3
+    ],
+    [
+     0.20139,
+     76.13
+    ],
+    [
+     0.22764,
+     76.75
+    ],
+    [
+     0.25114,
+     77.67
+    ],
+    [
+     0.29816,
+     78.59
+    ],
+    [
+     0.32086,
+     78.9
+    ],
+    [
+     0.40012,
+     78.9
+    ],
+    [
+     0.44143,
+     79.2
+    ],
+    [
+     0.46366,
+     79.51
+    ],
+    [
+     0.49896,
+     79.82
+    ],
+    [
+     0.55047,
+     80.74
+    ],
+    [
+     0.62222,
+     81.96
+    ],
+    [
+     0.72102,
+     83.19
+    ],
+    [
+     0.79545,
+     84.11
+    ],
+    [
+     0.85602,
+     84.42
+    ],
+    [
+     0.89912,
+     84.72
+    ],
+    [
+     0.94439,
+     84.72
+    ],
+    [
+     0.99195,
+     85.02
+    ],
+    [
+     1.2066,
+     85.64
+    ],
+    [
+     1.3639,
+     85.94
+    ],
+    [
+     1.5047,
+     86.25
+    ],
+    [
+     1.7436,
+     86.25
+    ],
+    [
+     2.0204,
+     85.94
+    ],
+    [
+     2.2837,
+     85.64
+    ],
+    [
+     2.5195,
+     85.33
+    ],
+    [
+     2.9913,
+     84.42
+    ],
+    [
+     3.4641,
+     83.19
+    ],
+    [
+     4.0142,
+     81.65
+    ],
+    [
+     4.5374,
+     80.12
+    ],
+    [
+     5.0058,
+     78.28
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1 V, L 1 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "efficiency_vs_iout_18V_1V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     39.35
+    ],
+    [
+     0.01259,
+     43.33
+    ],
+    [
+     0.0161,
+     47.32
+    ],
+    [
+     0.02007,
+     51.3
+    ],
+    [
+     0.02503,
+     54.68
+    ],
+    [
+     0.03047,
+     57.44
+    ],
+    [
+     0.03706,
+     59.58
+    ],
+    [
+     0.044,
+     61.73
+    ],
+    [
+     0.05099,
+     63.26
+    ],
+    [
+     0.05763,
+     64.48
+    ],
+    [
+     0.06358,
+     65.41
+    ],
+    [
+     0.07549,
+     66.63
+    ],
+    [
+     0.08124,
+     67.24
+    ],
+    [
+     0.08533,
+     67.86
+    ],
+    [
+     0.09182,
+     68.16
+    ],
+    [
+     0.1013,
+     68.78
+    ],
+    [
+     0.11739,
+     69.39
+    ],
+    [
+     0.14288,
+     70.31
+    ],
+    [
+     0.20139,
+     71.54
+    ],
+    [
+     0.22764,
+     72.15
+    ],
+    [
+     0.25114,
+     72.45
+    ],
+    [
+     0.29816,
+     73.38
+    ],
+    [
+     0.3453,
+     73.99
+    ],
+    [
+     0.40012,
+     74.3
+    ],
+    [
+     0.42027,
+     74.6
+    ],
+    [
+     0.44143,
+     74.91
+    ],
+    [
+     0.46366,
+     75.22
+    ],
+    [
+     0.49896,
+     75.83
+    ],
+    [
+     0.55047,
+     76.44
+    ],
+    [
+     0.62222,
+     77.36
+    ],
+    [
+     0.79545,
+     78.9
+    ],
+    [
+     0.85602,
+     79.51
+    ],
+    [
+     0.89912,
+     79.82
+    ],
+    [
+     0.9212,
+     80.43
+    ],
+    [
+     0.99195,
+     80.73
+    ],
+    [
+     1.0944,
+     81.35
+    ],
+    [
+     1.2066,
+     81.96
+    ],
+    [
+     1.3639,
+     82.57
+    ],
+    [
+     1.5047,
+     82.88
+    ],
+    [
+     1.7436,
+     83.19
+    ],
+    [
+     2.0204,
+     83.19
+    ],
+    [
+     2.2837,
+     82.88
+    ],
+    [
+     2.5195,
+     82.57
+    ],
+    [
+     2.7779,
+     82.27
+    ],
+    [
+     2.9913,
+     81.96
+    ],
+    [
+     3.219,
+     81.35
+    ],
+    [
+     3.4641,
+     80.43
+    ],
+    [
+     4.0142,
+     79.2
+    ],
+    [
+     4.5374,
+     77.67
+    ],
+    [
+     5.0058,
+     75.83
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 1 V, L 1 uH, TA 25 C, log x axis",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Efficiency vs. Load Current (VOUT 1 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; colour mapped by the in-plot labels (purple lowest VIN, blue 12 V, green 18 V)"
+  },
+  "quiescent_vs_vin": {
+   "x": "vin_V",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     4.467,
+     298.29
+    ],
+    [
+     11.939,
+     317.3
+    ],
+    [
+     17.908,
+     317.3
+    ]
+   ],
+   "cond": "TA 25 C (the path has three vertices)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Quiescent Current vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.8 uA)"
+  },
+  "shutdown_current_vs_vin": {
+   "x": "vin_V",
+   "y": "shutdown_current_nA",
+   "points": [
+    [
+     4.562,
+     32.03
+    ],
+    [
+     12.032,
+     32.03
+    ],
+    [
+     17.969,
+     31.0
+    ]
+   ],
+   "cond": "VEN 0 V, TA 25 C (the path has three vertices)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Shutdown Current vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.1 nA)"
+  },
+  "uvlo_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_rising_V",
+   "points": [
+    [
+     -39.9,
+     4.1067
+    ],
+    [
+     104.68,
+     4.1067
+    ],
+    [
+     124.6,
+     4.1209
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, VIN UVLO vs. Temperature (Rising)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.015 V)"
+  },
+  "uvlo_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_falling_V",
+   "points": [
+    [
+     -39.9,
+     3.3628
+    ],
+    [
+     25.0,
+     3.3628
+    ],
+    [
+     84.75,
+     3.377
+    ],
+    [
+     124.6,
+     3.377
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, VIN UVLO vs. Temperature (Falling)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.015 V)"
+  },
+  "en_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_rising_V",
+   "points": [
+    [
+     -39.86,
+     1.408
+    ],
+    [
+     -19.86,
+     1.4151
+    ],
+    [
+     0.14,
+     1.4199
+    ],
+    [
+     25.14,
+     1.4199
+    ],
+    [
+     85.14,
+     1.4317
+    ],
+    [
+     105.13,
+     1.4364
+    ],
+    [
+     125.13,
+     1.4435
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, EN Threshold vs. Temperature (Rising)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.003 V)"
+  },
+  "en_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_falling_V",
+   "points": [
+    [
+     -39.86,
+     1.2567
+    ],
+    [
+     -19.86,
+     1.2544
+    ],
+    [
+     0.14,
+     1.2544
+    ],
+    [
+     25.14,
+     1.252
+    ],
+    [
+     85.14,
+     1.2496
+    ],
+    [
+     105.13,
+     1.2496
+    ],
+    [
+     125.13,
+     1.2472
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, EN Threshold vs. Temperature (Falling)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.003 V)"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -39.72,
+     481.19
+    ],
+    [
+     -19.93,
+     494.3
+    ],
+    [
+     0.54,
+     499.72
+    ],
+    [
+     25.1,
+     498.59
+    ],
+    [
+     85.14,
+     498.14
+    ],
+    [
+     104.92,
+     495.43
+    ],
+    [
+     124.72,
+     491.59
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V (ambient temperature)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, Switching Frequency vs. Ambient Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.3 kHz)"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -39.66,
+     0.59667
+    ],
+    [
+     -19.94,
+     0.59667
+    ],
+    [
+     0.41,
+     0.59765
+    ],
+    [
+     124.95,
+     0.59765
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, Reference Voltage vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.001 V)"
+  },
+  "current_limit_short_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -39.27,
+     10.445
+    ],
+    [
+     -19.18,
+     10.208
+    ],
+    [
+     0.3,
+     9.951
+    ],
+    [
+     25.26,
+     9.833
+    ],
+    [
+     84.91,
+     9.399
+    ],
+    [
+     104.99,
+     9.241
+    ],
+    [
+     125.08,
+     8.984
+    ]
+   ],
+   "cond": "TA -40 to 125 C (plot legend), VIN 12 V, output shorted",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, Current Limit when Output Short vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.02 A)"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_limit_A",
+   "points": [
+    [
+     13.28,
+     9.991
+    ],
+    [
+     16.18,
+     9.843
+    ],
+    [
+     21.49,
+     9.596
+    ],
+    [
+     40.34,
+     9.152
+    ],
+    [
+     58.94,
+     8.56
+    ],
+    [
+     70.06,
+     8.313
+    ]
+   ],
+   "cond": "VIN 12 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Typical Performance Characteristics, Current Limit vs. Duty Cycle",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (+/-0.05 A)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FSW fixed 500 kHz (380-580 kHz at VFB 0.48 V over TJ -40 to 125 C); synchronizes to an external 200 kHz-2 MHz clock on EN/SYNC; folds back to 0.56 x FSW at VFB < 300 mV",
+   "src": "ds",
+   "loc": "p. 4 EC FSW, FFB, FSYNC; p. 13",
+   "check": "no RT pin; curve clock_vs_temperature reads 498.6 kHz at 25 C and 481.2 kHz at -40 C, inside 380-580 kHz"
+  },
+  "output_setting": {
+   "expr": "VOUT = 0.6 V*(1 + R1/R2); choose R1 (it sets the loop bandwidth with the internal compensation), R2 = R1/(VOUT/0.6 - 1); feed-forward C3 across R1 (Figure 5)",
+   "src": "ds",
+   "loc": "p. 14 Setting the Output Voltage, eq. (1), Table 1",
+   "check": "Table 1: 3.3 V 40.2k/8.87k -> 3.319 V; 5 V 40.2k/5.49k -> 4.993 V; 1.0 V 120k/180k -> 1.000 V; 1.8 V 80.6k/40.2k -> 1.803 V (computed)"
+  },
+  "inductor": {
+   "expr": "L1 = VOUT*(VIN - VOUT)/(VIN*dIL*fOSC), dIL about 30 % of maximum load; IL(MAX) = ILOAD + dIL/2",
+   "src": "ds",
+   "loc": "p. 14 Selecting the Inductor, eq. (2), (3)",
+   "check": "12 V to 3.3 V, 5 A, dIL 1.5 A: L1 = 3.19 uH (Figure 14 uses 3.3 uH, dIL 1.45 A, IL(MAX) 5.73 A, below ILIMIT min 6.5 A) (computed)"
+  },
+  "input_rms": {
+   "expr": "IC1 = ILOAD*sqrt(VOUT/VIN*(1 - VOUT/VIN)); worst case ILOAD/2 at VIN = 2*VOUT",
+   "src": "ds",
+   "loc": "p. 14 eq. (4), (5)",
+   "check": "ILOAD 5 A: 2.5 A rms worst case (computed)"
+  },
+  "input_ripple": {
+   "expr": "dVIN = ILOAD/(fS*C1)*VOUT/VIN*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 15 eq. (6)",
+   "check": "5 A, 12 V to 3.3 V, C1 22 uF: dVIN = 91 mV (computed, no DC-bias derating)"
+  },
+  "output_ripple": {
+   "expr": "dVOUT = VOUT/(fS*L1)*(1 - VOUT/VIN)*(RESR + 1/(8*fS*C2)); ceramic: dVOUT = VOUT/(8*fS^2*L1*C2)*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 15 eq. (7), (8)",
+   "check": "12 V to 3.3 V, 3.3 uH, C2 2 x 22 uF ceramic: dVOUT = 8.2 mV (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.monolithicpower.com/en/mp2225.html",
+   "note": "MPS product page, where MPS lists SIMPLIS/PSpice models when they exist. Not retrieved: www.monolithicpower.com returned a JavaScript client-challenge page on 2026-12-18. The datasheet names no model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A.max",
+   "reason": "Only 6.5 A min / 9 A typ under 40 % duty (engineering sample characterization). Curves give 9.99 A at 13 % to 8.31 A at 70 % duty (25 C) and 10.45 A at -40 C to 8.98 A at 125 C with the output shorted."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "50 ns typ only (guaranteed by design). At 500 kHz this allows duty down to 2.5 % (computed)."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "Not published; DMAX 90 % min at 500 kHz implies up to 200 ns minimum off time (computed); p. 12 text forces turn-off at 95 % of the period."
+  },
+  {
+   "key": "switch_mohm_limits",
+   "reason": "47/18 mohm are typicals only; no max or temperature curves."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Internally compensated; no EA or current-sense gain is published. Loop gain/phase plot on p. 9 (Bode, not digitized)."
+  },
+  {
+   "key": "regulation_and_derating_curves",
+   "reason": "Line and load regulation (p. 5, step-like piecewise curves) and the six output-current derating plots (p. 7, case-rise 45 C and TJ 125 C limits on 2- and 4-layer 6.5 x 6.5 cm boards) were not digitized."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  }
+ ],
+ "notes": [
+  "Typical application (Figure 14, 12 V to 3.3 V / 5 A): C1A 22 uF 25 V + C1 0.1 uF 25 V, R3 100k VIN to EN/SYNC, C5 (VCC) 0.1 uF, C4 (BST) 0.1 uF, L1 3.3 uH, C2 + C2A 2 x 22 uF 10 V, R1 40.2k with C3 33 pF across it, R2 8.87k. Figure 15 (5 V): L1 4.7 uH, R2 5.49k.",
+  "Table 1 (VOUT: R1/R2 kohm, at 500 kHz): 1.0: 120/180; 1.2: 120/120; 1.35: 100/80.6; 1.5: 80.6/53.6; 1.8: 80.6/40.2; 2.5: 80.6/25.5; 3.3: 40.2/8.87; 5: 40.2/5.49.",
+  "External BST diode (IN4148) from VCC to BST recommended when VIN < 5 V together with duty > 65 %, or when VIN - VOUT < 2.6 V (BST refresh ripple in PFM) (p. 15, Figure 6).",
+  "Layout (p. 16): input ground and input capacitor to GND/IN by the shortest, widest trace; feedback parts close to the IC; SW away from FB; AGND to the GND plane by a single trace.",
+  "EC limits are specified over TJ -40 to 125 C (Note 6: by over-temperature correlation); VFB is 594-606 mV at 25 C and 591-609 mV over temperature.",
+  "Pin 1 AGND and pin 4 GND are separate pins (AGND joins the GND plane by a single trace)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C133066",
+   "library": "extended",
+   "count": 1559,
+   "url": "https://jlcpcb.com/partdetail/C133066",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

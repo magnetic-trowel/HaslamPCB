@@ -28,6 +28,12 @@ NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
 MODEL_KINDS = {'spice','ibis','s-parameter','thermal','loss-tool','simulation-tool','reference-design','other'}
 SOURCE_KINDS = {'datasheet','model','web','characterization','application-note','errata','other'}
+# Distributor listings: where the part can be bought or assembled, as seen on `retrieved`.
+# JLCPCB 'basic' parts carry no feeder fee; 'preferred' are extended parts JLC flags as stocked.
+DISTRIBUTORS = {'JLCPCB','LCSC','other'}
+STOCK_LIBRARIES = {'basic','preferred','extended','none'}
+TOP = {'schema','mpn','manufacturer','class','status','summary','family','variants','sources','package',
+       'params','curves','loss_model','equations','models','gaps','notes','stock'}
 # Facts the converter and buck models consume. Each must be present or be named in
 # a gap with a reason. Keys are param names, curve names, 'loss_model' or 'equations.<name>'.
 REQUIRED = {
@@ -171,14 +177,25 @@ def check(record,path=None):
              'models: kind and https url')
         if isinstance(m,dict):
             need(isinstance(m.get('note'),str),'models: note (format, licence, what was extracted)')
+    stock = record.get('stock',[])
+    need(isinstance(stock,list),'stock must be a list')
+    for s in stock if isinstance(stock,list) else []:
+        w = 'stock '+str(s.get('part') if isinstance(s,dict) else s)
+        need(isinstance(s,dict) and set(s)<={'distributor','part','library','url','retrieved','count','note'},
+             f'{w}: fields distributor, part, library, url, retrieved, count, note')
+        if not isinstance(s,dict):
+            continue
+        need(s.get('distributor') in DISTRIBUTORS,f'{w}: distributor one of '+', '.join(sorted(DISTRIBUTORS)))
+        need(isinstance(s.get('part'),str) and s['part'],f'{w}: distributor part number')
+        need(s.get('library') in STOCK_LIBRARIES,f'{w}: library one of '+', '.join(sorted(STOCK_LIBRARIES)))
+        need(str(s.get('url','')).startswith('https://'),f'{w}: https url')
+        need(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(s.get('retrieved',''))),f'{w}: retrieved YYYY-MM-DD')
+        need('count' not in s or (type(s['count']) is int and s['count']>=0),f'{w}: count is a stock quantity')
+        need(isinstance(s.get('note',''),str),f'{w}: note is text')
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
-    need(set(record)<={'schema','mpn','manufacturer','class','status','summary','family','variants',
-                       'sources','package','params','curves','loss_model','equations','models','gaps','notes'},
-         'unknown top-level fields '+str(sorted(set(record)-{'schema','mpn','manufacturer','class','status',
-         'summary','family','variants','sources','package','params','curves','loss_model','equations',
-         'models','gaps','notes'})))
+    need(set(record)<=TOP,'unknown top-level fields '+str(sorted(set(record)-TOP)))
     return bad
 
 
@@ -222,7 +239,98 @@ def interpolate(record,name,x,*,logx=False,logy=False):
     return ys[-1]
 
 
+INDEX_COLUMNS = {
+    'controller': [('VIN V','vin_V'),('clock kHz','clock_kHz'),('limit A','current_limit_A'),
+                   ('VREF V','reference_V'),('ton,min ns','on_time_min_ns')],
+    'inductor': [('L µH','inductance_uH'),('DCR mΩ','dcr_mohm'),('Isat A','isat_A'),('Irms A','irms_A'),
+                 ('SRF MHz','srf_MHz')],
+    'capacitor': [('C µF','capacitance_uF'),('rated V','rated_V'),('C(5 V) µF','capacitance_bias_5V_smallsignal_uF'),
+                  ('C(12 V) µF','capacitance_bias_12V_smallsignal_uF'),
+                  ('ESR 500 kHz mΩ','esr_500kHz_mohm'),('ESL nH','esl_nH')],
+    'mosfet': [('VDS V','vds_max_V'),('Rds mΩ','rds_on_mohm'),('Rds 10 V mΩ','rds_on_10V_mohm'),
+               ('Qg nC','qg_nC'),('Qgd nC','qgd_nC'),('Qoss nC','qoss_nC'),('Qrr nC','qrr_nC')],
+    'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
+}
+
+
+def topology(summary):
+    """Converter type read from a record summary: 'sync buck', 'async boost/SEPIC', 'sync buck controller'.
+
+    Four-switch parts are 'sync buck-boost'. Otherwise the named topologies (buck or step-down,
+    boost or step-up, SEPIC, inverting) are joined in the order the summary names them. 'controller'
+    is added only when the summary does not mention an integrated, internal or on-chip switch."""
+    head = summary.lower()[:200]
+    if re.search(r'four-switch|4-switch|buck-boost',head):
+        kind = 'buck-boost'
+    else:
+        pats = (('buck',r'\bbuck\b|step-down'),('boost',r'\bboost\b|step-up'),('SEPIC',r'\bsepic\b'),
+                ('inverting',r'\binverting\b'))
+        kind = '/'.join(n for _,n in sorted((m.start(),n) for n,pat in pats for m in [re.search(pat,head)] if m)) or '?'
+    if re.search(r'non-synchronous|asynchronous|\basync\b|external schottky|darlington|bipolar|\bnpn\b',head):
+        sync = 'async '
+    elif kind=='buck-boost' or re.search(r'synchronous|\bsync\b',head):
+        sync = 'sync '
+    else:
+        sync = ''
+    ctl = ' controller' if 'controller' in head and not re.search(r'integrated|internal|on-chip',head) else ''
+    return sync+kind+ctl
+
+
+INDEX_HEAD = """<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Generated by `python partlib.py --index` in tools/research/converter. Do not edit by hand. -->
+# Converter parts index: every research record with its key ratings and JLCPCB tier
+
+Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
+
+- Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
+- Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
+- JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
+- Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
+"""
+
+
+def index(recs):
+    """Markdown tables of the records by class: identity, key params, JLC tier, coverage.
+
+    A value cell is the one published value (≤ for a max, ≥ for a min) when only one is given,
+    else min/typ/max with – for a missing limit. Conditions, types (peak, valley, average) and curves are in the records."""
+    def cell(p):
+        v = [p.get(a) for a in ('min','typ','max')] if p else [None]*3
+        given = [i for i,x in enumerate(v) if x is not None]
+        if len(given)<=1:
+            return ''.join(('≥','','≤')[i]+f'{v[i]:g}' for i in given)
+        return '/'.join('–' if x is None else f'{x:g}' for x in v)
+    out = []
+    for kind in CLASSES:
+        rows = sorted((r for r in recs if r.get('class')==kind),key=lambda r:(r['manufacturer'].lower(),r['mpn']))
+        if not rows:
+            continue
+        cols = INDEX_COLUMNS[kind]
+        out += [f"### {dict(mosfet='MOSFET').get(kind,kind.capitalize())}s ({len(rows)})",'',
+                '| MPN | Maker | Package | '+('type | ' if kind=='controller' else '')+' | '.join(c for c,_ in cols)+
+                ' | JLC | req | models |',
+                '|'+'---|'*(len(cols)+6+(kind=='controller'))]
+        for r in rows:
+            declared = {g['key'] for g in r.get('gaps',[])}
+            req = REQUIRED[kind]
+            jlc = next((s for s in r.get('stock',[]) if s.get('distributor')=='JLCPCB'),None)
+            tier = '' if jlc is None else ('none' if jlc['library']=='none' else f"{jlc['library']} {jlc['part']}")
+            pkg = re.split(r' \(|,',str((r.get('package') or {}).get('name','')))[0][:28]
+            vals = [cell(r.get('params',{}).get(k)) for _,k in cols]
+            typ = topology(r.get('summary',''))+' | ' if kind=='controller' else ''
+            out.append('| `'+r['mpn']+'` | '+r['manufacturer'].split(' (')[0]+' | '+pkg.replace('|','/')+' | '+typ+
+                       ' | '.join(vals)+f" | {tier} | {sum(k not in declared for k in req)}/{len(req)} | "+
+                       f"{len(r.get('models',[]))} |")
+        out.append('')
+    return '\n'.join(out)
+
+
 def main(argv):
+    if len(argv)>1 and argv[1]=='--index':
+        print(INDEX_HEAD+'\n'+index(list(records(Path(argv[2]) if len(argv)>2 else ROOT).values())).rstrip('\n'))
+        return 0
     root = Path(argv[1]) if len(argv)>1 else ROOT
     errors = 0
     rows = []
@@ -237,11 +345,12 @@ def main(argv):
         if not bad:
             req = REQUIRED[rec['class']]
             declared = {g['key'] for g in rec.get('gaps',[])}
+            jlc = next((s['library'] for s in rec.get('stock',[]) if s.get('distributor')=='JLCPCB'),'-')
             rows.append((rec['class'],rec['mpn'],len(rec.get('params',{})),len(rec.get('curves',{})),
-                         sum(k not in declared for k in req),len(req),len(rec.get('models',[]))))
-    print(f"{'class':<11}{'mpn':<28}{'params':>7}{'curves':>7}{'required':>10}{'models':>7}")
-    for k,m,p,c,h,n,mo in rows:
-        print(f'{k:<11}{m:<28}{p:>7}{c:>7}{h:>6}/{n:<3}{mo:>7}')
+                         sum(k not in declared for k in req),len(req),len(rec.get('models',[])),jlc))
+    print(f"{'class':<11}{'mpn':<28}{'params':>7}{'curves':>7}{'required':>10}{'models':>7}  jlc")
+    for k,m,p,c,h,n,mo,j in rows:
+        print(f'{k:<11}{m:<28}{p:>7}{c:>7}{h:>6}/{n:<3}{mo:>7}  {j}')
     print(f'{len(rows)} records, {errors} problems')
     return 1 if errors else 0
 

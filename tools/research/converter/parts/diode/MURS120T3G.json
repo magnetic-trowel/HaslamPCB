@@ -1,0 +1,746 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MURS120T3G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "200 V 1 A ultrafast glass-passivated rectifier in SMB (DO-214AA), onsemi; JLC Extended C36610 (43974 in stock). VF 0.875 V max at 1 A (0.71 V at 150 °C), trr 35 ns max (1 A, 50 A/us), IRM 0.75 A typ, C 45 pF at 0 V, RθJL 13 °C/W, TJ 175 °C. For boost/flyback catch positions above the Schottky voltage range.",
+ "family": "MURS105/110/120/140/160 (50–600 V, 1 A, SMB, CASE 403A); MURS120T3G marking U1D, T3 = 2500 per reel, G = Pb-free; NRVUS120VT3G is the AEC-Q101 version",
+ "variants": [
+  "NRVUS120VT3G, NRVUS120VT3G-GA01: same ratings, AEC-Q101 (p.3 ordering table)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/murs120t3-d.pdf",
+   "revision": "MURS105–MURS160, NRVUS110V/120V/160V, Publication Order Number MURS120T3/D, September 2025 − Rev. 21 (onsemi)",
+   "retrieved": "2026-12-18",
+   "sha256": "a755ada250e4ecf4b7edc7215199d250f99c4adb8de0259bbe0a8679eb722bb0"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C36610",
+   "revision": "JLCPCB assembly parts search API response for keyword MURS120, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "1670d76893ff390f333b5cb2c17364f3bc298410faad9fd2245b307328fa407a"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), onsemi CASE 403A−03",
+  "body_mm": [
+   4.32,
+   3.56,
+   2.3
+  ],
+  "pins": {
+   "1": "K (cathode, polarity band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.21,
+    0.0,
+    2.159,
+    2.743
+   ],
+   [
+    2,
+    2.21,
+    0.0,
+    2.159,
+    2.743
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.7 Soldering Footprint: pad 2.159 × 2.743 mm, gap between pads 2.261 mm; Package Dimensions: E 4.06/4.32/4.60, D 3.30/3.56/3.95, A 1.95/2.30/2.47, HE 5.21/5.44/5.60, b 1.96/2.03/2.20 mm",
+  "note": "Pad centres ±(2.261 + 2.159)/2 = ±2.21 mm. body_mm = E × D × A nominal. Pin numbers assigned here (cathode = 1, polarity band)."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 200,
+   "cond": "peak repetitive reverse voltage, working peak reverse voltage, DC blocking voltage (120T3 column)",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VRRM/VRWM/VR"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "continuous forward current IF(DC) at TL = 159 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IF(DC)"
+  },
+  "if_dc_139C_A": {
+   "max": 2.0,
+   "cond": "continuous forward current IF(DC) at TL = 139 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IF(DC)"
+  },
+  "ifsm_A": {
+   "max": 35,
+   "cond": "non-repetitive peak surge current, surge applied at rated load conditions, halfwave, single phase, 60 Hz",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IFSM"
+  },
+  "tj_max_C": {
+   "min": -65,
+   "max": 175,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, TJ"
+  },
+  "vf_V": {
+   "max": 0.875,
+   "cond": "iF = 1.0 A, TJ = 25 °C, pulse test 300 us, duty ≤ 2 %",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), vF"
+  },
+  "vf_150C_V": {
+   "max": 0.71,
+   "cond": "iF = 1.0 A, TJ = 150 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), vF"
+  },
+  "vf_1A_curve_V": {
+   "typ": 0.8075,
+   "cond": "iF = 1.0 A, TC = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 1 Typical Forward Voltage (MURS105T3G–MURS120T3G group; IF 0.01–10 A on the printed quasi-log grid, VF 0.3–1.3 V), TC = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±2 mV"
+  },
+  "vf_1A_175C_curve_V": {
+   "typ": 0.7096,
+   "cond": "iF = 1.0 A, 175 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 1 Typical Forward Voltage (MURS105T3G–MURS120T3G group; IF 0.01–10 A on the printed quasi-log grid, VF 0.3–1.3 V), 175 °C",
+   "method": "digitized",
+   "uncertainty": "±2 mV"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "rated DC voltage (200 V), TJ = 25 °C (unit printed as µA; pdftotext renders µ as m)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), iR"
+  },
+  "ir_150C_uA": {
+   "max": 50,
+   "cond": "rated DC voltage (200 V), TJ = 150 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), iR"
+  },
+  "ir_100C_typ_199V_uA": {
+   "typ": 3.837,
+   "cond": "VR = 199 V, TJ = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 2 Typical Reverse Current (curves typical of the highest-voltage device in the group, i.e. 200 V; IR 0.001–100 uA, VR 0–200 V), TJ = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±3 %"
+  },
+  "ir_175C_typ_199V_uA": {
+   "typ": 92.55,
+   "cond": "VR = 199 V, TJ = 175 °C, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 2 Typical Reverse Current (curves typical of the highest-voltage device in the group, i.e. 200 V; IR 0.001–100 uA, VR 0–200 V), TJ = 175 °C",
+   "method": "digitized",
+   "uncertainty": "±3 %"
+  },
+  "cj_pF": {
+   "typ": 11.34,
+   "cond": "VR = 10 V, typical curve, TJ not stated (f not stated)",
+   "src": "ds",
+   "loc": "p.4 Figure 3 Typical Capacitance (C 0–50 pF, VR 0–100 V; note: typical capacitance at 0 V = 45 pF)",
+   "method": "digitized",
+   "uncertainty": "±0.3 pF"
+  },
+  "cj_0V_pF": {
+   "typ": 45,
+   "cond": "VR = 0 V, typical (figure note)",
+   "src": "ds",
+   "loc": "p.4 Figure 3 Typical Capacitance (C 0–50 pF, VR 0–100 V; note: typical capacitance at 0 V = 45 pF)",
+   "method": "text"
+  },
+  "cj_4V_pF": {
+   "typ": 22.83,
+   "cond": "VR = 4 V, typical curve",
+   "src": "ds",
+   "loc": "p.4 Figure 3 Typical Capacitance (C 0–50 pF, VR 0–100 V; note: typical capacitance at 0 V = 45 pF)",
+   "method": "digitized",
+   "uncertainty": "±0.3 pF"
+  },
+  "trr_ns": {
+   "max": 35,
+   "cond": "iF = 1.0 A, di/dt = 50 A/us, VR = 30 V",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), trr"
+  },
+  "trr_irr_ns": {
+   "max": 25,
+   "cond": "iF = 0.5 A, iR = 1.0 A, recovery to 0.25 A",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), trr"
+  },
+  "tfr_ns": {
+   "max": 25,
+   "cond": "forward recovery, iF = 1.0 A, di/dt = 100 A/us, recovery to 1.0 V",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), tfr"
+  },
+  "irm_A": {
+   "typ": 0.75,
+   "cond": "peak reverse recovery current, IF = 1.0 A, di/dt = 50 A/us",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics (MURS105–120 column), IRM"
+  },
+  "qrr_estimate_nC": {
+   "max": 13.1,
+   "cond": "upper estimate ½·IRM·trr with IRM 0.75 A (typ) and trr 35 ns (max) at IF = 1 A, di/dt = 50 A/us: triangular recovery, not a published Qrr",
+   "src": "ds",
+   "loc": "computed from params irm_A and trr_ns",
+   "method": "computed"
+  },
+  "theta_K_W": {
+   "typ": 13,
+   "cond": "junction to lead, TL = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJL"
+  },
+  "mass_g": {
+   "typ": 0.095,
+   "cond": "weight (approximately 95 mg)",
+   "src": "ds",
+   "loc": "p.1 Mechanical Characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7376,
+   "cond": "least-squares line VF = V0 + Rd·IF, TC = 25 °C typical, 6 points, max residual 16.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.06033,
+   "cond": "slope Rd of the same line, TC = 25 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_175C_V": {
+   "typ": 0.6394,
+   "cond": "least-squares line VF = V0 + Rd·IF, 175 °C typical, 6 points, max residual 16.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_175C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_175C_ohm": {
+   "typ": 0.0628,
+   "cond": "slope Rd of the same line, 175 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_175C over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02,
+     0.5915
+    ],
+    [
+     0.03,
+     0.6074
+    ],
+    [
+     0.05,
+     0.6303
+    ],
+    [
+     0.07,
+     0.6461
+    ],
+    [
+     0.1,
+     0.6632
+    ],
+    [
+     0.2,
+     0.6955
+    ],
+    [
+     0.3,
+     0.7169
+    ],
+    [
+     0.5,
+     0.7512
+    ],
+    [
+     0.7,
+     0.7781
+    ],
+    [
+     1.0,
+     0.8075
+    ],
+    [
+     1.5,
+     0.8402
+    ],
+    [
+     2.0,
+     0.8661
+    ],
+    [
+     3.0,
+     0.9072
+    ],
+    [
+     5.0,
+     0.9751
+    ],
+    [
+     7.0,
+     1.032
+    ]
+   ],
+   "cond": "TC = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 1 Typical Forward Voltage (MURS105T3G–MURS120T3G group; IF 0.01–10 A on the printed quasi-log grid, VF 0.3–1.3 V), TC = 25 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02,
+     0.5375
+    ],
+    [
+     0.03,
+     0.5528
+    ],
+    [
+     0.05,
+     0.5759
+    ],
+    [
+     0.07,
+     0.5913
+    ],
+    [
+     0.1,
+     0.6082
+    ],
+    [
+     0.2,
+     0.6438
+    ],
+    [
+     0.3,
+     0.6683
+    ],
+    [
+     0.5,
+     0.7038
+    ],
+    [
+     0.7,
+     0.7325
+    ],
+    [
+     1.0,
+     0.7632
+    ],
+    [
+     1.5,
+     0.7937
+    ],
+    [
+     2.0,
+     0.8171
+    ],
+    [
+     3.0,
+     0.8592
+    ],
+    [
+     5.0,
+     0.9209
+    ],
+    [
+     7.0,
+     0.9702
+    ]
+   ],
+   "cond": "100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 1 Typical Forward Voltage (MURS105T3G–MURS120T3G group; IF 0.01–10 A on the printed quasi-log grid, VF 0.3–1.3 V), 100 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02,
+     0.487
+    ],
+    [
+     0.03,
+     0.5045
+    ],
+    [
+     0.05,
+     0.5296
+    ],
+    [
+     0.07,
+     0.547
+    ],
+    [
+     0.1,
+     0.5647
+    ],
+    [
+     0.2,
+     0.5969
+    ],
+    [
+     0.3,
+     0.6189
+    ],
+    [
+     0.5,
+     0.6542
+    ],
+    [
+     0.7,
+     0.681
+    ],
+    [
+     1.0,
+     0.7096
+    ],
+    [
+     1.5,
+     0.7477
+    ],
+    [
+     2.0,
+     0.7759
+    ],
+    [
+     3.0,
+     0.8143
+    ],
+    [
+     5.0,
+     0.8725
+    ],
+    [
+     7.0,
+     0.9173
+    ]
+   ],
+   "cond": "175 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 1 Typical Forward Voltage (MURS105T3G–MURS120T3G group; IF 0.01–10 A on the printed quasi-log grid, VF 0.3–1.3 V), 175 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.0,
+     0.003442
+    ],
+    [
+     30.0,
+     0.003883
+    ],
+    [
+     40.0,
+     0.004402
+    ],
+    [
+     50.0,
+     0.005033
+    ],
+    [
+     60.0,
+     0.005842
+    ],
+    [
+     80.0,
+     0.007949
+    ],
+    [
+     100.0,
+     0.01186
+    ],
+    [
+     120.0,
+     0.01939
+    ],
+    [
+     140.0,
+     0.03723
+    ],
+    [
+     160.0,
+     0.07517
+    ],
+    [
+     180.0,
+     0.1571
+    ],
+    [
+     199.0,
+     0.3784
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical (200 V device of the group)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 2 Typical Reverse Current (curves typical of the highest-voltage device in the group, i.e. 200 V; IR 0.001–100 uA, VR 0–200 V), TJ = 25 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.0,
+     0.1014
+    ],
+    [
+     30.0,
+     0.1126
+    ],
+    [
+     40.0,
+     0.1275
+    ],
+    [
+     50.0,
+     0.1457
+    ],
+    [
+     60.0,
+     0.1675
+    ],
+    [
+     80.0,
+     0.2215
+    ],
+    [
+     100.0,
+     0.3095
+    ],
+    [
+     120.0,
+     0.4469
+    ],
+    [
+     140.0,
+     0.6866
+    ],
+    [
+     160.0,
+     1.052
+    ],
+    [
+     180.0,
+     2.012
+    ],
+    [
+     199.0,
+     3.837
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 2 Typical Reverse Current (curves typical of the highest-voltage device in the group, i.e. 200 V; IR 0.001–100 uA, VR 0–200 V), TJ = 100 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "ir_vs_vr_175C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.0,
+     8.3
+    ],
+    [
+     30.0,
+     8.267
+    ],
+    [
+     40.0,
+     8.601
+    ],
+    [
+     50.0,
+     9.011
+    ],
+    [
+     60.0,
+     9.509
+    ],
+    [
+     80.0,
+     11.21
+    ],
+    [
+     100.0,
+     13.92
+    ],
+    [
+     120.0,
+     18.17
+    ],
+    [
+     140.0,
+     24.86
+    ],
+    [
+     160.0,
+     37.34
+    ],
+    [
+     180.0,
+     58.35
+    ],
+    [
+     199.0,
+     92.55
+    ]
+   ],
+   "cond": "TJ = 175 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 2 Typical Reverse Current (curves typical of the highest-voltage device in the group, i.e. 200 V; IR 0.001–100 uA, VR 0–200 V), TJ = 175 °C",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.5,
+     45.03
+    ],
+    [
+     1.0,
+     41.71
+    ],
+    [
+     2.0,
+     35.32
+    ],
+    [
+     3.0,
+     29.0
+    ],
+    [
+     4.0,
+     22.83
+    ],
+    [
+     5.0,
+     18.8
+    ],
+    [
+     7.0,
+     14.12
+    ],
+    [
+     10.0,
+     11.34
+    ],
+    [
+     15.0,
+     9.066
+    ],
+    [
+     20.0,
+     7.779
+    ],
+    [
+     30.0,
+     6.28
+    ],
+    [
+     40.0,
+     5.796
+    ],
+    [
+     50.0,
+     5.668
+    ],
+    [
+     60.0,
+     5.554
+    ],
+    [
+     80.0,
+     5.394
+    ]
+   ],
+   "cond": "typical; temperature and test frequency not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 3 Typical Capacitance (C 0–50 pF, VR 0–100 V; note: typical capacitance at 0 V = 45 pF)",
+   "uncertainty": "stroked vector curve read from the PDF (pdftocairo -svg); the chart y axes are not exact logarithms, so values are mapped piecewise (log-linear) between the drawn grid lines: about ±2 mV in VF, ±2 % in IF and IR, ±0.3 pF in C"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/design/technical-documentation/simulation-spice-models",
+   "note": "onsemi lists SPICE models for discrete rectifiers on its simulation-model pages; the listing is rendered by script and no MURS120 model file URL was found, so no parameters were extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery charge published; only trr max (35 ns at 1 A, 50 A/us; 25 ns at 0.5/1/0.25 A) and IRM typ 0.75 A. qrr_estimate_nC is a triangular upper estimate."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model file URL found on the script-rendered onsemi model pages."
+  },
+  {
+   "key": "softness",
+   "reason": "No recovery waveform or softness factor published."
+  }
+ ],
+ "notes": [
+  "pdftotext renders the µ glyph as \"m\": iR is in µA (2.0 µA at 25 °C, 50 µA at 150 °C), di/dt in A/µs and the pulse test is 300 µs; Figure 2 axis is µA.",
+  "Figures 1 and 2 use a quasi-logarithmic grid whose sub-decade lines do not sit at log positions (for example 2 A is 0.278 of a decade above 1 A instead of 0.301); values were mapped through the grid lines piecewise, not with a single log scale.",
+  "Figure 1 at 25 °C reads 0.807 V at 1 A (max 0.875 V); 175 °C reads 0.710 V at 1 A (150 °C max 0.71 V).",
+  "Figure 2 curves are typical of the highest-voltage part of the MURS105–120 group (200 V); 25 °C reads 0.378 uA at 199 V, 100 °C 3.84 uA, 175 °C 92.5 uA.",
+  "Figure 3: about 11.3 pF at 10 V and 5.7 pF at 50 V; the junction capacitance is small next to Schottky parts, so the switching loss is dominated by reverse recovery (IRM 0.75 A typ at 50 A/us).",
+  "Figure 4 gives peak forward current derating against lead temperature (TJ = 175 °C, RθJL = 13 °C/W) for DC and square wave; Figure 5 average power dissipation; not digitized."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C36610",
+   "library": "extended",
+   "count": 43974,
+   "url": "https://jlcpcb.com/partdetail/C36610",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
