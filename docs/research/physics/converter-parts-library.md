@@ -152,6 +152,12 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 | Coilcraft HTML, REDEXPERT | bot challenge | Coilcraft PDFs and models were reachable; WE loss data was not |
 | `product.tdk.com` | 403 for characteristic sheets, product pages and catalogues | TDK catalogue facts came from `datasheet.lcsc.com` copies (C series Mar 2023, CGA Aug 2019); no TDK curves |
 | Mouser, Digi-Key, Arrow | bot check, 403, stream reset | not used |
+| `ww1.microchip.com`, `www.microchip.com` | 403 | Microchip data sheets came from `datasheet.lcsc.com` copies; no Microchip model was checked |
+| `www.st.com` product pages | HTTP/2 INTERNAL_ERROR | ST data sheets were reached; product-page model links were not checked |
+| `www.onsemi.com` | a data-sheet URL served HTML; model pages are dynamic | no onsemi SPICE model (MBRS340T3G, MC34063A) |
+| `www.diodes.com` | 404 for older data-sheet and SPICE text paths, 403 on the SPICE listing | data sheets found under `ds*.pdf` names; B340A, PDS340 and DFLS240L models listed but not reached |
+| `www.silergy.com` | product pages answer "Can not show this product info." | Silergy facts from `datasheet.lcsc.com` copies |
+| `www.lcsc.com/datasheet/...` | HTML viewer, not the PDF | the PDF is behind `wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/<name>.pdf`, which redirects to `datasheet.lcsc.com/datasheet/pdf/<hash>.pdf` |
 
 ## Open questions
 
