@@ -29,7 +29,7 @@ KICAD_TESTED_VERSIONS = ("10.0.7", "10.0.8")   # the design flow (docs, DRU drif
 # sprint). Results from a host with another KiCad or fork are not comparable with them (DRC differs between KiCad
 # versions); doctor warns. Move CONTROL_FORK with bench/freerouting.ref.
 BASELINE_KICAD = "10.0.7"
-CONTROL_FORK = "2a91dc0"
+CONTROL_FORK = "2f6c369"
 
 
 class ToolError(RuntimeError):
