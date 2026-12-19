@@ -171,7 +171,7 @@ def simulate(m,f,stresses,direct=False,*,retry_transition=False):
     for t in stresses:
         for v,i in operating_cases(m):
             row = coupled(dict(m,io=i),f,v,t,direct,retry_transition=retry_transition)
-            if 'load_cases' in m:
-                row['current_A'] = i
+            # Coupling and efficiency also need the rated-only operating current.
+            row['current_A'] = i
             rows.append(row)
     return rows

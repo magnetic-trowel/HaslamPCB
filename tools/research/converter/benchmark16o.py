@@ -10,7 +10,7 @@ from scipy.stats import qmc
 from joint16 import digest,vector,read,save,require,file_hash
 from audit14b import brute
 from noise16i import AXES
-from study16o import manifest,ARMS,SEEDS,LIMIT
+import study16o
 
 
 def curve(values,times,targets,limit):
@@ -119,21 +119,21 @@ def collect(d,job):
                 scores={},rows=rows)
 
 
-def report(root):
+def report(root,study=study16o):
     jobs = read(root/'manifest.json')
-    require(jobs==manifest(),'benchmark manifest mismatch')
+    require(jobs==study.manifest(),'benchmark manifest mismatch')
     runs = [collect(root/k,v) for k,v in jobs.items()]
     points = qmc.Sobol(len(AXES),seed=314167,scramble=True).random_base2(17)
     scales = {}
-    for rail in LIMIT:
+    for rail in study.LIMIT:
         block = [r for r in runs if r['rail']==rail]
         for log,ref in [(True,1.5),(False,1.1),(True,1.1)]:
             scales[rail+str(log)+str(ref)] = measure(block,log,ref,points)
     summary_rows = {}
-    for rail in LIMIT:
-        for arm in ARMS:
+    for rail in study.LIMIT:
+        for arm in study.ARMS:
             group = [r for r in runs if r['arm']==arm and r['rail']==rail]
-            require({r['seed'] for r in group}==set(SEEDS),'missing paired seed')
+            require({r['seed'] for r in group}==set(study.SEEDS),'missing paired seed')
             entry = {a:sum(r[a] for r in group) for a in
                      ('completed','eligible','layouts','cases','fine_front','pooled_points','failures','flag_changes','invalid_publications')}
             entry.update(peak_MiB=max(r['peak_RSS_MiB'] for r in group),
@@ -153,4 +153,9 @@ def report(root):
 
 
 if __name__=='__main__':
-    report(Path(sys.argv[1]))
+    if sys.argv[2:]==['--hybrid']:
+        import study16p
+        report(Path(sys.argv[1]),study16p)
+    else:
+        require(len(sys.argv)==2,'expected study directory and optional --hybrid')
+        report(Path(sys.argv[1]))

@@ -41,7 +41,7 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
-            p.add_argument('--evaluation',choices=('legacy','starts','adaptive'),default='legacy',
+            p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid'),default='legacy',
                            help='packaged joint search policy, starts and adaptive use --relax 9')
             p.add_argument('--relax',type=int,choices=(1,2,3,4,5,6,7,8,9,10),help='field-guided portfolio revision (10 adds network descent and adaptive islands)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
@@ -79,8 +79,8 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
-                if a.evaluation!='legacy' and (not a.joint or a.relax!=9):
-                    raise ValueError('--evaluation requires --joint --relax 9')
+                if a.evaluation!='legacy' and (not a.joint or not a.relax):
+                    raise ValueError('--evaluation requires --joint and --relax')
                 a.settle = a.settle or bool(a.relax)
                 a.portfolio = a.portfolio or a.settle
                 a.improve = a.improve or a.portfolio

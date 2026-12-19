@@ -519,3 +519,21 @@ python matrix16o.py OUTPUT 4
 ```
 
 `manifest.json` fixes jobs, resources and order. For a subset, append job names such as `boost-314159-l` to the first command. Completed jobs can be resumed under the same code and manifest. Use a new directory for changed code or incomplete job directories. `scores.json` contains direct-control metrics in minimization order, including negated headroom and phase, plus per-run histories, publication checks and aggregate coverage. `matrix.json` holds the bounded exhaustive experiment with all 24 starting matchings per bank. See [the project focus and decision log](../../../docs/research/physics/converter-synthesis.md#project-focus-and-decision-log).
+
+### M16o.3. Coverage and host boundaries
+
+Use `--joint --relax 8 --evaluation hybrid` for the tested scheduler. Level 9 also supports hybrid selection. The independent and adaptive M16o.2 controls still require level 9. From this directory with the same environment as M16o.2, run
+
+```
+python study16p.py PILOT_DIRECTORY pilot
+python study16p.py OUTPUT
+python audit16o.py OUTPUT 5
+python benchmark16o.py OUTPUT --hybrid
+python compare16p.py OUTPUT
+python hoststudy16p.py OUTPUT 3
+python ports16p.py OUTPUT
+```
+
+The first command reproduces the exploratory policy on separate briefs. The six-arm benchmark uses the revised policy. Use a fresh OUTPUT. Audit and scoring take place after every search window closes. The host comparison samples the lowest online loss among directly eligible published designs in each run, keeping each module fixed across contexts.
+
+Use `python host16p.py RUN_DIRECTORY ASSIGNMENT_KEY HOSTS.json RESULT.json` on an audited assignment. HOSTS.json maps scenario names to boundary dictionaries. Examples are in `hoststudy16p.py`. All lengths are in mm in board coordinates. `offset_mm` translates the module. Alternatively pass `fit_angles_deg` as a nonempty list of allowed mathematical rotations about the origin and supply `fixed_mm`. The engine tries a minimum worst-pin-error translation for each angle and returns the first feasible pose in error order. It does not exhaustively search other translations. `free_mm` is the polygon available to component bodies and copper, `fixed_mm` maps terminal IDs to pad centres with `tolerance_mm`, and `sensitive_mm` is a reserved polyline. `clearance_mm` applies to the allocation and line. `shared_ohm` is the lumped external resistance common to input and output returns. `h_W_m2K` is uniform convection on both faces. Set `domain_changed` true for any change to field geometry, including plane cuts, stackup changes or a different substrate outline. Such requests return a re-extraction requirement. This interface cannot certify host EMI, reroute a host, or model heat spreading beyond the original board.

@@ -71,6 +71,12 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
                  fs=m['clock_Hz'][0 if stress>1 else 1])
     fs = m['fs']
     R,L = field['R']*stress,field['L']
+    # Source and load returns flow in opposite directions on the host.
+    shared = field.get('host_return_ohm',0.)
+    if shared:
+        require(np.isfinite(shared) and shared>0,'invalid host return')
+        common = E[0]-E[1]
+        R = R+shared*np.outer(common,common)
     kind = m['kind']
     seg = {(a,b):segment(m,R,L,vin,a,b,stress) for a,b in [(1,0),(1,1),(0,1)]}
     def run(mode,q,detail=False):
@@ -139,8 +145,12 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         conduction = sum(heat.values())+cu.sum()
         load = mean*m['io']
         residual = vin*source-load-conduction-A['source_ohm']*rms[0,0]
-        require(abs(residual)<1e-7,'energy balance')
         extra = {}
+        if shared:
+            watts = shared*float(common @ rms @ common)
+            residual -= watts
+            extra.update(host_W=watts,host_rms_V=float(np.sqrt(shared*watts)))
+        require(abs(residual)<1e-7,'energy balance')
         if 'broadband' in field:
             broadband = field['broadband'](phases,events,fs,cu)
             extra['ac_increment_W'] = float(broadband.sum()-cu.sum())

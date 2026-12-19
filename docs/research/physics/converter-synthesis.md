@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o](#m16o1-and-m16o2-matched-benchmark-and-evaluation-scheduling) for the latest matched module benchmark. Host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.3](#m16o3-hybrid-search-and-boundary-reuse) for the latest matched module benchmark and host boundary study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1204,6 +1204,62 @@ The new policy requested 33 starts, 27 edits and 79 assignments across six campa
 Across the 72 paired replays, weighting by frontier memberships, scheduled assignment recovered 59.1% versus 50.0% at eight evaluations and 89.6% versus 75.0% at twelve. Both reach the full bounded frontier after sixteen. These replays share the same 48 cells. They measure ordering, not independent timing or statistical replication.
 
 **Next decision.** Keep adaptive scheduling opt-in and preserve all four controls. Test whether M16l or M16m geometry exploration with only the new assignment priority retains the matrix benefit. Independently test a sparse coverage schedule over compatible package, stack and return combinations. Give the host's boundary constraints precedence over exploration. Before adding more local operators, measure the effect of moving one generated module among constrained port locations on a small host board and compare predicted boundary corrections against a coupled solve.
+
+### M16o.3. Hybrid search and boundary reuse
+
+**Decision.** Use the hybrid as the first experimental policy for similar packaged modules when the brief has no objective preference. Preserve the previous policies and CLI default. This hybrid won on the mean across the two briefs and three seeds, including both alternative scoring conventions. It won only two of the six paired races. M16l or M16m remains competitive on four-switch and M16l achieved lower minimum loss on both briefs. Three seeds cannot establish a universal winner.
+
+The five changes are implemented within the converter research submodule.
+
+1. Sample compatible footprint families jointly with copper stack and pour choice. Start at heavy copper with pours and standard copper without pours where available. Rotate component choices, width, placement seed and grading. The pour bit is an input to routing, not a classification of every possible return topology.
+2. Keep independent starts available throughout exploration. Make a fresh start due after more than the integer square root of elapsed trial count since the previous one. Preserve the deadline reserve for electrical completion.
+3. Select geometry operators and compatible component assignments separately. Reuse M16o.2 assignment priority and cache affinity with M16l geometry in the study. M16m geometry is also selectable. The scheduler retains joint local edits from the scheduled operator mix.
+4. Prefer current point-front parents, avoid occupied parents and stop spending edits on a parent when its unsuccessful children outnumber successful ones. Recalculate success against the live front. Keep the broader uncertainty archive for publication.
+5. Test physical fit and changed electrical and thermal boundary conditions on automatically selected modules after search. This experiment does not feed host outcomes back into the isolated policy comparison.
+
+**Pilot and revision.** On separate original briefs at seed 470011 with 52 s per rail, the first boost pilot spent 24 of 38 completed jobs editing and made four independent starts. 35 of 37 scored assignments survived the broad archive. The failed TPS61088 heavy-pour start received no retry. The four-switch pilot produced 16 scored assignments from six starts, seven edits and three assignments. The revision checks for verified coverage, allows one extra protected launch per missing initial combination, schedules recurring starts and credits point-front hits per elapsed worker time with exploration. The pilot exposed a missing rated-only current in the operating rows, now covered by a regression. Freeze the revised policy before comparing it. The pilot and held-out results use different conditions and do not measure a paired uplift over the prototype.
+
+**Protocol.** Six policies × three new seeds (481019, 481037, 481049) × two new briefs. Each policy occupied each order position once across the six blocks. Three workers, one BLAS thread per worker, four variants per layout, same 256 layout cap, 60 s for boost (5.95–9.15 V to 12 V at 1.12 A), 80 s for four-switch (8.65–15.45 V to 12 V at 1.58 A). Include 77% load at both input endpoints. These are new operating points and layouts on known controller families. The arms share seeds and may rediscover the same design. Compare equal **search windows**. Preparation, process teardown, late work, reference audits and host tests are outside the windows. Eighteen late jobs per policy earned no credit. Elapsed campaign totals below include setup and drain.
+
+Coverage measures the fraction of the pooled feasible six-axis dominated volume attained using the M16o.1 protocol. Use 131,072 common Sobol targets per brief with log pickup and a 1.1 normalized reference. Time average rewards reaching good designs early. Final coverage scores the publication after independent verification. Pooling and normalization are retrospective. Each brief and seed receives equal weight. The study measures performance under the model, without a user-specific objective weighting.
+
+| Policy | Eligible / scored | Distinct copper | Boost time avg | Four-switch time avg | Overall time avg | Final | Peak MiB | Elapsed s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| M16l | 180 / 183 | 106 | 15.3% | 40.4% | 27.8% | 47.5% | 2621 | 562 |
+| M16m | 167 / 172 | 93 | 13.1% | 40.0% | 26.5% | 47.2% | 2421 | 549 |
+| M16n | 174 / 182 | 99 | 32.7% | 32.2% | 32.4% | 52.2% | 2521 | 563 |
+| Independent | 136 / 152 | 152 | 36.1% | 31.5% | 33.8% | 51.7% | 1819 | 526 |
+| M16o.2 | 177 / 182 | 76 | 42.7% | 18.9% | 30.8% | 45.2% | 2495 | 580 |
+| Hybrid | 187 / 192 | 101 | 48.7% | 36.2% | 42.5% | 65.8% | 2209 | 567 |
+
+Hybrid boost time averages in seed order were 38.2%, 68.1%, 39.8%. Four-switch gave 48.4%, 29.3%, 31.0%. Final coverage averaged 73.6% and 57.9% respectively. With linear pickup the overall time average was 61.8%, with a 1.5 log reference it was 53.6%. Selecting a policy per rail using the other two seeds gave only 33.3% with shared retrospective scales. A hindsight oracle choosing the winning arm in each block gave 54.7%. Avoid hardwiring a policy by topology. Peak RSS sums sampled Python processes and may double count shared memory. Independent starts used the least memory and explored the most geometries.
+
+**What changed in practice.** The hybrid finished 54 starts, 55 edits and 90 assignments including failed jobs. It completed 18 TPS61088 heavy-pour assignments against seven for M16o.2. Both protected launches failed routing on the first seed. It supplied 80 of 257 pooled frontier memberships, counting repeated designs across policies. Median first feasible time was 7.5 s. It found minima of 0.3772 W and 0.8325 W versus 0.3755 W and 0.8163 W from M16l. These are separate best observed losses, not a comparison of one jointly optimal module.
+
+**Controls.** Direct all-mode electrothermal replay with reversed lines, exported boards, finer reverse pickup extraction and exhaustive point dominance covered 1,063 assignments (956 distinct model and copper pairs, 537 distinct copper geometries). 1,021 were eligible. Seven dropout/pulse failures and one unresolved thermal result had no control vector. The remaining 34 ineligible cases had resolved violations. Across 15,640 resolved cases, no eligibility changes, no invalid publications and all 754 within-run reference frontier memberships retained. No claim of recovering designs never sampled. The direct route and search share component assumptions and underlying physics.
+
+On the hybrid's 2,894 within-run eligible pairs, loss, ripple, temperature and current headroom directions all agreed. Maximum absolute differences were 1.61 µW, 0.022 µV, 0.000194 °C and 0.153 µA. Pickup direction agreed on 98.34% and phase on 99.62%. Median absolute pickup change was 10.8 µV and the maximum was 5.19 mV. Keep fine pickup checks for close trade-offs. These are numerical agreement figures, not measured hardware tolerances.
+
+**Host experiment.** Choose the lowest online loss among published, independently eligible modules in every run. Test the same 36 modules in eight contexts. The physical screen uses occupied copper and body area, pad centres, clearance to a reserved path and an unchanged substrate. A common external return carries source minus load current. Apply its resistance in the switching equations and charge its RMS loss separately to the host. Re-solve the thermal feedback with the requested uniform convection. Cache field extraction per module, thermal operators per convection coefficient and solves per identical electrical and thermal state.
+
+| Host condition | Fits / 36 | Eligible after solve |
+|---|---:|---:|
+| Open | 36 | 36 |
+| Restricted rectangle | 9 | 9 |
+| Notched region | 13 | 13 |
+| Two fixed pins at original pose | 0 | 0 |
+| Same relative pin requirement after prescribed shift | 0 | 0 |
+| Common 12 mΩ return | 36 | 36 |
+| Reserved sensitive line | 12 | 12 |
+| Common return and reduced convection | 36 | 34 |
+
+142 fresh extractions vs 36 cached extractions and 108 distinct operating sweeps. The five reported host axes agreed exactly at stored precision. Summed per-module elapsed time fell from 1,562.5 s to 1,024.1 s (1.53× aggregate, 1.72× median paired speedup, three concurrent processes with alternating order). Median added worst system loss was 13.2 mW for the shared return. Reducing convection from 40 to 18 W/m²K at that same return raised peak temperature by a median 12.4 °C. Two four-switch modules had unresolved switching modes and were excluded. The host frontier uses stage plus shared loss, ripple, temperature, shared return RMS voltage and headroom. Stage losses in this test omit auxiliary network power. The sensitive trace test is geometric. This is a cold re-extraction control under the same lumped boundary assumptions. Distributed host EM coupling, external heat spreading, revised plane geometry and hardware correlation remain open.
+
+**Follow-up after the failed pin screen.** Allow the module to rotate about the origin in 22.5° steps and minimize the maximum pin displacement by enclosing the required translations in a minimum-radius circle. For J1.1 and J2.1 within 0.05 mm of (13.3,31) and (63.3,31) mm, translation alone rescued zero of the 36 selected modules. Rigid fitting rescued 18. Searching all 459 published run-layout entries gave seven translation fits across four runs and 192 rigid fits across 20 runs. All successful orientations were 0° or 180°. This screen isolates the two pad centres. It leaves other pins, the board outline, escape paths and electrical verification at the final host pose to the host. For multiple simultaneous restrictions, the minimum-error pose can miss another legal translation. Do not infer global infeasibility.
+
+**Next work.** Pass fixed terminal constraints into initial placement and evolution. Spend another routing attempt when a missing family has repeatedly failed for the same escape geometry only if the new launch changes that geometry. Investigate whether reserving more physical exploration for four-switch retains low pickup across seeds. Test using new briefs before changing defaults. Compare the boundary model with distributed host-plane and nearby-net extraction before treating module reuse as qualified.
+
+Reproduce via [the submodule guide](../../../tools/research/converter/README.md). See the [manifest](converter-m16o3-manifest.json), [scored assignments](converter-m16o3-scores.json), [paired comparison](converter-m16o3-comparison.json), [host sweeps](converter-m16o3-hosts.json) and [pose checks](converter-m16o3-ports.json).
 
 ## M17. Independent acceptance and host handoff
 

@@ -105,7 +105,7 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted,leve
             return layouts[name],min(options,key=rank),k
 
 
-def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,level=4,edit_only=False):
+def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,level=4,edit_only=False,parent_key=None):
     name,m,demand,seed,_,stack,width,pour = job
     parent = method = None
     active = Counter(x['strategy'] for x in inflight if x['strategy']!='electrical')
@@ -163,7 +163,7 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
                 keys += ('noise_V','harmonics_V')
             key = keys[n[a]%len(keys)]
             return (used[r['layout']],-merit if index%2 else x[key],x[key],x['loss_W'],k)
-        chosen = records[min(pool,key=score)]
+        chosen = records[parent_key or min(pool,key=score)]
         base = layouts[chosen['layout']]
         m,demand,stack = chosen['model'],chosen['intent'],base['stack']
         if a not in ('fresh','graded'):
@@ -232,7 +232,10 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         return archive(records,ledger,axes),learning(records,ledger,axes)
     scheduler = None
     if evaluation!='legacy':
-        from scheduler16o import Scheduler
+        if evaluation=='hybrid':
+            from hybrid16p import Hybrid as Scheduler
+        else:
+            from scheduler16o import Scheduler
         scheduler = Scheduler(families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     bank,stats = state()
     futures,attempted,seen = {},set(),set()
@@ -292,7 +295,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         from islands16n import schedule_island
                         task = schedule_island(job,index,records,ledger,layouts,bank,active,widths,protected,axes)
                     else:
-                        task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level,edit_only=bool(scheduler))
+                        task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level,edit_only=bool(scheduler),
+                                    parent_key=decision.get('parent_key'))
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
                     if level==10:
