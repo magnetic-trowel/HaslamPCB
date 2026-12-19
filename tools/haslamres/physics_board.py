@@ -8,7 +8,8 @@ human placement), so module ids pair across boards; each board is measured with
 haslam.route.critical_recheck.board_physics (fills="kicad", fast fidelity) and summarized by
 haslam.joint.scorecard.physics_total (sum of min(u, 5), modules without a value at 3). Also
 records each module's open hops (unrouted copper measured as a straight strip, see
-critical_recheck.hop) and errors, so unrouted boards can be told apart. Capacitors the brief gives to no one load are
+critical_recheck.hop), the note of a module without a value (why it has none) and errors, so unrouted boards can be
+told apart. Capacitors the brief gives to no one load are
 measured as the place terms' nearest-load structures (decap:<rail>:<ref>:nearest); `pooled` names the brief decaps
 that have no capacitor of their own (critical_recheck.board_physics' `_pooled`).
 
@@ -72,6 +73,7 @@ def measure(path, brief, terms):
     return dict(
         physics_total=round(physics_total(us), 4),
         modules={k: dict(kind=v.get("kind"), value=v.get("value"), u=v.get("u"), open_hops=v.get("open_hops"),
+                         **({"note": str(v["note"])[:200]} if v.get("note") else {}),
                          **({"error": str(v["error"])[:300]} if v.get("error") else {})) for k, v in mods.items()},
         n_modules=len(mods), n_missing=sum(1 for u in us.values() if u is None),
         n_open=sum(1 for v in mods.values() if v.get("open_hops")),

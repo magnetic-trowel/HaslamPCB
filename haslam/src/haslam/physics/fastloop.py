@@ -139,7 +139,11 @@ def loop_fast(H, V=()):
     V: vertical segments (x, y, z0, z1, r): current from height z0 to z1 (heights above the
        plane; z < 0 not allowed), r = radius or GMD.
     Consecutive horizontal segments that share an end point at the same height use the
-    exact corner formula."""
+    exact corner formula. Two strips' filaments come no closer than the narrower strip's own GMD
+    (kernels.gmd_rect), as in the place terms' kernel (_kernels.loop_core): a strip that runs back
+    over another (a hop to a dead end and back, a part body closing along its hop, two tracks side
+    by side with no plane under them) then cancels it over their overlap, where filaments at zero
+    distance gave a mutual above both self terms and loops below zero."""
     L = 0.0
     n = len(H)
     for k in range(n):
@@ -149,24 +153,28 @@ def loop_fast(H, V=()):
         ax, ay, bx, by, wj, hj = H[j]
         for k in range(j + 1, n):
             cx, cy, dx, dy, wk, hk = H[k]
+            g = gmd_rect(min(wj, wk))
             same = hj == hk or abs(hj - hk) < 1e-9          # inf == inf: both over no plane
             adj_jk = same and abs(bx - cx) < 1e-9 and abs(by - cy) < 1e-9
             adj_kj = same and abs(dx - ax) < 1e-9 and abs(dy - ay) < 1e-9
             if adj_jk:
-                m = m_hh(ax, ay, bx, by, cx, cy, dx, dy, 0.0, True)
+                m = m_hh(ax, ay, bx, by, cx, cy, dx, dy, 0.0, True, g)
             elif adj_kj:
-                m = m_hh(cx, cy, dx, dy, ax, ay, bx, by, 0.0, True)
+                m = m_hh(cx, cy, dx, dy, ax, ay, bx, by, 0.0, True, g)
             else:
                 # without a plane under one of them the vertical offset is unknown: coplanar
                 dz = abs(hj - hk) if (hj != INF and hk != INF) else 0.0
                 # the parallel-filament rule projects onto the first segment's axis; averaging
                 # both orders makes M symmetric, so the result does not depend on segment order
-                m = 0.5 * (m_hh(ax, ay, bx, by, cx, cy, dx, dy, dz, False)
-                           + m_hh(cx, cy, dx, dy, ax, ay, bx, by, dz, False))
+                m = 0.5 * (m_hh(ax, ay, bx, by, cx, cy, dx, dy, dz, False, g)
+                           + m_hh(cx, cy, dx, dy, ax, ay, bx, by, dz, False, g))
             if hj != INF and hk != INF:
-                # image of k: at -hk, reversed (symmetrized like the direct term)
-                m -= 0.5 * (m_hh(ax, ay, bx, by, cx, cy, dx, dy, hj + hk, False)
-                            + m_hh(cx, cy, dx, dy, ax, ay, bx, by, hj + hk, False))
+                # image of k: at -hk, reversed (symmetrized like the direct term); its lateral offset is floored
+                # like the direct one's (_kernels.pair_mut)
+                zi = hj + hk
+                gi = _sqrt(max(g * g - abs(hj - hk) ** 2, 0.0) + zi * zi)
+                m -= 0.5 * (m_hh(ax, ay, bx, by, cx, cy, dx, dy, zi, False, gi)
+                            + m_hh(cx, cy, dx, dy, ax, ay, bx, by, zi, False, gi))
             L += 2.0 * m
     if V:
         L += _vertical_terms(H, V)
