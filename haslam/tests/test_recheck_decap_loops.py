@@ -1,0 +1,116 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Routed decap loops (haslam.route.critical_recheck) on a small through-hole board modelled on the case that was
+counted missing (46nori z80atmega128, human layout): logic ICs on one shared VCC rail, each with a through-hole
+capacitor in line beside its power pin, a ground plane on In1.Cu and a ground pour on B.Cu.
+
+- The brief gives each capacitor to no one IC (caps_p ~ 1/loads), so the place terms price it as a nearest-load
+  structure (decap:<rail>:<ref>:nearest); the evaluator measured only owned capacitors and reported the ICs'
+  decaps without a value.
+- A through-hole pad's centre is its drill, which no fill covers: the plane under the capacitor was not found, the
+  return was taken through the B.Cu pour, and the in-line loop came out negative (dropped as degenerate)."""
+import math
+
+import pytest
+from place_terms_fixtures import NETS, board
+from shapely.geometry import Point, box
+from shapely.ops import unary_union
+
+from haslam.board.model import Footprint, Pad, Track
+from haslam.route import critical_recheck as CR
+
+ALL = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu']
+DRILL = 0.8
+PAD = 1.6
+
+
+def _tht(ref, lib, pads, x, y, value=''):
+    ps = [Pad(number=str(n), net=net, kind='thru_hole', shape='circle', size=(PAD, PAD), lx=lx, ly=ly, lrot=0.0,
+              x=0.0, y=0.0, layers=list(ALL), drill=DRILL) for n, net, lx, ly in pads]
+    court = box(min(p.lx for p in ps) - 1.5, min(p.ly for p in ps) - 1.5, max(p.lx for p in ps) + 1.5,
+                max(p.ly for p in ps) + 1.5)
+    return Footprint(ref=ref, value=value, lib_id=lib, uuid=f'uuid-{ref}', x=x, y=y, rot=0.0, side='F', locked=False,
+                     attrs=['through_hole'], fields={'Reference': ref, 'Value': value}, pads=ps, courtyard=[court])
+
+
+def _board():
+    """U1, U2 (power pin 1 = 3V3, return pin 2 = GND 2.54 mm to its left) and C1, C2 (2.5 mm pitch) in line to
+    their right, joined by F.Cu tracks."""
+    fps, tracks = [], []
+    for k, x in ((1, 15.0), (2, 40.0)):
+        fps.append(_tht(f'U{k}', 'Package_DIP:DIP-14_W7.62mm',
+                        [('1', '3V3', 0.0, 0.0), ('2', 'GND', -2.54, 0.0), ('3', f'S{k}', 0.0, 7.62)], x, 20.0))
+        fps.append(_tht(f'C{k}', 'Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm',
+                        [('1', '3V3', -1.25, 0.0), ('2', 'GND', 1.25, 0.0)], x + 4.6, 20.0, '100nF'))
+        tracks.append(Track(uuid=f't{k}', net='3V3', layer='F.Cu', width=0.5, start=(x, 20.0), end=(x + 3.35, 20.0)))
+    b = board(fps, size=(60.0, 40.0), planes=(('GND', 'In1.Cu'), ('GND', 'B.Cu')))
+    b.tracks = tracks
+    return b
+
+
+def _fills(b, layers=('In1.Cu', 'B.Cu')):
+    """GND fill as KiCad leaves it on `layers`: the board minus every drill and an antipad around the other nets'
+    pads (the ground pads keep their copper joined to the fill)."""
+    holes = []
+    for f in b.footprints:
+        for p in f.pads:
+            c = Point(f.x + p.lx, f.y + p.ly)
+            holes.append(c.buffer(DRILL / 2 if p.net == 'GND' else PAD / 2 + 0.3))
+    full = box(0, 0, 60, 40).difference(unary_union(holes))
+    return {'GND': {ly: list(getattr(full, 'geoms', [full])) for ly in layers}}
+
+
+def _brief():
+    parts = {f'uuid-{r}': {'ref': r, 'kind': k} for r, k in
+             (('U1', 'ic'), ('U2', 'ic'), ('C1', 'capacitor'), ('C2', 'capacitor'))}
+    st = [dict(id=f'decap:U{k}:3V3', kind='decap', confidence=0.9, ic=f'uuid-U{k}', power_pins=['1'],
+               ground_pins=['2'], rail='3V3', ground='GND', caps=[f'uuid-C{k}'], hf_caps=[f'uuid-C{k}'],
+               caps_p={f'uuid-C{k}': 0.058}, pin_caps={}, pairing='nearest_pin', function='load', shared_by=2)
+          for k in (1, 2)]
+    return dict(nets=NETS, parts=parts, structures=st)
+
+
+def test_plane_under_a_through_hole_pad_is_found_at_its_copper_not_its_drill():
+    b = _board()
+    rb = CR.RoutedBoard(b, fills=_fills(b), brief=_brief())
+    tg = rb.terminal('uuid-C1', ['2'])
+    assert CR._gnd_layer(rb, 'F.Cu', tg['x'], tg['y']) is None          # the centre is the drill
+    assert CR._plane_layer(rb, 'F.Cu', tg) == 'In1.Cu'                 # the nearest plane meets the pad
+
+
+def test_in_line_through_hole_decap_loop_is_measured_over_its_plane():
+    b = _board()
+    rb = CR.RoutedBoard(b, fills=_fills(b), brief=_brief())
+    v, opens = CR.pair_loop(rb, 'uuid-U1', ['1'], 'uuid-C1', '3V3', 'GND', ['2'])
+    assert opens == 0 and math.isfinite(v) and v > 0
+    # the plane 0.1 mm under the loop (In1) holds it far lower than the B.Cu pour alone 1.5 mm down
+    rb_far = CR.RoutedBoard(b, fills=_fills(b, ('B.Cu',)), brief=_brief())
+    v_far, _ = CR.pair_loop(rb_far, 'uuid-U1', ['1'], 'uuid-C1', '3V3', 'GND', ['2'])
+    assert math.isfinite(v_far) and v < v_far
+
+
+def test_unowned_capacitors_are_measured_as_their_nearest_load_structures():
+    b = _board()
+    out = CR.board_physics(b, brief=_brief(), fills=_fills(b), rails=False)
+    assert out['_pooled'] == {'decap:U1:3V3': ['decap:3V3:C1:nearest'], 'decap:U2:3V3': ['decap:3V3:C2:nearest']}
+    dec = {k: v for k, v in out.items() if not k.startswith('_') and v.get('kind') == 'decap'}
+    assert sorted(dec) == ['decap:3V3:C1:nearest', 'decap:3V3:C2:nearest']
+    for k, load in (('decap:3V3:C1:nearest', 'U1'), ('decap:3V3:C2:nearest', 'U2')):
+        assert dec[k]['load'] == load                                       # each serves the load beside it
+        assert dec[k]['value'] > 0 and dec[k]['u'] == pytest.approx(dec[k]['value'] / dec[k]['alloc'], rel=1e-3)
+    # the two layouts are the same: so are their loops
+    assert dec['decap:3V3:C1:nearest']['value'] == pytest.approx(dec['decap:3V3:C2:nearest']['value'], rel=1e-6)
+
+
+def test_load_without_a_return_pin_closes_its_loop_through_the_plane():
+    """A split-supply op-amp (zoxnoxious poledancer U1: +12 V pin, no ground pin) with its 0603 in line beside the
+    pin over the In1 ground plane: the return is the plane's image under the strips; a strip drawn back along them
+    cancelled the loop (degenerate)."""
+    from place_terms_fixtures import cap0402, fp
+    u1 = fp('U1', 'Package_SO:TSSOP-14', [('4', '3V3', 0.0, 0.0, 1.0, 0.3), ('11', 'VEE', 0.0, 3.0, 1.0, 0.3)], 20.0, 20.0)
+    c3 = cap0402('C3', '3V3', 'GND', 17.5, 20.0, 180.0)
+    b = board([u1, c3], planes=(('GND', 'In1.Cu'),))
+    b.tracks = [Track(uuid='t', net='3V3', layer='F.Cu', width=0.3, start=(20.0, 20.0), end=(18.0, 20.0))]
+    rb = CR.RoutedBoard(b, fills={'GND': {'In1.Cu': [box(0, 0, 60, 40)]}}, brief=dict(nets=NETS, parts={}))
+    v, opens = CR.pair_loop(rb, 'uuid-U1', ['4'], 'uuid-C3', '3V3', 'GND', [])
+    assert opens == 0 and math.isfinite(v) and v > 0
