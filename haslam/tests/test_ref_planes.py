@@ -263,3 +263,20 @@ def test_fill_hops_price_the_return_moving_to_the_far_plane(monkeypatch):
     assert h[0]["u"] == pytest.approx(k * RP.dv(dl, 1.0) / 0.1)
     room["dV"] = np.array([[1.0]])                       # nothing overflows: the fill layer carries nothing
     assert R._fill_hops(b, brief, room, "In2.Cu", "In1.Cu") == []
+
+
+def test_fill_layers_fill_inner_layers_without_a_plane_below_rail_pours():
+    z = lambda net, layer, name: SimpleNamespace(net=net, layers=[layer], name=name)
+    b = _fp_board([])
+    b.zones = []
+    assert R.fill_layers(b) == ["In1.Cu", "In2.Cu"]                       # "none": both inner layers
+    b.zones = [z("GND", "In1.Cu", "haslam-ref:GND")]
+    assert R.fill_layers(b) == ["In2.Cu"]                                 # "gnd-fill": the routed one
+    b.zones += [z("+3V3", "In2.Cu", "haslam-pc:+3V3")]
+    assert R.fill_layers(b) == ["In2.Cu"]                                 # a rail pour is no plane: fill below it
+    b.zones += [z("+5V", "In2.Cu", "haslam-ref:+5V")]
+    assert R.fill_layers(b) == []                                         # "gnd-pwr": both planes
+    b.zones = []
+    assert R.fill_layers(b, {"inner": "off"}) == []
+    b.stackup.copper = ["F.Cu", "B.Cu"]
+    assert R.fill_layers(b) == ["F.Cu", "B.Cu"] and R.fill_layers(b, {"outer": False}) == []
