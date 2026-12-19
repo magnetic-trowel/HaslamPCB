@@ -371,3 +371,23 @@ def test_near_field_mutual_floor_is_on_the_distance_to_the_segment(ca, PA, cv, P
     sc = [np.zeros((512, 3)) for _ in range(4)]
     got = PY.loop_mutual_core(PA, ca, h, PV, cv, h, h, *GAUSS, *sc)
     assert got == pytest.approx(_neumann_over_plane(_on_plane(PA, ca, h), _on_plane(PV, cv, h), ca, cv), rel=0.01)
+
+
+def test_decision_value_is_the_value_the_choice_was_made_by():
+    """multi chooses by PEEC, so its acceptance tests (return-via gain, extra-via gain, trim tolerance) compare PEEC
+    values too; fast and exact compare the value they already have. A closed-form threshold on a PEEC choice left
+    multi's cell loop 14 % above exact's on the synthetic board (the module-stage test)."""
+    calls = []
+    def rescore():
+        calls.append(EX.wants_exact())
+        return 2.0
+    with EX.scope("fast"):
+        assert EX.decision_value(3.0, rescore) == 3.0
+    with EX.scope("exact"):
+        assert EX.decision_value(3.0, rescore) == 3.0
+    with EX.scope("multi"):
+        assert EX.decision_value(3.0, rescore) == 2.0
+        assert EX.decision_value(3.0, lambda: None) == 3.0          # a failed re-score keeps the fast value
+        with EX.exact_now():
+            assert EX.decision_value(3.0, rescore) == 3.0           # already exact
+    assert calls == [True]
