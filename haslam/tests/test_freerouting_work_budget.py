@@ -145,7 +145,7 @@ def test_counts_optimizer_work_reads_the_jar(tmp_path):
 def test_a_build_that_prices_fills_and_optimizer_steps_gets_their_weights(fake, monkeypatch):
     calls, dsn = fake
     monkeypatch.setattr(F, "has_work_budget", lambda cmd=None: True)
-    monkeypatch.setattr(F, "takes_setting", lambda name, cmd=None: True)
+    monkeypatch.setattr(F, "takes_setting", lambda name, cmd=None: name != "work_tree_weight")
     c = budget.set_mode("work", rates={"poll": 0.0})
     F.route(dsn, dsn.with_suffix(".ses"), dsn.parent, budget_s=100.0)
     s = calls[0]["settings"]
@@ -267,3 +267,34 @@ def test_a_run_that_finished_passes_is_not_a_first_pass_cut():
     timed = dict(autorouter_stop="TIMED_OUT", phases=dict(route_passes=0, unrouted0=10, unrouted_end=9))
     assert F.first_pass_cut(timed) and "its time ran out inside pass 1: 9 of 10" in F.stop_text(timed)
     assert not F.first_pass_cut({}) and not F.first_pass_cut(None)
+
+
+def test_a_build_that_meters_tree_work_prices_it_and_keeps_the_level(fake, monkeypatch):
+    """A build with work_tree_weight: a work unit is FR_STEP_SHARE_TREE of a step's pins-scaled seconds, a tree
+    node costs FR_TREE_S on any board, and an optimizer step keeps its seconds; the budget in seconds, the
+    pass terms and the fills keep theirs, and the run is charged at the same unit."""
+    calls, dsn = fake
+    monkeypatch.setattr(F, "has_work_budget", lambda cmd=None: True)
+    monkeypatch.setattr(F, "takes_setting", lambda name, cmd=None: True)
+    c = budget.set_mode("work", rates={"poll": 0.0})
+    F.route(dsn, dsn.with_suffix(".ses"), dsn.parent, budget_s=100.0)
+    s = calls[0]["settings"]
+    r = c.rates
+    unit = r["fr_work"] * F.work_scale(5) * F.FR_STEP_SHARE_TREE        # a work unit's nominal seconds
+    want = int((100.0 - r["fr_run"] - r["fr_dsn_kb"] * dsn.stat().st_size / 1e3) / unit)
+    assert s["autorouter.max_work"] == str(want)
+    assert float(s["autorouter.work_tree_weight"]) == pytest.approx(F.FR_TREE_S / unit, rel=1e-5)
+    assert float(s["autorouter.work_pass_weight"]) == pytest.approx(F.FR_PASS_S / unit, rel=1e-5)
+    assert float(s["autorouter.work_fill_weight"]) == pytest.approx(F.FR_FILL_S / unit, rel=1e-5)
+    assert float(s["autorouter.work_optimizer_step_weight"]) == pytest.approx(F.FR_OPT_STEP / F.FR_STEP_SHARE_TREE,
+                                                                              rel=1e-5)
+    # charged at the same unit: 20000 logged units cost 20000 x unit seconds
+    assert c.units["fr_work"] * r["fr_work"] == pytest.approx(20000 * unit)
+    budget.set_mode("time")
+
+
+def test_tree_work_is_priced_from_the_fit():
+    """The fit's step share and tree price (2026-12-18): a share of a step's rate, a positive price per node."""
+    assert 0 < F.FR_STEP_SHARE_TREE < 1 and F.FR_TREE_S > 0
+    assert F.unit_scale(430, True) == pytest.approx(F.FR_STEP_SHARE_TREE * F.work_scale(430))
+    assert F.unit_scale(430) == F.work_scale(430)
