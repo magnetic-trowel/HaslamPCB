@@ -20,18 +20,22 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (c) `power`: power copper (haslam.route.power_copper): widening with current-proportional sharing
       and necks at small lands, rails above `zone_above_a` (5 A) as pours, ground vias at decap
       and IC ground pads, stitching;
-  (d) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
+  (d) `planes`: the circuit's ground poured on both outer layers of a two-layer board in the room the
+      routing left, and stitching vias between its fills (islands, and a lattice at the knee frequency
+      of the fastest known edge) on every board (haslam.route.ref_planes; inner planes come before routing);
+  (e) `return_vias`: a ground via next to each signal layer change between two planes of one net that has
+      none nearby (haslam.route.return_vias, from haslam.physics.return_path's findings);
+  (f) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
       of the output, compared by violation identity; noisy checks found by a second run of the
       input; reverts by attribution, then ddmin by stage, net and entry, each revert taking the
       entries that built on it. The board kept is never worse than the input (DRC by type, and
       unconnected);
-  (e) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
+  (g) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
-after `power`. `return_vias` (haslam.route.return_vias: a reference-net via next to each signal layer change that
-haslam.physics.return_path finds without one) is off by default until a sprint A/B; name it last.
+after `power`.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
 (`safety_margin`: one KiCad DRC of the board at haslam.budget's fitted rates, haslam.route.drc.need_s) for a
@@ -59,8 +63,9 @@ from pathlib import Path
 
 from . import journal as J
 
-PARTS = ("tails", "taut", "power")
-OPTIONAL = ("trim", "balance", "return_vias")     # parts a caller names in `parts`; off by default
+PARTS = ("tails", "taut", "power", "planes", "return_vias")
+OPTIONAL = ("trim", "balance")     # parts a caller names in `parts`; off by default
+COPPER_PARTS = ("power", "planes", "return_vias")  # the copper parts a placement flow runs on its kept board (joint)
 DEFAULTS = dict(
     parts=PARTS,
     zone_above_a=5.0,       # A: power copper pours rails above this instead of widening their tracks
@@ -75,6 +80,7 @@ DEFAULTS = dict(
     power_opts=None,        # power_copper.DEFAULTS overrides
     balance_opts=None,      # pad_balance.DEFAULTS overrides (the `balance` part)
     return_vias_opts=None,  # return_vias.DEFAULTS overrides (the `return_vias` part)
+    planes_opts=None,       # ref_planes.DEFAULTS overrides (the `planes` part)
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
@@ -85,6 +91,13 @@ DEFAULTS = dict(
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
             return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
+# planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
+# reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
+# DRC_COEF, residuals within 7 s), plus the two relief passes a two-layer board's pours take at least (the pours
+# alone, then with their stitching vias). Further passes are charged as they run: ref_planes.relieve_starved starts
+# one only while its deadline holds the last pass's time.
+COEF["planes"] = (2.9 + 2 * DRC_COEF[0], 0.018 + 2 * DRC_COEF[1])
+PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
 
 # What finish needs as a stage budget of its own (`need`), per part and for the gate: rows (coef, feature, exponent,
 # q) of haslam.budget's stage-need form: coef * pads ** exponent seconds is the fit, q the
@@ -98,6 +111,11 @@ DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,3
 # rows do not include it (a part's seconds start at that part), so need() adds it.
 NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57), power=(1.442, "pads", 0.304, 2.17),
             gate=(1.096, "pads", 0.373, 17.33), setup=(0.0907, "pads", 0.024, 1.00))
+# planes and return_vias: the same fit on the 460 / 463 runs of the reference-planes branch's arms (planes-ab,
+# planes-ab12, plane-choice30, plane-choice30-thermal: 64 boards, 24-3,143 pads, two- and four-layer, route and
+# joint-fixed; 2026-12-05..18), measured the same way (the larger of the part's seconds in the log and its wall
+# seconds from the timestamps): planes 3.6-89.6 s, return_vias 3.2-404 s.
+NEED.update(planes=(0.8457, "pads", 0.421, 1.76), return_vias=(0.2938, "pads", 0.629, 5.09))
 
 
 def safety_margin(board_path):
@@ -178,6 +196,9 @@ def _pass(part, src, dst, o, wd, timeout, log):
     if part == "balance":
         from . import pad_balance
         return pad_balance.run(src, dst, opts=o.get("balance_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
+    if part == "planes":
+        from . import ref_planes
+        return ref_planes.run(src, dst, opts=o.get("planes_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
     if part == "return_vias":
         from . import return_vias
         return return_vias.run(src, dst, opts=o.get("return_vias_opts"), workdir=wd, timeout=timeout, log=log,

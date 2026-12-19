@@ -32,6 +32,6 @@ def test_finish_part_writes_the_planned_vias_as_entries(tmp_path, monkeypatch):
     assert e.stage == "return_vias" and "rv:sigvia" in e.id and vias[0][5] in e.after
 
 
-def test_return_vias_is_an_optional_finish_part():
-    assert "return_vias" not in finish.PARTS and "return_vias" in finish.OPTIONAL
+def test_return_vias_is_a_default_finish_part_after_the_planes():
+    assert finish.PARTS[-1] == "return_vias" and "planes" in finish.PARTS and "return_vias" not in finish.OPTIONAL
     assert "return_vias" in finish.estimate(DATA / "fixture.kicad_pcb", parts=("return_vias",))

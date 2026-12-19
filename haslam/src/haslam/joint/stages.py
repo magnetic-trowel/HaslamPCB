@@ -1040,24 +1040,29 @@ class HaslamStages:
                                  blocked=rep.get("blocked"))
         return new
 
-    def power_copper_need(self):
-        """The kept board's power-copper pass's own budget (s): finish's own need for its power part and gate on a
-        board of this size (power_copper_need), not a share of what the loop left."""
-        return power_copper_need(self.input)
+    def power_copper_need(self, parts=None):
+        """The kept board's power-copper pass's own budget (s): finish's own need for its parts and gate on a board of
+        this size (power_copper_need), not a share of what the loop left. `parts`: the finish parts it runs (default
+        finish.COPPER_PARTS)."""
+        return power_copper_need(self.input, parts)
 
-    def power_copper(self, lay, it, time_s, drc=None):
+    def power_copper(self, lay, it, time_s, drc=None, parts=None):
         """haslam.route.finish's "power" part (haslam.route.power_copper) on the routed board of `lay`, with the task's
         rules, behind finish's journaled DRC gate (never worse than the board it got; `drc`: that board's KiCad DRC
         report, which the gate reuses). Returns a new Layout with the grown copper, or None when the gate kept
         nothing. Its zones (haslam-pc:) are output with the routing (finish)."""
         from haslam.route import bridge as BR
-        d = self.wd / f"it{it:02d}" / "power"
+        from haslam.route.finish import COPPER_PARTS
+        parts = list(parts or COPPER_PARTS)
+        tag = "power" if parts == list(COPPER_PARTS) else "power-" + "-".join(parts)
+        d = self.wd / f"it{it:02d}" / tag
         d.mkdir(parents=True, exist_ok=True)
-        out = self._path(it, "power")
+        out = self._path(it, tag)
         shutil.copy2(lay.board, out)
         _project(self.input, out)
-        rep = BR.finish_hook(out, self.input, d, ["power"], time_s, base_report=drc, log=lambda m: self.log(m))
-        summary = dict(kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
+        rep = BR.finish_hook(out, self.input, d, parts, time_s, base_report=drc,
+                             log=lambda m: self.log(m))
+        summary = dict(parts=parts, kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
                        stage=(rep.get("stages") or {}).get("power"), skipped=(rep.get("parts") or {}).get("skipped"),
                        error=rep.get("error"))
         if not rep.get("kept"):
@@ -1307,7 +1312,7 @@ class HaslamStages:
         # may use the write reserve) leaves the previous incumbent, never a cut-off file
         part = output.with_name(output.name + ".part")
         W.transplant(lay.board, tmp, part)
-        carry_pc_zones(lay.board, part)       # the kept board's power-copper pours (power_copper), if any
+        carry_pc_zones(lay.board, part)       # the kept board's power-copper and reference pours, if any
         if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
@@ -1343,22 +1348,27 @@ class HaslamStages:
         return res
 
 
-def power_copper_need(board_path):
-    """Seconds of the kept board's power-copper pass for `board_path`: haslam.route.finish's own need for its "power"
-    part and gate (finish.need, the fitted NEED rows and one DRC's margin), the same need finish tests before it
-    starts the part. (Before, a separate fit, PC_NEED, gave less than finish's own test asked for on large boards:
-    power copper was skipped on fastino at 310 s given, 354 s estimated.)"""
+def power_copper_need(board_path, parts=None):
+    """Seconds of the kept board's power-copper pass for `board_path`: haslam.route.finish's own need for the finish
+    parts it runs (`parts`, default finish.COPPER_PARTS: power, planes, return_vias) and its gate (finish.need, the
+    fitted NEED rows, the COEF estimates of parts without one, and one DRC's margin), the same need finish tests
+    before it starts a part. (Before, a separate fit, PC_NEED, gave less than finish's own test asked for on large
+    boards: power copper was skipped on fastino at 310 s given, 354 s estimated.)"""
     from haslam.route import finish
-    return float(finish.need(board_path, ("power",)))
+    return float(finish.need(board_path, tuple(parts or finish.COPPER_PARTS)))
+
+
+CARRIED_ZONES = ('(name "haslam-pc:', '(name "haslam-ref:')
 
 
 def carry_pc_zones(src, dst):
-    """Append to `dst` the power-copper zones of `src` (named haslam-pc:..., haslam.route.power_copper.zone_sexpr):
-    the joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
+    """Append to `dst` the copper zones haslam drew on `src`: power copper's (named haslam-pc:...,
+    haslam.route.power_copper.zone_sexpr) and the reference planes and pours (haslam-ref:..., haslam.route.ref_planes).
+    The joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
     (the scorer transplants added zones). Returns how many were carried."""
     from haslam.route.critical_write import _blocks, _insert
     st = Path(src).read_text(encoding="utf-8")
-    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if '(name "haslam-pc:' in st[a:b]]
+    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if any(t in st[a:b] for t in CARRIED_ZONES)]
     if not zs:
         return 0
     dt = Path(dst).read_text(encoding="utf-8")

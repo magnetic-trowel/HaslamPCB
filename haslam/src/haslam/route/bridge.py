@@ -315,6 +315,19 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if hl.get("board"):
                 input_path = Path(hl["board"]).resolve()
                 info = pcbnew_io.export_dsn(input_path, kdsn)
+        # reference planes (haslam.route.ref_planes): the inner layers next to the outer ones become planes of the
+        # circuit's ground, written into a work board that is routed in the input's place, so the plane escapes and
+        # the plane-layer pricing below treat them as they treat a designer's plane
+        from . import ref_planes
+        try:
+            rp = ref_planes.pre_route(input_path, wd / "ref-planes", log=log)
+        except Exception as e:  # noqa: BLE001 - no planes: the input is routed as it is
+            rp = dict(board=None, error=f"{type(e).__name__}: {e}"[:300])
+            log(f"ref planes: {rp['error']}")
+        report["ref_planes"] = {k: v for k, v in rp.items() if k != "board"}
+        if rp.get("board"):
+            input_path = Path(rp["board"]).resolve()
+            info = pcbnew_io.export_dsn(input_path, kdsn)
         if any(hotloop.hard_zone(z.get("name")) for z in info.get("zones") or []):
             opts["crit_zones"] = [z for z in pcbnew_io.zone_fills(input_path)["zones"]
                                   if hotloop.hard_zone(z.get("name"))]

@@ -224,7 +224,7 @@ def test_finish_end_to_end_on_a_fixture_board(tmp_path):
     from haslam.route.arcs import track_length
     src = _detour_board(tmp_path)
     rep = finish.run(src, tmp_path / "out" / "board.kicad_pcb", workdir=tmp_path / "w", log=lambda *a: None)
-    assert rep["parts"]["ran"] == ["tails", "taut", "power"] and not rep["parts"]["failed"]
+    assert rep["parts"]["ran"] == list(finish.PARTS) and not rep["parts"]["failed"]
     for t, n in rep["drc_out"]["by_type"].items():
         assert n <= rep["drc_in"]["by_type"].get(t, 0)
     assert rep["drc_out"]["unconnected"] <= rep["drc_in"]["unconnected"]
@@ -233,7 +233,7 @@ def test_finish_end_to_end_on_a_fixture_board(tmp_path):
     assert sum(track_length(t) for t in after.tracks if t.net == "SIGA") < 15.0 + 1e-6
     # one gate: the input, the output, and only what a worse output needs
     assert rep["drc_runs"] <= 2 + len(rep["gate_rounds"])
-    assert all(e["stage"] in ("tails", "taut", "power") for e in rep["journal"])
+    assert all(e["stage"] in finish.PARTS for e in rep["journal"])
 
 
 def test_entries_of_one_pass_in_conflict_depend_or_merge():
@@ -616,8 +616,9 @@ def test_the_joint_loops_power_copper_gets_finishs_own_need(tmp_path):
     from haslam.route import finish
     for pads in (40, 600, 2500):
         src = _pads_board(tmp_path, pads)
-        t = stages.power_copper_need(src)
+        t = stages.power_copper_need(src, ["power"])
         assert t == pytest.approx(finish.need(src, ("power",))) and finish.can_start(src, ("power",), t)
+        assert stages.power_copper_need(src) == pytest.approx(finish.need(src, finish.COPPER_PARTS))
 
 
 def test_a_budget_of_need_starts_the_part_however_long_the_setup_took(tmp_path, monkeypatch):

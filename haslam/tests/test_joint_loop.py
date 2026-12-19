@@ -463,16 +463,16 @@ class PowerStages(FakeStages):
         super().__init__(**kw)
         self.outcome = outcome
 
-    def power_copper_need(self):
-        return 77.0
+    def power_copper_need(self, parts=None):
+        return 77.0 if parts is None else 40.0
 
-    def power_copper(self, lay, it, time_s, drc=None):
-        self.calls.append(("power_copper", it, time_s))
+    def power_copper(self, lay, it, time_s, drc=None, parts=None):
+        self.calls.append(("power_copper", it, time_s, parts))
         if self.outcome == "none":
             return None
         new = copy.deepcopy(lay)
-        new.tag = "power"
-        if self.outcome == "worse":
+        new.tag = "power" if parts is None else "power alone"
+        if self.outcome == "worse" or (self.outcome == "worse-bundle" and parts is None):
             new.broken = set(lay.broken) | {"R3"}
         return new
 
@@ -491,6 +491,16 @@ def test_power_copper_runs_last_in_its_own_budget_and_is_judged_no_worse():
         st2 = PowerStages(outcome=outcome, broken=())
         rep2 = _run(st2, max_iters=0)
         assert not rep2["iterations"][-1]["accepted"] and st2.final.tag == "placed"
+    # the copper parts worse as one candidate: the power part alone is a candidate of its own, in its own budget
+    st4 = PowerStages(outcome="worse-bundle", broken=())
+    rep4 = _run(st4, max_iters=0)
+    pc4 = [c for c in st4.calls if c[0] == "power_copper"]
+    assert [c[3] for c in pc4] == [None, ["power"]] and pc4[1][2] == 40.0
+    assert rep4["iterations"][-1]["finish"] == "power copper (power alone)" and st4.final.tag == "power alone"
+    # nothing kept by the gate: no retry
+    st5 = PowerStages(outcome="none", broken=())
+    _run(st5, max_iters=0)
+    assert len([c for c in st5.calls if c[0] == "power_copper"]) == 1
     # the off switch
     st3 = PowerStages(broken=())
     _run(st3, max_iters=0, final_power_copper=False)
