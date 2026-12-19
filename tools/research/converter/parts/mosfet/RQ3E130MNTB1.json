@@ -1,0 +1,767 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RQ3E130MNTB1",
+ "manufacturer": "ROHM",
+ "class": "mosfet",
+ "status": "research record",
+ "summary": "30 V N-MOSFET in HSMT8 (3.3×3.3 mm), 8.3/11.6 mΩ typ/max at VGS = 4.5 V (5.8/8.1 at 10 V), Qg 6.6 nC (4.5 V) / 14 nC (10 V), Qgd 2.4 nC, Coss 360 pF and Qrr 24.3 nC (unit printed µC), Rg 4.2 Ω, RthJA 62.5 °C/W on ceramic, Tj 150 °C. Data sheet watermarked \"Not Recommended for New Designs\".",
+ "family": "RQ3E130MN (data sheet type number); TB1 is the taping code (3000 pcs/reel), marking E130MN",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0c5a0f135f800ff301076671fddaddc1.pdf",
+   "revision": "RQ3E130MN Data Sheet 2013.02 Rev.A, every page watermarked \"Not Recommended for New Designs\"; LCSC mirror of the ROHM PDF, linked from https://www.lcsc.com/datasheet/lcsc_datasheet_1811031203_ROHM-Semicon-RQ3E130MNTB1_C308745.pdf",
+   "retrieved": "2026-12-18",
+   "sha256": "a5e6961c1c532dc9bed5a82d65867075221183efe7567cf6c1074a4da8fcdd21"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/ROHMSemicon-RQ3E130MNTB1/C308745",
+   "revision": "JLCPCB assembly parts search API response for keyword RQ3, page 1, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "be3d920b9493f8ddee4e0c0a3fcc5f6f8c339ed9967b1459558f9c457f12c0ef"
+  }
+ ],
+ "package": {
+  "name": "HSMT8 (JLC: HSMT-8(3x3.2))",
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "src": "ds",
+  "loc": "p.1 Inner circuit and pin assignment (*1 ESD protection diode gate-source, *2 body diode); p.10 Dimensions: A 0.70–0.90, D 3.10–3.30, E 2.90–3.10, HD 3.20–3.40, HE 3.20–3.40, e 0.65, b 0.27–0.37, b1 2.50–2.70",
+  "note": "p.10 gives a \"pattern of terminal position areas\" marked \"Not a recommended pattern of soldering pads\" (b2 ≤ 0.47, b3 ≤ 2.70, l1 ≤ 0.50, l2 ≤ 0.55, l3 ≤ 2.40, l4 ≤ 3.40), so no lands are recorded."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), VDSS"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "VGS = 0 V, ID = 1 mA",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), V(BR)DSS"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), VGSS (printed 20 V without sign); p.2 IGSS is specified at VGS = ±20 V"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "max": 2.5,
+   "cond": "VDS = 10 V, ID = 1 mA",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), VGS(th)"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VDS = 30 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), IDSS"
+  },
+  "igss_uA": {
+   "min": -10,
+   "max": 10,
+   "cond": "VGS = ±20 V, VDS = 0 V",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), IGSS"
+  },
+  "rds_on_mohm": {
+   "typ": 8.3,
+   "max": 11.6,
+   "cond": "VGS = 4.5 V, ID = 13 A, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), RDS(on) *4 pulsed"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 5.8,
+   "max": 8.1,
+   "cond": "VGS = 10 V, ID = 13 A, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), RDS(on) *4 pulsed"
+  },
+  "rg_ohm": {
+   "typ": 4.2,
+   "cond": "f = 1 MHz, open drain",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), RG"
+  },
+  "gfs_S": {
+   "min": 10.0,
+   "cond": "VDS = 10 V, ID = 13 A, pulsed",
+   "src": "ds",
+   "loc": "p.2 Electrical characteristics (Ta = 25 °C), gfs *4"
+  },
+  "ciss_pF": {
+   "typ": 840,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Ciss"
+  },
+  "coss_pF": {
+   "typ": 360,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Coss"
+  },
+  "crss_pF": {
+   "typ": 90,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Crss"
+  },
+  "td_on_ns": {
+   "typ": 10,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 6.5 A, RL = 2.3 Ω, RG = 10 Ω, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, td(on) *4"
+  },
+  "tr_ns": {
+   "typ": 18,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 6.5 A, RL = 2.3 Ω, RG = 10 Ω, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, tr *4"
+  },
+  "td_off_ns": {
+   "typ": 36,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 6.5 A, RL = 2.3 Ω, RG = 10 Ω, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, td(off) *4"
+  },
+  "tf_ns": {
+   "typ": 7,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 6.5 A, RL = 2.3 Ω, RG = 10 Ω, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, tf *4"
+  },
+  "qg_nC": {
+   "typ": 6.6,
+   "cond": "VDD ≈ 15 V, ID = 13 A, VGS = 4.5 V, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Qg *4"
+  },
+  "qg_10V_nC": {
+   "typ": 14,
+   "cond": "VDD ≈ 15 V, ID = 13 A, VGS = 10 V, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Qg *4"
+  },
+  "qgs_nC": {
+   "typ": 2.8,
+   "cond": "VDD ≈ 15 V, ID = 13 A, VGS = 4.5 V, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Qgs *4"
+  },
+  "qgd_nC": {
+   "typ": 2.4,
+   "cond": "VDD ≈ 15 V, ID = 13 A, VGS = 4.5 V, pulsed",
+   "src": "ds",
+   "loc": "p.3 Electrical characteristics (Ta = 25 °C), dynamic, Qgd *4"
+  },
+  "v_plateau_V": {
+   "typ": 3.14,
+   "cond": "Ta = 25 °C, VDD = 15 V, ID = 13 A, RG = 10 Ω, pulsed",
+   "src": "ds",
+   "loc": "p.8 Fig. 18 Dynamic input characteristics (vector path, plateau segment)",
+   "method": "digitized",
+   "uncertainty": "±0.02 V"
+  },
+  "qoss_nC": {
+   "typ": 6.72,
+   "cond": "computed: ∫Coss dV, 0–15 V, VGS = 0 V, Ta = 25 °C",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (p.8 Fig. 16 Coss) 0–15 V, log-log interpolation, 0–0.01 V at Coss(0.01 V)",
+   "method": "computed",
+   "note": "The data sheet gives no Qoss. Fig. 16 reads Coss 274 pF at 15 V, 24 % below the 360 pF table value, so this integral is probably low by a similar fraction."
+  },
+  "qoss_24V_nC": {
+   "typ": 8.91,
+   "cond": "computed: ∫Coss dV, 0–24 V",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds 0–24 V",
+   "method": "computed"
+  },
+  "eoss_15V_nJ": {
+   "typ": 39.5,
+   "cond": "computed",
+   "src": "ds",
+   "loc": "integral of Coss·V dV over curves.capacitance_vs_vds, 0–15 V",
+   "method": "computed"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "VGS = 0 V, IS = 1.67 A, pulsed",
+   "src": "ds",
+   "loc": "p.3 Body diode electrical characteristics (Ta = 25 °C), VSD *4"
+  },
+  "is_A": {
+   "max": 13,
+   "cond": "Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Body diode electrical characteristics (Ta = 25 °C), IS *1 (limited only by maximum temperature)"
+  },
+  "qrr_nC": {
+   "typ": 24.3,
+   "cond": "IS = 13 A, di/dt = 100 A/µs, pulsed",
+   "src": "ds",
+   "loc": "p.3 Body diode electrical characteristics (Ta = 25 °C), Qrr *4 (unit printed µC)",
+   "note": "The table prints the unit as µC. Read here as nC: 24.3 µC with trr = 27.2 ns at 13 A and 100 A/µs would need a peak recovery current near 1800 A, while 24.3 nC needs about 1.8 A."
+  },
+  "trr_ns": {
+   "typ": 27.2,
+   "cond": "IS = 13 A, di/dt = 100 A/µs, pulsed",
+   "src": "ds",
+   "loc": "p.3 Body diode electrical characteristics (Ta = 25 °C), trr *4"
+  },
+  "id_A": {
+   "max": 13,
+   "cond": "Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), ID *1 (limited only by maximum temperature allowed)"
+  },
+  "id_pulse_A": {
+   "max": 52,
+   "cond": "PW ≤ 10 µs, duty cycle ≤ 1 %",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), ID,pulse *2"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "mounted on a ceramic board 30×30×0.8 mm, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), PD *3"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings (Ta = 25 °C), Tj (Tstg -55 to +150 °C)"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "mounted on a ceramic board 30×30×0.8 mm",
+   "src": "ds",
+   "loc": "p.2 Thermal resistance, RthJA *3"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_10V_mohm",
+   "points": [
+    [
+     -25,
+     4.659
+    ],
+    [
+     0,
+     5.429
+    ],
+    [
+     25,
+     6.204
+    ],
+    [
+     50,
+     6.978
+    ],
+    [
+     75,
+     7.753
+    ],
+    [
+     100,
+     8.528
+    ],
+    [
+     125,
+     9.3
+    ]
+   ],
+   "cond": "VGS = 10 V, ID = 13 A, pulsed, typical (the data sheet has no 4.5 V curve vs temperature)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.7 Fig. 14 Static drain-source on-state resistance vs junction temperature (vector path; axis 0–20 mΩ, -50–150 °C)",
+   "uncertainty": "±0.05 mΩ"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.01,
+     1416.0
+    ],
+    [
+     0.03,
+     1396.2
+    ],
+    [
+     0.1,
+     1330.9
+    ],
+    [
+     0.3,
+     1169.0
+    ],
+    [
+     1,
+     812.6
+    ],
+    [
+     2,
+     633.1
+    ],
+    [
+     3,
+     545.5
+    ],
+    [
+     5,
+     447.1
+    ],
+    [
+     8,
+     365.3
+    ],
+    [
+     10,
+     330.2
+    ],
+    [
+     12,
+     303.7
+    ],
+    [
+     15,
+     273.7
+    ],
+    [
+     20,
+     239.2
+    ],
+    [
+     25,
+     215.3
+    ],
+    [
+     30,
+     198.0
+    ]
+   ],
+   "cond": "Coss, VGS = 0 V, f = 1 MHz, Ta = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 16 Typical capacitance vs drain-source voltage (log-log, 0.01–100 V, 1–10000 pF), Coss",
+   "uncertainty": "±2 % (vector); reads 24 % below the table at 15 V"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.01,
+     962.5
+    ],
+    [
+     0.03,
+     961.0
+    ],
+    [
+     0.1,
+     953.2
+    ],
+    [
+     0.3,
+     936.9
+    ],
+    [
+     1,
+     906.5
+    ],
+    [
+     2,
+     885.0
+    ],
+    [
+     3,
+     870.7
+    ],
+    [
+     5,
+     850.4
+    ],
+    [
+     8,
+     831.4
+    ],
+    [
+     10,
+     822.7
+    ],
+    [
+     12,
+     815.6
+    ],
+    [
+     15,
+     807.3
+    ],
+    [
+     20,
+     796.0
+    ],
+    [
+     25,
+     787.1
+    ],
+    [
+     30,
+     779.7
+    ]
+   ],
+   "cond": "Ciss, VGS = 0 V, f = 1 MHz, Ta = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 16, Ciss",
+   "uncertainty": "±2 % (vector)"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.01,
+     262.1
+    ],
+    [
+     0.03,
+     258.8
+    ],
+    [
+     0.1,
+     248.4
+    ],
+    [
+     0.3,
+     226.6
+    ],
+    [
+     1,
+     187.7
+    ],
+    [
+     2,
+     161.5
+    ],
+    [
+     3,
+     144.5
+    ],
+    [
+     5,
+     121.3
+    ],
+    [
+     8,
+     100.1
+    ],
+    [
+     10,
+     91.0
+    ],
+    [
+     12,
+     84.2
+    ],
+    [
+     15,
+     76.6
+    ],
+    [
+     20,
+     67.8
+    ],
+    [
+     25,
+     61.7
+    ],
+    [
+     30,
+     57.3
+    ]
+   ],
+   "cond": "Crss, VGS = 0 V, f = 1 MHz, Ta = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 16, Crss",
+   "uncertainty": "±2 % (vector)"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.731,
+     3.143
+    ],
+    [
+     5.237,
+     3.143
+    ],
+    [
+     10.0,
+     7.145
+    ],
+    [
+     13.4,
+     10.0
+    ]
+   ],
+   "cond": "Ta = 25 °C, VDD = 15 V, ID = 13 A, RG = 10 Ω, pulsed, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 18 Dynamic input characteristics (vector path vertices; the frame ends at 10 nC, the 10.0 nC point lies on the last segment and the path continues outside the frame to its end vertex at 13.4 nC, 10 V)",
+   "uncertainty": "±0.05 nC, ±0.02 V"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.1,
+     0.623
+    ],
+    [
+     0.3,
+     0.655
+    ],
+    [
+     1,
+     0.692
+    ],
+    [
+     2,
+     0.716
+    ],
+    [
+     3,
+     0.731
+    ],
+    [
+     5,
+     0.752
+    ],
+    [
+     10,
+     0.786
+    ],
+    [
+     13,
+     0.801
+    ]
+   ],
+   "cond": "VGS = 0 V, Ta = 25 °C, pulsed, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 19 Source current vs source-drain voltage (log IS 0.01–100 A), Ta = 25 °C curve; VSD at the listed IS",
+   "uncertainty": "±0.005 V"
+  },
+  "body_diode_vf_vs_if_m25C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.1,
+     0.713
+    ],
+    [
+     0.3,
+     0.74
+    ],
+    [
+     1,
+     0.77
+    ],
+    [
+     2,
+     0.788
+    ],
+    [
+     3,
+     0.799
+    ],
+    [
+     5,
+     0.813
+    ],
+    [
+     10,
+     0.831
+    ],
+    [
+     13,
+     0.838
+    ]
+   ],
+   "cond": "VGS = 0 V, Ta = -25 °C, pulsed, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 19, Ta = -25 °C curve",
+   "uncertainty": "±0.005 V"
+  },
+  "body_diode_vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.1,
+     0.529
+    ],
+    [
+     0.3,
+     0.566
+    ],
+    [
+     1,
+     0.611
+    ],
+    [
+     2,
+     0.64
+    ],
+    [
+     3,
+     0.66
+    ],
+    [
+     5,
+     0.689
+    ],
+    [
+     10,
+     0.739
+    ],
+    [
+     13,
+     0.762
+    ]
+   ],
+   "cond": "VGS = 0 V, Ta = 75 °C, pulsed, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 19, Ta = 75 °C curve",
+   "uncertainty": "±0.005 V"
+  },
+  "body_diode_vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.1,
+     0.42
+    ],
+    [
+     0.3,
+     0.462
+    ],
+    [
+     1,
+     0.516
+    ],
+    [
+     2,
+     0.553
+    ],
+    [
+     3,
+     0.579
+    ],
+    [
+     5,
+     0.617
+    ],
+    [
+     10,
+     0.686
+    ],
+    [
+     13,
+     0.718
+    ]
+   ],
+   "cond": "VGS = 0 V, Ta = 125 °C, pulsed, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 19, Ta = 125 °C curve",
+   "uncertainty": "±0.005 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_jc_K_W",
+   "reason": "p.2 Thermal resistance table prints \"-\" for RthJC; only RthJA 62.5 °C/W on a 30×30×0.8 mm ceramic board is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "ROHM SPICE models sit behind the rohm.com design-support download (login); fscdn.rohm.com data-sheet URLs for this part answered 404, so the data sheet came from the LCSC mirror and no model was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The p.10 terminal pattern is explicitly not a recommended soldering pattern; no ROHM land pattern retrieved."
+  },
+  {
+   "key": "rds_on_vs_temperature_4p5V",
+   "reason": "Fig. 14 has only a VGS = 10 V curve; Fig. 15 gives 4.5 V Rds(on) vs ID at four Ta values (not digitized)."
+  },
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "p.4 Fig. 3 normalized r(t) (Rth(ch-a) = 62.5 °C/W, ceramic board) not digitized."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "p.4 Fig. 2 SOA (DC and PW = 100 µs–10 ms lines) not digitized."
+  }
+ ],
+ "notes": [
+  "Lifecycle: every data-sheet page carries a \"Not Recommended for New Designs\" watermark (Rev.A, 2013.02). JLC still stocks it (2991 pcs, 2026-12-18). Prefer a current part for new designs.",
+  "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values carry *_10V_* names. Qgs/Qgd are listed under the 4.5 V condition row.",
+  "Temperature coefficients (p.2 table, ID = 1 mA, referenced to 25 °C): V(BR)DSS +35.6 mV/°C typ; VGS(th) -4.3 mV/°C typ.",
+  "Capacitance check: Fig. 16 at 15 V reads Ciss 807, Coss 274, Crss 76.6 pF against the table 840/360/90 pF (Coss 24 % low, Crss 15 % low, Ciss 4 % low). JLC lists the table values. Qoss from the figure is therefore a lower estimate; scaling by 360/274 gives about 8.8 nC at 15 V.",
+  "Rds(on) vs Tj (Fig. 14, 10 V): 6.20 mΩ at 25 °C (table 5.8 typ), ratio to 25 °C 1.375 at 100 °C and 1.499 at 125 °C (8.53 and 9.30 mΩ).",
+  "Gate charge (Fig. 18): plateau 3.14 V from 2.73 to 5.24 nC (Qgs 2.73, Qgd 2.51 vs table 2.8/2.4); the last segment reaches 4.5 V at about 6.85 nC (table Qg 6.6 nC at 4.5 V) and ends at 13.4 nC, 10 V (table 14 nC).",
+  "Body diode (Fig. 19): Ta = 25 °C 0.692 V at 1 A and 0.801 V at 13 A; Ta = 125 °C 0.516 V at 1 A and 0.718 V at 13 A. Points below 0.1 A are omitted because the extraction axis clamped there.",
+  "The text layer of the PDF loses the µ glyph (IDSS/IGSS read \"mA\", Qrr \"mC\", di/dt \"A/ms\"); the rendered page shows µA, µA, µC and A/µs. Values above use the rendered units, with the Qrr unit taken as nC (see params.qrr_nC.note).",
+  "Diagrams not digitized: PD and ID derating (Figs 1, 11), SOA (Fig. 2), r(t) (Fig. 3), single-pulse power (Fig. 4), output/transfer characteristics (Figs 5, 6, 8), breakdown voltage and threshold vs Tj (Figs 7, 9), gfs (Fig. 10), Rds vs VGS/ID (Figs 12, 13, 15), switching times (Fig. 17)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C308745",
+   "library": "extended",
+   "count": 2991,
+   "url": "https://jlcpcb.com/partdetail/ROHMSemicon-RQ3E130MNTB1/C308745",
+   "retrieved": "2026-12-18",
+   "note": "listed as RQ3E130MNTB1, HSMT-8(3x3.2), ROHM Semicon; JLC library type \"expand\"; preferred flag false"
+  }
+ ]
+}
