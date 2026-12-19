@@ -188,17 +188,17 @@
    "loc": "p.1 Mechanical Data, Weight"
   },
   "vf_knee_fit_V": {
-   "typ": 0.2212,
-   "cond": "least-squares line VF = V0 + Rd·IF, typical curve SS52~SS55, temperature not stated, 10 points, max residual 15.2 mV",
+   "typ": 0.2655,
+   "cond": "least-squares line VF = V0 + Rd·IF, typical curve SS52~SS55, temperature not stated, 9 points over 1–5 A (20–100 % of rated IF), max residual 14.7 mV; gives 0.550 V at 5 A (curve 0.5355 V typ, table 0.55 V max). Overestimates VF below 1 A (0.29 V vs 0.25 V at 0.5 A)",
    "src": "ds",
-   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "loc": "fit to curves.vf_vs_if over 1–5 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 0.07927,
+   "typ": 0.05694,
    "cond": "slope Rd of the same line, typical curve SS52~SS55, temperature not stated",
    "src": "ds",
-   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "loc": "fit to curves.vf_vs_if over 1–5 A",
    "method": "fit"
   }
  },
