@@ -254,7 +254,14 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
     from board15 import thermal_zone
     hub = next(k for k,v in p.items() if 'exits' in v)
     spread = thermal_zone(bus if pour else None,pos[hub],thermal_radius)
+    opening = {}
+    if reservation and reservation.get('early'):
+        from paths16k import early
+        (tracks,vias),opening = early((tracks,vias),p,pos,bus if pour else None,width,loads)
     result = emit(path,p,pos,stack,(tracks,vias),None,bus=bus if pour else None,spread=spread)
+    if opening:
+        result.update(opening=opening)
+        policy.skeleton = None
     if reservation:
         result.update(reservation_pass=j,moved_for_width=[k for k in pos if tuple(pos[k])!=tuple(initial[k])])
     return dict(**result,distribution_bus=asdict(bus),loads=loads,passes=j+1,reused=policy.kept,skeleton=policy.skeleton)

@@ -91,28 +91,50 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
-    coupled = r.get('relax')==6
+    fast = r.get('relax')==7
+    coupled = fast or r.get('relax')==6
+    revisions = {}
+    if fast:
+        from surface16k import incremental,compress,network_pair,stats
+        start_stats = stats.copy()
     external = coupled or r.get('relax')==5
-    token = (r['sha'],sig,r['stack'],coupled)
+    token = (r['sha'],sig,r['stack'],r.get('relax'))
     hit = external and token in _CACHE
     try:
         if hit:
             f,aux = _CACHE[token]
         elif 'strategy' in r:
             from recover16e import checked
-            f = checked(path,r['model'],density=True)
+            f = checked(path,r['model'],density=True,assembly=dict(kernel=incremental) if fast else None)
         else:
             f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
         if external and not hit:
             from noise16i import field
             if coupled:
                 from interference16j import pickup
-                aux = (field(path,.18,adaptive=True),field(path,.135,adaptive=True),pickup(path,f))
+                if fast:
+                    compress(f)
+                    aux = (*network_pair(path,reuse=True),pickup(path,f))
+                else:
+                    aux = (field(path,.18,adaptive=True),field(path,.135,adaptive=True),pickup(path,f))
             else:
                 aux = field(path)
             if len(_CACHE)>=2:
                 _CACHE.pop(next(iter(_CACHE)))
             _CACHE[token] = f,aux
+        if fast and 'refine_keys' in r:
+            from interference16j import score
+            if 'elite' not in f:
+                f['elite'] = (*network_pair(path,.30),aux[2])
+            aux = f['elite']
+            for prior in r['refine_keys']:
+                previous = read(out/(prior+'.json'))
+                require(previous['layout']==name and signature(previous['model'])==sig,'incompatible promotion')
+                args = previous['model'],previous['rows']
+                first,_ = score(*args,aux[0],aux[2],64)
+                new,external_rows = score(*args,aux[1],aux[2],128)
+                revisions[prior] = dict(metrics=dict(previous['metrics'],**new),
+                    radius={a:abs(new[a]-first[a]) for a in new},pitch_mm=.30,external=external_rows)
         require(f['modes']==f['cycles'],'incomplete direct field')
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
@@ -158,6 +180,10 @@ def solve(job):
                         adjusted,data['external'] = score(m,rows,fine,probe)
                         data['radius'] = {k:abs(adjusted[k]-base[k]) for k in adjusted}
                         data['return_ohm'] = probe[3]
+                        if fast:
+                            data['pitch_mm'] = .30 if 'refine_keys' in r else .48
+                            data['updates'] = dict(stats-start_stats)
+                            data['heat_modes'] = len(f.get('heater',f['sources']).model.tau)
                     else:
                         from noise16i import score
                         adjusted,data['external'] = score(m,rows,aux)
@@ -186,7 +212,7 @@ def solve(job):
             data['trial_s'] = perf_counter()-trial_start
         save(out/(key+'.json'),data)
         records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows','external')}
-    return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],retry=f.get('retry'),
+    return dict(status='extracted',records=records,revisions=revisions,field_s=field_s,faces=f['faces'],modes=f['modes'],retry=f.get('retry'),
                 energy=f['energy'],seconds=perf_counter()-t)
 
 
@@ -314,9 +340,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
         if relax>=5:
             from noise16i import AXES as external_axes
             axes = external_axes
-    require(relax==6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
+    require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
-    require(relax in (0,1,2,3,4,5,6),'unknown relaxation mode')
+    require(relax in (0,1,2,3,4,5,6,7),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -488,6 +514,10 @@ def response(out,result,selection=1):
             timing='Idealized current ramp, clipping and phase sweep. No measured internal comparator model.',
             uncertainty='Retain overlapping mesh and comparator intervals. Empirical, not certified bounds.',
             unknown='Package closure, upper sense loop, controller rejection, nonlinear feedback and blanking')
+    if any('pitch_mm' in x for x in result['records'].values()):
+        assumptions['external_control'].update(coupling='Polygon-integrated boundary flux, two core slabs and graded air',
+            heating='Projected broadband Joule heating. Confirm close decisions with all diffusion modes.',
+            refinement='0.48 mm exploration, 0.30 mm promoted layouts. Test additional pitches for mesh aliasing.')
     return dict(status=result['status'],scope=result['scope'],release=False,
                 axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
                 ranges=result['ranges'],choices=choices,

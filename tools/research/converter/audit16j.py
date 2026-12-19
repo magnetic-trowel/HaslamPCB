@@ -120,7 +120,6 @@ def report(d):
     timeline = read(d/'timeline.json')
     timing = read(d/'timing.json')
     axes = run['axes']
-    baseline = d.name.startswith('i-')
     controls = {k:read(d/(k+'.control')) for k in records}
     require(all(x['finish']<=timing['limit_s'] for x in timeline['completed']) and
             all(x['finish']>timing['limit_s'] for x in timeline['late']),'deadline')
@@ -128,7 +127,7 @@ def report(d):
     from kit13 import digest
     require(all((r['layout'],digest(r['model'])) in accepted for r in records.values()),'late assignment')
     good = {k:x for k,x in controls.items() if 'raw' in x and not x['flags']}
-    valid = {k:vector(x['raw' if baseline else 'common'],axes) for k,x in good.items()}
+    valid = {k:vector(x['raw'],axes) for k,x in good.items()}
     compared = {k:vector(records[k]['metrics'],axes) for k in run['ranked']}
     radius = {k:np.array([x.get('radius',{}).get(a,0.) for a in axes]) for k,x in good.items()}
     front = boxes(valid,radius)

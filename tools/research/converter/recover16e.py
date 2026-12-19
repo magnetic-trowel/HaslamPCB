@@ -112,9 +112,9 @@ def retry(path,m,reason,*,control=False,density=False):
     return f
 
 
-def checked(path,m,*,density=False):
+def checked(path,m,*,density=False,assembly=None):
     try:
-        return extract(path,m,True,repair_seams=True,density=density)
+        return extract(path,m,True,repair_seams=True,density=density,assembly=assembly)
     except (ArithmeticError,ValueError,MemoryError) as exc:
         reason = str(exc)
     return retry(path,m,reason,density=density)

@@ -405,7 +405,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
     ctx = None
-    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder')):
+    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder','paths')):
         from relax16f2 import plan,relax
         original = list(tracks)
         ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
@@ -466,7 +466,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         tracks,holes = detour(tracks,obs,loads,protected,ctx['calls'])
         vias.extend(holes)
         obs = obstacles(p,pos,angles,vias,bus)
-    if ctx and method not in ('branch','shoulder'):
+    if ctx and method not in ('branch','shoulder','paths'):
         if ctx['level']>=2:
             from relax16f2 import reinforce
             tracks = reinforce(tracks,obs,ctx,limit,protected)
@@ -476,7 +476,10 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         penalty = 1.
     before = tracks
     tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
-    if ctx and ctx['level']==6 and method in ('shoulder','branch','flow','cluster','relieve'):
+    if ctx and method=='paths':
+        from paths16k import paths
+        tracks = paths(tracks,obs,vias,limit,loads,protected,ctx['calls'],r.get('path_grade',bool(seed%2)))
+    if ctx and ctx['level']>=6 and method in ('shoulder','branch','flow','cluster','relieve'):
         from shift16j import open_side
         tracks = open_side(tracks,obs,limit,loads,protected,ctx['calls'],ctx['amps'])
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}

@@ -91,7 +91,7 @@ def spectrum(phases,events,fs,band,*,filtered=True):
 
 
 def joule(field,rho,phases,events,fs,dc):
-    src = field['sources']
+    src = field.get('heater',field['sources'])
     f = src.model
     hz,raw = spectrum(phases,events,fs,f.band,filtered=False)
     J = raw*np.sinc(hz*ASSUMPTIONS['edge_s'])[:,None]

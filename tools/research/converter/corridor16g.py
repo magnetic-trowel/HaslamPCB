@@ -85,6 +85,22 @@ def place_clear(p,pos,demand,limit):
     nets,lines,w = map(np.asarray,zip(*spans))
     weights = w/w.max()
     target = .2+.5*limit*np.sqrt(weights)
+    if demand.get('early'):
+        # Bias the reserved corridor into the more open shoulder before
+        # routing. Preserve actual pin positions at both ends.
+        fixed_lands = [(n,g) for ref in fixed for n,g,_ in shapes(p[ref],pos[ref],0)]
+        for j,line in enumerate(lines):
+            if line.length<=2*target[j]:
+                continue
+            a,b = np.asarray(line.coords)
+            normal = (b-a)[::-1]*[-1,1]/line.length
+            candidates = [sh.LineString([a,a+.2*(b-a)+normal*w,b-.2*(b-a)+normal*w,b])
+                          for w in (0.,.5*target[j],-.5*target[j])]
+            other = [g for n,g in fixed_lands if n!=nets[j]]
+            if other:
+                lanes = [sh.LineString(q.coords[1:3]) for q in candidates]
+                lines[j] = candidates[int(np.argmin([np.square(np.maximum(0,target[j]-sh.distance(l,other))).sum()
+                                                     for l in lanes]))]
     # Integrate the squared width deficit. This is a smooth placement
     # preference. Only the materialized fields determine fitness.
     boxes = {k:body(v,pos[k],0) for k,v in p.items()}

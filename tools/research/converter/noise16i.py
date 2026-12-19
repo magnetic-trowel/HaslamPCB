@@ -127,11 +127,11 @@ def maxwell(cu,gap,pitch,er,*,adaptive=False):
     return names,C
 
 
-def field(path,pitch=.125,*,adaptive=False):
+def wiring(path):
     board = load(path)
     process = Process()
     _,cu,_,_,foil,gap = shape_board(path,process,board=board)
-    names,C = maxwell(cu,gap,pitch,process.er,adaptive=adaptive)
+    names = sorted({n for n,z in cu})
     # Series trace approximation for the external passive branches.
     rl = {n:np.zeros(2) for n in names}
     for t in board.tracks:
@@ -140,6 +140,12 @@ def field(path,pitch=.125,*,adaptive=False):
         rl[t.net] += [1.724e-5*l/(t.width*h),2e-10*l*np.arcsinh(2*gap/(t.width+h))]
     for v in board.vias:
         rl[v.net] += [1.724e-5*gap/(pi*v.drill*process.plating),2e-10*gap*np.arcsinh(2*gap/v.drill)]
+    return board,cu,rl,gap,process.er
+
+
+def field(path,pitch=.125,*,adaptive=False):
+    _,cu,rl,gap,er = wiring(path)
+    names,C = maxwell(cu,gap,pitch,er,adaptive=adaptive)
     return names,C,rl
 
 

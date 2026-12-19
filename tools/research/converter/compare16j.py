@@ -17,12 +17,12 @@ RAILS = ['boost','crossing']
 OBJECTIVES = dict(efficiency='efficiency',quiet='noise_V',cool='max_C',loss='loss_W',knee=None)
 
 
-def summarize(root):
+def summarize(root,arms=('i','j')):
     campaigns,pool = {},{}
     designs = set()
     for rail in RAILS:
         whole = {}
-        for arm in ('i','j'):
+        for arm in arms:
             d = root/(arm+'-'+rail)
             result,good = report(d)
             run = read(d/'joint.json')
@@ -70,7 +70,7 @@ def summarize(root):
     return campaigns
 
 
-def refine(job):
+def refine(job,cut=False):
     d,k = job
     path = d/(k+'.kicad_pcb')
     cold = read(d/(k+'.cold'))
@@ -79,9 +79,17 @@ def refine(job):
     from recover16e import checked
     from broad15b import extract,simulate
     base = checked(path,m,density=True)
-    fine = field(path,.08,adaptive=True)
+    if cut:
+        from surface16k import network_pair
+        fine = network_pair(path,.18)[1]
+    else:
+        fine = field(path,.08,adaptive=True)
     probe = pickup(path,base,step=.00020)
     active,samples = coupled(m,cold['rows'],fine,probe,512)
+    if cut:
+        shifted = network_pair(path,.18,shift=(.09,.09))[1]
+        delta,_ = coupled(m,cold['rows'],shifted,probe,512)
+        active['shifted_noise_V'] = delta['noise_V']
     del base
     try:
         other = extract(path,m,True,span=1.35,repair_seams=True,grant=6<<30,density=True)
@@ -100,9 +108,9 @@ def refine(job):
         challenge(d,k,filename=filename)
 
 
-def present(root,campaigns):
+def present(root,campaigns,arms=('i','j')):
     with ZipFile(root/'winners.zip','w',ZIP_DEFLATED) as z:
-        for arm in ('i','j'):
+        for arm in arms:
             for label in OBJECTIVES:
                 rows = []
                 for rail in RAILS:
@@ -120,7 +128,7 @@ def present(root,campaigns):
             rows = []
             for rail in RAILS:
                 key = OBJECTIVES[label]
-                arm = min(('i','j'),key=lambda a:campaigns[a+'-'+rail]['winners'][label][key]*
+                arm = min(arms,key=lambda a:campaigns[a+'-'+rail]['winners'][label][key]*
                           (-1 if key=='efficiency' else 1))
                 d = root/(arm+'-'+rail)
                 w = campaigns[d.name]['winners'][label]

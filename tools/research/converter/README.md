@@ -444,3 +444,17 @@ python offset16j.py OUTPUT 2
 python openview16j.py OUTPUT
 python sweep16j.py OUTPUT
 ```
+
+### M16k
+
+Use `--joint --relax 7` for cut-face fields, heat-source projection, early widening, whole-path search and selective promotion. Use a fresh output directory. Keep the previous M16j study as a sibling named `.m16j` for the optional matched profiles and sensitivity replay.
+
+```
+python study16k.py OUTPUT j-boost j-crossing k-boost k-crossing
+python audit16k.py OUTPUT 6 j-boost k-boost j-crossing k-crossing
+python compare16k.py OUTPUT 3
+python tapers16k.py OUTPUT
+python profile16k.py OUTPUT j
+python profile16k.py OUTPUT k
+python convergence16k.py PREVIOUS_M16J OUTPUT/sweep.json
+```

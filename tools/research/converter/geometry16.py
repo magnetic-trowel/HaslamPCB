@@ -145,7 +145,13 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
         try:
             lines = search(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)
             spread = thermal_zone(bus,pos[hub],thermal_radius)
+            opening = {}
+            if demand.get('early'):
+                from paths16k import early
+                lines,opening = early(lines,p,pos,bus,width,demand['loads'])
             info = emit(path,p,pos,stack,lines,None,bus=bus,spread=spread)
+            if opening:
+                info.update(opening=opening)
             if demand.get('reserve_width'):
                 info.update(reservation_pass=j,moved_for_width=[k for k in pos if tuple(pos[k])!=tuple(initial[k])])
             info['local_filters'] = local

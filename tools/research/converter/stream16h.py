@@ -54,7 +54,7 @@ def learning(records,ledger,axes):
     for k,value in merit.items():
         name = records[k]['layout']
         x = ledger[name]
-        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder') and (x.get('mutation') or {}).get('method')!=x['strategy']:
+        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder','paths') and (x.get('mutation') or {}).get('method')!=x['strategy']:
             continue
         scores[name].append(value)
     for name,v in scores.items():
@@ -113,19 +113,23 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
     options = ['fresh','graded']
     if bank['front']:
         options.extend(LOCAL)
-        if level==6:
+        if level>=6:
             options.extend(['shoulder','branch'])
         if not protected:
-            if level==5:
+            if level in (5,7):
                 options.append('rewire')
             options.extend(['evolve','exchange','controller'])
+    if level==7 and bank['front']:
+        options.append('paths')
     a = max(options,key=lambda x:utility(x,n,stats['worker_s'],stats['credit']))
     if index%4==0:
         a = 'graded' if (index//4)%2 else 'fresh'
     if bank['front'] and index%7==1:
         a = 'cluster'
-    if level==6 and bank['front'] and index%5==2:
+    if level>=6 and bank['front'] and index%5==2:
         a = 'shoulder' if index%2 else 'branch'
+    if level==7 and bank['front'] and index%6==3:
+        a = 'paths'
     if level==5 and not protected and bank['front'] and index%6==2:
         a = 'rewire'
     if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
@@ -148,10 +152,15 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         if a not in ('fresh','graded'):
             parent = dict(base,model=m,intent=demand,relax=level,
                           stalls=base.get('stalls',0)+used[base['name']])
+            if a=='paths':
+                # The six-slot cadence preserves seed parity. Alternate by visit.
+                parent['path_grade'] = bool(sum(used.values())%2)
             pour = base['pour']
-    if a in (*LOCAL,'shoulder','branch'):
+    if a in (*LOCAL,'shoulder','branch','paths'):
         method = a
         width = max(widths)
+    if level==7 and not protected and a in ('fresh','graded','evolve'):
+        demand = dict(demand,early=True,reserve_width=True,graded=a!='fresh',quiet=True)
     if a in ('graded','rewire'):
         width = max(widths)
         demand = dict(demand,graded=True,reserve_width=True,quiet=level>=5)
@@ -174,6 +183,7 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
     key = name+'-'+digest(m)[:12]
     result = solve((out,r,[m],axes,known,quotes,{key} if audit else set()))
     group = result.pop('records')
+    result.pop('revisions',None)
     item.update(result)
     r['solve_s'] = item['seconds']
     return r,item,group
@@ -227,6 +237,9 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     name = r['name']
                     attempted.add((name,digest(m)))
                     meta = dict(strategy='electrical',parent=name,name=name,model=digest(m),donor=k)
+                    if level==7:
+                        r = dict(r,refine_keys=[key for key,v in records.items() if v['layout']==name
+                                 and v.get('pitch_mm')==.48 and v['status']=='verified'])
                     fn,args = solve,((out,r,[m],axes,{},quotes,set()),)
                 elif index<budget:
                     # Include parent and independent sampling slots from the
@@ -266,6 +279,13 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 if x['strategy']=='electrical':
                     group = result.pop('records')
                     x.update(status=result['status'],seconds=result['seconds'])
+                    if level==7:
+                        x['promoted'] = sorted(result.get('revisions',{}))
+                        for key,update in result.get('revisions',{}).items():
+                            save(out/(key+'.json'),dict(read(out/(key+'.json')),**update))
+                            update.pop('external')
+                            records[key].update(update)
+                            known[key] = vector(update['metrics'],axes)
                     crosses.append(x)
                 else:
                     r,item,group = result
