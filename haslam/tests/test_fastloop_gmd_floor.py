@@ -62,24 +62,9 @@ def test_routed_decap_loops_with_retraced_copper_are_positive():
 
 
 def test_coincident_strips_of_different_widths_never_go_below_zero():
-    """A narrow strip back over a wide one (a 0.3 mm track retracing a 0.5 mm one 0.025 mm off, the open-hop
-    stand-ins of a capacitor right under a BGA's pins): their GMD is the wider strip's, so the pair keeps
+    """A narrow strip back over a wide one, 0.025 mm off (LimeSDR-USB bridge output: C168 right under IC8's pins on
+    the far side, its hops unrouted and drawn as straight strips): their GMD is the wider strip's, so the pair keeps
     |L1 - L2| >= 0; the narrower strip's GMD gave -0.08 nH."""
     H = [(149.951, 108.454, 149.951, 108.479, 0.378, INF), (149.951, 108.479, 150.951, 108.479, 0.5, INF),
          (150.951, 108.479, 150.951, 108.454, 0.378, INF), (150.951, 108.454, 149.951, 108.454, 0.3, INF)]
     assert loop_fast(H) >= 0.0
-
-
-def test_an_unrouted_hop_between_layers_is_not_measured_flat():
-    """A capacitor on B.Cu right under its load's pins on F.Cu with no copper between them (a router that left the
-    rail open): the straight stand-in has no through-board extent, so the loop is not measured (open hop)."""
-    from place_terms_fixtures import NETS, board, cap0402, fp
-    from haslam.route import critical_recheck as CR
-    u1 = fp('U1', 'Package_BGA:BGA-64', [('H4', '3V3', 0.0, 0.0, 0.3, 0.3), ('H3', 'GND', 1.0, 0.0, 0.3, 0.3)], 20.0, 20.0)
-    c1 = cap0402('C1', '3V3', 'GND', 20.5, 20.025)
-    for p in c1.pads:
-        p.layers = ['B.Cu']
-    c1.side = 'B'
-    b = board([u1, c1], planes=())
-    rb = CR.RoutedBoard(b, fills={}, brief=dict(nets=NETS, parts={}))
-    assert CR.pair_loop(rb, 'uuid-U1', ['H4'], 'uuid-C1', '3V3', 'GND', ['H3']) == (None, 1)

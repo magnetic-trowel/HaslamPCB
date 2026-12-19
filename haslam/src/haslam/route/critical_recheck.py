@@ -465,19 +465,15 @@ def decap_pairs(rb, s):
     out = []
     opens = 0
     gpins = [str(x) for x in s.get("ground_pins") or []]
-    across = 0
     for pin, cap in pairs:
         v, op = pair_loop(rb, ic, [pin], cap, rail, gnet, gpins)
-        opens += op
         if v is None:
-            across += op > 0
             continue
+        opens += op
         out.append((pin, cap, v))
     ok = [x for x in out if x[2] > 1e-9 and math.isfinite(x[2])]
     if not ok:
-        note = ("unrouted between layers (open hop)" if across else "no pairs") if not out else \
-            "degenerate loops (all copper on the plane layer)"
-        return [], dict(note=note, open_hops=opens)
+        return [], dict(note="no pairs" if not out else "degenerate loops (all copper on the plane layer)")
     return ok, dict(open_hops=opens)
 
 
@@ -508,19 +504,11 @@ def _in_plane(rb, gl, net, ta, tb):
     return any(p.intersects(ta["geom"]) and p.intersects(tb["geom"]) for p in (rb.fills.get(net) or {}).get(gl) or [])
 
 
-def _open_across(pieces, ta, tb):
-    """Whether a hop is unrouted (no copper joins its terminals) between terminals that share no copper layer (a
-    capacitor under a BGA on the far side). Its straight stand-in strip (LoopBuilder.hop) has no through-board
-    extent, so the loop it closes is flat: about zero for a capacitor right under its pins, a value no routing
-    earns. Such a loop is not measured (unrouted, counted missing)."""
-    return pieces is None and not set(ta["layers"]) & set(tb["layers"])
-
-
 def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
     """Routed loop (nH) of one capacitor and one power-pin cluster of a load: power pin(s) -> cap rail pad
     (the rail's copper), the cap's body, cap ground pad -> the load's return pin nearest the power pin (the
     ground's copper, or the plane under them as image current), the load's body. Returns (nH, open hops), or
-    (None, 0) when a terminal is missing, (None, open hops > 0) when a hop is unrouted between layers (_open_across)."""
+    (None, 0) when a terminal is missing."""
     from .critical_modules import GND_RE
     fic, fc = rb.fp.get(ic), rb.fp.get(cap)
     if fic is None or fc is None:
@@ -542,10 +530,7 @@ def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
     layer = rb.cu[0] if fc.side == "F" else rb.cu[-1]
     gl = _plane_layer(rb, layer, tg)
     lb = LoopBuilder(rb, layer, gl)
-    pr = hop_pieces(rb, rail, tp, tr)
-    if _open_across(pr, tp, tr):
-        return None, 1
-    lb.hop(pr, tp, tr)
+    lb.hop(hop_pieces(rb, rail, tp, tr), tp, tr)
     # a part body between pads whose own clearances perforate the plane under it (through-hole pads: drill,
     # antipad, thermal gap): it still runs over that plane, at its layer's height above it
     hb = rb.strip_h(tr["layers"][0], (tr["x"], tr["y"]), (tg["x"], tg["y"]))
@@ -555,10 +540,7 @@ def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
                max(min(tr["width"], tg["width"]), 0.2))
     if tG is not None:
         if not _in_plane(rb, gl, tg["net"], tg, tG):
-            pg = hop_pieces(rb, tg["net"], tg, tG)
-            if _open_across(pg, tg, tG):
-                return None, lb.open + 1
-            lb.hop(pg, tg, tG)
+            lb.hop(hop_pieces(rb, tg["net"], tg, tG), tg, tG)
         hi = rb.strip_h(tG["layers"][0], (tG["x"], tG["y"]), (tp["x"], tp["y"]))
         if hi == INF and gl is not None:
             hi = lb.hz(rb.cu[0] if fic.side == "F" else rb.cu[-1])
@@ -600,11 +582,8 @@ def nearest_value(rb, st):
     ld = best[1]
     v, op = pair_loop(rb, ld["ic"], ld["pins"], cap, rail, ld.get("ground"), ld.get("ground_pins"))
     ref = rb.fp[ld["ic"]].ref if ld["ic"] in rb.fp else None
-    if v is None:
-        return None, dict(note="unrouted between layers (open hop)" if op else "terminal not found", load=ref,
-                          open_hops=op)
-    if not math.isfinite(v) or v <= 1e-9:
-        return None, dict(note="degenerate loop", load=ref, open_hops=op)
+    if v is None or not math.isfinite(v) or v <= 1e-9:
+        return None, dict(note="degenerate loop", load=ref)
     return v, dict(open_hops=op, load=ref, pins=list(ld["pins"]))
 
 
