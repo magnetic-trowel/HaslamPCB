@@ -54,7 +54,7 @@ def learning(records,ledger,axes):
     for k,value in merit.items():
         name = records[k]['layout']
         x = ledger[name]
-        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder','paths','tighten') and (x.get('mutation') or {}).get('method')!=x['strategy']:
+        if x['strategy'] in (*LOCAL,'rewire','branch','shoulder','paths','tighten','joint') and (x.get('mutation') or {}).get('method')!=x['strategy']:
             continue
         scores[name].append(value)
     for name,v in scores.items():
@@ -116,13 +116,15 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         if level>=6:
             options.extend(['shoulder','branch'])
         if not protected:
-            if level in (5,7,8):
+            if level in (5,7,8,9):
                 options.append('rewire')
             options.extend(['evolve','exchange','controller'])
     if level>=7 and bank['front']:
         options.append('paths')
     if level>=8 and bank['front']:
         options.append('tighten')
+    if level>=9 and bank['front']:
+        options.append('joint')
     a = max(options,key=lambda x:utility(x,n,stats['worker_s'],stats['credit']))
     if index%4==0:
         a = 'graded' if (index//4)%2 else 'fresh'
@@ -134,7 +136,7 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
         a = 'paths'
     if level>=8 and bank['front']:
         if index%6==5:
-            a = 'tighten'
+            a = 'joint' if level>=9 and index%12==5 else 'tighten'
         elif index%12==6:
             # Grow an unwidened lineage with the local operators available
             # to M16j. It can still win the common archive on any axis.
@@ -171,7 +173,7 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
                 # The six-slot cadence preserves seed parity. Alternate by visit.
                 parent['path_grade'] = bool(sum(used.values())%2)
             pour = base['pour']
-    if a in (*LOCAL,'shoulder','branch','paths','tighten'):
+    if a in (*LOCAL,'shoulder','branch','paths','tighten','joint'):
         method = a
         width = max(widths)
     if level>=7 and not protected and a in ('fresh','graded','evolve'):

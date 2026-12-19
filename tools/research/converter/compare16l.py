@@ -81,23 +81,27 @@ def compare_moves(d):
     return dict(stats=stats,pairs=paired,geometry_forecast=accuracy)
 
 
-if __name__=='__main__':
-    root = Path(sys.argv[1])
-    arms = ('k','l')
+def compare_campaigns(root,workers,arms,analyze=None,tolerances=False):
     campaigns = summarize(root,arms)
     for name,r in campaigns.items():
         r['work'] = work(root/name)
         r['moves'] = compare_moves(root/name)
+        if analyze:
+            r['study'] = analyze(root/name,r)
         print(name,r['moves']['stats'],r['moves']['geometry_forecast'],flush=True)
     results = read(root/'results.json')
     results.update(campaigns=campaigns)
     save(root/'results.json',results)
     jobs = sorted({(root/n,w['id']) for n,r in campaigns.items() for w in r['winners'].values()})
-    with ProcessPoolExecutor(int(sys.argv[2])) as pool:
-        list(pool.map(partial(refine,adaptive=True),jobs))
+    with ProcessPoolExecutor(workers) as pool:
+        list(pool.map(partial(refine,adaptive=True,tolerances=tolerances),jobs))
     for d,k in jobs:
         for w in campaigns[d.name]['winners'].values():
             if w['id']==k:
                 w.update(refined=read(d/(k+'.refined')),power=read(d/(k+'.challenge')))
     save(root/'results.json',results)
     present(root,campaigns,arms)
+
+
+if __name__=='__main__':
+    compare_campaigns(Path(sys.argv[1]),int(sys.argv[2]),('k','l'))

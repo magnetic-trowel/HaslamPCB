@@ -405,7 +405,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     moved,attempted = [],[]
     settling = method in ('settle','relieve','bypass')
     ctx = None
-    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder','paths','tighten')):
+    if r.get('relax') and (settling or method in ('flow','reinforce','shove','cluster','branch','shoulder','paths','tighten','joint','descent')):
         from relax16f2 import plan,relax
         original = list(tracks)
         ctx = plan(r,tracks,obstacles(p,pos,angles,vias,bus),method)
@@ -413,6 +413,20 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if ctx and ctx['level']>=8:
         from guide16l import predictor,tighten
         predict = predictor(p,pos,angles,tracks,r['intent'])
+        if ctx['level']>=9 and source.with_suffix('.local.npz').exists():
+            from local16m import screen
+            predict = screen(source,p,pos,angles,tracks,r['intent'],predict,ctx)
+        if method=='descent':
+            from descent16m import optimize
+            pos,tracks,vias,bus,moved = optimize(p,pos,angles,tracks,vias,bus,ctx,limit,protected,
+                                                  predict,seed,**r['descent'])
+            if spread:
+                spread = replace(spread,sites=bus.sites)
+        if method=='joint':
+            from local16m import joint
+            pos,angles,tracks,vias,bus,moved = joint(p,pos,angles,tracks,vias,bus,r,protected,ctx,predict,limit)
+            if spread:
+                spread = replace(spread,sites=bus.sites)
         if method=='tighten':
             pos,angles,tracks,vias,moved = tighten(p,pos,angles,tracks,vias,bus,r['intent'],protected,
                                                     ctx,predict,r.get('target',0))
@@ -474,7 +488,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         tracks,holes = detour(tracks,obs,loads,protected,ctx['calls'])
         vias.extend(holes)
         obs = obstacles(p,pos,angles,vias,bus)
-    if ctx and method not in ('branch','shoulder','paths','tighten'):
+    if ctx and method not in ('branch','shoulder','paths','tighten','joint','descent'):
         if ctx['level']>=2:
             from relax16f2 import reinforce
             tracks = reinforce(tracks,obs,ctx,limit,protected)
@@ -483,7 +497,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     if settling:
         penalty = 1.
     before = tracks
-    if method!='tighten':
+    if method not in ('tighten','joint','descent'):
         tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
     if ctx and method=='paths':
         from paths16k import paths

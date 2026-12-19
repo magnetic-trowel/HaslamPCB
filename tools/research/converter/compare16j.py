@@ -70,7 +70,7 @@ def summarize(root,arms=('i','j')):
     return campaigns
 
 
-def refine(job,cut=False,adaptive=False):
+def refine(job,cut=False,adaptive=False,tolerances=False):
     d,k = job
     path = d/(k+'.kicad_pcb')
     cold = read(d/(k+'.cold'))
@@ -102,6 +102,10 @@ def refine(job,cut=False,adaptive=False):
         shifted = network_pair(path,.18,shift=(.09,.09))[1]
         delta,_ = coupled(m,cold['rows'],shifted,probe,512)
         active['shifted_noise_V'] = delta['noise_V']
+    if tolerances:
+        from corners16m import corners
+        peak = max(range(len(samples)),key=lambda j:samples[j]['noise_V'])
+        active['endpoints'] = corners(m,base,cold['rows'][peak],fine,probe)
     del base
     try:
         other = extract(path,m,True,span=1.35,repair_seams=True,grant=6<<30,density=True)

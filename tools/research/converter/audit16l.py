@@ -43,17 +43,26 @@ def control(job):
                     shift = (.15,.15) if pitch==.30 else (0.,0.)
                     matrices[pitch] = adaptive_pair(path,pitch,shift=shift,backend='reverse')
                 return matrices[pitch]
-            probe = pickup(path,captured.pop())
+            base = captured.pop()
+            probe = pickup(path,base)
             pitch = rec['pitch_mm']
-            if rec.get('adaptive_core'):
+            if rec.get('adaptive_core') or 'uncertainty' in rec:
                 lo,hi = cut(pitch)
             else:
                 if -pitch not in matrices:
                     matrices[-pitch] = network_pair(path,pitch,backend='reverse')
                 lo,hi = matrices[-pitch]
-            raw,_ = coupled(m,rows,hi,probe)
+            raw,raw_samples = coupled(m,rows,hi,probe)
             coarse,_ = coupled(m,rows,lo,probe,64)
             data['radius'] = {a:abs(raw[a]-coarse[a]) for a in raw}
+            if 'uncertainty' in rec:
+                data['mesh_radius_V'] = data['radius']['noise_V']
+                from bounds16m import envelope
+                if 'other' not in matrices:
+                    matrices['other'] = adaptive_pair(path,.72,shift=(.36,.36),depth=6,single=True,backend='reverse')
+                data['uncertainty'] = envelope(m,rows,(lo,hi,probe),base,raw_samples,raw,
+                                               data['radius'],matrices['other'])
+            del base
             extra,samples = coupled(m,rows,cut(.30)[1],probe)
             index = max(range(len(rows)),key=lambda j:samples[j]['noise_V'])
             spice = verify(m,cut(.30)[1],rows[index]['frequency_Hz'])

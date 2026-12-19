@@ -191,13 +191,13 @@ def comparator(m,row,command,phases=128):
                 duty_span=float(np.ptp(crossing)),clip_fraction=float(np.mean(current+samples>=m['limit'])))
 
 
-def score(m,rows,field,probe,phases=128):
+def score(m,rows,field,probe,phases=128,*,plant=None):
     totals,samples = original(m,rows,field)
     c = network(m)
     for row,sample in zip(rows,samples):
         fs = row['frequency_Hz']
         freq = np.r_[np.arange(1,10)*fs,fs-c['target_Hz'],fs+c['target_Hz']]
-        ground,magnetic = voltage(m,probe,row,freq)
+        ground,magnetic = voltage(m if plant is None else plant,probe,row,freq)
         # Equivalent input from the lower divider lead, referenced to U1.
         disturbance = -(1-c['beta'])*(ground+magnetic)
         V,_ = transfer(m,field,2j*np.pi*freq)

@@ -122,7 +122,7 @@ def skeleton(shape,h,d,er,count):
     return list(links),faces,count
 
 
-def surface(grid,h,gap,er,backend='COLAMD',level=None,adaptive=None):
+def surface(grid,h,gap,er,backend='COLAMD',level=None,adaptive=None,capture=None):
     names,shape,levels = grid
     n = len(names)
     if adaptive is None:
@@ -154,6 +154,8 @@ def surface(grid,h,gap,er,backend='COLAMD',level=None,adaptive=None):
             'nonpassive cut-face field')
     C = np.minimum(0.,(C+C.T)/2)
     np.fill_diagonal(C,-C.sum(axis=1))
+    if capture is not None:
+        capture(K,-X,faces,half,names,C)
     return C
 
 

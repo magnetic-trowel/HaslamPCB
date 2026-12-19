@@ -21,16 +21,16 @@ def execute(job):
                 metrics=a['metrics'],modes=data['modes'],updates=a['updates'])
 
 
-def bench(root,previous):
+def bench(root,previous,arms='kl',levels=(7,8)):
     results = []
     for rail in ('boost','crossing'):
-        name = 'k-'+rail
+        name = arms[0]+'-'+rail
         d = previous/name
         k = read(previous/'results.json')['campaigns'][name]['winners']['efficiency']['id']
         record = read(d/(k+'.json'))
         route = read(d/(record['layout']+'.route'))
-        for i,arm in enumerate('kllk'):
-            r = dict(route,relax=7 if arm=='k' else 8)
+        for i,arm in enumerate(arms+arms[::-1]):
+            r = dict(route,relax=levels[arms.index(arm)])
             out = root/('profile-'+rail+str(i))
             out.mkdir(exist_ok=True)
             shutil.copyfile(d/(r['name']+'.kicad_pcb'),out/(r['name']+'.kicad_pcb'))

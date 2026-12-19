@@ -370,7 +370,11 @@ def repair(p,pos,angles,ts,vs,bus,loads,protected,group,variant=0,rail=False,ctx
         bodies = [body(v,placed[j],rot.get(j,0)) for j,v in fixed.items()]
         cache = {}
         best = None
-        for j,(xy,a,lands) in enumerate(positions(p[k],n,anchor,target,obs,bodies,radius=ctx['radius'] if ctx else 10.,steer=ctx.get('steer') if ctx else None)):
+        poses = positions(p[k],n,anchor,target,obs,bodies,radius=ctx['radius'] if ctx else 10.,
+                          steer=ctx.get('steer') if ctx else None)
+        if ctx and 'rank_poses' in ctx and 'predict' in ctx:
+            poses = ctx['rank_poses'](k,poses)
+        for j,(xy,a,lands) in enumerate(poses):
             if j>=18 or (j>=(3 if ctx and ctx.get('level',0)>=8 else 5) and best):
                 break
             if j<variant%3:

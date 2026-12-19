@@ -471,3 +471,23 @@ python replay16l.py OUTPUT
 python support16l.py OUTPUT
 python profile16l.py OUTPUT PREVIOUS_M16K
 ```
+
+### M16m
+
+Use `--joint --relax 9` for incremental electrostatic updates and coupled support moves. Keep the generated `.local.npz` files with their original parents. Use a fresh output directory. The optional matched profile reads the previous M16l study.
+
+```
+python study16m.py OUTPUT l-boost l-crossing m-boost m-crossing
+python audit16l.py OUTPUT 5 l-boost m-boost l-crossing m-crossing
+python compare16m.py OUTPUT 3
+python edits16m.py OUTPUT
+python compare16m.py OUTPUT profile PREVIOUS_M16L
+```
+
+For longer runs, continue the six-axis level 9 archives. The first number is seconds per strategy. The second is inner iterations per physical solve. Each input starts three processes. Keep BLAS single-threaded. Use fresh output directories for each extension. The audit takes a worker count and a timeout in seconds for waiting on producers. Start it once all output directories exist or after optimization finishes. Run the original audit too, since seed controls are read from the parent directories. The comparison report expects the two stage names below.
+
+```
+python extend16m.py OUTPUT 640 72 m-boost m-crossing
+python audit_long16m.py OUTPUT 5 780
+python report_long16m.py OUTPUT
+```

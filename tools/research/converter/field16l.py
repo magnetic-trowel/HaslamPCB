@@ -64,14 +64,18 @@ def core(grid,h,d,er,depth=4,uniform=False):
     return links,boundaries,total+offset,d*dz/(2*depth*er)
 
 
-def adaptive_pair(path,h=.48,*,backend='COLAMD',shift=(0.,0.),depth=4,uniform=False,single=False):
+def adaptive_pair(path,h=.48,*,backend='COLAMD',shift=(0.,0.),depth=4,uniform=False,single=False,retain_field=False):
     _,cu,rl,gap,er = wiring(path)
     x,y,u,v = sh.total_bounds(list(cu.values()))
     bounds = (4*floor((x-3)/4)+shift[0],4*floor((y-3)/4)+shift[1],u+3,v+3)
     grid = partition(cu,h,bounds)
     def solve(g,p):
         data = core(g,p,gap,er,depth,uniform)
-        return g[0],surface(g,p,gap,er,backend,adaptive=data),rl
+        callback = None
+        if retain_field and p==h:
+            from local16m import retain
+            callback = retain(path,bounds,p)
+        return g[0],surface(g,p,gap,er,backend,adaptive=data,capture=callback),rl
     if single:
         return solve(grid,h)
     return solve(restrict(grid),2*h),solve(grid,h)

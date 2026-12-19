@@ -91,7 +91,8 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
-    guided = r.get('relax')==8
+    local = r.get('relax')==9
+    guided = local or r.get('relax')==8
     fast = guided or r.get('relax')==7
     coupled = fast or r.get('relax')==6
     revisions = {}
@@ -132,7 +133,7 @@ def solve(job):
                         aux = (*adaptive_pair(path,.30,shift=(.15,.15)),probe)
                         f['elite'] = aux
                     else:
-                        aux = (*adaptive_pair(path),probe)
+                        aux = (*adaptive_pair(path,retain_field=local),probe)
                 elif fast:
                     compress(f)
                     aux = (*network_pair(path,reuse=True),pickup(path,f))
@@ -159,6 +160,9 @@ def solve(job):
                 new,external_rows = score(*args,aux[1],aux[2],128)
                 revisions[prior] = dict(metrics=dict(previous['metrics'],**new),
                     radius={a:abs(new[a]-first[a]) for a in new},pitch_mm=.30,external=external_rows)
+                if local:
+                    from bounds16m import widen
+                    widen(path,revisions[prior],*args,aux,f)
                 if guided:
                     revisions[prior]['intent'] = dict(previous['intent'],sensitivity=sensitivities(*args,aux[1],aux[2],external_rows))
         require(f['modes']==f['cycles'],'incomplete direct field')
@@ -221,6 +225,9 @@ def solve(job):
                 data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
                             metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
                             diagnostics=[partial,nominal])
+                if local:
+                    from bounds16m import widen
+                    widen(path,data,m,rows,aux,f)
                 if guided and data['status']=='verified':
                     data['adaptive_core'] = True
                     data['intent']['sensitivity'] = sensitivities(m,rows,fine,probe,data['external'])
@@ -371,7 +378,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
             axes = external_axes
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
-    require(relax in (0,1,2,3,4,5,6,7,8),'unknown relaxation mode')
+    require(relax in (0,1,2,3,4,5,6,7,8,9),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio

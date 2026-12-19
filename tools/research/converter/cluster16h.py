@@ -11,7 +11,7 @@ from shapely.ops import nearest_points
 from evolve16d import obstacles,obstacle,guard,body,shapes,BOARD
 
 
-def coordinated(p,pos,angles,ts,vs,bus,ctx,limit,protected):
+def coordinated(p,pos,angles,ts,vs,bus,ctx,limit,protected,explore=None):
     pads = {k:list(shapes(v,pos[k],angles.get(k,0))) for k,v in p.items()}
     bodies = {k:body(v,pos[k],angles.get(k,0)) for k,v in p.items()}
     lands = [(g,0,n,0.,k) for k in p for n,g,_ in pads[k]]
@@ -102,11 +102,16 @@ def coordinated(p,pos,angles,ts,vs,bus,ctx,limit,protected):
         new_bus = bus
         if bus and relocated:
             new_bus = replace(bus,sites={k:relocated.get(tuple(q),q) for k,q in bus.sites.items()})
+        if index is None:
+            return placed,new,drills,new_bus,sorted(moving.intersection(p))
         t = ts[index]
         capacity = min(limit,floor(after(t)*100+1e-7)/100)
         burden = sum(power(i)*(dist(*new[i][:2])-dist(*ts[i][:2]))/ts[i].width for i in affected)
         return capacity,burden,(placed,new,drills,new_bus,sorted(moving.intersection(p))),affected
 
+    if explore:
+        return explore({k:v for k,v in attached.items() if k not in fixed and v},
+                       lambda steps:candidate(None,steps))
     geometry,layer,nets,radius = map(np.asarray,zip(*(s[:4] for s in static)))
     # When the primary blocker itself hits a movable neighbor, grow the
     # group before testing any intermediate pose. This can free a row of

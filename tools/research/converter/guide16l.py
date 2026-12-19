@@ -133,7 +133,7 @@ def tighten(p,pos,angles,ts,vs,bus,demand,protected,ctx,predict,mode):
         return (sensitivity*length if mode==0 else length/len(g[2]),length)
     choices = []
     ctx['steer'] = demand.get('sensitivity',{}) if mode==0 else {}
-    if mode==0:
+    if mode==0 or ctx.get('level',0)>=9:
         ctx['predict'] = predict
     ctx['radius'] = max(6.,ctx['radius'])
     for group in sorted(candidates,key=priority,reverse=True)[:3]:
