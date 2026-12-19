@@ -1,0 +1,946 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ1284PI",
+ "manufacturer": "Alpha and Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ1284PI EZBuck: 3-36 V input, 4 A non-synchronous (external Schottky) peak-current-mode buck, 50 mohm internal high-side NMOS, 200 kHz-2 MHz set by RF, external COMP (gm EA) and SS, FB 0.8 V, EPAD SO-8 with the pad on VIN.",
+ "family": "AOZ1284 EZBuck",
+ "variants": [
+  {
+   "mpn": "AOZ1284PI",
+   "note": "EPAD SO-8 (SO8_EP1), Full Production"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ1284PI.pdf",
+   "revision": "Rev. 1.1 March 2025",
+   "retrieved": "2026-12-18",
+   "sha256": "6cd08fee8f379cefcc3baa0c6fd5c2269f2229cf4c2a5ba3919eca8ee08a1524"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.aosmd.com/products/power-ics/ezbuck-dc-dc-buck-regulators/aoz1284pi",
+   "revision": "product page, Status: Full Production, viewed 2026-12-19",
+   "retrieved": "2026-12-18",
+   "sha256": "57e864418a1c5d2cb275c84d21187519cb2b26a009ea42c11b8b3da51cb697b2"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C48060",
+   "revision": "JLCPCB assembly parts library, search API result for AOZ1284, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 c089a844940c1069a5bb68c1c8f52f9e857a100da1c4223f4474a04bf87f2358"
+  }
+ ],
+ "package": {
+  "name": "EPAD SO-8 (SO-8 EP1), exposed pad = VIN",
+  "body_mm": [
+   4.96,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "LX (switch node; Schottky cathode and inductor)",
+   "2": "BST (100 nF to LX)",
+   "3": "GND",
+   "4": "FSW (RF to GND sets frequency)",
+   "5": "COMP (series RC to GND)",
+   "6": "FB (0.8 V)",
+   "7": "SS (capacitor to GND, min 850 pF)",
+   "8": "EN (active high, 1.2-5 V, do not float)",
+   "9": "exposed pad = VIN (not ground)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.87,
+    0.8,
+    2.2
+   ],
+   [
+    2,
+    -0.635,
+    2.87,
+    0.8,
+    2.2
+   ],
+   [
+    3,
+    0.635,
+    2.87,
+    0.8,
+    2.2
+   ],
+   [
+    4,
+    1.905,
+    2.87,
+    0.8,
+    2.2
+   ],
+   [
+    5,
+    1.905,
+    -2.87,
+    0.8,
+    2.2
+   ],
+   [
+    6,
+    0.635,
+    -2.87,
+    0.8,
+    2.2
+   ],
+   [
+    7,
+    -0.635,
+    -2.87,
+    0.8,
+    2.2
+   ],
+   [
+    8,
+    -1.905,
+    -2.87,
+    0.8,
+    2.2
+   ],
+   [
+    9,
+    0.0,
+    0.0,
+    3.7,
+    2.71
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 13 Package Dimensions SO-8 EP1: body_mm = [D 4.96 nom, E1 3.90 nom, A 1.70 max] (E 6.00 nom; exposed pad D1 3.30 x E2 2.41 nom). Recommended Land Pattern p. 13: 8 pads 0.80 x 2.20, 1.27 pitch (inner centres +/-0.635), rows 5.74 apart (+/-2.87); exposed-pad land 3.70 x 2.71 centred. Top view, pins 1-4 on y = +2.87 left to right, 5-8 on y = -2.87 right to left; land 9 = exposed pad. Pins from p. 2."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3,
+   "max": 36,
+   "cond": "VIN = 12 V, -40 to +85 C (bold); below 4.5 V an external 5 V must feed BST (p. 11)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "signal_abs_max_V": {
+   "max": 6,
+   "cond": "EN, SS, FB and COMP to GND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "bst_lx_abs_max_V": {
+   "max": 6,
+   "cond": "BST to GND rated VLX + 6 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "lx_abs_min_V": {
+   "min": -0.7,
+   "cond": "LX to GND: -0.7 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "max": 2000,
+   "cond": "human body model 1.5 kohm, 100 pF",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "0.8 V to 0.85*VIN; product page max VOUT 30 V",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "vout_max_vin_ratio": {
+   "max": 0.85,
+   "cond": "VOUT <= VIN*0.85",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 4,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "max": 2.9,
+   "cond": "VIN rising; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.3,
+   "cond": "VIN falling; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000,
+   "max": 1500,
+   "cond": "IOUT = 0, VFB = 1 V (not switching), VEN > 1.2 V; -40 to +85 C (bold row), VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IIN (printed 1 / 1.5 mA)"
+  },
+  "shutdown_uA": {
+   "max": 10,
+   "cond": "VEN = 0 V; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IOFF"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "TA = 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics VFB (788/800/812 mV)"
+  },
+  "load_regulation_pct": {
+   "typ": 0.5,
+   "cond": "0.4 A < load < 3.6 A; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "line_regulation_per_V_pct": {
+   "typ": 0.03,
+   "cond": "load 2 A; unit %/V; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_uA": {
+   "typ": 0.5,
+   "max": 1,
+   "cond": "VFB = 800 mV; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IFB"
+  },
+  "en_off_V": {
+   "max": 0.4,
+   "cond": "off threshold; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_on_V": {
+   "min": 1.2,
+   "cond": "on threshold; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_hysteresis_mV": {
+   "typ": 200,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 5,
+   "typ": 6,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V; peak (cycle-by-cycle) high-side switch current",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics Peak Current Limit (row \"1284\"); type from p. 9 Over Current Protection",
+   "type": "peak",
+   "note": "cycle-by-cycle limit that \"directly limits inductor peak current\" (p. 9); COMP is clamped internally to 0.4-2.5 V"
+  },
+  "ss_current_uA": {
+   "min": 2,
+   "typ": 2.5,
+   "max": 3,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics ISS"
+  },
+  "ss_cap_min_pF": {
+   "min": 850,
+   "cond": "minimum external soft-start capacitor; gives about 200 us",
+   "src": "ds",
+   "loc": "p. 8 Enable and Soft Start",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 160,
+   "typ": 200,
+   "max": 240,
+   "cond": "RF = 270 kohm; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics fO"
+  },
+  "clock_rf46p6k_kHz": {
+   "min": 800,
+   "typ": 1000,
+   "max": 1200,
+   "cond": "RF = 46.6 kohm; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics fO (printed 0.8/1/1.2 MHz)"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2000,
+   "cond": "adjustable with RF",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "duty_max_pct": {
+   "typ": 87,
+   "cond": "fO = 1 MHz; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics DMAX"
+  },
+  "on_time_min_ns": {
+   "typ": 150,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics TON_MIN"
+  },
+  "ea_voltage_gain_V_V": {
+   "typ": 500,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics GVEA"
+  },
+  "ea_gm_uS": {
+   "typ": 170,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V; p. 11 compensation text uses 200 uA/V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics GEA (170 uA/V)"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 4.5,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics GCS"
+  },
+  "comp_clamp_low_V": {
+   "typ": 0.4,
+   "cond": "internal COMP clamp",
+   "src": "ds",
+   "loc": "p. 9 Over Current Protection",
+   "method": "text"
+  },
+  "comp_clamp_high_V": {
+   "typ": 2.5,
+   "cond": "internal COMP clamp",
+   "src": "ds",
+   "loc": "p. 9 Over Current Protection",
+   "method": "text"
+  },
+  "scp_fb_V": {
+   "typ": 0.2,
+   "cond": "FB below this triggers short-circuit protection",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "lx_pulldown_ohm": {
+   "typ": 10,
+   "cond": "internal switch LX to GND that keeps LX low at light load (BST refresh)",
+   "src": "ds",
+   "loc": "p. 8 Steady-State Operation",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50,
+   "max": 70,
+   "cond": "TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V (bold: -40 to 85 C for the max)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics RDS(ON)"
+  },
+  "switch_leakage_uA": {
+   "max": 10,
+   "cond": "VEN = 0 V, VLX = 0 V; TA 25 C, VIN = 12 V, VEN = 3 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics ILEAKAGE"
+  },
+  "tsd_C": {
+   "typ": 145,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 45,
+   "cond": "restart at 100 C (p. 9 text)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics TSD_HYS"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature; p. 12 text: \"maximum junction temperature of AOZ1284PI is 145 C\" (thermal shutdown)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "EPAD SO-8, board not stated",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions, Package Thermal Resistance"
+  }
+ },
+ "curves": {
+  "efficiency_vin12_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     86.3185
+    ],
+    [
+     0.2,
+     88.802
+    ],
+    [
+     0.3,
+     89.5483
+    ],
+    [
+     0.5,
+     90.3149
+    ],
+    [
+     0.75,
+     91.4905
+    ],
+    [
+     1.0,
+     92.0799
+    ],
+    [
+     1.25,
+     92.3694
+    ],
+    [
+     1.5,
+     92.3694
+    ],
+    [
+     2.0,
+     92.2268
+    ],
+    [
+     2.5,
+     91.9266
+    ],
+    [
+     3.0,
+     91.4819
+    ],
+    [
+     3.5,
+     91.0378
+    ],
+    [
+     3.989,
+     90.5933
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=5V, fs=600kHz), navy trace (12V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin24_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     77.5901
+    ],
+    [
+     0.2,
+     80.2173
+    ],
+    [
+     0.3,
+     82.7025
+    ],
+    [
+     0.5,
+     84.3397
+    ],
+    [
+     0.75,
+     86.1097
+    ],
+    [
+     1.0,
+     87.4982
+    ],
+    [
+     1.25,
+     88.2368
+    ],
+    [
+     1.5,
+     88.6668
+    ],
+    [
+     2.0,
+     88.9663
+    ],
+    [
+     2.5,
+     88.9685
+    ],
+    [
+     3.0,
+     88.8182
+    ],
+    [
+     3.5,
+     88.5221
+    ],
+    [
+     3.989,
+     88.0925
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=5V, fs=600kHz), magenta trace (24V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin36_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     73.1552
+    ],
+    [
+     0.2,
+     76.3684
+    ],
+    [
+     0.3,
+     78.8566
+    ],
+    [
+     0.5,
+     81.6006
+    ],
+    [
+     0.75,
+     83.6356
+    ],
+    [
+     1.0,
+     84.848
+    ],
+    [
+     1.25,
+     85.8672
+    ],
+    [
+     1.5,
+     86.4423
+    ],
+    [
+     2.0,
+     86.8924
+    ],
+    [
+     2.5,
+     87.043
+    ],
+    [
+     3.0,
+     86.7482
+    ],
+    [
+     3.5,
+     86.4513
+    ],
+    [
+     3.989,
+     86.0216
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 5 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=5V, fs=600kHz), yellow trace (36V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin5_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.117,
+     91.2906
+    ],
+    [
+     0.2,
+     92.6259
+    ],
+    [
+     0.3,
+     93.5505
+    ],
+    [
+     0.5,
+     94.1964
+    ],
+    [
+     0.75,
+     94.2885
+    ],
+    [
+     1.0,
+     94.0672
+    ],
+    [
+     1.25,
+     93.6959
+    ],
+    [
+     1.5,
+     93.3311
+    ],
+    [
+     2.0,
+     92.5948
+    ],
+    [
+     2.5,
+     91.7224
+    ],
+    [
+     3.0,
+     90.8385
+    ],
+    [
+     3.5,
+     89.8076
+    ],
+    [
+     4.0,
+     88.6442
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=3.3V, fs=600kHz), cyan trace (5V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin12_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.117,
+     80.395
+    ],
+    [
+     0.2,
+     82.6972
+    ],
+    [
+     0.3,
+     84.2342
+    ],
+    [
+     0.5,
+     86.2485
+    ],
+    [
+     0.75,
+     87.7297
+    ],
+    [
+     1.0,
+     88.3094
+    ],
+    [
+     1.25,
+     88.5413
+    ],
+    [
+     1.5,
+     88.616
+    ],
+    [
+     2.0,
+     88.3347
+    ],
+    [
+     2.5,
+     87.9013
+    ],
+    [
+     3.0,
+     87.4595
+    ],
+    [
+     3.5,
+     86.8687
+    ],
+    [
+     4.0,
+     86.2795
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=3.3V, fs=600kHz), navy trace (12V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin24_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.117,
+     71.0181
+    ],
+    [
+     0.2,
+     74.6545
+    ],
+    [
+     0.3,
+     77.123
+    ],
+    [
+     0.5,
+     80.4924
+    ],
+    [
+     0.75,
+     82.4934
+    ],
+    [
+     1.0,
+     83.7262
+    ],
+    [
+     1.25,
+     84.4231
+    ],
+    [
+     1.5,
+     84.7852
+    ],
+    [
+     2.0,
+     84.9426
+    ],
+    [
+     2.5,
+     84.8171
+    ],
+    [
+     3.0,
+     84.5022
+    ],
+    [
+     3.5,
+     84.0759
+    ],
+    [
+     4.0,
+     83.4868
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 3.3 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=3.3V, fs=600kHz), magenta trace (24V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  },
+  "efficiency_vin36_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.117,
+     67.6946
+    ],
+    [
+     0.2,
+     70.6075
+    ],
+    [
+     0.3,
+     72.4737
+    ],
+    [
+     0.5,
+     74.7511
+    ],
+    [
+     0.75,
+     78.7281
+    ],
+    [
+     1.0,
+     80.764
+    ],
+    [
+     1.25,
+     81.9193
+    ],
+    [
+     1.5,
+     82.7164
+    ],
+    [
+     2.0,
+     83.3173
+    ],
+    [
+     2.5,
+     83.6204
+    ],
+    [
+     3.0,
+     83.4733
+    ],
+    [
+     3.5,
+     83.3272
+    ],
+    [
+     4.0,
+     82.8992
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 3.3 V, fs 600 kHz, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency (Vo=3.3V, fs=600kHz), yellow trace (36V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.7 efficiency points (y-label fit residual 0.65 points), x +/-0.01 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RF_kohm = 50000/f_O_kHz - 5 (RF from FSW to GND); inverse f_O_kHz = 50000/(RF_kohm + 5)",
+   "src": "ds",
+   "loc": "p. 8 Switching Frequency formula and Table 1",
+   "check": "Table 1 / EC: RF 270 k gives 181.8 kHz by the formula vs 200 kHz table (formula gives 245 k for 200 kHz); RF 100 k gives 476 kHz vs 500 kHz (formula 95 k); RF 46.6 k gives 969 kHz vs 1 MHz (formula 45 k). The formula reads 3-9 % low against Table 1; EC window +/-20 %. fs 600 kHz (efficiency curves) needs 78.3 kohm by the formula."
+  },
+  "output_setting": {
+   "expr": "V_O = 0.8*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8 Output Voltage Programming, Table 2",
+   "check": "Table 2: 3.3 V with 31.6 k / 10 k gives 3.328 V; 5.0 V with 52.3 k / 10 k gives 4.984 V; 1.2 V with 4.99 k / 10 k gives 1.199 V; 1.5 V with 10 k / 11.5 k gives 1.496 V"
+  },
+  "soft_start": {
+   "expr": "t_SS ~= C_SS*0.8 V/I_SS, I_SS 2.5 uA (SS clamps the EA reference; derived, the data sheet gives no formula)",
+   "src": "ds",
+   "loc": "p. 8 Enable and Soft Start text; EC ISS",
+   "method": "computed",
+   "check": "C_SS 850 pF (minimum): 272 us by the formula; the text says \"about 200 us\""
+  },
+  "compensation": {
+   "expr": "f_P1 = 1/(2*pi*C_O*R_L); f_Z1 = 1/(2*pi*C_O*ESR_CO); f_P2 = G_EA/(2*pi*C_C*G_VEA); f_Z2 = 1/(2*pi*C_C*R_C); R_C = f_C*(V_O/V_FB)*2*pi*C_O/(G_EA*G_CS); C_C = 1.5/(2*pi*R_C*f_P1) ~= C_O*R_L/R_C; G_EA 200e-6 A/V (text), G_VEA 500, G_CS 4.5 A/V; f_C < f_SW/10",
+   "src": "ds",
+   "loc": "p. 11-12 Loop Compensation",
+   "check": "V_O 3.3 V, 4 A (R_L 0.825 ohm), C_O 44 uF, f_C 60 kHz (600 kHz/10): R_C = 76.0 kohm, f_P1 4.38 kHz, C_C = 716 pF (simplified 477 pF), f_Z2 2.92 kHz, f_P2 88.9 Hz (computed)"
+  },
+  "inductor_ripple": {
+   "expr": "dI_L = V_O/(f*L)*(1 - V_O/V_IN); I_Lpeak = I_O + dI_L/2",
+   "src": "ds",
+   "loc": "p. 10 Inductor",
+   "check": "VIN 12 V, VOUT 3.3 V, 600 kHz, L 4.7 uH: dI_L = 0.848 A, I_Lpeak 4.42 A at 4 A, below the 5 A min limit (computed)"
+  },
+  "losses": {
+   "expr": "P_diode = I_O*V_F*(1 - V_O/V_IN); P_inductor = I_O**2*R_inductor*1.1; T_junction = (P_total - P_diode - P_inductor)*theta_JA + T_ambient",
+   "src": "ds",
+   "loc": "p. 12 Thermal Management",
+   "check": "I_O 4 A, V_F 0.45 V, 12 V to 3.3 V: P_diode 1.31 W; IC conduction loss 4**2*0.05*0.275 = 0.22 W gives an 11 K rise at 50 C/W (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "loss-tool",
+   "url": "https://www.aosmd.com/sites/default/files/2024-01/EZBuckDesignTool-20230516.xlsx",
+   "note": "AOS EZBuck Design Tool (Excel), linked from the product page; the summary sheet lists AOZ1284PI but its calculator is an embedded legacy .xls (BIFF) workbook that was not parsed here. Not committed."
+  },
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.aosmd.com/products/power-ics/ezbuck-dc-dc-buck-regulators/aoz1284pi",
+   "note": "product page links the online \"Power Esim\" simulator; not used."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "models.spice",
+   "reason": "AOS publishes no SPICE/SIMPLIS model for AOZ1284PI (product page lists the EZBuck Excel tool and Power Esim only)."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Only a typical 150 ns is published."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "Only min 5 A and typ 6 A are published; no current-limit curve."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No switch Rds(on) curve; 50 mohm typ, 70 mohm max."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "Only theta_JA 50 C/W is published."
+  },
+  {
+   "key": "ea_output_resistance_Mohm",
+   "reason": "Not given; implied by GVEA/GEA = 500/170 uA/V = 2.9 Mohm (computed, not published)."
+  }
+ ],
+ "notes": [
+  "Current limit is a peak (cycle-by-cycle) limit on the sensed high-side switch current: 5 A min, 6 A typ.",
+  "The exposed pad is VIN, not ground: do not tie it to the ground plane (p. 2 pin description; p. 12 layout pours copper on VIN).",
+  "Asynchronous: external Schottky from LX to GND rated above VIN max and the load current (p. 11).",
+  "EA transconductance: EC GEA 170 uA/V, the compensation text uses 200 uA/V; the record keeps both (ea_gm_uS 170, equations.compensation with 200).",
+  "Clock: the RF formula and Table 1 disagree by 3-9 %; Table 1 matches the EC test points (270 k for 200 kHz, 46.6 k for 1 MHz).",
+  "Soft start: 2.5 uA into C_SS; minimum 850 pF gives \"about 200 us\" (text) vs 272 us from C*0.8 V/I.",
+  "Thermal shutdown 145 C with 45 C hysteresis (restart 100 C); the text calls 145 C the maximum junction temperature, the absolute maximum rating is 150 C.",
+  "Product page parametrics: Light Load Mode Yes, max VOUT 30 V, Iq 1000 uA; the data sheet describes CCM fixed-frequency operation only."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C48060",
+   "library": "extended",
+   "count": 12788,
+   "url": "https://jlcpcb.com/partdetail/C48060",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
