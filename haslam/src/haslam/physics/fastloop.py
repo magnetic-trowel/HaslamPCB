@@ -153,7 +153,7 @@ def loop_fast(H, V=()):
         ax, ay, bx, by, wj, hj = H[j]
         for k in range(j + 1, n):
             cx, cy, dx, dy, wk, hk = H[k]
-            g = gmd_rect(min(wj, wk))
+            g = gmd_rect(max(wj, wk))
             same = hj == hk or abs(hj - hk) < 1e-9          # inf == inf: both over no plane
             adj_jk = same and abs(bx - cx) < 1e-9 and abs(by - cy) < 1e-9
             adj_kj = same and abs(dx - ax) < 1e-9 and abs(dy - ay) < 1e-9
