@@ -136,7 +136,7 @@ def propose(task):
     out,job,strategy,method,protected = task
     name,m,demand,seed,parent,stack,width,pour = job
     start = perf_counter()
-    if strategy in ('controller','exchange'):
+    if strategy in ('controller','exchange','rewire'):
         r,errors = reconnect(out,job,strategy)
         if r is None:
             r = route((out,name,m,demand,seed,None,stack,width,pour))

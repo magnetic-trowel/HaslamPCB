@@ -57,6 +57,26 @@ def overlay(policy,namespace):
             if key in codes:
                 loads[codes[key]] = value
         extra = prices(np.asarray(tracks,float).reshape(-1,7),loads,code,policy.limit,strength)
+        if getattr(policy,'quiet',False):
+            hot = {codes[k] for k in ('SW','LX','BST1','BST2','BOOT') if k in codes}
+            cold = {codes[k] for k in ('FB','COMP','CZ') if k in codes}
+            avoid = hot if code in cold else cold if code in hot else set()
+            if avoid:
+                # Price projected exposure on both faces. Keep the cost soft
+                # so a crossing is possible even in a narrow pin channel.
+                for x,y,u,v,z,n,w in tracks:
+                    if n not in avoid:
+                        continue
+                    radius = 10+5*(width+w)
+                    lo,hi = max(0,int(min(x,u)-radius)),min(W,int(max(x,u)+radius+1))
+                    a,b = max(0,int(min(y,v)-radius)),min(H,int(max(y,v)+radius+1))
+                    dy,dx = np.ogrid[a:b,lo:hi]
+                    t = np.clip(((dx-x)*(u-x)+(dy-y)*(v-y))/max(1,(u-x)**2+(v-y)**2),0,1)
+                    d = np.hypot(dx-x-t*(u-x),dy-y-t*(v-y))
+                    for face in range(3):
+                        price = strength*(28 if face==z or face==2 else 14)
+                        view = extra[face,a:b,lo:hi]
+                        np.maximum(view,(price*np.maximum(0,1-d/radius)).astype(np.uint8),out=view)
         return maze10.mask(obs,code,width)
     def search(*args):
         return weighted(extra,*args)

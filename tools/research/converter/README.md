@@ -417,3 +417,15 @@ python compare16h.py OUT --check-capacitance
 
 The audit accepts a different worker count on smaller machines. The comparison exports the pooled fronts in `boards.zip`, M16h loss and ripple leaders in `winners.zip`, the comparison and independent controls in `comparison.json`, and a timed assignment table in `all.csv`. The fixed-circuit controls use the M16h loss leader's L and C across the three winning boards and vary only the frequency and associated support network within the eligible family.
 The optional final command checks maximum compatible capacitance at fixed frequency on the same two boards and writes a separate archive. It does not modify timed results.
+
+### M16i external control and switching pickup
+
+For a packaged boost or buck-boost request use `--joint --relax 5`. Add `--axes noise_V loss_W ripple_V max_C headroom_A phase_deg` to prefer low near-clock pickup. Other available keys include `clock_V`, `harmonics_V`, `susceptibility_V_V` and `aux_W`. Per-case external calculations are in the assignment JSON in row order. See the M16i section in the converter roadmap for assumptions and limits.
+
+Run from this directory with the research Python environment, KiCad and ngspice configured. Use a new output directory.
+
+```
+python study16i.py OUTPUT h-boost h-crossing i-boost i-crossing
+python audit16i.py OUTPUT 7 h-boost i-boost h-crossing i-crossing
+python compare16i.py OUTPUT 3
+```

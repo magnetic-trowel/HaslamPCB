@@ -140,6 +140,7 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
             from corridor16g import router
             policy.reserve_loads = demand['loads']
             policy.graded = demand.get('graded',False)
+            policy.quiet = demand.get('quiet',False)
             search = router(policy)
         try:
             lines = search(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)

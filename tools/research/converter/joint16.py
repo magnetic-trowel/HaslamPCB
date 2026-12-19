@@ -31,7 +31,13 @@ AXES = dict(loss_W='worst modeled loss',efficiency='minimum efficiency',max_C='m
             internal_mm='sum of internal power link pad spans, mm',
             steps='straight-run width transitions',
             cost='user supplied assembly quote in common currency')
-MAXIMIZE = {'headroom_A','efficiency'}
+EXTERNAL = dict(noise_V='worst input-referred RMS pickup at clock and adjacent probes',
+                phase_deg='minimum layout-adjusted averaged phase margin',
+                clock_V='worst RMS pickup at clock',harmonics_V='RMS pickup through ninth harmonic',
+                susceptibility_V_V='maximum near-clock transfer norm',aux_W='external divider and compensation loss')
+AXES.update(EXTERNAL)
+MAXIMIZE = {'headroom_A','efficiency','phase_deg'}
+_CACHE = {}
 SCOPE = ('Rated and requested CCM loads, two stress factors, provisional support parts and averaged control. '
          'Envelope and commutation energy are proxies. No emissions, isolation or fabrication qualification.')
 
@@ -81,12 +87,23 @@ def solve(job):
     require(all(signature(m)==sig for m in models),'incompatible field reuse')
     t = perf_counter()
     records = {}
+    external = r.get('relax')==5
+    token = (r['sha'],sig,r['stack'])
+    hit = external and token in _CACHE
     try:
-        if 'strategy' in r:
+        if hit:
+            f,aux = _CACHE[token]
+        elif 'strategy' in r:
             from recover16e import checked
             f = checked(path,r['model'],density=True)
         else:
             f = extract(path,r['model'],True,repair_seams=True,density='requested' in r)
+        if external and not hit:
+            from noise16i import field
+            aux = field(path)
+            if len(_CACHE)>=2:
+                _CACHE.pop(next(iter(_CACHE)))
+            _CACHE[token] = f,aux
         require(f['modes']==f['cycles'],'incomplete direct field')
     except (ValueError,ArithmeticError,MemoryError,GEOSException) as exc:
         return dict(status='unresolved_field',reason=str(exc),records={},seconds=perf_counter()-t)
@@ -113,7 +130,7 @@ def solve(job):
             values = measures(rows,m,area,partial,price)
             values.update(geometry)
             # Keep stepping stones available in a separate breeding pool.
-            by = None if r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove','cluster') else dominates(known,values,axes)
+            by = None if external or r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove','cluster') else dominates(known,values,axes)
             if by and key not in audits:
                 data.update(status='dominated',by=by,bound=values,rows=rows)
             else:
@@ -124,6 +141,11 @@ def solve(job):
                 control = {k:max(partial[k],nominal[k]) for k in ('start_end_error_V','start_peak_V')}
                 values = measures(rows,m,area,control,price)
                 values.update(geometry)
+                if external:
+                    from noise16i import score
+                    adjusted,data['external'] = score(m,rows,aux)
+                    values.update(adjusted)
+                    data['cache_hit'] = hit
                 if by:
                     if dominates({by:known[by]},values,axes)!=by:
                         raise AssertionError('broken bound '+by+' -> '+key)
@@ -146,7 +168,7 @@ def solve(job):
         if r.get('relax',0)>=3:
             data['trial_s'] = perf_counter()-trial_start
         save(out/(key+'.json'),data)
-        records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows')}
+        records[key] = {k:v for k,v in data.items() if k not in ('diagnostics','rows','external')}
     return dict(status='extracted',records=records,field_s=field_s,faces=f['faces'],modes=f['modes'],retry=f.get('retry'),
                 energy=f['energy'],seconds=perf_counter()-t)
 
@@ -267,10 +289,16 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
         yield (f'g{index:05}',m,demand,seed+index*101,parent,stack,width,pour)
 
 
-def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,variants=3,
+def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
            extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0):
-    require(relax in (0,1,2,3,4),'unknown relaxation mode')
+    if axes is None:
+        axes = DEFAULT
+        if relax==5:
+            from noise16i import AXES as external_axes
+            axes = external_axes
+    require(relax==5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
+    require(relax in (0,1,2,3,4,5),'unknown relaxation mode')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
     improve = improve or portfolio
@@ -310,11 +338,11 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=DEFAULT,varia
         bank = adaptive.archive(records,ledger,axes)
     save(out/'policy.json',policy)
     rng = Random(seed)
-    if relax==4:
+    if relax>=4:
         from stream16h import stream
         stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
                variants,seed,h['routing']['widths'] or WIDTHS,pours,stacks,protected,quotes,rng,
-               audit_rate,start,seconds)
+               audit_rate,start,seconds,level=relax)
         return finish(out,known,axes,records,pilots,counts,start)
     with ProcessPoolExecutor(workers) as pool:
         for offset in range(0,budget,batch):
@@ -426,12 +454,21 @@ def response(out,result,selection=1):
         require(saved['board']==k+'.kicad_pcb' and file_hash(out/saved['board'])==saved['sha'],'stale export')
         item.update(layout=row['layout'],controller=row['model']['card']['mpn'],
                     board=saved['board'],sha=saved['sha'])
+    assumptions = read(out/'input.json')['assumptions']
+    if any('cache_hit' in x for x in result['records'].values()):
+        assumptions = dict(assumptions,external_control=dict(
+            coupling='Two-sheet electrostatic approximation, 0.125 mm, er 4.2, AC-grounded unmodeled nets',
+            noise_V='RMS equivalent differential input. Replay first harmonic at fs and fs +/- target crossover.',
+            phase_deg='Minimum averaged unity-gain margin below Nyquist. No sampled-data guarantee.',
+            loss='Adds divider and compensation losses after electrothermal iteration. No internal gate charge.',
+            unknown='Magnetic pickup, package, common ground impedance, controller PSRR and nonlinear response',
+            verification='Refine close decisions and correlate with hardware. See per-case external arrays.'))
     return dict(status=result['status'],scope=result['scope'],release=False,
                 axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
                 ranges=result['ranges'],choices=choices,
                 coverage=dict(evaluated=len(result['records']),untested_models=len(result['untested_models']),
                               direct_cases='stressed and nominal for verified candidates'),
-                assumptions=read(out/'input.json')['assumptions'],
+                assumptions=assumptions,
                 evidence=['joint.json','ledger.json','pilots.json','policy.json','input.json']+
                          (['packet.json'] if (out/'packet.json').exists() else []))
 

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Bounded asynchronous geometry search and timed electrical crossover."""
+from contextlib import ExitStack
 from collections import Counter,defaultdict
 from concurrent.futures import ProcessPoolExecutor,wait,FIRST_COMPLETED
 from statistics import median
@@ -51,7 +52,7 @@ def learning(records,ledger,axes):
     for k,value in merit.items():
         name = records[k]['layout']
         x = ledger[name]
-        if x['strategy'] in LOCAL and (x.get('mutation') or {}).get('method')!=x['strategy']:
+        if x['strategy'] in (*LOCAL,'rewire') and (x.get('mutation') or {}).get('method')!=x['strategy']:
             continue
         scores[name].append(value)
     for name,v in scores.items():
@@ -59,7 +60,7 @@ def learning(records,ledger,axes):
     return dict(credit=credit,trials=n,worker_s=cost,merit=merit,paired=paired)
 
 
-def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted):
+def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted,level=4):
     """Choose a missing entry from the finalist geometry by circuit matrix."""
     if limit<2 or not bank['front']:
         return
@@ -85,6 +86,15 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted):
             key = digest(x)
             pilot = pilots[key]
             loss = max((v['loss_W'] for v in pilot.get('rows',[])),default=float('inf'))
+            if level==5:
+                original = layouts[name]['model']
+                fields = ('fs','C','L')
+                # Rotate the first perturbation, then maximize coverage.
+                tried = {a for y in records.values() if y['layout']==name for a in fields
+                         if y['model'][a]!=original[a]}
+                changed = {a for a in fields if x[a]!=original[a]}
+                pivot = fields[sum(name.encode())%3]
+                return (not bool(changed-tried),len(changed),pivot not in changed,loss,key)
             # First isolate switching frequency at identical passive values,
             # then transfer a frontier model or the best eligible pilot.
             return (x['L']!=m['L'] or x['C']!=m['C'],key not in donors,
@@ -93,7 +103,7 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted):
             return layouts[name],min(options,key=rank),k
 
 
-def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected):
+def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,level=4):
     name,m,demand,seed,_,stack,width,pour = job
     parent = method = None
     active = Counter(x['strategy'] for x in inflight if x['strategy']!='electrical')
@@ -102,12 +112,16 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected):
     if bank['front']:
         options.extend(LOCAL)
         if not protected:
+            if level==5:
+                options.append('rewire')
             options.extend(['evolve','exchange','controller'])
     a = max(options,key=lambda x:utility(x,n,stats['worker_s'],stats['credit']))
     if index%4==0:
         a = 'graded' if (index//4)%2 else 'fresh'
     if bank['front'] and index%7==1:
         a = 'cluster'
+    if level==5 and not protected and bank['front'] and index%6==2:
+        a = 'rewire'
     if bank['front'] and (a not in ('fresh','graded') or (index%4==0 and index%12)):
         islands = list(bank['methods'].values())
         pool = islands[index%len(islands)] if index%5==3 else bank['front']
@@ -117,25 +131,28 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected):
             x = r['metrics']
             merit = stats['merit'][k]
             # Keep low-resistance and low-loop alternatives alive.
-            key = ('loss_W','copper_W','emi_J','max_C')[n[a]%4]
+            keys = ('loss_W','copper_W','emi_J','max_C')
+            if level==5:
+                keys += ('noise_V','harmonics_V')
+            key = keys[n[a]%len(keys)]
             return (used[r['layout']],-merit if index%2 else x[key],x[key],x['loss_W'],k)
         chosen = records[min(pool,key=score)]
         base = layouts[chosen['layout']]
         m,demand,stack = chosen['model'],chosen['intent'],base['stack']
         if a not in ('fresh','graded'):
-            parent = dict(base,model=m,intent=demand,relax=4,
+            parent = dict(base,model=m,intent=demand,relax=level,
                           stalls=base.get('stalls',0)+used[base['name']])
             pour = base['pour']
     if a in LOCAL:
         method = a
         width = max(widths)
-    if a=='graded':
+    if a in ('graded','rewire'):
         width = max(widths)
-        demand = dict(demand,graded=True,reserve_width=True)
+        demand = dict(demand,graded=True,reserve_width=True,quiet=level==5)
     return (name,m,demand,seed,parent,stack,width,pour),a,method,protected
 
 
-def candidate(out,task,axes,known,quotes,audit):
+def candidate(out,task,axes,known,quotes,audit,level=4):
     job,strategy,method,protected = task
     name,m,_,_,parent,stack,width,pour = job
     item = dict(model=digest(m),parent=parent and parent['name'],stack=stack,
@@ -144,7 +161,7 @@ def candidate(out,task,axes,known,quotes,audit):
     if not r:
         item.update(status='routing_failure',**read(out/(name+'.failed')))
         return None,item,{}
-    r.update(settle=True,relax=4)
+    r.update(settle=True,relax=level)
     save(out/(name+'.route'),r)
     item.update(copper=r['copper'],route_s=r['route_s'],style=r['style'],sha=r['sha'],
                 parent=r['parent'],mutation=r.get('mutation'),requested=r['requested'])
@@ -157,7 +174,7 @@ def candidate(out,task,axes,known,quotes,audit):
 
 
 def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
-           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds):
+           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds,level=4):
     """Commit immutable completed tasks on the coordinator. No worker can
     see another's unverified result. Overruns never become parents or witnesses.
     """
@@ -172,11 +189,19 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
     completed,late,crosses = [],[],[]
     launches = index = 0
     last = 0.
-    with ProcessPoolExecutor(workers) as pool:
+    affinity = {}
+    resident = defaultdict(list)
+    with ExitStack() as stack:
+        if level==5:
+            pools = [stack.enter_context(ProcessPoolExecutor(1)) for _ in range(workers)]
+        else:
+            pool = stack.enter_context(ProcessPoolExecutor(workers))
         while True:
             while len(futures)<workers and not expired():
                 active = list(futures.values())
                 busy = {x['name'] for x in active}
+                if level==5:
+                    free = sorted(set(range(workers))-{x['worker'] for x in active})
                 duration = [v['duration'] for v in completed if v['strategy']!='electrical']
                 reserve = (seconds is not None and duration and
                            seconds-elapsed()<=max(.2*seconds,2*median(duration)))
@@ -185,7 +210,12 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 final = index>=budget or reserve
                 cross = None
                 if final or launches%(workers+1)==workers or (bank['front'] and not attempted):
-                    cross = finalist(records,layouts,bank,families,pilots,axes,variants,busy,attempted)
+                    if level==5:
+                        warm = {name for w in free for name in resident[w]}
+                        cross = finalist(records,layouts,bank,families,pilots,axes,variants,
+                                         busy | (layouts.keys()-warm),attempted,level)
+                    if not cross:
+                        cross = finalist(records,layouts,bank,families,pilots,axes,variants,busy,attempted,level)
                 if cross:
                     r,m,k = cross
                     name = r['name']
@@ -198,13 +228,20 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     slot = index%4
                     job = list(schedule(families,pilots,records,layouts,axes,slot+1,index-slot,
                                         seed,widths,pours,stacks))[-1]
-                    task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected)
+                    task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level)
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
                     fn,args = candidate,(out,task,axes,known.copy(),quotes,rng.random()<audit_rate)
                     index += 1
                 else:
                     break
+                if level==5:
+                    if not cross:
+                        args += (level,)
+                    preferred = next((w for w in free if name in resident[w]),affinity.get(name))
+                    worker = preferred if preferred in free else free[0]
+                    meta['worker'] = affinity[name] = worker
+                    pool = pools[worker]
                 meta['start'] = elapsed()
                 futures[pool.submit(fn,*args)] = meta
                 launches += 1
@@ -235,6 +272,11 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         else:
                             seen.add(ident)
                             layouts[name] = r
+                if level==5 and group:
+                    cache = resident[x['worker']]
+                    if name not in cache:
+                        cache.append(name)
+                        del cache[:-2]
                 for k,v in group.items():
                     require(k not in records,'repeated assignment')
                     records[k] = v

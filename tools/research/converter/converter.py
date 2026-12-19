@@ -41,7 +41,7 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
-            p.add_argument('--relax',type=int,choices=(1,2,3,4),help='field-guided portfolio revision (4 enables asynchronous search and finalist crossover)')
+            p.add_argument('--relax',type=int,choices=(1,2,3,4,5),help='field-guided portfolio revision (5 adds coupling and layout loop analysis)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
             p.add_argument('--portfolio',action='store_true',help='M16e shared archive and adaptive routing strategies')
             p.add_argument('--improve',action='store_true',help='M16d local evolution for packaged joint searches')
@@ -98,10 +98,10 @@ def main():
                     options = dict(eligible=result['eligible'],extra_lines=[x['vin_V'] for x in r['scenarios'].values()],
                                    packet=dict(report=result,data=data),widths=a.widths,pours=a.pours)
                     if a.joint:
-                        from joint16 import DEFAULT,search,response
+                        from joint16 import search,response
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                          axes=a.axes or DEFAULT,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
+                                          axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
                         result = response(a.out,campaign,count)
                     else:
                         from pipeline15b import search

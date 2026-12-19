@@ -139,7 +139,10 @@ def candidates(p,parent,method,seed):
     orig = parent['pos']
     angles = parent.get('angles',{})
     hub = next(k for k,v in p.items() if 'exits' in v)
-    if method=='controller':
+    if method=='rewire':
+        for _ in range(3):
+            yield orig,angles,[]
+    elif method=='controller':
         # Cycle all 15 alternative orientations, including the non-cardinals.
         other = [a for a in ANGLES if a!=angles.get(hub,0)]
         start = seed%len(other)
@@ -170,7 +173,20 @@ def reconnect(out,job,method):
             for attempt in range(3):
                 policy = Driven(p,pos,width,attempt,demand)
                 try:
-                    lines = maze10.route(p,pos,seed+j+attempt*100000,width,first,planned=False,
+                    search = maze10.route
+                    if method=='rewire':
+                        from corridor16g import router
+                        policy.graded = policy.quiet = True
+                        policy.reserve_loads = demand['loads']
+                        # Change tree root order, layer-change cost and departure width.
+                        costs = policy.costs
+                        def branch(key,preferred):
+                            via,bend,wide = costs(key,preferred)
+                            return (70,155,285)[(seed+j+attempt)%3],bend,wide
+                        policy.costs = branch
+                        first = first or sorted(policy.power)[(seed+j)%len(policy.power)]
+                        search = router(policy)
+                    lines = search(p,pos,seed+j+attempt*100000,width,first,planned=False,
                         taps=portals(p,pos,angles,bus,.45 if attempt==2 else 0.),policy=policy)
                     break
                 except ValueError as e:
