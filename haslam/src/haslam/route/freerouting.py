@@ -306,6 +306,21 @@ FR_FILL_S = 2.7e-4           # nominal seconds per unit of pour fill work (the f
                              # its passes took 3x their charge and its optimizer 24x
 FR_OPT_STEP = 5.0            # an optimizer search step in search steps of a routing pass (the fork's
                              # work_optimizer_step_weight): 4.3-5.4x on 182 and 328 pins without pours
+# A build that meters shape search tree work (the fork's work_tree_weight, TreeWorkMeter: tree nodes visited
+# in overlap queries and room completion) prices it apart from the steps. The tree work is what a step's
+# pins-scaled rate stood in for: a step that opens a large room, a search's setup and an insertion all
+# visit tree nodes, and the first pass's per-connection bound tries many connections for few steps each,
+# so steps alone missed most of its time (a 1,305-pin board's bounded first pass ran 2.3x its unbounded
+# one at the same count). Fitted 2026-12-18 on 497 segments of 50 connections each, 10 boards of 547-3,063
+# pins, each routed bounded (work mode) and unbounded (no work budget), by the fork with progress counts:
+#     seconds = r x work_scale(pins) x steps + tau x tree nodes        (pooled R^2 0.987)
+# against r' x work_scale(pins) x steps alone (R^2 0.681; per board actual/model 0.85-78). Per board and
+# mode the fit's actual/model is 0.66-1.26 (0.85-1.26 without the 988-pin board whose segments are
+# almost all tree work). The level stays main's: a step keeps FR_STEP_SHARE_TREE (r / r') of RATES["fr_work"]
+# x work_scale(pins), and a tree node costs FR_TREE_S, tau at the same ratio of the reference rate to this
+# host's r' (RATES["fr_work"] / 1.92e-6).
+FR_STEP_SHARE_TREE = 0.279   # r / r' = 5.35e-7 / 1.92e-6
+FR_TREE_S = 2.85e-7          # tau x RATES["fr_work"] / r' = 5.94e-8 x 9.2e-6 / 1.92e-6
 FR_OPT_MAX_PASSES = 10       # work mode: the optimizer's pass cap (it otherwise stops on its improvement
                              # threshold, or on the wall-clock ceiling: not deterministic)
 _WORK_LINE = re.compile(r"(?:Auto-routing pass #\d+: \d+ search steps and|Optimizer work after pass #\d+:) "
@@ -402,17 +417,34 @@ def work_scale(pins):
     return min(FR_SCALE_MAX, max(FR_SCALE_MIN, (pins / FR_SCALE_REF_PINS) ** FR_SCALE_EXP))
 
 
-def pass_weights(pins, rate):
+def unit_scale(pins, tree=False):
+    """A work unit's nominal seconds on this board relative to RATES["fr_work"]: work_scale(pins), and
+    with a build that meters tree work (`tree`) FR_STEP_SHARE_TREE of it, since its tree nodes carry
+    the rest (FR_TREE_S)."""
+    return work_scale(pins) * (FR_STEP_SHARE_TREE if tree else 1.0)
+
+
+def tree_metered(cmd=None):
+    """Whether the Freerouting build prices shape search tree work (autorouter.work_tree_weight)."""
+    return takes_setting("work_tree_weight", cmd)
+
+
+def pass_weights(pins, rate, tree=False):
     """The fork's work_pass_weight and work_unrouted_weight on this board (work units, each a search
-    step of rate x work_scale(pins) nominal seconds), for FR_PASS_S and FR_UNROUTED_S."""
-    step = rate * work_scale(pins)
+    step of rate x unit_scale(pins, tree) nominal seconds), for FR_PASS_S and FR_UNROUTED_S."""
+    step = rate * unit_scale(pins, tree)
     return FR_PASS_S / step, FR_UNROUTED_S / step
 
 
-def fill_weight(pins, rate):
+def fill_weight(pins, rate, tree=False):
     """The fork's work_fill_weight on this board (work units per unit of pour fill work), for
     FR_FILL_S; None when FR_FILL_S is not set."""
-    return None if FR_FILL_S is None else FR_FILL_S / (rate * work_scale(pins))
+    return None if FR_FILL_S is None else FR_FILL_S / (rate * unit_scale(pins, tree))
+
+
+def tree_weight(pins, rate):
+    """The fork's work_tree_weight on this board (work units per tree node visited), for FR_TREE_S."""
+    return FR_TREE_S / (rate * unit_scale(pins, True))
 
 
 def _charge(run, dsn, pins):
@@ -428,7 +460,7 @@ def _charge(run, dsn, pins):
     if counted:
         # in search steps of the reference board (RATES["fr_work"] nominal seconds each); in time mode
         # (counted only) the fork's own default weights, so a calibration reads the steps from the log
-        budget.charge("fr_work", job_work(w) * work_scale(pins))
+        budget.charge("fr_work", job_work(w) * run.report.get("work_unit_scale", work_scale(pins)))
     else:
         budget.charge("fr_pass_pin2", max(1, len(PASS_DONE.findall(run.log or ""))) * size)
     opt = (run.report.get("phases") or {}).get("opt_passes") or 0
@@ -454,18 +486,25 @@ def route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin_
         return run
     rates = budget.clock().rates
     settings = dict(settings or {})
+    unit = None
     if has_work_budget():
+        tree = tree_metered()
+        unit = unit_scale(pins, tree)
         left = budget_s - rates["fr_run"] - rates["fr_dsn_kb"] * _overhead(dsn)
-        pw, uw = pass_weights(pins, rates["fr_work"])
-        settings.update({"autorouter.max_work": str(max(1, int(left / (rates["fr_work"] * work_scale(pins))))),
+        pw, uw = pass_weights(pins, rates["fr_work"], tree)
+        settings.update({"autorouter.max_work": str(max(1, int(left / (rates["fr_work"] * unit)))),
                          "autorouter.work_pass_weight": f"{pw:.6g}",
                          "autorouter.work_unrouted_weight": f"{uw:.6g}"})
-        # the optimizer's steps and the pour fills, on a build that prices them
-        fw = fill_weight(pins, rates["fr_work"])
+        # the optimizer's steps, the pour fills and the tree work, on a build that prices them
+        fw = fill_weight(pins, rates["fr_work"], tree)
         if fw is not None and takes_setting("work_fill_weight"):
             settings["autorouter.work_fill_weight"] = f"{fw:.6g}"
+        if tree:
+            settings["autorouter.work_tree_weight"] = f"{tree_weight(pins, rates['fr_work']):.6g}"
         if takes_setting("work_optimizer_step_weight"):
-            settings["autorouter.work_optimizer_step_weight"] = f"{FR_OPT_STEP:.6g}"
+            # an optimizer step keeps its seconds: its tree work is not metered apart, so with a smaller
+            # work unit it takes as many more units
+            settings["autorouter.work_optimizer_step_weight"] = f"{FR_OPT_STEP / (unit / work_scale(pins)):.6g}"
         cap = passes
     else:
         cap = max(1, int(budget_s / max(1e-9, rates["fr_pass_pin2"] * size)))
@@ -483,6 +522,8 @@ def route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin_
     run.report["passes_done"], run.report["passes_cap"] = len(PASS_DONE.findall(run.log or "")), cap
     if settings.get("autorouter.max_work"):
         run.report["max_work"] = int(settings["autorouter.max_work"])
+    if unit is not None:
+        run.report["work_unit_scale"] = unit
     _record(run, dsn, pins, budget_s, cap, settings)
     _charge(run, dsn, pins)
     return run
