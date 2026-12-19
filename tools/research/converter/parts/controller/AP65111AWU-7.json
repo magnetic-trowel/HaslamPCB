@@ -136,7 +136,7 @@
    "src": "ds",
    "loc": "p. 3 Absolute Maximum Ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 160,
    "cond": "absolute maximum junction temperature; the data sheet gives no operating TJ range (operating TA -40 to +85 C)",
    "src": "ds",
@@ -774,6 +774,10 @@
   }
  ],
  "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "No operating junction-temperature range published: the Recommended Operating Conditions give TA -40 to +85 C only, and the Absolute Maximum Ratings give TJ +160 C (recorded as tj_abs_max_C)."
+  },
   {
    "key": "spice_model",
    "reason": "No model obtained: product page and SPICE index blocked (403)."
