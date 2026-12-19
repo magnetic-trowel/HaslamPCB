@@ -68,7 +68,7 @@ def pins(p):
     return {k:{r[0]:r[1:] for r in sorted(a['lands'],key=lambda x:x[3]*x[4])} for k,a in p.items()}
 
 
-def plan(m,p,rng,parent,loads):
+def plan(m,p,rng,parent,loads,anchors=None):
     """Fit the high-current port graph to legal sites, including package escapes."""
     pads = pins(p)
     hub = 'U1'
@@ -107,10 +107,15 @@ def plan(m,p,rng,parent,loads):
     edge = max(sign*b+height/2 for _,a,b,width,height in p[hub]['lands']
                if abs(a-dx)<=width/2+w/2+.3)
     y = round(cy+sign*(edge+.8),1)
+    if anchors:
+        shift = anchors['J1'][1]-round(y-sign*(pads['J1'][2][3]/2+.7),1)
+        cy,y = round(cy+shift,1),round(y+shift,1)
     fixed = {hub:(float(cx),float(cy))}
     sites = {f'{hub}.{ground}':(float(cx+dx),y)}
     for side,(_,net,edge,cap) in sides:
         fixed[edge] = (40+25*side,round(y-sign*(pads[edge][2][3]/2+.7),1))
+        if anchors:
+            fixed[edge] = tuple(anchors[edge])
         sites[edge] = (fixed[edge][0]+pads[edge][2][0],y)
     # Candidate sites trade bus length against concentration on the two
     # sides of each filter. All coordinates are derived from legal envelopes.
@@ -198,7 +203,7 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0,reservation=None):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0,reservation=None,anchors=None):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -215,7 +220,7 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
                 anchor = parent['distribution_bus']['anchor']
                 break
     if not local:
-        fixed,sites,anchor = plan(m,p,rng,parent,loads)
+        fixed,sites,anchor = plan(m,p,rng,parent,loads,anchors)
         pos = place(p,seed,anchors_mm=fixed)
     initial = pos
     if reservation:

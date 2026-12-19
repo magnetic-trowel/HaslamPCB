@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.3](#m16o3-hybrid-search-and-boundary-reuse) for the latest matched module benchmark and host boundary study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.4](#m16o4-placement-for-reusable-host-interfaces) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1260,6 +1260,59 @@ On the hybrid's 2,894 within-run eligible pairs, loss, ripple, temperature and c
 **Next work.** Pass fixed terminal constraints into initial placement and evolution. Spend another routing attempt when a missing family has repeatedly failed for the same escape geometry only if the new launch changes that geometry. Investigate whether reserving more physical exploration for four-switch retains low pickup across seeds. Test using new briefs before changing defaults. Compare the boundary model with distributed host-plane and nearby-net extraction before treating module reuse as qualified.
 
 Reproduce via [the submodule guide](../../../tools/research/converter/README.md). See the [manifest](converter-m16o3-manifest.json), [scored assignments](converter-m16o3-scores.json), [paired comparison](converter-m16o3-comparison.json), [host sweeps](converter-m16o3-hosts.json) and [pose checks](converter-m16o3-ports.json).
+
+### M16o.4. Placement for reusable host interfaces
+
+**Decision.** Use the new modules policy when the host supplies interface constraints. Keep M16o.3 for unconstrained exploration. In five of six paired blocks the new policy achieved higher host coverage at equal measured budgets. It required more memory and evaluated fewer component assignments. Even the new policy still failed to find a compatible candidate on most previously unseen hosts. Continue work on placement around obstructions and the cost of screening the archive.
+
+**Implementation.**
+
+1. Anchor both wire connectors before generating terminal placement. Select legal component sites from the supplied region and exclusions. Align compatible four-switch return spines with the ports. Screen actual filled copper and bodies and reject connector movement before electrical extraction. The M12e buck code stays frozen to retain the reviewed solver identity.
+2. Preserve a frontier per interface plus the verified archive across interfaces. Refit using all 16 rotations and a minimum worst-pin-error translation. Require correct polarity and all four pad centres. Check occupied area, clearance and reserved signal path again. Keep the full archive available because dominance can reverse on attachment.
+3. Give unserved interfaces launch opportunities, then charge worker time and pending work against frontier count. Choose starts, local edits and compatible electrical assignments by useful yield and time. Keep bounded coverage retries, independent restarts, busy-parent exclusions and deadline completion.
+4. Promote electrical reassignments from 0.48 mm to 0.30 mm, or shifted 0.24 mm where pickup or phase intervals overlap. Verify the exported board at 0.24 mm with reversed assembly and 256 comparator phases before host publication. Mesh intervals remain empirical.
+5. Capture the all-mode operating cases, spatial heating, signed current second moments and nine current harmonics. Couple the native two-face thermal FEM to a slotted 80 × 70 mm host sheet at four pad contacts. Eliminate the module interior to a four-port thermal response. Evaluate a two-port resistive return including mutual terms, distributed Joule heating and the switching-frequency differential ground voltage at a victim trace. Use the same attachment code for the reusable archive and the benchmark.
+
+**Protocol.** After a separate pilot, six paired blocks used seeds 717007, 717011 and 717047. Boost used 6.35–9.45 V to 12 V, 1.07 A. Four-switch used 8.95–15.2 V to 12 V, 1.44 A. Include rated cases and 73% load at both endpoints. Each arm received 64 s per boost and 88 s per four-switch search with three workers, single-threaded BLAS, level 8, four variants, identical component library and alternating order. The new arm knew four interface arrangements per block. Both arms received the same rigid fitting and archive evaluation. Neither saw detailed holdout obstructions at search time.
+
+Each block contained 40 original environments and 40 additional independently sampled hosts. The original cases reuse random patterns across converter types with different connector assignments. The primary results below use only the **240 independently sampled hosts**. They reuse 24 base interface arrangements. These are six paired searches, not 240 independent optimizer trials. The full 480 cases include combinations of notched regions, keepouts around a sensitive line, pin tolerances, host foil, external return geometry and convection.
+
+Charge identical search windows plus the shorter measured serial attachment budget in each pair. Replay in completion order and credit only whole assignments completed by that cutoff. The sum of those common attachment windows was 55.91 s per arm over both host sets. This is retrospective timing, excluding cold extraction for the controls, setup and worker drain of the timed searches, independent geometry checks and monolithic validation. The full archive results separately include every attachment from those searches.
+
+| Measure | M16o.3 hybrid | M16o.4 modules |
+|---|---:|---:|
+| Search time allowed | 456 s | 456 s |
+| Elapsed search including setup and drain | 608.1 s | 611.2 s |
+| Peak sampled Python RSS | 2507 MiB | 3109 MiB |
+| Assignments eligible / evaluated | 195 / 199 | 156 / 164 |
+| Distinct copper geometries | 78 | 131 |
+| Starts / edits / electrical assignments including failures | 54 / 29 / 121 | 62 / 76 / 32 |
+| Hosts with a fit at equal replay budget | 36 / 240 | 88 / 240 |
+| Mean coverage at equal replay budget | 7.56% | 19.08% |
+| Hosts with a fit after complete attachment | 36 / 240 | 103 / 240 |
+| Mean coverage after complete attachment | 7.74% | 39.62% |
+| Compatible assignment and host pairs after complete attachment | 182 | 713 |
+
+For each host, normalize to the pooled feasible outcomes across both arms. Estimate the fraction of the pooled dominated volume reached using 32,768 scrambled Sobol targets, 1.1 normalized reference and log internal pickup. The seven axes are worst stage loss plus worst host sheet loss, ripple, peak temperature, headroom, internal pickup, phase and victim ground voltage. Count zero when the host has no fit. No arbitrary ripple or noise limit was imposed. On the 27 hosts where both had at least one fit after full replay, the respective mean fractions were 35.5% and 70.7%. Both failed on 128 hosts. The mean includes coverage and feasibility, not an efficiency percentage.
+
+| Host block | M16o.3 fits / 40 | M16o.4 fits / 40 | M16o.3 matched coverage | M16o.4 matched coverage |
+|---|---:|---:|---:|---:|
+| Boost 717007 | 8 | 22 | 3.46% | 25.09% |
+| Boost 717011 | 4 | 19 | 3.81% | 22.51% |
+| Boost 717047 | 7 | 14 | 5.78% | 17.99% |
+| Four-switch 717007 | 3 | 16 | 5.48% | 18.52% |
+| Four-switch 717011 | 6 | 7 | 14.86% | 9.96% |
+| Four-switch 717047 | 8 | 10 | 11.99% | 20.43% |
+
+**Verification.** Cold all-mode replay on exported boards resolved 5,470 cases across 362 assignments. One additional assignment hit a dropout or pulse limit. Both policies preserved eligibility and all 247 isolated within-run frontier memberships. No late work entered the result. Both archives together contained 209 distinct copper geometries. A separate exhaustive rotation check with symmetric pin offsets agreed on all 16,160 layout and host fit tests.
+
+Across all 480 hosts and 1,757 compatible assignment and host pairs, independent sparse monolithic assembly and a mean-gauge electrical control agreed with the cached response within 1.12e-9 °C and 4.31e-16 W. The reduced solve preserved all 1,625 host frontier memberships and the directions of all seven axes across 9,271 within-host comparison pairs. The M16o.4 reduced host solves took 24.33 s versus 287.40 s for monolithic solves. Including 67.37 s shared geometry and data setup gives 3.87× overall attachment speedup. This excludes cold audit and source preparation. The two arms did different amounts of attachment work.
+
+Using the search electrical estimates with the same replayed boundary corrections, M16o.4 agreed on 99.06% of internal pickup and 99.85% of phase comparisons and 100% on loss, ripple and headroom. Maximum internal pickup discrepancy reached 21.5 mV on a coarse candidate. Peak temperature and victim voltage use the audited source fields in both paths. The attachment API always verifies the electrical estimates. Keeping only the isolated published set would have recovered just 442 of 662 M16o.4 host frontier memberships on the independently drawn set. Full archive re-ranking recovered all 662.
+
+**Scope and TODO.** The module operates at frozen switching states and dissipations. The coupled control checks thermal spreading and host sheet transfer under the same sources. It cannot establish switching or stability changes from host loading. The host grid has 5 mm pitch, four assumed 20 K/W joints, and a conductive plane with an edge slit. The signal metric measures conducted ground disturbance. Add host inductive and capacitive coupling, two-way electrothermal feedback, host grid convergence and hardware validation. The existing pose test can miss translations that trade larger pin error for a legal fit. Try joint translation and clearance search, then route only the missed interfaces with actual obstruction geometry. Reduce the RAM peak by sharing fine field work across workers. Validate on more controller families before changing defaults.
+
+See [commands and formats](../../../tools/research/converter/README.md), [host manifest](converter-m16o4-host-manifest.json), [per-assignment evidence](converter-m16o4-matched.json) and [summary](converter-m16o4-summary.json).
 
 ## M17. Independent acceptance and host handoff
 

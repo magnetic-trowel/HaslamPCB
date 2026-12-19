@@ -199,6 +199,11 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
     if not r:
         item.update(status='routing_failure',**read(out/(name+'.failed')))
         return None,item,{}
+    if 'site' in job[2]:
+        from module16q import fits
+        if not fits(out/(name+'.kicad_pcb'),r,m,job[2]['site']):
+            return None,dict(item,status='host_conflict',route_s=r['route_s']),{}
+        r['site_id'] = job[2]['site_id']
     if level>=8:
         r['lineage'] = (parent.get('lineage','unshifted') if parent and r.get('parent') else
                         'early' if job[2].get('early') else 'unshifted')
@@ -220,7 +225,7 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
 
 
 def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
-           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds,level=4,evaluation='legacy'):
+           variants,seed,widths,pours,stacks,protected,quotes,rng,audit_rate,start,seconds,level=4,evaluation='legacy',sites=None):
     """Commit immutable completed tasks on the coordinator. No worker can
     see another's unverified result. Overruns never become parents or witnesses.
     """
@@ -231,7 +236,10 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
     def state():
         return archive(records,ledger,axes),learning(records,ledger,axes)
     scheduler = None
-    if evaluation!='legacy':
+    if sites:
+        from module16q import Modules
+        scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
+    elif evaluation!='legacy':
         if evaluation=='hybrid':
             from hybrid16p import Hybrid as Scheduler
         else:
@@ -282,6 +290,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     if level>=7:
                         r = dict(r,refine_keys=[key for key,v in records.items() if v['layout']==name
                                  and v.get('pitch_mm')==.48 and v['status']=='verified'])
+                    if sites:
+                        r['promotion_mm'] = decision['pitch']
                     fn,args = solve,((out,r,[m],axes,{},quotes,set()),)
                 elif index<budget:
                     # Include parent and independent sampling slots from the
@@ -297,6 +307,11 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     else:
                         task = plan(job,index,records,ledger,layouts,bank,stats,active,widths,protected,level,edit_only=bool(scheduler),
                                     parent_key=decision.get('parent_key'))
+                    if sites:
+                        request = list(task[0])
+                        i = decision['site']
+                        request[2] = dict(request[2],site=sites[i],site_id=i)
+                        task = (tuple(request),*task[1:])
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))
                     if level==10:

@@ -125,8 +125,12 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
     connectors = [next(pin.split('.')[0] for link in port for pin in link
                        if p[pin.split('.')[0]]['package']=='wire') for port in drives(kind)[:2]]
     links = local_links(demand['links'],connectors) if local else demand['links']
-    pos = terminal_layout(p,seed,links,terminals(kind),hub,connectors,
-                          parent=parent['pos'] if parent else None)
+    placer = terminal_layout
+    if 'site' in demand:
+        from module16q import terminal_layout as placer
+    pos = placer(p,seed,links,terminals(kind),hub,connectors,
+                 parent=parent['pos'] if parent else None,
+                 **({'site':demand['site']} if 'site' in demand else {}))
     initial = pos
     if demand.get('reserve_width'):
         from corridor16g import place_clear
@@ -174,11 +178,13 @@ def route(job):
         # Sample different spreading areas and keep a plain corridor fallback.
         radius = (5,7,9)[seed%3] if pour and j<5 else 0
         try:
-            if m['kind']=='four' and (j>=2 or seed%2):
+            fixed = demand.get('site',{}).get('anchors')
+            if m['kind']=='four' and (j>=2 or seed%2) and (not fixed or
+                    fixed['J1'][1]==fixed['J2'][1] and fixed['J1'][0]>fixed['J2'][0]):
                 from density15d import generate
                 style = 'spine'
                 g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'],thermal_radius=radius,
-                             reservation=demand if demand.get('reserve_width') else None)
+                             reservation=demand if demand.get('reserve_width') else None,anchors=fixed)
             else:
                 style = 'terminal'
                 g = construct(path,m,demand,seed+j,parent,stack,width,pour,local=j<5,thermal_radius=radius)

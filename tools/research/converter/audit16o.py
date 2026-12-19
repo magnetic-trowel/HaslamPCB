@@ -12,7 +12,7 @@ from interference16j import score,pickup
 from field16l import adaptive_pair
 
 
-def control(job):
+def control(job,*,thermal=False):
     d,keys = job
     field = identity = None
     for k in keys:
@@ -26,9 +26,11 @@ def control(job):
         if path.exists():
             check = read(path)
             require(check['sha']==file_hash(board) and check['model']==digest(model),'stale audit')
-            continue
+            if ('error' in check or not (thermal or (d.parent/'thermal-ports').exists())
+                    or ((d/(k+'.heat.npz')).exists() and (d/(record['layout']+'.thermal.npz')).exists())):
+                continue
         captured = []
-        independent((d,k),capture=captured)
+        independent((d,k),capture=captured,thermal=thermal)
         cold = read(d/(k+'.cold'))
         if 'error' in cold:
             # An out-of-domain operating point cannot be ranked. Keep the

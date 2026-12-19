@@ -537,3 +537,45 @@ python ports16p.py OUTPUT
 The first command reproduces the exploratory policy on separate briefs. The six-arm benchmark uses the revised policy. Use a fresh OUTPUT. Audit and scoring take place after every search window closes. The host comparison samples the lowest online loss among directly eligible published designs in each run, keeping each module fixed across contexts.
 
 Use `python host16p.py RUN_DIRECTORY ASSIGNMENT_KEY HOSTS.json RESULT.json` on an audited assignment. HOSTS.json maps scenario names to boundary dictionaries. Examples are in `hoststudy16p.py`. All lengths are in mm in board coordinates. `offset_mm` translates the module. Alternatively pass `fit_angles_deg` as a nonempty list of allowed mathematical rotations about the origin and supply `fixed_mm`. The engine tries a minimum worst-pin-error translation for each angle and returns the first feasible pose in error order. It does not exhaustively search other translations. `free_mm` is the polygon available to component bodies and copper, `fixed_mm` maps terminal IDs to pad centres with `tolerance_mm`, and `sensitive_mm` is a reserved polyline. `clearance_mm` applies to the allocation and line. `shared_ohm` is the lumped external resistance common to input and output returns. `h_W_m2K` is uniform convection on both faces. Set `domain_changed` true for any change to field geometry, including plane cuts, stackup changes or a different substrate outline. Such requests return a re-extraction requirement. This interface cannot certify host EMI, reroute a host, or model heat spreading beyond the original board.
+
+### M16o.4. Conditioned search and distributed host replays
+
+For joint packaged boost or four-switch synthesis add `--relax 8 --evaluation modules --sites SITES.json` to the joint solve command. Use the default six objectives for subsequent attachment. The site file is a nonempty array. An example follows in local staging coordinates, in mm.
+
+```json
+[
+  {
+    "anchors": {"J1": [15,35], "J2": [65,35]},
+    "free_mm": [[11,15],[69,15],[69,55],[11,55]],
+    "clearance_mm": 0.2
+  }
+]
+```
+
+Each anchor is the footprint origin. J1 and J2 are unrotated two-pad wire interfaces. For the four-switch return spine put J1 on the right and J2 on the left at equal y. Other arrangements use the terminal generator. Optional `keepouts_mm` is a list of excluded polygons. The final check covers copper and component bodies. Global point leaders and per-site leaders can differ. The run's `joint.json` contains `site_fronts` and all records, including the viable alternatives needed after host constraints change.
+
+To apply a set of hosts use `python attach16q.py RUN REQUEST.json RESULT.json`. REQUEST contains `sites` as above and `hosts` as below. A host selects a site's anchors and supplies its complete free polygon and clearance for placement. Encode any keepouts in that polygon. The example uses the 80 × 70 mm reference host.
+
+```json
+{
+  "sites": [{"anchors":{"J1":[15,35],"J2":[65,35]},"free_mm":[[11,15],[69,15],[69,55],[11,55]]}],
+  "hosts": [{
+    "site":0, "free_mm":[[11,15],[69,15],[69,55],[11,55]],
+    "sensitive_mm":[[19,18],[60,18]], "clearance_mm":0.2, "tolerance_mm":0.05,
+    "feed":3, "sink":4, "slot":2, "foil_um":35, "cooling":25
+  }]
+}
+```
+
+`feed` and `sink` select left and right edge contacts on grid rows 3 through 10. `slot` selects the interrupted horizontal connection after column 5 through 12 from the top to midboard. Indices start at zero. The 5 mm grid represents the distributed host sheet. `cooling` is convection on both host faces in W/m²K. The line endpoints sample differential ground potential and the line reserves routing space. The four pins have 3.4 mm pitch within each pair. Cases without a verified fit are explicit. The returned vector uses minimized loss, ripple, temperature, negated headroom, pickup, negated phase and victim voltage. The first invocation computes missing controls and writes reusable thermal systems into the run directory. Keep the run files together. Use fresh directories for changed physics.
+
+Reproduce the comparison from this directory with single-threaded BLAS. Allow space for exported KiCad boards and thermal snapshots.
+
+```
+python study16q.py OUTPUT
+python audit16o.py OUTPUT 4
+python remap16q.py OUTPUT
+python report16q.py OUTPUT
+```
+
+Search receives four connector arrangements and envelopes per block. The extra obstructions, signal routes, connection points and external thermal conditions remain hidden until replay. The first 40 cases share random patterns across topologies with different anchor polarities. Cases 40 through 79 are independently drawn per block. Inspect `host-manifest.json`, `matched.json` and `summary.json`. These are numerical comparisons with frozen dissipation and current spectra. Attached modules require a new solve if the host changes switching, return current distribution inside the stage, or the module stack. Host RF coupling and qualification remain open.

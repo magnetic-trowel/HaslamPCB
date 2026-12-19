@@ -13,7 +13,7 @@ from audit14b import brute,ordering
 from audit15 import vector
 
 
-def independent(job,*,capture=None):
+def independent(job,*,capture=None,thermal=False):
     out,key = job
     record = read(out/(key+'.json'))
     base = read(out/(record['layout']+'.route'))
@@ -29,8 +29,15 @@ def independent(job,*,capture=None):
         else:
             f = extract(path,m,True,repair_seams=True)
         require(f['modes']==f['cycles'],'reduced control')
+        if capture is not None:
+            f.update(record_ports=True,record_moment=True)
+            if thermal or (out.parent/'thermal-ports').exists():
+                f['capture_heat'] = []
         rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
         if capture is not None:
+            if 'capture_heat' in f:
+                from boundary16q import snapshot
+                snapshot(out,key,record,f,rows)
             capture.append(f)
         seconds = perf_counter()-t
         flags = diagnostics(m,rows,refinement=2)['flags']

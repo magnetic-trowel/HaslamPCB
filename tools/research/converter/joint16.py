@@ -103,7 +103,9 @@ def solve(job):
         from field16l import adaptive_pair,trim
         from guide16l import sensitivities
     external = coupled or r.get('relax')==5
-    token = (r['sha'],sig,r['stack'],r.get('relax'))
+    pitch = r.get('promotion_mm',.30)
+    offset = (pitch/2,pitch/2)
+    token = (r['sha'],sig,r['stack'],r.get('relax'),pitch)
     hit = external and token in _CACHE
     if guided and not hit:
         trim(_CACHE,48<<20)
@@ -130,7 +132,7 @@ def solve(job):
                     if 'refine_keys' in r:
                         # An electrical crossover on a cold worker will
                         # immediately request the promoted field.
-                        aux = (*adaptive_pair(path,.30,shift=(.15,.15)),probe)
+                        aux = (*adaptive_pair(path,pitch,shift=offset),probe)
                         f['elite'] = aux
                     else:
                         aux = (*adaptive_pair(path,retain_field=local),probe)
@@ -149,7 +151,7 @@ def solve(job):
         if fast and 'refine_keys' in r:
             from interference16j import score
             if 'elite' not in f:
-                pair = adaptive_pair(path,.30,shift=(.15,.15)) if guided else network_pair(path,.30)
+                pair = adaptive_pair(path,pitch,shift=offset) if guided else network_pair(path,.30)
                 f['elite'] = (*pair,aux[2])
             aux = f['elite']
             for prior in r['refine_keys']:
@@ -159,7 +161,7 @@ def solve(job):
                 first,_ = score(*args,aux[0],aux[2],64)
                 new,external_rows = score(*args,aux[1],aux[2],128)
                 revisions[prior] = dict(metrics=dict(previous['metrics'],**new),
-                    radius={a:abs(new[a]-first[a]) for a in new},pitch_mm=.30,external=external_rows)
+                    radius={a:abs(new[a]-first[a]) for a in new},pitch_mm=pitch,external=external_rows)
                 if local:
                     from bounds16m import widen
                     widen(path,revisions[prior],*args,aux,f)
@@ -213,7 +215,7 @@ def solve(job):
                         data['radius'] = {k:abs(adjusted[k]-base[k]) for k in adjusted}
                         data['return_ohm'] = probe[3]
                         if fast:
-                            data['pitch_mm'] = .30 if 'refine_keys' in r else .48
+                            data['pitch_mm'] = pitch if 'refine_keys' in r else .48
                             data['updates'] = dict(stats-start_stats)
                             data['heat_modes'] = len(f.get('heater',f['sources']).model.tau)
                     else:
@@ -374,7 +376,7 @@ def schedule(families,pilots,records,layouts,axes,n,start,seed,widths,pours,stac
 
 def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants=3,
            widths=None,pours='auto',stacks=('standard','heavy','thin'),eligible=None,
-           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0,evaluation='legacy'):
+           extra_lines=(),quotes=None,audit_rate=.1,packet=None,improve=False,protected=(),portfolio=False,settle=False,seconds=None,relax=0,evaluation='legacy',sites=None):
     if axes is None:
         axes = DEFAULT
         if relax>=5:
@@ -383,8 +385,12 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
+    if sites is not None or evaluation=='modules':
+        from module16q import validate
+        require(evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
+        validate(sites)
     require(evaluation=='legacy' or evaluation in ('starts','adaptive') and relax==9 or
-            evaluation=='hybrid' and relax in (8,9),
+            evaluation in ('hybrid','modules') and relax in (8,9),
             'starts and adaptive require level 9, hybrid requires 8 or 9')
     settle = settle or bool(relax)
     portfolio = portfolio or settle
@@ -423,14 +429,21 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     if relax==3:
         import adaptive16g as adaptive
         bank = adaptive.archive(records,ledger,axes)
+    if sites:
+        policy['sites'] = sites
     save(out/'policy.json',policy)
     rng = Random(seed)
     if relax>=4:
         from stream16h import stream
         stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,workers,
                variants,seed,h['routing']['widths'] or WIDTHS,pours,stacks,protected,quotes,rng,
-               audit_rate,start,seconds,level=relax,evaluation=evaluation)
-        return finish(out,known,axes,records,pilots,counts,start)
+               audit_rate,start,seconds,level=relax,evaluation=evaluation,sites=sites)
+        result = finish(out,known,axes,records,pilots,counts,start)
+        if sites:
+            from module16q import banks
+            result['site_fronts'] = banks(records,layouts,axes)
+            save(out/'joint.json',result)
+        return result
     with ProcessPoolExecutor(workers) as pool:
         for offset in range(0,budget,batch):
             if offset and seconds is not None and perf_counter()-start>=seconds:
@@ -563,9 +576,9 @@ def response(out,result,selection=1):
     if any('pitch_mm' in x for x in result['records'].values()):
         assumptions['external_control'].update(coupling='Polygon-integrated boundary flux, two core slabs and graded air',
             heating='Projected broadband Joule heating. Confirm close decisions with all diffusion modes.',
-            refinement='0.48 mm exploration, 0.30 mm promoted layouts. Test additional pitches for mesh aliasing.')
+            refinement='0.48 mm exploration, 0.30 mm promotions or 0.24 mm for overlapping host-policy ranks. Test additional pitches for mesh aliasing.')
     return dict(status=result['status'],scope=result['scope'],release=False,
-                axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
+                site_fronts=result.get('site_fronts',{}),axes=result['axes'],front_count=len(result['front']),verified_count=len(result['ranked']),
                 ranges=result['ranges'],choices=choices,
                 coverage=dict(evaluated=len(result['records']),untested_models=len(result['untested_models']),
                               direct_cases='stressed and nominal for verified candidates'),
