@@ -143,6 +143,19 @@ class Terminal:
         return (r.x, r.y)
 
 
+_KERNELS = []
+
+
+def _kernels():
+    """critical_grid's numba kernels (bbox_hits), or None without numba: imported on first use,
+    since critical_grid imports this module."""
+    if not _KERNELS:
+        from .critical_grid import PY, kernels
+        k = kernels()
+        _KERNELS.append(None if k is PY else k)
+    return _KERNELS[0]
+
+
 # ----------------------------------------------------------------------------- the space
 class Space:
     """Obstacles, requirements and committed copper for one board.
@@ -529,6 +542,11 @@ class Space:
             return []
         bb = self._arrays(layer)
         x0, y0, x1, y1 = bbox
+        k = _kernels()
+        if k is not None:       # the same rows, without a dozen small numpy temporaries per call
+            out = np.empty(len(bb), np.int64)
+            n = k.bbox_hits(bb, float(x0), float(y0), float(x1), float(y1), float(grow), out)
+            return [lst[i] for i in out[:n].tolist()]
         m = (bb[:, 0] - grow <= x1) & (bb[:, 2] + grow >= x0) & (bb[:, 1] - grow <= y1) & (bb[:, 3] + grow >= y0)
         return [lst[i] for i in np.nonzero(m)[0]]
 

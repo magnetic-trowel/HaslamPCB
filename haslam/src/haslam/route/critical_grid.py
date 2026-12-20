@@ -185,10 +185,13 @@ class Grid:
             g = _buffered(geom, r)
             if g.is_empty:
                 return None
-            X, Y = np.broadcast_arrays(X, Y)
-            m = shapely.contains_xy(g, X, Y)
-            if r <= 0:
-                m |= shapely.intersects_xy(g, X, Y)
+            if r > 0 and g.geom_type in ("Polygon", "MultiPolygon") and kernels() is not PY:
+                m = _poly_within(g, X[0], Y[:, 0])
+            else:
+                X, Y = np.broadcast_arrays(X, Y)
+                m = shapely.contains_xy(g, X, Y)
+                if r <= 0:
+                    m |= shapely.intersects_xy(g, X, Y)
         return j0, j1, i0, i1, m
 
 
@@ -331,6 +334,32 @@ def _rect_within(geom, rect, r, X, Y):
                 unsure[rows, cols] |= near_f[crows, ccols]
         jj, ii = np.nonzero(unsure)
         m[jj, ii] = shapely.contains_xy(_buffered(geom, r), xs[ii], ys[jj])
+    return m
+
+
+_SCAN_EPS = 1e-7    # mm: cells this near an edge, or rows this near a vertex, go to shapely
+
+
+def _poly_within(g, xs, ys):
+    """shapely.contains_xy(g, cells) for a valid (Multi)Polygon g (a buffer: parts with
+    disjoint interiors) over the cells xs (row, ascending) x ys (column), by an even-odd
+    scanline (critical_kernels.scan_parity): a cell is inside when an odd number of ring
+    edges crosses its row to its right. Every edge is half-open in y, so away from the
+    boundary the parity is exact; cells within _SCAN_EPS of a crossing, and whole rows
+    within _SCAN_EPS of a vertex's y, are asked of shapely (contains_xy is False on the
+    boundary). Same cells as contains_xy, a row pass instead of a point query per cell."""
+    ax, ay, bx, by = [], [], [], []
+    for ring in shapely.get_rings(shapely.get_parts(g)):
+        c = shapely.get_coordinates(ring)
+        ax.append(c[:-1, 0]); ay.append(c[:-1, 1]); bx.append(c[1:, 0]); by.append(c[1:, 1])
+    ax, ay, bx, by = (np.ascontiguousarray(np.concatenate(v)) for v in (ax, ay, bx, by))
+    xs, ys = np.ascontiguousarray(xs, float), np.ascontiguousarray(ys, float)
+    m = np.zeros((len(ys), len(xs)), bool)
+    unsure = np.zeros_like(m)
+    kernels().scan_parity(ax, ay, bx, by, np.sort(ay), xs, ys, _SCAN_EPS, m, unsure)
+    if unsure.any():
+        jj, ii = np.nonzero(unsure)
+        m[jj, ii] = shapely.contains_xy(g, xs[ii], ys[jj])
     return m
 
 

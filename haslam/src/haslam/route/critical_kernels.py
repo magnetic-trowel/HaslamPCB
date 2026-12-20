@@ -145,3 +145,50 @@ def astar(cost, via, src, dst, nl, ny, nx, res, via_cost, tx0, tx1, ty0, ty1, ma
         q -= 1
         out[q] = k
     return out, nexp
+
+
+@jit
+def scan_parity(ax, ay, bx, by, vy, xs, ys, eps, m, unsure):
+    """Even-odd scanline of polygon edges (ax, ay)-(bx, by) over cells xs (row) x ys
+    (column): m[j, i] when an odd number of edges, each half-open in y, crosses row j right
+    of xs[i]. unsure[j, i] where that parity may differ from the closed/open boundary
+    answer: whole rows within eps of a vertex y (vy sorted), cells within eps of a crossing."""
+    ne = ax.shape[0]
+    nx = xs.shape[0]
+    xc = np.empty(ne)
+    for j in range(ys.shape[0]):
+        y = ys[j]
+        k = np.searchsorted(vy, y - eps)
+        if k < vy.shape[0] and vy[k] <= y + eps:
+            for i in range(nx):
+                unsure[j, i] = True
+            continue
+        n = 0
+        for e in range(ne):
+            y0, y1 = ay[e], by[e]
+            if (y0 < y < y1) or (y1 < y < y0):
+                xc[n] = ax[e] + (y - y0) / (y1 - y0) * (bx[e] - ax[e])
+                n += 1
+        if n == 0:
+            continue
+        c = np.sort(xc[:n])
+        p = 0                        # crossings at or left of xs[i] (xs ascending)
+        for i in range(nx):
+            x = xs[i]
+            while p < n and c[p] <= x:
+                p += 1
+            m[j, i] = (n - p) % 2 == 1
+            if (p > 0 and x - c[p - 1] <= eps) or (p < n and c[p] - x <= eps):
+                unsure[j, i] = True
+
+
+@jit
+def bbox_hits(bb, x0, y0, x1, y1, grow, out):
+    """Indices (ascending, into out; returns how many) of the rows of bb (x0, y0, x1, y1)
+    whose box grown by `grow` overlaps the box x0..x1, y0..y1 (edges touching count)."""
+    n = 0
+    for i in range(bb.shape[0]):
+        if bb[i, 0] - grow <= x1 and bb[i, 2] + grow >= x0 and bb[i, 1] - grow <= y1 and bb[i, 3] + grow >= y0:
+            out[n] = i
+            n += 1
+    return n

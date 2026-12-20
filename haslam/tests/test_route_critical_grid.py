@@ -115,3 +115,80 @@ def test_contains_grid_matches_contains_xy(t):
         grid = CG.Grid(x0, y0, x0 + rng.uniform(0.1, 8), y0 + rng.uniform(0.1, 8), res)
         X, Y = grid.coords(0, grid.nx - 1, 0, grid.ny - 1)
         assert np.array_equal(CG._contains_grid(g, grid, t), shapely.contains_xy(g, X, Y))
+
+
+def _buffer_shapes(rng, x0, y0, res):
+    """Shapes as the router buffers them: poured fills with holes, bent tracks, several parts, rounded pads; half of
+    them on the cells' lattice, so that rows and columns of cells run through vertices and along edges."""
+    def pt():
+        x, y = x0 + rng.uniform(0, 6), y0 + rng.uniform(0, 6)
+        return (x0 + round((x - x0) / res) * res, y0 + round((y - y0) / res) * res) if snap else (x, y)
+    snap = rng.random() < 0.5
+    k = rng.randrange(5)
+    if k == 0:
+        return LineString([pt() for _ in range(rng.randrange(3, 9))])
+    if k == 1:
+        return shapely.convex_hull(shapely.MultiPoint([pt() for _ in range(5)])).buffer(0.01)
+    if k == 2:
+        return shapely.union_all([Point(*pt()).buffer(rng.uniform(0.1, 0.8)) for _ in range(5)])
+    if k == 3:
+        x, y = pt()
+        g = box(x, y, x + 8 * res * rng.randrange(1, 9), y + 8 * res * rng.randrange(1, 9))
+        return g.difference(shapely.union_all([Point(*pt()).buffer(rng.uniform(0.05, 0.6)) for _ in range(6)]))
+    return affinity.rotate(box(x0 + 1, y0 + 1, x0 + 4, y0 + 1.6), rng.choice([0.001, 0.1, 30, 45, 89.999]))
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_polygon_scanline_gives_shapelys_cells(seed):
+    if CG.kernels() is CG.PY:
+        pytest.skip("needs numba")
+    rng = random.Random(seed)
+    cells = 0
+    for _ in range(300):
+        res = rng.choice([0.025, 0.05, 0.1])
+        x0, y0 = rng.uniform(-200, 200), rng.uniform(-200, 200)
+        g = _buffer_shapes(rng, x0, y0, res)
+        b = CG._buffered(g, rng.choice([1e-6, 0.05, 0.1, 0.127, 0.3, res, 2 * res]))
+        if b.is_empty:
+            continue
+        # a window on the lattice, or one whose rows and columns sit within rounding of the shape's vertices
+        vx, vy = shapely.get_coordinates(b)[rng.randrange(shapely.get_num_coordinates(b))]
+        off = rng.choice([0.0, 1e-13, 5e-8, 1e-7, 2e-7, 1e-6]) * rng.choice([-1, 1])
+        ax, ay = (x0, y0) if rng.random() < 0.5 else (vx + off, vy + off)
+        xs, ys = ax + np.arange(-40, 90) * res, ay + np.arange(-40, 90) * res
+        X, Y = np.meshgrid(xs, ys)
+        want = shapely.contains_xy(b, X, Y)
+        got = CG._poly_within(b, xs, ys)
+        assert (got == want).all(), (g.wkt, res, int((got != want).sum()))
+        cells += int(want.sum())
+    assert cells > 10_000
+
+
+def test_without_numba_the_polygon_raster_is_shapelys(monkeypatch):
+    monkeypatch.setenv("HASLAM_NO_NUMBA", "1")
+    monkeypatch.setattr(CG, "_poly_within", lambda *a: pytest.fail("scanline without numba"))
+    grid = CG.Grid(0, 0, 5, 5, 0.1)
+    g = LineString([(1, 1), (3, 1), (3, 3)])
+    assert (grid.within(g, 0.2) == _within_ref(grid, g, 0.2)).all()
+
+
+def test_space_query_is_the_numpy_box_test(monkeypatch):
+    """The compiled query returns the numpy test's items in its order, with boxes that only touch and empty layers."""
+    from types import SimpleNamespace
+
+    from haslam.route import critical_space as CS
+    rng = random.Random(3)
+    sp = CS.Space.__new__(CS.Space)
+    sp._arr = {}
+
+    def boxes(n):
+        out = []
+        for _ in range(n):
+            x, y = rng.randrange(20) * 0.25, rng.randrange(20) * 0.25
+            out.append(SimpleNamespace(bbox=(x, y, x + rng.randrange(4) * 0.25, y + rng.randrange(4) * 0.25)))
+        return out
+    sp.items = {"A": boxes(200), "B": boxes(1), "C": []}
+    qs = [(la, b.bbox, rng.choice([0.0, 0.25, 0.1])) for la in ("A", "B", "C", "none") for b in boxes(100)]
+    fast = [sp.query(*q) for q in qs]
+    monkeypatch.setattr(CS, "_KERNELS", [None])
+    assert fast == [sp.query(*q) for q in qs] and any(fast)
