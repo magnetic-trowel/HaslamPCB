@@ -21,7 +21,7 @@ def region(site):
 def validate(sites):
     require(isinstance(sites,list) and sites,'expected host site list')
     for site in sites:
-        require(set(site)<={'anchors','free_mm','keepouts_mm','clearance_mm'} and
+        require(set(site)<={'anchors','free_mm','keepouts_mm','clearance_mm','cases','revision'} and
                 site.get('clearance_mm',0.)>=0,'invalid site')
         free = region(site)
         xy = np.asarray(list(site['anchors'].values()),float)
@@ -147,6 +147,11 @@ def terminal_layout(parts,seed,links,groups,hub,connectors,*,parent=None,site=No
         # Bias the hub toward the terminal midpoint while preserving escape phase.
         mid = np.mean([xy[k] for k in connectors],axis=0)
         xy[hub] += np.rint((mid-xy[hub])*.65)
+        if site.get('compact'):
+            grid = xy[hub]+np.array([(x,y) for x in range(-6,7,2) for y in range(-6,7,2)])
+            valid = grid[sh.contains_xy(free_area.buffer(-np.linalg.norm(sizes[hub])),*grid.T)]
+            if len(valid):
+                xy[hub] = min(valid,key=lambda q:np.linalg.norm(q-mid)+.35*np.linalg.norm(q-xy[hub]))
         if not free_area.covers(sh.box(*(xy[hub]-sizes[hub]),*(xy[hub]+sizes[hub]))):
             raise ValueError('hub outside host region')
     edges = {k:[] for k in parts}
@@ -187,6 +192,9 @@ def terminal_layout(parts,seed,links,groups,hub,connectors,*,parent=None,site=No
                 cost += w*np.abs(free[:,None]-offsets).sum(axis=2).min(axis=1)
         if parent:
             cost += rng.random()*np.abs(free-parent[k]).sum(axis=1)
-        count = min(len(free),rng.randint(4,48))
+        if site and site.get('avoid'):
+            gap_to_line = sh.distance(sh.points(free),sh.LineString(site['avoid']))
+            cost += 1./np.maximum(.1,gap_to_line-sizes[k][1])
+        count = min(len(free),rng.randint(4,16 if site and site.get('compact') else 48))
         xy[k] = free[rng.choice(np.argpartition(cost,count-1)[:count])]
     return {k:tuple(map(float,xy[k])) for k in parts}

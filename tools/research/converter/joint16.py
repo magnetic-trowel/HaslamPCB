@@ -105,10 +105,11 @@ def solve(job):
     external = coupled or r.get('relax')==5
     pitch = r.get('promotion_mm',.30)
     offset = (pitch/2,pitch/2)
-    token = (r['sha'],sig,r['stack'],r.get('relax'),pitch)
+    shared = r.get('shared_field',False)
+    token = (r['sha'],sig,r['stack'],r.get('relax'),None if shared else pitch)
     hit = external and token in _CACHE
     if guided and not hit:
-        trim(_CACHE,48<<20)
+        trim(_CACHE,(12 if shared else 48)<<20)
     try:
         if hit:
             f,aux = _CACHE[token]
@@ -134,6 +135,7 @@ def solve(job):
                         # immediately request the promoted field.
                         aux = (*adaptive_pair(path,pitch,shift=offset),probe)
                         f['elite'] = aux
+                        f['elite_pitch'] = pitch
                     else:
                         aux = (*adaptive_pair(path,retain_field=local),probe)
                 elif fast:
@@ -150,7 +152,9 @@ def solve(job):
                 trim(_CACHE)
         if fast and 'refine_keys' in r:
             from interference16j import score
-            if 'elite' not in f:
+            if 'elite' not in f or shared and f.get('elite_pitch')!=pitch:
+                f['elite_pitch'] = pitch
+                f.pop('elite',None)
                 pair = adaptive_pair(path,pitch,shift=offset) if guided else network_pair(path,.30)
                 f['elite'] = (*pair,aux[2])
             aux = f['elite']

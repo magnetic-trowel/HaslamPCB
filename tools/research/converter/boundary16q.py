@@ -99,6 +99,8 @@ def sheet(host,ports,moments,direct=False):
         require(0<=i<nx-1 and 0<=j<ny-1,'probe outside sheet')
         return sum(V[(j+b)*nx+i+a]*(1-abs(x-i-a))*(1-abs(y-j-b))
                    for a in range(2) for b in range(2))
+    if host['sensitive_mm'] is None:
+        return H,E,heat,loss,R,np.zeros(2)
     a,b = host['sensitive_mm']
     return H,E,heat,loss,R,sample(*a)-sample(*b)
 

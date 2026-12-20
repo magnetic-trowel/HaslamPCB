@@ -13,7 +13,7 @@ from evolve16d import body,shapes,check_angles
 from compare16e import source
 
 
-def draw(folder,r,d,x,y,components=True,*,model=None):
+def draw(folder,r,d,x,y,components=True,*,model=None,mapping=None):
     export = folder/r['board']
     require(file_hash(export)==r['sha'],'stale board')
     b = load(export)
@@ -22,7 +22,10 @@ def draw(folder,r,d,x,y,components=True,*,model=None):
     p = parts(model or read(folder/(r['id']+'.json'))['model'])
     def xy(pos):
         return round(S*(x+20*(pos[0]-10))),round(S*(y+20*(pos[1]-10)))
-    d.rectangle([xy((10,10)),xy((70,60))],fill=BOARD)
+    if mapping is None:
+        d.rectangle([xy((10,10)),xy((70,60))],fill=BOARD)
+    else:
+        xy = mapping
     for l,col in [('B.Cu',BOT),('F.Cu',TOP)]:
         for _,layer,g in saved_fills(export):
             if l==layer:

@@ -147,7 +147,11 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
             policy.quiet = demand.get('quiet',False)
             search = router(policy)
         try:
-            lines = search(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy)
+            taps = None
+            if demand.get('site',{}).get('constrained'):
+                from clearance16r import obstruct
+                taps = obstruct(demand['site'])
+            lines = search(p,pos,seed+j*10000000,width,first,reserve=j!=2,plane=bus,policy=policy,taps=taps)
             spread = thermal_zone(bus,pos[hub],thermal_radius)
             opening = {}
             if demand.get('early'):
@@ -184,7 +188,7 @@ def route(job):
                 from density15d import generate
                 style = 'spine'
                 g = generate(path,m,seed+j,parent,stack,width,pour,compact=j>=5,burden=demand['loads'],thermal_radius=radius,
-                             reservation=demand if demand.get('reserve_width') else None,anchors=fixed)
+                             reservation=demand if demand.get('reserve_width') else None,anchors=fixed,site=demand.get('site'))
             else:
                 style = 'terminal'
                 g = construct(path,m,demand,seed+j,parent,stack,width,pour,local=j<5,thermal_radius=radius)

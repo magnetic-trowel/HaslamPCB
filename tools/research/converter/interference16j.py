@@ -139,6 +139,9 @@ def currents(m,row,R,L):
     fac = row['factors']
     circuit = dict(m,io=row['current_A'],L=row['effective_L_H'],dcr=m['dcr']*fac['winding'],
                    switch_factor=fac['switch'])
+    if 'host_R' in row:
+        R = R.copy()
+        R[:2,:2] += np.array(row['host_R'])/(fac['copper']*row['stress'])
     I = np.zeros((len(h),5),complex)
     t = 0.
     events = row['events']

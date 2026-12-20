@@ -73,6 +73,11 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
     R,L = field['R']*stress,field['L']
     # Source and load returns flow in opposite directions on the host.
     shared = field.get('host_return_ohm',0.)
+    boundary = field.get('host_network')
+    if boundary is not None:
+        require(not shared,'duplicate external return')
+        R = R.copy()
+        R[:2,:2] += boundary.R
     if shared:
         require(np.isfinite(shared) and shared>0,'invalid host return')
         common = E[0]-E[1]
@@ -146,6 +151,10 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         load = mean*m['io']
         residual = vin*source-load-conduction-A['source_ohm']*rms[0,0]
         extra = {}
+        if boundary is not None:
+            watts = float(np.sum(boundary.R*rms[:2,:2]))
+            residual -= watts
+            extra.update(host_W=watts,host_R=boundary.R.tolist())
         if shared:
             watts = shared*float(common @ rms @ common)
             residual -= watts
@@ -163,7 +172,11 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
                         edge_W=switch,peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,
                         ripple_V=high-low,port_A2=np.diag(rms).tolist())
         thermal = field['thermal']
-        grid,parts = thermal.solve_j((thermal.transfer@cu).reshape(thermal.shape),list(heat.values()))
+        if boundary is None:
+            grid,parts = thermal.solve_j((thermal.transfer@cu).reshape(thermal.shape),list(heat.values()))
+        else:
+            grid,parts,peak_host = boundary.solve(thermal.transfer @ cu,list(heat.values()),rms[:2,:2])
+            extra['host_C'] = peak_host+A['ambient_C']
         temp = A['ambient_C']+max(grid.max(),parts.max())
         if field.get('record_ports'):
             extra['port_A2'] = np.diag(rms).tolist()

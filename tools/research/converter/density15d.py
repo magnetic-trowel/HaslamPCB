@@ -68,7 +68,7 @@ def pins(p):
     return {k:{r[0]:r[1:] for r in sorted(a['lands'],key=lambda x:x[3]*x[4])} for k,a in p.items()}
 
 
-def plan(m,p,rng,parent,loads,anchors=None):
+def plan(m,p,rng,parent,loads,anchors=None,site=None):
     """Fit the high-current port graph to legal sites, including package escapes."""
     pads = pins(p)
     hub = 'U1'
@@ -101,6 +101,15 @@ def plan(m,p,rng,parent,loads,anchors=None):
     # The return spine is perpendicular to the package rows and lands beyond
     # the exposed pad. Keep all five stitches collinear to avoid via detours.
     sign = rng.choice([-1,1])
+    if site and site.get('compact'):
+        from module16q import region
+        import shapely as sh
+        free_area = region(site)
+        cy0 = anchors['J1'][1]
+        def space(direction):
+            return free_area.intersection(sh.box(cx-12,min(cy0,cy0-direction*10),
+                                                 cx+12,max(cy0,cy0-direction*10))).area
+        sign = max((sign,-sign),key=space)
     dx,dy,w,h = pads[hub][ground]
     # A repeated pad number can have fingers extending beyond the paddle.
     # Clear the complete projection along the stitch launch, on either side.
@@ -137,6 +146,12 @@ def plan(m,p,rng,parent,loads,anchors=None):
     sx,sy = sizes[choke]
     boxes = np.array([(*xy,*(sizes[k]+sizes[choke]+1.3)) for k,xy in fixed.items()])
     free = legal_sites(sx,sy,11.+sy,boxes)
+    if site and site.get('avoid'):
+        line = sh.LineString(site['avoid'])
+        free = free[sh.distance(sh.points(free),line)>np.hypot(sx,sy)+site['clearance_mm']]
+    if site and site.get('compact'):
+        free = free[sh.contains_xy(free_area.buffer(-np.hypot(sx,sy)),*free.T)]
+        require(len(free),'blocked choke')
     cost = np.zeros(len(free))
     for i,net in p[choke]['pins'].items():
         landing = free+np.array(pads[choke][int(i)][:2])
@@ -203,7 +218,7 @@ class Distribution(Policy):
                 expand(np.asarray(power,float),np.asarray(fixed,float),self.limit),vias)
 
 
-def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0,reservation=None,anchors=None):
+def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,thermal_radius=0,reservation=None,anchors=None,site=None):
     p = parts(m)
     BODY.update(BODIES)
     rng = Random(seed)
@@ -220,7 +235,7 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
                 anchor = parent['distribution_bus']['anchor']
                 break
     if not local:
-        fixed,sites,anchor = plan(m,p,rng,parent,loads,anchors)
+        fixed,sites,anchor = plan(m,p,rng,parent,loads,anchors,site)
         pos = place(p,seed,anchors_mm=fixed)
     initial = pos
     if reservation:
@@ -245,7 +260,11 @@ def generate(path,m,seed,parent,stack,width,pour,*,compact=False,burden=None,the
                 policy.reserve_loads = loads
                 policy.graded = reservation.get('graded',False)
                 search = router(policy)
-            tracks,vias = search(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy)
+            taps = None
+            if site and site.get('constrained'):
+                from clearance16r import obstruct
+                taps = obstruct(site)
+            tracks,vias = search(p,pos,seed+10000000*j,width,first,reserve=j!=2,plane=bus,policy=policy,taps=taps)
             break
         except ValueError as exc:
             if not str(exc).startswith('unrouted '):

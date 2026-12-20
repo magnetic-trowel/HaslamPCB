@@ -201,9 +201,18 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
         return None,item,{}
     if 'site' in job[2]:
         from module16q import fits
-        if not fits(out/(name+'.kicad_pcb'),r,m,job[2]['site']):
-            return None,dict(item,status='host_conflict',route_s=r['route_s']),{}
+        compatible = fits(out/(name+'.kicad_pcb'),r,m,job[2]['site'])
         r['site_id'] = job[2]['site_id']
+        if 'family_site' in job[2]:
+            from clearance16r import coverage
+            r['served'] = coverage(out/(name+'.kicad_pcb'),r,m,job[2]['family_site'])
+            r['shared_field'] = True
+            item['served'] = r['served']
+            if not compatible and r['served'] and job[2]['family_site'].get('revision',2)>=2:
+                item['retargeted'] = True
+                compatible = True
+        if not compatible:
+            return None,dict(item,status='host_conflict',route_s=r['route_s']),{}
     if level>=8:
         r['lineage'] = (parent.get('lineage','unshifted') if parent and r.get('parent') else
                         'early' if job[2].get('early') else 'unshifted')
@@ -238,6 +247,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
     scheduler = None
     if sites:
         from module16q import Modules
+        if any('cases' in site for site in sites):
+            from regrow16r import Regrow as Modules
         scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     elif evaluation!='legacy':
         if evaluation=='hybrid':
@@ -310,7 +321,14 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     if sites:
                         request = list(task[0])
                         i = decision['site']
-                        request[2] = dict(request[2],site=sites[i],site_id=i)
+                        site = sites[i]
+                        demand = request[2].copy()
+                        if 'cases' in site:
+                            demand['family_site'] = site
+                            if 'target' in decision:
+                                from clearance16r import target
+                                site = target(site,site['cases'][decision['target']])
+                        request[2] = dict(demand,site=site,site_id=i)
                         task = (tuple(request),*task[1:])
                     (name,m,_,_,parent,*_),a,_,_ = task
                     meta = dict(strategy=a,parent=parent and parent['name'],name=name,model=digest(m))

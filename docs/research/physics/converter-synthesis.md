@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.4](#m16o4-placement-for-reusable-host-interfaces) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.5](#m16o5-host-conditioned-regeneration-and-feedback) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1313,6 +1313,43 @@ Using the search electrical estimates with the same replayed boundary correction
 **Scope and TODO.** The module operates at frozen switching states and dissipations. The coupled control checks thermal spreading and host sheet transfer under the same sources. It cannot establish switching or stability changes from host loading. The host grid has 5 mm pitch, four assumed 20 K/W joints, and a conductive plane with an edge slit. The signal metric measures conducted ground disturbance. Add host inductive and capacitive coupling, two-way electrothermal feedback, host grid convergence and hardware validation. The existing pose test can miss translations that trade larger pin error for a legal fit. Try joint translation and clearance search, then route only the missed interfaces with actual obstruction geometry. Reduce the RAM peak by sharing fine field work across workers. Validate on more controller families before changing defaults.
 
 See [commands and formats](../../../tools/research/converter/README.md), [host manifest](converter-m16o4-host-manifest.json), [per-assignment evidence](converter-m16o4-matched.json) and [summary](converter-m16o4-summary.json).
+
+### M16o.5. Host-conditioned regeneration and feedback
+
+The parent supplies its converter request, connector origins, usable polygon and any clearance, tolerance and sensitive segment. The [research CLI](../../../tools/research/converter/README.md#m16o5-host-conditioned-converter-search) handles the rest. This version covers the boost and four-switch stage interface on a reference 80 × 70 mm host. The five changes are
+
+1. Search translations inside four pin-tolerance disks for each of 16 rigid orientations. Check transformed occupied geometry, keepouts and clearance. Finite sampling can miss feasible poses.
+2. Feed polygon exclusions, drill constraints and the reserved segment into placement and routing. Oblique exclusions use conservative tiles.
+3. Schedule regeneration for missing hosts and reuse a candidate on other compatible hosts when its intended placement fails.
+4. Reuse broadband fields and factor the module thermal system once per geometry. Couple four thermal contacts and a two-port return sheet back into periodic switching, Joule loss and component temperatures.
+5. Return one compromise by minimum worst normalized regret, with alternatives, assumed boundary data, verification status and explicit failures. Recheck the recommended layout with all conductor modes.
+
+**Development.** On the separate 823451 pilot, the first inspection prompted clearance, slot and connector changes. The second prompted earlier targeting of unserved patterns and placement changes. Geometric coverage on boost and four-switch went from 26 and 16 to 29 and 15 to 36 and 13 out of 40 each. Pilot timing varied. Four-switch coverage declined, motivating reuse on alternate hosts before the held-out comparison.
+
+**Matched experiment.** Seeds 832763, 832787 and 832807 each supplied 40 new host cases per topology. Each block shares four anchor arrangements. The new search sees requested obstructions, the prior search sees the interface envelopes. This measures adaptation to supplied hosts. Performance on unknown later hosts remains open. Both archives use the same loaded physics. Each arm had 465 s of search deadlines across six runs (65 s boost, 90 s four-switch, three workers, single-threaded BLAS) plus 2,068.77 summed worker seconds of attachment. Each paired prefix ends at the shorter measured fitting, extraction and solve time. Startup, drain, audit and subsequent widening experiments are outside the budget.
+
+| Measure | M16o.4 | M16o.5 |
+|---|---:|---:|
+| Verified hosts at matched budget | 121/240 | 176/240 |
+| Mean share of pooled dominated volume | 20.84% | 52.78% |
+| Same measure on the 115 jointly served hosts | 40.01% | 65.73% |
+| Full archive host coverage without time matching | 124 | 189 |
+| Peak sampled search process tree MiB, excluding KiCad | 3,343 | 2,811 |
+| Search wall seconds summed including overhead | 642.8 | 608.6 |
+| Geometry tests / fitting seconds | 3,920 / 58.8 | 3,960 / 22.1 |
+| Full archive placements / worker seconds | 830 / 2,425.9 | 1,528 / 3,001.8 |
+
+All six paired blocks improved in yield and volume. Each host uses 32,768 Sobol points, a 1.1 reference and seven objectives covering loss, ripple, temperature, current margin, pickup, phase and victim voltage. Unserved hosts score zero. On identical old copper the new pose search raised geometric coverage from 124 to 156. On new copper it raised coverage from 153 to 189. Full archive processing takes longer because more placements fit.
+
+**Numerical controls.** Cold isolated replays covered 240 assignments. One was unresolved. The isolated approximation missed two previous-arm front members and zero of 92 new-arm members. Across 2,358 placements and 32,620 loaded cases, 16 old and 11 new placements had flags. The order-eight reduction and independent order-sixteen direct assembly agreed on eligibility, all seven objective directions over 3,505 and 9,763 within-host pairs, and all 804 and 1,323 frontier memberships. New-arm maximum deviations were 0.115 µW loss, 1.50 nV ripple, 0.0000162 °C, 12.3 nA margin, 0.098 nV pickup, 0.000000060° phase and 1.76 pV victim voltage. Loaded solver time was 1,691 versus 3,023 worker seconds excluding shared extraction. All six extremes received a further all-mode solve, within 4.0e-11 W and 3.6e-8 °C of the control. These share geometry and physical assumptions including a fixed-resistivity 5 mm sheet, four 20 K/W joints and the same pickup discretization. This verifies numerical consistency only. Hardware, RF, mesh error and production qualification remain open.
+
+**Operator regression audit.** Verified geometries rose from 98 to 99. New starts rose from 49 to 66, including 40 without early width planning. Edited layouts fell from 49 to 33. Layouts with rotated parts fell from 27 to 6, single-path edits from 14 to 5 and joint path edits from 17 to 2. Pours held at 42. Width-aware moves rose from 14 to 15. Recorded offset operations rose from 179 to 187 across 36 and 39 layouts, excluding inherited opening counts. Local power segments narrower than both degree-two neighbors fell from 779 to 734. This diagnostic does not establish that a width transition is harmful.
+
+The level-eight modules policy omits level-nine local field guidance and cannot run level-ten descent and migration. One-sided widening checks only the first twelve prioritized eligible segments, skips short runs, interior contacts and protected nets, and requires fewer copper squares. A second pass proposed 522 offsets on 98 new layouts before verification. The CLI now also challenges the compromise and lowest-loss candidates with separate widened layouts, reruns DRC, fit and physics and retains the parents. Outside the matched benchmark, five of six winner placements had lower all-mode loss after widening. The sixth failed switching-mode convergence. Boost efficiency leader loss fell from 368.8 to 357.4 mW with slightly higher pickup. Do not count this extra step as a benchmark gain.
+
+**TODO.** Share the operator portfolio across host and standalone searches. Track attempted, rejected, verified and retained moves per compute second. Add a fixed-copper regression suite for blocked vias, one-sided shoulders, tees, angled launches, protected nets and coupled component moves. Compare continuous current-weighted widening during evolution with the post-search check at equal total compute. Test level-nine guidance and level-ten migration with host constraints. Keep intentional RF transitions available.
+
+[Evidence and operator counts](converter-m16o5-evidence.json) · [Placement vectors and timings](converter-m16o5-replay.json). Generate the three local views with `winners16r.py` as described in the research CLI guide.
 
 ## M17. Independent acceptance and host handoff
 

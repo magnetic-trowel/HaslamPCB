@@ -579,3 +579,29 @@ python report16q.py OUTPUT
 ```
 
 Search receives four connector arrangements and envelopes per block. The extra obstructions, signal routes, connection points and external thermal conditions remain hidden until replay. The first 40 cases share random patterns across topologies with different anchor polarities. Cases 40 through 79 are independently drawn per block. Inspect `host-manifest.json`, `matched.json` and `summary.json`. These are numerical comparisons with frozen dissipation and current spectra. Attached modules require a new solve if the host changes switching, return current distribution inside the stage, or the module stack. Host RF coupling and qualification remain open.
+
+### M16o.5 host-conditioned converter search
+
+Use `python converter.py solve JOB --out RUN --host HOST.json` with the usual electrical request and a fresh run directory. Supply physical constraints in millimeters. The following example reserves a sensitive segment. Omit that field when there is no probe.
+
+```json
+{"hosts":[{"anchors":{"J1":[15,35],"J2":[65,35]},
+ "free_mm":[[11,14],[69,14],[69,56],[11,56]],
+ "tolerance_mm":2,"clearance_mm":0.2,"sensitive_mm":[[22,20],[54,20]]}]}
+```
+
+The research model uses the same four-pin interface and sheet as above. Optional feed, sink and slot selectors are zero-based offsets from the first allowed row or column. Defaults are 4, 4 and 3, with 35 µm foil and cooling of 40 W/m²K. Clearance and tolerance default to zero. The result records these assumptions. The caller supplies no layout strategy. The solver targets unserved sites, checks rigid poses, tries one-sided widening on the balanced and minimum-loss candidates and confirms its final recommendation with all conductor modes. It minimizes worst normalized regret over the available frontier. Use `--alternatives front`, `all` or a count to inspect more choices. Inspect `host-0.json` and `shoulders.json` for the candidates and widening outcomes. To attach an existing campaign without new search use `python attach16r.py RUN HOST.json RESULT.json`. A failed search cannot establish physical infeasibility.
+
+Reproduce the frozen comparison with single-threaded BLAS and a fresh OUTPUT directory after any code or model change. The last command measures extra, unbudgeted alternatives separately.
+
+```
+python study16r.py OUTPUT
+python audit16o.py OUTPUT 4
+python benchmark16r.py OUTPUT 4
+python report16r.py OUTPUT
+python capabilities16r.py OUTPUT
+python winners16r.py OUTPUT
+python width16r.py OUTPUT
+```
+
+Use `python study16r.py PILOT 0` with a different directory per revision (0, 1, 2) and `python view16r.py PILOT` for development. Timed searches vary with machine load. See the [benchmark and operator audit](../../../docs/research/physics/converter-synthesis.md#m16o5-host-conditioned-regeneration-and-feedback).

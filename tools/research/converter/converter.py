@@ -41,6 +41,7 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--host',type=Path,help='host geometry request, automatically runs attached module search')
             p.add_argument('--sites',type=Path,help='host site list for modules evaluation')
             p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid','modules'),default='legacy',
                            help='packaged joint search policy, starts and adaptive use --relax 9')
@@ -80,7 +81,15 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
-                if (a.sites is not None)!=(a.evaluation=='modules'):
+                if a.host:
+                    if a.sites or a.single or a.axes or a.evaluation!='legacy':
+                        raise ValueError('--host owns the interface bank, physical axes and policy')
+                    from attach16r import prepare,attach
+                    request = read(a.host)
+                    host_sites,_ = prepare(request)
+                    a.evaluation,a.joint,a.relax = 'modules',True,8
+                    a.layouts = max(a.layouts,len(host_sites))
+                if not a.host and (a.sites is not None)!=(a.evaluation=='modules'):
                     raise ValueError('--sites and --evaluation modules must be supplied together')
                 if a.evaluation!='legacy' and (not a.joint or not a.relax):
                     raise ValueError('--evaluation requires --joint and --relax')
@@ -108,8 +117,8 @@ def main():
                         from joint16 import search,response
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
-                                          axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,evaluation=a.evaluation,sites=read(a.sites) if a.sites else None,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
-                        result = response(a.out,campaign,count)
+                                          axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,evaluation=a.evaluation,sites=host_sites if a.host else read(a.sites) if a.sites else None,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
+                        result = attach(a.out,request,selection=count) if a.host else response(a.out,campaign,count)
                     else:
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)
