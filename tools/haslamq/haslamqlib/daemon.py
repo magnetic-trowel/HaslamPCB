@@ -18,7 +18,7 @@ from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
 from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_scope, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
-from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
+from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, srcdir, write_beat, write_trace
 from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
@@ -1082,7 +1082,7 @@ class Daemon:
 
         cwd = j["cwd"]
         if j["sha"]:  # run a frozen copy of the submitter's tree (checked out by stage_snapshot)
-            cwd = os.path.normpath(os.path.join(d, "src", j["rel"] or "."))
+            cwd = os.path.normpath(os.path.join(srcdir(j["id"], cfg), j["rel"] or "."))
         if not os.path.isdir(cwd or ""):
             self.finish_fail(j, "failed", f"cwd missing on daemon host: {j['cwd']}")
             return False
@@ -1318,7 +1318,7 @@ class Daemon:
 
 def stage_snapshot(j, st):
     """Check out job j's snapshot into jobs/<id>/src (a background thread of the daemon; see snapshot_ready)."""
-    src = os.path.join(jobdir(j["id"]), "src")
+    src = srcdir(j["id"])
     try:
         os.makedirs(jobdir(j["id"]), exist_ok=True)
         drop_worktree(j)          # a leftover from an earlier attempt (waits for a queued removal of it)

@@ -129,12 +129,16 @@ def test_snapshot_isolates_code_from_later_checkouts(kq, tmp_path):
     run("add", "-A"), run("commit", "-qm", "c")
     (repo / "sub" / "f.txt").write_text("v1-dirty")  # uncommitted edit must be captured
     d = kq.Daemon()
-    submit(kq, "cat f.txt; echo; cat ../data/big", name="j", cwd=str(repo / "sub"), link=["data"])
+    submit(kq, "cat f.txt; echo; cat ../data/big; echo; pwd", name="j", cwd=str(repo / "sub"), link=["data"])
     (repo / "sub" / "f.txt").write_text("v2-after-submit")  # later edit/checkout must not leak in
-    drive(kq, d, lambda: all(s not in kq.ACTIVE for s in states(d).values()) and not (tmp_path / "jobs" / "1" / "src").exists())
+    src = kq.srcdir(1)
+    drive(kq, d, lambda: all(s not in kq.ACTIVE for s in states(d).values()) and not os.path.exists(src))
     assert states(d) == {"j": "ok"}     # (its worktree is removed in the background)
     log = joblog(tmp_path / "jobs" / "1" / "log")
-    assert log.split() == ["v1-dirty", "ignored-input"]
+    assert log.split() == ["v1-dirty", "ignored-input", os.path.join(src, "sub")]
+    # checked out beside the scratch root (local disk), not under the queue's home (a network home: 36 s a checkout)
+    assert os.path.dirname(src) == os.path.join(os.path.dirname(kq.scratch_root(kq.config())), "haslamq-src")
+    assert not (tmp_path / "jobs" / "1" / "src").exists()
 
 
 def test_scratch_dir_per_job_is_removed(kq, tmp_path):
