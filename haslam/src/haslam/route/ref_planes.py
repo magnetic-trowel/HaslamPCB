@@ -469,8 +469,9 @@ def routing_room(board, plane_nets=(), plane_layers=()):
     dV, dH = np.zeros_like(capV), np.zeros_like(capH)
     boxes = []
     for a, b in edges:
-        ia, ja = min(bx - 1, int((a[0] - x0) // B)), min(by - 1, int((a[1] - y0) // B))
-        ib, jb = min(bx - 1, int((b[0] - x0) // B)), min(by - 1, int((b[1] - y0) // B))
+        # a pad outside the outline's bounds (a connector over the edge) counts in the nearest bin
+        ia, ja = min(bx - 1, max(0, int((a[0] - x0) // B))), min(by - 1, max(0, int((a[1] - y0) // B)))
+        ib, jb = min(bx - 1, max(0, int((b[0] - x0) // B))), min(by - 1, max(0, int((b[1] - y0) // B)))
         i0, i1, j0, j1 = min(ia, ib), max(ia, ib), min(ja, jb), max(ja, jb)
         if i1 > i0:
             dV[j0:j1 + 1, i0:i1] += 1.0 / (j1 - j0 + 1)
