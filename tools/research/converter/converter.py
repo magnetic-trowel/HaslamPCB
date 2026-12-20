@@ -41,9 +41,10 @@ def main():
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
+            p.add_argument('--library-size',type=int,help='number of native implementations for portfolio host attachment')
             p.add_argument('--host',type=Path,help='host geometry request, automatically runs attached module search')
             p.add_argument('--sites',type=Path,help='host site list for modules evaluation')
-            p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid','modules','unified','adaptive_host','fusion'),default='legacy',
+            p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid','modules','unified','adaptive_host','fusion','portfolio'),default='legacy',
                            help='packaged joint search policy, starts and adaptive use --relax 9')
             p.add_argument('--relax',type=int,choices=(1,2,3,4,5,6,7,8,9,10),help='field-guided portfolio revision (10 adds network descent and adaptive islands)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
@@ -81,19 +82,21 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if a.library_size is not None and (not a.host or a.evaluation!='portfolio' or a.library_size<1):
+                    raise ValueError('--library-size needs a positive size with --host --evaluation portfolio')
                 if a.host:
-                    if a.sites or a.single or a.axes or a.evaluation not in ('legacy','unified','adaptive_host','fusion'):
+                    if a.sites or a.single or a.axes or a.evaluation not in ('legacy','unified','adaptive_host','fusion','portfolio'):
                         raise ValueError('--host owns the interface bank, physical axes and policy')
                     from attach16r import prepare,attach
                     request = read(a.host)
                     host_sites,_ = prepare(request)
                     # Keep M16o.5 for overall frontier volume. Coverage-first search is opt-in.
-                    if a.evaluation in ('unified','adaptive_host','fusion'):
+                    if a.evaluation in ('unified','adaptive_host','fusion','portfolio'):
                         a.joint,a.relax = True,10
                     else:
                         a.evaluation,a.joint,a.relax = 'modules',True,8
                     a.layouts = max(a.layouts,len(host_sites))
-                if not a.host and a.evaluation in ('unified','adaptive_host','fusion'):
+                if not a.host and a.evaluation in ('unified','adaptive_host','fusion','portfolio'):
                     raise ValueError('host optimization requires --host')
                 if not a.host and (a.sites is not None)!=(a.evaluation=='modules'):
                     raise ValueError('--sites and --evaluation modules must be supplied together')
@@ -124,7 +127,7 @@ def main():
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
                                           axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,evaluation=a.evaluation,sites=host_sites if a.host else read(a.sites) if a.sites else None,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
-                        result = attach(a.out,request,selection=count) if a.host else response(a.out,campaign,count)
+                        result = attach(a.out,request,selection=count,limit=a.library_size) if a.host else response(a.out,campaign,count)
                     else:
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)

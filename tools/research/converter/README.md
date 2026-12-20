@@ -652,3 +652,17 @@ python -m unittest test_fusion16u
 ```
 
 The prior output is optional. Provide the M16o.7 manifest and loaded archive to generate paired comparisons and the reordered replay. Use separate clean directories. Finished stages are cached under the output directory, so keep inputs, code and files fixed on resume. The primary outputs are `attainment.json`, `ordered/attainment.json`, `summary.json`, `blind.json`, `capabilities.json`, `diagnosis.json`, `leaders.json` and three winner PNGs. Compare alternatives using the shared denominator in attainment. See the [study and limitations](../../../docs/research/physics/converter-synthesis.md#m16o8-shared-search-and-host-verification).
+
+### M16o.9 reusable module libraries
+
+`python converter.py solve JOB --out RUN --host HOST.json --evaluation portfolio --library-size 8` selects up to eight native implementations before host-specific widening. Omit the size to keep exhaustive attachment. This policy uses the existing physical request. The size is a compute option. The older `--portfolio` flag alone selects a different search mode.
+
+```
+python study16v.py PILOT pilot
+python study16v.py OUTPUT
+python benchmark16v.py OUTPUT 6
+python profile16v.py OUTPUT
+python -m unittest test_portfolio16v
+```
+
+Use clean, separate directories and keep code and inputs fixed during a resume. Completed stages are reused. The benchmark freezes every library in `frozen.json`, uses `holdout.json` for scoring and renders three matched winner panels. Review `summary.json`, `diagnosis.json`, `leaders.json`, `profile.json` and `shared.json`. The production path ranks with reduced results and rechecks recommendations. The benchmark additionally evaluates direct controls for every fitting library entry and widening trial. See the [matched study](../../../docs/research/physics/converter-synthesis.md#m16o9-compact-libraries-on-unseen-hosts).

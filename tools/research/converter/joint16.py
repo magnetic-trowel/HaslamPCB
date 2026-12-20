@@ -400,13 +400,13 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
-    if evaluation in ('unified','adaptive_host','fusion'):
+    if evaluation in ('unified','adaptive_host','fusion','portfolio'):
         require(sites and relax==10 and all(s.get('cases') for s in sites),'host cases and local field backend required')
     if sites is not None or evaluation=='modules':
         from module16q import validate
-        require(evaluation in ('unified','adaptive_host','fusion') or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
+        require(evaluation in ('unified','adaptive_host','fusion','portfolio') or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
         validate(sites)
-    require(evaluation in ('legacy','unified','adaptive_host','fusion') or evaluation in ('starts','adaptive') and relax==9 or
+    require(evaluation in ('legacy','unified','adaptive_host','fusion','portfolio') or evaluation in ('starts','adaptive') and relax==9 or
             evaluation in ('hybrid','modules') and relax in (8,9),
             'starts and adaptive require level 9, hybrid requires 8 or 9')
     settle = settle or bool(relax)

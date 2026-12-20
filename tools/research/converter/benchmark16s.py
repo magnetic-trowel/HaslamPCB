@@ -76,7 +76,7 @@ def dispatch(work,workers):
                 print(i,len(tasks),flush=True)
 
 
-def accumulate(run,work):
+def accumulate(run,work,*,batch_screen=False):
     geom = setup = fast = direct = widen = 0.
     events = []
     changes = {}
@@ -89,8 +89,11 @@ def accumulate(run,work):
         setup += info.get('extraction_s',0.)
         fast += info.get('fast_setup',0.)
         direct += info.get('control_setup',0.)
+        if batch_screen:
+            fast += sum(x['fast_s'] for x in info['rows'])
         for x in info['rows']:
-            fast += x['fast_s']
+            if not batch_screen:
+                fast += x['fast_s']
             direct += x['control_s']
             events.append(dict(x,elapsed=widen+geom+setup+fast+direct,child=child))
     run.update(events=events,hosts=[],changes=changes,widen_s=widen,geometry_s=geom,

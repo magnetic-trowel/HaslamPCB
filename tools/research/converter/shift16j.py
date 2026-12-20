@@ -29,7 +29,7 @@ def offsets(t,limit):
                 yield [t._replace(b=u),t._replace(a=u,b=v),t._replace(a=v)]
 
 
-def open_side(ts,obs,limit,loads,protected,work,amps,*,continuous=False):
+def open_side(ts,obs,limit,loads,protected,work,amps,*,continuous=False,rank=None):
     """Grow into a free shoulder only if the whole replacement costs fewer squares."""
     out = list(ts)
     def priority(t):
@@ -79,7 +79,8 @@ def open_side(ts,obs,limit,loads,protected,work,amps,*,continuous=False):
         if not feasible.any():
             continue
         costs = (sh.length(lines)/np.maximum(t.width,widths)).reshape(-1,3).sum(axis=1)
-        idx = int(np.argmin(np.where(feasible,costs,np.inf)))
+        scores = costs if rank is None else rank(t,options3,widths.reshape(-1,3),costs,feasible,work)
+        idx = int(np.argmin(np.where(feasible,scores,np.inf)))
         best = float(costs[idx])
         replacement = ([x._replace(width=float(w)) for x,w in zip(options3[idx],widths.reshape(-1,3)[idx])]
                        if best<squares([t]) else None)

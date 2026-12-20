@@ -62,9 +62,9 @@ def verify_pose(env,site,h,pose):
         require(point.distance(sh.Point(xy))<=h['tolerance_mm']+1e-8,'host polarity or position')
 
 
-def run_cases(m,field,contact,h,xy,aux,direct):
+def run_cases(m,field,contact,h,xy,aux,direct,network=None):
     try:
-        row = evaluate(m,field,contact,h,xy,aux,direct)
+        row = evaluate(m,field,contact,h,xy,aux,direct,network=network)
     except ArithmeticError as exc:
         return dict(flags=[str(exc)],cases=0)
     except ValueError as exc:
@@ -75,7 +75,7 @@ def run_cases(m,field,contact,h,xy,aux,direct):
     return row
 
 
-def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True):
+def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False):
     """One extraction and one contact reduction per physical geometry."""
     start = perf_counter()
     records = {k:read(d/(k+'.json')) for k in keys}
@@ -117,6 +117,8 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
         for i,h,(_,xy,pose) in placements:
             result['rows'].append(dict(key=k,host=i,pose=pose))
     for mode,order in [('fast',8),('control',16),('full',None)]:
+        if only_full and mode!='full':
+            continue
         if mode=='control' and not audit or mode=='full' and not all_modes:
             continue
         start = perf_counter()
@@ -127,11 +129,22 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
                 from broad15b import prepare_heat
                 prepare_heat(f)
         result[mode+'_setup'] = perf_counter()-start
-        for x in result['rows']:
+        # Keep a single host factor resident across compatible assignments.
+        # The direct path rebuilds its own matrix for each comparison.
+        shared = mode=='fast' and len(keys)>1 and route.get('intent',{}).get('portfolio')
+        last,network = None,None
+        work = sorted(result['rows'],key=lambda x:x['host']) if shared else result['rows']
+        for x in work:
             h = hosts[x['host']]
             xy = next(p[2][1] for p in placements if p[0]==x['host'])
             start = perf_counter()
-            x[mode] = run_cases(records[x['key']]['model'],f,contact,h,xy,aux,mode!='fast')
+            if shared and last!=x['host']:
+                from feedback16r import Network
+                network = Network(contact,h,xy)
+                last = x['host']
+            elif shared:
+                result['reused'] = result.get('reused',0)+1
+            x[mode] = run_cases(records[x['key']]['model'],f,contact,h,xy,aux,mode!='fast',network)
             x[mode+'_s'] = perf_counter()-start
         del f
     return result
@@ -157,15 +170,44 @@ def challengers(banks):
     return parents
 
 
-def attach(d,request,*,selection=1):
+def confirm(d,sites,hosts,banks):
+    """Recheck successive recommendations with one extraction per shared winner."""
+    while True:
+        pending = defaultdict(list)
+        for i,bank in enumerate(banks):
+            vals = {k:(x.get('full') or x['fast'])['v'] for k,x in bank.items()}
+            key = recommend({k:vals[k] for k in prune(vals)})
+            if key and 'full' not in bank[key]:
+                pending[key].append(i)
+        if not pending:
+            return
+        for key,ids in pending.items():
+            checks = group(d,[key],sites,[hosts[i] for i in ids],all_modes=True,only_full=True)['rows']
+            require(len(checks)==len(ids),'changed host fit during confirmation')
+            for x in checks:
+                bank = banks[ids[x['host']]]
+                require(bank[key]['pose']==x['pose'],'changed placement during confirmation')
+                if x['full']['flags']:
+                    del bank[key]
+                else:
+                    bank[key]['full'] = x['full']
+
+
+def attach(d,request,*,selection=1,limit=None):
     sites,hosts = prepare(request)
     result = read(d/'joint.json')
     groups = defaultdict(list)
-    for k in result['ranked']:
+    ranked = result['ranked']
+    if limit is not None:
+        from portfolio16v import choose
+        require(limit>0 and read(d/'policy.json')['evaluation']=='portfolio','invalid library request')
+        ranked = choose(d,result,limit)
+        save(d/'library.json',dict(keys=ranked,available=len(result['ranked'])))
+    for k in ranked:
         groups[result['records'][k]['layout']].append(k)
     banks = [{} for h in hosts]
     order = groups
-    if groups and all('loading' in result['records'][k] for k in result['ranked']):
+    if limit is None and groups and all('loading' in result['records'][k] for k in result['ranked']):
         from fusion16u import queue
         order = queue(d,result,groups)
     for name in order:
@@ -191,11 +233,13 @@ def attach(d,request,*,selection=1):
                     change['fits'].append(x['host'])
                     banks[x['host']][x['key']] = x
     save(d/'shoulders.json',siblings)
+    if read(d/'policy.json')['evaluation']=='portfolio':
+        confirm(d,sites,hosts,banks)
     report = []
     for i,bank in enumerate(banks):
-        front = prune({k:x['fast']['v'] for k,x in bank.items()})
+        front = prune({k:(x.get('full') or x['fast'])['v'] for k,x in bank.items()})
         while front:
-            key = recommend({k:bank[k]['fast']['v'] for k in front})
+            key = recommend({k:(bank[k].get('full') or bank[k]['fast'])['v'] for k in front})
             if bank[key].get('full'):
                 break
             check = group(d,[key],sites,[hosts[i]],all_modes=True)['rows'][0]['full']
@@ -216,7 +260,7 @@ def attach(d,request,*,selection=1):
             choices.append(dict(id=k,board=board['board'],pose=bank[k]['pose'],all_modes='full' in bank[k],metrics=(bank[k].get('full') or bank[k]['fast'])['metrics']))
         report.append(dict(status='research_candidates',recommended=key,alternatives=len(front)-1,
                            choices=choices,archive=f'host-{i}.json'))
-    return dict(hosts=report,release=False,assumed_sheet=hosts,
+    return dict(hosts=report,library_size=len(ranked),available=len(result['ranked']),release=False,assumed_sheet=hosts,
                 selection='Minimum worst normalized regret across the seven frontier axes.',
                 limitations='Steady periodic model. Resistive host sheet, fixed ambient, four thermal contacts. No RF or hardware signoff.')
 

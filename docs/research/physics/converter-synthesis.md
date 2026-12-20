@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.8](#m16o8-shared-search-and-host-verification) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.9](#m16o9-compact-libraries-on-unseen-hosts) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1474,6 +1474,48 @@ Order eight and the order-sixteen direct control took 13,907 and 30,431 worker s
 **TODO.** Compare coverage-first queues prospectively with interleaved timings. Trigger diverse starts on hosts missing coverage or objective extremes. Select a reusable library by marginal host coverage and volume instead of two isolated choices. Test loaded sensitivity estimates against signed child changes, improve current recovery at contacts and explore coupling-aware offsets after final growth. Validate controller substitution with more qualified devices. Expand to unseen briefs, connectors and measured hardware.
 
 [Evidence and comparisons](converter-m16o8-evidence.json) · [Loaded vectors](converter-m16o8-replay.json). Rows follow the M16o.7 format. Blind rows use a blind prefix and null time. The single-arm summary volume uses its own denominator. Use the attainment and ordered tables for cross-policy comparisons.
+
+## M16o.9. Compact libraries on unseen hosts
+
+**Decision.** Use the portfolio policy for reusable modules where a limited library must serve many possible hosts. Keep the default unchanged. M16o.5 led on trade-off breadth at equal compute. The experiment measures transfer to new board conditions within the original connector families. M16o.8's earlier exhaustive coverage numbers use a different workload.
+
+**Implementation.** The submodule still owns all physical decisions. One coverage-aware scheduler shares the field archive. It counts distinct copper on each projected host frontier and selectively regenerates independent placements for underserved hosts. It keeps loss-driven part search and refinement in the mix. When an edit fails and routing starts over, the replacement receives separate credit. The library selector greedily covers new hosts, then objective leaders, then additional normalized target volume using a common deterministic 256-point sequence. It penalizes repeated geometry on ties. Only native data and training-host estimates enter selection.
+
+The placement and routing proposal model considers signed capacitance sensitivities and the cost of enlarging the feedback loop. It compares softer keepouts against direct escapes and scores side growth using exposure to switch copper and sheet resistance. Intentional width changes remain available. A pickup-focused edit can leave a support group stationary. The full solver retains responsibility for signed magnetic and return coupling. At incomplete sections around contacts, integrate five-port flux on tilted cuts across the entire projected trace width using the rotated normal. Exclude uncovered cuts. These estimates steer proposals and do not replace the energy calculation.
+
+Compatible assignments can share one reduced host factor. Direct controls rebuild it. Multiple hosts recommending the same key share one all-mode extraction. Repeat if a full check disqualifies a candidate or changes the preferred key. The explicit library size limits native designs before host attachment. Host-specific widening alternatives can add entries afterward.
+
+**Development.** Six completed pilot iterations used a separate seed and voltages. Initial coverage-only selection lost 7.5 °C on the best buck-boost temperature. Giving native extremes priority after coverage restored that leader in the next pilot. One apparent tenfold pickup increase came from a failed cluster proposal and independent reseed. A different boost edit genuinely increased pickup despite a smaller projected loop. Allowing a stationary pose reduced that trial's increase from 771% to 6.2%. Pilot timings and completion order vary. The final schedule also counts nondominated layouts for restart allocation and limits optional keepout inflation near the launch.
+
+**Matched test.** Rerun all three policies in rotated order on three new seeds, two converters, four anchor arrangements per brief and ten training hosts per arrangement. Three workers, four compatible assignments per layout, 120 s search per boost and 150 s per buck-boost. Freeze eight keys per block before generating 240 unseen hosts with new obstructions, contact tolerances, sensitive paths, cooling, foil, feed, sink and slots. The controls use the earlier library rule of native loss and compromise per origin, backfilled from native ranks for duplicates. No loaded results enter library selection. All arms may widen balanced and low-loss finalists after attachment.
+
+Use the shortest measured verification time among the three arms separately in each block, totaling 7,079.31 worker seconds per arm. Charge selection, fitting, extraction, widening, the complete batch screen and each corresponding direct solve. Independent cold export checks, final all-mode checks and profiling are separate. Wall includes search drain and exports. Peak sampled RSS sums the search parent and workers. Matched volume uses common normalized seven-axis targets per host, with empty hosts contributing zero.
+
+| Measure | M16o.5 | M16o.8 | M16o.9 |
+|---|---:|---:|---:|
+| Assignments / layouts | 387 / 179 | 394 / 198 | 378 / 204 |
+| Search wall seconds | 1,047 | 1,061 | 1,043 |
+| Peak search MiB | 1,716 | 1,840 | 1,945 |
+| Matched boost hosts / 120 | 63 | 64 | 92 |
+| Matched buck-boost hosts / 120 | 61 | 74 | 76 |
+| Matched yield / 240 | 124 | 138 | 168 |
+| Matched mean volume | 34.23% | 30.67% | 29.97% |
+| Volume on 104 common hosts | 63.26% | 55.88% | 42.67% |
+| Uncapped yield / 240 | 124 | 138 | 171 |
+| Uncapped mean volume | 34.89% | 32.39% | 39.15% |
+| Uncapped verification worker seconds | 7,908 | 8,400 | 9,976 |
+
+All three uncapped yields were already attained before widening. Estimates are correlated within blocks. On the 53 common boost hosts, median best-efficiency M16o.9 designs achieved 96.83% and 55.2 mV ripple versus 97.28% and 102.2 mV for M16o.8. On 51 common buck-boost hosts, M16o.9 obtained 95.79%, 42.3 mV ripple and 17.70 mV internal pickup versus 95.99%, 62.0 mV and 11.68 mV. Breadth and signal integrity remain concerns.
+
+**Independent checks.** All 1,159 isolated eligibility decisions agreed with cold replay. M16o.9 retained 219 of 219 isolated direct frontier entries. M16o.8 missed none, M16o.5 missed one. Across 3,021 loaded placements there were zero feasibility switches and every order-sixteen direct frontier entry was recovered by order eight with no extras. M16o.9 alone covered 1,171 placements, 16,920 operating cases, 5,128 same-host pairs with zero sign changes over seven axes and 1,033 frontier entries including 697 at cutoff. Maximum errors on that arm were 0.102 µW loss, 1.61 nV ripple, 0.0000143 °C, 10.2 nA headroom, 0.068 nV internal pickup, 0.000000022° phase and 1.11 pV host disturbance. The six matched extremes agreed with all diffusion modes within 2.57e-11 W and 7.96e-9 °C. These checks share device models, mesh and host assumptions. No hardware correlation or production qualification.
+
+The portfolio screen took 2,759 worker seconds versus 5,945 for direct solves excluding shared work. Grouped final confirmation took 109.5 versus 167.8 s over 18 identical rechecks. All 48 selected portfolio keys had distinct geometry within their blocks, so the compatible-variant cache contributed no savings here. A separate two-assignment check on two hosts per topology agreed exactly with separate calls. The six-worker validation pool peaked at 3,353 MiB across arms.
+
+**Physical diagnostics.** Of 71 verified M16o.9 edits, 70 reduced copper loss, 69 total loss, 66 peak temperature and 52 internal pickup relative to the native parent. Seven kept the original pose. The audit counted 347 coupling-aware offset trials and 261 offsets in verified parent layouts. Only one distinct optional corridor competed and none won. Oblique integration recovered 2,001 of 45,308 power sections. 3,906 remained unknown. A uniform sheet regression checks normal projection, signed current covariance and refusal of incomplete cuts.
+
+**TODO.** Reduce repeated verification on well-served hosts to recover volume at fixed cost. Separate library selection benefit from generation with a crossed experiment. Improve magnetic and return-path prediction for divider moves and compare more than one optional corridor. Investigate the 121 mW copper loss in the boost efficiency winner and the 112 °C minimum-pickup buck-boost extreme. Verify transfer on new connector families and component pools.
+
+[Campaign evidence](converter-m16o9-evidence.json) · [Independent vectors](converter-m16o9-replay.json). Rows contain run, host index, key, cumulative charged seconds, reduced and direct flags, then reduced and direct minimization vectors. Host scores in evidence contain matched count, matched volume and unrestricted volume.
 
 ## M17. Independent acceptance and host handoff
 

@@ -94,7 +94,11 @@ def alternative(d,key):
     amps = dict(zip(ts,demand['section_A'],strict=True))
     limit = max(read(d/'input.json')['routing']['widths'] or WIDTHS)
     work = Counter()
-    shifted = open_side(ts,obs,limit,demand['loads'],protected,work,amps)
+    rank = None
+    if policy.get('evaluation')=='portfolio':
+        from portfolio16v import shoulder_score,physical
+        rank = shoulder_score(p,r['pos'],angles,ts,demand,physical(data)['electric'])
+    shifted = open_side(ts,obs,limit,demand['loads'],protected,work,amps,rank=rank)
     if ts==shifted:
         return dict(status='unchanged')
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}

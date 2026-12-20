@@ -153,7 +153,12 @@ def tighten(p,pos,angles,ts,vs,bus,demand,protected,ctx,predict,mode):
             break
     if not choices:
         return pos,angles,ts,vs,[]
-    _,trial,keys,delta = min(choices,key=lambda x:x[0])
+    cost,trial,keys,delta = min(choices,key=lambda x:x[0])
+    if mode==0 and ctx.get('corridor') and cost[0]>0:
+        # A pickup-focused proposal can leave the lands where they were
+        # and spend this trial on conductor geometry instead.
+        ctx['calls']['kept_pose'] += 1
+        return pos,angles,ts,vs,[]
     ctx['calls']['anchor_delta_mm'] = delta
     ctx['calls']['routed_groups'] = len(choices)
     return (*trial,keys)

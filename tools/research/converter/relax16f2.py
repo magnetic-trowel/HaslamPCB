@@ -10,7 +10,7 @@ from scipy.sparse.csgraph import dijkstra
 from evolve16d import Track,BOARD,guard,obstacle
 
 
-def sections(ts,field,rows,*,fractions=(.500001,),capture=None):
+def sections(ts,field,rows,*,fractions=(.500001,),capture=None,slopes=None):
     """RMS of the quasi-DC port solution across a transverse track cut.
 
     The first two loss channels are the mean sheet current density scaled
@@ -36,6 +36,16 @@ def sections(ts,field,rows,*,fractions=(.500001,),capture=None):
     half = unit[:,::-1]*[-.5,.5]*np.asarray([t.width for t in ts])[:,None]
     # Avoid coincident internal mesh edges on symmetric layouts.
     mid = a+np.repeat(fractions,count)[:,None]*(b-a)
+    width = np.array([t.width for t in ts])
+    if slopes is not None:
+        # Oblique sections around a contact must integrate flux along the
+        # rotated normal and remain inside the finite length of this track.
+        f = np.repeat(fractions,count)
+        span = np.minimum(f,1-f)*np.linalg.norm(b-a,axis=1)
+        offset = np.clip(np.repeat(slopes,count)*width/2,-span,span)
+        half += unit*offset[:,None]
+        width = 2*np.linalg.norm(half,axis=1)
+        unit = 2*half[:,::-1]*[1.,-1.]/width[:,None]
     cuts = sh.linestrings(np.stack((mid-half,mid+half),axis=1))
     i,j = tree.query(cuts,predicate='intersects')
     match = (nets[ids[j]]==np.asarray([t.net for t in ts])[i]) & (bottom[ids[j]]==np.asarray([t.layer for t in ts])[i])
@@ -47,12 +57,12 @@ def sections(ts,field,rows,*,fractions=(.500001,),capture=None):
     covered = np.bincount(i,weights=lengths,minlength=len(ts))
     if capture is not None:
         # Take one fully covered cut per edge, preserving the signed five-port map.
-        valid = np.abs(covered-np.array([t.width for t in ts]))<1e-4
+        valid = np.abs(covered-width)<1e-4
         pick = np.argmax(valid.reshape(-1,count),axis=0)*count+np.arange(count)
         ok = valid[pick]
         capture.update(ports=np.where(ok[:,None],coefs[pick],0.).tolist(),
                        covered=ok.tolist(),moments=moments.tolist())
-    samples = [float(v) if abs(c-t.width)<1e-4 else None for t,v,c in zip(ts,amps,covered)]
+    samples = [float(v) if abs(c-w)<1e-4 else None for w,v,c in zip(width,amps,covered)]
     if len(fractions)==1:
         return samples
     return [samples[i::count] for i in range(count)]

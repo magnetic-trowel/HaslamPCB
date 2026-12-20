@@ -57,8 +57,9 @@ class Network:
         return T[:len(cells)].reshape(contact.mesh.shape),T[len(cells):],float(B.max())
 
 
-def evaluate(m,f,contact,host,xy,aux,direct=False):
-    network = Network(contact,host,xy,direct)
+def evaluate(m,f,contact,host,xy,aux,direct=False,*,network=None):
+    if network is None:
+        network = Network(contact,host,xy,direct)
     field = dict(f,host_network=network,record_ports=True,record_moment=True)
     model = dict(m,lines=m['lines'][::-1]) if direct else m
     rows = simulate(model,field,[1.,1.25],direct,retry_transition=True)

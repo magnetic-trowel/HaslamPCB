@@ -14,9 +14,10 @@ ROLES = [('efficiency','Best minimum efficiency',-1),('max_C','Lowest peak tempe
          ('noise_V','Lowest internal pickup',1)]
 
 
-def leaders(root,arm='regrow'):
+def leaders(root,arm='regrow',*,jobs=None):
     runs = read(root/'loaded.json')['runs']
-    jobs = read(root/'manifest.json')
+    if jobs is None:
+        jobs = read(root/'manifest.json')
     result = {}
     for rail in ('boost','crossing'):
         candidates = []

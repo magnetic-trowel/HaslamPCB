@@ -259,12 +259,14 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         from module16q import Modules
         if any('cases' in site for site in sites):
             from regrow16r import Regrow as Modules
-        if evaluation in ('unified','adaptive_host','fusion'):
+        if evaluation in ('unified','adaptive_host','fusion','portfolio'):
             from unified16s import Unified as Modules
             if evaluation=='adaptive_host':
                 from adaptive16t import Adaptive as Modules
-            if evaluation=='fusion':
+            if evaluation in ('fusion','portfolio'):
                 from fusion16u import Fusion as Modules
+                if evaluation=='portfolio':
+                    from portfolio16v import Portfolio as Modules
         scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     elif evaluation!='legacy':
         if evaluation=='hybrid':
@@ -328,9 +330,9 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                                         seed,widths,pours,stacks))[-1]
                     if scheduler and decision['action']=='start':
                         task = scheduler.start(index,protected)
-                        if evaluation=='fusion':
+                        if evaluation in ('fusion','portfolio'):
                             decision['cell'] = scheduler.next_cell
-                    elif evaluation in ('unified','adaptive_host','fusion'):
+                    elif evaluation in ('unified','adaptive_host','fusion','portfolio'):
                         task = scheduler.edit(job,decision,protected)
                     elif level==10:
                         from islands16n import schedule_island
@@ -343,11 +345,15 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         i = decision['site']
                         site = sites[i]
                         demand = request[2].copy()
-                        if evaluation in ('unified','adaptive_host','fusion'):
+                        if evaluation in ('unified','adaptive_host','fusion','portfolio'):
                             demand.update(continuous=True,early=True,reserve_width=True,
                                           island=i,protected=sorted(protected),limit=max(widths))
-                        if evaluation=='fusion':
+                        if evaluation in ('fusion','portfolio'):
                             demand['fusion'] = True
+                            if evaluation=='portfolio':
+                                demand['portfolio'] = True
+                                if decision.get('plain'):
+                                    demand.update(continuous=False,early=False,reserve_width=False)
                             if decision.get('unshifted'):
                                 demand.update(early=False,reserve_width=False)
                         if evaluation=='adaptive_host' and decision['action']=='start' and not demand.get('graded'):
@@ -370,7 +376,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 if level>=5:
                     if not cross:
                         args += (level,)
-                        if evaluation=='fusion':
+                        if evaluation in ('fusion','portfolio'):
                             args += (sites,)
                     preferred = next((w for w in free if name in resident[w]),affinity.get(name))
                     worker = preferred if preferred in free else free[0]
@@ -406,6 +412,15 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     crosses.append(x)
                 else:
                     r,item,group = result
+                    if evaluation=='portfolio' and r and x['decision']['action']=='edit':
+                        actual = (r.get('mutation') or {}).get('method')
+                        if not r.get('parent'):
+                            x['decision'].update(action='start',reason='reseed',requested=x['strategy'])
+                            x['decision'].pop('parent_key',None)
+                            x.update(strategy='reseed',parent=None)
+                        elif actual and actual!=x['strategy']:
+                            x['decision']['requested'] = x['strategy']
+                            x['strategy'] = actual
                     ledger[name] = item
                     if r:
                         ident = (signature(r['model']),r['stack'],r['copper'],digest(r.get('angles',{})),x['model'])
@@ -420,7 +435,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     if name not in cache:
                         cache.append(name)
                         del cache[:-2]
-                    if evaluation=='fusion':
+                    if evaluation in ('fusion','portfolio'):
                         snapshot = next((v['resident_sha'] for v in group.values() if 'resident_sha' in v),[])
                         cache[:] = [k for k,b in layouts.items() if b['sha'] in snapshot]
                 for k,v in group.items():

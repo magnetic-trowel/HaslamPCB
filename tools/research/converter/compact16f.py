@@ -201,6 +201,11 @@ def connect(net,start,goals,obs,extra,cache,width=.2,ctx=None):
     if ctx:
         if ctx.get('level',0)>=8:
             from guide16l import straight
+            if ctx.get('corridor'):
+                from portfolio16v import corridor
+                path = corridor(net,start,goals,obs+extra,width,ctx)
+                if path is not None:
+                    return path
             line = straight(net,start,goals,obs+extra,width)
             if line is not None:
                 ctx['calls']['direct_fast'] += 1

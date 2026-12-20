@@ -416,6 +416,22 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         if ctx['level']>=9 and source.with_suffix('.local.npz').exists():
             from local16m import screen
             predict = screen(source,p,pos,angles,tracks,r['intent'],predict,ctx)
+        if r.get('corridor'):
+            from portfolio16v import loop_area
+            reference = loop_area(p,pos,angles,tracks)
+            ctx['corridor'] = r['intent'].get('sensitivity',{})
+            # Combine the signed local Maxwell change with a conservative
+            # exposure estimate when a move disrupts the old cancellation.
+            def predict(ts,xy,rot,base=predict):
+                hint = base(ts,xy,rot)
+                local = hint['noise_V']
+                geometry = hint.get('geometry_V',local)
+                hint['noise_V'] = max(abs(r['pickup']+x) for x in (local,geometry))-r['pickup']
+                if reference:
+                    ratio = loop_area(p,xy,rot,ts)/reference
+                    hint['sense_area_ratio'] = ratio
+                    hint['noise_V'] += r['induction']*max(0.,ratio-1)
+                return hint
         if method=='descent':
             from descent16m import optimize
             if ctx['level']==10:
@@ -434,7 +450,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         if method=='tighten':
             pos,angles,tracks,vias,moved = tighten(p,pos,angles,tracks,vias,bus,r['intent'],protected,
                                                     ctx,predict,r.get('target',0))
-            require(moved,'no movable support group')
+            require(moved or ctx['calls']['kept_pose'],'no movable support group')
     if ctx and method in ('shove','cluster'):
         if method=='cluster':
             ctx['coupled_clearance'] = r.get('coupled_clearance',False)
@@ -547,7 +563,11 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             tracks = grow(tracks)
         from shift16j import open_side
         current = ctx['amps'] if ctx else dict(zip(tracks_of(board),r['intent']['section_A'],strict=True))
-        tracks = open_side(tracks,obs,limit,loads,protected,extra,current,continuous=True)
+        rank = None
+        if r.get('corridor'):
+            from portfolio16v import shoulder_score
+            rank = shoulder_score(p,pos,angles,tracks_of(board),r['intent'],r['field_trade'])
+        tracks = open_side(tracks,obs,limit,loads,protected,extra,current,continuous=True,rank=rank)
         if ctx:
             ctx['calls'].update(extra)
     elif ctx and ctx['level']>=6 and method in ('shoulder','branch','flow','cluster','relieve'):

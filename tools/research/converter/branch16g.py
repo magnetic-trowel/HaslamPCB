@@ -87,8 +87,24 @@ def estimate(ts,field,rows,p,r,vs):
                     capture['ports'][i] = extra['ports'][j]
                     capture['covered'][i] = True
                     recovered += 1
+    oblique = 0
+    if capture is not None and r['intent'].get('portfolio') and r['intent'].get('fusion'):
+        missing = [i for i in gaps if not capture['covered'][i]]
+        if missing:
+            angled = {}
+            choices = [(f,s) for f in (.500001,.2,.8) for s in (-1.,-.4,.4,1.)]
+            cuts = sections([ts[i] for i in missing],field,rows,capture=angled,
+                            fractions=[f for f,s in choices],slopes=[s for f,s in choices])
+            for j,i in enumerate(missing):
+                if angled['covered'][j]:
+                    samples[i].extend(cuts[j])
+                    capture['ports'][i] = angled['ports'][j]
+                    capture['covered'][i] = True
+                    oblique += 1
     aux = divider_paths(p,r['pos'],r.get('angles',{}),ts,vs,r['model'])
     coverage = Counter()
+    if oblique:
+        coverage['oblique'] = oblique
     if recovered:
         coverage["recovered"] = recovered
     output = []
