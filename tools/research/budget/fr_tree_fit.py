@@ -7,7 +7,7 @@ prints "CAL pass items ms steps tree_nodes fill" every 50 connections (a calibra
 work: work mode (bounded first pass), free: no work budget. Segments of one pass are fitted, as seconds less
 FR_FILL_S x fill, to
     A  r' x work_scale(pins) x steps                 (main's form)
-    B  r x work_scale(pins) x steps + tau x nodes    (FR_STEP_SHARE_TREE = r / r', FR_TREE_S = tau x RATES / r')
+    B  r x work_scale(pins) x steps + tau x nodes    (FR_STEP_SHARE_TREE = r / RATES["fr_work"], FR_TREE_S = tau)
     C  a x steps + tau x nodes
 and printed with each board's actual / model per mode.
 

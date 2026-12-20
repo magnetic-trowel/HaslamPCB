@@ -316,11 +316,15 @@ FR_OPT_STEP = 5.0            # an optimizer search step in search steps of a rou
 #     seconds = r x work_scale(pins) x steps + tau x tree nodes        (pooled R^2 0.987)
 # against r' x work_scale(pins) x steps alone (R^2 0.681; per board actual/model 0.85-78). Per board and
 # mode the fit's actual/model is 0.66-1.26 (0.85-1.26 without the 988-pin board whose segments are
-# almost all tree work). The level stays main's: a step keeps FR_STEP_SHARE_TREE (r / r') of RATES["fr_work"]
-# x work_scale(pins), and a tree node costs FR_TREE_S, tau at the same ratio of the reference rate to this
-# host's r' (RATES["fr_work"] / 1.92e-6).
-FR_STEP_SHARE_TREE = 0.279   # r / r' = 5.35e-7 / 1.92e-6
-FR_TREE_S = 2.85e-7          # tau x RATES["fr_work"] / r' = 5.94e-8 x 9.2e-6 / 1.92e-6
+# almost all tree work). The fit's seconds are this host's, and a nominal second is a second of the idle reference
+# host (haslam.budget), so both terms are charged as fitted: a step costs r x work_scale(pins), FR_STEP_SHARE_TREE
+# (r / RATES["fr_work"]) of RATES["fr_work"] x work_scale(pins), and a tree node costs FR_TREE_S = tau. (Scaling both
+# by RATES["fr_work"] / r' instead, to keep the level of the steps-only charge, charged 4.8x the seconds Freerouting
+# ran: on the SparkFun XRP controller (663 pins, 6 layers) an 810 s first-route budget bought 144-202 CPU s and 1-3
+# passes, against 714-1000 CPU s by a build without tree metering; r' is a steps-only rate that misses the tree work
+# RATES["fr_work"] includes, not a host speed.)
+FR_STEP_SHARE_TREE = 0.0582  # r / RATES["fr_work"] = 5.35e-7 / 9.2e-6
+FR_TREE_S = 5.94e-8          # tau: seconds per tree node visited (fit above)
 FR_OPT_MAX_PASSES = 10       # work mode: the optimizer's pass cap (it otherwise stops on its improvement
                              # threshold, or on the wall-clock ceiling: not deterministic)
 _WORK_LINE = re.compile(r"(?:Auto-routing pass #\d+: \d+ search steps and|Optimizer work after pass #\d+:) "
