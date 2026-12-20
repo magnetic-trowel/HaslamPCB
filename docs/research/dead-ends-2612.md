@@ -5,8 +5,7 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate,
-neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -218,3 +217,98 @@ router current-width change (supply and return current laid at the neck width).
   rounds on a58fdb0; the same on #296's base is feat/plane-continuum a2688ab1). Host-only:
   the `planes-dev` scratch folder (refit.py, cont30.py, r2verdict.py, est_*.py).
 
+## 6. First-pass work shares by measured connection need (fork #21)
+
+**Lost on outcomes, then structurally inert (closed)**; experiments `frneed`, `frneed-jf`, `frneed2`, `frneed2-jf`,
+`frneed3`, `frneed3-jf`, `frneed4`, `frneed4-jf`, 2026-12-18..19. Fork PR magnetic-trowel/freerouting#21.
+
+**Setup**
+
+- **Why it was tried:** the fork's first-pass bound (#19, pinned 2f6c369) gives each connection an equal share of the
+  work left: the work left over the connections the pass has still to try.
+  - On fujinet the wide power nets (GND, VBUS, +5V, +3V3) spend their share in the class-width search. Their
+    need-width and neck retries, which run under the same bound, then run "out of time": GND 0/26 with 9 out of time.
+  - Fujinet route went from 1-2 to 9 unconnected with the bound.
+- **Design:** 8 boards (fujinet, eledes, acubesat, latentred, bluesatunsw usb-power, emberone, kintex-pcie,
+  retroverse-bigboy) x seeds 0-1, route and joint-fixed. The control is the stored frtree runs on fork 2f6c369 with
+  the same haslam (methods c314802f7ab0, dba187206ede). Only the fork changed.
+- **Physics:** Σu per valued module on evaluator 66583c57d3df (main 8fd72a3d).
+
+**v1 (8898f96): proportional shares from the mean work of routed connections**
+
+- **The rule** (`ConnectionNeed`, called from `AutoroutePassRunner` for each first-pass connection):
+  - A connection's expected need was the mean work of the routed connections of its net, else of its class, else of
+    all.
+  - While the expected need of the connections still to try fitted the work left, no connection was bounded.
+  - Otherwise the work left was shared in proportion to need.
+- **Result:**
+  - Fujinet route 9/9 -> 0/0.
+  - Route unconnected 1,722 -> 2,216 (4 better / 12 worse pairs).
+  - Joint-fixed unconnected 4,674 -> 5,504 (2 / 13 / 1 trade).
+  - Physics at equal opens: route 1.59 -> 1.87 (0 of 5 pairs lower); joint-fixed 1.51 -> 1.37 (3 of 3).
+- **Why it lost:** failed connections, the expensive ones, never entered the mean. The "fits" test fired early, and
+  blocked connections ran unbounded and spent the others' budget. On acubesat route, 101/70 -> 279/272 unconnected,
+  705 routed branches against 1,544 at the same charged work.
+
+**v2 (6a06f9f): every searched connection counts at the work it spent; no unbounded case**
+
+- **Result:**
+  - Route unconnected 1,722 -> 1,373, completion 0.939 -> 0.956, clearance 1 -> 0 errors, 11 / 5 pairs.
+    Fujinet 9/9 -> 6/6, acubesat 101/70 -> 55/42, retroverse 39/35 -> 13/11.
+  - Joint-fixed unconnected 4,674 -> 5,077, completion 0.821 -> 0.806, DRC errors 12 -> 17 (clearance 6 -> 8, mask
+    bridge 5 -> 7, plus 1 connection_width), 3 / 12 / 1 pairs.
+  - Physics: route 1.88 -> 1.90 overall and 1.71 -> 1.85 at equal opens; joint-fixed 1.83 -> 1.85 and 1.35 -> 1.35.
+- **Logs (latentred, joint-fixed):**
+  - Class-width starts were unchanged: 1,919 vs 1,923 and 1,823 vs 1,831.
+  - The mid-size power nets' need-width retries ran out of time more often: /2V5 34 -> 96 (neck-routed 32 -> 3),
+    PHY1 A1V0_VSC 25 -> 36.
+  - More connections also failed without a retry: 78 -> 152.
+  - With pure proportional shares, these power nets lost room to the roughly 1,080 always-failing GND connections.
+
+**v3 (486165d): equal share as a floor, extra only for nets above it, taken from the cheap nets' slack**
+
+- **The rule:**
+  - The extra comes from the slack of the cheap nets: the work they are expected to leave of the equal share. The
+    extra never exceeds that slack, so the remaining connections' expected work stays within the work left.
+  - A randomized test checks that no share falls below the equal share.
+- **Result** (cancelled at 14 of 32 runs): it acted only where an above-share net already had uncensored work above
+  the share.
+  - Fujinet route 9/9 -> 9/9; its need-width retry line was identical to control.
+  - Kintex route 7/4 -> 7/4, identical.
+  - Retroverse route 39/35 -> 58/41.
+
+**v4 (b2bf3bd): bound-hit connections treated as censored**
+
+- **The rule:** a bound-hit failure is valued at the mean uncensored work above its share, of its net, or of its
+  class when the net has none. Without such work there is no extra. Nets with only censored observations keep the
+  floor and take part in neither slack nor excess.
+- **Tests:** 1,000 always-failing GND connections keep the floor while mid-size power gets the slack. A bound-hit net
+  with class siblings above the share gets extra.
+- **Result** (cancelled at 12 of 32 runs): still a no-op on the target.
+  - Fujinet route and joint-fixed retry lines and Freerouting scores were identical to control (761.19403; 678.27527
+    and 810.94525).
+  - Fujinet joint-fixed 57/31 -> 57/31, kintex joint-fixed 33/29 -> 33/29.
+  - Only retroverse route moved: 39/35 -> 32/22.
+
+**Root cause: a bounded pass censors the evidence the estimator needs.**
+
+- In pass 1 every connection is bounded by its own share. An uncensored observation, one that ended without hitting
+  the bound, therefore always spent at most its share.
+- Uncensored work above a censored connection's share exists only when the equal share drifted up during the pass,
+  which is why retroverse moved.
+- The nets that hit the bound (fujinet's GND, VBUS, +5V, +3V3) also have cheap uncensored connections of their own
+  from class-width routing. Their pool never holds anything above the share, so they get exactly 2f6c369's equal
+  share.
+- Any rule that learns a connection's need from the same bounded pass can learn only "at least the share". v1 and v2
+  moved results only by taking room from other connections: blocked ones in v1, mid-size power nets in v2.
+
+**Closure**
+
+- **Reopen if:** need evidence from unbounded work reaches pass 1, as a cross-call need prior.
+  - haslam calls Freerouting several times per board. Freerouting would report each net's uncensored spent work from
+    its unbounded passes (pass 2 and later) or from a previous call.
+  - haslam would pass it into the next call as a per-net need, which the floor-plus-slack rule (v3/v4) could then use.
+  - Within one call, pass 2 is unbounded, but its evidence arrives after pass 1's shares are set.
+- **Code:** tag `dead-end/fr-share-by-need` in the fork (b2bf3bd: v4; its parents are v3 486165d, v2 6a06f9f and v1
+  8898f96, on branch haslam/first-pass-share-by-need, kept). Host-only: `~/haslam-baselines/experiments/frneed*/`
+  (PLAN.md, REPORT.md).
