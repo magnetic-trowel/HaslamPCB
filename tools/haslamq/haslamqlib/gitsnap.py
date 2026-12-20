@@ -10,7 +10,7 @@ import threading
 import time
 from contextlib import closing
 from urllib.parse import quote
-from .store import DB, jobdir
+from .store import DB, legacy_srcdir, srcdir
 
 
 GIT_TIMEOUT_S = 600   # longer is stuck (a hung mount): the command fails rather than hold its caller (a staging slot) for good
@@ -130,7 +130,10 @@ def drop_worktree(j, wait=True):
     global _thread
     if not (j["sha"] and j["root"]):
         return
-    src = os.path.join(jobdir(j["id"]), "src")
+    old = legacy_srcdir(j["id"])
+    if os.path.lexists(old):          # checked out by a daemon from before srcdir: removed with the new one
+        _remove(j["root"], old)
+    src = srcdir(j["id"])
     if wait:
         with _lock:
             ev = _pending.get(src)

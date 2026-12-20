@@ -527,6 +527,21 @@ def scratchdir(cfg, jid):
     return os.path.join(scratch_root(cfg), str(jid))
 
 
+def srcdir(jid, cfg=None):
+    """Where a snapshot job's checkout goes: on local disk, beside the scratch root. Under the network home
+    (jobs/<id>/src, before) one checkout of an 87 MB tree took 36 s and its removal 18 s (3.7 s and 2 s on local
+    disk), and with snapshot_staging checkouts at once, 20-second jobs started one every 4-9 s on an idle host."""
+    root = os.path.dirname(scratch_root(cfg or config()).rstrip("/"))
+    d = os.path.join(root, "haslamq-src")
+    os.makedirs(d, 0o700, exist_ok=True)
+    return os.path.join(d, str(jid))
+
+
+def legacy_srcdir(jid):
+    """Where checkouts went before srcdir: removed too, for jobs a daemon of that time started."""
+    return os.path.join(jobdir(jid), "src")
+
+
 def drop_scratch(cfg, jid):
     import shutil
     shutil.rmtree(scratchdir(cfg, jid), ignore_errors=True)
