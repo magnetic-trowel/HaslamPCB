@@ -880,10 +880,16 @@ def _decap_nearest(ctx, pool, Struct, decaps=(), groups=()):
         budget = float(np.median([v[2] for _, _, v in cl]))
         alloc = PR.Belief(budget, 'nH', f'median per-pin budget of the {len(cl)} load pin cluster(s) on {rail}'
                           + (f' in {grp[0]}' if grp else '') + ' (nearest-load decap)')
-        out.append(Struct(id=f'decap:{rail}:{bv.parts[i].ref}:nearest', kind='decap', conf=conf, alloc=alloc,
-                          comps=[NearestLoopComp(loops)], reduce='single', labels=[bv.parts[i].ref],
+        # the capacitor's pads and every candidate load pin cluster (uuids, pad numbers), so the routed physics
+        # (critical_recheck.nearest_value) measures the same loop on copper
+        loads = [dict(ic=bv.parts[ic].uuid, pins=[bv.parts[ic].pad_num[k] for k in ks],
+                      ground_pins=[bv.parts[ic].pad_num[k] for k in gp], ground=gnd) for ic, ks, (gp, gnd, _) in cl]
+        cp = bv.parts[i]
+        out.append(Struct(id=f'decap:{rail}:{cp.ref}:nearest', kind='decap', conf=conf, alloc=alloc,
+                          comps=[NearestLoopComp(loops)], reduce='single', labels=[cp.ref],
                           info=dict(rail=rail, nearest=True, candidates=len(loops), function='load',
-                                    pairing='nearest_load', rail_group=grp[0] if grp else None, _careful=True)))
+                                    pairing='nearest_load', rail_group=grp[0] if grp else None, _careful=True,
+                                    cap=cp.uuid, cap_pads=[cp.pad_num[kr[0]], cp.pad_num[kg[0]]], loads=loads)))
     return out
 
 

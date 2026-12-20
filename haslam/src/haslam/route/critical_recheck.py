@@ -15,7 +15,11 @@ whoever routed it (us, the bridge, a human), with the module stage's models
 - each strip's reference plane is the nearest layer whose refilled copper (any net: every
   plane images the current) lies under it, so tracks of other nets that cut a plane, or
   antipads that perforate it, raise the loop exactly where they are; pieces on the ground
-  plane itself are its image current and drop out.
+  plane itself are its image current and drop out;
+- a decap loop's plane is the nearest ground fill that meets its capacitor's ground pad (a
+  through-hole pad's centre is its drill), and its return between two pads that both join
+  that fill is the image current there; capacitors the brief gives to no one load are measured
+  as the place terms price them, to the nearest load's power pins (`nearest_value`).
 
 `recheck(board, brief, stage)` compares each module's utilization with its value at the
 module stage (`stage`: {module id: u}); a module whose u grew by more than `rise`
@@ -88,9 +92,41 @@ class RoutedBoard:
         self.gnd = {n for n, r in nets.items() if (r or {}).get("role") == "ground"}
         self._graphs = {}
         self._pads = {}
+        self._drill = {}
+        self.assumed = set()          # values the board does not give, estimated (board_physics: '_assumed')
         self._planes = None
         self.thickness = self.z[self.cu[-1]] if self.cu else 1.6
         self.er = (self.board.stackup.er or [ER_DEFAULT])[0] if self.board.stackup else ER_DEFAULT
+
+    # ---- vias
+    def via_drill(self, net=None):
+        """Drill (mm) of the via a connection of `net` uses: the median of the board's vias on the net, else its
+        net class's via drill, else the median of all the board's vias, else the JLCPCB standard via for the
+        layer count (haslam.route.fab, recorded in self.assumed). The barrel's length is the stackup's layer
+        separation; a stackup the board does not give (KiCad's default over its thickness) is recorded too."""
+        key = net or ""
+        if key in self._drill:
+            return self._drill[key]
+        b = self.board
+        if b.stackup is None or getattr(b.stackup, "source", "file") != "file":
+            self.assumed.add(f"layer separation: KiCad's default stackup over {self.thickness:g} mm "
+                             "(the board gives none)")
+        ds = sorted(v.drill for v in b.vias if v.net == net and v.drill > 0)
+        if not ds and net and b.rules is not None:
+            nc = (getattr(b.rules, "netclasses", {}) or {}).get(getattr((b.nets or {}).get(net), "netclass", None)
+                                                                  or "Default")
+            if nc is not None and nc.via_drill:
+                ds = [nc.via_drill]
+        if not ds:
+            ds = sorted(v.drill for v in b.vias if v.drill > 0)
+        if ds:
+            d = ds[len(ds) // 2]
+        else:
+            from .fab import PROFILES, classes
+            d = classes(PROFILES["jlcpcb"], len(self.cu))[0][1]["via"][1]
+            self.assumed.add(f"via drill {d:g} mm: JLCPCB standard (the board has no vias or via rules)")
+        self._drill[key] = d
+        return d
 
     # ---- pads
     def pads(self, net):
@@ -221,6 +257,27 @@ def hop_pieces(rb, net, ta, tb):
     return out
 
 
+def _free_verticals(V):
+    """Partial inductance (nH) of vertical pieces (x, y, z0, z1, r) in free space: self terms and the mutuals of
+    the pairs that overlap in z (fastloop._vertical_terms without the plane images)."""
+    import haslam.physics.fastloop as FL
+    L = 0.0
+    for a, (xa, ya, za0, za1, ra) in enumerate(V):
+        la = abs(za1 - za0)
+        if la < 1e-12:
+            continue
+        sa = 1.0 if za1 > za0 else -1.0
+        L += FL.m_self(la, ra)
+        for xb, yb, zb0, zb1, rb_ in V[a + 1:]:
+            lb = abs(zb1 - zb0)
+            if lb < 1e-12:
+                continue
+            sb = 1.0 if zb1 > zb0 else -1.0
+            d = max(math.hypot(xa - xb, ya - yb), ra, rb_)
+            L += 2.0 * sa * sb * FL.m_par(la, lb, min(zb0, zb1) - min(za0, za1), d)
+    return L
+
+
 class LoopBuilder:
     """Builds critical_physics.Loop from terminals and hop paths on a RoutedBoard, with each
     strip's own plane height (see the module docstring)."""
@@ -231,6 +288,7 @@ class LoopBuilder:
         self.gl = gnd_layer           # the ground plane's layer (pieces on it are the image)
         self.lp = Loop()
         self.open = 0
+        self.vfree = []               # vias without a plane: (x, y, z0, z1, r) in board z
 
     def h(self, layer, a, b):
         return self.rb.strip_h(layer, a, b)
@@ -241,24 +299,50 @@ class LoopBuilder:
             return INF
         return abs(self.rb.z[layer] - self.rb.z[self.gl])
 
+    def via(self, x, y, la, lb, net, el="A"):
+        """A via of `net` from layer la to lb at (x, y): its barrel (the board's via drill for the net,
+        RoutedBoard.via_drill) as a vertical piece over the ground plane, or, without a plane, as a free vertical
+        whose partial inductance adds to the planar loop's (a vertical and a horizontal filament have none)."""
+        if la == lb or la not in self.rb.z or lb not in self.rb.z:
+            return
+        r = 0.5 * self.rb.via_drill(net)
+        za, zb = self.hz(la), self.hz(lb)
+        if za != INF and zb != INF:
+            self.lp.vert(x, y, za, zb, r, el)
+        elif el == "A":
+            self.vfree.append((x, y, self.rb.z[la], self.rb.z[lb], r))
+
     def hop(self, pieces, ta, tb, el="A"):
         if pieces is None:
+            # unrouted: a straight strip on ta's layer, and where the terminals share no layer the via the missing
+            # copper needs to reach tb's layer, so an open hop never reads cheaper than the routed one would
             self.open += 1
-            h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
+            la = ta["layers"][0]
+            h = self.rb.strip_h(la, (ta["x"], ta["y"]), (tb["x"], tb["y"]))
             self.lp.strip((ta["x"], ta["y"]), (tb["x"], tb["y"]), max(min(ta["width"], tb["width"]), 0.25), h, el)
+            if la not in tb["layers"] and la in self.rb.z:
+                lb = min((l for l in tb["layers"] if l in self.rb.z), key=lambda l: abs(self.rb.z[l] - self.rb.z[la]),
+                         default=None)
+                if lb is not None:
+                    self.via(tb["x"], tb["y"], la, lb, ta.get("net"), el)
             return
         for pc in pieces:
             if pc[0] == "via":
                 _, la, lb, x, y = pc
-                za, zb = self.hz(la), self.hz(lb)
-                if za != INF and zb != INF:
-                    self.lp.vert(x, y, za, zb, 0.15, el)
+                self.via(x, y, la, lb, ta.get("net"), el)
                 continue
             kind, l, a, c, w = pc
             if l == self.gl:
                 continue                      # on the ground plane: the image current
             h = self.h(l, a, c)
             self.lp.strip(a, c, w, h, el)
+
+    def value(self):
+        """The loop's inductance (nH): the Loop's, plus the free verticals' partial inductance (no plane)."""
+        v = self.lp.value()
+        if self.vfree and v is not None:
+            v += _free_verticals(self.vfree)
+        return v
 
     def body(self, ta, tb, zb, w, el="A"):
         h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
@@ -383,7 +467,7 @@ def _cell_loop(rb, T, nets=None):
     pts = [(t["x"], t["y"]) for t in T] + [p for H, _ in lb.lp.el.values() for h in H for p in (h[:2], h[2:4])]
     region = shapely.MultiPoint(pts).convex_hull.buffer(0.5)
     cover = plane_cover(rb, gl, region, nets)
-    return lb.lp.value(), dict(open_hops=lb.open, gnd_layer=gl,
+    return lb.value(), dict(open_hops=lb.open, gnd_layer=gl,
                                plane_cover=round(cover, 4) if cover is not None else None)
 
 
@@ -425,8 +509,8 @@ def decap_values(rb, s, structs=(), fallback=None):
 
 
 def decap_pairs(rb, s):
-    """[(pin, cap uuid, routed loop nH)] of a decap structure, and extra (open hops)."""
-    from .critical_modules import GND_RE
+    """[(pin, cap uuid, routed loop nH)] of a decap structure, and extra (open hops). Only the capacitors the
+    structure owns (caps_p >= 0.5); the place terms price the others as nearest-load structures (nearest_value)."""
     ic = s.get("ic")
     rail = s.get("rail")
     gnet = s.get("ground")
@@ -458,50 +542,129 @@ def decap_pairs(rb, s):
             if best is None or d < best[0]:
                 best = (d, p)
         pairs.append((best[1] if best is not None else pins[0], c))
-    vals = {}
     out = []
     opens = 0
+    gpins = [str(x) for x in s.get("ground_pins") or []]
     for pin, cap in pairs:
-        fc = rb.fp.get(cap)
-        if fc is None:
+        v, op = pair_loop(rb, ic, [pin], cap, rail, gnet, gpins)
+        if v is None:
             continue
-        tp = rb.terminal(ic, [pin])
-        rp = next((p.number for p in fc.pads if p.net == rail), None)
-        gp = next((p.number for p in fc.pads if p.net and p.net != rail and (p.net == gnet or p.net in rb.gnd
-                                                                              or GND_RE.search(p.net))), None)
-        if tp is None or rp is None or gp is None:
-            continue
-        tr, tg = rb.terminal(cap, [rp]), rb.terminal(cap, [gp])
-        gpins = [str(x) for x in s.get("ground_pins") or []] or \
-            [p.number for p in fic.pads if p.net and (p.net == tg["net"])]
-        tG = None
-        for g in gpins:
-            t = rb.terminal(ic, [g])
-            if t is not None and (tG is None or math.dist((t["x"], t["y"]), (tp["x"], tp["y"])) <
-                                  math.dist((tG["x"], tG["y"]), (tp["x"], tp["y"]))):
-                tG = t
-        side = fc.side
-        layer = rb.cu[0] if side == "F" else rb.cu[-1]
-        gl = _gnd_layer(rb, layer, tg["x"], tg["y"])
-        lb = LoopBuilder(rb, layer, gl)
-        lb.hop(hop_pieces(rb, rail, tp, tr), tp, tr)
-        lb.body(tr, tg, body_z(fc.lib_id, fc.value), max(min(tr["width"], tg["width"]), 0.2))
-        if tG is not None:
-            lb.hop(hop_pieces(rb, tg["net"], tg, tG), tg, tG)
-            lb.body(tG, tp, body_z(fic.lib_id, fic.value), 0.3 if len(fic.pads) > 4 else 0.5)
-        else:
-            # no return pin (inductor, diode, connector): the return closes under the
-            # power pin, straight back over the plane
-            h = rb.strip_h(layer, (tg["x"], tg["y"]), (tp["x"], tp["y"]))
-            lb.lp.strip((tg["x"], tg["y"]), (tp["x"], tp["y"]), 0.5, h)
-        opens += lb.open
-        v = lb.lp.value()
-        vals.setdefault(pin, []).append(v)
+        opens += op
         out.append((pin, cap, v))
     ok = [x for x in out if x[2] > 1e-9 and math.isfinite(x[2])]
     if not ok:
-        return [], dict(note="no pairs" if not vals else "degenerate loops (all copper on the plane layer)")
+        return [], dict(note="no pairs" if not out else "degenerate loops (all copper on the plane layer)")
     return ok, dict(open_hops=opens)
+
+
+def _plane_layer(rb, layer, t):
+    """The ground plane layer under terminal t (decap loops): the nearest layer other than `layer` whose ground fill
+    touches t's pad copper, else (_gnd_layer) the one with fill under its centre. A through-hole pad's centre is its
+    drill, which no fill covers, and the plane meets the pad only at its thermal spokes or around its antipad: tested
+    at the centre, a through-hole capacitor had no plane under it and its loop was measured in free space."""
+    best = None
+    if rb.fills is not None and t.get("geom") is not None:
+        for g in rb.gnd:
+            for l, polys in (rb.fills.get(g) or {}).items():
+                if l == layer or l not in rb.z or not polys:
+                    continue
+                d = abs(rb.z[l] - rb.z[layer])
+                if (best is None or d < best[0]) and any(p.intersects(t["geom"]) for p in polys):
+                    best = (d, l)
+    return best[1] if best else _gnd_layer(rb, layer, t["x"], t["y"])
+
+
+def _in_plane(rb, gl, net, ta, tb):
+    """Whether the return between terminals ta and tb (both on net) is the image current in the plane layer gl: both
+    terminals have copper on gl and one fill piece of the net there touches both. The HF return then flows in that
+    plane under the forward path, whatever layer the least-length path through the net's copper takes (through-hole
+    pads join every layer's pour)."""
+    if gl is None or rb.fills is None or gl not in ta["layers"] or gl not in tb["layers"]:
+        return False
+    return any(p.intersects(ta["geom"]) and p.intersects(tb["geom"]) for p in (rb.fills.get(net) or {}).get(gl) or [])
+
+
+def pair_loop(rb, ic, pins, cap, rail, gnet=None, gpins=()):
+    """Routed loop (nH) of one capacitor and one power-pin cluster of a load: power pin(s) -> cap rail pad
+    (the rail's copper), the cap's body, cap ground pad -> the load's return pin nearest the power pin (the
+    ground's copper, or the plane under them as image current), the load's body. Returns (nH, open hops), or
+    (None, 0) when a terminal is missing."""
+    from .critical_modules import GND_RE
+    fic, fc = rb.fp.get(ic), rb.fp.get(cap)
+    if fic is None or fc is None:
+        return None, 0
+    tp = rb.terminal(ic, [str(p) for p in pins])
+    rp = next((p.number for p in fc.pads if p.net == rail), None)
+    gp = next((p.number for p in fc.pads if p.net and p.net != rail and (p.net == gnet or p.net in rb.gnd
+                                                                          or GND_RE.search(p.net))), None)
+    if tp is None or rp is None or gp is None:
+        return None, 0
+    tr, tg = rb.terminal(cap, [rp]), rb.terminal(cap, [gp])
+    gpins = [str(x) for x in gpins or ()] or [p.number for p in fic.pads if p.net and (p.net == tg["net"])]
+    tG = None
+    for g in gpins:
+        t = rb.terminal(ic, [g])
+        if t is not None and (tG is None or math.dist((t["x"], t["y"]), (tp["x"], tp["y"])) <
+                              math.dist((tG["x"], tG["y"]), (tp["x"], tp["y"]))):
+            tG = t
+    layer = rb.cu[0] if fc.side == "F" else rb.cu[-1]
+    gl = _plane_layer(rb, layer, tg)
+    lb = LoopBuilder(rb, layer, gl)
+    lb.hop(hop_pieces(rb, rail, tp, tr), tp, tr)
+    # a part body between pads whose own clearances perforate the plane under it (through-hole pads: drill,
+    # antipad, thermal gap): it still runs over that plane, at its layer's height above it
+    hb = rb.strip_h(tr["layers"][0], (tr["x"], tr["y"]), (tg["x"], tg["y"]))
+    if hb == INF and gl is not None:
+        hb = lb.hz(layer)
+    lb.lp.body((tr["x"], tr["y"]), (tg["x"], tg["y"]), hb, body_z(fc.lib_id, fc.value),
+               max(min(tr["width"], tg["width"]), 0.2))
+    if tG is not None:
+        if not _in_plane(rb, gl, tg["net"], tg, tG):
+            lb.hop(hop_pieces(rb, tg["net"], tg, tG), tg, tG)
+        hi = rb.strip_h(tG["layers"][0], (tG["x"], tG["y"]), (tp["x"], tp["y"]))
+        if hi == INF and gl is not None:
+            hi = lb.hz(rb.cu[0] if fic.side == "F" else rb.cu[-1])
+        lb.lp.body((tG["x"], tG["y"]), (tp["x"], tp["y"]), hi, body_z(fic.lib_id, fic.value),
+                   0.3 if len(fic.pads) > 4 else 0.5)
+    elif gl is None:
+        # no return pin (inductor, diode, connector, a split-supply op-amp) and no plane: the return closes
+        # under the power pin, straight back
+        h = rb.strip_h(layer, (tg["x"], tg["y"]), (tp["x"], tp["y"]))
+        lb.lp.strip((tg["x"], tg["y"]), (tp["x"], tp["y"]), 0.5, h)
+    # else: no return pin over a plane: the return is the plane's image current under the strips (a strip
+    # back along them at the same height cancelled the forward path: an in-line capacitor's loop read <= 0)
+    v = lb.value()
+    return v, lb.open
+
+
+def nearest_value(rb, st):
+    """Routed loop (nH) of a nearest-load capacitor structure of the place terms (haslam.physics.build._decap_nearest:
+    a capacitor the brief gives to no one load, info cap/cap_pads/loads): its loop to the load pin cluster whose power
+    pins are nearest its rail pad at the board's poses, as NearestLoopComp picks it. Returns (value, extra)."""
+    info = st.info or {}
+    cap, rail = info.get("cap"), info.get("rail")
+    fc = rb.fp.get(cap)
+    if fc is None or not info.get("loads"):
+        return None, dict(note="capacitor or loads not found")
+    tr = rb.terminal(cap, [(info.get("cap_pads") or [None])[0]])
+    if tr is None:
+        return None, dict(note="capacitor rail pad not found")
+    best = None
+    for ld in info["loads"]:
+        tp = rb.terminal(ld["ic"], ld["pins"])
+        if tp is None:
+            continue
+        d = math.dist((tp["x"], tp["y"]), (tr["x"], tr["y"]))
+        if best is None or d < best[0]:
+            best = (d, ld)
+    if best is None:
+        return None, dict(note="no load found")
+    ld = best[1]
+    v, op = pair_loop(rb, ld["ic"], ld["pins"], cap, rail, ld.get("ground"), ld.get("ground_pins"))
+    ref = rb.fp[ld["ic"]].ref if ld["ic"] in rb.fp else None
+    if v is None or not math.isfinite(v) or v <= 1e-9:
+        return None, dict(note="degenerate loop", load=ref)
+    return v, dict(open_hops=op, load=ref, pins=list(ld["pins"]))
 
 
 def crystal_value(rb, s):
@@ -647,9 +810,22 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
     out = {}
     loops = {}
     actx = _AllocCtx(rb, brief, terms)
+    # capacitors the place terms give to whichever load they sit next to (unowned, rail groups, low ownership): one
+    # structure each (decap:<rail>:<ref>:nearest), measured as such; a brief decap whose every capacitor is one of
+    # them has no structure of its own in the place terms, so it is not a module here either (it was counted as a
+    # module without a value: missing). out['_pooled'] lists those, with the structures that price their caps.
+    near = [st for st in getattr(terms, "structs", None) or () if st.kind == "decap" and (st.info or {}).get("nearest")
+            and (st.info or {}).get("cap")] if "decap" in kinds else []
+    by_cap = {st.info["cap"]: st.id for st in near}
+    pooled = {}
     for m in modules_from_brief(brief, kinds):
         if window is not None and not _in_window(rb, m, window):
             continue
+        if m.kind == "decap" and by_cap and not place_structs(terms, m.id):
+            caps = [c for c in (m.spec.get("hf_caps") or m.spec.get("caps") or []) if c in rb.fp]
+            if caps and all(c in by_cap for c in caps):
+                pooled[m.id] = sorted({by_cap[c] for c in caps})
+                continue
         fn = VALUES.get(m.kind)
         if fn is None and m.kind != "decap":
             out[m.id] = dict(kind=m.kind, error=f"no routed value for kind {m.kind!r}")
@@ -673,6 +849,27 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
         a = a or allocation(actx, m)
         out[m.id] = dict(kind=m.kind, value=round(v, 4), unit=a.unit, alloc=round(a.value, 4),
                          u=round(v / a.value, 4) if a.value > 0 else None, **extra)
+    for st in near:
+        if window is not None and not _in_window(rb, _Members([st.info["cap"]] + [ld["ic"] for ld in st.info["loads"]]),
+                                                 window):
+            continue
+        try:
+            v, extra = nearest_value(rb, st)
+        except Exception as e:  # noqa: BLE001
+            out[st.id] = dict(kind="decap", error=f"{type(e).__name__}: {e}")
+            continue
+        if v is None:
+            out[st.id] = dict(kind="decap", **extra)
+            continue
+        ref = rb.fp[st.info["cap"]].ref
+        loops[ref] = min(loops.get(ref, INF), v)
+        a = st.alloc
+        out[st.id] = dict(kind="decap", value=round(v, 4), unit=a.unit, alloc=round(a.value, 4),
+                          u=round(v / a.value, 4) if a.value > 0 else None, pairing="nearest_load", **extra)
+    if pooled:
+        out["_pooled"] = pooled
+    if rb.assumed:
+        out["_assumed"] = sorted(rb.assumed)
     if rails:
         out["_rails"] = rail_drops(rb, brief)
     if pdn:
@@ -684,8 +881,15 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
     return out
 
 
+class _Members:
+    """A module's member parts, for _in_window."""
+
+    def __init__(self, parts):
+        self.parts = parts
+
+
 class _AllocCtx:
-    """What critical_modules.allocation needs: volts, npins, terms."""
+    """What critical_modules.allocation needs: volts, rail_volts, npins, terms."""
 
     def __init__(self, rb, brief, terms):
         self.rb, self.terms = rb, terms
@@ -694,6 +898,10 @@ class _AllocCtx:
     def volts(self, net):
         from .critical_modules import Ctx
         return Ctx.volts(self, net)
+
+    def rail_volts(self, net, what=""):
+        from .critical_modules import Ctx
+        return Ctx.rail_volts(self, net, what)
 
     def npins(self, u):
         from .critical_modules import pin_count

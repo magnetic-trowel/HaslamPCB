@@ -416,7 +416,8 @@ def cmd_dispatch(a):
     each and exit (0); 2 after --timeout with nothing to send. Meant for one small relay session that runs this in
     the background and sends each block to its session: then no session waits or polls on its own. Wakes a session
     for the first failure in a campaign, its --every % mark, its end, an urgent note, or its last job finishing.
-    Blocks look like `=== to: NAME (session ID)` ... `=== end`."""
+    Blocks look like `=== to: NAME (session ID)` ... `=== end`; NAME is the name SendMessage reaches the session by
+    (S.address), else its haslamq label when it is not running here."""
     with open(DISPATCH_LOCK, "a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -463,7 +464,7 @@ def dispatch_loop(a):
                 blocks.append((sid, lines))
         if blocks:
             for sid, lines in blocks:
-                print(f"=== to: {S.label(c, sid)} (session {sid})")
+                print(f"=== to: {S.address(sid) or S.label(c, sid)} (session {sid})")
                 print("haslamq: news about your jobs (from the dispatcher; no reply needed).")
                 print("\n".join(lines))
                 print("You will be messaged again at a campaign's next failure, its 25% mark or its end: "

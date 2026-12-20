@@ -168,32 +168,48 @@ def test_exp_create_with_reuse_runs_counts_only_the_runs_to_make(monkeypatch, st
     assert "(1 method-runs on 1 boards" in capsys.readouterr().out      # attempt 0 is stored; attempt 1 is to make
 
 
+MAIN, FORK = "t" * 40, "f0f0f0f"
+
+
 def _sprint(monkeypatch, store, plan=True, **kw):
-    """cmd_sprint against a stored control of two methods, the store's writers recorded instead of run."""
+    """cmd_sprint with origin/main at MAIN pinning fork FORK, the store's writers recorded instead of run. The control
+    registers as br (bridge), st (staged) or, from --control-method hy, hy2; the first arm as `new`."""
     calls = {}
-    tag = "t" * 40
-    ctl = dict(br=dict(id="br", name="control bridge", recipe=dict(kind="route", params=dict(timeout_s="3600"), environment=dict(kicad_threads=2),
-                                                                  runner=dict(template="cp numba-default-ttttttt numba; haslam route"))),
-               st=dict(id="st", name="control staged", recipe=dict(kind="joint-fixed", params={}, environment=dict(kicad_threads=2),
-                                                                  runner=dict(template="haslam joint"))),
+    fr = f"$HOME/.cache/haslambench/haslam-freerouting-fork-{FORK}/bin/freerouting"
+    ctl = dict(br=dict(id="br", name="control bridge", code=dict(haslam=dict(commit=MAIN)),
+                       recipe=dict(kind="route", params=dict(timeout_s="3600"), environment=dict(kicad_threads=2),
+                                   runner=dict(type="command", template=f"cp numba-default-ttttttt numba; F={fr} haslam route"))),
+               st=dict(id="st", name="control staged", code=dict(haslam=dict(commit=MAIN)),
+                       recipe=dict(kind="joint-fixed", params={}, environment=dict(kicad_threads=2),
+                                   runner=dict(type="command", template="haslam joint"))),
                hy=dict(id="hy", name="stored hybrid", code=dict(haslam=dict(commit="h" * 40)),
                        recipe=dict(kind="route", params=dict(timeout_s="3600", parallel="8"), environment=dict(kicad_threads=2),
-                                   runner=dict(template="cp numba-default-hhhhhhh numba; haslam route --set first_router=tracemaker"))))
+                                   runner=dict(type="command", template="cp numba-default-hhhhhhh numba; F=$HOME/.cache/haslambench/"
+                                               "haslam-freerouting-fork-37b1a8b/bin/freerouting haslam route --set first_router=tracemaker"))))
     if "control_code" in kw:
         ctl["br"]["code"] = kw.pop("control_code")
+    ctl["hy2"] = dict(ctl["hy"], id="hy2")   # the hybrid registered at main
     monkeypatch.setattr(K, "exp_dir", lambda n: store / "experiments" / n)
-    monkeypatch.setattr(K, "load_exp", lambda n: dict(name=n, attempts=2, harness=dict(commit=tag),
-                                                      methods=[dict(id="br"), dict(id="st"), dict(id="hy")]))
     monkeypatch.setattr(K, "find_method", lambda k: ctl[k])
     monkeypatch.setattr(K, "main_repo", lambda: "/repo")
-    on_tag = kw.pop("on_tag", True)
+    monkeypatch.setattr(K, "main_commit", lambda repo: MAIN)
+    forks = kw.pop("forks", {})        # commit -> the fork its bench/freerouting.ref names (default FORK)
+    monkeypatch.setattr(K, "fork_pin", lambda repo, c: forks.get(c, FORK))
+    on_main = kw.pop("on_main", True)
 
     def git(repo, *a):
-        if a[0] == "merge-base" and not on_tag:
+        if a[0] == "merge-base" and not on_main:
             raise K.subprocess.CalledProcessError(1, "git merge-base")
-        return "2 files changed, 9 insertions(+), 1 deletion(-)" if a[0] == "diff" else tag if a[-1].startswith("TAG") else "c" * 40
+        return "2 files changed, 9 insertions(+), 1 deletion(-)" if a[0] == "diff" else MAIN if a[-1].startswith("MAIN") else "c" * 40
     monkeypatch.setattr(K, "git", git)
-    monkeypatch.setattr(K, "cmd_method_add", kw.pop("method_add", lambda a: calls.setdefault("method", a) and "new"))
+    arm_add = kw.pop("method_add", lambda a: calls.setdefault("method", a) and "new")
+
+    def method_add(a):
+        if a.description.startswith("control at main"):
+            calls["control"] = a
+            return "hy2" if "stored hybrid" in a.description else "br" if a.kind == "route" else "st"
+        return arm_add(a)
+    monkeypatch.setattr(K, "cmd_method_add", method_add)
     monkeypatch.setattr(K, "cmd_exp_create", lambda a: calls.setdefault("create", a))
     monkeypatch.setattr(K, "cmd_exp_submit", lambda a: calls.setdefault("submit", a))
     # the arms' --set keys are checked by the arm's haslam (test_haslamres covers it); none is built here
@@ -202,15 +218,14 @@ def _sprint(monkeypatch, store, plan=True, **kw):
         (store / "experiments" / "x").mkdir(parents=True, exist_ok=True)
         (store / "experiments" / "x" / "PLAN.md").write_text("plan\n")
     runs = kw.pop("runs", None)
+    monkeypatch.setattr(K, "board_dir", lambda b: store)
     if runs is not None:   # board -> [(method id, attempt, cpu_s)] stored; default: the control ran everywhere
-        monkeypatch.setattr(K, "board_dir", lambda b: store)
         monkeypatch.setattr(K, "board_runs", lambda b: [(None, dict(method_id=m, attempt=k, work=dict(cpu_s=cpu)))
                                                         for m, k, cpu in runs.get(b, [])])
     else:
-        monkeypatch.setattr(K, "board_dir", lambda b: store)
         monkeypatch.setattr(K, "board_runs", lambda b: [(None, dict(method_id=m, attempt=k, work=dict(cpu_s=360)))
                                                         for m in ("br", "st") for k in (0, 1)])
-    a = dict(name="x", base="bridge", commit="abc", set=None, control="control-w47", dry_run=False, arm=None, suite=None,
+    a = dict(name="x", base="bridge", commit="abc", set=None, dry_run=False, arm=None, suite=None,
              attempts=None, skip_over_cap=False, allow_over_cap=None, smoke=None)
     a.update(kw)
     K.cmd_sprint(type("A", (), a))
@@ -222,13 +237,18 @@ def test_sprint_needs_a_plan(monkeypatch, store):
         _sprint(monkeypatch, store, plan=False)
 
 
-def test_sprint_registers_the_control_recipe_at_the_commit_and_reuses_the_stored_control(monkeypatch, store, capsys):
+def test_sprint_control_is_main_now_and_the_arm_is_main_plus_the_change(monkeypatch, store, capsys):
     c = _sprint(monkeypatch, store, set=["a.b=1", "c=2"])
-    m, e, s = c["method"], c["create"], c["submit"]
-    assert m.command == "cp numba-default-ccccccc numba; haslam route --set a.b=1 --set c=2" and m.kind == "route"
-    assert m.code == ["haslam=/repo@" + "c" * 40] and m.harness == "t" * 40 and m.param == ["timeout_s=3600"]
+    ctl, m, e, s = c["control"], c["method"], c["create"], c["submit"]
+    assert ctl.command == K.control_template("bridge", MAIN, FORK) and ctl.kind == "route"
+    assert ctl.code == ["haslam=/repo@" + MAIN] and ctl.harness == MAIN and ctl.param == list(K.SPRINT_PARAMS)
+    assert ctl.name == f"control bridge single ttttttt fr{FORK}"
+    assert m.command == f"cp numba-default-ccccccc numba; F=$HOME/.cache/haslambench/haslam-freerouting-fork-{FORK}/bin/freerouting haslam route --set a.b=1 --set c=2"
+    assert m.code == ["haslam=/repo@" + "c" * 40] and m.harness == "c" * 40 and m.param == ["timeout_s=3600"] and m.kind == "route"
     assert e.method == ["br", "new"] and e.reuse_runs and e.tier == "sprint" and e.attempts == 2
-    assert e.harness == e.haslam == "t" * 40                      # prepared and evaluated as the control was
+    assert e.harness == e.haslam == MAIN                          # prepared and evaluated at main
+    assert e.record["control"] == dict(method="br", name="control bridge", main=MAIN, fork=FORK)
+    assert e.record["change"] == dict(base=MAIN, commit="c" * 40, diffstat="2 files changed, 9 insertions(+), 1 deletion(-)")
     suites = Path(K.__file__).resolve().parents[2] / "bench" / "suites"
     boards = (suites / "sprint-frontier.txt").read_text().split() + (suites / "sprint-quality.txt").read_text().split()
     assert e.boards.split(",") == boards
@@ -236,9 +256,23 @@ def test_sprint_registers_the_control_recipe_at_the_commit_and_reuses_the_stored
     assert "verdict, once the jobs are done:\n  haslamres exp report x\n" in capsys.readouterr().out
 
 
+def test_control_template_at_dfbd333_is_the_stored_control_w48_command():
+    """Main's control recipe is the former weekly control's: at dfbd333 with fork 37b1a8b it is the command (and so
+    the id, 288a499c28d9 / 85993b60a886) of control-w48's methods, whose runs a sprint on that main reuses."""
+    kh = "$HOME/.cache/haslambench"
+    head = (f"cp -r {kh}/numba-default-dfbd333 numba 2>/dev/null; env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 "
+            f"NUMBA_CACHE_DIR=$PWD/numba OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING={kh}/haslam-freerouting-fork-37b1a8b/bin/freerouting "
+            f"HASLAM_FREEROUTING={kh}/haslam-freerouting-fork-37b1a8b/bin/freerouting {{py:haslam}} ")
+    sha = "dfbd333e1d8ec648936555ef3c40ffce5656a0f2"
+    assert K.control_template("bridge", sha, "37b1a8b") == head + (
+        "-m haslam.route.cli route {input} {output} --seed {attempt} --time $(( {timeout} / 4 ))")
+    assert K.control_template("staged", sha, "37b1a8b") == head + (
+        "-m haslam.joint.cli run {input} {output} --seed {attempt} --time $(( {timeout} / 4 )) --max-iters 0 --no-modules")
+
+
 def test_sprint_names_the_arm_code_as_the_control_template_does(monkeypatch, store):
-    """A control stored before the rename of PR #163 (control-w47) runs {py:kae}: its arm's code is named kae."""
-    old = dict(kae=dict(commit="t" * 40), harness=dict(commit="t" * 40))
+    """A recipe stored before the rename of PR #163 runs {py:kae}: its arm's code is named kae."""
+    old = dict(kae=dict(commit=MAIN), harness=dict(commit=MAIN))
     assert _sprint(monkeypatch, store, set=["k=v"], control_code=old)["method"].code == ["kae=/repo@" + "c" * 40]
     assert _sprint(monkeypatch, store, set=["k=v"])["method"].code == ["haslam=/repo@" + "c" * 40]
 
@@ -253,10 +287,20 @@ def test_sprint_params_and_note_go_on_every_arm(monkeypatch, store):
 
 def test_sprint_staged_takes_the_placing_control_and_refuses_the_control_itself(monkeypatch, store):
     c = _sprint(monkeypatch, store, base="staged", dry_run=True)
+    assert c["control"].kind == "joint-fixed" and c["control"].command == K.control_template("staged", MAIN, FORK)
     assert c["method"].kind == "joint-fixed" and c["create"].method == ["st", "new"] and c["submit"].dry_run
-    with pytest.raises(SystemExit, match="the arm is the control itself"):
-        _sprint(monkeypatch, store, commit="TAG")
-    assert _sprint(monkeypatch, store, commit="TAG", set=["k=v"])["method"].command.endswith("numba; haslam route --set k=v")
+    with pytest.raises(SystemExit, match=r"at main \(ttttttt\) without --set the arm is the control itself"):
+        _sprint(monkeypatch, store, commit="MAIN")
+    assert _sprint(monkeypatch, store, commit="MAIN", set=["k=v"])["method"].command.endswith("haslam route --set k=v")
+
+
+def test_sprint_arm_runs_the_fork_its_commit_pins_or_fork(monkeypatch, store):
+    """A change that moves bench/freerouting.ref runs its fork; the control keeps main's."""
+    c = _sprint(monkeypatch, store, forks={"c" * 40: "2a91dc0"})
+    assert "haslam-freerouting-fork-2a91dc0/bin" in c["method"].command and FORK not in c["method"].command
+    assert c["method"].name == "x bridge ccccccc fr2a91dc0" and FORK in c["control"].command
+    c = _sprint(monkeypatch, store, set=["k=v"], fork="abcdef0")
+    assert "haslam-freerouting-fork-abcdef0/bin" in c["method"].command and " frabcdef0 " in c["method"].name
 
 
 def test_control_costs_come_from_the_control_method_own_runs_only(monkeypatch, store):
@@ -321,10 +365,18 @@ def test_sprint_runs_the_control_where_it_is_not_stored(monkeypatch, store, caps
     c = _sprint(monkeypatch, store, suite="sprint-quality", runs=runs)
     e = c["create"]
     assert e.record["control_fill"] == boards[:2] and e.method[0] == "br" and e.cost_from == "br"
-    assert "2 of 80 boards have no stored run of 'control bridge'" in capsys.readouterr().out
-    fill = [json.loads(ln) for ln in (store / "experiments" / "control-w47" / "control-fill.jsonl").read_text().splitlines()]
-    assert fill[-1]["boards"] == boards[:2] and fill[-1]["experiment"] == "x"
+    assert "2 of 80 boards have no stored run of the control 'control bridge' br" in capsys.readouterr().out
     assert _sprint(monkeypatch, store, suite="sprint-quality", runs=runs, attempts=1)["create"].record["control_fill"] == boards[:1]
+
+
+def test_sprint_reuses_only_runs_of_the_exact_control_method(monkeypatch, store):
+    """Runs of the control at an older main (or another fork build, harness or recipe: another method id) are not
+    reused: on every board the control runs fresh."""
+    boards = K.suite_boards(K.SUITES_DIR / "sprint-quality.txt")
+    runs = {b: [("old-main-control", 0, 360), ("old-main-control", 1, 360)] for b in boards}
+    runs[boards[0]] += [("br", 0, 360), ("br", 1, 360)]
+    e = _sprint(monkeypatch, store, suite="sprint-quality", runs=runs)["create"]
+    assert e.record["control_fill"] == boards[1:] and e.reuse_runs and e.method[0] == "br"
 
 
 def test_sprint_with_two_arms_is_one_campaign(monkeypatch, store):
@@ -361,25 +413,51 @@ def test_sprint_smoke_submits_two_cheap_boards_one_of_them_a_control_fill(monkey
     assert f"the rest: haslamres exp submit x --prio 5" in capsys.readouterr().out
 
 
-def test_sprint_control_method_takes_a_stored_arm_as_the_control(monkeypatch, store):
-    """The BGA baseline: arms on top of the stored TraceMaker hybrid, its numba cache renamed to the arm's commit."""
+def test_sprint_control_method_runs_a_stored_recipe_at_main(monkeypatch, store):
+    """The BGA baseline: the stored TraceMaker hybrid's recipe, run at main (its haslam, numba cache and fork build),
+    is the control; the arm is that recipe at the commit."""
     c = _sprint(monkeypatch, store, set=["k=v"], control_method="hy", runs={})
-    assert c["create"].method == ["hy", "new"]
-    assert c["method"].command == "cp numba-default-ccccccc numba; haslam route --set first_router=tracemaker --set k=v"
-    assert "parallel=8" in c["method"].param
+    ctl = c["control"]
+    assert ctl.code == ["haslam=/repo@" + MAIN] and ctl.harness == MAIN and "parallel=8" in ctl.param
+    assert ctl.command == ("cp numba-default-ttttttt numba; F=$HOME/.cache/haslambench/"
+                           f"haslam-freerouting-fork-{FORK}/bin/freerouting haslam route --set first_router=tracemaker")
+    assert c["create"].method == ["hy2", "new"] and c["create"].record["control_fill"]
+    assert c["method"].command.startswith("cp numba-default-ccccccc numba;")
+    assert c["method"].command.endswith("haslam route --set first_router=tracemaker --set k=v")
     with pytest.raises(SystemExit, match="not --base staged"):
         _sprint(monkeypatch, store, base="staged", set=["k=v"], control_method="hy")
-    with pytest.raises(SystemExit, match="0 of control-w47's methods match"):
-        _sprint(monkeypatch, store, set=["k=v"], control_method="zz")
 
 
-def test_sprint_refuses_an_arm_not_built_on_the_tag_unless_told_why(monkeypatch, store):
-    with pytest.raises(SystemExit, match=r"refused: c{7} is not built on t{7}, the tag of the control control-w47.*\nDo this: rebase"):
-        _sprint(monkeypatch, store, set=["k=v"], on_tag=False)
-    ch = _sprint(monkeypatch, store, set=["k=v"], on_tag=False, allow_off_tag="needs the fix of PR 200")["create"].record["change"]
-    assert ch == dict(base="t" * 40, commit="c" * 40, diffstat="2 files changed, 9 insertions(+), 1 deletion(-)",
-                      off_tag="needs the fix of PR 200")
-    assert "off_tag" not in _sprint(monkeypatch, store, set=["k=v"])["create"].record["change"]   # on the tag: the diffstat only
+def test_sprint_refuses_an_arm_not_built_on_main_unless_told_why(monkeypatch, store):
+    with pytest.raises(SystemExit, match=r"refused: c{7} is not built on main \(t{7}, origin/main now\).*\nDo this: merge origin/main"):
+        _sprint(monkeypatch, store, set=["k=v"], on_main=False)
+    ch = _sprint(monkeypatch, store, set=["k=v"], on_main=False, allow_off_main="needs the fix of PR 200")["create"].record["change"]
+    assert ch == dict(base=MAIN, commit="c" * 40, diffstat="2 files changed, 9 insertions(+), 1 deletion(-)",
+                      off_main="needs the fix of PR 200")
+    assert "off_main" not in _sprint(monkeypatch, store, set=["k=v"])["create"].record["change"]   # on main: the diffstat only
+
+
+def test_main_commit_and_fork_pin_read_origin_main(tmp_path):
+    """main_commit fetches origin's main (not a stale local ref); fork_pin reads bench/freerouting.ref at a commit."""
+    def g(*a, cwd):
+        return K.subprocess.run(["git", "-c", "gc.auto=0", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd,
+                                check=True, capture_output=True, text=True).stdout.strip()
+    up, here = tmp_path / "up", tmp_path / "here"
+    up.mkdir()
+    g("init", "-q", "-b", "main", cwd=up)
+    (up / "bench").mkdir()
+    (up / "bench" / "freerouting.ref").write_text("# the fork\n\n37b1a8b  # pinned\n")
+    g("add", ".", cwd=up), g("commit", "-qm", "one", cwd=up)
+    g("clone", "-q", str(up), str(here), cwd=tmp_path)
+    (up / "bench" / "freerouting.ref").write_text("2a91dc0\n")
+    g("commit", "-qam", "two", cwd=up)
+    head = g("rev-parse", "HEAD", cwd=up)
+    assert K.main_commit(str(here)) == head                       # the clone's own origin/main was one commit behind
+    assert K.fork_pin(str(here), head) == "2a91dc0" and K.fork_pin(str(here), head + "~1") == "37b1a8b"
+    (up / "bench" / "freerouting.ref").unlink()
+    g("commit", "-qam", "three", cwd=up)
+    with pytest.raises(SystemExit, match="no bench/freerouting.ref"):
+        K.fork_pin(str(here), K.main_commit(str(here)))
 
 
 def test_lifted_tiers_are_recorded_with_the_session_and_a_cap_is_the_session_s_own(monkeypatch, store, capsys):
@@ -407,8 +485,8 @@ def test_lifted_tiers_are_recorded_with_the_session_and_a_cap_is_the_session_s_o
 
 
 def test_method_add_on_the_command_line_exits_0(tmp_path, monkeypatch):
-    """cmd_method_add returns the method id (for sprint); `haslamres method add` must still exit 0, or
-    control-tag.sh (set -e) stops after its first method."""
+    """cmd_method_add returns the method id (for sprint); `haslamres method add` must still exit 0, or a script
+    registering several methods (set -e) stops after its first."""
     monkeypatch.setattr(K, "cmd_method_add", lambda a: "0123456789ab")
     monkeypatch.setattr(sys, "argv", ["haslamres", "method", "add", "x", "--kind", "route", "--command", "true {input} {output}"])
     with pytest.raises(SystemExit) as r:

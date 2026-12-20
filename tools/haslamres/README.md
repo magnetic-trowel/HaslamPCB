@@ -37,8 +37,12 @@ Consequences:
   boards/<board-id>/
     board.json                        corpus row
     tasks/<task-id>/task.json         prepared task (board sha256, task spec, KiCad); human DRC
+    tasks/<task-id>/input-drc.json.gz the task input's DRC report, strict-profile report and footprint refs (score 16+; see Re-scoring)
+    tasks/<task-id>/input-blocking.json the input's errors no method can avoid or inherit (`winnable`)
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
+    overrides/<name>.json             recorded rule changes (haslam.feasibility.overrides) an experiment created with
+                                      --overrides <name> runs the board under: another task id; the original stays
     incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
     runs/<slug>.<method-id8>.a<attempt>/
       run.json                        method, task, harness commit, timing, CPU, router outcome
@@ -78,6 +82,21 @@ a retry runs them again; `exp report` counts the attempt as `killed_<reason>`, n
 no store entry, but the job's haslamq log has each step and attempt as it started (`[start] ...`, restart.py's
 `[restart ...]` lines) and haslamq salvages the scratch's logs (`~/.haslamq/jobs/<id>/salvage/`).
 
+A job that ends without being killed but leaves one of its own (method, attempt) pairs without a run (an attempt the
+job's deadline starved, a preparation that was starved or failed, an attempt haslambench wrote nothing for, or a run
+the experiment does not count) names each one and exits 1, so haslamq reports it failed rather than ok. A board's
+attempts may be split over several jobs (`--method ID@N`); each job runs only its own attempts: haslambench runs
+attempts 0..k-1, so the job gives every other attempt a stand-in `attempt.json` (status `other_job`) that
+haslambench's resume skips.
+
+A task's id is the hash of one recipe, built by `task_recipe` alone (the board file's sha256, the harness's task spec,
+the kind, KiCad, the corpus's `dru_fix` and the experiment's constraint override): the experiment that looks for runs
+and the job that stores them name the task the same way (`tests/test_task_identity.py` fails on a second construction).
+`haslamres exp submit` (also with `--dry-run`) predicts, for every board and every task its job would prepare, the
+recipe from the corpus row, the experiment's rule changes, the preparing harness's task spec and this host's KiCad, and
+refuses to queue anything if one is not the task the experiment counts (naming board, kind and differing field). Right
+after preparing, a job compares the tasks it actually prepared the same way and stops before any method runs.
+
 ## Commands
 
 ```bash
@@ -114,7 +133,7 @@ cost watchdog; without it there is no cap.
 - **Estimate.** Method-runs to make (boards × methods × attempts at `create`; the runs still missing at `submit`; the
   human reference not counted) times each board's price (`board_pricer`, the one pricing of the guard and
   `--skip-over-cap`), CPU-h per method-run, the first that exists:
-  1. the stored control's own runs of the same base recipe (a sprint: `cost_from` in `experiment.json`);
+  1. the control's own stored runs (a sprint: `cost_from` in `experiment.json`; exists once a sprint on the same main ran it);
   2. the board's mean in `index.sqlite` (`suites.history`: runs an experiment asked for, corpus sweeps left out; it
      mixes methods, so a restart-wrapped haslam method costs several times the estimate);
   3. killed jobs (`boards/<id>/incomplete/`, never in the history): the longest killed attempt's CPU, else its wall
@@ -131,24 +150,28 @@ cost watchdog; without it there is no cap.
   changes it. An experiment created before the tiers counts as `sprint` when it is submitted again. Nothing checks that
   a ladder experiment passed sprint first; the guard says so.
 - **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) goes to `overrides` in
-  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
-  header lists them all, with the tier, the cap and the arm's diffstat over the tag.
+  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-main "REASON"` to `change.off_main`. A reason must not be blank. The report
+  header lists them all, with the tier, the cap and the arm's diffstat over main.
 - **`sprint NAME --base bridge|staged --commit SHA [--set K=V ...] [--arm NAME:K=V,K=V ...] [--suite S]`** is the one-command path
-  ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; registers the arm as the stored
-  control's recipe of that base (`--control`, default `control-w48`) with `haslam` at SHA and the settings appended, the
-  harness and evaluators at the control's tag; creates the experiment on the two sprint suites with the control's
-  seeds and `--reuse-runs`, so only the new arm runs; submits at haslamq priority 5 (`exp submit --prio`); prints the
+  ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; fetches origin/main and
+  registers main's control of that base (`SPRINT_BASES`: haslam and harness at main, the Freerouting fork
+  `bench/freerouting.ref` names there; recorded as `control` with `main` and `fork`), and the arm as that recipe with
+  `haslam` and harness at SHA, the fork SHA pins (or `--fork`) and the settings appended; creates the experiment
+  (harness and evaluators at main) on the two sprint suites, seeds 0-1, with `--reuse-runs`; submits at haslamq priority 5 (`exp submit --prio`); prints the
   verdict command. With `--reuse-runs`, `exp create` estimates only the runs still to make.
   - `--suite S`: one suite, a file in `bench/suites/` or `bench/suites/mech/` (recorded as `suite`). Default: both
     sprint suites.
   - `--arm NAME:K=V,...` (repeatable): several treatment arms in one campaign; `--set` applies to all of them.
-  - Boards of the suite with no stored control run on the seeds used get the control run in the same campaign; they are
-    listed as `control_fill` and in `experiments/<control>/control-fill.jsonl`, and later sprints reuse those runs.
+  - Stored control runs are reused only when their method is the control's (one id: same haslam and harness commit,
+    fork build, recipe, KiCad), i.e. from an earlier sprint on the same main. Boards without them get the control run
+    in the same campaign; they are listed as `control_fill`, and later sprints on that main reuse those runs.
+  - `--control-method ID`: a stored command method whose recipe, run at main (haslam, numba cache, fork), is the control
+    instead of main's `--base` recipe (the BGA baseline, [procedure](../../bench/suites/README.md)).
   - `--skip-over-cap` leaves out the boards over the per-board limit or unpriced (`skipped_over_cap`). `--allow-over-cap
     "REASON"` keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
-  - `--commit` must have the control's tag as an ancestor (`git merge-base --is-ancestor`): an arm on a later main
-    would count every change since the tag as its own. `--allow-off-tag "REASON"` runs it anyway, recorded. Either way
-    `change` records `git diff --shortstat TAG COMMIT`, how big the one change is.
+  - `--commit` must have origin/main (as fetched now) as an ancestor (`git merge-base --is-ancestor`): an arm missing
+    some of main would count those changes as its own; merge origin/main into the branch. `--allow-off-main "REASON"`
+    runs it anyway, recorded. Either way `change` records `git diff --shortstat MAIN COMMIT`, how big the one change is.
   - The cost watchdog runs when someone runs `exp report` or `exp watchdog`; `haslamres exp install-timer NAME` runs the
     report hourly (submit prints it). It cancels queued jobs only; running ones finish.
   - `--attempts N`: seeds 0..N-1 only. `--smoke N`: queue N cheap boards (one needing the control if any does); the
@@ -243,6 +266,13 @@ $K rescore submit NAME --harness <pushed commit> [--only ids|@file] [--limit N] 
   `<eid>.drc.json.gz` for route and place tasks, `<eid>.placement-drc.json.gz` and `<eid>.routing-drc.json.gz` for
   joint tasks. A later change to how a report is judged (not to the DRC itself) can then be applied to these files
   without KiCad.
+- **Task input DRC kept.** Since score 16 a run's violations are judged against its task input's DRC report (inherited
+  ones apart). The first job that prepares or re-scores a task keeps that report beside the stored task
+  (`store_input_drc`, `input_drc.py`): `input-drc.json.gz` with the report, its strict-profile report and the input's
+  footprint refs. With it and a run's kept DRC reports, a change to how reports are judged can be applied without
+  KiCad. `input-blocking.json` lists the input's errors no placement can change that the scorer cannot inherit (an item
+  without a uuid, or a type at the report's 199-per-type cap): `winnable` reads it, and a task without it is left out
+  of the winnable set until a job keeps it.
 
 ## Screening a mechanism before choosing a suite
 
@@ -252,7 +282,7 @@ A suite picked by a broad tag can barely contain the situation a change acts on:
 prepared route input (no routing; about a second per board), so the suite is chosen by measurement:
 
 ```bash
-PY=<the tag's haslam venv python>; export PYTHONPATH=haslam/src; source ~/.cache/haslambench/env.sh
+PY=<main's haslam venv python>; export PYTHONPATH=haslam/src; source ~/.cache/haslambench/env.sh
 $PY tools/haslamres/mechscreen.py --list
 $PY tools/haslamres/mechscreen.py --screen thermal-ring --screen netrules --boards @ids.txt \
     --out screen.jsonl --info-cache DIR            # resumable; DIR keeps KiCad's export for later screens
@@ -263,9 +293,9 @@ $PY tools/haslamres/mechscreen.py --top screen.jsonl --screen thermal-ring -n 40
   board. One line per board and screen: `{board, screen, count, examples, source, s, ...}`; `count` 0 means
   the change cannot act there.
 - A screen is a function of the board (`ctx.info`: KiCad's export without probes; `ctx.dru`: the custom rules)
-  registered with `@screen(name, doc)`. To compare the tag's code with a candidate commit, load the
+  registered with `@screen(name, doc)`. To compare main's code with a candidate commit, load the
   candidate's module with `variant_module(commit, path, name)`: it is read from git, never put on the path.
-- Screens: `thermal-ring` (other nets' pads that the tag's thermal-spoke corridors cover by 10 % or more and
+- Screens: `thermal-ring` (other nets' pads that main's thermal-spoke corridors cover by 10 % or more and
   gfix-thermal-ring 3eb6a72f's do not), `netrules` (pad pairs near enough that a net-conditioned `.kicad_dru`
   clearance rule, evaluated with gfix-place-netrules' `haslam.board.dru_cond`, is stricter than their net classes).
 - Pick the suite from the boards with the highest counts that fit the tier, and say in the plan how many
@@ -311,7 +341,7 @@ methods that are queued. Size the job's `--cpus` and `--mem` from the smoke's me
 ## Per board job
 
 1. **Preflight.** KiCad's Python must import pcbnew. If it can't, the job exits 75 and haslamq retries it; this is an infrastructure failure, not a board result.
-2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
+2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of its recipe (`task_recipe`: board file sha256, task spec, kind, KiCad, `dru_fix`, constraint override). The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
 3. **Run.** Every missing method runs in one `haslambench run` (built-in adapters, interleaved) or one run per `--command` method. The human layout (the `reference` method) is scored once per board. The haslambench score becomes the run's DRC evaluation.
 4. **Physics.** `physics_board.py` runs haslam's routed module physics on each new run's scored board. The brief is built from the task input, so module ids pair with the human run.
 5. **Archive.** Run folders are written atomically, with bug records. If another experiment's job wrote the same run meanwhile, the first one is kept.
@@ -360,17 +390,19 @@ Before task spec 10, prepare drew random uuids for objects that a board file sto
 - **Content hash** (`task_content`, `v1:`). It covers the files of `reference/` and of the kind's input directory (`drc.json` reports, which are dated, are left out) and the parts of `task.json` that the scorer and runner read: reference stats, pads outside, the kind's task entry, split and project rules. Local paths, the task spec and the round trip are left out. Each job stores it in `tasks/<id>/content.json`, under the harness commit that prepared the task.
 - **Alias.** `find_run` counts a run made on another task of the same board file, kind and KiCad when that task's content, as prepared by the run's own harness (`task_prepared_by`, else `harness_commit`), equals a content recorded for the wanted task. Inputs that differ never alias. A spec-9 preparation of a board without uuids is random, so it never equals the seeded one.
 - **Old tasks.** Their content is computed lazily. The first job on a board at a newer spec re-prepares the board with each older harness commit whose runs it could reuse (`fill_old_contents`, one prepare per commit), if that harness's code is in `code/`. `haslamres job --content-only --harness H --board B --method M ...` does only this, so the queue can do it ahead of an experiment.
-- **Older-spec methods.** From spec 10 on, a method pinned to a harness of an older task spec runs, with its own harness, on tasks prepared by the experiment's harness (`prep_harness`), and `exp create` accepts it. Its stored runs on unchanged boards are reused; on changed boards it runs again, on a deterministic task. Runs keep the DRC evaluation of the harness that scored them, as before.
+- **Spec 12.** Boards with no net-carrying pour or copper graphic give the same task files as under spec 11, so their runs alias; boards whose pours or power polygons are now stripped get new inputs and their methods run again. The human reference of those boards is scored anew too: its pours reach the scorer as added copper.
+- **Older-spec methods.** From spec 10 on, a method pinned to a harness of an older task spec runs, with its own harness, on tasks prepared by the experiment's harness (`prep_harness`), and `exp create` accepts it. Its stored runs on unchanged boards are reused; on changed boards it runs again, on a deterministic task. Runs keep the DRC evaluation of the harness that scored them, as before. A spec-11 harness scores with score v15, which judges added zones by their outline (a pour past the board edge or across a no-pour keepout is invalid) and treats copper graphics on a net as foreign; register controls at a spec-12 harness so method and human are scored alike.
 
 ## Report columns
 
 `exp report` writes `REPORT.md` and `results.csv`. The columns below are report-only: they never change a score, a task or a stored evaluation, and they are not targets.
 
-- **`xc`** (clean net of the input; beside `cp1`): valid, 0 unconnected, and no DRC error type above its count in the route task's `record.tasks.route.input_drc` (the human placement with the copper stripped). It is the test `restart.py` stops on. `cp1` needs zero errors of any type, including ones the task hands the method (a courtyard overlap of the human's). On route-only methods `xc` reads as "the method added nothing". A placing method moves parts, so the input's errors are not its to inherit, and `xc` of a placing method (kind not `route`) is printed with a dagger and is not comparable. `results.csv` has `xc`, and `kind` so the route-only rows can be picked.
+- **`xc`** (clean net of the input; beside `cp1`): valid, 0 unconnected, and no DRC error but those the task input already has, item by item (the same type between the same items by uuid: haslambench score 16's `errors` are the method's own, the input's are `errors_inherited`; a placing method inherits only violations no placement can change, so `xc` compares alike across task kinds). Before score 16 it compared counts per type with the route input's DRC, which passed a run whose errors were as many as the input's but elsewhere; runs scored by an older evaluator now show `—` until re-scored. `restart.py` still stops on the count test (method code: a change there makes new methods). `results.csv` has `xc`, `errors_inherited`, `errors_by_type_inherited`, `netless_shorts` and `kind`.
 - **Winnable boards** (`### Winnable boards`; `winnable` in `results.csv`): `cp1` on the boards that can still be clean, beside `cp1` on all. A board is left out when the fixed input of its task (`tasks.place-fixed.input_drc` of the experiment's `joint-fixed` task, else its `place-fixed` task) has a placement-type DRC error (`score.py` `PLACEMENT_ERROR_TYPES`): `clean` needs a legal placement, so no method can be clean on it. The section gives the set's size. The set depends on the task spec: of the 213 merit boards, 95 at spec 8 and 100 at specs 9-10 are not winnable. "Can never be clean" is empirical: no method in any report so far is clean on such a board (the `clean on non-winnable` column would show it). Boards without such a task at the experiment's spec are `unknown` and left out, so route-only experiments on boards never prepared as joint tasks show no such set.
 - **Physics, valued only** (`### Physics: valued only...`; `physics_valued_total`, `physics_observations`, `physics_valued_vs_human` in `results.csv`): `physics_total` beside the same sum over only the modules that have a value (`physics_total` adds a flat 3 for each module without one, about 36-56 % of the sum). `observations` counts the modules with a value; a board with none measured nothing and is left out of the per-board means. No module kind of this evaluator is layout-independent (on `baseline-2611b` none of 954 modules valued by three or more methods has identical values), so the valued total is also its layout-dependent total.
 - **Intent physics** (`### Intent physics`, only with `exp report NAME --intent DIR`): haslamres does not store intent evaluations (`tools/research/physics/eval_intent.sh`, `haslam.excite.evaluate`); `--intent` reads them from `DIR/<board>/<run, method id or human>.{status,ev}.json`. Per method: mean cost (`tiers.cost`, mW_eq), the same without terms whose observation a layout cannot change (`LAYOUT_INDEPENDENT_OBS`: `loss.part`, a part's own dissipation; ratio 1.00 and sd 0 across layouts), the layout cost's median ratio to the human, and the number of boards with no observation, which are left out of the means.
-- **Legal, not worse than the human** (`### Legal, and not worse than the human layout`; `legal_h` in `results.csv`; user decision 2026-11-22): for every placement-type DRC error kind (`score.py` `PLACEMENT_ERROR_TYPES`), no more errors than the board's human layout has, as the route task's input DRC records it (the human placement with its copper stripped, measured once when the task is prepared). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads inside the copper-to-edge clearance), `legal` asks more than the human met. `legal` and `clean` are unchanged. The column appears in a report once it is regenerated, so baselines need `exp report` rerun for it; no run is redone and no evaluation changes.
+- **Legal, not worse than the human** (`### Legal, and not worse than the human layout`; `legal_h` in `results.csv`; user decision 2026-11-22): valid, and every placement-type DRC error (`score.py` `PLACEMENT_ERROR_TYPES`) of the method's own is one the board's human layout has too, item by item (score 16's `placement_errors_beyond_human`, matched against the task's human layout DRC by type and item uuids; until score 16 it compared counts per type). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads inside the copper-to-edge clearance), `legal` asks more than the human met. `legal` and `clean` are unchanged. Runs scored before score 16 have none (`—`).
+- **Router stop** (`### Router final states`; `final_state`, `router_stop`, `router_incomplete` in `results.csv`): `final_state` is Freerouting's job state, `router_stop` why its autorouter stopped (the fork's stop reason: COMPLETED, STAGNATION, WORK_BUDGET, TIMED_OUT, ...) and `router_incomplete` the connections it left unrouted. A work-budget stop ends the job normally, so `final_state` reads COMPLETED even when the budget ran out inside the first pass and most connections were never tried: `router_stop` is then `WORK_BUDGET in pass 1` (`TIMED_OUT in pass 1` for the clock), and the table counts such runs as `cut in pass 1`, not as COMPLETED. An adapter method's columns come from its router report; a command method's (haslam's bridge) from the first Freerouting run in its archived log: the route report, else a joint run's first `stops.autorouter` and the bridge's `freerouting:` line, which prints `stop=` and `passes=` since this change. Older joint logs give no pass count, so their cut is not detected; older bridge logs cut in pass 1 give no `router_incomplete`.
 - **Manufacturability** (`### Manufacturability`; `mfg_*` columns in `results.csv`): see below. Computed only by `haslamres mfg submit`, never by `exp report`.
 
 ## Manufacturability columns

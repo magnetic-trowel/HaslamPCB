@@ -37,6 +37,7 @@ from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
 import argparse
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -69,6 +70,12 @@ def run(a):
             Path(a.report).write_text(text + "\n")
         print(text, flush=True)
         return 2
+    # the early feasibility check (haslam.feasibility, seconds): a board that cannot be built under its own rules is
+    # not placed or routed; the findings, with the relaxations that remove them, are the report
+    from haslam.feasibility import gate
+    stop, feas = gate(a.input, out, movable="unlocked", log=_log)
+    if stop is not None:
+        return _stopped(a, stop, wd if own else None)
     stage_menu = None
     q = {k.rsplit(".", 1)[-1]: v for k, v in S.current().items()}
     if q.get("stage_modules") == "auto":
@@ -81,7 +88,7 @@ def run(a):
                                     trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input), log=_log)
         S.use([f"stage_modules={root}"])
         if a.time:
-            _start_run(float(a.time), after_s=B.clock().wall())
+            _start_run(_run_budget(a), after_s=B.clock().wall())
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
     # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
@@ -119,6 +126,8 @@ def run(a):
         from haslam.route.constraints import setting
         if out.exists() and int(setting("connector_edge", a.input, opts)) >= 1:
             _edge_hazards(rep, a.input, out)
+        if out.exists():
+            _antenna_hazards(rep, a.input, out)
     except DeliverDefault as e:
         fallback = dict(why=e.why, stage=e.stage_report)
         rep = dict(status="error")
@@ -133,6 +142,7 @@ def run(a):
                    output_exists=written)
     finally:
         rep["physics_fidelity"] = dict(mode=a.physics_fidelity, k=a.physics_k)
+        rep["feasibility"] = feas
         if hasattr(stages, "place_hazards"):
             # errors of locked parts only, left out of legality (haslam.place.pipeline.locked_input_errors)
             rep.setdefault("hazards", []).extend(stages.place_hazards())
@@ -186,6 +196,21 @@ def run(a):
         Path(a.report).write_text(text + "\n")
     print(text, flush=True)
     return 0 if rep.get("status") in ("ok", "partial") else 2
+
+
+def _stopped(a, rep, wd=None):
+    """Write the report of a run the feasibility check stopped (haslam.feasibility.gate); exit 2 (no output)."""
+    if wd is not None:
+        shutil.rmtree(wd, ignore_errors=True)
+    from haslam.hazards import finalize
+    rep = finalize(rep)
+    from haslam.budget import clock
+    rep["budget"] = clock().report()
+    text = json.dumps(rep, default=str)
+    if a.report:
+        Path(a.report).write_text(text + "\n")
+    print(text, flush=True)
+    return 2
 
 
 def _default_flow(a, out, wd):
@@ -335,9 +360,55 @@ def _edge_hazards(rep, input_path, out):
         rep.setdefault("hazards", []).extend(hz)
 
 
+def _antenna_hazards(rep, input_path, out):
+    """antenna_space_changed for each part carrying an antenna whose free space the run filled with parts the
+    input kept out of it (haslam.place.antenna): the antenna must be re-simulated in openEMS."""
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.place import antenna
+        res = load(out)
+        poses = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in res.footprints}
+        hz = antenna.hazards(load(input_path), poses)
+    except Exception as e:      # noqa: BLE001 - a check must not cost the result
+        hz = [dict(code="antenna_check_failed", severity="info", category="data",
+                   message=f"the antenna free-space check failed ({type(e).__name__}: {e})", objects=[])]
+    if hz:
+        rep.setdefault("hazards", []).extend(hz)
+
+
 def _loop_keys():
     from .loop import DEFAULTS
     return set(DEFAULTS) | {"modules"}
+
+
+def _run_budget(a):
+    """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
+    pass's own need when it runs (loop final_power_copper; stages.power_copper_need), and that of its power-alone
+    retry, which come after the loop's --time and are not taken from it."""
+    from haslam import settings as S
+    from .loop import DEFAULTS
+    t = float(a.time)
+    # read the loop's setting with --set applied, then put the run's settings back: run() calls this after the
+    # stage menu replaced stage_modules=auto by the menu's folder, which re-applying --set would undo
+    before = os.environ.get(S.ENV)
+    try:
+        S.use(a.set)
+        on = S.merge("loop", DEFAULTS, {}).get("final_power_copper")
+    except S.SettingError:
+        return t                    # run() reports the bad key
+    finally:
+        if before is None:
+            os.environ.pop(S.ENV, None)
+        else:
+            os.environ[S.ENV] = before
+    if not on:
+        return t
+    from .stages import power_copper_need
+    try:
+        # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
+        return t + power_copper_need(a.input) + power_copper_need(a.input, ["power"])
+    except OSError:
+        return t
 
 
 def _menu_auto(sets):
@@ -383,11 +454,24 @@ def main(argv=None):
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
     if getattr(a, "time", None) and not _menu_auto(a.set):
-        _start_run(float(a.time))       # with stage_modules=auto: after the menu (run)
+        _start_run(_run_budget(a))      # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
     _numba_cache()
-    return run(a)
+    # every uuid the run's own writers draw (haslam.route.critical_write.new_uuid) comes from a generator seeded by
+    # the input and the run's options, not from the OS: KiCad saves items in uuid order and the stages read them back
+    # in file order, so random uuids made the same input and seed give a different board from run to run
+    from haslam.route.critical_write import seeded_uuids, uuid_seed
+    import hashlib
+
+    def digest(p):
+        # a missing file is run()'s to report (a bad --set first, with rc 2 and the error report), not a traceback here
+        return hashlib.sha256(Path(p).read_bytes()).hexdigest() if p and Path(p).is_file() else None
+    key = uuid_seed("haslam.joint.cli run", digest(a.input), a.seed,
+                    a.max_iters, a.no_modules, a.no_physics, a.route_parallel, a.no_finish, a.time, sorted(a.set or []),
+                    digest(a.start))
+    with seeded_uuids(key):
+        return run(a)
 
 
 if __name__ == "__main__":

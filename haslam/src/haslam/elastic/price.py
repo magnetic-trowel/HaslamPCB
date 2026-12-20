@@ -77,7 +77,7 @@ class Worth:
         self.update_worth(prev)
 
     def via_mm(self, net):
-        """One via of `net` as mm of that net's own trace: L_via(board thickness, the net's drill) / L'(its width)."""
+        """Price a via by the larger of its inductive and resistive equivalent trace lengths."""
         from .grounds.plane import lprime, via_l
         v = self._via.get(net)
         if v is None:
@@ -86,7 +86,12 @@ class Worth:
                 drill, w = 0.3, self.d.min_width
             else:
                 drill, w = float(ns.via_drill or 0.3), float(ns.width or self.d.min_width)
-            v = self._via[net] = via_l(self.t, drill / 2.0) / lprime(w, self.h)
+            v = via_l(self.t, drill / 2.0) / lprime(w, self.h)
+            if ns and ns.current > 0:
+                from .power import via_equivalent
+                drill = max(drill, (getattr(self.d, "hole_rules", None) or {}).get("via_drill_min") or 0.)
+                v = max(v, via_equivalent(ns, self.t, drill))
+            self._via[net] = v
         return v
 
     def worth_net(self, net):

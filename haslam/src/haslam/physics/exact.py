@@ -221,6 +221,24 @@ def pick(cands, rescore, k=None, what="choice"):
     return top[j]
 
 
+
+def decision_value(fast, rescore):
+    """The value a decision's acceptance test compares, in the fidelity the decision was taken
+    in: `fast` (fast and exact modes: it is already the loop's value there), or in multi the
+    PEEC re-score `rescore()` (the value `pick` chose by), so a choice made by PEEC is not
+    then accepted or refused by the closed form. A failed re-score keeps `fast` (counted)."""
+    if STATE.mode != "multi" or STATE.depth > 0:
+        return fast
+    with exact_now():
+        try:
+            v = rescore()
+        except Exception:  # noqa: BLE001 - as in pick: a failed re-score falls back
+            v = None
+    if v is None or not (math.isfinite(v) and v > 0):
+        STATE.stats["failures"] += 1
+        return fast
+    return v
+
 # ============================================================================ filaments
 class Piece:
     """Parallel filaments that carry one current together: start points A (k, 3), end points

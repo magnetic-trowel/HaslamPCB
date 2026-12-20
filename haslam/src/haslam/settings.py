@@ -38,6 +38,9 @@ LIMITS = "limits"               # the explicit name of namespace "" (the placeme
 # namespace -> (module, its defaults dict). "" is the placement and routing limits (constraints.setting()).
 REGISTRY = {
     "": ("haslam.route.constraints", "DEFAULTS"),
+    "ground_grid": ("haslam.elastic.grounds.grid", "DEFAULTS"),
+    "ground_plane": ("haslam.elastic.grounds.plane", "DEFAULTS"),
+    "elastic_outline": ("haslam.elastic.outline", "DEFAULTS"),
     "bridge": ("haslam.route.bridge", "DEFAULT_OPTS"),
     "incremental": ("haslam.route.incremental", "DEFAULTS"),
     "finish": ("haslam.route.finish", "DEFAULTS"),
@@ -47,6 +50,7 @@ REGISTRY = {
     "taut": ("haslam.route.taut", "DEFAULTS"),
     "pad_balance": ("haslam.route.pad_balance", "DEFAULTS"),
     "return_vias": ("haslam.route.return_vias", "DEFAULTS"),
+    "ref_planes": ("haslam.route.ref_planes", "DEFAULTS"),
     "width_human": ("haslam.route.width_human", "DEFAULTS"),
     "loop": ("haslam.joint.loop", "DEFAULTS"),
     "stages": ("haslam.joint.stages", "STAGE_KEYS"),     # keys only (no defaults: each stage reads its own fallback)
@@ -65,8 +69,8 @@ SHARED = {
     "module_clock": "loop",     # the module stage keeps its clock: the loop's switch, which the stages read too
 }
 # Different settings that share a name: always named in full (bridge.passes, incremental.passes, taut.passes).
-DISTINCT = frozenset({"ball_escapes", "drc_budget", "finish", "finish_min_s", "margin", "passes", "rails", "router_share",
-                      "step"})
+DISTINCT = frozenset({"ball_escapes", "drc_budget", "finish", "margin", "passes", "rails", "router_share",
+                      "step", "pour"})
 
 
 class SettingError(ValueError):

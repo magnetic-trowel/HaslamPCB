@@ -66,7 +66,8 @@ def _court(fp, x, y, rot):
 
 
 def movable(board, cell, info, bootstrap=False, driven=False):
-    """Stage members that may move: every pad on a stage net or none, not the anchor, not locked. bootstrap=True:
+    """Stage members that may move: every pad on a stage net or none, not the anchor, not locked, not carrying Edge.Cuts
+    (a part that is part of the board's outline is anchored). bootstrap=True:
     also the cell's bootstrap capacitor when it sits directly between the switch node and a pin of the anchor (no
     series resistor): its loop carries the high-side gate charge, and its place is at those two pins
     (haslam.stage.cells role "bootstrap"). driven=True: also a switch the anchor drives (is_driven: a controller with
@@ -75,7 +76,7 @@ def movable(board, cell, info, bootstrap=False, driven=False):
     anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
     out = []
     for fp in info["fps"]:
-        if fp.uuid == anchor or fp.locked:
+        if fp.uuid == anchor or fp.locked or fp.edge_cuts:       # anchored: locked, or part of the board's outline
             continue
         if driven and is_driven(board, cell, info, fp):
             out.append(fp)
@@ -139,29 +140,11 @@ def _order(cell, members):
     return sorted(members, key=key)
 
 
-_MARGIN = {}
-
-
 def _margin_shapes(board):
-    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance: each shape with its
-    stroke (a 0.1 mm line reaches 0.05 mm past its centre line; haslam.board.kicad_file._stroked), filled shapes
-    filled; None without any. Read from the board file, cached per file."""
-    from pathlib import Path
-    from shapely.ops import unary_union
-    path = getattr(board, "path", None)
-    if not path:
-        return None
-    if path not in _MARGIN:
-        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, _stroked, parse_board, shape_pieces
-        geoms = []
-        try:
-            for g in parse_board(Path(path).read_text(encoding="utf-8")):
-                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
-                    geoms += _stroked(g, *shape_pieces(g))
-        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
-            geoms = []
-        _MARGIN[path] = unary_union(geoms) if geoms else None
-    return _MARGIN[path]
+    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance
+    (haslam.board.kicad_file.margin_shapes): stroked, filled shapes filled; None without any."""
+    from haslam.board.kicad_file import margin_shapes
+    return margin_shapes(board)
 
 
 class _RuleBook:
@@ -583,6 +566,109 @@ class Scene:
                     if first:
                         return out
         return out
+
+    # ------------------------------------------------------------------ escape lanes
+    def leaving_nets(self):
+        """The stage parts' signal nets (not a stage net, not a KiCad single-pad net) with a pad on a part outside the
+        stage: their tracks must leave the stage (haslam.stage.escape.signal_pads; a net whose every pad is on a stage
+        part is joined inside it and needs no way out)."""
+        if not hasattr(self, "_leaving"):
+            from haslam.stage.escape import signal_pads
+            stage = {fp.uuid for fp in self.info["fps"]}
+            sig = signal_pads(self.board, self.info)
+            out = set()
+            for fp in self.board.footprints:
+                if fp.uuid in stage:
+                    continue
+                for p in fp.pads:
+                    if p.net in sig:
+                        out.add(p.net)
+            self._leaving = out
+        return self._leaving
+
+    def _lane_local(self, fp, p):
+        """The escape lane of pad p in the footprint's library frame, or None: a strip from the pad's centre out
+        through the nearest side of the part's courtyard box, as wide as one track of the net's class plus its KiCad
+        clearance on each side (its share of the side's routing demand: k pads need k such strips), reaching past the
+        courtyard by one via of the net's class plus the clearance (room to drop the via that takes the track to
+        another layer, where the stage's parts do not block it). Sizes from the board's rules (haslam.stage.escape
+        _spec, haslam.stage.copper.net_clearance), none set here."""
+        from shapely.geometry import box
+        from shapely.ops import unary_union
+        polys = fp.courtyard or fp.body
+        if not polys:
+            return None
+        x0, y0, x1, y1 = unary_union(list(polys)).bounds
+        from haslam.stage.copper import net_clearance
+        from haslam.stage.escape import _spec
+        w, via, _drill = _spec(self.board, p.net)
+        clr = net_clearance(self.board, p.net, getattr(p, "clearance", 0.0))
+        half, reach = 0.5 * w + clr, via + clr
+        lx, ly = p.lx, p.ly
+        side = min(((lx - x0, "l"), (x1 - lx, "r"), (ly - y0, "t"), (y1 - ly, "b")))[1]
+        if side == "l":
+            return box(x0 - reach, ly - half, lx, ly + half)
+        if side == "r":
+            return box(lx, ly - half, x1 + reach, ly + half)
+        if side == "t":
+            return box(lx - half, y0 - reach, lx + half, ly)
+        return box(lx - half, ly, lx + half, y1 + reach)
+
+    def lanes_of(self, fp, x=None, y=None, rot=None):
+        """Union of the escape lanes of `fp`'s pads on nets that leave the stage, at the pose (default: its own), or
+        None."""
+        from shapely.ops import unary_union
+        key = fp.uuid
+        if not hasattr(self, "_lanes_local"):
+            self._lanes_local = {}
+        if key not in self._lanes_local:
+            leave = self.leaving_nets()
+            gs = [self._lane_local(fp, p) for p in fp.pads if p.net in leave]
+            gs = [g for g in gs if g is not None]
+            self._lanes_local[key] = unary_union(gs) if gs else None
+        g = self._lanes_local[key]
+        if g is None:
+            return None
+        x, y, rot, side = transform._pose(fp, x, y, rot, None)
+        return transform.place_geom(g, x, y, rot, side)
+
+    def fixed_lanes(self):
+        """[(label, polygon)]: the escape lanes of the stage's parts that do not move (the anchor, fixed members),
+        which a member's courtyard keeps out of when it can (haslam.stage.cells._place_plan)."""
+        if not hasattr(self, "_fixed_lanes"):
+            out = []
+            for fp in self.info["fps"]:
+                if fp.uuid in self.members:
+                    continue
+                g = self.lanes_of(fp)
+                if g is not None and not g.is_empty:
+                    out.append((f"lane:{fp.ref}", g))
+            self._fixed_lanes = out
+        return self._fixed_lanes
+
+    def member_conflict(self, fp, x, y, rot, placed):
+        """The pose collides with a member entry of `placed` ((uuid, occupancy[, pose])): their occupancies overlap,
+        or one of its pads is nearer a placed member's pad than KiCad's clearance for the pair. (legal() less the
+        board's fixed obstacles.)"""
+        c = _court(fp, x, y, rot)
+        if c is None:
+            return True
+        for e in placed:
+            pc = e[1]
+            if pc is not None and pc.intersects(c) and pc.intersection(c).area > 1e-4:
+                return True
+        for p in fp.pads:
+            s = self.sig(fp, p)
+            g = _pad_geom(fp, p, x, y, rot, self.layer)
+            for e in placed:
+                if len(e) < 3 or e[0] not in self.member_fps:
+                    continue
+                of = self.member_fps[e[0]]
+                for q in of.pads:
+                    v = self.need_pad(s, of, q)
+                    if v is not None and g.distance(_pad_geom(of, q, *e[2], self.layer)) < v - 1e-6:
+                        return True
+        return False
 
     def legal(self, fp, x, y, rot, placed):
         c = _court(fp, x, y, rot)

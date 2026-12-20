@@ -21,7 +21,8 @@ Configuration (SPEC options; the value of `grid=` is the pitch):
     pitch      mm between strips (both directions)
     width      strip width, mm (at least the class width; `current` widens it)
     current    1: strip width from the ground net's DC current shared over the strips a cut line crosses
-    pour       'keep' (the pour fills the cells; the lattice is a guaranteed minimum under it) | 'drop' (pure grid)
+    pour       'keep' (the pour fills the cells; the lattice is a guaranteed minimum under it) | 'drop' (pure grid;
+               only on a board without zones of the ground net: the writer never deletes a source zone)
     dir        >1: per-layer direction preference for every other net (top along the top strips, bottom along
                the bottom ones): a step across costs `dir` times its length
     planecost  signal price on the poured layers while the grid is on (default: unchanged)
@@ -37,8 +38,9 @@ Configuration (SPEC options; the value of `grid=` is the pitch):
 """
 from __future__ import annotations
 
+from haslam import settings as _settings
+
 import math
-import re
 
 import numpy as np
 import shapely
@@ -56,16 +58,16 @@ DEFAULTS = dict(pitch=8.0, width=0.6, current=0, pour="keep", dir=1.0, planecost
 
 
 def parse(text):
-    cfg = dict(DEFAULTS)
+    cfg = {}
     for item in (text or "").split(","):
         if "=" not in item:
             continue
         k, v = (x.strip() for x in item.split("=", 1))
-        if k not in cfg:
+        if k not in DEFAULTS:
             raise ValueError(f"grid: unknown option {k}")
         d = DEFAULTS[k]
         cfg[k] = v if isinstance(d, str) else (float(v) if v not in ("", "none", "None") else None)
-    return cfg
+    return _settings.merge("ground_grid", DEFAULTS, cfg)
 
 
 def ground_net(design):
@@ -119,6 +121,9 @@ def _activate(design, st):
     if cfg.get("planecost") is not None:
         design.plane_cost = float(cfg["planecost"])
     if cfg["pour"] == "drop":
+        if any(p[0] == st.net for p in st.orig["pours"]):
+            raise ValueError(f"grid pour=drop: the board's own {st.net} zones would have to be deleted, and the "
+                             f"written board keeps every zone of the source as given")
         design.pours = [p for p in st.orig["pours"] if p[0] != st.net]
         design.plane_layers = {L: n for L, n in design.plane_layers.items() if n != st.net}
     # the ground net still pays no plane price (plan._Graph._ground)
@@ -417,42 +422,24 @@ def _lines(design, st):
                 runs=runs)
 
 
-_ZONE = re.compile(r'\n\t\(zone\n\t\t\(net "([^"]*)"\)')
-
-
-def strip_zones(text, net):
-    """Board file text without the board-level zones of `net` (pure-grid variant)."""
-    out, pos = [], 0
-    for m in _ZONE.finditer(text):
-        if m.group(1) != net:
-            continue
-        end = text.find("\n\t)", m.end())
-        if end < 0:
-            break
-        out.append(text[pos:m.start()])
-        pos = end + 3
-    out.append(text[pos:])
-    return "".join(out)
-
-
 # ---- grounds scheme -------------------------------------------------------------------------------------------------
 
 class Scheme:
     """The lattice as a grounds scheme: laid at set-up, re-laid at the start of every plan (ground_update) and on the
-    final poses before it is written (ground_finish); pour 'drop' removes the ground net's board zones from the
-    written file (ground_post_write)."""
+    final poses before it is written (ground_finish); pour 'drop' runs only on a board without zones of the ground
+    net (the writer keeps every zone of the source)."""
     name = "grid"
 
     def __init__(self, design, value, opts):
-        cfg = dict(DEFAULTS)
+        cfg = {}
         if value is not None:
             cfg["pitch"] = float(value)
         for k, v in opts.items():
-            if k not in cfg:
+            if k not in DEFAULTS:
                 raise ValueError(f"grid: unknown option {k!r} (known: {', '.join(DEFAULTS)})")
             d = DEFAULTS[k]
             cfg[k] = v if isinstance(d, str) else (float(v) if v not in ("", "none", "None") else None)
-        self.cfg = cfg
+        self.cfg = _settings.merge("ground_grid", DEFAULTS, cfg)
         self.dir = None
 
     def setup(self, design):
@@ -487,16 +474,6 @@ class Scheme:
         lay(design)
         rep = finish(design, drawn)
         return {k: v for k, v in (rep or {}).items() if k != "stitch_xy"}
-
-    def post_write(self, dst):
-        if self.st is None or self.cfg["pour"] != "drop":
-            return 0
-        with open(dst) as f:
-            text = f.read()
-        new = strip_zones(text, self.st.net)
-        with open(dst, "w") as f:
-            f.write(new)
-        return int(new != text)
 
     def report(self, design):
         return getattr(design, "grid_report", None)

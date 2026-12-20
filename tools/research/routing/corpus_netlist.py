@@ -6,7 +6,7 @@
                       [--tiers declared,dc_plan,part_rating,rail_return,copper]
 
 Nets: the circuit brief's rails, grounds and switch nodes (haslam.circuit.brief), each with the current of the first
-estimate tier that covers it (synth/scripts/net_current.py, the estimator width_check.py uses for nets a design does
+estimate tier that covers it (haslam.physics.net_current, the estimator width_check uses for nets a design does
 not state): declared (the operating facts' nets.I_A) > dc_plan (margin x the evaluator's DC plan current, per net;
 margin defaults to power_copper's current_margin, 3) > part_rating (fuse hold current, USB VBUS 0.5 A; regulator,
 ferrite, inductor, connector ratings) > rail_return (a ground: its largest rail) > copper (what the net's own wide
@@ -25,11 +25,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "llm-design" / "synth" / "scripts"))
-
 
 def build(board_path, margin=None, operating=None, tiers=None, copper_from=None):
-    import net_current as NC
+    from haslam.physics import net_current as NC
     est, meta = NC.estimate(board_path, operating=operating, margin=margin, tiers=tiers, copper_from=copper_from)
     nets = [est[n] for n in sorted(est)]
     by = Counter(f"{d['tier']}/{d['confidence']}" for d in nets)

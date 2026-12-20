@@ -26,7 +26,8 @@ courtyard_malformed (a chain does not close); courtyard_gap (drawn endpoints joi
 a gap of up to 20 um, as KiCad's chaining does); courtyard_overlap (outlines overlap or
 touch: we keep their union, KiCad's DRC copy is not deflated); courtyard_degenerate (a
 contour without area was dropped); uuid_synthesized / uuid_duplicate (see
-kicad_file.synth_uuid); bad_graphic:<kind>.
+kicad_file.synth_uuid); ref_duplicate:<REF> (a footprint whose reference another part already has,
+renamed REF#k: kicad_file._split_clashing_refs); bad_graphic:<kind>.
 
 Geometry fields hold shapely objects; `to_dict` writes polygons as lists of rings
 (`[shell, hole, ...]`, each ring a list of [x, y]) and lines as lists of [x, y].
@@ -193,6 +194,8 @@ class Footprint(_Dict):
     sheet: str = ""                  # schematic sheet name
     jumpers: list = field(default_factory=list)  # [[pad numbers]] bonded inside the part (KiCad jumper_pad_groups,
     #                                              and same-numbered pads with duplicate_pad_numbers_are_jumpers)
+    net_ties: list = field(default_factory=list)  # [[pad numbers]] of a net tie (KiCad net_tie_pad_groups): pads of
+    #                                               different nets the part joins on purpose
     flags: list = field(default_factory=list)  # loader notes (module docstring)
     silk: dict = field(default_factory=dict)   # library layer (F/B.SilkS) -> [Polygon], library
     #                                            frame, stroked graphics

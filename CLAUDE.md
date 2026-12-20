@@ -86,8 +86,9 @@ Every experiment runs on the sprint suites first; details: `docs/topics/verifica
 - `haslamres exp create|submit` print the estimated CPU-hours and refuse a sprint with a board whose history is over
   0.5 CPU-h per method-run. The refusal's second line says what to do. There is no total CPU-hour limit: size each
   experiment by its estimate, large enough to get a result without bogging down the shared host.
-- Procedure: `bench/suites/README.md`. Build on the weekly tag (`baseline/2026-w48`) plus one change; `haslamres sprint`
-  runs only the new arm against the stored control (`control-w48`). Don't migrate queued work when main moves.
+- Procedure: `bench/suites/README.md`. The control is current main: build on origin/main plus one change; `haslamres
+  sprint` records main's sha and runs your arm against it (stored control runs reused only when the method matches
+  exactly). Don't migrate queued work when main moves.
 - "Undecided" is a valid verdict. Queue sprint campaigns at priority 5 (`haslamq prio 5 --owner exp-NAME`).
 
 ## Rules for closed-loop work

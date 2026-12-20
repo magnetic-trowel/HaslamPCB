@@ -456,6 +456,16 @@ def _kin_of(P, i):
     return P.kin_of(i) if hasattr(P, "kin_of") else None
 
 
+def _has_region(P, i):
+    """Part i has a region besides the outline (Problem.has_region: a keep-in, drilled pads near inner copper)."""
+    return P.has_region(i) if hasattr(P, "has_region") else _kin_of(P, i) is not None
+
+
+def _n_regions(P, i, r):
+    """Array passes the region tests of part i at rotation r take."""
+    return (_kin_of(P, i) is not None) + len(r.g_thru)
+
+
 def _part_origins(P, i, k, xa, xb, ya, yb):
     """Bool map over origins: part i at rotation k has its board rects inside the outline and its
     courtyard box inside its hard keep-in, if it has one (Problem.set_keep_in)."""
@@ -468,6 +478,11 @@ def _part_origins(P, i, k, xa, xb, ya, yb):
     kin = _kin_of(P, i)
     if kin is not None:
         ok &= _inside_origins(P, r.g_kin, xa, xb, ya, yb, S=kin[0])
+    for (a, b, c, d, t) in r.g_thru:
+        # drilled pads and via sites off other nets' inner copper (Problem._inner_copper)
+        if not ok.any():
+            return ok
+        ok &= _inside_origins(P, (a, b, c, d), xa, xb, ya, yb, S=P.thru_tabs[t])
     return ok
 
 
@@ -510,7 +525,7 @@ def _nearest_spot(P, p, X0, Y0, K0, occ, pad, w_rot, span, evict=None):
         for k in ks:
             r = p.rots[k]
             ok = _part_origins(P, p.i, k, xa, xb, ya, yb)
-            passes += len(r.g_boards or (r.g_board,)) + (_kin_of(P, p.i) is not None)
+            passes += len(r.g_boards or (r.g_board,)) + _n_regions(P, p.i, r)
             if not ok.any():
                 continue
             for o in (r.g_own_rects or (r.g_own,)):
@@ -581,8 +596,9 @@ def _greedy_fast(P, st, parts, log, w_rot, ripup, max_ripups, dl, time_s=None):
 
     def spot(i, reach):
         p = P.parts[i]
-        if reach >= max_d or _kin_of(P, i) is not None:
-            # a part with a hard keep-in: the numpy search, which tests its courtyard box against the keep-in
+        if reach >= max_d or _has_region(P, i):
+            # a part with a hard keep-in or drilled pads near inner copper: the numpy search, which tests
+            # those rectangles against their own tables
             return _global_spot(i)
         ks, own, own_n, opp, opp_n, brd, brd_n = arrays(i)
         c, X, Y, k, n = FL.nearest_spot(S[0], S[1], SO, P.ncx, P.ncy, pad, 0 if p.s > 0 else 1, int(st.X[i]),
@@ -606,7 +622,7 @@ def _greedy_fast(P, st, parts, log, w_rot, ripup, max_ripups, dl, time_s=None):
         for k in FL.rotations_for_fit(p, K0):
             r = p.rots[k]
             ok = _part_origins(P, i, k, 0, nx - 1, 0, ny - 1)
-            passes += len(r.g_boards or (r.g_board,)) + (_kin_of(P, i) is not None)
+            passes += len(r.g_boards or (r.g_board,)) + _n_regions(P, i, r)
             if not ok.any():
                 continue
             for side, rect in [(si, o) for o in (r.g_own_rects or (r.g_own,))] + [(1 - si, o) for o in r.g_opp]:
@@ -680,6 +696,10 @@ def _greedy_fast(P, st, parts, log, w_rot, ripup, max_ripups, dl, time_s=None):
             # a hard keep-in: every board rect and the courtyard box inside outline and keep-in (conservative)
             SOi = P.kin_sat_in_outline(i)
             brd, brd_n = FL.with_rects(brd, brd_n, [p.rots[k].g_kin for k in ks])
+        elif _has_region(P, i):
+            # drilled pads near inner copper: every board rect inside the outline and off that copper
+            # (conservative: the kernel tests all against one table)
+            SOi = P.thru_sat_in_outline(i)
         E, E0, EB = FL.evict_arrays(ev)
         c, X, Y, k, n, npair = FL.ripup_spot(H[0], H[1], C[0], C[1], SOi, P.ncx, P.ncy, pad, 0 if p.s > 0 else 1,
                                              int(st.X[i]), int(st.Y[i]), ks.index(int(st.K[i])), float(w_rot), own,

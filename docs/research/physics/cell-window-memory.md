@@ -51,14 +51,16 @@ nodes, 2 and 4 layers) it reads 1.02-2.3x the measured peak (median 1.2x); obd-s
 
 ## 4. The budget and the fallback
 
-1. The budget is the memory really available when the window starts (`window_budget`): `WINDOW_HEADROOM` (0.85) of the
-   least of the host's MemAvailable, the cgroup's hard `memory.max` less its use, and `ulimit -v` less the process size
-   (`_available_bytes`; haslamq's soft `memory.high` lease is no limit). A window estimated over it is refused
-   (`WindowTooLarge`) and solved at the next coarser pitch, as past `MAX_CELLS`; at the board's pitch the board values
-   stand. So full resolution wherever the machine holds it (on the shared host, about 135 GB), coarser only where it
-   cannot (obd-solar's 15 GB cloud container). `HASLAM_CELL_WINDOW_GB` sets an explicit cap instead (0: none). A first
-   version used a fixed 6 GB so that a pitch never depends on the host; it coarsened obd-solar's three cells to 0.125 mm
-   on a 251 GB host and was rejected: no made-up resolution budgets.
+1. The budget is what a limit set on the process leaves (`window_budget`): `WINDOW_HEADROOM` (0.85) of the least of
+   the cgroup's hard `memory.max` less its use and `ulimit -v` less the process size (`_available_bytes`; haslamq's soft
+   `memory.high` lease is no limit). A window estimated over it is refused (`WindowTooLarge`) and solved at the next
+   coarser pitch, as past `MAX_CELLS`; at the board's pitch the board values stand. So full resolution unless a set
+   limit cannot hold it (obd-solar's 15 GB cloud container). `HASLAM_CELL_WINDOW_GB` sets an explicit cap instead (0:
+   none). A first version used a fixed 6 GB so that a pitch never depends on the host; it coarsened obd-solar's three
+   cells to 0.125 mm on a 251 GB host and was rejected: no made-up resolution budgets. A second version counted the
+   host's free memory (MemAvailable) as well; on a shared host the pitch then depended on what else ran, and parallel
+   evaluations sized their windows from memory the others were about to take (vorosegyes birdnest 32 GB in a parallel
+   batch, 18.5 GB alone). It no longer counts (section 6): the result must not depend on the host's load.
 2. A `MemoryError` inside a window solve (an allocation failing under a ulimit or a container limit) falls back the
    same way. SuperLU reports a failed allocation inside gstrf as `SystemError: gstrf was called with invalid arguments`
    (obd-solar's 978k-node window under a 14 GB address limit); `haslam.em.solve.splu_node_system` raises it as the
@@ -124,6 +126,74 @@ Accuracy of the fallback pitch: 0.125 mm against 0.0625 mm, same windows:
 | obd-solar | boost U301 | 4.247 | 4.008 | -5.6 % | 51.64 | 51.32 | -0.6 % | 984 / 130 |
 
 L_loop within 6 %, R_loop within 9 %, 4-10x faster (the `CELL_PITCH` note's "0.125: up to 11 %" holds).
+
+## 6. Where the memory went, and the lean preconditioner (2026-12)
+
+An AMG node solver (pyamg smoothed aggregation) in place of the LU gave the same values but only 10-37 % less memory at
+2-10x the time (vorosegyes birdnest 18.5 -> 11.6 GB, 1880 -> 16030 s), where SuperVoxHenry reports 12x on the same
+Schur complement. A stage-by-stage profile (RSS sampled every 5 ms, large arrays mmapped so RSS is live memory) of
+vorosegyes' boost window (0.0625 mm, 1.215M nodes, 4.83M branches, 2 layers, 4 sublayers) showed why:
+
+| stage (main) | RSS GB | held after it |
+|---|---|---|
+| at the window | 0.56 | |
+| BoardMesh, two Networks (circuit and edge model), kernel tables | 2.3 | Networks 0.46 each, tables 0.45 |
+| Zn blocks inverted, as COO triplets | 6.6 | |
+| Zn^-1 assembled as CSR | 11.0 | 1.47 (72.7M entries) |
+| Sn = D^T Zn^-1 D | 8.1 | Sn 0.55 (27.4M), D and D^T 0.26 and their complex copies 0.5 |
+| SuperLU of Sn | 12.3 | 265.8M nonzeros, ~5.3 |
+| COCG | 15.7-16.3 | vectors and FFT arrays ~1.3 |
+
+The preconditioner's assembly (32-byte triplets in several copies, the sparse products) took ~8 GB at 1.2M nodes,
+5-6 kB per node, more than the LU; replacing the LU alone could not help much. Changes:
+
+1. Zn^-1 is kept as its dense blocks (`BlockInverse`, 16 bytes per entry, built in pieces) and applied block by block;
+   Sn is assembled from the blocks onto its CSR structure (which depends only on the network and is kept for the next
+   frequency).
+2. D and D^T are not stored: the products read the branches' end nodes, adding the same terms in the same order as
+   the CSR products (bit-identical).
+3. Sn's CSR copy is freed before SuperLU allocates the factor.
+4. Preconditioner blocks of one cell (`PATCH` 1, was 2 x 2 cells). On the same window: the factor 266M -> 140M
+   nonzeros, the blocks 4x smaller; COCG iterations 40 -> 39 at f_sw (151 -> 114 s), 134 -> 201 at 10 MHz (319 ->
+   378 s); a synthetic 4-layer window (230k nodes): fill -41 %, peak -40 %. Converged values agree to 3e-9.
+5. The window budget counts only a limit set on the process (section 4), not the host's free memory.
+
+Results (hotloop-window arm A's runs: the human layouts, every window at 0.0625 mm; identical L_loop, R_loop, its
+harmonics and mW_eq on every board below, to the digits reported):
+
+Peak RSS GB / wall s of the whole evaluation; "cells" is the largest window's cells x layers; "lean" is changes 1-3
+with 2 x 2-cell blocks, "after" all of them. Values identical to main where main ran.
+
+| board | cells | main | lean | after |
+|---|---|---|---|---|
+| vorosegyes birdnest | 1.39M | 18.5 / 1880 | 10.7 / 1300 | 7.4 / 1344 |
+| duanestorey hifi-amp | 1.86M | 20.8 / 2497 | 12.1 / 3478 | 8.8 / 2578 |
+| gugray magic-eye | 6.09M | 15.1 / 1873 | 12.7 / 1657 | 11.3 / 2698 |
+| fujinet atari2600 (4 layers) | 1.78M | over 30 (held) | over 28 (stopped) | 14.7 / 4423 |
+| cnes argos (4 layers) | 0.41M | 31-87 on other layouts | - | 3.7 / 3107 |
+| jrsteensen ampcd-ddi (4 layers) | 0.15M | 4.0 / 834 | 2.8 / 526 | 2.3 / 695 |
+| loredati class-d | 1.14M | 7.3 / 759 | 5.1 / 718 | 4.2 / 629 |
+| hasanberkdasar buck | 0.47M | 5.1 / 265 | 3.2 / 249 | 2.4 / 210 |
+| kotbenek geiger | 0.33M | 3.5 / 546 | 2.3 / 501 | 1.8 / 363 |
+| jrsteensen absis-ale | 0.28M | 2.5 / 363 | 1.8 / 322 | 1.5 / 282 |
+| ericmullally power-supply | 0.25M | 2.3 / 584 | 1.7 / 806 | 1.7 / 606 |
+| deco025 resonare-p1-tx (4 layers) | 14.7M | ~90 / ~20 h (held) | over 28 (stopped) | over 28 (stopped at 2.7 h) |
+
+deco025 still does not fit: its windows are 1.56M and 3.55-3.68M nodes (74 x 56 mm, 4 layers, 8 sublayers, 14.6M
+branches); the 1.56M-node window ran at ~15 GB, a 3.6M-node one passed 28 GB. At 4-7 kB per node a window that size
+needs 25-35 GB whatever the node solver: what remains is the number of nodes (a nonuniform raster away from the loop,
+with its own convergence evidence), then the linear terms (the second Network for the edge model, COCG vectors).
+
+Over the nine boards main ran: 9.6k -> 9.4k s in all, peak -22 to -62 %. The one-cell blocks cost time where the
+edge band is high (more COCG iterations where jw L_p's neighbour coupling dominates): gugray's 132 x 90 mm window
+1408 -> 2266 s.
+
+Window memory is now 3.4-6.6 kB per node (19 window solves on 9 boards, `window_bytes` recalibrated: 160 B x (1 + L/2)
+x n log2 n, 125-158 measured), of it the LU ~2 kB per node and growing as log n; the rest is linear: the two Networks
+(~0.4 kB each), kernel tables (~0.4), blocks (~0.25), Sn (~0.3), COCG vectors and FFT arrays (~1). Rejected on the
+captured window: nested dissection (haslam.em.ordering) for Sn, fill -9 %, peak +3 %, time +9 %; a single-precision
+factor, iterations 53 -> 99 (julianschuler); a numba Jacobi V-cycle on the pyamg hierarchy, 28 inner iterations per
+call, 2.6x the time, and pyamg's setup alone 4 GB transient.
 
 ## Open questions
 

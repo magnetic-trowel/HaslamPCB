@@ -31,8 +31,11 @@ Inputs, from the evaluator's own DC plan so placement prices the flows that the 
 pads with their injected currents (positive in). A series part (ferrite, fuse, pass FET) joins the nets on its two
 sides into one chain with one budget: a load's path runs through it (chains()). Rails only: ground returns are charged on the rail by halving
 its budget when the board has no ground zone (critical_rails' rail/ground split: 1 %/1 %, or 1.6 %/0.4 % over
-a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own is a sheet
-(drop logarithmic in distance, PD2: not priced here).
+a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own that spans its source and loads is a
+sheet (drop logarithmic in distance, PD2: not priced here; spanning_zones). A zone that does not span them (a partial
+pour, or a joint task's inherited pour after the parts moved) carries the part of the rail that lands on it: a hop is
+priced as the track copper it still needs at the placement's poses, the direct track or the tracks from its two ends to
+one piece of the rail's own pour, whichever is shorter (0 when both ends sit on the same piece; TransportComp.pours).
 """
 from __future__ import annotations
 
@@ -41,7 +44,8 @@ import math
 from . import priors as PR
 from .structures import txy
 
-R_S = 1.72e-5 / 0.035          # ohm per square: 1 oz (35 um) copper at 20 C (build.CU_RHO_OHM_MM / CU_T_MM)
+RHO = 1.72e-5                  # ohm mm: copper at 20 C (build.CU_RHO_OHM_MM)
+R_S = RHO / 0.035               # ohm per square: 1 oz (35 um) copper (the placement term's price)
 U_MIN = 0.1                    # a rail whose u stays below this over the whole board is not priced
 CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
 GROUND_SHARE = {True: 0.8, False: 0.5}   # the rail's part of the rail + ground drop budget, by ground zone present
@@ -57,12 +61,54 @@ class TransportComp:
 
     kern = None
 
-    def __init__(self, hops, paths, c_detour):
+    def __init__(self, hops, paths, c_detour, pours=None):
         self.hops = list(hops)          # [(Term, Term)]
         self.paths = [(float(f), tuple(ix)) for f, ix in paths]   # [(A, hop indices)]
         self.c = float(c_detour)
         self.i_tot = sum(f for f, _ in self.paths)
         self.parts = tuple(sorted({t.i for h in self.hops for t in h}))
+        # {net: array of the net's own pour pieces (zone outlines)}: a hop in such a net reaches the pour instead of
+        # running its whole length as a track (module docstring)
+        self.pours = {}
+        if pours:
+            import numpy as np
+            import shapely
+            for net, gs in pours.items():
+                arr = np.array([g for g in gs if g is not None and not g.is_empty], dtype=object)
+                if len(arr):
+                    shapely.prepare(arr)
+                    self.pours[net] = arr
+
+    def _routed(self, d):
+        return d * (1.0 + self.c * math.sqrt(d))
+
+    def _reach(self, t, g, x, y):
+        """Distances (mm) from a terminal at (x, y) to each pour piece of its net. A part that did not move keeps its
+        terminals' poses, and a move is priced at its old and its new pose: each terminal remembers the answers at its
+        last two poses."""
+        memo = self.__dict__.setdefault('_memo', {})
+        k = (t.i, t.lx, t.ly, t.net)
+        seen = memo.get(k) or ()
+        for hx, hy, d in seen:
+            if hx == x and hy == y:
+                return d
+        import shapely
+        d = shapely.distance(g, shapely.Point(x, y))
+        memo[k] = ((x, y, d),) + tuple(seen[:1])
+        return d
+
+    def _hop(self, ta, tb, xa, ya, xb, yb):
+        """Routed track length (mm) the hop needs: the direct track, or a track from each end to one piece of its
+        net's pour, whichever is shorter."""
+        D = self._routed(math.hypot(xa - xb, ya - yb))
+        g = self.pours.get(tb.net) if self.pours else None
+        if g is None or D == 0.0:
+            return D
+        da = self._reach(ta, g, xa, ya)
+        db = self._reach(tb, g, xb, yb)
+        for a, b in zip(da, db):
+            D = min(D, self._routed(float(a)) + self._routed(float(b)))
+        return D
 
     def value(self, st):
         return math.sqrt(self.energy(st) / self.i_tot) if self.i_tot > 0 else 0.0
@@ -73,13 +119,11 @@ class TransportComp:
 
     def lengths(self, st):
         """Each path's routed length estimate (mm), in self.paths order."""
-        c = self.c
         D = []
         for ta, tb in self.hops:
             xa, ya = txy(st, ta)
             xb, yb = txy(st, tb)
-            d = math.hypot(xa - xb, ya - yb)
-            D.append(d * (1.0 + c * math.sqrt(d)))
+            D.append(self._hop(ta, tb, xa, ya, xb, yb))
         return [sum(D[k] for k in ix) for _, ix in self.paths]
 
     def net_currents(self):
@@ -89,6 +133,15 @@ class TransportComp:
             for n in {self.hops[k][1].net for k in ix}:
                 out[n] = out.get(n, 0.0) + f
         return out
+
+
+def outer_cu_mm(board):
+    """The thinnest outer copper (mm) of the board's stackup: a track's need must hold on the layer that carries least
+    current per mm of width. A board whose file states no stackup has the fab's default (kicad_file's Stackup: 35 um
+    outer, the JLC default)."""
+    st = getattr(board, 'stackup', None)
+    tc = list(getattr(st, 'cu_thickness', None) or [])
+    return min(tc[0], tc[-1]) if tc else 0.035
 
 
 def ipc_width_mm(i_a, dT, t_mm=0.035):
@@ -128,6 +181,30 @@ def _flows(board):
         if n:
             out.setdefault(n, {})[tok] = float(a)
     return out, facts
+
+
+def ground_needs(board, grounds):
+    """{net: (need mm, assumed)} of the ground nets `grounds`: the heat width (ipc_width_mm at the board's dT_max_K, the
+    distribution's rise, on its thinnest outer copper) of the current the evaluator's DC plan returns through each, the sum of what enters its
+    copper, as power copper takes a ground's current (route.power_copper._plan_currents). `assumed`: some load
+    current behind it is a class prior, not a stated fact or a curated part. {} without a plan."""
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    doc, _ = F.for_board(getattr(board, 'path', None))
+    facts = F.facts_of(doc) or {}
+    src = {}
+    inj = DC.planned_injections(board, facts, sources=src, per_net=True)
+    dT = float((facts.get('requirements') or {}).get('dT_max_K') or DC.DT_MAX)
+    net_of = {f"{f.ref}.{p.number}": p.net for f in board.footprints for p in f.pads}
+    amps, known = {}, {}
+    for tok, a in inj.items():
+        n = net_of.get(tok)
+        if n in grounds:
+            if a > 0:
+                amps[n] = amps.get(n, 0.0) + float(a)
+            known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
+    t_cu = outer_cu_mm(board)
+    return {n: (ipc_width_mm(a, dT, t_cu), not known.get(n, False)) for n, a in amps.items() if a > 0}
 
 
 def _terminals(ctx, toks, net):
@@ -211,6 +288,42 @@ def chains(ctx, flows, skip):
     return out
 
 
+def spanning_zones(board, zones, flows, outline=None):
+    """The nets whose own zones carry them at the board's poses: one zone outline of the net contains every pad the
+    DC plan injects current at. A rail whose zone no longer spans its source and loads (the parts moved, the zone did
+    not: a joint task's inherited pour) is routed with tracks, so it is priced as a track rail, not skipped as a
+    sheet. A pad outside the board `outline` has no pose on the board yet (a place task stages its movable parts off
+    the board): wherever the placer puts it, a zone carries it only if the zone covers every spot copper can take on
+    the board (the outline less the board's copper-to-edge clearance). zones: [(net, layer, polygon)]
+    (BoardView.zones); flows: {net: {"REF.NUM": A}} (_flows); outline: the board outline (BoardView.outline), None:
+    every pad's pose counts as it is."""
+    from shapely.geometry import Point
+    at = {f"{f.ref}.{p.number}": (p.x, p.y) for f in board.footprints for p in f.pads}
+    room = None
+    if outline is not None and not outline.is_empty:
+        edge = float(getattr(getattr(board, 'rules', None), 'edge_clearance', 0.0) or 0.0)
+        room = outline.buffer(-edge) if edge > 0 else outline
+        if room.is_empty:
+            room = outline
+    by = {}
+    for net, _ly, g in zones or ():
+        if g is not None and not g.is_empty:
+            by.setdefault(net, []).append(g)
+
+    def carries(g, xy):
+        pt = Point(xy)
+        if room is not None and not outline.covers(pt):
+            return g.covers(room)            # staged off the board: carried wherever it lands only by a whole pour
+        return g.covers(pt)
+
+    out = set()
+    for net, gs in by.items():
+        pts = [at[t] for t, a in (flows.get(net) or {}).items() if a and t in at]
+        if not pts or any(all(carries(g, xy) for xy in pts) for g in gs):
+            out.add(net)
+    return out
+
+
 def build(ctx, Struct):
     """Distribution structures, one per priced rail (see the module docstring)."""
     board = ctx.t.board
@@ -231,7 +344,11 @@ def build(ctx, Struct):
     diag = math.hypot(x1 - x0, y1 - y0)
     c = ctx.t.knobs.detour('distribution')
     d_max = diag * (1.0 + c * math.sqrt(diag))
-    skip = set(ctx.gnd) | sw | zone_nets
+    skip = set(ctx.gnd) | sw | spanning_zones(board, bv.zones, flows, bv.outline)
+    pours = {}
+    for net, _ly, g in bv.zones or ():
+        if net not in skip and g is not None and not g.is_empty:
+            pours.setdefault(net, []).append(g)
     out = []
     for ch in chains(ctx, flows, skip):
         net = ch['root']
@@ -244,7 +361,7 @@ def build(ctx, Struct):
         l_star = w_f * dv / (R_S * i_tot)
         if d_max * max(len(ix) for _, ix in ch['paths']) / l_star < U_MIN:
             continue
-        comp = TransportComp(ch['hops'], ch['paths'], c)
+        comp = TransportComp(ch['hops'], ch['paths'], c, {n: pours[n] for n in ch['nets'] if n in pours})
         alloc_mm2 = w_f * l_star
         via = f" via {', '.join(ch['nets'][1:])}" if len(ch['nets']) > 1 else ''
         out.append(Struct(
@@ -265,7 +382,15 @@ def _feed_mm(terms, t):
 
 
 def rail_widths(terms, poses):
-    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target).
+    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target):
+    rail_targets' first value."""
+    return {n: t for n, (t, _) in rail_targets(terms, poses).items()}
+
+
+def rail_targets(terms, poses):
+    """{net: (target mm, need mm)}: rail_widths' target, and the width the net's current asks for: the drop width and
+    the heat width on the board's thinnest outer copper (outer_cu_mm), without the widening toward the feed width (the routing plan's retry width, at which a connection
+    that fails at the target is retried before the board minimum).
 
     The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
     with one width per net: the same current density J in every net, J = dV / (R_s L_max), L_max the longest
@@ -282,6 +407,7 @@ def rail_widths(terms, poses):
     free space. Switch nodes (in their converter modules) and quiet or sensitive nets are not rails and keep their
     class width. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
     terms.total(poses)                       # the term state at these poses
+    t_cu = outer_cu_mm(getattr(terms, "board", None))   # the routed copper's own thickness (the term prices 1 oz, R_S)
     out = {}
     for s in terms.structs:
         if s.kind != 'distribution':
@@ -290,7 +416,7 @@ def rail_widths(terms, poses):
         L = max(comp.lengths(terms.st) or [0.0])
         if L <= 0:
             continue
-        J = inf['dV'] / (R_S * L)            # A per mm of width
+        J = inf['dV'] * t_cu / (RHO * L)     # A per mm of width, on the board's thinnest outer copper
         feed = {}
         for ta, tb in comp.hops:
             n = tb.net
@@ -299,6 +425,8 @@ def rail_widths(terms, poses):
             w_drop = a / J                    # spends the whole budget along the longest path
             # better where there is room: toward the feed width, but no wider than where the net spends GOOD_SHARE of
             # its budget (beyond it, copper buys little drop and costs routing room: a 60 mA rail stays narrow)
-            w = max(w_drop, ipc_width_mm(a, inf['dT']), min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
-            out[net] = max(out.get(net, 0.0), w)
+            need = max(w_drop, ipc_width_mm(a, inf['dT'], t_cu))
+            w = max(need, min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
+            t0, n0 = out.get(net, (0.0, 0.0))
+            out[net] = (max(t0, w), max(n0, need))
     return out

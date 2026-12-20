@@ -10,6 +10,7 @@ from haslam.circuit import values as V
     ('100nF', 100e-9), ('0.1uF/16V', 0.1e-6), ('4u7', 4.7e-6), ('22p', 22e-12), ('1µF', 1e-6), ('0.1', 0.1e-6),
     ('10uF 25V X5R', 10e-6), ('CC0402_100NF_50V_10%_X7R', 100e-9), ('470µF', 470e-6), ('', None), ('100', 100e-12),
     ('.1uF', 0.1e-6), ('.01u', 0.01e-6), ('.1uF/50V', 0.1e-6), ('1.5uF', 1.5e-6),
+    ('0U1', 0.1e-6), ('4N7', 4.7e-9), ('10U', 10e-6),      # upper-case RKM codes: 0U1 read 0 F (listofoptions)
 ])
 def test_capacitance(text, farads):
     got = V.capacitance(text)

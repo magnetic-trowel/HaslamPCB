@@ -123,5 +123,46 @@ def test_rank_key_with_plane_audit_counts_spend_and_loops():
     m = {"hot_loop_nH": {"a": 2.0, "b": 3.0}, "track_mm": 100}
     cheap = negotiate.rank_key(j0, m, dict(spend_mm=10.0, mm_per_nH=2.0))      # 10 + 2 x 5
     dear = negotiate.rank_key(j0, m, dict(spend_mm=500.0, mm_per_nH=2.0))
-    assert cheap[2] == 20.0 and cheap < dear
+    assert cheap[3] == 20.0 and cheap < dear
 
+
+def test_rank_key_puts_integrity_first_and_counts_every_error_type():
+    """An output the benchmark rejects ranks below any valid one; starved_thermal is an error like any other."""
+    ok = dict(summary=dict(signal_unconnected=3, plane_unconnected=0), counts={"clearance": 5})
+    bad = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={},
+               invalid=[dict(code="zone_changed", item="z", message="")])
+    assert negotiate.rank_key(ok) < negotiate.rank_key(bad)
+    starved = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={"starved_thermal": 2})
+    clean = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={})
+    assert negotiate.rank_key(starved)[2] == 2 and negotiate.rank_key(clean) < negotiate.rank_key(starved)
+
+
+
+def test_bridge_router_stops_at_the_run_deadline(tmp_path, monkeypatch):
+    """A router that never returns (a setup step that never reaches a deadline check) is stopped at the
+    run's hard deadline, with its whole process group, and the bridge returns rc 124 instead of
+    holding the run until the job's own limit kills both."""
+    import subprocess
+    import sys
+    import time
+    from types import SimpleNamespace
+    from haslam.elastic import io as elastic_io
+    src = tmp_path / "b.kicad_pcb"
+    src.write_text("(kicad_pcb)\n")
+    hang = tmp_path / "hang.sh"
+    pidf = tmp_path / "child.pid"
+    hang.write_text(f"#!/bin/sh\nsleep 600 &\necho $! > {pidf}\nwait\n")
+    hang.chmod(0o755)
+    monkeypatch.setattr(elastic_io, "write", lambda design, drawn, path: open(path, "w").write("(kicad_pcb)\n"))
+    monkeypatch.setattr(negotiate, "_lock_all", lambda path: 0)
+    monkeypatch.setattr(negotiate.budget, "wall_left", lambda: 2.0)   # the run's hard deadline, 2 s away
+    monkeypatch.setattr(sys, "executable", str(hang))
+    t0 = time.time()
+    rep = negotiate.bridge(SimpleNamespace(source=str(src)), None, Drawn(), tmp_path / "out.kicad_pcb", tag="close",
+                           keep_all=True, log=lambda *a: None)
+    assert rep["rc"] == 124 and rep["board"] is None
+    assert time.time() - t0 < 60
+    # the router's own child went with it (the process group was stopped)
+    pid = int(pidf.read_text())
+    out = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    assert out == "" or out.startswith("Z")

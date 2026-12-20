@@ -187,3 +187,57 @@ def test_rail_widths_floor_and_target(monkeypatch):
 def txy_(T, ref):
     i = next(p.i for p in T.bv.parts if p.ref == ref)
     return T.st.X[i], T.st.Y[i]
+
+
+def test_a_zone_that_no_longer_spans_its_loads_does_not_carry_the_rail():
+    """distribution.spanning_zones: a rail's zone carries it (the term skips it as a sheet) only where one outline
+    covers every pad the DC plan injects at; a pour the parts moved away from leaves the rail priced as tracks."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box
+    from haslam.physics.distribution import spanning_zones
+    pad = lambda n, x, y: NS(number=n, x=x, y=y)
+    board = NS(footprints=[NS(ref="U1", pads=[pad("1", 1.0, 1.0)]), NS(ref="C1", pads=[pad("1", 4.0, 1.0)]),
+                           NS(ref="U2", pads=[pad("1", 30.0, 1.0)])])
+    zones = [("+5V", "F.Cu", box(0, 0, 10, 2)), ("VIN", "F.Cu", box(0, 0, 10, 2))]
+    flows = {"+5V": {"U1.1": 0.5, "C1.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
+    assert spanning_zones(board, zones, flows) == {"+5V"}      # VIN's load moved off its pour
+    assert spanning_zones(board, zones, {}) == {"+5V", "VIN"}  # no plan: as before, every zoned net is skipped
+
+
+def test_a_whole_board_pour_carries_loads_staged_off_the_board():
+    """A place task stages its movable parts off the board: their pads have no board pose yet, so a pour carries them
+    only if it covers the whole board (less the copper-to-edge clearance); a partial pour does not."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box
+    from haslam.physics.distribution import spanning_zones
+    pad = lambda n, x, y: NS(number=n, x=x, y=y)
+    board = NS(footprints=[NS(ref="U1", pads=[pad("1", 5.0, 5.0)]), NS(ref="U2", pads=[pad("1", 60.0, 5.0)])],
+               rules=NS(edge_clearance=0.5))
+    outline = box(0, 0, 40, 20)
+    zones = [("+3V3", "In2.Cu", box(0.3, 0.3, 39.7, 19.7)), ("VIN", "F.Cu", box(0, 0, 20, 20))]
+    flows = {"+3V3": {"U1.1": 0.5, "U2.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
+    assert spanning_zones(board, zones, flows, outline) == {"+3V3"}   # U2 lands somewhere on the board
+    assert spanning_zones(board, zones, flows) == set()               # without the outline: U2's pose as it is
+
+
+def test_a_partial_pour_carries_the_hops_that_land_on_it():
+    """TransportComp.pours: a hop of a rail with a pour of its own that does not span it needs only the track copper
+    the pour leaves: none with both ends on one piece, the track from the load to the pour with the source on it, and
+    the direct track when that is shorter than going through the pour."""
+    from shapely.geometry import box
+    ctx = _Ctx({'U1': 2.0, 'U2': 8.0, 'U3': 30.0}, {})
+    st = _state(ctx)
+    t = lambda r: ctx.term(ctx.refs.index(r), ('1',), '+3V3')
+    hops = [(t('U1'), t('U2')), (t('U1'), t('U3'))]
+    paths = [(0.5, (0,)), (0.5, (1,))]
+    bare = DI.TransportComp(hops, paths, 0.0)
+    poured = DI.TransportComp(hops, paths, 0.0, {'+3V3': [box(0, -1, 10, 1)]})
+    assert bare.lengths(st) == pytest.approx([6.0, 28.0])
+    assert poured.lengths(st) == pytest.approx([0.0, 20.0])      # U3 is 20 mm from the pour's edge at x = 10
+    # a pour far from both ends: the direct track stays the shorter way
+    far = DI.TransportComp(hops, paths, 0.0, {'+3V3': [box(0, 50, 30, 60)]})
+    assert far.lengths(st) == pytest.approx([6.0, 28.0])
+    # the detour stretches each track leg on its own
+    c = 0.1
+    poured_c = DI.TransportComp(hops, paths, c, {'+3V3': [box(0, -1, 10, 1)]})
+    assert poured_c.lengths(st)[1] == pytest.approx(20.0 * (1 + c * math.sqrt(20.0)))

@@ -16,9 +16,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import __version__, stopping, tools
+from .deadline import deadline_env
 from .boardfiles import board_path, copy_board, install_rules
 from .prepare import INPUT_KIND, MIN_TASK_SPEC, OPTIONAL_INPUTS, PLACE_INPUTS, TASK_SPEC, load_tasks
-from .score import SCORE_VERSION, score_joint_task, score_place_task, score_route_task, score_routing
+from .score import SCORE_VERSION, inherited_from, score_joint_task, score_place_task, score_route_task, score_routing
 
 
 def _git_rev():
@@ -56,10 +57,12 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
                repo=rec.get("repo"), tags=rec.get("tags", []), score_version=SCORE_VERSION, load_avg_start=os.getloadavg())
     tools.usage_take()  # start this attempt's accounting from zero
     print(f"[start] {adapter.name} {rec['id']} {kind} #{attempt}", flush=True)   # a trace even if the job is killed
+    # the deadline the adapter's tools get (adapters bound their kill and the method by deadline_env too)
+    child, limit = deadline_env(None, timeout)
     t0 = time.monotonic()
     try:
         res = adapter.run(kind, inp, work, attempt, timeout, reference=reference)
-        row["status"] = "ok" if res.output else "no_output"
+        row["status"] = "ok" if res.output else ("infeasible" if (res.meta or {}).get("infeasible") else "no_output")
         row["adapter_meta"] = res.meta
         (adir / "adapter.log").write_text(res.log or "")
         _keep_artifacts(res.meta, adir / "artifacts")
@@ -76,9 +79,14 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
     row["method_usage"] = tools.usage_take()  # CPU and peak RSS of every process the method ran
     if row["runtime_s"] > timeout * 1.05:
         row["over_time"] = True
-    if stopping.STOP.is_set():
-        # stopped from outside (SIGTERM): what the method had is kept for diagnosis, unscored (a DRC can take an
-        # hour), and its work dir too (logs, the board so far); `stopped_status` is what the adapter made of it
+    # starved: the job's deadline (HASLAM_DEADLINE), not the attempt's own budget, bounded it and it ran to that
+    # deadline. It did not get its budget, so it is no draw of the method: the harness runs it again in a later job.
+    starved = limit < timeout and time.time() >= float(child["HASLAM_DEADLINE"])
+    if starved:
+        row["starved"] = dict(budget_s=timeout, limit_s=round(limit, 3))
+    if stopping.STOP.is_set() or starved:
+        # stopped from outside (SIGTERM) or starved: what the method had is kept for diagnosis, unscored (a DRC can
+        # take an hour), and its work dir too (logs, the board so far); `stopped_status` is what the adapter made of it
         row["stopped_status"], row["status"] = row["status"], "killed"
         if res and res.output:
             (adir / "output").mkdir(parents=True, exist_ok=True)
@@ -134,19 +142,22 @@ def _score(row, task_dir, rec, kind, adir, allow_copy, probe=None, probe_args=No
                                                 kind=INPUT_KIND[kind])
         row["score"] = pscore
         row["scoring_usage"] = tools.usage_take()  # before the probe starts its own accounting
+        # the probe's routing inherits what the place task's input has, as a joint task's routing does
+        base = inherited_from(board_path(task_dir / INPUT_KIND[kind] / "input"), rigid=True,
+                              human_board=board_path(task_dir / "reference"))
         if probe is not None and pscore["valid"]:
             # the probe routes the rebuilt placement, never the method's own file
             row["probe"] = _probe(task_dir, rec, probe, adir / "score", placed_stats,
-                                  pscore["unconnected"], *probe_args, adir)
+                                  pscore["unconnected"], *probe_args, adir, base=base)
         elif rescore_probe and row.get("probe"):
-            row["probe"] = _rescore_probe(task_dir, rec, row["probe"], pscore, placed_stats, adir)
+            row["probe"] = _rescore_probe(task_dir, rec, row["probe"], pscore, placed_stats, adir, base=base)
     except Exception as e:
         row["status"] = "score_error"
         row["error"] = f"{type(e).__name__}: {e}"
         (adir / "score_error.log").write_text(traceback.format_exc())
 
 
-def _rescore_probe(task_dir, rec, old, pscore, placed_stats, adir):
+def _rescore_probe(task_dir, rec, old, pscore, placed_stats, adir, base=None):
     """Re-score a probe's saved route of the placement. The probe routed the board rebuilt
     by the old scorer; if the new one rebuilds it differently, the probe result comes out
     invalid (its placement no longer matches) instead of silently mixing versions."""
@@ -158,7 +169,7 @@ def _rescore_probe(task_dir, rec, old, pscore, placed_stats, adir):
         return dict(old, status="skipped_invalid_placement", score=None)
     new = dict(old)
     new["score"] = score_routing(routed, board_path(pdir / "input"), placed_stats, pscore["unconnected"],
-                                 rec["reference"]["stats"], task_dir / "reference", pdir / "score")
+                                 rec["reference"]["stats"], task_dir / "reference", pdir / "score", base=base)
     return new
 
 
@@ -221,7 +232,7 @@ def rescore(results_run_dir, jobs=1, progress=print, force=False):
     return run_dir
 
 
-def _probe(task_dir, rec, probe, placed_dir, placed_stats, placed_unconnected, attempt, timeout, adir):
+def _probe(task_dir, rec, probe, placed_dir, placed_stats, placed_unconnected, attempt, timeout, adir, base=None):
     """Route a placement with a fixed router (Cypress-style routability)."""
     pdir = adir / "probe"
     pin = pdir / "input"
@@ -246,7 +257,7 @@ def _probe(task_dir, rec, probe, placed_dir, placed_stats, placed_unconnected, a
     out["status"] = "ok"
     t1 = time.monotonic()
     out["score"] = score_routing(res.output, board_path(pin), placed_stats, placed_unconnected,
-                                 rec["reference"]["stats"], task_dir / "reference", pdir / "score")
+                                 rec["reference"]["stats"], task_dir / "reference", pdir / "score", base=base)
     out["scoring_s"] = round(time.monotonic() - t1, 3)
     out["scoring_usage"] = tools.usage_take()
     return out

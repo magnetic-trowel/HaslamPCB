@@ -116,6 +116,9 @@ def test_policy_reads_the_intent_and_the_cli_wins(tmp_path):
 
 
 BOARD = Path("/var/tmp") / __import__("getpass").getuser() / "elastic/inputs/obd-solar/obd-solar.kicad_pcb"
+if not BOARD.exists():
+    BOARD = (Path(__file__).resolve().parents[2] / "tools/research/llm-design/designs"
+             / "obd-solar/handoff/unplaced/obd-solar.kicad_pcb")
 
 
 @pytest.mark.skipif(not BOARD.exists(), reason="obd-solar input not on this host")

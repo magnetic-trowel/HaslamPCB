@@ -20,25 +20,32 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (c) `power`: power copper (haslam.route.power_copper): widening with current-proportional sharing
       and necks at small lands, rails above `zone_above_a` (5 A) as pours, ground vias at decap
       and IC ground pads, stitching;
-  (d) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
+  (d) `planes`: the circuit's ground poured on both outer layers of a two-layer board, and on the inner
+      layers a four-layer board routes (no plane before routing), in the room the routing left, and stitching vias between its fills (islands, and a lattice at the knee frequency
+      of the fastest known edge) on every board (haslam.route.ref_planes; inner planes come before routing);
+  (e) `return_vias`: a ground via next to each signal layer change between two planes of one net that has
+      none nearby (haslam.route.return_vias, from haslam.physics.return_path's findings);
+  (f) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
       of the output, compared by violation identity; noisy checks found by a second run of the
       input; reverts by attribution, then ddmin by stage, net and entry, each revert taking the
       entries that built on it. The board kept is never worse than the input (DRC by type, and
       unconnected);
-  (e) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
+  (g) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
-after `power`. `return_vias` (haslam.route.return_vias: a reference-net via next to each signal layer change that
-haslam.physics.return_path finds without one) is off by default until a sprint A/B; name it last.
+after `power`.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
-(`safety_margin`: 15 s + 5 %, at most a quarter) for a gate DRC started late and the exit. Each part
+(`safety_margin`: one KiCad DRC of the board at haslam.budget's fitted rates, haslam.route.drc.need_s) for a
+gate DRC started late. Each part
 runs only when its estimate from the board's size (`estimate`) and the gate's fit in what is left; a
 part gets what is left less the gate's estimate, and the taut pass checks it between branches and
 passes, keeping (and journaling) what it finished. A board too big for its time runs (a) and (b)
-and reports (c) as skipped (`finish_part_skipped`). The result is cached in the step cache (HASLAM_STEP_CACHE) by input board, project files,
+and reports (c) as skipped (`finish_part_skipped`). A caller gives finish a budget of its own, `need` (each
+part's and the gate's fitted need, NEED, and the margin), not the time routing left: the bridge adds it to the
+run's time. The result is cached in the step cache (HASLAM_STEP_CACHE) by input board, project files,
 code and options, unless a part was skipped or the gate stopped for time.
 """
 from __future__ import annotations
@@ -48,6 +55,7 @@ from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
 import argparse
 import json
+import math
 import shutil
 import tempfile
 import time
@@ -55,8 +63,9 @@ from pathlib import Path
 
 from . import journal as J
 
-PARTS = ("tails", "taut", "power")
-OPTIONAL = ("trim", "balance", "return_vias")     # parts a caller names in `parts`; off by default
+PARTS = ("tails", "taut", "power", "planes", "return_vias")
+OPTIONAL = ("trim", "balance")     # parts a caller names in `parts`; off by default
+COPPER_PARTS = ("power", "planes", "return_vias")  # the copper parts a placement flow runs on its kept board (joint)
 DEFAULTS = dict(
     parts=PARTS,
     zone_above_a=5.0,       # A: power copper pours rails above this instead of widening their tracks
@@ -71,23 +80,49 @@ DEFAULTS = dict(
     power_opts=None,        # power_copper.DEFAULTS overrides
     balance_opts=None,      # pad_balance.DEFAULTS overrides (the `balance` part)
     return_vias_opts=None,  # return_vias.DEFAULTS overrides (the `return_vias` part)
+    planes_opts=None,       # ref_planes.DEFAULTS overrides (the `planes` part)
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
-# Seconds per part from the board's size, fitted on the 12 boards of the taut and power-copper
-# smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
-# power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
+# Seconds per part from the board's size, for planning inside a budget (which parts start). tails, taut and power
+# were fitted on the 12 boards of the taut and power-copper smoke sets (planning only, gates excluded): taut 2-124 s
+# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; trim, balance and return_vias are not fitted.
+# A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
             return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
+# planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
+# reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
+# DRC_COEF, residuals within 7 s), plus the two relief passes a two-layer board's pours take at least (the pours
+# alone, then with their stitching vias). Further passes are charged as they run: ref_planes.relieve_starved starts
+# one only while its deadline holds the last pass's time.
+COEF["planes"] = (2.9 + 2 * DRC_COEF[0], 0.018 + 2 * DRC_COEF[1])
+PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
+
+# What finish needs as a stage budget of its own (`need`), per part and for the gate: rows (coef, feature, exponent,
+# q) of haslam.budget's stage-need form: coef * pads ** exponent seconds is the fit, q the
+# 95th percentile of measured / fit. Fitted 2026-12-17 on the 267 bridge runs with finish of 2026-12-05..17 (35-795
+# pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
+# and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
+# its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
+# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
+# finish does before its first part (staging the input, the estimate, the journal): the report's total less every
+# timed stage, on the same 267 runs (median 0.0 s, 95th percentile 0.1 s, at most 0.2 s of counted work); the parts'
+# rows do not include it (a part's seconds start at that part), so need() adds it.
+NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57), power=(1.442, "pads", 0.304, 2.17),
+            gate=(1.096, "pads", 0.373, 17.33), setup=(0.0907, "pads", 0.024, 1.00))
+# planes and return_vias: the same fit on the 460 / 463 runs of the reference-planes branch's arms (planes-ab,
+# planes-ab12, plane-choice30, plane-choice30-thermal: 64 boards, 24-3,143 pads, two- and four-layer, route and
+# joint-fixed; 2026-12-05..18), measured the same way (the larger of the part's seconds in the log and its wall
+# seconds from the timestamps): planes 3.6-89.6 s, return_vias 3.2-404 s.
+NEED.update(planes=(0.8457, "pads", 0.421, 1.76), return_vias=(0.2938, "pads", 0.629, 5.09))
 
 
-SAFETY_S = (15.0, 0.05)      # s: the margin finish keeps below its --time: fixed, and per second of budget
-
-
-def safety_margin(time_s):
-    """Seconds finish keeps free below its budget `time_s` (at most a quarter of it)."""
-    return round(min(0.25 * time_s, SAFETY_S[0] + SAFETY_S[1] * time_s), 1)
+def safety_margin(board_path):
+    """Seconds finish keeps free below its budget for a gate DRC started just before its deadline: one KiCad DRC of
+    `board_path` (haslam.route.drc.need_s: the fitted DRC rates at their largest per-board ratio)."""
+    from . import drc
+    return round(drc.need_s(board_path), 1)
 
 
 def size_of(board_path):
@@ -104,6 +139,33 @@ def estimate(board_path, drc_s=None, parts=PARTS):
     est["gate"] = 2 * est["drc"]
     est["total"] = sum(est[p] for p in parts) + est["gate"] + 5.0
     return {k: round(v, 1) for k, v in est.items()}
+
+
+def part_need(part, pads):
+    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate."""
+    if part in NEED:
+        coef, _feature, exp_, q = NEED[part]
+        return coef * max(1.0, float(pads)) ** exp_ * q
+    a, b = COEF[part]
+    return a + b * float(pads)
+
+
+def need(board_path, parts=PARTS):
+    """Seconds of budget finish needs on `board_path` to run `parts` and its gate: their fitted needs (part_need) and
+    the margin it keeps below its budget (safety_margin, one DRC), so a caller gives it a budget of its own instead of
+    the time another stage left."""
+    pads = size_of(board_path)["pads"]
+    work = part_need("setup", pads) + sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    return math.ceil((work + safety_margin(board_path)) * 10) / 10       # up: a budget of need() starts every part
+
+
+def can_start(board_path, parts, time_s, drc_s=None):
+    """True when a budget of `time_s` fits at least one of `parts` and the gate (the test run() makes per part: the
+    fitted part_need rows that need() sums, so a budget of need() starts every part)."""
+    if not parts:
+        return False
+    pads = size_of(board_path)["pads"]
+    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
 
 
 def _pass(part, src, dst, o, wd, timeout, log):
@@ -134,6 +196,9 @@ def _pass(part, src, dst, o, wd, timeout, log):
     if part == "balance":
         from . import pad_balance
         return pad_balance.run(src, dst, opts=o.get("balance_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
+    if part == "planes":
+        from . import ref_planes
+        return ref_planes.run(src, dst, opts=o.get("planes_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
     if part == "return_vias":
         from . import return_vias
         return return_vias.run(src, dst, opts=o.get("return_vias_opts"), workdir=wd, timeout=timeout, log=log,
@@ -154,6 +219,49 @@ def _summary(part, rep):
     if part == "power" and "nets" in rep:
         out["zone_nets"] = rep["nets"].get("zones")
     return out
+
+
+def _electrical_retry(jr, kept, original, project, base, wd, gate, left, rep, drc_budget):
+    """One first-round subset. Replans depend on the entire prior result."""
+    from . import drc
+    rejected = rep["electrical"]
+    bad = set(rejected.get("new_failures", ())) | set(rejected.get("new_opens", ()))
+    if not bad or rejected.get("missing") or rep["drc_runs"] + (2 if base is None else 1) > drc_budget:
+        return None
+    subset = jr.closed({e.id for e in jr.entries if e.id in kept and e.net not in bad})
+    if not subset or (subset == kept and not rep.get("replan", {}).get("kept")):
+        return None
+    trial = rep["electrical_retry"] = dict(excluded=sorted(bad), entries=len(subset))
+    text = jr.text(subset)
+    candidate = J.write(text, wd / "subset" / "board.kicad_pcb", project)
+    try:
+        if base is None:
+            rep["drc_runs"] += 1
+            base = drc.run(original, wd / "subset" / "input.json", timeout=min(3600., max(1., left())))
+        if left() <= 0:
+            return None
+        rep["drc_runs"] += 1
+        report = drc.run(candidate, wd / "subset" / "drc.json", timeout=min(3600., max(1., left())))
+    except Exception as e:          # any failure: no retry, the measured rejection stands
+        trial["error"] = f"{type(e).__name__}: {e}"[:300]
+        return None
+    trial["worse"] = J.judge([base], report, jr.ancestry(subset))
+    if trial["worse"]:
+        return None
+    check = trial["verification"] = gate.check(original, candidate, left)
+    if not check["accepted"] or check.get("unverified"):     # after a measured regression, only a measured pass
+        return None
+    rep.update(kept=len(subset), drc_out=drc.summary(report), electrical=check, rejected_electrical=rejected)
+    for row in rep["journal"]:
+        row["kept"] = row["round"] == 1 and row["id"] in subset
+    for part, info in rep["stages"].items():
+        n = sum(e.id in subset for e in jr.entries if e.stage == part)
+        info.update(kept_entries=n, reverted_entries=info["entries"] - n)
+        if "replan_kept" in info:
+            info["replan_kept"] = 0
+    if "replan" in rep:
+        rep["replan"]["kept"] = 0
+    return text, subset
 
 
 def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=None, base_report=None,
@@ -182,7 +290,9 @@ def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=N
     if o.get("operating") and Path(o["operating"]).exists():
         key_opts["operating"] = stepcache.file_sha(o["operating"])      # its content, not its path
     key = None
-    if stepcache.enabled():
+    from .electrical import Gate
+    # External netlist and policy files may change independently of the board cache.
+    if stepcache.enabled() and not Gate(project, (o.get("power_opts") or {}).get("optimization")).enabled:
         from . import drc
         try:
             tool = stepcache.kicad_version(drc.kicad_cli())
@@ -203,10 +313,9 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
     from haslam import hazards as H
     from . import drc
     t0 = clock_now()
-    # the parts and the gate plan against `deadline`; the margin below it covers what may still run
-    # after them: a gate DRC started just before the deadline (journal: timeout >= 10 s), writing the
-    # board, and the caller's exit (haslam.route.cli finish's recheck is skipped with under 20 s left)
-    margin = None if time_s is None else safety_margin(float(time_s))
+    # the parts and the gate plan against `deadline`; the margin below it covers a gate DRC started just before
+    # the deadline (the caller's recheck has a need of its own: haslam.board_hazards.recheck_need)
+    margin = None if time_s is None else safety_margin(inp)
     deadline = None if time_s is None else t0 + float(time_s) - margin
     own = workdir is None
     wd = Path(workdir).resolve() if workdir else Path(tempfile.mkdtemp(prefix="haslam-finish-", dir=out.parent))
@@ -233,8 +342,14 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         jr = J.Journal(staged.read_text(encoding="utf-8"),
                        margin=o["margin"] if o["margin"] is not None else J.clearance_margin(project))
         cur = staged
+        # each part starts when what is left below the margin, after the setup above, holds its fitted need and the
+        # gate's (part_need: the rows need() sums with the setup's own, so a caller that gave finish its need() never
+        # sees a part skipped for time; finish-budget-5: joint power copper given a need without the setup was
+        # skipped at "493 s left, 493 s estimated")
+        pads = size_of(staged)["pads"]
+        gate_need = part_need("gate", pads)
         for part in o["parts"]:
-            need = est.get(part, 10.0) + est["gate"]
+            need = part_need(part, pads) + gate_need
             if left() < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
@@ -244,7 +359,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - est["gate"])) if deadline else 3600, log=log)
+                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()
@@ -265,7 +380,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         g = J.gate(staged, project, jr, wd / "gate", base_report=base_report, budget=int(o["drc_budget"]),
                    deadline=deadline, log=log, recover=int(o["recover"]))
         rep["seconds"]["gate"] = round(clock_now() - t1, 1)
-        J.write(g["text"], out, project)
+        final_text = g["text"]
         kept = g["kept"]
         for part in rep["stages"]:
             st = [e for e in jr.entries if e.stage == part]
@@ -295,7 +410,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 dst = drc.stage_board(cur2, project, wd / "r2" / part / "out")
                 try:
                     rr = _pass(part, cur2, dst, o, wd / "r2" / part / "work",
-                               timeout=max(1, int(left() - est["gate"])) if deadline else 3600, log=log)
+                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
                 except Exception as e:      # noqa: BLE001
                     r2.setdefault("failed", {})[part] = f"{type(e).__name__}: {e}"[:300]
                     continue
@@ -309,7 +424,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                             budget=max(10, int(o["drc_budget"]) - int(g.get("probes") or 0)),
                             deadline=deadline, log=log, recover=int(o["recover"]), known_noise=g["noise"])
                 kept2 = g2["kept"]
-                J.write(g2["text"], out, project)
+                final_text = g2["text"]
                 for part in r2["parts"]:
                     st = [e for e in jr2.entries if e.stage == part]
                     rep["stages"][part].update(replan_entries=len(st),
@@ -324,6 +439,46 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     cacheable = False
             rep["replan"] = r2
             rep["seconds"]["replan"] = round(clock_now() - t1, 1)
+        # All passes, including replan, form one transaction. Check cross-net effects
+        # after the last DRC revert and never publish an unverified intermediate.
+        from .electrical import Gate
+        gate = Gate(project, (o.get("power_opts") or {}).get("optimization"))
+        if rep["kept"] and gate.enabled:
+            candidate = J.write(final_text, wd / "electrical" / "board.kicad_pcb", project)
+            t1 = clock_now()
+            verdict = rep["electrical"] = gate.check(staged, candidate, left)
+            if not verdict["accepted"] and left() > est["gate"] + (clock_now() - t1):
+                retry = _electrical_retry(jr, kept, staged, project, base_report, wd, gate, left, rep,
+                                          int(o["drc_budget"]))
+                if retry:
+                    final_text, kept = retry
+                    verdict = rep["electrical"]
+            rep["seconds"]["electrical"] = round(clock_now() - t1, 2)
+            if verdict.get("unverified"):
+                rep["hazards"].append(H.make(
+                    "finish_unverified", "warn", "data",
+                    "The electrical check could not run; the finish is kept on its DRC verdict.",
+                    objects=["finish"], evidence=verdict, fix="Give finish more time or fix the electrical check."))
+            if not verdict["accepted"]:
+                final_text = staged.read_text(encoding="utf-8")
+                cacheable = False
+                rep.update(kept=0, drc_out=rep["drc_in"])
+                for row in rep["journal"]:
+                    row["kept"] = False
+                for st in rep["stages"].values():
+                    if "kept" in st:
+                        st["before_electrical_gate"] = st.pop("kept")
+                    st.update(kept_entries=0, reverted_entries=st["entries"])
+                    if "replan_kept" in st:
+                        st["replan_kept"] = 0
+                if "replan" in rep:
+                    rep["replan"]["kept"] = 0
+                rep["hazards"].append(H.make(
+                    "finish_reverted", "warn", "data", "Electrical verification rejected the finish. Original copper restored.",
+                    objects=["finish"], evidence=verdict, fix="Inspect electrical failures and the solver budget."))
+        elif rep["kept"]:
+            rep["electrical"] = dict(skipped=gate.disabled)
+        J.write(final_text, out, project)
         # (e) hazards
         for part, why in rep["parts"]["skipped"].items():
             rep["hazards"].append(H.make(
@@ -362,7 +517,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 by[e.stage] = by.get(e.stage, 0) + 1
             rep["hazards"].append(H.make(
                 "finish_reverted", "info", "data",
-                f"KiCad's DRC gate reverted {len(rev)} of {len(jr.entries)} finish changes "
+                f"Finish checks reverted {len(rev)} of {len(jr.entries)} finish changes "
                 f"({', '.join(f'{k} {v}' for k, v in by.items())}); their copper stays as routed.",
                 objects=sorted({e.net for e in rev})[:12], evidence=dict(by_stage=by, worse=g.get("worse_full")),
                 fix="None needed; the reverted copper is the router's."))

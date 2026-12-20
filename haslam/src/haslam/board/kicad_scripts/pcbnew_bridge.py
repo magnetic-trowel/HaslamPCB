@@ -492,9 +492,10 @@ def _xy(p):
     return [_mm(p.x), _mm(p.y)]
 
 
-def _item_poly(item, layer, max_error, clearance=0):
+def _item_poly(item, layer, max_error, clearance=0, inside=False):
     ps = pcbnew.SHAPE_POLY_SET()
-    item.TransformShapeToPolygon(ps, layer, int(clearance), int(max_error), pcbnew.ERROR_OUTSIDE)
+    item.TransformShapeToPolygon(ps, layer, int(clearance), int(max_error),
+                                 pcbnew.ERROR_INSIDE if inside else pcbnew.ERROR_OUTSIDE)
     ps.Simplify()
     return _polyset(ps)
 
@@ -644,15 +645,39 @@ def _pads(board, cu, max_error, comp_ids):
         if hasattr(fp, "IsNetTie"):
             fp_rec["net_tie"] = bool(fp.IsNetTie())
         for pad, pin in zip(fp.Pads(), pins):
-            layers = [board.GetStandardLayerName(l) for l in cu if pad.IsOnLayer(l) and pad.FlashLayer(l)]
+            flash = [l for l in cu if pad.IsOnLayer(l) and pad.FlashLayer(l)]
+            mode = None
+            if not flash and pad.HasHole() and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH \
+                    and hasattr(pad, "GetUnconnectedLayerMode"):
+                # a plated pad whose copper KiCad removes on every layer nothing connects on
+                # (remove_unused_layers, keep_end_layers no), with nothing connected yet: it has no
+                # copper now, but a track of its net that meets it on a layer joins it there and its
+                # ring comes back (KiCad's ratsnest counts it as a pad to reach). Exported as it is
+                # once connected, on every copper layer it may flash on (gugray magic eye: J2's
+                # pogo pins, fantomsam nixie clock: TR1's pins dropped, their nets seen whole)
+                flash = [l for l in cu if pad.IsOnLayer(l) and pad.ConditionallyFlashed(l)]
+                if flash:
+                    mode = pad.GetUnconnectedLayerMode()
+                    pad.SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_KEEP_ALL)
+            layers = [board.GetStandardLayerName(l) for l in flash]
             polys = {}
             shapes = set()
-            for l in cu:
-                if pad.IsOnLayer(l) and pad.FlashLayer(l):
+            conn = {}
+            try:
+                for l in flash:
                     rings = _item_poly(pad, l, max_error)
                     key = json.dumps(rings)
                     polys[board.GetStandardLayerName(l)] = rings
                     shapes.add(key)
+                    # the copper KiCad's connectivity tests: its arcs are not grown by the
+                    # outside error (a round pad tangent to a square one of its net is apart in
+                    # KiCad: bitwiseajeet esp32's U5 ground vias at its pads' edges)
+                    inner = _item_poly(pad, l, max_error, inside=True)
+                    if json.dumps(inner) != key:
+                        conn[board.GetStandardLayerName(l)] = inner
+            finally:
+                if mode is not None:
+                    pad.SetUnconnectedLayerMode(mode)
             rec = dict(fp_rec, number=pad.GetNumber(), pin=pin, net=pad.GetNetname(), uuid=pad.m_Uuid.AsString(),
                        attr={pcbnew.PAD_ATTRIB_PTH: "pth", pcbnew.PAD_ATTRIB_SMD: "smd",
                              pcbnew.PAD_ATTRIB_CONN: "conn", pcbnew.PAD_ATTRIB_NPTH: "npth"}.get(pad.GetAttribute(), "?"),
@@ -665,7 +690,10 @@ def _pads(board, cu, max_error, comp_ids):
                        thermal_gap=None, spoke_width=None, spoke_angle=pad.GetThermalSpokeAngleDegrees(),
                        orient=pad.GetOrientationDegrees(),
                        round_keepout=_is_round_keepout(pad), fab=_pad_prop(pad),
-                       drilled=bool(pad.HasHole() and pad.GetDrillSizeX() == pad.GetDrillSizeY()))
+                       drilled=bool(pad.HasHole() and pad.GetDrillSizeX() == pad.GetDrillSizeY()),
+                       flash_on_connect=mode is not None)
+            if conn:
+                rec["conn_by_layer"] = conn
             if len(shapes) == 1 and polys:
                 rec["poly"] = next(iter(polys.values()))
             else:
@@ -869,6 +897,43 @@ def export_dsn(path, dsn, out, probes=True):
     _status(dict(ok=True, pads=len(info["pads"])))
 
 
+def _content_key(board, t):
+    """A routing item's content: kind, net, layer(s), geometry and size in internal units (nm)."""
+    cls = t.GetClass()
+    if cls == "PCB_VIA":
+        p = t.GetPosition()
+        return (f"via:{t.GetNetname()}:{int(t.TopLayer())}:{int(t.BottomLayer())}:{p.x}:{p.y}:"
+                f"{t.GetWidth(pcbnew.F_Cu)}:{t.GetDrillValue()}")
+    a, b = t.GetStart(), t.GetEnd()
+    key = f"{cls}:{t.GetNetname()}:{board.GetStandardLayerName(t.GetLayer())}:{a.x}:{a.y}:{b.x}:{b.y}:{t.GetWidth()}"
+    if cls == "PCB_ARC":
+        m = t.GetMid()
+        key += f":{m.x}:{m.y}"
+    return key
+
+
+def _content_uuids(board, items):
+    """Give `items` (tracks, arcs and vias new to the board) uuids that are a function of their content, not random
+    ones: KiCad saves a board's items in uuid order and haslam reads them back in file order, so random uuids for the
+    same copper made later stages see the items in a different order from run to run (and choose differently on
+    ties). Equal items are numbered in their content order; a number whose uuid another item of the board already
+    has (an equal item an earlier import named) is skipped."""
+    mine = {t.m_Uuid.AsString() for t in items}
+    taken = {t.m_Uuid.AsString() for t in board.GetTracks()} - mine
+    taken |= {z.m_Uuid.AsString() for z in board.Zones()}
+    seen = {}
+    for key, t in sorted(((_content_key(board, t), t) for t in items), key=lambda kt: kt[0]):
+        n = seen.get(key, 0)
+        while True:
+            u = str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"haslam-routing:{key}:{n}"))
+            n += 1
+            if u not in taken:
+                break
+        seen[key] = n
+        taken.add(u)
+        t.SetUuid(pcbnew.KIID(u))
+
+
 def _routing(board):
     """Every track, arc and via: uuid, kind, net, layer(s), width or size, lock state."""
     out = []
@@ -906,6 +971,7 @@ def import_ses(path, ses, out, dest):
             if net is None:
                 raise RuntimeError(f"net {before[u]!r} of item {u} vanished in the import")
             t.SetNet(net)
+    _content_uuids(board, [t for t in board.GetTracks() if t.m_Uuid.AsString() not in before])
     routing = _routing(board)
     kept = [r["uuid"] for r in routing if r["uuid"] in before]
     check = _save_checked(board, path, dest)
@@ -952,6 +1018,7 @@ def edit_routing(path, edits_path, out, dest):
         _status(dict(ok=False, error=err))
         return
     added = 0
+    new_items = []
     for a in adds:
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pcbnew.VECTOR2I(int(round(a["a"][0] * NM)), int(round(a["a"][1] * NM))))
@@ -962,7 +1029,9 @@ def edit_routing(path, edits_path, out, dest):
         if edits.get("lock_all"):
             t.SetLocked(True)
         board.Add(t)
+        new_items.append(t)
         added += 1
+    _content_uuids(board, new_items)
     routing = _routing(board)
     check = _save_checked(board, path, dest)
     _write(out, dict(ok=True, path=dest, removed=removed, widened=widened, added=added, routing=routing,

@@ -603,12 +603,13 @@ def summary_hazards(report, skip=()):
 def return_path_hazards(board, brief=None, deadline=None):
     """haslam.physics.return_path on a routed board: voids under a net, layer changes without a return via or
     across reference nets, judged at each net's edge rate. Returns (hazards, summary or None). Skipped (and said
-    so) when the board has no zone with a net, or less than MIN_RECHECK_S is left (KiCad refills the zones)."""
+    so) when the board has no zone with a net, or when neither the run's `deadline` nor its wall room
+    (haslam.budget.room) leaves the check its own need (return_path_need; the analysis has no deadline inside)."""
     try:
         if not any(getattr(z, "net", "") for z in board.zones):
             return [], dict(skipped="no zone with a net: no reference plane to judge")
-        left = None if deadline is None else budget.clock().left(deadline)
-        if left is not None and left < MIN_RECHECK_S:
+        left = None if deadline is None else own_left(deadline, return_path_need(board))
+        if left is not None and left < return_path_need(board):
             return ([H.make("return_path_skipped", "info", "data", f"Return paths not checked: {left:.0f} s left")],
                     dict(skipped="time"))
         from haslam.physics import return_path as RP
@@ -622,10 +623,41 @@ def return_path_hazards(board, brief=None, deadline=None):
                 dict(error=f"{type(e).__name__}: {e}"[:200]))
 
 
+def recheck_need(output):
+    """Seconds of budget the recheck needs: one KiCad DRC of `output` (haslam.route.drc.need_s)."""
+    from haslam.route import drc as kdrc
+    return kdrc.need_s(output)
+
+
+# The return-path check's need (haslam.budget.NEEDS row form: coef, feature, exponent, q95 of measured / fit): the
+# brief, KiCad's refill and the analysis took coef * pads ** exponent seconds, fitted 2026-12-17 on 28 stored outputs
+# (34-4,897 pads, a timed haslamq job, measured = the larger of wall and counted seconds; median 5.6 s, max 115 s)
+RP_NEED = (0.3763, "pads", 0.545, 2.71)
+
+
+def return_path_need(board):
+    """Seconds of budget the return-path check needs on `board` (a haslam.board Board): its RP_NEED row."""
+    coef, _feature, exp_, q = RP_NEED
+    pads = sum(len(getattr(f, "pads", None) or ()) for f in getattr(board, "footprints", None) or ())
+    return coef * max(1.0, float(pads)) ** exp_ * q
+
+
+def own_left(deadline, need, wall_need=None):
+    """Seconds a closing check may use: what the run's `deadline` (a haslam.budget.now() value) leaves, or its own
+    `need` when that is more and the run's wall limits (haslam.budget.room, wall seconds) hold it in wall seconds:
+    `wall_need`, else `need` at the wall per counted second this run has measured (haslam.budget.wall_rate). So a run
+    whose stages used its time is still checked instead of the check getting only what they left."""
+    left = budget.clock().left(deadline)
+    if wall_need is None:
+        wall_need = float(need) * budget.wall_rate(min_s=need)
+    if left < need and budget.room() >= wall_need:
+        return float(need)
+    return left
+
+
 # kinds of output: what the recheck leaves out. A placement is not routed: its opens and the
 # stubs of moved parts are the router's job, not a hazard of the placement.
 SKIP_BY_KIND = dict(place=("unconnected_items", "track_dangling", "via_dangling"))
-MIN_RECHECK_S = 20.0      # less time than this left: the recheck is skipped (and says so)
 
 
 def add_arguments(ap):
@@ -675,8 +707,10 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
         elif not Path(output).exists():
             meta["skipped"] = "no output board"
         else:
-            left = None if deadline is None else budget.clock().left(deadline)
-            if left is not None and left < MIN_RECHECK_S and mode != "on":
+            need = recheck_need(output)
+            from haslam.route import drc as kdrc
+            left = None if deadline is None else own_left(deadline, need, kdrc.wall_need_s(output))
+            if left is not None and left < need and mode != "on":
                 meta["skipped"] = f"time ({left:.0f} s left)"
                 hidden = {k: v for k, v in downgraded(project_severities(project_board)).items()
                           if DRC_CHECKS[k][0] != "info"}
@@ -689,7 +723,7 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
                                     fix="Run again with --recheck on, or run kicad-cli pcb drc with the checks set "
                                         "to error."))
             else:
-                timeout = budget.wall_timeout(None if left is None else max(MIN_RECHECK_S, left - 5.0))
+                timeout = budget.wall_timeout(None if left is None else max(need, left))
                 hz, meta = recheck(output, project_board, timeout=timeout, log=log)
                 skip = {f"drc_{t}" for t in SKIP_BY_KIND.get(kind, ())}
                 extra += [h for h in hz if h["code"] not in skip]

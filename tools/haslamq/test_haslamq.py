@@ -18,6 +18,7 @@ def kq(tmp_path, monkeypatch):
     monkeypatch.setenv("HASLAMQ_OWNER", "t")
     monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)   # tests choose their session (HASLAMQ_SESSION)
     monkeypatch.delenv("HASLAMQ_SESSION", raising=False)
+    monkeypatch.setenv("HASLAMQ_CC_SESSIONS", str(tmp_path / "cc-sessions"))   # not this host's running sessions
     sys.path.insert(0, HERE)
     for m in [m for m in sys.modules if m == "haslamqlib" or m.startswith("haslamqlib.")]:
         del sys.modules[m]          # haslamqlib.store reads HASLAMQ_HOME when imported: a fresh import per test
@@ -259,6 +260,45 @@ def test_kill_reaches_children_in_their_own_session(kq, tmp_path):
     drive(kq, d, lambda: states(d)["o"] == "timeout")
     time.sleep(4)
     assert not marker.exists()
+
+
+def test_a_daemon_in_a_scope_never_stops_its_own_scope(kq, tmp_path):
+    """A daemon that runs inside a queue job's scope (the queue's tests run through the queue) starts its jobs in
+    that scope when it gives them none of their own. Stopping such a job must stop only the job: looking the scope
+    up from its pid found the enclosing job's run-*.scope and stopped that whole job, daemon and all."""
+    if subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "true"], capture_output=True).returncode:
+        pytest.skip("no systemd --user scopes")
+    conf = json.load(open(kq.CONF))
+    conf.update(cgroup="off", kill_grace_s=1)       # the job gets no scope of its own
+    json.dump(conf, open(kq.CONF, "w"))
+    script = ("import time, test_haslamq as t, haslamq as kq\n"
+              "d = kq.Daemon()\n"
+              "t.submit(kq, 'sleep 60', name='s', timeout='1s')\n"
+              "t.drive(kq, d, lambda: t.states(d)['s'] == 'timeout')\n"
+              "for th in list(d.dying.values()):\n"
+              "    th.join(30)\n"
+              "time.sleep(1)\n"
+              "print('survived', flush=True)\n")
+    r = subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "--collect", sys.executable, "-c", script],
+                       env=dict(os.environ, PYTHONPATH=HERE), capture_output=True, text=True, timeout=120)
+    assert "survived" in r.stdout, (r.returncode, r.stdout, r.stderr[-2000:])
+
+
+def test_job_cgroup_takes_only_the_scope_the_daemon_named(kq):
+    """host.job_cgroup: a recorded scope name must match the pid's own scope; "" (started without one) is never a
+    scope; a job without a record (an older daemon's) never resolves to the scope the daemon itself is in."""
+    p = subprocess.Popen(["sleep", "30"])
+    try:
+        mine = open(f"/proc/{p.pid}/cgroup").read().split("0::", 1)[1].split()[0]
+        here = "/sys/fs/cgroup" + mine.rstrip("/")
+        assert kq.job_cgroup(p.pid, "") is None
+        assert kq.job_cgroup(p.pid, "haslamq-1-0123456789ab.scope") is None
+        assert kq.job_cgroup(p.pid, None) is None          # the daemon's own cgroup, whatever it is named
+        if here.endswith(".scope"):
+            assert kq.job_cgroup(p.pid, os.path.basename(here)) == here
+    finally:
+        p.kill()
+        p.wait()
 
 
 def test_one_daemon_holds_the_lock(kq):
@@ -1429,6 +1469,33 @@ def test_the_dispatcher_writes_one_message_per_session_that_should_wake(kq, monk
     with pytest.raises(SystemExit) as e:
         kq.cmd_wait(argparse.Namespace(owner=None, timeout=None, every=25, force=False, horizon="100m"))
     assert e.value.code == 6
+
+
+def test_the_dispatcher_addresses_a_session_by_the_name_sendmessage_reaches_it_by(kq, tmp_path, monkeypatch, capsys):
+    """A session id reaches nobody: the relay's SendMessage needs the name Claude Code gives the running session
+    (~/.claude/sessions/PID.json), and that name changes, so the newest one is used."""
+    import argparse
+    import json
+    cc = tmp_path / "cc-sessions"
+    cc.mkdir()
+    (cc / "101.json").write_text(json.dumps(dict(pid=101, sessionId="aaaaaaaa-1111", name="user-17", nameSince=1)))
+    (cc / "102.json").write_text(json.dumps(dict(pid=102, sessionId="bbbbbbbb-2222", name="other", nameSince=1)))
+    (cc / "103.json").write_text("{broken")
+    assert kq.S.address("aaaaaaaa-1111") == "user-17" and kq.S.address("cccccccc-3333") is None
+    (cc / "104.json").write_text(json.dumps(dict(pid=104, sessionId="aaaaaaaa-1111",
+                                                 name="Queue (memory)\n=== end [x]", nameSince=2)))
+    assert kq.S.address("aaaaaaaa-1111") == "Queue memory end x"      # newest name; no line break, brackets or =
+    (cc / "104.json").write_text(json.dumps(dict(pid=104, sessionId="aaaaaaaa-1111", name="Queue memory", nameSince=2)))
+    monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
+    submit(kq, "true", owner="exp-a")
+    monkeypatch.delenv("HASLAMQ_SESSION")
+    c = kq.db()
+    c.execute("UPDATE jobs SET state='failed', finished=? WHERE id=1", (time.time(),))
+    kq.event(c, c.execute("SELECT * FROM jobs WHERE id=1").fetchone(), "failed", "#1 FAILED rc=1")
+    c.commit()
+    with pytest.raises(SystemExit) as e:
+        kq.cmd_dispatch(argparse.Namespace(every=25, timeout="1s", interval=0.1))
+    assert e.value.code == 0 and "=== to: Queue memory (session aaaaaaaa-1111)" in capsys.readouterr().out
 
 
 def test_a_held_dispatch_lock_without_a_fresh_heartbeat_is_no_dispatcher(kq, monkeypatch, capsys):

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from connectivity_fixtures import connectivity_board
+from connectivity_fixtures import connectivity_board, layer_gap_board, tangent_pads_board, unflashed_pad_board
 from haslam.board import pcbnew_io, sexpr
 from haslam.route import bridge, constraints, drc, effective, freerouting, specctra, translate
 
@@ -365,7 +365,12 @@ def test_critical_zones_are_obstacles_for_other_nets(routed, exported, tmp_path)
     tracks = sorted((r for r in routing if r["kind"] == "track"),
                     key=lambda r: -LineString([r["a"], r["b"]]).length)
     pick = None
+    # a layer where the input has no copper zone: there the test zone fills alone (the routing, which may use any
+    # layer, can take its longest stretch under the fixture's GND pour, which a priority-0 zone does not fill)
+    zoned = {l for z in info.get("zones") or [] if z.get("net") for l in z.get("layers") or []}
     for r in tracks:   # a square on a stretch the first routing used, clear of every pad
+        if r["layer"] in zoned:
+            continue
         m = LineString([r["a"], r["b"]]).interpolate(0.5, normalized=True)
         sq = box(m.x - 0.8, m.y - 0.8, m.x + 0.8, m.y + 0.8)
         if sq.distance(pads) > 0.5:
@@ -466,7 +471,9 @@ def test_router_killed_at_its_deadline_still_yields_a_board(exported, tmp_path, 
     out2 = tmp_path / "out2" / "board.kicad_pcb"
     rep2 = bridge.route(board, out2, time_s=300, workdir=tmp_path / "wd2", opts=fast)
     assert rep2["status"] == "no_session" and rep2["router"]["timed_out"] and "router_quick" in rep2
-    assert out2.read_bytes() == board.read_bytes()
+    # the board the router got: the input, with the reference planes the bridge adds before routing when it adds any
+    staged = tmp_path / "wd2" / "ref-planes" / "board.kicad_pcb"
+    assert out2.read_bytes() == (staged if rep2["ref_planes"].get("layers") else board).read_bytes()
 
     # with the repair loop on, an attempt without a session goes on from the unrouted input
     # (its rounds and the last mile route what they can) instead of ending there
@@ -475,6 +482,32 @@ def test_router_killed_at_its_deadline_still_yields_a_board(exported, tmp_path, 
                         opts=dict(fast, repair=True, rounds=1, router_share=0.05))
     assert rep3["status"] == "no_session" and out3.exists()
     assert (rep3.get("repair") or {}).get("rounds"), rep3.get("repair")
+
+
+def test_finish_gets_its_own_budget_when_routing_used_the_time(exported, tmp_path, monkeypatch):
+    """Routing (a Freerouting that never ends, killed at its deadline) uses the whole --time: finish still runs, with
+    its own need (finish.need) as its budget, not the seconds routing left (planes-ab12 owl-mainboard: 32 s)."""
+    from haslam.route import finish
+    fake = tmp_path / "fake-freerouting"
+    fake.write_text(FAKE_ROUTER.format(canned=str(tmp_path / "none.ses")))
+    fake.chmod(0o755)
+    monkeypatch.setenv("HASLAM_BRIDGE_FREEROUTING", str(fake))
+    monkeypatch.setenv("HASLAM_FR_LOCKDIR", str(tmp_path / "fr-slots"))
+    seen = {}
+
+    def hook(output_path, project_board, workdir, parts, time_s, base_report=None, log=None):
+        seen.update(parts=list(parts), time_s=time_s)
+        return dict(kept=0)
+    monkeypatch.setattr(bridge, "finish_hook", hook)
+    board = _unrouted_copy(tmp_path)
+    out = tmp_path / "out" / "board.kicad_pcb"
+    rep = bridge.route(board, out, time_s=30, workdir=tmp_path / "wd",
+                       opts=dict(repair=False, drc=False, router_share_alone=0.9, router_grace=2, plane_escapes=False,
+                                 finish=True))
+    need = finish.need(out, finish.PARTS)
+    assert seen["parts"] == list(finish.PARTS) and seen["time_s"] >= need > 30 - rep["seconds"] + 10
+    assert rep["finish_budget"]["routing_cut_s"] == 0.0 and rep["finish"] == dict(kept=0)
+    assert not [h for h in rep.get("hazards") or [] if h["code"] == "finish_part_skipped"]
 
 
 @needs_router
@@ -638,3 +671,62 @@ def test_routing_connectivity_is_kicads(tmp_path):
         assert norm(lm) == norm(kicad.values()), net
         assert norm(nc) == norm(kicad.values()), net
         assert len(kicad) == (2 if net == "C9" else 1), net
+
+
+def test_a_track_part_without_a_pad_is_open_in_kicad(tmp_path):
+    """KiCad counts a part of tracks that reaches no pad as a cluster of its own (an unconnected item):
+    lastmile's parts count it too, and call it stranded (eurovibes belegt's last +3V3 connection: an
+    F.Cu and an In1.Cu track ending on one point with no via there)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile
+    from haslam.route.critical_space import Space
+    p = tmp_path / "gap.kicad_pcb"
+    net = layer_gap_board(p)
+    got = pcbnew_io.copper_items(p, clusters=True)
+    assert got["unconnected"] == 1
+    info = pcbnew_io.export_dsn(p, tmp_path / "gap.dsn")
+    sp = Space(load(p), info, plan=constraints.plan(info, p, {}))
+    ps = [q for q in lastmile.parts(sp, {}, net) if lastmile._relevant(q)]
+    assert len(ps) == 2 and lastmile.stranded(ps[1]) and not lastmile.stranded(ps[0])
+
+
+def test_a_plated_pad_with_no_copper_yet_is_a_pad_to_reach(tmp_path):
+    """A plated pad whose copper KiCad removes on every layer nothing connects on, with nothing connected
+    yet, has no copper; KiCad still counts it as a pad to reach (one unconnected item), and a track of its
+    net meeting it brings its ring back. The export gives it the copper it has once connected, so the
+    plan has a pin for it and lastmile's parts see two parts (gugray magic eye's pogo pins J2: their nets
+    were seen whole, the open connections never joined nor diagnosed)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile
+    from haslam.route.critical_space import Space
+    p = tmp_path / "unflashed.kicad_pcb"
+    net = unflashed_pad_board(p)
+    assert pcbnew_io.copper_items(p, clusters=True)["unconnected"] == 1
+    info = pcbnew_io.export_dsn(p, tmp_path / "u.dsn")
+    pad = next(q for q in info["pads"] if q["ref"] == "B1")
+    assert pad["flash_on_connect"] and sorted(pad["layers"]) == ["B.Cu", "F.Cu"] and (pad.get("poly") or pad.get("poly_by_layer"))
+    assert not next(q for q in info["pads"] if q["ref"] == "A1")["flash_on_connect"]
+    plan = constraints.plan(info, p, {})
+    assert ("B1", pad["pin"]) in plan.pin_class or (pad["comp"], pad["pin"]) in plan.pin_class
+    sp = Space(load(p), info, plan=plan)
+    assert len([q for q in lastmile.parts(sp, {}, net) if lastmile._relevant(q)]) == 2
+
+
+def test_pad_connectivity_tests_kicads_copper_not_the_outside_error(tmp_path):
+    """A round pad tangent to a square pad of its net is apart in KiCad (its arc is not grown), two square
+    pads abutting and a round pad 0.01 mm into a square one are joined: lastmile.parts and repair.net_clusters
+    agree (the export's pad polygons grow arcs by the board's max error, which joined bitwiseajeet esp32's
+    U5 ground vias to its pads, so its open ground connections were never seen)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile, repair
+    from haslam.route.critical_space import Space
+    p = tmp_path / "tangent.kicad_pcb"
+    want = tangent_pads_board(p)
+    got = pcbnew_io.copper_items(p, clusters=True)
+    kicad = {n: len({i["cluster"] for i in got["items"] if i["net"] == n}) for n in want}
+    assert kicad == want
+    info = pcbnew_io.export_dsn(p, tmp_path / "t.dsn")
+    plan = constraints.plan(info, p, {})
+    sp = Space(load(p), info, plan=plan)
+    assert {n: len(lastmile.parts(sp, {}, n)) for n in want} == want
+    assert {n: len(repair.net_clusters(n, info, {}, [], plan.copper)) for n in want} == want

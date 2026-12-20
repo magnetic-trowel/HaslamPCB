@@ -1642,13 +1642,15 @@ def _lock_all(path):
 
 
 def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print, keep_critical=True, keep_all=False,
-           tag="bridge", fanout=False, probe=False):
+           tag="bridge", fanout=False, probe=False, reserve_s=0.0):
     """Write the engine's placement with only its kept copper (_keep; every band's copper when keep_critical is
     False is dropped instead; with keep_all every drawn track and via is kept: the router then only closes the opens,
     the 'close' bridge), locked, and route the rest with `python -m haslam.route.cli route` under the design
     pipeline's environment (HASLAM_BUDGET=work, the pinned Freerouting fork), in OUT.<tag>/. Returns {'board': routed
     path or None, 'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}. A probe only routes
-    the placed board and its module copper, with one autorouter pass and no repair rounds."""
+    the placed board and its module copper, with one autorouter pass and no repair rounds. `reserve_s`: wall seconds
+    the caller needs after the bridge before this run's hard deadline (its judge of the routed board): the router is
+    stopped that much earlier, and does not start when the deadline leaves it nothing ('skipped')."""
     import shutil
     import subprocess
     import sys
@@ -1700,16 +1702,31 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
         cmd += ["--passes", "1", "--rounds", "0", "--no-finish", "--no-last-mile", "--no-thermal",
                 "--router-share", "0.45", "--set", "bridge.thermal_via_s=0"]
     logf = wd / "route.log"
+    # every bridge runs through haslam.proc, so the router inherits this run's hard deadline as HASLAM_DEADLINE (its
+    # own clock winds its stages down before it) and past that deadline its whole process group is stopped. The
+    # probe keeps its stage limit (budget.stage_wall); the full and 'close' bridges are bounded by the hard deadline
+    # only, so a bridge that finishes is never cut short. Before, those ran with no limit: a router stuck before its
+    # first deadline check (a 7 h rule evaluation in constraints.plan) outlived the run and lost its result.
+    from haslam import proc
+    limit = budget.stage_wall(time_s) if probe else None
+    if reserve_s:
+        # the caller's own need after the bridge (the judge's DRC) is kept from the hard deadline, not left to
+        # whatever the router leaves (warmstart-ab2: an 11 h run lost to a judge DRC given the last 24 s)
+        room = budget.wall_left() - float(reserve_s)
+        if room <= 0:
+            log(f"bridge {tag}: skipped: {budget.wall_left():.0f} s to the hard deadline, {reserve_s:.0f} s needed after it")
+            return dict(board=None, skipped=f"time: {reserve_s:.0f} s kept for the judge, "
+                                            f"{max(0.0, budget.wall_left()):.0f} s to the hard deadline",
+                        kept_tracks=len(kept.tracks), kept_vias=len(kept.vias), locked=locked,
+                        seconds=round(time.time() - t0, 1), rc=None, log=str(logf), input=str(inp))
+        limit = room if limit is None else min(limit, room)
     with open(logf, "w") as lf:
-        if probe:
-            from haslam import proc
-            try:
-                rc = proc.run("elastic.fanout", cmd, cwd=str(routed.parent), env=env, stdout=lf,
-                              stderr=subprocess.STDOUT, timeout=budget.stage_wall(time_s)).returncode
-            except subprocess.TimeoutExpired:
-                rc = 124
-        else:
-            rc = subprocess.call(cmd, cwd=str(routed.parent), env=env, stdout=lf, stderr=subprocess.STDOUT)
+        try:
+            rc = proc.run("elastic.fanout" if probe else "elastic.bridge", cmd, cwd=str(routed.parent), env=env,
+                          stdout=lf, stderr=subprocess.STDOUT, timeout=limit).returncode
+        except subprocess.TimeoutExpired:
+            budget.note_wall_stop("elastic.fanout" if probe else "elastic.bridge")
+            rc = 124
     # counted work: the router's own clock (it runs under HASLAM_BUDGET=work) charged to this run's, so the bridge
     # spends the run's one budget; its last '[haslam.budget]' report says what it charged
     charged = None
@@ -1842,7 +1859,9 @@ def plane_audit(design, board_path):
 
 
 def rank_key(judge, metrics=None, audit=None):
-    """Lower is better: KiCad opens (signal + plane), KiCad errors, then the physics in one currency (mm of a plain
+    """Lower is better: integrity problems first (io.integrity, judge['invalid']: a board the benchmark's scorer
+    rejects is worth nothing, whatever it routes), KiCad opens (signal + plane), KiCad errors (every error-level
+    type, starved_thermal included, as the scorer counts them), then the physics in one currency (mm of a plain
     band, the plane price's): the plane price's spend on the delivered copper plus the hot loops' nH (all cells)
     at the scheme's mm per nH (1 / L' of a typical trace); without a price field the worst hot-loop nH; then track
     length. The audit's hazards are reported, not ranked: counted with the opens (2026-12-06, tag
@@ -1858,4 +1877,5 @@ def rank_key(judge, metrics=None, audit=None):
     else:
         nh = m.get("hot_loop_nH_max")
         phys = float(nh) if nh is not None else 0.0
-    return (opens, errors, round(phys, 2), float(m.get("track_mm") or 0.0))
+    invalid = len((judge or {}).get("invalid") or ())
+    return (invalid, opens, errors, round(phys, 2), float(m.get("track_mm") or 0.0))

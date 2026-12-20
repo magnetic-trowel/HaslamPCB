@@ -216,18 +216,24 @@ _ROUTE_PASS = re.compile(r"Auto-routing pass #\d+ on board .* was completed in (
 _PASS_STEPS = re.compile(r"Auto-routing pass #\d+: (\d+) search steps so far in the pass loop")
 _STAGE_START = re.compile(r"Auto-routing stage started .* for (\d+) unrouted")
 _STAGE_DONE = re.compile(r"(Auto-routing|Optimization) stage (?:completed|interrupted)[^,]*?(?:,| ).*?completed in ([0-9.]+) seconds")
+_STAGE_END_UNROUTED = re.compile(r"Auto-routing stage (?:completed|interrupted).*?final score: [0-9.]+ \((\d+) unrouted")
+_STOP_IN_PASS = re.compile(r"Stopping the auto-router in pass #(\d+): its work budget is spent")
 
 
 def phases(log, wall_s):
     """Where a Freerouting run's wall time went, from its log: `outside_s` before its first and after its
     last log line (JVM start and exit), `load_s` up to the routing stage, the routing passes (`route_pass_s`
     each), `opt_passes` and `opt_s` of the optimizer (it runs only on a fully routed board), `other_s` the
-    rest (fanout, saving). For calibrating haslam.budget's rates (tools/research/budget/fr_calibrate.py)."""
+    rest (fanout, saving). `unrouted0` and `unrouted_end` are the connections unrouted when the routing stage
+    started and ended (`unrouted_end` also when no pass finished), `stopped_in_pass` the pass the work budget
+    stopped part way (None: it stopped between passes, or not on the work budget). For calibrating
+    haslam.budget's rates (tools/research/budget/fr_calibrate.py)."""
     from datetime import datetime
     ts, first_route, first_opt = [], None, None
     route_pass, stage = [], {}
     opt_passes = 0
     unrouted0, unrouted, alloc, steps = None, [], [], []
+    unrouted_end, stopped_in_pass = None, None
     for ln in (log or "").splitlines():
         m = _TS.match(ln)
         if not m:
@@ -250,12 +256,17 @@ def phases(log, wall_s):
             opt_passes += 1
         if (d := _STAGE_DONE.search(ln)):
             stage[d.group(1)] = float(d.group(2))
+        if (e := _STAGE_END_UNROUTED.search(ln)):
+            unrouted_end = int(e.group(1))
+        if (k := _STOP_IN_PASS.search(ln)):
+            stopped_in_pass = int(k.group(1))
     span = (ts[-1] - ts[0]) if ts else 0.0
     route_s, opt_s = stage.get("Auto-routing", sum(route_pass)), stage.get("Optimization", 0.0)
     return dict(wall_s=round(wall_s, 2), outside_s=round(max(0.0, wall_s - span), 2),
                 load_s=round(first_route - ts[0], 2) if first_route and ts else None,
                 route_passes=len(route_pass), route_pass_s=[round(x, 2) for x in route_pass], route_s=round(route_s, 2),
-                unrouted0=unrouted0, unrouted_after=unrouted, alloc_gb=alloc, steps=steps,
+                unrouted0=unrouted0, unrouted_after=unrouted, unrouted_end=unrouted_end, stopped_in_pass=stopped_in_pass,
+                alloc_gb=alloc, steps=steps,
                 opt_passes=opt_passes, opt_s=round(opt_s, 2),
                 other_s=round(max(0.0, span - route_s - opt_s - ((first_route - ts[0]) if first_route and ts else 0.0)), 2))
 
@@ -295,6 +306,21 @@ FR_FILL_S = 2.7e-4           # nominal seconds per unit of pour fill work (the f
                              # its passes took 3x their charge and its optimizer 24x
 FR_OPT_STEP = 5.0            # an optimizer search step in search steps of a routing pass (the fork's
                              # work_optimizer_step_weight): 4.3-5.4x on 182 and 328 pins without pours
+# A build that meters shape search tree work (the fork's work_tree_weight, TreeWorkMeter: tree nodes visited
+# in overlap queries and room completion) prices it apart from the steps. The tree work is what a step's
+# pins-scaled rate stood in for: a step that opens a large room, a search's setup and an insertion all
+# visit tree nodes, and the first pass's per-connection bound tries many connections for few steps each,
+# so steps alone missed most of its time (a 1,305-pin board's bounded first pass ran 2.3x its unbounded
+# one at the same count). Fitted 2026-12-18 on 497 segments of 50 connections each, 10 boards of 547-3,063
+# pins, each routed bounded (work mode) and unbounded (no work budget), by the fork with progress counts:
+#     seconds = r x work_scale(pins) x steps + tau x tree nodes        (pooled R^2 0.987)
+# against r' x work_scale(pins) x steps alone (R^2 0.681; per board actual/model 0.85-78). Per board and
+# mode the fit's actual/model is 0.66-1.26 (0.85-1.26 without the 988-pin board whose segments are
+# almost all tree work). The level stays main's: a step keeps FR_STEP_SHARE_TREE (r / r') of RATES["fr_work"]
+# x work_scale(pins), and a tree node costs FR_TREE_S, tau at the same ratio of the reference rate to this
+# host's r' (RATES["fr_work"] / 1.92e-6).
+FR_STEP_SHARE_TREE = 0.279   # r / r' = 5.35e-7 / 1.92e-6
+FR_TREE_S = 2.85e-7          # tau x RATES["fr_work"] / r' = 5.94e-8 x 9.2e-6 / 1.92e-6
 FR_OPT_MAX_PASSES = 10       # work mode: the optimizer's pass cap (it otherwise stops on its improvement
                              # threshold, or on the wall-clock ceiling: not deterministic)
 _WORK_LINE = re.compile(r"(?:Auto-routing pass #\d+: \d+ search steps and|Optimizer work after pass #\d+:) "
@@ -391,17 +417,34 @@ def work_scale(pins):
     return min(FR_SCALE_MAX, max(FR_SCALE_MIN, (pins / FR_SCALE_REF_PINS) ** FR_SCALE_EXP))
 
 
-def pass_weights(pins, rate):
+def unit_scale(pins, tree=False):
+    """A work unit's nominal seconds on this board relative to RATES["fr_work"]: work_scale(pins), and
+    with a build that meters tree work (`tree`) FR_STEP_SHARE_TREE of it, since its tree nodes carry
+    the rest (FR_TREE_S)."""
+    return work_scale(pins) * (FR_STEP_SHARE_TREE if tree else 1.0)
+
+
+def tree_metered(cmd=None):
+    """Whether the Freerouting build prices shape search tree work (autorouter.work_tree_weight)."""
+    return takes_setting("work_tree_weight", cmd)
+
+
+def pass_weights(pins, rate, tree=False):
     """The fork's work_pass_weight and work_unrouted_weight on this board (work units, each a search
-    step of rate x work_scale(pins) nominal seconds), for FR_PASS_S and FR_UNROUTED_S."""
-    step = rate * work_scale(pins)
+    step of rate x unit_scale(pins, tree) nominal seconds), for FR_PASS_S and FR_UNROUTED_S."""
+    step = rate * unit_scale(pins, tree)
     return FR_PASS_S / step, FR_UNROUTED_S / step
 
 
-def fill_weight(pins, rate):
+def fill_weight(pins, rate, tree=False):
     """The fork's work_fill_weight on this board (work units per unit of pour fill work), for
     FR_FILL_S; None when FR_FILL_S is not set."""
-    return None if FR_FILL_S is None else FR_FILL_S / (rate * work_scale(pins))
+    return None if FR_FILL_S is None else FR_FILL_S / (rate * unit_scale(pins, tree))
+
+
+def tree_weight(pins, rate):
+    """The fork's work_tree_weight on this board (work units per tree node visited), for FR_TREE_S."""
+    return FR_TREE_S / (rate * unit_scale(pins, True))
 
 
 def _charge(run, dsn, pins):
@@ -417,7 +460,7 @@ def _charge(run, dsn, pins):
     if counted:
         # in search steps of the reference board (RATES["fr_work"] nominal seconds each); in time mode
         # (counted only) the fork's own default weights, so a calibration reads the steps from the log
-        budget.charge("fr_work", job_work(w) * work_scale(pins))
+        budget.charge("fr_work", job_work(w) * run.report.get("work_unit_scale", work_scale(pins)))
     else:
         budget.charge("fr_pass_pin2", max(1, len(PASS_DONE.findall(run.log or ""))) * size)
     opt = (run.report.get("phases") or {}).get("opt_passes") or 0
@@ -443,18 +486,25 @@ def route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin_
         return run
     rates = budget.clock().rates
     settings = dict(settings or {})
+    unit = None
     if has_work_budget():
+        tree = tree_metered()
+        unit = unit_scale(pins, tree)
         left = budget_s - rates["fr_run"] - rates["fr_dsn_kb"] * _overhead(dsn)
-        pw, uw = pass_weights(pins, rates["fr_work"])
-        settings.update({"autorouter.max_work": str(max(1, int(left / (rates["fr_work"] * work_scale(pins))))),
+        pw, uw = pass_weights(pins, rates["fr_work"], tree)
+        settings.update({"autorouter.max_work": str(max(1, int(left / (rates["fr_work"] * unit)))),
                          "autorouter.work_pass_weight": f"{pw:.6g}",
                          "autorouter.work_unrouted_weight": f"{uw:.6g}"})
-        # the optimizer's steps and the pour fills, on a build that prices them
-        fw = fill_weight(pins, rates["fr_work"])
+        # the optimizer's steps, the pour fills and the tree work, on a build that prices them
+        fw = fill_weight(pins, rates["fr_work"], tree)
         if fw is not None and takes_setting("work_fill_weight"):
             settings["autorouter.work_fill_weight"] = f"{fw:.6g}"
+        if tree:
+            settings["autorouter.work_tree_weight"] = f"{tree_weight(pins, rates['fr_work']):.6g}"
         if takes_setting("work_optimizer_step_weight"):
-            settings["autorouter.work_optimizer_step_weight"] = f"{FR_OPT_STEP:.6g}"
+            # an optimizer step keeps its seconds: its tree work is not metered apart, so with a smaller
+            # work unit it takes as many more units
+            settings["autorouter.work_optimizer_step_weight"] = f"{FR_OPT_STEP / (unit / work_scale(pins)):.6g}"
         cap = passes
     else:
         cap = max(1, int(budget_s / max(1e-9, rates["fr_pass_pin2"] * size)))
@@ -472,6 +522,8 @@ def route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin_
     run.report["passes_done"], run.report["passes_cap"] = len(PASS_DONE.findall(run.log or "")), cap
     if settings.get("autorouter.max_work"):
         run.report["max_work"] = int(settings["autorouter.max_work"])
+    if unit is not None:
+        run.report["work_unit_scale"] = unit
     _record(run, dsn, pins, budget_s, cap, settings)
     _charge(run, dsn, pins)
     return run
@@ -542,6 +594,7 @@ def _route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin
     except (OSError, ValueError):
         pass
     _keep_raw(ses, out, result)
+    _print_necking(out)
     if key:
         _store(key, rc, dt, timed_out, out or "", report, ses, result, workdir, job_s)
     return Run(rc=rc, ses=ses if ses.exists() and ses.stat().st_size > 0 else None, log=out or "",
@@ -665,6 +718,7 @@ def _replay(key, ses, result, workdir, budget_s, margin, hard_s, log_path, passe
         except (OSError, ValueError):
             report = {}
         _keep_raw(ses, log, result)
+        _print_necking(log)
         stepcache.charge("freerouting", True, meta["seconds"], time.monotonic() - t0, k)
         return Run(rc=meta["rc"], ses=ses, log=log, seconds=meta["seconds"], timed_out=False,
                    report=dict(_summary(report, log), slot_wait_s=0.0, job_timeout_s=round(job_s, 1),
@@ -688,6 +742,28 @@ def _autorouter_stop(log, final_state):
     return "COMPLETED" if final_state else None
 
 
+def first_pass_cut(report):
+    """True when a run's autorouter budget (its work budget, or the clock) ran out before its first pass
+    finished: the connections after the cut were never tried, though the job's final_state is COMPLETED (a
+    work-budget stop ends the job normally). From a run's report (route's `report`, with its `phases`)."""
+    ph = (report or {}).get("phases") or {}
+    return ((report or {}).get("autorouter_stop") in ("WORK_BUDGET", "TIMED_OUT") and ph.get("route_passes") == 0
+            and bool(ph.get("unrouted0")))
+
+
+def stop_text(report):
+    """How a run's autorouter stopped, for its log line: the stop reason and the passes it finished, and, for a
+    run cut in its first pass (first_pass_cut), the connections it left unrouted of those it started with."""
+    r = report or {}
+    ph = r.get("phases") or {}
+    text = f"stop={r.get('autorouter_stop')} passes={ph.get('route_passes')}"
+    if first_pass_cut(r):
+        left = r.get("incomplete") if r.get("incomplete") is not None else ph.get("unrouted_end")
+        what = "work budget" if r.get("autorouter_stop") == "WORK_BUDGET" else "time"
+        text += f" (its {what} ran out inside pass 1: {left if left is not None else '?'} of {ph['unrouted0']} unrouted)"
+    return text
+
+
 def _optimizer_stop(log):
     """Why the optimizer stage ended, from Freerouting's log (the result file does not say)."""
     if "Stopping optimizer because the improvement" in log:
@@ -706,6 +782,23 @@ _PASS_LINE = re.compile(r"Auto-routing pass #(\d+) on board '[^']*' was complete
 _NECK_LINE = re.compile(r"Start necked: (\d+) connection.*?, (\d+) did not route")
 _POUR_CONNECTED = re.compile(r"Connected (\d+) group\(s\) of copper that foreign tracks")
 _POUR_CUT_OFF = re.compile(r"(\d+) pin\(s\) or via\(s\) are cut off from the fill")
+
+
+_NECKING = re.compile(r"(Start necked|Start at need|Start at class width|Need-width retry): (\d+) [^,]*, (\d+) ")
+_NEED_BY_NET = re.compile(r"Need-width retry by net \(routed/failed\): ([^\n]*)")
+
+
+def _print_necking(log):
+    """The fork's counts of connections it laid narrower than their class (start necked, start at need, need-width
+    retry: routed / not; the retry's per-net counts) as lines of the run's own log, so a run's output keeps them for
+    diagnosis."""
+    got = [f"{m.group(1).lower()} {m.group(2)}/{m.group(3)}" for m in _NECKING.finditer(log or "")]
+    if got:
+        print(f"[haslam.route {time.strftime('%H:%M:%S')}] freerouting necking (routed/not): {'; '.join(got)}",
+              flush=True)
+    for m in _NEED_BY_NET.finditer(log or ""):
+        print(f"[haslam.route {time.strftime('%H:%M:%S')}] freerouting need-width retry by net (routed/failed): "
+              f"{m.group(1).strip()}", flush=True)
 
 
 def _keep_raw(ses, log, result):
@@ -774,7 +867,9 @@ def _summary(d, log=""):
     att = fb.get("attempts") or []
     chosen = next((a for a in att if a.get("strategy") == fb.get("chosen")), att[-1] if att else {})
     ar_stop = chosen.get("stop_reason") or _autorouter_stop(log, d.get("final_state"))
+    conn = (d.get("board_statistics") or {}).get("connections") or {}
     return dict(final_state=d.get("final_state"), router_score=d.get("normalized_score"),
+                incomplete=conn.get("incomplete_count"), connections=conn.get("maximum_count"),
                 optimizer_score=d.get("optimizer_score"), cpu_s=use.get("cpu_time"),
                 peak_mb=use.get("peak_memory"), app_version=d.get("app_version"),
                 autorouter_stop=ar_stop, optimizer_stop=_optimizer_stop(log),

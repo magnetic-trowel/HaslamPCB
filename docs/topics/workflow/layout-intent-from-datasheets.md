@@ -8,6 +8,9 @@ relation. Not here: the relation vocabulary -> [llm-relations](../placement/llm-
 [intent-file-fields](intent-file-fields.md); the derivation of each rule -> the genealogy rows linked below.
 Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, CIN close, feedback divider, physics not distances, when to write a relation, requested, facts not distances
 
+Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
+Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
+
 ## 1. The rule
 
 Datasheets are right about **facts** (ratings, pin functions, switching frequency, currents, which nodes are noisy or

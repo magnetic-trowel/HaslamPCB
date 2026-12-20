@@ -143,14 +143,21 @@ PLACE_COLS = ("adapter", "split", "boards", "k", "legal", "legal_strict", "inval
               "probe_cp", "probe_completion", "time_s", "cpu_s", "rss_mb_max", "score_cpu_s", "failures")
 
 
+# The headline task first (prepare.HEADLINE_KIND), then the diagnostics of the router alone and the placer alone.
+KIND_SECTIONS = (("joint-fixed", JOINT_COLS), ("route", ROUTE_COLS), ("place-fixed", PLACE_COLS), ("place", PLACE_COLS),
+                 ("joint", JOINT_COLS))
+KIND_NOTES = {"joint-fixed": " (headline: from the circuit, outline and fixed parts)",
+              "route": " (diagnostic: the router alone)", "place-fixed": " (diagnostic: the placer alone)",
+              "place": " (diagnostic: the placer alone)"}
+
+
 def to_markdown(summary):
     lines = []
-    for kind, cols in (("route", ROUTE_COLS), ("place", PLACE_COLS), ("joint", JOINT_COLS),
-                       ("place-fixed", PLACE_COLS), ("joint-fixed", JOINT_COLS)):
+    for kind, cols in KIND_SECTIONS:
         rows = [(key, m) for key, m in summary.items() if key[1] == kind]
         if not rows:
             continue
-        lines.append(f"### {kind}\n")
+        lines.append(f"### {kind}{KIND_NOTES.get(kind, '')}\n")
         lines.append("| " + " | ".join(cols) + " |")
         lines.append("|" + "---|" * len(cols))
         for (adapter, _, split), m in rows:

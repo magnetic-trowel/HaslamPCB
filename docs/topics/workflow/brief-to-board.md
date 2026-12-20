@@ -5,6 +5,9 @@
 Scope: the steps, commands, gates and failure modes for taking a new design from a person's brief to a placed, routed, physics-scored KiCad board with this repo's tools, and the gaps still open. Not here: haslamsynth's API and checks -> [synth README](../../../tools/research/llm-design/synth/README.md); the intent document's semantics -> [intent-driven-objectives](../architecture/intent-driven-objectives.md); the queue -> [haslamq README](../../../tools/haslamq/README.md).
 Keys: brief to board, new design, end-to-end pipeline, pipeline.py, stage table, size search, local failure, outline_required, required outline, tj calc convention, independent review, Reviewer header, single-user machine, haslamsynth, sch_to_board, haslam_intent.json, board intent file, facts, run_ab, eval_ab, solar-small, bme280-array, gates, smoke run, placement smoke, layout.sh, physics scoring, fab_outputs, silk_refs, silkscreen, render.sh, kicad-cli pcb render, HASLAM_KICAD_PYTHON, check-board, friction log
 
+Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
+Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
+
 **Results** (solar-small, 2026-11-17..20, 68 parts, 2 layers)
 - First end-to-end pass: schematic clean on the first build; the first routed board took four queue rounds, each lost to a different gap (§P).
 - 80 × 60 mm at 60 % courtyard density: 21 open connections, 10 of them caused by generated rules; 120 × 90 mm (27 %) with per-net-pair spacing: the default recipe routed clean in 22 min.
@@ -143,7 +146,7 @@ Ids are the [bme280-array friction log](../../../tools/research/llm-design/desig
 4. Smoke one seed per arm, read `blocked:` lines and the DRC by type, fix, then run the campaign.
 5. Keep failed runs: a new run directory per round; the old boards reproduce the bugs (the stuck last-mile call was replayed from its saved board in 18 s).
 6. A router's log is not a score: judge the re-opened board with `kicad-cli` and the physics evaluator, every arm the same way.
-7. A haslam fix a design run exposes is tested as its own experiment: a branch off the weekly baseline tag with that one change, `PLAN.md` in `$HASLAM_RESULTS/experiments/<name>/`, then `haslamres sprint` against the stored control, or the mechanism suite of what it changes (`docs/topics/verification/experiment-tiers.md`). Re-check the bug on the tag first: two of the four solar-small haslam bugs (the last-mile loop, its undercharge) were already fixed there.
+7. A haslam fix a design run exposes is tested as its own experiment: a branch off current main with that one change, `PLAN.md` in `$HASLAM_RESULTS/experiments/<name>/`, then `haslamres sprint` against main's control, or the mechanism suite of what it changes (`docs/topics/verification/experiment-tiers.md`). Re-check the bug on main first: two of the four solar-small haslam bugs (the last-mile loop, its undercharge) were already fixed there.
 8. Score every arm under the same intent file and check the evaluation is complete (`haslam.intent status`: `complete`, `why_incomplete`) before reading its tiers: an incomplete one prices none of the terms its missing sources feed.
 
 ## Sources
