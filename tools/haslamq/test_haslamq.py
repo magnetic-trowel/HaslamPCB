@@ -25,8 +25,7 @@ def kq(tmp_path, monkeypatch):
     import haslamq
     importlib.reload(haslamq)
     with open(haslamq.CONF, "w") as f:
-        f.write('{"threads": 4, "reserve_cpu": 1, "reserve_mem_gb": 0, "cgroup": "off", "scratch_dir": "%s", '
-                '"snapshot_wait_s": 60}' % (tmp_path / "scratch"))    # tests start snapshot jobs within one admit
+        f.write('{"threads": 4, "reserve_cpu": 1, "reserve_mem_gb": 0, "cgroup": "off", "scratch_dir": "%s"}' % (tmp_path / "scratch"))
     yield haslamq
     sys.path.remove(HERE)
 
@@ -154,8 +153,8 @@ def test_scratch_dir_per_job_is_removed(kq, tmp_path):
 
 def test_disk_budget_gates_admission(kq):
     with open(kq.CONF, "w") as f:
-        f.write('{"threads": 4, "reserve_cpu": 1, "reserve_mem_gb": 0, "cgroup": "off", "scratch_gb": 1, "scratch_dir": "%s", '
-                '"snapshot_wait_s": 60}' % os.path.join(kq.HOME, "scratch"))
+        f.write('{"threads": 4, "reserve_cpu": 1, "reserve_mem_gb": 0, "cgroup": "off", "scratch_gb": 1, "scratch_dir": "%s"}'
+                % os.path.join(kq.HOME, "scratch"))
     d = kq.Daemon()
     submit(kq, "sleep 8", name="a", disk="700M")      # long enough to still run at the check on a loaded host
     submit(kq, "sleep 1", name="b", disk="700M")
@@ -1051,12 +1050,12 @@ def test_light_batch_jobs_fill_spare_cpus_and_heavy_ones_wait_for_the_run_queue(
     d = kq.Daemon()
     d.host.cpu_ticks = idle_cpus
     d.host.runnable_threads = lambda: 0
-    submit(kq, "sleep 20", name="busy", qos="timed")
+    submit(kq, "sleep 20", name="busy", qos="timed", live=True)
     drive(kq, d, lambda: states(d)["busy"] == "running")
     now = time.time()
     d.runq_hist = [(now - 100 + i, 70.0, True) for i in range(100)]      # normal-priority threads saturate
-    submit(kq, "sleep 20", name="heavy", qos="batch", cpus=2, mem="16G")    # starts at nice 19, normal policy
-    submit(kq, "sleep 20", name="filler", qos="batch", cpus=2, mem="1G")    # starts at SCHED_IDLE
+    submit(kq, "sleep 20", name="heavy", qos="batch", cpus=2, mem="16G", live=True)    # starts at nice 19, normal policy
+    submit(kq, "sleep 20", name="filler", qos="batch", cpus=2, mem="1G", live=True)    # starts at SCHED_IDLE
     for _ in range(3):
         d.tick()
     assert states(d)["filler"] == "running" and states(d)["heavy"] == "queued"
@@ -1096,10 +1095,10 @@ def test_fillers_start_while_a_starving_head_waits_for_cpu(kq):
     d = kq.Daemon()
     d.host.cpu_ticks = idle_cpus
     d.host.runnable_threads = lambda: 0
-    submit(kq, "sleep 20", name="busy", qos="timed")
+    submit(kq, "sleep 20", name="busy", qos="timed", live=True)
     drive(kq, d, lambda: states(d)["busy"] == "running")
-    submit(kq, "sleep 20", name="head", qos="timed", prio=5, mem="1G")       # waits: timed jobs are short of CPU
-    submit(kq, "sleep 20", name="filler", qos="batch", cpus=2, mem="1G")
+    submit(kq, "sleep 20", name="head", qos="timed", prio=5, mem="1G", live=True)       # waits: timed jobs are short of CPU
+    submit(kq, "sleep 20", name="filler", qos="batch", cpus=2, mem="1G", live=True)
     d.timed_wait = 0.5
     orig = d.sample_cpu
     d.sample_cpu = lambda *a, **k: None                       # keep timed_wait as set
@@ -1180,10 +1179,10 @@ def test_a_starving_head_waiting_for_memory_is_not_overtaken_by_short_jobs(kq):
     for i in range(6):          # history: owner "s" runs short jobs (so it may backfill)
         d.c.execute("INSERT INTO jobs(owner,cmd,cpus,mem_mb,timeout_s,state,submitted,started,finished) "
                     "VALUES('s','x',1,1000,60,'ok',?,?,?)", (now - 100, now - 90, now - 80))
-    submit(kq, "sleep 20", name="busy", qos="timed", mem="10G")   # our jobs hold memory that will free
+    submit(kq, "sleep 20", name="busy", qos="timed", mem="10G", live=True)   # our jobs hold memory that will free
     drive(kq, d, lambda: states(d)["busy"] == "running")
-    submit(kq, "sleep 20", name="head", qos="timed", prio=6, mem="9G")
-    submit(kq, "sleep 20", name="short", qos="batch", prio=5, mem="2G", owner="s")
+    submit(kq, "sleep 20", name="head", qos="timed", prio=6, mem="9G", live=True)
+    submit(kq, "sleep 20", name="short", qos="batch", prio=5, mem="2G", owner="s", live=True)
     d.c.execute("UPDATE jobs SET mem_mb=2048 WHERE name='short'")
     for _ in range(3):
         d.admit(kq.config(), time.time(), 5 * 1024.0, 0.0, 1)   # 5 GB free: the head (9 GB) does not fit
@@ -1193,8 +1192,8 @@ def test_a_starving_head_waiting_for_memory_is_not_overtaken_by_short_jobs(kq):
     d.admit(kq.config(), time.time(), 12 * 1024.0, 0.0, 2)      # beyond its need, others go on
     assert states(d)["short"] == "running"
     # a head needing more than all our jobs could free (it waits on other users) holds no memory
-    submit(kq, "sleep 20", name="huge", qos="timed", prio=7, mem="500G")
-    submit(kq, "sleep 20", name="short2", qos="batch", prio=5, mem="2G", owner="s")
+    submit(kq, "sleep 20", name="huge", qos="timed", prio=7, mem="500G", live=True)
+    submit(kq, "sleep 20", name="short2", qos="batch", prio=5, mem="2G", owner="s", live=True)
     d.c.execute("UPDATE jobs SET mem_mb=2048 WHERE name='short2'")
     d.admit(kq.config(), time.time(), 5 * 1024.0, 0.0, 3)
     assert states(d)["huge"] == "queued" and states(d)["short2"] == "running"
@@ -1739,7 +1738,7 @@ def test_a_snapshot_checkout_runs_in_the_background_and_the_job_starts_once_it_i
         st["done"].set()
     monkeypatch.setattr(D, "stage_snapshot", slow_stage)
     d = kq.Daemon(host=kq.Host())
-    cfg = dict(kq.config(), snapshot_wait_s=0.1)
+    cfg = kq.config()
     j = dict(id=1, attempt=1, preempts=0, sha="abc", root="/x", links="[]")
     t0 = time.time()
     assert not d.snapshot_ready(j, cfg) and time.time() - t0 < 0.5    # the tick goes on
@@ -1750,6 +1749,38 @@ def test_a_snapshot_checkout_runs_in_the_background_and_the_job_starts_once_it_i
     release.set()
     d.staging[1]["done"].wait(5)
     assert d.snapshot_ready(j, cfg) and 1 not in d.staging            # ready: it starts
+
+
+def test_checkouts_of_the_next_jobs_in_line_start_before_their_turn(kq, monkeypatch):
+    import threading
+    from haslamqlib import daemon as D
+    staged, go = [], threading.Event()
+
+    def stage(j, st):
+        staged.append(j["id"])
+        go.wait(5)
+        st["done"].set()
+    monkeypatch.setattr(D, "stage_snapshot", stage)
+    d = kq.Daemon(host=kq.Host())
+    cfg = dict(kq.config(), snapshot_staging=2, snapshot_ahead=3)
+    jobs = [dict(id=i, attempt=1, preempts=0, sha="abc" if i != 2 else None, root="/x", links="[]") for i in range(1, 7)]
+    d.prefetch(cfg, jobs)
+    assert sorted(d.staging) == [1, 3]                 # live job 2 has nothing to check out; 2 at once
+    go.set()
+    for st in d.staging.values():
+        st["done"].wait(5)
+    d.prefetch(cfg, jobs)                              # those two are done: the next one in line
+    for st in d.staging.values():
+        st["done"].wait(5)
+    assert sorted(staged) == [1, 3, 4]                 # not job 5: only the first 3 snapshot jobs in line
+    assert d.snapshot_ready(jobs[3], cfg)              # its turn: ready at once
+    assert 1 in d.staging
+    submit(kq, "true", name="gone")                    # a queued job whose checkout is done, then cancelled
+    kq.db().execute("UPDATE jobs SET state='cancelled' WHERE id=1").connection.commit()
+    dropped = []
+    monkeypatch.setattr(D, "drop_worktree", lambda j, wait=True: dropped.append(j["id"]))
+    d.prefetch(cfg, [])
+    assert 1 not in d.staging and dropped == [1]
 def test_a_bare_retry_refuses_failures_of_several_owners_or_long_ago(kq, monkeypatch):
     import argparse
     kq.ensure_daemon = lambda: None
