@@ -23,12 +23,12 @@ def losses(row):
                 edge_in_controller_W=s['edge_in_U1_W'])
 
 
-def diagnose(root):
+def diagnose(root,arms=ARMS):
     runs = read(root/'loaded.json')['runs']
     result = {}
     cases = defaultdict(dict)
     profiles = read(root/'profile.json')
-    for arm in ARMS:
+    for arm in arms:
         matched = Counter()
         breakdown = defaultdict(list)
         leaders = defaultdict(list)
@@ -66,10 +66,10 @@ def diagnose(root):
                 for rail,rows in leaders.items()},
             efficient_medians={rail:{k:median(y[k] for y in rows) for k in rows[0]}
                                for rail,rows in breakdown.items()})
-    shared = [v for v in cases.values() if len(v)==len(ARMS)]
+    shared = [v for v in cases.values() if len(v)==len(arms)]
     result['common'] = dict(count=len(shared),medians={arm:{k:median(v[arm][k] for v in shared)
-        for k in shared[0][arm]} for arm in ARMS} if shared else {})
-    for a,b in combinations(ARMS,2):
+        for k in shared[0][arm]} for arm in arms} if shared else {})
+    for a,b in combinations(arms,2):
         both = [v for v in cases.values() if a in v and b in v]
         result[a+'_'+b] = dict(both=len(both),wins={arm:sum(v[arm]['coverage']>v[other]['coverage']
                 for v in both) for arm,other in ((a,b),(b,a))})

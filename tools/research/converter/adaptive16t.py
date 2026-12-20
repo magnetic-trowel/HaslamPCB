@@ -4,7 +4,7 @@
 """Allocate a common host budget to coverage, geometry and electrical alternatives."""
 from collections import Counter,defaultdict
 from math import sqrt
-from unified16s import Unified,evidence
+from unified16s import Unified,evidence,served
 from module16q import promotion
 from joint16 import signature
 
@@ -14,7 +14,8 @@ def gaps(sites,records,layouts,completed,active):
     for r in records.values():
         if r['status']=='verified':
             b = layouts[r['layout']]
-            fits[b['site_id']].update(b['served'])
+            for i,h in served(b):
+                fits[i].add(h)
     tried = Counter()
     busy = set()
     for row in completed+active:

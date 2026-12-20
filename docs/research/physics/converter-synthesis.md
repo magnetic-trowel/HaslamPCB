@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.7](#m16o7-coverage-and-physical-opportunity) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.8](#m16o8-shared-search-and-host-verification) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1437,6 +1437,43 @@ The M16o.7 order-eight loaded solve used 4,483 worker seconds versus 9,395 for t
 - Use the measured controller, switching and magnetics loss splits to trigger new part searches when copper has little leverage. Avoid adding a fixed ripple or noise threshold.
 
 [Campaign evidence and profiles](converter-m16o7-evidence.json) · [Replay vectors](converter-m16o7-replay.json). Each replay row stores run, host index, key, accumulated worker seconds, reduced and direct flags and the two minimization vectors in summary axis order.
+
+## M16o.8. Shared search and host verification
+
+**Decision.** Keep fusion available through one policy switch. Keep the default unchanged. One search approached the host yield of the pooled M16o.5–7 library. It still missed many of the old trade-offs and produced some new ones. All edits, ranking, attachment and renders came from the submodule. These are numerical experiments on boost and four-switch converters.
+
+**Implementation.** One worker pool shares physical candidates, part assignments and host-specific frontiers. Each layout is tried against every compatible host with a rigid fit. The scheduler targets gaps and rotates objectives on served hosts. It estimates sheet loss from the signed two-port second moment and pickup from the switching harmonic. A deterministic 128-point estimate of exclusive volume supplements per-host extremes. Native estimates only schedule work. They omit loaded current redistribution and thermal feedback. The complete loaded calculation replaces them for ranking.
+
+- Track actual resident field hashes, preserve the finer promotion and bound the array cache to 96 MiB per worker on insertion. A component reassignment must match the physical signature. Fresh starts can try a different footprint. Split the controller loss into edge and residual terms, then target an available alternative clock, controller or magnetic part from the qualified synthesis pool. No invented substitutes. A single-controller family cannot test controller choice.
+- Mix reserved and unshifted starts. Compare switch-width proposals using signed electric sensitivities to vulnerable nets and current-weighted squares. Let asymmetric growth, rotations, group moves and multicomponent descent compete. Retain the parent and test broader shoulders again on balanced and loss leaders. Sharp transitions remain legal. Search additional transverse cuts on incomplete branches, still requiring a complete section.
+- Recheck geometry, loaded physics and direct controls separately. A follow-up verification queue uses uncovered hosts per estimated work and native frontier contribution, keeping compatible assignments together. It changes the order of exhaustive attachment. It does not automatically terminate or remove alternatives.
+
+**Iterations.** Six pilot builds used different voltages and a separate seed from the final study. The first boost run hit only 4 of 9 nominally warm swaps. Tracking actual cache contents brought that to 11 of 11 on the next run. Cross-interface fit recovered five more buck-boost hosts in the third pilot. The fourth overused electrical variants and reached only 17 buck-boost hosts. Accounting for repeated variants and estimated host opportunity brought that to 24. Extra section sampling on the final pilot recovered 60 measurements across assignments. Pilot coverage slipped to 22 on buck-boost and 36 on boost. Timing and completion order vary. These pilots guided engineering and are not independent effect estimates.
+
+**Matched workloads.** Three seeds, two electrical briefs, four connector arrangements and ten hosts per arrangement. Each policy had three workers with 120 s for boost and 150 s for buck-boost per seed. Reuse the frozen M16o.7 comparison controls on the same inputs. This is a historical comparison with varying machine load. Pool normalization uses all four archives per host, 32,768 common Sobol targets and logarithmic internal pickup. Empty hosts contribute zero. Volumes here are not directly comparable with previous tables normalized to different pools.
+
+| Policy | Full verified hosts / 240 | Mean volume | Hosts at common verification cutoff | Volume at cutoff |
+|---|---:|---:|---:|---:|
+| M16o.5 | 221 | 58.10% | 212 | 46.03% |
+| M16o.6 | 181 | 44.21% | 181 | 43.75% |
+| M16o.7 | 228 | 40.91% | 228 | 40.82% |
+| M16o.8 completion order | 228 | 54.43% | 191 | 32.37% |
+| M16o.8 reordered replay | 228 | 54.43% | 225 | 33.42% |
+| Pooled M16o.5–7, three budgets | 233 | 83.18% | 231 | 73.87% |
+
+The cutoff sums to 14,824 worker seconds per policy across blocks. Count fitting, extraction, screening, direct replay and widening. Reordering replays the same measured events after observing the initial shortfall. It excludes queue overhead and needs a fresh timed trial. The triple receives a separate budget for each constituent. The full archives serve 222 common hosts, 11 unique to the triple and 6 unique to fusion. Fusion wins volume on 45 common hosts. Its aggregate volume is 65.44% as large as the triple. By inclusion-exclusion with the common union (239/240), overlap covers only 45.72% of the triple's volume. Do not equate this with exact frontier recovery by a solver.
+
+**Cost and accuracy.** Search wall time including drain and exports was 1,095 s versus 3,079 s summed across the archived policies. Peak sampled search RSS was 1,917 MiB versus 1,827 MiB for the heaviest prior arm. All 206 completed swaps hit resident fields and averaged 2.48 worker seconds versus 7.11 for a start. Independent cold replay agreed on all 395 status decisions and all 224 isolated front entries. Of 390 qualified assignments, 185 distinct layouts entered loaded testing. 142 of 148 widening challenges produced candidates. Loaded verification consumed 48,563 worker seconds against 58,316 for the historical triple. The six-worker parent and sibling stages took 8,183 s wall combined with a peak of 3,919 MiB. The 64% search saving does not apply to verification. A six-case profile took 44.1 versus 93.1 s with the existing accelerated extraction path enabled versus disabled.
+
+Order eight and the order-sixteen direct control took 13,907 and 30,431 worker seconds excluding shared work. Across 6,944 placements, 6,876 passed both checks. No flag changes, all 5,346 host-specific frontier entries recovered without extras, and zero sign disagreements across 191,451 eligible pairs on each of six axes and 191,424 on host pickup. Maximum deviations were 0.286 µW, 5.33 nV ripple, 0.000080 °C, 30.3 nA headroom, 0.504 nV internal pickup, 0.000000078° phase and 2.77 pV external pickup. Six extremes replayed with all diffusion modes within 1.33e-10 W and 1.15e-8 °C of direct. Rigid pose checks, cold extraction and direct assembly test numerical consistency. The mesh, device assumptions, simplified host and operating model remain shared. No hardware, production or RF qualification.
+
+**Blind transfer.** After search, freeze up to two native choices per origin (minimum loss and normalized compromise), then resample obstructions, feed, sink, slit, cooling, foil and tolerances at the same connectors. 48 choices served 152 of 240 unseen hosts. There were 515 placements, 1,037 pairs and 476 frontier entries with zero flag, sign or frontier discrepancies. This tests a small library without adaptation. It does not measure the yield of full synthesis on fresh briefs.
+
+**What changed physically.** Of 65 verified edits, 64 improved native copper and total loss, 62 improved peak temperature and 41 improved internal pickup. The verified geometry audit found offsets on 135 layouts, 5,723 unknown power sections out of 44,396 and residual offset opportunities on 175 layouts. Efficiency leaders dissipated 170/443 mW in U1, 130/107 mW in L1 and 44/118 mW in copper for boost/buck-boost. Edges are included in U1. The buck-boost efficiency winner showed 41.73 mV pickup. A same-host compromise independently reduced this to 7.41 mV at 95.99% efficiency and 51.32 °C. No hard noise or ripple cutoff was added.
+
+**TODO.** Compare coverage-first queues prospectively with interleaved timings. Trigger diverse starts on hosts missing coverage or objective extremes. Select a reusable library by marginal host coverage and volume instead of two isolated choices. Test loaded sensitivity estimates against signed child changes, improve current recovery at contacts and explore coupling-aware offsets after final growth. Validate controller substitution with more qualified devices. Expand to unseen briefs, connectors and measured hardware.
+
+[Evidence and comparisons](converter-m16o8-evidence.json) · [Loaded vectors](converter-m16o8-replay.json). Rows follow the M16o.7 format. Blind rows use a blind prefix and null time. The single-arm summary volume uses its own denominator. Use the attainment and ordered tables for cross-policy comparisons.
 
 ## M17. Independent acceptance and host handoff
 

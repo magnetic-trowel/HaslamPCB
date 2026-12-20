@@ -72,8 +72,25 @@ def estimate(ts,field,rows,p,r,vs):
     # each transverse section once, never sum branch proxies as net loss.
     capture = {} if r.get('relax')==10 else None
     samples = sections(ts,field,rows,capture=capture,fractions=(.500001,.211327,.788673,.076949,.923051))
+    recovered = 0
+    if capture is not None and r['intent'].get('fusion'):
+        # Missing sections often sit over a drill or a cutout in a pad. Search
+        # the remaining intervals on that branch only. Still require a full cut.
+        gaps = [i for i,t in enumerate(ts) if t.net in r['intent']['loads'] and not capture['covered'][i]]
+        if gaps:
+            extra = {}
+            cuts = sections([ts[i] for i in gaps],field,rows,capture=extra,
+                            fractions=tuple((j+.500001)/16 for j in range(16)))
+            for j,i in enumerate(gaps):
+                if extra['covered'][j]:
+                    samples[i].extend(cuts[j])
+                    capture['ports'][i] = extra['ports'][j]
+                    capture['covered'][i] = True
+                    recovered += 1
     aux = divider_paths(p,r['pos'],r.get('angles',{}),ts,vs,r['model'])
     coverage = Counter()
+    if recovered:
+        coverage["recovered"] = recovered
     output = []
     for i,(t,cuts) in enumerate(zip(ts,samples)):
         if t.net in r['intent']['loads']:

@@ -164,8 +164,12 @@ def attach(d,request,*,selection=1):
     for k in result['ranked']:
         groups[result['records'][k]['layout']].append(k)
     banks = [{} for h in hosts]
-    for keys in groups.values():
-        for x in group(d,keys,sites,hosts)['rows']:
+    order = groups
+    if groups and all('loading' in result['records'][k] for k in result['ranked']):
+        from fusion16u import queue
+        order = queue(d,result,groups)
+    for name in order:
+        for x in group(d,groups[name],sites,hosts)['rows']:
             if not x['fast']['flags']:
                 banks[x['host']][x['key']] = x
     # Check opponents of the leading candidates after the matched search.

@@ -512,9 +512,20 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     penalty = 0 if method=='sharp' else rng.choice([.05,.25,1.])
     if settling:
         penalty = 1.
+    def grow(ts):
+        grown = allocate(ts,obs,vias,loads,heat,limit,penalty,protected,ctx)
+        if 'field_trade' in r and r['intent'].get('sensitivity'):
+            from fusion16u import temper
+            from guide16l import predictor
+            score = predictor(p,pos,angles,tracks_of(board),r['intent'])
+            trial = temper(ts,grown,lambda trial:score(trial,pos,angles),r['field_trade'])
+            if ctx:
+                ctx['calls']['tempered'] += sum(a!=b for a,b in zip(trial,grown))
+            return trial
+        return grown
     before = tracks
     if multi or method not in ('tighten','joint','descent'):
-        tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
+        tracks = grow(tracks)
     if ctx and method=='paths':
         from paths16k import paths
         grade = r.get('path_grade',bool(seed%2))
@@ -533,7 +544,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     extra = Counter()
     if r.get('continuous'):
         if method in ('tighten','joint','descent'):
-            tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
+            tracks = grow(tracks)
         from shift16j import open_side
         current = ctx['amps'] if ctx else dict(zip(tracks_of(board),r['intent']['section_A'],strict=True))
         tracks = open_side(tracks,obs,limit,loads,protected,extra,current,continuous=True)

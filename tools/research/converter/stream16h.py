@@ -188,7 +188,7 @@ def plan(job,index,records,ledger,layouts,bank,stats,inflight,widths,protected,l
     return (name,m,demand,seed,parent,stack,width,pour),a,method,protected
 
 
-def candidate(out,task,axes,known,quotes,audit,level=4):
+def candidate(out,task,axes,known,quotes,audit,level=4,interfaces=None):
     job,strategy,method,protected = task
     name,m,_,_,parent,stack,width,pour = job
     item = dict(model=digest(m),parent=parent and parent['name'],stack=stack,
@@ -205,10 +205,20 @@ def candidate(out,task,axes,known,quotes,audit,level=4):
         r['site_id'] = job[2]['site_id']
         if 'family_site' in job[2]:
             from clearance16r import coverage
-            r['served'] = coverage(out/(name+'.kicad_pcb'),r,m,job[2]['family_site'])
+            if interfaces:
+                from host16p import envelope
+                from clearance16r import Fitter
+                fitter = Fitter(envelope(out/(name+'.kicad_pcb'),r,m))
+                from fusion16u import ports
+                r['fits'],r['ports'] = ports(interfaces,fitter)
+                r['served'] = [h for i,h in r['fits'] if i==r['site_id']]
+                if not r['fits']:
+                    return None,dict(item,status='host_conflict',route_s=r['route_s']),{}
+            else:
+                r['served'] = coverage(out/(name+'.kicad_pcb'),r,m,job[2]['family_site'])
             r['shared_field'] = True
             item['served'] = r['served']
-            if not compatible and r['served'] and job[2]['family_site'].get('revision',2)>=2:
+            if not compatible and (r['served'] or r.get('fits')) and job[2]['family_site'].get('revision',2)>=2:
                 item['retargeted'] = True
                 compatible = True
         if not compatible:
@@ -249,10 +259,12 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         from module16q import Modules
         if any('cases' in site for site in sites):
             from regrow16r import Regrow as Modules
-        if evaluation in ('unified','adaptive_host'):
+        if evaluation in ('unified','adaptive_host','fusion'):
             from unified16s import Unified as Modules
             if evaluation=='adaptive_host':
                 from adaptive16t import Adaptive as Modules
+            if evaluation=='fusion':
+                from fusion16u import Fusion as Modules
         scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     elif evaluation!='legacy':
         if evaluation=='hybrid':
@@ -316,7 +328,9 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                                         seed,widths,pours,stacks))[-1]
                     if scheduler and decision['action']=='start':
                         task = scheduler.start(index,protected)
-                    elif evaluation in ('unified','adaptive_host'):
+                        if evaluation=='fusion':
+                            decision['cell'] = scheduler.next_cell
+                    elif evaluation in ('unified','adaptive_host','fusion'):
                         task = scheduler.edit(job,decision,protected)
                     elif level==10:
                         from islands16n import schedule_island
@@ -329,9 +343,13 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         i = decision['site']
                         site = sites[i]
                         demand = request[2].copy()
-                        if evaluation in ('unified','adaptive_host'):
+                        if evaluation in ('unified','adaptive_host','fusion'):
                             demand.update(continuous=True,early=True,reserve_width=True,
                                           island=i,protected=sorted(protected),limit=max(widths))
+                        if evaluation=='fusion':
+                            demand['fusion'] = True
+                            if decision.get('unshifted'):
+                                demand.update(early=False,reserve_width=False)
                         if evaluation=='adaptive_host' and decision['action']=='start' and not demand.get('graded'):
                             demand.update(early=False,reserve_width=False)
                         if 'cases' in site:
@@ -352,6 +370,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                 if level>=5:
                     if not cross:
                         args += (level,)
+                        if evaluation=='fusion':
+                            args += (sites,)
                     preferred = next((w for w in free if name in resident[w]),affinity.get(name))
                     worker = preferred if preferred in free else free[0]
                     meta['worker'] = affinity[name] = worker
@@ -400,6 +420,9 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                     if name not in cache:
                         cache.append(name)
                         del cache[:-2]
+                    if evaluation=='fusion':
+                        snapshot = next((v['resident_sha'] for v in group.values() if 'resident_sha' in v),[])
+                        cache[:] = [k for k,b in layouts.items() if b['sha'] in snapshot]
                 for k,v in group.items():
                     require(k not in records,'repeated assignment')
                     records[k] = v

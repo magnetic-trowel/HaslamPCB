@@ -109,7 +109,7 @@ def solve(job):
     token = (r['sha'],sig,r['stack'],r.get('relax'),None if shared else pitch)
     hit = external and token in _CACHE
     if guided and not hit:
-        trim(_CACHE,(12 if shared else 48)<<20)
+        trim(_CACHE,(96 if r.get('intent',{}).get('fusion') else 12 if shared else 48)<<20)
     try:
         if hit:
             f,aux = _CACHE[token]
@@ -236,6 +236,14 @@ def solve(job):
                 data.update(status='outside_model_limits' if flags else 'verified',flags=flags,
                             metrics=values,rows=rows,intent=intent(m,rows),audit_of=by,
                             diagnostics=[partial,nominal])
+                if r.get('intent',{}).get('fusion'):
+                    peak = max(rows,key=lambda x:x['loss_W'])
+                    trim(_CACHE)
+                    data['resident_sha'] = [k[0] for k in _CACHE]
+                    if 'ports' in r:
+                        from fusion16u import loading
+                        data['loading'] = loading(m,rows,f,r['ports'])
+                    data['split'] = dict(peak['component_W'],edge_in_U1=peak['edge_W'],copper_W=peak['copper_W'])
                 if local:
                     from bounds16m import widen
                     widen(path,data,m,rows,aux,f)
@@ -392,13 +400,13 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
-    if evaluation in ('unified','adaptive_host'):
+    if evaluation in ('unified','adaptive_host','fusion'):
         require(sites and relax==10 and all(s.get('cases') for s in sites),'host cases and local field backend required')
     if sites is not None or evaluation=='modules':
         from module16q import validate
-        require(evaluation in ('unified','adaptive_host') or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
+        require(evaluation in ('unified','adaptive_host','fusion') or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
         validate(sites)
-    require(evaluation in ('legacy','unified','adaptive_host') or evaluation in ('starts','adaptive') and relax==9 or
+    require(evaluation in ('legacy','unified','adaptive_host','fusion') or evaluation in ('starts','adaptive') and relax==9 or
             evaluation in ('hybrid','modules') and relax in (8,9),
             'starts and adaptive require level 9, hybrid requires 8 or 9')
     settle = settle or bool(relax)

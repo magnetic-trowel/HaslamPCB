@@ -639,3 +639,16 @@ python -m unittest test_adaptive16t
 ```
 
 After completed controls, `python benchmark16t.py OUTPUT 0` reuses stored replay files and regenerates the report and all-mode winner checks. Keep the code and inputs fixed during a resume. The timing files for a resumed phase contain only its latest invocation. The paired scores use per-layout measurements. See `summary.json`, `capabilities.json`, `regressions.json`, `diagnosis.json`, `profile.json`, `leaders.json` and the three PNGs. Loss attribution is at the worst total loss operating case. Edge loss is included in U1 and AC increment in copper. The same-host comparison uses minimum worst normalized regret over negative efficiency and log pickup only. The regular recommendation still uses seven objectives. See [benchmark details](../../../docs/research/physics/converter-synthesis.md#m16o7-coverage-and-physical-opportunity).
+
+### M16o.8 shared search
+
+Run `python converter.py solve JOB --out RUN --host HOST.json --evaluation fusion` with the existing request. It shares starts, targeted edits, part alternatives and verified physical geometry across the host set. The ordinary host policy remains M16o.5. Attachment still examines every eligible alternative. The current queue prioritizes new host coverage.
+
+```
+python study16u.py PILOT pilot
+python study16u.py OUTPUT
+python benchmark16u.py OUTPUT 6 PRIOR_M16O7_OUTPUT
+python -m unittest test_fusion16u
+```
+
+The prior output is optional. Provide the M16o.7 manifest and loaded archive to generate paired comparisons and the reordered replay. Use separate clean directories. Finished stages are cached under the output directory, so keep inputs, code and files fixed on resume. The primary outputs are `attainment.json`, `ordered/attainment.json`, `summary.json`, `blind.json`, `capabilities.json`, `diagnosis.json`, `leaders.json` and three winner PNGs. Compare alternatives using the shared denominator in attainment. See the [study and limitations](../../../docs/research/physics/converter-synthesis.md#m16o8-shared-search-and-host-verification).

@@ -48,7 +48,7 @@ def check(rows):
     for x,y in combinations(common,2):
         pairs += 1
         for a,b,c,d in zip(x['fast']['v'],y['fast']['v'],x['control']['v'],y['control']['v'],strict=True):
-            flips += ((a>b)-(a<b)!=(c>d)-(c<d))
+            flips += int((a>b)!=(c>d) or (a<b)!=(c<d))
     fast,full = front('fast'),front('control')
     return dict(pairs=pairs,flips=flips,hits=len(full&fast),misses=len(full-fast),
                 extras=len(fast-full),served=int(bool(full)))
@@ -136,6 +136,8 @@ def audit(root):
                          widening_s=r['widen_s'],child_front=sum(k.startswith('shoulder-') for k in accepted))
     save(root/'capabilities.json',out)
     summary = read(root/'summary.json')
+    if len(summary['arms'])==1:
+        return
     result = (compare(out,summary) if len(summary['arms'])==2 else
               {a:compare(out,summary,(a,'adaptive')) for a in ('regrow','unified')})
     save(root/'regressions.json',result)

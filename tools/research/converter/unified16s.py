@@ -29,13 +29,19 @@ def key_of(row):
     return row['name']+'-'+row['model'][:12]
 
 
+def served(layout):
+    if 'fits' in layout:
+        return set(map(tuple,layout['fits']))
+    return {(layout['site_id'],h) for h in layout['served']}
+
+
 def evidence(records,layouts,axes,completed,active):
     pools = defaultdict(dict)
     for k,r in records.items():
         if r['status']=='verified':
             layout = layouts[r['layout']]
-            for host in layout['served']:
-                pools[layout['site_id'],host][k] = vector(r['metrics'],axes)
+            for host in served(layout):
+                pools[host][k] = vector(r['metrics'],axes)
     elite = Counter(k for pool in pools.values() for k in prune(pool))
     credit,cost,n = Counter(),Counter(),Counter()
     visited = set()
@@ -47,7 +53,7 @@ def evidence(records,layouts,axes,completed,active):
         if k in elite:
             rec = records[k]
             base = layouts[rec['layout']]
-            fits = {(base['site_id'],h) for h in base['served']}
+            fits = served(base)
             gain = len(fits-visited)+elite[k]/len(fits)
             visited.update(fits)
             parent = row['decision'].get('parent_key')
