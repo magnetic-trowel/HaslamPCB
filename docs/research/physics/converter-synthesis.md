@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.5](#m16o5-host-conditioned-regeneration-and-feedback) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.6](#m16o6-continuous-host-optimization) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1350,6 +1350,43 @@ The level-eight modules policy omits level-nine local field guidance and cannot 
 **TODO.** Share the operator portfolio across host and standalone searches. Track attempted, rejected, verified and retained moves per compute second. Add a fixed-copper regression suite for blocked vias, one-sided shoulders, tees, angled launches, protected nets and coupled component moves. Compare continuous current-weighted widening during evolution with the post-search check at equal total compute. Test level-nine guidance and level-ten migration with host constraints. Keep intentional RF transitions available.
 
 [Evidence and operator counts](converter-m16o5-evidence.json) · [Placement vectors and timings](converter-m16o5-replay.json). Generate the three local views with `winners16r.py` as described in the research CLI guide.
+
+### M16o.6. Continuous host optimization
+
+**Decision.** Keep M16o.5 as the default for packaged host requests. Use `--host HOST.json --evaluation unified` to run the new scheduler. It improved refinement on shared hosts while reducing overall coverage. All layout changes, selection, verification and rendering run in the submodule. The parent supplies requirements and physical host data.
+
+1. The unified host scheduler chooses named placement, path, network and topology operators. Its common backend supplies level-ten field and graph data. Historical policies remain reproducible. Protected nets disable reconstruction and migration. Slide and stitch require a pour.
+2. Reserve width on every independent start. Recompute clearance and asymmetric widening after placement, path and graph edits. Size the work list by effective burden using twice the rounded-up ratio of the sum of weights to their Euclidean norm. Prefer measured squared current times sheet squares where available. Preserve tees, endpoints and protected geometry and avoid collapsed offset segments. Sharp transitions remain eligible.
+3. Restore local field prediction, joint movement, iterative multicomponent descent with graph changes and transfer of relative component groups across compatible host islands. Recheck host fit after edits.
+4. Reward newly served hosts, host-specific frontier retention and physical gains over parents per measured worker second. Charge failures and pending work and include an exploration bonus. The original assignment scheduler still controls electrical completion. Search uses estimated standalone physics and geometric service until loaded replay.
+5. The [regression suite](../../../tools/research/converter/test_unified16s.py) covers operator availability, donor compatibility, open-side growth, contacts, short segments, signed direction errors, missing currents and disjoint samples. The independent audit reports operator offers, attempts, actual edits, verification, retention, current-weighted necks, residual widening and regressions. See the [run instructions](../../../tools/research/converter/README.md#m16o6-continuous-optimization).
+
+**Matched benchmark.** Three fresh seeds (961043, 961087 and 961109), two topologies and 40 generated cases per block give 240 distinct hosts. Each block has four common connector arrangements. Both arms see the requested host constraints. Each gets 54 s boost and 70 s four-switch search per seed, three workers with single-threaded BLAS, 372 s total search deadlines per arm. Separately charge both arms 12,613.08 summed worker seconds each for the shorter replay prefix of every pair, including geometry, extraction, reduced and direct verification and final widening. The balanced and minimum-loss parents on each host can generate additional challengers. Each arm had 614 eligible challenger placements inside the cutoff. Cold isolated controls, checking instrumentation, process drain and additional full-mode winner checks are outside the matched budget. Parent replays and challenger replays used six workers. Baseline searches ran first with some pilot overlap. Wall times depend on machine load and provide a single sample per block.
+
+| Measure | M16o.5 | M16o.6 |
+|---|---:|---:|
+| Matched verified hosts | 178/240 | 147/240 |
+| Average pooled seven-axis dominated volume share | 49.17% | 41.55% |
+| Volume share on 143 jointly served hosts | 63.71% | 67.63% |
+| Search starts / edits / electrical assignments | 78 / 29 / 15 | 52 / 29 / 29 |
+| Distinct verified physical layouts | 87 | 70 |
+| Search seconds including setup and drain | 518.3 | 493.5 |
+| Peak sampled search tree MiB excluding KiCad | 3,273 | 2,636 |
+| Layouts with recorded offsets | 36 | 68 |
+| Layouts with rotated components | 7 | 4 |
+| Realized joint path operations | 8 | 11 |
+| Remaining candidate sheet squares per layout, common twelve-segment probe | 24.31 | 6.81 |
+| Measured neck length per layout | 12.80 mm | 10.22 mm |
+| Measured neck burden per layout | 69.75 A² squares | 47.76 A² squares |
+| Missing section current estimates | 13.72% | 16.51% |
+
+The new arm served fewer hosts in all six blocks. It won 75, lost 67 and tied once on shared-host volume. Geometry diagnostics use one lowest-loss assignment per verified parent layout, exclude final challengers and do not impose width limits beyond the caller's policy. Neck burden sums squared estimated current times length over width for power segments narrower than both degree-two neighbors. Missing estimates are excluded from measured lengths and burdens. These proxy improvements cannot establish a corresponding reduction in Joule loss. Six realized descent edits made 84 iterations and 109 graph solves. Two migrations ran and one survived verification. Rotation still needs better allocation.
+
+**Independent controls.** Cold replays covered 207 assignments and preserved all 83 and 85 isolated reference memberships. Replaying the complete archives gave 1,986 and 1,790 placements, 52,880 operating cases total and 20 flagged placements per arm with zero eligibility disagreements. The order-eight reduction and independent order-sixteen direct assembly retained all 1,809 and 1,720 host frontier memberships. At matched cutoffs the independent comparison found zero missing or extra members among 1,633 and 1,674 memberships, and no direction flips across 13,325 and 13,220 within-host pairs. M16o.6 worst errors were 0.219 µW loss, 5.42 nV ripple, 0.0000216 °C, 26.7 nA headroom, 0.115 nV pickup, 0.000000094° phase and 1.31 pV victim voltage. Its reduced solve took 3,731 worker seconds versus 6,303 direct, excluding shared extraction. All six matched winners received separate all-mode checks within 1.47e-10 W and 4.40e-8 °C of the control. Numerical agreement shares physical assumptions and mesh. Hardware and RF qualification remain open.
+
+[Evidence](converter-m16o6-evidence.json) and [replay vectors](converter-m16o6-replay.json) include the measured cutoffs. Each replay row contains run, host index, key, accumulated worker seconds, reduced and direct flags, then reduced and direct minimization vectors in summary axis order.
+
+**TODO.** Preserve coverage-first starts while adding measured widening and refinement incrementally. Charge electrical assignments for opportunities displaced on unserved hosts. Benchmark a separate rotation and via-movement trial pool. Improve section-current recovery at contacts and taps. Recheck these changes with a new paired sample before changing defaults.
 
 ## M17. Independent acceptance and host handoff
 

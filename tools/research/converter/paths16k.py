@@ -141,7 +141,7 @@ def paths(ts,obs,vs,limit,loads,protected,work,taper):
     return out
 
 
-def early(lines,p,pos,bus,width,loads):
+def early(lines,p,pos,bus,width,loads,*,policy=None,angles=None):
     from board15 import nets_for
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}
     names = {i:k for k,i in codes.items()}
@@ -151,7 +151,14 @@ def early(lines,p,pos,bus,width,loads):
     ts = [Track(pt(x,y),pt(u,v),int(z),names[n],w) for x,y,u,v,z,n,w in tracks]
     vs = [(*pt(x,y),names[n]) for x,y,n in vias]
     work = Counter()
-    obs = obstacles(p,pos,{},vs,bus)
-    new = open_side(ts,obs,width,loads,(),work,{})
+    obs = obstacles(p,pos,angles or {},vs,bus)
+    if policy and policy.get('continuous'):
+        from evolve16d import allocate
+        limit = policy['limit']
+        protected = policy['protected']
+        ts = allocate(ts,obs,vs,loads,[],limit,.25,protected)
+        new = open_side(ts,obs,limit,loads,protected,work,{},continuous=True)
+    else:
+        new = open_side(ts,obs,width,loads,(),work,{})
     grid = lambda x:round((x-11)*10,5)
     return ([(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in new],vias),dict(work)

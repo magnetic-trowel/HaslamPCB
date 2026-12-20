@@ -23,25 +23,39 @@ def offsets(t,limit):
             continue
         for sign in (1,-1):
             for inset in (shift,shift+min(length/5,limit/2)):
-                if length<=2*inset:
+                if length<=2*inset+1e-6:
                     continue
                 u,v = (tuple(np.round(p+sign*shift*normal+i*inset*e,6)) for i,p in ((1,a),(-1,b)))
                 yield [t._replace(b=u),t._replace(a=u,b=v),t._replace(a=v)]
 
 
-def open_side(ts,obs,limit,loads,protected,work,amps):
+def open_side(ts,obs,limit,loads,protected,work,amps,*,continuous=False):
     """Grow into a free shoulder only if the whole replacement costs fewer squares."""
     out = list(ts)
     def priority(t):
         i = amps.get(t)
         return (i*i if i is not None else loads[t.net])*dist(*t[:2])/t.width
     options = [t for t in ts if t.net in loads and t.net not in protected and t.width<limit
-               and dist(*t[:2])>2*t.width]
-    for t in sorted(options,key=priority,reverse=True)[:12]:
+               and dist(*t[:2])>(.2 if continuous else 2*t.width)]
+    if continuous:
+        work['offset_candidates'] += len(options)
+    if continuous:
+        # One sweep is bounded by the effective number of high-burden runs.
+        # Recompute after each physical edit, including short necks.
+        weights = np.asarray([priority(t) for t in options])
+        count = int(np.ceil(weights.sum()/np.linalg.norm(weights))) if weights.any() else 0
+        budget = min(len(options),2*count)
+        work['offset_examined'] += budget
+    else:
+        budget = 12
+    for t in sorted(options,key=priority,reverse=True)[:budget]:
         # The unchanged same-net track set may include an incident tee or
         # overlapping branch. Never remove a contact along the interior.
         line = t.line()
-        geo,layers,nets,radii = map(np.asarray,zip(*(obs+[obstacle(x) for x in out if x!=t])))
+        rest = obs+[obstacle(x) for x in out if x!=t]
+        if not rest:
+            continue
+        geo,layers,nets,radii = map(np.asarray,zip(*rest))
         adjacent = (layers==t.layer)|(layers==2)
         gap = sh.distance(geo,line)-radii
         touching = (nets==t.net)&adjacent&(gap<=t.width/2)

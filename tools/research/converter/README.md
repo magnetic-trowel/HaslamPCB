@@ -605,3 +605,21 @@ python width16r.py OUTPUT
 ```
 
 Use `python study16r.py PILOT 0` with a different directory per revision (0, 1, 2) and `python view16r.py PILOT` for development. Timed searches vary with machine load. See the [benchmark and operator audit](../../../docs/research/physics/converter-synthesis.md#m16o5-host-conditioned-regeneration-and-feedback).
+
+### M16o.6 continuous optimization
+
+Use `--host HOST.json --evaluation unified` to benchmark the new scheduler for packaged boost and buck-boost stages. Plain `--host` keeps the M16o.5 default for its higher measured host coverage. Operator choices are internal. It uses the local field and current-graph backend for every candidate. The host geometry, duty requirements, protected nets, allowed widths and pour policy still come from the caller. A protected net excludes reconstruction and must pass the copper identity check on edited boards. The independent starts generate new layouts.
+
+For the paired study use single-threaded BLAS and a fresh directory. The jobs save intermediate results, so keep model and solver versions fixed for the entire run. The old arm uses the modules scheduler and the same final widening check as the new arm. Use a different output directory for the optional `study16s.py PILOT pilot` smoke test.
+
+```
+python study16s.py OUTPUT
+python audit16o.py OUTPUT 5
+python benchmark16s.py OUTPUT 6
+python audit16s.py OUTPUT
+python -m unittest test_unified16s
+```
+
+`benchmark16s.py OUTPUT 0` reads the completed parent and sibling replays to recompute scores and reverify the winners. `loaded.json` contains the timed outcomes, `summary.json` covers the paired budgets, `capabilities.json` includes operator counts and residual geometry, and `leaders.json` identifies the selected host poses. The PNGs show the new arm's matched efficiency, temperature and pickup extremes. Recreating an archive with the same seed and a different machine load can change its search history.
+
+The comparison charges fitting, extraction, geometry changes, the reduced solve and the independent order-sixteen direct solve before crediting a placement. The isolated cold audit, instrument checks and a further all-mode verification of the displayed leaders are separate. Each arm first checks parents in completion order, then extra widening challengers of the balanced and lowest-loss parents for each host. A valid parent remains eligible if a challenger fails. Host cases share interfaces within each block. For methods and interpretation see the [roadmap](../../../docs/research/physics/converter-synthesis.md#m16o6-continuous-host-optimization).

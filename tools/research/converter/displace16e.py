@@ -208,6 +208,10 @@ def reconnect(out,job,method):
                 raise ValueError('unrouted '+first)
             hub = next(k for k,v in p.items() if 'exits' in v)
             spread = thermal_zone(bus,pos[hub],7)
+            opening = {}
+            if demand.get('continuous'):
+                from paths16k import early
+                lines,opening = early(lines,p,pos,bus,width,demand['loads'],policy=demand,angles=angles)
             g = emit(path,p,pos,stack,lines,None,bus=bus,spread=spread,angles=angles)
             if bus:
                 g.update(distribution_bus=asdict(bus))
@@ -215,7 +219,7 @@ def reconnect(out,job,method):
             r = dict(g,name=name,model=m,seed=seed,parent=parent['name'],stack=stack,width=width,
                      pour=pour,style='regenerated',intent=demand,compensation=network(m),
                      repair_seams=True,failures=errors,route_s=perf_counter()-start,angles=angles,
-                     requested=method,mutation=dict(method=method,anchors=anchors,moved=changed,
+                     requested=method,mutation=dict(method=method,work=opening,anchors=anchors,moved=changed,
                      controller_angle=angles.get(hub,0)))
             save(out/(name+'.route'),r)
             return r,errors

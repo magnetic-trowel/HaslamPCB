@@ -529,7 +529,16 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             ctx['calls'].update(calls)
         else:
             tracks = paths(tracks,obs,vias,limit,loads,protected,ctx['calls'],grade)
-    if ctx and ctx['level']>=6 and method in ('shoulder','branch','flow','cluster','relieve'):
+    extra = Counter()
+    if r.get('continuous'):
+        if method in ('tighten','joint','descent'):
+            tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected,ctx)
+        from shift16j import open_side
+        current = ctx['amps'] if ctx else dict(zip(tracks_of(board),r['intent']['section_A'],strict=True))
+        tracks = open_side(tracks,obs,limit,loads,protected,extra,current,continuous=True)
+        if ctx:
+            ctx['calls'].update(extra)
+    elif ctx and ctx['level']>=6 and method in ('shoulder','branch','flow','cluster','relieve'):
         from shift16j import open_side
         tracks = open_side(tracks,obs,limit,loads,protected,ctx['calls'],ctx['amps'])
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}
@@ -555,7 +564,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
         result.update(pressure=ctx['pressure'],stalls=0 if moved or calls['bends'] else ctx['stalls']+1)
     if predict:
         result['prediction'] = predict(tracks,pos,angles)
-    return dict(result,angles=angles,mutation=dict(method=method,work=dict(ctx['calls']) if ctx else {},moved=moved,angles_tested=attempted,
+    return dict(result,angles=angles,mutation=dict(method=method,work=dict(ctx['calls']) if ctx else dict(extra),moved=moved,angles_tested=attempted,
            transition_cost=penalty,heat_cells=len(heat),segments_removed=len(board.tracks)-len(tracks),
            via_change=len(vias)-len(board.vias),grown=int(sum(t.width>v.width for v,t in zip(before,tracks)))))
 

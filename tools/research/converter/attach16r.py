@@ -144,6 +144,16 @@ def recommend(values):
     return keys[min(range(len(V)),key=lambda i:(max(normalized[i]),sum(normalized[i]),keys[i]))]
 
 
+def challengers(banks):
+    parents = set()
+    for bank in banks:
+        if bank:
+            values = {k:x['fast']['v'] for k,x in bank.items()}
+            parents.add(recommend({k:values[k] for k in prune(values)}))
+            parents.add(min(values,key=lambda k:values[k][0]))
+    return parents
+
+
 def attach(d,request,*,selection=1):
     sites,hosts = prepare(request)
     result = read(d/'joint.json')
@@ -158,12 +168,7 @@ def attach(d,request,*,selection=1):
     # Check opponents of the leading candidates after the matched search.
     # A sibling must independently pass DRC, attachment, and loaded physics.
     from width16r import alternative
-    parents = set()
-    for bank in banks:
-        if bank:
-            values = {k:x['fast']['v'] for k,x in bank.items()}
-            parents.add(recommend({k:values[k] for k in prune(values)}))
-            parents.add(min(values,key=lambda k:values[k][0]))
+    parents = challengers(banks)
     siblings = {}
     for key in sorted(parents):
         change = siblings[key] = alternative(d,key)

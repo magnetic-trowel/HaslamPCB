@@ -14,14 +14,14 @@ ROLES = [('efficiency','Best minimum efficiency',-1),('max_C','Lowest peak tempe
          ('noise_V','Lowest internal pickup',1)]
 
 
-def leaders(root):
+def leaders(root,arm='regrow'):
     runs = read(root/'loaded.json')['runs']
     jobs = read(root/'manifest.json')
     result = {}
     for rail in ('boost','crossing'):
         candidates = []
         for name,r in runs.items():
-            if r['rail']!=rail or r['arm']!='regrow':
+            if r['rail']!=rail or r['arm']!=arm:
                 continue
             for x in r['events']:
                 if x['elapsed']<=r['hosts'][x['host']]['cutoff'] and not x['fast']['flags'] and not x['control']['flags']:
@@ -37,22 +37,25 @@ def leaders(root):
             require(not row['full']['flags'] and row['pose']==x['pose'],'winner control mismatch')
             r = read(d/(key+'.json'))
             route = read(d/(r['layout']+'.route'))
+            from joint16 import export
+            if r.get('attachment_only'):
+                export(d,key)
             result[rail+'-'+k] = dict(name=name,id=key,layout=r['layout'],host=x['host'],condition=h,
                        title=title,spec=j['spec'],controller=r['model']['card']['mpn'],stack=route['stack'],
-                       board=key+'.kicad_pcb',sha=read(d/(key+'.reference'))['sha'],pose=x['pose'],
+                       board=key+'.kicad_pcb',sha=file_hash(d/(key+'.kicad_pcb')) if r.get('attachment_only') else read(d/(key+'.reference'))['sha'],pose=x['pose'],
                        fast=x['fast']['metrics'],control=x['control']['metrics'],full=row['full']['metrics'])
             save(root/'leaders.json',result)
             print(rail,k,name,key,x['host'],row['full']['metrics'][k],flush=True)
 
 
-def render(root):
+def render(root,version='M16o.5'):
     winners = read(root/'leaders.json')
     for axis,title,_ in ROLES:
         im = Image.new('RGB',(S*2540,S*1270),BG)
         d = ImageDraw.Draw(im)
         def text(x,y,s,sz,color=INK,bold=False):
             d.text((S*x,S*y),s,font=font(sz,bold),fill=color,anchor='lm')
-        text(44,47,'HaslamPCB     /     M16o.5     /     '+title,36,INK,True)
+        text(44,47,'HaslamPCB     /     '+version+'     /     '+title,36,INK,True)
         for x,col,label in [(1280,TOP,'Top copper'),(1540,BOT,'Bottom copper'),(1840,BODY_COLOR,'Components'),(2145,'#c19bff','Sensitive path')]:
             d.rectangle((S*x,34*S,S*(x+32),60*S),fill=col)
             text(x+43,46,label,26,SUB)

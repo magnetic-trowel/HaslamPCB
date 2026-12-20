@@ -249,6 +249,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         from module16q import Modules
         if any('cases' in site for site in sites):
             from regrow16r import Regrow as Modules
+        if evaluation=='unified':
+            from unified16s import Unified as Modules
         scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     elif evaluation!='legacy':
         if evaluation=='hybrid':
@@ -312,6 +314,8 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                                         seed,widths,pours,stacks))[-1]
                     if scheduler and decision['action']=='start':
                         task = scheduler.start(index,protected)
+                    elif evaluation=='unified':
+                        task = scheduler.edit(job,decision,protected)
                     elif level==10:
                         from islands16n import schedule_island
                         task = schedule_island(job,index,records,ledger,layouts,bank,active,widths,protected,axes)
@@ -323,6 +327,9 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         i = decision['site']
                         site = sites[i]
                         demand = request[2].copy()
+                        if evaluation=='unified':
+                            demand.update(continuous=True,early=True,reserve_width=True,
+                                          island=i,protected=sorted(protected),limit=max(widths))
                         if 'cases' in site:
                             demand['family_site'] = site
                             if 'target' in decision:

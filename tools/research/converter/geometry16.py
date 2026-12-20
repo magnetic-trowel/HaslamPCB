@@ -156,7 +156,7 @@ def construct(path,m,demand,seed,parent,stack,width,pour,local=True,thermal_radi
             opening = {}
             if demand.get('early'):
                 from paths16k import early
-                lines,opening = early(lines,p,pos,bus,width,demand['loads'])
+                lines,opening = early(lines,p,pos,bus,width,demand['loads'],policy=demand)
             info = emit(path,p,pos,stack,lines,None,bus=bus,spread=spread)
             if opening:
                 info.update(opening=opening)

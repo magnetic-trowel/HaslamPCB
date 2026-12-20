@@ -10,13 +10,13 @@ from joint16 import read,save
 from remap16q import FIELDS
 
 
-def report(root):
+def report(root,arms=('modules','regrow')):
     data = read(root/'loaded.json')
     runs = data['runs']
     outputs = {}
-    for arm in ('modules','regrow'):
+    for arm in arms:
         group = [r for r in runs.values() if r['arm']==arm]
-        other = 'modules' if arm=='regrow' else 'regrow'
+        other, = [a for a in arms if a!=arm]
         hosts = [h for r in group for h in r['hosts']]
         events = [x for r in group for x in r['events']]
         solved = [x for x in events if not x['fast']['flags'] and not x['control']['flags']]
