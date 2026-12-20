@@ -157,6 +157,16 @@ def test_routing_room_counts_the_tracks_a_cut_passes(monkeypatch):
     assert R.routing_room(b, {f"N{k}" for k in range(10)})["connections"] == 0
 
 
+
+def test_routing_room_counts_pads_outside_the_outline_in_the_nearest_bin(monkeypatch):
+    monkeypatch.setattr(R, "_net_class", lambda board, net: (0.2, 0.2))
+    # a connector pad over the board edge (x < 0, y < 0) once gave a negative bin index, an empty slice and a
+    # ValueError (the bridge then routed with no planes)
+    pads = [_sized("A", -1.0, -0.5, 0.5, 0.5), _sized("A", 9.0, 1.0, 0.5, 0.5),
+            _sized("B", 1.0, 1.5, 0.5, 0.5), _sized("B", 9.0, 1.5, 0.5, 0.5)]
+    got = R.routing_room(_fp_board(pads, outline=box(0, 0, 10, 2)))
+    assert got["connections"] == 2 and got["open"] == pytest.approx(0.0)
+
 def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatch):
     b = _fp_board([])
     rails = {"+5V": (0.30, False), "+3V3": (0.05, False)}
