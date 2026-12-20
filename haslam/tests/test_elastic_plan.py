@@ -516,17 +516,15 @@ def test_warm_start_1mm_move_on_a_real_board():
     assert warm["unrouted"] <= min(cold["unrouted"], P.summary(p1)["unrouted"])
 
 
-@pytest.mark.xfail(strict=True, reason="issue #307: after a 1 mm move the warm start ends with about 3-4 more "
-                                       "same-layer crossings than a cold plan (obd-solar, seeds 0-3; 16 vs 14 at seed "
-                                       "0), before #251 too")
-@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
-def test_warm_start_crossings_no_worse_than_cold():
+@pytest.mark.xfail(strict=True, reason="issue #307: after a 1 mm move the warm start ends with more same-layer "
+                                       "crossings than a cold plan on most jitter seeds (obd-solar, seeds 0-3 with "
+                                       "the late hurt check: 14/15/7/10 warm vs 9/5/12/7 cold), before #251 too")
+@real_board(OBD)
+def test_warm_start_crossings_no_worse_than_cold(moved_plans):
     # a same-layer crossing of two nets would be a short if built as planned: the warm start should leave no more
-    # than planning from scratch at the moved poses
-    d = _seeded(OBD)
-    p1 = P.plan(d)
-    _jitter(d, 1.0)
-    assert P.summary(P.plan(d, prev=p1))["crossings"] <= P.summary(P.plan(d))["crossings"]
+    # than planning from scratch at the moved poses, on every jitter seed (one seed passes or fails by chance)
+    worse = {js: (w["crossings"], f["crossings"]) for js, (w, f) in moved_plans.items() if w["crossings"] > f["crossings"]}
+    assert not worse, worse
 
 
 JITTER_SEEDS = range(10)
