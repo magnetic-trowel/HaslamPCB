@@ -212,6 +212,24 @@ def update(A,B,backend,level):
                 return Y
     if level is not None:
         _FACTORS.pop(level,None)
+    if backend in ('cholesky','reverse_cholesky'):
+        if backend=='reverse_cholesky':
+            return update(A[::-1,::-1].tocsc(),B[::-1],'cholesky',None)[::-1]
+        # A grounded reciprocal finite volume operator is SPD. Verify the
+        # original equations before accepting the optional CHOLMOD solve.
+        try:
+            from cvxopt import cholmod,matrix,spmatrix
+            lower = sparse.tril(A,format='coo')
+            mat = spmatrix(lower.data,lower.row,lower.col,A.shape)
+            rhs = matrix(B)
+            cholmod.linsolve(mat,rhs)
+            X = np.asarray(rhs)
+            if np.max(abs(A @ X-B))<1e-10:
+                stats['cholesky'] += 1
+                return X
+        except (ImportError,ArithmeticError,ValueError):
+            pass
+        backend = 'COLAMD'
     if backend=='reverse':
         # Independent control ordering for a fresh factorization.
         return update(A[::-1,::-1].tocsc(),B[::-1],'COLAMD',None)[::-1]

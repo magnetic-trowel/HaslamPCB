@@ -43,7 +43,7 @@ def leaders(root,arm='regrow'):
             result[rail+'-'+k] = dict(name=name,id=key,layout=r['layout'],host=x['host'],condition=h,
                        title=title,spec=j['spec'],controller=r['model']['card']['mpn'],stack=route['stack'],
                        board=key+'.kicad_pcb',sha=file_hash(d/(key+'.kicad_pcb')) if r.get('attachment_only') else read(d/(key+'.reference'))['sha'],pose=x['pose'],
-                       fast=x['fast']['metrics'],control=x['control']['metrics'],full=row['full']['metrics'])
+                       fast=x['fast']['metrics'],control=x['control']['metrics'],full=row['full']['metrics'],loss_split=row['full']['loss_split'])
             save(root/'leaders.json',result)
             print(rail,k,name,key,x['host'],row['full']['metrics'][k],flush=True)
 

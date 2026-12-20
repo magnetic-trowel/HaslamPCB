@@ -12,7 +12,7 @@ from interference16j import score,pickup
 from field16l import adaptive_pair
 
 
-def control(job,*,thermal=False):
+def control(job,*,thermal=False,backend='reverse'):
     d,keys = job
     field = identity = None
     for k in keys:
@@ -41,7 +41,7 @@ def control(job,*,thermal=False):
             continue
         base = captured.pop()
         if field is None:
-            field = adaptive_pair(board,.24,single=True,backend='reverse')
+            field = adaptive_pair(board,.24,single=True,backend=backend)
         fine,_ = score(model,cold['rows'],field,pickup(board,base),256)
         save(path,dict(sha=cold['sha'],model=digest(model),flags=cold['flags'],cases=cold['cases'],
                        fine=dict(metrics(cold['rows']),**fine)))
@@ -49,7 +49,7 @@ def control(job,*,thermal=False):
     return len(keys)
 
 
-def audit(root,workers):
+def audit(root,workers,*,backend='reverse'):
     jobs = []
     for name in read(root/'manifest.json'):
         d = root/name
@@ -60,7 +60,7 @@ def audit(root,workers):
     print('layouts',len(jobs),flush=True)
     with ProcessPoolExecutor(workers) as pool:
         count = 0
-        for i,f in enumerate(as_completed([pool.submit(control,j) for j in jobs]),1):
+        for i,f in enumerate(as_completed([pool.submit(control,j,backend=backend) for j in jobs]),1):
             count += f.result()
             if i%10==0 or i==len(jobs):
                 print(i,count,flush=True)

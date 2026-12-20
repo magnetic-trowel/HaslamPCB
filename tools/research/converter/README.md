@@ -623,3 +623,19 @@ python -m unittest test_unified16s
 `benchmark16s.py OUTPUT 0` reads the completed parent and sibling replays to recompute scores and reverify the winners. `loaded.json` contains the timed outcomes, `summary.json` covers the paired budgets, `capabilities.json` includes operator counts and residual geometry, and `leaders.json` identifies the selected host poses. The PNGs show the new arm's matched efficiency, temperature and pickup extremes. Recreating an archive with the same seed and a different machine load can change its search history.
 
 The comparison charges fitting, extraction, geometry changes, the reduced solve and the independent order-sixteen direct solve before crediting a placement. The isolated cold audit, instrument checks and a further all-mode verification of the displayed leaders are separate. Each arm first checks parents in completion order, then extra widening challengers of the balanced and lowest-loss parents for each host. A valid parent remains eligible if a challenger fails. Host cases share interfaces within each block. For methods and interpretation see the [roadmap](../../../docs/research/physics/converter-synthesis.md#m16o6-continuous-host-optimization).
+
+### M16o.7 coverage-aware host optimization
+
+Use `python converter.py solve JOB --out RUN --host HOST.json --evaluation adaptive_host` to run M16o.7 with the existing physical request. Plain `--host` retains M16o.5, and `--evaluation unified` selects M16o.6. These research switches need no extra LLM layout instructions. Optional CVXOPT 1.3.3 provides CHOLMOD. SuperLU handles installations without it. The reported profiles used CVXOPT.
+
+Run in a fresh workspace with single-threaded BLAS and KiCad CLI. The optional pilot uses `python study16t.py PILOT pilot`. Use a separate directory for each study. The complete three-policy comparison can take hours.
+
+```
+python study16t.py OUTPUT
+python profile16t.py OUTPUT OUTPUT
+python benchmark16t.py OUTPUT 6
+python diagnose16t.py OUTPUT
+python -m unittest test_adaptive16t
+```
+
+After completed controls, `python benchmark16t.py OUTPUT 0` reuses stored replay files and regenerates the report and all-mode winner checks. Keep the code and inputs fixed during a resume. The timing files for a resumed phase contain only its latest invocation. The paired scores use per-layout measurements. See `summary.json`, `capabilities.json`, `regressions.json`, `diagnosis.json`, `profile.json`, `leaders.json` and the three PNGs. Loss attribution is at the worst total loss operating case. Edge loss is included in U1 and AC increment in copper. The same-host comparison uses minimum worst normalized regret over negative efficiency and log pickup only. The regular recommendation still uses seven objectives. See [benchmark details](../../../docs/research/physics/converter-synthesis.md#m16o7-coverage-and-physical-opportunity).

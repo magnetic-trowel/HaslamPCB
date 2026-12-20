@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.6](#m16o6-continuous-host-optimization) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.7](#m16o7-coverage-and-physical-opportunity) for the latest matched benchmark and distributed host study. Full host integration is pending.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1387,6 +1387,56 @@ The new arm served fewer hosts in all six blocks. It won 75, lost 67 and tied on
 [Evidence](converter-m16o6-evidence.json) and [replay vectors](converter-m16o6-replay.json) include the measured cutoffs. Each replay row contains run, host index, key, accumulated worker seconds, reduced and direct flags, then reduced and direct minimization vectors in summary axis order.
 
 **TODO.** Preserve coverage-first starts while adding measured widening and refinement incrementally. Charge electrical assignments for opportunities displaced on unserved hosts. Benchmark a separate rotation and via-movement trial pool. Improve section-current recovery at contacts and taps. Recheck these changes with a new paired sample before changing defaults.
+
+### M16o.7. Coverage and physical opportunity
+
+**Decision.** Keep M16o.5 as the existing default. M16o.7 leads in feasible host coverage, efficiency extremes and lowest temperature on these workloads. M16o.5 has the largest overall dominated volume and M16o.6 has the largest share on jointly feasible hosts. The small overall differences have only three seed blocks per topology. A universal winner is unproven.
+
+The [submodule CLI](../../../tools/research/converter/README.md#m16o7-coverage-aware-host-optimization) accepts the same electrical request and host geometry. The adaptive policy does five things.
+
+1. Track verified host coverage by connector arrangement, pending trials, obstruction geometry and attempt history. Revisit missing sites while continuing independent starts.
+2. Refine promising parents using section currents and copper loss share. Keep both early widening and plain starts. Recheck balanced and low-loss candidates with separate wider siblings.
+3. Explore simultaneous translations of blocking vias, passives and attached trace endpoints at several clearance scales. Reject broken attachments, protected changes and collisions. Verify the entire resulting board.
+4. Give rotation, coordinated movement, rerouting, path replacement, descent and joint movement early trials before rate-based selection. Short budgets can still leave some methods untried.
+5. Estimate the opportunity cost of another electrical variant from host deficits, previous frontier gains per worker second and non-copper loss fraction. Reserve time for physical exploration when electrical variants would repeatedly use a warm layout at the expense of a missing interface.
+
+**Pilots.** Separate seed 1072001 and shifted input ranges, 48 s boost and 60 s four-switch. Geometric fits out of 40 for the two stages were 34/23 initially, 26/14 after reserving rotation and topology trials, 27/14 after spacing edits and pricing component changes, and 29/21 after changing tail allocation and accelerating shared kernels. The later short pilots did not beat the first. These development runs varied in throughput. Only the frozen longer comparison informs the release decision.
+
+**Performance.** Profiles showed sparse factorization dominating cold extraction. Use optional CVXOPT CHOLMOD for grounded reciprocal operators, checking the original residual and falling back to SuperLU. Precompute symmetric quadratic forms for reduced Joule heat with bounded storage and retain ordinary heat evaluation for the independent loaded control. A replay per block and policy (18 total) compared old and accelerated numerics on identical saved layouts, alternating execution order. Summed extraction plus loaded reduced and direct replay times fell from 66.77 to 32.00 s, 72.36 to 33.45 s and 74.78 to 33.08 s respectively. The biggest change in a reduced objective was 1.43e-14 in native units. These speedups apply to fixed-input replay.
+
+**Matched campaign.** Seeds 1072091, 1072117 and 1072139. Two 12 V stages with input ranges 6.1–9.25 V and 8.85–15.6 V, currents 1.14 and 1.47 A. Four anchor arrangements per block, 40 distinct new cases per block and 240 total cases. All arms see host constraints. Three single-threaded search workers per run with rotating version order, 120 s boost and 150 s four-switch per seed. Each policy had 810 s of search deadlines and 14,824.21 summed worker seconds of replay across the shortest measured prefix per block. Replay charges fit, field extraction, widening, reduced and direct verification. Every arm replays parents first, followed by widening challengers. Search drain, cold isolation audit, profiling and extra all-mode checks are separate. One session interruption during the isolated audit used saved board-hash-checked references to resume. Its elapsed time is excluded.
+
+| Measure | M16o.5 | M16o.6 | M16o.7 |
+|---|---:|---:|---:|
+| Starts / edits / electrical variants | 155 / 34 / 289 | 106 / 46 / 208 | 218 / 43 / 59 |
+| Verified distinct parent geometries | 152 | 126 | 202 |
+| Successful hosts, matched | 212 | 181 | 228 |
+| Successful hosts, full archive | 221 | 181 | 228 |
+| Matched pooled seven-axis volume | 48.02% | 47.12% | 47.07% |
+| Volume on 175 jointly served hosts | 58.63% | 63.24% | 50.12% |
+| Search wall seconds including setup and drain | 1,036 | 1,019 | 1,024 |
+| Peak sampled search tree MiB excluding KiCad | 1,743 | 1,822 | 1,827 |
+| Full archive verification worker seconds | 25,318 | 17,354 | 15,644 |
+| Layouts with rotation | 5 | 5 | 19 |
+| Layouts with recorded offsets | 43.4% | 98.4% | 57.9% |
+| Measured neck burden per layout, A² squares | 80.35 | 55.97 | 64.28 |
+| Missing current estimates | 13.4% | 15.9% | 14.3% |
+| Remaining geometric sheet squares per layout | 24.56 | 7.87 | 19.08 |
+
+Volume uses the M16o.5 Sobol procedure with the union of all three reference archives. Different pools across studies change the denominator. M16o.7 traded variant breadth for host coverage. Its matched volume beat M16o.5 on 84 of 209 shared hosts and M16o.6 on 68 of 179. On the 175 common hosts the median best-efficiency design had 128 mW copper loss versus 166 and 146 mW, but internal pickup was 5.67 mV versus 2.81 and 2.21 mV. The neck metric excludes missing sections and cannot substitute for the loaded losses.
+
+**Independent verification.** 503 distinct layouts with 1,059 isolated assignments. The cold all-mode isolated check found two missing M16o.5 reference members out of 251 and none of 187 or 168 for the other policies. All eligible parents went to loaded checks irrespective of isolated rank. The complete host replay covered 15,841 placements, 218,610 operating cases and 135 excluded placements. No reduced versus direct eligibility disagreements occurred. Matched frontiers preserved all 3,194, 3,288 and 3,303 memberships without extras. Independently enumerated direction changes were zero across 75,868, 78,778 and 73,825 matched pairs on all seven axes. These comparisons describe solver fidelity within the evaluated archives. They cannot prove global search optimality.
+
+The M16o.7 order-eight loaded solve used 4,483 worker seconds versus 9,395 for the order-sixteen direct solve excluding shared extraction. Maximum differences were 0.243 µW loss, 18.6 nV ripple, 0.0000486 °C, 48 nA headroom, 0.091 nV pickup, 0.000000093° phase and 1.50 pV host disturbance. A separate all-mode check on six extremes was within 2.40e-11 W and 2.42e-8 °C of the control. Shared physical assumptions, mesh, component data and host sheet remain limitations. Hardware correlation remains pending.
+
+**Diagnostics and next work.** The efficiency winners dissipated 170 and 437 mW in U1, 130 and 107 mW in L1, and 43 and 102 mW in routed copper. Switching edges are already in U1. M16o.7's four-switch efficiency leader had 17.56 mV modeled internal pickup dominated by electric coupling. A verified same-host efficiency versus log pickup compromise reduced it to 5.60 mV for 0.32 percentage points efficiency and 4.13 °C additional peak temperature. The boost pickup extreme reached 125 °C with 475 mW diode and 389 mW copper loss. These trade-off extremes require further review before release.
+
+- Reallocate effort to fast warm electrical variants after broad service. Track expected loaded volume improvement on each host and penalize redundant assignments in the scheduler.
+- Target coupling between switching copper and sensitive nodes using electric-field sensitivities as well as magnetic loop area. Measure rejected alternatives and preserve intentional impedance transitions.
+- Bring continuous widening to plain starts selectively. Improve junction-current recovery and compare coordinated edits on identical copper.
+- Use the measured controller, switching and magnetics loss splits to trigger new part searches when copper has little leverage. Avoid adding a fixed ripple or noise threshold.
+
+[Campaign evidence and profiles](converter-m16o7-evidence.json) · [Replay vectors](converter-m16o7-replay.json). Each replay row stores run, host index, key, accumulated worker seconds, reduced and direct flags and the two minimization vectors in summary axis order.
 
 ## M17. Independent acceptance and host handoff
 

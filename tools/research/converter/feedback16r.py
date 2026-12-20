@@ -70,4 +70,11 @@ def evaluate(m,f,contact,host,xy,aux,direct=False):
              for l,x in zip(losses,rows)),max_C=max(v['max_C'],max(x['host_C'] for x in rows)),
              victim_V=max(float(abs(currents(m,x,f['R'],f['L'])[0,:2] @ network.transfer)) for x in rows))
     require(max(abs(x['residual_W']) for x in rows)<1e-7,'loaded energy mismatch')
-    return dict(metrics=v,flags=flags,cases=len(rows),iterations=sum(r['iterations'] for r in rows))
+    peak = int(np.argmax(losses))
+    row = rows[peak]
+    split = dict(parts_W=row['component_W'],copper_W=row['copper_W'],host_W=row['host_W'],
+                 aux_W=samples[peak]['aux_W'],edge_in_U1_W=row['edge_W'],ac_in_copper_W=row['ac_increment_W'],
+                 vin_V=row['vin'],load_A=row['current_A'],stress=row['stress'],
+                 hottest=max(row['temperature_C'],key=row['temperature_C'].get))
+    return dict(metrics=v,flags=flags,cases=len(rows),loss_split=split,
+                iterations=sum(r['iterations'] for r in rows))

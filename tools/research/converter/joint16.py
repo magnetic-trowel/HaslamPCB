@@ -125,6 +125,9 @@ def solve(job):
                 if guided:
                     compress(f,6)
                     probe = pickup(path,f)
+                    if shared:
+                        from broad15b import prepare_heat
+                        prepare_heat(f,12<<20)
                     # The probe now owns the full modal transfer. Subsequent
                     # heat and section queries need only the projected factors
                     # and their unchanged first five (DC) columns.
@@ -133,11 +136,11 @@ def solve(job):
                     if 'refine_keys' in r:
                         # An electrical crossover on a cold worker will
                         # immediately request the promoted field.
-                        aux = (*adaptive_pair(path,pitch,shift=offset),probe)
+                        aux = (*adaptive_pair(path,pitch,shift=offset,backend='cholesky' if shared else 'COLAMD'),probe)
                         f['elite'] = aux
                         f['elite_pitch'] = pitch
                     else:
-                        aux = (*adaptive_pair(path,retain_field=local),probe)
+                        aux = (*adaptive_pair(path,retain_field=local,backend='cholesky' if shared else 'COLAMD'),probe)
                 elif fast:
                     compress(f)
                     aux = (*network_pair(path,reuse=True),pickup(path,f))
@@ -155,7 +158,7 @@ def solve(job):
             if 'elite' not in f or shared and f.get('elite_pitch')!=pitch:
                 f['elite_pitch'] = pitch
                 f.pop('elite',None)
-                pair = adaptive_pair(path,pitch,shift=offset) if guided else network_pair(path,.30)
+                pair = adaptive_pair(path,pitch,shift=offset,backend='cholesky' if shared else 'COLAMD') if guided else network_pair(path,.30)
                 f['elite'] = (*pair,aux[2])
             aux = f['elite']
             for prior in r['refine_keys']:
@@ -389,13 +392,13 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
-    if evaluation=='unified':
+    if evaluation in ('unified','adaptive_host'):
         require(sites and relax==10 and all(s.get('cases') for s in sites),'host cases and local field backend required')
     if sites is not None or evaluation=='modules':
         from module16q import validate
-        require(evaluation=='unified' or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
+        require(evaluation in ('unified','adaptive_host') or evaluation=='modules' and relax in (8,9),'host sites require modules level 8 or 9')
         validate(sites)
-    require(evaluation in ('legacy','unified') or evaluation in ('starts','adaptive') and relax==9 or
+    require(evaluation in ('legacy','unified','adaptive_host') or evaluation in ('starts','adaptive') and relax==9 or
             evaluation in ('hybrid','modules') and relax in (8,9),
             'starts and adaptive require level 9, hybrid requires 8 or 9')
     settle = settle or bool(relax)

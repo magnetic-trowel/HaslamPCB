@@ -54,10 +54,10 @@ def check(rows):
                 extras=len(fast-full),served=int(bool(full)))
 
 
-def compare(data,summary):
+def compare(data,summary,arms_to_compare=('regrow','unified')):
     """Expose regressions without weighting unrelated goals or banning transitions."""
     arms = {}
-    for arm in ('regrow','unified'):
+    for arm in arms_to_compare:
         group = [row for k,row in data.items() if k.endswith('-'+arm)]
         stats = sum((Counter(r['geometry']) for r in group),Counter())
         matched = sum((Counter(r['matched']) for r in group),Counter())
@@ -135,7 +135,10 @@ def audit(root):
                          widened=sum(x.get('status')=='candidate' for x in r['changes'].values()),
                          widening_s=r['widen_s'],child_front=sum(k.startswith('shoulder-') for k in accepted))
     save(root/'capabilities.json',out)
-    save(root/'regressions.json',compare(out,read(root/'summary.json')))
+    summary = read(root/'summary.json')
+    result = (compare(out,summary) if len(summary['arms'])==2 else
+              {a:compare(out,summary,(a,'adaptive')) for a in ('regrow','unified')})
+    save(root/'regressions.json',result)
 
 
 if __name__=='__main__':

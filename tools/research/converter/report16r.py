@@ -16,16 +16,16 @@ def report(root,arms=('modules','regrow')):
     outputs = {}
     for arm in arms:
         group = [r for r in runs.values() if r['arm']==arm]
-        other, = [a for a in arms if a!=arm]
+        others = [a for a in arms if a!=arm]
         hosts = [h for r in group for h in r['hosts']]
         events = [x for r in group for x in r['events']]
         solved = [x for x in events if not x['fast']['flags'] and not x['control']['flags']]
         delta = np.array([np.abs(np.subtract(x['fast']['v'],x['control']['v'])) for x in solved])
         paired = []
         for r in group:
-            alt = runs[r['name'].rsplit('-',1)[0]+'-'+other]
-            paired.extend(a for a,b in zip(r['hosts'],alt['hosts'],strict=True)
-                          if a['matched_n'] and b['matched_n'])
+            other_hosts = [runs[r['name'].rsplit('-',1)[0]+'-'+arm_id]['hosts'] for arm_id in others]
+            paired.extend(group[0] for group in zip(r['hosts'],*other_hosts,strict=True)
+                          if all(h['matched_n'] for h in group))
         def brief(rows):
             return dict(fits=sum(bool(h['matched_n']) for h in rows),
                         fitted_all=sum(bool(h['eligible']) for h in rows),

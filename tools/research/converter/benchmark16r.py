@@ -78,13 +78,13 @@ def outcome(x):
                 online=x['fast']['v'],published=True)
 
 
-def report(root,jobs,runs=None):
+def report(root,jobs,runs=None,*,arms=2):
     if runs is None:
         runs = {name:load_run(root/name,j) for name,j in jobs.items()}
     points = 1.1*qmc.Sobol(len(FIELDS),seed=957333,scramble=True).random_base2(15)
     for tag in sorted({n.rsplit('-',1)[0] for n in runs}):
         pair = {r['arm']:r for n,r in runs.items() if n.startswith(tag+'-')}
-        require(len(pair)==2,'unpaired')
+        require(len(pair)==arms,'unpaired')
         cutoff = min(r['elapsed'] for r in pair.values())
         for i,host in enumerate(jobs[next(iter(pair.values()))['name']]['hosts']):
             pools = {}

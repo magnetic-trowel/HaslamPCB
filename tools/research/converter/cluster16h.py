@@ -133,7 +133,7 @@ def coordinated(p,pos,angles,ts,vs,bus,ctx,limit,protected,explore=None):
                     if other not in steps:
                         steps[other] = step
                         todo.append(other)
-        return 2<=len(steps)<=6
+        return (1 if ctx.get('coupled_clearance') else 2)<=len(steps)<=6
     best = 0.
     work = ctx['calls']
     order = sorted((i for i,t in enumerate(ts) if priority(i)>0 and t.net not in protected),
@@ -166,6 +166,19 @@ def coordinated(p,pos,angles,ts,vs,bus,ctx,limit,protected,explore=None):
             else:
                 if not neighbors(steps):
                     continue
+                # Explore simultaneous translated endpoints with extra clearance
+                # for adjacent paths. Never move just one end of a connected pad.
+                if ctx.get('coupled_clearance'):
+                    work['coupled_trials'] += 1
+                    for scale in (1.25,.75):
+                        trial = candidate(i,{k:v*scale for k,v in steps.items()})
+                        if trial is None:
+                            continue
+                        width,cost,result,affected = trial
+                        gain = power(i)*dist(*t[:2])*(1/old-1/max(width,old))-max(0.,cost)
+                        if gain>best:
+                            best = gain
+                            choice = result,affected,width-old,len(steps)
                 probes += 1
                 trial = candidate(i,steps)
                 if trial is None:

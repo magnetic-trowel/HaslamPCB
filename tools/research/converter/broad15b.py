@@ -90,6 +90,26 @@ def spectrum(phases,events,fs,band,*,filtered=True):
     return fs*n,J*(np.sqrt(2)*np.sinc(n*fs*ASSUMPTIONS['edge_s']))[:,None]
 
 
+def prepare_heat(field,limit=24<<20):
+    """Precompute symmetric quadratic loss forms once per reduced field."""
+    field.pop('loss_forms',None)
+    src = field.get('heater',field['sources'])
+    a = src.factors[:,:4]
+    n = a.shape[2]
+    if n>48 or len(a)*n*(n+1)*4>limit:
+        return
+    i,j = np.tril_indices(n)
+    batches = []
+    for depth in np.unique(field['thickness']):
+        ids = np.flatnonzero(field['thickness']==depth)
+        gram = np.empty((len(ids),len(i)))
+        for start in range(0,len(ids),128):
+            v = a[ids[start:start+128]]
+            gram[start:start+len(v)] = (v.transpose(0,2,1) @ v)[:,i,j]
+        batches.append((depth,ids,gram))
+    field['loss_forms'] = src,i,j,np.where(i==j,1.,2.),batches
+
+
 def joule(field,rho,phases,events,fs,dc):
     src = field.get('heater',field['sources'])
     f = src.model
@@ -103,6 +123,15 @@ def joule(field,rho,phases,events,fs,dc):
     a = src.factors[:,:4]
     t = field['thickness']
     result = dc/rho-correction
+    forms = field.get('loss_forms')
+    if forms is not None and forms[0] is src:
+        _,i,j,weights,batches = forms
+        for depth,ids,gram in batches:
+            h = depth*np.sqrt(2j*np.pi*hz*4e-7*np.pi/(rho*1.72e-8))/2
+            moment = ((X.conj().T*(h/np.tanh(h)).real) @ X).real
+            result[ids] += gram @ (moment[i,j]*weights)
+        require(result.min()>-1e-10 and np.isfinite(result).all(),'invalid spectral heating')
+        return result*rho
     for depth in np.unique(t):
         ids = t==depth
         h = depth*np.sqrt(2j*np.pi*hz*4e-7*np.pi/(rho*1.72e-8))/2

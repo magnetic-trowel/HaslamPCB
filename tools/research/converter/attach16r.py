@@ -75,7 +75,7 @@ def run_cases(m,field,contact,h,xy,aux,direct):
     return row
 
 
-def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False):
+def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True):
     """One extraction and one contact reduction per physical geometry."""
     start = perf_counter()
     records = {k:read(d/(k+'.json')) for k in keys}
@@ -110,7 +110,7 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False):
     start = perf_counter()
     field = checked(path,m,density=True)
     require(field['cycles']==field['modes'],'missing full modes')
-    aux = adaptive_pair(path,.24,single=True,backend='reverse'),pickup(path,field)
+    aux = adaptive_pair(path,.24,single=True,backend='reverse_cholesky' if accelerate else 'reverse'),pickup(path,field)
     contact = Contact(field['thermal'],placements[0][2][0])
     result['extraction_s'] = perf_counter()-start
     for k in keys:
@@ -123,6 +123,9 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False):
         f = dict(field)
         if order:
             compress(f,order)
+            if accelerate and mode=='fast':
+                from broad15b import prepare_heat
+                prepare_heat(f)
         result[mode+'_setup'] = perf_counter()-start
         for x in result['rows']:
             h = hosts[x['host']]

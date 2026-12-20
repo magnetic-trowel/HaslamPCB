@@ -43,7 +43,7 @@ def main():
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
             p.add_argument('--host',type=Path,help='host geometry request, automatically runs attached module search')
             p.add_argument('--sites',type=Path,help='host site list for modules evaluation')
-            p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid','modules','unified'),default='legacy',
+            p.add_argument('--evaluation',choices=('legacy','starts','adaptive','hybrid','modules','unified','adaptive_host'),default='legacy',
                            help='packaged joint search policy, starts and adaptive use --relax 9')
             p.add_argument('--relax',type=int,choices=(1,2,3,4,5,6,7,8,9,10),help='field-guided portfolio revision (10 adds network descent and adaptive islands)')
             p.add_argument('--settle',action='store_true',help='evolve connected neighborhoods in every portfolio batch')
@@ -82,19 +82,19 @@ def main():
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
                 if a.host:
-                    if a.sites or a.single or a.axes or a.evaluation not in ('legacy','unified'):
+                    if a.sites or a.single or a.axes or a.evaluation not in ('legacy','unified','adaptive_host'):
                         raise ValueError('--host owns the interface bank, physical axes and policy')
                     from attach16r import prepare,attach
                     request = read(a.host)
                     host_sites,_ = prepare(request)
-                    # Retain the higher-yield default until the paired host gate passes.
-                    if a.evaluation=='unified':
+                    # Keep M16o.5 for overall frontier volume. Coverage-first search is opt-in.
+                    if a.evaluation in ('unified','adaptive_host'):
                         a.joint,a.relax = True,10
                     else:
                         a.evaluation,a.joint,a.relax = 'modules',True,8
                     a.layouts = max(a.layouts,len(host_sites))
-                if not a.host and a.evaluation=='unified':
-                    raise ValueError('unified evaluation requires --host')
+                if not a.host and a.evaluation in ('unified','adaptive_host'):
+                    raise ValueError('host optimization requires --host')
                 if not a.host and (a.sites is not None)!=(a.evaluation=='modules'):
                     raise ValueError('--sites and --evaluation modules must be supplied together')
                 if a.evaluation!='legacy' and (not a.joint or not a.relax):

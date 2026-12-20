@@ -437,6 +437,7 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             require(moved,'no movable support group')
     if ctx and method in ('shove','cluster'):
         if method=='cluster':
+            ctx['coupled_clearance'] = r.get('coupled_clearance',False)
             from cluster16h import coordinated as shove
         else:
             from corridor16g import shove

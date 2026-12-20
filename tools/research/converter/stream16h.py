@@ -249,8 +249,10 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
         from module16q import Modules
         if any('cases' in site for site in sites):
             from regrow16r import Regrow as Modules
-        if evaluation=='unified':
+        if evaluation in ('unified','adaptive_host'):
             from unified16s import Unified as Modules
+            if evaluation=='adaptive_host':
+                from adaptive16t import Adaptive as Modules
         scheduler = Modules(sites,families,pilots,axes,variants,seed,widths,pours,stacks,evaluation)
     elif evaluation!='legacy':
         if evaluation=='hybrid':
@@ -314,7 +316,7 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                                         seed,widths,pours,stacks))[-1]
                     if scheduler and decision['action']=='start':
                         task = scheduler.start(index,protected)
-                    elif evaluation=='unified':
+                    elif evaluation in ('unified','adaptive_host'):
                         task = scheduler.edit(job,decision,protected)
                     elif level==10:
                         from islands16n import schedule_island
@@ -327,9 +329,11 @@ def stream(out,families,pilots,records,layouts,ledger,known,counts,axes,budget,w
                         i = decision['site']
                         site = sites[i]
                         demand = request[2].copy()
-                        if evaluation=='unified':
+                        if evaluation in ('unified','adaptive_host'):
                             demand.update(continuous=True,early=True,reserve_width=True,
                                           island=i,protected=sorted(protected),limit=max(widths))
+                        if evaluation=='adaptive_host' and decision['action']=='start' and not demand.get('graded'):
+                            demand.update(early=False,reserve_width=False)
                         if 'cases' in site:
                             demand['family_site'] = site
                             if 'target' in decision:
