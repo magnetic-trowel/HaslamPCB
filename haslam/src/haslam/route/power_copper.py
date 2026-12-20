@@ -42,6 +42,7 @@ from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import argparse
+from dataclasses import replace
 import json
 import math
 
@@ -134,6 +135,9 @@ DEFAULTS = dict(
                               # evaluator's DC plan's (haslam.excite.dc.planned_injections, per net, typical point;
                               # class priors marked assumed), and tracks grow in order of the watts each saves per
                               # mm2 of copper (I^2 R_s / (w w')). False: operating facts only (as before)
+    openings=True,            # move another net's through via out of the room a power/ground track could widen into,
+                              # dragging its own tracks' ends along (open_vias), where that lowers the current-weighted
+                              # squares of the power copper around it
     pour_rails="loaded",      # rails grown as pours (vector copper written as zones along their routed copper,
                               # their tracks widened too as the fallback where a pour piece is not kept), no current
                               # threshold: "loaded" every rail the DC plan loads (source and a load) whose own pour
@@ -925,6 +929,7 @@ class PowerCopper:
         self.array_vias = []  # vias committed and rolled back with their supporting tracks
         self.replacements = {}  # original track/via UUID -> inseparable topology edit group
         self.edits = {}        # orig track uuid -> [(a, b, w)]
+        self.moved = {}        # uuid of another net's via or track moved by open_vias -> (group, kind, coords)
         self.vias = []         # (net, x, y, size, drill, uuid, kind)
         self.tracks = []       # (net, layer, w, a, b, uuid, owner)
         self.stats = dict(widened=0, widened_mm=0.0, ground_vias=0, stitch_vias=0)
@@ -1289,6 +1294,181 @@ class PowerCopper:
         self.stats["widened_mm"] = round(self.stats["widened_mm"], 2)
         self._entering = None
         return self.stats["widened"]
+
+    # ---------------------------------------------------------------- 0. openings
+    def _room(self, t, it):
+        """Watts in straight track t if it grew to the widest ladder step its surroundings allow at each sample
+        (I^2 R_s sum ds / w, w between its routed width and its cap, I its current under the DC plan): what widening
+        could reach."""
+        cap = self._cap(t)
+        L = math.dist(t.start, t.end)
+        if L < 1e-6:
+            return 0.0
+        n = max(2, int(math.ceil(L / self.o["sample"])) + 1)
+        xs = np.linspace(0.0, L, n)
+        pts = np.linspace(t.start, t.end, n)
+        self._entering = self._entered(t)
+        cons = self._constraints(t.net, t.layer, LineString([t.start, t.end]),
+                                 cap / 2 + self.o["victim_gap_max"] + self.o["antenna_gap"] + self.sp.max_need, {it})
+        half = self._allowed_half(pts, cons, t.net, t.layer, t.width / 2)
+        self._entering = None
+        steps = [w for w in width_ladder(t.width, cap, self.o["ladder"])] + [t.width]
+        w = np.array([next(x for x in steps if x / 2 <= h or x == t.width) for h in half])
+        amps = self.track_amps.get(t.uuid, self.current.get(t.net, 0.0))
+        ds = np.diff(xs)
+        rs = MAT.RHO_CU_OHM_MM / self.sp.tcu[t.layer]
+        return float(amps) ** 2 * rs * float(np.sum(ds * 0.5 * (1 / w[:-1] + 1 / w[1:])))
+
+    def open_vias(self):
+        """Move vias of other nets out of the room power and ground tracks could widen into.
+
+        For each power/ground straight track (most watts first) whose surroundings keep it below its cap, the through
+        vias of other nets among its constraints are candidates: a via of a net with no fill, not locked, whose tracks
+        all end at its centre and are straight and unlocked. Each is tried at displacements along the track's normal
+        (away from it: fractions of the distance its full-width copper needs) and along the track's axis (both ways,
+        to slide past an end), its tracks' ends dragged along. A position is legal when the via and every dragged track
+        pass the board's requirements (sp.via_violations, sp.track_violations). Of the legal positions, the one that
+        lowers most the summed room (_room: I^2 x squares at the widest allowed steps) of every power/ground track
+        near the old and the new position is taken, if it lowers it at all. The written board moves the via and its
+        tracks' ends (one group: the DRC gate reverts them together)."""
+        sp = self.sp
+        nets = (self.power | self.ground) - set(self.quiet_nets())
+        if not nets:
+            return 0
+        if self.plan_inj and not self.track_amps:
+            self.track_amps = self.plan_track_amps(nets)
+        items = {it.uuid: it for it in sp.existing if it.kind in ("track", "via")}
+        tracks = [t for t in self.board.tracks if t.net in nets and t.mid is None and not t.locked
+                  and t.uuid in items and t.layer in sp.items and math.dist(t.start, t.end) > 1e-6]
+        if not tracks:
+            return 0
+        bvia = {v.uuid: v for v in self.board.vias}
+        by_net = {}
+        for t in self.board.tracks:
+            by_net.setdefault(t.net, []).append(t)
+        stats = self.stats.setdefault("openings", dict(tried=0, moved=0))
+        reach_max = max(self._cap(t) for t in tracks) / 2 + self.o["victim_gap_max"] + sp.max_need
+
+        def near_power(p, r):
+            q = Point(p)
+            return [t for t in tracks if LineString([t.start, t.end]).distance(q) < r]
+
+        from . import constraints as CN
+        thr = float(CN.setting("widen_min_loss_uW", self.path, self.o)) * 1e-6
+        order = sorted(tracks, key=lambda t: -self.watts_key(t, self._cap(t)))
+        done = set()
+        for t in order:
+            if t.uuid not in items:
+                continue
+            cap = self._cap(t)
+            if t.width >= cap - 1e-9:
+                continue
+            amps = self.track_amps.get(t.uuid, self.current.get(t.net, 0.0))
+            floor = float(amps) ** 2 * MAT.RHO_CU_OHM_MM / sp.tcu[t.layer] * math.dist(t.start, t.end) / cap
+            if self._room(t, items[t.uuid]) - floor < thr:
+                continue                     # even all the room it could want would save less than a quiet net's loss
+            seg = LineString([t.start, t.end])
+            L = seg.length
+            ax = np.subtract(t.end, t.start) / L
+            nrm = np.array([-ax[1], ax[0]])
+            reach = cap / 2 + self.o["victim_gap_max"] + sp.max_need
+            x0, y0, x1, y1 = seg.bounds
+            for v_it in sp.query(t.layer, (x0, y0, x1, y1), reach):
+                if v_it.kind != "via" or v_it.net in self.power | self.ground or not v_it.net \
+                        or getattr(v_it, "locked", False) or v_it.uuid in done or v_it.uuid not in bvia:
+                    continue
+                v = bvia[v_it.uuid]
+                if v.type != "through" or self.fills.get(v.net) or v.net in self.zone_nets:
+                    continue
+                c = (v.x, v.y)
+                d_perp = float(np.dot(np.subtract(c, t.start), nrm))
+                need = sp.need(v_it, t.net, "track", t.layer) or 0.0
+                gap = cap / 2 + need + v.size / 2 - abs(d_perp)
+                if gap <= 1e-3:
+                    continue                 # not what keeps this track narrow
+                own = by_net.get(v.net, [])
+                att, ok = [], True
+                for u in own:
+                    ends = [math.dist(u.start, c) < 1e-3, math.dist(u.end, c) < 1e-3]
+                    if any(ends):
+                        if u.mid is not None or u.locked or u.uuid not in items or all(ends):
+                            ok = False
+                            break
+                        att.append((u, ends[0]))
+                    elif LineString([u.start, u.end] if u.mid is None else [u.start, u.mid, u.end]).distance(
+                            Point(c)) < v.size / 2 + u.width / 2:
+                        ok = False           # a track of its net passes through it: not only its own ends
+                        break
+                if not ok or any(p.net == v.net and p.geom.distance(Point(c)) < v.size / 2
+                                 for fp in sp.pads_by_fp.values() for p in fp if p.kind == "pad"):
+                    continue
+                stats["tried"] += 1
+                side = 1.0 if d_perp >= 0 else -1.0
+                moves = [nrm * side * gap * f for f in (0.5, 0.75, 1.0, 1.25)]
+                moves += [ax * sgn * (gap + v.size / 2) * f for sgn in (1, -1) for f in (1.0, 2.0)]
+                moves += [nrm * side * gap + ax * sgn * gap for sgn in (1, -1)]
+                ign = {v_it} | {items[u.uuid] for u, _ in att}
+                r = reach_max + v.size
+                around = {u.uuid: u for u in near_power(c, r)}
+                before = None
+                best = None
+                for m in moves:
+                    q = (round(v.x + float(m[0]), 6), round(v.y + float(m[1]), 6))
+                    if sp.via_violations(v.net, q[0], q[1], v.size, v.drill, ignore=ign, first=True):
+                        continue
+                    news = []
+                    for u, at_start in att:
+                        a, b = (q, u.end) if at_start else (u.start, q)
+                        if math.dist(a, b) < 1e-3 or sp.track_violations(u.net, u.layer, u.width, a, b, ignore=ign,
+                                                                         first=True):
+                            news = None
+                            break
+                        news.append((u, a, b))
+                    if news is None:
+                        continue
+                    aff = dict(around)
+                    aff.update({u.uuid: u for u in near_power(q, r)})
+                    if before is None:
+                        before = {k: self._room(u, items[u.uuid]) for k, u in aff.items()}
+                    for k in aff:
+                        if k not in before:
+                            before[k] = self._room(aff[k], items[k])
+                    sp.remove(list(ign))
+                    nv = sp.add_via(v.net, q[0], q[1], owner="existing", size=v.size, drill=v.drill, uuid=v.uuid)
+                    nt = [sp.add_track(u.net, u.layer, u.width, a, b, owner="existing", uuid=u.uuid) for u, a, b in news]
+                    try:
+                        after = sum(self._room(u, items[k]) for k, u in aff.items())
+                    finally:
+                        sp.remove([nv] + nt)
+                        for x in ign:
+                            for l in x.layers:
+                                sp.items[l].append(x)
+                            sp.existing.append(x)
+                        sp.invalidate()
+                    gain = sum(before[k] for k in aff) - after
+                    if gain >= thr and (best is None or gain > best[0]):
+                        best = (gain, q, news)
+                if best is None:
+                    continue
+                _, q, news = best
+                sp.remove(list(ign))
+                nv = sp.add_via(v.net, q[0], q[1], owner="existing", size=v.size, drill=v.drill, uuid=v.uuid)
+                nv.locked = False
+                sp.existing.append(nv)
+                items[v.uuid] = nv
+                self.moved[v.uuid] = (v.uuid, "via", q, v.size)
+                for u, a, b in news:
+                    ti = sp.add_track(u.net, u.layer, u.width, a, b, owner="existing", uuid=u.uuid)
+                    ti.locked = False
+                    sp.existing.append(ti)
+                    items[u.uuid] = ti
+                    self.moved[u.uuid] = (v.uuid, "track", (a, b), u.width)
+                    i = own.index(u)
+                    own[i] = replace(u, start=a, end=b)
+                bvia[v.uuid] = replace(v, x=q[0], y=q[1])
+                done.add(v.uuid)
+                stats["moved"] += 1
+        return stats["moved"]
 
     def _cap(self, t):
         """Widest width a track of t.net may grow to: rails and grounds max_width (or their current's need);
@@ -1787,6 +1967,22 @@ class PowerCopper:
         for head, a, b in W._blocks(text, ("segment", "arc", "via")):
             blk = text[a:b]
             u = W._uuid_of(blk)
+            mv = self.moved.get(u) if "widen" in kinds else None
+            if mv is not None and mv[0] not in skipped and u not in widen:
+                # another net's via moved out of a power track's room (open_vias), or its track's dragged end
+                group, kind, xy, _ = mv
+                if kind == "via":
+                    new = re.sub(r"\(at\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(at {W.fmt(xy[0])} {W.fmt(xy[1])})", blk, 1)
+                else:
+                    new = re.sub(r"\(start\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(start {W.fmt(xy[0][0])} {W.fmt(xy[0][1])})",
+                                 blk, 1)
+                    new = re.sub(r"\(end\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(end {W.fmt(xy[1][0])} {W.fmt(xy[1][1])})",
+                                 new, 1)
+                out.append(text[pos:a])
+                out.append(new)
+                pos = b
+                groups[u] = group
+                continue
             if u not in widen:
                 continue
             m_net = re.search(r'\(net\s+("(?:[^"\\]|\\.)*"|\S+?)\)', blk)
@@ -1873,6 +2069,9 @@ class PowerCopper:
         for net, layer, w, a, b, u, owner in self.tracks:
             if owner in out:
                 out[owner] = out[owner].union(LineString([a, b]).buffer(w / 2))
+        for u, (group, kind, xy, w) in self.moved.items():
+            g = Point(xy).buffer(w / 2) if kind == "via" else LineString(xy).buffer(w / 2)
+            out[group] = out[group].union(g) if group in out else g
         return out
 
     def _necks(self):
@@ -2372,6 +2571,8 @@ class PowerCopper:
     def vector_or_widen(self):
         if self.neck_mode == "selective":
             self.select_necks()
+        if self.o.get("openings", True) and self.o.get("widen", True):
+            self.open_vias()
         if self.o.get("optimization") is not None:
             from .copper_opt import optimize
             self.optimized = optimize(self, self.o["optimization"])
@@ -2543,6 +2744,8 @@ def journal_keys(pc, kinds):
         keys[v[5]] = v[5]
     for net, layer, w, a, b, u, owner in pc.tracks:
         keys[u] = owner
+    if "widen" in kinds:
+        keys.update({u: mv[0] for u, mv in pc.moved.items()})
     return keys
 
 
