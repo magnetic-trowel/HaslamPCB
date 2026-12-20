@@ -5,7 +5,7 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, board-aware stage search, stages.pick board trial, stage_synth beam, haslam.stage.interface, planned-heat
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -312,3 +312,25 @@ router current-width change (supply and return current laid at the neck width).
 - **Code:** tag `dead-end/fr-share-by-need` in the fork (b2bf3bd: v4; its parents are v3 486165d, v2 6a06f9f and v1
   8898f96, on branch haslam/first-pass-share-by-need, kept). Host-only: `~/haslam-baselines/experiments/frneed*/`
   (PLAN.md, REPORT.md).
+
+## 7. Board-aware stage search with verified interfaces (PR #240)
+
+**Parked** (built, never run on the sprint it waited for); PR #240 closed 2026-12-19.
+
+- **Tried:** three default-changing pieces on the elastic stage path:
+  - `stages.pick` scores each stage alternative by a short board trial (seed, relax(24), plan(4), one
+    congestion-feedback step) instead of port lines; the winning trial's poses seed `loop.run`.
+  - `io.load` releases a stage module that misses interface exits back to ordinary placement.
+  - `stage_synth` runs a beam search over cell cores, each candidate's ports reserved and checked in KiCad
+    (`haslam.stage.interface`: one refill, DRC, a pad-to-port check). Reuse: cached interface DRC and fills, one pcbnew
+    run for DSN export and refill, one refill for all cell quotes of a stage board, duplicate trials run once.
+  - Behind a flag, off: `--planned-heat on|off` (`HASLAM_PLANNED_HEAT`), heat sources from the intent's DC plan.
+- **Evidence:** none on boards. The PR was a draft waiting for a sprint (this branch and this branch with
+  `--planned-heat on`, against a control on current main), which was never run. Known gap at the time: on
+  stepper-axis a fresh synthesis left the module's interface incomplete (SW1 open), so the stage was released.
+- **Why parked:** the stage work moved to holding the stage menu's modules on the board (PR #280, still open). The
+  branch is about 200 commits behind main and no longer merges.
+- **Reopen if:** stage picking by board trials, or synthesis with verified interfaces, comes back. First run the
+  sprint described in #240 against current main.
+- **Code:** tag `archive/board-aware-stage-search` f34c0cde02253b5bb356f9b14104aec5e4fa1ef3 (branch
+  `claude/board-aware-stage-search-main`, kept).
