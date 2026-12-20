@@ -277,7 +277,7 @@ DEFAULTS = {
     "lease_buffer_gb": 4.0,  # lease: free memory kept for growth between ticks: at least this, and
     "lease_buffer_ticks": 3.0,  # this many times the fleet's largest growth within one tick over the last 10 minutes    # lease: a job stalled this long for memory that nothing frees requeues the newest other job
     "mem_budget_gb": 0,      # cap on what all jobs together may use and hold (0: none beyond the reserve)
-    "starts_per_tick": 1,
+    "starts_per_tick": 1,        # without leases (measured memory); with leases every job that fits starts
     "last_mile_jobs": 3,         # a campaign with at most this many jobs queued ...
     "last_mile_frac": 0.10,      # ... and at most this share of its jobs (of at least last_mile_min_jobs) goes first
     "last_mile_min_jobs": 10,

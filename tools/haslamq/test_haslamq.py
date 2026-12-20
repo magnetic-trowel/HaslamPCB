@@ -1987,3 +1987,17 @@ def test_down_signals_only_the_daemon_its_heartbeat_names(kq, monkeypatch):
         json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": time.time()}, f)
     kq.cmd_down(None)
     assert sent == [os.getpid()]
+
+
+def test_with_leases_every_job_that_fits_starts_in_one_tick(kq):
+    conf = json.load(open(kq.CONF)); conf.update(threads=16, reserve_cpu=0)
+    json.dump(conf, open(kq.CONF, "w"))
+    d = kq.Daemon()
+    d.host.runnable_threads = lambda: 0
+    for i in range(6):
+        submit(kq, "true", name=f"j{i}", qos="batch", mem="1G", live=True)
+    cfg = kq.config()
+    d.admit(cfg, time.time(), 10_000, 0, 0)                  # measured memory: one start per tick
+    assert list(states(d).values()).count("running") == 1
+    d.admit(cfg, time.time(), 4.5 * 1024, 0, 1, leased=True)  # leased: all that fit (4 more GB of grants)
+    assert list(states(d).values()).count("running") == 5
