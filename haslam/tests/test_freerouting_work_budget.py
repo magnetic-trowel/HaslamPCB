@@ -105,6 +105,8 @@ def _opt_run(monkeypatch, tmp_path, log):
     d = tmp_path / "board.dsn"
     d.write_text(DSN)
     monkeypatch.setattr(F, "has_work_budget", lambda cmd=None: True)
+    # a build without tree metering (work units are pins-scaled steps): not whatever build this host has pinned
+    monkeypatch.setattr(F, "takes_setting", lambda name, cmd=None: name != "work_tree_weight")
     c = budget.set_mode("work", rates={"poll": 0.0})
     F.route(d, d.with_suffix(".ses"), d.parent, budget_s=100.0)
     budget.set_mode("time")
