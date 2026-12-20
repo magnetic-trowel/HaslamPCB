@@ -282,7 +282,7 @@ DEFAULTS = {
     "last_mile_frac": 0.10,      # ... and at most this share of its jobs (of at least last_mile_min_jobs) goes first
     "last_mile_min_jobs": 10,
     "snapshot_staging": 4,       # snapshot checkouts running in the background at once (daemon.snapshot_ready)
-    "snapshot_wait_s": 2.0,      # how long a tick waits for a checkout before leaving it to the background
+    "snapshot_ahead": 16,        # snapshot jobs next in line whose checkouts start before their turn (daemon.prefetch)
     # CPU admission of batch jobs: not the run queue of the moment but its runq_q quantile over the last
     # runq_window_s (a dip must last), plus jobs started in the last 60 s that have not ramped up yet. runq_q adapts
     # every runq_adapt_s: more than runq_over_target of the samples oversubscribed (more runnable threads than CPUs

@@ -894,6 +894,8 @@ class Daemon:
         lm = self.last_mile                      # nearly finished campaigns: their last jobs go first
         top = max((j["prio"] for j in queued), default=0)
         eff = lambda j: top if j["owner"] in lm else j["prio"]
+        self.prefetch(cfg, sorted(queued, key=lambda j: (-eff(j), j["owner"] not in lm, per_owner.get(j["owner"], 0),
+                                                       j["submitted"])))
         while queued and started < cfg["starts_per_tick"] and n_running < cfg["max_running"]:
             queued.sort(key=lambda j: (-eff(j), j["owner"] not in lm, per_owner.get(j["owner"], 0), j["submitted"]))
             fits = lambda j: (self.need_mb(j, cfg) <= mem_room and j["disk_mb"] <= disk_room
@@ -986,22 +988,41 @@ class Daemon:
                 out.add(owner)
         return out
 
-    def snapshot_ready(self, j, cfg):
-        """Whether job j's snapshot worktree is checked out. If not, check it out on a background thread (a whole
-        tree onto the network home took ~15 s, and the tick waited: 20-40 s ticks, and starts only that often) and
-        say no; the job starts on a later tick, other jobs meanwhile. At most snapshot_staging at once. A failed
-        checkout fails the job."""
+    def stage(self, j, cfg):
+        """Start checking out job j's snapshot worktree on a background thread, unless it is staged already or
+        snapshot_staging checkouts are under way. Returns its staging record, or None."""
         key = (j["id"], j["attempt"], j["preempts"])
         st = self.staging.get(j["id"])
         if st is not None and st["key"] != key:          # an older attempt's staging: start over
             st = None
         if st is None:
             if sum(1 for v in self.staging.values() if not v["done"].is_set()) >= cfg["snapshot_staging"]:
-                return False
+                return None
             st = self.staging[j["id"]] = {"key": key, "done": threading.Event(), "err": None}
             threading.Thread(target=stage_snapshot, args=(dict(j), st), name=f"stage-{j['id']}", daemon=True).start()
-            st["done"].wait(cfg["snapshot_wait_s"])      # a quick checkout (local disk, small tree) starts now
-        if not st["done"].is_set():
+        return st
+
+    def prefetch(self, cfg, order):
+        """Check out the snapshots of the next jobs in admission order ahead of their start, so a start does not wait
+        for its checkout (3.7 s on local disk, 36 s on a network home) and the tick never waits at all: of the first
+        snapshot_ahead snapshot jobs, as many as snapshot_staging at once."""
+        for j in [j for j in order if j["sha"]][:cfg["snapshot_ahead"]]:
+            if self.stage(j, cfg) is None:
+                break
+        # checked out ahead for a job that is no longer queued (cancelled, or a checkout `haslamq cancel` could not
+        # see yet): removed once its checkout is done
+        gone = [i for i, st in self.staging.items() if st["done"].is_set()]
+        if gone:
+            q = "SELECT * FROM jobs WHERE state!='queued' AND id IN (%s)" % ",".join("?" * len(gone))
+            for j in self.c.execute(q, gone).fetchall():
+                del self.staging[j["id"]]
+                drop_worktree(j, wait=False)
+
+    def snapshot_ready(self, j, cfg):
+        """Whether job j's snapshot worktree is checked out (prefetch, else staged now in the background: the job
+        starts on a later tick, other jobs meanwhile; the tick does not wait). A failed checkout fails the job."""
+        st = self.stage(j, cfg)
+        if st is None or not st["done"].is_set():
             return False
         del self.staging[j["id"]]
         if st["err"]:
