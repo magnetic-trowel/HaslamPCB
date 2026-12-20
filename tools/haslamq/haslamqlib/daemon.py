@@ -314,7 +314,7 @@ class Daemon:
         if lease is not None:   # running jobs waiting for memory come first: nothing starts meanwhile
             # a compressed job waiting to be thawed comes before any new job: nothing starts meanwhile
             mem_room = -1.0 if lease["stalled"] or lease["short"] or lease["compressed"] else lease["room"]
-        self.admit(cfg, now, mem_room, cpu_commit, len(running), disk_room)
+        self.admit(cfg, now, mem_room, cpu_commit, len(running), disk_room, lease is not None)
         self.idle_events(now)
         if now - self.last_backup > 300 and DB != os.path.join(HOME, "queue.db"):
             try:
@@ -865,8 +865,12 @@ class Daemon:
         self.c.execute("UPDATE jobs SET state='queued',pid=NULL,preempts=preempts+1,not_before=?,note=?,disk_mb=?,grant_mb=0 WHERE id=?",
                        (now + 60, note, disk_mb or v["disk_mb"], v["id"]))
 
-    def admit(self, cfg, now, mem_room, cpu_commit, n_running, disk_room=float("inf")):
+    def admit(self, cfg, now, mem_room, cpu_commit, n_running, disk_room=float("inf"), leased=False):
+        """Start the queued jobs that fit, in admission order. Measured memory (no leases): at most starts_per_tick,
+        so each new job shows its memory before more start. Leased: as many as fit, since each start is charged its
+        grant (and its CPUs) against the room at once, and the cgroup holds it to that grant."""
         c = self.c
+        per_tick = float("inf") if leased else cfg["starts_per_tick"]
         cpu_room = cfg["threads"] - cfg["reserve_cpu"] - self.others_ema - cpu_commit
         # no start while threads already queue for a CPU: more work would only slow every running job. The run
         # queue counts as its runq_q quantile over runq_window_s (a dip must last), plus the CPUs of jobs started
@@ -896,7 +900,7 @@ class Daemon:
         eff = lambda j: top if j["owner"] in lm else j["prio"]
         self.prefetch(cfg, sorted(queued, key=lambda j: (-eff(j), j["owner"] not in lm, per_owner.get(j["owner"], 0),
                                                        j["submitted"])))
-        while queued and started < cfg["starts_per_tick"] and n_running < cfg["max_running"]:
+        while queued and started < per_tick and n_running < cfg["max_running"]:
             queued.sort(key=lambda j: (-eff(j), j["owner"] not in lm, per_owner.get(j["owner"], 0), j["submitted"]))
             fits = lambda j: (self.need_mb(j, cfg) <= mem_room and j["disk_mb"] <= disk_room
                               and (n_running == 0 or (self.timed_cpu_fits(j, cfg, now, running)
