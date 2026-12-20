@@ -1,9 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""width_check.py's physics verdict: drop at i_max, hottest rise of a 1-D fin network fitted to IPC, current density."""
-import importlib.util
+"""haslam.physics.width_check's physics verdict: drop at i_max, hottest rise of a 1-D fin network fitted to IPC, current density."""
 import math
-from pathlib import Path
 
 import pytest
 
@@ -13,9 +11,7 @@ P = pytest.importorskip("haslam.route.power_copper")
 from haslam.board.model import Track  # noqa: E402
 from shapely.geometry import box  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("width_check", Path(__file__).parents[1] / "scripts/width_check.py")
-wc = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(wc)
+from haslam.physics import width_check as wc  # noqa: E402
 
 
 def _pad(tok, x, y, w=2.0, h=2.0):
@@ -315,3 +311,61 @@ def test_pad_entrance_and_neck_with_one_continuous_pour():
         assert r["drop_mv"] > 16 / 0.25 * wc.RHO_CU / 35e-6 * 3000
         result.append(r["drop_mv"])
     assert result[0] == pytest.approx(result[1], rel=1e-5)
+
+
+@pytest.mark.parametrize("hz", [0, 400, 1e6])
+def test_fin_path_preserves_full_sheet_electrical_solution(hz):
+    from haslam.physics import copper_sheet as sheet
+
+    pads = [_pad("A", 0, 0), _pad("B", 12, 0)]
+    tracks = [_track((0, 0), (5, .15), 1.0), _track((5, .15), (12, 0), .5)]
+    args = ("P", tracks, [], pads, {}, {"A": 1, "B": -1}, {}, 1.6, {"F.Cu": .0001}, hz)
+    full = sheet.evaluate(*args)
+    fast = sheet.evaluate(*args, electrical_only=True)
+    assert fast == {k: full[k] for k in ("drop", "power", "load", "nodes")}
+    assert "rise" in full and "j" in full
+
+
+def test_unrouted_declared_rail_is_not_silently_omitted(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace as NS
+    pads = [NS(kind="pad", owner=(ref, "1"), net="VBUS", geom=box(x, 0, x + 1, 1), layers=["F.Cu"])
+            for ref, x in [("J1", 0), ("J2", 5)]]
+    sp = NS(pads_by_fp={"all": pads}, cu=["F.Cu", "B.Cu"], tcu={}, thickness=1.6, z={})
+    pc = NS(sp=sp, board=NS(tracks=[], vias=[]), op={}, o={}, fills={})
+    monkeypatch.setattr(P, "PowerCopper", lambda *a, **kw: pc)
+    nl = tmp_path / "netlist.json"
+    nl.write_text(json.dumps({"nets": [{"name": "VBUS", "kind": "power", "i_max": 3}]}))
+    verdict = wc.check(tmp_path / "fixture.kicad_pcb", nl, basis="net", estimate=False)
+    assert verdict["fail"] == ["VBUS"]
+    assert verdict["nets"]["VBUS"]["physics_fail"] == ["open_circuit"]
+
+
+def test_bare_pad_connectivity_includes_layers_and_disconnected_groups():
+    pads = [_pad("a", 0, 0), _pad("b", 1, 0), _pad("c", 6, 0), _pad("d", 7, 0)]
+    def opened(ps):
+        return "open_circuit" in wc.physics_net("P", [], [], ps, {}, {}, 1, 10)["physics_fail"]
+
+    assert opened(pads)
+    assert not opened(pads[:2])
+    assert opened([pads[0], ("b", pads[1][1], ["B.Cu"])])
+
+
+def test_width_check_ipc2221():
+    # IPC-2221 chart point: 1 A, 10 C rise, 1 oz outer ~ 0.3 mm (12 mil); 3.5 A at 20 C ~ 1.1 mm
+    assert 0.25 < wc.ipc2221_width_mm(1.0, 10, 35) < 0.35
+    assert 1.0 < wc.ipc2221_width_mm(3.5, 20, 35) < 1.2
+    assert wc.ipc2221_width_mm(3.5, 20, 35, outer=False) > 2 * wc.ipc2221_width_mm(3.5, 20, 35)
+    assert wc.ipc2221_width_mm(0.0, 10, 35) == 0.0                   # a zero-current stub needs nothing
+
+
+def test_width_check_judges_length_piecewise():
+    """A long pad-to-pad run is not exempt just because both ends sit in pads; a track half under a pour gets
+    credit for that half (obd-solar width gate)."""
+    from shapely.geometry import LineString, Point
+    seg = LineString([(0, 0), (20, 0)])
+    reach = Point(0, 0).buffer(1.0).union(Point(20, 0).buffer(1.0))          # pads at both ends, 1 mm neck reach
+    under, near, short = wc.split_narrow(seg, None, reach)
+    assert under == 0 and abs(near - 2.0) < 0.01 and abs(short - 18.0) < 0.01
+    under, near, short = wc.split_narrow(seg, box(5, -1, 15, 1), reach)     # middle 10 mm under a pour
+    assert abs(under - 10.0) < 0.01 and abs(near - 2.0) < 0.01 and abs(short - 8.0) < 0.01

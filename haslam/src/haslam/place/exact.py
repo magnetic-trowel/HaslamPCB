@@ -46,7 +46,7 @@ import shapely
 
 from haslam.board import transform
 
-from .problem import edge_cut_polys, edge_exempt, geom_to_lib, keepout_sides
+from .problem import edge_cut_polys, edge_exempt, geom_to_lib, is_drilled, keepout_sides
 
 AREA_EPS = 1e-6
 EDGE_TOL = 0.05    # mm the copper-to-edge check forgives (outline arcs are polygonized)
@@ -454,6 +454,9 @@ class ExactModel:
         e = getattr(P, "edge_by_ref", {}).get(P.parts[i].ref, e)   # a custom rule for this part
         e += self.edge_extra.get(i, 0.0)                           # KiCad still objected (feedback)
         etol = EDGE_TOL  # haslam.board polygonizes outline arcs: chords sit inside the true edge
+        # Margin-layer shapes are edges too (KiCad's edge clearance, at their stroke width): copper
+        # touching one, or within the clearance of it, is an error wherever it lies on the board
+        margin = getattr(P, "margin_edges", None)
         for geom, k, pd in A["pads"]:
             if k in ok_out:
                 continue        # a straddling part's outer pads (Problem._straddle_check)
@@ -465,12 +468,16 @@ class ExactModel:
                 add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(boundary):.3f}<{e}")
             elif not outline.contains(geom):
                 add("copper_edge_clearance", [i], f"{pd.number} crosses the edge")
+            elif margin is not None and geom.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
+                add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(margin):.3f}<{e} from a Margin edge")
         for side in (0, 1) if edge_on else ():
             for g in A["gfx"]["cu"][side]:
                 if not outline.contains(g):
                     add("copper_edge_clearance", [i], "copper graphic crosses the edge")
                 elif e > 0 and g.distance(boundary) < e - etol:
                     add("copper_edge_clearance", [i], f"copper graphic {g.distance(boundary):.3f}<{e}")
+                elif margin is not None and g.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
+                    add("copper_edge_clearance", [i], f"copper graphic {g.distance(margin):.3f}<{e} from a Margin edge")
         for side, gm, net in getattr(P, "fixed_copper", []):
             for geom, k, pd in A["pads"]:
                 if side not in self.cs[i][k] or (net and pd.net == net):
@@ -478,6 +485,15 @@ class ExactModel:
                 need = max(self._net_clr(pd.net), self._net_clr(net), _local_clr(pd))
                 if geom.distance(gm) < need - self.tol:
                     add("clearance", [i], f"pad {pd.number} vs fixed copper {net}")
+        # board-level copper on inner layers (Problem._inner_copper): a drilled pad reaches every inner
+        # layer, so it keeps its clearance from copper of another net there (a net-less graphic too)
+        for gm, net in (getattr(P, "inner_copper", None) or ()) if P.parts[i].movable else ():
+            for geom, k, pd in A["pads"]:
+                if not is_drilled(pd) or (net and pd.net == net):
+                    continue
+                need = max(self._net_clr(pd.net), self._net_clr(net), _local_clr(pd))
+                if geom.distance(gm) < need - self.tol:
+                    add("clearance", [i], f"drilled pad {pd.number} vs inner-layer copper {net or '(no net)'}")
         # board-level copper text as KiCad draws it (refine_silk_text: pcbnew's glyphs; no net):
         # the pad's clearance, and its mask opening must not expose the text's copper
         s2c_t = float(getattr(getattr(P.board, "rules", None), "mask_to_copper", 0.0) or 0.0)
@@ -1590,6 +1606,11 @@ def channel_track_clr(P):
     nc = (getattr(rules, "netclasses", None) or {}).get("Default") if rules is not None else None
     track = float(getattr(nc, "track_width", 0.0) or (rules.track_min if rules and rules.track_min else 0.2))
     clr = float(getattr(nc, "clearance", 0.0) or P.clr_min or 0.2)
+    if rules is not None and isinstance(getattr(P.board, "nets", None), dict) and hasattr(P.board, "stackup"):
+        # the Default width as the routers lay it (haslam.route.legal_via: inside the board's resolved limits)
+        from haslam.route.legal_via import BoardVias
+        lv = BoardVias.of(P.board)
+        track, clr = lv.track("", opt=track)[0], max(clr, lv.clearance(""))
     return track, clr
 
 

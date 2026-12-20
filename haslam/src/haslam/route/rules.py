@@ -638,7 +638,14 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
                 out.min, out.rule = max(val, floor), "local override"
                 return out
     winner = None
-    for rule in board.rules:
+    always, by_fact = _by_type(board, ctype)
+    order = always
+    if by_fact:
+        named = {i for f in (*_facts(a), *_facts(b)) for i in by_fact.get(f, ())}
+        if named:
+            order = sorted(named.union(always))
+    for i in order:
+        rule = board.rules[i]
         if not custom and rule.source == "custom":
             continue
         for c in rule.constraints:
@@ -655,7 +662,7 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
                 continue
             if ctype == "hole_to_hole" and not (a.get("drilled") or (b is not None and b.get("drilled"))):
                 continue
-            if rule.condition is not None and not _cond(board, rule, ctype, a, b, layer, geometric):
+            if rule.condition is not None and not _cond_memo(board, i, rule, ctype, a, b, layer, geometric):
                 continue
             if c.min is not None:
                 out.min = c.min
@@ -681,6 +688,210 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
         if (out.min or 0.0) < s.get("min_clearance", 0.0):
             out.min, out.rule = s.get("min_clearance", 0.0), "board minimum"
     return out
+
+
+# ----------------------------------------------------------------------------- guards
+# Resolving one pair walks every rule with a constraint of the type asked, and a board's custom rules can be
+# a thousand long chains (net-by-net creepage: "(A.NetName == 'x' && (B.NetName == 'y' || ...)) || (B.NetName
+# == 'x' && ...)"), asked for every pair of routing classes per layer (constraints.plan). Most of those
+# conditions can only hold when one of the two items has a named net or net class. A condition's guard is a
+# set of such facts, one of which must hold for it to be true: an equality of a net name or net class with a
+# literal, hasNetclass / hasExactNetclass of a literal; an "and" is guarded by either side's guard, an "or"
+# by the union of all of its sides' guards. The board indexes its rules by guard facts; a resolution then
+# evaluates only the unguarded rules and those an item's own facts name, with the whole condition as before,
+# so the result is exactly that of evaluating every rule. Facts ignore the A/B side, because both orders are
+# tried (_cond). A condition calling a function `_call` does not model raises when it is reached, and that
+# decides the rule (assumed to match on the strict pass), so such a condition gets no guard.
+_NET_PROPS = {"net", "netname"}
+_NC_PROPS = {"netclass"}
+
+
+def _lit_wild(s):
+    return any(ch in s for ch in "*?[")
+
+
+def _atom_guard(node):
+    if node[0] == "cmp" and node[1] == "==":
+        for x, y in ((node[2], node[3]), (node[3], node[2])):
+            if x[0] == "prop" and y[0] == "str" and not _lit_wild(y[1]):
+                attr = x[2].lower()
+                if attr in _NET_PROPS:
+                    return {("net", y[1].lower())}
+                if attr in _NC_PROPS:
+                    return {("ncl", y[1].lower())}
+        return None
+    if node[0] == "call" and len(node[3]) == 1 and node[3][0][0] == "str" and not _lit_wild(node[3][0][1]):
+        f = node[2].lower()
+        if f == "hasnetclass":
+            return {("nc", node[3][0][1])}
+        if f == "hasexactnetclass":
+            return {("ncx", node[3][0][1])}
+    return None
+
+
+def _guard(node):
+    """A set of facts (_facts) one of which holds whenever `node` is true, or None when there is none."""
+    k = node[0]
+    if k == "and":
+        gs = [g for g in (_guard(node[1]), _guard(node[2])) if g is not None]
+        return min(gs, key=len) if gs else None
+    if k == "or":
+        x, y = _guard(node[1]), _guard(node[2])
+        return None if x is None or y is None else x | y
+    return _atom_guard(node)
+
+
+def _calls_unknown(node):
+    if not isinstance(node, tuple) or not node:
+        return False
+    if node[0] == "call" and node[2].lower() not in _KNOWN_FNS:
+        return True
+    return any(_calls_unknown(x) for x in node[1:] if isinstance(x, (tuple, list)))
+
+
+_KNOWN_FNS = GEOMETRIC | {"iscoupleddiffpair", "isplated", "indiffpair", "hasnetclass", "hasexactnetclass",
+                          "memberoffootprint", "existsonlayer", "ismicrovia", "isblindvia", "isburiedvia",
+                          "isblindburiedvia", "memberofgroup", "memberof", "memberofsheet",
+                          "memberofsheetorchildren", "fromto", "hascomponentclass", "getfield"}
+
+
+def _facts(item):
+    """The guard facts that hold for `item` (as A or as B)."""
+    if item is None:
+        return ()
+    out = []
+    net = item.get("net")
+    if isinstance(net, str):
+        out.append(("net", net.lower()))
+    nc = item.get("netclass")
+    if isinstance(nc, str):
+        cons = item.get("constituents") or nc.split(",")
+        out += [("nc", c) for c in cons] + [("ncl", c.lower()) for c in cons]
+        out += [("ncl", nc.lower()), ("ncx", nc)]
+        if item.get("connected"):
+            out.append(("implicit", nc))
+    return out
+
+
+def _by_type(board, ctype):
+    """(the rules with a `ctype` constraint that every resolution walks, {guard fact: those it walks only
+    when an item has the fact}), as rule indices, cached on the board for its current rule list."""
+    sig = (id(board.rules), len(board.rules))
+    cache = board.__dict__.get("_guard_index")
+    if cache is None or cache[0] != sig:
+        cache = board.__dict__["_guard_index"] = (sig, {})
+    got = cache[1].get(ctype)
+    if got is None:
+        always, by_fact = [], {}
+        for i, rule in enumerate(board.rules):
+            if not any(c.type == ctype for c in rule.constraints):
+                continue
+            g = None
+            if rule.condition is not None and not _calls_unknown(rule.condition):
+                g = _guard(rule.condition)
+            if rule.implicit and rule.netclass is not None:
+                # a net class's implicit rule applies only when one of the items is a connected item of the
+                # class (evaluate): one fact, whatever its condition's own guard
+                g = {("implicit", rule.netclass)}
+            if g is None:
+                always.append(i)
+            else:
+                for f in g:
+                    by_fact.setdefault(f, []).append(i)
+        got = cache[1][ctype] = (always, by_fact)
+    return got
+
+
+# ----------------------------------------------------------------------------- memo
+# A condition reads a few properties of its items (net, net class, type, ...) and maybe the layer, the
+# pass (geometric) or the constraint type; its value for a pair is a function of exactly those. Routing
+# classes share their net classes, and pairs repeat across layers, widths and item kinds, so the value is
+# memoized per rule on those reads (`_reads`): a hasNetclass chain of a hundred classes is evaluated once
+# per pair of net-class values, not once per resolution. A condition that calls a function `_call` does
+# not model is not memoized (its error is recorded as before).
+_FN_READS = {"isplated": ("type", "pad_type"), "indiffpair": ("net",), "iscoupleddiffpair": ("net",),
+             "hasnetclass": ("netclass", "constituents"), "hasexactnetclass": ("netclass",),
+             "memberoffootprint": ("ref", "lib"), "existsonlayer": ("layers",), "ismicrovia": ("via_type",),
+             "isblindvia": ("via_type",), "isburiedvia": ("via_type",), "isblindburiedvia": ("via_type",),
+             "getfield": ("fields",)}
+_FN_GEOMETRIC = GEOMETRIC | {"memberofgroup", "memberof", "memberofsheet", "memberofsheetorchildren", "fromto",
+                             "hascomponentclass"}
+
+
+def _reads(node, out):
+    """Add to `out` what `node` reads: item keys, and 'layer' / 'geometric' / 'ctype'. False when it calls a
+    function `_call` does not model."""
+    if not isinstance(node, tuple) or not node:
+        return True
+    k = node[0]
+    if k == "prop":
+        key = _PROPS.get(node[2].lower(), node[2].lower())
+        if key == "layer":
+            out.add(("ctx", "layer"))
+        else:
+            out.add(("item", key))
+            if key == "netclass":
+                out.add(("item", "constituents"))
+        return True
+    if k == "call":
+        f = node[2].lower()
+        if f in _FN_GEOMETRIC:
+            out.add(("ctx", "geometric"))
+        elif f in _FN_READS:
+            out.update(("item", x) for x in _FN_READS[f])
+            if f == "iscoupleddiffpair":
+                out.add(("ctx", "ctype"))
+        else:
+            return False
+        return all(_reads(x, out) for x in node[3])
+    return all(_reads(x, out) for x in node[1:] if isinstance(x, tuple))
+
+
+_NONE = ("<no item>",)
+
+
+def _memo_of(board, i, rule):
+    """(item keys, ctx reads, memo dict) for rule i, or None when its condition is not memoized."""
+    cache = board.__dict__.setdefault("_cond_memo", {})
+    sig = (id(board.rules), len(board.rules))
+    if cache.get("sig") != sig:
+        cache.clear()
+        cache["sig"] = sig
+    got = cache.get(i)
+    if got is None:
+        reads = set()
+        ok = _reads(rule.condition, reads)
+        got = cache[i] = (tuple(sorted(k for t, k in reads if t == "item")),
+                          tuple(sorted(k for t, k in reads if t == "ctx")), {}) if ok else False
+    return got or None
+
+
+def _proj(item, keys):
+    return _NONE if item is None else tuple(_freeze(item.get(k)) for k in keys)
+
+
+def _freeze(v):
+    if isinstance(v, dict):
+        return tuple(sorted((k, _freeze(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple)):
+        return tuple(_freeze(x) for x in v)
+    if isinstance(v, (set, frozenset)):
+        return tuple(sorted((_freeze(x) for x in v), key=repr))
+    return v
+
+
+def _cond_memo(board, i, rule, ctype, a, b, layer, geometric):
+    """_cond for rule i (its index on the board), memoized on what its condition reads."""
+    m = _memo_of(board, i, rule)
+    if m is None:
+        return _cond(board, rule, ctype, a, b, layer, geometric)
+    keys, ctx, memo = m
+    ctxv = dict(layer=layer, geometric=geometric, ctype=ctype)
+    key = (_proj(a, keys), _proj(b, keys), tuple(ctxv[c] for c in ctx))
+    got = memo.get(key)
+    if got is None:
+        got = memo[key] = _cond(board, rule, ctype, a, b, layer, geometric)
+    return got
 
 
 def _cond(board, rule, ctype, a, b, layer, geometric):

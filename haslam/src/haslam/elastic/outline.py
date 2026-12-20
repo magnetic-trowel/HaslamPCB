@@ -468,19 +468,22 @@ def write_board(src, dst, fr, d):
 
 
 # ----------------------------------------------------------------------------------------------- trials
-def trial(path, seed=0, ground="auto", modules=None):
+def trial(path, seed=0, ground="auto", modules=None, optimization=None):
     """Seed + relax + one plan of the board at `path`: (the figures `choose` scores by, the placed design)."""
     from . import io, loop, physics, relax
     from . import plan as planner
     quiet = (lambda s: None)
     t0 = time.time()
-    d = io.load(path, modules=modules)
+    d = io.load(path, modules=modules, optimization=optimization)
     physics.attach(d, log=quiet)
     if ground is not None:
         from . import grounds
         grounds.apply(d, ground)
     relax.seed(d, seed=seed)
     relax.relax(d, seed=seed, final=True)
+    if optimization:
+        from .power import prepare
+        prepare(d)
     p = planner.plan(d, seed=seed)
     s = loop._summarise(d, p)
     legal = not loop.illegal(d)
@@ -502,16 +505,16 @@ def trial(path, seed=0, ground="auto", modules=None):
 
 
 def _trial_figures(args):
-    path, seed, ground, modules = args
-    return trial(path, seed=seed, ground=ground, modules=modules)[0]
+    path, seed, ground, modules, optimization = args
+    return trial(path, seed=seed, ground=ground, modules=modules, optimization=optimization)[0]
 
 
-def trials(path, seeds, ground="auto", modules=None):
+def trials(path, seeds, ground="auto", modules=None, optimization=None):
     """`trial` at each seed: the first in this process (its placed design is returned), the others in worker
     processes, as many at once as this process may use CPUs. Returns ([figures per seed], design)."""
     import os
     from concurrent.futures import ProcessPoolExecutor
-    rest = [(str(path), s, ground, modules) for s in seeds[1:]]
+    rest = [(str(path), s, ground, modules, optimization) for s in seeds[1:]]
     pool = None
     try:
         n = len(os.sched_getaffinity(0)) - 1
@@ -521,7 +524,7 @@ def trials(path, seeds, ground="auto", modules=None):
         import multiprocessing as mp
         pool = ProcessPoolExecutor(max_workers=min(n, len(rest)), mp_context=mp.get_context("fork"))
         futs = [pool.submit(_trial_figures, r) for r in rest]
-    first, d = trial(path, seed=seeds[0], ground=ground, modules=modules)
+    first, d = trial(path, seed=seeds[0], ground=ground, modules=modules, optimization=optimization)
     if pool is not None:
         others = [f.result() for f in futs]
         pool.shutdown()
@@ -567,7 +570,7 @@ def routable(t, base):
         t["bad"] <= ROUTE_TOL * base["bad"] + ROUTE_ABS
 
 
-def choose(board, opts, workdir, seed=0, ground="auto", modules=None, log=print):
+def choose(board, opts, workdir, seed=0, ground="auto", modules=None, log=print, optimization=None):
     """The board to run on (path) and the report (module docstring). `board` is returned unchanged when the outline
     is kept."""
     from . import io
@@ -577,14 +580,14 @@ def choose(board, opts, workdir, seed=0, ground="auto", modules=None, log=print)
     rep = dict(mode="shrink", source=opts.get("source"),
                limits={k: opts.get(k) for k in DEFAULTS if k != "outline"}, trials=[])
     rep["limits"]["edge_parts"] = {k: sorted(v) for k, v in (opts.get("ties") or {}).items()}
-    fr = Frame(io.load(board, modules=modules), opts)
+    fr = Frame(io.load(board, modules=modules, optimization=optimization), opts)
     if not fr.rect:
         rep.update(kept="outline is not a rectangle", chosen=None, seconds=round(time.time() - t0, 1))
         log("outline: kept (not a rectangle)")
         return str(board), rep
     rep["ties"] = {fr.design.bodies[bi].name: sorted(es) for bi, _g, es in fr.fixed if es}
     rep["blockers"] = sorted(fr.design.bodies[bi].name for bi, _g, es in fr.fixed if not es)
-    base_ts, d0 = trials(board, seeds, ground=ground, modules=modules)
+    base_ts, d0 = trials(board, seeds, ground=ground, modules=modules, optimization=optimization)
     base = _merge(base_ts)
     base.update(score=1.0, routable=True, path=str(board))
     rep["trials"].append(base)
@@ -595,7 +598,7 @@ def choose(board, opts, workdir, seed=0, ground="auto", modules=None, log=print)
     for d, W, H in sizes(fr, d0, opts, log=log):
         path = Path(workdir) / f"{W:g}x{H:g}" / f"{stem}.kicad_pcb"
         wr = write_board(board, path, fr, d)
-        ts, _d = trials(path, seeds, ground=ground, modules=modules)
+        ts, _d = trials(path, seeds, ground=ground, modules=modules, optimization=optimization)
         t = _merge(ts, base_ts)
         t.update(routable=routable(t, base), path=str(path),
                  shift={e: round(v, 2) for e, v in d.items()}, moved=wr["moved"])

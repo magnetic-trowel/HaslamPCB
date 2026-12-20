@@ -33,6 +33,7 @@ is the only judge of which candidate is kept (PST principle 2). Opt-in research 
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -105,8 +106,8 @@ def _track_geom(t):
 
 def net_clearance(board, net, local=0.0):
     """KiCad's clearance of an item of `net`: its local override (a pad's or footprint's clearance, when set) else its
-    net class's clearance (Default for no net), never below the board's minimum clearance. Custom .kicad_dru rules
-    are not evaluated here (KiCad's DRC judges them)."""
+    net class's clearance (Default for no net), never below the board's minimum clearance, raised by custom .kicad_dru
+    rules that name the net or its class (a rule on both items' nets together is KiCad's DRC's to judge)."""
     r = board.rules
     if r is None:
         return float(local or 0.0)
@@ -118,6 +119,10 @@ def net_clearance(board, net, local=0.0):
             nc = (r.netclasses or {}).get(board.nets[net].netclass)
         nc = nc or (r.netclasses or {}).get("Default")
         c = float(nc.clearance) if nc is not None and nc.clearance is not None else 0.0
+        if isinstance(getattr(board, "nets", None), dict):
+            # custom rules that name this net or its class (haslam.route.legal_via.BoardVias.clearance)
+            from haslam.route.legal_via import BoardVias
+            c = max(c, BoardVias.of(board).clearance(net))
     return max(c, float(r.clearance or 0.0))
 
 
@@ -308,9 +313,6 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     return rm_t, rm_v, rm_z, kept
 
 
-_MARGIN = {}
-
-
 def joined_copper(board, info, R, fills, removed=(), removed_zones=(), grid=0.05):
     """{net: [geometry]}: for each stage net, its copper that stays (tracks, vias, pads and zone fills on every layer,
     less what the cut removes), grouped into the pieces KiCad connects (touching on a shared layer; vias and
@@ -401,28 +403,10 @@ def footprint_copper(board, layer):
 
 
 def margin_edges(board, clearance=None):
-    """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance), as one geometry
-    grown by the board's edge clearance, or None. Read from the board file (the loader keeps only copper and mask
-    graphics); cached per file."""
-    from shapely.geometry import LineString, Polygon
-    from shapely.ops import unary_union
-    path = getattr(board, "path", None)
-    if not path:
-        return None
-    if path not in _MARGIN:
-        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, parse_board, shape_pieces
-        geoms = []
-        try:
-            tree = parse_board(Path(path).read_text(encoding="utf-8"))
-            for g in tree:
-                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
-                    opens, rings = shape_pieces(g)
-                    geoms += [LineString(list(o)) for o in opens if len(list(o)) >= 2]
-                    geoms += [Polygon(r).exterior for r in rings if len(r) >= 3]
-        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
-            geoms = []
-        _MARGIN[path] = unary_union(geoms) if geoms else None
-    g = _MARGIN[path]
+    """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance, at their stroke
+    width: haslam.board.kicad_file.margin_shapes), as one geometry grown by the board's edge clearance, or None."""
+    from haslam.board.kicad_file import margin_shapes
+    g = margin_shapes(board)
     if g is None:
         return None
     if clearance is None:
@@ -540,9 +524,9 @@ def _dilate(mask, r_px):
     """Pixels whose centre lies within r_px of a set pixel's centre: binary dilation by the disk _disk(r_px), by
     the exact Euclidean distance transform (its cost does not grow with the radius)."""
     from scipy.ndimage import binary_dilation, distance_transform_edt
-    if r_px <= 0:
+    if r_px <= 0 or not mask.any():
         return mask.copy()
-    if r_px < 3 or not mask.any():
+    if r_px < 3:
         return binary_dilation(mask, structure=_disk(r_px))
     return distance_transform_edt(~mask) ** 2 <= r_px * r_px + 1e-9
 
@@ -550,11 +534,28 @@ def _dilate(mask, r_px):
 def _graph(allowed, cost=None):
     """8-connected grid graph over the allowed pixels: (csr matrix, flat index of each node, node of each pixel). With
     `cost` (an array over the pixels), an edge weighs its length times the mean cost of its two pixels."""
-    from scipy.sparse import coo_matrix
-    ny, nx = allowed.shape
-    idx = -np.ones(allowed.shape, dtype=np.int64)
+    from scipy.sparse import csr_matrix
     flat = np.flatnonzero(allowed)
+    idx = np.full(allowed.shape, -1, dtype=np.int64)
     idx.ravel()[flat] = np.arange(len(flat))
+    n = len(flat)
+    # Large grids: the numba build (haslam.stage.grid_csr), the same matrix as the plain build (indptr, indices and
+    # data identical) without the COO intermediate and its sort. Small grids do not justify loading the compiler. A
+    # CSR pointer has to hold the number of directed edges, not just the number of nodes. Without numba (or with
+    # HASLAM_NO_NUMBA set) the plain build.
+    if (not os.environ.get("HASLAM_NO_NUMBA")
+            and 16384 <= n <= np.iinfo(np.int32).max // 8 and (cost is None or cost.dtype == np.float64)):
+        try:
+            from .grid_csr import build
+            return csr_matrix(build(idx, flat, cost), shape=(n, n)), flat, idx
+        except Exception:   # numba missing or failing (no cache locator, typing): the plain build
+            pass
+    return _graph_coo(idx, cost, n), flat, idx
+
+
+def _graph_coo(idx, cost, n):
+    from scipy.sparse import coo_matrix
+    ny, nx = idx.shape
     rows, cols, w = [], [], []
     for dy, dx, c in ((0, 1, 1.0), (1, 0, 1.0), (1, 1, math.sqrt(2)), (1, -1, math.sqrt(2))):
         a = idx[0:ny - dy, max(0, -dx):nx - max(0, dx)]
@@ -569,9 +570,10 @@ def _graph(allowed, cost=None):
             cb = cost[dy:ny, max(0, dx):nx + min(0, dx)][ok]
             w.append(c * 0.5 * (ca + cb))
     r, cc, ww = np.concatenate(rows), np.concatenate(cols), np.concatenate(w)
-    n = len(flat)
+    # Store both directions. Dijkstra can then use directed=True to skip
+    # building and traversing a redundant transpose for every candidate.
     G = coo_matrix((np.concatenate([ww, ww]), (np.concatenate([r, cc]), np.concatenate([cc, r]))), shape=(n, n)).tocsr()
-    return G, flat, idx
+    return G
 
 
 def _geodesic(allowed, sources):
@@ -584,7 +586,7 @@ def _geodesic(allowed, sources):
     src = src[src >= 0]
     if len(src) == 0:
         return d
-    dist = dijkstra(G, directed=False, indices=src, min_only=True)
+    dist = dijkstra(G, directed=True, indices=src, min_only=True)
     d.ravel()[flat] = dist
     return d
 
@@ -598,7 +600,7 @@ def _route(allowed, tree, target):
     src = src[src >= 0]
     if len(src) == 0:
         return None
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     tg = idx[target]
     tg = tg[tg >= 0]
     if len(tg) == 0 or not np.isfinite(dist[tg]).any():
@@ -627,7 +629,7 @@ def _route_many(allowed, tree, targets):
     src = src[src >= 0]
     if len(src) == 0:
         return [None] * len(targets)
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     out = []
     for t in targets:
         tg = idx[t]
@@ -646,12 +648,12 @@ def _route_many(allowed, tree, targets):
     return out
 
 
-def _route_cost(allowed, tree, targets, cost):
-    """For every target: (path, cost) of the cheapest 8-connected path from `tree` through allowed | tree | targets,
-    pixels weighted by `cost` (_graph), or None."""
+def _route_cost(allowed, tree, targets, cost, *, nearest=False):
+    """For each target return (path, cost) through allowed | tree | that target, or None.
+    With nearest=True only the cheapest candidates are required, preserving ties."""
     from scipy.sparse.csgraph import dijkstra
-    if not targets:
-        return []
+    if not targets or not tree.any():
+        return [None] * len(targets)
     anyt = np.zeros(allowed.shape, dtype=bool)
     for t in targets:
         anyt |= t
@@ -661,21 +663,33 @@ def _route_cost(allowed, tree, targets, cost):
     src = src[src >= 0]
     if len(src) == 0:
         return [None] * len(targets)
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
-    out = []
-    for t in targets:
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
+    out = [None] * len(targets)
+    hits = []
+    for i, t in enumerate(targets):
         tg = idx[t]
-        tg = tg[tg >= 0]
-        if len(tg) == 0 or not np.isfinite(dist[tg]).any():
-            out.append(None)
-            continue
-        k = tg[np.argmin(dist[tg])]
-        d = float(dist[k])
+        if tg.size:
+            k = tg[np.argmin(dist[tg])]
+            if np.isfinite(dist[k]):
+                hits.append((float(dist[k]), i, k))
+    # The negotiation loop needs only the cheapest target. With nonnegative
+    # costs an illegal shortcut through a different target reaches that target
+    # at an equal or lower cost. Keep checking in order for zero-cost ties.
+    best = math.inf
+    for d, i, k in sorted(hits):
+        if nearest and d > best:
+            break
         path = np.zeros(allowed.shape, dtype=bool)
         while k >= 0:
             path.ravel()[flat[k]] = True
             k = pred[k]
-        out.append((path, d))
+        t = targets[i]
+        if len(targets) > 1 and (path & anyt & ~t & ~allowed & ~tree).any():
+            out[i] = _route_cost(allowed, tree, [t], cost)[0]
+        else:
+            out[i] = (path, d)
+        if out[i] is not None:
+            best = min(best, out[i][1])
     return out
 
 
@@ -1040,7 +1054,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                                 if path is not None and (got is None or path.sum() < got[1].sum()):
                                     got = (k, path)
                             return got
-                        for k, pc in enumerate(_route_cost(centre[w], tree, left, cost)):
+                        for k, pc in enumerate(_route_cost(centre[w], tree, left, cost, nearest=True)):
                             if pc is not None and (got is None or pc[1] < got[2]):
                                 got = (k, pc[0], pc[1])
                         return got[:2] if got is not None else None
@@ -1397,12 +1411,18 @@ def _remove_zones(path_in, path_out, uuids):
 
 
 def _via_spec(board, net):
+    """(via diameter, drill, clearance) of `net`'s vias in a stage module."""
     r = board.rules
     nc = None
     if r is not None and board.nets.get(net) is not None:
         nc = (r.netclasses or {}).get(board.nets[net].netclass)
     size = (nc.via_diameter if nc and nc.via_diameter else None) or max(0.6, (r.via_min if r else 0) or 0)
     drill = (nc.via_drill if nc and nc.via_drill else None) or max(0.3, (r.via_drill_min if r else 0) or 0)
+    if r is not None:
+        # the via the board's rules allow (haslam.route.legal_via): the class via where legal, else the smallest
+        # legal via no smaller than it; a class via under the board's minimum hole or ring is a DRC error per via
+        from haslam.route.legal_via import BoardVias
+        size, drill = BoardVias.of(board).via(net, (size, drill))
     clr = (nc.clearance if nc and nc.clearance else None) or max(0.2, (r.clearance if r else 0) or 0)
     return size, drill, clr
 
@@ -1410,12 +1430,20 @@ def _via_spec(board, net):
 
 
 def _track_spec(board, net):
+    """(track width, clearance) of `net`'s tracks in a stage module."""
     r = board.rules
     nc = None
     if r is not None and board.nets.get(net) is not None:
         nc = (r.netclasses or {}).get(board.nets[net].netclass)
     w = (nc.track_width if nc and nc.track_width else None) or max(0.2, (r.track_min if r else 0) or 0)
     clr = (nc.clearance if nc and nc.clearance else None) or max(0.2, (r.clearance if r else 0) or 0)
+    if r is not None:
+        # as the routing plan sizes them (haslam.route.legal_via): the class width clamped into the board's resolved
+        # [min, max] (board setup, custom rules); the clearance never under the board minimum or a custom rule
+        from haslam.route.legal_via import BoardVias
+        lv = BoardVias.of(board)
+        w = lv.track(net, opt=w)[0]
+        clr = max(clr, lv.clearance(net))
     return w, clr
 
 
@@ -1430,7 +1458,7 @@ def _route_pts(allowed, tree, target):
     tg = tg[tg >= 0]
     if len(src) == 0 or len(tg) == 0:
         return None
-    dist, pred, _s = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _s = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     if not np.isfinite(dist[tg]).any():
         return None
     k = tg[np.argmin(dist[tg])]
@@ -2517,6 +2545,11 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     - a new DRC error: a via KiCad rejects is banned from that spot; a pad it names gets room from the other stage
       nets' copper (starved_thermal: the thermal spokes of an existing zone); any other item a small keepout.
 
+    The loop also stops (the record's `repair_stop`: reason, round) when nothing open is left and every remaining
+    error names only pads and footprints ("part_geometry", with the errors: courtyards, holes, two parts' pads; no
+    copper move reaches them), or when every move of a round repeats one already applied that adds no geometry
+    (IDEMPOTENT_MOVES; "fixed_point": the next synthesis would be this one again).
+
     Heat: n_thermal_vias (default 0) thermal vias in the heat sources' thermal pads (thermal_vias; apart from the
     loop's n_vias ground vias); spread_mm (default 0) a soft zone of ground, "<prefix><cell>:spread", over the
     controller's ground thermal pad grown by spread_mm, at the lowest priority on the board (every other zone one
@@ -2580,7 +2613,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
         """KiCad's verdict as a count: open items of nets beyond the reference, and new errors."""
         return len(r.get("unconnected") or []) + sum((r.get("new_errors") or {}).values())
 
-    res, best = None, None
+    res, best, stop = None, None, None
     for rnd in range(max_repairs + 1):
         res = legal.check(dst, cell, reference_drc, repairs=repairs)
         if best is None or excess(res) < best[0]:
@@ -2588,8 +2621,20 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
                     copy.deepcopy(rep_keep), rnd)
         if res["ok"] or rnd == max_repairs:
             break
+        parts = part_errors(res)
+        if parts is not None:
+            # what is left is between parts (courtyards, holes, pads of two footprints): the stage's copper is not
+            # among the items KiCad names, so no copper move can change it; the poses decide
+            stop = dict(reason="part_geometry", round=rnd, errors=parts)
+            break
         moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst, fills=fills)
         if not moves:
+            break
+        done = {_move_key(m) for m in repairs if m["action"] in IDEMPOTENT_MOVES}
+        if all(m["action"] in IDEMPOTENT_MOVES and _move_key(m) in done for m in moves):
+            # every move repeats one already applied and adds no geometry: the next synthesis would draw this one
+            # again (a fixed point)
+            stop = dict(reason="fixed_point", round=rnd, moves=len(moves))
             break
         repairs += [dict(m, round=rnd + 1) for m in moves]
         rec = _synth_once(b, src, dst, cell, fills, **dict({k: v for k, v in P.items() if not k.startswith("_")},
@@ -2602,7 +2647,38 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     out = _public(rec)
     out["repairs"] = repairs
     out["legal"] = {k: v for k, v in res.items() if k in ("ok", "unconnected_nets", "new_errors", "stage_nets_open")}
+    if stop is not None:
+        out["repair_stop"] = stop
     return _walled(out, dst, cell, margin, escapes, fills)
+
+
+# repair moves whose repeat adds nothing: the same keep-out disc or via ban at the same spot (pad_room grows each
+# time, the others are applied once by their own guards)
+IDEMPOTENT_MOVES = ("keepout_error", "keepout_open", "ban_via")
+
+
+def _move_key(m):
+    at = m.get("at")
+    if at is not None:
+        at = tuple(tuple(q) if isinstance(q, (list, tuple)) else q for q in at)
+    return m["action"], m.get("type"), m.get("net"), at
+
+
+def part_errors(res):
+    """The failed check's errors when they are all between parts and nothing is open, else None: every item each
+    error names is a pad or a footprint (courtyards overlapping, a hole in another part's courtyard, two parts' pads
+    shorted or sharing a mask opening), none is a track, via or zone, so no stage copper takes part in it. Returns
+    [dict(type, refs)]."""
+    from haslam.drc_items import item_kind, item_ref
+    if res.get("ok") or res.get("unconnected_nets") or res.get("unconnected") or not res.get("errors"):
+        return None
+    out = []
+    for e in res["errors"]:
+        items = e.get("items") or []
+        if not items or any(item_kind(it.get("description")) not in ("pad", "footprint") for it in items):
+            return None
+        out.append(dict(type=e["type"], refs=sorted({item_ref(it.get("description")) or "" for it in items})))
+    return out
 
 
 def _walled(out, dst, cell, margin, escapes, fills=None):

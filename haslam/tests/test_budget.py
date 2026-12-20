@@ -163,3 +163,61 @@ def test_an_evaluation_charges_its_field_work_and_the_same_on_a_second_run(tmp_p
     for kd in ("em_kernel", "em_factor", "em_iter", "em_paint"):
         assert a.get(kd, 0) > 0, (kd, a)
     assert a == b
+
+
+def test_room_is_the_sooner_of_the_hard_deadline_and_the_work_ceiling(monkeypatch):
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    try:
+        budget.set_mode("time")
+        assert budget.room() == float("inf")
+        budget.set_ceiling(100.0)                    # hard: 5 x the budget; time mode has no ceiling of its own
+        assert 499.0 < budget.room() <= 500.0
+        budget.set_mode("work")
+        budget.set_ceiling(100.0)                    # work mode: the 4 x ceiling comes first
+        assert 399.0 < budget.room() <= 400.0
+        monkeypatch.setenv("HASLAM_DEADLINE", f"{time.time() + 50:.0f}")
+        budget.set_mode("work")
+        budget.set_ceiling(100.0)
+        assert budget.room() <= 51.0
+    finally:
+        monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+        budget.set_mode("time")
+
+
+def test_keep_wall_ends_the_enclosed_work_before_the_wall_a_later_stage_needs(monkeypatch):
+    """finish-budget-5: routing's counted deadlines let it use the wall finish needed on a busy host (wall per
+    counted second 2.8-3.4). Under keep_wall(need) the clock is infinite once room() less need() is spent, without
+    failing the run, a child gets no more than that, and the clock runs again after the block."""
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    try:
+        c = budget.set_mode("work", rates={"poll": 0.0})
+        budget.set_ceiling(100.0)                      # 400 s of wall room
+        assert budget.kept_room() == float("inf")      # no keep: children bounded only by the hard deadline
+        kept = [100.0]
+        with budget.keep_wall(lambda: kept[0]):
+            assert budget.now() < float("inf") and 299.0 < budget.kept_room() <= 300.0
+            kept[0] = 1e6                              # the need grew (a slower host measured): re-evaluated
+            c.keep_at = (-float("inf"), 0.0)
+            assert budget.now() == float("inf") and budget.Deadline(10).passed()
+            assert not c.ceiling_hit                   # the run has not failed
+        assert budget.now() < float("inf") and budget.kept_room() == float("inf")
+    finally:
+        budget.set_mode("time")
+
+
+def test_wall_rate_is_measured_once_its_sample_is_as_large_as_its_use():
+    try:
+        c = budget.set_mode("work", rates={"x": 1.0, "poll": 0.0})
+        m = budget.mark()
+        assert budget.wall_rate(m, min_s=10.0) == 1.0          # nothing counted yet: counted = wall
+        c.charge("x", 5.0)
+        assert budget.wall_rate(m, min_s=10.0) == 1.0          # 5 counted s cannot predict 10
+        c.charge("x", 5.0)
+        w0 = c.wall()
+        r = budget.wall_rate(m, min_s=10.0)
+        w1 = c.wall()
+        assert (w0 - m[0]) / 10.0 <= r <= (w1 - m[0]) / 10.0    # wall per counted second since the mark
+        budget.set_mode("time")
+        assert budget.wall_rate(min_s=0.0) == 1.0
+    finally:
+        budget.set_mode("time")

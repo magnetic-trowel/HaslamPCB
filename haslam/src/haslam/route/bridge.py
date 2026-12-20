@@ -23,7 +23,9 @@ The output is written as soon as a routed board exists and replaced only by bett
 so a run that is killed still leaves its best board. Returns a JSON-able report.
 """
 from haslam import settings as _settings
+from haslam import budget as _budget
 from haslam.budget import now as clock_now
+import contextlib
 import json
 import os
 import shutil
@@ -152,10 +154,9 @@ DEFAULT_OPTS = dict(
                              # class width fits (haslam.route.pad_stubs.fatten_dsn; power_width_bench arm fatpads)
     neck_floor="min",        # neck_width_um: "min" (the largest legal minimum, as before) or "class" (at least the
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
-    power_boards=1.4,        # > 0: on a board with a routing class at least this factor wider than its narrowest
-                             # class (current-sized power classes), every connection tries its class width first and
-                             # necks alone (the fork's autorouter.start_necked=false) and necks only at its pins
-                             # (automatic_neckdown, floored at the legal minimum). Other boards route as before.
+    power_boards=True,       # a net with a planned current (constraints.current_nets) never starts necked, necks
+                             # down at pins and retries a failed connection at its need before the neck (the fork's
+                             # autorouter.current_net_widths_um); other nets route as before.
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -164,8 +165,8 @@ DEFAULT_OPTS = dict(
     escape_share=0.15,       # of the time left: the plane escapes' and escape plans' share at most
     escape_min_s=45.0,       # but the escape plans get this much at least (cached for a restart's later attempts)
     blocked=True,            # at the end, diagnose the connections still open (haslam.route.blocked): the report's
-                             # "blocked" names the board rule (or haslam default) that makes each impossible
-    blocked_s=30.0,          # with blocked: seconds kept for it at most (taken from the repair rounds)
+                             # "blocked" names the board rule (or haslam default) that makes each impossible; in a
+                             # budget of its own (blocked.need_s from the board's pads and its open connections)
     thermal_via_s=60.0,      # with thermal vias to place (haslam.route.thermal_vias: a hot part over a heat-sink
                              # plate on the other face): seconds kept from the repair rounds for their pass and DRC
     pad_shapes="kicad",      # pin shapes in the DSN: "kicad" (KiCad's export: rounded corners and arcs as
@@ -173,13 +174,13 @@ DEFAULT_OPTS = dict(
                              # "outside" (polygons that contain the pad's copper, translate.circumscribe_pins)
     import_tails=False,      # arm D: in each repair round, rule D tails (exact check only) on the tracks the
                              # session import added; a tail the round's DRC names goes back to its raw shape
-    finish=False,            # at the end, when time is left: haslam.route.finish (stage 7: rule D tails, taut arcs,
+    finish=False,            # at the end, in a budget of its own: haslam.route.finish (stage 7: rule D tails, taut arcs,
                              # power copper, one journaled DRC gate; never worse). Off for library callers (the
                              # joint loop's stages, placement probes); on by default in `haslam.route.cli route`
                              # unless HASLAM_FINISH_KEPT=1, which a restart portfolio sets for its attempts: it
                              # runs finish once on the kept board (restart.py --finish, haslam.route.portfolio)
-    finish_parts=None,       # with finish: its parts (default finish.PARTS: tails, taut, power)
-    finish_min_s=60.0,       # with finish: run it only with this much time left
+    finish_parts=None,       # with finish: its parts (default finish.PARTS: tails, taut, power); finish runs in a
+                             # budget of its own (finish.need) on top of the run's time, not in what routing left
     power_copper=False,      # power copper alone, through finish (parts ["power"]): widen rails and grounds,
                              # ground vias at decap/IC pads, stitch pours, kept only where DRC is no worse
     pad_trim=None,           # Freerouting's centre ends cut back to the pad edge, through finish (part "trim",
@@ -260,6 +261,24 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     report = dict(input=str(input_path), seed=seed, budget_s=time_s, opts=opts)
     original_input = input_path
     t_start = t0
+    # finish (stage 7) has a budget of its own, finish.need (its parts' and its gate's fitted needs), on top of the
+    # routing's time_s: the run may take time_s plus that, and finish never gets only what routing left. Where the
+    # run's wall limits (haslam.budget.room: the hard deadline, the work-mode ceiling) cannot hold both, routing
+    # gives up the difference, unless they cannot hold even finish's need (then routing keeps its time)
+    fin_need = finish_need(input_path, opts)
+    keep = contextlib.nullcontext()
+    if fin_need:
+        cut = routing_cut(time_s, fin_need, _budget.room())
+        report["finish_budget"] = dict(need_s=fin_need, routing_cut_s=round(cut, 1))
+        time_s -= cut
+        # the cut above is in counted seconds, fixed at the start; the run's wall limits are wall seconds, and a host
+        # busier than the counted rates assume (wall per counted second 2.8-3.4 in finish-budget-5) let routing use
+        # the wall finish needed. So routing also keeps finish's need in wall seconds (finish_wall_need: at the wall
+        # per counted second measured so far), re-evaluated as it goes: routing ends that much before the run's wall
+        # limits, whatever its counted deadlines say (as routing_cut: not where the room cannot hold even finish's need,
+        # where routing comes first)
+        if _budget.room() >= fin_need:
+            keep = _budget.keep_wall(finish_wall_need(input_path, fin_need, _budget.mark()))
 
     def left():
         return time_s - (clock_now() - t0)
@@ -268,6 +287,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     if first not in ("freerouting", "tracemaker", "tracemaker-only"):
         raise ValueError(f"first_router {first!r}: freerouting, tracemaker or tracemaker-only")
     try:
+        keep.__enter__()
         if first == "tracemaker-only":
             # TraceMaker alone, called as in the hybrid: the arm that shows what haslam's stages add
             out = wd / "tracemaker" / "out.kicad_pcb"
@@ -295,6 +315,19 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if hl.get("board"):
                 input_path = Path(hl["board"]).resolve()
                 info = pcbnew_io.export_dsn(input_path, kdsn)
+        # reference planes (haslam.route.ref_planes): the inner layers next to the outer ones become planes of the
+        # circuit's ground, written into a work board that is routed in the input's place, so the plane escapes and
+        # the plane-layer pricing below treat them as they treat a designer's plane
+        from . import ref_planes
+        try:
+            rp = ref_planes.pre_route(input_path, wd / "ref-planes", log=log)
+        except Exception as e:  # noqa: BLE001 - no planes: the input is routed as it is
+            rp = dict(board=None, error=f"{type(e).__name__}: {e}"[:300])
+            log(f"ref planes: {rp['error']}")
+        report["ref_planes"] = {k: v for k, v in rp.items() if k != "board"}
+        if rp.get("board"):
+            input_path = Path(rp["board"]).resolve()
+            info = pcbnew_io.export_dsn(input_path, kdsn)
         if any(hotloop.hard_zone(z.get("name")) for z in info.get("zones") or []):
             opts["crit_zones"] = [z for z in pcbnew_io.zone_fills(input_path)["zones"]
                                   if hotloop.hard_zone(z.get("name"))]
@@ -357,6 +390,13 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         translate.write_rules(p, dsn)
         log(f"plan: {len(p.classes)} classes, {len(p.obstacle_classes)} obstacle classes, "
             f"{report['translate'].get('obstacles')} obstacles ({clock_now() - t0:.1f}s)")
+        if getattr(p, "current_nets", None):
+            log(f"plan: nets with a planned current (need, mm) "
+                f"{ {n: round(w, 3) for n, w in sorted(p.current_nets.items())} }"
+                + (f"; ground needs from an assumed load current (class prior): {p.need_assumed}"
+                   if getattr(p, "need_assumed", None) else ""))
+            report.setdefault("plan", {}).update(current_nets=dict(p.current_nets),
+                                                 need_assumed=list(getattr(p, "need_assumed", None) or []))
         if p.notes.get("dru_rejected"):
             log(f"rules: KiCad drops the .kicad_dru ({p.notes['dru_rejected']}); no custom rules applied")
 
@@ -399,8 +439,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                                     log_path=wd / "freerouting.log")
             report["router"] = dict(seconds=run.seconds, rc=run.rc, timed_out=run.timed_out, report=run.report,
                                     settings=settings)
+            # final_state COMPLETED also ends a run whose work budget ran out inside its first pass, with most
+            # connections never tried: the stop reason and the passes say which (freerouting.stop_text)
+            report["router"]["first_pass_cut"] = freerouting.first_pass_cut(run.report)
             log(f"freerouting: rc={run.rc} {run.seconds:.1f}s state={run.report.get('final_state')} "
-                f"score={run.report.get('router_score')}")
+                f"{freerouting.stop_text(run.report)} score={run.report.get('router_score')}")
         if run is None:
             pass    # TraceMaker's board is in place
         elif run.ses is None and left() > 25:
@@ -443,8 +486,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         # tier, under the physics guard
         _add_soft(opts, input_path, [r["uuid"] for r in routed if r.get("locked")], report, log)
 
-        # 5: DRC and repair
-        diag_s = min(float(opts.get("blocked_s") or 0.0), 0.05 * time_s) if opts.get("blocked") else 0.0
+        # 5: DRC and repair. The stages after routing end at t0 + time_s: what follows them has a budget of its own
+        # (the diagnosis: blocked.need_s; finish: finish.need; the CLI's recheck: board_hazards.recheck_need), so no
+        # slice is kept for it. Each runs while the run's wall room (haslam.budget.room) holds its need
+        from .finish import size_of
+        n_pads = size_of(original_input)["pads"]
         final_rep = None
         from . import thermal_vias
         try:
@@ -460,10 +506,12 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             # with the cell stage the round may end in Freerouting repair rounds (hotloop.escape_round)
             cells = (hl.get("settings") or {}).get("cells")
             esc_s = min(max(120.0, 0.15 * time_s), 0.25 * time_s) if cells else min(max(60.0, 0.08 * time_s), 0.2 * time_s)
-        if opts.get("repair") and left() > 30:
-            from . import repair
+        from . import repair
+        r0 = repair.round0_need(n_pads)
+        if opts.get("repair") and _budget.room() >= r0:
+            # the loop's round 0 (the DRC every later stage reuses) gets its own need even when routing used the time
             report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts,
-                                           deadline=t0 + time_s - 10 - diag_s - tv_s - esc_s, log=log)
+                                           deadline=max(t0 + time_s - tv_s - esc_s, clock_now() + r0), log=log)
             final_rep = report["repair"].pop("_report", None)
             report.setdefault("hazards", []).extend(report["repair"].pop("hazards", None) or [])
             if hl is not None and hl.get("_ko") and final_rep and left() > 30 \
@@ -471,7 +519,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # a cell's own pin walled in by its keep-out: open that pin's corridor, last mile again
                 try:
                     got = hotloop.escape_round(input_path, output_path, wd / "hotloop-escape", p, info, opts, hl,
-                                               final_rep, deadline=t0 + time_s - 10 - diag_s - tv_s, log=log)
+                                               final_rep, deadline=t0 + time_s - tv_s, log=log)
                 except Exception as e:  # noqa: BLE001 - the routed board stands
                     log(f"hotloop escape round: {type(e).__name__}: {e}")
                     got = None
@@ -486,7 +534,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # after the repair and last-mile rounds, which judge connections only: the hot parts'
                 # thermal vias and solid heat pads, judged by KiCad's DRC like a round (haslam.route.thermal_vias)
                 report["thermal_vias"] = thermal_vias.run(input_path, output_path, wd, p, info, opts,
-                                                          deadline=t0 + time_s - 10 - diag_s,
+                                                          deadline=t0 + time_s,
                                                           best=report["repair"].get("final"), log=log)
                 tv_rep = report["thermal_vias"].pop("_report", None)
                 if report["thermal_vias"].get("thermal"):
@@ -496,10 +544,16 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 if report["thermal_vias"].get("kept"):
                     report["repair"]["final"] = report["thermal_vias"]["after"]
                     final_rep = tv_rep or final_rep
-            if diag_s and final_rep and (report["repair"].get("final") or {}).get("unconnected"):
-                report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
-                                             deadline=clock_now() + max(5.0, left() - 8), log=log, opts=opts)
-                report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
+            opens = (report["repair"].get("final") or {}).get("unconnected")
+            if opts.get("blocked") and final_rep and opens:
+                from . import blocked as _blocked
+                need = _blocked.need_s(n_pads, opens)
+                diag = finish_time(need, left(), _budget.room())
+                report["blocked_budget"] = dict(need_s=round(need, 1), given_s=round(diag, 1))
+                if diag > 0:
+                    report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
+                                                 deadline=clock_now() + diag, log=log, opts=opts)
+                    report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
         elif opts.get("drc", True) and left() > 20:
             staged = drc.stage_board(output_path, input_path, wd / "drc")
             rep = drc.run(staged, wd / "drc" / "drc.json", timeout=max(10, left() - 5))
@@ -511,30 +565,39 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if final_rep and (report.get("repair") or {}).get("final", {}).get("unconnected"):
                 report.setdefault("hazards", []).extend(hotloop.blocked_by_keepout(
                     final_rep, hl["guards"], gnd={g["net"] for g in hl["guards"]}))
-        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts,
-                        deadline=t0 + time_s - 10 - (float(opts.get("finish_min_s") or 60.0)
-                                                     if finish_parts(opts, p) else 0.0), log=log, report=report)
+        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts, deadline=t0 + time_s, log=log,
+                        report=report)
         if hc is not None:
             report["hotloop_clear"] = hc
         stepcache.save_fork(fork, "repaired", {"board": output_path}, clock_now() - t0)
+        keep.__exit__(None, None, None)
+        keep = contextlib.nullcontext()
         parts = finish_parts(opts, p)
-        if parts and left() > float(opts.get("finish_min_s") or 60.0):
+        fin_s = 0.0
+        if parts:
+            from . import finish
+            # its own budget (finish.need), or what routing left when that is more; never past the run's wall limits
+            # (room, wall seconds, in counted seconds at the run's measured wall per counted second)
+            need_s = finish.need(output_path, parts)
+            fin_s = finish_time(need_s, left(), _budget.room() / _budget.wall_rate(min_s=need_s))
+            report.setdefault("finish_budget", {}).update(need_s=need_s, given_s=round(fin_s, 1))
+        if parts and finish.can_start(output_path, parts, fin_s):
             # the keep-outs dropped above are ground copper over the ground plane, which refills there: the
             # repair loop's DRC stands for the board (a DRC more cost aifryz K finish's power part, skipped for
             # time, and with it the ground vias round the cell: 1.49 -> 2.24 nH)
-            report["finish"] = finish_hook(output_path, input_path, wd / "finish", parts, time_s=left() - 10,
+            report["finish"] = finish_hook(output_path, input_path, wd / "finish", parts, time_s=fin_s,
                                            base_report=final_rep if opts.get("repair") else None, log=log)
             report.setdefault("hazards", []).extend(report["finish"].pop("hazards", None) or [])
         elif parts:
             from haslam import hazards as H
-            why = f"time: {left():.0f} s left, {float(opts.get('finish_min_s') or 60.0):.0f} s needed"
+            why = f"time: {fin_s:.0f} s to the run's wall limit, {need_s:.0f} s needed"
             report["finish"] = dict(skipped=why, parts=parts)
             report.setdefault("hazards", []).append(H.make(
                 "finish_part_skipped", "info", "data",
-                f"The finish stage ({', '.join(parts)}) did not run: routing used the time ({why}); the board "
-                f"has the router's copper shapes and widths.",
+                f"The finish stage ({', '.join(parts)}) did not run: the run's hard deadline left no room for it "
+                f"({why}); the board has the router's copper shapes and widths.",
                 objects=list(parts), evidence=dict(reason=why, parts=list(parts)),
-                fix="Run python -m haslam.route.cli finish on the board, or route with more --time."))
+                fix="Run python -m haslam.route.cli finish on the board, or give the run a later hard deadline."))
         elif opts.get("finish_deferred"):
             # a portfolio attempt (HASLAM_FINISH_KEPT=1): the wrapper finishes the board it keeps (P6)
             report["finish"] = dict(skipped="deferred: the restart portfolio finishes the kept board")
@@ -550,6 +613,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         stepcache.save_fork(fork, "final", {"board": output_path}, clock_now() - t0, report)
         return report
     finally:
+        keep.__exit__(None, None, None)
         report["opts"] = {k: v for k, v in opts.items()
                           if k not in ("crit_zones", "fixed_uuids", "severities", "soft_fixed", "physics_guard",
                                        "intent", "stage_soft", "stage_ports")}
@@ -606,6 +670,40 @@ def finish_parts(opts, plan=None):
     return parts
 
 
+def routing_cut(time_s, need_s, room_s):
+    """Seconds routing gives up from its `time_s` so that finish's own `need_s` fits in the `room_s` the run's wall
+    limits leave: none while both fit, and none when not even `need_s` fits (routing first: no finish without it)."""
+    return max(0.0, time_s + need_s - room_s) if room_s >= need_s else 0.0
+
+
+def finish_time(need_s, left_s, room_s):
+    """finish's budget: its own `need_s`, or what routing left (`left_s`) when that is more, within `room_s`."""
+    return min(max(need_s, left_s), room_s)
+
+
+def finish_wall_need(board_path, need_s, mark):
+    """A callable: the wall seconds finish's `need_s` (counted) takes at what this run has measured so far: its DRC
+    margin (finish.safety_margin, one KiCad DRC) at the wall per charged second of this process's DRCs
+    (drc.wall_need_s), the rest at the wall per counted second since `mark` (haslam.budget.wall_rate, once routing has
+    done at least `need_s` of counted work; 1 before)."""
+    from . import finish
+    margin = finish.safety_margin(board_path)
+    rest = max(0.0, float(need_s) - margin)
+
+    def need():
+        return rest * _budget.wall_rate(mark, min_s=need_s) + margin * drc.wall_rate()
+    return need
+
+
+def finish_need(board_path, opts, plan=None):
+    """Seconds of budget the attempt's finish needs on `board_path` (finish.need of finish_parts), 0 without one."""
+    parts = finish_parts(opts, plan)
+    if not parts:
+        return 0.0
+    from . import finish
+    return finish.need(board_path, parts)
+
+
 def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=None, log=_log):
     """haslam.route.finish on the routed `output_path` (with `project_board`'s rules), replacing it when
     the gate kept a change. `base_report`: the repair loop's DRC of that board (the gate reuses it).
@@ -642,7 +740,9 @@ def diagnose(output_path, input_path, original_input, info, plan, drc_report, se
         out = blocked.diagnose(staged, info, plan, fills, drc_report, sev=sev, input_ids=ids, deadline=deadline,
                                log=log, opts=opts)
         log(f"blocked: {len(out['blocked'])} connections the rules block, {len(out['congestion'])} congestion, "
-            f"{out['undiagnosed']} not diagnosed ({out['seconds']} s)")
+            f"{len(out['stranded'])} stranded copper, {out['undiagnosed']} not diagnosed"
+            f"{', open nets KiCad names but haslam sees joined: ' + ', '.join(out['unseen']) if out['unseen'] else ''}"
+            f" ({out['seconds']} s)")
         return out
     except Exception as e:  # noqa: BLE001 - a diagnosis never costs the routed board
         log(f"blocked: diagnosis failed: {type(e).__name__}: {e}")
@@ -774,13 +874,7 @@ def router_settings(p, opts, repair=False):
     # board minimum and custom rules); with the fork's floor (min_trace_width_um, the largest
     # legal minimum) Freerouting may narrow a track into a pin narrower than the class
     neck = bool(opts.get("neckdown")) and bool(p.min_width)
-    power = bool(getattr(p, "min_width", 0)) and bool(wide_classes(p, opts.get("power_boards")))
-    s = {"automatic_neckdown": "true" if (neck or power) else "false"}
-    if power:
-        # a class wider than the pads it must enter fails the class-width search, and the fork re-routes the
-        # whole connection at the board minimum, then routes every later connection of the net there
-        # (start_necked): power nets drawn at 0.127 mm (obd-solar, docs/research/routing/power-net-track-width.md)
-        s["autorouter.start_necked"] = "false"
+    s = {"automatic_neckdown": "true" if neck else "false"}
     fan = opts.get("fanout")
     if not fan or (repair and fan == "first"):
         s["fanout.enabled"] = "false"
@@ -790,6 +884,13 @@ def router_settings(p, opts, repair=False):
         if opts.get("neck_floor") == "class" and p.class_floor > nw:
             nw = p.class_floor
         s["neck_width_um"] = specctra.fmt(nw * 1000)
+    if (p.neck_width and getattr(p, "current_nets", None)
+            and opts.get("power_boards") not in (None, False, 0, "0", "false", "False", "")):
+        # per net, the width its planned current needs: the fork never starts such a net necked (a necked start lays
+        # the current on the neck for the whole connection: obd-solar, diode663), necks it down at pins, and retries
+        # a connection that fails at class width at its need before the neck (older builds ignore it)
+        s["autorouter.current_net_widths_um"] = ",".join(f"{_fr_name(n)}:{specctra.fmt(w * 1000)}"
+                                                         for n, w in sorted(p.current_nets.items()))
     if not opts.get("start_necked", True):
         s["autorouter.start_necked"] = "false"
     if int(float(opts.get("neck_rewiden") or 0)) > 0:
@@ -808,18 +909,9 @@ def router_settings(p, opts, repair=False):
     return s
 
 
-def wide_classes(p, factor):
-    """Routing classes whose narrowest layer width is at least factor x the narrowest class width and wider than
-    it (current-sized power classes; opts power_boards). 0 / None: none."""
-    f = float(factor or 0)
-    classes = getattr(p, "classes", None)
-    if f <= 0 or not classes:
-        return []
-    ws = {n: min(rc.widths.values()) for n, rc in classes.items() if rc.widths and rc.nets}
-    if not ws:
-        return []
-    floor = min(ws.values())
-    return sorted(n for n, w in ws.items() if w >= f * floor - 1e-9 and w > floor + 1e-9)
+def _fr_name(net):
+    """A net name for the fork's net:value lists: '%', ',' and ':' percent-encoded (the fork decodes them)."""
+    return net.replace("%", "%25").replace(",", "%2C").replace(":", "%3A")
 
 
 def ripup_cost(p, opts):

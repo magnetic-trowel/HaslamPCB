@@ -262,6 +262,45 @@ def test_kill_reaches_children_in_their_own_session(kq, tmp_path):
     assert not marker.exists()
 
 
+def test_a_daemon_in_a_scope_never_stops_its_own_scope(kq, tmp_path):
+    """A daemon that runs inside a queue job's scope (the queue's tests run through the queue) starts its jobs in
+    that scope when it gives them none of their own. Stopping such a job must stop only the job: looking the scope
+    up from its pid found the enclosing job's run-*.scope and stopped that whole job, daemon and all."""
+    if subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "true"], capture_output=True).returncode:
+        pytest.skip("no systemd --user scopes")
+    conf = json.load(open(kq.CONF))
+    conf.update(cgroup="off", kill_grace_s=1)       # the job gets no scope of its own
+    json.dump(conf, open(kq.CONF, "w"))
+    script = ("import time, test_haslamq as t, haslamq as kq\n"
+              "d = kq.Daemon()\n"
+              "t.submit(kq, 'sleep 60', name='s', timeout='1s')\n"
+              "t.drive(kq, d, lambda: t.states(d)['s'] == 'timeout')\n"
+              "for th in list(d.dying.values()):\n"
+              "    th.join(30)\n"
+              "time.sleep(1)\n"
+              "print('survived', flush=True)\n")
+    r = subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "--collect", sys.executable, "-c", script],
+                       env=dict(os.environ, PYTHONPATH=HERE), capture_output=True, text=True, timeout=120)
+    assert "survived" in r.stdout, (r.returncode, r.stdout, r.stderr[-2000:])
+
+
+def test_job_cgroup_takes_only_the_scope_the_daemon_named(kq):
+    """host.job_cgroup: a recorded scope name must match the pid's own scope; "" (started without one) is never a
+    scope; a job without a record (an older daemon's) never resolves to the scope the daemon itself is in."""
+    p = subprocess.Popen(["sleep", "30"])
+    try:
+        mine = open(f"/proc/{p.pid}/cgroup").read().split("0::", 1)[1].split()[0]
+        here = "/sys/fs/cgroup" + mine.rstrip("/")
+        assert kq.job_cgroup(p.pid, "") is None
+        assert kq.job_cgroup(p.pid, "haslamq-1-0123456789ab.scope") is None
+        assert kq.job_cgroup(p.pid, None) is None          # the daemon's own cgroup, whatever it is named
+        if here.endswith(".scope"):
+            assert kq.job_cgroup(p.pid, os.path.basename(here)) == here
+    finally:
+        p.kill()
+        p.wait()
+
+
 def test_one_daemon_holds_the_lock(kq):
     lk = kq.take_lock()
     assert lk is not None

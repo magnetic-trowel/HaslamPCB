@@ -374,3 +374,21 @@ def test_module_apply_names_layers_canonically_on_a_board_with_user_layer_names(
     assert r.returncode == 0, r.stderr[-1000:]
     zones = out.read_text().split("(zone")[1:]
     assert any('(name "module")' in z and '(layer "F.Cu")' in z for z in zones)
+
+
+def test_routing_items_get_content_uuids(tmp_path):
+    """Added routing items are named by their content, not by chance: KiCad saves
+    items in uuid order and haslam reads them in file order, so random uuids made
+    the next stage see a different order on every run."""
+    src = _copy(tmp_path)
+    add = [dict(net="GND", layer="F.Cu", a=[1, 1], b=[2, 1], width=0.2),
+           dict(net="GND", layer="In2.Cu", a=[3, 1], b=[4, 1], width=0.2)]
+    outs = []
+    for k in range(2):
+        out = tmp_path / f"out{k}.kicad_pcb"
+        pcbnew_io.edit_routing(src, out, add=add)
+        outs.append(out)
+    old = {t.uuid for t in kicad_file.load(src).tracks}
+    new = [sorted(t.uuid for t in kicad_file.load(o).tracks if t.uuid not in old) for o in outs]
+    assert len(new[0]) == 2 and new[0] == new[1]
+    assert outs[0].read_bytes() == outs[1].read_bytes()

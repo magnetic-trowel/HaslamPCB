@@ -1255,11 +1255,14 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             w_band = float(setting("escape_band_w", board_path, opts))
             grids.append(EB.escape_grid(P, soft_bands, weight=w_band))
             rep["escape_term"] = dict(packages=len(soft_bands), parts=len(grids[-1]), w_band=w_band)
-        if int(setting("power_room", board_path, opts)):
+        from haslam.route.electrical import loads
+        room = int(setting("power_room", board_path, opts))
+        declared = loads(board_path) if room == 2 else {}
+        if room == 1 or (room == 2 and declared):
             # room for power copper in front of small power pins (haslam.place.power_room): a soft term
             from . import power_room as PRm
             pr_grid, rep["power_room_term"] = PRm.escape_grid(
-                P, weight=float(setting("power_room_w", board_path, opts)),
+                P, loads=declared, declared_only=room == 2, weight=float(setting("power_room_w", board_path, opts)),
                 length=float(setting("power_room_len", board_path, opts)))
             if pr_grid:
                 grids.append(pr_grid)
@@ -1484,6 +1487,7 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                                                                         if x["excess_mm"] > 1e-6][:20])
     if edge_mode >= 1:
         edge_hazards(rep, board, poses)
+    antenna_hazards(rep, board, poses)
     return res
 
 
@@ -1867,6 +1871,21 @@ def edge_hazards(rep, board, poses):
     except Exception as e:      # noqa: BLE001 - a check must not cost the placement
         hz.append(dict(code="edge_check_failed", severity="info", category="data",
                        message=f"the connector edge check failed ({type(e).__name__}: {e})", objects=[]))
+    if hz:
+        rep["hazards"] = hz
+
+
+def antenna_hazards(rep, board, poses):
+    """rep['hazards'] gets an antenna_space_changed entry for each part carrying an antenna whose free space the
+    placement (`poses`: {uuid: pose} of the parts placed) filled with parts the input kept out of it: the antenna
+    must be re-simulated (haslam.place.antenna). Earlier entries of that code are replaced, as edge_hazards does."""
+    from . import antenna
+    hz = [h for h in rep.get("hazards", []) if h.get("code") != "antenna_space_changed"]
+    try:
+        hz += antenna.hazards(board, poses)
+    except Exception as e:      # noqa: BLE001 - a check must not cost the placement
+        hz.append(dict(code="antenna_check_failed", severity="info", category="data",
+                       message=f"the antenna free-space check failed ({type(e).__name__}: {e})", objects=[]))
     if hz:
         rep["hazards"] = hz
 

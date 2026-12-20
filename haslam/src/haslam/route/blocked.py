@@ -24,8 +24,12 @@ them) it asks lastmile's grid router, in the same Space with the same rules:
    solder-mask opening of a pad, or one of haslam's own defaults with its override
    (HASLAM_<NAME> text variable or --set name=value). "geometry": no path even then.
 
-The result is data: {"blocked": [...], "congestion": [...], "summary": [lines], "undiagnosed",
-"seconds"}. Each connection: net, pads (of the smaller part), cause ("congestion", "fixed
+A part of tracks and vias that reaches no pad and no fill (a via ripped between two layers' track
+ends leaves one) is "stranded": no search, only where it comes nearest the rest of the net and
+whether that is a layer change with no via; the last mile takes such copper out (lastmile.stranded).
+
+The result is data: {"blocked": [...], "congestion": [...], "stranded": [...], "summary": [lines],
+"undiagnosed", "unseen": [nets KiCad names open that the parts see whole], "seconds"}. Each connection: net, pads (of the smaller part), cause ("congestion", "fixed
 copper" with fixed_nets, "rule", "haslam default", "geometry" with walled_by), a summary line, and
 for rules the binding gap: constraint (clearance, track_width, solder_mask, hole_clearance,
 edge_clearance, keepout, thermal_corridor, pad_shape), required and available (mm), layer, at
@@ -49,6 +53,19 @@ from . import lastmile as LM
 from . import rules as R
 from .critical_grid import GridRouter
 from .critical_space import Space
+
+# The diagnosis's need (stage-need form, two features): coef * pads ** e_pads * opens ** e_opens seconds is the fit,
+# q the 95th percentile of measured / fit. Fitted 2026-12-17 on the 344 diagnoses that finished (bridge runs and the
+# joint flow's first bridge in haslamres, 34-4,760 pads, 1-60 open connections; its own "(N s)" in the log). 58 more
+# were cut short by the old fixed reservation (blocked_s, 30 s): their need by this fit was 127-778 s
+NEED = (0.4252, 0.098, 0.841, 3.78)
+
+
+def need_s(pads, opens):
+    """Seconds of budget the diagnosis of `opens` open connections on a board of `pads` pads needs."""
+    coef, e_pads, e_opens, q = NEED
+    return coef * max(1.0, float(pads)) ** e_pads * max(1.0, float(opens)) ** e_opens * q
+
 
 PENALTY = 60.0        # cells of detour one cell inside a real requirement costs in the relaxed search
 SHORT = 0.001         # mm: what stays of every clearance in the relaxed search (overlap is a short)
@@ -385,10 +402,14 @@ def diagnose(board, info, plan, fills, report, sev=None, input_ids=(), deadline=
     input_ids = set(input_ids)
     known = sorted({it.net for it in sp.pads if it.net and it.kind == "pad"})
     nets = LM.board_nets(LM.open_nets(report), known)
-    out = dict(blocked=[], congestion=[], summary=[], undiagnosed=0)
+    out = dict(blocked=[], congestion=[], stranded=[], summary=[], undiagnosed=0, unseen=[])
     n = 0
     for net in nets:
         ps = [p for p in LM.parts(sp, fp, net) if LM._relevant(p)]
+        if len(ps) < 2:
+            # KiCad names the net open where these parts see it whole: said, never left out silently
+            out["unseen"].append(net)
+            continue
         widths = LM.widths_of(sp, net)
         wmin = min(widths)
         for k in range(len(ps) - 1, 0, -1):
@@ -400,7 +421,13 @@ def diagnose(board, info, plan, fills, report, sev=None, input_ids=(), deadline=
             src = LM._anchors(small, max(widths) / 2 + 0.02)
             pads = [f"{x.item.owner[0]}.{x.item.owner[1]}" for x in small if x.kind == "pad"][:4]
             rec = dict(net=net, pads=pads, kinds=sorted({x.kind for x in small}))
+            if all(x.kind in ("track", "via") for x in small):
+                rec.update(_stranded(sp, net, small, others, input_ids))
+                out["stranded"].append(rec)
+                log("blocked: " + rec["line"])
+                continue
             if not src:
+                out["undiagnosed"] += 1
                 continue
             rec["cause"], b_ = _one(sp, gr, rgr, relax, net, src, others, widths, wmin, input_ids)
             if rec["cause"] in ("rule", "haslam default"):
@@ -413,7 +440,7 @@ def diagnose(board, info, plan, fills, report, sev=None, input_ids=(), deadline=
                                 ", ".join(b_) if rec["cause"] == "fixed copper" else b_)
             (out["congestion"] if rec["cause"] == "congestion" else out["blocked"]).append(rec)
             log("blocked: " + rec["line"])
-    out["summary"] = [r["line"] for r in out["blocked"]]
+    out["summary"] = [r["line"] for r in out["blocked"] + out["stranded"]]
     hz = []
     for r in out["blocked"]:
         bd = r.get("binding") or {}
@@ -428,6 +455,40 @@ def diagnose(board, info, plan, fills, report, sev=None, input_ids=(), deadline=
     out["hazards"] = hz
     out["seconds"] = round(clock_now() - t0, 1)
     return out
+
+
+def _stranded(sp, net, small, others, input_ids):
+    """A part of tracks and vias that reaches no pad and no fill (KiCad counts it open like any
+    other cluster): where it comes nearest the rest of the net, whether that is a layer change with no
+    via (two layers' track ends on one point), and how it closes. The board's own unlocked copper is
+    taken out by the last mile (lastmile.stranded: it carries no current to any pin); fixed copper
+    (the input's, or locked) stays, and a via or a route must join it. Returns cause, at, layers,
+    gap (mm), layer_change, items (uuids), fixed and line."""
+    from shapely import STRtree
+    from shapely.ops import nearest_points
+    rest = [b for p in others for b in p]
+    tree = STRtree([b.copper for b in rest])
+    best = None
+    for a in small:
+        j, d = tree.query_nearest(a.copper, return_distance=True, all_matches=False)
+        if len(j) and (best is None or d[0] < best[0]):
+            best = (float(d[0]), a, rest[int(j[0])])
+    d, a, b = best
+    # the point on the copper's centre lines (a track's, a via's centre): where two track ends meet
+    pa, _pb = nearest_points(*(n.item.geom if n.kind in ("track", "via", "pad") else n.copper for n in (a, b)))
+    change = d <= 1e-6 and not (a.layers & b.layers)
+    fixed = sorted(x.item.uuid for x in small if x.item.locked or x.item.uuid in input_ids)
+    lay = ", ".join(sorted({l for x in small for l in x.layers}))
+    other = ", ".join(sorted(b.layers))
+    at = [round(pa.x, 3), round(pa.y, 3)]
+    what = f"{len(small)} {'tracks and vias' if any(x.kind == 'via' for x in small) else 'tracks'} on {lay}"
+    meet = (f"meet{'s' if len(small) == 1 else ''} the net's copper on {other} at ({at[0]:.2f}, {at[1]:.2f}) with no "
+            f"via there" if change else f"{d:.3f} mm from the net's copper on {other} at ({at[0]:.2f}, {at[1]:.2f})")
+    fix = ("fixed copper (the input's or locked): a via or a route must join it" if fixed else
+           "the board's own copper, carrying no current: the last mile takes it out")
+    return dict(cause="stranded", at=at, layers=sorted({l for x in small for l in x.layers}), gap=round(d, 4),
+                layer_change=change, items=sorted(x.item.uuid for x in small), fixed=fixed,
+                line=f"copper {net}: {what} reach no pad and {meet}; {fix}")
 
 
 def _enclosing(sp, net, src, w):
@@ -567,8 +628,8 @@ def _one(sp, gr, rgr, relax, net, src, others, widths, wmin, input_ids):
 def main(argv=None):
     """python -m haslam.route.blocked ROUTED INPUT [--drc REPORT.json[.gz]] [--out FILE] [--time S]
 
-    ROUTED: the routed board; INPUT: the task's input board, with its project files beside it
-    (their rules decide). Without --drc, kicad-cli's DRC runs on ROUTED. Prints one line per
+    ROUTED: the routed board (its parts and copper); INPUT: the task's input board, with its project
+    files beside it (their rules decide; its pre-routes are fixed copper). Without --drc, kicad-cli's DRC runs on ROUTED. Prints one line per
     blocked connection and writes the JSON to --out."""
     import argparse
     import gzip
@@ -603,7 +664,9 @@ def main(argv=None):
                 rep = json.load(f)
         else:
             rep = drc.run(staged, wd / "drc.json")
-        info = pcbnew_io.export_dsn(a.input, wd / "k.dsn")
+        # the routed board's pads: a joint task's input is not placed yet (its parts sit where the
+        # placer starts), and its pads split every net the routed copper joins
+        info = pcbnew_io.export_dsn(staged, wd / "k.dsn")
         opts = _settings.merge("bridge", bridge.DEFAULT_OPTS, dict(severities=bridge.severities(a.input)))
         plan = constraints_plan(info, a.input, opts)
         fills = pcbnew_io.zone_fills(staged)["zones"]
@@ -613,8 +676,8 @@ def main(argv=None):
                        deadline=clock_now() + a.time, log=lambda m: None)
         for line in res["summary"]:
             print(line)
-        print(f"{len(res['blocked'])} blocked, {len(res['congestion'])} congestion, "
-              f"{res['undiagnosed']} not diagnosed ({res['seconds']} s)")
+        print(f"{len(res['blocked'])} blocked, {len(res['congestion'])} congestion, {len(res['stranded'])} stranded, "
+              f"{res['undiagnosed']} not diagnosed, unseen {res['unseen']} ({res['seconds']} s)")
         if a.out:
             Path(a.out).write_text(json.dumps(res, indent=1, default=str))
     finally:

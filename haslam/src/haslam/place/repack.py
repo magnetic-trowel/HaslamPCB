@@ -46,7 +46,7 @@ from shapely.geometry import box
 from haslam import budget
 from haslam.budget import Deadline
 
-from .problem import _cluster_rects, edge_exempt
+from .problem import _cluster_rects, edge_exempt, is_drilled
 
 U = 1000                # solver units per mm (micrometres)
 PAD_UM = 1              # each box is grown by this many units outward (rounding of origins and offsets)
@@ -164,7 +164,8 @@ class Boxes:
         self.edge = []
         self.centres = []       # pad centres (points): inside the outline even where the clearance is waived
         self.pads = []          # per pad (or pad group): (its edge box, its centre), for per-pad waivers
-        self.cu_net = {0: [], 1: []}    # per side: (grown pad box, net), against fixed copper of other nets
+        self.cu_net = {0: [], 1: [], 2: []}    # per side (2: drilled pads on the inner layers): (grown pad box, net),
+        #                                        against fixed copper of other nets
 
 
 def part_boxes(E, i, A, clustered=True, edge=None):
@@ -202,6 +203,10 @@ def part_boxes(E, i, A, clustered=True, edge=None):
                     gs = max(gs, E.mm[i][k] + web / 2)
                 B.cu[side].append(_grow(b, max(gs, 0.0)))
                 B.cu_net[side].append((_grow(b, max(g, 0.0)), pd.net or ""))
+        if is_drilled(pd):
+            # a drilled pad reaches every inner layer (Problem._inner_copper)
+            g = max(E._net_clr(pd.net), _local_clr(pd)) - cmin / 2
+            B.cu_net[2].append((_grow(b, max(g, 0.0)), pd.net or ""))
         if k in ok_out:
             continue
         c = geom.centroid
@@ -607,7 +612,8 @@ def _fixed_copper(P, E):
     touch it, so it is checked per part against the pads of other nets)."""
     cmin = max(0.0, float(getattr(P, "clr_min", 0.0) or 0.0))
     out = {}
-    for side, gm, net in getattr(P, "fixed_copper", None) or []:
+    inner = [(2, gm, net) for gm, net in getattr(P, "inner_copper", None) or ()]   # side 2: inner layers
+    for side, gm, net in (getattr(P, "fixed_copper", None) or []) + inner:
         if gm is None or gm.is_empty:
             continue
         out.setdefault((side, net or ""), []).extend(

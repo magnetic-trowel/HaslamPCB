@@ -264,7 +264,9 @@ def probe(board):
                 shutil.copy2(board.parent / "fp-lib-table", b.parent / "fp-lib-table")
         shutil.copy2(board, src)
         env = dict(os.environ, HASLAM_WORKERS="1", OMP_NUM_THREADS="1")     # a probe, not a job: one core
+        started = time.monotonic()
         r = run([sys.executable, "-m", "haslam.cli", "place", str(src), str(placed), "--time", "60"], timeout=900, env=env)
+        elapsed = time.monotonic() - started
         if r.returncode != 0 or not placed.exists():
             rec("probe.place", "FAIL", (r.stdout + r.stderr).strip().splitlines()[-1][:160] if r.stdout + r.stderr
                 else "no output", "read the placer's report")
@@ -273,7 +275,7 @@ def probe(board):
                     if "relations:" in ln), None)
         side = _load(Path(str(placed) + ".haslam.json"))
         status, msg = relations_verdict(rel, _load(board.with_suffix(".haslam_intent.json")), side)
-        rec("probe.place", status, "placed in 60 s" + (f"; {msg}" if msg else ""),
+        rec("probe.place", status, f"placed in {elapsed:.1f} s (60 s requested)" + (f"; {msg}" if msg else ""),
             "a relation that restates a requirement and stays unmet in a 60 s probe needs room or a different "
             "relation: read the conflicts above, then `haslam place` for longer (S6b smoke) before the campaign")
         total = open_connections(placed)
@@ -281,11 +283,18 @@ def probe(board):
         r = run([sys.executable, "-m", "haslam.route.cli", "route", str(placed), str(routed), "--time", "120"],
                 timeout=1800, env=env)
         secs = time.monotonic() - t0
+        if r.returncode or not routed.is_file():
+            reason = (r.stderr or r.stdout).strip().splitlines()
+            rec("probe.route", "FAIL",
+                f"router exited {r.returncode} in {secs:.1f} s: " +
+                (reason[-1][:180] if reason else "no routed board"),
+                "inspect the router report and environment")
+            return
         lines = [ln for ln in (r.stdout + r.stderr).splitlines() if "blocked:" in ln]
         rules = [ln for ln in lines if "congestion" not in ln and "connections the rules block" not in ln]
         summ = next((ln for ln in lines if "connections the rules block" in ln), None)
         left = open_connections(routed) if routed.exists() else None
-        rec("probe.route", "PASS" if not rules else "WARN",
+        rec("probe.route", "WARN" if rules or total is None or left is None else "PASS",
             probe_line(total, left, secs, summ.split("blocked:", 1)[-1].strip()[:160] if summ else None,
                        blocked_names(lines))
             + ("".join("\n     " + ln.split("blocked:", 1)[-1].strip()[:180] for ln in rules[:8])),

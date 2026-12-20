@@ -22,6 +22,9 @@ def _mesh():
 
 
 def test_a_failed_preconditioner_falls_back_to_one_cell_blocks(monkeypatch):
+    monkeypatch.setattr(ES, "PATCH", 2)                  # the fallback exists where the blocks span more than one cell
+    ES.Operator._cache.clear()
+    ES.Operator._full.clear()
     m = _mesh()
     v2, i2 = ES.potentials(m, {"p": 1.0, "r": -1.0}, 1e6)
     real = ES.System._precond
@@ -39,9 +42,13 @@ def test_a_failed_preconditioner_falls_back_to_one_cell_blocks(monkeypatch):
 
 
 def test_one_cell_blocks_cut_from_the_patch_tables_equal_patch_one_built_directly(monkeypatch):
+    monkeypatch.setattr(ES, "PATCH", 2)
+    ES.Operator._cache.clear()
+    ES.Operator._full.clear()
     s2 = ES.System(ES.Operator(ES.Network(_mesh())), 1e6)
     s2._precond(1)
     monkeypatch.setattr(ES, "PATCH", 1)
     ES.Operator._cache.clear()
+    ES.Operator._full.clear()
     s1 = ES.System(ES.Operator(ES.Network(_mesh())), 1e6)
     assert np.allclose(s2.Zn_inv.toarray(), s1.Zn_inv.toarray(), rtol=1e-12, atol=0)

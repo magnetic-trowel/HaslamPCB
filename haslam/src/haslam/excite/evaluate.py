@@ -1117,6 +1117,17 @@ def rejoin(inj, joined):
     return inj
 
 
+UNPOWERED_NOTE = "no forward supply at the load (its rail copper reaches it only through parts off the rail)"
+
+
+def unpowered_loads(dcp, res):
+    """The loads that no forward voltage reaches in any corner of a balanced DC solve (haslam.excite.dc.unpowered_loads)."""
+    out = []
+    for V, info in res:
+        out += [ld for ld in DC.unpowered_loads(dcp, V, info) if not any(ld is x for x in out)]
+    return out
+
+
 def open_loads(dcp, info, net_of):
     """(loads, rails) an open DC solve leaves out. An open piece of copper that holds none of its rail's source pads
     (the feed's output, or for a ground piece the feeds' ground pads) is cut off its source: the loads with a pad in
@@ -1204,7 +1215,21 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         log("solver: " + _solver_line(_solver_row(0.0, res, time.time() - t_band, band="dc")))
         info = next((i for V, i in res if V is None), None)
         if info is None:
-            break
+            # balanced, but a load may take its current through parts off its rail (a rail piece cut off its source
+            # and tied to ground only through a divider or a pull-down): its constant current then drives the piece
+            # past its source's polarity (dj-bauer dac-pcb: 0.1 A through 12.1 kOhm, -600 V, 33 W in 0603 resistors).
+            # An unpowered load draws nothing: such loads are left out like an open rail's, and the board solved again
+            dead = unpowered_loads(dcp, res)
+            if not dead:
+                break
+            for ld in dead:
+                dcp.open_rails.setdefault(ld["rail"], dict(note=UNPOWERED_NOTE, loads=[]))["loads"].append(
+                    f"{ld['ref']}@{ld['rail']}")
+            dcp.loads = [ld for ld in dcp.loads if not any(ld is x for x in dead)]
+            notes.append(f"{DC_OPEN_RAILS} {', '.join(sorted({ld['rail'] for ld in dead}))}: {UNPOWERED_NOTE}: "
+                         f"{', '.join(sorted({ld['ref'] + '@' + ld['rail'] for ld in dead}))} left out of the DC and heat "
+                         f"bands; the other rails are computed")
+            continue
         # a source whose pads on one net lie in separate pieces of copper (a connector's or module's pins joined only
         # inside it, off the board): each piece takes its own loads' current from its pads; solved again
         new = joined_pieces(dcp, info, net_of, injs)

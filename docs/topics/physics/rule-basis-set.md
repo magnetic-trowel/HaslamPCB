@@ -112,7 +112,7 @@ P20 (bootstrap ratio) and P27 (MLCC derating) are schematic and part-choice rule
 | Short vs over-plane vs length-matched | R05, R10, R13, S11 | different (L vs Z delay vs Vcm) | budgets per quantity |
 | Thermal relief vs direct connect | R25 vs R26 | different (Fab vs Th, L, R) | assembly process + loop budget |
 | Perimeter vs distributed stitching | S37 | same (Res), different modes | largest unstitched dimension vs λ/2 |
-| Fill on 2-layer vs multilayer | R27 vs R28 | same (L, Z), regime: layer count | stitched return on 2-layer; s≥2h fill on multilayer |
+| Fill on 2-layer vs multilayer | R27 vs R28 | same (L, Z), regime: layer count | stitched return on 2-layer and on plane-free multilayer; s≥2h fill next to a plane |
 | Crystal near (≤12 mm) vs not too near (≥2 mm) | S51 | different (Cm, M vs heat and coupling from the chip) | ppm + pickup budgets |
 | Heavy copper vs fine pitch | P34 vs R36 | different (Th, R vs Fab) | per-layer copper choice |
 | Slow edges vs efficiency | S10 vs P01 | different (Vcm vs switching loss) | explicit EMI vs efficiency trade |

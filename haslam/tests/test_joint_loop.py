@@ -343,6 +343,7 @@ def test_window_restarts_keep_the_fewest_open(tmp_path, monkeypatch):
     monkeypatch.setattr(I, "route_open", fake)
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
+    (tmp_path / "in.kicad_pcb").write_text("locked")     # each restart's uuid stream is seeded by the locked board
     raw = tmp_path / "raw.kicad_pcb"
     rep = st._route_window(tmp_path / "in.kicad_pcb", raw, 1, 5, 60.0)
     assert rep["restart_kept"] == 1 and raw.read_text() == f"seed {5 + 7919}"
@@ -377,6 +378,7 @@ def test_no_window_restarts_after_a_timeout_or_with_many_open(tmp_path, monkeypa
     monkeypatch.setattr(I, "route_open", fake)
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
+    (tmp_path / "in.kicad_pcb").write_text("locked")     # each restart's uuid stream is seeded by the locked board
     for router in (dict(incomplete=2, autorouter_stop="TIMED_OUT"), dict(incomplete=40, autorouter_stop="COMPLETED")):
         fake.router, calls[:] = router, []
         st._route_window(tmp_path / "in.kicad_pcb", tmp_path / "raw.kicad_pcb", 1, 5, 60.0)
@@ -437,3 +439,82 @@ def test_a_reroute_only_window_that_repeats_its_result_is_exhausted():
     on, off = _repairs_per_window(True), _repairs_per_window(False)
     assert on and len(on) == 2
     assert len(off) == 6
+
+
+def test_no_worse_keeps_equal_boards_and_refuses_worse_ones():
+    from haslam.joint.scorecard import no_worse
+    base = card(unc=1, err=2, mods={"a": 1.0})
+    assert no_worse(base, card(unc=1, err=2, mods={"a": 1.0}))[0]           # equal: the added copper is kept
+    assert no_worse(base, card(unc=0, err=2, mods={"a": 1.0}))[0]           # better rank
+    assert not no_worse(base, card(unc=2, err=2, mods={"a": 1.0}))[0]       # completion lost
+    assert not no_worse(base, card(unc=1, err=3, mods={"a": 1.0}))[0]       # DRC worse
+    assert not no_worse(base, card(unc=0, pe=1, mods={"a": 1.0}))[0]        # legality first
+    assert not no_worse(base, card(unc=1, err=2, mods={"a": 1.05}))[0]      # routed physics worse
+    unchecked = card(unc=1, err=2, mods={"a": 1.0})
+    unchecked.checked["drc"] = False
+    assert not no_worse(base, unchecked)[0]
+
+
+class PowerStages(FakeStages):
+    """FakeStages with the kept board's power-copper pass: `outcome` "kept" (copper added, same rank), "worse" (an
+    open connection more), "none" (the gate kept nothing)."""
+
+    def __init__(self, outcome="kept", **kw):
+        super().__init__(**kw)
+        self.outcome = outcome
+
+    def power_copper_need(self, parts=None):
+        return 77.0 if parts is None else 40.0
+
+    def power_copper(self, lay, it, time_s, drc=None, parts=None):
+        self.calls.append(("power_copper", it, time_s, parts))
+        if self.outcome == "none":
+            return None
+        new = copy.deepcopy(lay)
+        new.tag = "power" if parts is None else "power alone"
+        if self.outcome == "worse" or (self.outcome == "worse-bundle" and parts is None):
+            new.broken = set(lay.broken) | {"R3"}
+        return new
+
+
+def test_power_copper_runs_last_in_its_own_budget_and_is_judged_no_worse():
+    st = PowerStages(broken=())
+    rep = _run(st, max_iters=0)
+    pc = [c for c in st.calls if c[0] == "power_copper"]
+    assert pc and pc[0][2] == 77.0                    # its own need, not what the loop left
+    assert st.calls[-1][0] == "power_copper"          # after every routing stage
+    last = rep["iterations"][-1]
+    assert last["finish"] == "power copper" and last["accepted"] and last["budget_s"] == 77.0
+    assert st.final.tag == "power"
+    # a board the pass made worse is not kept; nor is anything when the gate kept nothing
+    for outcome in ("worse", "none"):
+        st2 = PowerStages(outcome=outcome, broken=())
+        rep2 = _run(st2, max_iters=0)
+        assert not rep2["iterations"][-1]["accepted"] and st2.final.tag == "placed"
+    # the copper parts worse as one candidate: the power part alone is a candidate of its own, in its own budget
+    st4 = PowerStages(outcome="worse-bundle", broken=())
+    rep4 = _run(st4, max_iters=0)
+    pc4 = [c for c in st4.calls if c[0] == "power_copper"]
+    assert [c[3] for c in pc4] == [None, ["power"]] and pc4[1][2] == 40.0
+    assert rep4["iterations"][-1]["finish"] == "power copper (power alone)" and st4.final.tag == "power alone"
+    # nothing kept by the gate: no retry
+    st5 = PowerStages(outcome="none", broken=())
+    _run(st5, max_iters=0)
+    assert len([c for c in st5.calls if c[0] == "power_copper"]) == 1
+    # the off switch
+    st3 = PowerStages(broken=())
+    _run(st3, max_iters=0, final_power_copper=False)
+    assert not [c for c in st3.calls if c[0] == "power_copper"]
+
+
+def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):
+    from haslam.joint.stages import carry_pc_zones
+    src = tmp_path / "src.kicad_pcb"
+    dst = tmp_path / "dst.kicad_pcb"
+    src.write_text('(kicad_pcb\n\t(version 20250114)\n\t(zone\n\t\t(net "GND")\n\t\t(name "keep")\n\t)\n'
+                   '\t(zone\n\t\t(net "+5V")\n\t\t(name "haslam-pc:+5V")\n\t)\n)\n', encoding="utf-8")
+    dst.write_text('(kicad_pcb\n\t(version 20250114)\n\t(zone\n\t\t(net "GND")\n\t\t(name "keep")\n\t)\n)\n',
+                   encoding="utf-8")
+    assert carry_pc_zones(src, dst) == 1
+    text = dst.read_text(encoding="utf-8")
+    assert text.count("haslam-pc:+5V") == 1 and text.count('(name "keep")') == 1

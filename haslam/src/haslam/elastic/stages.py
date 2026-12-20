@@ -12,7 +12,7 @@ lives in this checkout (haslam.stage), or in another one named by env HASLAM_STA
 subprocess (tools/research/elastic/stage_synth.py of this checkout, with that checkout's haslam/src first on
 PYTHONPATH) and writes the module file; nothing of it is imported here, so the two `haslam` packages never meet.
 Results are cached under HASLAM_STAGE_CACHE (default /var/tmp/$USER/elastic/stages) by a hash of the board, its
-project and intent files, the stage checkout's commit and the arguments.
+project and intent files, the stage checkout's commit and Python sources, and the arguments.
 
 Module spec (JSON; "haslam.module/1" fields where they fit, plus ext "haslam.elastic.stage/1"). Frame: the anchor
 footprint's library frame, front side up (the anchor at (0, 0), rotation 0), mm, y down:
@@ -101,6 +101,12 @@ def _key(board, args, src):
     except Exception:  # noqa: BLE001 - no git: the files' content only
         head = ""
     h.update(head.encode())
+    # Git HEAD misses edits during development and is absent in source
+    # archives. Include imported helpers as well as the stage package.
+    package = Path(src) / "haslam" / "src" / "haslam"
+    for path in sorted(package.rglob("*.py")):
+        h.update(path.relative_to(package).as_posix().encode() + b"\0")
+        h.update(hashlib.sha256(path.read_bytes()).digest())
     h.update(hashlib.sha256(SYNTH.read_bytes()).digest())
     h.update(json.dumps(args, sort_keys=True).encode())
     return h.hexdigest()[:20]
@@ -258,7 +264,7 @@ COPPER_TOL = 0.02     # mm: a stage's filled copper is simplified this much (KiC
 OUTLINE_GROW = 0.05   # mm: the body outline is grown, then simplified by the same, so it never shrinks
 
 
-def attach(body, spec, copper_names, notes, net_refs=None):
+def attach(body, spec, copper_names, notes, net_refs=None, limits=None):
     """Ports, keep areas and stage facts of a stage spec on its module body (module docstring)."""
     from shapely.geometry import MultiPolygon
     name = body.name
@@ -356,10 +362,10 @@ def attach(body, spec, copper_names, notes, net_refs=None):
             (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed,
              body.stage["ports"]) = (list(snap[0]), list(snap[1]), snap[2], list(snap[3]), set(snap[4]), list(snap[5]))
             er = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
-                                first=first)
+                                first=first, limits=limits)
             if er["failed"]:      # again, for the pins left, with the pins' walls a raster cell thinner
                 e2 = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
-                                    tight=True, first=first)
+                                    tight=True, first=first, limits=limits)
                 er = dict(escaped=er["escaped"] + e2["escaped"], failed=e2["failed"], tight=e2["escaped"],
                           joined=(er.get("joined") or []) + (e2.get("joined") or []),
                           cut_mm2=round(er["cut_mm2"] + e2["cut_mm2"], 3))

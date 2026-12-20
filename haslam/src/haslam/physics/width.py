@@ -48,6 +48,18 @@ MARGIN = 0.9          # physics verdict fails at 0.9 x each limit (corpus-combo 
 J_MAX = j_fuse()       # A/mm^2
 
 
+def trace_width(amps, thickness_mm, rise_c, length_mm=0., drop_mv=None, hz=0.):
+    """Uniform outer trace estimate in mm. The sheet solve handles local spreading and necks."""
+    from haslam import materials
+    from .copper_sheet import factor
+    ac = factor(hz, thickness_mm)
+    thermal = ipc2221_width_mm(amps * math.sqrt(ac), rise_c * MARGIN, thickness_mm * 1000)
+    density = amps / (thickness_mm * J_MAX * MARGIN)
+    drop = (materials.RHO_CU_OHM_MM * ac * length_mm * amps /
+            (thickness_mm * drop_mv * .001 * MARGIN)) if drop_mv else 0.
+    return max(thermal, density, drop)
+
+
 def ampacity(w_mm, t_mm, rise, outer=True, law="ipc2221"):
     """Current (A) an infinitely long track carries at a temperature rise (C): IPC-2221 (I = k dT^0.44 A^0.725),
     IPC-2152 (the Brooks-Adam fit, dT = 215.3 I^2 W^-1.15 Th^-1, mils; outer only) or the smaller of the two
@@ -207,6 +219,8 @@ def physics_net(
     frequency_hz=0.0,
     z=None,
     pitch=0.25,
+    adaptive=False,
+    precise=False,
 ):
     """Physics verdict of one net's routed copper at i_max (module docstring). absolute: take inj as amps (derived
     ground returns, ground_injections) instead of scaling the sources to i_net. pads: [(token, geometry, layers)];
@@ -221,6 +235,27 @@ def physics_net(
 
     sheet.factor(frequency_hz, 0.035)
     r = {"basis": "net", "physics_fail": [], "frequency_hz": frequency_hz, "resistance_model": "graph"}
+    if (not fills and not any(t.net == net for t in tracks) and not any(v.net == net for v in vias)
+            and len({tok for tok, _, _ in pads}) >= 2):
+        # Repeated pad numbers denote one terminal. Walk contacts only on
+        # common copper layers, including through pads spanning both sides.
+        from shapely.strtree import STRtree
+        tree = STRtree([g for _, g, _ in pads])
+        terminals = {}
+        for i, (token, _, _) in enumerate(pads):
+            terminals.setdefault(token, []).append(i)
+        pending = [pads[0][0]]
+        while pending:
+            for i in terminals.pop(pending.pop(), ()):
+                _, geom, layers = pads[i]
+                for j in tree.query(geom, predicate="intersects"):
+                    token, _, other = pads[j]
+                    if token in terminals and not set(layers).isdisjoint(other):
+                        pending.append(token)
+        if terminals:
+            r.update(resistance_model="open", resistance_note="separated pads without routed copper",
+                     physics_fail=["open_circuit"], j_a_mm2=0., j_limit_a_mm2=j_max)
+            return r
     if not flow:
         r["resistance_note"] = "no source/load pair, segment fallback only"
     if flow:
@@ -230,9 +265,14 @@ def physics_net(
             for l in layers
         }
         current = sum(v for v in inj.values() if v > 0) if absolute else i_net
+        # The 1-D fin model below supplies heat and density for simple traces.
+        # Still solve sheet current spreading, voltage and energy balance.
+        fin_only = (not absolute and len(layers) == 1 and not fills
+                    and not any(v.net == net for v in vias)
+                    and not any(t.net == net and t.mid for t in tracks))
         try:
             response = sheet.evaluate(
-                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z
+                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z, electrical_only=fin_only, adaptive=adaptive
             )
         except sheet.OpenCircuit as exc:
             r.update(
@@ -253,10 +293,14 @@ def physics_net(
                 mesh_nodes=response["nodes"],
                 resistance_ohm=response["power"],
                 loss_w=response["power"] * current**2,
-                drop_mv=round(drop * 1e3, 5),
+                drop_mv=drop * 1e3 if precise else round(drop * 1e3, 5),
                 drop_load=response["load"],
                 margin=margin,
             )
+            if response.get("barrel_currents"):
+                r.update(via_partial_nh=response["via_partial_nh"], via_mutual_nh=response["via_mutual_nh"])
+                r["barrel_currents"] = [dict(x=x, y=y, layer=layer, amps=amps * current)
+                                        for x, y, layer, amps in response["barrel_currents"]]
             if v_allow is not None:
                 r["drop_allow_mv"] = round(v_allow * 1e3, 2)
                 if drop > margin * v_allow:
@@ -289,10 +333,10 @@ def physics_net(
                     return dict(x=float(x), y=float(y), layer=layer)
 
                 r.update(
-                    hot_rise_c=round(hot, 2),
+                    hot_rise_c=hot if precise else round(hot, 2),
                     rise_limit_c=rise,
                     hot_at=location("hot_at"),
-                    j_a_mm2=round(density, 1),
+                    j_a_mm2=density if precise else round(density, 1),
                     j_at=location("j_at"),
                     j_limit_a_mm2=round(j_max, 1),
                 )
@@ -321,9 +365,9 @@ def physics_net(
                 hot = unit.get("hot_rise_c", 0.0) * current**2 * sheet.factor(frequency_hz, tm)
                 density = unit["j_a_mm2"] * current
                 r.update(
-                    hot_rise_c=round(hot, 2),
+                    hot_rise_c=hot if precise else round(hot, 2),
                     rise_limit_c=rise,
-                    j_a_mm2=round(density, 1),
+                    j_a_mm2=density if precise else round(density, 1),
                     j_limit_a_mm2=round(j_max, 1),
                 )
                 for key in ("hot_at", "j_at"):

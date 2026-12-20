@@ -9,10 +9,21 @@ qualifies only if its human layout passes the benchmark's own scoring as if it w
 method's output (the round trip), so every qualified task is solvable under the rules
 methods are held to.
 
-Task kinds:
-  route  placement kept, all tracks/vias removed (locked copper optionally kept)
-  place  all copper removed and unlocked footprints moved to a staging area off-board;
-         locked footprints stay where the designer put them
+A task gives what is truly given and nothing the method should build (task spec 12): the
+board outline, keepouts and rule areas, the design rules, the anchored parts (locked, or
+carrying Edge.Cuts; in place-fixed and joint-fixed also the mechanical interface), antenna
+radiator copper (tuned geometry; kicad_scripts/antenna_rules.py), and copper without a net
+(logos, copper text). Tracks, vias, teardrops, and the copper pours and copper graphics on a
+net are stripped from every task input (pcbnew_ops._given_copper): the method makes its own
+planes, and the scorer charges it for everything it builds.
+
+Task kinds (the inputs prepare builds; joint kinds run on a place input):
+  joint-fixed  the headline task: from the circuit, the outline and the fixed mechanical
+         interface, place and route (the place-fixed input)
+  route  diagnostic for a router alone: placement kept, all copper above removed (locked
+         copper optionally kept)
+  place  diagnostic for a placer alone: copper removed and unlocked footprints moved to a
+         staging area off-board; locked footprints stay where the designer put them
   place-fixed  like place, but the board's mechanical interface (connectors, mounting holes,
          user controls; kicad_scripts/mech_rules.py) also stays at the human pose, locked
 """
@@ -59,9 +70,20 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    it never used, and layers still inside the even stack are forbidden by a rule area. Boards
 #    that keep their layers give the same files as under spec 10 (haslamres aliases their runs); a
 #    prepared task of an earlier spec may be of a changed board, so all must be prepared again
-TASK_SPEC = 11
+# 12: every task starts from the circuit and the outline: the copper pours and copper graphics on a net are
+#    stripped from every task input with the routing (before, every zone stayed and methods could only add more,
+#    so each task kept the human plane layout). Kept as given: rule areas and keepouts, copper without a net or
+#    on a net no pad carries (it connects nothing), footprint copper, and antenna radiator copper
+#    (kicad_scripts/antenna_rules.py; never on a ground or supply rail). The human reference keeps
+#    its pours and qualifies only if they pass as added copper (score v17: added zones judged by their filled
+#    copper, net copper graphics transplanted as routing). Boards with no net-carrying pour or graphic give the
+#    same task files as under spec 11 (haslamres aliases their runs)
+TASK_SPEC = 12
 # Oldest spec each task kind is still valid under.
-MIN_TASK_SPEC = {"route": 11, "place": 11, "joint": 11, "place-fixed": 11, "joint-fixed": 11}
+MIN_TASK_SPEC = {"route": 12, "place": 12, "joint": 12, "place-fixed": 12, "joint-fixed": 12}
+# The headline task kind (reports and summaries lead with it); route and place are diagnostics of the router
+# and the placer alone.
+HEADLINE_KIND = "joint-fixed"
 # The task input each kind starts from (joint = place and route, from the place task's input).
 INPUT_KIND = {"route": "route", "place": "place", "joint": "place",
               "place-fixed": "place-fixed", "joint-fixed": "place-fixed"}
@@ -196,13 +218,17 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
         install_rules(ref, kdir)
         mech = None
         if kind == "route":
-            tools.run_ops("strip-routing", board_path(ref), board_path(kdir),
-                          *(["--keep-locked"] if keep_locked else []))
+            res = tools.run_ops("strip-routing", board_path(ref), board_path(kdir),
+                                *(["--keep-locked"] if keep_locked else []))
         elif kind == "place-fixed":
             href, mech = _fixed_mech(ref, tdir / kind, fixed_overrides)
-            moved = tools.run_ops("strip-placement", board_path(href), board_path(kdir)).get("moved")
+            res = tools.run_ops("strip-placement", board_path(href), board_path(kdir))
+            moved = res.get("moved")
         else:
-            moved = tools.run_ops("strip-placement", board_path(ref), board_path(kdir)).get("moved")
+            res = tools.run_ops("strip-placement", board_path(ref), board_path(kdir))
+            moved = res.get("moved")
+        if res.get("given_copper") is not None:  # the same reference copper for every kind (keep_locked aside)
+            record.setdefault("given_copper", {})[kind] = res["given_copper"]
         st = tools.run_ops("stats", board_path(kdir))
         drc = _drc(board_path(kdir), kdir / "drc.json")
         record["tasks"][kind] = dict(input_stats=_strip_stats(st), input_drc=drc,
