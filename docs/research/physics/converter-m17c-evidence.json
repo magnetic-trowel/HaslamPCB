@@ -1,0 +1,1134 @@
+{
+ "freeze": {
+  "attempts": 256,
+  "baseline": "5a8f1f48",
+  "briefs": [
+   {
+    "brief": "Build a nonisolated buck from 9–15 V to 3.0 V at 1.2 A. Idle at 0.1 W output for 95% of the time, rated for 5%.",
+    "family": "stepdown",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.2,
+     "vin_V": [
+      9,
+      15
+     ],
+     "vout_V": 3.0
+    },
+    "variant": 0
+   },
+   {
+    "brief": "Input varies from 15 V down to 9 V. Need 3000 mV at 1200 mA from a nonisolated buck. Run at 100 mW for 95% of the time and full load otherwise.",
+    "family": "stepdown",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.2,
+     "vin_V": [
+      9,
+      15
+     ],
+     "vout_V": 3.0
+    },
+    "variant": 1
+   },
+   {
+    "brief": "Build a nonisolated boost from 5.5–8.3 V to 12.1 V at 1.1 A. Idle at 0.1 W output for 95% of the time, rated for 5%.",
+    "family": "stepup",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.1,
+     "vin_V": [
+      5.5,
+      8.3
+     ],
+     "vout_V": 12.1
+    },
+    "variant": 0
+   },
+   {
+    "brief": "Input varies from 8.3 V down to 5.5 V. Need 12100 mV at 1100 mA from a nonisolated boost. Run at 100 mW for 95% of the time and full load otherwise.",
+    "family": "stepup",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.1,
+     "vin_V": [
+      5.5,
+      8.3
+     ],
+     "vout_V": 12.1
+    },
+    "variant": 1
+   },
+   {
+    "brief": "Build a nonisolated buck-boost from 8.1–14.9 V to 11.2 V at 1.2 A. Idle at 0.1 W output for 95% of the time, rated for 5%.",
+    "family": "transition",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.2,
+     "vin_V": [
+      8.1,
+      14.9
+     ],
+     "vout_V": 11.2
+    },
+    "variant": 0
+   },
+   {
+    "brief": "Input varies from 14.9 V down to 8.1 V. Need 11200 mV at 1200 mA from a nonisolated buck-boost. Run at 100 mW for 95% of the time and full load otherwise.",
+    "family": "transition",
+    "scenario": {
+     "idle_W": 0.1,
+     "idle_fraction": 0.95,
+     "rated_A": 1.2,
+     "vin_V": [
+      8.1,
+      14.9
+     ],
+     "vout_V": 11.2
+    },
+    "variant": 1
+   },
+   {
+    "brief": "Convert 9–19 V to 6 at 1 A.",
+    "family": "units"
+   },
+   {
+    "brief": "One output must be both 2.8 V and 6 V simultaneously.",
+    "family": "conflict"
+   },
+   {
+    "brief": "Use a TPS61088 boost alone to convert 15–18 V to 4 V at 1 A.",
+    "family": "mandatory"
+   },
+   {
+    "brief": "Convert 10–14 V to 4 V at 1 A. Use only a ceramic leadless chip carrier controller.",
+    "family": "package"
+   }
+  ],
+  "buck_per_seed": 112,
+  "host_factor": 1303,
+  "seconds": {
+   "boost": 150,
+   "crossing": 180
+  },
+  "seeds": [
+   1738811,
+   1738829
+  ],
+  "spice_node_pF": 20,
+  "workers": 4
+ },
+ "buck": {
+  "stepdown-1738811": {
+   "routed": 112,
+   "eligible": 111,
+   "old": "b00032",
+   "new": "b00106",
+   "shift": {
+    "n": 111,
+    "median": 0.008563089655334463,
+    "p95": 0.011434121835595633,
+    "maximum": 0.011476108402906814
+   },
+   "model_comparison": {
+    "n": 111,
+    "pairs": 6105,
+    "matches": {
+     "0": 5442,
+     "1": 5262,
+     "2": 6105,
+     "3": 6105,
+     "4": 6105,
+     "5": 6105,
+     "6": 6105
+    },
+    "front": 32,
+    "recalled": 32,
+    "extras": 0,
+    "misses": [],
+    "regrets": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "direct_comparison": {
+    "n": 10,
+    "pairs": 45,
+    "matches": {
+     "0": 45,
+     "1": 45,
+     "2": 45,
+     "3": 45,
+     "4": 45,
+     "5": 45,
+     "6": 45
+    },
+    "front": 7,
+    "recalled": 7,
+    "extras": 0,
+    "misses": [],
+    "regrets": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error_W": {
+    "n": 10,
+    "median": 6.475932290417319e-11,
+    "p95": 3.7845152150994807e-10,
+    "maximum": 4.306289838607036e-10
+   },
+   "direct_clock": {
+    "wall_s": 342.77741780004,
+    "peak_RSS_MiB": 1001.3125,
+    "samples": 3059
+   },
+   "screen_clock": {
+    "wall_s": 348.5084277000278,
+    "peak_RSS_MiB": 1280.765625,
+    "samples": 3166
+   },
+   "old_cost_W": 0.0014326444519016518
+  },
+  "stepdown-1738829": {
+   "routed": 112,
+   "eligible": 110,
+   "old": "b00056",
+   "new": "b00010",
+   "shift": {
+    "n": 110,
+    "median": 0.008542171626499846,
+    "p95": 0.011425993940793137,
+    "maximum": 0.011441944485750824
+   },
+   "model_comparison": {
+    "n": 110,
+    "pairs": 5995,
+    "matches": {
+     "0": 5300,
+     "1": 5209,
+     "2": 5995,
+     "3": 5995,
+     "4": 5995,
+     "5": 5995,
+     "6": 5995
+    },
+    "front": 27,
+    "recalled": 27,
+    "extras": 2,
+    "misses": [],
+    "regrets": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "direct_comparison": {
+    "n": 10,
+    "pairs": 45,
+    "matches": {
+     "0": 45,
+     "1": 45,
+     "2": 45,
+     "3": 45,
+     "4": 45,
+     "5": 45,
+     "6": 45
+    },
+    "front": 7,
+    "recalled": 7,
+    "extras": 0,
+    "misses": [],
+    "regrets": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "error_W": {
+    "n": 10,
+    "median": 3.759377704970479e-11,
+    "p95": 3.6526541097314774e-10,
+    "maximum": 4.3776806485373854e-10
+   },
+   "direct_clock": {
+    "wall_s": 290.15291280008387,
+    "peak_RSS_MiB": 756.50390625,
+    "samples": 2484
+   },
+   "screen_clock": {
+    "wall_s": 696.1159908999689,
+    "peak_RSS_MiB": 1297.1875,
+    "samples": 6038
+   },
+   "old_cost_W": 0.0016051861292718794
+  }
+ },
+ "stage": {
+  "campaigns": {
+   "boost-1738811-portfolio": {
+    "first_ranked_file_s": 14.285109996795654,
+    "records": 68,
+    "ledger_status": {
+     "extracted": 32,
+     "routing_failure": 2
+    },
+    "clock": {
+     "wall_s": 213.34872899996117,
+     "peak_RSS_MiB": 2297.07421875,
+     "samples": 1926
+    },
+    "attempts": 34,
+    "routed": 36,
+    "ranked": 67,
+    "front": 37,
+    "first_nonempty_round_s": 149.19998599996325,
+    "layouts": 31,
+    "controllers": {
+     "TPS61088": 28,
+     "TPS55340": 39
+    }
+   },
+   "crossing-1738811-portfolio": {
+    "first_ranked_file_s": 32.06148552894592,
+    "records": 38,
+    "ledger_status": {
+     "extracted": 21,
+     "routing_failure": 3
+    },
+    "clock": {
+     "wall_s": 244.12915569997858,
+     "peak_RSS_MiB": 2143.3046875,
+     "samples": 2155
+    },
+    "attempts": 24,
+    "routed": 22,
+    "ranked": 36,
+    "front": 36,
+    "first_nonempty_round_s": 178.36597390007228,
+    "layouts": 21,
+    "controllers": {
+     "LTC3119": 36
+    }
+   },
+   "boost-1738829-portfolio": {
+    "first_ranked_file_s": 18.37808847427368,
+    "records": 63,
+    "ledger_status": {
+     "extracted": 27,
+     "routing_failure": 2
+    },
+    "clock": {
+     "wall_s": 553.0388609999791,
+     "peak_RSS_MiB": 1773.7890625,
+     "samples": 4766
+    },
+    "attempts": 29,
+    "routed": 30,
+    "ranked": 63,
+    "front": 54,
+    "first_nonempty_round_s": 148.11557879997417,
+    "layouts": 27,
+    "controllers": {
+     "TPS61088": 26,
+     "TPS55340": 37
+    }
+   },
+   "crossing-1738829-portfolio": {
+    "first_ranked_file_s": 18.94191813468933,
+    "records": 33,
+    "ledger_status": {
+     "extracted": 17,
+     "routing_failure": 3
+    },
+    "clock": {
+     "wall_s": 215.46917019993998,
+     "peak_RSS_MiB": 2130.62890625,
+     "samples": 1876
+    },
+    "attempts": 20,
+    "routed": 21,
+    "ranked": 30,
+    "front": 30,
+    "first_nonempty_round_s": 178.05555799999274,
+    "layouts": 14,
+    "controllers": {
+     "LTC3119": 30
+    }
+   }
+  },
+  "planned": 92,
+  "completed": 92,
+  "failures": [],
+  "audit_clock": {
+   "batches": [
+    {
+     "name": "boost-1738811-portfolio",
+     "counts": {
+      "ok": 31
+     },
+     "wall_s": 196.27624579996336,
+     "peak_RSS_MiB": 778.6953125,
+     "samples": 1650
+    },
+    {
+     "name": "crossing-1738811-portfolio",
+     "counts": {
+      "ok": 20
+     },
+     "wall_s": 132.16869510000106,
+     "peak_RSS_MiB": 1076.52734375,
+     "samples": 1135
+    },
+    {
+     "name": "boost-1738829-portfolio",
+     "counts": {
+      "ok": 27
+     },
+     "wall_s": 163.2662487999769,
+     "peak_RSS_MiB": 713.171875,
+     "samples": 1409
+    },
+    {
+     "name": "crossing-1738829-portfolio",
+     "counts": {
+      "ok": 14
+     },
+     "wall_s": 39.636522700078785,
+     "peak_RSS_MiB": 936.36328125,
+     "samples": 358
+    }
+   ],
+   "wall_s": 531.3477124000201,
+   "peak_RSS_MiB": 1076.52734375
+  },
+  "controllers": {
+   "TPS55340": 32,
+   "TPS61088": 26,
+   "LTC3119": 34
+  },
+  "stacks": {
+   "standard": 36,
+   "heavy": 36,
+   "thin": 20
+  },
+  "modes": {
+   "dcm": 36,
+   "boost": 161,
+   "crossing": 11,
+   "buck": 12
+  },
+  "traces": 220,
+  "corners": 110,
+  "residual_W": 1.981629412699335e-12,
+  "timings": {
+   "fast_s": {
+    "n": 92,
+    "median": 0.2951130499714054,
+    "p95": 0.575405300030252,
+    "maximum": 0.9366535000735894
+   },
+   "full_s": {
+    "n": 92,
+    "median": 1.0164984500734136,
+    "p95": 2.6499246050138034,
+    "maximum": 10.2227741999086
+   },
+   "spice_s": {
+    "n": 92,
+    "median": 0.9849901500274427,
+    "p95": 17.678018679941314,
+    "maximum": 33.71457419998478
+   },
+   "setup_s": {
+    "n": 92,
+    "median": 4.433753300050739,
+    "p95": 9.678493585047544,
+    "maximum": 11.83104960003402
+   }
+  },
+  "with_setup_ratio": 1.1765429239287928,
+  "speed_ratio": 3.954575555888655,
+  "cycle_error": {
+   "n": 110,
+   "median": 1.7724532952456684e-10,
+   "p95": 3.161479589230964e-09,
+   "maximum": 1.2222497125513598e-08
+  },
+  "closure_W": {
+   "n": 220,
+   "median": 5.36686049046331e-06,
+   "p95": 0.0028903949643981335,
+   "maximum": 0.0035888302533128563
+  },
+  "fast": {
+   "loss_W": {
+    "n": 220,
+    "median": 3.1393070521607003e-10,
+    "p95": 2.2233220095535508e-08,
+    "maximum": 2.2376353125963533e-07
+   },
+   "ripple_V": {
+    "n": 220,
+    "median": 7.922551503725117e-13,
+    "p95": 2.6625759375065133e-10,
+    "maximum": 3.5383553864676287e-09
+   },
+   "max_C": {
+    "n": 220,
+    "median": 7.642201893531819e-08,
+    "p95": 5.695360537671944e-06,
+    "maximum": 4.370029589040314e-05
+   },
+   "peak_A": {
+    "n": 220,
+    "median": 2.8346214264729497e-12,
+    "p95": 1.8525633693755547e-09,
+    "maximum": 1.9662286465660372e-08
+   },
+   "min_A": {
+    "n": 220,
+    "median": 2.121886000239215e-12,
+    "p95": 1.807343741333511e-09,
+    "maximum": 1.9447429444596764e-08
+   },
+   "conduction_W": {
+    "n": 220,
+    "median": 1.396951998522411e-11,
+    "p95": 9.844479031961808e-09,
+    "maximum": 1.0488175061773575e-07
+   },
+   "estimated_W": {
+    "n": 220,
+    "median": 3.13930218626135e-10,
+    "p95": 2.2233229615697944e-08,
+    "maximum": 2.237617087175181e-07
+   }
+  },
+  "spice": {
+   "output_V": {
+    "n": 220,
+    "median": 3.875599929870077e-08,
+    "p95": 3.529405469988586e-05,
+    "maximum": 7.515618371911614e-05
+   },
+   "ripple_V": {
+    "n": 220,
+    "median": 1.5824049626189662e-08,
+    "p95": 1.905959411212519e-05,
+    "maximum": 3.557971492540446e-05
+   },
+   "peak_A": {
+    "n": 220,
+    "median": 6.59397052515942e-07,
+    "p95": 0.002544730241757836,
+    "maximum": 0.0026255617142191268
+   },
+   "min_A": {
+    "n": 220,
+    "median": 5.78441634591087e-07,
+    "p95": 0.0031131090703775412,
+    "maximum": 0.003113922014121018
+   },
+   "conduction_W": {
+    "n": 220,
+    "median": 2.0422653281004788e-07,
+    "p95": 9.860027535566563e-05,
+    "maximum": 0.00012180081292797107
+   }
+  },
+  "convergence": {
+   "output_V": {
+    "n": 60,
+    "median": 8.966325459880409e-09,
+    "p95": 3.244831061621767e-08,
+    "maximum": 2.1804302363648276e-07
+   },
+   "ripple_V": {
+    "n": 60,
+    "median": 6.537140606610592e-09,
+    "p95": 1.0997041934857062e-07,
+    "maximum": 7.386791001096071e-07
+   },
+   "peak_A": {
+    "n": 60,
+    "median": 2.558274059261123e-08,
+    "p95": 9.660461113614182e-07,
+    "maximum": 1.3914584910956762e-06
+   },
+   "min_A": {
+    "n": 60,
+    "median": 3.2221423043599096e-08,
+    "p95": 1.0455473779313883e-06,
+    "maximum": 1.5418072090156443e-06
+   },
+   "conduction_W": {
+    "n": 60,
+    "median": 2.0166582936909094e-07,
+    "p95": 5.592581583866576e-07,
+    "maximum": 7.873668033319889e-07
+   }
+  },
+  "rails": {
+   "boost": {
+    "fast": {
+     "n": 58,
+     "pairs": 1653,
+     "matches": {
+      "0": 1653,
+      "1": 1653,
+      "2": 1653
+     },
+     "front": 5,
+     "recalled": 5,
+     "extras": 0,
+     "misses": [],
+     "regrets": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "spice": {
+     "n": 58,
+     "pairs": 1653,
+     "matches": {
+      "0": 1653,
+      "1": 1653,
+      "2": 1653
+     },
+     "front": 2,
+     "recalled": 2,
+     "extras": 0,
+     "misses": [],
+     "regrets": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "best_low_line": "boost-1738811-portfolio/g00022-1b9560a25c99",
+    "energy": {
+     "output_W": 0.7605000000000006,
+     "loss_W": 0.050259770850711816,
+     "efficiency": 0.9380090469980087,
+     "idle_efficiency": 0.7485360043064491,
+     "active_efficiency": 0.9731732218175178,
+     "idle_loss_W": 0.03359410826557945,
+     "active_loss_W": 0.3669073599682265
+    }
+   },
+   "crossing": {
+    "fast": {
+     "n": 34,
+     "pairs": 561,
+     "matches": {
+      "0": 561,
+      "1": 561,
+      "2": 561
+     },
+     "front": 7,
+     "recalled": 7,
+     "extras": 0,
+     "misses": [],
+     "regrets": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "spice": {
+     "n": 34,
+     "pairs": 561,
+     "matches": {
+      "0": 561,
+      "1": 561,
+      "2": 561
+     },
+     "front": 4,
+     "recalled": 4,
+     "extras": 0,
+     "misses": [],
+     "regrets": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "best_low_line": "crossing-1738811-portfolio/g00003-fbd0944b6527",
+    "energy": {
+     "output_W": 0.7670000000000006,
+     "loss_W": 0.09092504208233504,
+     "efficiency": 0.894017498473242,
+     "idle_efficiency": 0.5939182303082122,
+     "active_efficiency": 0.962791596515562,
+     "idle_loss_W": 0.06837334652634805,
+     "active_loss_W": 0.5194072576460873
+    }
+   }
+  }
+ },
+ "sources": {
+  "tps62932": "https://www.ti.com/lit/ds/symlink/tps62932.pdf",
+  "tps62933": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+  "tps61088": "https://www.ti.com/lit/ds/symlink/tps61088.pdf",
+  "tps55340": "https://www.ti.com/lit/ds/symlink/tps55340.pdf",
+  "ltc3119": "https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf"
+ },
+ "vendor_scope": "TPS62932 500 kHz 20 pF node, 180-320 us except 15 V short retry 120-260 us. Pulse timing only.",
+ "primary_failures": "15 V stopped at 275.5 us, 2.5 ns step timed out at 900 s.",
+ "unique_copper": 313,
+ "delay_s": 3.207879600769604e-08,
+ "thresholds_A": {
+  "TPS62932DRLR": 0.53,
+  "TPS62933DRLR": 0.75
+ },
+ "vendor": {
+  "points": [
+   {
+    "step": "5n",
+    "tol": ".003",
+    "retries": [],
+    "vin": 12.0,
+    "vo": 3.0,
+    "L": 5.263999999999999e-06,
+    "fs": 500000.0,
+    "current": 0.03333333333333333,
+    "obs": {
+     "current_pulses": 12,
+     "mean_V": 3.011565893666428,
+     "ripple_V": 0.011759269259159932,
+     "peak_A": 0.5797938225544024,
+     "mean_A": 0.03250272358664488,
+     "cycles": 60,
+     "pin_W": 0.10281680055642925,
+     "drift_V": -7.160364127800634e-05
+    },
+    "prior": {
+     "mode": "skip",
+     "frequency_Hz": 94199.80406440754,
+     "min_A": 0.0,
+     "peak_A": 0.55,
+     "rms2": 0.012222222222222223,
+     "group_Hz": 94199.80406440754,
+     "quiet_s": 9.328977777777779e-06
+    },
+    "updated": {
+     "mode": "skip",
+     "frequency_Hz": 83309.08821996434,
+     "min_A": 0.0,
+     "peak_A": 0.5848459658186292,
+     "rms2": 0.012996577018191761,
+     "group_Hz": 83309.08821996434,
+     "quiet_s": 1.0635212683908022e-05,
+     "active_fraction": 0.16661817643992866,
+     "threshold_A": 0.5848459658186292
+    },
+    "observed": {
+     "peak_A": 0.5797938225544024,
+     "frequency_Hz": 85714.28571428572
+    }
+   },
+   {
+    "step": "5n",
+    "tol": ".003",
+    "retries": [],
+    "vin": 9.0,
+    "vo": 3.0,
+    "L": 5.263999999999999e-06,
+    "fs": 500000.0,
+    "current": 0.03333333333333333,
+    "obs": {
+     "current_pulses": 10,
+     "mean_V": 3.0126695271986605,
+     "ripple_V": 0.022056504067655247,
+     "peak_A": 0.5610264430628842,
+     "mean_A": 0.028640393346534086,
+     "cycles": 150,
+     "pin_W": 0.09002713053461173,
+     "drift_V": -0.0018680271735291853
+    },
+    "prior": {
+     "mode": "skip",
+     "frequency_Hz": 83733.15916836227,
+     "min_A": 0.0,
+     "peak_A": 0.55,
+     "rms2": 0.012222222222222223,
+     "group_Hz": 83733.15916836227,
+     "quiet_s": 1.04951e-05
+    },
+    "updated": {
+     "mode": "skip",
+     "frequency_Hz": 78908.7093039251,
+     "min_A": 0.0,
+     "peak_A": 0.5665639772124196,
+     "rms2": 0.012590310604720434,
+     "group_Hz": 78908.7093039251,
+     "quiet_s": 1.118167595802424e-05,
+     "active_fraction": 0.1578174186078502,
+     "threshold_A": 0.5665639772124196
+    },
+    "observed": {
+     "peak_A": 0.5610264430628842,
+     "frequency_Hz": 71428.57142857143
+    }
+   },
+   {
+    "window_us": [
+     120,
+     260
+    ],
+    "step": "5n",
+    "tol": ".003",
+    "retries": [],
+    "vin": 15.0,
+    "vo": 3.0,
+    "L": 5.263999999999999e-06,
+    "fs": 500000.0,
+    "current": 0.03333333333333333,
+    "obs": {
+     "current_pulses": 12,
+     "mean_V": 3.011492379098293,
+     "ripple_V": 0.009954507158222992,
+     "peak_A": 0.599358163247741,
+     "mean_A": 0.032480072561597385,
+     "cycles": 12,
+     "pin_W": 0.10331326822701961,
+     "drift_V": -7.11219518771955e-05
+    },
+    "prior": {
+     "mode": "skip",
+     "frequency_Hz": 100479.79100203472,
+     "min_A": 0.0,
+     "peak_A": 0.55,
+     "rms2": 0.012222222222222223,
+     "group_Hz": 100479.79100203472,
+     "quiet_s": 8.745916666666667e-06
+    },
+    "updated": {
+     "mode": "skip",
+     "frequency_Hz": 83557.45156479573,
+     "min_A": 0.0,
+     "peak_A": 0.603127954424839,
+     "rms2": 0.01340284343166309,
+     "group_Hz": 83557.45156479573,
+     "quiet_s": 1.0644952890840776e-05,
+     "active_fraction": 0.16711490312959146,
+     "threshold_A": 0.603127954424839
+    },
+    "observed": {
+     "peak_A": 0.599358163247741,
+     "frequency_Hz": 85714.28571428572
+    }
+   }
+  ],
+  "mean_absolute_error": {
+   "prior": {
+    "peak_A": 0.03005947628834249,
+    "frequency_Hz": 11851.870459220547
+   },
+   "updated": {
+    "peak_A": 0.004786489530286746,
+    "frequency_Hz": 4014.05650638835
+   }
+  }
+ },
+ "release": false,
+ "confirmation_errors": {
+  "n": 12,
+  "median": 2.04404306813899e-08,
+  "p95": 9.319069039781521e-08,
+  "maximum": 1.1598074134422376e-07
+ },
+ "winners": {
+  "stepdown": {
+   "folder": "stepdown-1738811",
+   "id": "b00106",
+   "board": "b00106.kicad_pcb",
+   "sha": "6b42eafedc24f2d59784ee9bba891c725cff7a59af206d68f29abe2b4a4cab5c",
+   "layout": "b00106",
+   "stack": "heavy",
+   "controller": "TPS62933DRLR",
+   "metrics": {
+    "loss_W": 0.32167278750771927,
+    "ripple_V": 0.009884150242351248,
+    "max_C": 53.20905308543695,
+    "headroom_A": 1.9905051933682887,
+    "peak_A": 1.8468246847648473,
+    "copper_W": 0.03918717008491736,
+    "cu_C": 33.82226402313704,
+    "regulation_V": 0.05748439341694844,
+    "efficiency": 0.9165070134667748,
+    "sense_mm": 8.200000000000003,
+    "area_mm2": 1239.54,
+    "cycle_loss_W": 0.02196376298783879,
+    "cycle_high_W": 0.03543960571541881,
+    "cycle_low_W": 0.017561951740612036,
+    "cycle_efficiency": 0.9260389120650446
+   },
+   "tradeoff": {
+    "screen_leader": "stepdown-1738811/b00106",
+    "rated_leader": "stepdown-1738811/b00032",
+    "upper_leader": "stepdown-1738811/b00106",
+    "n": 20,
+    "gain_W": 0.001432644772812259,
+    "rated_cost_W": 0.014971384805836097,
+    "upper_cost_W": 0.0,
+    "loss_W_inversions": 28,
+    "cycle_high_W_inversions": 12
+   },
+   "point": {
+    "vin_V": 15.0,
+    "stress": "adapt4",
+    "states": [
+     {
+      "power_W": 0.1,
+      "fraction": 0.95,
+      "mode": "skip",
+      "frequency_Hz": 42622.57114947015,
+      "min_A": 0.0,
+      "peak_A": 0.8187402771593486,
+      "rms2": 0.018194228381318858,
+      "group_Hz": 42622.57114947015,
+      "quiet_s": 2.155135347046536e-05,
+      "active_fraction": 0.09471682477660033,
+      "threshold_A": 0.8187402771593486,
+      "bounds_W": [
+       0.0031358613360309233,
+       0.006189603802581911,
+       0.014891157237692982
+      ]
+     },
+     {
+      "power_W": 3.5999999999999996,
+      "fraction": 0.050000000000000044,
+      "mode": "CCM",
+      "frequency_Hz": 450000.0,
+      "min_A": 0.5579560250236297,
+      "bounds_W": [
+       0.2916576694276529,
+       0.3216727875077192,
+       0.4258601267922092
+      ]
+     }
+    ],
+    "loss_W": 0.02196376298783879,
+    "low_W": 0.017561951740612036,
+    "high_W": 0.03543960571541881,
+    "output_W": 0.27500000000000013,
+    "efficiency": 0.9260389120650446,
+    "idle_efficiency": 0.9417117723304717,
+    "active_efficiency": 0.9179756178199286,
+    "idle_mode": "skip",
+    "min_A": 0.0
+   }
+  },
+  "boost": {
+   "folder": "boost-1738811-portfolio",
+   "id": "g00022-1b9560a25c99",
+   "board": "g00022-1b9560a25c99.kicad_pcb",
+   "sha": "10886e8c5a359967dd09b3ce0cafdf771c0ec164587516f835a83038aec91940",
+   "layout": "g00022",
+   "stack": "heavy",
+   "controller": "TPS61088",
+   "metrics": {
+    "loss_W": 0.4111648544255675,
+    "ripple_V": 0.10973884550972812,
+    "max_C": 39.130286778663184,
+    "headroom_A": 4.238737086745924,
+    "efficiency": 0.9700342602987564,
+    "copper_W": 0.052746931362644564,
+    "area_mm2": 1098.8000000000002,
+    "regulation_V": 2.149391775674303e-13,
+    "startup_V": 3.332666569377807e-07,
+    "emi_J": 1.116565057228139e-08,
+    "signal_mm": 139.70000000000002,
+    "steps": 45,
+    "internal_mm": 42.411307616881025,
+    "noise_V": 0.0007682330394146683,
+    "phase_deg": 73.87912168448565,
+    "aux_W": 0.0018012899372237563,
+    "harmonics_V": 0.0010148587281446086,
+    "susceptibility_V_V": 1.4230742932696104e-05,
+    "clock_V": 0.0007662470989765406,
+    "magnetic_V": 0.00040258612097831116,
+    "ground_V": 0.0007311413348750633,
+    "electric_V": 7.619474452637383e-05,
+    "edge_shift_s": 2.8935317241253324e-09,
+    "duty_span": 0.002084973983275784,
+    "clip_fraction": 0.0,
+    "cycle_loss_W": 0.06076479110232674,
+    "cycle_high_W": 0.12375254356529401,
+    "cycle_low_W": 0.03916223180810116,
+    "cycle_efficiency": 0.9260107193676641
+   },
+   "tradeoff": {
+    "screen_leader": "boost-1738811-portfolio/g00022-1b9560a25c99",
+    "rated_leader": "boost-1738811-portfolio/g00022-1b9560a25c99",
+    "upper_leader": "boost-1738811-portfolio/g00022-1b9560a25c99",
+    "n": 130,
+    "gain_W": 0.0,
+    "rated_cost_W": 0.0,
+    "upper_cost_W": 0.0,
+    "loss_W_inversions": 288,
+    "cycle_high_W_inversions": 1679
+   },
+   "point": {
+    "vin_V": 5.5,
+    "stress": 1.25,
+    "states": [
+     {
+      "power_W": 0.1,
+      "fraction": 0.95,
+      "mode": "boost",
+      "min_A": -0.5021807286408385,
+      "base_W": 0.024543245652926104,
+      "frequency_Hz": 360000.0,
+      "bounds_W": [
+       0.02132129327783427,
+       0.041411562234788375,
+       0.1028194189664224
+      ]
+     },
+     {
+      "power_W": 13.31,
+      "fraction": 0.050000000000000044,
+      "mode": "boost",
+      "min_A": 1.9495439374011567,
+      "base_W": 0.41116450894427176,
+      "frequency_Hz": 360000.0,
+      "bounds_W": [
+       0.37814006388317184,
+       0.42847613958555547,
+       0.5214819109438544
+      ]
+     }
+    ],
+    "loss_W": 0.06076479110232674,
+    "low_W": 0.03916223180810116,
+    "high_W": 0.12375254356529401,
+    "output_W": 0.7605000000000006,
+    "efficiency": 0.9260107193676641,
+    "idle_efficiency": 0.7071557545907601,
+    "active_efficiency": 0.9688119602762231,
+    "idle_mode": "boost",
+    "min_A": -0.5021807286408385
+   }
+  },
+  "crossing": {
+   "folder": "crossing-1738829-portfolio",
+   "id": "g00012-e0a50bc4adb5",
+   "board": "g00012-e0a50bc4adb5.kicad_pcb",
+   "sha": "da4be6f2e106148b08bbc9795279b7e7f36752d1f14dc1ed19014e9c427358db",
+   "layout": "g00012",
+   "stack": "heavy",
+   "controller": "LTC3119",
+   "metrics": {
+    "loss_W": 0.5235446583058712,
+    "ripple_V": 0.03635332511754186,
+    "max_C": 43.37848204507875,
+    "headroom_A": 3.7832091413446367,
+    "efficiency": 0.9625063212015831,
+    "copper_W": 0.09979624319021706,
+    "area_mm2": 1219.4599999999998,
+    "regulation_V": 1.438849039914203e-13,
+    "startup_V": 0.011056610517350407,
+    "emi_J": 1.6734333709254383e-08,
+    "signal_mm": 206.00403570161075,
+    "steps": 91,
+    "internal_mm": 64.12438015815141,
+    "noise_V": 0.0004354251177087152,
+    "phase_deg": 68.7282511843235,
+    "aux_W": 0.0024006689593681265,
+    "harmonics_V": 0.0012019907643585628,
+    "susceptibility_V_V": 3.5357558933994764e-05,
+    "clock_V": 0.00042622239922540043,
+    "magnetic_V": 0.00047297686584401937,
+    "ground_V": 2.5382553834033605e-05,
+    "electric_V": 0.00015870641352734344,
+    "edge_shift_s": 7.896688596870926e-09,
+    "duty_span": 0.00533958842972071,
+    "clip_fraction": 0.0,
+    "cycle_loss_W": 0.13657449581960612,
+    "cycle_high_W": 0.23079101103155708,
+    "cycle_low_W": 0.07292294807307222,
+    "cycle_efficiency": 0.8488508734459982
+   },
+   "tradeoff": {
+    "screen_leader": "crossing-1738829-portfolio/g00012-e0a50bc4adb5",
+    "rated_leader": "crossing-1738811-portfolio/g00016-5fa5e2ec0e93",
+    "upper_leader": "crossing-1738829-portfolio/g00012-e0a50bc4adb5",
+    "n": 66,
+    "gain_W": 0.010786443781433425,
+    "rated_cost_W": 0.022359342978490404,
+    "upper_cost_W": 0.0,
+    "loss_W_inversions": 614,
+    "cycle_high_W_inversions": 15
+   },
+   "point": {
+    "vin_V": 14.9,
+    "stress": 1.0,
+    "states": [
+     {
+      "power_W": 0.1,
+      "fraction": 0.95,
+      "mode": "buck",
+      "min_A": -0.22310024930720607,
+      "base_W": 0.015667954033216143,
+      "frequency_Hz": 400000,
+      "bounds_W": [
+       0.061565926836310354,
+       0.1257352481805566,
+       0.21895470467419112
+      ]
+     },
+     {
+      "power_W": 13.44,
+      "fraction": 0.050000000000000044,
+      "mode": "buck",
+      "min_A": 0.9651094432479865,
+      "base_W": 0.23243952989630967,
+      "frequency_Hz": 400000,
+      "bounds_W": [
+       0.2584505048505599,
+       0.34252020096154745,
+       0.4556808318215103
+      ]
+     }
+    ],
+    "loss_W": 0.13657449581960612,
+    "low_W": 0.07141015573702283,
+    "high_W": 0.23079101103155708,
+    "output_W": 0.7670000000000006,
+    "efficiency": 0.8488508734459982,
+    "idle_efficiency": 0.44299683282078306,
+    "active_efficiency": 0.97514821701929,
+    "idle_mode": "buck",
+    "min_A": -0.22310024930720607
+   }
+  }
+ }
+}

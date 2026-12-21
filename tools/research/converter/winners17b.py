@@ -58,16 +58,18 @@ def library(root,rail):
                 point=min(points,key=lambda p:p['efficiency']))
 
 
-def render(root):
+def render(root,version='M17b'):
     import buck16b
     from study17b import verify
+    if version=='M17c':
+        from study17c import verify
     specs = verify(root)['briefs'][0:6:2]
     winners = {}
     im = Image.new('RGB',(S*3790,S*1400),BG)
     d = ImageDraw.Draw(im)
     def text(x,y,t,size,color=INK,bold=False):
         d.text((x*S,y*S),t,fill=color,font=font(size,bold),anchor='lm')
-    text(45,48,'HaslamPCB    /    M17b      ·      Best estimated cycle efficiency',40,INK,True)
+    text(45,48,'HaslamPCB    /    '+version+'      ·      Best estimated cycle efficiency',40,INK,True)
     text(1700,48,'95% at 0.1 W     /     5% at full load',34,SUB)
     for x,col,label in [(2700,TOP,'Top copper'),(3010,BOT,'Bottom copper'),(3400,BODY_COLOR,'Components')]:
         d.rectangle((S*x,34*S,S*(x+32),62*S),fill=col)

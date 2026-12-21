@@ -12,7 +12,7 @@ def run(root,budget=24):
     for seed in verify(root)['seeds']:
         d = root/f'stepdown-{seed}'
         if not (d/'timing.json').exists():
-            result,clock = timed(lambda:search(root/'research/0',d,seed=seed,budget=budget))
+            result,clock = timed(lambda:search(root/'research/0',d,seed=seed,budget=budget,light_load="M17b"))
             save(d/'timing.json',clock)
             print(seed,len(result['ranked']),len(result['front']),clock)
 

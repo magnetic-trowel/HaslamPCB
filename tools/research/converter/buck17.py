@@ -17,18 +17,22 @@ from problem14 import plan,Problem
 from study17 import verify as frozen
 
 
-def bench(text,blob,vin,long=False):
+def bench(text,blob,vin,long=False,*,short=False):
     with tempfile.TemporaryDirectory() as folder:
         d = Path(folder)
         (d/'vendor.lib').write_bytes(blob)
         (d/'.spiceinit').write_text('set ngbehavior=ps\n')
         text = text.replace('320u 0 2.5n','650u 0 2.5n' if long else '320u 0 5n').replace('v(sw)\n','v(sw) i(v1)\n')
+        if short:
+            text = text.replace('320u 0','260u 0')
         (d/'test.cir').write_text(text)
         subprocess.run([os.environ['NGSPICE'],'-b','-o','test.log','test.cir'],cwd=d,
                        capture_output=True,timeout=900,check=True)
         t,v,i,s,current = np.loadtxt(d/'wave.dat').T
-        require(t[-1]>(649e-6 if long else 319e-6),'incomplete vendor run '+(d/'test.log').read_text()[-380:])
+        require(t[-1]>(649e-6 if long else 259e-6 if short else 319e-6),'incomplete vendor run '+(d/'test.log').read_text()[-380:])
     times = np.linspace(.00045,.00065,100001) if long else np.linspace(.00018,.00032,100001)
+    if short:
+        times = np.linspace(.00012,.00026,100001)
     v,i,s,current = [np.interp(times,t,x) for x in (v,i,s,current)]
     edges = np.where((s[:-1]<vin/2)&(s[1:]>=vin/2))[0]
     threshold = (i.min()+i.max())/2

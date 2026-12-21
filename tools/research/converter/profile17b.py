@@ -116,8 +116,9 @@ def evaluate(m,f,rows,samples=None,*,ideal=False,direct=False):
         base = r['loss_W']+r.get('host_W',0)+aux.get((v,s),0)
         fs = r['frequency_Hz']
         swing = {'buck':v,'crossing':(v*v+m['vo']**2)**.5}.get(r['mode'],m['vo'])
+        from light17c import stage
         return dict(mode='skip' if r.get('pulse_skipping') else r['mode'],min_A=r['min_A'],base_W=base,frequency_Hz=fs,
-                    bounds_W=losses(base,v,fs,swing,r['peak_A']-r['min_A'],r['edge_W'],m.get('loss_model')))
+                    bounds_W=losses(base,v,fs,swing,r['peak_A']-r['min_A'],r['edge_W'],stage(m,v)))
     lines = sorted(set(r['vin'] for r in rows if r['current_A']==m['io']))
     return annotated(aggregate(m['profile'],lines,[1.,1.25],solve),m)
 
@@ -156,7 +157,8 @@ def buck(model,rows):
             z = losses(base,v,fs,v,row['ripple_A'],0.,model.get('loss_model'))
             return dict(mode='CCM',frequency_Hz=fs,min_A=rated-row['ripple_A']/2,
                         bounds_W=[max(0.,base+t-z[1]) for t in z])
-        x = packets(v,vo,coil['H'],fs,p/vo,model.get('peak_floor_A',.55),model.get('burst_count',1))
+        from light17c import adjust
+        x,model_losses = adjust(model,v,vo,coil['H'],fs,p/vo)
         duty = vo/v
         path = row['copper_W']/(rated**2+row['ripple_A']**2/12)
         ohm = path+coil['dcr_ohm']+.001*(channel[0]*duty+channel[1]*(1-duty))
@@ -164,12 +166,14 @@ def buck(model,rows):
         base = ohm*x['rms2']+edge+vo**2/(app['cases'][0].upper_ohm+app['cases'][0].lower_ohm)
         if x['mode']=='burst':
             base += x['group_Hz']*model.get('wake_nJ',0)*1e-9
-        return dict(x,bounds_W=losses(base,v,x['frequency_Hz'],v,x['peak_A']-x['min_A'],edge,model.get('loss_model')))
+        return dict(x,bounds_W=losses(base,v,x['frequency_Hz'],v,x['peak_A']-x['min_A'],edge,model_losses))
     result = aggregate(model['profile'],sorted({v for v,s in table}),sorted({s for v,s in table}),state)
     return annotated(result,model)
 
 
 def annotated(result,m):
+    if m.get('light_load')=='M17c':
+        result['light_load'] = 'M17c'
     if 'profile_basis' in m:
         result['inputs'] = {k:m[k] for k in ('profile_basis','loss_model','reverse_limit_A',
                             'peak_floor_A','burst_count','wake_nJ') if k in m}
@@ -178,7 +182,7 @@ def annotated(result,m):
 
 def describe(duty):
     point = min(duty['points'],key=lambda x:x['efficiency'])
-    return dict(worst_point=point,default_priors=PRIORS,overrides=duty.get('inputs',{}),uncertainty='Sensitivity scenarios, not a statistical bound',
+    return dict(worst_point=point,light_load=duty.get('light_load','M17b'),default_priors=PRIORS,overrides=duty.get('inputs',{}),uncertainty='Sensitivity scenarios, not a statistical bound',
                 assumptions=['Steady states, transition energy excluded',
                              'Cycle efficiency uses total energy. Thermal, noise, control and ripple axes use the original envelope.',
                              'Buck partial loads use nominal triangular pulses and rated copper scaling.',

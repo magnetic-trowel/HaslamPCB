@@ -139,7 +139,7 @@ def bind_quotes(models,quotes=None):
     return template
 
 
-def setup(folder,out,packet=None,*,quotes=None,pours='auto',widths=None,seed=161621):
+def setup(folder,out,packet=None,*,quotes=None,pours='auto',widths=None,seed=161621,light_load='M17c'):
     from validate13 import inspect_job
     from search14 import routing_options
     report,data = inspect_job(folder,packet)
@@ -151,8 +151,10 @@ def setup(folder,out,packet=None,*,quotes=None,pours='auto',widths=None,seed=161
     require(models,'no eligible buck with requested pours')
     for m in models.values():
         m['pours'] = pours
+        if 'profile' in m:
+            m['light_load'] = light_load
     template = bind_quotes(models,quotes)
-    h = dict(packet=data,report=report,quotes=quotes,routing=options,seed=seed,models=sorted(models))
+    h = dict(packet=data,report=report,light_load=light_load,quotes=quotes,routing=options,seed=seed,models=sorted(models))
     out.mkdir(parents=True,exist_ok=False)
     save(out/'input.json',h)
     save(out/'quotes-template.json',template)
@@ -293,6 +295,9 @@ def restore(out):
     require(h['report']['packet_sha256']==digest(h['packet']),'packet mismatch')
     models = variants(h['packet']['request'],h['report']['eligible'])
     models = {k:dict(models[k],pours=h['routing']['pours']) for k in h['models']}
+    for m in models.values():
+        if 'profile' in m:
+            m['light_load'] = h.get('light_load','M17b')
     bind_quotes(models,h.get('quotes'))
     return h,models
 
@@ -523,14 +528,15 @@ def response(out,result,selection=1):
                 evidence=['input.json','quotes-template.json','screen.json','joint.json','*.route','*.failed','*.fast','*.cold'])
 
 
-def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=None,widths=None,quotes=None,pours='auto'):
+def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=None,widths=None,quotes=None,pours='auto',light_load='M17c'):
     require(type(budget)==int and budget>0 and workers>0 and seed>=0,'invalid budget')
     balanced = axes is None
     if balanced:
         axes = AXES
     require(axes and len(set(axes))==len(axes) and set(axes)<=SUPPORTED,'unsupported buck objectives')
     require(('cost' in axes)==(quotes is not None),'cost objective and complete assembly prices required together')
-    h,models = setup(folder,out,packet,quotes=quotes,pours=pours,widths=widths,seed=seed)
+    require(light_load in ('M17b','M17c'),'unsupported light load model')
+    h,models = setup(folder,out,packet,quotes=quotes,pours=pours,widths=widths,seed=seed,light_load=light_load)
     require('operating_profile' in h['packet']['request'] or not set(CYCLE).intersection(axes),'cycle objectives require a profile')
     if 'operating_profile' in h['packet']['request']:
         axes = tuple(dict.fromkeys([*CYCLE,*axes]))

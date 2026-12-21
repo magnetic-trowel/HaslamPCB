@@ -64,13 +64,13 @@ def submit(folder,text):
     return inspect_job(folder)[0],request
 
 
-def intake(root,m):
+def intake(root,m,*,light_load="M17b"):
     reports = []
     for i,b in enumerate(m['briefs']):
         report,r = submit(root/'research'/str(i),b['brief'])
         ok = report['status']=='research_ready'
         if ok:
-            s = request_spec(r)
+            s = request_spec(r,light_load=light_load)
             expected = spec(b)
             if b['family']=='stepdown':
                 expected['topology'] = 'buck'
@@ -82,11 +82,11 @@ def intake(root,m):
     return reports
 
 
-def run(root):
+def run(root,*,frozen=None):
     root.mkdir(exist_ok=True,parents=True)
-    m = verify(root)
+    m = verify(root) if frozen is None else frozen
     jobs = {}
-    reports = intake(root,m)
+    reports = intake(root,m,light_load="M17b" if frozen is None else "M17c")
     require(all(('scenario' in b)==(r['status']=='research_ready') for b,r in zip(m['briefs'],reports,strict=True)),'acceptance intake mismatch')
     for seed in m['seeds']:
         for i,b in enumerate(m['briefs']):
@@ -95,7 +95,7 @@ def run(root):
             rail,_ = RAILS[b['family']]
             sites,hosts = fixtures(rail,seed,host_seed=m['host_factor']*seed)
             jobs[f'{rail}-{seed}-portfolio'] = dict(rail=rail,sites=sites,hosts=hosts,spec=reports[i]['spec'],
-                options=dict(eligible=reports[i]['eligible'],workers=m['workers'],batch=3,variants=4,budget=m['attempts'],seed=seed,relax=10,
+                options=dict(eligible=reports[i]['eligible'],workers=m['workers'],batch=m['workers'],variants=4,budget=m['attempts'],seed=seed,relax=10,
                              evaluation='portfolio',seconds=m['seconds'][rail]))
     save(root/'manifest.json',jobs)
     for name,j in jobs.items():

@@ -82,9 +82,10 @@ def measure(d,task):
                 z[name]['conduction_W'] = row['loss_W']-row['ac_increment_W']-row['edge_W']
                 if 'profile' in m:
                     from profile17b import losses
+                    from light17c import stage
                     swing = {'buck':v,'crossing':(v*v+m['vo']**2)**.5}.get(row['mode'],m['vo'])
                     z[name]['estimated_W'] = losses(row['loss_W'],v,row['frequency_Hz'],swing,
-                            row['peak_A']-row['min_A'],row['edge_W'],m.get('loss_model'))[1]
+                            row['peak_A']-row['min_A'],row['edge_W'],stage(m,v))[1]
             if task['refine']:
                 z['coarse'] = check(m,full,x,256)
             point['loads'].append(z)

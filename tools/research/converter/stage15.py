@@ -35,7 +35,7 @@ def modes(kind,vin,vo):
     return ['boost','crossing']
 
 
-def request_spec(request):
+def request_spec(request,*,light_load="M17c"):
     r = {k:x['value'] for k,x in request['requirements'].items()}
     vo = r['vout_nominal_V']
     require(vo>0,'positive rail required')
@@ -48,6 +48,8 @@ def request_spec(request):
         spec['profile_models'] = request['profile_models']
     if 'operating_profile' in request:
         from profile17b import check
+        if light_load!='M17b':
+            spec['light_load'] = light_load
         states = spec['profile'] = check(request['operating_profile'],r['vin_V'],io*vo)
         partial = [[v,i] for v,i in partial if not any(isclose(x['power_W'],i*vo) and x.get('vin_V',v)==v for x in states)]
     require(all(i>0 for _,i in partial),'zero load requires explicit standby draw')
@@ -99,7 +101,7 @@ def current_screen(kind,vin,vo,io,L,fs,dcr,card):
 
 
 def synthesize(spec,eligible=None,extra_lines=()):
-    require(set(spec)-{'load_cases','profile','profile_models'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
+    require(set(spec)-{'load_cases','profile','profile_models','light_load'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
     require(isinstance(spec['vin_V'],list) and len(spec['vin_V'])==2,'input endpoints')
     lo,hi = spec['vin_V']
     vo,io = spec['vout_nominal_V'],spec['current_out_A']
@@ -146,6 +148,9 @@ def synthesize(spec,eligible=None,extra_lines=()):
             if 'profile' in spec:
                 from profile17b import calibration
                 options[-1]['profile'] = spec['profile']
+                if 'light_load' in spec:
+                    require(spec['light_load']=='M17c','unsupported light load version')
+                    options[-1]['light_load'] = 'M17c'
                 options[-1].update(calibration(spec.get('profile_models',{}),card['mpn']))
             if loads:
                 options[-1]['load_cases'] = loads
