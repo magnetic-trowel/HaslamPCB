@@ -51,7 +51,7 @@ def orient(part,a):
                 body=rotate(0,0,*part['body'])[2:])
 
 
-def place(seed,gap,loads,parent=None):
+def place(seed,gap,loads,parent=None,host=None):
     rng = Random(seed)
     p = parts()
     y = rng.randint(26,43)
@@ -65,12 +65,24 @@ def place(seed,gap,loads,parent=None):
             if 14<=pos['U2'][1]+delta<=56:
                 for k in ('T1','U2'):
                     pos[k] = (40,pos[k][1]+delta)
+    if host:
+        from host18b import geometry
+        seam,domain,holes = geometry(host,gap)
+        pos.update(host['ports'])
+        for k in ('T1','U2'):
+            y0 = pos[k][1]
+            cut = seam.intersection(sh.LineString([(10,y0),(70,y0)]))
+            pos[k] = (round(cut.centroid.x*2)/2,y0)
     def rect(k,xy,angle):
         w,h = orient(p[k],angle)['body']
         return sh.box(xy[0]-w/2,xy[1]-h/2,xy[0]+w/2,xy[1]+h/2)
     boxes = {k:rect(k,xy,angles.get(k,0)) for k,xy in pos.items()}
     board = sh.box(11,11,69,59)
     require(all(board.covers(g) for g in boxes.values()),'anchor outside board')
+    if host:
+        from itertools import combinations
+        require(all(not holes.intersects(g) for g in boxes.values()) and
+                all(a.distance(b)>=.45 for a,b in combinations(boxes.values(),2)),'blocked anchor')
     links = [(a,b,loads[i]) for i,drive in enumerate(DRIVES) for a,b in drive]
     links.append(('U1.4','U2.1',.25))
     sequence = ['U1','D2','D1','C1','C2']
@@ -97,7 +109,10 @@ def place(seed,gap,loads,parent=None):
                 box = rect(k,(x,b),a)
                 if not board.covers(box) or any(box.distance(g)<.45 for g in boxes.values()):
                     continue
-                if (left and box.bounds[2]>40-gap/2) or (not left and box.bounds[0]<40+gap/2):
+                if host:
+                    if (holes.intersects(box) or box.distance(seam)<gap/2 or left!=domain.covers(box)):
+                        continue
+                elif (left and box.bounds[2]>40-gap/2) or (not left and box.bounds[0]<40+gap/2):
                     continue
                 score = sum(w*hypot(x+q['lands'][i][1]-u,b+q['lands'][i][2]-v) for i,u,v,w in targets)
                 choices.append((score+rng.random(),a,(x,b),box))
@@ -106,7 +121,7 @@ def place(seed,gap,loads,parent=None):
     return pos,angles
 
 
-def barrier(path,minimum):
+def barrier(path,minimum,host=None):
     """Exact planar projection. Include tracks, vias, fills and all pad corners."""
     b = load(path)
     require(not b.graphics and not b.copper and {f.ref for f in b.footprints}==set(parts()),
@@ -129,23 +144,30 @@ def barrier(path,minimum):
         add(v.net,v.x-v.size/2,v.x+v.size/2)
     for n,_,g in saved_fills(path):
         add(n,g.bounds[0],g.bounds[2])
+    if host:
+        from host18b import audit
+        return audit(b,host,minimum,saved_fills(path),PRIMARY)
     a,b = max(x[1] for x in by[0]),min(x[0] for x in by[1])
     require(a<=40-minimum/2+1e-7 and b>=40+minimum/2-1e-7,'barrier intrusion')
     return b-a
 
 
-def route(path,seed,minimum,width,stack,loads,parent=None):
+def route(path,seed,minimum,width,stack,loads,parent=None,host=None):
     p = parts()
-    pos,angles = place(seed,minimum,loads,parent)
+    pos,angles = place(seed,minimum,loads,parent,host)
     oriented = {k:orient(part,angles.get(k,0)) for k,part in p.items()}
     def forbid(pads,codes,tracks,vias,obstacles):
+        if host:
+            from host18b import blocks
+            obstacles.extend(blocks(host,minimum))
+            return
         obstacles.append((290-5*minimum,0,290+5*minimum,480,2,-2,1))
     policy = Policy(oriented,pos,width,None,seed%3)
     policy.power = (PRIMARY|SECONDARY)-{'FB'}
     first = Random(seed).choice(['DRAIN','PGND','SGND','SEC'])
     lines = maze10.route(oriented,pos,seed,width,first,planned=False,policy=policy,taps=forbid)
     result = emit(path,p,pos,stack,lines,None,angles=angles,stable=True)
-    return dict(result,angles=angles,stack=stack,barrier_mm=barrier(path,minimum),width_mm=width,
+    return dict(result,angles=angles,stack=stack,barrier_mm=barrier(path,minimum,host),width_mm=width,
                 vias=len(lines[1]),seed=seed)
 
 

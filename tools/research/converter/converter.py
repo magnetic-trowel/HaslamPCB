@@ -20,6 +20,12 @@ def selection_count(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command',required=True)
+    cell = commands.add_parser('cell-buck',help='nonisolated TPS62260 research from a current profile')
+    cell.add_argument('profile',type=Path)
+    cell.add_argument('--out',required=True,type=Path)
+    cell.add_argument('--seed',required=True,type=int)
+    cell.add_argument('--layouts',type=int,default=32)
+    cell.add_argument('--workers',type=int,default=2)
     choices = commands.add_parser('alternatives',help='read a completed joint search')
     choices.add_argument('out',type=Path)
     choices.add_argument('selection',nargs='?',default='front',help='positive count, front or all')
@@ -27,13 +33,13 @@ def main():
     search.add_argument('term',nargs='?',default='')
     search.add_argument('--detail',action='store_true')
     request = commands.add_parser('request')
-    request.add_argument('--provider',choices=('standard','flyback'),default='standard')
+    request.add_argument('--provider',choices=('standard','flyback','LT1615','LT8302'),default='standard')
     request.add_argument('brief',type=Path,help='verbatim UTF-8 brief')
     request.add_argument('--out',required=True,type=Path)
     request.add_argument('--context',type=Path)
     demonstration = commands.add_parser('demo')
     demonstration.add_argument('job',type=Path)
-    demonstration.add_argument('--provider',choices=('standard','flyback'),default='standard')
+    demonstration.add_argument('--provider',choices=('standard','flyback','LT1615','LT8302'),default='standard')
     for action in ('check','status','solve'):
         p = commands.add_parser(action)
         p.add_argument('job',type=Path)
@@ -71,7 +77,19 @@ def main():
     a = parser.parse_args()
     rc = 0
     try:
-        if a.command=='alternatives':
+        if a.command=='cell-buck':
+            from cell18b import from_current,search as run_cell,timed
+            spec = from_current(read(a.profile))
+            result,clock = timed(lambda:run_cell(a.out,spec,a.layouts,a.workers,a.seed))
+            save(a.out/'clock.json',clock)
+            ledger = read(a.out/'ledger.json')
+            if result['front']:
+                best = ledger[result['front'][0]]
+                result.update(board=best['board'],metrics=best['metrics'],divider_ohm=[best['top_ohm'],180000],
+                              closest_voltage=ledger[result['lowest_error']]['board'])
+            else:
+                rc = 3
+        elif a.command=='alternatives':
             campaign = read(a.out/'joint.json')
             if campaign.get('provider')=='flyback18':
                 from provider18 import response
@@ -83,15 +101,19 @@ def main():
         elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
-        elif a.command in ('request','demo') and a.provider=='flyback':
+        elif a.command in ('request','demo') and a.provider!='standard':
             import provider18
             if getattr(a,'context',None):
                 raise ValueError('supply isolation constraints in flyback.json')
+            part = None if a.provider=='flyback' else a.provider
             if a.command=='request':
-                result = provider18.create(a.brief.read_text(encoding='utf-8-sig'),a.out)
+                result = provider18.create(a.brief.read_text(encoding='utf-8-sig'),a.out,part=part)
+            elif part=='LT1615':
+                result = provider18.create('Isolated flyback 2–4.3 V DC to 1.81 V, 50 mA rated. '
+                    '5 mA 80%, 25 mA 15%, 50 mA 5%. 4 mm gap at 25 C.',a.job,demo=True,part=part)
             else:
                 result = provider18.create('Isolated flyback 18–30 V DC to 5 V at 5 W. '
-                    '95% at 0.1 W, 5% rated. 4 mm research corridor at 25 C.',a.job,demo=True)
+                    '95% at 0.1 W, 5% rated. 4 mm research corridor at 25 C.',a.job,demo=True,part=part)
         elif a.command=='request':
             result = create(a.brief.read_text(encoding='utf-8-sig'),a.out,read(a.context) if a.context else None)
         elif a.command=='demo':

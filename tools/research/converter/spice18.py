@@ -31,7 +31,7 @@ def deck(m,design,row,vo,resolution=512,R=None,*,relaxed=False):
     return f"""M18 coupled flyback - stiff rails
 Vbus vin 0 {vin}
 Lp vin p {lm+lk} ic=0
-Ls ret s {lm/n**2} ic=0
+Ls ret s {lm/n**2} ic={n*row.get('valley_A',0.)}
 K1 Lp Ls {(lm/(lm+lk))**.5}
 Rp p drain {w['rp']}
 Rs s a {rs}
@@ -39,7 +39,7 @@ Vout out ret {vo}
 Vreference ret 0 0
 Brect a out I=max(0,(v(a,out)-{d['forward_V']})/{d['rd_ohm']})
 Bclamp drain vin I=max(0,(v(drain,vin)-{clamp})/{rc})
-Vclk clk 0 pulse(0 1 1n 20p 20p {row['on_s']-20e-12} {period})
+Vclk clk 0 pulse(0 1 {1e-12 if row.get('valley_A') else 1e-9} 20p 20p {row['on_s']-20e-12} {period})
 Bfet drain 0 I=v(drain)*(v(clk)/{ron}+1e-9)
 .options reltol={1e-6 if relaxed else 1e-7} abstol={1e-9 if relaxed else 1e-11} method=gear
 .control

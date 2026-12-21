@@ -878,3 +878,40 @@ python -m unittest discover -p "test*.py"
 See [acceptance and limitations](../../../docs/research/physics/converter-synthesis.md)
 and ROOT/evidence.json for scope and failures. ROOT/flyback.zip contains
 research layouts and their supporting records.
+
+## M18b component families and current profiles
+
+Run from this directory with the same dependencies as M18a. Supply one
+JSON current profile like cell18b.json to the common-return buck. The
+reference provider assumes 25 °C. The lowest loss and lowest voltage
+error choices are both exposed. The complete search is in ledger.json.
+
+```sh
+python converter.py cell-buck cell18b.json --out ROOT/balanced --layouts 96 --workers 3 --seed 1853311
+python cellcheck18b.py ROOT/balanced 3
+```
+
+Flyback intake follows M18a. Replace --provider flyback with --provider
+LT8302 or --provider LT1615 for the two reference envelopes. Keep the
+model unchanged. Supply host reservations in the request. For the
+synthetic fixed-frequency fixture set model.fixed_pwm to true to allow
+nonzero turn-on current. This flag is incompatible with the named families.
+
+Reproduce the flyback runs in the same new ROOT as the buck above.
+Use a new folder after any code, seed, budget or input change. Run the
+following in order, with no external simulator threads per worker beyond one.
+
+```sh
+python study18b.py ROOT 80 4
+python audit18.py ROOT 2 --bank
+python verify18b.py ROOT
+python packet18b.py ROOT
+python servo18b.py ROOT
+python report18b.py ROOT
+python -m unittest discover -q -p "test*.py"
+```
+
+The report exports ROOT/M18b.zip and ROOT/evidence.json. Check
+[scope, limitations and inputs](../../../docs/research/physics/converter-m18b.md)
+before interpreting the estimates. None of the research exports has
+a fabrication release or isolation rating.

@@ -18,6 +18,7 @@ def moments(row):
     q = np.array([a,b,d,a,out])
     M = np.outer(q,q)
     M[:3,:3] = [[p,0,0],[0,c,cross],[0,cross,s]]
+    M[0,2] = M[2,0] = row.get('turn_cross',0.)
     return M
 
 
@@ -85,4 +86,6 @@ def evaluate(job,design,projection,area,*,steps=10):
     worst = max(weighted,key=weighted.get)
     metrics.update(area_mm2=area,cycle_loss_W=weighted[worst],cycle_efficiency=mean/(mean+weighted[worst]),
                    worst_line_V=worst,copper_W=max(x['copper_W'] for x in states.values()))
+    if 'control' in design:
+        metrics.update(excursion_V=design['control']['excursion_V'],bank_units=design['units'])
     return metrics,list(states.values())

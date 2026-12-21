@@ -96,10 +96,30 @@ def regulate(vin,vr,clamp,rp,rs,ron,L,leak,steps,low,high,fs,current):
     return mid,fs,p
 
 
+@njit(cache=True)
+def boundary(v,vr,z,r,s,on,L,lk,steps,floor,top,clock,demand):
+    # Max repetition rate is determined by both demagnetization and clock.
+    if top<floor:
+        raise ValueError('minimum peak unavailable')
+    for i in range(44):
+        x = floor if i==0 else top if i==1 else (floor+top)*.5
+        p = pulse(x,v,vr,z,r,s,on,L,lk,steps)
+        fs = min(clock,1/(p[0]+p[1]+p[2]))
+        if p[7]*fs>=demand:
+            if i==0:
+                return x,demand/p[7],p
+            top = x
+        else:
+            if i==1:
+                raise ValueError('insufficient boundary current')
+            floor = x
+    return x,fs,p
+
+
 def point(model,design,vin,vo,power,*,steps=10,R=None):
     w = design['winding']
     c,d = model['controller'],model['diode']
-    cap = model['capacitors']
+    cap = design.get('cap',model['capacitors'])
     fb = model['feedback']
     n,L,leak = w['ratio'],w['L_H'],w['leak_H']
     clock,clamp = design['clock_Hz'],design['clamp_V']
@@ -115,13 +135,32 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         off_r += R[1,1]
         rs += n*n*R[2,2]
         vr += n*((R[4,4]+2*R[2,4])*demand)
-    ceiling = min(c['max_peak_A'],model['core']['B_limit_T']/w['flux_T_A'])
+    max_peak = min(c['max_peak_A'],model['core']['B_limit_T']/w['flux_T_A'])
     # Fix the external voltage planes at the two connectors. Solve for
     # source replenishment and both DC/AC shared-copper drops together.
     drive,limit = vin,clamp
     for _ in range(12):
         floor = max(c['min_peak_A'],-drive*expm1(-c['min_on_ns']*1e-9*on_r/(L+leak))/on_r)
-        peak,fs,p = regulate(drive,vr,limit,off_r,rs,on_r-off_r,L,leak,steps,floor,ceiling,clock,demand/n)
+        ceiling = max_peak
+        family = model.get('family')
+        if family=='LT1615':
+            floor += drive*1e-7/(L+leak)
+            ceiling = floor if floor<=ceiling else ceiling
+        fixed = design.get('fixed_pwm',False)
+        require(not (fixed and family),'fixed PWM incompatible with reference controller')
+        solve = boundary if family or fixed else regulate
+        args = drive,vr,limit,off_r,rs,on_r-off_r,L,leak,steps,floor,ceiling,clock,demand/n
+        valley = turn_cross = 0.
+        try:
+            peak,fs,p = solve(*args)
+            continuous = fixed and fs<clock and sum(p[:3])*fs>=1-1e-10
+        except ValueError as exc:
+            if not fixed or str(exc)!='insufficient boundary current':
+                raise
+            continuous = True
+        if continuous:
+            from continuous18b import regulate_ccm
+            peak,fs,p,valley,turn_cross = regulate_ccm(*args)
         ton,tc,toff,qin,on2,qc,clamp2,qs,sec2,imax,cross = p
         if R is None:
             break
@@ -132,14 +171,21 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         drive,limit = trial,bound
     else:
         raise ValueError('source iteration failed')
-    require(ton*fs<=c['max_duty'] and (ton+tc+toff)*fs<1,'incomplete reset or duty limit')
+    period_fraction = (ton+tc+toff)*fs
+    require(ton*fs<=c['max_duty'] and (period_fraction<=1+1e-10 if family or fixed else period_fraction<1),
+            'incomplete reset or duty limit')
+    if family=='LT8302':
+        require(fs>=12000 and tc+toff>=350e-9,'minimum sample frequency or reset duration')
+    if family=='LT1615':
+        require(1/fs-ton>=400e-9,'off time too short')
     require(n*imax<=d['peak_A'],'rectifier peak limit')
     require(clamp*qc*fs<=model['clamp_W'],'clamp dissipation')
     residual = fs*(drive*qin-on_r*on2-limit*qc-off_r*clamp2-vr*qs-rs*sec2)
     require(abs(residual)<max(1e-9,1e-6*power) and abs(n*qs*fs-demand)<1e-8,'energy or charge closure')
     flux = w['flux_T_A']*peak
     core = model['core']
-    core_W = core['loss_W_at_100kHz_100mT']*(fs/1e5)**core['frequency_exponent']*(flux/.1)**core['flux_exponent']
+    swing_flux = flux-w['flux_T_A']*valley
+    core_W = core['loss_W_at_100kHz_100mT']*(fs/1e5)**core['frequency_exponent']*(swing_flux/.1)**core['flux_exponent']
     swing = vin+clamp
     edge = c['edge_ns']*1e-9
     losses = dict(T1=(rp*(on2+clamp2)+w['rs']*n*n*sec2)*fs+core_W,
@@ -153,7 +199,7 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
     # amplifier. Above the pulse floor the plant input is peak current.
     # At the floor the control variable is fractional pulse density.
     capacitance = cap['output_uF']*1e-6
-    if fs<clock:
+    if fs<clock or valley:
         slope = demand
     else:
         arg = drive,vr,limit,off_r,rs,on_r-off_r,L,leak,steps
@@ -164,7 +210,8 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         b = 2*pi*fb['pole_Hz']
         gain = fb['gain_A_V']*ctr*slope/capacitance
         poles.append((a+b)/(2*sqrt(b*(a+gain))))
-    return dict(vin_V=vin,power_W=power,frequency_Hz=fs,mode='skip' if fs<clock else 'DCM',
+    return dict(vin_V=vin,power_W=power,frequency_Hz=fs,valley_A=valley,turn_cross=turn_cross*n*fs,
+        mode='CCM' if valley else 'BCM' if (family or fixed) and period_fraction>=1-1e-10 else 'skip' if fs<clock else 'DCM',
         on_s=ton,commutation_s=tc,demagnetize_s=toff,reset_s=1/fs-ton-tc-toff,
         peak_A=peak,secondary_peak_A=imax*n,flux_T=flux,switch_V=swing,reverse_V=vo+vin/n,
         charge_C=n*qs,energy_error_W=residual,primary_input_W=vin*qin*fs,parts_W=losses,
@@ -185,6 +232,8 @@ def synthesize(job,*,steps=10):
     powers = sorted({req['rated_W'],*(x['power_W'] for x in req['profile'])})
     for w,f,z in product(windings(m),m['clock_kHz'],m['clamps_V']):
         design = dict(winding=w,clock_Hz=f*1000,clamp_V=z)
+        if m.get('fixed_pwm'):
+            design['fixed_pwm'] = True
         try:
             points = [point(m,design,v,vo,p,steps=steps) for v,p in product(lines,powers)]
         except ValueError as exc:

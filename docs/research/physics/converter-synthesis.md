@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M17b](#m17b-profile-first-acceptance) for hosted profile acceptance, [M17c](#m17c-component-specific-light-load-models) for part-specific idle behavior and [M18](#m18-additional-converter-classes) for the isolated flyback provider.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M17b](#m17b-profile-first-acceptance) for hosted profile acceptance, [M17c](#m17c-component-specific-light-load-models) for part-specific idle behavior and [M18](#m18-additional-converter-classes) for the isolated flyback provider. [M18b](converter-m18b.md) adds host barriers, component envelopes, conduction modes, feedback checks and a nonisolated cell buck.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -2026,3 +2026,31 @@ is not evidence that the application meets a transient specification.
 - [ ] Follow flyback with forward, bridges and resonant stages. Treat
       switched-capacitor architectures as a separate provider family.
 - [ ] Scope offline AC input, power factor correction, high-energy storage and mains isolation as separate qualification programs. Require application-specific safety evidence and independent review before any fabrication claim. Earlier low-voltage validation does not cover these classes.
+
+### M18b. Component envelopes and cell-powered converters
+
+[Research report, sources and outstanding issues](converter-m18b.md) ·
+[Acceptance data](converter-m18b-evidence.json)
+
+The fixed-clock solver adds continuous conduction. The reference families
+explore variable pulse rate and boundary operation, winding selection,
+capacitance and averaged compensation. Finalists receive a separate
+packet-level challenge. Local slots accept shaped barriers, fixed connectors
+and keepouts. The current-profile buck is a separate common-return provider.
+The 95/5 audit covers 240 new boards and 4,320 circuit assignments.
+Evidence for the 1.81 V application uses its own three load states.
+
+- [ ] Characterize switch energy and on-time in PFM and near dropout.
+      Include IC input margin, load regulation, soft start, divider and
+      reference tolerances, temperature and effective capacitance.
+- [ ] Model the actual primary-side sensor, valley delay, low-load timing,
+      slope compensation and protection. Check the complete feedback path
+      against switch-level vendor models and lab transients. Resolve the
+      3.3 V excursion and investigate pulse-phase sensitivity.
+- [ ] Price and place individual capacitor banks. Substitute real land
+      patterns, measured magnetics, frequency-dependent winding losses
+      and qualified isolation construction before considering hardware.
+- [ ] Integrate topology selection, including alternative low-voltage
+      controllers and matched host boundaries, without requiring a user
+      to specify a converter family. Extend host constraints to general
+      outlines, populated host copper, disjoint domains and rotated slots.

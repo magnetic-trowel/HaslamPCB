@@ -24,7 +24,7 @@ def replay(task):
     layout = b['layout']
     start = perf_counter()
     require(file_hash(path)==layout['sha'],'copper changed')
-    distance = barrier(path,j['request']['corridor_mm'])
+    distance = barrier(path,j['request']['corridor_mm'],j['request'].get('host'))
     require(abs(distance-layout['barrier_mm'])<1e-8,'changed isolation projection')
     m = j['model']
     f = field(path,m,direct=True)
@@ -49,7 +49,13 @@ def replay(task):
             points = rows
     # Low input rated, high input idle. No tuning on outcomes.
     obs = []
-    for row in (points[1],points[-2]):
+    r = j['request']
+    tests = [(min(r['vin_V']),r['rated_W']),(max(r['vin_V']),min(q['power_W'] for q in r['profile']))]
+    if len(r['profile'])>2:
+        tests.extend((sum(r['vin_V'])/2,q['power_W']) for q in r['profile']
+                     if tests[1][1]<q['power_W']<tests[0][1])
+    for v,p in tests:
+        row = next(q for q in points if q['vin_V']==v and q['power_W']==p)
         result = verify(m,choices[probe],row,j['request']['vout_V'],512,f['R'])
         if refine:
             result['fine'] = verify(m,choices[probe],row,j['request']['vout_V'],2048,f['R'])['observed']
@@ -63,15 +69,16 @@ def replay(task):
     return path.stem,record
 
 
-def run(root,workers):
+def run(root,workers,cases=CASES):
     report = {}
-    for name,*_ in CASES:
+    for name,*_ in cases:
         d = root/name/'out'
         while not (d/'clock.json').exists():
             sleep(10)
         ledger = read(d/'ledger.json')
         archive = read(d/'joint.json')
         j = read(d/'flyback.json')
+        axes = archive['axes']
         require(digest(j)==archive['packet_sha256'],'changed input')
         by = {}
         for key,x in archive['records'].items():
@@ -97,8 +104,8 @@ def run(root,workers):
             require(item['sha']==ledger[tag]['layout']['sha'] and item['records'].keys()==by[tag].keys(),
                     'different control population')
             for k,z in item['records'].items():
-                fast[k] = [archive['records'][k]['metrics'][a] for a in AXES]
-                full[k] = [z[a] for a in AXES]
+                fast[k] = [archive['records'][k]['metrics'][a] for a in axes]
+                full[k] = [z[a] for a in axes]
         # Check all assignments against brute dominance in small blocks.
         def brute(data):
             keys = list(data)
@@ -117,11 +124,11 @@ def run(root,workers):
         report[name] = dict(clock=dict(clock,cached=len(by)-len(tasks)),retries=sum(bool(x.get('relaxed')) for x in obs),search=read(d/'clock.json'),layouts=len(cold),assignments=len(full),
             distinct=len({ledger[k]['layout']['copper'] for k in cold}),winner=read(d/'winner.json')['choices'][0],
             reasons=Counter(x['reason'] for x in ledger.values() if 'reason' in x),cases=len(obs),
-            full_front=len(right),screen_front=len(left),hits=len(left&right),direction=comparison,
+            modes=Counter(x['mode'] for x in obs),full_front=len(right),screen_front=len(left),hits=len(left&right),direction=comparison,
             direct_s=sum(x['direct_s'] for x in results),reduced_s=sum(x['reduced_s'] for x in results),
             extraction_s=sum(x['build_s'] for x in results),
-            errors={k:max(abs(x[i]-fast[key][i]) for key,x in full.items()) for i,k in enumerate(AXES)},
-            mesh={k:max(x['mesh'][k] for x in results if 'mesh' in x) for k in AXES},
+            errors={k:max(abs(x[i]-fast[key][i]) for key,x in full.items()) for i,k in enumerate(axes)},
+            mesh={k:max(x['mesh'][k] for x in results if 'mesh' in x) for k in axes},
             spice={k:stats(x['relative'][k] for x in obs) for k in obs[0]['relative']},
             convergence={k:stats(abs(x['fine'][k]/x['observed'][k]-1) for x in obs if 'fine' in x)
                          for k in obs[0]['relative']})
@@ -130,4 +137,10 @@ def run(root,workers):
 
 
 if __name__=='__main__':
-    run(Path(sys.argv[1]),int(sys.argv[2]))
+    if sys.argv[3:4]==['--bank']:
+        from study18b import CASES as banks
+        subset = [case for case in banks if not sys.argv[4:] or case[0] in sys.argv[4:]]
+        require(subset,'unknown campaign')
+        run(Path(sys.argv[1]),int(sys.argv[2]),subset)
+    else:
+        run(Path(sys.argv[1]),int(sys.argv[2]))
