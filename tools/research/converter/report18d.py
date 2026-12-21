@@ -12,12 +12,12 @@ from report18c import draw,Image,ImageDraw,font,INK,SUB,BG,TOP,BOT,BODY_COLOR,S
 NAMES = ['cell','logic','stepup','low']
 
 
-def render(root,rows,small,goal='efficiency'):
+def render(root,rows,small,goal='efficiency',*,revision='M18d',captions=None):
     im = Image.new('RGB',(3790*S,1470*S),BG)
     d = ImageDraw.Draw(im)
     def line(x,y,msg,size=32,bold=False,color=INK):
         d.text((x*S,y*S),msg,font=font(size,bold),anchor='lm',fill=color)
-    line(45,60,'HaslamPCB    /    M18d    ·    '+('2–4.3 V to 1.81 V' if small else '95/5 flybacks    ·    '+goal),43,True)
+    line(45,60,'HaslamPCB    /    '+revision+'    ·    '+('2–4.3 V to 1.81 V' if small else '95/5 flybacks    ·    '+goal),43,True)
     for i,(col,tag) in enumerate([(TOP,'Top'),(BOT,'Bottom'),(BODY_COLOR,'Components'),('#8f4844','Top fill'),('#245479','Bottom fill')]):
         x = 2050+i*345
         d.rectangle([x*S,45*S,(x+30)*S,75*S],fill=col)
@@ -29,7 +29,7 @@ def render(root,rows,small,goal='efficiency'):
         a = x['design']
         if small:
             heading = f"{part}   /   {a['uH']} µH"
-            sub = ['Loss leader · low-line regulation unresolved','Vendor-curve reference inductance','M18c controller'][i]
+            sub = captions[i] if captions else ['Loss leader · low-line regulation unresolved','Vendor-curve reference inductance','M18c controller'][i]
             label = f"{m['efficiency']:.2%}    ·    {m['loss_W']*1e3:.3f} mW    ·    {1e3*m['ripple_bound_V']:.1f} mV ripple bound"
         else:
             heading = '%g–%g V   /   %g V at %g W'%(*s['vin_V'],s['vout_V'],s['rated_W'])
@@ -42,6 +42,8 @@ def render(root,rows,small,goal='efficiency'):
         line(left,1312,label,34,True)
     note = ('5 / 25 / 50 mA for 80 / 15 / 5%    ·    First two use identical copper' if small else
             '0.1 W for 95%, rated for 5%    ·    Purple shows the reserved barrier')
+    if small and captions:
+        note = '5 / 25 / 50 mA for 80 / 15 / 5%    ·    Ranked by stressed loss'
     line(45,1415,note+'    ·    Worst-line estimates    ·    Research only',30,False,SUB)
     name = 'buck' if small else 'flyback' if goal=='efficiency' else goal
     for suffix,width in [('',3790),('-preview',1516)]:

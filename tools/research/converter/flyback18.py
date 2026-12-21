@@ -195,10 +195,12 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         U1=vin*c['iq_mA']*.001+fs*(ron*on2+.5*peak*swing*edge+
               c['gate_nJ']*1e-9+.5*c['node_pF']*1e-12*swing**2),
         U2=vo*fb['sense_mA']*.001)
+    saved_bias = 0.
     if 'sleep_uA' in model:
         # The active duty includes transformer reset and at least one slot.
         active = min(1.,fs*max(ton+tc+toff,1/clock))
-        losses['U1'] -= vin*(1-active)*(c['iq_mA']*.001-model['sleep_uA']*1e-6)
+        saved_bias = vin*(1-active)*(c['iq_mA']*.001-model['sleep_uA']*1e-6)
+        losses['U1'] -= saved_bias
     # Linearized two-state averaged output capacitor and isolated error
     # amplifier. Above the pulse floor the plant input is peak current.
     # At the floor the control variable is fractional pulse density.
@@ -214,7 +216,7 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         b = 2*pi*fb['pole_Hz']
         gain = fb['gain_A_V']*ctr*slope/capacitance
         poles.append((a+b)/(2*sqrt(b*(a+gain))))
-    return dict(vin_V=vin,power_W=power,frequency_Hz=fs,valley_A=valley,turn_cross=turn_cross*n*fs,
+    return dict(core_W=core_W,saved_bias_W=saved_bias,vin_V=vin,power_W=power,frequency_Hz=fs,valley_A=valley,turn_cross=turn_cross*n*fs,
         mode='CCM' if valley else 'BCM' if (family or fixed) and period_fraction>=1-1e-10 else 'skip' if fs<clock else 'DCM',
         on_s=ton,commutation_s=tc,demagnetize_s=toff,reset_s=1/fs-ton-tc-toff,
         peak_A=peak,secondary_peak_A=imax*n,flux_T=flux,switch_V=swing,reverse_V=vo+vin/n,

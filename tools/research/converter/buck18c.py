@@ -117,10 +117,12 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False,option=None):
         eta = efficiency_curve(v,amp,part)
         unit = option.get('reference')
         base = fixed if unit is None else unit['fixed_W']
-        factor = 1. if unit is None else a['rate']/unit['rate']
         residual = max(0.,1.8*amp*(1/eta-1)-base)
-        extra = residual*factor
-        penalty = residual*max(0.,1-factor)
+        from packet18e import trip,split
+        packet = split(residual,a['rate'],base,a['rate'] if unit is None else unit['rate'],eta,amp)
+        a.update(packet=packet,**trip(vin+o-vo,o,i,rh,inductance,peak))
+        extra = packet['mixed_W']
+        penalty = packet['upper_W']-extra
     elif matched:
         # Reconstruct aggregate device loss after subtracting a common
         # zero-layout reference. Preserve actual incremental copper loss.

@@ -132,6 +132,8 @@ def nets_for(parts):
         for pin,net in p['pins'].items():
             if net:
                 nets[net].append(ref+'.'+pin)
+            elif ref=='T1' and p.get('package')=='EP7' and pin in ('2','3'):
+                continue
             elif not (ref=='U1' and pin=='1' and p['functions'][0]=='RT' and
                       (p['mpn']=='TPS62933DRLR' or pin in p.get('open_pins',()))):
                 raise ValueError('unintended open pin')

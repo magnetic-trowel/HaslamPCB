@@ -49,15 +49,35 @@ def materialize(base,dest,s,b,x):
                 for pad in f.pads),'winding land pattern mismatch')
     if 'uH' not in d:
         fly.validate(dest,p,b['host'],b['gap'])
+    from review18e import check,snapshot
+    check(snapshot(dest),part,d,v,final=True)
     return p
+
+
+def sensitivity(x):
+    if 'uH' not in x['design']:
+        return {}
+    from packet18e import minimum_capacitance
+    params = cell.card(x['part'])['params']
+    c = minimum_capacitance(x['design'],params['reference_V']['typ'],params['burst_peak_A']['typ'])
+    return dict(min_first_pulse_uF=c,assumed_effective_uF=10.)
 
 
 def choices(base,selection=1):
     boards,plans = cohort(base)
     items,front,best = candidates(base,boards,plans)
     report = read(base/'audit.json')
-    require(report['front']==front,'changed frontier')
-    keys = list(items) if selection=='all' else front if selection=='front' else front[:selection]
+    # Historical ledgers sorted tied controller vectors by process-dependent
+    # set iteration. Validate membership, then compare the deterministic order.
+    require(len(report['front'])==len(front) and set(report['front'])==set(front),'changed frontier')
+    require('selection' in report,'rerun M18e screening before exporting legacy competition results')
+    ranking = report['selection']
+    from select18e import select
+    require(ranking==select(base,boards,items,report['spec'],pair.OBJECTIVES if plans else cell.AXES_C),
+            'changed selection')
+    front = ranking['front']
+    keys = ([k for k in items if k not in ranking['held']] if selection=='all'
+            else front if selection=='front' else front[:selection])
     result = []
     dest = base/'alternatives'
     dest.mkdir(exist_ok=True)
@@ -71,13 +91,17 @@ def choices(base,selection=1):
         if x['part'] in cell.DD and x['design']['uH']!=2.2:
             note = ('Inductor transfer depends on assumed energy per pulse. A 4.7 uH low-line simulation '
                     'failed to regulate with peak-only reset. Verify the actual reset law before selection.')
-        result.append(dict(id=k,part=x['part'],metrics=x['metrics'],spice_conduction=k in verified,uncertainty=note,
+        result.append(dict(id=k,part=x['part'],metrics=x['metrics'],sensitivity=sensitivity(x),spice_conduction=k in verified,uncertainty=note,
                            board=path.relative_to(base).as_posix(),sha=file_hash(path),
                            bom={ref:a['value'] for ref,a in p.items()}))
-    return dict(choices=result,front=len(front),status='research',release=False,
+    return dict(choices=result,front=len(front),held=ranking['reasons'],ranking='stress_loss_W',
+                stress=('Continuous bias and twice the core loss prior' if plans else
+                        '4.41 point curve stress and worse of event scaling or constant overhead'),
+                status='research' if front else 'no supported design',release=False,
                 scope='Nominal 25 C. Shared footprint substitutions, typical losses. Verify stock and all production parts.',
                 caveats='Family curve transfer and switching overhead uncertain. SPICE checks conduction only. '
-                        'Series magnetics assume equal sharing between doubled terminals. No isolation qualification.')
+                        'Doubled terminals assume equal sharing. No isolation qualification. '
+                        'First-pulse reachability uses nominal capacitance. Stress cases are not statistical bounds.')
 
 
 def run(raw,out,count,workers,seed):

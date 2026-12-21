@@ -21,7 +21,9 @@ def solve(base,b,plan,ti,direct=False,only=None):
     require(file_hash(path)==b['layout']['sha'],'changed copper')
     j = next(iter(plan['jobs'].values()))
     n = b['units']
-    f = field(path,j['model'],n,ti,b["series"],direct)
+    f = field(path,j['model'],n,ti,0 if plan.get('ep') else b['series'],direct)
+    from score18 import Project
+    projection = Project(f,direct)
     result = {}
     for tag,x in plan['choices'].items():
         if only and tag!=only:
@@ -29,11 +31,20 @@ def solve(base,b,plan,ti,direct=False,only=None):
         d,part = x['design'],x['part']
         if d['units']!=n:
             continue
-        y = evaluate_board(plan['jobs'][part],[d],b['layout'],f,direct)['0']
+        y = evaluate_board(plan['jobs'][part],[d],b['layout'],f,direct,projection=projection)['0']
         if 'metrics' in y:
+            # Stress the shared core-loss prior and the assumed sleep transition.
+            duty = plan['jobs'][part]['request']['profile']
+            rows = {(r['vin_V'],r['power_W']):r for r in y['rows']}
+            def upper(r):
+                return r['loss_W']+r['core_W']+max(0.,r['saved_bias_W'])
+            y['metrics']['stress_loss_W'] = max(sum(x['fraction']*upper(rows[v,x['power_W']])
+                for x in duty) for v in {key[0] for key in rows})
             y['peak_margin_A'] = limit(part)-max(z['peak_A'] for z in y['rows'])
-            if max(z['frequency_Hz'] for z in y['rows'])>300000:
+            if max(z['frequency_Hz'] for z in y['rows'])>d['winding'].get('max_Hz',300000):
                 y = dict(reason='magnetic frequency')
+            elif plan.get('ep') and max(z['peak_A'] for z in y['rows'])>2.:
+                y = dict(reason='primary evidence range')
             elif y['peak_margin_A']<0:
                 y = dict(reason='insufficient guaranteed peak current')
         if only:
@@ -71,6 +82,8 @@ def run(base,workers,count):
         for group,prefix in [(LT,'abc'),(TI,'tuv')]:
             plan = variants(cfg,group,q)
             plans[prefix[q-1]] = dict(plan,series=q)
+    for group,prefix in [(LT,'d'),(TI,'w')]:
+        plans[prefix] = dict(variants(cfg,group,1,True),series=1,ep=True)
     save(base/'winding-plans.json',plans)
     ledger = read(base/'ledger.json')
     out,scores = {},{}
@@ -78,10 +91,10 @@ def run(base,workers,count):
     for k,b in list(ledger.items())[:count]:
         if 'host' not in b:
             continue
-        for ti,group in enumerate(['abc','tuv']):
+        for ti,group in enumerate(['abcd','tuvw']):
             viable = [prefix for prefix in group if plans[prefix]['choices']]
             if viable:
-                prefix = viable[int(k[1:])%len(viable)]
+                prefix = viable[(int(k[1:])//3+int(k[1:])%3)%len(viable)]
                 tasks.append((base,prefix+'Z'+k,b,plans[prefix],ti,cfg['seed']+int(k[1:])))
     with ProcessPoolExecutor(workers) as pool:
         for i,(task,b) in enumerate(zip(tasks,pool.map(work,tasks))):

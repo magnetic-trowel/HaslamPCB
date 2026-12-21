@@ -2085,3 +2085,16 @@ matched copper substitutions, and returns losses with model caveats.
 - [ ] Extend the rated component comparison to full tolerance corners,
       controller-specific compensation, dropout, saturation, fault transients
       and temperature-dependent switching and magnetic losses.
+
+### M18e. Model uncertainty and application review
+
+[Report](converter-m18e.md) · [Evidence](converter-m18e-evidence.json)
+
+- [x] Add first-pulse reset reachability, comparator probes and effective capacitance boundaries.
+- [x] Separate switching and wake energy hypotheses and preserve the uncertainty in ranking.
+- [x] Add EP7 single-package candidates with winding-specific field projection.
+- [x] Keep nominal alternatives beside the stressed-loss recommendations.
+- [x] Recheck the routed application against independently encoded nets, pad geometry and winding polarity before recommendation.
+- [ ] Measure packet grouping and effective capacitance, add bias-aware capacitor substitutions and rerun startup at corners.
+- [ ] Resolve YA903x current documentation, replace the core and sleep priors, and close the M18d qualification items above.
+- [ ] Add host harness impedance, input filter stability and independent primary-side controller models.

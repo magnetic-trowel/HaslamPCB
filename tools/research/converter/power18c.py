@@ -53,8 +53,8 @@ def prepare(spec,*,model_only=False):
     return j,options
 
 
-def evaluate_board(j,ds,b,f,direct=False):
-    proj = Project(f,direct)
+def evaluate_board(j,ds,b,f,direct=False,*,projection=None):
+    proj = projection or Project(f,direct)
     results = {}
     for i,d in enumerate(ds):
         cap = dict(d['cap'],output_esr_ohm=.008*float(f['weights']@f['weights']))

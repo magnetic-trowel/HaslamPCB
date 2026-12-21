@@ -979,3 +979,20 @@ The labels in ROOT/M18d.zip denote 1 for loss, 2 for area, 3 for temperature
 on flybacks. The cell exports are the predicted loss leader, vendor reference
 inductance alternative and M18c controller. Do not build M18c flyback layouts.
 The adjacent pad mapping in the old numerical control is invalid.
+
+## M18e screening and replay
+
+Use the M18d CLI above for the current provider. Historical M18d results require revision e58ec2ad.
+The default choice minimizes stressed profile loss across the Pareto set. Raw results include first-pulse holds. Only reviewed designs are exported. See the [report](../../../docs/research/physics/converter-m18e.md).
+
+```text
+python cell18d.py ROOT/cell 120 5 3125003
+python study18e.py ROOT 5 48
+python audit18d.py ROOT 4 cell logic stepup low
+python probe18e.py ROOT 2 cell logic stepup low
+python bench18e.py ROOT
+python report18e.py ROOT
+python -m unittest discover
+```
+
+The archive contains research boards. Export 1 is the stressed-loss recommendation. Flyback export 2 is the nominal alternative when different. The other cell boards represent the competing controllers.

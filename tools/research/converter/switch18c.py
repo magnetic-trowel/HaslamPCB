@@ -61,7 +61,9 @@ Bmag mag 0 V=i(Lp)+i(Ls)/{w.get('ratio',1.)}
     # Test whether a current-only reset can latch near dropout.
     # An independent output comparator is an alternate control hypothesis.
     reset = "20*(v(mag)-v(peak))"
-    if small and law.get('output_reset'):
+    if small and 'ovp_V' in law:
+        reset = f"max({reset},1000*(v(sense)-{vo+law['ovp_V']}))"
+    elif small and law.get('output_reset'):
         reset = f"max({reset},1000*v(sense,ref))"
     # Positive hysteresis stores the switch state. Reset when magnetizing
     # current reaches the peak command. Set only after current decay.

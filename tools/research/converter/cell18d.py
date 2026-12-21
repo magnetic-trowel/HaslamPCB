@@ -3,6 +3,7 @@
 
 """Cadence and fixed-overhead sensitivity on matched buck copper."""
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 from sys import argv
 from collections import Counter
@@ -38,6 +39,11 @@ def ports(part):
     return [[tuple(mapping.get(t,t) for t in edge) for edge in group] for group in DRIVES]
 
 
+@lru_cache(1024)
+def reference(part,v,amp,top,ref):
+    return state(part,v,amp,top,np.zeros((4,4)),option=dict(uH=ref,dcr=COILS[ref][0]))
+
+
 def options(spec,part,top,u):
     a = card(part)['params']
     lo,hi = spec['vin_V']
@@ -49,8 +55,7 @@ def options(spec,part,top,u):
     for v in (lo,(lo+hi)/2,hi):
         for x in spec['profile']:
             power = x['power_W']
-            base = state(part,v,power/spec['vout_V'],top,np.zeros((4,4)),
-                         option=dict(uH=ref,dcr=COILS[ref][0]))
+            base = reference(part,v,power/spec['vout_V'],top,ref)
             out[v,power] = dict(uH=u,dcr=COILS[u][0],reference=base)
     return dict(spec,options=out)
 
@@ -59,6 +64,10 @@ def score(s,b,f,part,u):
     p,top = bom(part,s['vout_V'],u)
     m,rows = evaluate(options(s,part,top,u),part,top,b,f)
     require(m['margin_V']>=0 and max(x['peak'] for x in rows)<COILS[u][1],'supply or saturation')
+    m['trip_margin_A'] = min(r['headroom_A'] for r in rows)
+    for key in ('event_only_W','wake_only_W'):
+        m[key] = max(sum((r['loss_W']-r['extra_W']+r['packet'][key])*r['fraction']
+                         for r in rows if r['input_V']==v) for v in (*s['vin_V'],sum(s['vin_V'])/2))
     return dict(part=part,uH=u,top_ohm=top,metrics=m,states=rows)
 
 
@@ -72,7 +81,7 @@ def routed(task):
             pour = dict(net='GND',radius=8) if k%2 else None
             b = layout(path,k,0,parent if not retry else None,devices=p,pour=pour)
             b['quality'] = measure(path,{'VIN','GND','SW','OUT'},bool(pour))
-            f = field(path,False,ports(part))
+            f = field(path,False,ports(part),electrical_only=True)
         except (ValueError,ArithmeticError) as exc:
             failures.append(str(exc))
             continue
@@ -94,7 +103,9 @@ def run(base,s,count,workers,seed):
     with ProcessPoolExecutor(workers) as pool:
         for start in range(0,count,8):
             batch = []
-            front = sorted(prune(scores),key=scores.get) if scores else []
+            eligible = {k:v for k,v in scores.items() if ledger[k.split(':')[0]]['alternatives'][
+                k.split(':')[1]]['metrics']['trip_margin_A']>=0}
+            front = sorted(prune(eligible),key=eligible.get) if eligible else []
             for i in range(start,min(count,start+8)):
                 for prefix,part in [('A',ADI),('B',DD[0])]:
                     parents = [key.split(':')[0] for key in front if key.startswith(prefix)]
@@ -106,8 +117,8 @@ def run(base,s,count,workers,seed):
                 for tag,x in b.get('alternatives',{}).items():
                     if 'metrics' in x:
                         scores[k+':'+tag] = [x['metrics'][a] for a in AXES_C]
-            save(base/'ledger.json',ledger)
             print(start,len(scores),Counter(b['reason'] for b in ledger.values() if 'reason' in b),flush=True)
+    save(base/'ledger.json',ledger)
     require(scores,'no feasible layouts')
     save(base/'summary.json',dict(front=sorted(prune(scores),key=scores.get),release=False))
 

@@ -42,7 +42,7 @@ def candidates(base,boards,plans):
             items[k+'|'+t] = dict(part=chip,group=family,metrics=x['metrics'],design=design)
     scores = {k:[x['metrics'][a] for a in axes] for k,x in items.items()}
     require(scores,'no viable population')
-    front = sorted(prune(scores),key=scores.get)
+    front = sorted(prune(scores),key=lambda k:(scores[k],k))
     best = {}
     for k in sorted(scores,key=scores.get):
         best.setdefault(items[k]['group'],k)
@@ -60,7 +60,7 @@ def check(task):
         tests = [cellcheck18b.verify(r) for r in y['states']]
         tests = [{a:v for a,v in z.items() if a!='mode'} for z in tests]
     else:
-        ti = k[0] in 'tuv'
+        ti = k[0] in 'tuvw'
         d = plan['choices'][t]
         j = plan['jobs'][d['part']]
         vo = s['vout_V']
@@ -78,7 +78,9 @@ def run(base,workers):
     cfg = read(base/'input.json')
     s = cfg['job']['request'] if plans else cfg['spec']
     items,front,best = candidates(base,boards,plans)
-    leaders = set(best.values())
+    from select18e import select
+    ranking = select(base,boards,items,s,pair.OBJECTIVES if plans else cell.AXES_C)
+    leaders = set(best.values()) | set(ranking['leaders'].values())
     if plans:
         for axis in ('area_mm2','max_C'):
             leaders.add(min(front,key=lambda k:items[k]['metrics'][axis]))
@@ -87,7 +89,7 @@ def run(base,workers):
         choices = [key for key in items if key.startswith(k+'|')]
         leaders.add(min(choices,key=digest))
     jobs = [(base,k,boards[k],plans.get(k[0]),t,s) for k,t in (key.split('|') for key in sorted(leaders))]
-    summary = dict(spec=s,attempts=len(boards),routed=sum('layout' in x for x in boards.values()),
+    summary = dict(selection=ranking,spec=s,attempts=len(boards),routed=sum('layout' in x for x in boards.values()),
         eligible_boards=len({k.split('|')[0] for k in items}),assignments=len(items),
         distinct=len({x['layout']['copper'] for x in boards.values() if 'layout' in x}),
         failures=Counter(x['reason'] for x in boards.values() if 'reason' in x),

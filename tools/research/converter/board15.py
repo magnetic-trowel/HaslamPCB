@@ -265,10 +265,12 @@ class StageBoard(Domain):
                      for ref in self.contacts]
 
 
-def extract(path,m,direct=False,span=1.5,*,port_drives=None,thermal_contacts=None):
+def extract(path,m,direct=False,span=1.5,*,port_drives=None,thermal_contacts=None,electrical_only=False):
     start = perf_counter()
-    d = thermal_geometry(StageBoard(path,m['kind'],span,port_drives=port_drives,
-            thermal_contacts=thermal_contacts,repair_seams=port_drives is not None))
+    d = StageBoard(path,m['kind'],span,port_drives=port_drives,
+            thermal_contacts=thermal_contacts,repair_seams=port_drives is not None)
+    if not electrical_only:
+        d = thermal_geometry(d)
     f = Dense(d.mesh,0,grant=2<<30)
     rhs = np.zeros((f.matrix.shape[0],len(d.drives)))
     for j,drive in enumerate(d.drives):
@@ -303,6 +305,8 @@ def extract(path,m,direct=False,span=1.5,*,port_drives=None,thermal_contacts=Non
     np.linalg.cholesky(L)
     del G
     t = perf_counter()
+    if electrical_only:
+        return dict(R=R,L=L,faces=len(heat),field_s=t-start,thermal_s=0.)
     model = thermal(d)
     return dict(R=R,L=L,heat=heat,thermal=model,contacts=list(d.contacts),faces=len(heat),
                 field_s=t-start,thermal_s=perf_counter()-t)

@@ -118,7 +118,7 @@ def validate(path,p,host,gap):
     require({f.ref for f in b.footprints}==set(p),'parts changed')
     for f in b.footprints:
         require({a.number:a.net for a in f.pads}==p[f.ref]['pins'],'wrong terminal map')
-    return audit(b,host,gap,saved_fills(path),PRIMARY)
+    return audit(b,host,gap,saved_fills(path),PRIMARY|{''})
 
 
 def route(path,p,host,gap,seed,width,parent,pour):

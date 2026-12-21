@@ -38,7 +38,8 @@ class Competition(TestCase):
                     self.assertGreaterEqual(a['valley'],-1e-10)
                     self.assertLess(a['peak'],COILS[u][1])
                     if u==(4.7 if part==ADI else 2.2):
-                        self.assertAlmostEqual(a['loss_W'],a['stress_loss_W'])
+                        self.assertAlmostEqual(a['packet']['event_only_W'],a['packet']['wake_only_W'])
+                        self.assertGreaterEqual(a['stress_loss_W'],a['loss_W'])
 
     def test_incompatible_land_pattern(self):
         with self.assertRaises(ValueError):

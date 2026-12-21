@@ -175,8 +175,8 @@ def evaluate(r,b,f,top,event_J=1e-9,on_factor=1.):
                 area_mm2=b['area_mm2'],efficiency=efficiency),result
 
 
-def field(path,direct,drives=DRIVES,span=1.2):
-    return extract(path,dict(kind='cell'),direct,span,port_drives=drives,
+def field(path,direct,drives=DRIVES,span=1.2,*,electrical_only=False):
+    return extract(path,dict(kind='cell'),direct,span,port_drives=drives,electrical_only=electrical_only,
                    thermal_contacts=dict(U1=30.,L1=25.,C1=28.,C2=28.))
 
 

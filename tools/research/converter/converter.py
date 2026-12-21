@@ -22,7 +22,7 @@ def main():
     commands = parser.add_subparsers(dest='command',required=True)
     automatic = commands.add_parser('synthesize',help='M18c automatic converter research from a load profile')
     automatic.add_argument('profile',type=Path)
-    automatic.add_argument('--compete',action='store_true',help='M18d controller and magnetic competition with SPICE replay')
+    automatic.add_argument('--compete',action='store_true',help='M18e controller and magnetic competition with SPICE replay')
     automatic.add_argument('--out',required=True,type=Path)
     automatic.add_argument('--seed',required=True,type=int)
     automatic.add_argument('--layouts',type=int,default=32)
