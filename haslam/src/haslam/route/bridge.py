@@ -569,6 +569,10 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                         report=report)
         if hc is not None:
             report["hotloop_clear"] = hc
+        rc = rail_hook(output_path, input_path, wd / "rail-clear", opts, reserve_s=finish_need(output_path, opts, p),
+                       log=log, report=report)
+        if rc is not None:
+            report["rail_clear"] = rc
         stepcache.save_fork(fork, "repaired", {"board": output_path}, clock_now() - t0)
         keep.__exit__(None, None, None)
         keep = contextlib.nullcontext()
@@ -636,6 +640,29 @@ def clear_hook(board, input_path, workdir, opts, deadline, log=_log, report=None
         # it keeps once, with an allowance of its own, so clearing never depends on the time an attempt has left
         return dict(cells=[], skipped="deferred: the restart portfolio clears the kept board")
     rep = hotloop.clear(input_path, board, workdir, opts=opts, deadline=deadline, log=log)
+    if report is not None:
+        report.setdefault("hazards", []).extend(rep.pop("hazards", None) or [])
+    return rep
+
+
+def rail_hook(board, input_path, workdir, opts, reserve_s=0.0, log=_log, report=None):
+    """haslam.route.rail_clear on a routed board: other nets' copper ripped out of the corridors the power rails need
+    and routed again, kept per corridor only when DRC is no worse and the power pass's rail loss falls. Its own budget:
+    to the run's wall limit (haslam.budget.room, in counted seconds at the run's wall rate) less `reserve_s` (finish's
+    need), so it never takes finish's time. None when the board is missing or a restart portfolio defers it to the
+    kept board (HASLAM_CLEAR_KEPT=1, as clear_hook). Its hazards go to `report`."""
+    from . import rail_clear
+    if not Path(board).exists():
+        return None
+    if os.environ.get("HASLAM_CLEAR_KEPT") == "1":
+        return dict(attempts=[], skipped="deferred: the restart portfolio clears the kept board")
+    room = _budget.room()
+    deadline = clock_now() + (room / _budget.wall_rate() if room != float("inf") else room)
+    try:
+        rep = rail_clear.run(input_path, board, workdir, deadline=deadline, reserve_s=reserve_s, opts=opts, log=log)
+    finally:
+        if not opts.get("keep"):
+            shutil.rmtree(workdir, ignore_errors=True)
     if report is not None:
         report.setdefault("hazards", []).extend(rep.pop("hazards", None) or [])
     return rep
@@ -825,6 +852,10 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
                         report=report)
         if hc is not None:
             report["hotloop_clear"] = hc
+        rc = rail_hook(output_path, input_path, wd / "rail-clear", opts, reserve_s=finish_need(output_path, opts, p),
+                       log=log, report=report)
+        if rc is not None:
+            report["rail_clear"] = rc
         return report
     finally:
         report["seconds"] = round(clock_now() - t0, 2)
