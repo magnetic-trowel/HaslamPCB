@@ -1673,11 +1673,95 @@ All 31 samples produced paired states. Maximum cycle-efficiency discrepancy was 
 
 ## M17. Independent acceptance and host handoff
 
-Initial freeze only. Run `python freeze17.py OUT` from the converter tools to record the M16o.14 implementation at `332d8cc9`, 833 tracked solver and data blob identifiers, numerical library versions, KiCad version, thread settings and ten previously unused briefs. The file is write-once. The first manifest SHA-256 was `1e40c8bb0b693d985cb4ad9fc3c96222aaacb108044f21d8e164962b4d6cbca1`. No acceptance scores yet. Use fresh host layouts and scenarios for acceptance. Keep the M16o.14 selection cohort separate.
+Initial freeze only. Run `python freeze17.py OUT` from the converter tools to record the M16o.14 implementation at `332d8cc9`, 833 tracked solver and data blob identifiers, numerical library versions, KiCad version, thread settings and ten previously unused briefs. The file is write-once. The first manifest SHA-256 was `1e40c8bb0b693d985cb4ad9fc3c96222aaacb108044f21d8e164962b4d6cbca1`. Results below use the frozen inputs. Use fresh host layouts and scenarios for acceptance. Keep the M16o.14 selection cohort separate.
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.
 - [ ] Run hundreds of design variations across distinct architectures, operating regions, layouts and component choices. Publish counts by family and unique physical board. Compare small spaces exhaustively and larger ones against withheld direct evaluations. Record sign errors, absolute and relative errors, feasible-design recall, frontier misses and extras, objective regret and runtime by stage. Match exact aliases separately. Establish numerical acceptance budgets from independent controls before tuning. Do not present a finite search as proof of global optimality.
 - [ ] Verify conservation, polarity, operating mode, current stresses and loop response against analytic limits, independent SPICE decks and held-out manufacturer data. Check field, transient and thermal convergence. Document shared assumptions and discrepancies. Use hardware later for calibration and release qualification. Rerun host checks on generated finalists. Keep solver research evidence and manufacturing readiness separate.
+
+### M17 acceptance result — hold
+
+[Evidence](converter-m17-evidence.json) and [harness](../../../tools/research/converter/README.md).
+The underlying implementation remained at 332d8cc9. Verified 833 blob IDs,
+thread settings, Python and numerical library versions, and KiCad 10.0.9.
+Selection hosts from M16o.14 were excluded. No solver tuning or changes to
+the reviewed catalog. No post hoc pass band applied.
+
+**Briefs.** All six positive packet submissions failed. The validator treats
+“0.1 W output” as a contradictory rated power. All three paraphrases also
+failed descending input-range evidence. Four negative briefs halted, but
+only the missing output units received a specific appropriate prompt.
+Conflicting output voltages produced missing-field errors. The mandatory
+chip was excluded by the reference range. Package support was unresolved.
+The harness supplies known structured fields without an LLM. This exercise
+does not measure extraction quality, token use or follow-up count.
+
+**Structured engineering controls.** Run the known boost and buck-boost
+specifications independently of the failed submissions. Two seeds each,
+three workers per search. Of 342 logged placement attempts, 281 reached
+extraction, 60 failed routing and one conflicted with the host. Among 693
+circuit assignments, eight buck-boost switching modes remained unresolved
+at thermal equilibrium. 685 assignments ranked. First ranked record writes
+were roughly 5.8–12.4 s after input-file writes. Campaign wall time including
+exports was 297–335 s, exceeding 210/255 s search windows. Highest sampled
+Python working set was 1,951 MiB in generation, 2,551 MiB during host replay.
+Sampling covers the parent and worker pool, excluding external executables.
+
+**Blind numerical checks.** One deterministic assignment per distinct copper
+digest across the ranked archives. 151 boost and 124 buck-boost designs,
+three stacks, three controllers, 586 load/line cases. The 95% at 0.1 W and
+5% at full current split uses summed energy, separately at each voltage.
+Rank at minimum input and nominal build, adding line endpoints and the
+transition on 12 prespecified boards. Native comparisons omit host and
+auxiliary networks. Fast and all-mode solutions use a common fresh extraction.
+Combined fast solves took 40.44 s versus 171.31 s all-mode. Adding 684.20 s
+of common extraction gives 1.18× versus 4.24× for solving alone. Four-worker
+audit elapsed 298.68 s, 1,755 MiB sampled peak. On cycle loss, worst ripple
+and temperature all 56,853 signs and all 21 sampled frontier points agreed.
+
+**SPICE.** ngspice 41 solves the switched nodal circuits independently using
+the same duty, initial state, material factors and extracted five-port.
+The diode deck finds its own turn-off. Integrate conduction power in the
+fourth cycle. Across all points maximum differences were 89.6 µV output,
+68.4 µV ripple, 2.27 mA peak current and 109 µW conduction. On 60 checks
+doubling 256 to 512 steps per period changed loss by at most 0.77 µW.
+On cycle-weighted conduction, worst ripple and peak current, 56,844/56,853
+signs and 8/8 front members agreed with zero extras. Nine TPS55340 reversals
+were separated by 7.4–67.8 µW in the solver. They reproduced at the 2 pF
+SPICE node assumption and disappeared at 0.5 pF in a post hoc rerun.
+The original count stands. Single-cycle input/output closure reached
+3.22 mW. Accounting for reactive storage on the discordant idle cases left
+at most 7.82 µW at 2 pF. Avoid inferring total efficiency from this control.
+
+**Host test.** At least one compatible geometry for 130/160 fresh hosts.
+One four-start-capable host selected per campaign. Concurrent 150 s budgets
+including screen costs, common two starts plus up to two for the shared
+arm. The first block overlapped a separate SPICE sensitivity check for part
+of its run. One interrupted worker recovered from the last complete journal.
+M16o.14 covered 96.75% versus 84.13% of the pooled loss–pickup area, winning
+three hosts. Mean best loss was 358.91 versus 358.44 mW. Initial screening
+and placement are included in refinement counts only where indicated by
+the harness. Sixteen cold exports passed, 288/288 signs, 8/8 sampled
+frontier points and 24/24 paired cycle directions. Best worst-corner
+cycle estimates among those finalists were 94.95% boost, 94.91% buck-boost,
+both from M16o.12. These are endpoint replays, not a cycle-optimized search.
+
+**Buck exception.** Separate rated-only synchronous request. Both integrated
+models passed at rated load but rejected the 37 mA idle state. The discrete
+model ends at 15 V. Ideal switched checks differed by at most 3.26% in
+ripple and 0.13% in peak current. The hash-checked TPS62932 vendor model
+at 9, 13 and 17 V gave rated peak errors up to 1.41%. Unfiltered ripple
+varied with observation window and drift. Vendor idle simulations required
+20 pF at the switch node for convergence. The model omits operating
+quiescent current. Buck cycle efficiency remains unknown.
+
+**Next acceptance work.** Distinguish state-specific power from the rated
+request, normalize descending ranges, preserve underspecified topology,
+and report explicit conflict/part/package issues. Qualify buck pulse skipping,
+bias power and switch-node capacitance. Establish independent acceptance
+limits and fresh holdouts before modifying the solver. Expand beyond the
+single assignment per geometry, test native aliases, loop dynamics and
+mesh convergence. Require hardware correlation before release.
 
 ## M18. Additional converter classes
 
