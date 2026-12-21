@@ -20,11 +20,19 @@ way), and their pads most of the rest.
    The corridor stops short of other nets' pads (they cannot move, and their nets need a way out).
 3. Screen: a candidate's gain is the power pass's loss with the other nets' tracks and vias in it taken out of its
    space (the pass's own physics, seconds); only candidates with a gain go on, best first.
-4. Clear: those items are ripped, a guard zone of the rail's net over the corridor keeps them out, haslam's last mile
+4. Clear by re-routing: those items are ripped, a guard zone of the rail's net over the corridor keeps them out, haslam's last mile
    and one Freerouting repair round route them again (hotloop.clear's re-route), the guards go. Kept when KiCad's
    DRC is no worse (unconnected, errors beyond the input's) and the measured rail loss is lower; else the board is
    restored. When the corridor walls a net in (more unconnected), it is tried once more at half the widening.
    After a kept clear the corridors are measured again; a candidate is tried once per board state.
+5. Clear by moving parts: each part with another net's pad in a corridor is a candidate when it may move (not an
+   IC, connector, locked or outline part: haslam.place.power_room.context's `fixed`). Its screen takes its pads and
+   its own nets' copper in the corridor out; the attempt moves the part by the smallest legal steps off the corridor
+   (power_room.Mover: courtyards, outline, every rail's copper, every hot loop within its cap; a part with no such
+   step may push its movable neighbours, each by its own smallest legal step) and re-routes what they touch
+   (haslam.route.power_repair.attempt), judged as in 4.
+Judged on the copper the rails end with: finish's power pass and reference planes planned without their gate, then
+the measure (`finished`): a ground that `planes` pours carries what widened ground tracks would.
 
 Time: an attempt starts only when its estimate (one DRC, the re-route's budget, one measure, at the costs measured in
 this run) fits before `deadline` less `reserve_s` (what the stages after it need). The board is changed in place.
@@ -54,26 +62,67 @@ def _reroute_s(items):
     return 60.0 + 1.5 * items
 
 
-def measure(board_path, drop=(), log=None):
-    """(rail loss mW, the PowerCopper after its widening pass) of `board_path` with the routing items `drop`
-    (uuids) taken out of the pass's space. The loss is the optimization's: every net it optimized."""
+def measure(board_path, drop=(), drop_fps=(), log=None):
+    """(rail loss mW, the PowerCopper after its widening pass) of `board_path` with the routing items `drop` (uuids)
+    and the pads of the footprints `drop_fps` (uuids) taken out of the pass's space: the screen's quick measure. The
+    loss is the optimization's: every net it optimized."""
     from .power_copper import PowerCopper
     pc = PowerCopper(board_path, {}, log=log or (lambda *a, **k: None))
-    if drop:
-        drop = set(drop)
-        pc.sp.remove([it for it in pc.sp.existing if it.kind in ("track", "via") and getattr(it, "uuid", None) in drop])
+    if drop or drop_fps:
+        drop, drop_fps = set(drop), set(drop_fps)
+        pc.sp.remove([it for it in pc.sp.existing
+                      if (it.kind in ("track", "via") and getattr(it, "uuid", None) in drop)
+                      or (it.kind == "pad" and getattr(it, "fp", None) in drop_fps)])
     pc.vector_or_widen()
+    return _loss(pc), pc
+
+
+def _loss(pc):
     loss = 0.0
     for rep in (pc.stats.get("optimization") or {}).values():
         sel = (rep or {}).get("selected") or {}
         if sel.get("loss_mw") is not None:
             loss += float(sel["loss_mw"]) + float(sel.get("side_mw") or 0.0)
-    return loss, pc
+    return loss
+
+
+def finished(board_path, wd, parts=("power", "planes")):
+    """Rail loss mW of `board_path` as finish will leave it: its copper parts that change the rails (power copper,
+    then the reference planes' pours) planned without their gate (finish's own way), then the measure. A ground
+    poured by `planes` carries the current widened ground tracks would: the quick measure alone overstates a ground
+    corridor's gain (silvia: -7 % measured before the pour, -2 % on the finished board)."""
+    from . import power_copper, ref_planes
+    wd = Path(wd)
+    wd.mkdir(parents=True, exist_ok=True)
+    cur = Path(board_path)
+    q = lambda *a, **k: None   # noqa: E731
+    if "power" in parts:
+        out = wd / "power" / "board.kicad_pcb"
+        out.parent.mkdir(exist_ok=True)
+        power_copper.run(cur, out, workdir=wd / "power-wd", log=q, gate=False)
+        _project(board_path, out)
+        cur = out
+    if "planes" in parts:
+        out = wd / "planes" / "board.kicad_pcb"
+        out.parent.mkdir(exist_ok=True)
+        ref_planes.run(cur, out, workdir=wd / "planes-wd", log=q, gate=False)
+        _project(board_path, out)
+        cur = out
+    return measure(cur)[0]
+
+
+def _project(src, dst):
+    for ext in (".kicad_pro", ".kicad_dru"):
+        a, b = Path(src).with_suffix(ext), Path(dst).with_suffix(ext)
+        if a.exists() and a.resolve() != b.resolve():
+            shutil.copy2(a, b)
 
 
 def corridors(pc):
-    """[(net, avoidable W, {layer: corridor}, key, {layer: half-width corridor})] of the rails the pass left narrow,
-    most watts first (module docstring, step 2)."""
+    """[{net, dW, layer, geo, full, half, key, fps}] of the rails the pass left narrow, most watts first (module
+    docstring, step 2): `geo` stops short of other nets' pads, `full` does not (a part move clears it), `half` is the
+    half-widening retry, `fps` the footprints (uuid -> (ref, their pads' nets)) with another net's pad in `full` on the
+    layer."""
     from shapely.geometry import LineString
     from shapely.ops import unary_union
     from haslam import materials
@@ -96,6 +145,7 @@ def corridors(pc):
             ln = LineString([start, end])
             per.setdefault((t.net, t.layer), []).append(
                 (ln.buffer(cap / 2 + sp.max_need), dW, ln.buffer((width + cap) / 4 + sp.max_need)))
+    ref_of = {fp.uuid: fp.ref for fp in pc.board.footprints}
     pads = [it for its in sp.pads_by_fp.values() for it in its]
     out = []
     for (n, layer), rows in per.items():
@@ -106,15 +156,20 @@ def corridors(pc):
             pieces.append((g, sum(r[1] for r in mine), unary_union([r[2] for r in mine])))
             if len(mine) > 1:
                 pieces += mine
-        for g, dW, gh in pieces:
-            near = [it.geom.buffer(it.r + 2 * sp.max_need + 0.2) for it in pads
-                    if it.net != n and layer in it.layers and it.geom.distance(g) < 1.0]
-            if near:
-                g = g.difference(unary_union(near))
-            if not g.is_empty and g.area > 0.5:
-                c = g.representative_point()
-                out.append((n, dW, {layer: g}, (n, layer, round(c.x), round(c.y)), {layer: g.intersection(gh)}))
-    out.sort(key=lambda x: -x[1])
+        for full, dW, gh in pieces:
+            other = [it for it in pads if it.net != n and layer in it.layers and it.geom.distance(full) < 1.0]
+            g = full
+            if other:
+                g = full.difference(unary_union([it.geom.buffer(it.r + 2 * sp.max_need + 0.2) for it in other]))
+            fps = {}
+            for it in other:
+                if it.fp and ref_of.get(it.fp) and it.geom.buffer(it.r).intersects(full):
+                    fps[it.fp] = (ref_of[it.fp], {p.net for p in sp.pads_by_fp.get(it.fp, ()) if p.net})
+            c = full.representative_point()
+            out.append(dict(net=n, dW=dW, layer=layer, geo={layer: g} if not g.is_empty and g.area > 0.5 else {},
+                            full={layer: full}, half={layer: g.intersection(gh)} if not g.is_empty else {},
+                            key=(n, layer, round(c.x), round(c.y)), fps=fps))
+    out.sort(key=lambda x: -x["dW"])
     return out
 
 
@@ -189,11 +244,94 @@ def _clear(input_path, board, cd, net, geo, rails, fixed, info, opts, base, b_in
     return dict(row, why="; ".join(why)), sa
 
 
-def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, log=_log):
+def _push(mover, ctx, ref, refs, why):
+    """Move `ref` by its smallest legal step (power_room.Mover.relocate); when there is none, by the smallest step
+    that is legal but for the courtyards of movable neighbours, each of which then moves by its own smallest legal
+    step (one level of shoving: the jostle). All or nothing: False, and nothing moved, when a neighbour cannot move."""
+    got = mover.relocate(ref)
+    if got is not None:
+        mover.set(ref, got[0], why)
+        return True
+    cy = mover.cy[ref]
+    near = {r for r, g in mover.cy.items() if r != ref and r not in ctx.fixed and r not in refs
+            and g.distance(cy) < mover.radius}
+    got = mover.relocate(ref, ignore=near)
+    if got is None:
+        return False
+    saved = (dict(mover.poses), dict(mover.cy), list(mover.moves))
+    mover.set(ref, got[0], why)
+    for n in sorted(near):
+        g = mover.cy[n]
+        if g.intersects(mover.cy[ref]) and g.intersection(mover.cy[ref]).area > 1e-5:
+            got_n = mover.relocate(n)
+            if got_n is None:
+                mover.poses, mover.cy, mover.moves = saved
+                return False
+            mover.set(n, got_n[0], f"pushed by {ref}")
+    return True
+
+
+def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, log):
+    """Move the parts `refs` (ref names) off the corridor `c["full"]` by the smallest legal steps (power_room.Mover:
+    courtyards, the outline, other parts, other nets' locked copper and every hot loop within its cap) and re-route what they touch
+    (power_repair.attempt). Returns (row, after DRC summary or None, the candidate board path or None)."""
+    from shapely.ops import unary_union
+    from haslam.board.kicad_file import load
+    from haslam.place import power_room as PR
+    from . import drc, repair, power_repair
+    cd.mkdir(parents=True, exist_ok=True)
+    row = dict(net=c["net"], layers=sorted(c["full"]), kind="move", parts=sorted(refs))
+    b = load(board, rules=True)
+    ctx = PR.context(b)
+    corr = unary_union(list(c["full"].values()))
+    reserves = [PR.Reserve("push", c["net"], "", corr, pin="rail corridor", courtyards=False)]
+    # what the re-route cannot move: other nets' locked copper on the moved pads' layers (power_repair rips and
+    # re-routes the unlocked copper a moved pad lands on, and zone fills flow around pads; a pad on locked copper shorts)
+    from shapely.geometry import LineString, Point
+    clr = float(b.rules.clearance or 0.0)
+    lays = {l for r in refs for p in ctx.fps[r].pads for l in p.layers}
+    on = (lambda l: True) if "*.Cu" in lays else (lambda l: l in lays)    # the moved pads' copper layers
+    own = {p.net for r in refs for p in ctx.fps[r].pads if p.net}
+    hard = {}
+    for t in b.tracks:
+        if t.locked and on(t.layer) and t.net not in own:
+            hard.setdefault(t.net, []).append(LineString([t.start, t.end]).buffer(t.width / 2 + clr))
+    for v in b.vias:
+        if v.locked and v.net not in own:
+            hard.setdefault(v.net, []).append(Point(v.x, v.y).buffer(v.size / 2 + clr))
+    for n, cu in sorted(hard.items()):
+        reserves.append(PR.Reserve("push", n, "", unary_union(cu), pin="locked copper", courtyards=False))
+    mover = PR.Mover(ctx, ctx.poses0, reserves)
+    stuck = []
+    for ref in sorted(refs):
+        if not _push(mover, ctx, ref, refs, f"off the {c['net']} corridor"):
+            stuck.append(ref)          # a group move goes on without it; a single part's move ends here
+    row.update(moves=mover.moves, stuck=stuck)
+    if not mover.moves:
+        return dict(row, why=f"{', '.join(stuck)}: no legal pose off the corridor"), None, None
+    left = deadline - clock_now()
+    out, info = power_repair.attempt(Path(board), Path(input_path), mover.poses, cd, 0,
+                                     max(30.0, min(power_repair.DEFAULTS["route_time"], left / 3)),
+                                     log=lambda *a, **k: None, local=True)
+    row.update(ripped=info.get("ripped"), nets=info.get("nets"))
+    sa = drc.summary(check(out, cd / "after"))
+    why = []
+    if sa["unconnected"] > base["unconnected"]:
+        why.append(f"unconnected {base['unconnected']} -> {sa['unconnected']}")
+    if sa["errors"] > base["errors"] and not repair.errors_no_worse(sa, base, b_in):
+        why.append(f"DRC errors {base['errors']} -> {sa['errors']}")
+    row.update(after=dict(unconnected=sa["unconnected"], errors=sa["errors"]))
+    return dict(row, why="; ".join(why)), sa, Path(out)
+
+
+def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("power", "planes"), log=_log):
     """Rail clear on the routed `board_path` (changed in place) with `input_path`'s rules and pre-routes (the module
-    docstring). Never raises: an error restores the board as it was before the attempt and ends the stage."""
+    docstring); `parts`: finish's parts (the copper the rails end with: power, planes). Never raises: an error
+    restores the board as it was before the attempt and ends the stage."""
     from haslam.board import pcbnew_io
     from haslam import hazards as H
+    from haslam.board.kicad_file import load
+    from haslam.place import power_room as PR
     from . import critical_write as W, drc, repair
     from .bridge import severities
     t0 = clock_now()
@@ -201,22 +339,32 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, log=_log
     wd.mkdir(parents=True, exist_ok=True)
     board = Path(board_path)
     opts = dict(opts or {})
+    parts = tuple(p for p in parts if p in ("power", "planes"))
     rep = dict(attempts=[], hazards=[])
     stop = deadline - float(reserve_s or 0.0)
 
     def left():
         return stop - clock_now()
-    snap = None
+    snap, cur_loss = None, None
+    if left() <= 0:
+        rep["why"] = "no time left"
+        return rep
     try:
         t1 = clock_now()
-        cur_loss, pc = measure(board)
+        q0, pc = measure(board)
         t_measure = clock_now() - t1
-        rep["base_mW"] = round(cur_loss, 4)
         rails = pc.power | pc.ground
         cands = corridors(pc)
         if not cands:
             rep["why"] = "no rail below its width cap"
             return rep
+        if left() < 2 * t_measure:      # the finished judge is at least one more power pass, and a DRC follows
+            rep["why"] = f"no time left: {left():.0f} s, a power pass {t_measure:.0f} s"
+            return rep
+        t1 = clock_now()
+        cur_loss = finished(board, wd / "f0", parts)
+        t_final = clock_now() - t1
+        rep["base_mW"] = round(cur_loss, 4)
         info = pcbnew_io.export_dsn(input_path, wd / "kicad.dsn")
         opts.setdefault("severities", severities(input_path))
 
@@ -225,33 +373,52 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, log=_log
         t1 = clock_now()
         base = drc.summary(check(board, wd / "drc0"))
         t_drc = clock_now() - t1
+        stop -= t_drc             # the caller's DRC of the board this hands back (haslam.joint evaluates it)
         b_in = repair.input_errors(input_path, wd, deadline) if base["errors"] else {}
         fixed = {r["uuid"] for r in W.routing(input_path) if r.get("locked")}
-        tried, screened, k = set(), {}, 0
+        held = PR.context(load(board, rules=True), loops=False).fixed     # ICs, connectors, locked, outline parts
+        tried, screened, k, state = set(), {("base", 0): q0}, 0, 0
         while True:
             listing = pcbnew_io.edit_routing(board, wd / "listing.kicad_pcb")["routing"]
-            todo = [(c, foreign(listing, c[2], rails, fixed)) for c in cands if (c[3], cur_loss) not in tried]
-            todo = [(c, fr) for c, fr in todo if fr]
+            todo = []
+            for c in cands:
+                fr = foreign(listing, c["geo"], rails, fixed) if c["geo"] else []
+                if fr and (c["key"], "route", state) not in tried:
+                    todo.append(("route", c, fr, None))
+                # one part at a time: its pads and its own nets' copper in the corridor (what its move re-routes);
+                # moving every part of a corridor at once failed on the first one with no legal pose
+                inside = foreign(listing, c["full"], rails, fixed)
+                free = {u: (ref, nets) for u, (ref, nets) in c["fps"].items() if ref not in held}
+                for u, (ref, nets) in sorted(free.items(), key=lambda kv: kv[1][0]):
+                    if (c["key"], ref, state) not in tried:
+                        todo.append(("move", c, [r for r in inside if r["net"] in nets], {u: ref}))
+                # and all of them together (a corridor most parts block gains nothing from one alone)
+                if len(free) > 1 and (c["key"], "+".join(sorted(r for r, _ in free.values())), state) not in tried:
+                    nets = set().union(*(n for _r, n in free.values()))
+                    todo.append(("move", c, [r for r in inside if r["net"] in nets],
+                                 {u: r for u, (r, _n) in free.items()}))
             if not todo:
                 break
-            gains = []
-            # screen the most avoidable watts first, as many as the time left could clear (SCREEN per attempt)
-            per = 2 * t_drc + _reroute_s(len(todo[0][1])) + 2 * t_measure
+            per = 2 * t_drc + _reroute_s(len(todo[0][2])) + t_measure + t_final
             n_fit = len(todo) if math.isinf(left()) else max(1, int(left() // per))
-            for c, fr in todo[:SCREEN * n_fit]:
-                key = (c[3], cur_loss)
+            gains = []
+            # screen the most avoidable watts first, as many as the time left could try (SCREEN per attempt)
+            for kind, c, fr, movable in todo[:SCREEN * n_fit]:
+                key = (c["key"], kind if kind == "route" else "+".join(sorted(movable.values())), state)
                 if key not in screened:
                     if left() < t_measure:
                         break
-                    screened[key] = cur_loss - measure(board, drop={r["uuid"] for r in fr})[0]
+                    if ("base", state) not in screened:
+                        screened[("base", state)] = measure(board)[0]
+                    q = measure(board, drop={r["uuid"] for r in fr}, drop_fps=set(movable or ()))[0]
+                    screened[key] = screened[("base", state)] - q
                 if screened[key] > 0:
-                    gains.append((screened[key], c, fr))
+                    gains.append((screened[key], kind, c, fr, movable))
             if not gains:
                 break
-            gain, c, fr = max(gains, key=lambda x: x[0])
-            net, _w, geo, key, half = c
-            tried.add((key, cur_loss))
-            est = t_drc + _reroute_s(len(fr)) + t_drc + t_measure
+            gain, kind, c, fr, movable = max(gains, key=lambda x: x[0])
+            tried.add((c["key"], kind if kind == "route" else "+".join(sorted(movable.values())), state))
+            est = t_drc + _reroute_s(len(fr)) + t_drc + t_final
             if left() < est:
                 rep["stopped"] = f"time: {left():.0f} s left, {est:.0f} s estimated"
                 break
@@ -259,33 +426,42 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, log=_log
             snap = wd / f"snap{k}.kicad_pcb"
             shutil.copy2(board, snap)
             ta = clock_now()
-            row, sa = _clear(input_path, board, wd / f"a{k}", net, geo, rails, fixed, info, opts, base, b_in,
-                             stop, check, log)
-            if row.get("why", "").startswith("unconnected") and any(not g.is_empty for g in half.values()) \
-                    and left() >= est:
-                first = row
-                shutil.copy2(snap, board)
-                row, sa = _clear(input_path, board, wd / f"a{k}h", net,
-                                 {l: g for l, g in half.items() if not g.is_empty}, rails, fixed, info, opts, base,
+            cand = None
+            if kind == "route":
+                row, sa = _clear(input_path, board, wd / f"a{k}", c["net"], c["geo"], rails, fixed, info, opts, base,
                                  b_in, stop, check, log)
-                row["half_of"] = {x: first.get(x) for x in ("ripped", "why")}
+                if row.get("why", "").startswith("unconnected") and c["half"] and left() >= est:
+                    first = row
+                    shutil.copy2(snap, board)
+                    row, sa = _clear(input_path, board, wd / f"a{k}h", c["net"],
+                                     {l: g for l, g in c["half"].items() if not g.is_empty}, rails, fixed, info, opts,
+                                     base, b_in, stop, check, log)
+                    row["half_of"] = {x: first.get(x) for x in ("ripped", "why")}
+                row["kind"] = "route"
+            else:
+                row, sa, cand = _move(input_path, board, wd / f"a{k}", c, set(movable.values()), rails, base, b_in, stop,
+                                      check, log)
+                if cand is not None and not row.get("why"):
+                    shutil.copy2(cand, board)
             row["screen_mW"] = round(gain, 4)
             kept = False
             if sa is not None and not row.get("why"):
-                loss, _pc = measure(board)
+                loss = finished(board, wd / f"a{k}" / "finished", parts)
                 row["loss_mW"] = [round(cur_loss, 4), round(loss, 4)]
                 if loss < cur_loss:
                     kept = True
                     cur_loss, base = loss, sa
-                    cands = corridors(_pc)
+                    state += 1
+                    cands = corridors(measure(board)[1])
                 else:
                     row["why"] = "rail loss not lower"
             row.update(kept=kept, seconds=round(clock_now() - ta, 1))
             if not kept:
                 shutil.copy2(snap, board)
             rep["attempts"].append(row)
-            log(f"rail clear {net} {row['layers']}: {row['ripped']} item(s); "
-                f"{'kept ' + str(row['loss_mW']) if kept else 'reverted: ' + row['why']}")
+            log(f"rail clear {kind} {c['net']} {row['layers']}: "
+                + (f"{', '.join(row.get('parts') or [])} moved; " if kind == "move" else f"{row.get('ripped')} item(s); ")
+                + (f"kept {row['loss_mW']}" if kept else f"reverted: {row['why']}"))
     except Exception as e:  # noqa: BLE001 - a post-pass never costs the routed board
         import traceback
         traceback.print_exc()
@@ -295,8 +471,9 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, log=_log
         rep["hazards"].append(H.make("rail_clear_failed", "warn", "data",
                                      f"Clearing room beside the power rails failed: {rep['error']}"[:300],
                                      objects=["rail_clear"], fix="Report the board; it is kept as routed."))
-    rep["final_mW"] = round(cur_loss, 4) if "base_mW" in rep else None
+    rep["final_mW"] = round(cur_loss, 4) if cur_loss is not None else None
     rep["kept"] = sum(a["kept"] for a in rep["attempts"])
+    rep["moved"] = sorted({r for a in rep["attempts"] if a["kept"] for r in a.get("parts") or []})
     rep["seconds"] = round(clock_now() - t0, 1)
     return rep
 

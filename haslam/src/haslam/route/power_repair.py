@@ -238,8 +238,10 @@ def move(board, cand, rows, loop_cap):
 
 
 # ------------------------------------------------------------------------------------------------- rip and route
-def rip_items(board, moved, new_poses, rip_near=RIP_NEAR):
-    """uuids of the routing to rip for parts `moved` (refs) going to `new_poses`, and the nets touched."""
+def rip_items(board, moved, new_poses, rip_near=RIP_NEAR, local=False):
+    """uuids of the routing to rip for parts `moved` (refs) going to `new_poses`, and the nets touched. `local`: the
+    moved parts' own nets are ripped only near the parts (as zoned nets always are), not whole: a small move off a
+    ground or rail track (haslam.route.rail_clear) must not re-route the whole ground net."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     from haslam.place import power_room as PR
@@ -258,7 +260,7 @@ def rip_items(board, moved, new_poses, rip_near=RIP_NEAR):
         is_track = hasattr(it, "start")
         geom = LineString([it.start, it.end]).buffer(it.width / 2) if is_track else Point(it.x, it.y).buffer(it.size / 2)
         if it.net in nets:
-            if it.net not in zoned or geom.intersects(near):
+            if (it.net not in zoned and not local) or geom.intersects(near):
                 rip.add(it.uuid)
                 touched.add(it.net)
             continue
@@ -378,8 +380,9 @@ def _project(src, dst):
             shutil.copy2(a, b)
 
 
-def attempt(cur, project, poses, wd, seed, route_time, log=_log):
-    """The board `cur` with `poses`, its touched routing ripped and re-routed: returns the candidate path and info."""
+def attempt(cur, project, poses, wd, seed, route_time, log=_log, local=False):
+    """The board `cur` with `poses`, its touched routing ripped and re-routed: returns the candidate path and info.
+    `local`: rip_items's (the moved parts' nets ripped near them only)."""
     from haslam.board.kicad_file import load
     from haslam.place import power_room as PR
     from haslam.route import critical_write as W
@@ -387,7 +390,7 @@ def attempt(cur, project, poses, wd, seed, route_time, log=_log):
     wd.mkdir(parents=True, exist_ok=True)
     b = load(cur, rules=True)
     moved = {fp.ref for fp in b.footprints if poses[fp.ref] != (fp.x, fp.y, fp.rot, fp.side)}
-    rip, touched = rip_items(b, moved, poses)
+    rip, touched = rip_items(b, moved, poses, local=local)
     placed = wd / "moved.kicad_pcb"
     PR.write(cur, placed, b, poses)
     ripped = wd / "ripped.kicad_pcb"
