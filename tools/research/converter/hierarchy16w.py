@@ -39,7 +39,7 @@ def next_mode(seen,valid,zones):
     return next((a for a in allowed if legal(a)),None)
 
 
-def evolve(d,sites,hosts,banks,budget,cache,*,axes=(),seconds=None,tariffs=None):
+def evolve(d,sites,hosts,banks,budget,cache,*,axes=(),seconds=None,tariffs=None,checkpoint=None):
     log = []
     routing = read(d/'input.json')['routing']
     for i,(h,bank) in enumerate(zip(hosts,banks,strict=True)):
@@ -77,6 +77,8 @@ def evolve(d,sites,hosts,banks,budget,cache,*,axes=(),seconds=None,tariffs=None)
             t = perf_counter()
             item = dict(host=i,parent=parent,mode=mode,status='unresolved')
             log.append(item)
+            if checkpoint:
+                checkpoint(log)
             try:
                 item.update(build(d,parent,evidence,mode,h))
                 key = item['key']

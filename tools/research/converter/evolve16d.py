@@ -6,6 +6,7 @@ from dataclasses import replace
 from math import dist,log,sqrt,cos,sin,radians
 from random import Random
 from typing import NamedTuple
+from functools import lru_cache
 import re
 
 import numpy as np
@@ -22,6 +23,12 @@ CLEAR = .2
 BOARD = sh.box(11,11,69,59)
 
 
+@lru_cache(maxsize=8192)
+def _stroke(a,b):
+    # Shapely 2 geometries are immutable. Width edits keep the same centerline.
+    return sh.LineString((a,b))
+
+
 class Track(NamedTuple):
     a: tuple
     b: tuple
@@ -30,7 +37,7 @@ class Track(NamedTuple):
     width: float
 
     def line(self):
-        return sh.LineString([self.a,self.b])
+        return _stroke(tuple(self.a),tuple(self.b))
 
 
 def render_angles(text,angles):

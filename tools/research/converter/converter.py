@@ -43,6 +43,8 @@ def main():
             p.add_argument('--joint',action='store_true',help='joint package search, layouts bounds route attempts')
             p.add_argument('--loaded-axes',nargs='+',choices=['harmonics_V','magnetic_V','electric_V','copper_mm2','drills','drill_tools','copper_mm3','fabrication_cost','input_harmonics_A','victim_harmonics_V'],
                            help='add host objectives and use iterative copper refinement with --power-refine')
+            p.add_argument('--hybrid',action='store_true',help='fit host starts and schedule specialist edits')
+            p.add_argument('--refine-seconds',type=float,help='wall time per host after initial screens with --hybrid')
             p.add_argument('--power-refine',type=int,default=0,help='loaded copper trials per host')
             p.add_argument('--library-size',type=lambda v:'auto' if v=='auto' else int(v),help='auto or number of native implementations for portfolio host attachment')
             p.add_argument('--host',type=Path,help='host geometry request, automatically runs attached module search')
@@ -85,6 +87,8 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if a.hybrid and not a.power_refine or a.refine_seconds is not None and not a.hybrid:
+                    raise ValueError('--hybrid requires --power-refine and owns --refine-seconds')
                 if a.loaded_axes and (not a.host or a.evaluation!='portfolio'):
                     raise ValueError('--loaded-axes requires --host --evaluation portfolio')
                 if a.power_refine<0 or a.power_refine and (not a.host or a.evaluation!='portfolio'):
@@ -134,7 +138,7 @@ def main():
                         count = selection_count(a.alternatives or '1')
                         campaign = search(request_spec(r),a.out,budget=a.layouts,workers=a.workers,seed=a.seed,
                                           axes=a.axes or None,improve=a.improve,portfolio=a.portfolio,settle=a.settle,relax=a.relax or 0,evaluation=a.evaluation,sites=host_sites if a.host else read(a.sites) if a.sites else None,protected=a.protect_net,quotes=read(a.quotes) if a.quotes else None,**options)
-                        result = attach(a.out,request,selection=count,limit=a.library_size,refine=a.power_refine,extra=a.loaded_axes or ()) if a.host else response(a.out,campaign,count)
+                        result = attach(a.out,request,selection=count,limit=a.library_size,refine=a.power_refine,extra=a.loaded_axes or (),hybrid=a.hybrid,seconds=a.refine_seconds) if a.host else response(a.out,campaign,count)
                     else:
                         from pipeline15b import search
                         result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,**options)

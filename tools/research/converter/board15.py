@@ -118,7 +118,19 @@ def roundtrip_parts(board,parts):
     return result
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zones=()):
+def stable_ids(plain):
+    """KiCad sorts refilled tracks and drills by UUID within each net."""
+    from uuid import NAMESPACE_URL,uuid5
+    lines = plain.splitlines(keepends=True)
+    for i,line in enumerate(lines):
+        if line.lstrip().startswith(('(segment ','(via ','(zone ')) and '(uuid ' not in line:
+            end = line.index('(hatch') if line.lstrip().startswith('(zone ') else line.rindex(')')
+            uid = uuid5(NAMESPACE_URL,f'haslampcb/copper/{i}/{line.strip()}')
+            lines[i] = line[:end]+f' (uuid "{uid}") '+line[end:]
+    return ''.join(lines)
+
+
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zones=(),stable=False):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if angles:
         from evolve16d import render_angles
@@ -142,6 +154,8 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zone
     for zone in zones:
         code = 1+sorted(nets_for(parts)).index(zone.net)
         plain = plain.rstrip()[:-1]+zone.zone(code,.25,.25)+'\n)'
+    if stable:
+        plain = stable_ids(plain)
     path.write_text(plain)
     # KiCad checks its actual refill in the same invocation.
     report = path.with_suffix('.drc.json')

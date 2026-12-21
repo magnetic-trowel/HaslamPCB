@@ -23,14 +23,16 @@ def affordable(t,room,limit):
 def grow(ts,obs,loss,limit,protected,*,ties=None):
     """Preserve the centerline. Offer free-side copper alongside a crowded run."""
     tracks = ts.copy()
+    obstacles_by_track = list(map(obstacle,tracks))
     for i in sorted(loss,key=loss.get,reverse=True):
         t = ts[i]
         if t.net in protected or not loss[i] or t.width>=limit:
             continue
-        room = guard(obs+list(map(obstacle,tracks)))
+        room = guard(obs+obstacles_by_track)
         width = affordable(t,room,limit)
         if width>t.width:
             tracks[i] = t._replace(width=width)
+            obstacles_by_track[i] = obstacle(tracks[i])
         if width>=limit or dist(t.a,t.b)<=t.width:
             continue
         d = np.subtract(t.b,t.a)
@@ -50,6 +52,7 @@ def grow(ts,obs,loss,limit,protected,*,ties=None):
                     best = abs(shift)+(t.width+w)/2
         if side:
             tracks.append(side)
+            obstacles_by_track.append(obstacle(side))
             if ties is not None:
                 ties.extend(Track(a,b,side.layer,side.net,min(t.width,side.width))
                             for a,b in zip(t[:2],side[:2]) if a!=b)
@@ -455,14 +458,14 @@ def build(d,key,evidence,mode,host=None):
     name = 'power-'+digest([key,evidence['sha'],mode,evidence['split'],host,evidence['pose']])[:16]
     target = d/(name+'.kicad_pcb')
     try:
-        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra)
+        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra,stable=True)
     except ValueError as exc:
         if not ties or str(exc)!='connectivity or DRC failure':
             raise
         # KiCad can classify an overlapping lane end as a stub. Explicitly
         # join its end to the original center, then rerun every check.
         lines += [(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in ties]
-        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra)
+        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra,stable=True)
     require(geometry['copper']!=r['copper'],'unchanged')
     child = name+'-attached'
     save(d/(name+'.route'),dict(r,**geometry,angles=angles,name=name,model=m,parent=r['name'],strategy=mode,added_zones=len(extra),zone_records=[vars(z) for z in extra]))

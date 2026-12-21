@@ -709,3 +709,18 @@ python compare16x.py OUT/conditional
 The holdout uses new obstacles, sensitive segments, tolerances and sheet conditions with the same four connector templates per campaign. Retain non-fits in yield. Compare only the paired feasible subset for differences in physics. The order-16 reference uses a monolithic thermal solve and independently assembled host sheet. One fit per geometry and the rendered winners also use all diffusion modes. All solvers share device models and discretization.
 
 The second cohort draws 24 fresh native-compatible sites per seed and rail. It selects on the frozen native geometry before screening children. Report its physics and edited-layout coverage separately. It has 100% parent fit by construction. The two runs of compare16x write independent ledgers. Rows with '10' and '11' compare each axis separately, while '10loss' and '11loss' report all quantities on each arm's minimum-loss candidate.
+
+### M16o.12 hybrid host search
+
+For a packaged portfolio host solve add e.g. `--hybrid --library-size 2 --power-refine 100 --refine-seconds 240`. Select optional final objectives with `--loaded-axes`. The hybrid searches specialist projections even if only the original seven axes participate in final ranking. The library count is per host, using distinct compatible geometries. In hybrid mode an omitted or auto count requests up to three. A time-limited run isolates native work in a spawned worker and keeps completed proposals on timeout. Use a main guard when embedding the API. The per-host time limit in the application begins after initial screens. Confirmation and export are separate.
+
+Replay from an existing M16o.9 portfolio bench using a new output folder. Set BLAS and OpenMP to one thread. Search budgets in this matched test include common initial screens. Each case launches one worker per policy. Leave the machine free of competing work. Restarting skips completed blocks and repeats an incomplete three-way block.
+
+```sh
+python study16y.py BENCH OUT 480 1292123 1292171
+python compare16y.py OUT 3
+python profile16y.py OUT
+python report16y.py OUT
+```
+
+The report produces progress.png, finalists.csv and winners.zip. The compromise is the pooled loss–pickup frontier point minimizing the worse of the two range-normalized regrets per case. Each displayed extreme gets an independent cold solve. The benchmark samples candidates and does not certify untested layouts.

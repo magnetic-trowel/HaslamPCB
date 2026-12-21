@@ -1577,6 +1577,35 @@ The additional cohort was sampled conditional on original fit and must stay sepa
 
 **TODO.** Reserve a low-cost M16o.10 anchor before repeated edits, reuse the parent solve, forecast remaining time, score edits by incremental coverage per second, and use port-compatible libraries before spending the budget on refinement. Address the failed meshes and fit losses. Test continuous conductor boundaries with independent mesh refinement and verify EMI against full-wave and physical measurements. Compare against both frozen policies again before changing the default.
 
+## M16o.12. Host-compatible specialist scheduling
+
+The opt-in hybrid chooses physically fitting starts before extraction, keeps an efficient M16o.10 edit first, retains the initial solved distribution for proposals, shares accepted children between five objective-specific populations and uses observed improvement, duration, success rate and remaining time to choose subsequent edits. Power, coupling, regulation, material and balanced projections steer proposals. All verified trade-offs remain available for final ranking. No individual operator can guarantee improvement.
+
+**Development.** The initial profile spent 15.0 of 29.6 s repeating parent attribution in a two-edit run. A separate matched parent profile took 3.77 s to screen plus 13.59 s for repeated direct attribution, or 5.09 s capturing during the screen. Parent copper differed by 0.0151 µW. This 3.41× improvement concerns proposal preparation only. Iteration one cached immutable centerlines and updated only changed obstacle entries after a profile exposed 792k line constructions. Median single-layout widening times under profiling were 125 and 93 ms without and with centerline caching. Iteration two fixed refill ordering with stable copper UUIDs, penalized failed proposals and switched to widening plus vias after an incompatible shortcut. Both controls receive the shared geometry changes.
+
+**Matched test.** Two seeds (1292123 and 1292171), boost and buck-boost. All three policies received the same two compatible starts per case from the previous native archive. Joint selection and synthesis are outside the clock. Each policy has one worker, single-threaded numerical kernels and 480 s per case including initial field screens. Three concurrent workers per block. The 105 s checkpoint is a prefix of this experiment. It has different starts from M16o.11's previous transfer experiment. These are four refinement cases, not population yield estimates.
+
+| Mean across four cases | M16o.10 | M16o.11 | M16o.12 |
+| --- | ---: | ---: | ---: |
+| Best loss at 105 s, mW | 487.85 | 491.42 | 487.19 |
+| Best loss at 480 s, mW | 487.63 | 488.99 | 485.18 |
+| Minimum pickup at 480 s, mV | 0.343 | 0.328 | 0.196 |
+| Loss–pickup area at 105 s | 69.63% | 71.12% | 87.52% |
+| Loss–pickup area at 480 s | 71.43% | 72.13% | 98.46% |
+| Contribution to 37 pooled front points | 6 | 10 | 21 |
+| On-time screened edits / attempts | 199/246 | 164/226 | 147/247 |
+| Distinct copper layouts including starts, summed per case | 201 | 172 | 155 |
+| Peak sampled worker RSS, MiB | 1218 | 1097 | 1019 |
+| Mean drills on minimum-loss choices | 26.5 | 27.75 | 38 |
+
+For each case take the exact union area of rectangles from each (loss, feedback pickup) point to the pooled worst corner and divide by the area obtained by all three policies together. Average the four fractions. This measures observed coverage relative to the tested union. It is sensitive to the reference corner, particularly the second buck-boost case, and is not a fraction of the theoretical optimum. Lowest loss and lowest pickup are separate choices.
+
+**Saturation.** The last loss improvements occurred at 76–213 s for M16o.10, 333–451 s for M16o.11 and 386–464 s for M16o.12. The hybrid's 240 s mean was 485.63 mW and 92.50% area. The next 240 s bought 0.45 mW and 5.96 percentage points. Late improvements remain visible. Avoid a universal time cutoff.
+
+**Verification and recovery.** Thirty-two cold exports including per-case per-policy extremes, intermediate hybrid candidates and pooled compromises passed all diffusion modes. Maximum absolute loss error was 0.207 µW, feedback pickup error 19.1 pV and temperature error 0.0000221 °C. All 360 sampled within-policy signs across 12 axes and all 30 sampled loss–pickup frontier entries agreed. These are numerical checks with shared meshes and device models. Harmonic and coupling predictions do not establish regulatory EMI performance. The first second-seed boost block was discarded after a long-running hybrid worker was stopped. The complete block was repeated with journals and a watchdog, also used on the final buck-boost block. Two M16o.10 workers were recovered after the grace interval. Both had a late final attempt, excluded from the score. External KiCad memory is outside sampled Python RSS.
+
+**Decision and TODO.** Keep hybrid available for broader trade-off search. Avoid replacing the existing default on four cases. Investigate pathological growth on long lineages (over 2,200 primitives observed), remove geometrically redundant lanes and drills, and price marginal improvements in time and fabrication resources. The broadest loss–pickup fronts still show large gaps. Improve the balance between high-loss quiet components and efficient noisy ones. Test broader native archives, unseen hosts and stability under scheduling jitter. See [evidence](converter-m16o12-evidence.json) and [commands](../../../tools/research/converter/README.md).
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.
