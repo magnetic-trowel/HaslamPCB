@@ -679,3 +679,33 @@ python report16w.py BENCH OUT boost-efficiency
 ```
 
 The first command resumes by operator name. Use a fresh OUT after code or policy changes. To replace specific trials append `--redo wide pair` and regenerate the report in a fresh directory if the winning boards changed. The report packages comparison views, sorted feature attribution, trials and four research boards in `copper.zip`. The targeted example selects the least copper loss among via-knee trials with pickup no greater than the original. This filter is for reporting only.
+
+### M16o.11 iterative refinement and host comparison
+
+On a portfolio solve with a host file, request the iterative path with e.g.
+
+```
+--library-size auto --power-refine 8 --loaded-axes harmonics_V magnetic_V electric_V copper_mm2 drills
+```
+
+The existing seven loaded axes always participate. Choosing additional axes also enables iterative proposals during power refinement. Omit the additional axes to reproduce the frozen-parent policy. The host archive stores objective names, resources, predictions, eligibility and direct checks for the recommendations. Seven existing axes plus many new axes can make nearly all points nondominated. Choose only the additional quantities relevant to the task.
+
+* `harmonics_V` measures equivalent feedback pickup over nine switching harmonics. `magnetic_V` and `electric_V` keep individual coupling mechanisms visible when they cancel in the combined signal.
+* `input_harmonics_A` and `victim_harmonics_V` measure the largest RMS norm over those harmonics at the converter input and on the resistive host sheet. Neither estimates an emissions compliance margin.
+* `copper_mm2` measures the union of fabricated metal per layer with holes removed. `copper_mm3` includes a thin-wall barrel approximation. `drills` counts vias and `drill_tools` counts distinct via drill diameters.
+* `fabrication_cost` needs a top-level `fabrication` object in the host file keyed by stack name. Each quote is a nonempty dictionary of nonnegative incremental prices for any of `base`, `copper_mm2`, `copper_mm3`, `drills` and `drill_tools`. Use a common currency and only processes actually priced by the fabricator. This optional model excludes any unsupplied assembly or tooling costs.
+
+Reproduce the matched experiment using the M16o.9 bench directory and an empty OUT. Keep BLAS and OMP single threaded. Each seed and topology shares one frozen efficiency parent and one training condition between both arms. The 105-second cutoff includes parent attribution and rejects late completions. Worker peaks include resident Python and numerical libraries and exclude external KiCad processes. Machine load affects wall-clock cutoffs.
+
+```sh
+python study16x.py BENCH OUT 4
+python audit16x.py OUT 5
+python compare16x.py OUT
+python winners16x.py OUT
+python compatible16x.py OUT 3
+python compare16x.py OUT/conditional
+```
+
+The holdout uses new obstacles, sensitive segments, tolerances and sheet conditions with the same four connector templates per campaign. Retain non-fits in yield. Compare only the paired feasible subset for differences in physics. The order-16 reference uses a monolithic thermal solve and independently assembled host sheet. One fit per geometry and the rendered winners also use all diffusion modes. All solvers share device models and discretization.
+
+The second cohort draws 24 fresh native-compatible sites per seed and rail. It selects on the frozen native geometry before screening children. Report its physics and edited-layout coverage separately. It has 100% parent fit by construction. The two runs of compare16x write independent ledgers. Rows with '10' and '11' compare each axis separately, while '10loss' and '11loss' report all quantities on each arm's minimum-loss candidate.

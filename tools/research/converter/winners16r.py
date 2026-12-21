@@ -49,9 +49,10 @@ def leaders(root,arm='regrow',*,jobs=None):
             print(rail,k,name,key,x['host'],row['full']['metrics'][k],flush=True)
 
 
-def render(root,version='M16o.5'):
-    winners = read(root/'leaders.json')
-    for axis,title,_ in ROLES:
+def render(root,version='M16o.5',*,winners=None,roles=ROLES):
+    if winners is None:
+        winners = read(root/'leaders.json')
+    for axis,title,_ in roles:
         im = Image.new('RGB',(S*2540,S*1270),BG)
         d = ImageDraw.Draw(im)
         def text(x,y,s,sz,color=INK,bold=False):
@@ -76,7 +77,7 @@ def render(root,version='M16o.5'):
                 u,v = p
                 return uv((ox+cos(a)*u-sin(a)*v,oy+sin(a)*u+cos(a)*v))
             spec = r['spec']
-            label = 'Boost' if not i else 'Buck-boost'
+            label = r.get('label','Boost' if not i else 'Buck-boost')
             text(x,120,label+'    /    %g–%g V to 12 V, %g A'%(*spec['vin_V'],spec['current_out_A']),38,INK,True)
             text(x,176,'%s   /   %s   /   %s vias   /   host %s · %02d'%(
                  r['controller'],r['stack'],len(b.vias),r['name'].split('-')[1],r['host']),29,SUB)

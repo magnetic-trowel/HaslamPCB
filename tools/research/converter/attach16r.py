@@ -75,7 +75,7 @@ def run_cases(m,field,contact,h,xy,aux,direct,network=None):
     return row
 
 
-def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False,cache=None):
+def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False,cache=None,trace=None,full_sample=False):
     """One extraction and one contact reduction per physical geometry."""
     start = perf_counter()
     records = {k:read(d/(k+'.json')) for k in keys}
@@ -112,7 +112,10 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
     reuse = cache is not None and not audit and not only_full and not all_modes
     field = checked(path,m,density=True,assembly=dict(kernel=incremental) if reuse else None)
     require(field['cycles']==field['modes'],'missing full modes')
-    aux = adaptive_pair(path,.24,single=True,backend='reverse_cholesky' if accelerate else 'reverse'),pickup(path,field)
+    if trace is not None:
+        require(len(keys)==len(hosts)==1 and not only_full,'single screen required')
+        receiver = {}
+    aux = adaptive_pair(path,.24,single=True,backend='reverse_cholesky' if accelerate else 'reverse'),pickup(path,field,receiver=receiver) if trace is not None else pickup(path,field)
     contact = Contact(field['thermal'],placements[0][2][0])
     result['extraction_s'] = perf_counter()-start
     for k in keys:
@@ -136,6 +139,8 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
         shared = mode=='fast' and len(keys)>1 and route.get('intent',{}).get('portfolio')
         last,network = None,None
         work = sorted(result['rows'],key=lambda x:x['host']) if shared else result['rows']
+        if full_sample and mode=='full':
+            work = work[:1]
         for x in work:
             h = hosts[x['host']]
             xy = next(p[2][1] for p in placements if p[0]==x['host'])
@@ -146,7 +151,12 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
                 last = x['host']
             elif shared:
                 result['reused'] = result.get('reused',0)+1
+            if trace is not None and mode=='fast':
+                f.update(capture_cases=[],capture_copper=[])
             x[mode] = run_cases(records[x['key']]['model'],f,contact,h,xy,aux,mode!='fast',network)
+            if trace is not None and mode=='fast' and not x[mode]['flags']:
+                from loss16w import partition
+                trace.update(partition(path,route,k,m,f,aux[1],receiver,x['pose'],x[mode]['loss_split'],f['capture_cases']))
             x[mode+'_s'] = perf_counter()-start
         del f
     return result
@@ -172,12 +182,17 @@ def challengers(banks):
     return parents
 
 
-def confirm(d,sites,hosts,banks):
+def ranking(x,axes):
+    from flow16x import objectives
+    return objectives(x.get('full') or x['fast'],x.get('resources',{}),axes)
+
+
+def confirm(d,sites,hosts,banks,axes=()):
     """Recheck successive recommendations with one extraction per shared winner."""
     while True:
         pending = defaultdict(list)
         for i,bank in enumerate(banks):
-            vals = {k:(x.get('full') or x['fast'])['v'] for k,x in bank.items()}
+            vals = {k:ranking(x,axes) for k,x in bank.items()}
             key = recommend({k:vals[k] for k in prune(vals)})
             if key and 'full' not in bank[key]:
                 pending[key].append(i)
@@ -195,9 +210,13 @@ def confirm(d,sites,hosts,banks):
                     bank[key]['full'] = x['full']
 
 
-def attach(d,request,*,selection=1,limit=None,refine=0):
+def attach(d,request,*,selection=1,limit=None,refine=0,extra=()):
     sites,hosts = prepare(request)
     require(type(refine) is int and refine>=0,'invalid refinement budget')
+    from flow16x import EXTRA,resources
+    tariffs = request.get('fabrication')
+    require('fabrication_cost' not in extra or tariffs,'fabrication_cost requires stack quotes')
+    require(set(extra)<=set(EXTRA+('input_harmonics_A','victim_harmonics_V','copper_mm3','drill_tools','fabrication_cost')) and len(extra)==len(set(extra)),'invalid loaded objectives')
     cache = {} if refine else None
     result = read(d/'joint.json')
     groups = defaultdict(list)
@@ -239,14 +258,21 @@ def attach(d,request,*,selection=1,limit=None,refine=0):
     save(d/'shoulders.json',siblings)
     if refine:
         from hierarchy16w import evolve
-        evolve(d,sites,hosts,banks,refine,cache)
+        evolve(d,sites,hosts,banks,refine,cache,axes=extra,tariffs=tariffs)
+    if extra:
+        costs = {}
+        for bank in banks:
+            for k,x in bank.items():
+                if k not in costs:
+                    costs[k] = x.get('resources') or resources(d,k,tariffs)
+                x['resources'] = costs[k]
     if read(d/'policy.json')['evaluation']=='portfolio':
-        confirm(d,sites,hosts,banks)
+        confirm(d,sites,hosts,banks,extra)
     report = []
     for i,bank in enumerate(banks):
-        front = prune({k:(x.get('full') or x['fast'])['v'] for k,x in bank.items()})
+        front = prune({k:ranking(x,extra) for k,x in bank.items()})
         while front:
-            key = recommend({k:(bank[k].get('full') or bank[k]['fast'])['v'] for k in front})
+            key = recommend({k:ranking(bank[k],extra) for k in front})
             if bank[key].get('full'):
                 break
             check = group(d,[key],sites,[hosts[i]],all_modes=True)['rows'][0]['full']
@@ -254,8 +280,8 @@ def attach(d,request,*,selection=1,limit=None,refine=0):
                 del bank[key]
             else:
                 bank[key]['full'] = check
-            front = prune({k:(x.get('full') or x['fast'])['v'] for k,x in bank.items()})
-        save(d/f'host-{i}.json',dict(candidates=bank,front=sorted(front),host=hosts[i],site=sites[i]))
+            front = prune({k:ranking(x,extra) for k,x in bank.items()})
+        save(d/f'host-{i}.json',dict(candidates=bank,axes=(*FIELDS,*extra),front=sorted(front),host=hosts[i],site=sites[i]))
         if not front:
             report.append(dict(status='no_verified_fit'))
             continue
@@ -264,11 +290,11 @@ def attach(d,request,*,selection=1,limit=None,refine=0):
         choices = []
         for k in chosen:
             board = export(d,k)
-            choices.append(dict(id=k,board=board['board'],pose=bank[k]['pose'],all_modes='full' in bank[k],metrics=(bank[k].get('full') or bank[k]['fast'])['metrics']))
+            choices.append(dict(id=k,board=board['board'],resources=bank[k].get('resources'),pose=bank[k]['pose'],all_modes='full' in bank[k],metrics=(bank[k].get('full') or bank[k]['fast'])['metrics']))
         report.append(dict(status='research_candidates',recommended=key,alternatives=len(front)-1,
                            choices=choices,archive=f'host-{i}.json'))
     return dict(hosts=report,library_size=len(ranked),available=len(result['ranked']),release=False,assumed_sheet=hosts,
-                selection='Minimum worst normalized regret across the seven frontier axes.',
+                axes=(*FIELDS,*extra),selection='Minimum worst normalized regret across the selected frontier axes.',
                 limitations='Steady periodic model. Resistive host sheet, fixed ambient, four thermal contacts. No RF or hardware signoff.')
 
 

@@ -83,9 +83,13 @@ def evaluate(m,f,contact,host,xy,aux,direct=False,*,network=None):
     ext,samples = score(m,rows,*aux,256)
     v = dict(metrics(rows),**ext)
     losses = [x['loss_W']+x['host_W']+y['aux_W'] for x,y in zip(rows,samples)]
+    spectrum = np.array([currents(m,x,f['R'],f['L'])[:,:2] for x in rows])
+    coupled = spectrum @ network.transfer
     v.update(loss_W=max(losses),efficiency=min(1/(1+l/(x['current_A']*m['vo']))
              for l,x in zip(losses,rows)),max_C=max(v['max_C'],max(x['host_C'] for x in rows)),
-             victim_V=max(float(abs(currents(m,x,f['R'],f['L'])[0,:2] @ network.transfer)) for x in rows))
+             victim_V=float(abs(coupled[:,0]).max()),
+             input_harmonics_A=float(np.linalg.norm(spectrum[:,:,0],axis=1).max()),
+             victim_harmonics_V=float(np.linalg.norm(coupled,axis=1).max()))
     require(max(abs(x['residual_W']) for x in rows)<1e-7,'loaded energy mismatch')
     peak = int(np.argmax(losses))
     row = rows[peak]

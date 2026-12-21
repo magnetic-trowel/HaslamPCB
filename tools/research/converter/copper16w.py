@@ -234,7 +234,7 @@ def predictor(receiver):
     return estimate
 
 
-def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None):
+def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,exclude=()):
     """Move a two-terminal power part and reconnect both of its exits as a unit."""
     from package15b import drives
     from compact16f import pins
@@ -248,7 +248,7 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None):
     bodies = {k:body(v,pos[k],angles.get(k,0)) for k,v in p.items()}
     items = []
     for k,v in p.items():
-        if len(pads[k])!=2 or v['package']=='wire' or any(n in protected for n,_,_ in pads[k]):
+        if k in exclude or len(pads[k])!=2 or v['package']=='wire' or any(n in protected for n,_,_ in pads[k]):
             continue
         goals = []
         for land,(n,g,pt) in zip(v['lands'],pads[k]):
@@ -277,6 +277,9 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None):
                 if delta>0:
                     items.append((delta,k,xy,deg,lands))
     estimate = predictor(receiver) if receiver else None
+    if receiver and receiver.get('broadband'):
+        from flow16x import harmonics
+        estimate = harmonics(receiver)
     best = None
     for gain,k,xy,a,lands in sorted(items,key=lambda x:-x[0]):
         if best and gain<=best[0]:
@@ -342,6 +345,8 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None):
                 v = estimate([(k+'.'+str(land[0]),old[2],new[2])
                               for land,old,new in zip(p[k]['lands'],pads[k],lands,strict=True)])
                 base = abs(complex(*receiver['initial']))
+                if receiver.get('broadband'):
+                    base = estimate([])
                 if base+v:
                     value *= base/(base+v)
             if not best or value>best[0]:
@@ -377,14 +382,14 @@ def build(d,key,evidence,mode,host=None):
     ts = tracks_of(board)
     bus = Return(**r['distribution_bus']) if r.get('distribution_bus') else None
     spread = replace(bus,outline=r['thermal_outline']) if bus and r.get('thermal_outline') else None
-    require(not r.get('added_zones') and (bus or not r.get('fills_mm2')),'unsupported parent zone')
+    require((not r.get('added_zones') or r.get('zone_records')) and (bus or r.get('zone_records') or not r.get('fills_mm2')),'unsupported parent zone')
     protected = set(read(d/'policy.json').get('protected',[]))
     routing = read(d/'input.json')['routing']
     limit = max(routing['widths'] or WIDTHS)
     powers = lambda kind:{x['index']:x['mW'] for x in evidence['rows'] if x['kind']==kind and x['mW'] is not None}
     loss,barrels = powers('track'),powers('via')
     actions = mode.split('+')
-    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge move turn field'.split()),'unknown operator')
+    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge move turn field flow lean cluster shield'.split()),'unknown operator')
     require(routing['pours']!='off' or not {'plane','pour','quiet'}.intersection(actions),'pours disabled')
     if bus is None and ('plane' in actions or 'compact' in actions):
         require(not r.get('fills_mm2'),'unrecorded parent zones')
@@ -400,6 +405,9 @@ def build(d,key,evidence,mode,host=None):
     if 'move' in actions or 'turn' in actions or 'field' in actions:
         pos,angles,ts = relocate(m,p,pos,angles,ts,vs,spread or bus,loss,protected,limit,'turn' in actions,
                                  evidence['receiver'] if 'field' in actions else None)
+    if 'cluster' in actions:
+        from flow16x import cluster
+        pos,angles,ts,vs = cluster(m,p,pos,angles,ts,vs,spread or bus,loss,protected,limit,evidence['receiver'])
     if 'shove' in actions:
         ts,vs = shove(ts,vs,p,pos,angles,bus,loss,protected,limit)
     if 'hottest' in actions or 'knee' in actions:
@@ -420,17 +428,26 @@ def build(d,key,evidence,mode,host=None):
         barrels = dict(Counter(barrels).most_common(count))
         actions.append('pair')
     obs = obstacles(p,pos,angles,vs,bus if 'plane' in actions else spread or bus)
-    extra = []
+    extra = [Return(**z) for z in r.get('zone_records',[])]
     if 'pair' in actions:
         ts,vs = twin(ts,vs,p,pos,angles,bus if 'plane' in actions else spread or bus,barrels,protected)
         obs = obstacles(p,pos,angles,vs,bus if 'plane' in actions else spread or bus)
     ties = []
     if 'wide' in actions:
-        ts = grow(ts,obs,loss,limit,protected,ties=ties)
+        fixed = protected|{'LX','SW','SW1','SW2'} if 'shield' in actions else protected
+        ts = grow(ts,obs,loss,limit,fixed,ties=ties)
     if 'bridge' in actions:
-        ts = bridge(ts,p,pos,angles,obs,loss,limit,protected)
+        excluded = protected|{'SW','LX','SW1','SW2'} if 'shield' in actions else protected
+        ts = bridge(ts,p,pos,angles,obs,loss,limit,excluded)
     if 'pour' in actions or 'quiet' in actions:
         extra = zones(ts,loss,bus,protected,limit,'quiet' in actions)
+    if 'shield' in actions and extra:
+        from flow16x import contour
+        if 'lean' in actions:
+            extra = contour(extra,ts,loss,limit)
+    if set(actions)&{'lean','flow','shield'}:
+        from flow16x import redistribute
+        ts = redistribute(ts,obs,loss,limit,protected,actions)
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}
     grid = lambda x:round((x-11)*10,5)
     lines = [(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in ts]
@@ -448,6 +465,6 @@ def build(d,key,evidence,mode,host=None):
         geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra)
     require(geometry['copper']!=r['copper'],'unchanged')
     child = name+'-attached'
-    save(d/(name+'.route'),dict(r,**geometry,angles=angles,name=name,model=m,parent=r['name'],strategy=mode,added_zones=len(extra)))
+    save(d/(name+'.route'),dict(r,**geometry,angles=angles,name=name,model=m,parent=r['name'],strategy=mode,added_zones=len(extra),zone_records=[vars(z) for z in extra]))
     save(d/(child+'.json'),dict(layout=name,model=m,attachment_only=True,parent=key))
     return dict(key=child,mode=mode,moved={k:(v,angles.get(k,0)) for k,v in pos.items() if tuple(v)!=tuple(r['pos'][k]) or angles.get(k,0)!=r.get('angles',{}).get(k,0)},vias=len(vs),fills=len(extra),area=geometry['fills_mm2'])

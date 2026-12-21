@@ -1547,6 +1547,36 @@ A separate automatic library pilot selected 17 of 56 assignments. Two of three i
 
 **TODO.** Add explicit auxiliary current models, independent mesh convergence on overlap and neck regions, multi-step re-attribution, continuous material optimization with manufacturing constraints, via and copper resource objectives, calibrated magnetic proposal error, triangulation recovery, bounded-memory plane refinement and a matched multi-seed holdout campaign before changing defaults. Recheck switching-node EMI and control margins in hardware.
 
+## M16o.11. Iterative copper and coupling optimization
+
+**Decision.** Keep the M16o.10 default. Enable iterative trials with additional loaded objectives. Preserve the unedited parent. See the [benchmark evidence](converter-m16o11-evidence.json) and [reproduction commands](../../../tools/research/converter/README.md).
+
+1. For each loaded stroke use the local constant-current estimate P(w) = P₀w₀/w and an area price λ. The stationary width is sqrt(P₀w₀/(λ length)). Sample the clearance envelope on up to five subsegments, retain contact widths when shrinking, and trim zone boundaries using connected loss-weighted corridors. This is a local continuous sizing heuristic with discrete opening, bridging and via decisions. There is no claim of unrestricted topology optimization.
+2. Capture the converged distribution from each successful screen. Repartition it on that exact board for the next generation and preserve zones across edits. Directly confirm the recommendation. An order-8 screen can steer the next trial without implying verification of that trial.
+3. Search two movable power components by coordinate descent with joint acceptance. Reconnect launches and try moving nearby unanchored drills with incident strokes. The training pilots exposed dangling ends during material removal. Keep the launches intact and require KiCad checks.
+4. Price resources from per-layer metal union, drill voids, thickness, via tools and barrels. The optional linear supplier tariff needs explicit rates. No prices assumed in this experiment.
+5. Reuse reciprocal signed voltage estimates over nine switching harmonics when proposing displacements. Protect switch copper near feedback in selected operators. Re-extract electric and magnetic coupling, switching-band pickup, feedback harmonics, host disturbance and input-current harmonics. These are susceptibility and conducted interference proxies in the existing host model. Radiated fields and regulatory emissions are unverified.
+
+Three development rounds on earlier boards exercised continuous sizing and re-attribution, switched-node avoidance and adaptive fills, then return retention and selective widening. The comparison used three seeds (1292111, 1292123, 1292171), two converter types and one common M16o.9 efficiency parent per seed and type. This isolates refinement and transfer. It does not measure end-to-end synthesis or transfer of the whole library. Both arms received 105 seconds per search on one worker, including parent attribution. Four searches ran concurrently. The last in-flight jobs finished outside the cutoff and contributed no candidates. Total elapsed worker seconds including tails were 699 and 683. Sampled peak worker RSS was 1115 and 1109 MiB respectively, excluding external KiCad. M16o.10 screened 19 children on time in 40 attempts and M16o.11 screened 18 in 33. Each had six late finishes. These small samples do not establish a speed or memory win.
+
+| Independent transfer | M16o.10 | M16o.11 |
+| --- | ---: | ---: |
+| Unrestricted fits including parent | 74/240 | 73/240 |
+| Unrestricted fits with an edit | 74/240 | 59/240 |
+| Parent-compatible hosts with an edit | 143/144 | 110/144 |
+| Mean best loss on 73 common unrestricted fits | 488.26 mW | 507.91 mW |
+| Mean best loss on 144 additional compatible hosts | 497.89 mW | 520.12 mW |
+| Feedback harmonics on those 144 minimum-loss choices | 25.43 mV | 21.79 mV |
+| Copper area on those same choices | 890.69 mm² | 737.96 mm² |
+| Drills on those same choices | 24.81 | 22.96 |
+| Best pickup considered separately on those hosts | 6.734 mV | 6.741 mV |
+
+The additional cohort was sampled conditional on original fit and must stay separate from unconditional yield. Host layouts share six original modules, so observations are correlated. The large loss regression on buck-boost seed 1292123 reflects the absence of an on-time M16o.11 child. Lower mean pickup on the loss winners does not imply better minimum achievable pickup.
+
+**Numerical checks.** 1,469 feasible unique board–host evaluations compared order 8 against the order-16 monolithic control. Each cohort also checked one fit per geometry with all diffusion modes (86 samples across 43 geometries). The maximum all-mode differences were 0.213 µW loss, 5.53 µ°C peak temperature and 23.1 pV internal pickup. The second cohort median solver times on the full sample were 0.91 s screened vs 7.68 s all modes, excluding extraction. Agreement on signs including ties was 5,274/5,274 pairs for each of 12 axes. Brute-force control vs screened pruning agreed on all 593 loss/pickup points and 1,468 seven-axis points. The latter discarded only one candidate. Of 592 joint loss/pickup frontier entries across matched hosts, the respective searches found 287 and 306 including shared entries. Neither recovers the other search's full frontier. The eight displayed extremes use all modes. Some select the original parent. All solvers share meshes and component models.
+
+**TODO.** Reserve a low-cost M16o.10 anchor before repeated edits, reuse the parent solve, forecast remaining time, score edits by incremental coverage per second, and use port-compatible libraries before spending the budget on refinement. Address the failed meshes and fit losses. Test continuous conductor boundaries with independent mesh refinement and verify EMI against full-wave and physical measurements. Compare against both frozen policies again before changing the default.
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.

@@ -106,6 +106,12 @@ def attribute(d,key,site,h,reference=None):
         cases = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
     require(reference['pose']==pose and not reference['full']['flags'],'unchecked operating point')
     split = reference['full']['loss_split']
+    return partition(path,r,key,m,f,probe,receiver,pose,split,cases)
+
+
+def partition(path,r,key,m,f,probe,receiver,pose,split,cases):
+    from interference16j import currents,voltage
+    from package15b import drives
     match = [i for i,c in enumerate(cases) if (c['vin'],c['current_A'],c['stress'])==
              (split['vin_V'],split['load_A'],split['stress'])]
     require(match,'no matching worst operating point')
@@ -123,6 +129,14 @@ def attribute(d,key,site,h,reference=None):
             injections[b] -= I
     receiver.update(fs=fs,initial=[float((ground[0]+magnetic[0]).real),float((ground[0]+magnetic[0]).imag)],
                     currents={k:[v.real,v.imag] for k,v in injections.items()})
+    spectrum = currents(m,row,R,L)
+    tones = {}
+    for j,pairs in enumerate(drives(m['kind'])):
+        for a,b in pairs:
+            for name,sign in ((a,1),(b,-1)):
+                tones.setdefault(name,np.zeros(9,complex))[:] += sign*spectrum[:,j]
+    encode = lambda v:np.stack([v.real,v.imag],axis=-1).tolist()
+    receiver.update(tones={k:encode(v) for k,v in tones.items()},background=encode((ground+magnetic)[:9]))
     rows = allocation(path,f['domain'].mesh,w)
     totals = Counter()
     for r0 in rows:
