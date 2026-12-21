@@ -180,6 +180,20 @@ class HaslamStages:
     def _all_poses(self, board):
         return {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in board.footprints}
 
+    def _routed_poses(self, board_path, poses):
+        """`poses` with the parts the router moved (haslam.route.rail_clear steps a part off a rail's corridor) at their
+        routed poses: the output writes poses from the layout, so a move left out keeps the part where its re-routed
+        copper now runs (rail-clear-3: 7 boards shorted that way)."""
+        out = dict(poses)
+        for fp in self._load(board_path).footprints:
+            p = out.get(fp.uuid)
+            if p is None:
+                continue
+            if math.dist((fp.x, fp.y), p[:2]) > 1e-4 or abs(((fp.rot - p[2]) + 180) % 360 - 180) > 1e-4 \
+                    or fp.side != p[3]:
+                out[fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
+        return out
+
     def _write_poses(self, src, dst, poses):
         from haslam.place.writer import write
         wrep = write(str(src), str(dst), poses, mode=self.opts.get("writer", "auto"), log=None)
@@ -962,7 +976,7 @@ class HaslamStages:
         _project(self.input, out)
         best = rep.get("best") or {}
         brep = rep.get("best_report") or {}
-        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(), owners={}, guards={},
+        new = Layout(board=str(out), poses=self._routed_poses(out, lay.poses), crit=set(), owners={}, guards={},
                      status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
         new.info["route"] = dict(seconds=round(clock_now() - t0, 1), status="routed", finish=True,
                                  stops=dict(portfolio=rep.get("stop")), router=best.get("router"),
@@ -1030,7 +1044,7 @@ class HaslamStages:
         if it > 0 and not finish and nets and self.opts.get("window_last_mile", True):
             lm = self._last_mile(out, it, nets, lay.crit)
             self.log(f"last mile on {len(nets)} nets: {last_mile_line(lm)}")
-        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
+        new = Layout(board=str(out), poses=self._routed_poses(out, lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
                      guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
         fin = ((rep.get("repair") or {}).get("final") or rep.get("drc") or {})
         new.info["route"] = dict(seconds=round(clock_now() - t0, 1), status=rep.get("status"), guards=len(guards),
