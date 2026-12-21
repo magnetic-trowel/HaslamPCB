@@ -271,7 +271,7 @@ def _push(mover, ctx, ref, refs, why):
     return True
 
 
-def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, log):
+def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, log, t_check=0.0):
     """Move the parts `refs` (ref names) off the corridor `c["full"]` by the smallest legal steps (power_room.Mover:
     courtyards, the outline, other parts, other nets' locked copper and every hot loop within its cap) and re-route what they touch
     (power_repair.attempt). Returns (row, after DRC summary or None, the candidate board path or None)."""
@@ -309,7 +309,15 @@ def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, lo
     row.update(moves=mover.moves, stuck=stuck)
     if not mover.moves:
         return dict(row, why=f"{', '.join(stuck)}: no legal pose off the corridor"), None, None
+    # what the move rips (its own nets near it, other nets its new pads touch): over MAX_ITEMS is a re-placement, not
+    # a step aside (an 18-part group move ripped 304 items, ran 2 h and added 10 DRC errors); and it must fit the time
+    rip, _t = power_repair.rip_items(b, {r for r in refs if mover.poses[r] != ctx.poses0[r]}, mover.poses, local=True)
+    row["ripped"] = len(rip)
+    if len(rip) > MAX_ITEMS:
+        return dict(row, why=f"{len(rip)} items to re-route (over {MAX_ITEMS})"), None, None
     left = deadline - clock_now()
+    if left < _reroute_s(len(rip)) + t_check:
+        return dict(row, why=f"time: {left:.0f} s left, {_reroute_s(len(rip)) + t_check:.0f} s estimated"), None, None
     out, info = power_repair.attempt(Path(board), Path(input_path), mover.poses, cd, 0,
                                      max(30.0, min(power_repair.DEFAULTS["route_time"], left / 3)),
                                      log=lambda *a, **k: None, local=True)
@@ -385,18 +393,13 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
                 fr = foreign(listing, c["geo"], rails, fixed) if c["geo"] else []
                 if fr and (c["key"], "route", state) not in tried:
                     todo.append(("route", c, fr, None))
-                # one part at a time: its pads and its own nets' copper in the corridor (what its move re-routes);
-                # moving every part of a corridor at once failed on the first one with no legal pose
+                # one part at a time: its pads and its own nets' copper in the corridor (what its move re-routes); a
+                # group move is a re-placement (fabiansteiner: 18 parts, 304 items re-routed, 2 h, 10 DRC errors)
                 inside = foreign(listing, c["full"], rails, fixed)
                 free = {u: (ref, nets) for u, (ref, nets) in c["fps"].items() if ref not in held}
                 for u, (ref, nets) in sorted(free.items(), key=lambda kv: kv[1][0]):
                     if (c["key"], ref, state) not in tried:
                         todo.append(("move", c, [r for r in inside if r["net"] in nets], {u: ref}))
-                # and all of them together (a corridor most parts block gains nothing from one alone)
-                if len(free) > 1 and (c["key"], "+".join(sorted(r for r, _ in free.values())), state) not in tried:
-                    nets = set().union(*(n for _r, n in free.values()))
-                    todo.append(("move", c, [r for r in inside if r["net"] in nets],
-                                 {u: r for u, (r, _n) in free.items()}))
             if not todo:
                 break
             per = 2 * t_drc + _reroute_s(len(todo[0][2])) + t_measure + t_final
@@ -440,7 +443,7 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
                 row["kind"] = "route"
             else:
                 row, sa, cand = _move(input_path, board, wd / f"a{k}", c, set(movable.values()), rails, base, b_in, stop,
-                                      check, log)
+                                      check, log, t_check=t_drc + t_final)
                 if cand is not None and not row.get("why"):
                     shutil.copy2(cand, board)
             row["screen_mW"] = round(gain, 4)
