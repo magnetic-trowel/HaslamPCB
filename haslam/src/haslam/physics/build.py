@@ -536,13 +536,32 @@ def _pad_amps(ctx):
     return {k: a for k, a in out.items() if a}
 
 
+def _sheet_rails(ctx, by_net):
+    """The nets of by_net ({net: {part index: A}}) that a zone of their own carries at the board's poses
+    (distribution.spanning_zones)."""
+    b = ctx.t.board
+    if b is None or not getattr(ctx.bv, 'zones', None):
+        return set()
+    from .distribution import spanning_zones
+    flows = {}
+    for net, on in by_net.items():
+        for i in on:
+            p = ctx.bv.parts[i]
+            flows.setdefault(net, {}).update({f'{p.ref}.{num}': on[i] for num, n in zip(p.pad_num, p.pad_net) if n == net})
+    zones = [z for z in ctx.bv.zones if z[0] in by_net]
+    return spanning_zones(b, zones, flows, ctx.bv.outline) if zones else set()
+
+
 def _power_feeds(ctx, cells, Struct):
-    """power_pull 'i2r': {net: structure}, one per power net on the cells' DC path: each cell's input and output net
-    and every net in series with them (through a part that carries current on two nets: a fuse, a diode, the
-    inductor, the converter itself), ground left out (its return spreads in a pour; a track's R' does not describe
-    it). Value: the net's feed loss in mW (TreeLossComp), each part at its own current; budget:
+    """power_pull 'i2r': {net: structure}, one per net the DC plan sends a current through: each cell's input and output
+    net, every net in series with them (through a part that carries current on two nets: a fuse, a diode, the
+    inductor, the converter itself), and every other rail with a known voltage. Left out: ground (its return spreads in
+    a pour; a track's R' does not describe it), a rail whose own zone spans its pads (a sheet, as for the distribution
+    term), and a rail without a cell whose loss stays under distribution.U_MIN of its budget even with its whole current
+    led across the board. Value: the net's feed loss in mW (TreeLossComp), each part at its own current; budget:
     haslam.excite.dc.LOSS_SHARE of V x the current the net delivers."""
     from haslam.excite.dc import LOSS_SHARE
+    from . import distribution as DI
     amps = _pad_amps(ctx)
     if not amps:
         ctx.t.warnings.append("power_pull i2r: the DC plan gives no pad a current (no rail with a source and a load); "
@@ -568,12 +587,17 @@ def _power_feeds(ctx, cells, Struct):
                 if v[n]:
                     volts.setdefault(n, v[n])
     out, todo, seen = {}, list(dict.fromkeys(seeds)), set()
-    while todo:
-        net = todo.pop(0)
+    sheets = _sheet_rails(ctx, by_net)
+    x0, y0, x1, y1 = ctx.bv.bbox
+    diag = math.hypot(x1 - x0, y1 - y0)
+    rails = sorted(n for n in by_net if n not in volts and ctx.net_volts(n))    # the cells' nets first, then the rest
+    while todo or rails:
+        net = todo.pop(0) if todo else rails.pop(0)
         if net in seen:
             continue
         seen.add(net)
-        for i in by_net[net]:
+        on_cell = net in conf
+        for i in by_net[net] if on_cell else ():
             for other in by_part[i] - seen:
                 # a part in series (two pads) passes its net's voltage on, less its own drop; a converter does not
                 conf.setdefault(other, conf[net])
@@ -595,7 +619,10 @@ def _power_feeds(ctx, cells, Struct):
             continue
         w = _class_width(ctx, net)
         budget = LOSS_SHARE * abs(v) * i_net * 1e3    # mW
-        out[net] = Struct(id=f'feed:{net}', kind='power_hop', conf=conf[net],
+        if net in sheets or (not on_cell
+                             and FE.tree_loss([(0.0, 0.0), (diag, 0.0)], [i_net, -i_net], w) * 1e3 < DI.U_MIN * budget):
+            continue
+        out[net] = Struct(id=f'feed:{net}', kind='power_hop', conf=conf.get(net, DI.CONF),
                           alloc=PR.Belief(budget, 'mW', f'{LOSS_SHARE:.0%} of {abs(v):g} V x {i_net:.3g} A delivered '
                                           f'through {net} (haslam.excite.dc.LOSS_SHARE)'),
                           comps=[TreeLossComp(T, A, w)], reduce='single', labels=[net],

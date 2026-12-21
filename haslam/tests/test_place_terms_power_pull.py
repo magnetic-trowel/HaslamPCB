@@ -106,6 +106,45 @@ def test_feed_term_uses_the_evaluators_plan_when_no_currents_are_given():
     assert hops or any('power_pull i2r' in w for w in T.warnings)     # priced, or the missing plan is reported
 
 
+def _rail_board():
+    """buck_board without its converter in the brief: plain rails, VOUT feeding U5 from L1 and U6 from the same."""
+    b, brief = _loaded_board()
+    brief['structures'] = [s for s in brief.get('structures') or [] if not str(s.get('id', '')).startswith('cell:')]
+    return b, brief
+
+
+def test_a_rail_without_a_converter_cell_is_priced_too():
+    b, brief = _rail_board()
+    T = Terms(b, brief, knobs=Knobs(jit='off', power_pull='i2r', power_feeds=FEEDS))
+    p = T.bv.pose0()
+    rows = _rows(T, p, 'power_hop')
+    assert 'feed:VOUT' in rows and 'feed:GND' not in rows
+    far = dict(p)
+    x, y, r, s = far['uuid-U5']
+    far['uuid-U5'] = (x, y + 10.0, r, s)
+    assert _rows(T, far, 'power_hop')['feed:VOUT']['value'] > rows['feed:VOUT']['value']
+
+
+def test_a_rail_too_light_to_matter_anywhere_on_the_board_is_left_out():
+    b, brief = _rail_board()
+    light = {k: a * 1e-4 for k, a in FEEDS.items()}
+    T = Terms(b, brief, knobs=Knobs(jit='off', power_pull='i2r', power_feeds=light))
+    assert not _rows(T, T.bv.pose0(), 'power_hop')
+
+
+def test_a_rail_its_own_zone_carries_is_a_sheet_not_a_track():
+    from shapely.geometry import box
+    b, brief = _rail_board()
+    T = Terms(b, brief, knobs=Knobs(jit='off', power_pull='i2r', power_feeds=FEEDS))
+    ctx = type('C', (), dict(t=T, bv=T.bv))
+    by = {'VOUT': {p.i: 1.0 for p in T.bv.parts if 'VOUT' in p.pad_net}}
+    x0, y0, x1, y1 = T.bv.bbox
+    T.bv.zones = [('VOUT', 'F.Cu', box(x0 - 5, y0 - 5, x1 + 5, y1 + 5))]
+    assert BD._sheet_rails(ctx, by) == {'VOUT'}
+    T.bv.zones = [('VOUT', 'F.Cu', box(x1 - 1, y1 - 1, x1, y1))]     # the fixture's pads are at the origin
+    assert BD._sheet_rails(ctx, by) == set()
+
+
 def test_ipc_width():
     assert BD._ipc_width_mm(0.0) == 0.0
     assert 0.25 <= BD._ipc_width_mm(1.0) <= 0.45           # ~12 mil for 1 A at 10 K on 1 oz
