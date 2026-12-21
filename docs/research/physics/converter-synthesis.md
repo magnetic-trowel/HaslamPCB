@@ -2054,3 +2054,18 @@ Evidence for the 1.81 V application uses its own three load states.
       controllers and matched host boundaries, without requiring a user
       to specify a converter family. Extend host constraints to general
       outlines, populated host copper, disjoint domains and rotated slots.
+
+### M18c. Sourced controllers and profile-driven research
+
+[Results and limits](converter-m18c.md) · [Frozen checks](converter-m18c-evidence.json)
+
+Implemented distributor-independent controller selection, curve-based burst
+losses, terminal-level banks and feedback, behavioral switched challenges and
+matched routing regressions. All outputs remain research-only.
+
+- [ ] Expand the eligible set and require matched host comparisons. Measure
+      dropout behavior and vendor-curve uncertainty at the actual line ends.
+- [ ] Qualify support parts and primary feedback, cold start, minimum load,
+      protection, thermal response and actual isolation construction.
+- [ ] Reduce field extraction cost, address remaining input escapes and
+      audit refined frontier sensitivity across the whole cohort.

@@ -75,9 +75,8 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
     obstacles,tracks,vias = [],[],[]
     pads = {k:[] for k in nets}
     terminal = {}
-    phase,escapes = fanout(parts['U1'])
-    if not planned:
-        escapes = {}
+    # Direct pad routing does not require a feasible row fanout template.
+    phase,escapes = fanout(parts['U1']) if planned else (0,{})
     ox,oy = round((pos['U1'][0]-11)*10),round((pos['U1'][1]-11)*10-phase)
     for ref,p in parts.items():
         for i,dx,dy,w,h in p['lands']:

@@ -11,14 +11,17 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (117)
+### Controllers (121)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 10/10 | 2 |
 | `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 10/10 | 2 |
 | `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 10/10 | 2 |
-| `LT3757IMSE#PBF` | Analog Devices | MSE10 | boost/SEPIC/inverting controller | 2.9/–/40 | 270/300/330 |  | 1.569/1.6/1.631 | 220 | extended C117124 | 9/10 | 1 |
+| `LT1615ES5#TRMPBF` | Analog Devices | S5 | boost | 1.2/–/15 |  | 0.35 |  |  |  | 3/10 | 0 |
+| `LT8302ES8E#PBF` | Analog Devices | S8E | flyback | 3/–/42 | 380 | 4.5 | 1 | 160 |  | 6/10 | 0 |
+| `LTC3549EDCB#TRPBF` | Analog Devices | DCB | sync buck | 1.6/–/5.5 | 2250 | 0.45 | 0.611 |  |  | 7/10 | 0 |
+| `LT3757IMSE#PBF` | Analog Devices | MSE10 | boost/flyback/SEPIC/inverting controller | 2.9/–/40 | 270/300/330 |  | 1.569/1.6/1.631 | 220 | extended C117124 | 9/10 | 1 |
 | `LT3959EFE#PBF` | Analog Devices | FE38 | async boost/SEPIC/inverting | 1.6/–/40 | 250/300/340 | 6/7/8 | 1.58/1.6/1.62 | –/150/200 | extended C671708 | 10/10 | 1 |
 | `LT8330ES6#TRMPBF` | Analog Devices | S6 | boost/SEPIC/inverting | 3/–/40 | 1850/2000/2150 | 1/1.2/1.4 | 1.568/1.6/1.632 | –/65/105 | extended C580285 | 9/10 | 1 |
 | `LT8609EMSE#TRPBF` | Analog Devices | MSE10 | sync buck | 3/–/42 | 640/700/760 | 3.4/4.5/5.7 | 0.77/0.782/0.794 | –/45/75 | extended C459916 | 10/10 | 2 |
@@ -95,18 +98,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
-| `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
+| `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/flyback/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
 | `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
 | `LMR14030SDDAR` | Texas Instruments | DDA0008B | async buck | 4/–/40 | 400/500/600 | 4.4/5.5/6.6 | 0.735/0.75/0.765 | 75 | extended C182078 | 10/10 | 1 |
 | `LMR33630ADDAR` | Texas Instruments | DDA0008B / DDA0008J | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/75/108 | extended C841384 | 10/10 | 1 |
-| `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
+| `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/flyback/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
 | `TPS5430DDAR` | Texas Instruments | DDA0008B | async buck | 5.5/–/36 | 400/500/600 | 4/5/6 | 1.196/1.221/1.245 | –/150/200 | basic C9864 | 10/10 | 1 |
 | `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
 | `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
-| `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
+| `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC/flyback | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
@@ -121,6 +124,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS61230ARNSR` | Texas Instruments | RNS0007A | sync boost | 2.5/–/4.5 | 805/1150/1495 | 4.8/6.3/7.8 | 1.171/1.195/1.219 | ≤180 | extended C376005 | 10/10 | 1 |
 | `TPS62130RGTR` | Texas Instruments | RGT0016C | sync buck | 3/–/17 | 2500 | 3.6/4.2/4.9 | 0.7856/0.8/0.8144 | 80 | extended C43590 | 10/10 | 1 |
 | `TPS62160DGKR` | Texas Instruments | DGK0008A | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.776/0.8/0.824 | 80 | extended C60726 | 10/10 | 1 |
+| `TPS62260DDCR` | Texas Instruments | DDC | sync buck | 2/–/6 | 2250 | 1 | 0.6 |  |  | 5/10 | 0 |
 | `TPS62932DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 2.8/3.4/4 | 0.784/0.8/0.816 | 70 | extended C3032935 | 10/10 | 1 |
 | `TPS62933DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 4.2/5/5.8 | 0.784/0.8/0.816 | 70 | extended C3200405 | 10/10 | 2 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |

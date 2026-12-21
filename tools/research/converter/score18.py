@@ -39,6 +39,12 @@ class Project:
             require(np.isfinite(self.basis).all(),'thermal basis failed')
 
     def solve(self,M,watts):
+        if 'weights' in self.f:
+            watts = dict(watts)
+            w = self.f['weights']**2
+            heat_bank = watts.pop('C2')
+            for i,fraction in enumerate(w/w.sum(),2):
+                watts[f'C{i}'] = heat_bank*fraction
         heat = [watts[k] for k in self.f['contacts']]
         if self.direct:
             t = self.f['thermal']

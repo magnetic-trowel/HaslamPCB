@@ -24,7 +24,7 @@ Vbus bus 0 {a['v']}
 Vout out 0 {a['o']}
 Bhigh bus sw I=v(clk)*v(bus,sw)/{a['rh']}
 Blow sw 0 I=(1-v(clk))*v(sw)/{a['rl']}
-L1 sw out 2.2u ic={a['valley']}
+L1 sw out {a.get('inductance_H',2.2e-6)} ic={a['valley']}
 .options reltol=1e-8 abstol=1e-12 method=gear
 .control
 set wr_singlescale

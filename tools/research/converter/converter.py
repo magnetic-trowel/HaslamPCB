@@ -20,6 +20,12 @@ def selection_count(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command',required=True)
+    automatic = commands.add_parser('synthesize',help='M18c automatic converter research from a load profile')
+    automatic.add_argument('profile',type=Path)
+    automatic.add_argument('--out',required=True,type=Path)
+    automatic.add_argument('--seed',required=True,type=int)
+    automatic.add_argument('--layouts',type=int,default=32)
+    automatic.add_argument('--workers',type=int,default=2)
     cell = commands.add_parser('cell-buck',help='nonisolated TPS62260 research from a current profile')
     cell.add_argument('profile',type=Path)
     cell.add_argument('--out',required=True,type=Path)
@@ -77,7 +83,15 @@ def main():
     a = parser.parse_args()
     rc = 0
     try:
-        if a.command=='cell-buck':
+        if a.command=='synthesize':
+            from run18c import run
+            result = run(read(a.profile),a.out,a.layouts,a.workers,a.seed)
+            if result['status']!='research':
+                rc = 3
+        elif a.command=='alternatives' and (a.out/'research.json').exists():
+            from run18c import alternatives
+            result = alternatives(a.out,selection_count(a.selection))
+        elif a.command=='cell-buck':
             from cell18b import from_current,search as run_cell,timed
             spec = from_current(read(a.profile))
             result,clock = timed(lambda:run_cell(a.out,spec,a.layouts,a.workers,a.seed))
@@ -101,6 +115,11 @@ def main():
         elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
+            if a.term:
+                from partlib import records
+                result['research_only'] = [x if a.detail else dict(mpn=x['mpn'],manufacturer=x['manufacturer'],
+                        stock=x.get('stock',[]),status=x['status'])
+                    for x in records().values() if a.term.casefold() in x['mpn'].casefold()]
         elif a.command in ('request','demo') and a.provider!='standard':
             import provider18
             if getattr(a,'context',None):

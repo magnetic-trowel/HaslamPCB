@@ -263,7 +263,7 @@ def topology(summary):
     if re.search(r'four-switch|4-switch|buck-boost',head):
         kind = 'buck-boost'
     else:
-        pats = (('buck',r'\bbuck\b|step-down'),('boost',r'\bboost\b|step-up'),('SEPIC',r'\bsepic\b'),
+        pats = (('flyback',r'\bflyback\b'),('buck',r'\bbuck\b|step-down'),('boost',r'\bboost\b|step-up'),('SEPIC',r'\bsepic\b'),
                 ('inverting',r'\binverting\b'))
         kind = '/'.join(n for _,n in sorted((m.start(),n) for n,pat in pats for m in [re.search(pat,head)] if m)) or '?'
     if re.search(r'non-synchronous|asynchronous|\basync\b|external schottky|darlington|bipolar|\bnpn\b',head):

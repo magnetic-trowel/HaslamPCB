@@ -42,13 +42,14 @@ def parts(top):
         J1=pair('Input',['VIN','GND'],2.54),J2=pair('Output',['OUT','GND'],2.54))
 
 
-def layout(path,seed,top,parent):
+def layout(path,seed,top,parent,*,devices=None,pour=None):
     rng = Random(seed)
-    p = parts(top)
+    p = devices or parts(top)
     angles = {'U1':rng.randrange(4)*90}
     pos = {'U1':(40,35)}
     boxes = [sh.box(38,33,42,37)]
     order = ['C1','L1','C2','R1','R2','J1','J2']
+    order.extend(k for k in p if k!='U1' and k not in order)
     if seed%2:
         order[:2] = reversed(order[:2])
     # Score rotations and offsets by the terminals already placed on each net.
@@ -78,8 +79,24 @@ def layout(path,seed,top,parent):
         boxes.append(box)
     width = rng.choice([.3,.5,.75,1.,1.5])
     policy = Policy(q,pos,width,None,seed%3)
-    lines = maze10.route(q,pos,seed,width,rng.choice(['SW','VIN','GND']),planned=False,policy=policy)
-    b = emit(path,p,pos,rng.choice(['heavy','standard']),lines,None,angles=angles,stable=True)
+    first = rng.choice(['SW','VIN','GND'])
+    try:
+        lines = maze10.route(q,pos,seed,width,first,planned=False,policy=policy)
+    except ValueError:
+        if devices is None:
+            raise
+        for i,priority in enumerate(('FB','VIN','GND','SW')):
+            try:
+                fallback = Policy(q,pos,width,None,2)
+                if 'C3' in p:
+                    from guards18c import Fanout
+                    fallback = Fanout(q,pos,width,None,i)
+                lines = maze10.route(q,pos,seed+1+i,width,priority,planned=False,policy=fallback)
+                break
+            except ValueError:
+                if i==3:
+                    raise
+    b = emit(path,p,pos,rng.choice(['heavy','standard']),lines,pour,angles=angles,stable=True)
     return dict(b,area_mm2=sh.union_all(boxes).envelope.area,angles=angles)
 
 
@@ -158,8 +175,8 @@ def evaluate(r,b,f,top,event_J=1e-9,on_factor=1.):
                 area_mm2=b['area_mm2'],efficiency=efficiency),result
 
 
-def field(path,direct):
-    return extract(path,dict(kind='cell'),direct,1.2,port_drives=DRIVES,
+def field(path,direct,drives=DRIVES,span=1.2):
+    return extract(path,dict(kind='cell'),direct,span,port_drives=drives,
                    thermal_contacts=dict(U1=30.,L1=25.,C1=28.,C2=28.))
 
 

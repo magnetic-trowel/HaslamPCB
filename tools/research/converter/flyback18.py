@@ -195,6 +195,10 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
         U1=vin*c['iq_mA']*.001+fs*(ron*on2+.5*peak*swing*edge+
               c['gate_nJ']*1e-9+.5*c['node_pF']*1e-12*swing**2),
         U2=vo*fb['sense_mA']*.001)
+    if 'sleep_uA' in model:
+        # The active duty includes transformer reset and at least one slot.
+        active = min(1.,fs*max(ton+tc+toff,1/clock))
+        losses['U1'] -= vin*(1-active)*(c['iq_mA']*.001-model['sleep_uA']*1e-6)
     # Linearized two-state averaged output capacitor and isolated error
     # amplifier. Above the pulse floor the plant input is peak current.
     # At the floor the control variable is fractional pulse density.

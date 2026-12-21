@@ -1,0 +1,97 @@
+{
+  "schema": "haslam.part/1",
+  "mpn": "LT1615ES5#TRMPBF",
+  "manufacturer": "Analog Devices",
+  "family": "LT1615",
+  "status": "research record",
+  "summary": "Boost switch, pulse envelope comparison",
+  "package": {
+    "name": "S5"
+  },
+  "params": {
+    "vin_V": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 2",
+      "cond": "25 C typical unless rated range",
+      "min": 1.2,
+      "max": 15
+    },
+    "quiescent_uA": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 2",
+      "cond": "sleep or non-switching",
+      "typ": 20
+    },
+    "current_limit_A": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 2",
+      "cond": "typical switch peak",
+      "typ": 0.35
+    },
+    "off_time_ns": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 2",
+      "cond": "25 C typical unless rated range",
+      "typ": 400
+    }
+  },
+  "sources": [
+    {
+      "id": "ds",
+      "kind": "datasheet",
+      "revision": "16151fas",
+      "retrieved": "2026-12-21",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/16151fas.pdf"
+    },
+    {
+      "id": "life",
+      "kind": "web",
+      "revision": "Manufacturer listing 2026-12-21",
+      "retrieved": "2026-12-21",
+      "url": "https://www.analog.com/en/products/lt1615.html"
+    }
+  ],
+  "stock": [
+    {
+      "distributor": "other",
+      "part": "LT1615ES5#TRMPBF",
+      "library": "none",
+      "url": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT1615ES5-TRMPBF/1116116",
+      "retrieved": "2026-12-21",
+      "count": 3459,
+      "note": "Indexed DigiKey snapshot, verify before purchase."
+    }
+  ],
+  "notes": "Production per manufacturer listing.",
+  "class": "controller",
+  "gaps": [
+    {
+      "key": "clock_kHz",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "reference_V",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "on_time_min_ns",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "tj_max_C",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "theta_ja_K_W",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.clock_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.output_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    }
+  ]
+}

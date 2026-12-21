@@ -915,3 +915,36 @@ The report exports ROOT/M18b.zip and ROOT/evidence.json. Check
 [scope, limitations and inputs](../../../docs/research/physics/converter-m18b.md)
 before interpreting the estimates. None of the research exports has
 a fabrication release or isolation rating.
+
+## M18c stock-aware research
+
+Use a fresh output directory with the KiCad, ngspice and Python environment above.
+The profile specifies loads in mA or W and time fractions summing to one.
+The default result shows one design. Request a count, front or all for alternatives.
+For assumptions and verification scope see the [report](../../../docs/research/physics/converter-m18c.md).
+
+```text
+python converter.py lookup LTC3549 --detail
+python converter.py synthesize cell18b.json --out CELL --seed 1911173 --layouts 256 --workers 4
+python converter.py alternatives CELL 3
+python converter.py synthesize flyback18c.json --out FLY --seed 1889563 --layouts 104 --workers 4
+```
+
+For the full benchmark, run from this directory with an unused ROOT.
+Retry also runs the direct audit. Keep the original outputs immutable.
+Use a new ROOT after solver changes because the resume cache only checks inputs.
+
+```text
+python study18c.py ROOT cell 256 4
+python study18c.py ROOT fly 104 4
+python retry18c.py ROOT 4 cell
+python retry18c.py ROOT 3 logic stepup low
+python switch18c.py ROOT cell logic stepup low
+python report18c.py ROOT
+python guards18c.py ROOT/cell ROOT/logic ROOT/stepup ROOT/low
+python -m unittest discover
+```
+
+The report writes ROOT/winners.zip. The last guard command signals regressions
+against frozen matched inputs for yield, width, pours, necking, temperature
+(where modeled), loss and frontier recall. It never prunes a design.
