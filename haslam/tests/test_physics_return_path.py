@@ -90,6 +90,11 @@ def test_return_within_scales_with_edge_rate():
     assert R.dv(l, 0.5) == pytest.approx(R.DV_INFO, rel=0.02)
 
 
+def test_return_within_of_a_very_thin_plane_pair_is_the_clamp():
+    assert R.return_within_mm(1e-6, 0.15, 5.0) == R.RETURN_MM[1]      # exp(2e7) overflows a float
+    assert R.return_within_mm(0.0, 0.15, 5.0) == R.RETURN_MM[1]
+
+
 def test_interface_edge_is_used_when_the_brief_has_none():
     e, unknown = R.net_edges({"nets": {"D+": {"role": "high_speed", "interface": "usb2", "speed": "hs"}}})
     assert e["D+"]["t_r_ns"] == 0.5 and not unknown

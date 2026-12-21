@@ -91,7 +91,9 @@ def plane_pair_l(t_mm, d_mm, r_mm):
 def return_within_mm(t_mm, r_mm, t_r_ns):
     """The distance at which a return via makes a layer change's plane_pair_l give dV/V = DV_INFO."""
     l_max = DV_INFO * Z0 * t_r_ns * 1e-9
-    d = r_mm * math.exp(math.pi * l_max / (MU0 * t_mm * 1e-3)) if t_mm > 0 else RETURN_MM[1]
+    # exp overflows for a very thin plane pair (t_mm -> 0): compared with the clamp as a logarithm first
+    x = math.pi * l_max / (MU0 * t_mm * 1e-3) if t_mm > 0 else math.inf
+    d = r_mm * math.exp(x) if r_mm > 0 and x < math.log(RETURN_MM[1] / r_mm) else RETURN_MM[1]
     return round(min(RETURN_MM[1], max(RETURN_MM[0], d)), 2)
 
 

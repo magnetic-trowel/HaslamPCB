@@ -54,6 +54,34 @@ def test_work_mode_hands_freerouting_its_work_budget_and_charges_what_it_logged(
     budget.set_mode("time")
 
 
+@pytest.mark.parametrize("bad", [float("inf"), float("-inf"), float("nan")])
+def test_a_budget_from_the_infinite_clock_is_no_time_not_endless_time(fake, monkeypatch, bad):
+    calls, dsn = fake
+    monkeypatch.setattr(F, "has_work_budget", lambda cmd=None: True)
+    monkeypatch.setattr(F, "takes_setting", lambda name, cmd=None: False)
+    budget.set_mode("work", rates={"poll": 0.0})
+    F.route(dsn, dsn.with_suffix(".ses"), dsn.parent, budget_s=bad)
+    assert calls[0]["settings"]["autorouter.max_work"] == "1"
+    assert calls[0]["budget_s"] == budget.STAGE_WALL_FLOOR
+    budget.set_mode("time")
+
+
+def test_a_stage_started_while_the_clock_is_infinite_gets_its_own_budget_once_it_runs():
+    c = budget.set_mode("work", rates={"poll": 0.0})
+    budget.set_ceiling(100.0)
+    need = [2000.0]
+    try:
+        with budget.keep_wall(lambda: need[0]):
+            assert budget.now() == float("inf")
+            t0 = budget.start()
+            assert t0 == c.spent
+            need[0] = 0.0                                # the need fell (a faster host): the clock runs again
+            c.keep_at = (float("-inf"), 0.0)
+            assert 60.0 - (budget.now() - t0) == pytest.approx(60.0)
+    finally:
+        budget.set_mode("time")
+
+
 def test_an_older_build_keeps_the_pass_cap(fake, monkeypatch):
     calls, dsn = fake
     monkeypatch.setattr(F, "has_work_budget", lambda cmd=None: False)

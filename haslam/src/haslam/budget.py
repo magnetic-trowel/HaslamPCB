@@ -617,6 +617,15 @@ class Deadline:
         return now(self.kind) - self.t0
 
 
+def start(kind="poll"):
+    """now(), as the start of a stage that measures its time from it. now() is infinite while a keep_wall() is spent, and
+    runs again when the keep's need falls or the keep is left; a stage begun in between with t0 = inf would then have
+    now() - t0 = -inf, an endless budget. In that case the start is the work charged so far, which is what now() goes
+    on from: while the clock is infinite the stage has no time left, and once it runs the stage has its own budget."""
+    n = now(kind)
+    return clock().spent if n == math.inf else n
+
+
 def wall_left():
     """Wall seconds until this process's hard deadline (set_ceiling, HASLAM_DEADLINE), inf without one."""
     h = clock().hard
