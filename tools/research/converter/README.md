@@ -1025,3 +1025,34 @@ python -m unittest discover
 ```
 
 Use the component-specific tie and package evidence before considering hardware. TI checks are separate vendor reference circuits. CLI bulk export does not imply that every layout has been individually simulated in SPICE.
+
+## M18g battery buck
+
+Start with [cell18g.json](cell18g.json). This route accepts a 25 °C common-ground 1.80 V output, 2–4.3 V input range or subrange, 1–100 mA loads and a discharge curve within the input range. The example uses [published OCV points](https://www.mdpi.com/2313-0105/9/4/214) scaled to a hypothetical 1000 mAh and an assumed 0.12 Ω. Replace both for an actual cell. The OCV curve replaces a fixed time histogram. Supply the measured effective capacitance only by adding a reviewed part model.
+
+Use the research Python environment with NumPy, SciPy, Shapely 2, Numba, Triangle, Pillow, psutil and the haslam package. Add the sibling buck directory to PYTHONPATH. Point HASLAM_KICAD_CLI at KiCad 10 and NGSPICE at ngspice. Setting HASLAM_KICAD_PYTHON to a Python executable with matching pcbnew and wx enables persistent refill and connectivity screening. Otherwise each placement goes through the CLI. The screen alone is insufficient for export.
+
+From this directory use an existing scratch directory ROOT. Keep the last argument at 0.20 unless finer track and clearance limits are supported. The comparison used 0.075. Run the control and search separately to measure their clocks.
+
+```bash
+python search18f.py ROOT/control 240 5 5924107
+python campaign18g.py cell18g.json ROOT/modern 240 5 5924107 0.075
+python choices18g.py ROOT/modern 1
+python choices18g.py ROOT/modern 3 ripple_V
+python audit18g.py ROOT 4
+```
+
+Use the returned available count to request the whole set. Sort by inverse_hours, loss_W, ripple_V, peak_A, area_mm2, loop_H or neck_mm. Treat max efficiency differences smaller than model error as ties. Pass the exported board and its matching project together. The audit checks the remaining layouts, replays a leader per represented family, runs switched RL checks and draws the winners.
+
+For the published TI test only, obtain unmodified SLVMDZ5 and SLUM691 archives from TI and save them as lowercase zip filenames in ROOT. Keep them local. The winner bench expects TPS628437 and 1 µH. Retry and mid are diagnostic solver settings for the low and intermediate voltage points.
+
+```bash
+python vendor18g.py ROOT cold
+python vendor18g.py ROOT startup40
+python vendor18g.py ROOT winner
+python vendor18g.py ROOT retry
+python vendor18g.py ROOT mid
+python evidence18g.py ROOT
+```
+
+Read [the validation report](../../../docs/research/physics/converter-m18g.md) before interpreting these results.

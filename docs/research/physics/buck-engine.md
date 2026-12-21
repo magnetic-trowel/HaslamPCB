@@ -2,6 +2,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Buck converter inverse design engine
 
+**M18g** [Battery-aware preset buck comparison](converter-m18g.md) covers fine-pitch escape routing, catalog capacitors, charge integration, persistent KiCad screening and TI transient checks. Keep hardware qualification open. Next, resolve TPS62840 startup, validate the alternate silicon and winding models and include host copper area in the objectives.
+
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 

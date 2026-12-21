@@ -39,7 +39,7 @@ def check_parts(b,parts,stack):
         for a in f.pads:
             targets = by_pin[a.number]
             land = next((r for r in targets if np.allclose([a.lx,a.ly,*a.size],r,rtol=0,atol=1e-6)),None)
-            if a.shape!='rect' or land is None:
+            if a.shape!=p.get('pad_shape','rect') or land is None:
                 raise ValueError('unreviewed land '+f.ref)
             targets.remove(land)
     if not b.tracks:

@@ -23,9 +23,9 @@ def resolve(ledger,key):
     return b,b['choices'][tag]
 
 
-def export(base,path,b,d):
+def export(base,path,b,d,builder=bom):
     a = PARTS[d['part']]
-    p,old = bom(a,d),bom(a,b['template'])
+    p,old = builder(a,d),builder(a,b['template'])
     src = base/b['board']
     require(file_hash(src)==b['layout']['sha'],'copper changed')
     raw = src.read_text(encoding='utf8')
@@ -40,17 +40,21 @@ def export(base,path,b,d):
     return p
 
 
-def replay(task):
+def replay(task,adapter=None):
     base,key,b,x,s = task
     d = x['design']
     a = PARTS[d['part']]
     path = base/'verified'/(digest(key)[:16]+'.kicad_pcb')
-    export(base,path,b,d)
-    f = field(path,True,drives(a))
+    if adapter:
+        adapter.export_board(base,path,b,d)
+        f = field(path,True,adapter.ports(a))
+    else:
+        export(base,path,b,d)
+        f = field(path,True,drives(a))
     dr = float(abs(f['R']-b['R']).max())
     dl = float(abs(f['L']-b['L']).max())
-    p = prepare(s,d)
-    y = score(p,f['R'],f['L'],b['layout']['area_mm2'],b['layout']['quality']['neck_mm'])
+    p = adapter.plan(s,d) if adapter else prepare(s,d)
+    y = (adapter.metrics if adapter else score)(p,f['R'],f['L'],b['layout']['area_mm2'],b['layout']['quality']['neck_mm'])
     cases = []
     lo,hi = s['vin_V']
     for v in sorted({lo,hi,(lo+hi)/2}):

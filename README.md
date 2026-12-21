@@ -11,6 +11,7 @@ fabrication files. No step calls an LLM: every decision is a command with a trac
 |---|---|---|
 | haslamsynth | `tools/research/llm-design/synth/` | circuit code → checked KiCad schematic, rules, BOM, operating intent |
 | haslam | `haslam/` | placement, routing, physics evaluation |
+| [Power converter research](#power-converter-research) | `tools/research/converter/` | load profile and component evidence → ranked KiCad module candidates |
 | haslamq | `tools/haslamq/` | job queue for a shared host |
 | haslamres, haslambench | `tools/haslamres/`, `bench/` | benchmark corpus, results store, experiments |
 
@@ -154,6 +155,45 @@ directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/ha
 - A method's only score is `kicad-cli` on its re-opened output board.
 
 Background: [`docs/INDEX.md`](docs/INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).
+
+## Power converter research
+
+An LLM can describe the required supply and let HaslamPCB select compatible
+parts, place them, route the module and compare layouts. This experimental
+[converter submodule](tools/research/converter/README.md) runs separately
+from the production board flow. It supports several converter families with
+different modeling coverage. Check the supported envelope before promising a design.
+
+For a **nonisolated 1.8 V battery buck**, translate the prompt into a copy of
+[cell18g.json](tools/research/converter/cell18g.json). Supply the input range,
+ambient temperature, load currents in mA and time fractions summing to one.
+Supply the battery resistance in ohms and pairs of cumulative discharged mAh
+and open-circuit volts. The example uses a normalized 1 Ah curve and an assumed
+0.12 Ω source. Ask for missing critical constraints or declare assumptions.
+Confirm the fabricator's minimum track width and clearance before enabling fine pitch.
+
+From the repository root in the [research environment](tools/research/converter/README.md)
+with KiCad CLI available, run this example in Bash.
+
+```bash
+cd tools/research/converter
+export PYTHONPATH="$PWD/../buck:$PWD/../../../haslam/src${PYTHONPATH:+:$PYTHONPATH}"
+python campaign18g.py cell18g.json run18g 240 5 5924107 0.20
+python choices18g.py run18g 1
+```
+
+The last four search arguments are placement count, workers, seed and minimum
+feature size in mm. Use a new output directory for each run. The default
+selection maximizes modeled runtime. Read the returned metrics and assumptions,
+then offer alternatives, for example `python choices18g.py run18g 3 loss_W`
+for lowest worst-line loss. The exact boards are in `run18g/selected/`.
+Keep any matching KiCad project file with its board. The ledger can contain
+multiple BOMs per placement, so use the exported board for the chosen BOM.
+
+Report uncertainties and verification gaps alongside the recommendation.
+These are research layouts. A DRC pass does not qualify the controller,
+assembly, battery life or board for manufacturing. See the
+[validation report](docs/research/physics/converter-m18g.md).
 
 ## License
 

@@ -46,7 +46,7 @@ def shape_board(path,p,*,board=None,fills=None):
     # simplification and mesh order before assigning any field unknowns.
     for f in sorted(b.footprints,key=lambda f:f.ref):
         for pad in sorted(f.pads,key=lambda a:a.number):
-            if pad.kind!='smd' or pad.shape!='rect' or 'F.Cu' not in pad.layers:
+            if pad.kind!='smd' or pad.shape not in ('rect','circle') or 'F.Cu' not in pad.layers:
                 raise ValueError('unsupported land')
             g = place_geom(pad_shape(pad,'F.Cu'),f.x,f.y,f.rot,f.side)
             key = f.ref+'.'+pad.number

@@ -33,12 +33,12 @@ def comparisons(root):
     return out
 
 
-def render(dest,rows):
+def render(dest,rows,milestone='M18f'):
     im = Image.new('RGB',(3790*S,1470*S),BG)
     d = ImageDraw.Draw(im)
     def line(x,y,msg,size=32,bold=False,color=INK):
         d.text((x*S,y*S),msg,font=font(size,bold),anchor='lm',fill=color)
-    line(45,60,'HaslamPCB    /    M18f    ·    2–4.3 V to 1.80 V',43,True)
+    line(45,60,f'HaslamPCB    /    {milestone}    ·    2–4.3 V to 1.80 V',43,True)
     for i,(col,tag) in enumerate([(TOP,'Top'),(BOT,'Bottom'),(BODY_COLOR,'Components'),('#8f4844','Top fill'),('#245479','Bottom fill')]):
         x = 2050+i*345
         d.rectangle([x*S,45*S,(x+30)*S,75*S],fill=col)

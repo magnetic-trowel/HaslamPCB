@@ -20,6 +20,8 @@ def simulate(task):
     root,part,v,ma,start,*settings = task
     fast = bool(settings)
     alternate = settings==['alternate']
+    sweep = settings and isinstance(settings[0],dict)
+    cfg = settings[0] if sweep else {}
     name,u,r = MODELS[part]
     path = root/(name+'.zip')
     modern = part=='TPS628437'
@@ -27,6 +29,7 @@ def simulate(task):
         src = z.read(next(f for f in z.namelist() if f.upper().endswith('/'+part+'_TRANS.LIB')))
     result = dict(part=part,v=v,mA=ma,startup=start,lib_sha256=sha256(src).hexdigest())
     duration = .00155 if start else (60e-6 if alternate else 45e-6 if fast else .0001)
+    duration = cfg.get('duration',duration)
     cmd = """driver
 .control
 set ngbehavior=ps
@@ -56,6 +59,17 @@ Rload out 0 {1800/ma}
 .tran 50n {duration}
 .end
 """
+    if sweep:
+        deck = deck.split('.options')[0].replace('1u 0 2u','5u 0 6u')
+        if 'cout' in cfg:
+            deck = deck.replace('C2 c 0 10u',f"C2 c 0 {cfg['cout']}u").replace('Rc out c .006',f"Rc out c {cfg['esr']}")
+        deck += f""".options method=gear reltol={cfg.get('tol',.01)} abstol=1n rshunt=1e12 vntol=5u trtol=7 chgtol=1e-13 itl4=50
+.tran {cfg['step']} {duration}
+.end
+"""
+        if cfg.get('regularized'):
+            deck = deck.replace('trtol=7 chgtol=1e-13','trtol=4 cshunt=1e-13')
+        result.update(cfg)
     with TemporaryDirectory() as tmp:
         d = Path(tmp)
         (d/'vendor.lib').write_bytes(src)
@@ -63,12 +77,14 @@ Rload out 0 {1800/ma}
         (d/'dut.cir').write_text(deck)
         try:
             subprocess.run([os.environ.get('NGSPICE','ngspice'),'-b','-o','log','driver.cir'],
-                           cwd=d,capture_output=True,timeout=65 if fast else 160,check=True)
+                           cwd=d,capture_output=True,timeout=cfg.get('timeout',65 if fast else 160),check=True)
             t,y,i,sw = np.loadtxt(d/'result').T
         except (OSError,ValueError,subprocess.SubprocessError) as exc:
             return dict(result,error=type(exc).__name__)
         if t[-1]<duration*.99999 or not np.isfinite(y+i+sw).all():
             return dict(result,error='incomplete',end_s=float(t[-1]))
+    if start and sweep:
+        result.update(initial_V=float(y[0]),peak_V=float(y.max()),rise90_s=next((float(u) for u,w in zip(t,y) if w>=1.62),None))
     keep = t>max(duration-70e-6,5e-6)
     t,y,i,sw = [a[keep] for a in (t,y,i,sw)]
     # A floating SW node rings through VIN near dropout. Count full

@@ -42,12 +42,13 @@ def parts(top):
         J1=pair('Input',['VIN','GND'],2.54),J2=pair('Output',['OUT','GND'],2.54))
 
 
-def layout(path,seed,top,parent,*,devices=None,pour=None):
+def layout(path,seed,top,parent,*,devices=None,pour=None,escape=None,validator=None,land_clearance=False):
     rng = Random(seed)
     p = devices or parts(top)
     angles = {'U1':rng.randrange(4)*90}
     pos = {'U1':(40,35)}
-    boxes = [(38.,33.,42.,37.)]
+    radius = 2.6 if escape else 2.
+    boxes = [(40-radius,35-radius,40+radius,35+radius)]
     order = ['C1','L1','C2','R1','R2','J1','J2']
     order = [k for k in order if k in p]
     order.extend(k for k in p if k!='U1' and k not in order)
@@ -60,6 +61,9 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
         for a in (0,90,180,270):
             item = orient(p[k],a)
             w,h = item['body']
+            if land_clearance:
+                w = max([w]+[2*abs(x)+u for _,x,y,u,v in item['lands']])
+                h = max([h]+[2*abs(y)+v for _,x,y,u,v in item['lands']])
             for _ in range(30):
                 x,y = 40+rng.randint(-20,20)*.5,35+rng.randint(-20,20)*.5
                 if parent and k in parent and rng.random()<.5:
@@ -82,10 +86,11 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
         _,pos[k],angles[k],q[k],box = min(choices,key=lambda a:a[0])
         boxes.append(box)
     width = rng.choice([.3,.5,.75,1.,1.5])
+    taps = escape(q,pos,angles) if escape else None
     policy = Policy(q,pos,width,None,seed%3)
     first = rng.choice(['SW','VIN','GND'])
     try:
-        lines = maze10.route(q,pos,seed,width,first,planned=False,policy=policy)
+        lines = maze10.route(q,pos,seed,width,first,planned=False,taps=taps,policy=policy)
     except ValueError:
         if devices is None:
             raise
@@ -95,12 +100,14 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
                 if 'C3' in p:
                     from guards18c import Fanout
                     fallback = Fanout(q,pos,width,None,i)
-                lines = maze10.route(q,pos,seed+1+i,width,priority,planned=False,policy=fallback)
+                lines = maze10.route(q,pos,seed+1+i,width,priority,planned=False,taps=taps,policy=fallback)
                 break
             except ValueError:
                 if i==3:
                     raise
-    b = emit(path,p,pos,rng.choice(['heavy','standard']),lines,pour,angles=angles,stable=True)
+    if taps:
+        lines[0].extend(taps.stubs)
+    b = emit(path,p,pos,rng.choice(['heavy','standard']),lines,pour,angles=angles,stable=True,validator=validator)
     return dict(b,area_mm2=sh.union_all([sh.box(*r) for r in boxes]).envelope.area,angles=angles)
 
 

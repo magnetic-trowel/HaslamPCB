@@ -130,7 +130,7 @@ def stable_ids(plain):
     return ''.join(lines)
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zones=(),stable=False):
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zones=(),stable=False,validator=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if angles:
         from evolve16d import render_angles
@@ -154,12 +154,18 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zone
     for zone in zones:
         code = 1+sorted(nets_for(parts)).index(zone.net)
         plain = plain.rstrip()[:-1]+zone.zone(code,.25,.25)+'\n)'
+    if parts.get('U1',{}).get('pad_shape')=='circle':
+        import re
+        plain = re.sub(r'(\(pad "[A-E][123]" smd )rect',r'\1circle',plain)
     if stable:
         plain = stable_ids(plain)
     path.write_text(plain)
     # KiCad checks its actual refill in the same invocation.
-    report = path.with_suffix('.drc.json')
-    run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
+    report = path.with_suffix('.screen.json' if validator else '.drc.json')
+    if validator:
+        validator(path,bool(pour or bus or zones),report)
+    else:
+        run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
          *(['--refill-zones','--save-board'] if pour or bus or zones else []),'--format','json','-o',str(report),str(path)],
          check=True,capture_output=True,timeout=120)
     drc = read(report)
