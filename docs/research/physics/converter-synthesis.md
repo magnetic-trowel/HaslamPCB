@@ -1606,6 +1606,40 @@ For each case take the exact union area of rectangles from each (loss, feedback 
 
 **Decision and TODO.** Keep hybrid available for broader trade-off search. Avoid replacing the existing default on four cases. Investigate pathological growth on long lineages (over 2,200 primitives observed), remove geometrically redundant lanes and drills, and price marginal improvements in time and fabrication resources. The broadest loss–pickup fronts still show large gaps. Improve the balance between high-loss quiet components and efficient noisy ones. Test broader native archives, unseen hosts and stability under scheduling jitter. See [evidence](converter-m16o12-evidence.json) and [commands](../../../tools/research/converter/README.md).
 
+## M16o.13. Adaptive material and frontier search
+
+The opt-in `--adaptive-hybrid` path keeps the complete feasible archive and adds five changes.
+
+1. Reduce overlapping collinear strokes on the KiCad integer grid and simplify identical zone outlines. Protect designated nets, width transitions and junctions. Retry original segmentation if the reduced geometry fails DRC. Touching runs alone do not authorize a merge.
+2. Alternate growth and redistribution with single-track and nonconflicting via removals. Exclude anchored return sites. Use only explicit connected alternate paths. Each surviving candidate still needs KiCad checks, host fit and a loaded solve.
+3. Rank removals by redirected I²R, lost thermal conductance and current-loop moment relative to recovered material. These sensitivities are proxies. They do not account for every pad, fill shortcut, interaction or nonlinear redistribution.
+4. Target the largest adjacent rectangles on the loss versus internal pickup frontier from both sides. Continue specialist selection on the broader objective set. Actual fabrication prices require a quote.
+5. Back off unproductive removals and stop after two specialist rounds plus the number of starts without a gain. Timed multi-host attachment carries spare time forward. The comparison disables transfers between cases.
+
+**Development.** In the eight-attempt profile, loaded evaluation took 26.7 s and board construction 10.9 s, including 8.5 s in emission. A spatial index bounded by the widest allowed trace handles new offset lanes and changing widths. The first iteration alternated barrel and track removal. The next changed failed multi-track removals to single strokes and protected the opening specialist round. An initial host block exposed dangling junctions after merging. Discarded that block, added endpoint protection and a segmentation fallback, and regenerated the holdouts. The repeated clearance profile reproduced every proposed stroke. Median speed ratios on boost and buck-boost were 1.10× and 0.87× for widening, 1.45× and 1.63× for redistribution. These short timings vary under load.
+
+**Matched search.** Two native portfolio seeds, two converter types and two fresh compatible host boundaries per combination. Each case starts from the same two layouts in both arms. Four concurrent processes with one numerical thread each, 480 s per arm per host including initial solves. Selection, synthesis and replay are outside the budget. Initial fit is conditional by design. The final boost pair exceeded the watchdog grace period and one earlier buck-boost M16o.13 process exited at the deadline. All three were recovered from journals, excluding pending edits. The earlier exit lacks a peak RSS observation. Wall durations include cleanup or recovery, using the allocated duration for that exit.
+
+| Across eight hosts | M16o.12 | M16o.13 |
+|---|---:|---:|
+| Hosts with accepted edits | 8 | 8 |
+| Accepted screens / attempts | 302 / 532 | 307 / 524 |
+| Screens per allocated minute | 4.72 | 4.80 |
+| Highest recorded Python RSS, MiB | 927 | 970 |
+| Mean best loss, mW | 630.84 | 627.71 |
+| Mean lowest internal pickup, µV | 513.64 | 513.68 |
+| Mean pooled area at 105 / 240 s, % | 79.95 / 85.13 | 85.47 / 96.45 |
+| Mean pooled area at 360 / 480 s, % | 91.42 / 93.10 | 97.65 / 99.34 |
+| Pooled loss–pickup points contributed | 30 / 75 | 45 / 75 |
+
+Area uses the worst observed loss and pickup as a common corner per host and divides by the pooled dominated area. The reference depends on the observed population. The two minima are separate designs. M16o.13 won loss on four hosts, pickup on three and area on five. One buck-boost case accounts for 29.3 percentage points of the summed area gain across eight hosts. Do not infer a universal speed or quality improvement. RSS excludes external KiCad processes.
+
+Across accepted M16o.13 trials the simplifier saved 9,686 stroke records cumulatively, including repeated ancestry. Each of 39 via-removal trials increased loss and temperature versus its parent, with median changes of +1.74 mW and +0.050 °C for three fewer drills. Thirteen of 39 track removals had identical resource metrics. These are accepted screens, not necessarily preferred layouts.
+
+**Cold checks.** Exported and reimported 30 endpoints, interior layouts, compromises and removal examples. Full diffusion modes with acceleration off gave maximum discrepancies of 0.109 µW loss, 12.8 pV pickup and 0.0000028 °C. For the five hosts with multiple sampled candidates all 1,056 signs across 88 pairs and 12 objectives matched, including ties. Independent brute-force dominance agreed on all 17 sampled loss–pickup front members. All 30 were nondominated in 12 dimensions, a weaker test. This checks numerical consistency on shared meshes and device models. Hardware accuracy, EMI compliance and unsampled frontier preservation remain open.
+
+**Decision and TODO.** Retain both policies. Try sharing verified candidates between specialist and gap searches. Detect identical filled copper before repeating extraction, measure the actual marginal value of alternate paths, and compare shorter adaptive budgets on more host sites. Investigate the narrow launches and long passive connections still visible on the extremes. See [evidence](converter-m16o13-evidence.json) and [commands](../../../tools/research/converter/README.md).
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.

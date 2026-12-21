@@ -43,16 +43,16 @@ def progress(bank,ref,total,limit):
     return curve
 
 
-def summarize(root,partial=False):
+def summarize(root,partial=False,arms=ARMS):
     plan = read(root/'plan.json')
     limit = plan['limit']
     result = dict(limit=limit,cases={})
     checks = []
     for j in plan['jobs']:
         name = j['name']
-        if partial and any(not (root/(name+'-'+v)/'race.json').exists() for v in ARMS):
+        if partial and any(not (root/(name+'-'+v)/'race.json').exists() for v in arms):
             continue
-        data = {v:read(root/(name+'-'+v)/'race.json') for v in ARMS}
+        data = {v:read(root/(name+'-'+v)/'race.json') for v in arms}
         require(all(x['host']==j['host'] and x['keys']==j['keys'] and x['limit']==limit for x in data.values()),'different start')
         banks = {v:j0['bank'] for v,j0 in data.items()}
         require(all(set(j['keys'])<=bank.keys() for bank in banks.values()),'missing common parent')
@@ -60,7 +60,7 @@ def summarize(root,partial=False):
         ref = tuple(np.max(list(pooled),axis=0))
         total = area(pooled,ref)
         frontier = brute({p:p for p in pooled})
-        baseline = area([point(banks['10'][k]) for k in j['keys']],ref)
+        baseline = area([point(banks[arms[0]][k]) for k in j['keys']],ref)
         case = dict(ref=ref,front=len(frontier),native=baseline/total if total else 1.,arms={})
         from attach16r import recommend
         balanced = recommend({p:list(p) for p in sorted(frontier)})
@@ -90,7 +90,7 @@ def summarize(root,partial=False):
             keys = set(top.values())
             # A time-stratified interior sample distinguishes ranking precision
             # from merely reproducing the endpoints of the search.
-            if v=='12':
+            if v=='12' or v=='13':
                 interior = [k for k in bank if k not in keys and k not in j['keys']]
                 if interior:
                     keys.add(min(interior,key=lambda k:abs(bank[k]['elapsed']-limit/2)))

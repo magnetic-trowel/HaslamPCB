@@ -11,7 +11,7 @@ from winners16r import render
 from render15d import Image,ImageDraw,font,BG,S,INK,SUB
 
 
-def plot(root,results):
+def plot(root,results,arms=ARMS):
     limit = results['limit']
     im = Image.new('RGB',(S*1500,S*880),BG)
     pen = ImageDraw.Draw(im)
@@ -21,11 +21,11 @@ def plot(root,results):
         pen.line([(round(x*S),round(y*S)) for x,y in points],fill=c,width=S*width)
     colors = ['#126aa3','#b55709','#007e65']
     label(40,46,'HaslamPCB    /    Matched refinement histories',34)
-    for i,(arm,col) in enumerate(zip(ARMS,colors)):
+    for i,(arm,col) in enumerate(zip(arms,colors)):
         label(864+i*210,46,'M16o.'+arm,25,col)
         line([(824+i*210,46),(854+i*210,46)],col,5)
     cases = list(results['cases'].values())
-    entries = [case['arms'][v] for case in cases for v in ARMS]
+    entries = [case['arms'][v] for case in cases for v in arms]
     start = max(a['setup'] for a in entries)
     times = sorted({start,limit,*[p['t'] for a in entries for p in a['curve'] if p['t']>start]})
     def at(curve,t):
@@ -36,7 +36,7 @@ def plot(root,results):
         label(40,y,title,24)
         scale = 100 if metric=='coverage' else 1000
         values = np.array([[np.mean([at(c['arms'][v]['curve'],t)[metric] for c in cases])*scale
-                            for t in times] for v in ARMS])
+                            for t in times] for v in arms])
         lo,hi = values.min(),values.max()
         if hi==lo:
             hi += 1.
@@ -58,13 +58,13 @@ def plot(root,results):
     im.resize((1500,880),Image.Resampling.LANCZOS).save(root/'progress.png')
 
 
-def report(root):
+def report(root,arms=ARMS,sampled=False):
     r = read(root/'curves.json')
-    plot(root,r)
+    plot(root,r,arms)
     winners = {}
     roles = []
     allrows = []
-    for v in ARMS:
+    for v in arms:
         for axis,title in [('loss','Lowest loss'),('noise','Lowest pickup')]:
             role = v+'-'+axis
             roles.append((role,title,1))
@@ -75,6 +75,8 @@ def report(root):
                         continue
                     d = root/(name+'-'+v)
                     key = case['arms'][v]['leaders'][axis]
+                    if sampled and not (d/(key+'.direct')).exists():
+                        continue
                     j = read(d/'race.json')
                     x = read(d/(key+'.direct'))
                     data = read(d/(key+'.json'))
@@ -91,11 +93,14 @@ def report(root):
                 winners[topology+'-'+role] = min(pool,key=lambda x:x['full'][label])
             render(root,'M16o.'+v,winners=winners,roles=[roles[-1]])
     for name,case in r['cases'].items():
-        topology,seed,_ = name.split('-')
+        topology,seed,_,*slot = name.split('-')
+        seed = '-'.join([seed]+slot)
         role = 'compromise-'+seed
         v = case['compromise']['arm']
         key = case['compromise']['key']
         d = root/(name+'-'+v)
+        if sampled and not (d/(key+'.direct')).exists():
+            continue
         j = read(d/'race.json')
         x = read(d/(key+'.direct'))
         data = read(d/(key+'.json'))
@@ -109,6 +114,16 @@ def report(root):
         if all(t+'-'+role in winners for t in ['boost','crossing']):
             roles.append((role,'Loss and pickup',1))
             render(root,'Compromise',winners=winners,roles=roles[-1:])
+    if sampled:
+        for axis,title in [('loss','Lowest loss'),('noise','Lowest pickup')]:
+            role = 'pooled-'+axis
+            metric = 'loss_W' if axis=='loss' else 'noise_V'
+            for topology,label in [('boost','Boost'),('crossing','Buck-boost')]:
+                v = min(arms,key=lambda a:winners[topology+'-'+a+'-'+axis]['full'][metric])
+                row = winners[topology+'-'+v+'-'+axis]
+                winners[topology+'-'+role] = dict(row,label=label+'   M16o.'+v)
+            roles.append((role,title,1))
+            render(root,'Matched hosts',winners=winners,roles=roles[-1:])
     save(root/'leaders.json',winners)
     with (root/'finalists.csv').open('w',newline='') as f:
         w = csv.DictWriter(f,fieldnames=list(allrows[0]))
@@ -117,6 +132,9 @@ def report(root):
     with ZipFile(root/'winners.zip','w',ZIP_DEFLATED) as z:
         for f in ['finalists.csv','leaders.json','curves.json','audit.json','progress.png','profile.json']:
             z.write(root/f,f)
+        if sampled:
+            for f in ('sample.json','summary.json'):
+                z.write(root/f,f)
         for role,_,_ in roles:
             z.write(root/(role+'.png'),role+'.png')
         for tag,x in winners.items():

@@ -144,8 +144,10 @@ class League:
         return gain
 
 
-def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoint=None):
+def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoint=None,adaptive=False):
     log = []
+    stops = []
+    carry = 0.
     zones = read(d/'input.json')['routing']['pours']!='off'
     for i,(bank,h) in enumerate(zip(banks,hosts,strict=True)):
         start = perf_counter()
@@ -163,9 +165,14 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
             scores[k] = objectives(x['fast'],x['resources'])
         if not scores:
             continue
-        league = League(scores,zones)
+        if adaptive:
+            from search16z import Adaptive
+            league = Adaptive(scores,zones)
+        else:
+            league = League(scores,zones)
+        allowance = seconds+carry if seconds is not None else None
         for _ in range(budget):
-            remaining = float('inf') if seconds is None else seconds-(perf_counter()-start)
+            remaining = float('inf') if allowance is None else allowance-(perf_counter()-start)
             if remaining<=0:
                 break
             move = league.propose(remaining)
@@ -179,7 +186,7 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
                 checkpoint(log)
             accepted = vector = None
             try:
-                item.update(build(d,parent,traces[parent],mode,h))
+                item.update(build(d,parent,traces[parent],mode,h,reduce=adaptive))
                 k = item['key']
                 r = read(d/(read(d/(k+'.json'))['layout']+'.route'))
                 if r['copper'] in seen:
@@ -205,22 +212,27 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
                 item['status'] = 'screened'
             except ERRORS as exc:
                 item['error'] = type(exc).__name__
+                if adaptive and isinstance(exc,ValueError) and str(exc) in ('connectivity or DRC failure','unchanged','no explicit alternate path'):
+                    item['reason'] = str(exc)
             finally:
                 item.update(seconds=perf_counter()-t,elapsed=perf_counter()-start)
                 if item['status']=='no fit' and 'bridge' in mode:
                     league.blocked.add(parent)
                     if ('regulation',0) not in league.pending:
                         league.pending.insert(0,('regulation',0))
-                if seconds is not None and item['elapsed']>seconds:
+                if allowance is not None and item['elapsed']>allowance:
                     if accepted:
                         del bank[accepted]
                     accepted = None
                     item['status'] = 'late'
                 item['reward'] = league.observe(mode,item['seconds'],accepted,vector)
-    save(d/'power-trials.json',dict(trials=log,sheet_hits=cache.get('hits',0)))
+        if adaptive:
+            carry = max(0.,allowance-(perf_counter()-start)) if allowance else 0.
+            stops.append(dict(host=i,reason=league.reason,carry_s=carry))
+    save(d/'power-trials.json',dict(trials=log,stops=stops,sheet_hits=cache.get('hits',0)))
 
 
-def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline):
+def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive=False):
     """Isolate native mesh code. A pending trial never enters the committed bank."""
     import os
     original = set(bank)
@@ -233,7 +245,7 @@ def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline):
     if remaining<=0:
         publish([],True)
         return
-    evolve(d,sites,[h],[bank],budget,cache,seconds=remaining,tariffs=tariffs,checkpoint=publish)
+    evolve(d,sites,[h],[bank],budget,cache,seconds=remaining,tariffs=tariffs,checkpoint=publish,adaptive=adaptive)
     publish(read(d/'power-trials.json')['trials'],True)
 
 
@@ -248,21 +260,22 @@ def merge(i,bank,record):
     return log
 
 
-def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None):
+def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None,adaptive=False):
     """Return completed progress even if a C extension ignores the deadline."""
     from multiprocessing import get_context
     from tempfile import TemporaryDirectory
     from pathlib import Path
     logs = []
+    carry = 0.
     base = hits = cache.get('hits',0)
     for i,(h,bank) in enumerate(zip(hosts,banks,strict=True)):
         if not bank:
             continue
         with TemporaryDirectory(dir=d) as folder:
             journal = Path(folder)/'progress.json'
-            deadline = perf_counter()+seconds
+            deadline = perf_counter()+seconds+carry
             worker = get_context('spawn').Process(target=_host_worker,
-                args=(d,sites,h,bank,budget,cache,tariffs,journal,deadline))
+                args=(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive))
             worker.start()
             worker.join(max(0.,deadline-perf_counter())+.5)
             if worker.is_alive():
@@ -271,6 +284,8 @@ def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None):
             elif worker.exitcode:
                 raise RuntimeError('hybrid worker exited unexpectedly')
             record = read(journal) if journal.exists() else dict(added={},log=[],complete=False,hits=base)
+            if adaptive:
+                carry = max(0.,deadline-perf_counter())
             hits += record['hits']-base
             logs.extend(merge(i,bank,record))
             if not record['complete'] and not record['log']:

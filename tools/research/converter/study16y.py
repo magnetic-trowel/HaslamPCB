@@ -26,7 +26,7 @@ def race(task):
     source,root,j,arm,limit = task
     d = root/(j['name']+'-'+str(arm))
     d.mkdir(exist_ok=True)
-    src = source/j['name']
+    src = source/j.get('source',j['name'])
     for k in j['keys']:
         name = read(src/(k+'.json'))['layout']
         for file in [k+'.json',name+'.route',name+'.kicad_pcb','input.json','policy.json']:
@@ -38,7 +38,7 @@ def race(task):
         failures = []
         for key in j['keys']:
             try:
-                x, = group(d,[key],sites,[h],cache=cache,capture=arm==12)['rows']
+                x, = group(d,[key],sites,[h],cache=cache,capture=arm>=12)['rows']
                 if not x['fast']['flags']:
                     arrival[key] = perf_counter()-start
                     bank[key] = x
@@ -46,8 +46,8 @@ def race(task):
                 failures.append([key,type(exc).__name__])
         setup = perf_counter()-start
         require(bank and setup<limit,'initial screen exceeded budget')
-        kwargs = {} if arm==12 else dict(axes=EXTRA if arm==11 else ())
-        solver = new if arm==12 else old
+        kwargs = dict(adaptive=True) if arm==13 else {} if arm==12 else dict(axes=EXTRA if arm==11 else ())
+        solver = new if arm>=12 else old
         def checkpoint(log):
             import faulthandler
             # Retain only completed solutions. Never serialize field workspaces.
@@ -56,7 +56,8 @@ def race(task):
             save(d/'journal.tmp',checkpoint)
             os.replace(d/'journal.tmp',d/'journal.json')
             faulthandler.cancel_dump_traceback_later()
-            faulthandler.dump_traceback_later(max(1.,limit-(perf_counter()-start)),file=stack)
+            if not j.get('source'):
+                faulthandler.dump_traceback_later(max(1.,limit-(perf_counter()-start)),file=stack)
         with (d/'slow.log').open('w') as stack:
             try:
                 solver.evolve(d,sites,[h],[bank],10000,cache,seconds=limit-setup,checkpoint=checkpoint,**kwargs)
@@ -113,7 +114,10 @@ def block(tasks):
         for proc,(d,peak,t0) in list(workers.items()):
             if not proc.is_alive():
                 proc.join()
-                require(proc.exitcode==0,'worker failed')
+                if proc.exitcode:
+                    snap = read(d/'journal.json')
+                    require(perf_counter()-snap['start']>=snap['limit'],'worker failed before deadline')
+                    recover(d,peak)
             else:
                 try:
                     peak = max(peak,rss(proc.pid))

@@ -20,15 +20,18 @@ def affordable(t,room,limit):
     return floor(100*bounds+1e-7)/100
 
 
-def grow(ts,obs,loss,limit,protected,*,ties=None):
+def grow(ts,obs,loss,limit,protected,*,ties=None,fast=False):
     """Preserve the centerline. Offer free-side copper alongside a crowded run."""
     tracks = ts.copy()
     obstacles_by_track = list(map(obstacle,tracks))
+    if fast:
+        from material16z import indexed
+        query = indexed(obs,obstacles_by_track,limit)
     for i in sorted(loss,key=loss.get,reverse=True):
         t = ts[i]
         if t.net in protected or not loss[i] or t.width>=limit:
             continue
-        room = guard(obs+obstacles_by_track)
+        room = query if fast else guard(obs+obstacles_by_track)
         width = affordable(t,room,limit)
         if width>t.width:
             tracks[i] = t._replace(width=width)
@@ -373,7 +376,7 @@ def plane(bus,spread,host,pose,limit):
     return replace(bus,outline=tuple(candidates[0].exterior.coords[:-1]))
 
 
-def build(d,key,evidence,mode,host=None):
+def build(d,key,evidence,mode,host=None,*,reduce=False):
     record = read(d/(key+'.json'))
     r = read(d/(record['layout']+'.route'))
     m = record['model']
@@ -392,7 +395,8 @@ def build(d,key,evidence,mode,host=None):
     powers = lambda kind:{x['index']:x['mW'] for x in evidence['rows'] if x['kind']==kind and x['mW'] is not None}
     loss,barrels = powers('track'),powers('via')
     actions = mode.split('+')
-    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge move turn field flow lean cluster shield'.split()),'unknown operator')
+    material = actions[0] in ('unpair','prune')
+    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge move turn field flow lean cluster shield unpair prune'.split()),'unknown operator')
     require(routing['pours']!='off' or not {'plane','pour','quiet'}.intersection(actions),'pours disabled')
     if bus is None and ('plane' in actions or 'compact' in actions):
         require(not r.get('fills_mm2'),'unrecorded parent zones')
@@ -438,7 +442,7 @@ def build(d,key,evidence,mode,host=None):
     ties = []
     if 'wide' in actions:
         fixed = protected|{'LX','SW','SW1','SW2'} if 'shield' in actions else protected
-        ts = grow(ts,obs,loss,limit,fixed,ties=ties)
+        ts = grow(ts,obs,loss,limit,fixed,ties=ties,fast=reduce)
     if 'bridge' in actions:
         excluded = protected|{'SW','LX','SW1','SW2'} if 'shield' in actions else protected
         ts = bridge(ts,p,pos,angles,obs,loss,limit,excluded)
@@ -450,24 +454,47 @@ def build(d,key,evidence,mode,host=None):
             extra = contour(extra,ts,loss,limit)
     if set(actions)&{'lean','flow','shield'}:
         from flow16x import redistribute
-        ts = redistribute(ts,obs,loss,limit,protected,actions)
+        ts = redistribute(ts,obs,loss,limit,protected,actions,fast=reduce)
+    change = {}
+    if material:
+        from board15 import shape_board,Process
+        from material16z import candidates,remove
+        _,_,_,_,foil,gap = shape_board(path,Process(),board=board)
+        options = candidates(ts,vs,loss,barrels,protected,bus,foil,gap,evidence['receiver'])
+        ts,vs,selected = remove(ts,vs,options,actions[0])
+        change = dict(eligible=len(options),removed=selected)
+    original = ts
+    if reduce:
+        from material16z import canonical,outlines
+        before = len(ts)
+        ts = canonical(ts,protected)
+        extra = outlines(extra)
+        change.update(strokes_before=before,strokes_after=len(ts))
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}
     grid = lambda x:round((x-11)*10,5)
     lines = [(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in ts]
     vias = [(grid(x),grid(y),codes[n]) for x,y,n in vs]
-    name = 'power-'+digest([key,evidence['sha'],mode,evidence['split'],host,evidence['pose']])[:16]
+    name = ('trim-' if reduce else 'power-')+digest([key,evidence['sha'],mode,evidence['split'],host,evidence['pose']])[:16]
     target = d/(name+'.kicad_pcb')
-    try:
-        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra,stable=True)
-    except ValueError as exc:
-        if not ties or str(exc)!='connectivity or DRC failure':
-            raise
-        # KiCad can classify an overlapping lane end as a stub. Explicitly
-        # join its end to the original center, then rerun every check.
-        lines += [(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in ties]
-        geometry = emit(target,p,pos,r['stack'],(lines,vias),None,bus=bus,spread=spread,angles=angles,zones=extra,stable=True)
+    # KiCad uses explicit endpoints for dangling-track checks. Preserve
+    # the unreduced edit as a fallback, including the original lane ties.
+    variants = [lines]
+    if ties:
+        variants.append(lines+[(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in ties])
+    fallback = reduce and len(original)>len(ts)
+    if fallback:
+        variants.append([(*map(grid,(*t.a,*t.b)),t.layer,codes[t.net],t.width) for t in original+ties])
+    for i,variant in enumerate(variants):
+        try:
+            geometry = emit(target,p,pos,r['stack'],(variant,vias),None,bus=bus,spread=spread,angles=angles,zones=extra,stable=True)
+            if fallback and i==len(variants)-1:
+                change.update(strokes_after=len(original),restored=True)
+            break
+        except ValueError as exc:
+            if i==len(variants)-1 or str(exc)!='connectivity or DRC failure':
+                raise
     require(geometry['copper']!=r['copper'],'unchanged')
     child = name+'-attached'
     save(d/(name+'.route'),dict(r,**geometry,angles=angles,name=name,model=m,parent=r['name'],strategy=mode,added_zones=len(extra),zone_records=[vars(z) for z in extra]))
     save(d/(child+'.json'),dict(layout=name,model=m,attachment_only=True,parent=key))
-    return dict(key=child,mode=mode,moved={k:(v,angles.get(k,0)) for k,v in pos.items() if tuple(v)!=tuple(r['pos'][k]) or angles.get(k,0)!=r.get('angles',{}).get(k,0)},vias=len(vs),fills=len(extra),area=geometry['fills_mm2'])
+    return dict(key=child,mode=mode,**change,moved={k:(v,angles.get(k,0)) for k,v in pos.items() if tuple(v)!=tuple(r['pos'][k]) or angles.get(k,0)!=r.get('angles',{}).get(k,0)},vias=len(vs),fills=len(extra),area=geometry['fills_mm2'])

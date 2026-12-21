@@ -724,3 +724,32 @@ python report16y.py OUT
 ```
 
 The report produces progress.png, finalists.csv and winners.zip. The compromise is the pooled loss–pickup frontier point minimizing the worse of the two range-normalized regrets per case. Each displayed extreme gets an independent cold solve. The benchmark samples candidates and does not certify untested layouts.
+
+## M16o.13 adaptive loaded search
+
+Use `--adaptive-hybrid` in place of `--hybrid` on the portfolio host path.
+Use `--power-refine` to cap trials per host. With `--refine-seconds`, the isolated
+worker can pass unused wall time to subsequent hosts. Request drills and
+copper_mm2 via `--loaded-axes` to expose those trade-offs in the final choice.
+No build cost, ripple or EMI cutoff is assumed by the new search.
+
+Repeat the comparison from the same portfolio archive, with single-threaded
+BLAS/OpenMP and an empty OUT directory. The arguments specify seconds per
+policy per host, then hosts per topology and seed. Use the same Python runtime
+and KiCad CLI as in the preceding study.
+
+```sh
+python study16z.py BENCH OUT 480 2
+python profile16z.py OUT
+python compare16z.py OUT 3
+python -m unittest test_material16z test_hybrid16y
+```
+
+The comparison uses separate budgets without carry. The two host pairs in
+each block run concurrently. The common initial screens count toward the
+deadline. Geometry selection, profiling and cold confirmation run separately.
+Use a fresh output folder if changing the native archive or software. The
+benchmark resumes at block boundaries. The replay cache assumes immutable
+search results. See sample.json for selected exports and winners.zip for
+KiCad layouts and plots. Host outlines and sensitive paths are overlays,
+not manufactured features of the exported modules.

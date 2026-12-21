@@ -76,10 +76,13 @@ def cluster(m,p,pos,angles,ts,vs,bus,loss,protected,limit,receiver):
     return pos,angles,ts,holes
 
 
-def redistribute(ts,obs,loss,limit,protected,actions):
+def redistribute(ts,obs,loss,limit,protected,actions,*,fast=False):
     """Minimize sum(P_i*w_i/u_i + lambda*length_i*u_i) with local clearance bounds."""
     result = ts.copy()
     obstacles_by_track = list(map(obstacle,result))
+    if fast:
+        from material16z import indexed
+        query = indexed(obs,obstacles_by_track,limit)
     positive = [w/(dist(*ts[i][:2])*ts[i].width) for i,w in loss.items() if w>0 and dist(*ts[i][:2])]
     if not positive:
         return result
@@ -98,7 +101,7 @@ def redistribute(ts,obs,loss,limit,protected,actions):
         goal = min(limit,max(floor,goal))
         if abs(goal-t.width)<.01:
             continue
-        room = guard(obs+obstacles_by_track)
+        room = query if fast else guard(obs+obstacles_by_track)
         # Keep land and via launches intact when taking material out.
         if goal<t.width and length<2*t.width:
             continue

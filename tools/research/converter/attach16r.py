@@ -215,7 +215,8 @@ def confirm(d,sites,hosts,banks,axes=()):
                     bank[key]['full'] = x['full']
 
 
-def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,seconds=None):
+def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,seconds=None,adaptive=False):
+    hybrid = hybrid or adaptive
     sites,hosts = prepare(request)
     require(type(refine) is int and refine>=0,'invalid refinement budget')
     from flow16x import EXTRA,resources
@@ -285,7 +286,7 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
     if hybrid:
         from hybrid16y import evolve,bounded
         solver = bounded if seconds is not None else evolve
-        solver(d,sites,hosts,banks,refine,cache,seconds=seconds,tariffs=tariffs)
+        solver(d,sites,hosts,banks,refine,cache,seconds=seconds,tariffs=tariffs,adaptive=adaptive)
     elif refine:
         from hierarchy16w import evolve
         evolve(d,sites,hosts,banks,refine,cache,axes=extra,tariffs=tariffs)
