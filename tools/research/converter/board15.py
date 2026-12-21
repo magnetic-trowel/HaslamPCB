@@ -214,13 +214,13 @@ def align_contacts(sheets,contacts):
 
 
 class StageBoard(Domain):
-    def __init__(self,path,kind,span,packaged=False,*,repair_seams=False):
+    def __init__(self,path,kind,span,packaged=False,*,repair_seams=False,port_drives=None,thermal_contacts=None):
         outline,cu,pads,holes,foil,gap = shape_board(path,Process())
         self.outline,self.gap_m,self.conductivity = outline,gap*.001,1.
         self.top = self.spacing_mm = gap+sum(foil)/2
         self.thickness = foil*.001
         z = {'F.Cu':self.top*.001,'B.Cu':0.}
-        self.drives = ports(kind)
+        self.drives = ports(kind) if port_drives is None else port_drives
         groups = []
         if packaged:
             from package15b import drives,terminals
@@ -237,7 +237,7 @@ class StageBoard(Domain):
         try:
             mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=repair_seams)
         except ValueError as exc:
-            if not packaged or not repair_seams or str(exc)!='pad outside copper':
+            if (not packaged and port_drives is None) or not repair_seams or str(exc)!='pad outside copper':
                 raise
             contacts = align_contacts(sheets,contacts)
             mesh = build(sheets,contacts,vias,span=span*.001,repair_seams=True)
@@ -259,13 +259,16 @@ class StageBoard(Domain):
                       for layer in z]
         self.patches = [len(sh.get_parts(g)) for g in self.foils]
         self.contacts = {k:v for k,v in ASSUMPTIONS['contact_K_W'].items() if k!='D1' or kind=='diode'}
+        if thermal_contacts is not None:
+            self.contacts = thermal_contacts
         self.pads = [sh.union_all([g for k,(_,g) in pads.items() if k.split('.')[0]==ref])
                      for ref in self.contacts]
 
 
-def extract(path,m,direct=False,span=1.5):
+def extract(path,m,direct=False,span=1.5,*,port_drives=None,thermal_contacts=None):
     start = perf_counter()
-    d = thermal_geometry(StageBoard(path,m['kind'],span))
+    d = thermal_geometry(StageBoard(path,m['kind'],span,port_drives=port_drives,
+            thermal_contacts=thermal_contacts,repair_seams=port_drives is not None))
     f = Dense(d.mesh,0,grant=2<<30)
     rhs = np.zeros((f.matrix.shape[0],len(d.drives)))
     for j,drive in enumerate(d.drives):
@@ -283,7 +286,7 @@ def extract(path,m,direct=False,span=1.5):
         sol[keep] = splu(f.matrix[keep][:,keep].tocsc()).solve(rhs[keep])
         require(np.max(abs(f.matrix@sol-rhs))<1e-8,'KCL residual')
         current = sol[:f.e]
-    local = (f.B@current).reshape(-1,3,5)
+    local = (f.B@current).reshape(-1,3,len(d.drives))
     w = f.arms.transpose(0,2,1)@local
     div = local.sum(axis=1)
     mass = w.transpose(0,2,1)@w+f.variance[:,None,None]*div[:,:,None]*div[:,None,:]

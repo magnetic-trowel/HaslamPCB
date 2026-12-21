@@ -1,0 +1,92 @@
+{
+  "basis": "Synthetic engineering hypotheses for numerical controls only. No approved parts, fabrication or isolation rating.",
+  "core": {
+    "area_mm2": 28.0,
+    "window_mm2": 25.0,
+    "mean_turn_mm": 36.0,
+    "path_mm": 47.0,
+    "mu_r": 1800.0,
+    "fill_fraction": 0.38,
+    "B_limit_T": 0.26,
+    "primary_area_mm2": 0.15,
+    "secondary_area_mm2": 0.27,
+    "loss_W_at_100kHz_100mT": 0.023,
+    "frequency_exponent": 1.45,
+    "flux_exponent": 2.5
+  },
+  "winding_options": [
+    {
+      "name": "split",
+      "leakage_fraction": 0.014,
+      "interwinding_pF": 22.0
+    },
+    {
+      "name": "separated",
+      "leakage_fraction": 0.038,
+      "interwinding_pF": 7.0
+    }
+  ],
+  "turns_primary": [
+    12,
+    16,
+    20
+  ],
+  "turns_secondary": [
+    6,
+    10,
+    14
+  ],
+  "gap_mm": [
+    0.18,
+    0.3
+  ],
+  "clock_kHz": [
+    120.0,
+    210.0
+  ],
+  "clamps_V": [
+    22.0,
+    32.0,
+    42.0
+  ],
+  "controller": {
+    "ron_ohm": 0.08,
+    "min_peak_A": 0.55,
+    "max_peak_A": 4.0,
+    "min_on_ns": 150.0,
+    "max_duty": 0.68,
+    "edge_ns": 12.0,
+    "blocking_V": 90.0,
+    "iq_mA": 0.4,
+    "gate_nJ": 40.0,
+    "node_pF": 80.0
+  },
+  "diode": {
+    "forward_V": 0.4,
+    "rd_ohm": 0.025,
+    "blocking_V": 80.0,
+    "peak_A": 10.0
+  },
+  "clamp_W": 1.0,
+  "capacitors": {
+    "input_esr_ohm": 0.015,
+    "output_esr_ohm": 0.008,
+    "output_uF": 100.0
+  },
+  "feedback": {
+    "sense_mA": 1.0,
+    "ctr_low": 0.5,
+    "ctr_high": 1.5,
+    "pole_Hz": 18000.0,
+    "gain_A_V": 0.5
+  },
+  "contact_K_W": {
+    "U1": 16.0,
+    "U2": 40.0,
+    "T1": 12.0,
+    "D1": 24.0,
+    "D2": 28.0,
+    "C1": 28.0,
+    "C2": 28.0
+  }
+}

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # M13–M18. General-purpose switching converter synthesis
 
-**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M16o.9](#m16o9-compact-libraries-on-unseen-hosts) for the latest matched benchmark and distributed host study. Full host integration is pending.
+**Research roadmap.** Development stays in the physics submodule. The M12e buck remains a reproducible control. See [M17b](#m17b-profile-first-acceptance) for hosted profile acceptance, [M17c](#m17c-component-specific-light-load-models) for part-specific idle behavior and [M18](#m18-additional-converter-classes) for the isolated flyback provider.
 
 **Model status.** Read the [post-M16b corrections](#post-m16b-model-corrections) before interpreting historical performance or thermal rankings.
 
@@ -1901,7 +1901,128 @@ export costs from search in future controlled benchmarks. Freeze
 independent quantitative gates and unseen holdouts before the next
 qualification round.
 
+## M17c. Component-specific light-load models
+
+See the [vendor evidence and independent holdouts](converter-m17c.md).
+Use the controller-specific pulse model in fresh work and retain the
+M17b baseline for reproducing earlier controls.
+
 ## M18. Additional converter classes
 
-- [ ] Introduce isolated flyback first, followed by forward, bridges and resonant stages. Add transformer construction, leakage and interwinding models, flux balance, reset and clamps, isolation feedback, common-mode coupling, barrier geometry and dielectric review. Treat switched-capacitor architectures as a separate provider family.
+### M18a. Isolated DC flyback research
+
+Implemented a dedicated positive-output DCM flyback provider in the
+converter submodule. The shared-return models remain separate. Use the
+[CLI instructions](../../../tools/research/converter/README.md) and
+[recorded measurements](converter-m18-evidence.json).
+
+**Input and output.** The one-shot request includes transformer material
+and construction, switch and rectifier parameters, voltage and current
+limits, clamp options, capacitance, isolated feedback, thermal contacts
+and dielectric review fields. The research envelope is 9–36 V DC input,
+up to 24 V and 10 W output. This envelope describes software coverage.
+There is no isolation rating. The packaged example contains synthetic
+lands and model hypotheses. Every result retains release=false, including
+packets with supplied dielectric evidence. The first recommendation
+minimizes worst time-average loss. The response includes objective
+extremes and exposes the front or all explored feasible assignments.
+
+**Magnetics and switching.** Enumerate primary and secondary turns,
+air gap, construction, clamp voltage and clock. Check window fill.
+Use the reluctance of the gapped magnetic path, winding length and wire
+area, a construction-specific leakage fraction and effective primary
+to secondary capacitance. Flux swing follows Lm times peak current
+divided by primary turns and effective core area. Limit the pulse
+by current, flux, available reset time, minimum on-time, duty and device
+ratings. Integrate RL excitation and freewheel analytically. During
+commutation, integrate magnetizing current and charge against falling
+leakage current with a blocking clamp. Regulate by secondary charge
+balance. At minimum peak, reduce pulse rate. Reject incomplete reset
+and power-balance errors. Account separately for switch edges, drive,
+bias, isolated sensor, ESR, core, clamp, winding and board losses.
+Approximate displacement current with switched charge and edge time.
+See TI's [DCM design note](https://www.ti.com/lit/ta/ssztcw6/ssztcw6.pdf),
+[common-mode discussion](https://www.ti.com/lit/eb/slyy208/slyy208.pdf#page=47),
+[secondary feedback guide](https://www.ti.com/lit/an/slvaf37/slvaf37.pdf)
+and ADI's [flyback design manual](https://www.analog.com/media/en/technical-documentation/application-notes/an19fc.pdf).
+These references provide background. They do not validate the fixture.
+
+**Layout and fields.** Evolve two placement domains coupled by the
+transformer and feedback isolator. Weight terminal attraction by RMS
+and DC drive currents. Alternate independent seeds with frontier parents,
+rotate passives and route variable-width two-layer trees. Reserve a
+continuous no-copper strip in both routing layers and the drill mask.
+Reimport the KiCad board and check every assigned pad, segment, via and
+fill against the projected corridor. Resolve five balanced drives for
+primary excitation, clamp conduction, secondary delivery, DC source
+and output. Iterate shared DC drops with the periodic circuit. Preserve
+pulse overlap and shared return terms in the heat-source covariance.
+Project the local Joule matrix and seven package sources onto the thermal
+FEM once per layout. The loop inductance and transfer inductance enter
+stress and energy proxies. No broadband winding or full-wave claim.
+
+**Acceptance.** Three fresh DC applications, 40 routing attempts each,
+three workers, 95% at 0.1 W, 5% at rated output. Each layout reuses its
+geometry across the admissible circuit options. All 120 distinct exports
+passed KiCad connectivity and DRC apart from expected research library
+warnings. Of 3,600 assignments, 3,565 passed the routed checks.
+The geometry is specific to the current two-layer fixture. Rated load
+is included in the envelope even if absent from the profile.
+
+| Input | Output | Assignments | Frontier | Refined cycle efficiency | Peak temperature |
+|---|---|---:|---:|---:|---:|
+| 18–30 V | 5 V, 5 W | 1,635 | 280 | 81.44% | 61.2 °C |
+| 9–15 V | 12 V, 4.2 W | 1,690 | 63 | 84.83% | 40.9 °C |
+| 15–24 V | 3.3 V, 4.95 W | 240 | 28 | 77.44% | 82.3 °C |
+
+Search and export took 66–103 s per case with up to 775 MiB sampled
+process-tree RSS. These clocks exclude the separately added controller
+diagnostic and overlap other verification work. Recomputing every
+admitted assignment from individual terminal solves, 40 versus 10
+overlap steps and direct thermal solves retained 371/371 front members
+with no extras. All 18,720 objective signs matched on one hash-selected
+assignment per layout. Projected evaluation took 48.59 aggregate worker
+seconds versus 309.25 s direct, 6.36 times faster after setup. Both used
+the same extraction. The direct audit spent 401.26 worker seconds in
+field reconstruction. Do not apply the evaluation ratio to the entire
+pipeline. Finer meshes on nine samples changed cycle loss by up to
+0.478 mW. Refining three distinct finalists per case at 1.6, 0.95 and
+0.65 mm kept all three leaders. Two runners-up exchanged places.
+
+**Independent circuit check.** The ngspice control uses mutually coupled
+inductors, a switched conductance with 20 ps gate edges, and autonomous
+rectifier and clamp currents. It shares nominal parameters, pulse timing
+and DC port offsets. Compare low-line rated and high-line idle on 120
+boards, with 18 additional fourfold timestep refinements. One case needed
+a documented looser-tolerance retry. Maximum relative errors were 0.0066%
+primary peak, 0.098% secondary peak, 0.014% delivered charge, 0.014%
+primary input power and 0.125% clamp power. The deck verifies periodic
+transfer and commutation. It does not independently validate controller
+behavior, total efficiency, core loss, isolation or EMI.
+
+**Control diagnostic.** On the efficiency leader compare isolated
+PI receiver models with a sensor pole, one-clock decision delay,
+peak limiting, skip control and reset-aware actuation. Cross peak and
+energy commands with five gains and three PI zeros, at both line and CTR
+endpoints. Apply 3 ms each at idle, rated and idle constant current.
+Rank admissible settings by worst sag, overshoot and final-window error.
+The best estimated excursions remain approximately 0.41 V, 0.28 V and
+0.63 V respectively. These are meaningful weaknesses even with the ideal
+receiver. No automatic regulation tolerance is assumed. A DC leader
+is not evidence that the application meets a transient specification.
+
+### Remaining work
+
+- [ ] Co-optimize output capacitance, compensation, reset margin and routing.
+      Test startup, pulse grouping, nonlinear feedback, fault behavior and
+      transient stability against independent switch-level models.
+- [ ] Replace synthetic parts with reviewed winding stacks, insulation
+      systems, AC winding losses, clamp curves, winding capacitance networks,
+      characterized controller limits and verified production footprints.
+      Keep the physical isolation review independent of the planar gap.
+- [ ] Extend to four-quadrant placement, arbitrary barrier polygons, host
+      constraints, broadband extraction and temperature-dependent winding
+      and semiconductor feedback. Add CCM and boundary conduction.
+- [ ] Follow flyback with forward, bridges and resonant stages. Treat
+      switched-capacitor architectures as a separate provider family.
 - [ ] Scope offline AC input, power factor correction, high-energy storage and mains isolation as separate qualification programs. Require application-specific safety evidence and independent review before any fabrication claim. Earlier low-voltage validation does not cover these classes.

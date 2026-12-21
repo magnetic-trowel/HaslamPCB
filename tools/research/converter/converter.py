@@ -27,10 +27,13 @@ def main():
     search.add_argument('term',nargs='?',default='')
     search.add_argument('--detail',action='store_true')
     request = commands.add_parser('request')
+    request.add_argument('--provider',choices=('standard','flyback'),default='standard')
     request.add_argument('brief',type=Path,help='verbatim UTF-8 brief')
     request.add_argument('--out',required=True,type=Path)
     request.add_argument('--context',type=Path)
-    commands.add_parser('demo').add_argument('job',type=Path)
+    demonstration = commands.add_parser('demo')
+    demonstration.add_argument('job',type=Path)
+    demonstration.add_argument('--provider',choices=('standard','flyback'),default='standard')
     for action in ('check','status','solve'):
         p = commands.add_parser(action)
         p.add_argument('job',type=Path)
@@ -70,7 +73,9 @@ def main():
     try:
         if a.command=='alternatives':
             campaign = read(a.out/'joint.json')
-            if campaign.get('provider')=='buck16b':
+            if campaign.get('provider')=='flyback18':
+                from provider18 import response
+            elif campaign.get('provider')=='buck16b':
                 from buck16b import response
             else:
                 from joint16 import response
@@ -78,12 +83,36 @@ def main():
         elif a.command=='lookup':
             from catalog13 import lookup
             result = lookup(a.term,a.detail)
+        elif a.command in ('request','demo') and a.provider=='flyback':
+            import provider18
+            if getattr(a,'context',None):
+                raise ValueError('supply isolation constraints in flyback.json')
+            if a.command=='request':
+                result = provider18.create(a.brief.read_text(encoding='utf-8-sig'),a.out)
+            else:
+                result = provider18.create('Isolated flyback 18–30 V DC to 5 V at 5 W. '
+                    '95% at 0.1 W, 5% rated. 4 mm research corridor at 25 C.',a.job,demo=True)
         elif a.command=='request':
             result = create(a.brief.read_text(encoding='utf-8-sig'),a.out,read(a.context) if a.context else None)
         elif a.command=='demo':
             result = create(CONTROL,a.job)
             for k,v in control(result['id'],library()).items():
                 save(a.job/(k+'.json'),v)
+        elif (a.job/'flyback-project.json').exists():
+            import provider18
+            result,job,options = provider18.inspect(a.job,a.packet)
+            if result['status']!='research_ready':
+                rc = 2 if result['issues'] else 3
+            elif a.command=='solve':
+                if (a.single or a.host or a.sites or a.loaded_axes or a.power_refine or a.quotes
+                    or a.library_size is not None or a.hybrid or a.adaptive_hybrid or a.shared_hybrid
+                    or a.refine_seconds is not None or a.improve or a.protect_net or a.portfolio or a.settle
+                    or a.evaluation!='legacy' or a.relax or a.pours!='auto'):
+                    raise ValueError('flyback supports layouts, workers, seed, axes, widths and alternatives only')
+                count = selection_count(a.alternatives or '1')
+                archive = provider18.search(a.out,job,options,budget=a.layouts,seed=a.seed,
+                                            workers=a.workers,widths=a.widths,axes=a.axes)
+                result = provider18.response(a.out,archive,count)
         else:
             result,data = inspect_job(a.job,a.packet)
             if result['status']!='research_ready':

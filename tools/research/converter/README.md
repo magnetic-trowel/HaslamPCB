@@ -838,3 +838,43 @@ Use evidence.json for comparisons and winners.zip for standalone research
 exports. Compare clocks only under the same machine load. The recorded
 campaigns overlapped verification jobs and include export overhead.
 Do not resume after changing code or reuse these seeds for new holdouts.
+
+## M18a low-voltage DC flyback research
+
+Select the flyback provider explicitly at intake. The standard converter
+packet and trusted part catalog are unchanged. For example, use a UTF-8
+brief such as "Isolated flyback, 18 to 30 V DC input, 5 V output at 5 W.
+95% at 0.1 W and 5% rated. Research only, 4 mm planar gap, 25 C ambient."
+
+```sh
+python converter.py request brief.txt --provider flyback --out JOB
+# Complete JOB/flyback.json using JOB/ASSIGNMENT.md before checking.
+python converter.py check JOB
+python converter.py solve JOB --out OUT --layouts 40 --workers 3 --seed 1803109
+python converter.py alternatives OUT front
+```
+
+For a populated synthetic fixture, replace the request and intake step
+with `python converter.py demo JOB --provider flyback`. Keep the original
+packet, ledger, KiCad files, joint.json and regulation.json together.
+The default recommendation minimizes worst-line time-weighted loss. Read
+its load-step diagnostics separately. No result grants release approval.
+The two-layer corridor only checks planar copper separation.
+
+To reproduce the three research cases use the existing KiCad, ngspice and
+Python environment, one BLAS thread per worker and a new empty ROOT.
+Cached runs are for interruption recovery only. Change ROOT for new inputs,
+new budgets or code changes. The current solve includes the feedback
+diagnostic that was timed separately in the original study.
+
+```sh
+python study18.py ROOT 40
+python audit18.py ROOT 3
+python final18.py ROOT
+python report18.py ROOT
+python -m unittest discover -p "test*.py"
+```
+
+See [acceptance and limitations](../../../docs/research/physics/converter-synthesis.md)
+and ROOT/evidence.json for scope and failures. ROOT/flyback.zip contains
+research layouts and their supporting records.
