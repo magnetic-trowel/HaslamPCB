@@ -28,14 +28,17 @@ way), and their pads most of the rest.
 5. Clear by moving parts: each part with another net's pad in a corridor is a candidate when it may move (not an
    IC, connector, locked or outline part: haslam.place.power_room.context's `fixed`). Its screen takes its pads and
    its own nets' copper in the corridor out; the attempt moves the part by the smallest legal steps off the corridor
-   (power_room.Mover: courtyards, outline, every rail's copper, every hot loop within its cap; a part with no such
-   step may push its movable neighbours, each by its own smallest legal step) and re-routes what they touch
-   (haslam.route.power_repair.attempt), judged as in 4.
+   (power_room.Mover: courtyards, outline, other nets' locked copper, every hot loop within its cap; a part with no
+   such step may push its movable neighbours, each by its own smallest legal step) and re-routes what they touch near
+   it (haslam.route.power_repair.attempt, local rip), judged as in 4; one part at a time, at most MAX_ITEMS ripped.
 Judged on the copper the rails end with: finish's power pass and reference planes planned without their gate, then
 the measure (`finished`): a ground that `planes` pours carries what widened ground tracks would.
 
-Time: an attempt starts only when its estimate (one DRC, the re-route's budget, one measure, at the costs measured in
-this run) fits before `deadline` less `reserve_s` (what the stages after it need). The board is changed in place.
+Time: wall seconds (_now): its steps are mostly KiCad and router subprocesses, which the counted clock charges by
+fixed units (rail-clear-3: at a counted deadline, 15 runs went 400-1100 wall s into the wall the joint keeps for its
+finish). An attempt starts only when its estimate (DRCs, the re-route, measures, at the wall costs measured in this
+run) fits before `deadline` (wall, _now) less `reserve_s` (wall seconds the stages after it need) and one DRC (the
+caller's check of the board). The board is changed in place.
 Returns a report {base_mW, final_mW, attempts: [...], seconds}.
 """
 from __future__ import annotations
@@ -46,7 +49,18 @@ import shutil
 import time
 from pathlib import Path
 
+from haslam import budget as _budget
 from haslam.budget import now as clock_now
+
+_now = time.monotonic   # rail clear's own clock: wall seconds (module docstring, "Time")
+
+
+def _clock_deadline(dl):
+    """The wall deadline `dl` (_now) as a deadline on the run's counted clock (haslam.budget.now), for the repair and
+    last-mile steps that take one: its wall left at the wall per counted second measured so far."""
+    if math.isinf(dl):
+        return dl
+    return clock_now() + max(0.0, dl - _now()) / _budget.wall_rate()
 
 GUARD = "haslam-crit:railclear:"     # hotloop.GUARD_PREFIX: hard keep-outs for other nets, dropped after the re-route
 MAX_ITEMS = 60                        # hotloop.CLEAR_MAX_ITEMS: more ripped items than this re-route poorly
@@ -225,11 +239,11 @@ def _clear(input_path, board, cd, net, geo, rails, fixed, info, opts, base, b_in
     shutil.copy2(Path(cd).parent / "kicad.dsn", cd / "kicad.dsn")
     cur = check(board, cd / "rip")
     rounds = []
-    cdl = min(deadline, clock_now() + _reroute_s(len(fr)))
-    cur = repair._last_mile(input_path, board, cd, p2, info, o2, cdl, rounds, drc.summary(cur), cur,
+    cdl = min(deadline, _now() + _reroute_s(len(fr)))
+    cur = repair._last_mile(input_path, board, cd, p2, info, o2, _clock_deadline(cdl), rounds, drc.summary(cur), cur,
                             set(o2["fixed_uuids"]), log, base=b_in) or cur
-    if drc.summary(cur)["unconnected"] and cdl - clock_now() > 60:
-        rr = repair.loop(input_path, board, cd, p2, info, o2, deadline=cdl, log=log)
+    if drc.summary(cur)["unconnected"] and cdl - _now() > 60:
+        rr = repair.loop(input_path, board, cd, p2, info, o2, deadline=_clock_deadline(cdl), log=log)
         cur = rr.pop("_report", None) or cur
     W.edit(board, board, drop_guards=True, unlock=rail_cu or None)
     sa = drc.summary(check(board, cd / "after"))
@@ -317,7 +331,7 @@ def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, lo
         return dict(row, why=f"{len(rip)} items to re-route (over {MAX_ITEMS})"), None, None
     # its re-route is three steps (power_repair.attempt): the rails' joins, Freerouting and the last mile, the last two
     # with `rt` each (qubik-bmps: a move estimated without them ran 5 min into the joint's kept wall)
-    left = deadline - clock_now()
+    left = deadline - _now()
     rt = power_repair.DEFAULTS["route_time"]
     need = _reroute_s(len(rip)) + 2 * rt + t_check
     if left < need:
@@ -345,7 +359,7 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
     from haslam.place import power_room as PR
     from . import critical_write as W, drc, repair
     from .bridge import severities
-    t0 = clock_now()
+    t0 = _now()
     wd = Path(wd)
     wd.mkdir(parents=True, exist_ok=True)
     board = Path(board_path)
@@ -355,15 +369,15 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
     stop = deadline - float(reserve_s or 0.0)
 
     def left():
-        return stop - clock_now()
+        return stop - _now()
     snap, cur_loss = None, None
     if left() <= 0:
         rep["why"] = "no time left"
         return rep
     try:
-        t1 = clock_now()
+        t1 = _now()
         q0, pc = measure(board)
-        t_measure = clock_now() - t1
+        t_measure = _now() - t1
         rails = pc.power | pc.ground
         cands = corridors(pc)
         if not cands:
@@ -372,20 +386,20 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
         if left() < 2 * t_measure:      # the finished judge is at least one more power pass, and a DRC follows
             rep["why"] = f"no time left: {left():.0f} s, a power pass {t_measure:.0f} s"
             return rep
-        t1 = clock_now()
+        t1 = _now()
         cur_loss = finished(board, wd / "f0", parts)
-        t_final = clock_now() - t1
+        t_final = _now() - t1
         rep["base_mW"] = round(cur_loss, 4)
         info = pcbnew_io.export_dsn(input_path, wd / "kicad.dsn")
         opts.setdefault("severities", severities(input_path))
 
         def check(b, d):
             return drc.run(drc.stage_board(b, input_path, d), Path(d) / "drc.json", timeout=max(30, left()))
-        t1 = clock_now()
+        t1 = _now()
         base = drc.summary(check(board, wd / "drc0"))
-        t_drc = clock_now() - t1
+        t_drc = _now() - t1
         stop -= t_drc             # the caller's DRC of the board this hands back (haslam.joint evaluates it)
-        b_in = repair.input_errors(input_path, wd, deadline) if base["errors"] else {}
+        b_in = repair.input_errors(input_path, wd, _clock_deadline(stop)) if base["errors"] else {}
         fixed = {r["uuid"] for r in W.routing(input_path) if r.get("locked")}
         held = PR.context(load(board, rules=True), loops=False).fixed     # ICs, connectors, locked, outline parts
         tried, screened, k, state = set(), {("base", 0): q0}, 0, 0
@@ -431,7 +445,7 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
             k += 1
             snap = wd / f"snap{k}.kicad_pcb"
             shutil.copy2(board, snap)
-            ta = clock_now()
+            ta = _now()
             cand = None
             if kind == "route":
                 row, sa = _clear(input_path, board, wd / f"a{k}", c["net"], c["geo"], rails, fixed, info, opts, base,
@@ -461,7 +475,7 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
                     cands = corridors(measure(board)[1])
                 else:
                     row["why"] = "rail loss not lower"
-            row.update(kept=kept, seconds=round(clock_now() - ta, 1))
+            row.update(kept=kept, seconds=round(_now() - ta, 1))
             if not kept:
                 shutil.copy2(snap, board)
             rep["attempts"].append(row)
@@ -480,7 +494,7 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
     rep["final_mW"] = round(cur_loss, 4) if cur_loss is not None else None
     rep["kept"] = sum(a["kept"] for a in rep["attempts"])
     rep["moved"] = sorted({r for a in rep["attempts"] if a["kept"] for r in a.get("parts") or []})
-    rep["seconds"] = round(clock_now() - t0, 1)
+    rep["seconds"] = round(_now() - t0, 1)
     return rep
 
 
@@ -492,5 +506,5 @@ if __name__ == "__main__":
     ap.add_argument("--workdir", required=True)
     ap.add_argument("--time", type=float, default=3600.0)
     a = ap.parse_args()
-    r = run(a.input, a.board, a.workdir, deadline=clock_now() + a.time)
+    r = run(a.input, a.board, a.workdir, deadline=_now() + a.time)
     print(json.dumps({k: v for k, v in r.items() if k != "hazards"}, default=str))

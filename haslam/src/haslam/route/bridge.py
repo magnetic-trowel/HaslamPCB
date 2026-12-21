@@ -648,8 +648,8 @@ def clear_hook(board, input_path, workdir, opts, deadline, log=_log, report=None
 def rail_hook(board, input_path, workdir, opts, reserve_s=0.0, parts=("power", "planes"), log=_log, report=None):
     """haslam.route.rail_clear on a routed board: other nets' copper ripped out of the corridors the power rails need
     and routed again, kept per corridor only when DRC is no worse and the power pass's rail loss falls. Its own budget:
-    to the run's wall limit less what later stages keep (haslam.budget.room, kept_room; in counted seconds at the run's
-    wall rate), less `reserve_s` (finish's need) and one DRC of the board (the caller's check of what it hands back), so
+    to the run's wall limit less what later stages keep (haslam.budget.room, kept_room; wall seconds), less `reserve_s`
+    (finish's need, counted seconds, at the run's wall rate) and one DRC of the board (the caller's check of what it hands back), so
     it never takes their time; `parts` (finish's) are the copper the rails end with, which it judges on. None when the board is missing or a restart portfolio defers it to the
     kept board (HASLAM_CLEAR_KEPT=1, as clear_hook). Its hazards go to `report`."""
     from . import rail_clear
@@ -663,9 +663,10 @@ def rail_hook(board, input_path, workdir, opts, reserve_s=0.0, parts=("power", "
     # never past the wall a later stage keeps (budget.keep_wall: the joint loop's kept-board power copper); 32 of 220
     # sprint runs spent it here, the loop's own DRC of the routed board got none, and its finish copper was skipped
     room = min(_budget.room(), _budget.kept_room())
-    deadline = clock_now() + (room / _budget.wall_rate() if room != float("inf") else room)
+    deadline = rail_clear._now() + room                  # wall seconds: rail clear's clock (its module docstring)
     try:
-        rep = rail_clear.run(input_path, board, workdir, deadline=deadline, reserve_s=reserve_s, opts=opts,
+        rep = rail_clear.run(input_path, board, workdir, deadline=deadline,
+                             reserve_s=float(reserve_s or 0.0) * _budget.wall_rate(), opts=opts,
                              parts=tuple(parts or ()), log=log)
     finally:
         if not opts.get("keep"):
