@@ -71,6 +71,8 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    starts=4,              # independent starts of the whole run, the best finished board delivered (haslam.joint.starts,
+                           # read by the command line, not by the loop). 1: a single start (test switch)
     final_power_copper=True,  # the kept board's power copper (haslam.route.power_copper through finish's "power" part:
                            # rails and grounds grown into free room by watts saved per mm2 under the evaluator's DC
                            # plan, stranded pours bridged, ground vias, stitching), DRC-gated and judged like a

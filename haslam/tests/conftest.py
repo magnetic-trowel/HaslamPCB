@@ -29,6 +29,14 @@ def _no_run_settings(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _one_joint_start(monkeypatch):
+    """A test that runs haslam.joint.cli in-process with stages of its own gets one start: the several starts of a run
+    (haslam.joint.starts) are processes that would not see what the test replaced."""
+    from haslam.joint import starts
+    monkeypatch.setenv(starts.CHILD, "1")
+
+
+@pytest.fixture(autouse=True)
 def _quantity_strict(monkeypatch):
     monkeypatch.setenv("HASLAM_QUANTITY_STRICT", "1")
 

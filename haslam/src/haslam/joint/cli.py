@@ -18,6 +18,8 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
 
 `--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
 time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
+the run makes several independent starts, each with its own --time, and delivers the best finished board
+(haslam.joint.starts; the report's "starts"); `--set starts=1` makes one;
 `--start PLACED` starts from a placed board instead of running the placer.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
@@ -232,6 +234,8 @@ def _default_flow(a, out, wd):
         from haslam import settings as S
         env = dict(os.environ)
         env[S.ENV] = json.dumps(default_settings(S.current()), sort_keys=True)
+        from .starts import CHILD
+        env[CHILD] = "1"            # one start: the flow this run fell back from had one
         r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True, env=env)
         rep = json.loads(alt_rep.read_text())
     except Exception as e:  # noqa: BLE001 - reported by the caller
@@ -411,6 +415,23 @@ def _run_budget(a):
         return t
 
 
+def _starts(a):
+    """How many starts the run makes (haslam.joint.starts.count); 1 with a setting run() refuses, so it reports it."""
+    from haslam import settings as S
+    from . import starts
+    before = os.environ.get(S.ENV)
+    try:
+        S.use(a.set)
+        return starts.count(a, S.current()) if a.time else 1
+    except (S.SettingError, TypeError, ValueError):
+        return 1
+    finally:
+        if before is None:
+            os.environ.pop(S.ENV, None)
+        else:
+            os.environ[S.ENV] = before
+
+
 def _menu_auto(sets):
     """--set stage_modules=auto among `sets` (the menu is built before the run's clock starts)."""
     for kv in sets or ():
@@ -453,6 +474,17 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
+    n = _starts(a)
+    if n > 1:
+        # each start is this command again, with its own budget; this process only waits, judges and delivers
+        from . import starts
+        _start_run(float(a.time))
+        rep = starts.run(a, n, _log)
+        text = json.dumps(rep, default=str)
+        if a.report:
+            Path(a.report).write_text(text + "\n")
+        print(text, flush=True)
+        return 0 if rep.get("status") in ("ok", "partial") else 2
     if getattr(a, "time", None) and not _menu_auto(a.set):
         _start_run(_run_budget(a))      # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
