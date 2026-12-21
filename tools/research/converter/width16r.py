@@ -113,7 +113,8 @@ def alternative(d,key):
         return dict(status='rejected',work=work)
     child = name+'-attached'
     save(d/(name+'.route'),dict(geometry,angles=angles,name=name,model=model,stack=r['stack'],
-                                parent=r['name'],strategy='open_side',work=work))
+                                parent=r['name'],strategy='open_side',work=work,pour=r['pour'],
+                                distribution_bus=r.get('distribution_bus')))
     save(d/(child+'.json'),dict(layout=name,model=model,attachment_only=True,parent=key))
     return dict(status='candidate',work=work,key=child)
 

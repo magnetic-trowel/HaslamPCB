@@ -1517,6 +1517,36 @@ The portfolio screen took 2,759 worker seconds versus 5,945 for direct solves ex
 
 [Campaign evidence](converter-m16o9-evidence.json) · [Independent vectors](converter-m16o9-replay.json). Rows contain run, host index, key, cumulative charged seconds, reduced and direct flags, then reduced and direct minimization vectors. Host scores in evidence contain matched count, matched volume and unrestricted volume.
 
+## M16o.10. Loaded copper refinement
+
+The portfolio path supports two independent options. `--library-size auto` selects the knee of cumulative projected host coverage vs. work after covering attainable sites and the axis champions. Work counts one unit per geometry and one per assignment. This is a heuristic on training projections. `--power-refine N` budgets N local trials per attached host. Zero keeps the historical control. A reusable module remains unchanged. HaslamPCB solves an efficiency parent on the actual host and explores combinations of widening, displaced lanes, moving obstructing bends or drills with their incident strokes, terminal relocation/rotation, shortcuts, drill pairs, front fills and larger returns. After the initial recipes, mutations follow the screened nondominated set. These recombine changes against the frozen parent to keep attribution valid. They do not repeatedly remesh a child as the next parent. No ripple cutoff. The default recommendation gets direct confirmation. Other exported options report their verification level.
+
+Placement can rank displacements with a reciprocal integral of the fundamental terminal phasors over the changed connections. It freezes the return distribution during proposal generation. Re-extraction checks the actual feedback network. Fast checks reuse identical magnetic triangle integrals and cache host sheet responses for matching sheet parameters and transformed terminals. Each different contact gets its own thermal coupling. The direct reference bypasses both caches.
+
+[TI's TPS61088 layout section](https://www.ti.com/lit/ds/symlink/tps61088.pdf#page=23) motivates short commutation loops and an extensive stitched return. [TI's power distribution study](https://www.ti.com/lit/an/sprabj7/sprabj7.pdf#page=4) motivates testing the launches and via positions together with conductor width. Test local material allocation against full pours and via-only changes. [Conductive path topology optimization](https://www.sciencedirect.com/science/article/pii/S0273117724010561) suggests a future continuous alternative to the current geometry edits.
+
+### Frozen M16o.9 host replay
+
+The TPS61088 winner on boost host 27 used 6.1–9.25 V in and 12 V at 1.14 A out. Losses below are modeled at the maximum total dissipation case (6.1 V, 1.14 A, stress 1.25). Component, host and auxiliary losses remain separate. All 40 generated changes passed KiCad checks, fit the same pose and passed order 8, order 16 and all diffusion modes. See [trial evidence](converter-m16o10-evidence.json).
+
+| Change | Vias | Copper mW | Total mW | Peak °C | Internal pickup mV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 12 | 121.21 | 440.32 | 41.40 | 0.719 |
+| Drill pairs alone | 22 | 115.23 | 433.47 | 41.22 | 0.876 |
+| Widen alone | 12 | 60.66 | 374.51 | 37.29 | 0.907 |
+| Move blocker and widen | 12 | 59.28 | 372.95 | 37.07 | 0.905 |
+| Compact return, direct paths, front fills, four pairs and widening | 16 | 37.58 | 347.38 | 34.82 | 0.511 |
+| Broad return and ten pairs with direct paths, fills and widening | 22 | 34.45 | 343.10 | 34.02 | 1.266 |
+| Lowest pickup | 12 | 43.59 | 354.15 | 34.99 | 0.415 |
+
+All modes agreed on the same 39 of 40 nondominated edits and all 780 pair directions for each of seven axes. Maximum order-8 differences were 0.116 µW total and 0.000012 °C. Many small distinctions are below modeling uncertainty. These are internal numerical checks on a shared mesh and device assumptions. The compact four-pair option increased host pickup from 7.41 to 8.07 µV. Nine added drills on that compact arrangement only saved another 0.006 mW. Rotating the inductor reduced the three-pair broad-return result from 36.55 to 35.09 mW but worsened the compact four-pair case. Magnetic steering alone did not establish a consistent improvement.
+
+Each solved triangle gives up its area share once in pad, ring, stroke, fill order. Overlapping geometry has no unique feature ownership. Assign barrel triangles to their drill and retain mesh remainders (0.266 mW originally). The original accounts for 232 of 290 strokes and 10 of 12 drills in the four driven nets. The other 58 strokes get isolated cold resistance coefficients only. Do not infer auxiliary RMS currents or add the separate auxiliary loss to the copper tally. T279, a 5 mm × 0.2 mm VIN section, accounted for 30.69 mW. The four-pair variant covers the whole run with a pour. VIN fell from 48.33 to 2.79 mW, ground from 31.93 to 17.41 mW, SW from 25.28 to 11.35 mW and OUT from 15.66 to 6.02 mW.
+
+A separate automatic library pilot selected 17 of 56 assignments. Two of three initial edits screened successfully, one large plane exhausted the mesh budget. Four fresh boost replays reused three host responses, with 3.7–8.4 s for incremental screens and 14.7–26.7 s for cold direct solves including attribution. Times cover different work. A trace-only buck-boost host verified seven of eight edits, improving 133.76 to 93.99 mW with front copper and paired drills. There was no pre-existing return plane to expand. One rotated geometry failed triangulation. Eight trials with three workers took 84.5 s at 1456 MiB sampled peak RSS. These two hosts cannot establish population yield or field accuracy.
+
+**TODO.** Add explicit auxiliary current models, independent mesh convergence on overlap and neck regions, multi-step re-attribution, continuous material optimization with manufacturing constraints, via and copper resource objectives, calibrated magnetic proposal error, triangulation recovery, bounded-memory plane refinement and a matched multi-seed holdout campaign before changing defaults. Recheck switching-node EMI and control margins in hardware.
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.

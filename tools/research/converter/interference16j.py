@@ -101,7 +101,7 @@ def virtual(mesh,pads):
     return ids,w,xyz[a],terminal,float(p[a])
 
 
-def pickup(path,f,step=.00045):
+def pickup(path,f,step=.00045,*,receiver=None):
     board = load(path)
     _,_,pads,_,_,_ = shape_board(path,Process(),board=board)
     mesh = f['domain'].mesh
@@ -121,6 +121,9 @@ def pickup(path,f,step=.00045):
     probes = np.vstack((centers[ids],(pieces[1:]+pieces[:-1])/2))
     lengths = np.vstack((w,np.diff(pieces,axis=0)))
     radius = np.r_[area[ids]/(4*np.pi),np.zeros(len(pieces)-1)]
+    if receiver is not None:
+        receiver.update(probes=probes.tolist(),lengths=lengths.tolist(),radius=radius.tolist(),
+                        top=float(f['domain'].top))
     for j in range(0,len(probes),128):
         sl = slice(j,j+128)
         d2 = cdist(probes[sl],centers,'sqeuclidean')

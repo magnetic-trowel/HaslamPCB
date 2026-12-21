@@ -40,6 +40,7 @@ class PortfolioTests(TestCase):
             return dict(status='verified',layout=b,metrics=dict(loss_W=x),
                         loading=[[0,0] for h in layouts[b]['fits']])
         records = dict(a=rec('x',1),b=rec('x',2),c=rec('y',3),d=dict(status='unresolved'))
+        self.assertEqual(library(records,layouts,['loss_W'],'auto'),['a','c'])
         self.assertEqual(library(records,layouts,['loss_W'],2),['a','c'])
         self.assertEqual(library(records,layouts,['loss_W'],8),['a','c','b'])
 

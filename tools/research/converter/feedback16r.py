@@ -22,7 +22,17 @@ class Contact:
 
 
 class Network:
-    def __init__(self,contact,host,xy,direct=False):
+    def __init__(self,contact,host,xy,direct=False,*,cache=None):
+        if cache is not None and not direct:
+            from joint16 import digest
+            key = digest([host,np.asarray(xy).tolist()])
+            entries = cache.setdefault('sheets',{})
+            if key in entries:
+                self.E,self.R,self.transfer,self.host,self.J,self.heat = entries[key]
+                self.contact,self.direct = contact,False
+                self.Z = contact.Z+self.E.T @ self.J+20*np.eye(4)
+                cache['hits'] = cache.get('hits',0)+1
+                return
         basis = np.array([[[1.,0],[0,0]],[[0.,0],[0,1]],[[1.,1],[1,1]]])
         H,E,heat,_,self.R,self.transfer = sheet(host,xy,basis,direct)
         self.heat = heat
@@ -38,6 +48,10 @@ class Network:
             self.host = factor.solve(heat)
             self.J = factor.solve(E)
             self.Z = contact.Z+E.T @ self.J+20*np.eye(4)
+            if cache is not None:
+                if len(entries)>=32:
+                    del entries[next(iter(entries))]
+                entries[key] = E,self.R,self.transfer,self.host,self.J,heat
 
     def solve(self,cells,parts,M):
         q = np.r_[cells,parts]
@@ -63,6 +77,8 @@ def evaluate(m,f,contact,host,xy,aux,direct=False,*,network=None):
     field = dict(f,host_network=network,record_ports=True,record_moment=True)
     model = dict(m,lines=m['lines'][::-1]) if direct else m
     rows = simulate(model,field,[1.,1.25],direct,retry_transition=True)
+    if 'capture_cases' in f:
+        f['capture_cases'].extend(rows)
     flags = diagnostics(m,rows,refinement=2)['flags']
     ext,samples = score(m,rows,*aux,256)
     v = dict(metrics(rows),**ext)

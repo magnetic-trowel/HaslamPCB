@@ -75,7 +75,7 @@ def run_cases(m,field,contact,h,xy,aux,direct,network=None):
     return row
 
 
-def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False):
+def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False,cache=None):
     """One extraction and one contact reduction per physical geometry."""
     start = perf_counter()
     records = {k:read(d/(k+'.json')) for k in keys}
@@ -108,7 +108,9 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
     if not placements:
         return result
     start = perf_counter()
-    field = checked(path,m,density=True)
+    from surface16k import incremental
+    reuse = cache is not None and not audit and not only_full and not all_modes
+    field = checked(path,m,density=True,assembly=dict(kernel=incremental) if reuse else None)
     require(field['cycles']==field['modes'],'missing full modes')
     aux = adaptive_pair(path,.24,single=True,backend='reverse_cholesky' if accelerate else 'reverse'),pickup(path,field)
     contact = Contact(field['thermal'],placements[0][2][0])
@@ -138,9 +140,9 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
             h = hosts[x['host']]
             xy = next(p[2][1] for p in placements if p[0]==x['host'])
             start = perf_counter()
-            if shared and last!=x['host']:
+            if (shared or (mode=='fast' and reuse)) and last!=x['host']:
                 from feedback16r import Network
-                network = Network(contact,h,xy)
+                network = Network(contact,h,xy,cache=cache)
                 last = x['host']
             elif shared:
                 result['reused'] = result.get('reused',0)+1
@@ -193,14 +195,16 @@ def confirm(d,sites,hosts,banks):
                     bank[key]['full'] = x['full']
 
 
-def attach(d,request,*,selection=1,limit=None):
+def attach(d,request,*,selection=1,limit=None,refine=0):
     sites,hosts = prepare(request)
+    require(type(refine) is int and refine>=0,'invalid refinement budget')
+    cache = {} if refine else None
     result = read(d/'joint.json')
     groups = defaultdict(list)
     ranked = result['ranked']
     if limit is not None:
         from portfolio16v import choose
-        require(limit>0 and read(d/'policy.json')['evaluation']=='portfolio','invalid library request')
+        require((limit=='auto' or limit>0) and read(d/'policy.json')['evaluation']=='portfolio','invalid library request')
         ranked = choose(d,result,limit)
         save(d/'library.json',dict(keys=ranked,available=len(result['ranked'])))
     for k in ranked:
@@ -211,7 +215,7 @@ def attach(d,request,*,selection=1,limit=None):
         from fusion16u import queue
         order = queue(d,result,groups)
     for name in order:
-        for x in group(d,groups[name],sites,hosts)['rows']:
+        for x in group(d,groups[name],sites,hosts,cache=cache)['rows']:
             if not x['fast']['flags']:
                 banks[x['host']][x['key']] = x
     # Check opponents of the leading candidates after the matched search.
@@ -223,7 +227,7 @@ def attach(d,request,*,selection=1,limit=None):
         change = siblings[key] = alternative(d,key)
         if change['status']=='candidate':
             try:
-                child = group(d,[change['key']],sites,hosts)
+                child = group(d,[change['key']],sites,hosts,cache=cache)
             except (ArithmeticError,ValueError,MemoryError):
                 change['status'] = 'unresolved'
                 continue
@@ -233,6 +237,9 @@ def attach(d,request,*,selection=1,limit=None):
                     change['fits'].append(x['host'])
                     banks[x['host']][x['key']] = x
     save(d/'shoulders.json',siblings)
+    if refine:
+        from hierarchy16w import evolve
+        evolve(d,sites,hosts,banks,refine,cache)
     if read(d/'policy.json')['evaluation']=='portfolio':
         confirm(d,sites,hosts,banks)
     report = []

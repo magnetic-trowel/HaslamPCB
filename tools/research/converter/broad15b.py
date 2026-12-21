@@ -173,6 +173,8 @@ def coupled(m,f,vin,stress,direct=False,tol=.002,*,retry_transition=False,crossi
                 np.maximum(f['element_peak'],f['distribution'],out=f['element_peak'])
             if f.get('domain') is not None and ('hot' not in f or f['hot'][0]<row['max_C']):
                 f['hot'] = (row['max_C'],f['distribution'],stress*cu,vin,stress)
+            if 'capture_copper' in f:
+                f['capture_copper'].append(f['distribution'].copy())
             if 'capture_heat' in f:
                 mesh = f['thermal']
                 f['capture_heat'].append(np.r_[mesh.transfer @ f['distribution'],

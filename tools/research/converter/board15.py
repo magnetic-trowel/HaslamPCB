@@ -118,7 +118,7 @@ def roundtrip_parts(board,parts):
     return result
 
 
-def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
+def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zones=()):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if angles:
         from evolve16d import render_angles
@@ -139,11 +139,14 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
                        for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
             zone = Return(net,layer,outline,{anchor:(x,y)},anchor)
             plain = plain.rstrip()[:-1]+zone.zone(1+codes.index(net),.25,.25)+'\n)'
+    for zone in zones:
+        code = 1+sorted(nets_for(parts)).index(zone.net)
+        plain = plain.rstrip()[:-1]+zone.zone(code,.25,.25)+'\n)'
     path.write_text(plain)
     # KiCad checks its actual refill in the same invocation.
     report = path.with_suffix('.drc.json')
     run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
-         *(['--refill-zones','--save-board'] if pour or bus else []),'--format','json','-o',str(report),str(path)],
+         *(['--refill-zones','--save-board'] if pour or bus or zones else []),'--format','json','-o',str(report),str(path)],
          check=True,capture_output=True,timeout=120)
     drc = read(report)
     require(not drc['unconnected_items'] and all(v['type']=='lib_footprint_issues'
@@ -154,6 +157,9 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
         from evolve16d import check_angles
         check_angles(board,angles)
     fills = list(saved_fills(path))
+    for zone in zones:
+        require(any(n==zone.net and l==zone.layer and g.intersects(sh.Polygon(zone.outline))
+                    for n,l,g in fills),'empty added pour')
     if bus:
         bus.verify(fills,board.vias)
     elif pour:

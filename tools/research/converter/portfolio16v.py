@@ -83,15 +83,31 @@ def library(records,layouts,axes,limit):
     covered = {}
     used = Counter()
     keys = []
-    while masks and len(keys)<limit:
+    auto = limit=='auto'
+    curve = []
+    total_hosts = len(pools)
+    while masks and (auto or len(keys)<limit):
         def score(k):
             gain = sum((bits & ~covered.get(h,0)).bit_count() for h,bits in masks[k].items())
             return len(masks[k].keys()-covered.keys()),len(extremes[k]),gain,-used[records[k]['layout']],len(masks[k])
         k = max(masks,key=score)
+        if auto and not any(score(k)[:3]):
+            break
         keys.append(k)
         used[records[k]['layout']] += 1
         for h,bits in masks.pop(k).items():
             covered[h] = covered.get(h,0)|bits
+        if auto:
+            curve.append((len(covered),sum(b.bit_count() for b in covered.values()),len(used)+len(keys)))
+    if auto and keys:
+        # Preserve projected fit coverage and each axis champion. Then choose
+        # the largest excess of fractional joint coverage over fractional work.
+        eligible = [i for i,(n,_,_) in enumerate(curve) if n==total_hosts and
+                    all(k in keys[:i+1] for k in extremes if extremes[k])]
+        def knee(i):
+            _,benefit,cost = curve[i]
+            return benefit/max(1,curve[-1][1])-cost/curve[-1][2]
+        return keys[:max(eligible,key=knee)+1]
     return keys
 
 
