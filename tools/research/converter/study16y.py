@@ -27,7 +27,8 @@ def race(task):
     d = root/(j['name']+'-'+str(arm))
     d.mkdir(exist_ok=True)
     src = source/j.get('source',j['name'])
-    for k in j['keys']:
+    starts = j['keys']+(j['extra'] if arm==14 else [])
+    for k in starts:
         name = read(src/(k+'.json'))['layout']
         for file in [k+'.json',name+'.route',name+'.kicad_pcb','input.json','policy.json']:
             shutil.copyfile(src/file,d/file)
@@ -36,7 +37,7 @@ def race(task):
     def search():
         start = perf_counter()
         failures = []
-        for key in j['keys']:
+        for key in starts:
             try:
                 x, = group(d,[key],sites,[h],cache=cache,capture=arm>=12)['rows']
                 if not x['fast']['flags']:
@@ -46,7 +47,7 @@ def race(task):
                 failures.append([key,type(exc).__name__])
         setup = perf_counter()-start
         require(bank and setup<limit,'initial screen exceeded budget')
-        kwargs = dict(adaptive=True) if arm==13 else {} if arm==12 else dict(axes=EXTRA if arm==11 else ())
+        kwargs = dict(shared=True) if arm==14 else dict(adaptive=True) if arm==13 else {} if arm==12 else dict(axes=EXTRA if arm==11 else ())
         solver = new if arm>=12 else old
         def checkpoint(log):
             import faulthandler

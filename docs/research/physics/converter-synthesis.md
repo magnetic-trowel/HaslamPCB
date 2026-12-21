@@ -1640,6 +1640,37 @@ Across accepted M16o.13 trials the simplifier saved 9,686 stroke records cumulat
 
 **Decision and TODO.** Retain both policies. Try sharing verified candidates between specialist and gap searches. Detect identical filled copper before repeating extraction, measure the actual marginal value of alternate paths, and compare shorter adaptive budgets on more host sites. Investigate the narrow launches and long passive connections still visible on the extremes. See [evidence](converter-m16o13-evidence.json) and [commands](../../../tools/research/converter/README.md).
 
+## M16o.14. Shared search and two-state energy
+
+Freeze the shared search for M17 acceptance, retaining M16o.12 as the specialist control. The CLI remains opt-in. This decision prioritizes mean loss–pickup coverage across new hosts. M16o.12 still deserves comparison for extreme objectives.
+
+- Alternate specialist selection and gap selection on one archive with common timings, reward and attempted moves. Use measured track losses and launch squares to relocate two-terminal parts, including passives outside the drive list. Check orientation, body, vias and reterminated copper, then rescore the host.
+- Add up to two compatible starts using displacement, rotation and stack differences after the original loss and occupied-shape choices. Debit initial evaluations to the same clock.
+- Before field extraction compare model, stack, placement, holes and nominal per-net copper on both layers. Check the simplified solver domain and the unsimplified filled artwork. Only successful screens suppress subsequent solves within a host.
+- In the initial seven-attempt profile, field evaluation consumed 31.7 s and board building 15.5 s. First defer polygon creation until launch candidates pass the distance screen. The profiled launch fell from 8.9 to 7.6 s in one repeat. Next give diverse roots a widening trial and limit repeated ablation without endpoint improvement. Reserve the sixth turn for placement even with four roots.
+
+**Comparison.** Twelve new compatible hosts over three connector sites, two native archive seeds and two topologies. Each policy got one process and 180 s per host including initial screens. Three processes ran concurrently with single-threaded numerical libraries. No budget carry between cases. Synthesis, archive selection and verification were separate. One host rejected one common start for all three policies. M16o.14 admitted 22 extra starts. Two interrupted trials were excluded via checkpoint recovery. Python RSS excludes external KiCad.
+
+| Across 12 hosts | M16o.12 | M16o.13 | M16o.14 |
+|---|---:|---:|---:|
+| Hosts with new accepted edits | 12 | 12 | 12 |
+| Successful edits / attempts | 136/219 | 136/205 | 133/181 |
+| Accepted including initial screens | 159 | 159 | 178 |
+| Peak sampled MiB | 849 | 885 | 868 |
+| Mean best loss, mW | 635.47 | 631.36 | 632.58 |
+| Median best internal pickup, mV | 0.388 | 0.464 | 0.308 |
+| Mean loss–pickup area vs pooled search | 91.95% | 87.46% | 95.41% |
+| Host area wins | 4 | 2 | 6 |
+| Pooled frontier membership including ties | 33/79 | 25/79 | 26/79 |
+
+All 25 screened launch moves came from software. No M16o.14 duplicate was suppressed in the timed race. Replaying 39 previous track removals found just three matching geometries. Avoid attributing a speedup to the ledger. After timing, moved the raw check out of the reviewed buck solver into a lazy converter-only comparison. Replayed all 178 accepted M16o.14 resource and admission checks without change. The earlier 480 s study used different hosts, so avoid extrapolating these rankings to long searches.
+
+**Verification.** Re-exported 31 sampled designs, including endpoints, intermediate candidates, placement and removal examples. Maximum discrepancies were 0.134 µW loss, 9.42 pV pickup and 0.0000066 °C. All 1,416 signs matched over 118 within-host pairs in five hosts with multiple samples. Brute force and screening agreed on 13/13 loss–pickup members. This measures sampled consistency against the full solver with shared physical assumptions.
+
+**95% at 0.1 W, 5% rated.** This separate replay compares energy ratios at each common input and stress corner. The timed policies did not optimize this new objective. The [TPS61088](https://www.ti.com/lit/ds/symlink/tps61088.pdf) MODE ground and [LTC3119](https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf) PWM high configurations use a forced PWM approximation with signed conduction and unsigned switching energy. The [TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf) uses a periodic triangular-current seed and solved diode turnoff, charge balance and idle interval. Reject pulse skipping below minimum on-time. Independent steady states omit transitions, controller bias and detailed gate-drive, reverse-current limiting and core losses. Validate these before trusting absolute light-load efficiency. Never substitute a non-switching quiescent current for operational PWM draw.
+
+All 31 samples produced paired states. Maximum cycle-efficiency discrepancy was 2.20e-8 absolute and 118/118 directions agreed. The two M16o.12 lowest loss winners also maximized worst-case cycle efficiency among sampled boards per topology, with 95.13% boost and 94.93% buck-boost. Two host conditions still showed best internal pickup above 20 mV. Include near-transition behavior and those outliers in the M17 investigation without using them as holdouts. See [evidence](converter-m16o14-evidence.json).
+
 ## M17. Independent acceptance and host handoff
 
 - [ ] Freeze held-out briefs, scenarios, model hashes, machine settings and the immediately preceding implementation before timing. Include paraphrases, missing units, contradictory constraints, unsuitable mandatory chips, uncommon packages and novel voltage ratios. Log time to first feasible board, total time, peak RAM, catalog coverage, initial submission completeness and additional questions. Count unknowns separately from confirmed errors.

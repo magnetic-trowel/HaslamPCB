@@ -753,3 +753,24 @@ benchmark resumes at block boundaries. The replay cache assumes immutable
 search results. See sample.json for selected exports and winners.zip for
 KiCad layouts and plots. Host outlines and sensitive paths are overlays,
 not manufactured features of the exported modules.
+
+## M16o.14 shared search
+
+Use `--shared-hybrid` with the portfolio host path and `--power-refine`.
+Default library size is four when available. Use `--library-size` for a different bound.
+Replay using a fresh OUT directory, the same M16o.9 BENCH archive and the
+previous M16o.13 PREVIOUS study directory. Use single-threaded numerical kernels.
+
+```sh
+python study16aa.py BENCH OUT 180 3
+python profile16aa.py OUT PREVIOUS
+python compare16aa.py OUT 3
+```
+
+The final command runs a sample with all diffusion modes. It writes duty.json
+and cycle.png and packages the winners with layouts. Use a new output
+directory when changing models, load assumptions or code. The replay
+cache assumes immutable inputs. For programmatic evaluation pass
+`duty=dict(low_W=.1,idle=.95)` to attach16r.group. Each returned mode
+includes its paired energy estimates or an explicit unknown. The original
+optimization metrics remain unchanged. See the roadmap for limitations.

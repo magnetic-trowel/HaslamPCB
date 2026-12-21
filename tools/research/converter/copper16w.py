@@ -240,7 +240,7 @@ def predictor(receiver):
     return estimate
 
 
-def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,exclude=()):
+def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,exclude=(),*,launch=False):
     """Move a two-terminal power part and reconnect both of its exits as a unit."""
     from package15b import drives
     from compact16f import pins
@@ -263,9 +263,27 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,ex
             if not targets:
                 break
             goals.append(targets)
+        if launch:
+            # Shorten high-resistance launches and retain targets for parts
+            # outside the power-drive list (feedback and compensation).
+            goals = []
+            penalties = []
+            for n,g,pt in pads[k]:
+                exits = [(loss.get(i,0),dist(*t[:2])/t.width,q)
+                         for i,t in enumerate(ts) if not t.layer and t.net==n
+                         for u,q in (t[:2],t[:2][::-1]) if g.covers(sh.Point(u)) and not g.covers(sh.Point(q))]
+                if exits:
+                    w,s,q = max(exits)
+                    goals.append([q])
+                    penalties.append((w+1)*s)
+                else:
+                    goals.append([pt])
+                    penalties.append(1.)
         if len(goals)!=2:
             continue
         def cost(lands):
+            if launch:
+                return sum(w*dist(p[2],q[0]) for p,q,w in zip(lands,goals,penalties))
             return sum(weights[n]*min(dist(pt,q) for q in targets) for (n,g,pt),targets in zip(lands,goals))
         prior = cost(pads[k])
         for deg in ANGLES:
@@ -278,8 +296,14 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,ex
                          for a in ANGLES for radius in (1.,2.5,5.))
             for xy in sites:
                 xy = tuple(np.round(xy,4))
-                lands = list(shapes(v,xy,deg))
-                delta = prior-cost(lands)
+                if launch:
+                    from evolve16d import transform
+                    lands = None
+                    delta = prior-sum(w*dist(transform(land[1:3],xy,deg),goal[0])
+                                      for land,goal,w in zip(v['lands'],goals,penalties))
+                else:
+                    lands = list(shapes(v,xy,deg))
+                    delta = prior-cost(lands)
                 if delta>0:
                     items.append((delta,k,xy,deg,lands))
     estimate = predictor(receiver) if receiver else None
@@ -293,6 +317,8 @@ def relocate(m,p,pos,angles,ts,vs,bus,loss,protected,limit,turn,receiver=None,ex
         b = body(p[k],xy,a)
         if not BOARD.covers(b) or any(b.distance(g)<.25 for j,g in bodies.items() if j!=k):
             continue
+        if lands is None:
+            lands = list(shapes(p[k],xy,a))
         if any(g.distance(sh.Point(x,y))<.5 for _,g,_ in lands for x,y,_ in vs):
             continue
         newpos = dict(pos,**{k:xy})
@@ -396,7 +422,7 @@ def build(d,key,evidence,mode,host=None,*,reduce=False):
     loss,barrels = powers('track'),powers('via')
     actions = mode.split('+')
     material = actions[0] in ('unpair','prune')
-    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge move turn field flow lean cluster shield unpair prune'.split()),'unknown operator')
+    require(set(actions)<=set('plane compact pour quiet select knee pair hottest shove wide bridge launch move turn field flow lean cluster shield unpair prune'.split()),'unknown operator')
     require(routing['pours']!='off' or not {'plane','pour','quiet'}.intersection(actions),'pours disabled')
     if bus is None and ('plane' in actions or 'compact' in actions):
         require(not r.get('fills_mm2'),'unrecorded parent zones')
@@ -409,9 +435,9 @@ def build(d,key,evidence,mode,host=None,*,reduce=False):
     if 'plane' in actions:
         require(bus and bus.net not in protected,'fixed return')
         spread = plane(bus,spread,host,evidence['pose'],limit)
-    if 'move' in actions or 'turn' in actions or 'field' in actions:
+    if 'launch' in actions or 'move' in actions or 'turn' in actions or 'field' in actions:
         pos,angles,ts = relocate(m,p,pos,angles,ts,vs,spread or bus,loss,protected,limit,'turn' in actions,
-                                 evidence['receiver'] if 'field' in actions else None)
+                                 evidence['receiver'] if 'field' in actions else None,launch='launch' in actions)
     if 'cluster' in actions:
         from flow16x import cluster
         pos,angles,ts,vs = cluster(m,p,pos,angles,ts,vs,spread or bus,loss,protected,limit,evidence['receiver'])

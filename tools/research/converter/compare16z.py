@@ -14,7 +14,7 @@ from report16y import report
 VERSIONS = ('12','13')
 
 
-def sample(root,cases):
+def sample(root,cases,hosts=(0,1,6,7)):
     jobs = {}
     def add(d,k,reason):
         jobs.setdefault((d,k),[]).append(reason)
@@ -28,16 +28,16 @@ def sample(root,cases):
                 idx = (j['rail'],v,axis)
                 val = point(bank[k])[int(axis=='noise')]
                 candidates[idx] = min((val,d,k),candidates.get(idx,(float('inf'),d,k)))
-                if n in (0,1,6,7):
+                if n in hosts:
                     add(d,k,'endpoint')
-            if n in (0,1,6,7):
+            if n in hosts:
                 interior = [k for k in bank if k not in arm['leaders'].values() and k not in j['keys']]
                 if interior:
                     add(d,min(interior,key=lambda k:abs(bank[k]['elapsed']-j['limit']/2)),'midpoint')
             if n<2 and case['compromise']['arm']==v:
                 add(d,case['compromise']['key'],'balanced')
             for t in j['trials']:
-                if t['status']=='screened' and t.get('removed'):
+                if t['status']=='screened' and (t.get('removed') or t['pool']=='launch'):
                     idx = ('ablation',t['mode'])
                     candidates.setdefault(idx,(0,d,t['key']))
     for _,d,k in candidates.values():
@@ -84,9 +84,9 @@ def audit(root,jobs):
     save(root/'audit.json',result)
 
 
-def stats(root,cases):
+def stats(root,cases,versions=VERSIONS):
     result = {}
-    for v in VERSIONS:
+    for v in versions:
         entries = [case['arms'][v] for case in cases.values()]
         trials = [t for name in cases for t in read(root/(name+'-'+v)/'race.json')['trials']]
         accepted = [t for t in trials if t['status']=='screened']

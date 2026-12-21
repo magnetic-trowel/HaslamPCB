@@ -133,6 +133,8 @@ def report(root,arms=ARMS,sampled=False):
         for f in ['finalists.csv','leaders.json','curves.json','audit.json','progress.png','profile.json']:
             z.write(root/f,f)
         if sampled:
+            if (root/'duty.json').exists():
+                z.write(root/'duty.json','duty.json')
             for f in ('sample.json','summary.json'):
                 z.write(root/f,f)
         for role,_,_ in roles:

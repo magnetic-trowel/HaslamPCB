@@ -75,7 +75,7 @@ def run_cases(m,field,contact,h,xy,aux,direct,network=None):
     return row
 
 
-def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False,cache=None,trace=None,full_sample=False,capture=False):
+def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerate=True,only_full=False,cache=None,trace=None,full_sample=False,capture=False,duty=None):
     """One extraction and one contact reduction per physical geometry."""
     start = perf_counter()
     records = {k:read(d/(k+'.json')) for k in keys}
@@ -163,6 +163,9 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
                 if trace is not None:
                     trace.update(evidence)
             x[mode+'_s'] = perf_counter()-start
+            if duty is not None:
+                from duty16aa import profile
+                x[mode]['duty'] = profile(records[x['key']]['model'],f,contact,h,xy,aux[0],mode!='fast',**duty)
         del f
     return result
 
@@ -215,8 +218,8 @@ def confirm(d,sites,hosts,banks,axes=()):
                     bank[key]['full'] = x['full']
 
 
-def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,seconds=None,adaptive=False):
-    hybrid = hybrid or adaptive
+def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,seconds=None,adaptive=False,shared=False):
+    hybrid = hybrid or adaptive or shared
     sites,hosts = prepare(request)
     require(type(refine) is int and refine>=0,'invalid refinement budget')
     from flow16x import EXTRA,resources
@@ -231,9 +234,9 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
     if hybrid:
         from hybrid16y import compatible
         require(refine and read(d/'policy.json')['evaluation']=='portfolio','hybrid needs portfolio refinement')
-        count = 3 if limit in (None,'auto') else limit
+        count = (4 if shared else 3) if limit in (None,'auto') else limit
         require(count>0,'invalid hybrid library size')
-        eligible = compatible(d,result,sites,hosts,count)
+        eligible = compatible(d,result,sites,hosts,count,diverse=shared)
         ranked = list(eligible)
         save(d/'library.json',dict(keys=ranked,eligible=eligible,available=len(result['ranked'])))
     elif limit is not None:
@@ -286,7 +289,7 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
     if hybrid:
         from hybrid16y import evolve,bounded
         solver = bounded if seconds is not None else evolve
-        solver(d,sites,hosts,banks,refine,cache,seconds=seconds,tariffs=tariffs,adaptive=adaptive)
+        solver(d,sites,hosts,banks,refine,cache,seconds=seconds,tariffs=tariffs,adaptive=adaptive,shared=shared)
     elif refine:
         from hierarchy16w import evolve
         evolve(d,sites,hosts,banks,refine,cache,axes=extra,tariffs=tariffs)

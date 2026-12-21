@@ -8,7 +8,7 @@ from study16q import fixtures
 from study16y import read,save,require,block,new
 
 
-def jobs(source,count):
+def jobs(source,count,*,factor=307):
     manifest = read(source/'manifest.json')
     for seed in (1292123,1292171):
         for rail in ('boost','crossing'):
@@ -19,7 +19,7 @@ def jobs(source,count):
             sites = j['sites']
             selected = []
             for attempt in range(4):
-                generated,hosts = fixtures(rail,seed,host_seed=seed*307+attempt*500)
+                generated,hosts = fixtures(rail,seed,host_seed=seed*factor+attempt*500)
                 for h in hosts:
                     i = h['site']
                     dy = sites[i]['anchors']['J1'][1]-generated[i]['anchors']['J1'][1]

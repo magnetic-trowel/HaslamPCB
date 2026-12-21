@@ -133,11 +133,15 @@ def fabrication(values,tariff):
     return sum(units[k]*rate for k,rate in tariff.items())
 
 
-def resources(d,key,tariffs=None):
+def resources(d,key,tariffs=None,ledger=None):
     r = read(d/(read(d/(key+'.json'))['layout']+'.route'))
     path = d/(r['name']+'.kicad_pcb')
     b = load(path)
     _,cu,_,holes,foil,gap = shape_board(path,Process(),board=b)
+    if ledger is not None:
+        from shared16aa import raw_copper
+        if ledger.match(r,read(d/(key+'.json'))['model'],holes,cu,lambda:raw_copper(path,r['sha'])):
+            return None
     drilled = sh.union_all([sh.Point(x,y).buffer(radius) for n,x,y,radius in holes])
     area = [sh.union_all([g for (_,l),g in cu.items() if l==layer]).difference(drilled).area
             for layer in ('F.Cu','B.Cu')]

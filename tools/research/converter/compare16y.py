@@ -55,13 +55,15 @@ def summarize(root,partial=False,arms=ARMS):
         data = {v:read(root/(name+'-'+v)/'race.json') for v in arms}
         require(all(x['host']==j['host'] and x['keys']==j['keys'] and x['limit']==limit for x in data.values()),'different start')
         banks = {v:j0['bank'] for v,j0 in data.items()}
-        require(all(set(j['keys'])<=bank.keys() for bank in banks.values()),'missing common parent')
+        common = [k for k in j['keys'] if k in banks[arms[0]]]
+        require(common and all(set(j['keys'])&bank.keys()==set(common) for bank in banks.values()),
+                'unequal admitted starts')
         pooled = {point(x) for bank in banks.values() for x in bank.values()}
         ref = tuple(np.max(list(pooled),axis=0))
         total = area(pooled,ref)
         frontier = brute({p:p for p in pooled})
-        baseline = area([point(banks[arms[0]][k]) for k in j['keys']],ref)
-        case = dict(ref=ref,front=len(frontier),native=baseline/total if total else 1.,arms={})
+        baseline = area([point(banks[arms[0]][k]) for k in common],ref)
+        case = dict(common=common,ref=ref,front=len(frontier),native=baseline/total if total else 1.,arms={})
         from attach16r import recommend
         balanced = recommend({p:list(p) for p in sorted(frontier)})
         v,k = next((v,k) for v,b in banks.items() for k,x in b.items() if point(x)==balanced)
@@ -80,10 +82,10 @@ def summarize(root,partial=False,arms=ARMS):
             top = {axis:min(bank,key=lambda k:point(bank[k])[i]) for i,axis in enumerate(('loss','noise'))}
             end = curve[-1]
             times = {metric:next(x['t'] for x in curve if x[metric]==end[metric]) for metric in ('loss','noise','coverage')}
-            native_time = max(bank[k]['elapsed'] for k in j['keys'])
+            native_time = max(bank[k]['elapsed'] for k in common)
             gain = end['coverage']-case['native']
             reach = next((x['t'] for x in curve if x['t']>=native_time and x['coverage']>=end['coverage']-.01*gain),native_time)
-            arm = dict(setup=r['setup'],clock=r['clock'],edits=len(bank)-len(j['keys']),attempts=len(trials),
+            arm = dict(setup=r['setup'],clock=r['clock'],edits=sum(t['status']=='screened' for t in trials),attempts=len(trials),
                        status=Counter(x.get('status','failed') for x in trials),curve=curve,checkpoints=snapshot,
                        last=times,reach99=reach,leaders=top,front=len(frontier.intersection(map(point,bank.values()))))
             case['arms'][v] = arm

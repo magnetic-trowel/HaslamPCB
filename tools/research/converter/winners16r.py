@@ -86,13 +86,24 @@ def render(root,version='M16o.5',*,winners=None,roles=ROLES):
             d.line([uv(p) for p in h['sensitive_mm']],fill='#c19bff',width=S*4)
             draw(folder,r,d,x,220,mapping=transform)
             m = r['full']
-            for j,(key,value) in enumerate([
+            values = [
                 ('MIN EFFICIENCY',f"{m['efficiency']*100:.2f}%"),
                 ('MAX LOSS',f"{m['loss_W']:.3f} W"),
                 ('MAX RIPPLE',f"{1e3*m['ripple_V']:.1f} mV"),
-                ('PEAK TEMP',f"{m['max_C']:.1f} °C")]):
+                ('PEAK TEMP',f"{m['max_C']:.1f} °C")]
+            if 'duty' in r:
+                pt = r['duty']
+                values = [('CYCLE EFF.',f"{100*pt['efficiency']:.2f}%"),
+                          ('AT 0.1 W',f"{100*pt['idle_efficiency']:.2f}%"),
+                          ('AT FULL LOAD',f"{100*pt['active_efficiency']:.2f}%"),
+                          ('MEAN LOSS',f"{1000*pt['loss_W']:.1f} mW")]
+            for j,(key,value) in enumerate(values):
                 text(x+305*j,1035,key,24,SUB,True)
                 text(x+305*j,1093,value,43,INK,True)
+            if 'duty' in r:
+                text(x,1172,'95%% at 0.1 W    /    5%% at rated load    /    %.3g V input    /    %.3g× stress    /    Model estimate'%(
+                     pt['vin_V'],pt['stress']),25,SUB)
+                continue
             text(x,1172,'Internal pickup %.3f mV    /    Host disturbance %.2f µV    /    Phase margin %.1f°'%(
                  1e3*m['noise_V'],1e6*m['victim_V'],m['phase_deg']),26,SUB)
         text(45,1235,'Top view    ·    Gray cutout is unavailable space    ·    All-mode numerical replay    ·    Research layouts',24,SUB)

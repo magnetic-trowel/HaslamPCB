@@ -24,10 +24,10 @@ MODES = dict(power=['wide+bridge+select','wide+bridge+pour+compact+knee','wide+b
 ZONES = {'plane','quiet','compact','pour'}
 
 
-def compatible(d,archive,sites,hosts,count):
+def compatible(d,archive,sites,hosts,count,diverse=False):
     """Exact occupied-envelope tests precede field assembly. Match per host."""
     candidates = sorted(archive['ranked'],key=lambda k:archive['records'][k]['metrics']['loss_W'])
-    masks = {}
+    masks,layouts = {},{}
     groups = defaultdict(list)
     for k in candidates:
         groups[archive['records'][k]['layout']].append(k)
@@ -36,6 +36,7 @@ def compatible(d,archive,sites,hosts,count):
         r = read(d/(g+'.route'))
         env = envelope(d/(g+'.kicad_pcb'),r,read(d/(keys[0]+'.json'))['model'])
         fit = Fitter(env)
+        layouts[g] = r
         masks[g] = env['occupied']
         for i,h in enumerate(hosts):
             if fit.fit(sites[h['site']],h):
@@ -56,6 +57,10 @@ def compatible(d,archive,sites,hosts,count):
                     return min(groups[g],key=lambda k:archive['records'][k]['metrics'][axis])
                 rank = sorted(available,key=lambda g:(archive['records'][best(g)]['metrics'][axis],g))
                 diversity = sorted(available,key=lambda g:(-novelty(g),g))
+                if diverse and len(chosen)>=2:
+                    from shared16aa import distance
+                    diversity = sorted(available,key=lambda g:(-min(distance(layouts[g],layouts[a]) for a in chosen),g))
+                    rank = diversity
                 key = best(min(rank,key=lambda g:rank.index(g)+diversity.index(g)))
             name = archive['records'][key]['layout']
             available.remove(name)
@@ -144,8 +149,9 @@ class League:
         return gain
 
 
-def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoint=None,adaptive=False):
+def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoint=None,adaptive=False,shared=False):
     log = []
+    adaptive = adaptive or shared
     stops = []
     carry = 0.
     zones = read(d/'input.json')['routing']['pours']!='off'
@@ -153,6 +159,10 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
         start = perf_counter()
         traces = {}
         seen = set()
+        ledger = None
+        if shared:
+            from shared16aa import Ledger,Shared
+            ledger = Ledger()
         scores = {}
         for k,x in bank.items():
             trace = x.pop('_trace',None)
@@ -161,11 +171,19 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
             traces[k] = trace
             r = read(d/(read(d/(k+'.json'))['layout']+'.route'))
             seen.add(r['copper'])
-            x['resources'] = resources(d,k,tariffs)
+            cost = resources(d,k,tariffs,ledger)
+            if shared:
+                if cost is None:
+                    x['resources'] = resources(d,k,tariffs)
+                    continue
+                ledger.accept()
+            x['resources'] = cost
             scores[k] = objectives(x['fast'],x['resources'])
         if not scores:
             continue
-        if adaptive:
+        if shared:
+            league = Shared(scores,zones)
+        elif adaptive:
             from search16z import Adaptive
             league = Adaptive(scores,zones)
         else:
@@ -189,7 +207,8 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
                 item.update(build(d,parent,traces[parent],mode,h,reduce=adaptive))
                 k = item['key']
                 r = read(d/(read(d/(k+'.json'))['layout']+'.route'))
-                if r['copper'] in seen:
+                cost = resources(d,k,tariffs,ledger) if shared else None
+                if (cost is None if shared else r['copper'] in seen):
                     item['status'] = 'duplicate'
                     continue
                 seen.add(r['copper'])
@@ -204,7 +223,9 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
                 if x['fast']['flags']:
                     item['status'] = 'flagged'
                     continue
-                x.update(host=i,resources=resources(d,k,tariffs))
+                if shared:
+                    ledger.accept()
+                x.update(host=i,resources=cost or resources(d,k,tariffs))
                 vector = objectives(x['fast'],x['resources'])
                 accepted = k
                 bank[k] = x
@@ -232,7 +253,7 @@ def evolve(d,sites,hosts,banks,budget,cache,*,seconds=None,tariffs=None,checkpoi
     save(d/'power-trials.json',dict(trials=log,stops=stops,sheet_hits=cache.get('hits',0)))
 
 
-def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive=False):
+def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive=False,shared=False):
     """Isolate native mesh code. A pending trial never enters the committed bank."""
     import os
     original = set(bank)
@@ -245,7 +266,7 @@ def _host_worker(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive=F
     if remaining<=0:
         publish([],True)
         return
-    evolve(d,sites,[h],[bank],budget,cache,seconds=remaining,tariffs=tariffs,checkpoint=publish,adaptive=adaptive)
+    evolve(d,sites,[h],[bank],budget,cache,seconds=remaining,tariffs=tariffs,checkpoint=publish,adaptive=adaptive,shared=shared)
     publish(read(d/'power-trials.json')['trials'],True)
 
 
@@ -260,7 +281,7 @@ def merge(i,bank,record):
     return log
 
 
-def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None,adaptive=False):
+def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None,adaptive=False,shared=False):
     """Return completed progress even if a C extension ignores the deadline."""
     from multiprocessing import get_context
     from tempfile import TemporaryDirectory
@@ -275,7 +296,7 @@ def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None,adaptive=False
             journal = Path(folder)/'progress.json'
             deadline = perf_counter()+seconds+carry
             worker = get_context('spawn').Process(target=_host_worker,
-                args=(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive))
+                args=(d,sites,h,bank,budget,cache,tariffs,journal,deadline,adaptive,shared))
             worker.start()
             worker.join(max(0.,deadline-perf_counter())+.5)
             if worker.is_alive():
@@ -284,7 +305,7 @@ def bounded(d,sites,hosts,banks,budget,cache,seconds,tariffs=None,adaptive=False
             elif worker.exitcode:
                 raise RuntimeError('hybrid worker exited unexpectedly')
             record = read(journal) if journal.exists() else dict(added={},log=[],complete=False,hits=base)
-            if adaptive:
+            if adaptive or shared:
                 carry = max(0.,deadline-perf_counter())
             hits += record['hits']-base
             logs.extend(merge(i,bank,record))

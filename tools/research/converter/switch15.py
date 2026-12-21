@@ -84,8 +84,16 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         R = R+shared*np.outer(common,common)
     kind = m['kind']
     seg = {(a,b):segment(m,R,L,vin,a,b,stress) for a,b in [(1,0),(1,1),(0,1)]}
+    forced = m.get('forced_pwm_profile',False)
+    if forced:
+        from duty16aa import supports
+        require(supports(m),'unverified reverse-current mode')
     def run(mode,q,detail=False):
-        seq = states(kind,mode,q)
+        if mode=='dcm':
+            on,off = q
+            seq = [(on,1,0),(off,1,1),(1-on-off,0,0)]
+        else:
+            seq = states(kind,mode,q)
         # Augment the three dynamic states by a constant and output integral.
         M = np.eye(5)
         phases = []
@@ -99,7 +107,7 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         x = np.r_[np.linalg.solve(np.eye(3)-M[:3,:3],M[:3,3]),1.]
         mean = M[4,:4]@x
         if not detail:
-            return mean-m['vo']
+            return (mean-m['vo'],x[0]) if mode=='dcm' else mean-m['vo']
         initial = x.copy()
         peak,low,high,valley = x[0],np.inf,-np.inf,x[0]
         heat = dict.fromkeys(field['contacts'],0.)
@@ -112,8 +120,11 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
             da,db = a-last[-2],b-last[-1]
             loop = np.array([0.,0.,da,db,0.])
             stray = float(loop@L@loop)
-            switch += .5*fs*(stray*x[0]**2+A['edge_s']*x[0]*(abs(da)*vin+abs(db)*m['vo']))
-            events.append(dict(fraction=d,a=a,b=b,loop_H=stray,start=x[:3].tolist()))
+            switch += .5*fs*(stray*x[0]**2+A['edge_s']*(abs(x[0]) if forced else x[0])*(abs(da)*vin+abs(db)*m['vo']))
+            # Unclamped boost node tracks VIN during the zero-current
+            # interval. No output diode or inductor current in that interval.
+            node = vin/m['vo'] if mode=='dcm' and not a else b
+            events.append(dict(fraction=d,a=a,b=node,loop_H=stray,start=x[:3].tolist()))
             # Independent reference propagates each quadrature point directly.
             if direct:
                 X = np.array([expm(F*(d*(u+1)/2))@x for u in NODES])
@@ -209,7 +220,18 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
             continue
         q = brentq(lambda u:run(mode,u),left,right,xtol=1e-13)
         row = run(mode,q,True)
-        require(row['min_A']>0,'requires DCM or reverse current')
+        if row['min_A']<=0 and m.get('diode_profile') and kind=='diode':
+            from duty16aa import diode_intervals
+            # With the diode off and switch open, charge evolves on both
+            # capacitors while the inductor current remains exactly zero.
+            idle = segment(m,R,L,vin,0,0,stress)
+            idle[0][0,:] = 0.
+            seg[0,0] = idle
+            intervals = diode_intervals(m,vin,fs,on,A['diode_V'],lambda u:run('dcm',u))
+            row = run('dcm',intervals,True)
+            require(row['min_A']>=-1e-8,'negative diode current')
+        else:
+            require(forced or row['min_A']>0,'requires DCM or reverse current')
         require(row['headroom_A']>0,'current limit')
         row.update(frequency_Hz=fs,effective_L_H=m['L'])
         return row
