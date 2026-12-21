@@ -667,6 +667,7 @@ def rail_hook(board, input_path, workdir, opts, reserve_s=0.0, parts=("power", "
     try:
         rep = rail_clear.run(input_path, board, workdir, deadline=deadline,
                              reserve_s=float(reserve_s or 0.0) * _budget.wall_rate(), opts=opts,
+                             room=lambda: min(_budget.room(), _budget.kept_room()),
                              parts=tuple(parts or ()), log=log)
     finally:
         if not opts.get("keep"):

@@ -349,7 +349,8 @@ def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, lo
     return dict(row, why="; ".join(why)), sa, Path(out)
 
 
-def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("power", "planes"), log=_log):
+def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("power", "planes"), log=_log,
+        room=None):
     """Rail clear on the routed `board_path` (changed in place) with `input_path`'s rules and pre-routes (the module
     docstring); `parts`: finish's parts (the copper the rails end with: power, planes). Never raises: an error
     restores the board as it was before the attempt and ends the stage."""
@@ -366,10 +367,20 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
     opts = dict(opts or {})
     parts = tuple(p for p in parts if p in ("power", "planes"))
     rep = dict(attempts=[], hazards=[])
-    stop = deadline - float(reserve_s or 0.0)
+    held_back = [float(reserve_s or 0.0)]     # wall seconds kept for later: reserve_s, then one DRC of the board
 
     def left():
-        return stop - _now()
+        """Wall seconds left: to `deadline`, and to `room()` (the caller's live wall room) when given, less what is held
+        back. Live: the joint's kept wall is its need at the run's measured wall rate, which rises while this stage
+        spends wall its counted clock does not charge, so a deadline fixed at the start overran (rail-clear-4: 14
+        runs)."""
+        w = deadline - _now()
+        if room is not None:
+            w = min(w, room())
+        return w - held_back[0]
+
+    def stop():
+        return _now() + left()
     snap, cur_loss = None, None
     if left() <= 0:
         rep["why"] = "no time left"
@@ -398,8 +409,8 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
         t1 = _now()
         base = drc.summary(check(board, wd / "drc0"))
         t_drc = _now() - t1
-        stop -= t_drc             # the caller's DRC of the board this hands back (haslam.joint evaluates it)
-        b_in = repair.input_errors(input_path, wd, _clock_deadline(stop)) if base["errors"] else {}
+        held_back[0] += t_drc     # the caller's DRC of the board this hands back (haslam.joint evaluates it)
+        b_in = repair.input_errors(input_path, wd, _clock_deadline(stop())) if base["errors"] else {}
         fixed = {r["uuid"] for r in W.routing(input_path) if r.get("locked")}
         held = PR.context(load(board, rules=True), loops=False).fixed     # ICs, connectors, locked, outline parts
         tried, screened, k, state = set(), {("base", 0): q0}, 0, 0
@@ -449,17 +460,17 @@ def run(input_path, board_path, wd, deadline, reserve_s=0.0, opts=None, parts=("
             cand = None
             if kind == "route":
                 row, sa = _clear(input_path, board, wd / f"a{k}", c["net"], c["geo"], rails, fixed, info, opts, base,
-                                 b_in, stop, check, log)
+                                 b_in, stop(), check, log)
                 if row.get("why", "").startswith("unconnected") and c["half"] and left() >= est:
                     first = row
                     shutil.copy2(snap, board)
                     row, sa = _clear(input_path, board, wd / f"a{k}h", c["net"],
                                      {l: g for l, g in c["half"].items() if not g.is_empty}, rails, fixed, info, opts,
-                                     base, b_in, stop, check, log)
+                                     base, b_in, stop(), check, log)
                     row["half_of"] = {x: first.get(x) for x in ("ripped", "why")}
                 row["kind"] = "route"
             else:
-                row, sa, cand = _move(input_path, board, wd / f"a{k}", c, set(movable.values()), rails, base, b_in, stop,
+                row, sa, cand = _move(input_path, board, wd / f"a{k}", c, set(movable.values()), rails, base, b_in, stop(),
                                       check, log, t_check=t_drc + t_final)
                 if cand is not None and not row.get("why"):
                     shutil.copy2(cand, board)
