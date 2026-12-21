@@ -30,6 +30,8 @@ def record(x):
 
 
 def supported_quote(key,value,quote):
+    if key=='topology' and value=='buck':
+        return bool(re.search(r'\bbuck\b(?![- ]?boost)|step[- ]down',quote,re.I))
     if key=='topology' and value=='auto':
         return bool(re.search(r'\b(?:auto(?:matic)?|any topology|choose (?:the )?topology)\b',quote,re.I))
     if key=='topology' and value in ('boost','buck_boost'):
@@ -49,6 +51,7 @@ def supported_quote(key,value,quote):
     quantity = r'(?<![\d.,+])([+-]?(?:\d+(?:\.\d+)?|\.\d+))'
     if key=='vin_V':
         rows = re.findall(quantity+r'\s*(m?V)?\s*(?:[-–—]|to)\s*'+quantity+r'\s*(m?V)\b',quote,re.I)
+        rows.extend((lo,u,hi,v) for hi,v,lo,u in re.findall(quantity+r'\s*(m?V)\s+down to\s+'+quantity+r'\s*(m?V)\b',quote,re.I))
         if not rows and value[0]==value[1] and re.search(r'\b(?:vin|input|in)\b',quote,re.I):
             return supported_quote('vout_nominal_V',value[0],quote)
         return any(isclose(float(lo)*(.001 if (u or v).startswith('m') else 1),value[0]) and
@@ -79,7 +82,7 @@ class Check:
         return row
 
     def intent(self,r,project):
-        r = self.fields('request',r,'request')
+        r = self.fields('request',r,'request',('operating_profile','profile_models'))
         for key,value in (('id',digest(project)),('brief',project['brief']),('schema',VERSION)):
             if r.get(key)!=value:
                 self.issue('request.'+key,'does not match generated project')
@@ -124,8 +127,33 @@ class Check:
         if {'vout_nominal_V','current_out_A','power_out_W'}<=req.keys():
             if not isclose(abs(req['vout_nominal_V'])*req['current_out_A'],req['power_out_W']):
                 self.issue('request.requirements','inconsistent simultaneous V, I and P')
+        brief = project['brief']
+        if re.search(r'\bboth\s+[\d.]+\s*m?V\s+and\s+[\d.]+\s*m?V\s+simultaneously',brief,re.I):
+            self.issue('request.requirements.vout_nominal_V','conflicting simultaneous output voltages','human')
+        explicit = re.findall(r'\b(?:idle|run) at ([\d.]+)\s*(m?)W(?: output)? for ([\d.]+)%',brief,re.I)
+        if explicit and 'operating_profile' not in r:
+            self.issue('request.operating_profile','load fractions in brief require a profile')
         if 'vin_V' in req:
-            for k in conflicts(project['brief'],req):
+            if 'operating_profile' in r:
+                from profile17b import check
+                vo = req.get('vout_nominal_V',0)
+                try:
+                    profile = check(r['operating_profile'],req['vin_V'],req.get('power_out_W',vo*req.get('current_out_A',0)))
+                    for n,u,pct in explicit:
+                        power = float(n)*(.001 if u=='m' else 1)
+                        if not isclose(sum(x['fraction'] for x in profile if isclose(x['power_W'],power)),float(pct)/100):
+                            self.issue('request.operating_profile','state power or time fraction contradicts brief')
+                    for x in profile:
+                        if not any(number(c.get('vin_V')) and x.get('vin_V',c['vin_V'])==c['vin_V']
+                                   and isclose(x['power_W'],c.get('power_W',vo*c.get('current_A',0)))
+                                   for c in record(r.get('scenarios')).values() if isinstance(c,dict)):
+                            self.issue('request.operating_profile','state needs a matching scenario')
+                    brief = re.sub(r'\bidle at (\d+(?:\.\d+)?)\s*(m?)W output\b',
+                        lambda m:'' if any(isclose(float(m[1])*(.001 if m[2]=='m' else 1),x['power_W'])
+                                          for x in profile) else m[0],brief,flags=re.I)
+                except (ValueError,TypeError) as exc:
+                    self.issue('request.operating_profile',str(exc))
+            for k in conflicts(brief,req):
                 self.issue('request.requirements.'+k,'reconcile with original wording')
         ports = record(r.get('ports'))
         for name,x in ports.items():
@@ -326,6 +354,8 @@ def evaluate(project,data):
     blockers = []
     if set(req)-lib['domain'].keys()-{'controller','current_out_A'}:
         blockers.append('additional requirements need model support')
+        if 'package' in str(req.get('other','')).lower() or 'chip carrier' in str(req.get('other','')).lower():
+            blockers.append('required controller package is not qualified')
     if any(v is not None for k,v in project['context'].items() if k not in ('quantity','region','currency')):
         blockers.append('project overrides need engineering review')
     ports = record(data['request'].get('ports'))
@@ -334,6 +364,8 @@ def evaluate(project,data):
     if data['request'].get('questions'):
         blockers.append('unresolved decisions')
     excluded = {}
+    if req.get('topology')=='boost' and 'vin_V' in req and req.get('vout_nominal_V',float('inf'))<=max(req['vin_V']):
+        blockers.append('boost cannot step down over the requested input range')
     stage = req.get('topology') in ('boost','buck_boost','auto')
     if not blockers and not check.issues and stage:
         from stage15 import request_spec,synthesize
@@ -359,10 +391,24 @@ def evaluate(project,data):
                 try:
                     if name not in db['controllers']:
                         raise ValueError('requires different topology')
+                    if 'operating_profile' in data['request'] and not db['controllers'][name].get('channels_mohm'):
+                        raise ValueError('uncharacterized light-load switch model')
                     plan(problem,db['controllers'][name],db,lib)
                 except ValueError as exc:
                     excluded[name] = str(exc)
                     del available[name]
+    if 'profile_models' in data['request']:
+        from profile17b import calibration
+        models = data['request']['profile_models']
+        try:
+            if 'operating_profile' not in data['request'] or not isinstance(models,dict):
+                raise ValueError('model overrides require a profile and MPN map')
+            for mpn in models:
+                if mpn not in known.values():
+                    raise ValueError('missing reviewed controller '+mpn)
+                calibration(models,mpn,buck=not stage)
+        except ValueError as exc:
+            check.issue('request.profile_models',str(exc))
     if not available:
         blockers.append('no compatible application')
     status = 'invalid' if check.issues else 'blocked' if blockers else 'research_ready'

@@ -38,7 +38,7 @@ class Problem:
     @classmethod
     def parse(cls,request):
         req = {k:x['value'] for k,x in request['requirements'].items()}
-        require(req.get('topology')=='single_nonisolated_synchronous_buck','unsupported topology')
+        require(req.get('topology') in ('buck','single_nonisolated_synchronous_buck'),'unsupported topology')
         require('vin_V' in req and 'vout_nominal_V' in req,'missing rail')
         lo,hi = req['vin_V']
         vo = req['vout_nominal_V']
@@ -48,7 +48,14 @@ class Problem:
         cases = set()
         for row in request['scenarios'].values():
             current = row.get('current_A',row.get('power_W',0)/vo)
+            if current==0 and any('standby_A' in x and x.get('vin_V',row['vin_V'])==row['vin_V'] for x in request.get('operating_profile',())):
+                cases.add((row['vin_V'],rated))
+                continue
             require(0<current and (current<=rated or isclose(current,rated)),'load outside full-load envelope')
+            if not isclose(current,rated) and any(isclose(current*vo,x['power_W']) and
+                    x.get('vin_V',row['vin_V'])==row['vin_V'] for x in request.get('operating_profile',())):
+                cases.add((row['vin_V'],rated))
+                continue
             cases.add((row['vin_V'],rated if isclose(current,rated) else current))
         mid = (lo+hi)/2
         cases.update((v,rated) for v in (lo,mid,hi))

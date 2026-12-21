@@ -126,13 +126,21 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
             node = vin/m['vo'] if mode=='dcm' and not a else b
             events.append(dict(fraction=d,a=a,b=node,loop_H=stray,start=x[:3].tolist()))
             # Independent reference propagates each quadrature point directly.
-            if direct:
-                X = np.array([expm(F*(d*(u+1)/2))@x for u in NODES])
+            times = (NODES+1)*d/2
+            avg = WEIGHTS*d/2
+            if mode=='dcm' and not a and -d*F[1,1]>5:
+                # The source RC transient can occupy a tiny fraction of a
+                # skipped period. Split off the first 40 time constants.
+                cuts = np.r_[np.arange(0,min(40.,-d*F[1,1]),4.)/(-F[1,1]),d]
+                avg = np.outer(np.diff(cuts)/2,WEIGHTS).ravel()
+                times = (cuts[:-1,None]+np.outer(np.diff(cuts)/2,NODES+1)).ravel()
+                X = np.array([expm(F*u)@x for u in times])
+            elif direct:
+                X = np.array([expm(F*u)@x for u in times])
             else:
                 X = samples(F,d,x,NODES)
             x = T@x
             require(np.isfinite(X).all(),'unstable trajectory')
-            avg = WEIGHTS*d/2
             J = X@P.T
             rms += J.T@(avg[:,None]*J)
             source += avg@J[:,0]
@@ -145,7 +153,7 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
             for k,axis in enumerate((out,I)):
                 values = points@axis
                 slope = points@(axis@F)
-                limits = np.r_[0,(NODES+1)*d/2,d]
+                limits = np.r_[0,times,d]
                 extrema = [values.min(),values.max()]
                 for idx in np.flatnonzero(slope[:-1]*slope[1:]<0):
                     u = brentq(lambda t:axis@F@expm(F*t)@start,limits[idx],limits[idx+1])
@@ -227,8 +235,28 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
             idle = segment(m,R,L,vin,0,0,stress)
             idle[0][0,:] = 0.
             seg[0,0] = idle
-            intervals = diode_intervals(m,vin,fs,on,A['diode_V'],lambda u:run('dcm',u))
+            skip = m.get('allow_skip',False)
+            intervals = diode_intervals(m,vin,fs,0 if skip else on,A['diode_V'],lambda u:run('dcm',u))
+            skipped = intervals[0]<on
+            if skipped:
+                # Above the minimum period the pulse width stays fixed in
+                # seconds. Solve for its repetition rate and diode duration.
+                from scipy.optimize import root
+                clock = fs
+                def boundary_residual(arg):
+                    nonlocal fs
+                    rate,off = arg
+                    fs = clock*rate
+                    return run('dcm',(on*rate,off))
+                ratio = intervals[0]/on
+                sol = root(boundary_residual,[ratio**2,intervals[1]*ratio],tol=1e-11)
+                rate,off = sol.x
+                require(0<rate<1 and 0<off<1-on*rate and
+                        max(map(abs,boundary_residual(sol.x)))<1e-9,'unresolved skipping')
+                intervals = on*rate,off
             row = run('dcm',intervals,True)
+            if skipped:
+                row['pulse_skipping'] = True
             require(row['min_A']>=-1e-8,'negative diode current')
         else:
             require(forced or row['min_A']>0,'requires DCM or reverse current')

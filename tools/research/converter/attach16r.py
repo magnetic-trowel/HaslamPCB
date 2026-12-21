@@ -62,16 +62,21 @@ def verify_pose(env,site,h,pose):
         require(point.distance(sh.Point(xy))<=h['tolerance_mm']+1e-8,'host polarity or position')
 
 
+def fields(metrics):
+    return ('cycle_loss_W',*FIELDS[1:],'cycle_high_W','loss_W') if 'cycle_loss_W' in metrics else FIELDS
+
+
 def run_cases(m,field,contact,h,xy,aux,direct,network=None):
     try:
         row = evaluate(m,field,contact,h,xy,aux,direct,network=network)
     except ArithmeticError as exc:
         return dict(flags=[str(exc)],cases=0)
     except ValueError as exc:
-        if str(exc) not in ('dropout or pulse limit','outside magnetic characterization'):
+        if str(exc) not in ('dropout or pulse limit','outside magnetic characterization','reverse limit',
+                            'unresolved profile point','unresolved skipping','invalid DCM boundary'):
             raise
         return dict(flags=[str(exc)],cases=0)
-    row['v'] = vector(row['metrics'],FIELDS)
+    row['v'] = vector(row['metrics'],fields(row['metrics']))
     return row
 
 
@@ -163,7 +168,7 @@ def group(d,keys,sites,hosts,modern=True,audit=False,all_modes=False,*,accelerat
                 if trace is not None:
                     trace.update(evidence)
             x[mode+'_s'] = perf_counter()-start
-            if duty is not None:
+            if duty is not None and 'duty' not in x[mode]:
                 from duty16aa import profile
                 x[mode]['duty'] = profile(records[x['key']]['model'],f,contact,h,xy,aux[0],mode!='fast',**duty)
         del f
@@ -229,6 +234,7 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
     require(seconds is None or hybrid and np.isfinite(seconds) and seconds>0,'invalid hybrid duration')
     cache = {} if refine else None
     result = read(d/'joint.json')
+    objectives = fields(dict.fromkeys(result['axes']))
     groups = defaultdict(list)
     ranked = result['ranked']
     if hybrid:
@@ -315,7 +321,7 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
             else:
                 bank[key]['full'] = check
             front = prune({k:ranking(x,extra) for k,x in bank.items()})
-        save(d/f'host-{i}.json',dict(candidates=bank,axes=(*FIELDS,*extra),front=sorted(front),host=hosts[i],site=sites[i]))
+        save(d/f'host-{i}.json',dict(candidates=bank,axes=(*objectives,*extra),front=sorted(front),host=hosts[i],site=sites[i]))
         if not front:
             report.append(dict(status='no_verified_fit'))
             continue
@@ -325,10 +331,14 @@ def attach(d,request,*,selection=1,limit=None,refine=0,extra=(),hybrid=False,sec
         for k in chosen:
             board = export(d,k)
             choices.append(dict(id=k,board=board['board'],resources=bank[k].get('resources'),pose=bank[k]['pose'],all_modes='full' in bank[k],metrics=(bank[k].get('full') or bank[k]['fast'])['metrics']))
+            observation = bank[k].get('full') or bank[k]['fast']
+            if 'duty' in observation:
+                from profile17b import describe
+                choices[-1]['profile'] = describe(observation['duty'])
         report.append(dict(status='research_candidates',recommended=key,alternatives=len(front)-1,
                            choices=choices,archive=f'host-{i}.json'))
     return dict(hosts=report,library_size=len(ranked),available=len(result['ranked']),release=False,assumed_sheet=hosts,
-                axes=(*FIELDS,*extra),selection='Minimum worst normalized regret across the selected frontier axes.',
+                axes=(*objectives,*extra),selection='Minimum worst normalized regret across the selected frontier axes.',
                 limitations='Steady periodic model. Resistive host sheet, fixed ambient, four thermal contacts. No RF or hardware signoff.')
 
 

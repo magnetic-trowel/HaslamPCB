@@ -41,9 +41,16 @@ def request_spec(request):
     require(vo>0,'positive rail required')
     io = r.get('current_out_A',r.get('power_out_W',0)/vo)
     cases = {(x['vin_V'],x.get('current_A',x.get('power_W',0)/vo)) for x in request['scenarios'].values()}
-    require(all(0<i<=io or isclose(i,io) for _,i in cases),'load outside rated envelope')
+    require(all(0<=i<=io or isclose(i,io) for _,i in cases),'load outside rated envelope')
     spec = dict(topology=r['topology'],vin_V=r['vin_V'],vout_nominal_V=vo,current_out_A=io)
     partial = [[v,i] for v,i in sorted(cases) if not isclose(i,io)]
+    if 'profile_models' in request:
+        spec['profile_models'] = request['profile_models']
+    if 'operating_profile' in request:
+        from profile17b import check
+        states = spec['profile'] = check(request['operating_profile'],r['vin_V'],io*vo)
+        partial = [[v,i] for v,i in partial if not any(isclose(x['power_W'],i*vo) and x.get('vin_V',v)==v for x in states)]
+    require(all(i>0 for _,i in partial),'zero load requires explicit standby draw')
     if partial:
         spec['load_cases'] = partial
     return spec
@@ -92,7 +99,7 @@ def current_screen(kind,vin,vo,io,L,fs,dcr,card):
 
 
 def synthesize(spec,eligible=None,extra_lines=()):
-    require(set(spec)-{'load_cases'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
+    require(set(spec)-{'load_cases','profile','profile_models'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
     require(isinstance(spec['vin_V'],list) and len(spec['vin_V'])==2,'input endpoints')
     lo,hi = spec['vin_V']
     vo,io = spec['vout_nominal_V'],spec['current_out_A']
@@ -103,6 +110,9 @@ def synthesize(spec,eligible=None,extra_lines=()):
     require(all(lo<=v<=hi for v in extra_lines),'scenario outside line range')
     lines = {lo,hi,(lo+hi)/2,*extra_lines}
     lines.update(vo*x for x in (.94,.98,1.,1.02,1.06) if lo<vo*x<hi)
+    if 'profile' in spec:
+        from profile17b import check
+        lines.update(x['vin_V'] for x in check(spec['profile'],[lo,hi],vo*io) if 'vin_V' in x)
     loads = spec.get('load_cases',[])
     require(all(type(i) in (float,int) and type(v) in (float,int) and lo<=v<=hi and 0<i<io
                 for v,i in loads) and len({(v,i) for v,i in loads})==len(loads),'invalid partial loads')
@@ -133,6 +143,10 @@ def synthesize(spec,eligible=None,extra_lines=()):
                 valid = False
         if valid:
             options.append(dict(card=card,magnet=magnet,clock_Hz=clock,limit=limit,kind=kind,L=L,dcr=dcr,fs=fs,C=C,lines=sorted(lines),vo=vo,io=io))
+            if 'profile' in spec:
+                from profile17b import calibration
+                options[-1]['profile'] = spec['profile']
+                options[-1].update(calibration(spec.get('profile_models',{}),card['mpn']))
             if loads:
                 options[-1]['load_cases'] = loads
     require(options,'no CCM reference stage within current and voltage domain')

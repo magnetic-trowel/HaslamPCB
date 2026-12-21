@@ -31,13 +31,19 @@ def bench(text,blob,vin,long=False):
     times = np.linspace(.00045,.00065,100001) if long else np.linspace(.00018,.00032,100001)
     v,i,s,current = [np.interp(times,t,x) for x in (v,i,s,current)]
     edges = np.where((s[:-1]<vin/2)&(s[1:]>=vin/2))[0]
-    return dict(mean_V=float(v.mean()),ripple_V=float(np.ptp(v)),peak_A=float(i.max()),
+    threshold = (i.min()+i.max())/2
+    pulse = np.flatnonzero((i[:-1]<threshold)&(i[1:]>=threshold))
+    return dict(current_pulses=len(pulse),mean_V=float(v.mean()),ripple_V=float(np.ptp(v)),peak_A=float(i.max()),
                 mean_A=float(i.mean()),cycles=len(edges),pin_W=float(-vin*current.mean()),
                 drift_V=float(v[50000:].mean()-v[:50000].mean()))
 
 
 def run(root,model):
-    m = frozen(root)
+    if (root/'freeze.json').exists():
+        from study17b import verify as held_out
+        m = held_out(root)
+    else:
+        m = frozen(root)
     s = m['briefs'][0]['scenario']
     spec = dict(vin_V=s['vin_V'],vout_nominal_V=s['vout_V'],current_out_A=s['rated_A'])
     out = root/'buck'

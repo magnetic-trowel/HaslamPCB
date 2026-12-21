@@ -87,7 +87,7 @@ def finalist(records,layouts,bank,families,pilots,axes,limit,busy,attempted,leve
         def rank(x):
             key = digest(x)
             pilot = pilots[key]
-            loss = max((v['loss_W'] for v in pilot.get('rows',[])),default=float('inf'))
+            loss = pilot.get('cycle_loss_W',max((v['loss_W'] for v in pilot.get('rows',[])),default=float('inf')))
             if level>=5:
                 original = layouts[name]['model']
                 fields = ('fs','C','L')

@@ -40,6 +40,8 @@ INTERFERENCE = dict(ground_V='shared return RMS voltage',magnetic_V='loop induct
                     duty_span='phase-swept comparator duty span',clip_fraction='current command clipping fraction')
 AXES.update(INTERFERENCE)
 AXES.update(EXTERNAL)
+from profile17b import AXES as CYCLE, evaluate as cycle
+AXES.update(CYCLE)
 MAXIMIZE = {'headroom_A','efficiency','phase_deg'}
 _CACHE = {}
 SCOPE = ('Rated and requested CCM loads, two stress factors, provisional support parts and averaged control. '
@@ -202,7 +204,7 @@ def solve(job):
             values = measures(rows,m,area,partial,price)
             values.update(geometry)
             # Keep stepping stones available in a separate breeding pool.
-            by = None if external or r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove','cluster') else dominates(known,values,axes)
+            by = None if 'profile' in m or external or r.get('settle') and r['strategy'] in ('settle','relieve','bypass','flow','reinforce','shove','cluster') else dominates(known,values,axes)
             if by and key not in audits:
                 data.update(status='dominated',by=by,bound=values,rows=rows)
             else:
@@ -230,6 +232,9 @@ def solve(job):
                         adjusted,data['external'] = score(m,rows,aux)
                     values.update(adjusted)
                     data['cache_hit'] = hit
+                if 'profile' in m:
+                    data['duty'] = cycle(m,f,rows,data.get('external'),direct=True)
+                    values.update(data['duty']['metrics'])
                 if by:
                     if dominates({by:known[by]},values,axes)!=by:
                         raise AssertionError('broken bound '+by+' -> '+key)
@@ -397,6 +402,9 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
         if relax>=5:
             from noise16i import AXES as external_axes
             axes = external_axes
+    require('profile' in spec or not set(CYCLE).intersection(axes),'cycle objectives require a profile')
+    if 'profile' in spec:
+        axes = tuple(dict.fromkeys([*CYCLE,*axes]))
     require(relax>=6 or not set(INTERFERENCE).intersection(axes),'interference axes require relax 6')
     require(relax>=5 or not set(EXTERNAL).intersection(axes),'external axes require relax 5')
     require(relax in (0,1,2,3,4,5,6,7,8,9,10),'unknown relaxation mode')
@@ -513,7 +521,7 @@ def search(spec,out,*,budget=12,batch=6,workers=3,seed=160017,axes=None,variants
                 def rank(x):
                     k = digest(x)
                     p = pilots[k]
-                    return counts[k],not p.get('positive_margin',False),max(
+                    return counts[k],not p.get('positive_margin',False),p.get('cycle_loss_W',float('inf')),max(
                         (v['loss_W'] for v in p.get('rows',[])),default=float('inf'))
                 ordered = [m]+sorted([x for x in families[sig] if x!=m],key=rank)
                 take = variants
@@ -575,6 +583,9 @@ def response(out,result,selection=1):
         require(saved['board']==k+'.kicad_pcb' and file_hash(out/saved['board'])==saved['sha'],'stale export')
         item.update(layout=row['layout'],controller=row['model']['card']['mpn'],
                     board=saved['board'],sha=saved['sha'])
+        if 'duty' in row:
+            from profile17b import describe
+            item['profile'] = describe(row['duty'])
     assumptions = read(out/'input.json')['assumptions']
     if any('cache_hit' in x for x in result['records'].values()):
         assumptions = dict(assumptions,external_control=dict(

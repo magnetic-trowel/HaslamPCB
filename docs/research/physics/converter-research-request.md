@@ -34,6 +34,43 @@ Entries under leads and unresolved supply evidence for investigation. Never conv
 
 Preserve all requirements, including those without a supported model. Separate mandatory limits, goals, suggested parts and unresolved decisions. Retain units and polarity, correlations among line, load and temperature, named measurement points and bandwidth. Cover startup, shutdown, prebias, reverse current, quiescent operation, regulation, ripple, load steps, fault behavior, lifetime, EMI, cost and size **when stated**. Include numeric bounds and test conditions where given. A preference for low ripple supplies no ceiling. Do not turn an unspecified feature into a prohibition. Put unresolved user decisions in one short grouped question only when they change what can be designed. Keep unavailable vendor facts and laboratory requests out of the human questionnaire.
 
+### Weighted operation
+
+Keep the rated output in requirements. When time shares are specified,
+add `operating_profile` to request.json and retain matching operating points
+in scenarios. For 95% at 100 mW and 5% at 5 W, use
+
+```json
+"operating_profile": [
+  {"fraction": 0.95, "power_W": 0.1},
+  {"fraction": 0.05, "power_W": 5}
+]
+```
+
+Power is delivered output. Positive fractions must sum to one.
+Add `vin_V` on a state only for a known correlated input. Otherwise
+all unpinned states share the same swept line voltage. Repeat a power
+level at different line voltages to describe a joint distribution.
+An explicitly disabled zero-output state requires measured or assumed
+total supply current in `standby_A`. Keep enabled light load distinct
+from shutdown. Reveal assumed values, missing evidence and transition
+times. Do not infer a duty distribution from a rated power alone.
+
+Optionally provide `profile_models` keyed by exact reviewed controller MPN.
+Include `basis` with source, locator, conditions and assumptions. Within
+`loss_model`, supply ordered low, central, high triples for supported
+quantities. Use `iq_mA` for bias, `gate_nJ` for drive per period,
+`node_pF` for effective switched capacitance, `edge_scale` for the
+commutation multiplier and `core_mW` at 500 kHz and 1 A peak-to-peak
+ripple. Attribute external magnet assumptions to the particular pairing
+and avoid applying them across incompatible magnet options. Add
+`reverse_limit_A` for boost or four-switch parts when justified. For
+integrated bucks, optional `peak_floor_A`, integer `burst_count` and
+`wake_nJ` specify the minimum packet peak, group size and group overhead.
+These are research overrides and never modify the reviewed catalog.
+The engine selects the layout and reports the default estimates and
+overrides. Do not present these assumptions as guaranteed efficiency.
+
 ## Evidence conventions for every section
 
 Every applicable field must have a value or explicit gap. Existing frozen cards are referenced as a whole using library_digest. Use `published`, `measured`, `digitized`, `unavailable`, `conflict` or `not_applicable`. Give a reason for the last three. Never replace unknowns with zero, typical values with limits or absolute ratings with operating ranges. Keep competing sources separately. A model approved for one variant or package needs evidence of transfer to another.

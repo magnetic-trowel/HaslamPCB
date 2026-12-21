@@ -76,6 +76,7 @@ def create(brief,out,context=None):
         save(out/(key+'.json'),req if key=='request' else {})
     save(out/'templates.json',dict(
         port=dict(direction='',polarity='',return_ref=''),
+        operating_profile=[dict(fraction=None,power_W=None)],
         scenario=dict(input='',output='',vin_V=None,vout_V=None,power_W=None),
         requirement=dict(quote='',value=None),
         parts={r:dict(manufacturer='',mpn='',package='',roles=[r],facts=template(['*',r])) for r in ROLES},

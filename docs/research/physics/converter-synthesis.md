@@ -1763,6 +1763,144 @@ limits and fresh holdouts before modifying the solver. Expand beyond the
 single assignment per geometry, test native aliases, loop dynamics and
 mesh convergence. Require hardware correlation before release.
 
+## M17b. Profile-first acceptance
+
+The input now carries a weighted operating profile alongside a rated
+requirement. See [packet conventions](converter-research-request.md) and
+[run instructions](../../../tools/research/converter/README.md).
+For a shared line and stress corner, sum delivered power times time share,
+sum lost power times time share, then divide the first sum by their total.
+A state can fix its own input voltage. Sweep unpinned states together.
+Compare the worst complete cycle across corners. Never take independent
+worst states or average state efficiencies. Standby requires an explicit
+disabled-state current. Transition time and startup energy are excluded.
+
+The boost and crossing pilots, component crossover, joint Pareto selection,
+hosted ranking and direct replay score both central and high loss from
+the first circuit evaluation. Buck promotion and parent selection use
+the same objectives. Keep rated loss, headroom, temperature, ripple and
+where modeled coupling and phase. Full-load layout heuristics and host
+loading proxies still guide proposals. Endpoints use solved host currents.
+The cycle priors affect scoring, not the thermal source iteration or
+control stability. No new ripple threshold.
+
+**Light load.** For the diode boost, solve periodic charge and zero-current
+conditions. If the on pulse hits its floor, fix its duration and solve
+the reduced repetition rate and freewheel duration. Split long quiet
+intervals at the input RC scale before integrating power. Synchronous
+stages allow negative inductor current only for checked PWM pin straps.
+A user-supplied reverse limit can tighten the provisional symmetric current
+screen. The forward current rating alone cannot establish safe reverse
+operation. Integrated bucks use triangular packets with exact charge and
+RMS integrals, a 0.55 A assumed minimum peak, optional pulse groups and
+wake cost, fixed nominal L and hot-path resistance inferred from rated
+copper. The burst envelope, mode transitions and idle control loop have
+no independent qualification. Discrete buck profiles remain unsupported.
+
+Review the [TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf),
+[TPS61088](https://www.ti.com/lit/ds/symlink/tps61088.pdf),
+[LTC3119](https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf)
+and [TPS62932](https://www.ti.com/lit/ds/symlink/tps62932.pdf) operating
+modes before changing the controller or pin assumptions.
+
+**Model risk.** profile17b.py scores bias current, effective drive energy,
+switched capacitance times voltage squared per period, edge sensitivity
+and a core-loss power law in frequency and ripple. The three scenarios
+vary the priors together. Rated buck loss already includes device terms
+so only sensitivity offsets are applied there. The default triples are
+explicit uncalibrated scenarios, neither tolerances nor confidence limits.
+Auxiliary dissipation is reused at matched line and stress. The response
+exposes assumptions, the limiting corner and research overrides. No
+fabrication release or claim of absolute efficiency accuracy.
+
+**Protocol.** Freeze ten prompts, endpoint expectations, two seeds and
+routing budgets before implementation. The offline adapter recognizes a
+bounded grammar. Each of the three complete applications has two wordings,
+including descending input and milli-units. Both must yield the same
+validated spec. The tool stops for missing voltage units, conflicting
+outputs, a mandatory boost unable to step down, and an unsupported package.
+This is a deterministic interface test, not an LLM benchmark. Reuse of
+these prompts for regression must not be described as new acceptance.
+Use 95% at 0.1 W and 5% at rated power throughout. Run two independent
+24-layout buck campaigns plus two 265 s boost and two 315 s crossing
+campaigns. Exports follow search. The electrical audits overlap search
+on the same machine. Timings include contention. This is not a matched
+speed comparison with M17.
+
+**Recorded evidence.** [Portable measurements and assumptions](converter-m17b-evidence.json).
+Ten dispositions as expected. The paired prompts share each application
+search. 539/548 boost and crossing assignments ranked. 450 remained on
+the four campaign fronts. 213 unique verified copper patterns, with one
+assignment per pattern independently reconstructed. The two buck runs
+screened 48, promoted 44 and deferred four. The fast and direct buck
+solvers agreed on all 3,234 signed comparisons and 17/17 frontier members
+among promoted candidates. The four deferred layouts remain unverified.
+
+Across 231 line cases and 462 switched traces the reduced stage solver
+was 3.91 times faster than direct after extraction and 1.17 times faster
+including common setup. Median times were 227 ms reduced, 819 ms full
+and 3.98 s extraction. Native campaign wall times including export were
+383–450 s for boost and crossing and 490–576 s for buck. Peak sampled
+process tree RSS reached 1,953 MiB. Paired low-line rankings used cycle
+loss, maximum ripple and peak temperature. All 34,176 signs and 16/16
+frontier members matched without extras. The three best per stage campaign
+were independently re-extracted across all line and process points with
+the same auxiliary network. Worst cycle efficiency moved at most 0.000015
+percentage points. All four campaign leaders stayed first among those
+checked. No proof of global optimality, mesh independence or preservation
+across every objective.
+
+The ngspice deck controls share extracted matrices, timing and device
+assumptions. Maximum differences were 85.94 µV output, 29.59 µV ripple,
+2.23 mA peak and 110 µW conduction. Doubling the time resolution changed
+conduction by at most 0.62 µW on 60 checks. The conduction, ripple and
+peak-current test retained 7/7 front members and 34,171/34,176 signs.
+Five diode conduction reversals were separated by 7.57–29.49 µW. A post
+hoc rerun reproduced all five at 2 pF and none at 0.5 pF. Keep the
+original count. One-period power closure reached 3.26 mW including changes
+in stored energy. The deck cannot establish absolute efficiency.
+
+The separate TPS62932 vendor test needed 20 pF to converge at idle.
+Inductor midpoint crossings counted 11–12 pulses in 140 µs. Switch-node
+ringing produced as many as 114 rising crossings. The packet model predicts
+87.4–102.1 kHz versus 78.6–85.7 kHz and 0.55 A versus 0.567–0.606 A.
+Treat packet frequency and current estimates as provisional. The winning
+TPS62933 is a different device. Neither winner bias nor switching energy
+is independently qualified by those transients.
+
+| Native cycle leader | Worst cycle | Mean loss | Idle | Rated at same corner |
+|---|---:|---:|---:|---:|
+| TPS62933DRLR, 10–16 V to 3.1 V at 1.35 A | 89.96% | 33.95 mW | 85.90% | 91.93% |
+| TPS61088, 5.7–8.5 V to 11.8 V at 1.05 A | 92.57% | 57.35 mW | 70.68% | 97.19% |
+| LTC3119, 7.9–14.6 V to 10.8 V at 1.25 A | 92.68% | 60.80 mW | 68.23% | 97.61% |
+
+The buck winner also led at rated load. The boost gained just 4.59 µW
+mean versus the rated leader. Its high-loss scenario selected a different
+winner. The crossing winner saved 11.33 mW mean versus the rated leader
+at a cost of 80.58 mW more worst rated loss on the original model.
+Confirmations of both alternative stage leaders support the cycle delta.
+These comparisons are within the explored archive. They do not estimate
+the causal gain versus an independent rated-only optimization campaign.
+
+**Host acceptance.** The verified libraries fit 156/160 fresh hosts.
+One host per campaign selected by available starts and tolerance received
+two concurrent 150 s searches. Shared M16o.14 covered 99.47% of pooled
+cycle-loss versus pickup area on average versus 88.21% for M16o.12.
+Cold replay of 15 distinct endpoints retained all 13 projected-front
+members without extras and matched 294/294 directions. The best hosted
+estimates were 92.71% boost and 92.59% crossing. These trials assess
+attachment and screen accuracy on the sampled hosts.
+
+**TODO.** Measure burst thresholds, operating bias, commutation energy,
+magnet loss and reverse limits for each part. Characterize the TPS62933
+at idle, add discrete light-load control and model wake transients.
+Include profile heat in the feedback solve and check light-load loop
+stability and pickup. Probe the four deferred buck layouts and sample
+near-ties with component-specific data. Separate extraction and KiCad
+export costs from search in future controlled benchmarks. Freeze
+independent quantitative gates and unseen holdouts before the next
+qualification round.
+
 ## M18. Additional converter classes
 
 - [ ] Introduce isolated flyback first, followed by forward, bridges and resonant stages. Add transformer construction, leakage and interwinding models, flux balance, reset and clamps, isolation feedback, common-mode coupling, barrier geometry and dielectric review. Treat switched-capacitor architectures as a separate provider family.

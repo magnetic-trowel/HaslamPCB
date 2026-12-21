@@ -805,3 +805,36 @@ quantities and preserves the original brief. It does not measure LLM
 extraction accuracy. Do not use these cases as unseen acceptance after
 changing the implementation. Run independent timing jobs sequentially
 to avoid contention.
+
+## M17b profile acceptance
+
+Use the tools and thread limits above. Start with a new OUT directory.
+The first command writes the held-out prompts, rail answers, seeds and
+budgets once. The study checks its hash. The limited offline research
+fixture reads the prompts and checks the resulting packets against
+the answers. It measures the interface on these examples only.
+
+```sh
+python freeze17b.py OUT
+python study17b.py OUT
+python step17b.py OUT
+python check17b.py OUT 3
+python diode17.py OUT
+python confirm17b.py OUT
+python buck17.py OUT VENDOR
+python pulses17b.py OUT VENDOR
+python hosts17.py OUT 150
+python -c "from compare16aa import draw_cycle; from pathlib import Path; draw_cycle(Path('OUT/hosts'))"
+python winners17b.py OUT
+python confirm17b.py OUT --rated
+python summary17b.py OUT
+python -m unittest discover -p "test*.py"
+```
+
+The direct controls reuse M17 SPICE decks and all-mode field reconstruction.
+Run the checking scripts after the study. check17b and confirm17b wait for
+its completion markers. Host verification uses a separate sheet network.
+Use evidence.json for comparisons and winners.zip for standalone research
+exports. Compare clocks only under the same machine load. The recorded
+campaigns overlapped verification jobs and include export overhead.
+Do not resume after changing code or reuse these seeds for new holdouts.

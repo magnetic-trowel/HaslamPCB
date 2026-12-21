@@ -18,7 +18,7 @@ ARMS = ('10','11','12')
 
 def point(x,mode='fast'):
     m = x[mode]['metrics']
-    return m['loss_W'],m['noise_V']
+    return m.get('cycle_loss_W',m['loss_W']),m['noise_V']
 
 
 def area(points,ref):

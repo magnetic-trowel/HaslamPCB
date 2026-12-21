@@ -53,7 +53,9 @@ def pilot(m):
     from stage15 import operating_cases
     rows = [dict(operating(dict(m,io=i),field,v,s,circuit_only=True),current_A=i)
             for s in (1.25,1.) for v,i in operating_cases(m)]
-    return dict(intent=intent(m,rows),rows=rows,
+    from profile17b import evaluate
+    weighted = evaluate(m,field,rows,ideal=True)['metrics'] if 'profile' in m else {}
+    return dict(intent=intent(m,rows),rows=rows,**weighted,
                 positive_margin=all(loop(m,r)['positive_margin'] for r in rows))
 
 

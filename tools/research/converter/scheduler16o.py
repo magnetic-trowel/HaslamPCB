@@ -32,7 +32,7 @@ def action_rates(completed,active,front):
 def pilot_summary(p):
     rows = p.get('rows',[])
     if rows and all('loss_W' in r and 'headroom_A' in r and 'ripple_V' in r for r in rows):
-        return dict(loss_W=max(r['loss_W'] for r in rows),headroom_A=min(r['headroom_A'] for r in rows),
+        return dict(loss_W=p.get('cycle_loss_W',max(r['loss_W'] for r in rows)),headroom_A=min(r['headroom_A'] for r in rows),
                     ripple_V=max(r['ripple_V'] for r in rows))
     return {}
 

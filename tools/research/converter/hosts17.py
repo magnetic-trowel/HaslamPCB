@@ -12,12 +12,17 @@ from compare16z import audit,stats
 from study16d import timed
 
 
-def prepare(source):
+def prepare(source,*,wait=False):
+    factor = read(source/'freeze.json')['host_factor'] if (source/'freeze.json').exists() else 919
     for name,j in read(source/'manifest.json').items():
         seed = j['options']['seed']
-        ref,hosts = fixtures(j['rail'],seed,host_seed=seed*919)
+        ref,hosts = fixtures(j['rail'],seed,host_seed=seed*factor)
         require(ref==j['sites'],'different anchors')
         d = source/name
+        if wait:
+            from time import sleep
+            while not (d/'timing.json').exists():
+                sleep(8)
         archive = read(d/'joint.json')
         eligible = new.compatible(d,archive,ref,hosts,4,diverse=True)
         # Keep selection independent of objective values on the new hosts.
@@ -30,12 +35,17 @@ def prepare(source):
                    keys=keys[:2],extra=keys[2:])
 
 
-def main(source,limit):
+def main(source,limit,*,wait=False):
     root = source/'hosts'
     root.mkdir(exist_ok=True)
     path = root/'plan.json'
     if not path.exists():
-        save(path,dict(jobs=list(prepare(source)),limit=limit))
+        jobs = []
+        for j in prepare(source,wait=wait):
+            print('fits',j['name'],j['eligible_hosts'],flush=True)
+            jobs.append(j)
+            save(root/'matches.json',jobs)
+        save(path,dict(jobs=jobs,limit=limit))
     plan = read(path)
     require(plan['limit']==limit,'changed budget')
     versions = ('12','14')
@@ -58,4 +68,4 @@ def main(source,limit):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),int(sys.argv[2]))
+    main(Path(sys.argv[1]),int(sys.argv[2]),wait='--wait' in sys.argv)

@@ -183,7 +183,7 @@ class Fusion(Adaptive):
         self.coverage(records,layouts,active)
         elite,n,rate = evidence(records,layouts,self.axes,completed,active)
         missing,fits = gaps(self.sites,records,layouts,completed,active)
-        self.anchor = min((records[k] for k in elite),key=lambda r:r['metrics']['loss_W'],default=None)
+        self.anchor = min((records[k] for k in elite),key=lambda r:r['metrics'].get('cycle_loss_W',r['metrics']['loss_W']),default=None)
         busy = {x['name'] for x in active}
         if full:
             cross = self.assignment(records,layouts,set(elite),busy,attempted,warm)

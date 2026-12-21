@@ -97,5 +97,10 @@ def evaluate(m,f,contact,host,xy,aux,direct=False,*,network=None):
                  aux_W=samples[peak]['aux_W'],edge_in_U1_W=row['edge_W'],ac_in_copper_W=row['ac_increment_W'],
                  vin_V=row['vin'],load_A=row['current_A'],stress=row['stress'],
                  hottest=max(row['temperature_C'],key=row['temperature_C'].get))
-    return dict(metrics=v,flags=flags,cases=len(rows),loss_split=split,
+    extra = {}
+    if 'profile' in m:
+        from profile17b import evaluate as cycle
+        extra['duty'] = cycle(m,field,rows,samples,direct=direct)
+        v.update(extra['duty']['metrics'])
+    return dict(**extra,metrics=v,flags=flags,cases=len(rows),loss_split=split,
                 iterations=sum(r['iterations'] for r in rows))

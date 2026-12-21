@@ -17,10 +17,10 @@ from spice17 import check
 from study16d import timed
 
 
-def select(root):
+def select(root,names=None):
     seen = set()
     tasks = []
-    for name in read(root/'manifest.json'):
+    for name in (read(root/'manifest.json') if names is None else names):
         d = root/name
         j = read(d/'joint.json')
         by = defaultdict(list)
@@ -80,6 +80,11 @@ def measure(d,task):
             for name,row in [('fast',y),('full',x)]:
                 z[name] = {k:row[k] for k in ('loss_W','ripple_V','max_C','peak_A','min_A')}
                 z[name]['conduction_W'] = row['loss_W']-row['ac_increment_W']-row['edge_W']
+                if 'profile' in m:
+                    from profile17b import losses
+                    swing = {'buck':v,'crossing':(v*v+m['vo']**2)**.5}.get(row['mode'],m['vo'])
+                    z[name]['estimated_W'] = losses(row['loss_W'],v,row['frequency_Hz'],swing,
+                            row['peak_A']-row['min_A'],row['edge_W'],m.get('loss_model'))[1]
             if task['refine']:
                 z['coarse'] = check(m,full,x,256)
             point['loads'].append(z)
@@ -90,7 +95,7 @@ def measure(d,task):
             point[name] = dict(conduction=weighted('conduction_W'),ripple=max(x['ripple_V'] for x in values),
                                peak=max(x['peak_A'] for x in values))
             if name!='spice':
-                point[name].update(cycle=weighted('loss_W'),temp=max(x['max_C'] for x in values))
+                point[name].update(cycle=weighted('estimated_W' if 'profile' in m else 'loss_W'),temp=max(x['max_C'] for x in values))
         result['points'].append(point)
     result['spice_s'] = perf_counter()-start
     return result

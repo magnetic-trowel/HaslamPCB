@@ -30,6 +30,12 @@ def variants(request,eligible):
                 model = m if not i else compile_jobs(request,[card],option_index=i)[card]
             except ValueError:
                 continue
+            if 'operating_profile' in request:
+                if not model['app']['controller']['channels_mohm']:
+                    continue
+                from profile17b import calibration
+                model['profile'] = request['operating_profile']
+                model.update(calibration(request.get('profile_models',{}),model['app']['controller']['mpn'],buck=True))
             result[f'{card}-{i}'] = model
     return result
 
@@ -302,7 +308,8 @@ def batch(pool,out,models,names,reference=False):
 
 # Deterministic promotion from reduced fields, followed by direct verification.
 AXES = (*DEFAULT,'regulation_V')
-SUPPORTED = {*AXES,'efficiency','area_mm2','sense_mm','copper_W','cost'}
+from profile17b import AXES as CYCLE,buck
+SUPPORTED = {*CYCLE,*AXES,'efficiency','area_mm2','sense_mm','copper_W','cost'}
 SCOPE = ('Buck CCM steady-state research. Local single-ended amplifier reference, dedicated load taps, '
          'ideal amplifier and nominal divider. Thermal and EMI assumptions remain uncalibrated. '
          'Discrete current headroom uses the nominal RC replica and hot winding impedance. '
@@ -344,6 +351,9 @@ def metrics(rows,d,model,r):
                   for k,part in model['app']['parts'].items() for sign in (-1,1)]
         return max(bounds)-min(bounds)
     values['area_mm2'] = span(0)*span(1)
+    if 'profile' in model:
+        report['duty'] = buck(model,rows)
+        values.update(report['duty']['metrics'])
     return report
 
 
@@ -490,6 +500,9 @@ def response(out,result,selection=1):
         b = result['exports'].get(k) or materialize(out,k,r,models[r['model']])
         require(file_hash(out/b['board'])==b['sha'],'changed export')
         item.update(**b,layout=r['layout'],choice=r['choice'],bom=r['bom'])
+        if 'duty' in r:
+            from profile17b import describe
+            item['profile'] = describe(r['duty'])
         raw = read(out/(r['layout']+'.cold'))
         volts = [row['output_V'] for _,row in raw['rows']]
         rated = max(row['current_A'] for _,row in raw['rows'])
@@ -518,6 +531,10 @@ def search(folder,out,packet=None,*,budget=40,workers=3,seed=161621,axes=None,wi
     require(axes and len(set(axes))==len(axes) and set(axes)<=SUPPORTED,'unsupported buck objectives')
     require(('cost' in axes)==(quotes is not None),'cost objective and complete assembly prices required together')
     h,models = setup(folder,out,packet,quotes=quotes,pours=pours,widths=widths,seed=seed)
+    require('operating_profile' in h['packet']['request'] or not set(CYCLE).intersection(axes),'cycle objectives require a profile')
+    if 'operating_profile' in h['packet']['request']:
+        axes = tuple(dict.fromkeys([*CYCLE,*axes]))
+        balanced = False
     initial = min(budget,max(len(models),(2*budget+2)//3))
     with ProcessPoolExecutor(workers) as pool:
         seeds = generate(pool,out,h,models,initial)

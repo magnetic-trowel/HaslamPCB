@@ -26,7 +26,8 @@ ZONES = {'plane','quiet','compact','pour'}
 
 def compatible(d,archive,sites,hosts,count,diverse=False):
     """Exact occupied-envelope tests precede field assembly. Match per host."""
-    candidates = sorted(archive['ranked'],key=lambda k:archive['records'][k]['metrics']['loss_W'])
+    loss = 'cycle_loss_W' if 'cycle_loss_W' in archive.get('axes',()) else 'loss_W'
+    candidates = sorted(archive['ranked'],key=lambda k:archive['records'][k]['metrics'][loss])
     masks,layouts = {},{}
     groups = defaultdict(list)
     for k in candidates:
@@ -52,7 +53,7 @@ def compatible(d,archive,sites,hosts,count,diverse=False):
                 def novelty(g):
                     return min(1-masks[g].intersection(masks[old]).area/
                                masks[g].union(masks[old]).area for old in chosen)
-                axis = ['noise_V','max_C','loss_W'][(len(chosen)-1)%3]
+                axis = ['noise_V','max_C',loss][(len(chosen)-1)%3]
                 def best(g):
                     return min(groups[g],key=lambda k:archive['records'][k]['metrics'][axis])
                 rank = sorted(available,key=lambda g:(archive['records'][best(g)]['metrics'][axis],g))
@@ -81,6 +82,11 @@ class League:
         self.pulls = defaultdict(int)
         self.pending = [('power',0),('noise',0),('power',1),('balanced',1)]
         self.blocked = set()
+        self.pools = POOLS
+        # Weighted archives retain the rated and pessimistic losses between
+        # the original host vector and the five fabrication/pickup metrics.
+        if len(self.scale)==14:
+            self.pools = dict(POOLS,power=(0,2,7,8),noise=(4,6,9,10,11),material=(0,12,13))
         self.best = self.coverage()
 
     def coverage(self):
@@ -88,10 +94,10 @@ class League:
         # scales. A new entrant earns only previously unattained improvement.
         v = np.array(list(self.scores.values()))
         z = (v-self.scores[self.roots[0]])/self.scale
-        return np.r_[z.min(0),[z[:,cols].max(1).min() for cols in POOLS.values()]]
+        return np.r_[z.min(0),[z[:,cols].max(1).min() for cols in self.pools.values()]]
 
     def parents(self,pool):
-        cols = list(POOLS[pool])
+        cols = list(self.pools[pool])
         vectors = {k:np.asarray(v)[cols].tolist() for k,v in self.scores.items()}
         front = sorted(prune(vectors))
         axis = self.pulls[pool]%len(cols)

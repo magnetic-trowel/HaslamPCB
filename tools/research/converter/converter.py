@@ -89,6 +89,8 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
+                if 'operating_profile' in data['request']:
+                    a.joint = True
                 a.hybrid = a.hybrid or a.adaptive_hybrid or a.shared_hybrid
                 if a.hybrid and not a.power_refine or a.refine_seconds is not None and not a.hybrid:
                     raise ValueError('--hybrid requires --power-refine and owns --refine-seconds')

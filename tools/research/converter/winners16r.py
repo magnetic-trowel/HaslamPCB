@@ -78,7 +78,7 @@ def render(root,version='M16o.5',*,winners=None,roles=ROLES):
                 return uv((ox+cos(a)*u-sin(a)*v,oy+sin(a)*u+cos(a)*v))
             spec = r['spec']
             label = r.get('label','Boost' if not i else 'Buck-boost')
-            text(x,120,label+'    /    %g–%g V to 12 V, %g A'%(*spec['vin_V'],spec['current_out_A']),38,INK,True)
+            text(x,120,label+'    /    %g–%g V to %g V, %g A'%(*spec['vin_V'],spec['vout_nominal_V'],spec['current_out_A']),38,INK,True)
             text(x,176,'%s   /   %s   /   %s vias   /   host %s · %02d'%(
                  r['controller'],r['stack'],len(b.vias),r['name'].split('-')[1],r['host']),29,SUB)
             d.rectangle((x*S,220*S,(x+1200)*S,980*S),fill='#293f55')

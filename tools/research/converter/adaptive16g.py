@@ -138,7 +138,7 @@ def crossovers(ordered,records,ledger,bank,axes,limit,counts,pilots):
     def rank(m):
         k = digest(m)
         p = pilots[k]
-        loss = max((x['loss_W'] for x in p.get('rows',[])),default=float('inf'))
+        loss = p.get('cycle_loss_W',max((x['loss_W'] for x in p.get('rows',[])),default=float('inf')))
         return (not donors[k],-donors[k]/max(1,valid[k]),not p.get('positive_margin',False),loss,counts[k])
     others = sorted(ordered[1:],key=rank)
     if len(ledger)%3==0:
