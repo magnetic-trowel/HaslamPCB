@@ -22,7 +22,8 @@ def main():
     commands = parser.add_subparsers(dest='command',required=True)
     automatic = commands.add_parser('synthesize',help='M18c automatic converter research from a load profile')
     automatic.add_argument('profile',type=Path)
-    automatic.add_argument('--compete',action='store_true',help='M18e controller and magnetic competition with SPICE replay')
+    automatic.add_argument('--compete',action='store_true',help='M18f preset 1.80 V or M18e controller and magnetic competition with SPICE replay')
+    automatic.add_argument('--adjustable',action='store_true',help='use M18e adjustable-divider competition')
     automatic.add_argument('--out',required=True,type=Path)
     automatic.add_argument('--seed',required=True,type=int)
     automatic.add_argument('--layouts',type=int,default=32)
@@ -86,13 +87,21 @@ def main():
     try:
         if a.command=='synthesize':
             profile = read(a.profile)
-            if a.compete or (isinstance(profile,dict) and profile.get('isolated') is True):
+            if a.adjustable:
+                from compete18d import run
+            elif isinstance(profile,dict) and profile.get('vout_V')==1.8 and profile.get('isolated') is False and (
+                    a.compete or 'battery' in profile):
+                from provider18f import run
+            elif a.compete or (isinstance(profile,dict) and profile.get('isolated') is True):
                 from compete18d import run
             else:
                 from run18c import run
             result = run(profile,a.out,a.layouts,a.workers,a.seed)
             if result['status']!='research':
                 rc = 3
+        elif a.command=='alternatives' and (a.out/'preset-profile.json').exists():
+            from provider18f import choices
+            result = choices(a.out,selection_count(a.selection))
         elif a.command=='alternatives' and (a.out/'competition-profile.json').exists():
             from compete18d import choices
             result = choices(a.out,selection_count(a.selection))

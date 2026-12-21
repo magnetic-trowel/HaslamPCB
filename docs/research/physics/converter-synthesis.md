@@ -2098,3 +2098,14 @@ matched copper substitutions, and returns losses with model caveats.
 - [ ] Measure packet grouping and effective capacitance, add bias-aware capacitor substitutions and rerun startup at corners.
 - [ ] Resolve YA903x current documentation, replace the core and sleep priors, and close the M18d qualification items above.
 - [ ] Add host harness impedance, input filter stability and independent primary-side controller models.
+
+### M18f. Preset 1.80 V bucks
+
+[Results](converter-m18f.md) · [Campaign evidence](converter-m18f-evidence.json)
+
+- [x] Screen six catalog entries, rank five electrically, generate boards for three packages and report holds.
+- [x] Add optional local TI transient-model import, timed layout competition, battery profile and adaptive runtime integration.
+- [x] Compare 240 new designs per provider and recheck leaders against direct extraction and independent SPICE.
+- [ ] Close cold-start, low-line and switching-rate gaps with longer stable transients and measured data. Validate the 22 µF finalists.
+- [ ] Add fine-pitch ball escapes for ST and SGM with fabrication-aware clearance, qualify the MAX38656 curve, and verify package-specific geometry.
+- [ ] Calibrate real effective capacitance and source impedance, rerun with a supplied discharge curve, and profile KiCad worker reuse.

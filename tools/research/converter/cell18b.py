@@ -47,8 +47,9 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
     p = devices or parts(top)
     angles = {'U1':rng.randrange(4)*90}
     pos = {'U1':(40,35)}
-    boxes = [sh.box(38,33,42,37)]
+    boxes = [(38.,33.,42.,37.)]
     order = ['C1','L1','C2','R1','R2','J1','J2']
+    order = [k for k in order if k in p]
     order.extend(k for k in p if k!='U1' and k not in order)
     if seed%2:
         order[:2] = reversed(order[:2])
@@ -61,10 +62,13 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
             w,h = item['body']
             for _ in range(30):
                 x,y = 40+rng.randint(-20,20)*.5,35+rng.randint(-20,20)*.5
-                if parent and rng.random()<.5:
+                if parent and k in parent and rng.random()<.5:
                     x,y = [u+rng.randint(-3,3)*.5 for u in parent[k]]
-                box = sh.box(x-w/2,y-h/2,x+w/2,y+h/2)
-                if any(box.distance(b)<.35 for b in boxes):
+                # All rotations are orthogonal. Exact rectangle separation
+                # avoids allocating GEOS objects for rejected samples.
+                left,bottom,right,top_edge = box = (x-w/2,y-h/2,x+w/2,y+h/2)
+                if any(max(0.,l-right,left-r)**2+max(0.,b-top_edge,bottom-t)**2<.35**2
+                       for l,b,r,t in boxes):
                     continue
                 score = rng.random()
                 for i,u,v,*_ in item['lands']:
@@ -97,7 +101,7 @@ def layout(path,seed,top,parent,*,devices=None,pour=None):
                 if i==3:
                     raise
     b = emit(path,p,pos,rng.choice(['heavy','standard']),lines,pour,angles=angles,stable=True)
-    return dict(b,area_mm2=sh.union_all(boxes).envelope.area,angles=angles)
+    return dict(b,area_mm2=sh.union_all([sh.box(*r) for r in boxes]).envelope.area,angles=angles)
 
 
 def pulse(v,o,i,rh,rl,L=2.2e-6,f=2.25e6,on_factor=1.):

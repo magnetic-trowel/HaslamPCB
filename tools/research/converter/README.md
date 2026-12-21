@@ -996,3 +996,32 @@ python -m unittest discover
 ```
 
 The archive contains research boards. Export 1 is the stressed-loss recommendation. Flyback export 2 is the nominal alternative when different. The other cell boards represent the competing controllers.
+
+## M18f preset bucks
+
+Use the [M18f report](../../../docs/research/physics/converter-m18f.md) for assumptions and limitations. The preset provider is selected by --compete for 1.80 V nonisolated requests. Use --adjustable for the M18e control.
+
+```text
+python converter.py synthesize cell18f.json --compete --out OUT --layouts 240 --workers 5 --seed 4721309
+python converter.py alternatives OUT 3
+```
+
+An optional battery object accepts states as [open-circuit volts, time fraction] pairs, resistance_ohm, effective_fraction for output capacitance, step_s for load transition sensitivity and discharge_mAh_V as [cumulative discharged mAh, open-circuit volts] pairs starting at zero capacity used. Give positive time fractions summing to one and increasing consumed capacity with nonincreasing voltage. The model assumes these states are independent of the output load schedule. No chemistry or capacity is inferred.
+
+For the study create ROOT and obtain unmodified TI SLVMDZ5 and SLUM691C locally as ROOT/slvmdz5.zip and ROOT/slum691.zip. No model redistribution is required. Use ngspice 41 with PSpice support. Run the following from this directory. Keep vendor runs separate from speed measurements. The committed preset law includes the 3.6 V calibration, so new searches may follow different parents than the original pre-calibration run.
+
+```text
+python baseline18f.py ROOT 120 5 4721309
+python search18f.py ROOT/modern 240 5 4721309
+python refine18f.py ROOT/modern
+python audit18f.py ROOT/modern 4
+python bench18f.py ROOT
+python vendor18f.py ROOT
+python vendor18f.py ROOT retry
+python vendor18f.py ROOT startup
+python vendor18f.py ROOT alternate
+python report18f.py ROOT
+python -m unittest discover
+```
+
+Use the component-specific tie and package evidence before considering hardware. TI checks are separate vendor reference circuits. CLI bulk export does not imply that every layout has been individually simulated in SPICE.
