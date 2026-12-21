@@ -315,11 +315,14 @@ def _move(input_path, board, cd, c, refs, rails, base, b_in, deadline, check, lo
     row["ripped"] = len(rip)
     if len(rip) > MAX_ITEMS:
         return dict(row, why=f"{len(rip)} items to re-route (over {MAX_ITEMS})"), None, None
+    # its re-route is three steps (power_repair.attempt): the rails' joins, Freerouting and the last mile, the last two
+    # with `rt` each (qubik-bmps: a move estimated without them ran 5 min into the joint's kept wall)
     left = deadline - clock_now()
-    if left < _reroute_s(len(rip)) + t_check:
-        return dict(row, why=f"time: {left:.0f} s left, {_reroute_s(len(rip)) + t_check:.0f} s estimated"), None, None
-    out, info = power_repair.attempt(Path(board), Path(input_path), mover.poses, cd, 0,
-                                     max(30.0, min(power_repair.DEFAULTS["route_time"], left / 3)),
+    rt = power_repair.DEFAULTS["route_time"]
+    need = _reroute_s(len(rip)) + 2 * rt + t_check
+    if left < need:
+        return dict(row, why=f"time: {left:.0f} s left, {need:.0f} s estimated"), None, None
+    out, info = power_repair.attempt(Path(board), Path(input_path), mover.poses, cd, 0, rt,
                                      log=lambda *a, **k: None, local=True)
     row.update(ripped=info.get("ripped"), nets=info.get("nets"))
     sa = drc.summary(check(out, cd / "after"))
