@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25184NGUR",
+ "manufacturer": "Texas Instruments",
+ "family": "LM25184",
+ "status": "research record",
+ "summary": "Primary-sensing isolated flyback",
+ "package": {
+  "name": "NGU8",
+  "lands_mm": [
+   [
+    1,
+    -1.9,
+    -1.2000000000000002,
+    0.6,
+    0.3
+   ],
+   [
+    2,
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    3,
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    4,
+    -1.9,
+    1.2000000000000002,
+    0.6,
+    0.3
+   ],
+   [
+    5,
+    1.9,
+    1.2000000000000002,
+    0.6,
+    0.3
+   ],
+   [
+    6,
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    7,
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    8,
+    1.9,
+    -1.2000000000000002,
+    0.6,
+    0.3
+   ],
+   [
+    9,
+    0,
+    0,
+    1.98,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "FB",
+   "3": "VIN",
+   "4": "EN",
+   "5": "SS",
+   "6": "TC",
+   "7": "RSET",
+   "8": "GND",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "NGU0008B land pattern and p3"
+ },
+ "params": {
+  "vin_V": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "min": 4.5,
+   "max": 42
+  },
+  "quiescent_uA": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Active draw retained as idle proxy. No separate sleep savings assumed.",
+   "typ": 260
+  },
+  "current_limit_A": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 4.1,
+   "min": 3.6
+  },
+  "clock_kHz": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 350
+  },
+  "reference_V": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 1.21
+  },
+  "high_side_mohm": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 110
+  },
+  "active_uA": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 260
+  },
+  "on_time_min_ns": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 140
+  },
+  "burst_peak_A": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 0.82
+  },
+  "blocking_V": {
+   "src": "ds",
+   "loc": "pp. 1,5,19",
+   "cond": "Typical, no external bias",
+   "typ": 65
+  }
+ },
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "revision": "Rev A",
+   "retrieved": "2026-12-21",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25184.pdf"
+  },
+  {
+   "id": "life",
+   "kind": "web",
+   "revision": "Manufacturer listing 2026-12-21",
+   "retrieved": "2026-12-21",
+   "url": "https://www.ti.com/product/LM25184"
+  }
+ ],
+ "stock": [
+  {
+   "distributor": "other",
+   "part": "LM25184NGUR",
+   "library": "none",
+   "url": "https://jlcpcb.com/partdetail/LM25184NGUR/C1513006",
+   "retrieved": "2026-12-21",
+   "count": 91,
+   "note": "Indexed snapshot only. Recheck at source."
+  }
+ ],
+ "notes": "Primary side regulation. Verify availability and RSET, temperature compensation and compensation dynamics before release.",
+ "class": "controller",
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.clock_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  }
+ ]
+}

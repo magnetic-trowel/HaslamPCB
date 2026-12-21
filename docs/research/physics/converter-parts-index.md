@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (121)
+### Controllers (127)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 10/10 | 2 |
 | `LT1615ES5#TRMPBF` | Analog Devices | S5 | boost | 1.2/–/15 |  | 0.35 |  |  |  | 3/10 | 0 |
 | `LT8302ES8E#PBF` | Analog Devices | S8E | flyback | 3/–/42 | 380 | 4.5 | 1 | 160 |  | 6/10 | 0 |
+| `LT8304ES8E#PBF` | Analog Devices | S8E | flyback | 3/–/100 | 350 | 2/2.4/– | 1 | 160 |  | 6/10 | 0 |
+| `LT8304ES8E-1#PBF` | Analog Devices | S8E | flyback | 3/–/100 | 350 | 2/2.4/– | 1 | 950 |  | 6/10 | 0 |
+| `LTC3409AEDD#PBF` | Analog Devices | DD8 | sync buck | 1.6/–/5.5 | 1700 | 0.75/1/– | 0.612 |  |  | 7/10 | 0 |
+| `LTC3409EDD#PBF` | Analog Devices | DD8 | sync buck | 1.6/–/5.5 | 1700 | 0.75/1/– | 0.613 |  |  | 7/10 | 0 |
 | `LTC3549EDCB#TRPBF` | Analog Devices | DCB | sync buck | 1.6/–/5.5 | 2250 | 0.45 | 0.611 |  |  | 7/10 | 0 |
 | `LT3757IMSE#PBF` | Analog Devices | MSE10 | boost/flyback/SEPIC/inverting controller | 2.9/–/40 | 270/300/330 |  | 1.569/1.6/1.631 | 220 | extended C117124 | 9/10 | 1 |
 | `LT3959EFE#PBF` | Analog Devices | FE38 | async boost/SEPIC/inverting | 1.6/–/40 | 250/300/340 | 6/7/8 | 1.58/1.6/1.62 | –/150/200 | extended C671708 | 10/10 | 1 |
@@ -97,6 +101,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `L7987TR` | STMicroelectronics | HTSSOP16 exposed pad | async buck | 4.5/–/61 | 233/250/267 | 3.4/4/4.6 | 0.788/0.8/0.812 | –/120/150 | extended C2832776 | 10/10 | 0 |
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
+| `LM25183NGUR` | Texas Instruments | NGU8 | flyback | 4.5/–/42 | 350 | 2.2/2.5/– | 1.21 | 140 |  | 6/10 | 0 |
+| `LM25184NGUR` | Texas Instruments | NGU8 | flyback | 4.5/–/42 | 350 | 3.6/4.1/– | 1.21 | 140 |  | 6/10 | 0 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/flyback/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |

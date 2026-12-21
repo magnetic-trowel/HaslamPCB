@@ -22,6 +22,7 @@ def main():
     commands = parser.add_subparsers(dest='command',required=True)
     automatic = commands.add_parser('synthesize',help='M18c automatic converter research from a load profile')
     automatic.add_argument('profile',type=Path)
+    automatic.add_argument('--compete',action='store_true',help='M18d controller and magnetic competition with SPICE replay')
     automatic.add_argument('--out',required=True,type=Path)
     automatic.add_argument('--seed',required=True,type=int)
     automatic.add_argument('--layouts',type=int,default=32)
@@ -84,10 +85,17 @@ def main():
     rc = 0
     try:
         if a.command=='synthesize':
-            from run18c import run
-            result = run(read(a.profile),a.out,a.layouts,a.workers,a.seed)
+            profile = read(a.profile)
+            if a.compete or (isinstance(profile,dict) and profile.get('isolated') is True):
+                from compete18d import run
+            else:
+                from run18c import run
+            result = run(profile,a.out,a.layouts,a.workers,a.seed)
             if result['status']!='research':
                 rc = 3
+        elif a.command=='alternatives' and (a.out/'competition-profile.json').exists():
+            from compete18d import choices
+            result = choices(a.out,selection_count(a.selection))
         elif a.command=='alternatives' and (a.out/'research.json').exists():
             from run18c import alternatives
             result = alternatives(a.out,selection_count(a.selection))

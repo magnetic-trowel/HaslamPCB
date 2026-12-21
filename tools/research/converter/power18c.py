@@ -18,7 +18,7 @@ from assembly18c import components,field,route
 OBJECTIVES = list(AXES)+['excursion_V','bank_units','neck_mm','max_share']
 
 
-def prepare(spec):
+def prepare(spec,*,model_only=False):
     choice = select(spec)
     require(FLY in choice['candidates'],'no supported primary-side flyback')
     m = reference(read(MODEL),'LT8302')
@@ -30,6 +30,8 @@ def prepare(spec):
     m['sleep_uA'] = p['quiescent_uA']['typ']
     m['basis'] = 'LT8302 electrical envelope. Internal compensation unknown. C1210 derating assumed.'
     j = dict(request=spec,model=m,selection=choice)
+    if model_only:
+        return j
     options = {}
     for w in windings(m):
         for n in (2,3,4):

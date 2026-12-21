@@ -12,8 +12,8 @@ from board15 import extract,emit,load,require,Return,saved_fills
 from host18b import blocks,geometry,audit
 from guards18c import measure
 
-PRIMARY = {'VIN','PGND','DRAIN','CLIP','INT','RFB','RREF','TC'}
-POWER = {'VIN','PGND','DRAIN','CLIP','OUT','SGND','SEC'}
+PRIMARY = {'P1','P2','VIN','PGND','DRAIN','CLIP','INT','RFB','RREF','TC'}
+POWER = {'P1','P2','S1','S2','VIN','PGND','DRAIN','CLIP','OUT','SGND','SEC'}
 
 
 def pair(name,a,b,pitch,w,h):

@@ -27,14 +27,31 @@ def deck(m,design,row,vo,resolution=512,R=None,*,relaxed=False):
         ron += R[0,0]
         rs += R[2,2]
         rc += R[1,1]
+    coupling = (lm/(lm+lk))**.5
+    magnetics = f"""Lp vin p {lm+lk} ic=0
+Ls ret s {lm/n**2} ic={n*row.get('valley_A',0.)}
+K1 Lp Ls {coupling}
+Rp p drain {w['rp']}
+Rs s a {rs}"""
+    count = w.get('series',1)
+    if count>1:
+        require(not row.get('valley_A'),'series winding deck requires full reset')
+        # Explicit series strings. Mutual coupling only within each package.
+        blocks = []
+        for i in range(count):
+            suffix = str(i) if i else ''
+            first = 'vin' if i==0 else f'pri{i}'
+            second = 'ret' if i==0 else f'sec{i}'
+            blocks.extend([f'Lp{suffix} {first} p{i} {(lm+lk)/count} ic=0',
+                f'Ls{suffix} {second} s{i} {lm/count/n**2} ic=0',
+                f'K{i+1} Lp{suffix} Ls{suffix} {coupling}',
+                f"Rp{i} p{i} pri{i+1} {w['rp']/count}",
+                f'Rs{i} s{i} sec{i+1} {rs/count}'])
+        magnetics = '\n'.join(blocks).replace(f'pri{count} ', 'drain ').replace(f'sec{count} ', 'a ')
     # Offset both 20 ps gate ramps to preserve the requested on-time.
     return f"""M18 coupled flyback - stiff rails
 Vbus vin 0 {vin}
-Lp vin p {lm+lk} ic=0
-Ls ret s {lm/n**2} ic={n*row.get('valley_A',0.)}
-K1 Lp Ls {(lm/(lm+lk))**.5}
-Rp p drain {w['rp']}
-Rs s a {rs}
+{magnetics}
 Vout out ret {vo}
 Vreference ret 0 0
 Brect a out I=max(0,(v(a,out)-{d['forward_V']})/{d['rd_ohm']})

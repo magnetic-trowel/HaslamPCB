@@ -1,0 +1,322 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3409EDD#PBF",
+ "manufacturer": "Analog Devices",
+ "family": "LTC3409",
+ "status": "research record",
+ "summary": "Burst synchronous buck",
+ "package": {
+  "name": "DD8",
+  "lands_mm": [
+   [
+    1,
+    -1.475,
+    -0.9750000000000001,
+    0.7,
+    0.35
+   ],
+   [
+    2,
+    -1.475,
+    -0.325,
+    0.7,
+    0.35
+   ],
+   [
+    3,
+    -1.475,
+    0.325,
+    0.7,
+    0.35
+   ],
+   [
+    4,
+    -1.475,
+    0.9750000000000001,
+    0.7,
+    0.35
+   ],
+   [
+    5,
+    1.475,
+    0.9750000000000001,
+    0.7,
+    0.35
+   ],
+   [
+    6,
+    1.475,
+    0.325,
+    0.7,
+    0.35
+   ],
+   [
+    7,
+    1.475,
+    -0.325,
+    0.7,
+    0.35
+   ],
+   [
+    8,
+    1.475,
+    -0.9750000000000001,
+    0.7,
+    0.35
+   ],
+   [
+    9,
+    0,
+    0,
+    1.65,
+    2.38
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "GND",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "MODE",
+   "6": "SW",
+   "7": "RUN",
+   "8": "SYNC",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "DD package drawing and p7"
+ },
+ "params": {
+  "vin_V": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "min": 1.6,
+   "max": 5.5
+  },
+  "quiescent_uA": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "sleep or non-switching",
+   "typ": 65
+  },
+  "current_limit_A": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "typical switch peak",
+   "typ": 1,
+   "min": 0.75
+  },
+  "clock_kHz": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "maximum nominal for LT8302, otherwise PWM",
+   "typ": 1700
+  },
+  "reference_V": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 0.613
+  },
+  "high_side_mohm": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "100 mA, package, VIN 2.2 V",
+   "typ": 350
+  },
+  "low_side_mohm": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "100 mA, package, VIN 2.2 V",
+   "typ": 250
+  },
+  "output_limit_A": {
+   "src": "ds",
+   "loc": "p. 1",
+   "cond": "25 C typical unless rated range",
+   "max": 0.6
+  },
+  "active_uA": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 350
+  },
+  "burst_peak_A": {
+   "src": "ds",
+   "loc": "Burst Mode operation",
+   "cond": "25 C typical unless rated range",
+   "typ": 0.2
+  },
+  "theta_ja_K_W": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 43
+  },
+  "tj_max_C": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "max": 125
+  }
+ },
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "revision": "3409fc",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/3409fc.pdf"
+  },
+  {
+   "id": "life",
+   "kind": "web",
+   "revision": "Manufacturer listing 2026-12-21",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/en/products/ltc3409.html"
+  },
+  {
+   "id": "plot",
+   "kind": "datasheet",
+   "revision": "3409fc",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/3409fc.pdf"
+  }
+ ],
+ "stock": [
+  {
+   "distributor": "other",
+   "part": "LTC3409EDD#PBF",
+   "library": "none",
+   "url": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC3409EDD-PBF/1620285",
+   "retrieved": "2026-12-21",
+   "count": 180,
+   "note": "Indexed DigiKey snapshot, verify before purchase."
+  }
+ ],
+ "notes": "Production listing. Research only. Verify current availability and operating limits.",
+ "class": "controller",
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.clock_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  }
+ ],
+ "curves": {
+  "efficiency_25_pct": {
+   "src": "plot",
+   "loc": "p4 G01",
+   "method": "digitized",
+   "cond": "LTC3409 1.8 V, 2.2 uH, SYNC low. Family proxy for A.",
+   "uncertainty": "Approximate graph reading. A variant transfer unverified.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     83
+    ],
+    [
+     5,
+     88
+    ],
+    [
+     10,
+     89
+    ],
+    [
+     25,
+     89
+    ],
+    [
+     50,
+     90
+    ],
+    [
+     100,
+     92
+    ]
+   ]
+  },
+  "efficiency_36_pct": {
+   "src": "plot",
+   "loc": "p4 G01",
+   "method": "digitized",
+   "cond": "LTC3409 1.8 V, 2.2 uH, SYNC low. Family proxy for A.",
+   "uncertainty": "Approximate graph reading. A variant transfer unverified.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     74
+    ],
+    [
+     5,
+     83
+    ],
+    [
+     10,
+     82
+    ],
+    [
+     25,
+     84
+    ],
+    [
+     50,
+     84
+    ],
+    [
+     100,
+     85
+    ]
+   ]
+  },
+  "efficiency_42_pct": {
+   "src": "plot",
+   "loc": "p4 G01",
+   "method": "digitized",
+   "cond": "LTC3409 1.8 V, 2.2 uH, SYNC low. Family proxy for A.",
+   "uncertainty": "Approximate graph reading. A variant transfer unverified.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     70
+    ],
+    [
+     5,
+     79
+    ],
+    [
+     10,
+     78
+    ],
+    [
+     25,
+     81
+    ],
+    [
+     50,
+     81
+    ],
+    [
+     100,
+     82
+    ]
+   ]
+  }
+ }
+}

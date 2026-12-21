@@ -13,24 +13,25 @@ from kit13 import read,save
 
 def deck(s,d,v,step):
     small = 'winding' not in d
+    law = d.get('law',{})
     vo = s['vout_V']
     amps = sorted(x['power_W']/vo for x in s['profile'])
     high = amps[-1]
     segment = .0004 if small else .003
     if small:
-        vo = .611*(1+d['top_ohm']/180000)
+        vo = law.get('reference',.611)*(1+d['top_ohm']/180000)
         cap,esr = 10e-6,.006
         # Valley starts at zero. Variable peak during load and startup.
         inductance = d['states'][0]['inductance_H']
-        dcr = .2 if inductance==4.7e-6 else .11
+        dcr = law.get('dcr',.2 if inductance==4.7e-6 else .11)
         power = f"""
 L1 sw a {inductance} ic=0
 Rw a out {dcr}
-Bhigh vin sw I=v(vin,sw)*(max(0,(v(gate)-.5)/.5)/.56+1e-9)
-Blow 0 sw I=max(0,-v(sw)/.4)-v(sw)*1e-7
+Bhigh vin sw I=v(vin,sw)*(max(0,(v(gate)-.5)/.5)/{law.get('ron',.56)}+1e-9)
+Blow 0 sw I=max(0,-v(sw)/{law.get('rl',.4)})-v(sw)*1e-7
 Bmag mag 0 V=i(L1)
 """
-        floor,ceiling = .1,.3
+        floor,ceiling = law.get('floor',.1),law.get('limit',.3)
         ready = .0001
     else:
         w = d['winding']
@@ -39,24 +40,29 @@ Bmag mag 0 V=i(L1)
         lm,lk = w['L_H'],w['leak_H']
         power = f"""
 Lp vin p {lm+lk} ic=0
-Ls 0 s {lm} ic=0
+Ls 0 s {lm/w.get('ratio',1.)**2} ic=0
 K1 Lp Ls {(lm/(lm+lk))**.5}
 Rp p drain {w['rp']}
 Rs s a {w['rs']}
 Brect a out I=max(0,(v(a,out)-.4)/.025)
 Bclamp drain vin I=max(0,(v(drain,vin)-{d['clamp_V']})/.001)
-Bfet drain 0 I=v(drain)*(max(0,(v(gate)-.5)/.5)/.08+1e-9)
-Bmag mag 0 V=i(Lp)+i(Ls)
+Bfet drain 0 I=v(drain)*(max(0,(v(gate)-.5)/.5)/{law.get('ron',.08)}+1e-9)
+Bmag mag 0 V=i(Lp)+i(Ls)/{w.get('ratio',1.)}
 """
-        floor,ceiling = .87,4.5
+        floor,ceiling = law.get('floor',.87),law.get('limit',4.5)
         ready = .001
     # A leading-edge one-shot stores the earliest allowed next turn-on.
     # The error amplifier sees a filtered voltage. The independent peak
     # comparator can truncate a pulse even while the amplifier is saturated.
-    frequency = 2.25e6 if small else 380e3
+    frequency = law.get('clock',2.25e6 if small else 380e3)
     load = [amps[0],*amps,amps[0]]
     points = ' '.join(f'{i*segment} {a} {(i+1)*segment-1e-9} {a}' for i,a in enumerate(load))
     stop = len(load)*segment
+    # Test whether a current-only reset can latch near dropout.
+    # An independent output comparator is an alternate control hypothesis.
+    reset = "20*(v(mag)-v(peak))"
+    if small and law.get('output_reset'):
+        reset = f"max({reset},1000*v(sense,ref))"
     # Positive hysteresis stores the switch state. Reset when magnetizing
     # current reaches the peak command. Set only after current decay.
     return f"""M18c self-timed peak-current challenge
@@ -79,7 +85,7 @@ Cgate gate 0 2p ic=0
 Bpeak peak 0 V=min({ceiling},{floor}+{(ceiling-floor)/(.025*vo)}*max(0,v(ref,sense)))
 Rctrl raw ctrl 1000
 Cctrl ctrl 0 1p ic=0
-Bctrl raw 0 V=min(max(.5+min(75*(.01-v(blank)),min(1000*v(ref,sense),500*({ready}-v(mag)))),0),1)-min(max(.5+20*(v(mag)-v(peak)),0),1)
+Bctrl raw 0 V=min(max(.5+min(75*(.01-v(blank)),min(1000*v(ref,sense),500*({ready}-v(mag)))),0),1)-min(max(.5+{reset},0),1)
 Rcap out co {esr}
 Cout co 0 {cap} ic=0
 {power}
@@ -110,8 +116,10 @@ def verify(s,d,v,step):
     rise = t[:-1][(g[:-1]<.5)&(g[1:]>=.5)]
     require(len(rise)>1 and max(y)>.5*vo,'no startup')
     z = y[t>=period]
-    return dict(vin_V=v,step_s=step,peak_limit_A=.3 if 'winding' not in d else 4.5,rise_s=float(t[np.argmax(y>=.9*vo)]) if max(y)>=.9*vo else None,
-        sag_V=float(vo-min(z)),overshoot_V=float(max(y)-vo),peak_A=float(max(i)),pulses=len(rise),
+    final = t>=period*(len(load)-1)
+    return dict(vin_V=v,step_s=step,peak_limit_A=d.get('law',{}).get('limit',.3 if 'winding' not in d else 4.5),rise_s=float(t[np.argmax(y>=.9*vo)]) if max(y)>=.9*vo else None,
+        final_range_V=[float(min(y[final])),float(max(y[final]))],
+        sag_V=max(0.,float(vo-min(z))),overshoot_V=float(max(y)-vo),peak_A=float(max(i)),pulses=len(rise),
         max_rate_Hz=float(1/min(np.diff(rise))),
         end_V=[float(np.interp(k*period,t,y)) for k in range(1,len(load)+1)])
 

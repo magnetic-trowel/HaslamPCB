@@ -42,8 +42,8 @@ def curve_loss(v,amps):
     return 1.8*amps*(1/np.interp(v,[2.3,4.5],lines)-1)
 
 
-def efficiency_curve(v,amp):
-    curves = card(ADI)['curves']
+def efficiency_curve(v,amp,part=ADI):
+    curves = card(part)['curves']
     values = []
     for line in (25,36,42):
         x,y = np.array(curves[f'efficiency_{line}_pct']['points']).T
@@ -51,7 +51,7 @@ def efficiency_curve(v,amp):
     return np.interp(v,[2.5,3.6,4.2],values)/100
 
 
-def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
+def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False,option=None):
     data = card(part)['params']
     clock = data['clock_kHz']['typ']*1000
     ref = data['reference_V']['typ']
@@ -59,6 +59,8 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
     i = amp+ref/180000
     matched = calibrated and part==ADI
     inductance,dcr = (4.7e-6,.20) if matched else (2.2e-6,.11)
+    if option:
+        inductance,dcr = option['uH']*1e-6,option['dcr']
     high = dcr+data['high_side_mohm']['typ']*.001
     low = dcr+data['low_side_mohm']['typ']*.001
     rh,rl = high+R[0,0],low+R[1,1]
@@ -70,7 +72,7 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
         vin = v-(R[2,2]+2*R[0,2])*feed-2*R[0,3]*amp
         o = vo+2*R[1,2]*feed+2*R[1,3]*amp
         factor = 1.
-        if part==ADI:
+        if part==ADI or option:
             peak = data['burst_peak_A']['typ']
             require(vin-vo>rh*i,'dropout')
             # Equivalent charge packet when the peak is reached. Near dropout
@@ -79,7 +81,7 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
                 ton = -inductance*log1p(-rh*peak/(vin-vo))/rh
                 factor = ton*clock*(vin+o-vo)/o
         a = pulse(vin+o-vo,o,i,rh,rl,L=inductance,f=clock,on_factor=factor)
-        if part==ADI and (a['rate']>clock or a['valley']<0):
+        if (part==ADI or option) and (a['rate']>clock or a['valley']<0):
             # Increase the packet peak until the charge fits an oscillator slot.
             left,right = factor,min(4*factor,clock*(vin+o-vo)/o*inductance/rh)
             for _ in range(32):
@@ -94,7 +96,7 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
         feed = a['ah']
     else:
         raise ValueError('input iteration')
-    require(part!=ADI or a['valley']>=-1e-10,'reverse current in burst mode')
+    require((part!=ADI and not option) or a['valley']>=-1e-10,'reverse current in burst mode')
     require(a['peak']<data['current_limit_A'].get('min',data['current_limit_A']['typ'])
             and a['rate']<=clock*1.000001,'pulse outside model')
     M = np.outer([feed,a['al'],feed,amp],[feed,a['al'],feed,amp])
@@ -109,7 +111,17 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
     bias = v*(idle+occupancy*(data.get('active_uA',{'typ':idle})['typ']-idle))*1e-6
     caps = max(0,a['bh']-feed**2)*.01+max(0,a['bh']+a['bl']-i*i)*.006
     fixed = bias+conduction+divider+caps
-    if matched:
+    if option:
+        # Separate the shared reference loss from changes in conduction.
+        # Energy per pulse and invariant overhead are competing hypotheses.
+        eta = efficiency_curve(v,amp,part)
+        unit = option.get('reference')
+        base = fixed if unit is None else unit['fixed_W']
+        factor = 1. if unit is None else a['rate']/unit['rate']
+        residual = max(0.,1.8*amp*(1/eta-1)-base)
+        extra = residual*factor
+        penalty = residual*max(0.,1-factor)
+    elif matched:
         # Reconstruct aggregate device loss after subtracting a common
         # zero-layout reference. Preserve actual incremental copper loss.
         external = 1.8*amp*(1/efficiency_curve(v,amp)-1)
@@ -123,7 +135,7 @@ def state(part,v,amp,top,R,*,charge_nC=.35,calibrated=False):
         penalty = a['rate']*v*.45e-9
     loss = fixed+copper+extra
     return dict(a,inductance_H=inductance,input_V=v,output_V=out,amps=amp,copper_W=copper,loss_W=loss,bias_W=bias,
-                extra_W=extra,stress_loss_W=loss+penalty,ripple_V=i/a['rate']/10e-6+.006*a['peak'],
+                extra_W=extra,fixed_W=fixed,stress_loss_W=loss+penalty,ripple_V=i/a['rate']/10e-6+.006*a['peak'],
                 supply_margin_V=min(vin,v)-data['vin_V']['min'])
 
 
@@ -133,7 +145,7 @@ def evaluate(spec,part,top,b,f):
     worst = stress = 0.
     efficiency = 1.
     for v in sorted({lo,(lo+hi)/2,hi}):
-        group = [dict(state(part,v,x['power_W']/spec['vout_V'],top,f['R'],calibrated=spec.get('curve',False)),fraction=x['fraction'])
+        group = [dict(state(part,v,x['power_W']/spec['vout_V'],top,f['R'],calibrated=spec.get('curve',False),option=spec.get('options',{}).get((v,x['power_W']))),fraction=x['fraction'])
                  for x in spec['profile']]
         loss = sum(x['loss_W']*x['fraction'] for x in group)
         delivered = sum(x['output_V']*x['amps']*x['fraction'] for x in group)

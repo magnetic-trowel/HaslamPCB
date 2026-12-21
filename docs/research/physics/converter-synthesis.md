@@ -2069,3 +2069,19 @@ matched routing regressions. All outputs remain research-only.
       protection, thermal response and actual isolation construction.
 - [ ] Reduce field extraction cost, address remaining input escapes and
       audit refined frontier sensitivity across the whole cohort.
+
+### M18d. Controller and magnetic competition
+
+[Report and component sources](converter-m18d.md) · [Measured checks](converter-m18d-evidence.json)
+
+M18d supersedes M18c isolated layouts. The old MSD1260 pin map is invalid.
+The new provider verifies the winding pads, supports multiple controllers and
+matched copper substitutions, and returns losses with model caveats.
+
+- [ ] Resolve low-line burst termination and measure residual energy as
+      inductance varies. Model switching-cycle and packet energy separately.
+- [ ] Qualify single-package alternatives to the series strings. Check
+      parasitic resonance, unequal terminal currents and per-package heating.
+- [ ] Extend the rated component comparison to full tolerance corners,
+      controller-specific compensation, dropout, saturation, fault transients
+      and temperature-dependent switching and magnetic losses.

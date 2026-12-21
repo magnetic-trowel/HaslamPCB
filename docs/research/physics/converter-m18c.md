@@ -1,5 +1,7 @@
 # M18c. Sourced controllers and profile-driven layouts
 
+**Superseded flyback geometry.** The original MSD1260 pad assignment connects incorrect winding pairs. Do not fabricate those layouts. Use [M18d](converter-m18d.md) for corrected flyback results.
+
 [Measured runs](converter-m18c-evidence.json) · [Reproduction](../../../tools/research/converter/README.md#m18c-stock-aware-research)
 
 The caller supplies the line range, output voltage, time fractions and load in watts or mA, ambient temperature and isolation requirement. A flyback needs a planar corridor. The solver chooses among implemented devices, generates and routes each board, exports one minimum-loss option and retains alternatives. This is a DC input research model at 25 °C. All results carry release=false.

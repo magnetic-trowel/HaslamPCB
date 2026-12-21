@@ -42,8 +42,9 @@ def capacity(m,w,v,vo,clamp):
     peak = min(w['isat_A'],c['max_peak_A'])
     if m['family']=='LT1615':
         peak = .35+v*1e-7/(L+lk)
-    p = pulse(peak,v,vo+d['forward_V'],clamp,w['rp'],w['rs']+d['rd_ohm'],c['ron_ohm'],L,lk,10)
-    return p[7]/max(sum(p[:3]),1e-3/m['clock_kHz'][0])
+    n = w.get('ratio',1.)
+    p = pulse(peak,v,n*(vo+d['forward_V']),clamp,w['rp'],n*n*(w['rs']+d['rd_ohm']),c['ron_ohm'],L,lk,10)
+    return n*p[7]/max(sum(p[:3]),1e-3/m['clock_kHz'][0])
 
 
 @njit(cache=True)

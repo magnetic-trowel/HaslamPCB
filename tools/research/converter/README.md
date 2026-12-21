@@ -948,3 +948,34 @@ python -m unittest discover
 The report writes ROOT/winners.zip. The last guard command signals regressions
 against frozen matched inputs for yield, width, pours, necking, temperature
 (where modeled), loss and frontier recall. It never prunes a design.
+
+## M18d controller competition
+
+Run with fresh output directories. The isolated synthesis command uses the
+corrected transformer provider automatically. Add --compete for the 1.8 V
+buck family or to make the competition explicit.
+
+```text
+python converter.py synthesize cell18b.json --compete --out CELL --layouts 136 --workers 4 --seed 2274401
+python converter.py alternatives CELL 3
+python converter.py synthesize flyback18c.json --compete --out FLY --layouts 48 --workers 5 --seed 2389580
+```
+
+Layouts are counted per package family. The command checks conduction in
+ngspice. Startup and comparator sensitivity are separate studies. Reproduce
+the [M18d report](../../../docs/research/physics/converter-m18d.md) with
+
+```text
+python cell18d.py ROOT/cell 136 4 2274401
+python starts18d.py ROOT 5
+python audit18d.py ROOT 4 cell logic stepup low
+python transient18d.py ROOT cell logic stepup low
+python dropout18d.py ROOT 5
+python report18d.py ROOT
+python -m unittest discover
+```
+
+The labels in ROOT/M18d.zip denote 1 for loss, 2 for area, 3 for temperature
+on flybacks. The cell exports are the predicted loss leader, vendor reference
+inductance alternative and M18c controller. Do not build M18c flyback layouts.
+The adjacent pad mapping in the old numerical control is invalid.

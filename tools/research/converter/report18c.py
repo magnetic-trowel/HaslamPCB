@@ -54,10 +54,16 @@ def draw(im,d,path,b,p,x,cell):
             paint(g,TOP)
     for f in board.footprints:
         w,h = orient(p[f.ref],f.rot)['body']
-        g = sh.box(f.x-w/2+.07,f.y-h/2+.07,f.x+w/2-.07,f.y+h/2-.07)
-        d.polygon([xy(pt) for pt in g.exterior.coords],fill=BODY_COLOR,outline=BOARD,width=2*S)
-        size = 28 if cell else (24 if f.ref[0] in 'UT' else 16)
-        d.text(xy((f.x,f.y)),f.ref,font=font(size,True),fill=BOARD,anchor='mm')
+        package = p[f.ref]['package']
+        count = int(package[-1]) if package.startswith('EPQ7x') else 1
+        for j in range(count):
+            label = f.ref if count==1 else f.ref+chr(97+j)
+            height = h if count==1 else 10.92
+            y = f.y+11.5*(j-(count-1)/2)
+            g = sh.box(f.x-w/2+.07,y-height/2+.07,f.x+w/2-.07,y+height/2-.07)
+            d.polygon([xy(pt) for pt in g.exterior.coords],fill=BODY_COLOR,outline=BOARD,width=2*S)
+            size = 28 if cell else (24 if f.ref[0] in 'UT' else 16)
+            d.text(xy((f.x,y)),label,font=font(size,True),fill=BOARD,anchor='mm')
 
 
 def selected(base):

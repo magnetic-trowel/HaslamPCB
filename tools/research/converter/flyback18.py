@@ -174,8 +174,8 @@ def point(model,design,vin,vo,power,*,steps=10,R=None):
     period_fraction = (ton+tc+toff)*fs
     require(ton*fs<=c['max_duty'] and (period_fraction<=1+1e-10 if family or fixed else period_fraction<1),
             'incomplete reset or duty limit')
-    if family=='LT8302':
-        require(fs>=12000 and tc+toff>=350e-9,'minimum sample frequency or reset duration')
+    if family=='LT8302' or 'min_rate_Hz' in c:
+        require(fs>=c.get('min_rate_Hz',12000) and tc+toff>=c.get('sample_ns',350)*1e-9,'minimum sample frequency or reset duration')
     if family=='LT1615':
         require(1/fs-ton>=400e-9,'off time too short')
     require(n*imax<=d['peak_A'],'rectifier peak limit')
