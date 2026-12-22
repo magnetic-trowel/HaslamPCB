@@ -34,6 +34,13 @@ def test_board_wide_settings_do_not_change_with_currents():
     assert s == t and "autorouter.start_necked" not in s and s["automatic_neckdown"] == "false"
 
 
+def test_the_routers_patience_is_passed_on_only_when_given():
+    p = _plan(("sig", 0.25, ["a"]))
+    assert not [k for k in B.router_settings(p, dict(B.DEFAULT_OPTS)) if "stagnation" in k]
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS, router_patience=4, router_min_passes=1), repair=True)
+    assert s["autorouter.stagnation_pass_limit"] == "4" and s["autorouter.stagnation_min_passes"] == "1"
+
+
 def test_no_neck_width_no_list():
     p = _plan(("sig", 0.25, ["a"]), ("pwr", 0.8, ["V"]), need={"V": 0.5}, neck=None)
     assert p.current_nets == {}

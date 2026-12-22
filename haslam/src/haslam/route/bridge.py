@@ -108,6 +108,8 @@ DEFAULT_OPTS = dict(
                              # re-route what was narrowed without it)
     thermal_repair=True,     # starved thermals get spoke corridors in the repair loop
     passes=0,                # 0: autorouter runs until it stops improving
+    router_patience=None,    # passes without a better score before the autorouter stops (None: its default, 10)
+    router_min_passes=None,  # the first pass that counts for it (None: its default, 8: a board stuck at pass 4 runs to 18)
     repair=True,             # post-route DRC repair loop
     rounds=5,                # repair rounds at most (each also bounded by the time left); "auto": until
                              # repair.FAILS rounds in a row are not better, or the time is spent (a round
@@ -903,6 +905,9 @@ def router_settings(p, opts, repair=False):
     if p.min_width:
         # the fork's floor for every neck-down (pads, fanout, retries); older builds ignore it
         s["min_trace_width_um"] = specctra.fmt(p.min_width * 1000)
+    for key, name in (("router_patience", "stagnation_pass_limit"), ("router_min_passes", "stagnation_min_passes")):
+        if opts.get(key) is not None:
+            s[f"autorouter.{name}"] = str(int(opts[key]))
     cost = ripup_cost(p, opts)
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
