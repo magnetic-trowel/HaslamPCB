@@ -29,6 +29,8 @@ The placer cannot see where the router will fail; the router cannot move a part.
 
 **Stop reasons.** No stage burns the clock; each reports why it stopped: placer (planned moves done or clock); closed-loop legality (legal or round cap); Freerouting (COMPLETED, STAGNATION, NO_IMPROVEMENT or TIMED_OUT, plus the optimizer's reason); bridge repair (clean, no improvement, time); the loop's own reason. `tools/research/joint/joint_stops.py` tabulates them per arm.
 
+**Several starts** (`starts` 4, `haslam.joint.starts`): the command line runs the whole flow four times with different seeds, each a process with its own full `--time`, two at once, and delivers the best finished board by the loop's own rule (`scorecard.accept`). Start 0 has the run's seed; a crashed start costs that start only; another start is begun only when the longest finished one still fits the run's wall limit. One start with `--start`, in a stage run and under restart.py; `--set starts=1` makes one. starts-rail-1 (110 boards, against one start): clean +6.4 points [+1.8, +10.9], open connections −0.97 per board [−1.60, −0.49], physics sum −1.25 [−1.85, −0.70], CPU 3.3×.
+
 **Finishing stage (step 7)** runs in its reserve: it brings the staged pipeline's completion without giving up the module copper. If connections stay open, a second finishing try releases the critical copper of the modules on their corridors, priced by the acceptance rule. The staged baseline (`--max-iters 0`) has no finishing stage.
 
 **The kept board always gets a last mile:** with ≤ 60 s left for step 7, `lastmile.close` runs on its open nets instead, for at least 60 s, into the write reserve if need be (OUTPUT is renamed into place).
