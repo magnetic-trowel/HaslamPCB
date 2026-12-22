@@ -22,10 +22,13 @@ One start only: --start (the placement is given), a stage run (it has a menu and
 restart.py (HASLAM_RESUME set: it restarts the command itself), and inside a start (CHILD)."""
 from __future__ import annotations
 
+import io
 import json
+import lzma
 import os
 import shutil
 import sys
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -37,6 +40,9 @@ from .scorecard import Scorecard, accept
 
 CHILD = "HASLAM_START_CHILD"    # set in a start's environment (not an argument: the arguments seed the board's uuids)
 PARALLEL = 2                    # starts at once: a run's queue job reserves two CPUs (placer or KiCad, and the router)
+TIME_SHARES = 4                 # exploration (exp/starts-16): --time holds this many starts one after the other; a start's
+                                # own --time is a single run's, so starts 0-3 are the starts of a four-start run
+RECORD = "[start-record "       # log lines with a start's files, hex of a tar.xz (hex: no word a log search looks for)
 POLL_S = 0.5                    # wall seconds between looks at the running starts
 
 
@@ -96,8 +102,8 @@ def _begin(a, k, root, room):
     d.mkdir(parents=True, exist_ok=True)
     s = dict(k=k, seed=seed_of(a.seed, k), out=d / Path(a.output).name, report=d / "report.json", log=d / "log.txt",
              t0=time.monotonic(), card=None, rep=None, status="running")
-    wd = d / "work" if a.workdir else None
-    args = argv_of(a.argv, a.output, s["seed"], s["out"], s["report"], wd)
+    s["wd"] = wd = d / "work"           # always kept until the start is recorded
+    args = [*argv_of(a.argv, a.output, s["seed"], s["out"], s["report"], wd), "--time", str(int(a.time // TIME_SHARES))]
     with open(s["log"], "w") as f:
         s["p"] = proc.start([sys.executable, "-m", "haslam.joint.cli", *args], timeout=room if budget.work_mode() else None,
                             env=dict(os.environ, **{CHILD: "1"}), stdout=f, stderr=f)
@@ -123,6 +129,33 @@ def _end(s, log):
     c = s["card"]
     log(f"start {s['k']} (seed {s['seed']}): {s['status']} in {s['wall_s']:.0f} s"
         + (f", {c.unconnected} unconnected, {c.errors} errors, physics {c.physics:.4f}" if c else ""))
+
+
+def record(s, file=None):
+    """Print the start's files (placed board, router session before the repair rounds, DRC reports, router log, final
+    board, report) as RECORD lines: the sandboxed run has no other way out for them. unrecord() reads them back."""
+    wd, buf = s["wd"], io.BytesIO()
+    it = wd / "it00"
+    files = [it / "placed.kicad_pcb", it / "route_in.kicad_pcb", it / "routed.kicad_pcb", s["out"], s["report"],
+             *(it / "bridge" / n for n in ("board_kicad.ses", "board.result.json", "freerouting.log")),
+             *sorted(it.rglob("drc.json"))]
+    with lzma.open(buf, "wb") as z, tarfile.open(fileobj=z, mode="w|") as t:
+        for f in files:
+            if f.is_file():
+                t.add(f, arcname=str(f.relative_to(wd)) if wd in f.parents else f"end/{f.name}")
+    h = buf.getvalue().hex()
+    for i in range(0, len(h), 8000):
+        print(f"{RECORD}{s['k']}] {h[i:i + 8000]}", file=file or sys.stderr)
+
+
+def unrecord(lines):
+    """{start: tar.xz bytes} of the RECORD lines in a run's log."""
+    got = {}
+    for ln in lines:
+        if ln.startswith(RECORD):
+            k, _, h = ln[len(RECORD):].partition("] ")
+            got.setdefault(int(k), []).append(h.strip())
+    return {k: bytes.fromhex("".join(v)) for k, v in got.items()}
 
 
 def _row(s):
@@ -169,6 +202,11 @@ def run(a, n, log):
                 live.remove(s)
                 done.append(s)
                 _end(s, log)
+                try:
+                    record(s)
+                except (OSError, ValueError, tarfile.TarError, lzma.LZMAError) as e:
+                    log(f"start {s['k']}: not recorded: {type(e).__name__}: {e}")
+                shutil.rmtree(s["wd"], ignore_errors=True)
                 deliver()
                 if (s["rep"] or {}).get("status") not in (None, "ok", "partial") and not s["out"].exists() \
                         and s["wall_s"] < POLL_S + margin and not (s["rep"] or {}).get("iterations"):

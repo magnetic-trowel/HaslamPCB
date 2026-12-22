@@ -123,7 +123,7 @@ def test_one_start_where_something_else_restarts_or_the_placement_is_given(monke
     monkeypatch.delenv("HASLAM_RESUME", raising=False)
     monkeypatch.delenv(starts.CHILD, raising=False)
     a = NS(start=None)
-    assert starts.count(a, {}) == 4 and starts.count(a, {"loop.starts": 1}) == 1
+    assert starts.count(a, {}) == 16 and starts.count(a, {"loop.starts": 1}) == 1
     assert starts.count(NS(start="placed.kicad_pcb"), {}) == 1
     assert starts.count(a, {"stages.stage_modules": "auto"}) == 1
     monkeypatch.setenv(starts.CHILD, "1")
@@ -153,6 +153,23 @@ def test_the_command_line_hands_over_to_the_starts(monkeypatch, tmp_path, capsys
     monkeypatch.setattr(cli, "_start_run", lambda *a, **k: None)
     monkeypatch.setattr(cli, "_run_budget", lambda a: 1.0)
     argv = ["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "o.kicad_pcb"), "--report", str(tmp_path / "r.json")]
-    assert cli.main(argv) == 0 and seen == [4]
+    assert cli.main(argv) == 0 and seen == [16]
     assert json.loads((tmp_path / "r.json").read_text())["status"] == "ok"
-    assert cli.main([*argv, "--set", "starts=1"]) == 0 and seen == [4, "single"]
+    assert cli.main([*argv, "--set", "starts=1"]) == 0 and seen == [16, "single"]
+
+
+def test_a_start_is_recorded_in_the_log_and_read_back(tmp_path):
+    import io
+    import lzma
+    import tarfile
+    from haslam.joint import starts as ST
+    (tmp_path / "work" / "it00" / "drc").mkdir(parents=True)
+    (tmp_path / "work" / "it00" / "placed.kicad_pcb").write_text("(kicad_pcb placed)")
+    (tmp_path / "work" / "it00" / "drc" / "drc.json").write_text("{}")
+    (tmp_path / "board.kicad_pcb").write_text("(kicad_pcb final)" * 2000)
+    log = io.StringIO()
+    ST.record(dict(k=3, wd=tmp_path / "work", out=tmp_path / "board.kicad_pcb", report=tmp_path / "none.json"), log)
+    got = ST.unrecord(["[start 3] x", *log.getvalue().splitlines()])
+    with tarfile.open(fileobj=io.BytesIO(lzma.decompress(got[3]))) as t:
+        assert sorted(t.getnames()) == ["end/board.kicad_pcb", "it00/drc/drc.json", "it00/placed.kicad_pcb"]
+        assert t.extractfile("it00/placed.kicad_pcb").read() == b"(kicad_pcb placed)"
