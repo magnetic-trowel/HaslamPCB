@@ -443,9 +443,10 @@ DEFAULTS = dict(
                                    # elsewhere, kept per cell only when no worse and its quote 5 % better
     hotloop_clear_force=0,         # 1 keeps a cleared cell even when a ripped net finds no other way (left open)
     hotloop_budget_s=120.0,        # s: the cell stage stops starting cells after this (and after 15 % of the budget)
-    power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
-                                   # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
-                                   # experiment plx-bulk-pull (obd-solar FRICTION #54)
+    power_pull="i2r",              # the placer's power terms (haslam.physics.priors.Knobs.power_pull): "i2r" (I^2 R of
+                                   # every rail's DC feed, each pad at its planned current), "bulk" (bulk caps to their
+                                   # converter), "both", "off"; experiments plx-bulk-pull (converter nets only,
+                                   # obd-solar FRICTION #54), rail-place-1 (every rail)
     distribution=1,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
                                    # the drop budget, sum of I d^2 against the free width's reach (PD1). On by
                                    # default since pdist-pd4; 0: off.
