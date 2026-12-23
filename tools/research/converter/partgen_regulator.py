@@ -850,6 +850,41 @@ adjust_current_uA|6|/60/120|1|max 0 to 125 C''',
   equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 60 uA typ',loc='p. 11 external resistors',check='R1 121 ohm, R2 200 ohm: 1.25*(1 + 1.653) + 0.012 = 3.33 V (computed)')))],
  gaps=dict(ground_current_vs_current='the table gives the quiescent current at one load only'))
 
+P11 = {'DTX':('TO-252-3 (NDP)','45.1','52.1','case top; 1.3 at the tab'),'SX':('TO-263-3 (KTT)','41.3','44.1','case top; 1.3 at the tab'),'T':('TO-220-3 (NDE)','23.8','16.6','case top; 1.5 at the tab'),'MPX':('DCY','61.6','42.5','case top')}
+P11 = {k:dict(pkg='DCY' if v[0]=='DCY' else (v[0],3,None,RT),rows=f"theta_ja_K_W|4|/{v[1]}/|1|{v[0]}\ntheta_jc_K_W|4|/{v[2]}/|1|{v[0]}, {v[3]}\n") for k,v in P11.items()}
+M11 = {'1.8':'SNOM483','2.5':'SNOM482','3.3':'SNOM488','5.0':'SNOM485','ADJ':'SNOM557'}
+for grade,(q,low,ref,drop,(lref,ldref),kinds,volts) in {
+  '':(5,0,'1.225/1.25/1.27',('1.2','1.25','1.3'),('0.2','0.4'),dict(DTX=('1.8','2.5','3.3','5.0','ADJ'),SX=('3.3','5.0','ADJ'),T=('2.5','3.3','5.0','ADJ')),
+   {'1.8':('1.746/1.8/1.854',6,'6.8',10,10),'2.5':('2.45/2.5/2.55',6,'6.1',10,10),'3.3':('3.235/3.3/3.365',6,'10.25',10,10),'5.0':('4.9/5/5.1',10,'8.5',15,10)}),
+  'I':(7,-40,'1.2/1.25/1.29',('1.3','1.35','1.4'),('0.3','0.5'),dict(MPX=('3.3','5.0','ADJ'),DTX=('3.3','5.0','ADJ')),
+   {'3.3':('3.168/3.3/3.432',10,'10.25',15,15),'5.0':('4.8/5/5.2',15,'8.5',20,15)})}.items():
+    span = f'{low} to 125 C'
+    fam(file='lm1117',maker=TI,family='LM1117'+grade,pins='GND OUT IN',tab='OUT',
+     summary='800 mA bipolar low-dropout regulator, 1.2 V dropout, {out}, 15 V input',
+     rows=f'''vin_V|4|//15|1|recommended operating conditions
+vin_abs_max_V|4|//20|1|VIN to GND
+tj_max_C|4|{low}//125|1|recommended operating conditions
+iout_max_A|{q}|//800|0.001|test range of the output voltage
+dropout@0.1|{q+1}|/1.1/{drop[0]}|1000|typ 25 C, max {span}, output 100 mV low|V
+dropout@0.5|{q+1}|/1.15/{drop[1]}|1000|typ 25 C, max {span}, output 100 mV low|V
+dropout@0.8|{q+1}|/1.2/{drop[2]}|1000|typ 25 C, max {span}, output 100 mV low|V
+current_limit_A|{q+1}|800/1200/1500|0.001|VIN - VOUT 5 V, TJ 25 C
+psrr@120|{q+1}|60/75/|1|VIN - VOUT 3 V, 1 Vpp ripple, min {span}
+cout_min_uF|15|10//|1|tantalum
+cout_esr_mohm|15|0.3//22|1000|range for stability|ohm''',
+     parts=[dict(mpn=f'LM1117{grade}{k}-{v}/NOPB',v=float(v),lib=M11[v],pkg=P11[k]['pkg'],rows=P11[k]['rows']+f'''vout_V|{q}|{o}|1|0 to 800 mA, TJ {span}
+line_regulation_mV_V|{q}|/1/{l}|1/{n}|over the input span of the table, max {span}|mV
+load_regulation_mV_A|{q if grade else 5}|/1/{d}|1/.8|0 to 800 mA, max {span}|mV
+quiescent_uA|{q+1}|/5/{i}|1000|VIN up to 15 V, max {span}|mA''') for k,vs in kinds.items() for v in vs if v!='ADJ' for o,l,n,d,i in [volts[v]]]
+      +[dict(mpn=f'LM1117{grade}{k}-ADJ/NOPB',lib=M11['ADJ'],pins='ADJ OUT IN',pkg=P11[k]['pkg'],rows=P11[k]['rows']+f'''reference_V|{q}|{ref}|1|between OUT and ADJ, 10 to 800 mA, TJ {span}
+vout_V|{q}|1.25//|1|the reference; the upper end is the input less the dropout
+iout_min_mA|{q+1}|/1.7/5|1|VIN 15 V, minimum load for regulation
+adjust_current_uA|{q+1}|/60/120|1|max {span}''',
+       gaps=dict(line_regulation_mV_V=f'{lref} % max over VIN - VOUT 1.5 to 13.75 V (p. {q}): in mV/V it depends on the output that is set',
+        load_regulation_mV_A=f'{ldref} % max from 10 to 800 mA (p. {q}): in mV/A it depends on the output that is set',quiescent_uA=LMQ),
+       equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 60 uA typ',loc='p. 11 external resistors',check='R1 121 ohm, R2 200 ohm: 1.25*(1 + 1.653) + 0.012 = 3.33 V (computed)'))) for k,vs in kinds.items() if 'ADJ' in vs],
+     gaps=dict(ground_current_vs_current='the table gives the quiescent current at one load only'))
+
 fam(file='lp5907',maker=TI,family='LP5907',pins=SOT25,pkg='DBV5',
  summary='250 mA low-noise CMOS low-dropout regulator with enable and output discharge, {out}, 2.2-5.5 V input, 12 uA quiescent current',
  rows='''vin_V|5|2.2//5.5|1|TA 25 C
@@ -1051,6 +1086,46 @@ tj_max_C|6|0//125|1|recommended operating conditions
 theta_ja_K_W|7|/59.6/|1|DCY, new chip
 theta_jc_K_W|7|/39.3/|1|DCY, new chip, case top''',
  parts=[dict(mpn='LM317DCYR',lib='SLVMC40',equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ',loc='p. 16 eq. 2',check='R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)')))],
+ gaps=dict(vin_V='the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin',
+  dropout_mV='the table gives no dropout; the sheet asks for 3 V from input to output',
+  line_regulation_mV_V='0.07 %/V max (p. 8): in mV/V it depends on the output that is set',
+  load_regulation_mV_A='1.5 % max from 10 mA to the maximum current (p. 8): in mV/A it depends on the output that is set',quiescent_uA=LMQ,
+  cout_min_uF='the output capacitor is optional; it improves the transient response'))
+
+fam(file='lm317',maker=TI,family='LM317',pins='ADJ OUT IN',tab='OUT',pkg=('TO-263-3 (KTT)',5,None,RT),
+ summary='1.5 A bipolar regulator, {out} 1.25-37 V, 3-40 V from input to output',
+ rows='''vin_minus_vout_V|6|3//40|1|recommended input-to-output differential
+vout_V|6|1.25//37|1|recommended operating conditions
+reference_V|8|1.2/1.25/1.3|1|between OUT and ADJ, 10 to 1500 mA, over the operating temperature range
+iout_max_A|6|0.01//1.5|1|recommended operating conditions; the minimum is the load the part needs
+iout_min_mA|8|/3.5/10|1|VIN - VOUT 40 V, minimum load for regulation
+current_limit_A|8|1.5/2.2/|1|VIN - VOUT up to 15 V; 0.4 A typ at 40 V
+adjust_current_uA|8|/50/100|1|over the operating temperature range
+psrr@120|8|/65/|1|VOUT 10 V, no capacitor at ADJ, new chip; 80 dB typ with 10 uF
+tj_max_C|6|0//125|1|recommended operating conditions
+theta_ja_K_W|7|/41.0/|1|KTT, new chip
+theta_jc_K_W|7|/43.6/|1|KTT, new chip, case top; 0.9 at the tab''',
+ parts=[dict(mpn='LM317KTTR',lib='SLVMC40',equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ',loc='p. 16 eq. 2',check='R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)')))],
+ gaps=dict(vin_V='the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin',
+  dropout_mV='the table gives no dropout; the sheet asks for 3 V from input to output',
+  line_regulation_mV_V='0.07 %/V max (p. 8): in mV/V it depends on the output that is set',
+  load_regulation_mV_A='1.5 % max from 10 mA to the maximum current (p. 8): in mV/A it depends on the output that is set',quiescent_uA=LMQ,
+  cout_min_uF='the output capacitor is optional; it improves the transient response'))
+
+fam(file='lm317',maker=TI,family='LM317',pins='ADJ OUT IN',tab='OUT',pkg=('TO-220-3 (KCS)',5,None,RT),
+ summary='1.5 A bipolar regulator, {out} 1.25-37 V, 3-40 V from input to output',
+ rows='''vin_minus_vout_V|6|3//40|1|recommended input-to-output differential
+vout_V|6|1.25//37|1|recommended operating conditions
+reference_V|8|1.2/1.25/1.3|1|between OUT and ADJ, 10 to 1500 mA, over the operating temperature range
+iout_max_A|6|0.01//1.5|1|recommended operating conditions; the minimum is the load the part needs
+iout_min_mA|8|/3.5/10|1|VIN - VOUT 40 V, minimum load for regulation
+current_limit_A|8|1.5/2.2/|1|VIN - VOUT up to 15 V; 0.4 A typ at 40 V
+adjust_current_uA|8|/50/100|1|over the operating temperature range
+psrr@120|8|/57/|1|VOUT 10 V, no capacitor at ADJ, legacy chip; 64 dB typ with 10 uF
+tj_max_C|6|0//125|1|recommended operating conditions
+theta_ja_K_W|7|/23.5/|1|KCS, legacy chip
+theta_jc_K_W|7|/15.9/|1|KCS, legacy chip, case top; 0.1 at the tab''',
+ parts=[dict(mpn='LM317KCS',lib='SLVMC40',equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ',loc='p. 16 eq. 2',check='R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)')))],
  gaps=dict(vin_V='the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin',
   dropout_mV='the table gives no dropout; the sheet asks for 3 V from input to output',
   line_regulation_mV_V='0.07 %/V max (p. 8): in mV/V it depends on the output that is set',
@@ -1927,6 +2002,32 @@ cout_min_uF|1|1.0//|1|ceramic''',
             [at('dropout',14,0,(500.036,.3),(500.,.2415),'curve of the 5.0 V part; that of the 2.5 V part ends 6 % lower','Figure 2-19 dropout voltage vs. load current',scale=(1e-3,1e3))] if v>2.5 else []))
   for k,(pk,ja,jc) in M25.items() for n,v in (('12',1.2),('18',1.8),('25',2.5),('30',3.0),('33',3.3),('50',5.0))],
  notes=['Package suffix: DB SOT-223-3, AB TO-220-3.'],gaps=dict(current_limit_A='the sheet gives only the peak current into a short, short_circuit_A'))
+
+D24 = [at('dropout',14,0,(299.92,.2),(299.918,.1791),'VOUT 2.5 V and 5.0 V, whose curves nearly coincide, 25 C','Figure 2-19 dropout voltage vs. load current',scale=(1e-3,1e3))]
+G24 = {3.0:at('ground',12,5,(299.984,250.),(299.984,153.88),'VOUT 3.0 V, VIN 3.5 V, 25 C','Figure 2-12 ground current vs. load current'),.8:at('ground',12,5,(299.984,250.),(299.984,146.15),'VOUT 0.8 V, VIN 2.1 V, 25 C','Figure 2-12 ground current vs. load current')}
+P24 = {'MCP1824T':('OT','VIN GND SHDN {} VOUT',SN5('SOT-23-5',2),'256','81',''),'MCP1824':('DC','SHDN VIN GND VOUT {}',('SOT-223-5',2,None,RT),'62','15',''),'MCP1824S':('DB','VIN GND VOUT',('SOT-223-3',2,None,RT),'62','15','S')}
+for m,(k,pins,pk,ja,jc,s3) in P24.items():
+    fam(file='C83261',maker='Microchip Technology',family='MCP1824',rev='DS22070A',pins=pins.format('PWRGD'),pkg=pk,**({} if k=='OT' else dict(tab='GND')),
+     summary='300 mA CMOS low-dropout regulator'+('' if s3 else ' with enable and power good')+', 200 mV dropout, {out}, 2.1-6 V input, 120 uA quiescent current',
+     rows=f'''vin_V|7|2.1//6.0|1|input operating voltage; at least the output maximum plus the dropout maximum
+vin_abs_max_V|7|//6.5|1|VIN
+iout_max_A|7|300//|0.001|VIN 2.1 to 6 V
+dropout@0.3|7|/200/320|1|output 2 % low
+quiescent_uA|7|/120/220|1|no load, max over temperature
+short_circuit_A|7|/720/|0.001|peak
+psrr@100|9|/55/|1|10 mA, no input capacitor
+tj_max_C|10|-40//125|1|operating junction temperature
+theta_ja_K_W|10|/{ja}/|1|{pk[0]}, 4-layer board
+theta_jc_K_W|10|/{jc}/|1|{pk[0]}
+cout_min_uF|1|1.0//|1|ceramic'''+('' if s3 else '''
+shutdown_uA|7|/0.1/3|1|SHDN at ground'''),
+     parts=[dict(mpn=f'{m}-{n}02E/{k}',v=v,printed=f'MCP1824{s3}-{n if s3=="" or n!="30" else "25"}02E',rows='''vout_V|8|-2.5%,+2.5%|1|TJ -40 to 125 C; 0.5 % typical
+line_regulation_mV_V|7|/0.05/0.17|10*V|VIN from its minimum to 6 V|%/V
+load_regulation_mV_A|7|/0.5/1.0|10*V/.299|1 to 300 mA|%''',figures=(D24 if v>=2.5 else [])+([G24[v]] if v in G24 else [])) for n,v in (('08',.8),('12',1.2),('18',1.8),('25',2.5),('30',3.0),('33',3.3),('50',5.0))]
+      +([] if s3 else [dict(mpn=f'{m}-ADJE/{k}',printed='MCP1824-ADJE',pins=pins.format('ADJ'),rows='''reference_V|8|0.402/0.410/0.418|1|VIN 2.1 to 6 V, 1 mA
+vout_V|7|0.8//5.0|1|output voltage range''',gaps=dict(line_regulation_mV_V='0.17 %/V max (p. 7): in mV/V it depends on the output that is set',load_regulation_mV_A='1 % max from 1 to 300 mA (p. 7): in mV/A it depends on the output that is set'),
+       equations=dict(output_setting=dict(expr='V_OUT = V_ADJ*(1 + R1/R2), R1 from VOUT to ADJ, R2 from ADJ to ground, V_ADJ 0.41 V',loc='p. 7 note 2',check='R1 70.5 kohm, R2 10 kohm: 0.41*(1 + 7.05) = 3.30 V (computed)')))]),
+     notes=['Package suffix: OT SOT-23-5, DC SOT-223-5, DB SOT-223-3; T after the type number means tape and reel.','The enable levels are printed relative to the input: at least 45 % of VIN is high, at most 15 % is low.'] if not s3 else ['Package suffix: DB SOT-223-3.'],gaps=dict(current_limit_A='the sheet gives only the peak current into a short, short_circuit_A'))
 
 A22 = {2.5:(7,'3.5','/1/13','/1/13'),2.8:(11,'3.8','/1/14','/1/14'),3.0:(13,'4','/1/14','/1/15'),3.3:(15,'4.3','/1/15','/1/17')}
 fam(file='C150442',maker='Diodes Incorporated',family='AP2202',rev='DS38214 Rev. 6 - 2',pins='IN GND EN BYP OUT',pkg=SN5('SOT-23-5'),
