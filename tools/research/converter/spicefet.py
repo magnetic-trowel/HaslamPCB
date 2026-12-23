@@ -42,6 +42,24 @@ def _voltage_capacitors(text):
     return re.sub(r'(?im)^(c\w*)[ \t]+(\w+)[ \t]+(\w+)[ \t]+([a-z_]\w*)[ \t]+(\S+)[ \t]*$',card,text)
 
 
+def _ohmic(text):
+    """PSpice adds a MOS model's RD and RS (ohm, not scaled by width) outside a BSIM3 channel; ngspice's BSIM3 has
+    neither and drops them. Move them to resistors in the element cards."""
+    models = {}
+    for name,body in re.findall(r'(?ims)^\.model[ \t]+(\w+)[ \t]+[np]mos\b(.*?)(?=^[^+\s]|\Z)',text):
+        if re.search(r'(?i)\blevel\s*=\s*7\b',body):
+            r = {k.lower():float(v) for k,v in re.findall(r'(?i)\b(R[DS])[ \t]*=[ \t]*([-+.\deE]+)',body)}
+            if any(r.values()):
+                models[name.upper()] = (r.get('rd',0.),r.get('rs',0.))
+    def card(m):
+        if m[6].upper() not in models:
+            return m[0]
+        (rd,rs),name,d,s = models[m[6].upper()],m[1],m[2],m[4]
+        out = [f'{name} {name}_d {m[3]} {name}_s {m[5]} {m[6]}{m[7]}']
+        return '\n'.join(out+[f'R{name}_{k} {name}_{k} {n} {max(r,1e-9)!r}' for k,n,r in (('d',d,rd),('s',s,rs))])
+    return re.sub(r'(?im)^(m\w*)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)(.*)$',card,text)
+
+
 class Fet:
     """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS', or 'DGST' with a temperature pin."""
     def __init__(self,lib,name,polarity,pins='DGS'):
@@ -50,7 +68,9 @@ class Fet:
         text = Path(lib).read_text(encoding='latin-1')
         text = re.sub(r'(?im)^(\s*\.param\s+\w+)[ \t]+(?=[^=\s])',r'\1=',text)
         text = re.sub(r'(?im)^(d\w*(?:[ \t]+\w+){3}[ \t]+)(?=\{)',r'\1area=',text)
-        self.text = _voltage_capacitors(text)
+        text = re.sub(r'(?im)^(?=released by:)','* ',text)   # one TI file lost the comment star here
+        text = re.sub(r'(?i)\bCB[DS][ \t]*=[ \t]*0(?=\s)','',text)   # zero junction capacitances ngspice's BSIM3 has no parameter for
+        self.text = _voltage_capacitors(_ohmic(text))
         self.name,self.pins = name,pins
         self.sign = 1 if polarity=='N' else -1
 

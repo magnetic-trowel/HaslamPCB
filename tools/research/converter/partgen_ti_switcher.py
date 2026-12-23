@@ -1022,7 +1022,7 @@ def library(path):
         for i in z.infolist():
             if i.filename.lower().endswith('.lib'):
                 raw = z.read(i)
-                if b'.subckt' in raw.lower() and b'$cdncencstart' not in raw.lower():
+                if b'.subckt' in raw.lower() and b'$cdnencstart' not in raw.lower():
                     return re.sub(r'\r?\n\+ ?',' ',raw.decode('latin1')).replace('\r',''),i.filename.split('/')[-1]
     raise ValueError(f'{path}: no readable library')
 

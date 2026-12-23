@@ -1,0 +1,450 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV76733DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV76733DRVR: 1 A low-dropout regulator with enable, 3.3 V fixed output, 2.5-16 V input, 50-60 uA quiescent current, WSON-6 (DRV0006A).",
+ "family": "TLV767",
+ "variants": [
+  {
+   "mpn": "TLV76701DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76708DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76718DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76728DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76733DRVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV76750DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv767.pdf",
+   "revision": "SLVSE84D - DECEMBER 2017 - REVISED JULY 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "ccee8312745bafebca8ea9180ee9642ce4d8e5bf524b54a75c4b600bc309b872"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "recommended operating conditions; 0.8 A below 3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions, VIN at least 3 V; 0.8 A below",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "max": 1.6,
+   "cond": "output at 90 %, VIN at least 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.15,
+   "typ": 0.25,
+   "max": 0.35,
+   "cond": "output shorted, DRV package",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 77.7,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 92.3,
+   "cond": "DRV, case top; 18.9 at the pad",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 220.0,
+   "cond": "recommended operating conditions; 0.5 uF effective is the minimum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 2.0,
+   "max": 500.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "1 mA to 1 A, VIN at least 3 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 95.0,
+   "cond": "no load, fixed output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "cond": "10 mA, VIN from VOUT + 1.5 V to 16 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.3,
+   "max": 16.5,
+   "cond": "1 mA to 1 A, VIN at least 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 %/A; times 10*V"
+  },
+  "dropout_mV": {
+   "typ": 900.0,
+   "max": 1400.0,
+   "cond": "VIN at least 3 V, DRV package, output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.3 V, VOUT 1.8 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.8,
+     1300.0
+    ],
+    [
+     1.0,
+     1400.0
+    ]
+   ],
+   "cond": "0.8: VIN 2.5 to 3 V, output 5 % low, TJ -40 to 125 C; 1: VIN at least 3 V, DRV package, output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.8,
+     800.0
+    ],
+    [
+     1.0,
+     900.0
+    ]
+   ],
+   "cond": "0.8: VIN 2.5 to 3 V, output 5 % low, TJ -40 to 125 C; 1: VIN at least 3 V, DRV package, output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.002571,
+     31.56
+    ],
+    [
+     0.009956,
+     113.8
+    ],
+    [
+     0.02006,
+     133.0
+    ],
+    [
+     0.15,
+     191.7
+    ],
+    [
+     0.25,
+     243.2
+    ],
+    [
+     0.35,
+     306.1
+    ],
+    [
+     0.45,
+     376.3
+    ],
+    [
+     0.5,
+     418.6
+    ],
+    [
+     0.55,
+     453.0
+    ],
+    [
+     0.6,
+     503.9
+    ],
+    [
+     0.6499,
+     541.8
+    ],
+    [
+     0.7,
+     598.3
+    ],
+    [
+     0.7499,
+     637.0
+    ],
+    [
+     0.8,
+     697.6
+    ],
+    [
+     0.9,
+     802.2
+    ],
+    [
+     0.9973,
+     909.7
+    ]
+   ],
+   "cond": "VIN 3.0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 Fig. 7-17 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.002589,
+     107.3
+    ],
+    [
+     0.009954,
+     280.9
+    ],
+    [
+     0.03002,
+     435.9
+    ],
+    [
+     0.07002,
+     678.2
+    ],
+    [
+     0.1,
+     834.6
+    ],
+    [
+     0.1501,
+     935.4
+    ],
+    [
+     0.2,
+     1004.0
+    ],
+    [
+     0.3,
+     1106.0
+    ],
+    [
+     0.3999,
+     1190.0
+    ],
+    [
+     0.5,
+     1266.0
+    ],
+    [
+     0.9973,
+     1603.0
+    ]
+   ],
+   "cond": "VIN 3.0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 Fig. 7-7 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCY1",
+   "kind": "spice",
+   "note": "TLV76701 transient model, plain text; its circuit differs from the other TI regulators and no value was taken from it"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCY2",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.8: table 800, figure 697.6. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "SNS",
+   "3": "GND",
+   "4": "EN",
+   "5": "GND",
+   "6": "IN",
+   "7": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 DRV0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

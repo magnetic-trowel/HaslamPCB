@@ -261,6 +261,7 @@ def record(f,part,cache):
     for n in part.get('locked',[]):
         models.append(dict(url=ZIP.format(n),kind='spice',note='encrypted PSpice library: it runs in PSpice, its values cannot be read'))
         extra['model_values'] = 'the maker\'s model is encrypted, so no value could be read from it'
+    models += [dict(url=ZIP.format(n),kind='spice',note=v) for n,v in part.get('linked',f.get('linked',{})).items()]
     pins = dict(zip('12345678',part.get('pins',f.get('pins')).split()))
     pk = part.get('pkg',f.get('pkg'))
     if isinstance(pk,str):
@@ -1132,6 +1133,59 @@ vout_V|4|1.24//|1|the upper end is the input less the dropout''',
  +[dict(mpn=f'TPS7A26{n}DRVR',v=v,rows='''vout_V|5|±1%|1|TJ -40 to 125 C
 line_regulation_mV_V|5|//0.1|10*V/(17.2-V)|1 mA, VIN from VOUT + 0.8 V to 18 V|%
 load_regulation_mV_A|5|//0.5|10*V/.499|1 to 500 mA|%''') for n,v in (('18',1.8),('25',2.5),('33',3.3),('50',5.0))])
+
+fam(file='tlv767',maker=TI,family='TLV767',pins='OUT SNS GND EN GND IN',pkg='DRV',
+ summary='1 A low-dropout regulator with enable, {out}, 2.5-16 V input, 50-60 uA quiescent current',
+ rows='''vin_V|5|2.5//16|1|recommended operating conditions; 0.8 A below 3 V
+vin_abs_max_V|5|//18|1|VIN
+iout_max_A|5|0//1|1|recommended operating conditions, VIN at least 3 V; 0.8 A below
+dropout@0.8|6|/0.8/1.3|1000|VIN 2.5 to 3 V, output 5 % low, TJ -40 to 125 C|V
+dropout@1|6|/0.9/1.4|1000|VIN at least 3 V, DRV package, output 5 % low, TJ -40 to 125 C|V
+current_limit_A|6|1.1//1.6|1|output at 90 %, VIN at least 3 V
+current_short_A|6|150/250/350|0.001|output shorted, DRV package
+ground@1|6|/1.5/|1000|VIN at least 3 V|mA
+psrr@120|6|/70/|1|VIN 3.3 V, VOUT 1.8 V, 300 mA
+tj_max_C|5|-40//125|1|recommended operating conditions
+theta_ja_K_W|6|/77.7/|1|DRV
+theta_jc_K_W|6|/92.3/|1|DRV, case top; 18.9 at the pad
+cout_min_uF|5|1/2.2/220|1|recommended operating conditions; 0.5 uF effective is the minimum
+cout_esr_mohm|5|2//500|1|recommended operating conditions
+en_high_V|6|1.2//|1|enabled
+en_low_V|6|//0.4|1|disabled''',
+ figures=[at('dropout',10,5,(1,1.4),(.9973,.9097),'VIN 3.0 V, TJ 25 C','Fig. 7-17 dropout voltage vs. output current',scale=(1,1e3)),
+  at('ground',9,1,(1,2.5),(.9973,1.603),'VIN 3.0 V, TJ 25 C','Fig. 7-7 ground current vs. output current',scale=(1,1e3))],
+ linked={'SLVMCY1':'TLV76701 transient model, plain text; its circuit differs from the other TI regulators and no value was taken from it','SLVMCY2':'encrypted PSpice library: it runs in PSpice, its values cannot be read'},
+ parts=[dict(mpn='TLV76701DRVR',pins='OUT FB GND EN GND IN',rows='''vout_V|5|0.8//14.6|1|recommended operating conditions
+reference_V|6|/0.8/|1|feedback voltage; -1 to 1 % over temperature
+quiescent_uA|6|/50/80|1|no load''',gaps=dict(line_regulation_mV_V='0.02 %/V typ (p. 6): in mV/V it depends on the output that is set',load_regulation_mV_A='0.1 typ, 0.5 %/A max (p. 6): in mV/A it depends on the output that is set'),
+  equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, divider current at least 5 uA or a 10 pF feed-forward capacitor',loc='adjustable device feedback resistors',check='R1 31.25 kohm, R2 10 kohm: 0.8*(1 + 3.125) = 3.3 V (computed)')))]
+ +[dict(mpn=f'TLV767{n}DRVR',v=v,rows='''vout_V|6|±1%|1|1 mA to 1 A, VIN at least 3 V, TJ -40 to 125 C
+quiescent_uA|6|/60/95|1|no load, fixed output
+line_regulation_mV_V|6|/0.02/|10*V|10 mA, VIN from VOUT + 1.5 V to 16 V|%/V
+load_regulation_mV_A|6|/0.1/0.5|10*V|1 mA to 1 A, VIN at least 3 V|%/A''') for n,v in (('08',.8),('18',1.8),('28',2.8),('33',3.3),('50',5.0))])
+
+fam(file='tlv702',maker=TI,family='TLV702',pins=SOT25,pkg='DBV5',
+ summary='300 mA CMOS low-dropout regulator with enable, {out}, 2-5.5 V input, 35 uA quiescent current',
+ rows='''vin_V|4|2//5.5|1|recommended operating conditions
+vin_abs_max_V|4|//6|1|IN
+vout_V|5|±2%|1|TJ -40 to 125 C
+iout_max_A|4|0//300|0.001|recommended operating conditions
+line_regulation_mV_V|5|/1/5|1/(5.5-V-.5)|10 mA, VIN from VOUT + 0.5 V to 5.5 V|mV
+load_regulation_mV_A|5|/1/15|1/.3|0 to 300 mA|mV
+dropout@0.3|5|/260/375|1|output 2 % low, TJ -40 to 125 C
+current_limit_A|5|320/500/860|0.001|output at 90 %
+ground@0|5|/35/55|1|TJ -40 to 125 C
+ground@0.3|5|/370/|1|VIN = VOUT + 0.5 V
+psrr@1000|5|/68/|1|VIN 2.3 V, VOUT 1.8 V, 10 mA
+tj_max_C|5|-40//125|1|operating junction temperature
+theta_ja_K_W|4|/249.2/|1|DBV
+theta_jc_K_W|4|/136.4/|1|DBV, case top
+en_high_V|5|0.9//|1|enabled
+en_low_V|5|0//0.4|1|disabled
+cout_min_uF|13|0.1/1/|1|0.1 uF effective is the minimum for stability; a 1 uF X5R or X7R part is recommended''',
+ figures=[at('dropout',6,4,(300,300),(299.9,197.5),'VOUT 4.8 V, 25 C; it is higher at lower input: about 260 mV at 2.25 V and 0.3 A (Fig. 4)','Fig. 5 dropout voltage vs. output current'),
+  at('ground',7,1,(300,450),(299.9,372.1),'VOUT 1.8 V, 25 C','Fig. 8 ground pin current vs. load current')],
+ parts=[dict(mpn=f'TLV702{n}DBVR',v=v,locked=[lib]) for n,v,lib in (('12',1.2,'SLVM151'),('18',1.8,'SLVM152'),('25',2.5,'SLVM154'),('28',2.8,'SLVM155'),('30',3.0,'SLVM157'),('33',3.3,'SLVM159'))])
 
 
 def main(argv=None):

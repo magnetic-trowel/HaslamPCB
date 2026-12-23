@@ -237,6 +237,8 @@ def record(mpn,cache):
         pts = [(sig(x/1e3),sig(y,5)) for x,y in pts]
         if pts[0][0]!=0:
             raise ValueError('L-current data do not start at 0 A')
+        if pts[0][1]<=0:
+            raise ValueError('the L-current data give no inductance at 0 A')
         end = 1-pts[-1][1]/pts[0][1]
         marks = [(s,drop_at(pts,s)) for s in (.1,.2,.3)]
         text = ', '.join(f'{100*s:.0f} % at {sig(x,3):g} A' for s,x in marks if x)

@@ -1,0 +1,354 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV70218DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV70218DBVR: 300 mA CMOS low-dropout regulator with enable, 1.8 V fixed output, 2-5.5 V input, 35 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TLV702",
+ "variants": [
+  {
+   "mpn": "TLV70212DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70218DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV70225DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70228DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70230DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70233DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv702.pdf",
+   "revision": "SLVSAG6D - SEPTEMBER 2010 - REVISED JULY 2019",
+   "retrieved": "2026-12-23",
+   "sha256": "31aa30107e1116ec362c6473a4140076dfdbde79afc620c3a3e7b76797446e31"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3125,
+   "max": 1.562,
+   "cond": "10 mA, VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5 mV; times 1/(5.5-V-.5)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.333,
+   "max": 50.0,
+   "cond": "0 to 300 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/15 mV; times 1/.3"
+  },
+  "current_limit_A": {
+   "min": 0.32,
+   "typ": 0.5,
+   "max": 0.86,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 249.2,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 136.4,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "typ": 1.0,
+   "cond": "0.1 uF effective is the minimum for stability; a 1 uF X5R or X7R part is recommended",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "max": 375.0,
+   "cond": "output 2 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 55.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "VIN 2.3 V, VOUT 1.8 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.00117,
+     1.07
+    ],
+    [
+     0.0998,
+     67.99
+    ],
+    [
+     0.1503,
+     99.27
+    ],
+    [
+     0.2002,
+     132.7
+    ],
+    [
+     0.2999,
+     197.5
+    ]
+   ],
+   "cond": "VOUT 4.8 V, 25 C; it is higher at lower input: about 260 mV at 2.25 V and 0.3 A (Fig. 4)",
+   "src": "ds",
+   "loc": "p. 6 Fig. 5 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     35.0
+    ],
+    [
+     0.3,
+     370.0
+    ]
+   ],
+   "cond": "0: TJ -40 to 125 C; 0.3: VIN = VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     25.45
+    ],
+    [
+     0.001249,
+     41.34
+    ],
+    [
+     0.01009,
+     68.38
+    ],
+    [
+     0.04987,
+     125.6
+    ],
+    [
+     0.09975,
+     170.1
+    ],
+    [
+     0.1503,
+     211.5
+    ],
+    [
+     0.2002,
+     259.2
+    ],
+    [
+     0.25,
+     308.5
+    ],
+    [
+     0.2999,
+     372.1
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Fig. 8 ground pin current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM152",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 35, figure 25.45. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "model_values",
+   "reason": "the maker's model is encrypted, so no value could be read from it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
