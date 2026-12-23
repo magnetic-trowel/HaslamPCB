@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (206)
+### Controllers (212)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -150,11 +150,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV62569DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | 3 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62569DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | 2.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
+| `TPS53353DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 1.5/–/15 | 450/500/550 |  | 0.594/0.6/0.606 | 35 |  | 9/10 | 1 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
 | `TPS5430DDAR` | Texas Instruments | DDA0008B | async buck | 5.5/–/36 | 400/500/600 | 4/5/6 | 1.196/1.221/1.245 | –/150/200 | basic C9864 | 10/10 | 1 |
 | `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
 | `TPS54360BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 4.5/5.5/6.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 3 |
+| `TPS5450DDAR` | Texas Instruments | HSOIC-8 with pad | async buck | 5.5/–/36 | 400/500/600 | 6/7.5/9 | 1.196/1.221/1.245 | –/150/200 |  | 10/10 | 0 |
 | `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
 | `TPS54561DPRR` | Texas Instruments | WSON-10 | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.5/8.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 2 |
 | `TPS54620RGYR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
@@ -169,6 +171,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS56339DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/24 | 420/500/600 | 3.9/4.7/5.4 | 0.782/0.802/0.822 | 55 |  | 10/10 | 1 |
 | `TPS564242DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
 | `TPS564247DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
+| `TPS566231PRQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
+| `TPS566231RQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
+| `TPS566238PRQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
@@ -214,6 +219,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS63031DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63060DSCR` | Texas Instruments | DSC | sync buck-boost | 2.5/–/12 | 2200/2400/2600 | 2/2.25/2.5 | 0.495/0.5/0.505 | –/42/83 | extended C48567 | 10/10 | 2 |
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
+| `TPS631000DRLR` | Texas Instruments | SOT-5X3-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
 | `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |

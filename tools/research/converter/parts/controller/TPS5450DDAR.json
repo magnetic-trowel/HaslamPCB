@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS5450DDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS5450DDAR: 5.5-36 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 110 mohm switch, 500 kHz fixed frequency, voltage-mode control with input feed-forward and internal type III compensation, adjustable output, HSOIC-8 with pad (DDA0008J).",
+ "family": "TPS5450",
+ "variants": [
+  {
+   "mpn": "TPS5450DDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps5450.pdf",
+   "revision": "SLVS757E - MARCH 2007 - REVISED JULY 2022",
+   "retrieved": "2026-12-23",
+   "sha256": "d5b4bdaaef3b0028bacdd2f28f0060494a32983bdf885e2c9aca7d4550616341"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "test range of the reference",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "standard board; 30 on the custom board of note 4",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 0.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 1.196,
+   "typ": 1.221,
+   "max": 1.245,
+   "cond": "0 to 5 A, over temperature; 1.202 to 1.239 V at 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "free-running",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "minimum controllable on time",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 87.0,
+   "typ": 89.0,
+   "cond": "maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.0,
+   "typ": 7.5,
+   "max": 9.0,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch), hiccup after it"
+  },
+  "hiccup_ms": {
+   "min": 13.0,
+   "typ": 16.0,
+   "max": 20.0,
+   "cond": "current limit hiccup time",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 110.0,
+   "max": 230.0,
+   "cond": "VIN 10 to 36 V; 150 typ at 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 4400.0,
+   "cond": "VSENSE 2 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 18.0,
+   "max": 50.0,
+   "cond": "ENA 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.3,
+   "max": 5.5,
+   "cond": "start threshold; hysteresis 0.33 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "max": 1.3,
+   "cond": "start threshold",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.5,
+   "cond": "stop threshold",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 6.6,
+   "typ": 8.0,
+   "max": 10.0,
+   "cond": "internal, 0 to 100 %",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 162.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "comp_fp0_Hz": {
+   "typ": 2165.0,
+   "cond": "integrator of the internal type III network, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "comp_fz1_Hz": {
+   "typ": 2170.0,
+   "cond": "first zero, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "comp_fz2_Hz": {
+   "typ": 2590.0,
+   "cond": "second zero, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "comp_fp1_Hz": {
+   "typ": 24000.0,
+   "cond": "first pole, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "comp_fp2_Hz": {
+   "typ": 54000.0,
+   "cond": "second pole, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "comp_fp3_Hz": {
+   "typ": 440000.0,
+   "cond": "third pole, eq. 15",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ, 400 to 600 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator",
+   "method": "table",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.221 V*(1 + R1/R2), R1 = 10 kohm from V_OUT to VSENSE, R2 from VSENSE to ground",
+   "src": "ds",
+   "loc": "p. 13 output voltage setpoint, eq. 2",
+   "check": "V_OUT 5 V, R1 10 kohm: R2 = 3.23 kohm (computed); the text takes 3.16 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "the product page offers no model of this part"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no model of this part"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008J)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "NC",
+   "3": "NC",
+   "4": "VSENSE",
+   "5": "ENA",
+   "6": "GND",
+   "7": "VIN",
+   "8": "PH",
+   "9": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DDA0008J land pattern"
+ }
+}

@@ -1,0 +1,478 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53353DQPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53353DQPR: 1.5-15 V input (4.5-25 V control supply), 20 A synchronous step-down converter with integrated 5.5/2.2 mohm switches, D-CAP adaptive on-time control at 250-970 kHz, pulse skipping or forced continuous conduction, adjustable output, LSON-CLIP-22 (DQP), 6 x 5 mm, thermal pad.",
+ "family": "TPS53353",
+ "variants": [
+  {
+   "mpn": "TPS53353DQPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53353.pdf",
+   "revision": "SLUSAK2D - AUGUST 2011",
+   "retrieved": "2026-12-23",
+   "sha256": "f758d126ed98f344c873ca6ae440e87c82e34b0c19761db152954d789dbe6acd"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM387",
+   "revision": "SLUM387 \"TPS53353 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "adb299b1d70825e4224f53e8105bbfaa4fbc757784adb491b7884130e145cf6c",
+   "note": "TPS53353.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 15.0,
+   "cond": "recommended operating conditions, power input",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vdd_V": {
+   "min": 4.5,
+   "max": 25.0,
+   "cond": "recommended operating conditions, control supply",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 17.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 5.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 1.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 420.0,
+   "max": 590.0,
+   "cond": "into VDD, EN 5 V, VFB 0.630 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "into VDD, EN 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TA -40 to 85 C; 0.597 to 0.603 V at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vreg_V": {
+   "min": 4.77,
+   "typ": 5.0,
+   "max": 5.36,
+   "cond": "0 to 30 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 150.0,
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "VIN 17 V, VOUT 0.6 V, 39 kohm at RF, by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 5.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 2.2,
+   "cond": "TA 25 C; also the current sense",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RF open; 250 (0 ohm to GND) to 970 kHz (0 ohm to VREG), see clock_setting",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "trip_current_uA": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.6,
+   "cond": "out of TRIP, 25 C; +4700 ppm/C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "trip_range_V": {
+   "min": 0.4,
+   "max": 1.2,
+   "cond": "voltage at TRIP",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ocl_threshold_mV": {
+   "min": 32.0,
+   "typ": 37.5,
+   "max": 43.0,
+   "cond": "valley, across the low-side switch, TRIP 1.2 V; 12.5 typ at 0.4 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "zero_cross_adjust_mV": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "range of the automatic zero crossing adjustment",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.6,
+   "cond": "reference",
+   "src": "model",
+   "loc": "TPS53353.lib: .PARAM  vref=0.6",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 5.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS53353.lib: .MODEL _U8_S1 Ron=5m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 1.5,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS53353.lib: .MODEL _U8_S2 Ron=1.5m",
+   "method": "model"
+  },
+  "model_ramp_top_mV": {
+   "typ": 3.5,
+   "cond": "internal ramp at the comparator, upper end",
+   "src": "model",
+   "loc": "TPS53353.lib: LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)",
+   "method": "model"
+  },
+  "model_ramp_bottom_mV": {
+   "typ": -7.0,
+   "cond": "internal ramp at the comparator, lower end",
+   "src": "model",
+   "loc": "TPS53353.lib: LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)",
+   "method": "model"
+  },
+  "model_en_threshold_V": {
+   "typ": 1.8,
+   "cond": "EN",
+   "src": "model",
+   "loc": "TPS53353.lib: if(V(EN)>1.8,1,0)",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RF to GND: 0 ohm 250 kHz, 187 kohm 300 kHz, 619 kohm 400 kHz; open 500 kHz; RF to VREG: 866 kohm 650 kHz, 309 kohm 750 kHz, 124 kohm 850 kHz, 0 ohm 970 kHz (typical)",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - I_ripple*ESR/2 - 0.6 V)/0.6 V*R2, R1 from V_OUT to VFB, R2 from VFB to ground, 1 to 20 kohm; the valley of the ripple is regulated",
+   "src": "ds",
+   "loc": "eq. 11",
+   "check": "V_OUT 1.2 V, no ripple, R2 10 kohm: R1 = 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_TRIP/(32*R_DS(on),low) + I_ripple/2, V_TRIP = R_TRIP*10 uA, at most 1.2 V",
+   "src": "ds",
+   "loc": "p. 16 eq. 1 and 2",
+   "check": "V_TRIP 1.2 V, 2.2 mohm: 1.2/(32*0.0022) = 17.0 A in the valley (computed); the low-side resistance rises with temperature like the TRIP current"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM387",
+   "kind": "spice",
+   "note": "TPS53353 PSpice transient model, TPS53353.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the resistor at TRIP; see current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "LSON-CLIP-22 (DQP), 6 x 5 mm, thermal pad",
+  "body_mm": [
+   6,
+   5,
+   1.5
+  ],
+  "pins": {
+   "1": "VFB",
+   "2": "EN",
+   "3": "PGOOD",
+   "4": "VBST",
+   "5": "N/C",
+   "6": "LL",
+   "7": "LL",
+   "8": "LL",
+   "9": "LL",
+   "10": "LL",
+   "11": "LL",
+   "12": "VIN",
+   "13": "VIN",
+   "14": "VIN",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "VIN",
+   "18": "VREG",
+   "19": "VDD",
+   "20": "MODE",
+   "21": "TRIP",
+   "22": "RF",
+   "23": "GND (pad)"
+  },
+  "src": "ds",
+  "loc": "p. 37-39, DQP drawings (images, read by eye): 0.85 x 0.28 mm lands, 0.5 mm pitch, 5.8 mm over the ends, pad 3.24 x 5.48 mm",
+  "lands_mm": [
+   [
+    "1",
+    -2.475,
+    -2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "2",
+    -2.475,
+    -2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "3",
+    -2.475,
+    -1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "4",
+    -2.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "5",
+    -2.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "6",
+    -2.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    "7",
+    -2.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "8",
+    -2.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "9",
+    -2.475,
+    1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "10",
+    -2.475,
+    2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "11",
+    -2.475,
+    2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "12",
+    2.475,
+    2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "13",
+    2.475,
+    2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "14",
+    2.475,
+    1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "15",
+    2.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "16",
+    2.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "17",
+    2.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    "18",
+    2.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "19",
+    2.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "20",
+    2.475,
+    -1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "21",
+    2.475,
+    -2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "22",
+    2.475,
+    -2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "23",
+    0,
+    0,
+    3.24,
+    5.48
+   ]
+  ]
+ }
+}

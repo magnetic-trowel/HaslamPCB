@@ -73,6 +73,9 @@ PACKAGE = {
  'DLC':('DLC0008B','VQFN-8 (DLC0008B)',[2,1.5,1],dual(8,1.3,.5,.6,.25),'0.6 0.25 1.3 0.5'),
  'RHL':('RHL0014A','VQFN-14 (RHL0014A)',[3.5,3.5,1],RHL,'0.6 0.24 3.3 0.5 2.05 1.5'),
  'RGX':('RGX0011A','VQFN-11 (RGX0011A)',[3,2,1],RGX,'0.6 0.25 2.4 0.5 2.8'),
+ 'DRL8':('DRL0008A','SOT-5X3-8 (DRL0008A)',[2.1,1.2,.6],dual(8,1.48,.5,.67,.3),'0.67 0.3 1.48 0.5'),
+ 'DDA8J':('DDA0008J','HSOIC-8 with pad (DDA0008J)',[4.9,3.9,1.7],dual(8,5.4,1.27,1.55,.6,pad=(2.95,4.9)),'1.55 0.6 5.4 1.27 2.95 4.9'),
+ 'RQF':('RQF0009A','VQFN-HR-9 (RQF0009A)',[2,1.5,1],[[1,-.925,-.5,.55,.25],[2,-.925,0,.55,.25],[3,-.925,.5,.55,.25],[4,-.25,.45,.25,1],[5,.925,.5,.55,.25],[6,.925,0,.55,.25],[7,.925,-.5,.55,.25],[8,.25,-.3,.25,1.3],[9,-.25,-.675,.25,.55]],'1.85 0.55 0.25 0.5 0.675 0.3 0.45 1.3 1'),
  'KTT':('KTT0005B','TO-263-5 (KTT0005B)',[10.16,8.64,4.57],KTT,''),
 }
 JEDEC = 'JEDEC board'
@@ -1411,6 +1414,149 @@ model_current_limit_negative_A|0.68|the sheet says 0.533|V_U21_V5 U21_LS_NEG_CUR
   output_setting=dict(expr='A resistor from VSET to ground, read once at start: V_OUT = 1.8 V + 0.1 V*n with n = 0 to 15 for 0, 0.909, 1.74, 2.87, 4.32, 6.04, 8.45, 11.5, 15.8, 21.5, 28.7, 38.3, 52.3, 71.5, 102, 267 kohm (1 %)',src='ds',loc='p. 13 Table 1',check='2.5 V is n = 7: 11.5 kohm')),
  gaps=[('reference_V','the output is set by a resistor code read at start; there is no feedback pin'),('on_time_min_ns','not in the data sheet')])
 
+F['tps631000'] = fam(
+ family='TPS631000',locked=['SLVMDV2'],
+ parts={'TPS631000DRLR':dict(pkg='DRL8',pins='VOUT LX2 LX1 VIN EN MODE GND FB',rows='')},
+ summary='1.6-5.5 V input synchronous buck-boost converter with four integrated 45/50/50/85 mohm switches, 3 A peak switch current, peak-current control at 2 MHz, power save mode, {out} 1.2-5.3 V, internal compensation',
+ rows='''vin_V|4|1.6//5.5|1|recommended operating conditions
+vout_V|4|1.2//5.3|1|recommended operating conditions
+vin_abs_max_V|4|-0.3//6|1|VIN, LX1, LX2, VOUT, EN, FB, MODE
+tj_max_C|4|-40//125|1|operating junction temperature
+tj_abs_max_C|4|-40//150|1|junction temperature
+theta_ja_K_W|4|/132.7/|1|JEDEC board
+theta_jc_top_K_W|4|/43.8/|1|JEDEC board
+theta_jb_K_W|4|/27.3/|1|JEDEC board
+reference_V|5|495/500/505|0.001|feedback pin
+clock_kHz|5|1.8/2/2.2|1000|switching frequency
+current_limit_A|5|2.6/3/3.35|1|Q1, VO 3.3 V, output sourcing current|type:peak (switch), pulse by pulse
+switch_high_side_mohm|5|/45/|1|Q1, VIN to LX1, VIN 3.8 V, VO 3.3 V
+switch_low_side_mohm|5|/50/|1|Q2, LX1 to ground
+switch_boost_low_side_mohm|5|/50/|1|Q3, LX2 to ground
+switch_boost_high_side_mohm|5|/85/|1|Q4, LX2 to VOUT
+quiescent_uA|5|/8/|1|into VOUT, VIN 2.2 V, VO 3.3 V, not switching|note:VIN takes 0.15 uA typ (6.1 max) more
+shutdown_uA|5|/0.5/0.9|1|EN 0 V, VIN 3.8 V, TJ 25 C
+uvlo_rising_V|5|1.5/1.55/1.599|1|VIN rising
+uvlo_falling_V|5|1.4/1.45/1.499|1|VIN falling, during start-up
+en_high_V|5|0.77/0.98/1.2|1|rising threshold of EN and MODE
+en_low_V|5|0.5/0.66/0.76|1|falling threshold of EN and MODE
+pfm_entry_mA|5|/145/|1|load current at which the power save mode starts, load falling
+soft_start_ms|5|6.42/7.55/8.68|1|ramp of the output voltage
+output_ovp_V|5|5.55/5.75/5.95|1|rising threshold
+inductor_uH|4|0.7/1/1.3|1|recommended operating conditions
+cout_min_uF|4|10.4/16.9/330|1|effective, VO 1.2 to 3.6 V; 7.95 uF min from 3.6 to 5.3 V''',
+ equations=dict(clock_setting=dict(expr='Fixed internal oscillator, 1.8 to 2.2 MHz, 2 typ; no setting pin',src='ds',loc='p. 5 switching frequency',method='table'),
+  output_setting=dict(expr='V_OUT = 0.5 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground',src='ds',loc='eq. 1, eq. 4 and table 7-5',check=check_top(.5,3.3,91)+'; the table of the sheet has 511 kohm')),
+ gaps=[('on_time_min_ns','not in the data sheet')])
+F['tps5450'] = fam(
+ family='TPS5450',
+ parts={'TPS5450DDAR':dict(pkg='DDA8J',pins='BOOT NC NC VSENSE ENA GND VIN PH EP',rows='')},
+ summary='5.5-36 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 110 mohm switch, 500 kHz fixed frequency, voltage-mode control with input feed-forward and internal type III compensation, {out}',
+ rows='''vin_V|4|5.5//36|1|recommended operating conditions
+vin_abs_max_V|4|-0.3//40|1|VIN
+iout_max_A|6|0//5|1|test range of the reference
+tj_max_C|4|-40//125|1|recommended operating conditions
+tj_abs_max_C|4|-40//150|1|junction temperature
+theta_ja_K_W|4|/42.3/|1|standard board; 30 on the custom board of note 4
+theta_jc_top_K_W|4|/46.4/|1|JEDEC board
+theta_jb_K_W|4|/20.8/|1|JEDEC board
+theta_jc_bot_K_W|4|/0.8/|1|JEDEC board
+reference_V|6|1.196/1.221/1.245|1|0 to 5 A, over temperature; 1.202 to 1.239 V at 25 C
+clock_kHz|6|400/500/600|1|free-running
+on_time_min_ns|6|/150/200|1|minimum controllable on time
+duty_max_pct|6|87/89/|1|maximum duty cycle
+current_limit_A|6|6.0/7.5/9.0|1|over temperature|type:peak (switch), hiccup after it
+hiccup_ms|6|13/16/20|1|current limit hiccup time
+switch_high_side_mohm|6|/110/230|1|VIN 10 to 36 V; 150 typ at 5.5 V
+quiescent_uA|6|/3/4.4|1000|VSENSE 2 V, not switching
+shutdown_uA|6|/18/50|1|ENA 0 V
+uvlo_rising_V|6|/5.3/5.5|1|start threshold; hysteresis 0.33 V
+en_high_V|6|//1.3|1|start threshold
+en_low_V|6|0.5//|1|stop threshold
+soft_start_ms|6|6.6/8/10|1|internal, 0 to 100 %
+tsd_C|6|135/162/|1|thermal shutdown
+comp_fp0_Hz|17|/2165/|1|integrator of the internal type III network, eq. 15
+comp_fz1_Hz|17|/2170/|1|first zero, eq. 15
+comp_fz2_Hz|17|/2590/|1|second zero, eq. 15
+comp_fp1_Hz|17|/24/|1000|first pole, eq. 15
+comp_fp2_Hz|17|/54/|1000|second pole, eq. 15
+comp_fp3_Hz|17|/440/|1000|third pole, eq. 15''',
+ equations=dict(clock_setting=dict(expr='Fixed internal oscillator, 500 kHz typ, 400 to 600 kHz; no setting pin',src='ds',loc='p. 6 oscillator',method='table'),
+  output_setting=dict(expr='V_OUT = 1.221 V*(1 + R1/R2), R1 = 10 kohm from V_OUT to VSENSE, R2 from VSENSE to ground',src='ds',loc='p. 13 output voltage setpoint, eq. 2',check='V_OUT 5 V, R1 10 kohm: R2 = 3.23 kohm (computed); the text takes 3.16 kohm')),
+ gaps=[('spice_model','the product page offers no model of this part'),('model_values','the product page offers no model of this part')])
+F['tps566231'] = fam(
+ family='TPS566231, TPS566238 (forced PWM), P versions with power good in place of the soft-start pin, one data sheet',locked=['SLUM729','SLUM730','SLUM773'],
+ parts={'TPS566231RQFR':dict(pkg='RQF',pins='VCC FB EN PGND VIN VIN BST SW SS',mode='pulse skipping at light load',rows='quiescent_uA|5|25/50/75|1|EN 5 V, not switching, no load\nsoft_start_current_uA|6|5/6.5/8.5|1|out of SS'),
+  'TPS566231PRQFR':dict(pkg='RQF',pins='VCC FB EN PGND VIN VIN BST SW PG',mode='pulse skipping at light load, power good',rows='quiescent_uA|5|25/50/75|1|EN 5 V, not switching, no load\nsoft_start_ms|6|0.93/1.9/2.9|1|internal'),
+  'TPS566238PRQFR':dict(pkg='RQF',pins='VCC FB EN PGND VIN VIN BST SW PG',mode='forced PWM at light load, power good',rows='quiescent_uA|5|275/375/475|1|EN 5 V, not switching, no load\nsoft_start_ms|6|0.93/1.9/2.9|1|internal')},
+ summary='3-18 V input, 6 A synchronous step-down converter with integrated 20.8/10.6 mohm switches, D-CAP3 constant on-time control at 600 kHz, {mode}, {out}',
+ rows='''vin_V|4|3//18|1|recommended operating conditions
+vin_abs_max_V|4|-0.3//20|1|VIN
+iout_max_A|4|0//6|1|recommended operating conditions
+tj_max_C|4|-40//125|1|recommended operating conditions
+tj_abs_max_C|4|-40//150|1|junction temperature
+theta_ja_K_W|5|/89.6/|1|JEDEC board; 44 on the maker's evaluation board
+theta_jc_top_K_W|5|/72.2/|1|JEDEC board
+theta_jb_K_W|5|/25/|1|JEDEC board
+shutdown_uA|5|/3.2/5|1|EN 0 V
+uvlo_rising_V|5|2.62/2.74/2.86|1|VIN rising
+uvlo_falling_V|5|2.44/2.54/2.64|1|VIN falling
+reference_V|5|591/600/609|0.001|TJ -40 to 125 C; 594 to 606 mV at 25 C
+switch_high_side_mohm|5|/20.8/|1|VIN 5 V and up, TJ 25 C; 25.8 at 3 V
+switch_low_side_mohm|5|/10.6/|1|VIN 5 V and up, TJ 25 C; 13 at 3 V
+current_limit_A|5|6.1/7.4/8.9|1|over temperature|type:valley (low-side switch)
+current_limit_negative_A|5|2/3.4/5.3|1|magnitude
+clock_kHz|5|/600/|1|VOUT 1.0 V, TJ 25 C, continuous conduction
+on_time_min_ns|5|/50/90|1|by design, TJ 25 C
+off_time_min_ns|5|//100|1|VFB 0.5 V, by design
+en_high_V|6|1.13/1.19/1.25|1|EN rising
+en_low_V|6|1.01/1.08/1.16|1|EN falling
+en_pullup_uA|6|/2/|1|EN 1.0 V
+lx_discharge_ohm|6|/114/|1|EN 0 V, output 0.5 V
+vcc_V|5|4.7/5/5.2|1|VIN 12 V
+tsd_C|6|/160/|1|by design''',
+ equations=dict(clock_setting=dict(expr='Fixed 600 kHz (adaptive on time, D-CAP3); no setting pin',src='ds',loc='p. 5 switching frequency',method='table'),
+  output_setting=dict(expr='V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER), R_UPPER from V_OUT to FB, R_LOWER from FB to ground',src='ds',loc='p. 16 eq. 4',check=check_top(.6,3.3,10,'R_UPPER','R_LOWER'))))
+F['tps53353'] = fam(
+ family='TPS53353',lib='SLUM387',lib_title='TPS53353 PSpice transient model',
+ parts={'TPS53353DQPR':dict(pkg=None,pkgname='LSON-CLIP-22 (DQP), 6 x 5 mm, thermal pad',body=[6,5,1.5],lands=dual(22,4.95,.5,.85,.28,pad=(3.24,5.48)),landsloc='p. 37-39, DQP drawings (images, read by eye): 0.85 x 0.28 mm lands, 0.5 mm pitch, 5.8 mm over the ends, pad 3.24 x 5.48 mm',
+  pins='VFB;EN;PGOOD;VBST;N/C;LL;LL;LL;LL;LL;LL;VIN;VIN;VIN;VIN;VIN;VIN;VREG;VDD;MODE;TRIP;RF;GND (pad)',rows='')},
+ summary='1.5-15 V input (4.5-25 V control supply), 20 A synchronous step-down converter with integrated 5.5/2.2 mohm switches, D-CAP adaptive on-time control at 250-970 kHz, pulse skipping or forced continuous conduction, {out}',
+ rows='''vin_V|4|1.5//15|1|recommended operating conditions, power input
+vdd_V|4|4.5//25|1|recommended operating conditions, control supply
+vin_abs_max_V|4|-0.3//25|1|VIN
+tj_max_C|4|-40//125|1|recommended operating conditions
+tj_abs_max_C|4|-40//150|1|junction temperature
+theta_ja_K_W|5|/27.2/|1|JEDEC board
+theta_jc_top_K_W|5|/17.1/|1|JEDEC board
+theta_jb_K_W|5|/5.9/|1|JEDEC board
+theta_jc_bot_K_W|5|/1.2/|1|JEDEC board
+quiescent_uA|5|/420/590|1|into VDD, EN 5 V, VFB 0.630 V, no load, TA 25 C
+shutdown_uA|5|//10|1|into VDD, EN 0 V, TA 25 C
+reference_V|5|0.594/0.6/0.606|1|TA -40 to 85 C; 0.597 to 0.603 V at 25 C
+vreg_V|5|4.77/5/5.36|1|0 to 30 mA
+off_time_min_ns|5|150/260/400|1|TA 25 C
+on_time_min_ns|5|/35/|1|VIN 17 V, VOUT 0.6 V, 39 kohm at RF, by design
+switch_high_side_mohm|6|/5.5/|1|TA 25 C
+switch_low_side_mohm|6|/2.2/|1|TA 25 C; also the current sense
+clock_kHz|6|450/500/550|1|RF open; 250 (0 ohm to GND) to 970 kHz (0 ohm to VREG), see clock_setting
+trip_current_uA|6|9.4/10/10.6|1|out of TRIP, 25 C; +4700 ppm/C
+trip_range_V|6|0.4//1.2|1|voltage at TRIP
+ocl_threshold_mV|6|32/37.5/43|1|valley, across the low-side switch, TRIP 1.2 V; 12.5 typ at 0.4 V
+en_high_V|6|1.8//|1|enabled
+en_low_V|6|//0.6|1|disabled
+zero_cross_adjust_mV|6|3//15|1|range of the automatic zero crossing adjustment''',
+ model='''model_reference_V|0.6|reference|.PARAM  vref=0.6
+model_switch_high_side_mohm|5|high-side switch|ron:_U8_S1=5m
+model_switch_low_side_mohm|1.5|low-side switch|ron:_U8_S2=1.5m
+model_ramp_top_mV|3.5|internal ramp at the comparator, upper end|LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)
+model_ramp_bottom_mV|-7|internal ramp at the comparator, lower end|LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)
+model_en_threshold_V|1.8|EN|if(V(EN)>1.8,1,0)''',
+ equations=dict(clock_setting=dict(expr='RF to GND: 0 ohm 250 kHz, 187 kohm 300 kHz, 619 kohm 400 kHz; open 500 kHz; RF to VREG: 866 kohm 650 kHz, 309 kohm 750 kHz, 124 kohm 850 kHz, 0 ohm 970 kHz (typical)',src='ds',loc='p. 6 switching frequency',method='table'),
+  output_setting=dict(expr='R1 = (V_OUT - I_ripple*ESR/2 - 0.6 V)/0.6 V*R2, R1 from V_OUT to VFB, R2 from VFB to ground, 1 to 20 kohm; the valley of the ripple is regulated',src='ds',loc='eq. 11',check='V_OUT 1.2 V, no ripple, R2 10 kohm: R1 = 10 kohm (computed)'),
+  current_limit_setting=dict(expr='I_OCP = V_TRIP/(32*R_DS(on),low) + I_ripple/2, V_TRIP = R_TRIP*10 uA, at most 1.2 V',src='ds',loc='p. 16 eq. 1 and 2',check='V_TRIP 1.2 V, 2.2 mohm: 1.2/(32*0.0022) = 17.0 A in the valley (computed); the low-side resistance rises with temperature like the TRIP current')),
+ gaps=[('current_limit_A','set by the resistor at TRIP; see current_limit_setting')])
+
+
 
 def squash(s):
     return re.sub(r'\s+','',s).lower()
@@ -1537,8 +1683,11 @@ def record(mpn,cache):
         if drawing=='KTT0005B':
             package['pins']['TAB'] = 'GROUND'
     else:
-        package = dict(name=p['pkgname'],body_mm=p['body'],pins={str(i+1):x for i,x in enumerate(pins)},src='ds',loc='pin functions table')
-        gaps.append(dict(key='package.lands_mm',reason=p.get('nolands',f.get('nolands'))))
+        package = dict(name=p['pkgname'],body_mm=p['body'],pins={str(i+1):x for i,x in enumerate(pins)},src='ds',loc=p.get('landsloc','pin functions table'))
+        if 'lands' in p:
+            package['lands_mm'] = p['lands']
+        else:
+            gaps.append(dict(key='package.lands_mm',reason=p.get('nolands',f.get('nolands'))))
     out = f"{p['vout']:g} V fixed output" if 'vout' in p else 'adjustable output'
     summary = f"{mpn.split('/')[0]}: "+f['summary'].format(out=out,mode=p.get('mode',''),f=p.get('f',''),r=p.get('r',''),m=p.get('m',''))+f", {package['name']}."
     notes += f.get('notes',[])+([p['note']] if 'note' in p else [])
