@@ -12,6 +12,7 @@ compared as letters and digits only. A name is matched to a record in one of two
 - family: the record's stem starts with the name, which must itself look like a part number (`1N4007` for
   1N4007G, `SI2302` for Si2302DDS). The board did not say which variant it uses, so this is weaker.
 
+The board's reference letter gives the class, so `mosfet` counts every transistor, bipolar ones included.
 A capacitor with a value matches a record of the same capacitance and case size. --summary prints only,
 per class, how many (project, part name) pairs have a record; --parts reads the records of another
 checkout, for a before and after.
@@ -53,16 +54,27 @@ def stem(mpn):
     return plain(s)
 
 
+BIPOLAR = set()          # MPNs of the bipolar records read by main
 PARTLIKE = re.compile(r'(?=.*[A-Z])[A-Z0-9]*\d{3}[A-Z0-9]*|[A-Z]{2}\d{2}')
+
+
+# What may follow a transistor's type number for it to be the same chip in the same package: BC847BS is a dual, BC847BW is SC-70
+SAME = re.compile(r'(L|LT\d\w*|T[13]G?|G|TR\w*|TA\w*|TF\w*|TP|BU|RL\w*|ZL\w*|SOT23\w*|E6327\w*|[NP][NP][NP])?$')
+
+
+def joined(name,mpn):
+    """Whether the MPN goes on after that name with a separator: BC817 and BC817-25LT1G."""
+    m = re.match(r'\W*'.join(map(re.escape,name)),mpn.upper())
+    return bool(m) and not mpn[m.end():][:1].isalnum()
 
 
 def matches(name,records):
     """[(mpn, how)] of the records a plain name stands for; exact ones alone when there are any."""
     n = name.lstrip('#')
-    exact = [m for s,m in records if len(s)>3 and n.startswith(s) and not n[len(s):][:1].isdigit()]
+    exact = [m for s,m in records if len(s)>3 and n.startswith(s) and not n[len(s):][:1].isdigit() and (m not in BIPOLAR or SAME.match(n[len(s):]))]
     if exact:
         return [(m,'exact') for m in exact]
-    return [(m,'family') for s,m in records if len(n)>3 and PARTLIKE.fullmatch(n) and s.startswith(n) and not (n[-1].isdigit() and s[len(n):][:1].isdigit())]
+    return [(m,'family') for s,m in records if len(n)>3 and PARTLIKE.fullmatch(n) and s.startswith(n) and not (n[-1].isdigit() and s[len(n):][:1].isdigit() and not joined(n,m))]
 
 
 def main(argv=None):
@@ -81,7 +93,9 @@ def main(argv=None):
             c,size = r['params'].get('capacitance_uF',{}).get('typ'),SIZE.search(r['package']['name']) or CASE.search(r['package']['name'])
             if c and size:
                 sized[f"{farads(f'{c*1e6:.0f}pF')} {size[1]}"].append(r['mpn'])
-        stems['chip' if r['class'] in ('controller','regulator') else r['class']].append((stem(r['mpn']),r['mpn']))
+        if r['class']=='bjt':
+            BIPOLAR.add(r['mpn'])
+        stems[{'controller':'chip','regulator':'chip','bjt':'mosfet'}.get(r['class'],r['class'])].append((stem(r['mpn']),r['mpn']))
     projects,boards = defaultdict(set),defaultdict(set)
     names = defaultdict(lambda:defaultdict(int))
     for line in a.census.open():

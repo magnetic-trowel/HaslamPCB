@@ -18,7 +18,7 @@ import sys
 
 SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'parts'
-CLASSES = ('controller','regulator','inductor','capacitor','mosfet','diode')
+CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','diode')
 UNITS = {'V','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
@@ -34,8 +34,9 @@ DISTRIBUTORS = {'JLCPCB','LCSC','other'}
 STOCK_LIBRARIES = {'basic','preferred','extended','none'}
 TOP = {'schema','mpn','manufacturer','class','polarity','status','summary','family','variants','sources','package',
        'params','curves','loss_model','equations','models','gaps','notes','stock'}
-# MOSFET channel type. Every other MOSFET number is a magnitude: a P-channel record stores
-# VDS, VGS, ID, threshold and charge as positive values, and `polarity` alone carries the sign.
+# MOSFET channel type, or N for an NPN and P for a PNP transistor. Every other number of these classes is a
+# magnitude: a P-channel record stores VDS, VGS, ID, threshold and charge as positive values, a PNP record its
+# VCE, VBE and IC, and `polarity` alone carries the sign.
 POLARITIES = ('N','P')
 MAGNITUDES = ('vds_max_','vgs_th_','rds_on_','qg_','qgs_','qgd_','qoss_','qrr_','body_diode_vf_','ciss_','coss_','crss_')
 # Facts the converter and buck models consume. Each must be present or be named in
@@ -58,6 +59,10 @@ REQUIRED = {
     'mosfet': ['vds_max_V','vgs_max_V','vgs_th_V','rds_on_mohm','qg_nC','qgs_nC','qgd_nC',
                'qoss_nC','qrr_nC','rg_ohm','body_diode_vf_V','tj_max_C','theta_jc_K_W',
                'rds_on_vs_temperature','capacitance_vs_vds'],
+    # A bipolar transistor. hfe_ratio holds at hfe_at_A, vce_sat_V at vce_sat_at_A with IC/IB = vce_sat_beta_ratio.
+    'bjt': ['vceo_max_V','vebo_max_V','ic_max_A','pd_W','hfe_ratio','hfe_at_A','vce_sat_V','vce_sat_at_A','vce_sat_beta_ratio',
+            'vbe_on_V','ft_MHz','cob_pF','cib_pF','storage_time_ns','fall_time_ns','tj_max_C','theta_ja_K_W',
+            'hfe_vs_ic','vce_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb'],
     'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
               'vf_vs_if','ir_vs_vr','cj_vs_vr'],
 }
@@ -108,8 +113,16 @@ def check(record,path=None):
                     need(name not in ('vds_V','vgs_V','id_A','vsd_V','coss_pF','ciss_pF','crss_pF','gate_charge_nC')
                          or signless([q[axis] for q in c['points'] if isinstance(q,list) and len(q)==2 and number(q[axis])]),
                          f'curves.{k}: {name} is a magnitude')
+    elif kind=='bjt':
+        need(record.get('polarity') in POLARITIES,'polarity: "N" (NPN) or "P" (PNP)')
+        for k,p in (record.get('params') or {}).items():
+            need(k.startswith('tj_') or not isinstance(p,dict) or all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
+                 f'params.{k}: transistor values are magnitudes; polarity carries the sign')
+        for k,c in (record.get('curves') or {}).items():
+            if isinstance(c,dict) and isinstance(c.get('points'),list):
+                need(signless([v for q in c['points'] if isinstance(q,list) for v in q if number(v)]),f'curves.{k}: transistor values are magnitudes')
     else:
-        need('polarity' not in record,'polarity belongs to the mosfet class')
+        need('polarity' not in record,'polarity belongs to the mosfet and bjt classes')
     need(record.get('status')=='research record','status must be "research record"')
     if path is not None and isinstance(record.get('mpn'),str):
         need(Path(path).name==filename(record['mpn']),'file name must be '+filename(record['mpn']))
@@ -284,6 +297,8 @@ INDEX_COLUMNS = {
                   ('ESR 500 kHz mΩ','esr_500kHz_mohm'),('ESL nH','esl_nH')],
     'mosfet': [('ch','polarity'),('VDS V','vds_max_V'),('Rds mΩ','rds_on_mohm'),('Rds 10 V mΩ','rds_on_10V_mohm'),
                ('Qg nC','qg_nC'),('Qgd nC','qgd_nC'),('Qoss nC','qoss_nC'),('Qrr nC','qrr_nC')],
+    'bjt': [('type','polarity'),('VCEO V','vceo_max_V'),('IC A','ic_max_A'),('hFE','hfe_ratio'),('at A','hfe_at_A'),
+            ('VCE(sat) V','vce_sat_V'),('at A','vce_sat_at_A'),('fT MHz','ft_MHz'),('Cob pF','cob_pF')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
 
@@ -317,7 +332,7 @@ INDEX_HEAD = """<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 # Converter parts index: every research record with its key ratings and JLCPCB tier
 
 Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, Schottky diode list
 
 - Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
@@ -343,7 +358,7 @@ def index(recs):
         if not rows:
             continue
         cols = INDEX_COLUMNS[kind]
-        out += [f"### {dict(mosfet='MOSFET').get(kind,kind.capitalize())}s ({len(rows)})",'',
+        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor').get(kind,kind.capitalize())}s ({len(rows)})",'',
                 '| MPN | Maker | Package | '+('type | ' if kind=='controller' else '')+' | '.join(c for c,_ in cols)+
                 ' | JLC | req | models |',
                 '|'+'---|'*(len(cols)+6+(kind=='controller'))]
@@ -353,7 +368,7 @@ def index(recs):
             jlc = next((s for s in r.get('stock',[]) if s.get('distributor')=='JLCPCB'),None)
             tier = '' if jlc is None else ('none' if jlc['library']=='none' else f"{jlc['library']} {jlc['part']}")
             pkg = re.split(r' \(|,',str((r.get('package') or {}).get('name','')))[0][:28]
-            vals = [r['polarity'] if k=='polarity' else cell(r.get('params',{}).get(k)) for _,k in cols]
+            vals = [r['polarity']+('PN' if r['polarity']=='N' else 'NP')*(kind=='bjt') if k=='polarity' else cell(r.get('params',{}).get(k)) for _,k in cols]
             typ = topology(r.get('summary',''))+' | ' if kind=='controller' else ''
             out.append('| `'+r['mpn']+'` | '+r['manufacturer'].split(' (')[0]+' | '+pkg.replace('|','/')+' | '+typ+
                        ' | '.join(vals)+f" | {tier} | {sum(k not in declared for k in req)}/{len(req)} | "+

@@ -4,7 +4,7 @@
 # Converter parts index: every research record with its key ratings and JLCPCB tier
 
 Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, Schottky diode list
 
 - Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
@@ -846,6 +846,77 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCE6005AS` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | N | ≤60 | –/32/45 | –/26/35 | 13.7 | 5.2 | 4.15 |  | extended C126151 | 12/15 | 1 |
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
+
+### Bipolar transistors (66)
+
+| MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `2N3903` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 19/21 | 0 |
+| `2N3904` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
+| `2N3906` | onsemi | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
+| `BC546B` | onsemi | TO-92 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
+| `BC547A` | onsemi | TO-92 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
+| `BC547B` | onsemi | TO-92 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 1 |
+| `BC547C` | onsemi | TO-92 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
+| `BC548B` | onsemi | TO-92 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
+| `BC548C` | onsemi | TO-92 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | –/0.09/0.25 | 0.01 | 150/300/– | –/1.7/4.5 |  | 18/21 | 0 |
+| `BC556B` | onsemi | TO-92 | PNP | ≤65 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 280 | –/3/6 |  | 17/21 | 0 |
+| `BC557A` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 120/170/220 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
+| `BC557B` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
+| `BC557C` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
+| `BC558B` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 360 | –/3/6 |  | 17/21 | 0 |
+| `BC807-16LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
+| `BC807-25LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
+| `BC807-40LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
+| `BC817-16LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 0 |
+| `BC817-25LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 1 |
+| `BC817-40LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 0 |
+| `BC846ALT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC846BDW1T1G` | onsemi | SC-88 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC846BLT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC847ALT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC847BDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 1 |
+| `BC847BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC847CDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC847CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC848ALT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC848BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC848CDW1T1G` | onsemi | SC-88 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC848CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC849BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC849CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC850BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC850CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC856ALT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC856BDW1T1G` | onsemi | SC-88 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC856BLT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC857ALT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC857BDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 1 |
+| `BC857BLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC857CDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC857CLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC858ALT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC858BLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `BC858CDW1T1G` | onsemi | SC-88 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC858CLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
+| `MBT3904DW1T1G` | onsemi | SC-88 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 0 |
+| `MMBT2222ALT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 20/21 | 1 |
+| `MMBT2222LT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 18/21 | 0 |
+| `MMBT2907ALT1G` | onsemi | SOT-23-3 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 20/21 | 1 |
+| `MMBT3904LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 20/21 | 1 |
+| `MMBT3906LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 20/21 | 1 |
+| `MMBT4401LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 20/21 | 1 |
+| `MMBT4403LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8.5 |  | 20/21 | 1 |
+| `MMBT5401LT1G` | onsemi | SOT-23-3 | PNP | ≤150 | ≤0.5 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 17/21 | 1 |
+| `MMBT5550LT1G` | onsemi | SOT-23-3 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 0 |
+| `MMBT5551LT1G` | onsemi | SOT-23-3 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 1 |
+| `P2N2222A` | onsemi | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 18/21 | 0 |
+| `TIP120` | onsemi | TO-220-3 | NPN | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 1 |
+| `TIP121` | onsemi | TO-220-3 | NPN | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
+| `TIP122` | onsemi | TO-220-3 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
+| `TIP125` | onsemi | TO-220-3 | PNP | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
+| `TIP126` | onsemi | TO-220-3 | PNP | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
+| `TIP127` | onsemi | TO-220-3 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
 
 ### Diodes (85)
 

@@ -1,25 +1,26 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Converter parts library: sourced research records for switching regulators, linear regulators, inductors, capacitors, MOSFETs and diodes
+# Converter parts library: sourced research records for switching regulators, linear regulators, inductors, capacitors, MOSFETs, bipolar transistors and diodes
 
 Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`), what each class must supply, and the records collected so far. Not here: how the solvers use part data -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md); review findings that motivated several records -> [converter-synthesis-audit](converter-synthesis-audit.md).
-Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps, linear regulator, LDO, dropout voltage, ground current, PSRR, ripple rejection
+Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps, linear regulator, LDO, dropout voltage, ground current, PSRR, ripple rejection, bipolar transistor, BJT, NPN, PNP, Darlington, hFE, VCE(sat), Gummel-Poon
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values), 16 TI NexFETs from 20 to 100 V (three of them P-channel), and three TI bucks for 60 to 100 V inputs (`LM5164DDAR`, `LMR36015ARNXR`, `TPS54360BDDAR`).
 - Fourth round, same branch: parts that the corpus boards name most, plus their families. `corpus_coverage.py` counts them; the share of (project, part name) pairs with a record went from 2 to 31 % for MOSFETs, 7 to 41 % for diodes, 59 to 86 % for capacitors, 1 to 4 % for inductors and 1 to 2 % for chips.
 - Fifth round, 2026-12-23, same branch: the class `regulator` with 132 linear regulators of 31 families, chosen by corpus frequency. Chip coverage went from 2 to 9 % of (project, part name) pairs.
+- Sixth round, 2026-12-23, same branch: the class `bjt` with 66 onsemi bipolar transistors, chosen by corpus frequency. Transistor coverage (MOSFET and bipolar together) went from 31 to 50 % of (project, part name) pairs.
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
 
-One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `diode`.
+One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`.
 
 | Field | Content |
 |---|---|
 | `schema`, `status` | `haslam.part/1`; always `research record` |
 | `mpn`, `manufacturer`, `class`, `summary`, `family`, `variants` | identity; `variants` lists ordering codes the facts also cover |
-| `polarity` | MOSFETs only, required: `N` or `P`. It alone carries the sign: every other MOSFET number is a magnitude, also where a P-channel data sheet prints negatives; `partlib.check` refuses a negative one |
+| `polarity` | MOSFETs and bipolar transistors only, required: `N` or `P` (NPN or PNP). It alone carries the sign: every other number of such a record is a magnitude, also where a P-channel or PNP data sheet prints negatives; `partlib.check` refuses a negative one |
 | `sources[]` | `id`, `kind` (datasheet, model, web, characterization, application-note, errata, other), `url` (https), `revision` as printed, `retrieved` date, `sha256` of the fetched bytes |
 | `params{name_unit}` | `{min, typ, max}` as published, `cond` (test conditions), `src`, `loc`; optional `type` (peak, valley, ...), `method`, `note`, `uncertainty` |
 | `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
@@ -55,6 +56,7 @@ Curve methods:
 | inductor | `inductance_uH`, `dcr_mohm`, `isat_A`, `irms_A`, `srf_MHz`, `temperature_max_C`, `inductance_vs_current`, `loss_model` |
 | capacitor | `capacitance_uF`, `rated_V`, `temperature_max_C`, `esl_nH`, `capacitance_vs_dc_bias`, `esr_vs_frequency`, `impedance_vs_frequency`, `capacitance_vs_temperature` |
 | mosfet | `vds_max_V`, `vgs_max_V`, `vgs_th_V`, `rds_on_mohm`, `qg_nC`, `qgs_nC`, `qgd_nC`, `qoss_nC`, `qrr_nC`, `rg_ohm`, `body_diode_vf_V`, `tj_max_C`, `theta_jc_K_W`, `rds_on_vs_temperature`, `capacitance_vs_vds` |
+| bjt | `vceo_max_V`, `vebo_max_V`, `ic_max_A`, `pd_W`, `hfe_ratio` (with `hfe_at_A`), `vce_sat_V` (with `vce_sat_at_A`, `vce_sat_beta_ratio`), `vbe_on_V`, `ft_MHz`, `cob_pF`, `cib_pF`, `storage_time_ns`, `fall_time_ns`, `tj_max_C`, `theta_ja_K_W`, `hfe_vs_ic`, `vce_sat_vs_ic`, `vbe_on_vs_ic`, `cob_vs_vcb` |
 | diode | `vrrm_V`, `if_avg_A`, `ifsm_A`, `vf_V`, `ir_uA`, `cj_pF`, `tj_max_C`, `theta_K_W`, `vf_vs_if`, `ir_vs_vr`, `cj_vs_vr` |
 
 Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
@@ -75,6 +77,8 @@ It prints each schema problem and each required fact that is neither given nor d
 
 `python regulator.py MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` gives the static operating point of a linear regulator record: output limits, dropout, ground current, dissipation, junction temperature and flags. `regulator.psrr_dB(record, f)` gives its ripple rejection. `python -m unittest test_regulator` checks both and evaluates every regulator record.
 
+`python -m unittest test_bjt` checks the bipolar model evaluator `spicebjt.py` (against ngspice when `NGSPICE` names it) and the bipolar records.
+
 Generators (each reads cached downloads and refuses a part whose figures and tables cannot be read):
 
 | Script | Records |
@@ -84,6 +88,7 @@ Generators (each reads cached downloads and refuses a part whose figures and tab
 | `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
+| `partgen_bjt.py` | onsemi bipolar transistors from data-sheet tables, vector figures and the maker's models |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 
 `figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids.
@@ -168,6 +173,17 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - Table Qoss of the NexFETs stays above both the figure integral and the model for 40 to 100 V parts (table / figure / model, nC): `CSD18504Q5A` 21 / 16.6 / 16.6, `CSD18534Q5A` 19 / 14.6 / 14.2, `CSD18543Q3A` 24 / 15 / 15, `CSD19532Q5B` 128 / 75.6 / 75.6, `CSD19533Q5A` 75 / 39.9 / 41, `CSD19538Q3A` 12.3 / 6.8 / 5.5; the exception is `CSD18510Q5B` 35 / 35.5 / 47.6. Figure and model are probably the same measurement, so their agreement does not settle it. The solver uses the table (the larger loss).
 - Alpha & Omega publishes no SPICE models. Its Miller plateaus (3.3–4.0 V) and Qoss (8.5–20 nC) differ from the CSD17577 constants in `buck/real8c.py` (finding 13). `AON7264E` Qrr is 65 nC, and `AO3400A` VGS max is ±12 V.
 - NCE, Winsok, HUAYI and the other Chinese makers publish no SPICE model, and only `NCEP3065QU` prints a land pattern. Their capacitance tables often disagree with their own figures: Crss 15.3 vs 39 pF (`NCEP3040Q`), 164.4 vs 88 pF (`NCE3020Q`), 15.5 vs 51 pF (`NCEP3065QU`), Coss 220 vs 521 pF (`WSD4070DN33`), Crss 10.2 vs about 64 pF (`HYG025N06LS1C2`, 200 kHz vs 1 MHz). Records keep the table value and note the figure; Qoss comes from the figure.
+
+### Bipolar transistors
+
+- A sheet gives hFE at several currents: `hfe_ratio` is the row with the main limits, `hfe_at_A` its current, and `hfe_vs_ic` the shape. Where a sheet prints normalized gain (27 records), `hfe_vs_ic` is a gap and `hfe_normalized_vs_ic` a fraction: multiply it by the table value at the current where it is 1.
+- VCE(sat) holds only at its `vce_sat_beta_ratio` (IC/IB, usually 10 or 20). A base drive sized from hFE instead does not saturate the transistor.
+- Storage and fall time are a gap where the sheet prints none (45 of 66 records, among them every BC8xx and TIP12x).
+- Models: `spicebjt.py` evaluates the maker's Gummel-Poon cards: hFE, VBE, VCE(sat), VBE(sat) and depletion capacitance, stored as `*_model` curves of 15 parts. It agrees with ngspice within 0.1 mV and 0.1 % of the current (`test_bjt.py`). Records keep the evaluated curves, six key parameters and the link; the card itself is licensed and is not copied.
+- Model hFE at the table's test point is inside the limits for all 15. Model capacitance can be far off: `MMBT4401LT1G` Cob up to +357 % and Cib −58 %, `BC857BDW1T1G` Cib −94 %. Use the curve there.
+- `TIP120`…`TIP127` are Darlingtons with base-emitter resistors; the model of `TIP120` is a subcircuit of two cards, solved as such. Below about 10 mA the resistors take most of the base current.
+- Printed figures with faulty axes: the capacitance axis of `BC856`…`BC858` is off its grid at the bottom (±5 % stated), and the current axis of `2N3906` Figure 15 is mislabelled below 10 mA (recorded from 10 mA up).
+- A name with another suffix is another part: `BC847BS` is a dual and `BC847BW` is SC-70. `corpus_coverage.py` does not count them for `BC847BLT1G`.
 
 ### Diodes
 
@@ -276,8 +292,9 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 - The solver reads MOSFET records only (`switches=`, from Python; no request field or command-line option). `stage15.synthesize` still takes its L, DCR, C and ESR choices from constants, and `buck/caps5.py` and `catalog13.json` keep their own copies of curves. Wiring `partlib` into `stage15` and `caps5` (L(I), C(V), ESR(f), diode VF line, land sizes) is the next step.
 - TDK curves for the two in-use capacitors remain unverified read-offs; they need TDK's characteristic data or SEAT models.
 - Qrr is unpublished for every Schottky record. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the AOS, NCE, Winsok, Toshiba and Nexperia MOSFETs and most MPS and Chinese controllers.
+- No solver uses the `bjt` records yet.
 - No solver uses the `regulator` records yet; `regulator.py` is static only (no loop, no transient response).
-- Common corpus parts the library cannot hold: it has no class for bipolar transistors (`MMBT3904`), TVS and ESD arrays (`PRTR5V0U2X`), ferrite beads or LEDs. Most corpus inductors name only a value (`10UH`), which no record can match.
+- Common corpus parts the library cannot hold: it has no class for TVS and ESD arrays (`PRTR5V0U2X`), ferrite beads or LEDs. Most corpus inductors name only a value (`10UH`), which no record can match.
 - Schema limits the records work around (each noted where it applies): no rated-vs-typical field (Sunlord "Max." columns are stored as `isat_rated_A`, `irms_rated_A`); no clone or second-source link (`SX1308`, `LN2220PAR` → `MT3608`); no Darlington VCE(sat) switch field (`XL1509-*`); one `lands_mm` rectangle cannot carry a solder-mask opening and the copper under it separately, nor a C-shaped pad (`MSS7341-332NLD` uses three rectangles); file names are MPN only, so generic MPNs collide across makers; no `pA`, `mV/°C`, `V/°C`, `cm2` or `mJ` units.
 - Slot conventions still differ: `esd_hbm_V` appears as min, typ, max or ± across controller records (a withstand rating belongs in `min`); `body_mm` is [D, E1, A] in the ST and MC34063 records but [L, W, H] along the lands elsewhere.
 - The ADI data sheets came from a mirror; confirm the revisions against analog.com.
