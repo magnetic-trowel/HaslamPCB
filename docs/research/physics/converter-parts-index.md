@@ -1486,7 +1486,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (224)
+### MOSFETs (227)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1561,11 +1561,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
 | `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
 | `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
+| `BSS138-7-F` | Diodes Incorporated | SOT23 | N | ≤50 | –/1400/3500 |  |  |  | 0.13 |  |  | 9/15 | 0 |
+| `BSS138W-7-F` | Diodes Incorporated | SOT323 | N | ≤50 | –/1400/3500 |  |  |  | 0.129 |  |  | 9/15 | 0 |
 | `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
 | `DMG2301L-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/83/120 |  | 5.5 | 1.8 | 0.924 |  |  | 12/15 | 0 |
 | `DMG2305UX-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/40/52 |  | 10.2 | 2.2 |  |  |  | 12/15 | 0 |
 | `DMG2307L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/105/134 | –/70/90 | 8.2 | 1.2 | 1.15 |  |  | 13/15 | 0 |
 | `DMG3402L-7` | Diodes Incorporated | SOT23 | N | ≤30 | ≤65 | ≤52 | 5.5 | 1.8 | 1.28 |  |  | 13/15 | 0 |
+| `DMG3414U-7` | Diodes Incorporated | SOT23 | N | ≤20 | –/19/25 |  | 9.6 | 3.5 |  |  |  | 10/15 | 0 |
 | `DMG3415U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/31/42.5 |  | 9.1 | 1.7 |  |  |  | 12/15 | 0 |
 | `DMG3418L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/30/70 | –/25/60 | 5.5 | 1.8 | 1.27 |  |  | 12/15 | 0 |
 | `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |

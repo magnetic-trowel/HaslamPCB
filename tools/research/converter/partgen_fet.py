@@ -668,6 +668,80 @@ td_on_ns|2|/71/|1|VDS 10 V, VGS 4.5 V, RD 2.5 ohm, RG 3.0 ohm, ID 1 A
 tr_ns|2|/117/|1|as td_on_ns
 td_off_ns|2|/795/|1|as td_on_ns
 tf_ns|2|/393/|1|as td_on_ns'''),
+'BSS138-7-F':dict(maker='Diodes Incorporated',file='C40912',polarity='N',ribbons=True,package=SOT23_DIODES,pkg_page=5,revision='DS30144 Rev. 25 - 2, June 2024',
+ ends={(3,200,400):(('linear!',-55,145),('linear!',.65,2.45)),(4,200,400):(('linear!',0,1.2),('log!',.001,1)),(4,450,400):(('linear!',0,30),('log!',1,100))},
+ temp_drive='VGS 10 V, ID 0.5 A, the upper of the two printed curves',rds_t_at_25=1.045,diode_t=(150,25,-55),skip=dict(rds_v='The sheet has no RDS(on) against VGS figure.',gate='The sheet gives no gate charge, in the table or as a figure.'),
+ figures=dict(rds_t=(3,2,'Fig. 3 Drain-Source On-Resistance vs. Junction Temperature'),diode=(4,2,'Fig. 9 Body Diode Current vs. Body Diode Voltage'),cap=(4,3,'Fig. 10 Capacitance vs. Drain-Source Voltage')),
+ rows='''vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//20|1|continuous; the table prints it without a sign, IGSS is tested at 20 V
+id_A|2|//200|0.001|continuous, TA 25 C
+idm_A|2|//1|1|10 us pulse, duty 1 %
+pd_W|2|//300|0.001|TA 25 C, FR-4, suggested pads
+tj_max_C|2|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|//417|1|FR-4, suggested pads
+bvdss_V|2|50/75/|1|VGS 0 V, ID 250 uA
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|0.5/1.2/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.4/3.5|1000|VGS 10 V, ID 0.22 A, TA 25 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A, f 1 kHz
+ciss_pF|2|//50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//8.0|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 30 V, ID 0.2 A, RGEN 50 ohm
+td_off_ns|2|//20|1|as td_on_ns'''),
+'BSS138W-7-F':dict(maker='Diodes Incorporated',file='C24553',polarity='N',ribbons=True,package=dict(name='SOT323 (Diodes Incorporated)',body_mm=[2.,1.25,.9],pins={'1':'G','2':'S','3':'D'},lands_mm=[[1,-.65,.95,.47,.6],[2,.65,.95,.47,.6],[3,0,-.95,.47,.6]],loc='"Suggested Pad Layout": X 0.470, Y 0.600, G 1.300 between the rows, Y1 2.500 over them, C 0.650 from the centre line. Body D x E1 x A2 typical; '+PINS_BY_PLACE+'Origin at the pattern centre, y down, drain pad at -y as in the top view'),pkg_page=5,revision='DS30206 Rev. 16 - 2, September 2021',
+ ends={(3,200,400):(('linear!',-55,145),('linear!',.65,2.45)),(4,200,400):(('linear!',0,1.2),('log!',.001,1)),(4,450,400):(('linear!',0,30),('log!',1,100))},
+ temp_drive='VGS 10 V, ID 0.5 A, the upper of the two printed curves',rds_t_at_25=1.045,diode_t=(150,25,-55),skip=dict(rds_v='The sheet has no RDS(on) against VGS figure.',gate='The sheet gives no gate charge, in the table or as a figure.'),
+ figures=dict(rds_t=(3,2,'Fig. 3 Drain-Source On-Resistance vs. Junction Temperature'),diode=(4,2,'Fig. 9 Body Diode Current vs. Body Diode Voltage'),cap=(4,3,'Fig. 10 Capacitance vs. Drain-Source Voltage')),
+ rows='''vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//20|1|continuous; the table prints it without a sign, IGSS is tested at 20 V
+id_A|2|//200|0.001|continuous, TA 25 C
+pd_W|2|//200|0.001|TA 25 C, FR-4, suggested pads
+tj_max_C|2|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|//625|1|FR-4, suggested pads
+bvdss_V|2|50/75/|1|VGS 0 V, ID 250 uA
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|0.5/1.2/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.4/3.5|1000|VGS 10 V, ID 0.22 A, TA 25 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A, f 1 kHz
+ciss_pF|2|//50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//8.0|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDD 30 V, ID 0.2 A, RGEN 50 ohm
+td_off_ns|2|//20|1|as td_on_ns'''),
+'DMG3414U-7':dict(maker='Diodes Incorporated',file='C260927',polarity='N',ribbons=True,package=SOT23_DIODES,pkg_page=5,revision='DS31739 Rev. 6 - 2, July 2021',
+ ends={(4,450,200):(('linear!',.4,1),('log!',.01,10))},
+ temp_drive=None,diode_t=(25,),skip=dict(cap='The output and reverse curves of Fig. 9 run into each other below 5 V and could not be told apart; the table gives all three at VDS 10 V.',rds_v='The sheet has no RDS(on) against VGS figure.',gate='The sheet has no gate-charge figure; the table values hold.'),
+ figures=dict(rds_t=(3,4,'Fig. 5 On-Resistance Variation with Temperature'),diode=(4,1,'Fig. 8 Diode Forward Voltage vs. Current')),
+ rows='''vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+id_A|2|//4.2|1|continuous, TA 25 C (note 5)
+id_70C_A|2|//3.2|1|continuous, TA 70 C (note 5)
+idm_A|2|//30|1|pulsed
+pd_W|2|//0.78|1|TA 25 C (note 5)
+tj_max_C|2|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|//162|1|TA 25 C (note 5)
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V, TJ 25 C
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.5//0.9|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/19/25|1|VGS 4.5 V, ID 8.2 A, TA 25 C
+rds_on_2V5_mohm|2|/22/29|1|VGS 2.5 V, ID 3.3 A, TA 25 C
+rds_on_1V8_mohm|2|/28/37|1|VGS 1.8 V, ID 2.0 A, TA 25 C
+gfs_S|2|/7/|1|VDS 10 V, ID 4 A
+body_diode_vf_V|2|/0.6/1|1|VGS 0 V, IS 1 A
+ciss_pF|2|/829.9/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/85.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/81.2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.6/|1|VDS 10 V, ID 8.2 A, VGS 4.5 V
+qgs_nC|2|/1.5/|1|VDS 10 V, ID 8.2 A, VGS 4.5 V
+qgd_nC|2|/3.5/|1|VDS 10 V, ID 8.2 A, VGS 4.5 V
+td_on_ns|2|/8.1/|1|VDD 10 V, VGS 4.5 V, RL 10 ohm, RG 6 ohm, ID 1 A
+tr_ns|2|/8.3/|1|as td_on_ns
+td_off_ns|2|/40.1/|1|as td_on_ns
+tf_ns|2|/9.6/|1|as td_on_ns'''),
 'DMG2305UX-7':dict(maker='Diodes Incorporated',file='C150470',polarity='P',ribbons=True,package=SOT23_DIODES,pkg_page=5,revision='DS36196 Rev. 8 - 2, July 2021',
  temp_drive=None,diode_t=(25,),
  skip=dict(cap='The sheet has no capacitance figure; Coss is tabulated at VDS 15 V only.',rds_v='The sheet has no RDS(on) against VGS figure.',gate='The sheet has no gate-charge figure; the table values hold.'),
@@ -3237,6 +3311,8 @@ def add_curves(rec,pdf,f):
             if name not in P:
                 P[name] = dict(typ=sig(figcurves.value(c,v),3),cond=f'VDS {v:g} V, VGS 0 V, f 1 MHz; not tabulated',method='digitized',src='ds',loc=f"p. {figs['cap'][0]}, \"{figs['cap'][2]}\"")
         for key,name,c in zip(('ciss_vs_vds','capacitance_vs_vds','crss_vs_vds'),('ciss_pF','coss_pF','crss_pF'),cs):
+            if 'typ' not in P[name]:               # the table gives a maximum only
+                from_figure(P[name],figcurves.value(c,v),'cap')
             store(key,'vds_V',name,c,f'{name[0].upper()+name[1:4]}, VGS 0 V, f 1 MHz','cap',note=None if P[name].get('method') else f'at {v:g} V '+against(name,figcurves.value(c,v),P[name]['typ']))
         page = figs['cap'][0]
         p = np.array(coss)
