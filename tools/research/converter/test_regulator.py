@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The linear regulator evaluator, and what every committed regulator record must allow it to do."""
 import copy
+import json
 import math
 import os
 from pathlib import Path
@@ -126,6 +127,13 @@ class Records(TestCase):
                 for x,y in top['points'] if top else ():
                     typ,_ = regulator.dropout_mV(r,x)
                     self.assertTrue(typ is None or typ<=y,x)
+
+    def test_load_current_axis_in_amperes(self):
+        rec = json.loads((partlib.ROOT/'regulator'/'MCP1703AT-5002E_MB.json').read_text())
+        self.assertEqual(partlib.check(rec),[])
+        for q in rec['curves']['dropout_vs_current']['points']:
+            q[0] *= 1e3
+        self.assertTrue(any('milliamperes' in p for p in partlib.check(rec)))
 
     def test_a_short_circuit_current_is_not_the_limit(self):
         """A foldback part delivers its rated current although the current into a short is far lower."""

@@ -132,6 +132,12 @@ def check(record,path=None):
                 need(signless([v for q in c['points'] if isinstance(q,list) for v in q if number(v)]),f'curves.{k}: transistor values are magnitudes')
     else:
         need('polarity' not in record,'polarity belongs to the mosfet and bjt classes')
+    if kind=='regulator':
+        rated = [v for v in ((record.get('params') or {}).get('iout_max_A') or {}).values() if number(v)]
+        for k,c in (record.get('curves') or {}).items():
+            if rated and isinstance(c,dict) and c.get('x')=='iout_A' and isinstance(c.get('points'),list):
+                x = [q[0] for q in c['points'] if isinstance(q,list) and q and number(q[0])]
+                need(not x or max(x)<=5*max(rated),f'curves.{k}: iout_A reaches {max(x or [0]):g} A on a {max(rated):g} A part; milliamperes?')
     if kind=='protection':
         top = record.get('topology')
         pins = (record.get('package') or {}).get('pins') or {}

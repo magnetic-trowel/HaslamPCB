@@ -1,0 +1,157 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HT7550-1",
+ "manufacturer": "Holtek Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "HT7550-1: CMOS regulator for battery supplies, 5 V fixed output, 30 V input, 2.5 uA quiescent current, SOT-89.",
+ "family": "HT75xx-1",
+ "variants": [
+  {
+   "mpn": "HT7533-1",
+   "note": "own record"
+  },
+  {
+   "mpn": "HT7550-1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ac2531be7ef81eadd59508551a119a67.pdf?productCode=C14289",
+   "revision": "2.81",
+   "retrieved": "2026-12-23",
+   "sha256": "407590f748e2505f8e387f1da45851097e3887b694042c8fb57633dae3935cd3",
+   "note": "copy of the maker's sheet kept by LCSC under C14289"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 33.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vin_V": {
+   "max": 30.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VIN = VOUT + 2 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 10.0,
+   "cond": "VIN from VOUT + 1 V to 30 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 362.3,
+   "max": 869.6,
+   "cond": "1 mA to 70 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /25/60 mV; times 1/0.069"
+  },
+  "quiescent_uA": {
+   "typ": 2.5,
+   "max": 4.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.1,
+   "typ": 0.15,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 25.0,
+   "max": 55.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.001,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "The only sheet available without a login is the Chinese edition. Dropout is specified at 1 mA only: at tens of milliamperes it is far higher and the sheet does not say by how much."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "not specified"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no lower limit; every application circuit (p. 17) is drawn with 10 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet gives 150 C as the absolute maximum chip temperature (p. 5) and an ambient range of -40 to 85 C, no operating junction range"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

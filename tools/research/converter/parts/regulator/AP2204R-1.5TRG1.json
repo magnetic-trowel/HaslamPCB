@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2204R-1.5TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2204R-1.5TRG1: 150 mA low-dropout regulator, 1.5 V fixed output, 2.6-24 V input, 20 uA ground current; not recommended for new designs, SOT-89.",
+ "family": "AP2204",
+ "variants": [
+  {
+   "mpn": "AP2204K-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-2.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-3.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204K-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-1.5TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2204R-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-2.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-3.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204R-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204RA-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204RA-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204RB-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2204RB-5.0TRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/232324e404b8a7cf8c6b05e5189b8baf.pdf?productCode=C156303",
+   "revision": "DS37168 Rev. 6 - 3",
+   "retrieved": "2026-12-23",
+   "sha256": "b334593c0a8cbac94967371ffff09e89526179a3e6ec408235a967b37f65fee7",
+   "note": "copy of the maker's sheet kept by LCSC under C156303"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.6,
+   "max": 24.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.47,
+   "typ": 1.5,
+   "max": 1.53,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98%,102% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "typ": 0.2,
+   "cond": "output 2 % low, VIN - VOUT 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.03488,
+   "cond": "VIN from VOUT + 1 V to 24 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %; times 10*V/(23-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 50.34,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/ %; times 10*V/.149"
+  },
+  "cout_min_uF": {
+   "typ": 2.2,
+   "cond": "the value the table is specified with; the sheet states no lower limit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 27.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 360.0,
+   "max": 500.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "0.5 Vpp ripple, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     100.0
+    ],
+    [
+     0.05,
+     270.0
+    ],
+    [
+     0.1,
+     320.0
+    ],
+    [
+     0.15,
+     360.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     150.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.1,
+     460.0
+    ],
+    [
+     0.15,
+     500.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.05,
+     500.0
+    ],
+    [
+     0.1,
+     1300.0
+    ],
+    [
+     0.15,
+     2500.0
+    ]
+   ],
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The sheet marks the family as not recommended for new design. The SOT-89 pin order differs between AP2204R, AP2204RA and AP2204RB."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
