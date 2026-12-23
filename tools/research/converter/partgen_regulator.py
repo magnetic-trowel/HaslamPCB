@@ -30,20 +30,9 @@ import figvec
 import partlib
 import regulator
 from partgen_fet import declared,page_count,sig,text
-from partgen_ti_switcher import DS,JEDEC,PACKAGE,STOCK,ZIP,column,dual,library
+from partgen_ti_switcher import DS,JEDEC,PACKAGE,STOCK,ZIP,column,dual,library,quad
 
 SOT223 = lambda x,w,h,xt,wt,ht:[*column(1,-x,2.3,3,w,h),['TAB',xt,0,wt,ht]]
-
-def quad(n,span,pitch,w,h,pad):
-    """Lands of a leadless package with n/4 lands a side, pin 1 at the top of the left side, counted anticlockwise.
-    w is the length of a land across its side, h its width along it; pad the square middle pad."""
-    m = n//4
-    at = [round(pitch*(i-(m-1)/2),4) for i in range(m)]
-    c = span/2
-    out = [[str(i+1),-c,y,w,h] for i,y in enumerate(at)]+[[str(m+i+1),x,c,h,w] for i,x in enumerate(at)]
-    out += [[str(2*m+i+1),c,-y,w,h] for i,y in enumerate(at)]+[[str(3*m+i+1),-x,-c,h,w] for i,x in enumerate(at)]
-    return out+[[str(n+1),0,0,pad,pad]]
-
 
 # TI drawings the switcher generator does not have, and the lands other makers print
 LANDS = {

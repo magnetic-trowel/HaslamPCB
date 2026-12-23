@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (212)
+### Controllers (224)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -116,10 +116,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM2596T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2675M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 | 1.174/1.21/1.246 |  |  | 9/10 | 2 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
 | `LM3671MF-3.3/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
 | `LM3671MF-ADJ/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM5017MRX/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/100 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | ≥100 |  | 9/10 | 2 |
+| `LM5017SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/100 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | ≥100 |  | 9/10 | 2 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
 | `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
 | `LM5164DDAR` | Texas Instruments | DDA0008B | sync buck | 6/–/100 | ≤1000 | 1.25/1.5/1.75 | 1.181/1.2/1.218 | 50 |  | 10/10 | 2 |
@@ -177,6 +183,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
+| `TPS61030PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 | 0.49/0.5/0.51 |  |  | 9/10 | 1 |
+| `TPS61030RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 | 0.49/0.5/0.51 |  |  | 9/10 | 1 |
+| `TPS61031PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
+| `TPS61031RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
+| `TPS61032PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
 | `TPS61040DBVR` | Texas Instruments | DBV0005A | async boost | 1.8/–/6 | ≤1000 | 0.35/0.4/0.45 | 1.208/1.233/1.258 |  | preferred C7722 | 9/10 | 3 |
 | `TPS61085DGKR` | Texas Instruments | DGK0008A | async boost | 2.3/–/6 | 900/1200/1500 | 2/2.6/3.2 | 1.23/1.238/1.246 | 88 | extended C113659 | 10/10 | 2 |
 | `TPS61088RHLR` | Texas Instruments | RHL0020A | sync boost | 2.7/–/12 | 500 | 10/11.4/13 | 1.186/1.204/1.222 | –/90/160 | extended C87357 | 10/10 | 1 |
@@ -221,6 +232,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
 | `TPS631000DRLR` | Texas Instruments | SOT-5X3-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
+| `TPS82130SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 | 2000 | 3.6/4.2/4.9 | 0.785/0.8/0.815 | 80 |  | 10/10 | 1 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
 | `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |
 | `MT3608` | Xi'an Aerosemi Technology | SOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C84817 | 9/10 | 0 |
