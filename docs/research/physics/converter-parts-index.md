@@ -1092,7 +1092,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (125)
+### MOSFETs (178)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1102,15 +1102,68 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AO3404A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/24.5/35 | –/18.4/25 | 3.3 | 1.7 | 1.57 | 4.5 |  | 13/15 | 0 |
 | `AO3406` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/48/70 | –/36/50 | –/2/6 | 1 | 0.807 | 2.5 |  | 14/15 | 0 |
 | `AO3407A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/54/78 | –/34/48 | –/4.6/6 | 2.2 | 2.23 | 5.3 |  | 14/15 | 0 |
+| `AO3409` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/125/180 | –/77/110 | –/2.2/3 | 1.1 | 0.98 | 4.4 |  | 14/15 | 0 |
 | `AO3413` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/56/80 |  | –/8.5/11 | 2.1 | 1.72 | 27 |  | 14/15 | 0 |
+| `AO3414` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/51/62 |  | –/2.9/3.8 | 0.6 | 0.721 | 3.8 |  | 14/15 | 0 |
 | `AO3415A` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.07 | 40/51/62 |  | 14/15 | 0 |
+| `AO3416` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/16/22 |  | 10 | 2.6 | 2.44 | 6.8 |  | 14/15 | 0 |
+| `AO3418` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/55 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 14/15 | 0 |
+| `AO3419` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/85/102 | –/71/85 | –/3.1/4.4 | 1.1 | 0.974 | 4.3 |  | 14/15 | 0 |
+| `AO3420` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/18/27 | –/16/24 | 6 | 2 | 1.7 | 6 |  | 14/15 | 0 |
+| `AO3421E` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/120/160 | –/78/95 | –/2.2/4 | 1.2 | 1.05 | 16 |  | 14/15 | 0 |
 | `AO3422` | Alpha & Omega Semiconductor | SOT23 | N | ≤55 | –/125/160 |  | –/2.6/3.3 | 0.8 | 0.989 | 17 |  | 14/15 | 0 |
+| `AO3423` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/94/118 | –/76/92 | –/3.2/4.5 | 0.9 | 0.974 | 1.4 |  | 14/15 | 0 |
+| `AO3434A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/60 | –/42/52 | –/2.6/5 | 1 | 0.825 | 7.5 |  | 14/15 | 0 |
+| `AO4403` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/45/57 | –/40/48 | 7 | 2.5 | 2.1 | 3.5 |  | 14/15 | 0 |
+| `AO4404B` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/19/30 | –/17.7/24 | –/6/7 | 1.8 | 1.86 | 2.6 |  | 14/15 | 0 |
+| `AO4407A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/10/13 |  | –/30/39 | 10 | 8.87 | 22 |  | 13/15 | 0 |
+| `AO4409` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/9.5/12 | –/6.2/7.5 | 51.5 | 23 |  | 28 |  | 11/15 | 0 |
+| `AO4419` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/26/35 | –/16.5/20 | 9.6 | 4.6 | 4.55 | 25 |  | 14/15 | 0 |
+| `AO4421` | Alpha & Omega Semiconductor | SO-8 | P | ≤60 | –/40/50 | –/32/40 | 22.7 | 9.2 | 8.88 | 47 |  | 14/15 | 0 |
+| `AO4435` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/15/18 |  | –/18/24 | 3.3 | 5.3 | 12 |  | 14/15 | 0 |
+| `AO4468` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/18/23 | –/14/17 | 7.5 | 3 | 2.88 | –/9/12 |  | 14/15 | 0 |
+| `AO4484` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/10/12.5 | –/8.2/10 | –/13.6/18 | 6.4 | 7.13 | 19 |  | 14/15 | 0 |
+| `AO6401A` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤30 | –/45/64 | –/39/47 | –/7/8.5 | 2.5 | 2.1 | 3.5 |  | 14/15 | 0 |
+| `AOD2922` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/140/176 | –/117/140 | –/1.8/6 | 0.8 | 2.69 | 52 |  | 15/15 | 0 |
+| `AOD407` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/114/150 | –/91/115 | –/7.4/12 | 3.5 | 4.06 | 30 |  | 15/15 | 0 |
+| `AOD409` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/43/55 | –/32/40 | –/22.2/28 | 10 | 8.74 | 59 |  | 15/15 | 0 |
+| `AOD4184A` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/7.6/9.5 | –/5.8/7 | 10/14/17 | 3/6/9 | 7.46 | 18/26/34 |  | 15/15 | 0 |
+| `AOD4186` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/14.5/19 | –/12.4/15 | 7/9/11 | 2.7/4.5/6.3 | 4.26 | 24/31/38 |  | 15/15 | 0 |
+| `AOD442` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/20/25 | –/16/20 | 20/24.2/30 | 8.5/14.4/20 | 8.62 | 46 |  | 15/15 | 0 |
+| `AOD444` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/67/85 | –/47/60 | –/3.8/5 | 1.9 | 3.02 | 30 |  | 15/15 | 0 |
+| `AOD482` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/32/42 | –/30/37 | 14/18/22 | 5/9/13 | 9.86 | 140/200/260 |  | 15/15 | 0 |
+| `AON6236` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤40 | –/8/10.5 | –/5.6/7 | –/8.2/12 | 2.5 | 11.8 | 32.5 |  | 15/15 | 0 |
+| `AON6240` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤40 | –/1.8/2.4 | –/1.3/1.6 | 24/31/44 | 10.8 | 51.9 | 59/84.6/110 |  | 15/15 | 0 |
+| `AON6260` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤60 | –/2.8/3.5 | –/1.95/2.4 | –/37/52 | 12 | 76.1 | 130 |  | 15/15 | 0 |
+| `AON6290` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤100 | –/3.8/4.6 |  | –/63/90 | 10 | 66.7 | 230 |  | 15/15 | 0 |
 | `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 15/15 | 1 |
+| `AON6403` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/3.5/4.3 | –/2.6/3.1 | 63/79/95 | 20/33/46 | 31.2 | 63/78/94 |  | 15/15 | 0 |
+| `AON6407` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/3.3/4.5 |  | –/75/105 | 23 | 21.1 | 75 |  | 15/15 | 0 |
+| `AON6411` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤20 | –/2/2.5 | –/1.7/2.1 | –/100/140 | 36 | 30.8 | 178 |  | 15/15 | 0 |
+| `AON6413` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/12.9/17 | –/6.9/8.5 | –/18.5/27 | 6 |  | 44.5 |  | 12/15 | 0 |
+| `AON6508` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/3.6/5 | –/2.6/3.2 | –/17/23 | 8 |  | 20.3 |  | 12/15 | 0 |
+| `AON6516` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/6.4/8 | –/4/5 | –/12/17 | 5.5 | 12.5 | 15.2 |  | 15/15 | 0 |
+| `AON7232` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤100 | –/13/16.5 | –/11/13.5 | –/12/20 | 4.5 |  | 96 |  | 12/15 | 0 |
+| `AON7246` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤60 | –/15/19 | –/12/15 | 7/9/11 | 2.6 |  | 38.5/55.5/72.5 |  | 12/15 | 0 |
+| `AON7254` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤150 | –/52.5/66 | –/45/54 | –/5.5/10 | 2.5 | 24 | 210 |  | 15/15 | 0 |
 | `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 15/15 | 1 |
+| `AON7296` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤100 | –/72/90 | –/54/66 | –/3/6 | 1.5 | 4.8 | 44 |  | 15/15 | 0 |
 | `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 15/15 | 1 |
+| `AON7401` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/11/14 |  | –/30/39 | 10 | 8.91 | 35 |  | 14/15 | 0 |
+| `AON7403` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/14/18 |  | –/18/24 | 3.3 | 5.3 | 26 |  | 15/15 | 0 |
+| `AON7405` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤30 | –/5.1/6.2 |  | 33/42/51 | 7/12/17 |  | 37/47/57 |  | 12/15 | 0 |
+| `AON7407` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤20 | –/7.6/9.5 |  | 35/44/53 | 11 | 9.52 | 80/100/120 |  | 15/15 | 0 |
+| `AON7408` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/22.7/32 | –/15.3/20 | –/3.5/6 | 1.6 | 1.57 | 4.5 |  | 15/15 | 0 |
 | `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 15/15 | 1 |
+| `AON7418` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤30 | –/2.2/2.8 | –/1.4/1.7 | –/23/31 | 10 | 31.2 | 46 |  | 15/15 | 0 |
+| `AON7421` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤20 | –/4.5/5.8 | –/3.7/4.6 | –/44/62 | 14 | 13.2 | 75 |  | 15/15 | 0 |
+| `AON7423` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤20 | –/3.95/5 |  | –/70/100 | 18.4 | 16.6 | 495 |  | 15/15 | 0 |
+| `AON7430` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/13/16 | –/10/12 | 5/6.6/8 | 1.8/3/4.2 | 2.79 | 6.4/8/9.6 |  | 15/15 | 0 |
+| `AON7506` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | 10.2/13/15.8 | 6.2/8/9.8 | –/4.3/5.8 | 1.7 | 5.86 | 11.5 |  | 15/15 | 0 |
 | `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 15/15 | 1 |
+| `AON7528` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤30 | –/2.6/3.4 | –/1.6/2 | –/21.3/29 | 9 | 34.3 | 54 |  | 15/15 | 0 |
 | `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 15/15 | 1 |
+| `AONR21307` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/14.7/18.5 | –/9.2/11 | –/17/25 | 8.8 | 6.66 | 20 |  | 15/15 | 0 |
 | `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
 | `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
 | `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |

@@ -1,0 +1,984 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AON6236",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "40 V N-channel MOSFET in DFN 5x6 mm, 8 leads with a drain pad; 8 / 10.5 mohm typ/max at VGS 4.5 V, Qg 8.2 nC at 4.5 V, VGS max 20 V, 30 A continuous.",
+ "family": "AON6236 (AOS trench MOSFETs)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/pdfs/datasheet/AON6236.pdf",
+   "revision": "Rev 1.0: September 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "3606a1770dbd5587589893e4e53704503cd3be3cf4b26bc2f91cb9c24570214f"
+  }
+ ],
+ "package": {
+  "name": "DFN 5x6 mm, 8 leads with a drain pad",
+  "body_mm": [
+   5.55,
+   5.2,
+   0.95
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "loc": "p. 1 package name and top view; body of the usual outline of this size in the AOS packaging list",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 40.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "vgs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "id_A": {
+   "max": 30.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "id_tc100_A": {
+   "max": 24.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "idm_A": {
+   "max": 120.0,
+   "cond": "pulsed, limited by TJ(MAX)",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "idsm_A": {
+   "max": 19.0,
+   "cond": "continuous, TA 25 C, RthJA for t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "idsm_70C_A": {
+   "max": 15.0,
+   "cond": "continuous, TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pd_tc25_W": {
+   "max": 39.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pd_tc100_W": {
+   "max": 15.5,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pdsm_W": {
+   "max": 4.2,
+   "cond": "TA 25 C, RthJA for t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pdsm_70C_W": {
+   "max": 2.7,
+   "cond": "TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "ias_A": {
+   "max": 33.0,
+   "cond": "L 0.1 mH, TJ 25 C before the pulse",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "eas_J": {
+   "max": 0.054,
+   "cond": "L 0.1 mH, TJ 25 C before the pulse",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "junction and storage temperature range",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "theta_ja_10s_K_W": {
+   "typ": 24.0,
+   "max": 30.0,
+   "cond": "t <= 10 s, 1 in2 FR-4 with 2 oz Cu",
+   "src": "ds",
+   "loc": "p. 1 Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 53.0,
+   "max": 64.0,
+   "cond": "steady state, 1 in2 FR-4 with 2 oz Cu",
+   "src": "ds",
+   "loc": "p. 1 Thermal Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.6,
+   "max": 3.2,
+   "cond": "junction to case, steady state",
+   "src": "ds",
+   "loc": "p. 1 Thermal Characteristics"
+  },
+  "bvdss_V": {
+   "min": 40.0,
+   "cond": "ID 250 uA, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 40 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "idss_55C_uA": {
+   "max": 5.0,
+   "cond": "VDS 40 V, VGS 0 V, TJ 55 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VDS 0 V, VGS 20 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.4,
+   "typ": 1.85,
+   "max": 2.4,
+   "cond": "VDS = VGS, ID 250 uA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 8.0,
+   "max": 10.5,
+   "cond": "VGS 4.5 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 5.6,
+   "max": 7.0,
+   "cond": "VGS 10 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "rds_on_10V_125C_mohm": {
+   "typ": 8.4,
+   "max": 10.5,
+   "cond": "VGS 10 V, ID 20 A, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "gfs_S": {
+   "typ": 80.0,
+   "cond": "VDS 5 V, ID 20 A",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.72,
+   "max": 1.0,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "is_A": {
+   "max": 30.0,
+   "cond": "maximum continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1225.0,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "coss_pF": {
+   "typ": 318.0,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "crss_pF": {
+   "typ": 26.5,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.7,
+   "max": 3.0,
+   "cond": "VGS 0 V, VDS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qg_10V_nC": {
+   "typ": 18.5,
+   "max": 26.0,
+   "cond": "VDS 20 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qg_nC": {
+   "typ": 8.2,
+   "max": 12.0,
+   "cond": "VDS 20 V, ID 20 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qgs_nC": {
+   "typ": 3.5,
+   "cond": "VDS 20 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.5,
+   "cond": "VDS 20 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.0,
+   "cond": "VGS 10 V, VDS 20 V, RL 1 ohm, RGEN 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "tr_ns": {
+   "typ": 2.8,
+   "cond": "VGS 10 V, VDS 20 V, RL 1 ohm, RGEN 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "td_off_ns": {
+   "typ": 23.5,
+   "cond": "VGS 10 V, VDS 20 V, RL 1 ohm, RGEN 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "tf_ns": {
+   "typ": 3.0,
+   "cond": "VGS 10 V, VDS 20 V, RL 1 ohm, RGEN 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "trr_ns": {
+   "typ": 14.0,
+   "cond": "IF 20 A, di/dt 500 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qrr_nC": {
+   "typ": 32.5,
+   "cond": "IF 20 A, di/dt 500 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics"
+  },
+  "qoss_nC": {
+   "typ": 11.8,
+   "cond": "VDS 20 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 4) from 0 to 20 V"
+  },
+  "eoss_nJ": {
+   "typ": 90.4,
+   "cond": "VDS 20 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve"
+  },
+  "vgs_plateau_V": {
+   "typ": 3.15,
+   "cond": "VDS 20 V, ID 20 A; VGS at Qgs + Qgd/2 = 4.75 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 7: Gate-Charge Characteristics\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.02,
+     0.9999
+    ],
+    [
+     50.01,
+     1.114
+    ],
+    [
+     71.89,
+     1.226
+    ],
+    [
+     115.6,
+     1.466
+    ],
+    [
+     150.0,
+     1.66
+    ]
+   ],
+   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_2": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.02,
+     0.9999
+    ],
+    [
+     46.89,
+     1.098
+    ],
+    [
+     65.64,
+     1.19
+    ],
+    [
+     84.39,
+     1.287
+    ],
+    [
+     150.0,
+     1.64
+    ]
+   ],
+   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0006465,
+     1344.0
+    ],
+    [
+     0.2508,
+     1321.0
+    ],
+    [
+     0.6143,
+     1301.0
+    ],
+    [
+     1.001,
+     1289.0
+    ],
+    [
+     1.966,
+     1273.0
+    ],
+    [
+     3.5,
+     1259.0
+    ],
+    [
+     7.001,
+     1245.0
+    ],
+    [
+     15.5,
+     1229.0
+    ],
+    [
+     40.0,
+     1215.0
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 20 V reads 1.23e+03 against 1225 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0006465,
+     1444.0
+    ],
+    [
+     0.1013,
+     1408.0
+    ],
+    [
+     0.3007,
+     1325.0
+    ],
+    [
+     0.4141,
+     1288.0
+    ],
+    [
+     0.688,
+     1218.0
+    ],
+    [
+     1.2,
+     1115.0
+    ],
+    [
+     1.575,
+     1052.0
+    ],
+    [
+     1.908,
+     1007.0
+    ],
+    [
+     2.502,
+     932.4
+    ],
+    [
+     3.002,
+     879.1
+    ],
+    [
+     4.0,
+     793.4
+    ],
+    [
+     6.125,
+     652.0
+    ],
+    [
+     7.875,
+     575.0
+    ],
+    [
+     9.875,
+     505.8
+    ],
+    [
+     12.12,
+     444.7
+    ],
+    [
+     14.75,
+     389.7
+    ],
+    [
+     17.12,
+     352.9
+    ],
+    [
+     20.87,
+     310.6
+    ],
+    [
+     24.12,
+     285.6
+    ],
+    [
+     29.0,
+     258.5
+    ],
+    [
+     40.0,
+     221.5
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 20 V reads 319 against 318 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0006465,
+     269.1
+    ],
+    [
+     0.114,
+     243.1
+    ],
+    [
+     0.3007,
+     218.2
+    ],
+    [
+     0.688,
+     182.9
+    ],
+    [
+     1.4,
+     148.4
+    ],
+    [
+     2.166,
+     124.9
+    ],
+    [
+     3.002,
+     106.0
+    ],
+    [
+     4.063,
+     90.08
+    ],
+    [
+     5.872,
+     71.51
+    ],
+    [
+     8.125,
+     55.59
+    ],
+    [
+     11.25,
+     41.95
+    ],
+    [
+     19.0,
+     27.32
+    ],
+    [
+     40.0,
+     18.42
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 20 V reads 26.4 against 26.5 typ in the table"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.001511,
+     0.0004838
+    ],
+    [
+     1.213,
+     0.9315
+    ],
+    [
+     1.413,
+     1.126
+    ],
+    [
+     1.689,
+     1.306
+    ],
+    [
+     1.839,
+     1.45
+    ],
+    [
+     2.589,
+     2.05
+    ],
+    [
+     3.088,
+     2.411
+    ],
+    [
+     3.401,
+     2.573
+    ],
+    [
+     3.513,
+     2.659
+    ],
+    [
+     4.501,
+     3.09
+    ],
+    [
+     6.3,
+     3.528
+    ],
+    [
+     6.588,
+     3.702
+    ],
+    [
+     7.001,
+     3.882
+    ],
+    [
+     7.175,
+     4.008
+    ],
+    [
+     7.413,
+     4.107
+    ],
+    [
+     8.475,
+     4.705
+    ],
+    [
+     8.6,
+     4.747
+    ],
+    [
+     8.713,
+     4.839
+    ],
+    [
+     9.012,
+     5.005
+    ],
+    [
+     9.337,
+     5.145
+    ],
+    [
+     9.587,
+     5.299
+    ],
+    [
+     9.863,
+     5.426
+    ],
+    [
+     10.01,
+     5.54
+    ],
+    [
+     10.71,
+     5.911
+    ],
+    [
+     11.02,
+     6.04
+    ],
+    [
+     11.37,
+     6.269
+    ],
+    [
+     12.25,
+     6.693
+    ],
+    [
+     12.54,
+     6.878
+    ],
+    [
+     12.9,
+     7.039
+    ],
+    [
+     13.29,
+     7.273
+    ],
+    [
+     13.4,
+     7.301
+    ],
+    [
+     14.3,
+     7.819
+    ],
+    [
+     14.66,
+     7.97
+    ],
+    [
+     14.92,
+     8.137
+    ],
+    [
+     15.9,
+     8.626
+    ],
+    [
+     16.24,
+     8.838
+    ],
+    [
+     16.52,
+     8.964
+    ],
+    [
+     18.1,
+     9.816
+    ],
+    [
+     18.25,
+     9.864
+    ],
+    [
+     18.49,
+     10.02
+    ]
+   ],
+   "cond": "VDS 20 V, ID 20 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 7: Gate-Charge Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 4.5 V reads 8.13 against 8.2 typ in the table"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.233,
+     20.04
+    ],
+    [
+     3.258,
+     17.85
+    ],
+    [
+     3.272,
+     16.69
+    ],
+    [
+     3.286,
+     15.68
+    ],
+    [
+     3.299,
+     14.9
+    ],
+    [
+     3.309,
+     14.52
+    ],
+    [
+     3.321,
+     14.17
+    ],
+    [
+     3.35,
+     13.58
+    ],
+    [
+     3.425,
+     12.43
+    ],
+    [
+     3.462,
+     11.98
+    ],
+    [
+     3.537,
+     11.24
+    ],
+    [
+     3.612,
+     10.66
+    ],
+    [
+     3.675,
+     10.25
+    ],
+    [
+     3.787,
+     9.609
+    ],
+    [
+     3.899,
+     9.147
+    ],
+    [
+     3.955,
+     8.748
+    ],
+    [
+     4.096,
+     8.378
+    ],
+    [
+     4.365,
+     7.863
+    ],
+    [
+     4.625,
+     7.489
+    ],
+    [
+     5.312,
+     6.882
+    ],
+    [
+     5.749,
+     6.61
+    ],
+    [
+     6.499,
+     6.298
+    ],
+    [
+     7.499,
+     5.998
+    ],
+    [
+     8.499,
+     5.797
+    ],
+    [
+     9.999,
+     5.598
+    ]
+   ],
+   "cond": "drain current as stated in the figure, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5: On-Resistance vs. Gate-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 10 V reads 5.6 against 5.6 typ in the table (table at ID 20 A)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.299,
+     19.2
+    ],
+    [
+     3.4,
+     17.5
+    ],
+    [
+     3.475,
+     16.53
+    ],
+    [
+     3.575,
+     15.51
+    ],
+    [
+     3.7,
+     14.55
+    ],
+    [
+     3.775,
+     13.69
+    ],
+    [
+     3.812,
+     13.36
+    ],
+    [
+     3.935,
+     12.85
+    ],
+    [
+     4.0,
+     12.65
+    ],
+    [
+     4.365,
+     11.74
+    ],
+    [
+     4.625,
+     11.22
+    ],
+    [
+     5.062,
+     10.62
+    ],
+    [
+     5.437,
+     10.25
+    ],
+    [
+     6.0,
+     9.797
+    ],
+    [
+     6.624,
+     9.43
+    ],
+    [
+     7.624,
+     9.006
+    ],
+    [
+     9.999,
+     8.398
+    ]
+   ],
+   "cond": "drain current as stated in the figure, 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5: On-Resistance vs. Gate-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "AOS publishes several land patterns for this package size; neither the sheet nor the product page says which one holds."
+  },
+  {
+   "key": "spice_model",
+   "reason": "AOS product pages offer no SPICE model for these parts (checked for AO3401A)."
+  }
+ ],
+ "notes": []
+}

@@ -1311,7 +1311,36 @@ qrr_nC|2|/505/760|1|IF 16 A, di/dt 100 A/us, TJ 25 C'''),
 }
 # AOS part: polarity, record whose AOS package drawing it shares
 AOS = {'AO3401A':('P','AO3400A'),'AO3407A':('P','AO3400A'),'AO3402':('N','AO3400A'),'AO3404A':('N','AO3400A'),'AO3406':('N','AO3400A'),
-       'AO3413':('P','AO3400A'),'AO3415A':('P','AO3400A'),'AO3422':('N','AO3400A')}
+       'AO3413':('P','AO3400A'),'AO3415A':('P','AO3400A'),'AO3422':('N','AO3400A'),
+       'AO3409':('P','AO3400A'),'AO3414':('N','AO3400A'),'AO3416':('N','AO3400A'),'AO3418':('N','AO3400A'),'AO3419':('P','AO3400A'),'AO3420':('N','AO3400A'),
+       'AO3421E':('P','AO3400A'),'AO3423':('P','AO3400A'),'AO3434A':('N','AO3400A'),'AO4403':('P','SO8'),'AO4404B':('N','SO8'),'AO4407A':('P','SO8'),
+       'AO4409':('P','SO8'),'AO4419':('P','SO8'),'AO4421':('P','SO8'),'AO4435':('P','SO8'),'AO4468':('N','SO8'),'AO4484':('N','SO8'),'AO6401A':('P','TSOP6'),
+       'AOD2922':('N','TO252'),'AOD407':('P','TO252'),'AOD409':('P','TO252'),'AOD4184A':('N','TO252'),'AOD4186':('N','TO252'),'AOD442':('N','TO252'),
+       'AOD444':('N','TO252'),'AOD482':('N','TO252'),'AON6236':('N','DFN5x6'),'AON6240':('N','DFN5x6'),'AON6260':('N','DFN5x6'),'AON6290':('N','DFN5x6'),
+       'AON6403':('P','DFN5x6'),'AON6407':('P','DFN5x6'),'AON6411':('P','DFN5x6'),'AON6413':('P','DFN5x6'),'AON6508':('N','DFN5x6'),'AON6516':('N','DFN5x6'),
+       'AON7232':('N','DFN3.3x3.3'),'AON7246':('N','DFN3x3'),'AON7254':('N','DFN3.3x3.3'),'AON7296':('N','DFN3x3'),'AON7401':('P','DFN3x3'),
+       'AON7403':('P','DFN3x3'),'AON7405':('P','DFN3.3x3.3'),'AON7407':('P','DFN3x3'),'AON7408':('N','DFN3x3'),'AON7418':('N','DFN3.3x3.3'),
+       'AON7421':('P','DFN3.3x3.3'),'AON7423':('P','DFN3.3x3.3'),'AON7430':('N','DFN3x3'),'AON7506':('N','DFN3x3'),'AON7528':('N','DFN3.3x3.3'),
+       'AONR21307':('P','DFN3x3')}
+AOS_OPTIONS = {**{k:dict(raster=True) for k in ('AO4409','AON6413','AON6508','AON7232','AON7246','AON7405')},
+               'AO4407A':dict(skip=dict(rds_t='The curve starts at 50 C.'))}
+PINS8 = {**{str(i):'S' for i in (1,2,3)},'4':'G',**{str(i):'D' for i in (5,6,7,8)}}
+PKG_AOS = 'https://www.aosmd.com/sites/default/files/res/'
+# AOS package drawings: file, address, words it must print, package
+AOS_PACKAGE = {
+ 'SO8':('packaging_information/SO8.pdf','PO-00004, Version L','2.20 5.74 2.87 1.27 0.80 0.635',dict(name='SO-8 (SOP-8L, AOS PO-00004)',body_mm=[4.9,3.9,1.65],pins=PINS8,
+    lands_mm=[[i+1,round(-1.905+1.27*i,3),2.87,.8,2.2] for i in range(4)]+[[5+i,round(1.905-1.27*i,3),-2.87,.8,2.2] for i in range(4)],
+    loc='PO-00004 "Recommended land pattern": pads 0.80 x 2.20 mm, pitch 1.27, rows 5.74 apart. Body D x E x A nominal. Origin at the package centre, y down, pins 1-4 along the bottom from the left')),
+ 'TSOP6':('packaging_information/TSOP6.pdf','PO-00002, Version I','0.80 0.95 0.63 2.40',dict(name='TSOP-6 (AOS PO-00002)',body_mm=[2.9,1.6,1.1],pins={'1':'D','2':'D','3':'G','4':'S','5':'D','6':'D'},
+    lands_mm=[[i+1,round(-.95+.95*i,3),1.2,.63,.8] for i in range(3)]+[[4+i,round(.95-.95*i,3),-1.2,.63,.8] for i in range(3)],
+    loc='PO-00002 "Recommended land pattern": pads 0.63 x 0.80 mm, pitch 0.95, rows 2.40 apart. Body D x E1 x A2 nominal. Origin at the package centre, y down, pins 1-3 along the bottom from the left')),
+ 'TO252':('package/TO252.pdf','PO-00009, Version X','6.25 6.80 6.60 1.50 3.00 2.286',dict(name='TO-252 (DPAK, AOS PO-00009)',body_mm=[6.604,6.096,2.286],pins={'1':'G','2':'D','3':'S','4':'D (tab)'},
+    lands_mm=[[1,-2.286,4.25,1.5,3.],[3,2.286,4.25,1.5,3.],[4,0,-2.35,6.25,6.8]],
+    loc='PO-00009 "Recommended land pattern": tab at least 6.25 x 6.80 mm, leads at least 1.50 x 3.00 mm at 4.572, 6.60 between tab and lead centres. Body E x D x A nominal. Lead 2 is cut short and has no land. '
+        'Origin at the middle of the pattern, y down')),
+ # AOS has several drawings for one DFN size and neither these sheets nor the product pages say which holds
+ **{k:(None,None,None,dict(name=f"{k.replace('DFN','DFN ')} mm, 8 leads with a drain pad",body_mm=b,pins=PINS8,loc='p. 1 package name and top view; body of the usual outline of this size in the AOS packaging list')) for k,b in (('DFN5x6',[5.55,5.2,.95]),('DFN3x3',[3,3,.8]),('DFN3.3x3.3',[3.3,3.3,.75]))},
+}
 CAPTION = dict(rds_t=r'(On.Resistance|RDS).*(Temperature|Junction)',rds_v=r'On.?.Resistance.*Gate.?(-|to|−).*Source',cap=r'Capacitance',
                gate=r'(Gate.?Charge|Total Charge)',diode=r'(Body.Diode|Diode Forward)',transfer=r'Transfer Char')
 AOS_CAPTION = dict(rds_t='Figure 4: On-Resistance vs. Junction Temperature',rds_v='Figure 5: On-Resistance vs. Gate-Source Voltage',
@@ -1365,23 +1394,48 @@ def aos_rows(pdf):
     put('vds_max_V','TA 25 C',r,max=one_of(rf'Drain-Source Voltage\s+VDS\s+{n}')[0])
     v = one_of(rf'Gate-Source Voltage\s+VGS\s+±\s*{n}')[0]
     put('vgs_max_V','TA 25 C',r,min=-v,max=v)
-    i = [float(x) for x in re.findall(rf'T[AC]=(?:25|70|100)°C(?:\s+(?:ID|PD))?\s+{n}',one)]
-    small = 'TC=25' not in one
-    if not small:
-        raise ValueError('case-rated part: declare it')
-    put('id_A','continuous, TA 25 C, RthJA for t <= 10 s',r,max=i[0])
-    put('id_70C_A','continuous, TA 70 C',r,max=i[1])
-    put('idm_A','pulsed, limited by TJ(MAX)',r,max=one_of(rf'Pulsed Drain Current[ A-Z]*\s+IDM\s+{n}')[0])
-    put('pd_W','TA 25 C, RthJA for t <= 10 s',r,max=i[2])
-    put('pd_70C_W','TA 70 C',r,max=i[3])
-    if not re.search(r'TJ, ?TSTG\s+-55 to 150',one):
+    if 'TC=25' in one:                               # rated on a held case; the figures with TA are the board values
+        at = lambda t:[float(x) for x in re.findall(rf'{t}°C\s*[A-Z,]*(?:\s+(?:IDSM|ID|PDSM|PD))?\s+{n}(?=\s|$)',one,re.M)]
+        hot = 'TC=100' if 'TC=100' in one else 'TC=70'
+        c25,c100,a25,a70 = at('TC=25'),at(hot),at('TA=25'),at('TA=70')
+        if not len(c25)==len(c100)==2 or a25 and not len(a25)==len(a70)<=2:
+            raise ValueError(f'current and power rows: {c25} {c100} {a25} {a70}')
+        put('id_A','continuous, TC 25 C',r,max=c25[0])
+        put(f'id_{hot.lower().replace("=","")}_A',f'continuous, TC {hot[3:]} C',r,max=c100[0])
+        put('idm_A','pulsed, limited by TJ(MAX)',r,max=one_of(rf'Pulsed Drain Current[ A-Z,]*\s+IDM\s+{n}')[0])
+        if len(a25)==2:
+            put('idsm_A','continuous, TA 25 C, RthJA for t <= 10 s',r,max=a25[0])
+            put('idsm_70C_A','continuous, TA 70 C',r,max=a70[0])
+        put('pd_tc25_W','TC 25 C',r,max=c25[1])
+        put(f'pd_{hot.lower().replace("=","")}_W',f'TC {hot[3:]} C',r,max=c100[1])
+        if a25:
+            put('pdsm_W','TA 25 C, RthJA for t <= 10 s',r,max=a25[-1])
+            put('pdsm_70C_W','TA 70 C',r,max=a70[-1])
+        m = re.search(rf'Avalanche energy[^\n]*?L=([\d.]+) ?mH[ A-Z,]*\s+E[A-Z, ]+\s+{n}\s+mJ',one,re.I)
+        if m:
+            i = re.search(rf'Avalanche Current[ A-Z,]*\s+I[A-Z, ]+\s+{n}\s',one,re.I)
+            if i:
+                put('ias_A',f'L {m[1]} mH, TJ 25 C before the pulse',r,max=float(i[1]))
+            put('eas_J',f'L {m[1]} mH, TJ 25 C before the pulse',r,max=round(float(m[2])*1e-3,6))
+    else:
+        i = [float(x) for x in re.findall(rf'TA=(?:25|70)°C(?:\s+(?:ID|PD))?\s+{n}',one)]
+        if len(i)!=4:
+            raise ValueError(f'current and power rows: {i}')
+        put('id_A','continuous, TA 25 C, RthJA for t <= 10 s',r,max=i[0])
+        put('id_70C_A','continuous, TA 70 C',r,max=i[1])
+        put('idm_A','pulsed, limited by TJ(MAX)',r,max=one_of(rf'Pulsed Drain Current[ A-Z]*\s+IDM\s+{n}')[0])
+        put('pd_W','TA 25 C, RthJA for t <= 10 s',r,max=i[2])
+        put('pd_70C_W','TA 70 C',r,max=i[3])
+    m = re.search(r'TJ, ?TSTG\s+-55 to (150|175)',one)
+    if not m:
         raise ValueError('temperature range')
-    put('tj_max_C','junction and storage temperature range',r,min=-55,max=150)
+    put('tj_max_C','junction and storage temperature range',r,min=-55,max=int(m[1]))
     r = 'p. 1 Thermal Characteristics'
-    for key,pat,cond in (('theta_ja_10s_K_W',r't ≤ 10s','t <= 10 s, 1 in2 FR-4 with 2 oz Cu'),('theta_ja_K_W',r'Junction-to-Ambient\s*A(?: ?D)?\s+Steady-State','steady state, 1 in2 FR-4 with 2 oz Cu'),
-                         ('theta_jl_K_W',r'Junction-to-(?:Lead|Case)[^\n]*?Steady-State\s+R\S+','junction to lead, steady state')):
+    for key,pat,cond in (('theta_ja_10s_K_W',r't ≤ ?10 ?s','t <= 10 s, 1 in2 FR-4 with 2 oz Cu'),('theta_ja_K_W',r'Junction-to-Ambient[ A-Z,]*\s+Steady[- ]State','steady state, 1 in2 FR-4 with 2 oz Cu'),
+                         ('theta_jl_K_W',r'Junction-to-(?:Lead|Case)[^\n]*?Steady[- ]State(?:\s+R\S+)?','junction to lead, steady state')):
         t = one_of(pat+rf'(?:\s+R\S+)?\s+{n}\s+{n}')
-        put('theta_jc_K_W' if key=='theta_jl_K_W' and 'Junction-to-Case' in one else key,cond.replace('lead','case') if 'Junction-to-Case' in one else cond,r,typ=t[0],max=t[1])
+        case = key=='theta_jl_K_W' and ('Junction-to-Case' in one or re.search(r'R\S*JC',one))
+        put('theta_jc_K_W' if case else key,cond.replace('lead','case') if case else cond,r,typ=t[0],max=t[1])
     r = 'p. 2 Electrical Characteristics'
     lines = [re.sub(r'(?<=\d)(?=[VA]\b)',' ',re.sub(r'\s*=\s*','=',l)) for l in two.splitlines()]
     tail = lambda l:[float(x) for x in re.findall(r'\d+(?:\.\d+)?',re.search(r'((?:\s{2,}[-±]?\d+(?:\.\d+)?)+)(?:\s+\D{1,3})?\s*$',l)[1])]
@@ -1397,7 +1451,7 @@ def aos_rows(pdf):
     put('bvdss_V',f"ID {bv} {dict([('250','uA'),('10','mA')])[bv]}, VGS 0 V",r,min=tail(row('BVDSS'))[0])
     k = next(j for j,l in enumerate(lines) if re.match(r'\s*IDSS',l) or 'Zero Gate Voltage Drain Current' in l)
     leak = '\n'.join(lines[k-1:k+2])
-    bias = float(re.search(r'VDS=-?([\d.]+) ?V, ?VGS=0',leak)[1])
+    bias = float(re.search(r'VDS=-?([\d.]+) ?V?,? ?VGS=0',leak)[1])
     hot = float(re.search(r'TJ=55°C\s+-?([\d.]+)',leak)[1])
     cold = float(re.search(r'VGS=0 ?V\s+-?([\d.]+)',leak)[1])
     put('idss_uA',f'VDS {bias:g} V, VGS 0 V',r,max=cold)
@@ -1407,7 +1461,7 @@ def aos_rows(pdf):
     put('igss_nA' if unit=='nA' else 'igss_uA',f'VDS 0 V, VGS {float(re.search(r"VGS=±? ?([0-9.]+)",l)[1]):g} V',r,max=float(re.findall(r'±?(\d+(?:\.\d+)?)\s+\S+\s*$',l)[0]))
     put('vgs_th_V','VDS = VGS, ID 250 uA, TJ 25 C',r,**three(tail(row(r'VGS\(th\)'))))
     rds = []
-    a = next(j for j,l in enumerate(lines) if re.match(r'\s*(?:ID\(ON\)|IDON)',l))
+    a = next(j for j,l in enumerate(lines) if re.match(r'\s*VGS\(th\)',l))
     b = next(j for j,l in enumerate(lines) if re.match(r'\s*gFS',l))
     for l in lines[a+1:b]:
         m = re.search(r'VGS=-?([\d.]+) ?V, ?ID=-?([\d.]+) ?A',l)
@@ -1421,7 +1475,7 @@ def aos_rows(pdf):
     m = re.search(r'VGS=-?([\d.]+) ?V, ?VDS=-?([\d.]+) ?V, ?ID=-?([\d.]+) ?A','\n'.join(lines[q0:q0+5]))
     qv,qd,qi = (float(x) for x in m.groups())
     qg = [(v or qv,t) for v,t in qg]
-    primary = 4.5 if any(q[0]==4.5 for q in qg) and any(x[0]==4.5 for x in rds) else qg[0][0]
+    primary = 4.5 if any(q[0]==4.5 for q in qg) and any(x[0]==4.5 and len(x[2])>1 for x in rds) else qg[0][0]
     volts = lambda v:(f'{v:g}V' if v%1==0 else f'{v:g}'.replace('.','V'))
     for v,i,t,h in sorted(rds,key=lambda x:x[0]!=primary):
         tag = '' if v==primary else volts(v)+'_'
@@ -1444,7 +1498,7 @@ def aos_rows(pdf):
     for k,lab in (('qgs_nC','Qgs'),('qgd_nC','Qgd')):
         put(k,f'VDS {qd:g} V, ID {qi:g} A, VGS {qv:g} V',r,**three(tail(row(lab))))
     sw = '\n'.join(lines[next(j for j,l in enumerate(lines) if re.match(r'\s*tD\(on\)',l)):])
-    m = re.search(r'VGS=-?([\d.]+) ?V, ?VDS=-?([\d.]+) ?V, ?RL=([\d.]+)',sw)
+    m = re.search(r'VGS=-?([\d.]+) ?V, ?VDS=-?([\d.]+) ?V,(?:[^=]*\n[^=]*)? ?RL=([\d.]+)',sw)
     g = float(re.search(r'RGEN=([\d.]+)',sw)[1])
     cond = f'VGS {float(m[1]):g} V, VDS {float(m[2]):g} V, RL {float(m[3]):g} ohm, RGEN {g:g} ohm'
     for k,lab in (('td_on_ns',r'tD\(on\)'),('tr_ns',r'tr\s'),('td_off_ns',r'tD\(off\)'),('tf_ns',r'tf\s')):
@@ -1546,7 +1600,7 @@ def add_curves(rec,pdf,f):
             hot = P.get('rds_on_125C_mohm') or P.get('rds_on_10V_125C_mohm')
             store('rds_on_vs_temperature'+('' if k==0 else f'_{k+1}'),'temperature_C','rds_on_normalized_ratio',c,(f.get('temp_drive') or 'drives as labelled in the figure')+'; normalized to 25 C'+many,'rds_t')
     else:
-        missing('rds_on_vs_temperature','No normalized RDS(on) figure could be read.')
+        missing('rds_on_vs_temperature',f.get('skip',{}).get('rds_t') or 'No normalized RDS(on) figure could be read.')
     # capacitance
     if 'cap' not in figs:
         for key in ('capacitance_vs_vds','qoss_nC'):
@@ -1650,14 +1704,26 @@ def add_curves(rec,pdf,f):
 def record(name,cache):
     if name in AOS:
         polarity,shared = AOS[name]
-        f = dict(diode_t=(125,25),aos=True)
+        f = dict(diode_t=(125,25),aos=True,**AOS_OPTIONS.get(name,{}))
         pdf = cache/'aos'/f'{name}.pdf'
         P,primary = aos_rows(pdf)
-        other = json.loads((partlib.ROOT/'mosfet'/f'{shared}.json').read_text())
-        package = {k:v for k,v in other['package'].items()}
         two = text(pdf,2)+text(pdf,1)
-        sources = [dict(id='ds',kind='datasheet',url=f'https://www.aosmd.com/pdfs/datasheet/{name}.pdf',revision=re.search(r'Rev[ .]*[\d.]+[ :]*[A-Z]\w+\.? *\d{4}',two)[0]),
-                   next(s for s in other['sources'] if s['id']=='pkg')]
+        sources = [dict(id='ds',kind='datasheet',url=f'https://www.aosmd.com/pdfs/datasheet/{name}.pdf',revision=(re.search(r'Rev[ .]*[\d.]+[ :]*[A-Z]\w+\.? *\d{4}',two) or re.search(r'Rev[ .]*[\d.]+',two) or ['undated'])[0])]
+        if shared in AOS_PACKAGE:
+            address,revision,words,package = AOS_PACKAGE[shared]
+            package = {**package,'src':'pkg' if address else 'ds'}
+            if address:
+                drawing = cache/'aos/pkg'/address.split('/')[1]
+                body = text(drawing,1)
+                for w in [*words.split(),*(x.split()[-1] for x in revision.split(','))]:
+                    if w not in body:
+                        raise ValueError(f'{drawing.name}: {w} is not printed')
+                sources.append(dict(id='pkg',kind='datasheet',url=PKG_AOS+address,revision=revision,retrieved=datetime.date.fromtimestamp(drawing.stat().st_mtime).isoformat(),
+                                    sha256=hashlib.sha256(drawing.read_bytes()).hexdigest()))
+        else:
+            other = json.loads((partlib.ROOT/'mosfet'/f'{shared}.json').read_text())
+            package = {k:v for k,v in other['package'].items()}
+            sources.append(next(s for s in other['sources'] if s['id']=='pkg'))
         maker,mpn,lib = 'Alpha & Omega Semiconductor',name,None
         family = f'{name} (AOS trench MOSFETs)'
         why_model = 'AOS product pages offer no SPICE model for these parts (checked for AO3401A).'
@@ -1709,6 +1775,8 @@ def record(name,cache):
                     ('stock','No distributor listing looked up.')):
         if key not in P and key not in {g['key'] for g in rec['gaps']}:
             rec['gaps'].append(dict(key=key,reason=why))
+    if 'lands_mm' not in package and name in AOS:
+        rec['gaps'].append(dict(key='package.lands_mm',reason='AOS publishes several land patterns for this package size; neither the sheet nor the product page says which one holds.'))
     if lib:
         rec['models'] = [dict(kind='spice',url=sources[-1]['url'],note=f'onsemi PSpice library {lib.name}. Not committed.')]
     else:
