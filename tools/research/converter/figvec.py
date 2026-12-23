@@ -20,8 +20,10 @@ FIT_TOL = 0.004     # largest label-to-grid residual accepted, fraction of the a
 NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
 
 
-def _paths(svg):
+def _paths(svg,rules=False):
     """Stroked paths in page points: (group, colour, width, [polyline]).
+
+    rules adds the filled paths that are nothing but thin boxes: grid lines drawn as filled rectangles.
 
     The group is the origin of the path's transform: one figure keeps its origin,
     while grid and traces may be drawn under different scales."""
@@ -29,7 +31,8 @@ def _paths(svg):
     for tag in re.findall(r'<path\b[^>]*>',body,re.S):
         style = dict(re.findall(r'([\w-]+)\s*:\s*([^;"]+)',' '.join(re.findall(r'style="([^"]*)"',tag))))
         style.update(re.findall(r'\s(stroke|stroke-width|fill)="([^"]*)"',tag))
-        if style.get('stroke','none')=='none':
+        filled = style.get('stroke','none')=='none'
+        if filled and not (rules and style.get('fill','none')!='none' and re.search(r'\sd="',tag)):
             continue
         m = re.search(r'transform="matrix\(([^)]*)\)"',tag)
         a,b,c,d,e,f = (float(x) for x in re.split(r'[ ,]+',m[1].strip())) if m else (1,0,0,1,0,0)
@@ -68,6 +71,11 @@ def _paths(svg):
         if len(cur)>1:
             lines.append(cur)
         pts = [[(a*x+c*y+e,b*x+d*y+f) for x,y in l] for l in lines]
+        if filled:
+            pts = [_thin(l) for l in pts]
+            if any(len(l)!=2 for l in pts):
+                continue
+            style['stroke'] = style['fill']
         if pts:
             yield (round(e,1),round(f,1)),style['stroke'].strip(),float(style.get('stroke-width','1'))*math.sqrt(abs(a*d-b*c)),pts
 
@@ -85,6 +93,10 @@ def _words(pdf,page):
         x0,x1,y,t = x0-dx,x1-dx,(y0+y1)/2-dy,html.unescape(m[5])
         if t=='000' and found and re.fullmatch(r'\d{1,3}',found[-1][2]) and abs(found[-1][1]-y)<0.5 and 0<x0-found[-1][4]<3:
             x0,t = found[-1][3],found.pop()[2]+t        # "10 000" is one number
+        elif re.fullmatch(r'\d+(?:\.\d+)?',t) and found and found[-1][2] in ('-','–','−') and abs(found[-1][1]-y)<0.5 and 0<x0-found[-1][4]<3 \
+                and not (len(found)>1 and re.search(r'\w$',found[-2][2]) and abs(found[-2][1]-y)<0.5 and 0<found[-1][3]-found[-2][4]<4):
+            x0,t = found[-1][3],'-'+t                   # "- 50" is a negative number, "1 - 5" a range
+            found.pop()
         found.append(((x0+x1)/2,y,t,x0,x1))
     return found
 
@@ -243,7 +255,7 @@ def _declared(ends,labels,grid,lo,hi):
     return to,kind,lines[len(lines)//2] if kind=='log' else 0.
 
 
-def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None):
+def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=False):
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
@@ -251,11 +263,12 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None):
     ends = {caption regex: ((kind, left, right), (kind, bottom, top))} declares the axis ends of a figure
     whose labels sit too far off their grid lines to be fitted; labels and grid still have to agree.
     strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
-    that draws a curve as separate dashes (figcurves.chains joins them)."""
+    that draws a curve as separate dashes (figcurves.chains joins them).
+    rules = True takes thin filled rectangles for grid lines."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
-    for g,col,w,ls in _paths(svg):
+    for g,col,w,ls in _paths(svg,rules):
         groups[g].extend((col,w,_thin(l)) for l in ls)
     if crossing or not any(_has_grid(i) for i in groups.values()):
         groups = _by_crossing([it for i in groups.values() for it in i])
