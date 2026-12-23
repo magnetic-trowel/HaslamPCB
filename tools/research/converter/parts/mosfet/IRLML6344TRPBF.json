@@ -431,8 +431,8 @@
    "loc": "irlml6344.spi run in ngspice (spicefet.py)"
   },
   "vgs_th_model_V": {
-   "typ": 1.281,
-   "cond": "VGS = VDS, ID 250 uA, 25 C",
+   "typ": 1.278,
+   "cond": "VGS = VDS, ID 10 uA, 25 C",
    "method": "model",
    "src": "model",
    "loc": "irlml6344.spi run in ngspice (spicefet.py)"
@@ -2352,7 +2352,8 @@
   "Rds(on) tempco from Fig 4 (4.5 V, 5 A): ratio 0.685 at -55 °C, 1.261 at 75 °C, 1.409 at 100 °C, 1.570 at 125 °C, 1.737 at 150 °C.",
   "ΔV(BR)DSS/ΔTJ 0.02 V/°C typ (reference 25 °C, ID = 1 mA); linear derating 0.01 W/°C (p.1, p.2).",
   "Second-source clones listed on JLCPCB under similar names are other manufacturers' parts with their own datasheets (e.g. C6285738 IRLML6344TRPBF-HXY, 129980 in stock; C5364313 IRLML6344 by Guangdong Hottech, 24429); they are not this part.",
-  "Diagrams not recorded: output (Figs 1–2), transfer (Fig 3), SOA (Fig 8), ID vs TA (Fig 9), Zth (Fig 11), power vs time (Fig 16)."
+  "Diagrams not recorded: output (Figs 1–2), transfer (Fig 3), SOA (Fig 8), ID vs TA (Fig 9), Zth (Fig 11), power vs time (Fig 16).",
+  "irlml6344.spi: the simulated model misses the data sheet typical values: vgs_th_V 1.278 against 0.8 (+60%). Both are kept; the solver uses the data sheet."
  ],
  "stock": [
   {

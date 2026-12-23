@@ -2738,6 +2738,7 @@
   "The PSpice body diode has TT 3 ns, i.e. about 30 nC of stored charge at 10 A, against the EC Qrr of 20.5 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
   "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude (the data sheet prints them negative); polarity carries the sign. On at VGS below the negative of vgs_th_V.",
   "Pinout differs from the N-channel Q3 parts in the same package (e.g. CSD19537Q3): pins 1-3 drain, pad and pins 5-8 source.",
-  "Qg at 4.5 V: 10.8 nC in the electrical table, 10.9 nC in the page 1 summary. At VGS 1.8 V the maximum RDS(on) is 150 mohm, 3.75 times typical: treat 2.5 V as the lowest useful drive."
+  "Qg at 4.5 V: 10.8 nC in the electrical table, 10.9 nC in the page 1 summary. At VGS 1.8 V the maximum RDS(on) is 150 mohm, 3.75 times typical: treat 2.5 V as the lowest useful drive.",
+  "CSD25404Q3.lib: the simulated model misses the data sheet typical values: qoss_nC 12.24 against 9 (+36%). Both are kept; the solver uses the data sheet."
  ]
 }

@@ -7,6 +7,7 @@ from unittest import TestCase,skipUnless
 import os
 import numpy as np
 import partlib
+import spicefet
 import switches
 from stage15 import synthesize,SPECS
 from switch15 import operating

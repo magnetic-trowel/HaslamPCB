@@ -3,8 +3,8 @@
 """Characterize a vendor MOSFET SPICE model in ngspice, the way its data sheet does.
 
 Runs the vendor's library (PSpice syntax, ngspice compatibility mode psa; the only edits,
-in a temporary copy, write `.param name value` as `name=value` and a diode's `{area}` as
-`area={area}`, which ngspice needs) and measures on-resistance, threshold, capacitances, gate charge and the body diode.
+in a temporary copy, write `.param name value` as `name=value`, a diode's `{area}` as
+`area={area}` and a capacitor model's VC1, VC2 as a C(V) expression, which ngspice needs) and measures on-resistance, threshold, capacitances, gate charge and the body diode.
 Every number is a magnitude: for a P-channel part VDS, VGS and ID are applied
 negative and reported positive, as partlib records store them.
 
@@ -25,6 +25,23 @@ import numpy as np
 OPTIONS = '.options gmin=1e-14 abstol=1e-12 reltol=1e-5 itl1=500 itl2=500'
 
 
+def _voltage_capacitors(text):
+    """PSpice `Cx a b MODEL value` with VC1, VC2 in `.model MODEL CAP` as an ngspice C(V) expression."""
+    models = {}
+    for name,body in re.findall(r'(?im)^\.model[ \t]+(\w+)[ \t]+cap[ \t]*\(([^)]*)\)',text):
+        k = {a.upper():float(b) for a,b in re.findall(r'(\w+)\s*=\s*([-+.\deE]+)',body)}
+        if set(k)-{'VC1','VC2'}:
+            raise ValueError(f'capacitor model {name}: {sorted(k)} not handled')
+        models[name.upper()] = (k.get('VC1',0.),k.get('VC2',0.))
+    def card(m):
+        if m[4].upper() not in models:
+            return m[0]
+        c1,c2 = models[m[4].upper()]
+        v = f'V({m[2]},{m[3]})'
+        return f'{m[1]} {m[2]} {m[3]} C={{({m[5].strip("{}")})*(1+({c1!r})*{v}+({c2!r})*{v}*{v})}}'
+    return re.sub(r'(?im)^(c\w*)[ \t]+(\w+)[ \t]+(\w+)[ \t]+([a-z_]\w*)[ \t]+(\S+)[ \t]*$',card,text)
+
+
 class Fet:
     """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS'."""
     def __init__(self,lib,name,polarity,pins='DGS'):
@@ -32,7 +49,8 @@ class Fet:
             raise ValueError('polarity must be N or P')
         text = Path(lib).read_text(encoding='latin-1')
         text = re.sub(r'(?im)^(\s*\.param\s+\w+)[ \t]+(?=[^=\s])',r'\1=',text)
-        self.text = re.sub(r'(?im)^(d\w*(?:[ \t]+\w+){3}[ \t]+)(?=\{)',r'\1area=',text)
+        text = re.sub(r'(?im)^(d\w*(?:[ \t]+\w+){3}[ \t]+)(?=\{)',r'\1area=',text)
+        self.text = _voltage_capacitors(text)
         self.name,self.pins = name,pins
         self.sign = 1 if polarity=='N' else -1
 
@@ -140,7 +158,9 @@ def measure(record,fet,src,where):
     v = min(rated)
     r = np.array([fet.on_resistance([v],rated[v][1],t)[0] for t in temps])
     curve('rds_on_vs_temperature_model','tj_C','rds_on_ratio',temps,r/r[3],f'VGS {v:g} V, ID {rated[v][1]:g} A, relative to 25 C')
-    param('vgs_th_model_V',fet.threshold(),'VGS = VDS, ID 250 uA, 25 C')
+    m = re.search(r'I_?DS?\s*=?\s*([\d.]+)\s*[uµμ]A',p['vgs_th_V']['cond'])
+    i = float(m[1]) if m else 250.
+    param('vgs_th_model_V',fet.threshold(i*1e-6),f'VGS = VDS, ID {i:g} uA, 25 C')
     diode = np.geomspace(.01,1,9)*current
     for t in (25,125):
         curve(f'body_diode_vf_model_{t}C','if_A','vsd_V',diode,fet.body_diode(diode,t),f'VGS 0 V, {t} C')
@@ -163,13 +183,30 @@ def measure(record,fet,src,where):
     v,i = condition(q,'V_?D[SD]'),condition(q,'I_?DS?') or current
     if v:
         full = min(top,max(10.,max(rated)))
-        Q,V = fet.gate_charge(v,i,full,charge=4*q.get('typ',q.get('max'))*1e-9)
+        charge,at = 4*q.get('typ',q.get('max'))*1e-9,''
+        try:
+            Q,V = fet.gate_charge(v,i,full,charge=charge)
+        except RuntimeError:
+            Q,V = fet.gate_charge(v,i,full,ig=.1,charge=charge)
+            at = ', gate current 100 mA'
+            notes.append(f'{where}: a 1 mA gate current does not reach {full:g} V within four times the rated charge (the model leaks or stores '
+                         'charge slowly beside the gate), so the simulated gate charge was taken at 100 mA.')
         pick = np.unique(np.searchsorted(V,np.linspace(0,full,41)).clip(0,len(V)-1))
-        curve('gate_charge_model','gate_charge_nC','vgs_V',Q[pick]*1e9,V[pick],f'VDS {v:g} V, ID {i:g} A, 25 C')
+        curve('gate_charge_model','gate_charge_nC','vgs_V',Q[pick]*1e9,V[pick],f'VDS {v:g} V, ID {i:g} A, 25 C{at}')
         named = condition(p['qg_nC'],'VGS') or min(rated)
         for g in {named,*rated}:
-            param(('qg_model_nC' if g==named else 'qg_'+(f'{g:g}V' if g%1==0 else f'{g:g}'.replace('.','V'))+'_model_nC'),1e9*float(np.interp(g,V,Q)),f'VDS {v:g} V, ID {i:g} A, VGS 0 to {g:g} V')
-    return params,curves,notes
+            param(('qg_model_nC' if g==named else 'qg_'+(f'{g:g}V' if g%1==0 else f'{g:g}'.replace('.','V'))+'_model_nC'),1e9*float(np.interp(g,V,Q)),f'VDS {v:g} V, ID {i:g} A, VGS 0 to {g:g} V{at}')
+    return params,curves,notes+disagreements(p,params,where)
+
+
+def disagreements(rated,params,where,limit=.25):
+    """A note naming each typical value the model misses by more than `limit`."""
+    out = []
+    for k,v in params.items():
+        r = rated.get(k.replace('_model',''),{}).get('typ')
+        if r and abs(v['typ']/r-1)>limit:
+            out.append(f"{k.replace('_model','')} {v['typ']:g} against {r:g} ({v['typ']/r-1:+.0%})")
+    return [f'{where}: the simulated model misses the data sheet typical values: '+', '.join(out)+'. Both are kept; the solver uses the data sheet.'] if out else []
 
 
 def store(path,lib,name,pins='DGS'):
@@ -182,7 +219,7 @@ def store(path,lib,name,pins='DGS'):
     params,curves,notes = measure(record,Fet(lib,name,record['polarity'],pins),src[0],Path(lib).name)
     record['params'].update(params)
     record['curves'].update(curves)
-    record['notes'] = [n for n in record.get('notes',[]) if n not in notes]+notes
+    record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
     if check(record,path):
         raise ValueError(check(record,path))
     path.write_text(json.dumps(record,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')

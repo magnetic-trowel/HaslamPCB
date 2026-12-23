@@ -2973,6 +2973,7 @@
   "Integrating the Figure 5 Coss curve to 30 V gives 52.3 nC; the EC table gives 83 nC typ (-37%). Both are recorded; they are not reconciled.",
   "The PSpice body diode has TT 2 ns, i.e. about 56 nC of stored charge at 28 A, against the EC Qrr of 145 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
   "The PSpice gate resistance is 2.75 ohm; the EC table gives 0.8 typ / 1.6 max ohm.",
-  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
+  "CSD18540Q5B.lib: the simulated model misses the data sheet typical values: qoss_nC 52.41 against 83 (-37%). Both are kept; the solver uses the data sheet."
  ]
 }

@@ -2456,6 +2456,7 @@
   "The PSpice body diode has TT 7 ns, i.e. about 28 nC of stored charge at 4 A, against the EC Qrr of 6.4 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
   "VGS is limited to +10 / -8 V: a 10 to 12 V gate drive leaves no margin or exceeds the rating.",
   "Pins 4 and 7 are both source and the package has two exposed pads; pad 7 is source, pad 8 is drain.",
-  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
+  "CSD17313Q2.lib: the simulated model misses the data sheet typical values: qg_nC 3.083 against 2.1 (+47%). Both are kept; the solver uses the data sheet."
  ]
 }

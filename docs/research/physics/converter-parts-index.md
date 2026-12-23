@@ -358,7 +358,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (45)
+### MOSFETs (55)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -390,10 +390,20 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RQ3E130MNTB1` | ROHM | HSMT8 | N | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
 | `CSD17313Q2` | Texas Instruments | Q2 | N | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
 | `CSD17577Q3AT` | Texas Instruments | Q3A | N | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
+| `CSD17581Q3A` | Texas Instruments | Q3A | N | ≤30 | –/3.9/4.7 | –/3.2/3.8 | –/20/25 | 4 | 11.7 | 10.2 |  | 15/15 | 1 |
+| `CSD18504Q5A` | Texas Instruments | Q5A | N | ≤40 | –/7.5/9.8 | –/5.3/6.6 | –/7.7/9.2 | 2.4 | 21 | 39 |  | 15/15 | 2 |
+| `CSD18510Q5B` | Texas Instruments | Q5B | N | ≤40 | –/1.2/1.6 | –/0.79/0.96 | –/58/75 | 21 | 35 | 31 |  | 15/15 | 2 |
+| `CSD18534Q5A` | Texas Instruments | Q5A | N | ≤60 | –/9.9/12.4 | –/7.8/9.8 | –/8.5/11.1 | 3.5 | 19 | 54 |  | 15/15 | 2 |
 | `CSD18540Q5B` | Texas Instruments | Q5B | N | ≤60 | –/2.6/3.3 | –/1.8/2.2 | –/20/26 | 6.7 | 83 | 145 |  | 15/15 | 2 |
+| `CSD18543Q3A` | Texas Instruments | Q3A | N | ≤60 | –/12/15.6 | –/8.1/9.9 | –/5.6/7.3 | 1.7 | 24 | 37 |  | 15/15 | 2 |
 | `CSD18563Q5A` | Texas Instruments | Q5A | N | ≤60 | –/8.6/10.8 | –/5.7/6.8 | –/7.3/9.5 | 2.9 | 36 | 63 |  | 15/15 | 1 |
 | `CSD19531Q5A` | Texas Instruments | Q5A | N | ≤100 | –/6/7.8 | –/5.3/6.4 | –/37/48 | 6.6 | 97 | 226 |  | 15/15 | 2 |
+| `CSD19532Q5B` | Texas Instruments | Q5B | N | ≤100 | –/4.6/5.7 | –/4/4.9 | –/48/62 | 8.7 | 128 | 249 |  | 15/15 | 2 |
+| `CSD19533Q5A` | Texas Instruments | Q5A | N | ≤100 | –/8.7/11.1 | –/7.8/9.4 | –/27/35 | 4.9 | 75 | 163 |  | 15/15 | 2 |
 | `CSD19537Q3` | Texas Instruments | Q3 | N | ≤100 | –/13.8/16.6 | –/12.1/14.5 | –/16/21 | 2.9 | 44 | 134 |  | 15/15 | 2 |
+| `CSD19538Q3A` | Texas Instruments | Q3A | N | ≤100 | –/58/72 | –/49/59 | 4.3 | 0.8 | 12.3 | 94 |  | 15/15 | 1 |
+| `CSD25310Q2` | Texas Instruments | Q2 | P | ≤20 | –/19.9/23.9 |  | –/3.6/4.7 | 0.5 | 5 | 9.2 |  | 15/15 | 1 |
+| `CSD25402Q3A` | Texas Instruments | Q3A | P | ≤20 | –/7.7/8.9 |  | –/7.5/9.7 | 1.1 | 7.6 | 10.3 |  | 15/15 | 1 |
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |

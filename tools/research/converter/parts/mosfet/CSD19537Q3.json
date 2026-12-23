@@ -3133,6 +3133,7 @@
   "Integrating the Figure 5-5 Coss curve to 50 V gives 25.1 nC; the EC table gives 44 nC typ (-43%). Both are recorded; they are not reconciled.",
   "The PSpice body diode has TT 0.002 ns, i.e. about 0.02 nC of stored charge at 10 A, against the EC Qrr of 134 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
   "Not specified for 4.5-5 V gate drive: the lowest RDS(on) row is VGS 6 V. rds_on_mohm is that 6 V row and qg_nC the 10 V row, so do not multiply the two as if they shared a gate voltage; qg_6V_nC is read from the gate-charge figure.",
-  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
+  "CSD19537Q3.LIB: the simulated model misses the data sheet typical values: qoss_nC 25.87 against 44 (-41%). Both are kept; the solver uses the data sheet."
  ]
 }

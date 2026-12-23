@@ -2559,7 +2559,8 @@
   "With the LM27402 (VDD 4.5 V typ, 4-5 V range) use the 4.5-V rows: RDS(on) 5.3/6.4 mohm at 25 C, about 1.42x at 125 C (Figure 8: 7.5 typ, 9.1 max mohm, computed); Qg 13/17 nC.",
   "Threshold falls from 1.40 V at TC 25 C to 0.93 V at TC 125 C (Figure 6); the EC min 1.1 V is at TA 25 C only.",
   "Package and lands agree with library13 components.CSD17577Q3AT (lands, functions S,S,S,G,D,D,D,D,D) and catalog13 components.CSD17577Q3AT (Q3A, 30 V). catalog13 networks.discrete maps Q1 drain (pins 5-9) to VIN and Q2 drain to SW, sources to SW/GND: consistent with the pinout.",
-  "Avalanche energy recorded as eas_J = 0.039 (39 mJ) because mJ is not a schema unit token."
+  "Avalanche energy recorded as eas_J = 0.039 (39 mJ) because mJ is not a schema unit token.",
+  "CSD17577Q3A.lib: the simulated model misses the data sheet typical values: rds_on_vgs10V_mohm 5.173 against 4 (+29%), qg_nC 9.277 against 13 (-29%). Both are kept; the solver uses the data sheet."
  ],
  "stock": [
   {
