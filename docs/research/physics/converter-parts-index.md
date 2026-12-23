@@ -228,7 +228,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Regulators (612)
+### Regulators (616)
 
 | MPN | Maker | Package | VIN V | VOUT V | IOUT A | dropout mV | at A | IQ µA | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -785,7 +785,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS70930DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 2.94/3/3.06 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 13/16 | 0 |
 | `TPS70933DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 3.267/3.3/3.333 | ≤0.15 | –/960/1400 | 0.15 | –/1.3/2.05 | 212.1 |  | 15/16 | 1 |
 | `TPS70950DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 4.95/5/5.05 | ≤0.15 | –/690/1200 | 0.15 | –/1.4/2.25 | 212.1 |  | 15/16 | 0 |
+| `TPS74401RGRR` | Texas Instruments | VQFN-20 | 1.1/–/5.5 | 0.8/–/3.6 | 0/–/3 | –/120/200 | 3 | –/2000/4000 | 39.1 |  | 13/16 | 1 |
+| `TPS74401RGWR` | Texas Instruments | VQFN-20 | 1.1/–/5.5 | 0.8/–/3.6 | 0/–/3 | –/120/200 | 3 | –/2000/4000 | 34.7 |  | 13/16 | 1 |
 | `TPS74501PDRVR` | Texas Instruments | WSON-6 | 1.5/–/6 | 0.55/–/5.5 | 0/–/0.5 | –/95/130 | 0.5 | 10/25/31 | 80.3 |  | 14/16 | 1 |
+| `TPS74801DRCR` | Texas Instruments | VSON-10 | 0.8/–/5.5 | 0.8/–/3.3 | 0/–/1.5 | –/50/165 | 1.5 | –/1000/2000 | 47.2 |  | 13/16 | 1 |
+| `TPS74801RGWR` | Texas Instruments | VQFN-20 | 0.8/–/5.5 | 0.8/–/3.3 | 0/–/1.5 | –/50/165 | 1.5 | –/1000/2000 | 34.7 |  | 13/16 | 1 |
 | `TPS7A0212PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 1.18/1.2/1.22 | 0/–/0.2 | ≤700 | 0.2 | –/0.025/0.046 | 181.9 |  | 13/16 | 1 |
 | `TPS7A0215PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 1.4775/1.5/1.5225 | 0/–/0.2 | ≤560 | 0.2 | –/0.025/0.046 | 181.9 |  | 13/16 | 1 |
 | `TPS7A0218PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 1.773/1.8/1.827 | 0/–/0.2 | ≤450 | 0.2 | –/0.025/0.046 | 181.9 |  | 14/16 | 1 |

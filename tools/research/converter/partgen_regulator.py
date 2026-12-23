@@ -33,9 +33,24 @@ from partgen_fet import declared,page_count,sig,text
 from partgen_ti_switcher import DS,JEDEC,PACKAGE,STOCK,ZIP,column,dual,library
 
 SOT223 = lambda x,w,h,xt,wt,ht:[*column(1,-x,2.3,3,w,h),['TAB',xt,0,wt,ht]]
+
+def quad(n,span,pitch,w,h,pad):
+    """Lands of a leadless package with n/4 lands a side, pin 1 at the top of the left side, counted anticlockwise.
+    w is the length of a land across its side, h its width along it; pad the square middle pad."""
+    m = n//4
+    at = [round(pitch*(i-(m-1)/2),4) for i in range(m)]
+    c = span/2
+    out = [[str(i+1),-c,y,w,h] for i,y in enumerate(at)]+[[str(m+i+1),x,c,h,w] for i,x in enumerate(at)]
+    out += [[str(2*m+i+1),c,-y,w,h] for i,y in enumerate(at)]+[[str(3*m+i+1),-x,-c,h,w] for i,x in enumerate(at)]
+    return out+[[str(n+1),0,0,pad,pad]]
+
+
 # TI drawings the switcher generator does not have, and the lands other makers print
 LANDS = {
  'DCY':('DCY0004A','SOT-223-4 (DCY0004A)',[6.5,3.5,1.8],SOT223(2.9,2.15,.95,2.9,2.15,3.25),'2.15 0.95 3.25 2.3 5.8'),
+ 'DRC':('DRC0010J','VSON-10 (DRC0010J)',[3,3,1],dual(10,2.8,.5,.6,.24,pad=(1.65,2.4)),'0.6 0.24 2.8 0.5 1.65 2.4'),
+ 'RGW':('RGW0020A','VQFN-20 (RGW0020A)',[5,5,1],quad(20,4.65,.65,.75,.31,3.15),'4.65 3.15 0.65 0.31 0.75'),
+ 'RGR':('RGR0020A','VQFN-20 (RGR0020A)',[3.5,3.5,1],quad(20,3.3,.5,.6,.24,2.05),'3.3 2.05 0.5 0.24 0.6'),
  'DRV':('DRV0006A','WSON-6 (DRV0006A)',[2,2,.8],dual(6,1.95,.65,.45,.3,pad=(1,1.6)),'0.45 0.3 0.65 1.95 1 1.6'),
  'DDC5':('DDC0005A','SOT-23-THIN-5 (DDC0005A)',[2.9,1.6,1.1],dual(5,2.7,.95,1.1,.6,left=3),'1.1 0.6 2.7 0.95'),
 }
@@ -265,7 +280,7 @@ def record(f,part,cache):
         models.append(dict(url=ZIP.format(n),kind='spice',note='encrypted PSpice library: it runs in PSpice, its values cannot be read'))
         extra['model_values'] = 'the maker\'s model is encrypted, so no value could be read from it'
     models += [dict(url=ZIP.format(n),kind='spice',note=v) for n,v in part.get('linked',f.get('linked',{})).items()]
-    pins = dict(zip('12345678',part.get('pins',f.get('pins')).split()))
+    pins = {str(i+1):x for i,x in enumerate(part.get('pins',f.get('pins')).split())}
     pk = part.get('pkg',f.get('pkg'))
     if isinstance(pk,str):
         drawing,name,body,lands,numbers = LANDS.get(pk) or PACKAGE[pk]
@@ -2478,6 +2493,60 @@ fam(file='ld1117',at='st',maker='STMicroelectronics',family='LD1117',rev='DocID2
  rows='''vin_V|7|//15|1|absolute maximum and operating input voltage
 cout_min_uF|1|10//|1|needed for stability''',
  parts=[ld1117(m,int(re.search(r'\d\d(?=C|T|$)',m[7:])[0])/10,'C' in m[7:]) for m in 'LD1117DT18TR LD1117V18 LD1117DT25TR LD1117DT33TR LD1117V33 LD1117DT50TR LD1117V50 LD1117S18CTR LD1117DT18CTR LD1117S25CTR LD1117DT25CTR LD1117S33CTR LD1117DT33CTR LD1117V33C LD1117S50CTR LD1117DT50CTR LD1117V50C'.split()])
+
+BIAS_NOTES = ['IN carries the load current; BIAS supplies the error amplifier and must be 2.7 V or V_OUT plus the bias dropout, whichever is higher. The dropout here is IN to OUT with enough bias; quiescent_uA is drawn from BIAS.',
+ 'The maker ships two chips under this number (the reel label tells which; M3 in the order code is the new one). Typical values are of the new chip; limits are the wider of the two unless the condition names the chip.']
+fam(file='tps74401',maker=TI,family='TPS744',pins='OUT NC NC NC IN IN IN IN PG BIAS EN GND NC NC SS FB NC OUT OUT OUT GND',
+ summary='3 A low-dropout regulator with separate bias supply, programmable soft start, enable and power good, {out} 0.8-3.6 V, 1.1-5.5 V input',notes=BIAS_NOTES,
+ rows='''vin_V|1|1.1//5.5|1|input; at least VOUT plus dropout
+vbias_V|4|2.7//5.5|1|BIAS; note 2, at least VOUT plus the bias dropout
+vin_abs_max_V|4|-0.3//6|1|VIN, VBIAS, EN, PG, SS, FB
+vout_V|4|0.8//3.6|1|recommended operating conditions
+reference_V|5|0.796/0.8/0.804|1|FB, 25 C; output within 1 % over line, load and temperature
+iout_max_A|4|0//3|1|recommended operating conditions
+line_regulation_mV_V|5|/0.001/0.05|8|new chip, at an output of 0.8 V|%/V
+load_regulation_mV_A|5|/0.09/|8|50 mA to 3 A, new chip, at an output of 0.8 V|%/A
+dropout@3|6|/120/200|1|IN to OUT, VBIAS 1.62 V above VOUT, new chip; legacy chip 115 typ, 195 max
+bias_dropout_V|6|/1.62/|1|3 A, IN and BIAS together; 1.35 at 1 A, 1.27 at 0.5 A
+quiescent_uA|6|/2/4|1000|into BIAS, 0 to 3 A
+shutdown_uA|6|/1/100|1|EN at 0.4 V or less
+current_limit_A|6|3.8//6|1|output at 80 %; new chip 3.9 to 5.5
+psrr@1000|6|/60/|1|IN to OUT, 1.5 A, VIN 1.8 V, VOUT 1.5 V, new chip; 73 for the legacy chip
+psrr@800000|6|/30/|1|as above
+soft_start_current_uA|7|300/530/800|0.001|out of SS, new chip; 730 nA typ, 500 to 1000 for the legacy chip
+cout_min_uF|4|2.2//|1|new chip; the legacy chip needs none
+en_high_V|7|1.1//|1|enabled
+en_low_V|7|//0.4|1|disabled
+tsd_C|7|/165/|1|new chip; 155 for the legacy chip
+tj_max_C|4|-40//125|1|recommended operating conditions''',
+ parts=[dict(mpn='TPS74401RGWR',pkg='RGW',lib='SBVM619',equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm',loc='p. 23 table 7-1',check='R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V')),rows='theta_ja_K_W|5|/34.7/|1|RGW, new chip; 35.4 for the legacy chip\ntheta_jc_K_W|5|/3.6/|1|RGW, case bottom, new chip; 31 at the top'),
+  dict(mpn='TPS74401RGRR',pkg='RGR',lib='SBVM619',equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm',loc='p. 23 table 7-1',check='R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V')),rows='theta_ja_K_W|5|/39.1/|1|RGR\ntheta_jc_K_W|5|/2.0/|1|RGR, case bottom; 29.3 at the top')])
+fam(file='tps74801',maker=TI,family='TPS748',pins='OUT NC NC NC IN IN IN IN PG BIAS EN GND NC NC SS FB NC OUT OUT OUT GND',
+ summary='1.5 A low-dropout regulator with separate bias supply, programmable soft start, enable and power good, {out} 0.8-3.3 V, 0.8-5.5 V input',notes=BIAS_NOTES,
+ rows='''vin_V|1|0.8//5.5|1|input; at least VOUT plus dropout
+vbias_V|4|2.7//5.5|1|BIAS; note 2, at least VOUT plus the bias dropout
+vin_abs_max_V|4|-0.3//6|1|VIN, VBIAS, EN, PG, SS, FB
+vout_V|4|0.8//3.3|1|recommended operating conditions
+reference_V|6|0.796/0.8/0.804|1|FB, 25 C; output within 1 % (new chip), 2 % (legacy chip) over line, load and temperature
+iout_max_A|4|0//1.5|1|recommended operating conditions
+line_regulation_mV_V|6|/0.001/|8|new chip, at an output of 0.8 V; 0.03 %/V for the legacy chip|%/V
+load_regulation_mV_A|6|/0.09/|8|50 mA to 1.5 A, at an output of 0.8 V|%/A
+dropout@1.5|6|/50/165|1|IN to OUT, VBIAS 3.25 V above VOUT; new chip 100 max, legacy chip 60 typ
+bias_dropout_V|6|/1.31/1.6|1|1.5 A, IN and BIAS together; 1.43 max for the new chip
+quiescent_uA|6|/1/2|1000|into BIAS; 1.2 mA max for the new chip
+shutdown_uA|6|/0.85/50|1|EN at 0.4 V or less; 2.75 max for the new chip
+current_limit_A|6|2//5.5|1|output at 80 %
+psrr@1000|6|/60/|1|IN to OUT, 1.5 A, VIN 1.8 V, VOUT 1.5 V
+psrr@300000|6|/30/|1|as above
+soft_start_current_uA|6|/530/|0.001|out of SS, new chip; 440 nA for the legacy chip
+cout_min_uF|4|2.2//|1|recommended operating conditions
+en_high_V|6|1.1//|1|enabled
+en_low_V|6|//0.4|1|disabled
+tsd_C|7|/165/|1|temperature rising
+tj_max_C|4|-40//125|1|recommended operating conditions''',
+ parts=[dict(mpn='TPS74801DRCR',pkg='DRC',pins='IN IN PG BIAS EN GND SS FB OUT OUT GND',lib='SBVM633',equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm',loc='p. 23 table 7-1',check='R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V')),rows='theta_ja_K_W|5|/47.2/|1|DRC, new chip; 44.2 for the legacy chip\ntheta_jc_K_W|5|/3.3/|1|DRC, case bottom, new chip; 63.7 at the top'),
+  dict(mpn='TPS74801RGWR',pkg='RGW',lib='SBVM633',equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm',loc='p. 23 table 7-1',check='R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V')),rows='theta_ja_K_W|5|/34.7/|1|RGW, new chip; 35.6 for the legacy chip\ntheta_jc_K_W|5|/3.6/|1|RGW, case bottom, new chip; 31.0 at the top')])
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
