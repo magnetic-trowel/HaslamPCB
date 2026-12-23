@@ -43,7 +43,7 @@ def _voltage_capacitors(text):
 
 
 class Fet:
-    """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS'."""
+    """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS', or 'DGST' with a temperature pin."""
     def __init__(self,lib,name,polarity,pins='DGS'):
         if polarity not in ('N','P'):
             raise ValueError('polarity must be N or P')
@@ -55,9 +55,11 @@ class Fet:
         self.sign = 1 if polarity=='N' else -1
 
     def instance(self,**node):
-        return 'X1 '+' '.join(node[p] for p in self.pins)+' '+self.name
+        # T is a pin some onsemi models have for the junction temperature, one volt per degree.
+        heat = '\nBtj tj 0 V=temper' if 'T' in self.pins else ''
+        return 'X1 '+' '.join('tj' if p=='T' else node[p] for p in self.pins)+' '+self.name+heat
 
-    def run(self,cards,control,temperature=25.):
+    def run(self,cards,control,temperature=25.,timeout=120):
         """Run one deck and return the columns `wrdata out.txt` saved."""
         deck = '\n'.join(['fet','.include fet.lib',f'.temp {temperature}',OPTIONS,*cards,
                           '.control','set wr_singlescale','set numdgt=12',*control,'quit','.endc','.end',''])
@@ -66,8 +68,11 @@ class Fet:
             (folder/'.spiceinit').write_text('set ngbehavior=psa\n')
             (folder/'fet.lib').write_text(self.text,encoding='latin-1')
             (folder/'fet.cir').write_text(deck)
-            p = subprocess.run([os.environ.get('NGSPICE','ngspice'),'-b','fet.cir'],cwd=folder,
-                               capture_output=True,text=True,timeout=120)
+            try:
+                p = subprocess.run([os.environ.get('NGSPICE','ngspice'),'-b','fet.cir'],cwd=folder,
+                                   capture_output=True,text=True,timeout=timeout)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError(f'{self.name}: ngspice did not finish in {timeout} s') from None
             out = folder/'out.txt'
             if not out.exists():
                 raise RuntimeError(f'{self.name}: ngspice gave no data\n'+(p.stdout+p.stderr)[-1500:])
@@ -99,27 +104,41 @@ class Fet:
     def capacitances(self,vds,frequency=1e5):
         """(Ciss, Coss, Crss) in F at VGS = 0 for each drain bias."""
         w,rows = 2*np.pi*frequency,[]
+        def small_signal(v,ac_d,ac_g):
+            return self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',
+                             f'Vg g 0 dc 0 ac {ac_g}'],
+                            [f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg)'],timeout=20)
         for v in vds:
             got = []
             for ac_d,ac_g in ((1,0),(0,1)):
-                r = self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',
-                              f'Vg g 0 dc 0 ac {ac_g}'],
-                             [f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg)'])
+                for nudge in (0,1e-3,-1e-3,5e-3,None):      # a few biases have no operating point; next to them there is one
+                    try:
+                        r = small_signal(v+(nudge or 0),ac_d,ac_g)
+                        break
+                    except RuntimeError:
+                        if nudge is None:
+                            raise
                 got.append((abs(r[2][-1])/w,abs(r[4][-1])/w))       # imaginary parts of the two currents
             (coss,crss),(_,ciss) = got
             rows.append((ciss,coss,crss))
         return np.array(rows).T
 
-    def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9):
-        """(charge in C, VGS in V): constant gate current, clamped inductive load at vds."""
+    def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9,hold=False):
+        """(charge in C, VGS in V): constant gate current, clamped inductive load at vds.
+
+        A floating gate has no bias of its own and some models settle it above zero. Then the run is
+        repeated with the gate held at 0 V until the current starts."""
         s,end = self.sign,charge/ig
         # Scaled tolerances: the vendor tables multiply 1e15-sized gains, which stall tighter ones.
         r = self.run([self.instance(D='d',G='g',S='0'),f'Ig 0 g pwl(0 0 {end/1000} {s*ig})',f'Vdd vdd 0 {s*vds}',
                       f'Iload vdd d {s*current}','Dc '+('d vdd' if s>0 else 'vdd d')+' clamp',
                       '.model clamp d(is=1e-6 n=.3 rs=1m)','Rg g 0 1e9',
+                      *(['Vhold hold 0 pwl(0 1 '+f'{end/2000} 1 {end/1000} 0)','Shold g 0 hold 0 shold','.model shold sw(vt=.5 vh=0 ron=.1 roff=1e12)'] if hold else []),
                       '.options method=gear reltol=1e-3 abstol=1e-6 vntol=1e-4 chgtol=1e-12'],
                      [f'tran {end/2000} {end} 0 {end/2000}','wrdata out.txt v(g)'])
         t,v = r[0],s*r[-1]
+        if not hold and v[0]>.02*vmax:
+            return self.gate_charge(vds,current,vmax,ig,charge,True)
         if v.max()<vmax:
             raise RuntimeError(f'{self.name}: gate charge run ended at {t[-1]*ig*1e9:.3g} nC, {v[-1]:.3g} V')
         stop = int(np.argmax(v>=vmax))
@@ -168,6 +187,8 @@ def measure(record,fet,src,where):
     rating = rating.get('max',rating.get('min',rating.get('typ')))
     vds = sorted({0.,.25,.5,1.,1.5,2.,3.,4.,5.,6.,8.,*np.linspace(10,.95*rating,12)} if rating>10 else np.linspace(0,.95*rating,16))
     ciss,coss,crss = fet.capacitances(vds)*1e12
+    if crss[0]<.5*crss[1]:                                  # an ideal switch inside the model, off at exactly 0 V
+        vds,ciss,coss,crss = vds[1:],ciss[1:],coss[1:],crss[1:]
     if coss.min()<.01*ciss.min() and coss.max()<.05*ciss.max():
         notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {coss.max():.2g} pF against Ciss '
                      f'{ciss.max():.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')

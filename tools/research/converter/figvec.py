@@ -222,16 +222,17 @@ def _has_grid(items):
     return kinds.count('h')>=3 and kinds.count('v')>=3
 
 
-def figures(pdf,page,tol=FIT_TOL):
+def figures(pdf,page,tol=FIT_TOL,crossing=False):
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
-    whose grid is drawn less exactly; the residual found is returned with each figure."""
+    whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
+    lines by the grid they touch from the start, for a sheet that draws a whole page under one transform."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
     for g,col,w,ls in _paths(svg):
         groups[g].extend((col,w,_thin(l)) for l in ls)
-    if not any(_has_grid(i) for i in groups.values()):
+    if crossing or not any(_has_grid(i) for i in groups.values()):
         groups = _by_crossing([it for i in groups.values() for it in i])
     out = []
     for g,items in groups.items():
@@ -301,7 +302,7 @@ def sample(points,xs,logx=False,logy=False):
 
 
 def main(argv):
-    for f in figures(argv[1],int(argv[2])):
+    for f in figures(argv[1],int(argv[2]),crossing='--crossing' in argv):
         print('==',f['title'][:110],'|',f.get('error') or f"x {f['x']}, y {f['y']}, axis residual {f['residual']:.2%}")
         for c,t in f['legend']:
             print('   legend',c,t)

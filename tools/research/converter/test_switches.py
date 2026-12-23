@@ -4,6 +4,7 @@
 from copy import deepcopy
 from shutil import which
 from unittest import TestCase,skipUnless
+import re
 import os
 import numpy as np
 import partlib
@@ -77,7 +78,10 @@ class Orientation(TestCase):
                 continue
             s = switches.switch(r,'high',(5,5),4.5) if min(switches.table(r,['rds_on_mohm']))<=4.5 else None
             if s:
-                self.assertTrue(1e-4<s['ron_ohm']<.2,r['mpn'])
+                # Signal MOSFETs are ohms, so the bound is the record's own rated values, not a power FET's.
+                rated = [v*1e-3 for v in switches.table(r,[k for k in r['params'] if re.fullmatch(r'rds_on(_\w+V\w?)?_mohm',k)]).values()]
+                self.assertGreater(s['ron_ohm'],1e-4,r['mpn'])
+                self.assertTrue(.8*min(rated)<=s['ron_ohm']<=1.2*max(rated),r['mpn'])
                 q,e = switches.output_charge(r,5.)
                 self.assertTrue(0<e<q*5.,r['mpn'])
 

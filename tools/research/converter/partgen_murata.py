@@ -153,6 +153,7 @@ def land_row(pages,size,tol):
 
 def dims(row):
     """'3.2±0.3' or '1.6+0.2/-0.1' -> (min, typ, max)."""
+    row = row.replace('\xad','-')                       # some sheets print the minus as a soft hyphen
     m = re.fullmatch(r'([\d.]+)±([\d.]+)',row)
     if m:
         t,d = float(m[1]),float(m[2])
@@ -305,7 +306,7 @@ def record(part,cache,use=''):
     for caption,pts in got or []:
         f = caption.strip()
         tag = re.sub(r'[^\w]','p',f)
-        if not re.fullmatch(r'[\dp]+[kM]Hz',tag):
+        if not re.fullmatch(r'[\dp]+[kMG]Hz',tag):
             raise ValueError('ripple caption '+caption)
         mono = [p for i,p in enumerate(pts) if i==0 or p[0]>pts[i-1][0]]
         curve('temperature_rise_vs_ripple_current_'+tag,'ripple_current_A','temperature_rise_K',mono,f'{f} sine, RMS current, '+board,'ss_temprise',f'SimSurfing Temp.rise, {f} curve',20)
@@ -317,6 +318,8 @@ def record(part,cache,use=''):
     # netlists: ESR, |Z|, ESL, SRF per bias
     grid = np.logspace(3,9,97)
     fine = np.logspace(4,9,5001)
+    top = 1e8                                             # highest frequency of the netlist-to-measurement check
+    floor = 0.                                            # lowest frequency the netlist states it holds for
     mains = {}
     for v in [b for b in NETLIST_BIASES if b<=rated and not (class1 and b)]:
         id = f'net_dc{key(v)}'
@@ -327,6 +330,10 @@ def record(part,cache,use=''):
         said = re.search(r'DC Bias Voltage = ([\d.]+)V',text)
         if not head or not head[1].startswith(part) or not said or abs(float(said[1])-v)>1e-9:
             raise ValueError(f'{id}: not the netlist asked for')
+        m = re.search(r'Frequency Range = ([\d.]+)([kMG]?)Hz-([\d.]+)([kMG]?)Hz',text)
+        lo,hi = (float(m[i])*{'':1.,'k':1e3,'M':1e6,'G':1e9}[m[i+1]] for i in (1,3))
+        if lo>1e5:                                        # small class I parts: a microwave model, 100 MHz to 8.5 GHz
+            grid,fine,top,floor = np.logspace(np.log10(lo),np.log10(hi),97),np.logspace(np.log10(lo),np.log10(hi),5001),hi,lo
         date = re.search(r'Data Generated on (.*)',text)
         src.append(dict(id=id,kind='model',url=url,revision=f'Murata SPICE netlist {head[1]}.mod'+(f', "Data Generated on {date[1].strip()}"' if date else ''),retrieved=d,sha256=h))
         net = netlist(text)
@@ -340,12 +347,14 @@ def record(part,cache,use=''):
                 mz = np.array([p[1] for p in a[0][1]])
                 fr = np.array([p[0] for p in b[0][1]])*funit(cache,part,f'ss_r_dc{key(v)}')
                 mr = np.array([p[1] for p in b[0][1]])
-                kz,kr = (fz>=1e5)&(fz<=1e8),(fr>=1e5)&(fr<=1e8)
+                kz,kr = (fz>=max(1e5,floor))&(fz<=top),(fr>=max(1e5,floor))&(fr<=top)
+                if not kz.any() or not kr.any():
+                    raise ValueError(f'{id}: no measured |Z| or R points in the checked range')
                 ez = np.abs(np.abs(impedance(net,fz[kz]))/mz[kz]-1)
                 er = np.abs(impedance(net,fr[kr]).real/mr[kr]-1)
                 if ez.max()>Z_TOL or er.max()>ESR_TOL:
                     raise ValueError(f'{id}: netlist off the measured curves by |Z| {ez.max():.1%}, ESR {er.max():.1%}')
-                unc = (f'model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: '
+                unc = (f'model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, {max(1e5,floor)/1e6:g}-{top/1e6:g} MHz: '
                        f'max deviation |Z| {ez.max()*100:.2g} % (at {fz[kz][ez.argmax()]/1e6:.3g} MHz), ESR {er.max()*100:.2g} % (at {fr[kr][er.argmax()]/1e6:.3g} MHz)')
         tag = '' if v==0 else f'_dc{key(v)}V'
         cond = f'{v:g} V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)'
@@ -353,12 +362,14 @@ def record(part,cache,use=''):
             C[f'{name}_vs_frequency{tag}'] = dict(x='frequency_Hz',y=y,points=[[sig(f),sig(q*1e3)] for f,q in zip(grid,vals)],cond=cond,src=id,
                                                   loc=f'{what} from the Murata netlist for this DC bias, all elements',method='model',uncertainty=unc)
         i = int(np.argmin(abs(zf)))
-        P[f'srf_model{tag}_MHz'] = dict(typ=sig(fine[i]/1e6,3),cond=f'frequency of minimum |Z| ({sig(abs(zf[i])*1e3,3):g} mohm), {v:g} V DC, 25 C, component only',src=id,loc='argmin |Z| on 5001 log-spaced points 10 kHz-1 GHz from the netlist',method='model')
-        for k in ((400,500,600,1000,2000) if v==0 else (500,)):
+        P[f'srf_model{tag}_MHz'] = dict(typ=sig(fine[i]/1e6,3),cond=f'frequency of minimum |Z| ({sig(abs(zf[i])*1e3,3):g} mohm), {v:g} V DC, 25 C, component only',src=id,loc='argmin |Z| on 5001 log-spaced points '+(f'{floor/1e6:g}-{top/1e6:g} MHz' if floor else '10 kHz-1 GHz')+' from the netlist',method='model')
+        if i in (0,len(fine)-1):
+            raise ValueError(f'{id}: no impedance minimum inside the netlist range')
+        for k in (k for k in ((400,500,600,1000,2000) if v==0 else (500,)) if k*1e3>=floor):
             P[f'esr_{k}kHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
         if v==0:
             srf = fine[i]
-            fl = next(f for f in (1e7,3e7,1e8,3e8,1e9) if f>=2*srf)      # the frequencies the other records use
+            fl = next((f for f in (1e7,3e7,1e8,3e8,1e9,3e9) if f>=2*srf),top)      # the frequencies the other records use
             for f,name in ((fl,'esl_nH'),)+(((1e8,'esl_100MHz_nH'),) if fl<1e8 else ()):
                 w = 2*np.pi*f
                 x = float(impedance(net,[f])[0].imag)
@@ -375,12 +386,17 @@ def record(part,cache,use=''):
     a,b,c = (sum(r)/2 for r in rng)
     for n,r in zip(('land_gap_a','land_length_b','land_width_c'),rng):
         P[n+'_mm'] = dict(min=r[0],max=r[1],cond=f'reflow soldering, chip {label}',src='spec',loc=f'p. {page} Table 2 Reflow Soldering Method')
+    if floor:
+        why = f'the Murata netlist holds from {floor/1e6:g} MHz (its own Frequency Range) and the measured curves start there'
+        P['netlist_frequency_min_MHz'] = dict(min=floor/1e6,cond='lowest frequency the netlist, esr_vs_frequency and impedance_vs_frequency hold for',src='net_dc0',loc='header "Frequency Range"')
     metric,inch = re.match(r'(\d+)M?/(\d+)',row['LWSize_mm_inch']).groups()
     package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[1]],
                    lands_mm=[[1,-sig((a+b)/2),0,sig(b),sig(c)],[2,sig((a+b)/2),0,sig(b),sig(c)]],src='spec',
                    loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2')
 
     gaps = []
+    if floor:
+        gaps.append(dict(key='esr_500kHz_mohm',reason='No ESR at converter frequencies: '+why+'. Below it use the nominal capacitance and dissipation_factor/q_factor.'))
     names = dict(ss_dcbias_abs='capacitance_vs_dc_bias',ss_dcbias_abs_ac0p01='capacitance_vs_dc_bias_ac10mV',
                  ss_dcbias_abs_ac0p01_85C='capacitance_vs_dc_bias_ac10mV_85C',ss_temp_abs='capacitance_vs_temperature',
                  ss_temprise='temperature_rise_vs_ripple_current')
@@ -393,6 +409,8 @@ def record(part,cache,use=''):
         ss = P['capacitance_bias_0V_smallsignal_uF']['typ']
         notes.append(f'Class II AC-level dependence: at 0 V and 25 C the catalogue condition ({cat}) curve gives {C["capacitance_vs_dc_bias"]["points"][0][1]:g} uF, the 0.01 Vrms curve {ss:g} uF. Converter ripple of tens of mV is nearer the small-signal condition (engineering judgement, not a vendor statement): use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple.')
         notes.append('Small-signal capacitance at DC bias (25 C, 0.01 Vrms): '+', '.join(f"{v:g} V {P[f'capacitance_bias_{key(v)}V_smallsignal_uF']['typ']:g} uF" for v in used)+'.')
+    if row['production_status_en-us']!='B':
+        notes.append(f"mlcc.csv production_status_en-us is {row['production_status_en-us']} (most parts carry B; the list does not explain its codes). Check availability before designing it in.")
     split = []
     for v in NETLIST_BIASES[1:]:
         p,z = P.get(f'capacitance_bias_{key(v)}V_smallsignal_uF'),C.get(f'impedance_vs_frequency_dc{key(v)}V')
