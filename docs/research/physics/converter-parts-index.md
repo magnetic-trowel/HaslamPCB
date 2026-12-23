@@ -358,54 +358,55 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (44)
+### MOSFETs (45)
 
-| MPN | Maker | Package | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `AO3400A` | Alpha & Omega Semiconductor | SOT23 | ≤30 | –/19/32 | –/18/26.5 | –/6/7 | 1.8 | 1.86 | 2.6 | basic C20917 | 14/15 | 1 |
-| `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 15/15 | 1 |
-| `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 15/15 | 1 |
-| `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 15/15 | 1 |
-| `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 15/15 | 1 |
-| `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 15/15 | 1 |
-| `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 15/15 | 1 |
-| `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
-| `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
-| `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
-| `DMN3404L-7` | Diodes Incorporated | SOT23 | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
-| `DMN6075S-7` | Diodes Incorporated | SOT23 | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
-| `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
-| `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
-| `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
-| `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
-| `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
-| `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
-| `IRLML6344TRPBF` | Infineon Technologies | Micro3 | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
-| `PMV16XNR` | Nexperia | TO-236AB | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
-| `PMV20XNER` | Nexperia | TO-236AB | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
-| `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
-| `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
-| `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
-| `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
-| `RQ3E130MNTB1` | ROHM | HSMT8 | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
-| `CSD17313Q2` | Texas Instruments | Q2 | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
-| `CSD17577Q3AT` | Texas Instruments | Q3A | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
-| `CSD18540Q5B` | Texas Instruments | Q5B | ≤60 | –/2.6/3.3 | –/1.8/2.2 | –/20/26 | 6.7 | 83 | 145 |  | 15/15 | 2 |
-| `CSD18563Q5A` | Texas Instruments | Q5A | ≤60 | –/8.6/10.8 | –/5.7/6.8 | –/7.3/9.5 | 2.9 | 36 | 63 |  | 15/15 | 1 |
-| `CSD19531Q5A` | Texas Instruments | Q5A | ≤100 | –/6/7.8 | –/5.3/6.4 | –/37/48 | 6.6 | 97 | 226 |  | 15/15 | 2 |
-| `CSD19537Q3` | Texas Instruments | Q3 | ≤100 | –/13.8/16.6 | –/12.1/14.5 | –/16/21 | 2.9 | 44 | 134 |  | 15/15 | 2 |
-| `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
-| `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
-| `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
-| `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
-| `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
-| `WSD4070DN33` | Winsok Semiconductor | DFN3X3-8L | ≤40 | –/5.3/7.6 | –/4.5/5.5 | 12.9 | 6 | 16.83 |  | extended C719095 | 14/15 | 1 |
-| `NCEP3040Q` | Wuxi NCE Power Co., Ltd | DFN3.3X3.3-8L | ≤30 | –/9.5/11 | –/6.8/7.1 | 7.24 | 2.1 | 8.23 | 19 | extended C502961 | 14/15 | 1 |
-| `NCE3010S` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | ≤30 | –/11/16 | –/8/12 | 11.4 | 3.5 | 7.23 |  | extended C126152 | 13/15 | 1 |
-| `NCE3020Q` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | ≤30 | –/8.8/12 | –/6.8/8 | 9.9 | 3.9 | 5.03 | 10 | extended C918240 | 14/15 | 1 |
-| `NCE6005AS` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | ≤60 | –/32/45 | –/26/35 | 13.7 | 5.2 | 4.15 |  | extended C126151 | 12/15 | 1 |
-| `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
-| `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
+| MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `AO3400A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/19/32 | –/18/26.5 | –/6/7 | 1.8 | 1.86 | 2.6 | basic C20917 | 14/15 | 1 |
+| `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 15/15 | 1 |
+| `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 15/15 | 1 |
+| `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 15/15 | 1 |
+| `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 15/15 | 1 |
+| `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 15/15 | 1 |
+| `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 15/15 | 1 |
+| `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
+| `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
+| `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
+| `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
+| `DMN6075S-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
+| `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
+| `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
+| `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | N | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
+| `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | N | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
+| `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | N | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
+| `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | N | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
+| `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
+| `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
+| `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
+| `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
+| `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | N | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
+| `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | N | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
+| `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | N | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
+| `RQ3E130MNTB1` | ROHM | HSMT8 | N | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
+| `CSD17313Q2` | Texas Instruments | Q2 | N | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
+| `CSD17577Q3AT` | Texas Instruments | Q3A | N | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
+| `CSD18540Q5B` | Texas Instruments | Q5B | N | ≤60 | –/2.6/3.3 | –/1.8/2.2 | –/20/26 | 6.7 | 83 | 145 |  | 15/15 | 2 |
+| `CSD18563Q5A` | Texas Instruments | Q5A | N | ≤60 | –/8.6/10.8 | –/5.7/6.8 | –/7.3/9.5 | 2.9 | 36 | 63 |  | 15/15 | 1 |
+| `CSD19531Q5A` | Texas Instruments | Q5A | N | ≤100 | –/6/7.8 | –/5.3/6.4 | –/37/48 | 6.6 | 97 | 226 |  | 15/15 | 2 |
+| `CSD19537Q3` | Texas Instruments | Q3 | N | ≤100 | –/13.8/16.6 | –/12.1/14.5 | –/16/21 | 2.9 | 44 | 134 |  | 15/15 | 2 |
+| `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
+| `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
+| `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
+| `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
+| `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
+| `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | N | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
+| `WSD4070DN33` | Winsok Semiconductor | DFN3X3-8L | N | ≤40 | –/5.3/7.6 | –/4.5/5.5 | 12.9 | 6 | 16.83 |  | extended C719095 | 14/15 | 1 |
+| `NCEP3040Q` | Wuxi NCE Power Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | –/9.5/11 | –/6.8/7.1 | 7.24 | 2.1 | 8.23 | 19 | extended C502961 | 14/15 | 1 |
+| `NCE3010S` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | N | ≤30 | –/11/16 | –/8/12 | 11.4 | 3.5 | 7.23 |  | extended C126152 | 13/15 | 1 |
+| `NCE3020Q` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | –/8.8/12 | –/6.8/8 | 9.9 | 3.9 | 5.03 | 10 | extended C918240 | 14/15 | 1 |
+| `NCE6005AS` | Wuxi NCE Power Semiconductor Co., Ltd | SOP-8 | N | ≤60 | –/32/45 | –/26/35 | 13.7 | 5.2 | 4.15 |  | extended C126151 | 12/15 | 1 |
+| `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
+| `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
 ### Diodes (23)
 

@@ -1,0 +1,210 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Characterize a vendor MOSFET SPICE model in ngspice, the way its data sheet does.
+
+Runs the vendor's library (PSpice syntax, ngspice compatibility mode psa; the only edits,
+in a temporary copy, write `.param name value` as `name=value` and a diode's `{area}` as
+`area={area}`, which ngspice needs) and measures on-resistance, threshold, capacitances, gate charge and the body diode.
+Every number is a magnitude: for a P-channel part VDS, VGS and ID are applied
+negative and reported positive, as partlib records store them.
+
+Run `python spicefet.py LIB SUBCKT N|P ID_A VDS_V [VGS_V ...]` to print the figures, or
+`python spicefet.py --record RECORD.json LIB SUBCKT [PINS]` to measure at the record's own test
+conditions and store them there (names contain `_model`, method `model`). ngspice comes from
+PATH or NGSPICE. LIB is a local copy; vendor model files are never committed.
+"""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+import os
+import re
+import subprocess
+import sys
+import numpy as np
+
+OPTIONS = '.options gmin=1e-14 abstol=1e-12 reltol=1e-5 itl1=500 itl2=500'
+
+
+class Fet:
+    """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS'."""
+    def __init__(self,lib,name,polarity,pins='DGS'):
+        if polarity not in ('N','P'):
+            raise ValueError('polarity must be N or P')
+        text = Path(lib).read_text(encoding='latin-1')
+        text = re.sub(r'(?im)^(\s*\.param\s+\w+)[ \t]+(?=[^=\s])',r'\1=',text)
+        self.text = re.sub(r'(?im)^(d\w*(?:[ \t]+\w+){3}[ \t]+)(?=\{)',r'\1area=',text)
+        self.name,self.pins = name,pins
+        self.sign = 1 if polarity=='N' else -1
+
+    def instance(self,**node):
+        return 'X1 '+' '.join(node[p] for p in self.pins)+' '+self.name
+
+    def run(self,cards,control,temperature=25.):
+        """Run one deck and return the columns `wrdata out.txt` saved."""
+        deck = '\n'.join(['fet','.include fet.lib',f'.temp {temperature}',OPTIONS,*cards,
+                          '.control','set wr_singlescale','set numdgt=12',*control,'quit','.endc','.end',''])
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'.spiceinit').write_text('set ngbehavior=psa\n')
+            (folder/'fet.lib').write_text(self.text,encoding='latin-1')
+            (folder/'fet.cir').write_text(deck)
+            p = subprocess.run([os.environ.get('NGSPICE','ngspice'),'-b','fet.cir'],cwd=folder,
+                               capture_output=True,text=True,timeout=120)
+            out = folder/'out.txt'
+            if not out.exists():
+                raise RuntimeError(f'{self.name}: ngspice gave no data\n'+(p.stdout+p.stderr)[-1500:])
+            return np.loadtxt(out,ndmin=2).T
+
+    def on_resistance(self,vgs,current,temperature=25.):
+        """VDS/ID in ohm at a forced drain current (VGS swept downward from the largest)."""
+        s,out = self.sign,[]
+        for v in vgs:
+            r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*v}',f'Id 0 d {s*current}'],
+                         ['op','wrdata out.txt v(d)'],temperature)
+            out.append(s*r[-1][-1]/current)
+        return np.array(out)
+
+    def threshold(self,current=250e-6,temperature=25.):
+        """VGS with gate tied to drain at the data-sheet threshold current."""
+        r = self.run([self.instance(D='d',G='d',S='0'),f'Id 0 d {self.sign*current}'],
+                     ['op','wrdata out.txt v(d)'],temperature)
+        return self.sign*r[-1][-1]
+
+    def body_diode(self,currents,temperature=25.):
+        """VSD in V, gate tied to source, current forced source to drain."""
+        s,out = self.sign,[]
+        for i in currents:
+            r = self.run([self.instance(D='d',G='0',S='0'),f'Id 0 d {-s*i}'],['op','wrdata out.txt v(d)'],temperature)
+            out.append(-s*r[-1][-1])
+        return np.array(out)
+
+    def capacitances(self,vds,frequency=1e5):
+        """(Ciss, Coss, Crss) in F at VGS = 0 for each drain bias."""
+        w,rows = 2*np.pi*frequency,[]
+        for v in vds:
+            got = []
+            for ac_d,ac_g in ((1,0),(0,1)):
+                r = self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',
+                              f'Vg g 0 dc 0 ac {ac_g}'],
+                             [f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg)'])
+                got.append((abs(r[2][-1])/w,abs(r[4][-1])/w))       # imaginary parts of the two currents
+            (coss,crss),(_,ciss) = got
+            rows.append((ciss,coss,crss))
+        return np.array(rows).T
+
+    def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9):
+        """(charge in C, VGS in V): constant gate current, clamped inductive load at vds."""
+        s,end = self.sign,charge/ig
+        # Scaled tolerances: the vendor tables multiply 1e15-sized gains, which stall tighter ones.
+        r = self.run([self.instance(D='d',G='g',S='0'),f'Ig 0 g pwl(0 0 {end/1000} {s*ig})',f'Vdd vdd 0 {s*vds}',
+                      f'Iload vdd d {s*current}','Dc '+('d vdd' if s>0 else 'vdd d')+' clamp',
+                      '.model clamp d(is=1e-6 n=.3 rs=1m)','Rg g 0 1e9',
+                      '.options method=gear reltol=1e-3 abstol=1e-6 vntol=1e-4 chgtol=1e-12'],
+                     [f'tran {end/2000} {end} 0 {end/2000}','wrdata out.txt v(g)'])
+        t,v = r[0],s*r[-1]
+        if v.max()<vmax:
+            raise RuntimeError(f'{self.name}: gate charge run ended at {t[-1]*ig*1e9:.3g} nC, {v[-1]:.3g} V')
+        stop = int(np.argmax(v>=vmax))
+        return t[:stop+1]*ig,v[:stop+1]
+
+
+def measure(record,fet,src,where):
+    """(params, curves, notes) of the model at the record's own test conditions."""
+    from switches import condition
+    p,run = record['params'],where+' run in ngspice (spicefet.py)'
+    params,curves,notes = {},{},[]
+    def param(name,value,cond):
+        params[name] = dict(typ=float(f'{value:.4g}'),cond=cond,method='model',src=src,loc=run)
+    def curve(name,x,y,xs,ys,cond):
+        pts = []
+        for a,b in zip(xs,ys):
+            a,b = float(f'{a:.4g}'),float(f'{b:.4g}')
+            if not pts or a>pts[-1][0]:
+                pts.append([a,b])
+        curves[name] = dict(x=x,y=y,points=pts,cond=cond,method='model',src=src,loc=run)
+    rated = {}
+    for k in sorted(p):
+        v,i = condition(p[k],'V_?GS'),condition(p[k],'I_?DS?') if k.startswith('rds_on') else None
+        if k.startswith('rds_on') and 'model' not in k and v and i and 'TJ 125' not in p[k]['cond']:
+            rated[v] = (k,i)
+    top = p['vgs_max_V']['max']
+    _,current = rated[max(rated)]
+    for v,(k,i) in rated.items():
+        param(k.replace('_mohm','_model_mohm'),1e3*fet.on_resistance([v],i)[0],f'VGS {v:g} V, ID {i:g} A, 25 C')
+    vth = p['vgs_th_V'].get('max',p['vgs_th_V'].get('typ'))
+    # From the first gate voltage above the largest rated threshold to the rating.
+    vgs = [v for v in np.arange(.5,top+.01,.5) if v>vth and v>=.6*min(rated)]
+    for t in (25,125):
+        curve(f'rds_on_vs_vgs_model_{t}C','vgs_V','rds_on_mohm',vgs,1e3*fet.on_resistance(vgs,current,t),f'ID {current:g} A, {t} C')
+    temps = [-50,-25,0,25,50,75,100,125,150]
+    v = min(rated)
+    r = np.array([fet.on_resistance([v],rated[v][1],t)[0] for t in temps])
+    curve('rds_on_vs_temperature_model','tj_C','rds_on_ratio',temps,r/r[3],f'VGS {v:g} V, ID {rated[v][1]:g} A, relative to 25 C')
+    param('vgs_th_model_V',fet.threshold(),'VGS = VDS, ID 250 uA, 25 C')
+    diode = np.geomspace(.01,1,9)*current
+    for t in (25,125):
+        curve(f'body_diode_vf_model_{t}C','if_A','vsd_V',diode,fet.body_diode(diode,t),f'VGS 0 V, {t} C')
+    rating = p['vds_max_V']
+    rating = rating.get('max',rating.get('min',rating.get('typ')))
+    vds = sorted({0.,.25,.5,1.,1.5,2.,3.,4.,5.,6.,8.,*np.linspace(10,.95*rating,12)} if rating>10 else np.linspace(0,.95*rating,16))
+    ciss,coss,crss = fet.capacitances(vds)*1e12
+    if coss.min()<.01*ciss.min() and coss.max()<.05*ciss.max():
+        notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {coss.max():.2g} pF against Ciss '
+                     f'{ciss.max():.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')
+        return params,curves,notes
+    for name,y in (('ciss',ciss),('coss',coss),('crss',crss)):
+        curve(f'{name}_vs_vds_model','vds_V',name+'_pF',vds,y,'VGS 0 V, 100 kHz, 25 C')
+    v = condition(p.get('qoss_nC',{}),'V_?D[SD]')
+    if v:
+        x = np.linspace(0,v,41)
+        c = fet.capacitances(x)[1]
+        param('qoss_model_nC',float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
+    q = p.get('qg_10V_nC',p['qg_nC'])
+    v,i = condition(q,'V_?D[SD]'),condition(q,'I_?DS?') or current
+    if v:
+        full = min(top,max(10.,max(rated)))
+        Q,V = fet.gate_charge(v,i,full,charge=4*q.get('typ',q.get('max'))*1e-9)
+        pick = np.unique(np.searchsorted(V,np.linspace(0,full,41)).clip(0,len(V)-1))
+        curve('gate_charge_model','gate_charge_nC','vgs_V',Q[pick]*1e9,V[pick],f'VDS {v:g} V, ID {i:g} A, 25 C')
+        named = condition(p['qg_nC'],'VGS') or min(rated)
+        for g in {named,*rated}:
+            param(('qg_model_nC' if g==named else 'qg_'+(f'{g:g}V' if g%1==0 else f'{g:g}'.replace('.','V'))+'_model_nC'),1e9*float(np.interp(g,V,Q)),f'VDS {v:g} V, ID {i:g} A, VGS 0 to {g:g} V')
+    return params,curves,notes
+
+
+def store(path,lib,name,pins='DGS'):
+    from partlib import check
+    path = Path(path)
+    record = json.loads(path.read_text(encoding='utf-8'))
+    src = [s['id'] for s in record['sources'] if s['kind']=='model']
+    if len(src)!=1:
+        raise ValueError(f'{path}: one model source expected, found {src}')
+    params,curves,notes = measure(record,Fet(lib,name,record['polarity'],pins),src[0],Path(lib).name)
+    record['params'].update(params)
+    record['curves'].update(curves)
+    record['notes'] = [n for n in record.get('notes',[]) if n not in notes]+notes
+    if check(record,path):
+        raise ValueError(check(record,path))
+    path.write_text(json.dumps(record,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(record['mpn'],{k:v['typ'] for k,v in params.items()},notes)
+
+
+def main(argv):
+    if argv[0]=='--record':
+        return store(*argv[1:])
+    lib,name,polarity = argv[:3]
+    current,vds = float(argv[3]),float(argv[4])
+    vgs = [float(v) for v in argv[5:]] or [4.5,10.]
+    f = Fet(lib,name,polarity)
+    q,v = f.gate_charge(vds,current,max(vgs))
+    c = f.capacitances([vds])[:,0]
+    print(json.dumps(dict(
+        rds_on_mohm={str(g):round(1e3*r,4) for g,r in zip(vgs,f.on_resistance(vgs,current))},
+        rds_on_125C_mohm={str(g):round(1e3*r,4) for g,r in zip(vgs,f.on_resistance(vgs,current,125.))},
+        vgs_th_V=round(f.threshold(),4),vsd_V=round(float(f.body_diode([current])[0]),4),
+        ciss_pF=round(c[0]*1e12,1),coss_pF=round(c[1]*1e12,1),crss_pF=round(c[2]*1e12,2),
+        qg_nC={str(g):round(1e9*float(np.interp(g,v,q)),2) for g in vgs}),indent=1))
+
+
+if __name__=='__main__':
+    main(sys.argv[1:])

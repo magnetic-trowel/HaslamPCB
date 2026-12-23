@@ -32,8 +32,12 @@ SOURCE_KINDS = {'datasheet','model','web','characterization','application-note',
 # JLCPCB 'basic' parts carry no feeder fee; 'preferred' are extended parts JLC flags as stocked.
 DISTRIBUTORS = {'JLCPCB','LCSC','other'}
 STOCK_LIBRARIES = {'basic','preferred','extended','none'}
-TOP = {'schema','mpn','manufacturer','class','status','summary','family','variants','sources','package',
+TOP = {'schema','mpn','manufacturer','class','polarity','status','summary','family','variants','sources','package',
        'params','curves','loss_model','equations','models','gaps','notes','stock'}
+# MOSFET channel type. Every other MOSFET number is a magnitude: a P-channel record stores
+# VDS, VGS, ID, threshold and charge as positive values, and `polarity` alone carries the sign.
+POLARITIES = ('N','P')
+MAGNITUDES = ('vds_max_','vgs_th_','rds_on_','qg_','qgs_','qgd_','qoss_','qrr_','body_diode_vf_','ciss_','coss_','crss_')
 # Facts the converter and buck models consume. Each must be present or be named in
 # a gap with a reason. Keys are param names, curve names, 'loss_model' or 'equations.<name>'.
 REQUIRED = {
@@ -67,6 +71,11 @@ def number(x):
     return type(x) in (int,float) and isfinite(x)
 
 
+def signless(values):
+    """No negative values beyond the 1 % read-off noise of a digitized zero."""
+    return not values or min(values)>=-.01*max(map(abs,values))
+
+
 def check(record,path=None):
     """Return a list of schema problems. Missing facts belong in record['gaps']."""
     bad = []
@@ -81,6 +90,20 @@ def check(record,path=None):
     need(isinstance(record.get('manufacturer'),str) and record['manufacturer'],'manufacturer')
     kind = record.get('class')
     need(kind in CLASSES,'class must be one of '+', '.join(CLASSES))
+    if kind=='mosfet':
+        need(record.get('polarity') in POLARITIES,'polarity: "N" or "P" (channel type)')
+        for k,p in (record.get('params') or {}).items():
+            need(not k.startswith(MAGNITUDES) or not isinstance(p,dict) or
+                 all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
+                 f'params.{k}: MOSFET values are magnitudes; polarity carries the sign')
+        for k,c in (record.get('curves') or {}).items():
+            if isinstance(c,dict) and isinstance(c.get('points'),list):
+                for axis,name in enumerate((c.get('x'),c.get('y'))):
+                    need(name not in ('vds_V','vgs_V','id_A','vsd_V','coss_pF','ciss_pF','crss_pF','gate_charge_nC')
+                         or signless([q[axis] for q in c['points'] if isinstance(q,list) and len(q)==2 and number(q[axis])]),
+                         f'curves.{k}: {name} is a magnitude')
+    else:
+        need('polarity' not in record,'polarity belongs to the mosfet class')
     need(record.get('status')=='research record','status must be "research record"')
     if path is not None and isinstance(record.get('mpn'),str):
         need(Path(path).name==filename(record['mpn']),'file name must be '+filename(record['mpn']))
@@ -247,7 +270,7 @@ INDEX_COLUMNS = {
     'capacitor': [('C µF','capacitance_uF'),('rated V','rated_V'),('C(5 V) µF','capacitance_bias_5V_smallsignal_uF'),
                   ('C(12 V) µF','capacitance_bias_12V_smallsignal_uF'),
                   ('ESR 500 kHz mΩ','esr_500kHz_mohm'),('ESL nH','esl_nH')],
-    'mosfet': [('VDS V','vds_max_V'),('Rds mΩ','rds_on_mohm'),('Rds 10 V mΩ','rds_on_10V_mohm'),
+    'mosfet': [('ch','polarity'),('VDS V','vds_max_V'),('Rds mΩ','rds_on_mohm'),('Rds 10 V mΩ','rds_on_10V_mohm'),
                ('Qg nC','qg_nC'),('Qgd nC','qgd_nC'),('Qoss nC','qoss_nC'),('Qrr nC','qrr_nC')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
@@ -318,7 +341,7 @@ def index(recs):
             jlc = next((s for s in r.get('stock',[]) if s.get('distributor')=='JLCPCB'),None)
             tier = '' if jlc is None else ('none' if jlc['library']=='none' else f"{jlc['library']} {jlc['part']}")
             pkg = re.split(r' \(|,',str((r.get('package') or {}).get('name','')))[0][:28]
-            vals = [cell(r.get('params',{}).get(k)) for _,k in cols]
+            vals = [r['polarity'] if k=='polarity' else cell(r.get('params',{}).get(k)) for _,k in cols]
             typ = topology(r.get('summary',''))+' | ' if kind=='controller' else ''
             out.append('| `'+r['mpn']+'` | '+r['manufacturer'].split(' (')[0]+' | '+pkg.replace('|','/')+' | '+typ+
                        ' | '.join(vals)+f" | {tier} | {sum(k not in declared for k in req)}/{len(req)} | "+

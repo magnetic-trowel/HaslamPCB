@@ -13,6 +13,26 @@ from catalog13 import require
 from stage15 import ASSUMPTIONS as A
 
 
+def external(m,ron):
+    """External MOSFETs wired terminal by terminal: gate driven to its actual voltage, channel
+    controlled by the VGS of the part's polarity, body diode between its real source and drain.
+    A part placed the wrong way round shorts its rail through the body diode."""
+    nodes = dict(low=('right','0','V(gb)'),high=('d','right','1-V(gb)'))
+    nodes.update(out_low=nodes['low'],out_high=nodes['high'],
+                 in_high=('leftbus','left','V(ga)'),in_low=('left','0','1-V(ga)'))
+    cards = ['.model body d(is=1e-14 n=1)']
+    for s,r in zip(m['card']['switches'],ron):
+        n = s['position']
+        upper,lower,on = nodes[n]
+        drain,source = (dict(upper=upper,lower=lower)[s[k]] for k in ('drain','source'))
+        p = s['polarity']=='P'
+        cards += [f"Bg{n} g{n} 0 V=V({source})+({s['vgs_on_V']:g})*({on})",
+                  f"S{n} {drain} {source} {source if p else f'g{n}'} {f'g{n}' if p else source} m{n}",
+                  f".model m{n} sw(ron={r} roff=1e10 vt={abs(s['vgs_on_V'])/2})",
+                  f"Db{n} {drain if p else source} {source if p else drain} body"]
+    return cards
+
+
 def deck(board,row,resolution):
     m = board['model']
     factors = row.get('factors',dict(copper=1,winding=1,switch=1))
@@ -48,20 +68,24 @@ Vb gb 0 {gate(dutyB)}"""]
         cards.append(f'Vs{j} {a} p{j} 0')
         terms = '+'.join(f'({v:.17g})*i(Vs{k})' for k,v in enumerate(R[j]))
         cards.append(f'B{j} p{j} {b} V={terms}')
-    if m['kind']=='four':
-        cards += ['Sa leftbus left ga 0 ah','Sb left 0 0 ga al',
-                  f'.model ah sw(ron={ron[0]*t} roff=1e10 vt=.5)',
-                  f'.model al sw(ron={ron[1]*t} roff=1e10 vt=-.5)']
-        lo,hi = ron[2:]
-    else:
-        cards.append('Vjumper leftbus left 0')
-        lo,hi = ron[0],ron[1] if m['kind']=='sync' else A['diode_ohm']
     drop = A['diode_V'] if m['kind']=='diode' else 0
-    cards += [f"""Sc right 0 gb 0 bl
-Sd right d 0 gb bh
-Vforward d rect {drop}
-.model bl sw(ron={lo*t} roff=1e10 vt=.5)
-.model bh sw(ron={hi*t} roff=1e10 vt=-.5)
+    if m['kind']!='four':
+        cards.append('Vjumper leftbus left 0')
+    if 'switches' in m['card']:
+        cards += external(m,[v*t for v in ron])
+        if m['kind']=='diode':
+            cards += ['Sd right d 0 gb bh',f".model bh sw(ron={A['diode_ohm']*t} roff=1e10 vt=-.5)"]
+    else:
+        if m['kind']=='four':
+            cards += ['Sa leftbus left ga 0 ah','Sb left 0 0 ga al',
+                      f'.model ah sw(ron={ron[0]*t} roff=1e10 vt=.5)',
+                      f'.model al sw(ron={ron[1]*t} roff=1e10 vt=-.5)']
+            lo,hi = ron[2:]
+        else:
+            lo,hi = ron[0],ron[1] if m['kind']=='sync' else A['diode_ohm']
+        cards += ['Sc right 0 gb 0 bl','Sd right d 0 gb bh',
+                  f'.model bl sw(ron={lo*t} roff=1e10 vt=.5)',f'.model bh sw(ron={hi*t} roff=1e10 vt=-.5)']
+    cards += [f"""Vforward d rect {drop}
 .options method=gear reltol=1e-8 abstol=1e-11
 .tran {h} {4*period} {2.9*period} {h} uic
 .control

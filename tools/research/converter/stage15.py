@@ -91,7 +91,10 @@ def current_screen(kind,vin,vo,io,L,fs,dcr,card):
     return mean,max(0,excursion)/(2*L*fs)
 
 
-def synthesize(spec,eligible=None,extra_lines=()):
+def synthesize(spec,eligible=None,extra_lines=(),switches=None):
+    """CCM stage options. switches = dict(fets={position: partlib MOSFET record}, drive_V, limit_A)
+    replaces the reference chip's switches by external MOSFETs of either polarity; the chip then
+    only supplies clock range, feedback and duty limits, and limit_A is the sensed peak limit."""
     require(set(spec)-{'load_cases'}=={'vin_V','vout_nominal_V','current_out_A','topology'},'unknown or missing stage input')
     require(isinstance(spec['vin_V'],list) and len(spec['vin_V'])==2,'input endpoints')
     lo,hi = spec['vin_V']
@@ -121,6 +124,11 @@ def synthesize(spec,eligible=None,extra_lines=()):
                 card['clock_kHz'][0]<=fs/1000<=card['clock_kHz'][1] and
                 vo>card['feedback_typ_V'] and (v[0]<=vo<=v[1] if v else vo<card['switch_rating_V'])):
             continue
+        if switches is not None:
+            from switches import external,POSITIONS
+            if set(switches['fets'])!=set(POSITIONS[kind]):
+                continue
+            card = dict(external(card,switches['fets'],switches['drive_V'],(lo,hi),vo),limit_min_A=switches['limit_A'])
         magnet = db['components']['XGL6060-'+code+'MEC']
         L = magnet['nominal_uH']/1e6
         dcr = magnet['dcr_mohm'][0]*.001

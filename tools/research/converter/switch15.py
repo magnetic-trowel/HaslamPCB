@@ -94,6 +94,11 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         heat = dict.fromkeys(field['contacts'],0.)
         rms = np.zeros((5,5))
         source = switch = 0.
+        extra = {}
+        if 'switches' in m['card']:
+            from switches import switching_loss
+            extra['device_W'],extra['unpriced'] = switching_loss(m['card'],mode,vin,m['vo'],fs)
+            switch = extra['device_W']
         events = []
         for j,(d,F,P,out,sw,diode,T,a,b) in enumerate(phases):
             start = x.copy()
@@ -140,7 +145,6 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         load = mean*m['io']
         residual = vin*source-load-conduction-A['source_ohm']*rms[0,0]
         require(abs(residual)<1e-7,'energy balance')
-        extra = {}
         if 'broadband' in field:
             broadband = field['broadband'](phases,events,fs,cu)
             extra['ac_increment_W'] = float(broadband.sum()-cu.sum())
@@ -149,7 +153,7 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         heat['U1'] += switch
         loss = conduction+switch
         if circuit_only:
-            return dict(vin=vin,stress=stress,mode=mode,events=events,loss_W=loss,
+            return dict(**extra,vin=vin,stress=stress,mode=mode,events=events,loss_W=loss,
                         edge_W=switch,peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,
                         ripple_V=high-low,port_A2=np.diag(rms).tolist())
         thermal = field['thermal']
