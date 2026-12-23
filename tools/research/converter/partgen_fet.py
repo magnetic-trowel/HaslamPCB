@@ -55,6 +55,13 @@ TO92 = dict(name='TO-92-3 (onsemi CASE 135AN)',body_mm=[4.76,3.62,4.825],
 TO220 = dict(name='TO-220AB (Infineon PG-TO220-3-U05)',body_mm=[10.16,4.195,15.365],
     loc='TO-220 package outline, PG-TO220-3-U05: E 9.65-10.67, A 3.56-4.83, D 14.22-16.51 (middles); leads in line at 2.54 mm, b 0.38-1.01 x c 0.36-0.61 mm',
     note='Through-hole. The sheet gives no hole or land pattern, so none is stored. The tab is the drain.')
+TO220_ON = dict(name='TO-220-3 (onsemi CASE 340AT)',body_mm=[10.16,4.35,15.1],
+    loc='case outline 340AT: E 9.65-10.67, A 4.00-4.70, D 13.90-16.30 (middles); leads in line at 2.54 mm (e 2.40-2.67), b 0.55-1.00 x c 0.36-0.60 mm',
+    note='Through-hole. The sheet gives no hole or land pattern, so none is stored. The tab is the drain.')
+SSOT6_ON = dict(name='TSOT-23-6 (SuperSOT-6, onsemi CASE 419BL)',body_mm=[2.95,1.5,1.],pins={'1':'D','2':'D','3':'G','4':'S','5':'D','6':'D'},
+    lands_mm=[[i+1,round(-.95+.95*i,3),1.3,.7,1.] for i in range(3)]+[[4+i,round(.95-.95*i,3),-1.3,.7,1.] for i in range(3)],
+    loc='case outline 419BL "Land pattern recommendation": pads at least 0.70 x 1.00 mm, pitch 0.95, rows 2.60 apart. Body D x E1 x A nominal. '
+        'Origin at the pattern centre, y down, pins 1-3 along the bottom from the left')
 MICRO3 = dict(name='Micro3 (SOT-23, TO-236AB)',body_mm=[2.92,1.3,1.005],pins={'1':'G','2':'S','3':'D'},
     lands_mm=[[1,-.95,.885,.802,.972],[2,.95,.885,.802,.972],[3,0,-.885,.802,.972]],
     loc='Micro3 package outline, "Recommended footprint": pads 0.802 x 0.972 mm, pitch 0.95, 2.742 over the pad rows. Body D x E1 x A middles. '
@@ -1308,6 +1315,859 @@ is_A|2|//33|1|continuous body diode current
 body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 16 A, TJ 25 C
 trr_ns|2|/115/170|1|IF 16 A, di/dt 100 A/us, TJ 25 C
 qrr_nC|2|/505/760|1|IF 16 A, di/dt 100 A/us, TJ 25 C'''),
+'IRLZ44NPBF':dict(maker='Infineon',file='irlz44n',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-08-12',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//47|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//33|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//160|1|pulsed
+pd_W|1|//110|1|TC 25 C
+vgs_max_V|1|//±16|1|TJ 25 C
+eas_J|1|//210|.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.4|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//0.022|1000|VGS 10 V, ID 25 A, TJ 25 C
+rds_on_5V_mohm|2|//0.025|1000|VGS 5 V, ID 25 A, TJ 25 C
+rds_on_4V_mohm|2|//0.035|1000|VGS 4 V, ID 21 A, TJ 25 C
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|21//|1|VDS 25 V, ID 25 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 16 V
+qg_nC|2|//48|1|VDS 44 V, ID 25 A, VGS 5.0 V
+qgs_nC|2|//8.6|1|VDS 44 V, ID 25 A, VGS 5.0 V
+qgd_nC|2|//25|1|VDS 44 V, ID 25 A, VGS 5.0 V
+td_on_ns|2|/11/|1|VDD 28 V, ID 25 A, RG 3.4 ohm, RD 1.1 ohm, VGS 5.0 V
+tr_ns|2|/84/|1|as td_on_ns
+td_off_ns|2|/26/|1|as td_on_ns
+tf_ns|2|/15/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/1700/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/150/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//47|1|continuous body diode current
+ism_A|2|//160|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|VGS 0 V, IS 25 A, TJ 25 C
+trr_ns|2|/80/120|1|IF 25 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/210/320|1|IF 25 A, di/dt 100 A/us, TJ 25 C'''),
+'IRFZ44NPBF':dict(maker='Infineon',file='irfz44n',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-08-11',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//49|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//35|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//160|1|pulsed
+pd_W|1|//94|1|TC 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.5|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//17.5|1|VGS 10 V, ID 25 A, TJ 25 C
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|19//|1|VDS 25 V, ID 25 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|//63|1|VDS 44 V, ID 25 A, VGS 10 V
+qgs_nC|2|//14|1|VDS 44 V, ID 25 A, VGS 10 V
+qgd_nC|2|//23|1|VDS 44 V, ID 25 A, VGS 10 V
+td_on_ns|2|/12/|1|VDD 28 V, ID 25 A, RG 12 ohm, VGS 10 V
+tr_ns|2|/60/|1|as td_on_ns
+td_off_ns|2|/44/|1|as td_on_ns
+tf_ns|2|/45/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/1470/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/360/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/88/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//49|1|continuous body diode current
+ism_A|2|//160|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|VGS 0 V, IS 25 A, TJ 25 C
+trr_ns|2|/63/95|1|IF 25 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/170/260|1|IF 25 A, di/dt 100 A/us, TJ 25 C
+eas_J|2|//150|0.001|single pulse, IAS 25 A, L 0.47 mH, starting TJ 25 C; the sheet prints 530 mJ as the typical value'''),
+'IRF4905PBF':dict(maker='Infineon',file='irf4905',polarity='P',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.2, 2026-07-23',notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures could not be read, so a loss computed from this record is a worst case, not a typical one.'],raster='The axes of these figures could not be read from the text layer.',
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//74|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//52|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//260|1|pulsed
+pd_W|1|//200|1|TC 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+eas_J|1|//930|.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//0.75|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//0.02|1000|VGS 10 V, ID 38 A, TJ 25 C
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|21//|1|VDS 25 V, ID 38 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|//180|1|VDS 44 V, ID 38 A, VGS 10 V
+qgs_nC|2|//32|1|VDS 44 V, ID 38 A, VGS 10 V
+qgd_nC|2|//86|1|VDS 44 V, ID 38 A, VGS 10 V
+td_on_ns|2|/18/|1|VDD 28 V, ID 38 A, RG 2.5 ohm, RD 0.72 ohm
+tr_ns|2|/99/|1|as td_on_ns
+td_off_ns|2|/61/|1|as td_on_ns
+tf_ns|2|/96/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/3400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/640/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//74|1|continuous body diode current
+ism_A|2|//260|1|pulsed body diode current
+body_diode_vf_V|2|//1.6|1|VGS 0 V, IS 38 A, TJ 25 C
+trr_ns|2|/89/130|1|IF 38 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/230/350|1|IF 38 A, di/dt 100 A/us, TJ 25 C'''),
+'IRF9540NPBF':dict(maker='Infineon',file='irf9540n',polarity='P',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-07-17',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//100|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//23|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//16|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//76|1|pulsed
+pd_W|1|//140|1|TC 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+eas_J|1|//430|.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.1|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//0.117|1000|VGS 10 V, ID 11 A, TJ 25 C
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|5.3//|1|VDS 50 V, ID 11 A
+idss_uA|2|//25|1|VDS 100 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 80 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|//97|1|VDS 80 V, ID 11 A, VGS 10 V
+qgs_nC|2|//15|1|VDS 80 V, ID 11 A, VGS 10 V
+qgd_nC|2|//51|1|VDS 80 V, ID 11 A, VGS 10 V
+td_on_ns|2|/15/|1|VDD 50 V, ID 11 A, RG 5.1 ohm, RD 4.2 ohm
+tr_ns|2|/67/|1|as td_on_ns
+td_off_ns|2|/51/|1|as td_on_ns
+tf_ns|2|/51/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/1300/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//23|1|continuous body diode current
+ism_A|2|//76|1|pulsed body diode current
+body_diode_vf_V|2|//1.6|1|VGS 0 V, IS 11 A, TJ 25 C
+trr_ns|2|/150/220|1|IF 11 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/830/1200|1|IF 11 A, di/dt 100 A/us, TJ 25 C'''),
+'IRF3205PBF':dict(maker='Infineon',file='irf3205',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-07-21',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+idm_A|1|//390|1|pulsed
+pd_W|1|//200|1|TC 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//0.75|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//8.0|1|VGS 10 V, ID 62 A, TJ 25 C
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|44//|1|VDS 25 V, ID 62 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|//146|1|VDS 44 V, ID 62 A, VGS 10 V
+qgs_nC|2|//35|1|VDS 44 V, ID 62 A, VGS 10 V
+qgd_nC|2|//54|1|VDS 44 V, ID 62 A, VGS 10 V
+td_on_ns|2|/14/|1|VDD 28 V, ID 62 A, RG 4.5 ohm, VGS 10 V
+tr_ns|2|/101/|1|as td_on_ns
+td_off_ns|2|/50/|1|as td_on_ns
+tf_ns|2|/65/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/3247/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/781/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/211/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//110|1|continuous body diode current
+ism_A|2|//390|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|VGS 0 V, IS 62 A, TJ 25 C
+trr_ns|2|/69/104|1|IF 62 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/143/215|1|IF 62 A, di/dt 100 A/us, TJ 25 C
+id_A|1|//110|1|continuous, TC 25 C, VGS 10 V; calculated from TJ 175 C
+id_100C_A|1|//80|1|continuous, TC 100 C, VGS 10 V
+eas_J|2|//264|0.001|single pulse, IAS 62 A, L 138 uH, starting TJ 25 C; the sheet prints 1050 mJ as the typical value'''),
+'IRLZ34NPBF':dict(maker='Infineon',file='irlz34n',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-08-19',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//30|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//21|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//110|1|pulsed
+pd_W|1|//68|1|TC 25 C
+vgs_max_V|1|//±16|1|TJ 25 C
+eas_J|1|//110|.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//2.2|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//0.035|1000|VGS 10 V, ID 16 A, TJ 25 C
+rds_on_5V_mohm|2|//0.046|1000|VGS 5 V, ID 16 A, TJ 25 C
+rds_on_4V_mohm|2|//0.060|1000|VGS 4 V, ID 14 A, TJ 25 C
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|11//|1|VDS 25 V, ID 16 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 16 V
+qg_nC|2|//25|1|VDS 44 V, ID 16 A, VGS 5.0 V
+qgs_nC|2|//5.2|1|VDS 44 V, ID 16 A, VGS 5.0 V
+qgd_nC|2|//14|1|VDS 44 V, ID 16 A, VGS 5.0 V
+td_on_ns|2|/8.9/|1|VDD 28 V, ID 16 A, RG 6.5 ohm, RD 1.8 ohm, VGS 5.0 V
+tr_ns|2|/100/|1|as td_on_ns
+td_off_ns|2|/21/|1|as td_on_ns
+tf_ns|2|/29/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/880/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/220/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/94/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//30|1|continuous body diode current
+ism_A|2|//110|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|VGS 0 V, IS 16 A, TJ 25 C
+trr_ns|2|/76/110|1|IF 16 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/190/290|1|IF 16 A, di/dt 100 A/us, TJ 25 C'''),
+'IRF5305PBF':dict(maker='Infineon',file='irf5305',polarity='P',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-07-24',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//55|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+id_A|1|//31|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//22|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//110|1|pulsed
+pd_W|1|//110|1|TC 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+eas_J|1|//280|.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.4|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|55//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//0.06|1000|VGS 10 V, ID 16 A, TJ 25 C
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|8.0//|1|VDS 25 V, ID 16 A
+idss_uA|2|//25|1|VDS 55 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 44 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|//63|1|VDS 44 V, ID 16 A, VGS 10 V
+qgs_nC|2|//13|1|VDS 44 V, ID 16 A, VGS 10 V
+qgd_nC|2|//29|1|VDS 44 V, ID 16 A, VGS 10 V
+td_on_ns|2|/14/|1|VDD 28 V, ID 16 A, RG 6.8 ohm, RD 1.6 ohm
+tr_ns|2|/66/|1|as td_on_ns
+td_off_ns|2|/39/|1|as td_on_ns
+tf_ns|2|/63/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/1200/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/520/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/250/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//31|1|continuous body diode current
+ism_A|2|//110|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|VGS 0 V, IS 16 A, TJ 25 C
+trr_ns|2|/71/110|1|IF 16 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/170/250|1|IF 16 A, di/dt 100 A/us, TJ 25 C'''),
+'IRLB8721PBF':dict(maker='Infineon',file='irlb8721',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='IRLB8721PbF, undated',
+ temp_drive='VGS 10 V, ID 31 A',diode_t=(175,25),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),gate=(4,1,'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'),diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage')),skip=dict(rds_v='The RDS(on) against VGS figure was not read.'),
+ rows='''vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//62|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//44|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//250|1|pulsed
+pd_W|1|//65|1|TC 25 C
+pd_100C_W|1|//33|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//2.3|1|junction to case
+theta_cs_K_W|1|/0.5/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|/6.5/8.7|1|VGS 10 V, ID 31 A, TJ 25 C
+rds_on_4V5_mohm|2|/13.1/16|1|VGS 4.5 V, ID 25 A, TJ 25 C
+vgs_th_V|2|1.35/1.80/2.35|1|VDS = VGS, ID 25 uA
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 24 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 20 V
+gfs_S|2|35//|1|VDS 15 V, ID 25 A
+qg_nC|2|/7.6/13|1|VDS 15 V, ID 25 A, VGS 4.5 V
+qgd_nC|2|/3.4/|1|VDS 15 V, ID 25 A, VGS 4.5 V
+qoss_table_nC|2|/7.9/|1|VDS 15 V, VGS 0 V
+rg_ohm|2|/2.3/3.8|1|internal gate resistance
+td_on_ns|2|/9.1/|1|VDD 15 V, ID 25 A, RG 1.8 ohm, VGS 4.5 V
+tr_ns|2|/93/|1|as td_on_ns
+td_off_ns|2|/9.0/|1|as td_on_ns
+tf_ns|2|/17/|1|as td_on_ns
+ciss_pF|2|/1077/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/360/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/110/|1|VDS 15 V, VGS 0 V, f 1 MHz
+is_A|2|//62|1|continuous body diode current
+ism_A|2|//250|1|pulsed body diode current
+body_diode_vf_V|2|//1.0|1|VGS 0 V, IS 25 A, TJ 25 C
+trr_ns|2|/16/24|1|IF 25 A, di/dt 200 A/us, TJ 25 C
+qrr_nC|2|/14/21|1|IF 25 A, di/dt 200 A/us, TJ 25 C
+qgs_nC|2|/1.9/|1|before the threshold (Qgs1); VDS 15 V, ID 25 A, VGS 4.5 V
+qgs2_nC|2|/1.2/|1|threshold to plateau; VDS 15 V, ID 25 A, VGS 4.5 V
+qsw_nC|2|/4.6/|1|Qgs2 + Qgd
+eas_J|2|//98|0.001|single pulse'''),
+'IRLML6346TRPBF':dict(maker='Infineon',file='irlml6346',polarity='N',package=MICRO3,pkg_page=8,revision='IRLML6346TRPbF, undated',
+ temp_drive='VGS 4.5 V, ID 3.4 A',vgs_current='ID 3.4 A',diode_t=(150,25),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),gate=(4,1,'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'),diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage'),rds_v=(6,0,'Fig 13. Typical On-Resistance Vs. Gate Voltage')),
+ rows='''vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±12|1|TJ 25 C
+id_A|1|//3.4|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//2.7|1|continuous, TA 70 C, VGS 10 V
+idm_A|1|//17|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|/46/63|1|VGS 4.5 V, ID 3.4 A, TJ 25 C
+vgs_th_V|2|0.5/0.8/1.1|1|VDS = VGS, ID 10 uA
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 24 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 12 V
+rg_ohm|2|/3.9/|1|internal gate resistance
+gfs_S|2|9.5//|1|VDS 10 V, ID 3.4 A
+qg_nC|2|/2.9/|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+qgs_nC|2|/0.13/|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+qgd_nC|2|/1.1/|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+td_on_ns|2|/3.3/|1|VDD 15 V, ID 1.0 A, RG 6.8 ohm, VGS 4.5 V
+tr_ns|2|/4.0/|1|as td_on_ns
+td_off_ns|2|/12/|1|as td_on_ns
+tf_ns|2|/4.9/|1|as td_on_ns
+ciss_pF|2|/270/|1|VDS 24 V, VGS 0 V, f 1 MHz
+coss_pF|2|/32/|1|VDS 24 V, VGS 0 V, f 1 MHz
+crss_pF|2|/21/|1|VDS 24 V, VGS 0 V, f 1 MHz
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 3.4 A, TJ 25 C
+trr_ns|2|/8.8/13|1|IF 1.3 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/2.7/4.1|1|IF 1.3 A, di/dt 100 A/us, TJ 25 C
+rds_on_2V5_mohm|2|/59/80|1|VGS 2.5 V, ID 2.7 A, TJ 25 C
+is_A|2|//1.3|1|continuous body diode current
+ism_A|2|//17|1|pulsed body diode current'''),
+'IRLML5203TRPBF':dict(maker='Infineon',file='irlml5203',polarity='P',package=MICRO3,pkg_page=8,revision='April 28, 2014',
+ temp_drive='VGS 10 V, ID 3 A',vgs_current='ID 3 A',diode_t=(150,25),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),gate=(4,1,'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'),diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage'),rds_v=(6,1,'Fig 12. Typical On-Resistance Vs. Gate Voltage')),
+ rows='''vds_max_V|1|//30|1|TJ 25 C
+id_A|1|//3.0|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//2.4|1|continuous, TA 70 C, VGS 10 V
+idm_A|1|//24|1|pulsed
+pd_W|1|//1.25|1|TA 25 C
+pd_70C_W|1|//0.80|1|TA 70 C
+vgs_max_V|1|//±20|1|TJ 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+rds_on_mohm|2|//98|1|VGS 10 V, ID 3.0 A, TJ 25 C
+rds_on_4V5_mohm|2|//165|1|VGS 4.5 V, ID 2.6 A, TJ 25 C
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|3.1//|1|VDS 10 V, ID 3.0 A
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_70C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 70 C
+igss_nA|2|//100|1|VGS 20 V
+qg_nC|2|/9.5/14|1|VDS 24 V, ID 3.0 A, VGS 10 V
+qgs_nC|2|/2.3/3.5|1|VDS 24 V, ID 3.0 A, VGS 10 V
+qgd_nC|2|/1.6/2.4|1|VDS 24 V, ID 3.0 A, VGS 10 V
+td_on_ns|2|/12/|1|VDD 15 V, ID 1.0 A, RG 6.0 ohm, VGS 10 V
+tr_ns|2|/18/|1|as td_on_ns
+td_off_ns|2|/88/|1|as td_on_ns
+tf_ns|2|/52/|1|as td_on_ns
+ciss_pF|2|/510/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/71/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/43/|1|VDS 25 V, VGS 0 V, f 1 MHz
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 1.3 A, TJ 25 C
+trr_ns|2|/17/26|1|IF 1.3 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/12/18|1|IF 1.3 A, di/dt 100 A/us, TJ 25 C
+is_A|2|//1.3|1|continuous body diode current'''),
+'IRLML2803TRPBF':dict(maker='Infineon',file='irlml2803',polarity='N',package=MICRO3,pkg_page=7,revision='April 24, 2014',raster='The axes of these figures could not be read from the text layer.',
+ rows='''vds_max_V|2|//30|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.2|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//0.93|1|continuous, TA 70 C, VGS 10 V
+idm_A|1|//7.3|1|pulsed
+pd_W|1|//540|0.001|TA 25 C
+eas_J|1|//3.9|0.001|single pulse
+tj_max_C|1|-55//150|1|junction and storage temperature
+theta_ja_K_W|1|//230|1|surface mounted on FR-4, t up to 5 s
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//25|1|VDS 24 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 20 V
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|//0.25|1000|VGS 10 V, ID 0.91 A, TJ 25 C
+rds_on_4V5_mohm|2|//0.40|1000|VGS 4.5 V, ID 0.46 A, TJ 25 C
+gfs_S|2|0.87//|1|VDS 10 V, ID 0.46 A
+qg_nC|2|/3.3/5.0|1|VDS 24 V, ID 0.91 A, VGS 10 V
+qgs_nC|2|/0.48/0.72|1|VDS 24 V, ID 0.91 A, VGS 10 V
+qgd_nC|2|/1.1/1.7|1|VDS 24 V, ID 0.91 A, VGS 10 V
+td_on_ns|2|/3.9/|1|VDD 15 V, ID 0.91 A, RG 6.2 ohm, RD 16 ohm
+tr_ns|2|/4.0/|1|as td_on_ns
+td_off_ns|2|/9.0/|1|as td_on_ns
+tf_ns|2|/1.7/|1|as td_on_ns
+ciss_pF|2|/85/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/34/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/15/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//0.54|1|continuous body diode current
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 0.91 A, TJ 25 C
+trr_ns|2|/26/40|1|IF 0.91 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/22/32|1|IF 0.91 A, di/dt 100 A/us, TJ 25 C'''),
+'FDN308P':dict(file='fdn308p',polarity='P',package=SOT23_527,pkg_page=5,revision='FDN308P/D, January 2023, Rev. 2',
+ temp_drive='VGS 4.5 V, ID 1.5 A',vgs_current='ID 0.8 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//1.5|1|continuous, TA 25 C (note 1a)
+idm_A|1|//10|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.6/1.0/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/86/125|1|VGS 4.5 V, ID 1.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/136/190|1|VGS 2.5 V, ID 1.3 A, TJ 25 C
+rds_on_125C_mohm|2|/114/178|1|VGS 4.5 V, ID 1.5 A, TJ 125 C
+gfs_S|2|/12/|1|VDS 5 V, ID 1.5 A
+ciss_pF|2|/341/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/83/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/43/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8/16|1|VDD 10 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/10/20|1|as td_on_ns
+td_off_ns|2|/12/22|1|as td_on_ns
+tf_ns|2|/8/16|1|as td_on_ns
+qg_nC|2|/3.8/5.4|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+qgd_nC|2|/1.0/|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN5630':dict(file='fdn5630',polarity='N',package=SOT23_527,pkg_page=6,revision='FDN5630/D, December 2022, Rev. 5',
+ temp_drive='VGS 10 V, ID 1.7 A',vgs_current='ID 1.7 A',diode_t=(125,25,-55),vgs_scale=1000,skip=dict(cap='The printed Coss curve reads 102 pF at 15 V where the table says 65 pF; not used.'),
+ rows='''vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//1.7|1|continuous, TA 25 C (note 1a)
+idm_A|2|//10|1|pulsed
+pd_W|2|//0.5|1|TA 25 C (note 1a)
+tj_max_C|2|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|2|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|2|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/2.4/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.073/0.100|1000|VGS 10 V, ID 1.7 A, TJ 25 C
+rds_on_125C_mohm|2|/0.127/0.180|1000|VGS 10 V, ID 1.7 A, TJ 125 C
+rds_on_6V_mohm|2|/0.083/0.120|1000|VGS 6 V, ID 1.6 A, TJ 25 C
+gfs_S|2|/6/|1|VDS 10 V, ID 1.7 A
+ciss_pF|2|/400/560|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/95|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/27/40|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/10/20|1|VDD 30 V, ID 1 A, VGS 10 V, RGEN 6 ohm
+tr_ns|3|/6/15|1|as td_on_ns
+td_off_ns|3|/15/28|1|as td_on_ns
+tf_ns|3|/5/15|1|as td_on_ns
+qg_nC|3|/7/10|1|VDS 20 V, ID 1.7 A, VGS 10 V
+qgs_nC|3|/1.6/|1|VDS 20 V, ID 1.7 A, VGS 10 V
+qgd_nC|3|/1.2/|1|VDS 20 V, ID 1.7 A, VGS 10 V
+is_A|3|//0.42|1|continuous body diode current
+body_diode_vf_V|3|/0.72/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN335N':dict(file='fdn335n',polarity='N',package=SOT23_527,pkg_page=6,revision='FDN335N/D, December 2022, Rev. 4',
+ temp_drive='VGS 4.5 V, ID 1.7 A',vgs_current='ID 0.85 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//1.7|1|continuous, TA 25 C (note 1a)
+idm_A|1|//8|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.9/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.055/0.07|1000|VGS 4.5 V, ID 1.7 A, TJ 25 C
+rds_on_125C_mohm|2|/0.079/0.12|1000|VGS 4.5 V, ID 1.7 A, TJ 125 C
+rds_on_2V5_mohm|2|/0.078/0.10|1000|VGS 2.5 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/7/|1|VDS 5 V, ID 1.5 A
+ciss_pF|2|/310/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/15|1|VDD 10 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/8.5/17|1|as td_on_ns
+td_off_ns|2|/11/20|1|as td_on_ns
+tf_ns|2|/3/10|1|as td_on_ns
+qg_nC|2|/3.5/5|1|VDS 10 V, ID 1.7 A, VGS 4.5 V
+qgs_nC|2|/0.55/|1|VDS 10 V, ID 1.7 A, VGS 4.5 V
+qgd_nC|2|/0.95/|1|VDS 10 V, ID 1.7 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN338P':dict(file='fdn338p',polarity='P',package=SOT23_527,pkg_page=5,revision='FDN338P/D, April 2023, Rev. 6',
+ temp_drive='VGS 4.5 V, ID 1.6 A',vgs_current='ID 0.8 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//1.6|1|continuous, TA 25 C (note 1a)
+idm_A|1|//5|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.8/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/88/115|1|VGS 4.5 V, ID 1.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/117/155|1|VGS 2.5 V, ID 1.3 A, TJ 25 C
+rds_on_125C_mohm|2|/116/165|1|VGS 4.5 V, ID 1.6 A, TJ 125 C
+gfs_S|2|/6/|1|VDS 5 V, ID 1.6 A
+ciss_pF|2|/451/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/75/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/33/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/10/20|1|VDD 10 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/11/20|1|as td_on_ns
+td_off_ns|2|/16/29|1|as td_on_ns
+tf_ns|2|/6.5/13|1|as td_on_ns
+qg_nC|2|/4.4/6.2|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgs_nC|2|/1.1/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgd_nC|2|/0.7/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN358P':dict(file='fdn358p',polarity='P',package=SOT23_527,pkg_page=6,revision='FDN358P/D, August 2022, Rev. 8',
+ temp_drive='VGS 10 V, ID 1.5 A',vgs_current='ID 0.75 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.5|1|continuous, TA 25 C (note 1a)
+idm_A|1|//5|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1/1.9/3|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/105/125|1|VGS 10 V, ID 1.5 A, TJ 25 C
+rds_on_125C_mohm|2|/148/210|1|VGS 10 V, ID 1.5 A, TJ 125 C
+rds_on_4V5_mohm|2|/161/200|1|VGS 4.5 V, ID 1.2 A, TJ 25 C
+gfs_S|2|/3.5/|1|VDS 5 V, ID 1.5 A
+ciss_pF|2|/182/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/56/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/26/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/10|1|VDD 15 V, ID 0.5 A, VGS 10 V, RGEN 6 ohm
+tr_ns|2|/13/23|1|as td_on_ns
+td_off_ns|2|/12/21|1|as td_on_ns
+tf_ns|2|/2/4|1|as td_on_ns
+qg_nC|2|/4/5.6|1|VDS 15 V, ID 1.5 A, VGS 10 V
+qgs_nC|2|/0.8/|1|VDS 15 V, ID 1.5 A, VGS 10 V
+qgd_nC|2|/0.8/|1|VDS 15 V, ID 1.5 A, VGS 10 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.76/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN302P':dict(file='fdn302p',polarity='P',package=SOT23_527,pkg_page=6,revision='FDN302P/D, March 2023, Rev. 4',
+ temp_drive='VGS 4.5 V, ID 2.4 A',vgs_current='ID 1.2 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//2.4|1|continuous, TA 25 C (note 1a)
+idm_A|1|//10|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.6/1.0/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/44/55|1|VGS 4.5 V, ID 2.4 A, TJ 25 C
+rds_on_2V5_mohm|2|/64/80|1|VGS 2.5 V, ID 2 A, TJ 25 C
+rds_on_125C_mohm|2|/58/84|1|VGS 4.5 V, ID 2.4 A, TJ 125 C
+gfs_S|2|/10/|1|VDS 5 V, ID 2.4 A
+ciss_pF|2|/882/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/211/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/112/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/13/23|1|VDD 10 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/11/20|1|as td_on_ns
+td_off_ns|2|/25/40|1|as td_on_ns
+tf_ns|2|/15/27|1|as td_on_ns
+qg_nC|2|/9/14|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+qgd_nC|2|/3/|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.7/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN327N':dict(file='fdn327n',polarity='N',package=SOT23_527,pkg_page=6,revision='FDN327N/D, November 2025, Rev. 6',
+ temp_drive='VGS 4.5 V, ID 2 A',vgs_current='ID 1 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2|1|continuous, TA 25 C (note 1a)
+idm_A|1|//8|1|pulsed
+pd_W|1|//0.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|2|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|2|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.7/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/40/70|1|VGS 4.5 V, ID 2.0 A, TJ 25 C
+rds_on_2V5_mohm|2|/49/80|1|VGS 2.5 V, ID 1.9 A, TJ 25 C
+rds_on_1V8_mohm|2|/65/120|1|VGS 1.8 V, ID 1.6 A, TJ 25 C
+rds_on_125C_mohm|2|/55/103|1|VGS 4.5 V, ID 2 A, TJ 125 C
+gfs_S|2|/11/|1|VDS 5 V, ID 2 A
+ciss_pF|2|/423/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/87/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/48/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6/12|1|VDD 10 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/6.5/13|1|as td_on_ns
+td_off_ns|2|/14/29|1|as td_on_ns
+tf_ns|2|/2/4|1|as td_on_ns
+qg_nC|2|/4.5/6.3|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgs_nC|2|/0.89/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgd_nC|2|/0.95/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|2|/0.6/1.2|1|VGS 0 V, IS 0.42 A, TJ 25 C'''),
+'FDN86246':dict(file='fdn86246',polarity='N',package=SOT23_527,pkg_page=6,revision='FDN86246/D, January 2023, Rev. 3',
+ temp_drive='VGS 10 V, ID 1.6 A',vgs_current='ID 1.6 A',diode_t=(150,25,-55),
+ rows='''vds_max_V|1|//150|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.6|1|continuous, TA 25 C (note 1a)
+idm_A|1|//6|1|pulsed
+pd_W|1|//1.5|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/80/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+eas_J|1|//13|0.001|single pulse, L 3 mH, IAS 3 A
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 120 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|2/3.4/4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/195/261|1|VGS 10 V, ID 1.6 A, TJ 25 C
+rds_on_6V_mohm|2|/242/359|1|VGS 6 V, ID 1.4 A, TJ 25 C
+rds_on_125C_mohm|2|/359/481|1|VGS 10 V, ID 1.6 A, TJ 125 C
+gfs_S|2|/4/|1|VDS 10 V, ID 1.6 A
+ciss_pF|2|/168/225|1|VDS 75 V, VGS 0 V, f 1 MHz
+coss_pF|2|/21/30|1|VDS 75 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.6/5|1|VDS 75 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.9/|1|internal gate resistance
+td_on_ns|2|/4.5/10|1|VDD 75 V, ID 1.6 A, VGS 10 V, RGEN 6 ohm
+tr_ns|2|/1.1/10|1|as td_on_ns
+td_off_ns|2|/8/16|1|as td_on_ns
+tf_ns|2|/2.9/10|1|as td_on_ns
+qg_nC|2|/2.9/5|1|VDS 75 V, ID 1.6 A, VGS 10 V
+qgs_nC|2|/0.9/|1|VDS 75 V, ID 1.6 A, VGS 10 V
+qgd_nC|2|/0.8/|1|VDS 75 V, ID 1.6 A, VGS 10 V
+body_diode_vf_V|2|/0.83/1.3|1|VGS 0 V, IS 1.6 A, TJ 25 C
+trr_ns|2|/44/70|1|IF 1.6 A, di/dt 100 A/us
+qrr_nC|2|/29/47|1|IF 1.6 A, di/dt 100 A/us'''),
+'FDC638P':dict(file='fdc638p',polarity='P',package=SSOT6_ON,pkg_page=6,revision='FDC638P/D, December 2023, Rev. 7',
+ temp_drive='VGS 4.5 V, ID 4.5 A',vgs_current='ID 2.2 A',diode_t=(125,25,-55),vgs_scale=1000,
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4.5|1|continuous, TA 25 C (note 1a)
+idm_A|1|//20|1|pulsed
+pd_W|1|//1.6|1|TA 25 C (note 1a)
+tj_max_C|1|-55//150|1|operating and storage junction temperature
+theta_ja_K_W|1|/78/|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|/30/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.4/0.8/1.5|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/39/48|1|VGS 4.5 V, ID 4.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/52/65|1|VGS 2.5 V, ID 3.8 A, TJ 25 C
+rds_on_125C_mohm|2|/54/72|1|VGS 4.5 V, ID 4.5 A, TJ 125 C
+gfs_S|2|/15/|1|VDS 10 V, ID 4.5 A
+ciss_pF|2|/1160/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/195/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/105/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/12/22|1|VDD 5 V, ID 1 A, VGS 4.5 V, RGEN 6 ohm
+tr_ns|2|/9/18|1|as td_on_ns
+td_off_ns|2|/33/53|1|as td_on_ns
+tf_ns|2|/12/22|1|as td_on_ns
+qg_nC|2|/10/14|1|VDS 10 V, ID 4.5 A, VGS 4.5 V
+qgs_nC|2|/2.2/|1|VDS 10 V, ID 4.5 A, VGS 4.5 V
+qgd_nC|2|/1.5/|1|VDS 10 V, ID 4.5 A, VGS 4.5 V
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|/0.73/1.2|1|VGS 0 V, IS 1.3 A, TJ 25 C'''),
+'FQP27P06':dict(file='fqp27p06',polarity='P',package=TO220_ON,pkg_page=7,revision='FQP27P06/D, October 2024, Rev. 4',
+ temp_drive='VGS 10 V, ID 13.5 A',diode_t=(175,25),leads='GDS',
+ figures=dict(rds_t=(4,1,'Figure 8. On-Resistance Variation vs. Temperature'),gate=(3,5,'Figure 6. Gate Charge Characteristics')),skip=dict(cap='The axes of the capacitance figure could not be read.'),
+ rows='''vds_max_V|1|//60|1|TC 25 C
+vgs_max_V|1|//±25|1|TC 25 C
+id_A|1|//27|1|continuous, TC 25 C
+idm_A|1|//108|1|pulsed
+pd_W|1|//120|1|TC 25 C
+tj_max_C|1|-55//175|1|operating and storage junction temperature
+theta_ja_K_W|2|//62.5|1|junction to ambient
+theta_jc_K_W|2|//1.25|1|junction to case
+id_100C_A|1|//19.1|1|continuous, TC 100 C
+eas_J|1|//560|0.001|single pulse, L 0.9 mH, IAS 27 A
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/0.055/0.07|1000|VGS 10 V, ID 13.5 A, TJ 25 C
+gfs_S|2|/12.4/|1|VDS 30 V, ID 13.5 A
+ciss_pF|2|/1100/1400|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/510/660|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/120/155|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/18/45|1|VDD 30 V, ID 13.5 A, VGS 10 V, RGEN 25 ohm
+tr_ns|2|/185/380|1|as td_on_ns
+td_off_ns|2|/30/70|1|as td_on_ns
+tf_ns|2|/90/190|1|as td_on_ns
+qg_nC|2|/33/43|1|VDS 48 V, ID 27 A, VGS 10 V
+qgs_nC|2|/6.8/|1|VDS 48 V, ID 27 A, VGS 10 V
+qgd_nC|2|/18/|1|VDS 48 V, ID 27 A, VGS 10 V
+is_A|2|//27|1|continuous body diode current
+body_diode_vf_V|2|//4.0|1|VGS 0 V, IS 27 A, TJ 25 C
+trr_ns|2|/105/|1|IF 27 A, di/dt 100 A/us
+qrr_nC|2|/0.41/|1000|IF 27 A, di/dt 100 A/us
+idss_150C_uA|2|//10|1|VDS 48 V, VGS 0 V, TC 150 C'''),
+'NTR4171P':dict(file='ntr4171p',polarity='P',package=SOT23_ON,pkg_page=7,revision='NTR4171P/D, February 2026, Rev. 3',
+ temp_drive='VGS 4.5 V, ID 2.2 A',vgs_current='ID 2.2 A',vgs_t=(25,),vgs_scale=1000,diode_t=(150,125,25,-55),
+ figures=dict(rds_v=(3,2,'Figure 3. On-Resistance vs. Gate-to-Source Voltage'),rds_t=(3,4,'Figure 5. On-Resistance Variation with Temperature'),cap=(4,0,'Figure 7. Capacitance Variation'),diode=(4,3,'Figure 10. Diode Forward Voltage vs. Current')),
+ notes=['The sheet of 2026 marks this part as discontinued.'],
+ rows='''vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±12|1|TJ 25 C
+id_A|1|//2.2|1|continuous, TA 25 C, steady state, 1 in2 of 2 oz Cu
+id_85C_A|1|//1.5|1|continuous, TA 85 C
+id_5s_A|1|//3.5|1|TA 25 C, t up to 5 s
+idm_A|1|//15.0|1|pulsed, 10 us
+pd_W|1|//0.48|1|TA 25 C, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|/260/|1|steady state, 1 in2 of 2 oz Cu
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_85C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 85 C
+igss_nA|2|//0.1|1000|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.7/1.15/1.4|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/50/75|1|VGS 10 V, ID 2.2 A, TJ 25 C
+rds_on_4V5_mohm|2|/60/110|1|VGS 4.5 V, ID 1.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/90/150|1|VGS 2.5 V, ID 1.0 A, TJ 25 C
+gfs_S|2|/7.0/|1|VDS 5 V, ID 2.2 A
+ciss_pF|2|/720/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/95/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15.6/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+qg_4V5_nC|2|/7.4/|1|VDS 15 V, ID 3.5 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+qgd_nC|2|/2.6/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+rg_ohm|2|/6.1/|1|internal gate resistance
+td_on_ns|2|/8.0/|1|VDD 15 V, ID 3.5 A, VGS 10 V, RG 6 ohm
+tr_ns|2|/11/|1|as td_on_ns
+td_off_ns|2|/32/|1|as td_on_ns
+tf_ns|2|/14/|1|as td_on_ns
+is_A|1|//1.0|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|VGS 0 V, IS 1.0 A, TJ 25 C
+trr_ns|2|/14/|1|IF 1.0 A, di/dt 100 A/us
+qrr_nC|2|/8.0/|1|IF 1.0 A, di/dt 100 A/us'''),
+'NTR4101P':dict(file='ntr4101p',polarity='P',package=SOT23_ON,pkg_page=6,revision='NTR4101P/D, January 2026, Rev. 13',
+ temp_drive='ID 1.6 A',diode_t=(25,),
+ figures=dict(rds_t=(3,4,'Figure 5. On-Resistance Variation with Temperature'),cap=(4,0,'Figure 7. Capacitance Variation'),gate=(4,1,'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Gate Charge'),diode=(4,3,'Figure 10. Diode Forward Voltage vs. Current')),
+ notes=['The table prints a reverse-recovery charge of 1008 nC beside a recovery time of 12.8 ns at 1.6 A, which bounds the charge near 10 nC; the printed value is not stored.'],
+ rows='''vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±8.0|1|TJ 25 C
+id_A|1|//2.4|1|continuous, TA 25 C, steady state, 1 in2 of 1 oz Cu
+id_85C_A|1|//1.7|1|continuous, TA 85 C
+id_10s_A|1|//3.2|1|TA 25 C, t up to 10 s
+idm_A|1|//18|1|pulsed, 10 us
+pd_W|1|//0.73|1|TA 25 C, steady state
+eas_J|1|//16|0.001|single pulse, L 10 mH, IL 1.8 A
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|/170/|1|steady state, 1 in2 of 1 oz Cu
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
+vgs_th_V|2|0.4/0.72/1.2|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/70/85|1|VGS 4.5 V, ID 1.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/90/120|1|VGS 2.5 V, ID 1.3 A, TJ 25 C
+rds_on_1V8_mohm|2|/112/210|1|VGS 1.8 V, ID 0.9 A, TJ 25 C
+gfs_S|2|/7.5/|1|VDS 5 V, ID 2.3 A
+ciss_pF|2|/675/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/100/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/75/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.5/8.5|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgs_nC|2|/1.2/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgd_nC|2|/2.2/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+rg_ohm|2|/6.5/|1|internal gate resistance
+td_on_ns|2|/7.5/|1|VDD 10 V, ID 1.6 A, VGS 4.5 V, RG 6 ohm
+tr_ns|2|/12.6/|1|as td_on_ns
+td_off_ns|2|/30.2/|1|as td_on_ns
+tf_ns|2|/21.0/|1|as td_on_ns
+is_A|1|//2.4|1|continuous body diode current
+body_diode_vf_V|2|/0.82/1.2|1|VGS 0 V, IS 2.4 A, TJ 25 C
+trr_ns|2|/12.8/15|1|IF 1.6 A, di/dt 100 A/us'''),
+'NTR4501N':dict(file='ntr4501n',polarity='N',package=SOT23_ON,pkg_page=6,revision='NTR4501N/D, February 2024, Rev. 16',
+ temp_drive='VGS 4.5 V, ID 3.2 A',vgs_current='ID 3.2 A',vgs_t=(25,),vgs_scale=1000,diode_t=(25,),
+ figures=dict(rds_v=(3,2,'Figure 3. On-Resistance vs. Gate-to-Source Voltage'),rds_t=(3,4,'Figure 5. On-Resistance Variation with Temperature'),cap=(4,0,'Figure 7. Capacitance Variation'),gate=(4,1,'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Charge'),diode=(4,3,'Figure 10. Diode Forward Voltage vs. Current')),
+ rows='''vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±12|1|TJ 25 C
+id_A|1|//3.2|1|continuous, TA 25 C, 1 in2 of 1 oz Cu
+id_85C_A|1|//2.4|1|continuous, TA 85 C
+idm_A|1|//10.0|1|pulsed, 10 us
+pd_W|1|//1.25|1|TA 25 C, 1 in2 of 1 oz Cu
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|/100/|1|1 in2 of 1 oz Cu
+bvdss_V|2|20/24.5/|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.5|1|VDS 16 V, VGS 0 V
+idss_85C_uA|2|//10|1|VDS 16 V, VGS 0 V, TJ 85 C
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.65//1.2|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/70/80|1|VGS 4.5 V, ID 3.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/88/105|1|VGS 2.5 V, ID 3.1 A, TJ 25 C
+gfs_S|2|/9/|1|VDS 5 V, ID 3.6 A
+ciss_pF|2|/200/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/2.4/6.0|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgs_nC|2|/0.5/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgd_nC|2|/0.6/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+td_on_ns|2|/6.5/13|1|VDD 10 V, ID 3.6 A, VGS 4.5 V, RG 6 ohm
+tr_ns|2|/12/24|1|as td_on_ns
+td_off_ns|2|/12/24|1|as td_on_ns
+tf_ns|2|/3/6|1|as td_on_ns
+is_A|1|//1.6|1|continuous body diode current
+body_diode_vf_V|2|/0.8/1.2|1|VGS 0 V, IS 1.6 A, TJ 25 C
+trr_ns|2|/7.1/|1|IF 1.6 A, di/dt 100 A/us
+qrr_nC|2|/3.0/|1|IF 1.6 A, di/dt 100 A/us'''),
+'FDV303N':dict(file='fdv303n',polarity='N',package=SOT23_ON,pkg_page=6,revision='FDV303N/D, September 2024, Rev. 6',
+ temp_drive='VGS 4.5 V, ID 0.5 A',vgs_current='ID 0.5 A',vgs_scale=1000,
+ figures=dict(rds_t=(4,2,'Figure 3. On-Resistance Variation with Temperature'),rds_v=(4,3,'Figure 4. On Resistance Variation with Gate-to-Source Voltage'),gate=(5,0,'Figure 7. Gate Charge Characteristics')),
+ skip=dict(cap='The axes of the capacitance figure could not be read.'),
+ rows='''vds_max_V|2|//25|1|TA 25 C
+vgs_max_V|2|//8|1|TA 25 C; protected gate, the sheet gives one sign
+id_A|2|//0.68|1|continuous, TA 25 C
+idm_A|2|//2|1|pulsed
+pd_W|2|//0.35|1|TA 25 C
+tj_max_C|2|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|/357/|1|junction to ambient
+bvdss_V|3|25//|1|VGS 0 V, ID 250 uA
+idss_uA|3|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|3|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+igss_nA|3|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|3|0.65/0.8/1|1|VDS = VGS, ID 250 uA
+rds_on_mohm|3|/0.33/0.45|1000|VGS 4.5 V, ID 0.5 A, TJ 25 C
+rds_on_125C_mohm|3|/0.52/0.8|1000|VGS 4.5 V, ID 0.5 A, TJ 125 C
+rds_on_2V7_mohm|3|/0.44/0.6|1000|VGS 2.7 V, ID 0.2 A, TJ 25 C
+gfs_S|3|/1.45/|1|VDS 5 V, ID 0.5 A
+ciss_pF|3|/50/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/28/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/9/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/3/6|1|VDD 6 V, ID 0.5 A, VGS 4.5 V, RGEN 50 ohm
+tr_ns|3|/8.5/18|1|as td_on_ns
+td_off_ns|3|/17/30|1|as td_on_ns
+tf_ns|3|/13/25|1|as td_on_ns
+qg_nC|3|/1.64/2.3|1|VDS 5 V, ID 0.5 A, VGS 4.5 V
+qgs_nC|3|/0.38/|1|VDS 5 V, ID 0.5 A, VGS 4.5 V
+qgd_nC|3|/0.45/|1|VDS 5 V, ID 0.5 A, VGS 4.5 V
+is_A|3|//0.3|1|continuous body diode current
+body_diode_vf_V|3|/0.83/1.2|1|VGS 0 V, IS 0.5 A, TJ 25 C'''),
 }
 # AOS part: polarity, record whose AOS package drawing it shares
 AOS = {'AO3401A':('P','AO3400A'),'AO3407A':('P','AO3400A'),'AO3402':('N','AO3400A'),'AO3404A':('N','AO3400A'),'AO3406':('N','AO3400A'),
@@ -1515,6 +2375,20 @@ def cond_value(p,name):
     return float(m[1]) if m else None
 
 
+def joined(cs,g):
+    """Curves printed in two pieces as one: the end of the first and the start of the second lie within 1.5 % of the frame."""
+    x0,x1,y0,y1 = g['limits']
+    if g['x']=='log' or g['y']=='log':
+        return cs
+    cs = [list(c) for c in cs]
+    for a in cs:
+        for b in cs:
+            if a and b and a is not b and 0<=b[0][0]-a[-1][0]<.015*(x1-x0) and abs(b[0][1]-a[-1][1])<.015*(y1-y0):
+                a += b
+                b.clear()
+    return [c for c in cs if c]
+
+
 def add_curves(rec,pdf,f):
     """Curves and what follows from them; every one compared with the table."""
     P,C,notes = rec['params'],rec['curves'],rec['notes']
@@ -1575,8 +2449,8 @@ def add_curves(rec,pdf,f):
     missing = lambda key,why:gaps.append(dict(key=key,reason=why))
     if f.get('raster'):
         for key in ('rds_on_vs_temperature','capacitance_vs_vds','gate_charge','rds_on_vs_vgs','body_diode_25C'):
-            missing(key,'The figures of this sheet are bitmaps; not digitized.')
-        missing('qoss_nC','No Coss curve to integrate (bitmap figure).')
+            missing(key,f['raster'] if isinstance(f['raster'],str) else 'The figures of this sheet are bitmaps; not digitized.')
+        missing('qoss_nC','No Coss curve to integrate.')
         return
     # on-resistance against temperature
     if 'rds_t' in figs:
@@ -1607,7 +2481,7 @@ def add_curves(rec,pdf,f):
             missing(key,f['skip']['cap'])
     else:
         x0,x1 = figs['cap'][1]['limits'][:2]
-        cs = [c for c in figcurves.curves(figs['cap'][1]) if len(c)>5 and (c[-1][0]>x0+.6*(x1-x0) or figs['cap'][1]['x']=='log' and np.log(c[-1][0]/x0)>.5*np.log(x1/x0))]
+        cs = [c for c in joined(figcurves.curves(figs['cap'][1]),figs['cap'][1]) if len(c)>5 and (c[-1][0]>x0+.6*(x1-x0) or figs['cap'][1]['x']=='log' and np.log(c[-1][0]/x0)>.5*np.log(x1/x0))]
         v = cond_value(P['coss_pF'],'VDS') if 'coss_pF' in P else P['vds_max_V']['max']/2
         if len(cs)!=3:
             raise ValueError(f'capacitance figure: {len(cs)} curves')
