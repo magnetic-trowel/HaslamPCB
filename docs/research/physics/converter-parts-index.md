@@ -1330,7 +1330,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (213)
+### MOSFETs (220)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1422,6 +1422,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `IRF4905PBF` | Infineon | TO-220AB | P | ≤55 | ≤20 |  | ≤180 | ≤86 |  | –/230/350 |  | 11/15 | 0 |
 | `IRF5305PBF` | Infineon | TO-220AB | P | ≤55 | ≤60 |  | ≤63 | ≤29 |  | –/170/250 |  | 11/15 | 0 |
 | `IRF540NPBF` | Infineon | TO-220AB | N | ≤100 | ≤44 |  | ≤71 | ≤21 |  | –/505/760 |  | 11/15 | 0 |
+| `IRF7458PBF` | Infineon | SO-8 | N | ≤30 | –/7/9 |  | –/39/59 | –/8.7/13 | 23.8 | –/87/130 |  | 13/15 | 0 |
+| `IRF8721PBF` | Infineon | SO-8 | N | ≤30 | –/6.9/8.5 |  | –/8.3/12 | 3.2 | 4.44 | –/15/23 |  | 14/15 | 0 |
 | `IRF9540NPBF` | Infineon | TO-220AB | P | ≤100 | ≤117 |  | ≤97 | ≤51 |  | –/830/1200 |  | 11/15 | 0 |
 | `IRFZ44NPBF` | Infineon | TO-220AB | N | ≤55 | ≤17.5 |  | ≤63 | ≤23 |  | –/170/260 |  | 11/15 | 0 |
 | `IRLB8721PBF` | Infineon | TO-220AB | N | ≤30 | –/6.5/8.7 |  | –/7.6/13 | 3.4 | 7.43 | –/14/21 |  | 15/15 | 0 |
@@ -1471,9 +1473,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FDN86246` | onsemi | SOT-23 / SuperSOT-3 | N | ≤150 | –/195/261 |  | –/2.9/5 | 0.8 | 4.74 | –/29/47 |  | 15/15 | 0 |
 | `FDS4435BZ` | onsemi | SOIC-8 | P | ≤30 | –/26/35 | –/16/20 | –/16/23 | 7.4 | 6.46 | –/23/35 |  | 15/15 | 1 |
 | `FDS8449` | onsemi | SOIC-8 | N | ≤40 | –/26/36 | –/21/29 | –/7.7/11 | 2.8 | 3.03 | 7 |  | 15/15 | 1 |
+| `FDS9926A` | onsemi | SOIC-8 | N | ≤20 | –/25/30 |  | –/6.2/9 | 1.7 | 2.11 | 5 |  | 15/15 | 0 |
 | `FDV301N` | onsemi | SOT-23-3 | N | ≤25 | –/3100/4000 |  | –/0.49/0.7 | 0.07 | 0.0881 |  |  | 12/15 | 0 |
 | `FDV303N` | onsemi | SOT-23-3 | N | ≤25 | –/330/450 |  | –/1.64/2.3 | 0.45 |  |  |  | 10/15 | 0 |
 | `FQP27P06` | onsemi | TO-220-3 | P | ≤60 | –/55/70 |  | –/33/43 | 18 |  | 410 |  | 12/15 | 1 |
+| `FQP30N06L` | onsemi | TO-220 | N | ≤60 | –/27/35 |  | –/15/20 | 8.5 |  | 90 |  | 11/15 | 1 |
 | `MMBF170` | onsemi | SOT-23-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
 | `NDS331N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/150/210 |  | –/3.5/5 | 1 | 1.37 |  |  | 13/15 | 0 |
 | `NDS7002A` | onsemi | SOT-23-3 | N | ≤60 | –/1200/2000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
@@ -1533,7 +1537,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
 | `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
+| `Si2302CDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
 | `Si2302DDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
+| `Si2305CDS-T1-GE3` | Vishay | SOT-23 | P | ≤8 | –/28/35 |  | –/12/18 | 3.1 | 2.12 | –/14/25 |  | 14/15 | 0 |
+| `Si2319CDS-T1-GE3` | Vishay | SOT-23 | P | ≤40 | –/64/77 |  | –/13.6/21 | 3.2 | 2.56 | –/9/18 |  | 14/15 | 0 |
 | `Si2323DS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/31/39 |  | –/12.5/19 | 3.3 | 3.09 |  |  | 12/15 | 0 |
 | `Si4425DDY-T1-GE3` | Vishay | SO-8 | P | ≤30 | –/13.7/16.5 | –/8.1/9.8 | –/53/80 | 13 | 10.9 | –/10/20 |  | 14/15 | 0 |
 | `Si7613DN-T1-GE3` | Vishay | PowerPAK 1212-8 | P | ≤20 | –/11/14 | –/7.2/8.7 | –/58/87 | 7.6 | 8.24 | –/20/30 |  | 15/15 | 0 |
