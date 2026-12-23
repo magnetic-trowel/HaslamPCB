@@ -270,11 +270,36 @@ def _by_crossing(items):
         grids.append(new)
     grids = [(own,[f(b[k] for b in boxes) for k,f in enumerate((min,min,max,max))]) for boxes,own in grids if _has_grid(own)]
     for b,it in rest:
-        share = [(min(b[2],e[2])-max(b[0],e[0])+1,min(b[3],e[3])-max(b[1],e[1])+1,own) for own,e in grids]
-        share = [(w*h,own) for w,h,own in share if w>0 and h>0]
-        if share:
-            max(share,key=lambda v:v[0])[1].append(it)
+        share = [(min(b[2],e[2])-max(b[0],e[0])+1,min(b[3],e[3])-max(b[1],e[1])+1,own,(e[2]-e[0])*(e[3]-e[1])) for own,e in grids]
+        share = [(w*h,own,area) for w,h,own,area in share if w>0 and h>0]
+        if share:                       # a table border around the figure holds the curve as well: the smaller grid is the figure
+            most = max(v[0] for v in share)
+            min((v for v in share if v[0]>.97*most),key=lambda v:v[2])[1].append(it)
     return dict(enumerate(own for own,_ in grids))
+
+
+def _undash(items,gap=4.):
+    """Join straight horizontal or vertical strokes that continue each other over at most gap: a dashed grid."""
+    rest,rows = [],defaultdict(list)
+    for col,w,l in items:
+        kind = _straight(l)
+        if not kind:
+            rest.append((col,w,l))
+            continue
+        k = kind=='v'
+        along = [p[k] for p in l]
+        rows[kind,round(l[0][not k]*4)].append((min(along),max(along),l[0][not k],col,w))
+    for (kind,_),row in rows.items():
+        run = None
+        for a,b,at,col,w in sorted(row)+[(math.inf,)*2+(0,None,0)]:
+            if run and a-run[1]<=gap:
+                run[1] = max(run[1],b)
+                continue
+            if run:
+                p,q = (run[2],run[0]),(run[2],run[1])
+                rest.append((run[3],run[4],[p,q] if kind=='v' else [p[::-1],q[::-1]]))
+            run = [a,b,at,col,w]
+    return rest
 
 
 def _has_grid(items):
@@ -302,7 +327,7 @@ def _declared(ends,labels,grid,lo,hi):
     return to,kind,lines[len(lines)//2] if kind=='log' else 0.
 
 
-def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=False,ribbons=False):
+def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=False,ribbons=False,dashes=False):
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
@@ -312,7 +337,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
     that draws a curve as separate dashes (figcurves.chains joins them).
     rules = True takes thin filled rectangles for grid lines. ribbons = True returns only the curves drawn as
-    filled outlines, piece by piece (figcurves.chains joins them)."""
+    filled outlines, piece by piece (figcurves.chains joins them). dashes = True joins the pieces of a dashed grid first."""
     if ribbons:
         strokes = RIBBON
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
@@ -320,6 +345,9 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     groups = defaultdict(list)
     for g,col,w,ls in _paths(svg,rules,ribbons):
         groups[g].extend((col,w,_thin(l)) for l in ls)
+    if dashes:
+        groups = {0:_undash([it for i in groups.values() for it in i])}
+        crossing = True
     if crossing or not any(_has_grid(i) for i in groups.values()):
         groups = _by_crossing([it for i in groups.values() for it in i])
     out = []
@@ -333,6 +361,8 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
         height = max(abs(l[-1][1]-l[0][1]) for l in vs)
         gh = [l for l in hs if abs(l[-1][0]-l[0][0])>0.97*width]
         gv = [l for l in vs if abs(l[-1][1]-l[0][1])>0.97*height]
+        if not gh or not gv:            # only closed flat shapes, no grid line
+            continue
         x0,x1 = min(min(p[0] for p in l) for l in gh),max(max(p[0] for p in l) for l in gh)
         y0,y1 = min(min(p[1] for p in l) for l in gv),max(max(p[1] for p in l) for l in gv)
         if x1-x0<40 or y1-y0<40:
@@ -341,6 +371,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
         gy = sorted({round(l[0][1],2) for l in hs if abs(l[-1][0]-l[0][0])>0.3*width}|{y0,y1})
         val = lambda t:float(t.rstrip('%').replace('–','-').replace('−','-'))
         lx = [(x,val(t)) for x,y,t,_,_ in words if NUM.fullmatch(t.rstrip('%')) and x0-6<x<x1+6 and y1<y<y1+12]
+        lx = lx or [(x,val(t)) for x,y,t,_,_ in words if NUM.fullmatch(t.rstrip('%')) and x0-6<x<x1+6 and y1<y<y1+18]
         ly = [(y,val(t)) for x,y,t,_,r in words if NUM.fullmatch(t.rstrip('%')) and y0-6<y<y1+6 and x0-26<x and r<x0+1]
         title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
         fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])

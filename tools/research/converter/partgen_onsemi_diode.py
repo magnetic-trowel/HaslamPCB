@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Research records (partlib.py) for onsemi and some Vishay diodes from the data sheet and onsemi's SPICE models.
+"""Research records (partlib.py) for onsemi, Vishay and other makers' diodes from the data sheet and onsemi's SPICE models.
 
     python partgen_onsemi_diode.py CACHE_DIR PART [PART ...] | all [--out parts/diode]
 
-CACHE_DIR/onsemi holds `<file>.pdf` and `<model>.lib`, CACHE_DIR/vishay the sheets with maker='Vishay'. Nothing is downloaded and nothing from the cache is
+CACHE_DIR/onsemi holds `<file>.pdf` and `<model>.lib`, CACHE_DIR/vishay the sheets with maker='Vishay',
+CACHE_DIR/lcsc copies of other makers' sheets under their LCSC part code, each with its address in `<code>.url`. Nothing is downloaded and nothing from the cache is
 committed.
 
 Table rows are declared per sheet (partgen_fet.declared: every number must be printed on its page), with
@@ -31,7 +32,7 @@ import spicediode
 from partgen_fet import declared
 from partgen_vishay_diode import TAG,sig
 
-lin,log = (lambda a,b:('linear',a,b)),(lambda a,b:('log',a,b))
+lin,log,powers = (lambda a,b:('linear',a,b)),(lambda a,b:('log',a,b)),(lambda a,b:('log!',a,b))       # powers: labels printed as 10 and a raised digit
 KA = {'1':'K (cathode band)','2':'A (anode)'}
 TWO = lambda pitch,w,h:[[1,-pitch/2,0,w,h],[2,pitch/2,0,w,h]]
 AXIAL = 'Axial leads: no land pattern is given; the hole spacing is the designer\'s choice. Lead diameter {}. body_mm is length x diameter x diameter, maxima.'
@@ -57,6 +58,9 @@ S502 = dict(name='SOD-523 (onsemi CASE 502)',body_mm=[1.3,.9,.7],pins=KA,lands_m
 SOD80 = dict(name='MiniMELF (SOD-80), Vishay outline',body_mm=[3.7,1.6,1.6],pins=KA,lands_mm=TWO(3.75,1.25,2.),
     loc='p. 3 "Foot print recommendation": pads at least 1.25 x 2.00 mm, gap at most 2.5 mm, 5.0 mm over both; body maxima',note='Pin numbers assigned here (cathode = 1).')
 DO35_VISHAY = dict(name='DO-35 (DO-204AH) axial, Vishay outline',body_mm=[3.9,1.7,1.7],pins=KA,loc='p. 3 package dimensions',note=AXIAL.format('0.4-0.6 mm')+' Pin numbers assigned here (cathode = 1).')
+def two(name,body,pitch,w,h,loc,pins=KA,note=None):
+    return dict(name=name,body_mm=body,pins=pins,lands_mm=TWO(pitch,w,h),loc=loc,note=note)
+CATHODE1 = 'Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.'
 def sot23(*pins):
     return dict(name='SOT-23-3 (TO-236-3, onsemi CASE 318)',body_mm=[2.9,1.3,1.0],pins=dict(zip('123',pins)),
         lands_mm=[[1,-.95,.975,.56,.95],[2,.95,.975,.56,.95],[3,0,-.975,.56,.95]],
@@ -523,14 +527,180 @@ trr_ns|2|//5|1|IF = IR = 10 mA, to 1 mA, 100 ohm''',
     'BAT43':dict(low='vf_15mA_V|2|//450|0.001|IF 15 mA, 25 C\nvf_2mA_V|2|260//330|0.001|IF 2 mA, 25 C')},
   what='30 V 200 mA Schottky diode, DO-35'),
 }
+SHEETS.update({
+'1N5819HW-7-F':dict(maker='Diodes Incorporated',file='C82544',revision='DS30217 Rev. 21 - 2, April 2023 (1N5819HW)',ambient='TA',
+  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.900, Y 0.950, X1 4.050 over both; body E x D x A typical',note=CATHODE1),
+  rows="""vrrm_V|2|//40|1|repetitive and working peak, DC blocking, at IR 1.0 mA
+if_avg_A|2|//1.0|1|average rectified output, 60 Hz half wave, resistive or inductive load
+ifrm_A|2|//1.5|1|tp up to 1 ms, duty 0.5
+ifsm_A|2|//25|1|8.3 ms half sine on rated load
+pd_W|2|//550|0.001|1 in2 of 2 oz Cu, TA 25 C
+theta_K_W|2|/225/|1|junction to ambient, 1 in2 of 2 oz Cu; no junction-to-lead value
+theta_ja_K_W|2|/225/|1|junction to ambient, 1 in2 of 2 oz Cu
+tj_max_C|2|//150|1|operating and storage
+v_br_V|2|40//|1|IR 1.0 mA
+vf_V|2|//0.450|1|IF 1.0 A, 25 C
+vf_100mA_V|2|//0.320|1|IF 0.1 A, 25 C
+vf_3A_V|2|//0.750|1|IF 3.0 A, 25 C
+ir_uA|2|//1.0|1000|VR 40 V, 25 C
+ir_100C_uA|2|//10|1000|VR 40 V, 100 C
+ir_4V_uA|2|/10/50|1|VR 4 V, 25 C
+ir_4V_100C_uA|2|/1/2|1000|VR 4 V, 100 C
+ir_6V_uA|2|/15/75|1|VR 6 V, 25 C
+ir_6V_100C_uA|2|/1.5/3|1000|VR 6 V, 100 C
+cj_pF|2|/50/60|1|VR 4 V, 1 MHz""",at={'Fig. 1 Typical Forward Characteristics':0,'Fig. 2 Typical Reverse Characteristics':1,'Fig. 3 Total Capacitance vs. Reverse Voltage':2},
+  how={'Fig. 3 Total Capacitance vs. Reverse Voltage':dict(ribbons=True)},vscale=1e-3,
+  vf=(3,'Fig. 1 Typical Forward Characteristics',[150,125,100,85,75,25,0,-55],1,None),ir=(3,'Fig. 2 Typical Reverse Characteristics',[-55,0,25,75,85,100,125,150],1,None),
+  cj=(3,'Fig. 3 Total Capacitance vs. Reverse Voltage',(lin(0,40),log(10,1000))),fit=(.1,1),what='40 V 1 A Schottky diode in SOD-123'),
+'1N5819WS':dict(maker='Hottech',file='C191023',revision='1N5817WS - 1N5819WS, 4 pages, no revision printed',ambient='TA',
+  package=two('SOD-323 (Hottech)',[1.7,1.3,.85],2.15,.7,.7,'p. 3 "SOD-323 Suggested Pad Layout": pads 0.7 x 0.7 mm, centres 2.15 mm apart; body E x D x A2 middles',note=CATHODE1),
+  rows="""vrrm_V|1|//40|1|recurrent peak and DC blocking
+if_avg_A|1|//1.0|1|average forward rectified, 60 Hz half wave, resistive or inductive load
+ifsm_A|1|//25|1|8.3 ms half sine on rated load, TL 70 C
+theta_K_W|1|/80/|1|junction to ambient; no junction-to-lead value
+theta_ja_K_W|1|/80/|1|junction to ambient
+tj_max_C|1|-50//125|1|operating and storage
+vf_V|1|//0.60|1|IF 1.0 A, 25 C
+vf_3A_V|1|//0.90|1|IF 3.0 A, 25 C
+ir_uA|1|//0.5|1000|VR 40 V, 25 C
+ir_100C_uA|1|//10|1000|VR 40 V, 100 C
+cj_pF|1|/110/|1|VR 4.0 V, 1 MHz""",at={'Forward Characteristics':0,'Reverse Characteristics':1,'Capacitance Characteristics':2},vscale=1e-3,
+  vf=(2,'Forward Characteristics',[100,25],1e-3,None),ir=(2,'Reverse Characteristics',[25,100],1000,None),cj=(2,'Capacitance Characteristics',None),fit=(.1,1),
+  notes=['The leakage and capacitance figures end at 20 V, half the rating (they are shared by the 20, 30 and 40 V parts): between 20 V and 40 V only the table maxima hold.',
+   'The power derating figure gives 250 mW at 25 C, which does not agree with 80 K/W and 125 C (1.25 W); take the lower for a small footprint.'],what='40 V 1 A Schottky diode in SOD-323'),
+**{f'B58{n}WS':dict(maker='Jingdao Microelectronics',file='C123899',revision='SOD323-S-B5817WS~B5819WS-1A40V, 2016.10',
+  package=two('SOD-323 (Jingdao)',[1.6,1.3,.95],2.6,1.2,1.2,'p. 3 "The recommended mounting pad size": pads 1.2 x 1.2 mm, gap 1.4 mm; body E x D x A middles'),
+  rows=f"""vrrm_V|1|//{v}|1|repetitive peak and DC blocking
+if_avg_A|1|//1|1|average forward rectified
+ifsm_A|1|//9|1|8.3 ms half sine on rated load
+tj_max_C|1|-55//150|1|operating and storage
+vf_V|1|//{a}|1|IF 1 A, 25 C
+vf_3A_V|1|//{b}|1|IF 3 A, 25 C
+ir_uA|1|//1|1000|VR {v} V, 25 C
+ir_100C_uA|1|//10|1000|VR {v} V, 100 C""",at={'Fig.3 Typical Forward Characteristic':2,'Fig.2 Typical Reverse Characteristics':1,'Fig.4 Typical Junction Capacitance':3},
+  how={k:dict(dashes=True) for k in ('Fig.3 Typical Forward Characteristic','Fig.2 Typical Reverse Characteristics','Fig.4 Typical Junction Capacitance')},
+  vf=(2,'Fig.3 Typical Forward Characteristic',[125,25],1,None),ir=(2,'Fig.2 Typical Reverse Characteristics',[25,75,125],1,(lin(0,100),powers(1,1e4))),percent=True,
+  cj=(2,'Fig.4 Typical Junction Capacitance',None),fit=(.1,1),theta_why='The sheet gives no thermal resistance, only a current derating against case temperature (1 A to 75 C, zero at 150 C).',
+  shared='the 20, 30 and 40 V parts share one figure',notes=['The surge figure starts at 25 A for one cycle; the table says 9 A. The table is kept.','The table gives 110 pF typical without a bias; cj_pF is read from the curve.']+([f'The shared forward curve reads 0.60 V at 1 A, above this part\'s own {a} V maximum: it fits the 40 V part, and overstates the loss of this one.'] if n<19 else []),
+  what=f'{v} V 1 A Schottky diode in SOD-323') for n,v,a,b in ((17,20,0.45,0.75),(18,30,0.55,0.875),(19,40,0.6,0.9))},
+'BAS316,115':dict(maker='Nexperia',file='C109218',revision='BAS316 v.7, 1 July 2022',ambient='Tamb',
+  package=two('SOD323 (Nexperia)',[1.7,1.25,.95],2.2,.6,.6,'p. 7 "Reflow soldering footprint for SOD323": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 6 body, middles'),
+  rows="""vrrm_V|3|//100|1|repetitive peak, Tj 25 C
+if_avg_A|3|//250|0.001|forward current; no average rating is given
+ifrm_A|3|//500|0.001|tp up to 0.5 ms, duty 0.25
+ifsm_A|3|//4|1|1 us square wave, Tj 25 C before
+ifsm_1ms_A|3|//1|1|1 ms square wave, Tj 25 C before
+ifsm_1s_A|3|//0.5|1|1 s square wave, Tj 25 C before
+pd_W|3|//400|0.001|solder point up to 90 C
+tj_max_C|3|//150|1|junction
+theta_K_W|3|//150|1|junction to solder point of the cathode tab
+vf_V|4|//1.25|1|IF 150 mA, 25 C
+vf_1mA_V|4|//715|0.001|IF 1 mA, 25 C
+vf_10mA_V|4|//855|0.001|IF 10 mA, 25 C
+vf_50mA_V|4|//1|1|IF 50 mA, 25 C
+ir_uA|4|//0.5|1|VR 80 V, 25 C
+ir_25V_uA|4|//30|0.001|VR 25 V, 25 C (printed in nA)
+ir_25V_150C_uA|4|//30|1|VR 25 V, 150 C
+ir_80V_150C_uA|4|//50|1|VR 80 V, 150 C
+cj_pF|4|//1.5|1|VR 0 V, 1 MHz
+trr_ns|4|//4|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 1. Forward current as a function of forward voltage':2,'Fig. 3. Reverse current as a function of reverse voltage':1,'Fig. 4. Diode capacitance as a function of reverse voltage':2},
+  vf=(4,'Fig. 1. Forward current as a function of forward voltage',[150,85,25,-40],1e-3,(lin(0,1.4),powers(.1,1000))),ir=(5,'Fig. 3. Reverse current as a function of reverse voltage',[-40,25,85,150],1,(lin(0,100),powers(1e-5,100))),
+  cj=(5,'Fig. 4. Diode capacitance as a function of reverse voltage',None),fit=(.01,.1),what='100 V 250 mA switching diode in SOD-323'),
+'PMEG4005EH,115':dict(maker='Nexperia',file='C133636',revision='PMEG4005EH, 1 October 2022',ambient='Tamb',
+  package=two('SOD123F (Nexperia)',[2.6,1.6,1.1],2.8,1.2,1.2,'p. 5 "Reflow soldering footprint for SOD123F": solder lands 1.2 x 1.2 mm, centres 2.8 mm apart; body as named in table 3'),
+  rows="""vrrm_V|2|//40|1|reverse voltage, Tamb 25 C; the sheet gives no separate repetitive rating
+if_avg_A|2|//0.5|1|forward current, solder point up to 55 C
+ifrm_A|2|//7|1|tp up to 1 ms, duty up to 0.25
+ifsm_A|2|//10|1|8 ms square wave, Tj 25 C before
+pd_W|2|//375|0.001|Tamb 25 C, standard footprint; 830 mW with 1 cm2 cathode pad
+tj_max_C|2|//150|1|junction
+theta_K_W|2|//60|1|junction to solder point
+theta_ja_K_W|2|//150|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|2|//330|1|junction to ambient, standard footprint
+vf_V|3|/420/470|0.001|IF 500 mA, 25 C
+vf_1mA_V|3|/155/210|0.001|IF 1 mA, 25 C
+vf_10mA_V|3|/220/270|0.001|IF 10 mA, 25 C
+vf_100mA_V|3|/295/350|0.001|IF 100 mA, 25 C
+ir_uA|3|/30/100|1|VR 40 V, 25 C
+ir_10V_uA|3|/7/20|1|VR 10 V, 25 C
+cj_pF|3|/43/50|1|VR 1 V, 1 MHz""",at={'Fig. 1. Forward current as a function of forward voltage':2,'Fig. 2. Reverse current as a function of reverse voltage':3,'Fig. 3. Diode capacitance as a function of reverse voltage':1},
+  vf=(3,'Fig. 1. Forward current as a function of forward voltage',[150,125,85,25,-40],1e-3,(lin(0,.6),powers(.01,1000))),ir=(3,'Fig. 2. Reverse current as a function of reverse voltage',[-40,25,85,125,150],1,(lin(0,40),powers(1e-3,1e5))),
+  cj=(4,'Fig. 3. Diode capacitance as a function of reverse voltage',None),fit=(.05,.5),what='40 V 0.5 A Schottky diode in SOD-123F'),
+'BAT46WJ,115':dict(maker='Nexperia',file='C114696',revision='BAT46WJ, 1 October 2022',ambient='Tamb',
+  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 8 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 7 body, middles'),
+  rows="""vrrm_V|2|//100|1|reverse voltage; the sheet gives no separate repetitive rating
+if_avg_A|2|//250|0.001|forward current; no average rating is given
+ifsm_A|2|//2.5|1|below 10 ms square wave, Tj 25 C before
+pd_W|2|//400|0.001|Tamb 25 C, standard footprint; 715 mW with 1 cm2 cathode pad
+tj_max_C|2|//150|1|junction
+theta_K_W|2|//35|1|junction to solder point of the cathode tab
+theta_ja_K_W|2|//175|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|2|//310|1|junction to ambient, standard footprint
+vf_V|4|/710/850|0.001|IF 250 mA, 25 C
+vf_10mA_V|4|/315/350|0.001|IF 10 mA, 25 C
+vf_50mA_V|4|/415/475|0.001|IF 50 mA, 25 C
+ir_uA|4|/2/9|1|VR 100 V, 25 C
+ir_10V_uA|4|/0.3/0.8|1|VR 10 V, 25 C
+ir_50V_uA|4|/0.7/2|1|VR 50 V, 25 C
+ir_75V_uA|4|/1/4|1|VR 75 V, 25 C
+ir_60C_uA|4|//120|1|VR 100 V, 60 C
+ir_85C_uA|4|//600|1|VR 100 V, 85 C
+cj_pF|4|//21|1|VR 1 V, 1 MHz
+cj_0V_pF|4|//39|1|VR 0 V, 1 MHz
+trr_ns|4|/5.9/|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 3. Forward current as a function of forward voltage':1,'Fig. 4. Reverse current as a function of reverse voltage':2,'Fig. 5. Diode capacitance as a function of reverse voltage':3},
+  how={k:dict(strokes=.4,reach=.08,whole=.2) for k in ('Fig. 3. Forward current as a function of forward voltage','Fig. 4. Reverse current as a function of reverse voltage','Fig. 5. Diode capacitance as a function of reverse voltage')},
+  vf=(5,'Fig. 3. Forward current as a function of forward voltage',[150,125,85,25,-40],1,(lin(0,1.2),powers(1e-4,1))),ir=(5,'Fig. 4. Reverse current as a function of reverse voltage',[25,60,85,125],1e6,(lin(0,100),powers(1e-9,1e-2))),
+  cj=(5,'Fig. 5. Diode capacitance as a function of reverse voltage',None),fit=(.02,.2),what='100 V 250 mA Schottky diode in SOD-323F'),
+'BAT60AE6327':dict(maker='Infineon',file='C117485',revision='BAT60A..., 2007-04-19',ambient='TA',
+  package=two('SOD323 (Infineon)',[1.7,1.25,.9],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal',note=CATHODE1),
+  rows="""vrrm_V|1|//10|1|diode reverse voltage at TA 25 C; derated above it (figure "Permissible reverse voltage", 1.5 V DC at 85 C on 160 K/W)
+if_avg_A|1|//3|1|forward current; no average rating is given
+ifsm_A|1|//5|1|up to 10 ms
+pd_W|1|//1350|0.001|solder point up to 28 C
+tj_max_C|1|//150|1|junction; operating range only to 85 C ambient
+theta_K_W|2|//90|1|junction to solder point
+vf_V|2|0.22/0.3/0.37|1|IF 1000 mA, 25 C
+vf_10mA_V|2|0.1/0.12/0.15|1|IF 10 mA, 25 C
+vf_100mA_V|2|0.15/0.2/0.23|1|IF 100 mA, 25 C
+ir_uA|2|/0.3/1|1000|VR 5 V, 25 C
+ir_8V_uA|2|/0.6/2.6|1000|VR 8 V, 25 C
+ir_80C_uA|2|/18/|1000|VR 5 V, 80 C
+cj_pF|2|/20/35|1|VR 5 V, 1 MHz""",at={'Forward current IF = f(VF)':1,'Reverse current IR = f(VR)':0},
+  vf=(3,'Forward current IF = f(VF)',[125,85,25,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[-40,25,85],1e6,(lin(0,11),powers(1e-7,.1))),
+  cj_why='The sheet has no capacitance figure; CT is tabulated at 5 V only.',fit=(.1,.79),what='10 V 3 A Schottky diode in SOD-323 with very low forward voltage and high leakage'),
+'SM4007PL':dict(maker='MDD (Microdiode)',file='C64898',revision='SM4001PL THRU SM4007PL, Rev:2025A4',
+  package=two('SOD-123FL (MDD)',[2.75,1.8,1.125],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles',note=CATHODE1),
+  rows="""vrrm_V|1|//1000|1|repetitive peak and DC blocking
+if_avg_A|1|//1.0|1|average forward rectified, 60 Hz half wave, lead temperature as in the derating figure (1 A to 125 C)
+ifsm_A|1|//25|1|8.3 ms half sine on rated load
+theta_K_W|1|/180/|1|junction to ambient, 9.5 mm lead length as printed; no junction-to-lead value
+theta_ja_K_W|1|/180/|1|junction to ambient, 9.5 mm lead length as printed
+tj_max_C|1|-55//150|1|operating
+vf_V|1|//1.1|1|IF 1.0 A, 25 C
+ir_uA|1|//10|1|VR 1000 V, 25 C
+ir_125C_uA|1|//50|1|VR 1000 V, 125 C
+cj_pF|1|/4/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2,'Fig.2 Typical Instaneous Reverse Characteristics':1,'Fig.4 Typical Junction Capacitance':3},
+  how={k:dict(dashes=True) for k in ('Fig.3 Typical Forward Characteristic','Fig.2 Typical Instaneous Reverse Characteristics','Fig.4 Typical Junction Capacitance')},
+  vf=(2,'Fig.3 Typical Forward Characteristic',[150,100,25],1,None),ir=(2,'Fig.2 Typical Instaneous Reverse Characteristics',[25,75,125,150],1,None),cj=(2,'Fig.4 Typical Junction Capacitance',None),fit=(.1,1),
+  notes=['Standard-recovery part: no recovery time is published. Do not use it as a switching rectifier.','The leakage figure ends at 800 V.','The surge figure starts at 30 A for one cycle; the table says 25 A. The table is kept.'],what='1000 V 1 A rectifier in SOD-123FL'),
+})
 PARTS = {}
 for _name,_f in SHEETS.items():
     for _mpn,_c in _f.get('parts',{_name:_f.get('columns',{})}).items():
         PARTS[_mpn] = (_f,_c)
 
 
-def figure(pdf,spec,strokes=None):
+def figure(pdf,spec,strokes=None,f={}):
     page,caption,ends = spec
+    if caption in f.get('at',{}):           # named by its place on the page: the text layer has no usable caption
+        how = dict(f.get('how',{}).get(caption,{}))
+        reach,whole = how.pop('reach',.04),how.pop('whole',None)
+        fig = figvec.figures(str(pdf),page,tol=.006,crossing=True,ends={'':ends} if ends else None,**how)[f['at'][caption]]
+        if 'limits' not in fig:
+            raise ValueError(f'p. {page} {caption}: {fig.get("error")}')
+        cs = figcurves.chains(fig,gap=reach,lap=.03) if how.get('ribbons') or how.get('strokes') else figcurves.curves(fig,.25)
+        x0,x1 = fig['limits'][:2]
+        return fig,[c for c in cs if whole is None or c[0][0]<x0+.35*(x1-x0)]
     rx = re.escape(caption)
     hits = [g for g in figvec.figures(str(pdf),page,tol=.006,ends={rx:ends} if ends else None,strokes=strokes) if re.search(rx,g['title'])]
     if len(hits)!=1 or 'limits' not in hits[0]:
@@ -559,7 +729,8 @@ def smooth(points,fig,most=40):
 def record(mpn,cache):
     f,col = PARTS[mpn]
     maker = f.get('maker','onsemi')
-    pdf = cache/maker.lower()/(f['file']+'.pdf')
+    copy = re.fullmatch(r'C\d+',f['file'])          # LCSC's copy of the maker's sheet
+    pdf = cache/('lcsc' if copy else maker.lower())/(f['file']+'.pdf')
     p = declared(pdf,re.sub(r'\{(\w+)\}',lambda m:col[m[1]],f['rows'].strip()))
     for k,v in p.items():
         v['loc'] = re.match(r'p\. \d+',v['loc'])[0]+(' Maximum ratings' if k[:3] in ('vrr','vrs','if_','ifs','ifr','tj_','dv_','pd_','vr_') else ' Thermal characteristics' if k.startswith('theta') else ' Electrical characteristics')
@@ -571,7 +742,7 @@ def record(mpn,cache):
         C[key] = dict(x=x,y=y,points=points,cond=f'{amb} {t:g} C, typical',method='digitized',src='ds',loc=f'p. {page} {cap.rstrip(".")}',uncertainty=how+unc)
     # forward
     page,cap,temps,k,ends = f['vf']
-    fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
+    fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'),f)
     vs = f.get('vscale',1)
     if f.get('swapped'):
         at = max(c[0][0] for c in cs)
@@ -580,7 +751,7 @@ def record(mpn,cache):
         fwd = dict(zip(temps,sorted(cs,key=lambda c:figcurves.value(c,at))))
         fwd = {t:[(i*k,v*vs) for i,v in figcurves.thin(c,fig,most=40)[0]] for t,c in fwd.items()}
     else:
-        fwd = {t:[(i*k,v) for v,i in figcurves.thin(c,fig,most=40)[0]] for t,c in ordered(cs,temps,cap,True).items()}
+        fwd = {t:[(i*k,v*vs) for v,i in figcurves.thin(c,fig,most=40)[0]] for t,c in ordered(cs,temps,cap,True).items()}
     if 'cut' in f:
         fwd = {t:[q for q in c if q[0]<=f['cut']] for t,c in fwd.items()}
     if 'vf_high' in f:              # the 25 C curve to high current is a figure of its own
@@ -598,7 +769,7 @@ def record(mpn,cache):
         if name not in f:
             continue
         page,cap,temps,k,ends = f[name]
-        fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
+        fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'),f)
         if f['file'] in ('1n5817','1n5820'):        # three parts in one figure, told apart by where they end
             cs = [c for c in join(cs) if abs(c[-1][0]-vr)<(4.5 if vr<40 else 2)]
         for t,c in ordered(cs,temps,cap).items():
@@ -615,21 +786,22 @@ def record(mpn,cache):
             if f.get('percent'):
                 C['ir_vs_vr'+TAG(t)]['cond'] += f'; x converted from percent of rated VRRM, {vr:g} V'
     # capacitance
-    page,cap,ends = f['cj']
-    fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
-    if f['file'] in ('1n5817','1n5820'):
-        cs = [c for c in cs if abs(c[-1][0]/vr-1)<.05]
-    c, = cs
-    cj = [[sig(max(x,0)),sig(y)] for x,y in figcurves.thin(c,fig,most=30)[0] if x<=vr*1.01]
-    put('cj_vs_vr','vr_V','cj_pF',cj,25,cap,page,'about +/- 2 %')
-    C['cj_vs_vr']['cond'] += ', 1 MHz'
-    xs,ys = np.array(cj).T
-    if 'cj_pF' not in p:
-        p['cj_pF'] = dict(typ=sig(float(np.interp(4,xs,ys)),3),cond='VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value',src='ds',loc=C['cj_vs_vr']['loc'],method='digitized',uncertainty='+/- 3 %')
-    g = np.linspace(0,xs[-1],4000)
-    charge = lambda y:float(((y[1:]+y[:-1])/2*np.diff(g)).sum())
-    q = charge(np.interp(g,xs,ys))/1e3
-    p['qc_nC'] = dict(typ=sig(q,3),cond=f'junction charge, integral of the typical capacitance curve from 0 to {xs[-1]:.3g} V'+('' if xs[0]<.2 else f', held constant below {xs[0]:g} V'),src='ds',loc=C['cj_vs_vr']['loc'],method='computed')
+    if 'cj' in f:
+        page,cap,ends = f['cj']
+        fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'),f)
+        if f['file'] in ('1n5817','1n5820'):
+            cs = [c for c in cs if abs(c[-1][0]/vr-1)<.05]
+        c, = cs
+        cj = [[sig(max(x,0)),sig(y)] for x,y in figcurves.thin(c,fig,most=30)[0] if x<=vr*1.01]
+        put('cj_vs_vr','vr_V','cj_pF',cj,25,cap,page,'about +/- 2 %')
+        C['cj_vs_vr']['cond'] += ', 1 MHz'
+        xs,ys = np.array(cj).T
+        if 'cj_pF' not in p:
+            p['cj_pF'] = dict(typ=sig(float(np.interp(4,xs,ys)),3),cond='VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value',src='ds',loc=C['cj_vs_vr']['loc'],method='digitized',uncertainty='+/- 3 %')
+        g = np.linspace(0,xs[-1],4000)
+        charge = lambda y:float(((y[1:]+y[:-1])/2*np.diff(g)).sum())
+        q = charge(np.interp(g,xs,ys))/1e3
+        p['qc_nC'] = dict(typ=sig(q,3),cond=f'junction charge, integral of the typical capacitance curve from 0 to {xs[-1]:.3g} V'+('' if xs[0]<.2 else f', held constant below {xs[0]:g} V'),src='ds',loc=C['cj_vs_vr']['loc'],method='computed')
     if 'surge' in f:
         page,cap,ends = f['surge']
         fig,(c,) = figure(pdf,(page,cap,ends))
@@ -661,7 +833,7 @@ def record(mpn,cache):
             a = np.array(C['ir_vs_vr'+TAG(t)]['points'])
             v = rated(row['cond'],'VR')
             got = float(np.exp(np.interp(v,a[:,0],np.log(a[:,1])))) if a[0,0]<=v<=a[-1,0]*1.03 else None
-        elif key=='cj_pF' and row.get('method')!='digitized':
+        elif key=='cj_pF' and 'cj' in f and row.get('method')!='digitized':
             v = rated(row['cond'],'VR')
             got = float(np.interp(v,xs,ys))
         if got is None:
@@ -674,7 +846,7 @@ def record(mpn,cache):
         notes.append(f'Forward curves: {f["shared"]}, while their limits differ; the vf rows are this part\'s own.')
     date = lambda path:datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
     source = lambda i,kind,url,rev,path:dict(id=i,kind=kind,url=url,revision=rev,retrieved=date(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf" if maker=='onsemi' else 'https://www.vishay.com/docs/'+f['address'],f['revision'],pdf)]
+    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf" if maker=='onsemi' else pdf.with_suffix('.url').read_text().strip() if copy else 'https://www.vishay.com/docs/'+f['address'],f['revision'],pdf)]
     models,gaps = [],[]
     lib = col.get('model',f.get('model'))
     if lib:
@@ -714,11 +886,13 @@ def record(mpn,cache):
             notes.append('Do not run the card unchanged in ngspice 41: it '+', '.join(differs)+'. The *_model curves here use the PSpice equations.')
         models.append(dict(kind='spice',url=url,note=f'.model {name}; values in params model_*, evaluated curves *_model. Not committed.'))
     else:
-        gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.' if maker=='onsemi' else 'The sheet names no SPICE model; Vishay\'s model list was not searched for it.'))
+        gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.' if maker=='onsemi' else 'The sheet names no SPICE model; '+('none was looked for elsewhere.' if copy else 'Vishay\'s model list was not searched for it.')))
+    if 'cj' not in f:
+        gaps += [dict(key='cj_vs_vr',reason=f['cj_why']),dict(key='qc_nC',reason='No capacitance curve to integrate.')]
     if 'qrr_nC' not in p:
-        gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve.'))
+        gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published'+('; qc_nC is the junction charge from the capacitance curve.' if 'cj' in f else '.')))
     if 'theta_K_W' not in p:
-        gaps.append(dict(key='theta_K_W',reason='The sheet gives no thermal resistance, only 225 mW at 25 C ambient derated by 1.8 mW/C.' if mpn!='BAT54LT1G' else 'The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 1.6 mW/C.'))
+        gaps.append(dict(key='theta_K_W',reason=f['theta_why'] if 'theta_why' in f else 'The sheet gives no thermal resistance, only 225 mW at 25 C ambient derated by 1.8 mW/C.' if mpn!='BAT54LT1G' else 'The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 1.6 mW/C.'))
     if 'lands_mm' not in f['package']:
         gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.'))
     if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])<2:
