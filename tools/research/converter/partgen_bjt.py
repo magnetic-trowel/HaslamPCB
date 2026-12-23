@@ -451,6 +451,68 @@ theta_jc_K_W|3|//83.3|1|junction to case
   notes=['Pin order emitter, base, collector: the reverse of P2N2222A in the same package. Check it against the symbol.'],
   parts={'PN2222ABU':dict(h500='40',vs='0.3',vs5='1.0',vb='0.6//1.2',vb5='2.0',ft='300',cib='25',vcb='60')}),
 ]
+NEX = dict(name='TSSOP6 (SOT363, SC-88, Nexperia)',body_mm=[2.0,1.25,.95],pins={'1':'E1 (emitter of transistor 1)','2':'B1 (base of transistor 1)','3':'C2 (collector of transistor 2)','4':'E2 (emitter of transistor 2)','5':'B2 (base of transistor 2)','6':'C1 (collector of transistor 1)'},
+    loc='p. 2 pinning table and ordering information; body nominal; the footprint was not taken over',note='Two transistors: every rating and curve in this record is for one of them unless its condition says package.')
+HKT23 = dict(name='SOT-23 (Hottech)',body_mm=[2.9,1.3,1.15],pins={'1':'B','2':'E','3':'C'},lands_mm=[[1,-1.01,-.95,.8,.6],[2,-1.01,.95,.8,.6],[3,1.01,0,.8,.6]],
+    loc='p. 3 "SOT-23 Suggested Pad Layout": pads 0.8 x 0.6 mm, 1.9 mm apart, rows 2.02 mm apart; body middles, height maximum',note='Top view, y down, origin at the pattern centre.')
+NOFIG = {k:'The sheet has no typical curves.' for k in ('hfe_vs_ic','vce_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb')}
+SHEETS += [
+dict(maker='Nexperia',file='C8653',revision='BC847BS v.4, 1 July 2022',package=NEX,what='dual 45 V 100 mA NPN transistor in SOT363',rows='''vceo_max_V|3|//45|1|collector to emitter, base open
+vcbo_max_V|3|//50|1|collector to base
+vebo_max_V|3|//5|1|emitter to base
+ic_max_A|3|//100|0.001|continuous
+icm_A|3|//200|0.001|single pulse, up to 1 ms
+pd_W|3|//220|0.001|per transistor, TA 25 C, standard footprint
+pd_package_W|3|//300|0.001|package, TA 25 C, standard footprint
+tj_max_C|3|//150|1|
+theta_ja_K_W|4|//568|1|per transistor, standard footprint
+hfe_ratio|5|200//450|1|IC 2 mA, VCE 5 V
+vce_sat_V|5|//100|0.001|IC 10 mA, IB 0.5 mA
+vce_sat_100mA_V|5|//300|0.001|IC 100 mA, IB 5 mA, pulsed
+vbe_sat_V|5|/755/|0.001|IC 10 mA, IB 0.5 mA
+vbe_on_V|5|580/655/700|0.001|IC 2 mA, VCE 5 V
+cob_pF|5|//1.5|1|VCB 10 V, IE 0, 1 MHz
+cib_pF|5|/11/|1|VEB 0.5 V, IC 0, 1 MHz
+ft_MHz|5|100//|1|IC 10 mA, VCE 5 V, f 100 MHz
+icbo_nA|5|//15|1|VCB 30 V''',
+  figs=[fig('hfe',5,2,ONV(5),1,(loose(.1,1000),lin(0,600)),label='Fig. 4',crossing=True),fig('vbeon',6,1,ONV(5),1,(loose(.01,1000),lin(0,1200)),y=1e-3,label='Fig. 6',crossing=True),
+        fig('vbes',6,2,'IC/IB 20',1,(loose(.1,1000),lin(.2,1.2)),label='Fig. 7',crossing=True),fig('vces',6,3,'IC/IB 20',20,(loose(.1,1000),loose(10,1e4)),y=1e-3,label='Fig. 8',crossing=True),fig('ft',6,4,'VCE 5 V',ends=(loose(.1,100),loose(1e7,1e9)),y=1e-6,label='Fig. 9',crossing=True)],
+  gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',cob_vs_vcb='The sheet draws none.'),parts={'BC847BS':{}}),
+dict(maker='Hottech',file='C181171',revision='p. 1/4, undated',package=HKT23,what='50 V 150 mA NPN transistor in SOT-23',rows='''vceo_max_V|1|//50|1|collector to emitter, base open
+vcbo_max_V|1|//60|1|collector to base
+vebo_max_V|1|//5|1|emitter to base
+ic_max_A|1|//150|0.001|continuous
+pd_W|1|//200|0.001|TA 25 C
+theta_ja_K_W|1|//625|1|
+tj_max_C|1|-55//150|1|
+hfe_ratio|1|130//400|1|IC 2 mA, VCE 6 V; rank L 130 to 200, rank H 200 to 400
+vce_sat_V|1|//0.25|1|IC 100 mA, IB 10 mA
+vbe_sat_V|1|//1|1|IC 100 mA, IB 10 mA
+ft_MHz|1|80//|1|IC 1 mA, VCE 10 V, f 30 MHz
+icbo_uA|1|//0.1|1|VCB 60 V
+iebo_uA|1|//0.1|1|VEB 5 V''',
+  figs=[fig('hfe',2,1,ONV(6),3,(log(.1,150),log(10,1000)),on('hfe_vs_ic','_100C',''),label='hFE - IC',crossing=True),fig('vces',2,2,SAT,10,(log(1,150),log(10,500)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='VCEsat - IC',crossing=True),
+        fig('vbes',2,3,SAT,10,(log(.1,150),log(100,2000)),on('vbe_sat_vs_ic','','_100C'),y=1e-3,label='VBEsat - IC',crossing=True),fig('vbeon',2,4,ONV(6),650,(lin(0,1200),log(.1,150)),on('vbe_on_vs_ic','_100C',''),y=1e-3,swap=True,label='IC - VBE',crossing=True),
+        fig('ft',2,5,'VCE 10 V',label='fT - IC',crossing=True),fig('cap',2,6,'1 MHz',label='Cob/Cib - VCB/VEB',crossing=True)],
+  gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',cob_pF='Not in the table; the typical curve is in cob_vs_vcb.',cib_pF='Not in the table; the typical curve is in cib_vs_veb.',vbe_on_V='Not in the table; the typical curve is in vbe_on_vs_ic.'),
+  notes=['This is the SOT-23 part of that name; the original 2SC1815 is a TO-92 with the pins emitter, collector, base. Check the package of the board.'],parts={'2SC1815':{}}),
+dict(maker='onsemi (Fairchild)',file='C236949',revision='BC337 / BC338 Rev. 1.5, September 2015',package=CBE|dict(name='TO-92 (Fairchild)',loc='p. 2 pin list; the drawings on p. 4 and 5 are pictures, the body is that of CASE 29'),what='45 V 800 mA NPN transistor in TO-92',rows='''vceo_max_V|2|//45|1|collector to emitter, base open
+vces_max_V|2|//50|1|collector to emitter, base shorted
+vebo_max_V|2|//5|1|emitter to base
+ic_max_A|2|//800|0.001|continuous
+pd_W|3|//625|0.001|TA 25 C; derate 5.0 mW/C
+theta_ja_K_W|3|//200|1|FR-4 board 76 x 114 mm, minimum land pattern
+tj_max_C|2|//150|1|
+hfe_ratio|3|{h}|1|IC 100 mA, VCE 1 V
+hfe_300mA_ratio|3|{h3}//|1|IC 300 mA, VCE 1 V
+vce_sat_V|3|//0.7|1|IC 500 mA, IB 50 mA
+vbe_on_V|3|//1.2|1|IC 300 mA, VCE 1 V
+ft_MHz|3|/100/|1|IC 10 mA, VCE 5 V, f 50 MHz
+cob_pF|3|/12/|1|VCB 10 V, IE 0, 1 MHz
+ices_nA|3|/2/100|1|VCE 45 V, base shorted''',figs=[],
+  gaps=NOFIG|dict(cib_pF='Not in the table.',storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.'),
+  parts={'BC33716TA':dict(h='100//250',h3='60'),'BC33725TA':dict(h='160//400',h3='100'),'BC33740TA':dict(h='250//630',h3='170')}),
+]
 PARTS = {mpn:(s,col) for s in SHEETS for mpn,col in s['parts'].items()}
 UNIT = {'hfe':('ic_A','hfe_ratio'),'norm':('ic_A','hfe_normalized_ratio'),'vce':('ic_A','vce_V'),'vbe':('ic_A','vbe_V'),'ft_':('ic_A','ft_MHz'),'cob':('vcb_V','c_pF'),'cib':('veb_V','c_pF')}
 FIGURES = {}

@@ -101,6 +101,8 @@ P = dict(
  LFC6=package('SC-70-6 (Littelfuse)',[2.05,1.25,1.1],SIX(1.6,.65,.9,.35),'p. 4 "Recommended pad layout": pads 0.90 x 0.35 mm, pitch 0.65, rows 1.60 mm apart; body middles, height maximum'),
  LFM8=package('MSOP-8 (Littelfuse)',[3.0,3.0,1.17],[[n,(-1 if n<5 else 1)*2.12,((n-1 if n<5 else 8-n)-1.5)*.65,1.04,.38] for n in range(1,9)],
     'p. 6 "Recommended pad layout": pads 1.04 x 0.38 mm, pitch 0.65, rows 4.24 mm apart; body nominal, height maximum'),
+ MDD123=package('SOD-123FL (MDD)',[2.75,1.8,1.175],TWO(3.2,1.2,1.2),'p. 4 "Suggested Pad Layout": pads 1.2 x 1.2 mm, 3.2 mm between centres; p. 1 body, middles'),
+ BOURNS23=package('SOT-23 (Bourns)',[2.9,1.3,1.03],SOT23(2.,1.9,.85,.85),'p. 2 "Recommended Footprint": pads 0.85 x 0.85 mm, 0.95 mm to the centre line, rows 2.00 mm apart; body middles'),
  UMW23=package('SOT-23 (UMW)',[2.9,1.43,1.4],None,'package outline on p. 5; no land pattern is printed'),
  SOT363=package('SOT363 (SC-88, Nexperia)',[2.0,1.25,1.1],None,'package outline; the reflow footprint was not taken over'),
  SOD323=package('SOD323 (SC-76, Nexperia)',[1.7,1.25,.95],TWO(2.2,.6,.6),'Reflow soldering footprint for SOD323: solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; body nominal'),
@@ -513,6 +515,71 @@ ipp_A|2|//3|1|8/20 us
 ppk_W|2|//200|1|8/20 us
 esd_contact_kV|2|30//|1|IEC 61000-4-2 contact discharge
 tj_max_C|2|-55//125|1|''',clamp=[3,SURGE+', maximum','max',(3,'70')],gaps=dict(rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.',cj_vs_vr='The sheet draws none.'))('PESD1CAN(UMW)')
+sheet('Bourns','C404012','CDSOT23-SM712, REV. 01/18',lcsc=True,package='BOURNS23',what='two-line RS-485 surge protector, +12 V and -7 V',net=lines('1 2','3','bidirectional'),rows='''vrwm_V|1|//12.0|1|line above GND
+vrwm_negative_V|1|//7.0|1|line below GND; magnitude
+vbr_V|1|13.3//|1|1 mA, line above GND
+vbr_negative_V|1|7.5//|1|1 mA, line below GND; magnitude
+vbr_at_mA|1|/1/|1|
+ir_uA|1|//1.0|1|12 V, line above GND
+ir_negative_uA|1|//20.0|1|7 V, line below GND
+cj_pF|1|/75/|1|0 V, 1 MHz
+ipp_A|1|//17|1|8/20 us
+ppk_W|1|//400|1|8/20 us
+esd_contact_kV|1|30//|1|IEC 61000-4-2 contact discharge; the sheet prints 8 min, 30 max
+tj_max_C|1|-55//150|1|operating temperature''',clamp=[1,SURGE+', line above GND, maxima','max',(1,'19'),(5,'20'),(17,'26')],negative=[1,SURGE+', line below GND, maxima','max',(1,'11'),(5,'12'),(17,'14')],
+    gaps=dict(rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.',cj_vs_vr='The sheet draws none.'))('CDSOT23-SM712')
+MDDSMF = '''5.0 5 6.4 7 10 400 9.2 21.7
+6.0 6 6.67 7.37 10 400 10.3 19.4
+6.5 6.5 7.22 7.98 10 250 11.2 17.9
+7.0 7 7.78 8.6 10 100 12 16.7
+7.5 7.5 8.33 9.21 1 50 12.9 15.5
+8.0 8 8.89 9.83 1 25 13.6 14.7
+8.5 8.5 9.44 10.4 1 10 14.4 13.9
+9.0 9 10 11.1 1 5 15.4 13
+10 10 11.1 12.3 1 2.5 17 11.8
+11 11 12.2 13.5 1 2.5 18.2 11
+12 12 13.3 14.7 1 2.5 19.9 10.1
+13 13 14.4 15.9 1 1 21.5 9.3
+14 14 15.6 17.2 1 1 23.2 8.6
+15 15 16.7 18.5 1 1 24.4 8.2
+16 16 17.8 19.7 1 1 26 7.7
+17 17 18.9 20.9 1 1 27.6 7.2
+18 18 20 22.1 1 1 29.2 6.8
+20 20 22.2 24.5 1 1 32.4 6.2
+22 22 24.4 26.9 1 1 35.5 5.6
+24 24 26.7 29.5 1 1 38.9 5.1
+26 26 28.9 31.9 1 1 42.1 4.8
+28 28 31.1 34.4 1 1 45.4 4.4
+30 30 33.3 36.8 1 1 48.4 4.1
+33 33 36.7 40.6 1 1 53.3 3.8
+36 36 40 44.2 1 1 58.1 3.4
+40 40 44.4 49.1 1 1 64.5 3.1
+43 43 47.8 52.8 1 1 69.4 2.9
+45 45 50 55.3 1 1 72.7 2.8
+48 48 53.3 58.9 1 1 77.4 2.6
+51 51 56.7 62.7 1 1 82.4 2.4
+54 54 60 66.3 1 1 87.1 2.3
+58 58 64.4 71.2 1 1 93.6 2.1
+60 60 66.7 73.7 1 1 96.8 1.8
+64 64 71.1 78.6 1 1 103 1.7
+70 70 77.8 86 1 1 113 1.5
+75 75 83.3 92.1 1 1 121 1.4
+78 78 86.7 95.8 1 1 126 1.4
+85 85 94.4 104 1 1 137 1.3
+90 90 100 111 1 1 146 1.2
+100 100 111 123 1 1 162 1.1'''      # type, stand-off V, VBR min and max V, test current mA, leakage uA, clamping V, peak pulse A: Table 1 on p. 2
+for _t,_v,_lo,_hi,_it,_ir,_vc,_ipp in map(str.split,MDDSMF.splitlines()):
+    for _two in (False,True):
+        sheet('MDD (Microdiode)','C193402','SMF5.0(C)A THRU SMF440(C)A, Rev:2025A5',lcsc=True,package='MDD123',net=both() if _two else one(k='K (cathode band)'),what=f"{_v} V 200 W {'bi' if _two else 'uni'}directional TVS diode in SOD-123FL",rows='''vrwm_V|2|//{v}|1|
+vbr_V|2|{lo}//{hi}|1|{it} mA
+vbr_at_mA|2|/{it}/|1|
+ir_uA|2|//{ir}|1|{v} V
+ipp_A|2|//{ipp}|1|10/1000 us pulse
+ppk_W|1|//200|1|10/1000 us pulse
+pd_W|1|//1.0|1|lead at 75 C
+theta_ja_K_W|1|/180/|1|
+tj_max_C|1|-55//150|1|'''+('' if _two else '\nifsm_A|1|//20|1|8.3 ms half sine wave'),col=dict(v=_v,lo=_lo,hi=_hi,it=_it,ir=_ir,ipp=_ipp),clamp=[2,'10/1000 us pulse, maxima; the first point is the highest VBR at its test current','max',(float(_it)/1e3,_hi),(float(_ipp),_vc)],
+            gaps=dict(rdyn_ohm='Not given; the slope of vclamp_vs_ipp gives it.',esd_contact_kV='The sheet gives no ESD rating.',cj_pF='The sheet gives no capacitance.',cj_vs_vr='The sheet gives no capacitance.'))(f"SMF{_t}{'C' if _two else ''}A")
 for _m,_pk,_io,_g,_n,_w in (('SP0502BAHTG','LF23','1 2','3',3,'0.225'),('SP0503BAHTG','LF143','2 3 4','1',4,'0.225'),('SP0504BAHTG','LF25','1 3 4 5','2',5,'0.225'),('SP0505BAHTG','LF26','1 3 4 5 6','2',6,'0.225'),
         ('SP0506BAATG','LFM8','2 3 4 5 6 7','1 8',8,'0.5'),('SP0502BAJTG','LFC3','1 2','3',3,'0.2'),('SP0504BAJTG','LFC5','1 3 4 5','2',5,'0.2'),('SP0505BAJTG','LFC6','1 3 4 5 6','2',6,'0.2')):
     sheet('Littelfuse','C7074','SP05 series, revised 08/12/15',lcsc=True,package=_pk,what={'2':'two','3':'three','4':'four','5':'five','6':'six'}[_m[5]]+'-line 30 pF common-anode TVS diode array',net=lines(_io,_g,count=_n),rows='''vrwm_V|2|//5.5|1|at 1 uA
@@ -801,6 +868,8 @@ def record(mpn,cache):
         if 'clamp' in s:
             page,slot,pts = table('vclamp_vs_ipp',s['clamp'])
             for i,v in pts[:-1]:
+                if i<=.01:                          # the breakdown voltage
+                    continue
                 p[f'vclamp_{i:g}A_V'.replace('.','p')] = {'typ' if s['clamp'][2]=='mixed' else slot:v,'cond':f'{i:g} A, '+C['vclamp_vs_ipp']['cond'].split(', maxima')[0].split(', typical')[0],'src':'ds','loc':f'p. {page} electrical characteristics'}
             i,v = pts[-1]
             p['vclamp_V'] = {slot:v,'cond':C['vclamp_vs_ipp']['cond'].split(', maxima')[0].split(', typical')[0].split('; the first')[0],'src':'ds','loc':f'p. {page} electrical characteristics'}

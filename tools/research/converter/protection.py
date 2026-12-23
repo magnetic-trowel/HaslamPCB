@@ -8,7 +8,8 @@
     subckt(record)              # (SPICE text, [what was assumed]); one port per package pin, in pin order
 
 The subcircuit is built from the record's topology: a diode with breakdown for each clamp, plain diodes for the
-steering pairs. Breakdown voltage and series resistance reproduce the first and the last point of vclamp_vs_ipp, so
+steering pairs; a part that clamps both ways gets its second breakdown from vclamp_negative_vs_ipp where the record
+has one (SM712: +12 V, -7 V) and is symmetric otherwise. Breakdown voltage and series resistance reproduce the first and the last point of vclamp_vs_ipp, so
 the result is typical where that curve is typical and a limit where the curve holds maxima (read its `cond`).
 Capacitance follows cj_vs_vr where there is one. Not modelled: snapback (the clamp follows the curve after the
 snapback, the trigger voltage is ignored), leakage, package inductance, self-heating, and the difference between
@@ -96,9 +97,11 @@ def subckt(record):
     if len(points)<2:
         raise ValueError(f"{record['mpn']}: no clamping curve")
     i1 = points[0][0]
-    fwd,n,rf = _forward(record,assumed)
-    vf1 = n*VT*math.log(i1/fwd+1)
     kinds = {e[0] for e in top['elements']}
+    # for a part that clamps both ways vclamp_negative_vs_ipp is a second breakdown, not a forward drop
+    behind = record['curves'].get('vclamp_negative_vs_ipp') if 'bidirectional' in kinds else None
+    fwd,n,rf = _forward({**record,'curves':{}} if behind else record,assumed)
+    vf1 = n*VT*math.log(i1/fwd+1)
     name = ''.join(c if c.isalnum() else '_' for c in record['mpn'])
     cards,body = [],[]
     def card(tag,**k):
@@ -126,7 +129,14 @@ def subckt(record):
     else:
         v1,rs = _line(points,1+n)
         c,vj,m = _capacitance(record,True,assumed)
-        card('clamp',IS=fwd,N=n,RS=rs/2,BV=v1-rs*i1-vf1,IBV=i1,CJO=c,VJ=vj,M=m)
+        if behind:              # the two ways differ in resistance: one branch each, and the capacitance beside them
+            (i2,_),(v2,rs2) = behind['points'][0],_line(behind['points'],1+n)
+            card('clamp',IS=fwd,N=n,RS=rs,BV=v1-rs*i1-vf1,IBV=i1)
+            card('back',IS=fwd,N=n,RS=rs2,BV=v2-rs2*i2-n*VT*math.log(i2/fwd+1),IBV=i2)
+            card('block',IS=fwd,N=n)
+            card('junction',IS=fwd,N=n,CJO=c,VJ=vj,M=m)
+        else:
+            card('clamp',IS=fwd,N=n,RS=rs/2,BV=v1-rs*i1-vf1,IBV=i1,CJO=c,VJ=vj,M=m)
     for k,(kind,a,b) in enumerate(top['elements'],1):
         if kind=='avalanche':
             if 'steering' in kinds:
@@ -136,7 +146,10 @@ def subckt(record):
         elif kind=='steering':
             body.append(f"D{k} p{a} p{b} {'low' if a==top['reference'] else 'high'}")
         else:
-            body += [f'D{k}a m{k} p{a} clamp',f'D{k}b m{k} p{b} clamp']
+            if behind:
+                body += [f'D{k}a p{a} m{k} block',f'D{k}b p{b} m{k} clamp',f'D{k}c p{b} n{k} block',f'D{k}d p{a} n{k} back',f'D{k}e j{k} p{a} junction',f'D{k}f j{k} p{b} junction']
+            else:
+                body += [f'D{k}a m{k} p{a} clamp',f'D{k}b m{k} p{b} clamp']
     pins = record['package']['pins']
     used = sorted({x for e in top['elements'] for x in e[1:]})
     say = [f"* {record['mpn']}, built by protection.py from the part record; clamp: {record['curves']['vclamp_vs_ipp']['cond']}"]

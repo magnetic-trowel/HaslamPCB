@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMF60CA",
+ "manufacturer": "MDD (Microdiode)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMF60CA: 60 V 200 W bidirectional TVS diode in SOD-123FL; stand-off 60 V, clamps at 96.8 V max at 1.8 A (10/1000 us pulse).",
+ "family": "MDD (Microdiode) SMF5.0(C)A THRU SMF440(C)A",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/82c461b905225ff344e885083d94bbf3.pdf?productCode=C193402",
+   "revision": "SMF5.0(C)A THRU SMF440(C)A, Rev:2025A5",
+   "retrieved": "2026-12-23",
+   "sha256": "a25eff3c49c148330430af495f4120020aac2273a4b9bd6d1baad6ee5560d049"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (MDD)",
+  "body_mm": [
+   2.75,
+   1.8,
+   1.175
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.6,
+    0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.6,
+    0,
+    1.2,
+    1.2
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 1.2 x 1.2 mm, 3.2 mm between centres; p. 1 body, middles",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 66.7,
+   "max": 73.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "60 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 1.8,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "lead at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 96.8,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     73.7
+    ],
+    [
+     1.8,
+     96.8
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

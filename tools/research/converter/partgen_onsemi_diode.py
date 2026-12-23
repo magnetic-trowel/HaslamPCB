@@ -828,6 +828,42 @@ ir_uA|2|//0.3|1000|VR 40 V, 25 C
 ir_100C_uA|2|//15|1000|VR 40 V, 100 C""",at={'Figure 1. Typical Forward Voltage':0,'Figure 3. Typical Reverse Current':2,'Figure 7. Capacitance':0},
   vf=(3,'Figure 1. Typical Forward Voltage',[125,100,25,-40,-55],1,None),ir=(3,'Figure 3. Typical Reverse Current',[-55,25,100,125],1e6,(lin(0,40),powers(1e-10,.1))),
   cj=(4,'Figure 7. Capacitance',(lin(0,40),log(100,1000))),fit=(.5,5),what='40 V 5 A Schottky rectifier in SMC'),
+**{f'SS3{n}':dict(maker='MDD (Microdiode)',file='C15874',revision='SS32 THRU SS3200, Rev:2024A5',
+  package=dict(name='SMA (DO-214AC, MDD)',body_mm=[4.15,2.55,2.15],loc='p. 1 outline, middles of the printed limits; the sheet gives no land pattern',note='Cathode band at pin 1. The onsemi SMA land in MBRA340T3G (2.0 x 2.0 mm pads at 2.0 mm) fits this outline.'),
+  rows=f"""vrrm_V|1|//{v}|1|repetitive peak and DC blocking
+if_avg_A|1|//3.0|1|average forward rectified, lead temperature up to 100 C (Fig. 1)
+ifsm_A|1|//80|1|8.3 ms half sine on rated load
+theta_K_W|1|/70/|1|junction to ambient, 5.0 x 5.0 mm copper pads; no junction-to-lead value
+theta_ja_K_W|1|/70/|1|junction to ambient, 5.0 x 5.0 mm copper pads
+tj_max_C|1|-55//125|1|operating
+vf_V|1|//{a}|1|IF 3.0 A, 25 C
+ir_uA|1|//{b}|1000|VR {v} V, 25 C
+ir_125C_uA|1|//{c}|1000|VR {v} V, 125 C
+cj_pF|1|/{cj}/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2,'Fig.2 Typical Reverse Characteristics':1,'Fig.4 Typical Junction Capacitance':3},
+  how={k:dict(dashes=True) for k in ('Fig.3 Typical Forward Characteristic','Fig.2 Typical Reverse Characteristics','Fig.4 Typical Junction Capacitance')},
+  vf=(2,'Fig.3 Typical Forward Characteristic',[25 if k==place else None for k in range(4)],1,None),ir=(2,'Fig.2 Typical Reverse Characteristics',[None,25,None,75,None,100] if v<80 else [25,None,75,None,100,None],1,(lin(0,100),powers(1,1e4))),percent=True,
+  cj=(2,'Fig.4 Typical Junction Capacitance',None),cj_place=1 if v<60 else 0,fit=(.3,3),
+  notes=['The forward figure draws 25 C only.'],
+  what=f'{v} V 3 A Schottky diode in SMA') for n,v,a,b,c,cj,place in (('2',20,'0.55','0.5','5',250,0),('3',30,'0.55','0.5','5',250,0),('5',50,'0.70','0.5','5',180,0),('6',60,'0.70','0.5','5',180,1),
+    ('8',80,'0.85','0.3','3.0',180,2),('10',100,'0.85','0.3','3.0',180,2),('150',150,'0.85','0.3','3.0',180,3),('200',200,'0.95','0.3','3.0',180,3))},
+'1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.145],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles',note='The sheet gives no land pattern. The cathode is at the band.'),
+  rows="""vrrm_V|1|//75|1|repetitive peak and DC blocking
+if_avg_A|1|//250|0.001|average rectified
+ifsm_A|1|//4.0|1|1 us
+ifsm_1s_A|1|//1.5|1|1 s
+pd_W|1|//500|0.001|
+theta_K_W|1|//250|1|junction to ambient; no junction-to-lead value
+theta_ja_K_W|1|//250|1|junction to ambient
+tj_max_C|1|-55//150|1|operating and storage
+vf_V|1|//1.0|1|IF 100 mA, 25 C
+vf_5mA_V|1|0.62//0.72|1|IF 5 mA, 25 C
+vf_10mA_V|1|//0.855|1|IF 10 mA, 25 C
+vf_150mA_V|1|//1.25|1|IF 150 mA, 25 C
+ir_uA|1|//2.5|1|VR 75 V, 25 C
+ir_20V_uA|1|//25|0.001|VR 20 V, 25 C
+cj_pF|1|//4|1|VR 0 V, 1 MHz
+trr_ns|1|//4|1|IF = IR = 10 mA, to 0.1 IR, 100 ohm""",at={'Forward Characteristics':0,'Reverse Characteristics':1,'Capacitance Characteristics':2},
+  vf=(2,'Forward Characteristics',[100,25],1e-3,None),ir=(2,'Reverse Characteristics',[25,100],1e-3,None),cj=(2,'Capacitance Characteristics',None),fit=(.02,.2),what='75 V 250 mA switching diode in SOD-123'),
 'SM4007PL':dict(maker='MDD (Microdiode)',file='C64898',revision='SM4001PL THRU SM4007PL, Rev:2025A4',
   package=two('SOD-123FL (MDD)',[2.75,1.8,1.125],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles',note=CATHODE1),
   rows="""vrrm_V|1|//1000|1|repetitive peak and DC blocking
@@ -879,7 +915,7 @@ def ordered(curves,temps,what,x_for=None):
     else:
         at = max(c[0][0] for c in curves)
         key = lambda c:figcurves.value(c,at)
-    return dict(zip(temps,sorted(curves,key=key)))
+    return {t:c for t,c in zip(temps,sorted(curves,key=key)) if t is not None}         # None: the curve of another part in the figure
 
 
 def smooth(points,fig,most=40):
@@ -951,6 +987,8 @@ def record(mpn,cache):
         fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'),f)
         if f['file'] in ('1n5817','1n5820'):
             cs = [c for c in cs if abs(c[-1][0]/vr-1)<.05]
+        if 'cj_place' in f:             # several parts in one figure, from the lowest curve up
+            cs = [sorted(cs,key=lambda c:c[0][1])[f['cj_place']]]
         c, = cs
         cj = [[sig(max(x,0)),sig(y)] for x,y in figcurves.thin(c,fig,most=30)[0] if x<=vr*1.01]
         put('cj_vs_vr','vr_V','cj_pF',cj,25,cap,page,'about +/- 2 %')

@@ -119,7 +119,7 @@ class Records(TestCase):
     def test_limits_agree(self):
         for r in RECORDS:
             p = r['params']
-            self.assertLessEqual(p['vceo_max_V']['max'],p['vcbo_max_V']['max'],r['mpn'])
+            self.assertLessEqual(p['vceo_max_V']['max'],p.get('vcbo_max_V',p.get('vces_max_V'))['max'],r['mpn'])
             self.assertLessEqual(p['hfe_at_A']['typ'],p['ic_max_A']['max'],r['mpn'])
             self.assertTrue(10<=p['vce_sat_beta_ratio']['typ']<=250,r['mpn'])
             rise = p['pd_W']['max']*p.get('theta_jc_K_W',p['theta_ja_K_W'])['max'] if p['pd_W']['max']>50 else p['pd_W']['max']*p['theta_ja_K_W']['max']
@@ -131,6 +131,7 @@ class Records(TestCase):
         found = lambda name:{m for m,_ in corpus_coverage.matches(corpus_coverage.plain(name),records)}
         self.assertEqual(found('MMBT3904'),{'MMBT3904LT1G'})
         self.assertEqual(found('BC817'),{'BC817-16LT1G','BC817-25LT1G','BC817-40LT1G'})
-        self.assertEqual(found('BC847BS'),set())          # a dual in another package
+        self.assertEqual(found('BC847BS'),{'BC847BS'})
+        self.assertEqual(found('BC857BS'),set())          # a dual in another package
         self.assertEqual(found('BC847BDW1T1G'),{'BC847BDW1T1G'})
         self.assertEqual(found('BC81'),set())

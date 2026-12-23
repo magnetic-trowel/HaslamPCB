@@ -57,7 +57,7 @@ def stem(mpn):
 
 
 BIPOLAR = set()          # MPNs of the bipolar records read by main
-PARTLIKE = re.compile(r'(?=.*[A-Z])[A-Z0-9]*\d{3}[A-Z0-9]*|[A-Z]{2}\d{2}')
+PARTLIKE = re.compile(r'(?=.*[A-Z])[A-Z0-9]*\d{3}[A-Z0-9]*|[A-Z]{2,4}\d{2}[A-Z]?')
 
 
 # What may follow a transistor's type number for it to be the same chip in the same package: BC847BS is a dual, BC847BW is SC-70
@@ -72,7 +72,8 @@ def joined(name,mpn):
 
 # symbol names of the KiCad libraries, in plain() form, and the start of the MPNs they stand for
 SYMBOL = [(re.compile(a),b) for a,b in (
-    (r'NCP1117(\d\d)SOT223',r'NCP1117ST\1'),(r'AP1117(\d\d)(SOT223)?',r'AP1117E\1'),(r'LM78(\d\d)TO220',r'LM78\1CT'),(r'XC6206PXXXMR',r'XC6206P'),
+    (r'1N5819S4(?:SOD123)?',r'1N5819HW'),(r'1N5822SS34(?:SMA)?',r'SS34'),(r'M7(?:SMA|DO214AC)?',r'S1M'),(r'M4(?:SMA|DO214AC)?',r'S1G'),(r'PESD1CAN\w*',r'PESD1CAN'),(r'P?SM712\w*',r'CDSOT23SM712'),(r'SP050(\d)\w*',r'SP050\1'),
+    (r'BC337(16|25|40)?(?:TO92)?',r'BC337\1'),(r'NCP1117(\d\d)SOT223',r'NCP1117ST\1'),(r'AP1117(\d\d)(SOT223)?',r'AP1117E\1'),(r'LM78(\d\d)TO220',r'LM78\1CT'),(r'XC6206PXXXMR',r'XC6206P'),
     (r'AP2112(\d\d)',r'AP2112K\1'),(r'MCP1700(\d{4}E)SOT23',r'MCP1700T\1'),(r'MCP1702(\d{4}E)SOT23',r'MCP1702T\1'),
     (r'(MCP7383[12])(\d)(OT|MC)?',r'\1T\2'),(r'(L7[89]L\d\d)(?:SOT89|TO92|SO8)?',r'\1'),
     (r'AZ1117(?:C?H?)(\d\d)V?(?:TRG1)?(?:SOT2233)?',r'AZ1117CH\1'),(r'AZ1117E(?:H?)(\d\d)V?(?:TRG1)?',r'AZ1117EH\1'),(r'AZ1117(EH|CH)?',r'AZ1117\1'),(r'AP2112(?:K|RT9080)?(\d\d)[VK]?',r'AP2112K\1'),

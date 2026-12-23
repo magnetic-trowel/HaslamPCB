@@ -82,7 +82,7 @@ class Ngspice(unittest.TestCase):
         for r in CLAMPED:
             if r['topology']['elements'][0][0]!='bidirectional':
                 continue
-            i,v = r['curves']['vclamp_vs_ipp']['points'][-1]
+            i,v = r['curves'].get('vclamp_negative_vs_ipp',r['curves']['vclamp_vs_ipp'])['points'][-1]
             line = 'p'+r['topology']['lines'][0]
             got = float(re.search(r'v\(\w+\) = (\S+)',bench(r,[f'I1 {line} 0 {i}'],['op',f'print v({line})']))[1])
             self.assertLess(abs(-got/v-1),.015,r['mpn'])
