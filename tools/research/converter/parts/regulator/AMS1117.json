@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AMS1117",
+ "manufacturer": "Advanced Monolithic Systems",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AMS1117: 1 A bipolar low-dropout regulator, 1.1 V dropout, adjustable output, 15 V input, needs a 22 uF tantalum output capacitor, SOT-223.",
+ "family": "AMS1117",
+ "variants": [
+  {
+   "mpn": "AMS1117-1.5",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117-1.8",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117-2.5",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117-2.85",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117-3.3",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117-5.0",
+   "note": "own record"
+  },
+  {
+   "mpn": "AMS1117",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e6935943fc6b1bbf350a1a0f3e90dc4a.pdf?productCode=C6186",
+   "revision": "AMS1117; undated",
+   "retrieved": "2026-12-22",
+   "sha256": "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0",
+   "note": "copy of the maker's sheet kept by LCSC under C6186"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 15.0,
+   "cond": "absolute maximum; the sheet recommends no range and tests up to VOUT + 12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "features; dropout and load regulation are specified to 0.8 A only",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "VIN - VOUT 1.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.0,
+   "cond": "SOT-223 soldered to copper over a ground plane; 46 to more than 90 with the copper area",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "all packages",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 22.0,
+   "cond": "solid tantalum; stable for all operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.2125,
+   "typ": 1.25,
+   "max": 1.2875,
+   "cond": "between OUT and ADJ, over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "cond": "the reference; the upper end is the input less the dropout",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 55.0,
+   "max": 120.0,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1300.0,
+   "cond": "output 1 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "1 A, VIN - VOUT 3 V, 22 uF tantalum, 10 uF at ADJ",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 55 uA typ",
+   "loc": "p. 4 figure 2",
+   "check": "R1 125 ohm, R2 205 ohm: 1.25*(1 + 1.64) + 0.011 = 3.31 V (computed)"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.2 % max over VIN - VOUT 1.5 to 12 V (p. 2): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.4 % max from 10 mA to 0.8 A (p. 2): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for solid tantalum and gives no resistance range; do not assume that a ceramic capacitor is stable"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has the package outline and no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

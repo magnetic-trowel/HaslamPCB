@@ -4,12 +4,12 @@
 # Converter parts index: every research record with its key ratings and JLCPCB tier
 
 Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
 
 - Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
-- Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
+- Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
 ### Controllers (160)
 
@@ -175,6 +175,143 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MT3608` | Xi'an Aerosemi Technology | SOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C84817 | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
+
+### Regulators (132)
+
+| MPN | Maker | Package | VIN V | VOUT V | IOUT A | dropout mV | at A | IQ µA | θJA K/W | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `AMS1117` | Advanced Monolithic Systems | SOT-223 | ≤15 | ≥1.25 | ≤1 | –/1100/1300 | 0.8 |  | 90 |  | 9/16 | 0 |
+| `AMS1117-1.5` | Advanced Monolithic Systems | SOT-223 | ≤15 | 1.455/1.5/1.545 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `AMS1117-1.8` | Advanced Monolithic Systems | SOT-223 | ≤15 | 1.746/1.8/1.854 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `AMS1117-2.5` | Advanced Monolithic Systems | SOT-223 | ≤15 | 2.425/2.5/2.575 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `AMS1117-2.85` | Advanced Monolithic Systems | SOT-223 | ≤15 | 2.7645/2.85/2.9355 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `AMS1117-3.3` | Advanced Monolithic Systems | SOT-223 | ≤15 | 3.201/3.3/3.399 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `AMS1117-5.0` | Advanced Monolithic Systems | SOT-223 | ≤15 | 4.85/5/5.15 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 12/16 | 0 |
+| `LT3045EDD#PBF` | Analog Devices | DFN-10 3x3 | 2/–/20 | 0/–/15 | ≤0.5 | –/260/450 | 0.5 | 2200 | 34 |  | 15/16 | 0 |
+| `AP2112K-1.2TRG1` | Diodes Incorporated | SOT-25 | 2.5/–/6 | 1.182/1.2/1.218 | ≥0.6 | –/1000/1300 | 0.6 | –/55/80 | 184 |  | 13/16 | 0 |
+| `AP2112K-1.8TRG1` | Diodes Incorporated | SOT-25 | 2.5/–/6 | 1.773/1.8/1.827 | ≥0.6 | –/500/700 | 0.6 | –/55/80 | 184 |  | 13/16 | 0 |
+| `AP2112K-2.5TRG1` | Diodes Incorporated | SOT-25 | 2.5/–/6 | 2.4625/2.5/2.5375 | ≥0.6 | –/250/400 | 0.6 | –/55/80 | 184 |  | 13/16 | 0 |
+| `AP2112K-2.6TRG1` | Diodes Incorporated | SOT-25 | 2.5/–/6 | 2.561/2.6/2.639 | ≥0.6 | –/250/400 | 0.6 | –/55/80 | 184 |  | 13/16 | 0 |
+| `AP2112K-3.3TRG1` | Diodes Incorporated | SOT-25 | 2.5/–/6 | 3.2505/3.3/3.3495 | ≥0.6 | –/250/400 | 0.6 | –/55/80 | 184 |  | 14/16 | 0 |
+| `AP2127K-1.2TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 1.176/1.2/1.224 | 0.3/0.4/– | –/1200/1300 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-1.5TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 1.47/1.5/1.53 | 0.3/0.4/– | –/900/1000 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-1.8TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 1.764/1.8/1.836 | 0.3/0.4/– | –/600/700 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-2.5TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 2.45/2.5/2.55 | 0.3/0.4/– | –/170/300 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-2.8TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 2.744/2.8/2.856 | 0.3/0.4/– | –/170/300 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-3.0TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 2.94/3/3.06 | 0.3/0.4/– | –/170/300 | 0.3 | –/60/90 | 250 |  | 12/16 | 0 |
+| `AP2127K-3.3TRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 3.234/3.3/3.366 | 0.3/0.4/– | –/170/300 | 0.3 | –/60/90 | 250 |  | 14/16 | 0 |
+| `AP2127K-ADJTRG1` | Diodes Incorporated | SOT-23-5 | 2.5/–/6 | 0.8/–/4.75 | 0.3/0.4/– | –/170/300 | 0.3 | –/60/90 | 250 |  | 11/16 | 0 |
+| `SPX3819M5-L-1-8/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 1.764/1.8/1.836 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 13/16 | 0 |
+| `SPX3819M5-L-2-5/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 2.45/2.5/2.55 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 13/16 | 0 |
+| `SPX3819M5-L-3-0/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 2.94/3/3.06 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 13/16 | 0 |
+| `SPX3819M5-L-3-3/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 3.234/3.3/3.366 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 13/16 | 0 |
+| `SPX3819M5-L-5-0/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 4.9/5/5.1 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 13/16 | 0 |
+| `MCP1700T-1202E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 1.164/1.2/1.236 | ≥0.2 | –/150/350 | 0.2 | –/1.6/4 | 336 |  | 11/16 | 0 |
+| `MCP1700T-1802E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 1.746/1.8/1.854 | ≥0.2 | –/150/350 | 0.2 | –/1.6/4 | 336 |  | 10/16 | 0 |
+| `MCP1700T-2502E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 2.425/2.5/2.575 | ≥0.25 | –/178/350 | 0.25 | –/1.6/4 | 336 |  | 10/16 | 0 |
+| `MCP1700T-3002E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 2.91/3/3.09 | ≥0.25 | –/178/350 | 0.25 | –/1.6/4 | 336 |  | 10/16 | 0 |
+| `MCP1700T-3302E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 3.201/3.3/3.399 | ≥0.25 | –/178/350 | 0.25 | –/1.6/4 | 336 |  | 10/16 | 0 |
+| `MCP1700T-5002E/TT` | Microchip Technology | SOT-23 | 2.3/–/6 | 4.85/5/5.15 | ≥0.25 | –/178/350 | 0.25 | –/1.6/4 | 336 |  | 10/16 | 0 |
+| `MIC5504-1.2YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 1.164/1.2/1.236 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 14/16 | 0 |
+| `MIC5504-1.8YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 1.746/1.8/1.854 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 14/16 | 0 |
+| `MIC5504-2.5YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 2.425/2.5/2.575 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 14/16 | 0 |
+| `MIC5504-2.8YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 2.716/2.8/2.884 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 14/16 | 0 |
+| `MIC5504-3.3YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 14/16 | 0 |
+| `MIC5205-2.5YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.45/2.5/2.55 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5205-2.8YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.744/2.8/2.856 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5205-3.0YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.94/3/3.06 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5205-3.3YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 3.234/3.3/3.366 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5205-3.6YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 3.528/3.6/3.672 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5205-5.0YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 4.9/5/5.1 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 15/16 | 0 |
+| `MIC5219-2.5YM5` | Microchip Technology | SOT-23-5 | 2.5/–/12 | 2.45/2.5/2.55 | ≤0.5 | –/350/600 | 0.5 | –/80/170 | 220 |  | 15/16 | 0 |
+| `MIC5219-2.8YM5` | Microchip Technology | SOT-23-5 | 2.5/–/12 | 2.744/2.8/2.856 | ≤0.5 | –/350/600 | 0.5 | –/80/170 | 220 |  | 15/16 | 0 |
+| `MIC5219-3.0YM5` | Microchip Technology | SOT-23-5 | 2.5/–/12 | 2.94/3/3.06 | ≤0.5 | –/350/600 | 0.5 | –/80/170 | 220 |  | 15/16 | 0 |
+| `MIC5219-3.3YM5` | Microchip Technology | SOT-23-5 | 2.5/–/12 | 3.234/3.3/3.366 | ≤0.5 | –/350/600 | 0.5 | –/80/170 | 220 |  | 15/16 | 0 |
+| `MIC5219-5.0YM5` | Microchip Technology | SOT-23-5 | 2.5/–/12 | 4.9/5/5.1 | ≤0.5 | –/350/600 | 0.5 | –/80/170 | 220 |  | 15/16 | 0 |
+| `ME6211C25M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 2.45/2.5/2.55 | ≤0.4 | 220 | 0.2 | 40 |  |  | 10/16 | 0 |
+| `ME6211C30M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 2.94/3/3.06 | ≤0.5 | 210 | 0.2 | 60 |  |  | 10/16 | 0 |
+| `ME6211C33M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 3.234/3.3/3.366 | ≤0.5 | 260 | 0.2 | 60 |  |  | 10/16 | 0 |
+| `NCP1117LPST18T3G` | onsemi | SOT-223 | ≤18 | 1.76/1.8/1.84 | ≤1 | –/1300/1400 | 1 | –/550/700 | 108 |  | 14/16 | 0 |
+| `NCP1117LPST25T3G` | onsemi | SOT-223 | ≤18 | 2.45/2.5/2.55 | ≤1 | –/1300/1400 | 1 | –/550/700 | 108 |  | 14/16 | 0 |
+| `NCP1117LPST33T3G` | onsemi | SOT-223 | ≤18 | 3.235/3.3/3.365 | ≤1 | –/1300/1400 | 1 | –/550/700 | 108 |  | 14/16 | 0 |
+| `NCP1117LPST50T3G` | onsemi | SOT-223 | ≤18 | 4.9/5/5.1 | ≤1 | –/1300/1400 | 1 | –/550/700 | 108 |  | 14/16 | 0 |
+| `NCP730ASN330T1G` | onsemi | TSOP-5 | 2.7/–/38 | 3.267/3.3/3.366 | ≤0.15 | –/290/480 | 0.15 | –/1.3/2.5 | 142 |  | 15/16 | 0 |
+| `NCP730ASN500T1G` | onsemi | TSOP-5 | 2.7/–/38 | 4.95/5/5.1 | ≤0.15 | –/290/480 | 0.15 | –/1.3/2.5 | 142 |  | 15/16 | 0 |
+| `NCP730BMT330TBG` | onsemi | WDFN-6 2x2 | 2.7/–/38 | 3.267/3.3/3.366 | ≤0.15 | –/290/480 | 0.15 | –/1.8/3 | 61 |  | 15/16 | 0 |
+| `NCP730BMT500TBG` | onsemi | WDFN-6 2x2 | 2.7/–/38 | 4.95/5/5.1 | ≤0.15 | –/290/480 | 0.15 | –/1.8/3 | 61 |  | 15/16 | 0 |
+| `RT9013-18GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 1.764/1.8/1.836 | ≤0.4 | –/160/320 | 0.4 | –/25/50 | 250 |  | 13/16 | 0 |
+| `RT9013-25GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 2.45/2.5/2.55 | ≤0.5 | –/250/400 | 0.5 | –/25/50 | 250 |  | 14/16 | 0 |
+| `RT9013-33GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 3.234/3.3/3.366 | ≤0.5 | –/250/400 | 0.5 | –/25/50 | 250 |  | 14/16 | 0 |
+| `RT9080-12GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 1.176/1.2/1.224 | ≤0.6 | –/710/1030 | 0.6 | –/2/4 | 230.6 |  | 13/16 | 0 |
+| `RT9080-18GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 1.764/1.8/1.836 | ≤0.6 | –/570/830 | 0.6 | –/2/4 | 230.6 |  | 13/16 | 0 |
+| `RT9080-28GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 2.744/2.8/2.856 | ≤0.6 | –/360/630 | 0.6 | –/2/4 | 230.6 |  | 14/16 | 0 |
+| `RT9080-33GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 3.234/3.3/3.366 | ≤0.6 | –/310/530 | 0.6 | –/2/4 | 230.6 |  | 14/16 | 0 |
+| `L7805CD2T-TR` | STMicroelectronics | D2PAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
+| `L7805CDT-TR` | STMicroelectronics | DPAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 100 |  | 11/16 | 0 |
+| `L7805CV` | STMicroelectronics | TO-220 | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
+| `L7812CD2T-TR` | STMicroelectronics | D2PAK | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
+| `L7812CV` | STMicroelectronics | TO-220 | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
+| `LD1117S12TR` | STMicroelectronics | SOT-223 | ≤15 | 1.14/1.2/1.26 | ≥0.8 | –/1100/1200 | 0.8 |  | 110 |  | 12/16 | 0 |
+| `LD1117S18TR` | STMicroelectronics | SOT-223 | ≤15 | 1.76/–/1.84 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 110 |  | 13/16 | 0 |
+| `LD1117S25TR` | STMicroelectronics | SOT-223 | ≤15 | 2.45/–/2.55 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 110 |  | 13/16 | 0 |
+| `LD1117S33TR` | STMicroelectronics | SOT-223 | ≤15 | 3.235/–/3.365 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 110 |  | 13/16 | 0 |
+| `LD1117S50TR` | STMicroelectronics | SOT-223 | ≤15 | 4.9/–/5.1 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 110 |  | 13/16 | 0 |
+| `LD1117STR` | STMicroelectronics | SOT-223 | ≤15 | ≥1.25 | ≥0.8 | –/1100/1200 | 0.8 |  | 110 |  | 10/16 | 0 |
+| `LM1117MPX-1.8/NOPB` | Texas Instruments | SOT-223-4 | ≤15 | 1.746/1.8/1.854 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 61.6 |  | 14/16 | 1 |
+| `LM1117MPX-2.5/NOPB` | Texas Instruments | SOT-223-4 | ≤15 | 2.45/2.5/2.55 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 61.6 |  | 14/16 | 1 |
+| `LM1117MPX-3.3/NOPB` | Texas Instruments | SOT-223-4 | ≤15 | 3.235/3.3/3.365 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 61.6 |  | 14/16 | 1 |
+| `LM1117MPX-5.0/NOPB` | Texas Instruments | SOT-223-4 | ≤15 | 4.9/5/5.1 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 61.6 |  | 14/16 | 1 |
+| `LM1117MPX-ADJ/NOPB` | Texas Instruments | SOT-223-4 | ≤15 | ≥1.25 | ≤0.8 | –/1200/1300 | 0.8 |  | 61.6 |  | 11/16 | 1 |
+| `LM317DCYR` | Texas Instruments | SOT-223-4 |  | 1.25/–/37 | 0.01/–/1.5 |  |  |  | 59.6 |  | 6/16 | 1 |
+| `LP2985-18DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 1.782/1.8/1.818 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP2985-25DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.475/2.5/2.525 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP2985-30DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP2985-33DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP2985-50DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP5907MFX-1.8/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 1.764/1.8/1.836 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
+| `LP5907MFX-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 2.45/2.5/2.55 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
+| `LP5907MFX-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 3.234/3.3/3.366 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
+| `LP5912-1.8DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 1.746/1.8/1.854 | 0/–/0.5 | –/170/250 | 0.5 | –/30/55 | 71.2 |  | 16/16 | 1 |
+| `LP5912-2.5DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 2.425/2.5/2.575 | 0/–/0.5 | –/170/250 | 0.5 | –/30/55 | 71.2 |  | 15/16 | 1 |
+| `LP5912-3.3DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 3.234/3.3/3.366 | 0/–/0.5 | –/95/180 | 0.5 | –/30/55 | 71.2 |  | 16/16 | 1 |
+| `LP5912-5.0DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 4.9/5/5.1 | 0/–/0.5 | –/95/180 | 0.5 | –/30/55 | 71.2 |  | 15/16 | 1 |
+| `TLV1117LV12DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 1.16/1.2/1.24 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
+| `TLV1117LV18DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
+| `TLV1117LV25DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 2.4625/2.5/2.5375 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 0 |
+| `TLV1117LV28DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 2.758/2.8/2.842 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 0 |
+| `TLV1117LV33DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/455/700 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
+| `TLV70012DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 1.176/1.2/1.224 | 0/–/0.2 |  |  | –/31/55 | 235.9 |  | 13/16 | 0 |
+| `TLV70018DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/0.2 |  |  | –/31/55 | 235.9 |  | 13/16 | 1 |
+| `TLV70025DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.45/2.5/2.55 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 1 |
+| `TLV70028DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.744/2.8/2.856 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 0 |
+| `TLV70030DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.94/3/3.06 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 0 |
+| `TLV70033DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 3.234/3.3/3.366 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 1 |
+| `TLV73312PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.1832/1.2/1.2168 | 0/–/0.3 | ≤450 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV73318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.7748/1.8/1.8252 | 0/–/0.3 | ≤300 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV73325PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.465/2.5/2.535 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV73333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2538/3.3/3.3462 | 0/–/0.3 | –/125/270 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV75512PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/0.5 | –/500/665 | 0.5 | 14/25/40 | 231.1 |  | 13/16 | 1 |
+| `TLV75518PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/0.5 | –/325/400 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75525PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.5 | –/250/325 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75533PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.5 | –/150/238 | 0.5 | 14/25/40 | 231.1 |  | 15/16 | 1 |
+| `TPS7A2018PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 1.76/1.8/1.84 | 0/–/0.3 | ≤205 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2025PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.46/2.5/2.54 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2028PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.758/2.8/2.842 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2030PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.955/3/3.045 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2033PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 3.2505/3.3/3.3495 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2050PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 4.925/5/5.075 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2601DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | ≥1.24 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 13/16 | 1 |
+| `TPS7A2618DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 1.782/1.8/1.818 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
+| `TPS7A2625DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 2.475/2.5/2.525 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
+| `TPS7A2633DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 3.267/3.3/3.333 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
+| `TPS7A2650DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 4.95/5/5.05 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
+| `UA78L05ACPK` | Texas Instruments | SOT-89 | 7/–/20 | 4.85/–/5.15 | ≤0.1 | 1700 | 0.04 | –/3530/3950 | 54.7 |  | 10/16 | 1 |
+| `UA78L12ACPK` | Texas Instruments | SOT-89 | 14.5/–/27 | 11.65/–/12.35 | ≤0.1 | 1700 | 0.04 | –/3840/4350 | 54.7 |  | 10/16 | 0 |
+| `XC6206P182MR-G` | Torex Semiconductor | SOT-23 | 1.8/–/6 | 1.764/–/1.836 | ≥0.08 | –/350/780 | 0.1 | –/1/3 |  |  | 8/16 | 0 |
+| `XC6206P332MR-G` | Torex Semiconductor | SOT-23 | 1.8/–/6 | 3.234/–/3.366 | ≥0.2 | –/250/680 | 0.1 | –/1/3 |  |  | 8/16 | 0 |
+| `XC6206P502MR-G` | Torex Semiconductor | SOT-23 | 1.8/–/6 | 4.9/–/5.1 | ≥0.25 | –/175/600 | 0.1 | –/1/3 |  |  | 8/16 | 0 |
+| `XC6210B332MR-G` | Torex Semiconductor | SOT-25 | 1.5/–/6 | 3.234/–/3.366 | ≥0.7 | –/50/75 | 0.1 | –/35/55 |  |  | 11/16 | 0 |
+| `78L05G-AB3-R` | Unisonic Technologies | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/2000/5500 |  |  | 9/16 | 0 |
 
 ### Inductors (251)
 

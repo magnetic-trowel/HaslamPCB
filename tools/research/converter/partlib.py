@@ -18,11 +18,11 @@ import sys
 
 SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'parts'
-CLASSES = ('controller','inductor','capacitor','mosfet','diode')
+CLASSES = ('controller','regulator','inductor','capacitor','mosfet','diode')
 UNITS = {'V','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
-         'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count'}
+         'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A'}
 STRINGS = {'cond','src','loc','note','type','method','uncertainty'}
 NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
@@ -44,6 +44,12 @@ REQUIRED = {
     'controller': ['vin_V','clock_kHz','reference_V','current_limit_A','on_time_min_ns',
                    'quiescent_uA','tj_max_C','theta_ja_K_W','equations.clock_setting',
                    'equations.output_setting'],
+    # A linear regulator. dropout_mV holds at dropout_at_A, psrr_dB at psrr_at_Hz. Line and load regulation are
+    # magnitudes per volt and per ampere, whatever way the sheet prints them. A part with a reference_V or
+    # a set_current_uA is adjustable and also needs equations.output_setting (missing() asks for it).
+    'regulator': ['vin_V','vout_V','iout_max_A','dropout_mV','quiescent_uA','current_limit_A',
+                  'line_regulation_mV_V','load_regulation_mV_A','psrr_dB','cout_min_uF','cout_esr_mohm',
+                  'tj_max_C','theta_ja_K_W','dropout_vs_current','ground_current_vs_current','psrr_vs_frequency'],
     'inductor': ['inductance_uH','dcr_mohm','isat_A','irms_A','srf_MHz','temperature_max_C',
                  'inductance_vs_current','loss_model'],
     'capacitor': ['capacitance_uF','rated_V','temperature_max_C','esl_nH',
@@ -229,7 +235,11 @@ def missing(record):
     if record.get('loss_model'):
         have.add('loss_model')
     have |= {g['key'] for g in record.get('gaps',[]) if isinstance(g,dict)}
-    return [k for k in REQUIRED.get(record.get('class'),[]) if k not in have]
+    need = list(REQUIRED.get(record.get('class'),[]))
+    if record.get('class')=='regulator':
+        need += ['equations.output_setting']*bool({'reference_V','set_current_uA'} & have)
+        need += [at for k,at in (('dropout_mV','dropout_at_A'),('psrr_dB','psrr_at_Hz')) if k in record.get('params',{})]
+    return [k for k in need if k not in have]
 
 
 def load(path):
@@ -265,6 +275,8 @@ def interpolate(record,name,x,*,logx=False,logy=False):
 INDEX_COLUMNS = {
     'controller': [('VIN V','vin_V'),('clock kHz','clock_kHz'),('limit A','current_limit_A'),
                    ('VREF V','reference_V'),('ton,min ns','on_time_min_ns')],
+    'regulator': [('VIN V','vin_V'),('VOUT V','vout_V'),('IOUT A','iout_max_A'),('dropout mV','dropout_mV'),
+                  ('at A','dropout_at_A'),('IQ µA','quiescent_uA'),('θJA K/W','theta_ja_K_W')],
     'inductor': [('L µH','inductance_uH'),('DCR mΩ','dcr_mohm'),('Isat A','isat_A'),('Irms A','irms_A'),
                  ('SRF MHz','srf_MHz')],
     'capacitor': [('C µF','capacitance_uF'),('rated V','rated_V'),('C(5 V) µF','capacitance_bias_5V_smallsignal_uF'),
@@ -305,12 +317,12 @@ INDEX_HEAD = """<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 # Converter parts index: every research record with its key ratings and JLCPCB tier
 
 Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, Schottky diode list
 
 - Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
-- Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
+- Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 """
 
 

@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1117LPST50T3G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP1117LPST50T3G: 1 A low-dropout regulator with reduced quiescent current, 1.3 V dropout, 5 V fixed output, 18 V input, SOT-223.",
+ "family": "NCP1117LP",
+ "variants": [
+  {
+   "mpn": "NCP1117LPST18T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117LPST25T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117LPST33T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117LPST50T3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cba8161ca5138f1311bb5da5ef1442be.pdf?productCode=C146799",
+   "revision": "NCP1117LP; undated",
+   "retrieved": "2026-12-22",
+   "sha256": "777902f4af1bc92e6970a1f3e4c3159ee6589f3afbd934448b23d195ec38d2a5",
+   "note": "copy of the maker's sheet kept by LCSC under C146799"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 18.0,
+   "cond": "operation up to 18 V input (features), also the absolute maximum; tested to 12 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "load regulation test range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 1.818,
+   "cond": "10 mA, VOUT + 1.5 V to 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/(12-V-1.5)"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "cond": "VIN 7 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 550.0,
+   "max": 700.0,
+   "cond": "VIN 12 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "0 to 125 C, guaranteed by design; p. 1 says that the fixed versions need no minimum load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 108.0,
+   "cond": "100 x 100 mm board, 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "for stability",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 20.0,
+   "cond": "20 mohm to 20 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "10 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.4,
+   "max": 50.51,
+   "cond": "10 mA to 1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /40/50 mV; times 1/.99"
+  },
+  "dropout_mV": {
+   "typ": 1300.0,
+   "max": 1400.0,
+   "cond": "TA 25 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "1 A, VIN = VOUT + 3 V, 25 uF tantalum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.09814,
+     1129.0
+    ],
+    [
+     0.1811,
+     1132.0
+    ],
+    [
+     0.211,
+     1134.0
+    ],
+    [
+     0.2924,
+     1140.0
+    ],
+    [
+     0.3146,
+     1141.0
+    ],
+    [
+     0.3843,
+     1143.0
+    ],
+    [
+     0.4811,
+     1149.0
+    ],
+    [
+     0.5125,
+     1150.0
+    ],
+    [
+     0.5708,
+     1151.0
+    ],
+    [
+     0.6058,
+     1153.0
+    ],
+    [
+     0.6935,
+     1158.0
+    ],
+    [
+     0.7658,
+     1162.0
+    ],
+    [
+     0.7998,
+     1165.0
+    ],
+    [
+     0.8375,
+     1168.0
+    ],
+    [
+     0.8643,
+     1170.0
+    ],
+    [
+     0.8813,
+     1173.0
+    ],
+    [
+     0.9017,
+     1176.0
+    ],
+    [
+     0.9171,
+     1179.0
+    ],
+    [
+     0.9963,
+     1198.0
+    ]
+   ],
+   "cond": "typical curve, temperature not stated on the figure",
+   "src": "ds",
+   "loc": "p. 5 Fig. 11 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range"
+  }
+ },
+ "notes": [
+  "The lands are read from the drawing on p. 13. The sheet asks for a capacitor with 20 mohm to 20 ohm: a ceramic capacitor alone is below that range."
+ ],
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 13 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "2",
+    -3.15,
+    0.0,
+    2.0,
+    1.5
+   ],
+   [
+    "3",
+    -3.15,
+    2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "TAB",
+    3.15,
+    0,
+    2.0,
+    3.8
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

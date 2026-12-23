@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2127K-2.8TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2127K-2.8TRG1: 300 mA CMOS low-dropout regulator with shutdown and output discharge, 2.8 V fixed output, 2.5-6 V input, 60 uA quiescent current, SOT-23-5.",
+ "family": "AP2127",
+ "variants": [
+  {
+   "mpn": "AP2127K-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-2.8TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2127K-3.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2127K-ADJTRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5c914a3bb80abb16b41322afb278250e.pdf?productCode=C156285",
+   "revision": "DS36478 Rev. 7 - 2",
+   "retrieved": "2026-12-22",
+   "sha256": "d48c96ac985d348a379084ad921f699b8ec6f298c3d72fddc0ecae6bbe328993",
+   "note": "copy of the maker's sheet kept by LCSC under C156285"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature, thermal consideration text",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "typ": 0.4,
+   "cond": "VIN = VOUT + 1 V, VOUT at 98 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 13.38,
+   "max": 33.44,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /4/10 mV; times 1/.299"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "no load, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output shorted; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "X7R or X5R ceramic, 1 uF or higher",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "regulator on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "regulator off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "1 to 300 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98%,102% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1852,
+   "max": 1.852,
+   "cond": "30 mA, VIN from VOUT + 0.5 V to 6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/5 mV; times 1/(6-V-.5)"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "1 Vpp ripple, VIN = VOUT + 1 V; load current not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 170.0,
+   "max": 300.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     68.0
+    ],
+    [
+     1000.0,
+     68.0
+    ],
+    [
+     10000.0,
+     54.0
+    ]
+   ],
+   "cond": "1 Vpp ripple, VIN = VOUT + 1 V; load current not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The current limit folds back to about 50 mA into a short."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 22 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

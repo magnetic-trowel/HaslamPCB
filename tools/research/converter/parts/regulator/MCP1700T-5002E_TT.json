@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1700T-5002E/TT",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MCP1700T-5002E: 250 mA CMOS low-dropout regulator without enable, 5 V fixed output, 2.3-6 V input, 1.6 uA quiescent current, SOT-23.",
+ "family": "MCP1700",
+ "variants": [
+  {
+   "mpn": "MCP1700T-1202E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1700T-1802E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1700T-2502E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1700T-3002E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1700T-3302E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1700T-5002E/TT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7067ca8d0a4a4d1c94e21bf9a7a6740b.pdf?productCode=C39051",
+   "revision": "DS20001826C",
+   "retrieved": "2026-12-22",
+   "sha256": "9fdcf07713347004d159dca6cc58a6337275af6b32d15669e6ea217c7be711ff",
+   "note": "copy of the maker's sheet kept by LCSC under C39051"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 6.0,
+   "cond": "and at least VOUT + 3 % + dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "TJ -40 to 125 C, 100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3.0% of the nominal voltage"
+  },
+  "load_regulation_mV_A": {
+   "typ": 200.1,
+   "max": 300.1,
+   "cond": "0.1 mA to the rated current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.0/1.5 %; times 10*V/.2499"
+  },
+  "line_regulation_mV_V": {
+   "typ": 37.5,
+   "max": 50.0,
+   "cond": "VIN from VOUT + 1 V to 6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.75/1.0 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 1.6,
+   "max": 4.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.408,
+   "cond": "output shorted, peak within 10 ms",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 336.0,
+   "cond": "SOT-23, JESD51-7 four-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 110.0,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "for up to 250 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.25,
+   "cond": "outputs of 2.5 V and more",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 178.0,
+   "max": 350.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.25,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "The lands are read from the drawing on p. 18, which is a picture: 0.65 x 1.05 mm pads, pitch 0.95 mm, rows 2.30 mm apart."
+ ],
+ "package": {
+  "name": "SOT-23",
+  "pins": {
+   "1": "GND",
+   "2": "VOUT",
+   "3": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 18 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -0.95,
+    1.05,
+    0.65
+   ],
+   [
+    "2",
+    -1.15,
+    0.95,
+    1.05,
+    0.65
+   ],
+   [
+    "3",
+    1.15,
+    0,
+    1.05,
+    0.65
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table has one value, 44 dB at 100 Hz, for the 1.2 V output only"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "p. 12 gives the range as a text for tantalum, electrolytic and ceramic types that was not taken over"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

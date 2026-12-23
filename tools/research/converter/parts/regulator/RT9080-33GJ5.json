@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT9080-33GJ5",
+ "manufacturer": "Richtek Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "RT9080-33GJ5: 600 mA CMOS low-dropout regulator with enable and output discharge, 3.3 V fixed output, 1.2-5.5 V input, 2 uA quiescent current, TSOT-23-5.",
+ "family": "RT9080",
+ "variants": [
+  {
+   "mpn": "RT9080-12GJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9080-18GJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9080-28GJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9080-33GJ5",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2701e0c3a2b84b9965f7a61f2c14e970.pdf?productCode=C841192",
+   "revision": "DS9080-05",
+   "retrieved": "2026-12-22",
+   "sha256": "8c24934075d288b7e4fb5e77c9d2ec781c35c8acbcf659f46951b83c6738965b",
+   "note": "copy of the maker's sheet kept by LCSC under C841192"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "1 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "load regulation and dropout test range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.159,
+   "max": 3.122,
+   "cond": "1 mA, VIN 1.8 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.13/0.35 %; times 10*V/3.7"
+  },
+  "load_regulation_mV_A": {
+   "typ": 27.55,
+   "max": 55.09,
+   "cond": "1 to 600 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/1 %; times 10*V/.599"
+  },
+  "current_limit_A": {
+   "min": 0.61,
+   "typ": 1.1,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.6,
+   "cond": "TSOT-23-5, JESD51-7 four-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 21.8,
+   "cond": "TSOT-23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "effective capacitance",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "cond": "the sheet gives the minimum and no maximum",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "VIN 3 V, VOUT 2.5 V, 50 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 310.0,
+   "max": 530.0,
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.6,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0009986,
+     55.89
+    ],
+    [
+     0.003279,
+     79.29
+    ],
+    [
+     0.004994,
+     88.13
+    ],
+    [
+     0.00801,
+     99.64
+    ],
+    [
+     0.008894,
+     99.64
+    ],
+    [
+     0.01078,
+     108.5
+    ],
+    [
+     0.01402,
+     128.8
+    ],
+    [
+     0.01989,
+     152.2
+    ],
+    [
+     0.02498,
+     163.9
+    ],
+    [
+     0.04526,
+     199.0
+    ],
+    [
+     0.0503,
+     204.8
+    ],
+    [
+     0.0599,
+     222.3
+    ],
+    [
+     0.07013,
+     236.8
+    ],
+    [
+     0.08069,
+     248.5
+    ],
+    [
+     0.08498,
+     257.4
+    ],
+    [
+     0.1049,
+     283.7
+    ],
+    [
+     0.1387,
+     324.5
+    ],
+    [
+     0.1682,
+     356.6
+    ],
+    [
+     0.1868,
+     371.2
+    ],
+    [
+     0.2996,
+     485.0
+    ],
+    [
+     0.4035,
+     578.4
+    ],
+    [
+     0.4481,
+     628.1
+    ],
+    [
+     0.4975,
+     674.7
+    ],
+    [
+     0.6034,
+     768.2
+    ]
+   ],
+   "cond": "VOUT 3.3 V, one of the three input voltages of the figure",
+   "src": "ds",
+   "loc": "p. 7 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  }
+ },
+ "notes": [
+  "Order code from the ordering information: two digits for the output voltage, G for the finish, J5 for TSOT-23-5."
+ ],
+ "package": {
+  "name": "TSOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

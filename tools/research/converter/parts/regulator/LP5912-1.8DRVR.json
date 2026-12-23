@@ -1,0 +1,709 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5912-1.8DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP5912-1.8DRVR: 500 mA low-noise CMOS low-dropout regulator with enable and power good, 1.8 V fixed output, 1.6-6.5 V input, 30 uA quiescent current, WSON-6 (DRV0006A).",
+ "family": "LP5912",
+ "variants": [
+  {
+   "mpn": "LP5912-1.8DRVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP5912-2.5DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5912-3.3DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5912-5.0DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5912.pdf",
+   "revision": "SNVSA77D - DECEMBER 2015 - REVISED NOVEMBER 2016",
+   "retrieved": "2026-12-22",
+   "sha256": "4266eef05203d0d90b7824cd7445df5a857bf95922df68274aef4a6f8c122d88"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAJ4",
+   "revision": "SNVMAJ4 LP5912_1P8_TRANS.LIB",
+   "retrieved": "2026-12-22",
+   "sha256": "a6c3ccc026163a73f3a553eed2c016a3ee21d6931f112fd0e95b36ea7eb8e663",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 14.4,
+   "cond": "1 mA, VIN from VOUT + 0.5 V to 6.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.8/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 39.6,
+   "cond": "1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0022/ %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "output 100 mV low, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.2,
+   "cond": "DRV, two thermal vias",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 93.7,
+   "cond": "DRV, case top; 11.2 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "capacitance for stability",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 5.0,
+   "max": 500.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.746,
+   "typ": 1.8,
+   "max": 1.854,
+   "cond": "1 to 500 mA, VIN from VOUT + 0.5 V to 6.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 55.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 170.0,
+   "max": 250.0,
+   "cond": "output 150 mV low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 7.9433e-05,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: psrr=79.433u",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 1000.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: pole=1k",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 588710.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: zero=478.63k times the 1.23 in C_C2",
+   "method": "computed"
+  },
+  "model_rout_mohm": {
+   "typ": 10.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: rout=10m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 0.9,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: ilim=900m",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.5,
+     600.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.5,
+     400.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001271,
+     83.24
+    ],
+    [
+     0.004987,
+     116.9
+    ],
+    [
+     0.007027,
+     122.8
+    ],
+    [
+     0.008068,
+     122.6
+    ],
+    [
+     0.01006,
+     126.6
+    ],
+    [
+     0.04998,
+     154.7
+    ],
+    [
+     0.4986,
+     376.1
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 11 Fig. 19 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001268,
+     5.942
+    ],
+    [
+     0.01005,
+     6.511
+    ],
+    [
+     0.1,
+     30.34
+    ],
+    [
+     0.4986,
+     150.3
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 15 Fig. 44 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     80.0
+    ],
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     65.0
+    ],
+    [
+     100000.0,
+     40.0
+    ]
+   ],
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.35,
+     72.45
+    ],
+    [
+     13.88,
+     74.97
+    ],
+    [
+     18.96,
+     77.67
+    ],
+    [
+     25.54,
+     79.91
+    ],
+    [
+     38.75,
+     81.71
+    ],
+    [
+     58.97,
+     83.38
+    ],
+    [
+     64.14,
+     83.72
+    ],
+    [
+     73.18,
+     83.65
+    ],
+    [
+     87.65,
+     84.08
+    ],
+    [
+     155.1,
+     84.27
+    ],
+    [
+     1011.0,
+     78.82
+    ],
+    [
+     1948.0,
+     74.46
+    ],
+    [
+     2706.0,
+     71.97
+    ],
+    [
+     3696.0,
+     69.51
+    ],
+    [
+     5131.0,
+     66.86
+    ],
+    [
+     7133.0,
+     64.31
+    ],
+    [
+     8576.0,
+     62.98
+    ],
+    [
+     10270.0,
+     61.68
+    ],
+    [
+     14010.0,
+     59.69
+    ],
+    [
+     19090.0,
+     58.07
+    ],
+    [
+     30890.0,
+     55.47
+    ],
+    [
+     52120.0,
+     48.89
+    ],
+    [
+     71190.0,
+     44.82
+    ],
+    [
+     100500.0,
+     40.08
+    ],
+    [
+     135100.0,
+     35.88
+    ],
+    [
+     162100.0,
+     33.55
+    ],
+    [
+     184800.0,
+     32.0
+    ],
+    [
+     233100.0,
+     30.0
+    ],
+    [
+     302700.0,
+     28.55
+    ],
+    [
+     396000.0,
+     27.67
+    ],
+    [
+     614300.0,
+     27.17
+    ],
+    [
+     839100.0,
+     27.71
+    ],
+    [
+     1207000.0,
+     29.76
+    ],
+    [
+     1935000.0,
+     34.89
+    ],
+    [
+     2730000.0,
+     39.08
+    ],
+    [
+     3396000.0,
+     42.01
+    ],
+    [
+     3679000.0,
+     42.69
+    ],
+    [
+     3870000.0,
+     42.73
+    ],
+    [
+     4180000.0,
+     42.2
+    ],
+    [
+     4564000.0,
+     40.73
+    ],
+    [
+     6238000.0,
+     31.7
+    ],
+    [
+     7192000.0,
+     26.08
+    ],
+    [
+     7766000.0,
+     23.56
+    ],
+    [
+     8358000.0,
+     21.54
+    ],
+    [
+     8659000.0,
+     20.92
+    ],
+    [
+     9250000.0,
+     20.4
+    ],
+    [
+     9626000.0,
+     20.64
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 11 Fig. 22 PSRR vs. frequency",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "dropout_vs_current_model": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.001,
+     6.3
+    ],
+    [
+     0.01,
+     6.7
+    ],
+    [
+     0.1,
+     28.8
+    ],
+    [
+     0.5,
+     139.4
+    ]
+   ],
+   "cond": "dropout table of the model, constant outside it, typical",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: the DROP table",
+   "method": "model"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     82.0
+    ],
+    [
+     30.0,
+     82.0
+    ],
+    [
+     100.0,
+     81.96
+    ],
+    [
+     300.0,
+     81.63
+    ],
+    [
+     1000.0,
+     78.99
+    ],
+    [
+     2000.0,
+     75.01
+    ],
+    [
+     3000.0,
+     72.0
+    ],
+    [
+     5000.0,
+     67.85
+    ],
+    [
+     10000.0,
+     61.96
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "LP5912_1P8_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAJ4",
+   "kind": "spice",
+   "note": "LP5912_1P8_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "The printed line regulation, 0.8 %/V, does not fit the printed tolerance: over the input span of the tolerance row it alone would use more than the 2 or 3 %. Treat it as an upper bound.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 80, figure 84.12; 1000: table 75, figure 78.85; 10000: table 65, figure 61.87; 100000: table 40, figure 40.15. The figure curve is used between them.",
+  "Dropout at 0.5 A: data sheet 170.0 typ / 250.0 max mV, maker's model 139.4 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 75.0 dB, maker's model 79.0 dB."
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "PG",
+   "4": "EN",
+   "5": "GND",
+   "6": "IN",
+   "7": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DRV0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

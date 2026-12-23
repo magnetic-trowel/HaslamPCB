@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2112K-2.5TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2112K-2.5TRG1: 600 mA CMOS low-dropout regulator with enable and output discharge, 2.5 V fixed output, 2.5-6 V input, 55 uA quiescent current, SOT-25 (SOT-23-5).",
+ "family": "AP2112",
+ "variants": [
+  {
+   "mpn": "AP2112K-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2112K-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2112K-2.5TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2112K-2.6TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2112K-3.3TRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5b29baebdc4332b382a530ff21092301.pdf?productCode=C51118",
+   "revision": "DS39724 Rev. 2 - 2",
+   "retrieved": "2026-12-22",
+   "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+   "note": "copy of the maker's sheet kept by LCSC under C51118"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature; the sheet recommends TA -40 to 85 C and gives no recommended junction limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 184.0,
+   "cond": "SOT25, no heatsink",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "vout_V": {
+   "min": 2.4625,
+   "typ": 2.5,
+   "max": 2.5375,
+   "cond": "1 to 30 mA, TA 25 C, VIN 3.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98.5%,101.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.6,
+   "cond": "guaranteed minimum of the maximum output current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 5.0,
+   "max": 25.0,
+   "cond": "1 to 600 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.2/1 %/A; times 10*V"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "max": 2.5,
+   "cond": "30 mA, up to VIN 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.1 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 80.0,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output shorted; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "regulator on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "regulator off",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 96.0,
+   "cond": "SOT25",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 1.0,
+   "cond": "ceramic; the value the tables are specified with, the sheet states no lower limit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "100 mA, 0.5 Vpp ripple, VIN 3.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.6,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     65.0
+    ],
+    [
+     1000.0,
+     65.0
+    ]
+   ],
+   "cond": "100 mA, 0.5 Vpp ripple, VIN 3.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     5.0
+    ],
+    [
+     0.3,
+     125.0
+    ],
+    [
+     0.6,
+     250.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     8.0
+    ],
+    [
+     0.3,
+     200.0
+    ],
+    [
+     0.6,
+     400.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The current limit folds back: about 50 mA into a short, so a load that draws more while the output is low can keep the part from starting."
+ ],
+ "package": {
+  "name": "SOT-25 (SOT-23-5)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 14 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

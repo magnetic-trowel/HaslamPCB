@@ -1,18 +1,19 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Converter parts library: sourced research records for chips, inductors, capacitors, MOSFETs and diodes
+# Converter parts library: sourced research records for switching regulators, linear regulators, inductors, capacitors, MOSFETs and diodes
 
 Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`), what each class must supply, and the records collected so far. Not here: how the solvers use part data -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md); review findings that motivated several records -> [converter-synthesis-audit](converter-synthesis-audit.md).
-Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps
+Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps, linear regulator, LDO, dropout voltage, ground current, PSRR, ripple rejection
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values), 16 TI NexFETs from 20 to 100 V (three of them P-channel), and three TI bucks for 60 to 100 V inputs (`LM5164DDAR`, `LMR36015ARNXR`, `TPS54360BDDAR`).
 - Fourth round, same branch: parts that the corpus boards name most, plus their families. `corpus_coverage.py` counts them; the share of (project, part name) pairs with a record went from 2 to 31 % for MOSFETs, 7 to 41 % for diodes, 59 to 86 % for capacitors, 1 to 4 % for inductors and 1 to 2 % for chips.
+- Fifth round, 2026-12-23, same branch: the class `regulator` with 132 linear regulators of 31 families, chosen by corpus frequency. Chip coverage went from 2 to 9 % of (project, part name) pairs.
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
 
-One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller`, `inductor`, `capacitor`, `mosfet`, `diode`.
+One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `diode`.
 
 | Field | Content |
 |---|---|
@@ -50,6 +51,7 @@ Curve methods:
 | Class | Required facts |
 |---|---|
 | controller | `vin_V`, `clock_kHz`, `reference_V`, `current_limit_A`, `on_time_min_ns`, `quiescent_uA`, `tj_max_C`, `theta_ja_K_W`, `equations.clock_setting`, `equations.output_setting` |
+| regulator | `vin_V`, `vout_V`, `iout_max_A`, `dropout_mV` (with `dropout_at_A`), `quiescent_uA`, `current_limit_A`, `line_regulation_mV_V`, `load_regulation_mV_A`, `psrr_dB` (with `psrr_at_Hz`), `cout_min_uF`, `cout_esr_mohm`, `tj_max_C`, `theta_ja_K_W`, `dropout_vs_current`, `ground_current_vs_current`, `psrr_vs_frequency`; `equations.output_setting` when the record has a `reference_V` or `set_current_uA` |
 | inductor | `inductance_uH`, `dcr_mohm`, `isat_A`, `irms_A`, `srf_MHz`, `temperature_max_C`, `inductance_vs_current`, `loss_model` |
 | capacitor | `capacitance_uF`, `rated_V`, `temperature_max_C`, `esl_nH`, `capacitance_vs_dc_bias`, `esr_vs_frequency`, `impedance_vs_frequency`, `capacitance_vs_temperature` |
 | mosfet | `vds_max_V`, `vgs_max_V`, `vgs_th_V`, `rds_on_mohm`, `qg_nC`, `qgs_nC`, `qgd_nC`, `qoss_nC`, `qrr_nC`, `rg_ohm`, `body_diode_vf_V`, `tj_max_C`, `theta_jc_K_W`, `rds_on_vs_temperature`, `capacitance_vs_vds` |
@@ -71,6 +73,8 @@ It prints each schema problem and each required fact that is neither given nor d
 
 `python partgen_vishay_diode.py CACHE all` rebuilds the Vishay diode records from cached data sheets and model files; `python -m unittest test_diodes` checks the diode model evaluator (against ngspice when `NGSPICE` names it).
 
+`python regulator.py MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` gives the static operating point of a linear regulator record: output limits, dropout, ground current, dissipation, junction temperature and flags. `regulator.psrr_dB(record, f)` gives its ripple rejection. `python -m unittest test_regulator` checks both and evaluates every regulator record.
+
 Generators (each reads cached downloads and refuses a part whose figures and tables cannot be read):
 
 | Script | Records |
@@ -79,6 +83,7 @@ Generators (each reads cached downloads and refuses a part whose figures and tab
 | `partgen_onsemi_diode.py` | diodes of onsemi, Diodes Inc, Nexperia and other makers |
 | `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
+| `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 
 `figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids.
@@ -119,6 +124,18 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - `LM5164DDAR` is a constant-on-time part: it needs at least 20 mV of in-phase ripple at FB, so a simulation with ideal ceramic outputs and no ripple-injection network bursts as the real part would. Its BST capacitor is 2.2 nF (2.5 nF maximum).
 - The TI PSpice models found for `LM5164DDAR` and `TPS54360BDDAR` are for the LM5164-Q1 and the TPS54360 (not B). Their constants were read and compared with the tables (`model_*` parameters); neither model was run. The LM5164-Q1 model ties GND to node 0, so it cannot simulate an inverting converter.
 - `TPS54360BDDAR` efficiency is recorded from both the linear and the light-load plots; read independently, they agree within 0.4 points from 0.2 to 0.95 A.
+
+### Linear regulators
+
+- `line_regulation_mV_V` and `load_regulation_mV_A` are magnitudes per volt and per ampere. Sheets print them as mV over a span, %, %/V or %/mA; the note of each converted value keeps the printed number.
+- `current_short_A` is the current into a short. Foldback parts (`AP2112K`, `AP2127K`, `XC6206`, `ME6211`) print only that, 50 to 150 mA; their `current_limit_A` is a gap, because the limit at full output is above `iout_max_A`. A load that draws more than the short-circuit current while the output is low can keep such a part from starting.
+- Output capacitor: `cout_esr_mohm` matters for the bipolar 1117 types. `LM1117` needs 0.3–22 Ω, `NCP1117LP` 20 mΩ–20 Ω, and `AMS1117` asks for 22 µF of solid tantalum, so a ceramic capacitor alone is outside the stated range. `TLV733P` is stable without a capacitor.
+- `LP2985` and `UA78L` are sold with two different chips under one number; the records hold TI's new-chip rows. The `LP2985` models are of the legacy chip (50 dB of rejection at 1 kHz against 78 dB in the table).
+- `LM317DCYR` has no input limit to ground: `vin_V` is a gap and `vin_minus_vout_V` holds the 3–40 V.
+- TI's behavioural LDO models share one circuit. Its two RC sections give the ripple rejection in closed form (`regulator.model_psrr_dB`), checked against an ngspice run of the full `LP5907` 3.3 V model (its enable switch thresholds had to be changed to turn it on): within 0.1 dB up to 10 kHz. Above that the model's input filter and output network matter, so `psrr_vs_frequency_model` stops there. The `TLV733P` dropout table (330 mV at 0.14 A) contradicts its data sheet (125 mV at 0.3 A).
+- `LP5912`: the printed line regulation of 0.8 %/V does not fit the printed ±2 or ±3 % tolerance over the same input span.
+- The 1.1–1.2 V parts of the `AP2112K` and `AP2127K` list about 1 V of "dropout": the minimum input voltage, not the pass transistor.
+- The TI model libraries for `TLV700` and `TLV1117LV` are encrypted; the records say so and take nothing from them.
 
 ### Inductors
 
@@ -259,7 +276,8 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 - The solver reads MOSFET records only (`switches=`, from Python; no request field or command-line option). `stage15.synthesize` still takes its L, DCR, C and ESR choices from constants, and `buck/caps5.py` and `catalog13.json` keep their own copies of curves. Wiring `partlib` into `stage15` and `caps5` (L(I), C(V), ESR(f), diode VF line, land sizes) is the next step.
 - TDK curves for the two in-use capacitors remain unverified read-offs; they need TDK's characteristic data or SEAT models.
 - Qrr is unpublished for every Schottky record. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the AOS, NCE, Winsok, Toshiba and Nexperia MOSFETs and most MPS and Chinese controllers.
-- Common corpus parts the library cannot hold: it has no class for linear regulators (`MIC5225`, `MIC5504`, `MIC5219`: the most common power chips), bipolar transistors (`MMBT3904`), TVS and ESD arrays (`PRTR5V0U2X`), ferrite beads or LEDs. Most corpus inductors name only a value (`10UH`), which no record can match.
+- No solver uses the `regulator` records yet; `regulator.py` is static only (no loop, no transient response).
+- Common corpus parts the library cannot hold: it has no class for bipolar transistors (`MMBT3904`), TVS and ESD arrays (`PRTR5V0U2X`), ferrite beads or LEDs. Most corpus inductors name only a value (`10UH`), which no record can match.
 - Schema limits the records work around (each noted where it applies): no rated-vs-typical field (Sunlord "Max." columns are stored as `isat_rated_A`, `irms_rated_A`); no clone or second-source link (`SX1308`, `LN2220PAR` → `MT3608`); no Darlington VCE(sat) switch field (`XL1509-*`); one `lands_mm` rectangle cannot carry a solder-mask opening and the copper under it separately, nor a C-shaped pad (`MSS7341-332NLD` uses three rectangles); file names are MPN only, so generic MPNs collide across makers; no `pA`, `mV/°C`, `V/°C`, `cm2` or `mJ` units.
 - Slot conventions still differ: `esd_hbm_V` appears as min, typ, max or ± across controller records (a withstand rating belongs in `min`); `body_mm` is [D, E1, A] in the ST and MC34063 records but [L, W, H] along the lands elsewhere.
 - The ADI data sheets came from a mirror; confirm the revisions against analog.com.

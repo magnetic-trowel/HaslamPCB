@@ -17,6 +17,7 @@ model (spicefet.py, needs ngspice) and stores what it measures.
 """
 import argparse
 import datetime
+import functools
 import hashlib
 import json
 import re
@@ -1228,6 +1229,7 @@ EXACT = 'vector path vertices read from the PDF figure (tools/research/converter
 sig = lambda x,n=4:float(f'{x:.{n}g}')
 
 
+@functools.lru_cache(None)
 def text(pdf,page):
     out = subprocess.run(['pdftotext','-layout','-f',str(page),'-l',str(page),str(pdf),'-'],capture_output=True,text=True,check=True).stdout
     return re.sub('[−–‐‑]','-',out)
@@ -1247,7 +1249,7 @@ def declared(pdf,rows):
         value,both = {},'±' in values
         for name,v in zip(('min','typ','max'),values.replace('±','').split('/')):
             if v:
-                if not re.search(rf'(?<![\d.]){re.escape(v.lstrip("-"))}(?![\d]|\.\d)',body):
+                if not re.search(rf'(?<!\d)(?<!\d\.){re.escape(v.lstrip("-"))}(?![\d]|\.\d)',body):
                     raise ValueError(f'{key}: {v} is not printed on p. {page}')
                 value[name] = sig(float(v.replace(',',''))*scale,6)
         if both:

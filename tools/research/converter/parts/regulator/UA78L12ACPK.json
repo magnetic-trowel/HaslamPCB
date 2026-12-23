@@ -1,0 +1,174 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UA78L12ACPK",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "UA78L12ACPK: 100 mA bipolar regulator with 1.7 V dropout, 12 V fixed output, SOT-89 (PK).",
+ "family": "UA78L",
+ "variants": [
+  {
+   "mpn": "UA78L05ACPK",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78L12ACPK",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ua78l.pdf",
+   "revision": "SLVS010X - JANUARY 1976 - REVISED JUNE 2023",
+   "retrieved": "2026-12-22",
+   "sha256": "c98ae0ee8fe1b01d5cf80e1bae7612b8a4c339c97a708bd10ddd1bb0af03f0fc"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "new chip",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "new chip; the legacy C and AC parts start at 0 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.7,
+   "cond": "PK",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 88.1,
+   "cond": "PK, case top; 7.7 at the bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vin_V": {
+   "min": 14.5,
+   "max": 27.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 11.65,
+   "max": 12.35,
+   "cond": "1 to 40 mA, VIN 14 to 27 V, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 4.231,
+   "max": 6.154,
+   "cond": "VIN 14 to 27 V, TJ 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /55/80 mV; times 1/13"
+  },
+  "load_regulation_mV_A": {
+   "typ": 222.2,
+   "max": 707.1,
+   "cond": "1 to 100 mA, TJ 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /22/70 mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "typ": 3840.0,
+   "max": 4350.0,
+   "cond": "TJ 25 C, 40 mA, new chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 40.0,
+   "typ": 50.0,
+   "cond": "VIN 15 to 25 V, 40 mA, TJ 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1700.0,
+   "cond": "TJ 25 C; the load is the 40 mA of the table heading",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.04,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number; the record holds the new-chip rows."
+ ],
+ "package": {
+  "name": "SOT-89 (PK)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 5"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no current limit"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "0.1 uF is recommended; the part does not need a capacitor for stability (p. 4 note)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

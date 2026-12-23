@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6206P182MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "XC6206P182MR-G: CMOS low-dropout regulator without enable, 1.8 V fixed output, 1.8-6 V input, 1 uA supply current, SOT-23.",
+ "family": "XC6206",
+ "variants": [
+  {
+   "mpn": "XC6206P182MR-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "XC6206P332MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6206P502MR-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/221c990eb3a74b8a8233f22168ce0d59.pdf?productCode=C5446",
+   "revision": "XC6206; undated",
+   "retrieved": "2026-12-22",
+   "sha256": "8fda1e40ea3e7c17178353aceba9c9a9794e56a1960d02b105c576429ce418ed",
+   "note": "copy of the maker's sheet kept by LCSC under C5446"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "electrical characteristics",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "TA 25 C, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "SOT-23, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.9,
+   "max": 4.5,
+   "cond": "30 mA, VIN up to 6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.25 %/V; times 10*V"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "max": 1.836,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C, 2 % grade",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.08,
+   "cond": "guaranteed minimum of the maximum output current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "max": 454.5,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //45 mV; times 1/.099"
+  },
+  "current_short_A": {
+   "typ": 0.13,
+   "cond": "output shorted, VIN = VOUT + 1.5 V; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "max": 780.0,
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.03,
+     150.0
+    ],
+    [
+     0.1,
+     350.0
+    ]
+   ],
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.03,
+     390.0
+    ],
+    [
+     0.1,
+     780.0
+    ]
+   ],
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "Order code from the scheme on p. 2: output voltage in tenths, 2 for 2 % accuracy, MR-G for SOT-23 without halogen."
+ ],
+ "package": {
+  "name": "SOT-23",
+  "pins": {
+   "1": "VSS",
+   "2": "VOUT",
+   "3": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "no ripple rejection in the tables; the figures were not read"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet says only that ceramic capacitors can be used; its test circuits use 1 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet, which gives only a power rating"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no ripple rejection in the tables; the figures were not read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

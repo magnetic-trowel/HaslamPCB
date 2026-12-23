@@ -1,0 +1,290 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV1117LV25DCYR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV1117LV25DCYR: 1 A CMOS low-dropout regulator in the 1117 pinout, 2.5 V fixed output, 2-5.5 V input, 50 uA quiescent current, SOT-223-4 (DCY0004A).",
+ "family": "TLV1117LV",
+ "variants": [
+  {
+   "mpn": "TLV1117LV12DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV1117LV18DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV1117LV25DCYR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV1117LV28DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV1117LV33DCYR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf",
+   "revision": "SBVS160C - MAY 2011 - REVISED JANUARY 2023",
+   "retrieved": "2026-12-22",
+   "sha256": "84091b2a9521014cf80b72dca4cf6edf4dba2773d4aaec0d5716dbd1ff412bb8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.4,
+   "max": 2.0,
+   "cond": "10 mA, VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5 mV; times 1/(5-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.0,
+   "max": 35.0,
+   "cond": "0 to 1 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.9,
+   "cond": "DCY",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 47.2,
+   "cond": "DCY, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.5,
+   "cond": "effective capacitance for stability",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.4625,
+   "typ": 2.5,
+   "max": 2.5375,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VIN 3.3 V, VOUT 1.8 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 570.0,
+   "max": 800.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.2,
+     115.0
+    ],
+    [
+     0.5,
+     285.0
+    ],
+    [
+     0.8,
+     455.0
+    ],
+    [
+     1.0,
+     570.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0002324,
+     28.15
+    ],
+    [
+     0.0005054,
+     29.37
+    ],
+    [
+     0.002143,
+     56.27
+    ],
+    [
+     0.01231,
+     67.6
+    ],
+    [
+     0.04828,
+     91.15
+    ],
+    [
+     0.1232,
+     132.2
+    ],
+    [
+     0.2163,
+     177.8
+    ],
+    [
+     0.699,
+     403.3
+    ],
+    [
+     0.9991,
+     549.6
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Fig. 6-7 quiescent current vs. load",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  }
+ },
+ "notes": [
+  "The dropout of outputs below 3.3 V was measured on the 2.5 V part (note 1 of the table)."
+ ],
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 23 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "stable with 0 ohm (p. 1); the sheet gives no upper limit"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

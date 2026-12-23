@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM317DCYR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM317DCYR: 1.5 A bipolar regulator, adjustable output 1.25-37 V, 3-40 V from input to output, SOT-223-4 (DCY0004A).",
+ "family": "LM317",
+ "variants": [
+  {
+   "mpn": "LM317DCYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+   "revision": "SLVS044Z - SEPTEMBER 1997 - REVISED APRIL 2025",
+   "retrieved": "2026-12-22",
+   "sha256": "1646fb2e4f8cf8c2cbd93aaf22edad368571619ad062476deca8ee29f95c65d3"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMC40",
+   "revision": "SLVMC40 LM317_TRANS.LIB",
+   "retrieved": "2026-12-22",
+   "sha256": "3691eac9792c92d8c49722441f3a783db987a28acff788220bc71358f8d8f299",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_minus_vout_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended input-to-output differential",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "max": 37.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.3,
+   "cond": "between OUT and ADJ, 10 to 1500 mA, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.01,
+   "max": 1.5,
+   "cond": "recommended operating conditions; the minimum is the load the part needs",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 3.5,
+   "max": 10.0,
+   "cond": "VIN - VOUT 40 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.2,
+   "cond": "VIN - VOUT up to 15 V; 0.4 A typ at 40 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 59.6,
+   "cond": "DCY, new chip",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 39.3,
+   "cond": "DCY, new chip, case top",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VOUT 10 V, no capacitor at ADJ, new chip; 80 dB typ with 10 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.00079432,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: psrr=7.9432e-4",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 15000.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: pole=15k",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 100000000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: zero=100e6",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 0.4,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: rout=0.4m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 2.2,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: ilim=2.2",
+   "method": "model"
+  },
+  "model_dropout_mV": {
+   "typ": 500.0,
+   "cond": "constant, at any load current",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: drop=.5",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     62.01
+    ],
+    [
+     30.0,
+     62.01
+    ],
+    [
+     100.0,
+     62.01
+    ],
+    [
+     300.0,
+     62.01
+    ],
+    [
+     1000.0,
+     61.99
+    ],
+    [
+     2000.0,
+     61.93
+    ],
+    [
+     3000.0,
+     61.84
+    ],
+    [
+     5000.0,
+     61.55
+    ],
+    [
+     10000.0,
+     60.41
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "LM317_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ",
+   "loc": "p. 16 eq. 2",
+   "check": "R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMC40",
+   "kind": "spice",
+   "note": "LM317_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "Ripple rejection at 120 Hz: data sheet 65.0 dB, maker's model 62.0 dB."
+ ],
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives no dropout; the sheet asks for 3 V from input to output"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.07 %/V max (p. 8): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "1.5 % max from 10 mA to the maximum current (p. 8): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the output capacitor is optional; it improves the transient response"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

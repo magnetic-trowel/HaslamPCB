@@ -1,0 +1,393 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM1117MPX-2.5/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM1117MPX-2.5: 800 mA bipolar low-dropout regulator, 1.2 V dropout, 2.5 V fixed output, 15 V input, SOT-223-4 (DCY0004A).",
+ "family": "LM1117",
+ "variants": [
+  {
+   "mpn": "LM1117MPX-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1117MPX-2.5/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM1117MPX-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1117MPX-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1117MPX-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+   "revision": "SNOS412Q - FEBRUARY 2000 - REVISED JANUARY 2023",
+   "retrieved": "2026-12-22",
+   "sha256": "c117f5dd97fd15e62c0dee3adbf1af60480a128a10a0f9a9c28aafb8220ec3aa"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNOM482",
+   "revision": "SNOM482 LM1117_N_2P5_TRANS.LIB",
+   "retrieved": "2026-12-22",
+   "sha256": "8d855650f253541ca07f01e85037f53fa1a982e4897a54ba6fd70d576a5e33bf",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "LM1117; the LM1117I starts at -40 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.6,
+   "cond": "DCY",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 42.5,
+   "cond": "DCY, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "VIN - VOUT 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "tantalum",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 300.0,
+   "max": 22000.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "0 to 800 mA, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1639,
+   "max": 0.9836,
+   "cond": "over the input span of the table, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/6 mV; times 1/6.1"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.25,
+   "max": 12.5,
+   "cond": "0 to 800 mA, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/10 mV; times 1/.8"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 10000.0,
+   "cond": "VIN up to 15 V, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1200.0,
+   "max": 1300.0,
+   "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "VIN - VOUT 3 V, 1 Vpp ripple, min 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.00017783,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: psrr=177.83u",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 2000.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: pole=2k",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 300000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: zero=300k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 1.5,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: rout=1.5e-3",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 1.2,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: ilim=1.2",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1150.0
+    ],
+    [
+     0.8,
+     1200.0
+    ]
+   ],
+   "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1200.0
+    ],
+    [
+     0.5,
+     1250.0
+    ],
+    [
+     0.8,
+     1300.0
+    ]
+   ],
+   "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current_model": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     1000.0
+    ],
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1140.0
+    ],
+    [
+     0.8,
+     1180.0
+    ]
+   ],
+   "cond": "dropout table of the model, constant outside it, typical",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: the DROP table",
+   "method": "model"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     75.0
+    ],
+    [
+     30.0,
+     75.0
+    ],
+    [
+     100.0,
+     74.99
+    ],
+    [
+     300.0,
+     74.9
+    ],
+    [
+     1000.0,
+     74.03
+    ],
+    [
+     2000.0,
+     71.99
+    ],
+    [
+     3000.0,
+     69.88
+    ],
+    [
+     5000.0,
+     66.4
+    ],
+    [
+     10000.0,
+     60.86
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "LM1117_N_2P5_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNOM482",
+   "kind": "spice",
+   "note": "LM1117_N_2P5_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "Dropout at 0.8 A: data sheet 1200.0 typ / 1300.0 max mV, maker's model 1180 mV. The data sheet is used.",
+  "Ripple rejection at 120 Hz: data sheet 75.0 dB, maker's model 75.0 dB."
+ ],
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 45 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives the quiescent current at one load only"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6210B332MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "XC6210B332MR-G: 700 mA CMOS low-dropout regulator with chip enable, 3.3 V fixed output, 1.5-6 V input, 35 uA supply current, SOT-25.",
+ "family": "XC6210",
+ "variants": [
+  {
+   "mpn": "XC6210B332MR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a1115f6e8a0c4f10657be7a976aed6df.pdf?productCode=C47719",
+   "revision": "ETR0317_006",
+   "retrieved": "2026-12-22",
+   "sha256": "c83318855bc5eab7f6862fc40b1348c72a22b784d34774fa28781225354e0f90",
+   "note": "copy of the maker's sheet kept by LCSC under C47719"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "electrical characteristics",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "SOT-25 in free air, TA 25 C; 0.6 W on the board of the sheet",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.7,
+   "cond": "guaranteed minimum of the maximum output current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 151.5,
+   "max": 606.1,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /15/60 mV; times 1/.099"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.33,
+   "max": 6.6,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.20 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 55.0,
+   "cond": "B type, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 0.8,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output shorted; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "outputs of 1.8 to 5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "max": 6.0,
+   "cond": "regulator on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.25,
+   "cond": "regulator off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "max": 3.366,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "30 mA, 0.5 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.03,
+     15.0
+    ],
+    [
+     0.1,
+     50.0
+    ]
+   ],
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.03,
+     23.0
+    ],
+    [
+     0.1,
+     75.0
+    ]
+   ],
+   "cond": "TA 25 C, output 2 % low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "Order code from the scheme on p. 3: B is an active-high enable without pull-down, then the voltage in tenths and the package."
+ ],
+ "package": {
+  "name": "SOT-25",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "CE",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 5"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet, which gives only a power rating"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

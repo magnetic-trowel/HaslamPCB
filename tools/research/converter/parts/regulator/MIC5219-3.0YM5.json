@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5219-3.0YM5",
+ "manufacturer": "Microchip Technology (Micrel)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5219-3.0YM5: 500 mA peak bipolar low-dropout regulator with enable and reference bypass, 3 V fixed output, 2.5-12 V input, 80 uA ground current, SOT-23-5.",
+ "family": "MIC5219",
+ "variants": [
+  {
+   "mpn": "MIC5219-2.5YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5219-2.8YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5219-3.0YM5",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC5219-3.3YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5219-5.0YM5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2310cce5b6554f67814026971fc1de39.pdf?productCode=C29613",
+   "revision": "M0371-061809",
+   "retrieved": "2026-12-22",
+   "sha256": "b36f990c91d40c48f6ed8e7c29a200860419471fc635a6632ddd58208075aede",
+   "note": "copy of the maker's sheet kept by LCSC under C29613"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 12.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "peak; the sheet limits continuous current to what the package can dissipate, 150 to 200 mA as a guide",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.27,
+   "max": 3.0,
+   "cond": "VIN from VOUT + 1 V to 12 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.009/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.001,
+   "max": 42.01,
+   "cond": "0.1 to 500 mA, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.7 %; times 10*V/.4999"
+  },
+  "current_limit_A": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "SOT-23-5, recommended minimum footprint; 170 with one square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 9 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 130.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 9 thermal data"
+  },
+  "cout_esr_mohm": {
+   "max": 1000.0,
+   "cond": "about 1 ohm or less; the sheet warns that ultra-low-ESR capacitors can oscillate",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "regulator on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "regulator off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "without the bypass capacitor; 2.2 uF with 470 pF at BYP",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "max": 600.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 170.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "100 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     10.0
+    ],
+    [
+     0.05,
+     115.0
+    ],
+    [
+     0.15,
+     175.0
+    ],
+    [
+     0.5,
+     350.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     80.0
+    ],
+    [
+     0.05,
+     250.0
+    ],
+    [
+     0.15,
+     400.0
+    ],
+    [
+     0.5,
+     600.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     80.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.15,
+     1800.0
+    ],
+    [
+     0.5,
+     12000.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     170.0
+    ],
+    [
+     0.05,
+     900.0
+    ],
+    [
+     0.15,
+     3000.0
+    ],
+    [
+     0.5,
+     25000.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

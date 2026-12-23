@@ -48,6 +48,8 @@ def stem(mpn):
     s = re.split(r'[,/#]',mpn)[0]
     s = re.sub(r'-(7|13|7-F|13-F|T1-GE3|LF-Z|Z|G1|E3|M3|E2|TR|T|E3-08)$','',s)
     s = re.sub(r'(TRPBF|NT1G|T1G|T3G|NTAG|LT1G|XNR|ATMA1|DDAR|DDCR|DRLR|DGKR|DSJR|DRVR|RNRR|RHLR|DSCR|RNMR|RWUR|RNWR|DBVR|PWPR|RGTR|DSGR|DGQR|DLAR|ARNSR|NXR|ADR2G|DR|KTR|AKTR|AKTTR)$','',s)
+    s = re.sub(r'(TRG1|PDBVR|DCYR|(?<=\d)TR|(?<=\d)YM5(-TR)?|MR-G|M5G-N|ACPK|(?<=[A-Z]{2}\d{4}-\d\d)G(J5|B))$','',s)
+    s = re.sub(r'^(LM1117|LP5907)(MPX|MFX)',r'\1',s)      # TI puts the package before the voltage
     return plain(s)
 
 
@@ -79,7 +81,7 @@ def main(argv=None):
             c,size = r['params'].get('capacitance_uF',{}).get('typ'),SIZE.search(r['package']['name']) or CASE.search(r['package']['name'])
             if c and size:
                 sized[f"{farads(f'{c*1e6:.0f}pF')} {size[1]}"].append(r['mpn'])
-        stems['chip' if r['class']=='controller' else r['class']].append((stem(r['mpn']),r['mpn']))
+        stems['chip' if r['class'] in ('controller','regulator') else r['class']].append((stem(r['mpn']),r['mpn']))
     projects,boards = defaultdict(set),defaultdict(set)
     names = defaultdict(lambda:defaultdict(int))
     for line in a.census.open():
