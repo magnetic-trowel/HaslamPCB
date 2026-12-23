@@ -89,6 +89,30 @@ def curves(fig,span=0.25):
     return out
 
 
+def chains(fig,gap=0.04,off=0.008,span=0.25):
+    """Curves drawn as separate dashes (figures(..., strokes=width)): each dash continues the curve whose
+    last direction points at it, over at most `gap` of the frame along the curve and `off` beside it."""
+    fx,fy = unit(fig)
+    dashes = sorted(sorted((fx(x),fy(y),x,y) for x,y in t['points']) for t in fig['traces'])
+    out = []
+    for d in dashes:
+        best = None
+        for c in out:
+            (xa,ya),(xb,yb) = c[max(0,len(c)-3)][:2],c[-1][:2]
+            n = math.hypot(xb-xa,yb-ya)
+            if not n:
+                continue
+            ux,uy = (xb-xa)/n,(yb-ya)/n
+            along,beside = (d[0][0]-xb)*ux+(d[0][1]-yb)*uy,abs((d[0][1]-yb)*ux-(d[0][0]-xb)*uy)
+            if -.004<=along<=gap and beside<=off and (best is None or along+4*beside<best[0]):
+                best = (along+4*beside,c)
+        if best:
+            best[1].extend(p for p in d if p[0]>best[1][-1][0])
+        else:
+            out.append(list(d))
+    return [[p[2:] for p in c] for c in out if max(c[-1][0]-c[0][0],abs(c[-1][1]-c[0][1]))>=span]
+
+
 def thin(points,fig,tol=0.002,most=60):
     """Fewer points of the same curve: no dropped point lies further than tol of the frame from the line
     between its neighbours; tol grows until at most `most` remain. Returns (points, tolerance used)."""

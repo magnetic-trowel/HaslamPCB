@@ -533,7 +533,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Diodes (32)
+### Diodes (66)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -551,10 +551,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
 | `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 11/11 | 1 |
 | `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 11/11 | 1 |
+| `1N4001G` | onsemi | DO-41 axial | ≤50 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4002G` | onsemi | DO-41 axial | ≤100 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4003G` | onsemi | DO-41 axial | ≤200 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4004G` | onsemi | DO-41 axial | ≤400 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4005G` | onsemi | DO-41 axial | ≤600 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4006G` | onsemi | DO-41 axial | ≤800 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4007G` | onsemi | DO-41 axial | ≤1000 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
+| `1N4148` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
+| `1N4148WS` | onsemi | SOD-323FL | ≤75 | ≤0.15 | ≤1 | ≤5 | ≤1 |  | 11/11 | 0 |
+| `1N5817G` | onsemi | DO-41 axial | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤25 |  | 11/11 | 1 |
+| `1N5818G` | onsemi | DO-41 axial | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤25 |  | 11/11 | 1 |
+| `1N5819G` | onsemi | DO-41 axial | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤25 |  | 11/11 | 1 |
+| `1N5820G` | onsemi | DO-201AD axial | ≤20 | ≤3 | ≤0.475 | ≤2000 | ≤80 |  | 11/11 | 0 |
+| `1N5821G` | onsemi | DO-201AD axial | ≤30 | ≤3 | ≤0.5 | ≤2000 | ≤80 |  | 11/11 | 0 |
+| `1N5822G` | onsemi | DO-201AD axial | ≤40 | ≤3 | ≤0.525 | ≤2000 | ≤80 |  | 11/11 | 0 |
+| `1N914` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
+| `BAS16LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 11/11 | 1 |
+| `BAT54ALT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54CLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.5/2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54LT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54SLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.15/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAV99LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.215 | ≤1.25 | ≤1 | ≤0.5 |  | 11/11 | 1 |
+| `MBR0520LT1G` | onsemi | SOD-123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 11/11 | 1 |
+| `MBR0530T1G` | onsemi | SOD-123 | ≤30 | ≤0.5 | ≤0.43 | ≤130 | ≤5.5 |  | 11/11 | 0 |
 | `MBR0540T1G` | onsemi | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 | extended C21353 | 11/11 | 0 |
+| `MBR120ESFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.53 | ≤10 | ≤40 |  | 11/11 | 1 |
+| `MBR120LSFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.45 | ≤400 | ≤50 |  | 11/11 | 1 |
+| `MBR120VLSFT1G` | onsemi | SOD-123FL | ≤20 | ≤1 | ≤0.34 | ≤600 | ≤45 |  | 11/11 | 1 |
+| `MBRA140T3G` | onsemi | SMA | ≤40 | ≤1 | ≤0.55 | ≤500 | ≤30 |  | 11/11 | 1 |
 | `MBRA340T3G` | onsemi | SMA | ≤40 | ≤3 | ≤0.45 | ≤300 | ≤100 | extended C26178 | 11/11 | 0 |
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
 | `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
+| `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 11/11 | 1 |
+| `S1G` | onsemi | SMA | ≤400 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `S1J` | onsemi | SMA | ≤600 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `S1M` | onsemi | SMA | ≤1000 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
+| `SS16T3G` | onsemi | SMA | ≤60 | ≤1 | ≤0.72 | ≤200 | ≤40 |  | 11/11 | 1 |
+| `SS24T3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.5 | ≤400 | ≤75 |  | 11/11 | 0 |
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 11/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 11/11 | 0 |

@@ -495,7 +495,7 @@ def declared(pdf,rows):
             if v:
                 if not re.search(rf'(?<![\d.]){re.escape(v.lstrip("-"))}(?![\d]|\.\d)',body):
                     raise ValueError(f'{key}: {v} is not printed on p. {page}')
-                value[name] = sig(float(v)*scale,6)
+                value[name] = sig(float(v.replace(',',''))*scale,6)
         if both:
             value['min'] = -value['max']
         out[key] = {**value,'cond':cond,'src':'ds','loc':f'p. {page} '+('ratings' if key in ('vds_max_V','vgs_max_V','id_A','idm_A','pd_W','tj_max_C','eas_J') else 'thermal characteristics' if key.startswith('theta') else 'electrical characteristics')}

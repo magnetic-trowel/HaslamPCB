@@ -6,8 +6,10 @@ from pathlib import Path
 from shutil import which
 from subprocess import run
 from tempfile import TemporaryDirectory
+import math
 from unittest import TestCase,skipUnless
 import os
+import figcurves
 import figvec
 import spicediode
 
@@ -64,6 +66,28 @@ class Figures(TestCase):
         self.assertEqual(sorted((len(a),len(b))),[6,7])
         self.assertIn(curve,b if len(b)==7 else a)
         self.assertEqual(min(p[0] for _,_,l in (b if len(b)==7 else a) for p in l),200)
+
+
+    def test_declared_axis(self):
+        """Ends read off the figure pass only when the grid and the printed labels agree with them."""
+        grid = [100*math.log10(m*10**e)/2 for e in (0,1) for m in range(1,10)]+[100]
+        labels = [(0,1.),(51,10.),(99,100.)]
+        to,kind,off = figvec._declared(('log',1,100),labels,grid,0,100)
+        self.assertEqual(kind,'log')
+        self.assertAlmostEqual(to(50),10)
+        self.assertLess(off,1e-6)
+        self.assertIsNone(figvec._declared(('log',1,1000),labels,grid,0,100))       # wrong end
+        self.assertIsNone(figvec._declared(('log',10,1000),labels,grid,0,100))      # right grid, wrong decade
+        self.assertIsNotNone(figvec._declared(('log!',10,1000),[],grid,0,100))      # labels waived
+
+    def test_dashes_follow_their_direction(self):
+        """Two crossing dashed lines come back as two lines, not as a V and its mirror."""
+        dash = lambda f:[dict(points=[(x/20,f(x/20)),((x+.7)/20,f((x+.7)/20))]) for x in range(20)]
+        fig = dict(title='',x='linear',y='linear',limits=(0,1,0,1),traces=dash(lambda x:x)+dash(lambda x:.93-x*.9))
+        got = sorted(figcurves.chains(fig),key=lambda c:c[0][1])
+        self.assertEqual(len(got),2)
+        self.assertAlmostEqual(got[0][-1][1],got[0][-1][0])
+        self.assertAlmostEqual(got[1][-1][1],.93-.9*got[1][-1][0])
 
 
 class Inductors(TestCase):

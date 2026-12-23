@@ -1,0 +1,640 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Research records (partlib.py) for onsemi diodes from the data sheet and onsemi's SPICE models.
+
+    python partgen_onsemi_diode.py CACHE_DIR PART [PART ...] | all [--out parts/diode]
+
+CACHE_DIR/onsemi holds `<file>.pdf` and `<model>.lib`. Nothing is downloaded and nothing from the cache is
+committed.
+
+Table rows are declared per sheet (partgen_fet.declared: every number must be printed on its page), with
+the parts of one sheet as columns. The curves come from the vector figures (figvec.py); a figure whose
+labels sit off its grid has its axis ends declared here, which figvec checks against labels and grid.
+Curves are told apart by their order at a common current or voltage. Models are evaluated with PSpice's
+diode equations (spicediode.py). Curve against table and model against curve are written into the record.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+
+import figcurves
+import figvec
+import partlib
+import spicediode
+from partgen_fet import declared
+from partgen_vishay_diode import TAG,sig
+
+lin,log = (lambda a,b:('linear',a,b)),(lambda a,b:('log',a,b))
+KA = {'1':'K (cathode band)','2':'A (anode)'}
+TWO = lambda pitch,w,h:[[1,-pitch/2,0,w,h],[2,pitch/2,0,w,h]]
+AXIAL = 'Axial leads: no land pattern is given; the hole spacing is the designer\'s choice. Lead diameter {}. body_mm is length x diameter x diameter, maxima.'
+DO41 = dict(name='DO-41 axial (onsemi CASE 59-10)',body_mm=[5.2,2.7,2.7],pins=KA,loc='case outline 59-10',note=AXIAL.format('0.71-0.86 mm'))
+DO201 = dict(name='DO-201AD axial (onsemi CASE 267-05)',body_mm=[9.5,5.3,5.3],pins=KA,loc='case outline 267-05',note=AXIAL.format('1.20-1.30 mm'))
+DO35 = dict(name='DO-35 axial (onsemi CASE 017AG)',body_mm=[4.56,1.91,1.91],pins=KA,loc='case outline 017AG',note=AXIAL.format('0.460-0.533 mm'))
+S498 = dict(name='SOD-123FL (onsemi CASE 498)',body_mm=[2.9,1.8,.98],pins=KA,lands_mm=TWO(2.95,1.25,1.22),
+    loc='case outline 498 "Recommended mounting footprint": pads 1.25 x 1.22 mm, 4.20 mm over both; body maxima')
+S425 = dict(name='SOD-123 (onsemi CASE 425)',body_mm=[2.84,1.8,1.35],pins=KA,lands_mm=TWO(3.27,.91,1.22),
+    loc='case outline 425 "Recommended mounting footprint": pads 0.91 x 1.22 mm, centres 3.27 mm apart; body maxima')
+SMA = dict(name='SMA (onsemi CASE 403D)',body_mm=[4.57,2.92,2.2],pins=KA,lands_mm=TWO(4.,2.,2.),
+    loc='case outline 403D "Recommended mounting footprint": pads 2.00 x 2.00 mm, centres 4.00 mm apart; body maxima')
+SMA_AE = dict(name='SMA (onsemi CASE 403AE)',body_mm=[4.75,2.95,2.5],pins=KA,lands_mm=TWO(4.3,2.65,1.75),
+    loc='case outline 403AE "Land pattern recommendation": pads 2.65 x 1.75 mm, centres 4.30 mm apart; body maxima')
+SMB = dict(name='SMB (onsemi CASE 403A-03)',body_mm=[4.6,3.95,2.47],pins=KA,lands_mm=TWO(4.42,2.159,2.743),
+    loc='case outline 403A-03 "Soldering footprint": pads 2.159 x 2.743 mm, gap 2.261 mm; body maxima')
+S477 = dict(name='SOD-323 (onsemi CASE 477)',body_mm=[1.8,1.35,1.0],pins=KA,lands_mm=TWO(2.23,.63,.83),
+    loc='case outline 477 "Recommended mounting footprint": pads 0.630 x 0.830 mm, centres 2.230 mm apart; body maxima')
+S477AB = dict(name='SOD-323FL (onsemi CASE 477AB)',body_mm=[1.8,1.35,.9],pins=KA,lands_mm=TWO(2.25,.65,.5),
+    loc='case outline 477AB "Recommended mounting footprint": pads 0.65 x 0.50 mm, 2.90 mm over both; body maxima')
+def sot23(*pins):
+    return dict(name='SOT-23-3 (TO-236-3, onsemi CASE 318)',body_mm=[2.9,1.3,1.0],pins=dict(zip('123',pins)),
+        lands_mm=[[1,-.95,.975,.56,.95],[2,.95,.975,.56,.95],[3,0,-.975,.56,.95]],
+        loc='case outline 318 "Recommended mounting footprint": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 mm over the pad rows. Body nominal',
+        note='Top view, y down, origin at the pattern centre.'+(' Two diodes: every rating and curve in this record is for one of them.' if None not in pins else ''))
+PULSE = ', pulse 300 us, 2 % duty'
+
+# rows: key | page | min/typ/max | factor | condition; {name} takes the part's own entry in `parts`.
+# vf, ir: page, caption, temperatures (forward: hottest first; reverse: coldest first), factor to A or uA,
+# axis ends or None. cj: page, caption, axis ends.
+AXIAL_ROWS = '''vrrm_V|2|//{vr}|1|repetitive and working peak, DC blocking
+vrsm_V|2|//{vrsm}|1|non-repetitive peak
+'''
+BAT_ROWS = '''vrrm_V|1|//30|1|reverse voltage; the sheet gives no separate repetitive rating
+if_avg_A|1|//200|0.001|DC forward current; no half-wave average rating is given
+ifrm_A|1|//300|0.001|1 s pulses, 66 % duty
+ifsm_A|1|//600|0.001|tp below 10 ms
+tj_max_C|1|-55//150|1|junction temperature
+v_br_V|2|30//|1|IR 10 uA
+cj_pF|2|/7.6/10|1|total capacitance, VR 1 V, 1 MHz
+ir_uA|2|/{ir}/2.0|1|VR 25 V, 25 C
+vf_V|2|/0.52/0.80|1|IF 100 mA, 25 C
+vf_30mA_V|2|/0.41/0.50|1|IF 30 mA, 25 C
+vf_10mA_V|2|/0.35/0.40|1|IF 10 mA, 25 C
+vf_1mA_V|2|/0.29/0.32|1|IF 1 mA, 25 C
+vf_0A1m_V|2|/0.22/0.24|1|IF 0.1 mA, 25 C
+trr_ns|2|//5.0|1|IF = IR = 10 mA, to 1 mA
+'''
+def bat(file,rev,what,package,ir,theta,temps,**k):
+    return dict(file=file,revision=rev,package=package,rows=BAT_ROWS+theta,columns=dict(ir=ir),what=what,fit=(.01,.1),
+        vf=(3,'Figure 2.',[150,125,85,25,-40,-55],1e-3,None),ir=(3,'Figure 3.',temps,1,None),cj=(3,'Figure 4.',None),ambient='TA',**k)
+
+SHEETS = {
+'1N5817':dict(file='1n5817',revision='1N5817/D, August 2021, Rev. 11',package=DO41,
+  rows=AXIAL_ROWS+'''if_avg_A|2|//1.0|1|average rectified, VR(equiv) at most 0.2 VR, lead 90 C, 80 C/W on a board
+ifsm_A|2|//25|1|one 60 Hz half cycle at rated load, lead 70 C
+tj_max_C|2|-65//125|1|with reverse voltage applied
+tj_peak_forward_C|2|//150|1|peak, forward current applied
+theta_K_W|5|/36/46|1|junction to case RthJ (p. 5); the leads add 100 C/W per inch typical, 120 maximum
+theta_ja_K_W|2|//80|1|junction to ambient, on a board
+vf_V|2|//{vf}|1|IF 1.0 A, lead 25 C'''+PULSE+'''
+vf_0A1_V|2|//{vf01}|1|IF 0.1 A, lead 25 C'''+PULSE+'''
+vf_3A_V|2|//{vf3}|1|IF 3.0 A, lead 25 C'''+PULSE+'''
+ir_uA|2|//1.0|1000|rated VR, lead 25 C (printed in mA)
+ir_100C_uA|2|//10|1000|rated VR, lead 100 C (printed in mA)''',
+  vf=(5,'Figure 7.',[100,25],1,(lin(.1,1.1),log(.02,20))),ir=(5,'Figure 9.',[25,75,100,125],1e3,(lin(0,40),log(.03,30))),cj=(6,'Figure 10.',(log(.4,40),log(10,200))),
+  strokes=1.2,cut=5,fit=(.1,1),shared='the three parts share one forward figure',
+  parts={'1N5817G':dict(vr='20',vrsm='24',vf='0.45',vf01='0.32',vf3='0.75',model='1n5817'),'1N5818G':dict(vr='30',vrsm='36',vf='0.55',vf01='0.33',vf3='0.875',model='1n5818'),
+    '1N5819G':dict(vr='40',vrsm='48',vf='0.6',vf01='0.34',vf3='0.9',model='1n5819')},
+  what='{vr} V 1 A Schottky rectifier, axial DO-41',notes=['The forward figure draws the 25 C and 100 C curves on top of each other between about 1.5 and 5 A; both are recorded to 5 A.']),
+'1N5820':dict(file='1n5820',revision='1N5820/D, November 2023, Rev. 11',package=DO201,
+  rows=AXIAL_ROWS+'''if_avg_A|2|//3.0|1|average rectified, VR(equiv) at most 0.2 VR, lead 95 C, 28 C/W on a board
+ifsm_A|2|//80|1|one 60 Hz half cycle at rated load, lead 75 C
+tj_max_C|2|-65//125|1|with reverse voltage applied
+theta_K_W|5|/10/16|1|junction to case RthJ (p. 5, note 4); the leads add 42 C/W per inch typical, 48 maximum
+theta_ja_K_W|2|//28|1|junction to ambient, 2.5 x 2.5 inch copper (note 5, method 3)
+vf_V|2|//{vf}|1|IF 3.0 A, lead 25 C'''+PULSE+'''
+vf_1A_V|2|//{vf1}|1|IF 1.0 A, lead 25 C'''+PULSE+'''
+vf_9A4_V|2|//{vf9}|1|IF 9.4 A, lead 25 C'''+PULSE+'''
+ir_uA|2|//2.0|1000|rated VR, lead 25 C (printed in mA)
+ir_100C_uA|2|//20|1000|rated VR, lead 100 C (printed in mA)''',
+  vf=(6,'Figure 7.',[100,25],1,(lin(0,1.4),log(.05,50))),ir=(6,'Figure 9.',[25,75,100,125],1e3,(lin(0,40),log(.01,100))),cj=(6,'Figure 10.',(log(.4,40),log(60,600))),
+  fit=(.3,3),shared='the three parts share one forward figure',
+  parts={'1N5820G':dict(vr='20',vrsm='24',vf='0.475',vf1='0.370',vf9='0.850'),'1N5821G':dict(vr='30',vrsm='36',vf='0.500',vf1='0.380',vf9='0.900'),
+    '1N5822G':dict(vr='40',vrsm='48',vf='0.525',vf1='0.390',vf9='0.950')},what='{vr} V 3 A Schottky rectifier, axial DO-201AD'),
+'1N4001':dict(file='1n4001',revision='1N4001/D, June 2024, Rev. 18',package=DO41,
+  rows=AXIAL_ROWS+'''if_avg_A|2|//1.0|1|average rectified, 60 Hz resistive load, TA 75 C
+ifsm_A|2|//30|1|one cycle at rated load
+tj_max_C|2|-65//150|1|operating and storage
+theta_K_W|4|/50/|1|junction to ambient, 1.5 x 1.5 inch copper, 3/8 inch leads (note 1, method 3); no junction-to-lead value is given
+theta_ja_K_W|4|/65/|1|junction to ambient, method 1, 1/4 inch leads (52 at 1/8 inch, 72 at 1/2 inch)
+vf_V|2|/0.93/1.1|1|IF 1.0 A, 25 C
+ir_uA|2|/0.05/10|1|rated VR, 25 C
+ir_100C_uA|2|/1.0/50|1|rated VR, 100 C''',
+  vf=(3,'Figure 1.',[150,100,25],1,(lin(.5,1.2),log(.1,10))),ir=(3,'Figure 2.',[25,100,150],1e6,None),cj=(3,'Figure 3.',(lin(0,200),log(1,100))),ambient='TC',fit=(.2,2),
+  parts={'1N4001G':dict(vr='50',vrsm='60'),'1N4002G':dict(vr='100',vrsm='120'),'1N4003G':dict(vr='200',vrsm='240'),'1N4004G':dict(vr='400',vrsm='480'),
+    '1N4005G':dict(vr='600',vrsm='720'),'1N4006G':dict(vr='800',vrsm='1000'),'1N4007G':dict(vr='1000',vrsm='1200')},
+  what='{vr} V 1 A standard-recovery rectifier, axial DO-41',notes=['Standard recovery: the sheet gives no recovery time. Not for switching nodes.','Figures 1 to 3 are drawn once for 1N4001 to 1N4007; the leakage curve is kept to this part\'s rated voltage.']),
+'S1M':dict(file='s1m',revision='S1M/D, August 2021, Rev. 3',package=SMA_AE,
+  rows='''vrrm_V|2|//{vr}|1|repetitive peak
+if_avg_A|2|//1.0|1|average rectified, TA 100 C
+ifsm_A|2|//30|1|8.3 ms half sine
+tj_max_C|2|-55//150|1|operating junction
+theta_K_W|2|/25/|1|junction to lead characterization (psi JL), 2.65 x 1.75 mm lands
+theta_ja_K_W|2|/170/|1|2.65 x 1.75 mm lands
+theta_ja_5x5_K_W|2|/85/|1|5 x 5 mm lands
+vf_V|2|//1.1|1|IF 1.0 A
+trr_ns|2|/1.8/|1000|IF 0.5 A, IR 1.0 A, to 0.25 A (printed in us)
+ir_uA|2|//1.0|1|rated VR, TA 25 C
+ir_125C_uA|2|//50|1|rated VR, TA 125 C
+cj_pF|2|/6.6/|1|VR 4 V, 1 MHz''',
+  vf=(3,'Figure 2.',[25],1,None),ir=(3,'Figure 4.',[25,75,125],1,None),percent=True,cj=(3,'Figure 5.',None),surge=(3,'Figure 3.',None),fit=(.1,1),
+  parts={'S1G':dict(vr='400'),'S1J':dict(vr='600'),'S1M':dict(vr='1000')},what='{vr} V 1 A standard-recovery rectifier in SMA',
+  notes=['M7, M4 and similar names are other makers\' marks for the same class of part; this record is onsemi\'s S1 series only.']),
+'MBR120VLSFT1G':dict(file='mbr120vlsft1',revision='MBR120VLSFT1/D, June 2025, Rev. 5',package=S498,model='mbr120vlsft1',
+  rows='''vrrm_V|2|//20|1|repetitive and working peak, DC blocking
+if_avg_A|2|//1.0|1|average rectified at rated VR, lead 119 C
+ifsm_A|2|//45|1|60 Hz half wave at rated load
+tj_max_C|2|-65//125|1|operating junction
+dv_dt_V_us|2|//1000|1|rated VR
+theta_K_W|2|/26/|1|junction to lead, minimum pads (21 with 700 mm2 of copper)
+theta_ja_K_W|2|/325/|1|minimum pads
+theta_ja_700mm2_K_W|2|/82/|1|700 mm2 of copper
+vf_V|2|//0.340|1|IF 1.0 A, 25 C'''+PULSE+'''
+vf_0A5_V|2|//0.315|1|IF 0.5 A, 25 C'''+PULSE+'''
+vf_0A1_V|2|//0.275|1|IF 0.1 A, 25 C'''+PULSE+'''
+vf_85C_V|2|//0.300|1|IF 1.0 A, 85 C'''+PULSE+'''
+ir_uA|2|//0.60|1000|VR 20 V, 25 C (printed in mA)
+ir_85C_uA|2|//15|1000|VR 20 V, 85 C (printed in mA)''',
+  vf=(3,'Figure 1.',[125,85,25,-55],1,None),ir=(3,'Figure 3.',[25,85,125],1e6,None),cj=(4,'Figure 7.',None),fit=(.1,1),
+  what='20 V 1 A very-low-VF Schottky rectifier in SOD-123FL',notes=['High leakage (0.6 mA at 25 C, 15 mA at 85 C, 20 V): check thermal runaway against Figure 8 of the sheet.']),
+'MBR120LSFT1G':dict(file='mbr120lsft1',revision='MBR120LSFT1/D, January 2024, Rev. 5',package=S498,model='mbr120lsft1',
+  rows='''vrrm_V|2|//20|1|repetitive and working peak, DC blocking
+if_avg_A|2|//1.0|1|average rectified at rated VR, lead 115 C
+ifrm_A|2|//2.0|1|rated VR, 100 kHz square wave, lead 110 C
+ifsm_A|2|//50|1|60 Hz half wave
+tj_max_C|2|-55//125|1|operating junction
+dv_dt_V_us|2|//10,000|1|rated VR, 25 C
+theta_K_W|2|/26/|1|junction to lead, minimum pads (21 with 700 mm2 of copper)
+theta_ja_K_W|2|/325/|1|minimum pads
+theta_ja_700mm2_K_W|2|/82/|1|700 mm2 of copper
+vf_V|2|//0.45|1|IF 1.0 A, 25 C, pulse 250 us, 2 % duty
+vf_0A1_V|2|//0.34|1|IF 0.1 A, 25 C
+vf_3A_V|2|//0.65|1|IF 3.0 A, 25 C
+vf_85C_V|2|//0.415|1|IF 1.0 A, 85 C
+ir_uA|2|//0.40|1000|VR 20 V, 25 C (printed in mA)
+ir_10V_uA|2|//0.10|1000|VR 10 V, 25 C (printed in mA)
+ir_85C_uA|2|//25|1000|VR 20 V, 85 C (printed in mA)''',
+  vf=(3,'Figure 1.',[125,85,25,-40],1,(lin(.1,.9),log(.1,10))),ir=(3,'Figure 3.',[25,85,125],1e6,(lin(0,20),log(1e-6,.1))),cj=(4,'Figure 7.',(lin(0,20),log(10,1000))),fit=(.1,1),
+  what='20 V 1 A low-VF Schottky rectifier in SOD-123FL'),
+'MBR120ESFT1G':dict(file='mbr120esft1',revision='MBR120ESFT1/D, January 2024, Rev. 5',package=S498,model='mbr120esft1',
+  rows='''vrrm_V|2|//20|1|repetitive and working peak, DC blocking
+if_avg_A|2|//1.0|1|average rectified at rated VR, lead 140 C
+ifrm_A|2|//2.0|1|rated VR, 20 kHz square wave, lead 125 C
+ifsm_A|2|//40|1|60 Hz half wave
+tj_max_C|2|-65//150|1|operating junction
+dv_dt_V_us|2|//10,000|1|rated VR, 25 C
+theta_K_W|2|/26/|1|junction to lead, minimum pads (21 with 700 mm2 of copper)
+theta_ja_K_W|2|/325/|1|minimum pads
+theta_ja_700mm2_K_W|2|/82/|1|700 mm2 of copper
+vf_V|2|//0.530|1|IF 1.0 A, 25 C, pulse 250 us, 2 % duty
+vf_0A1_V|2|//0.455|1|IF 0.1 A, 25 C
+vf_2A_V|2|//0.595|1|IF 2.0 A, 25 C
+vf_100C_V|2|//0.455|1|IF 1.0 A, 100 C
+ir_uA|2|//10|1|VR 20 V, 25 C
+ir_10V_uA|2|//1.0|1|VR 10 V, 25 C
+ir_100C_uA|2|//1600|1|VR 20 V, 100 C''',
+  vf=(3,'Figure 1.',[150,100,25,-40],1,(lin(.2,.8),log(.1,10))),ir=(3,'Figure 3.',[25,100,150],1e6,(lin(0,20),log(1e-8,.1))),cj=(4,'Figure 7.',(lin(0,20),log(10,1000))),fit=(.1,1),
+  what='20 V 1 A low-leakage Schottky rectifier in SOD-123FL'),
+'MBRA140T3G':dict(file='mbra140t3',revision='MBRA140T3/D, February 2020, Rev. 12',package=SMA,model='mbra140t3',
+  rows='''vrrm_V|2|//40|1|repetitive and working peak, DC blocking
+if_avg_A|2|//1.0|1|average rectified at rated VR, case 95 C
+ifrm_A|2|//2.0|1|rated VR, 20 kHz square wave, case 100 C
+ifsm_A|2|//30|1|60 Hz half wave at rated load
+tj_max_C|2|-55//125|1|operating junction
+dv_dt_V_us|2|//10,000|1|rated VR, 25 C
+theta_K_W|2|/35/|1|junction to lead, 2 inch board with 1 inch square of pad
+theta_ja_K_W|2|/86/|1|2 inch board with 1 inch square of pad
+vf_V|2|//0.55|1|IF 1.0 A, 25 C, pulse 250 us, 2 % duty
+vf_2A_V|2|//0.71|1|IF 2.0 A, 25 C
+vf_100C_V|2|//0.505|1|IF 1.0 A, 100 C
+ir_uA|2|//0.5|1000|VR 40 V, 25 C (printed in mA)
+ir_20V_uA|2|//0.1|1000|VR 20 V, 25 C (printed in mA)
+ir_100C_uA|2|//10|1000|VR 40 V, 100 C (printed in mA)''',
+  vf=(3,'Figure 1.',[125,85,25,-40],1,(lin(0,1.2),log(.1,10))),ir=(3,'Figure 3.',[25,85,125],1e6,(lin(0,40),log(1e-6,.1))),cj=(4,'Figure 8.',None),fit=(.1,1),
+  what='40 V 1 A Schottky rectifier in SMA'),
+'SS16T3G':dict(file='ss16',revision='SS16/D, August 2023, Rev. 10',package=SMA,model='ss16',
+  rows='''vrrm_V|2|//60|1|repetitive and working peak, DC blocking
+if_avg_A|2|//1.0|1|average rectified at rated VR, case 105 C
+ifsm_A|2|//40|1|60 Hz half wave at rated load
+tj_max_C|2|-55//150|1|operating junction
+dv_dt_V_us|2|//10,000|1|rated VR, 25 C
+theta_K_W|2|/35/|1|junction to lead, 2 inch board with 1 inch square of pad
+theta_ja_K_W|2|/86/|1|2 inch board with 1 inch square of pad
+vf_V|2|//0.72|1|IF 1.0 A, 25 C, pulse 250 us, 2 % duty
+vf_0A1_V|2|//0.51|1|IF 0.1 A, 25 C
+ir_uA|2|//0.2|1000|VR 60 V, 25 C (printed in mA)
+ir_100C_uA|2|//5.0|1000|VR 60 V, 100 C (printed in mA)''',
+  vf=(3,'Figure 1.',[150,100,25],1,(lin(.2,1.6),log(.01,10))),ir=(3,'Figure 2.',[25,75,100,125,150],1e3,(lin(0,70),log(.001,10))),cj=(3,'Figure 4.',(lin(0,100),log(20,200))),fit=(.1,1),
+  what='60 V 1 A Schottky rectifier in SMA',notes=['The figure marks the bottom of the forward-current axis "0"; its grid puts it at 0.01 A, which is what the curves use.']),
+'SS24T3G':dict(file='ss24',revision='SS24T3/D, October 2025, Rev. 11 (SS22, SS24)',package=SMB,
+  rows='''vrrm_V|2|//40|1|repetitive and working peak, DC blocking
+if_avg_A|2|//2.0|1|average rectified at rated VR, lead 132 C
+ifrm_A|2|//3.0|1|rated VR, 100 kHz square wave, case 127 C
+ifsm_A|2|//75|1|60 Hz half wave at rated load
+tj_max_C|2|-55//150|1|operating junction
+dv_dt_V_us|2|//10,000|1|rated VR, 25 C
+theta_K_W|2|/24/|1|junction to lead, minimum pads
+theta_ja_K_W|2|/80/|1|1 x 0.5 inch of pad on each lead
+vf_V|2|//0.50|1|IF 2.0 A, 25 C, pulse 250 us, 2 % duty
+vf_125C_V|2|//0.46|1|IF 2.0 A, 125 C
+ir_uA|2|//0.4|1000|VR 40 V, 25 C (printed in mA)
+ir_100C_uA|2|//5.7|1000|VR 40 V, 100 C (printed in mA)''',
+  vf=(3,'Figure 1.',[125,100,25,-40],1,None),ir=(3,'Figure 3.',[25,100,125],1e6,(lin(0,40),log(1e-6,.1))),cj=(4,'Figure 7.',(lin(0,40),log(10,1000))),fit=(.2,2),
+  what='40 V 2 A Schottky rectifier in SMB'),
+'MBR0520LT1G':dict(file='mbr0520lt1',revision='MBR0520LT1/D, October 2024, Rev. 7',package=S425,model='mbr0520lt1',
+  rows='''vrrm_V|2|//20|1|repetitive and working peak, DC blocking
+if_avg_A|2|//0.5|1|average rectified at rated VR, lead 90 C
+ifsm_A|2|//5.5|1|60 Hz half wave at rated load
+tj_max_C|2|-65//125|1|operating junction
+dv_dt_V_us|2|//1000|1|rated VR
+theta_K_W|2|/150/|1|junction to lead
+theta_ja_K_W|2|/206/|1|1 x 0.5 inch of pad on each lead
+vf_V|2|//0.385|1|IF 0.5 A, 25 C'''+PULSE+'''
+vf_0A1_V|2|//0.300|1|IF 0.1 A, 25 C'''+PULSE+'''
+vf_100C_V|2|//0.330|1|IF 0.5 A, 100 C'''+PULSE+'''
+ir_uA|2|//250|1|VR 20 V, 25 C
+ir_10V_uA|2|//75|1|VR 10 V, 25 C
+ir_100C_uA|2|//8|1000|VR 20 V, 100 C (printed in mA)''',
+  vf=(3,'Figure 1.',[100,75,25,-25],1,(lin(.05,.5),log(.01,2.11))),ir=(3,'Figure 4.',[-25,25],1,(lin(0,25),log(.01,100))),ir2=(3,'Figure 2.',[75,100],1,(lin(0,25),log(100,1e4))),cj=(3,'Figure 3.',None),fit=(.05,.5),
+  what='20 V 0.5 A low-VF Schottky rectifier in SOD-123'),
+'MBR0530T1G':dict(file='mbr0530t1',revision='MBR0530T1/D, October 2024, Rev. 9',package=S425,
+  rows='''vrrm_V|2|//30|1|repetitive and working peak, DC blocking
+if_avg_A|2|//0.5|1|average rectified at rated VR, lead 100 C
+ifsm_A|2|//5.5|1|60 Hz half wave at rated load
+tj_max_C|2|-65//125|1|operating junction
+dv_dt_V_us|2|//1000|1|rated VR
+theta_K_W|2|/150/|1|junction to lead
+theta_ja_K_W|2|/206/|1|1 x 0.5 inch of pad on each lead
+vf_V|2|//0.43|1|IF 0.5 A, 25 C'''+PULSE+'''
+vf_0A1_V|2|//0.375|1|IF 0.1 A, 25 C'''+PULSE+'''
+ir_uA|2|//130|1|VR 30 V, 25 C
+ir_15V_uA|2|//20|1|VR 15 V, 25 C''',
+  vf=(2,'Figure 1.',[125,75,25,-40],1,(lin(.15,.55),log(.01,3))),ir=(2,'Figure 2.',[25,75,125],1,(lin(0,40),('log!',.433,1e4))),cj=(3,'Figure 3.',None),fit=(.05,.5),
+  what='30 V 0.5 A Schottky rectifier in SOD-123'),
+'NSR0320MW2T1G':dict(file='nsr0320mw2t1',revision='NSR0320MW2T1/D, April 2022, Rev. 8',package=S477,model='nsr0320mw2t1',
+  rows='''vrrm_V|1|//23|1|peak reverse voltage
+vr_dc_V|1|//20|1|reverse voltage
+if_avg_A|1|//1|1|DC forward current; no average rating is given
+ifsm_A|1|//5|1|8.3 ms half sine
+tj_max_C|1|-55//125|1|junction
+theta_K_W|1|/322/|1|junction to lead, 175 mm2 of 1 oz copper
+theta_ja_K_W|1|/500/|1|175 mm2 of 1 oz copper
+cj_pF|2|/25/29|1|total capacitance, VR 5 V, 1 MHz
+ir_uA|2|/10/50|1|VR 15 V, 25 C
+ir_85C_uA|2|/450/|1|VR 15 V, 85 C
+vf_V|2|/0.45/0.50|1|IF 900 mA, 25 C
+vf_100mA_V|2|/0.30/0.35|1|IF 100 mA, 25 C
+vf_10mA_V|2|/0.24/0.27|1|IF 10 mA, 25 C''',
+  vf=(2,'Figure 1.',[150,85,25,-45,-55],1e-3,(lin(0,.6),log(1,1000))),ir=(2,'Figure 2.',[25,85,125],1,None),cj=(2,'Figure 3.',None),fit=(.1,.9),ambient='TA',
+  what='20 V 1 A low-VF Schottky diode in SOD-323',notes=['Figure 2 also draws 150 C, but it leaves the figure at 4 V and is not recorded.']),
+'BAT54LT1G':bat('bat54lt1','BAT54LT1/D, November 2024, Rev. 18','30 V 200 mA Schottky diode in SOT-23',sot23('A (anode)','not connected','K (cathode)'),'0.2','',[25,85,125,150]),
+'BAT54SLT1G':bat('bat54slt1','BAT54SLT1/D, May 2021, Rev. 18','30 V 200 mA dual series Schottky diode in SOT-23',sot23('A1 (anode of diode 1)','K2 (cathode of diode 2)','K1 A2 (cathode of diode 1, anode of diode 2)'),'0.15','',[25,55,85,125,150]),
+'BAT54CLT1G':bat('bat54clt1','BAT54CLT1/D, October 2024, Rev. 13','30 V 200 mA dual common-cathode Schottky diode in SOT-23',sot23('A1 (anode 1)','A2 (anode 2)','K (common cathode)'),'0.5',
+  'theta_K_W|1|/508/|1|junction to ambient, note 1 (minimum pad); no junction-to-lead value\ntheta_ja_K_W|1|/311/|1|junction to ambient, FR-4 with a 1 x 1 inch pad',[25,85,125,150]),
+'BAT54ALT1G':bat('bat54alt1','BAT54ALT1/D, November 2024, Rev. 16','30 V 200 mA dual common-anode Schottky diode in SOT-23',sot23('K1 (cathode 1)','K2 (cathode 2)','A (common anode)'),'0.2','',[25,85,125,150]),
+'BAV99LT1G':dict(file='bav99lt1',revision='BAV99LT1/D, September 2026, Rev. 14',model='bav99lt1',package=sot23('A1 (anode of diode 1)','K2 (cathode of diode 2)','K1 A2 (cathode of diode 1, anode of diode 2)'),
+  rows='''vrrm_V|1|//100|1|repetitive peak
+if_avg_A|1|//215|0.001|DC forward current; used here because the sheet's average rating is higher than it
+if_avg_20ms_A|1|//715|0.001|average rectified over any 20 ms, FR-5 board, as printed
+ifrm_A|1|//450|0.001|repetitive peak
+ifsm_A|1|//0.5|1|1 s
+ifsm_1ms_A|1|//1.0|1|1 ms
+ifsm_1us_A|1|//2.0|1|1 us
+pd_W|1|//225|0.001|FR-5 board, TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-65//150|1|junction and storage
+theta_K_W|1|//556|1|junction to ambient, FR-5 board; no junction-to-lead value
+theta_ja_K_W|1|//417|1|junction to ambient, alumina
+v_br_V|2|100//|1|I 100 uA
+ir_uA|2|//1.0|1|VR 100 V, 25 C
+ir_70V_150C_uA|2|//50|1|VR 70 V, 150 C
+ir_25V_150C_uA|2|//30|1|VR 25 V, 150 C
+cj_pF|2|//1.5|1|VR 0 V, 1 MHz
+vf_V|2|//1250|0.001|IF 150 mA, 25 C
+vf_50mA_V|2|//1000|0.001|IF 50 mA, 25 C
+vf_10mA_V|2|//855|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//715|0.001|IF 1 mA, 25 C
+trr_ns|2|//6.0|1|IF = IR = 10 mA, to 1 mA, 100 ohm
+vfr_V|2|//1.75|1|forward recovery, IF 10 mA, tr 20 ns''',
+  vf=(2,'Figure 1.',[150,125,85,55,25,-40,-55],1e-3,None),ir=(2,'Figure 2.',[25,55,85,125,150],1,None),cj=(2,'Figure 3.',None),fit=(.01,.1),ambient='TA',what='100 V 215 mA dual series switching diode in SOT-23'),
+'BAS16LT1G':dict(file='bas16lt1',revision='BAS16LT1/D, September 2026, Rev. 16',model='bas16',package=sot23('A (anode)','not connected','K (cathode)'),
+  rows='''vrrm_V|1|//100|1|continuous reverse voltage; no separate repetitive rating
+if_avg_A|1|//200|0.001|peak forward current as rated; no average rating is given
+ifrm_A|1|//1.0|1|200 ns pulses at 40 kHz
+ifsm_A|1|//1.8|1|10 ms square wave
+ifsm_1ms_A|1|//3.0|1|1 ms square wave
+pd_W|1|//225|0.001|FR-5 board, TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-55//150|1|junction and storage
+theta_K_W|1|//556|1|junction to ambient, FR-5 board; no junction-to-lead value
+theta_ja_K_W|1|//417|1|junction to ambient, alumina
+v_br_V|2|100//|1|I 100 uA
+ir_uA|2|//1.0|1|VR 100 V, 25 C
+ir_75V_150C_uA|2|//50|1|VR 75 V, 150 C
+cj_pF|2|//2.0|1|VR 0 V, 1 MHz
+vf_V|2|//1250|0.001|IF 150 mA, 25 C
+vf_50mA_V|2|//1000|0.001|IF 50 mA, 25 C
+vf_10mA_V|2|//855|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//715|0.001|IF 1 mA, 25 C
+trr_ns|2|//6.0|1|IF = IR = 10 mA, 50 ohm
+qrr_nC|2|//45|0.001|stored charge, IF 10 mA to VR 5 V, 500 ohm (printed in pC)
+vfr_V|2|//1.75|1|forward recovery, IF 10 mA, tr 20 ns''',
+  vf=(3,'Figure 2.',[150,125,85,55,25,-40,-55],1e-3,None),ir=(3,'Figure 3.',[25,55,85,125,150],1,(lin(0,70),log(.001,10))),cj=(3,'Figure 4.',None),fit=(.01,.1),ambient='TA',what='100 V 200 mA switching diode in SOT-23'),
+'1N4148WS':dict(file='1n4148ws',revision='1N4148WS/D, November 2024, Rev. 4',package=S477AB,
+  rows='''vrrm_V|1|//75|1|repetitive peak
+vrsm_V|1|//100|1|non-repetitive peak
+if_avg_A|1|//150|0.001|continuous forward current IO
+ifrm_A|1|//300|0.001|repetitive peak
+ifsm_A|1|//1.0|1|1 s
+ifsm_1us_A|1|//4.0|1|1 us
+pd_W|1|//200|0.001|TC 25 C
+tj_max_C|1|//150|1|operating junction
+theta_K_W|1|//500|1|junction to ambient, minimum land pad; no junction-to-lead value
+theta_ja_K_W|1|//500|1|junction to ambient, minimum land pad
+v_br_V|1|100//|1|IR 100 uA
+ir_uA|1|//5|1|VR 75 V, 25 C
+ir_20V_uA|1|//25|0.001|VR 20 V, 25 C (printed in nA)
+vf_V|1|//1|1|IF 10 mA, 25 C
+cj_pF|1|//4|1|VR 0 V, 1 MHz
+trr_ns|1|//4|1|IF 10 mA, IR 60 mA, to 1 mA, 100 ohm''',
+  vf=(2,'Figure 2.',[150,85,25,-40],1e-3,None),swapped=True,ir=(2,'Figure 4.',[-40,25,150],1e-3,(lin(10,100),('log!',.1,1e5))),cj=(2,'Figure 1.',None),fit=(.01,.1),ambient='TA',what='75 V 150 mA switching diode in SOD-323FL'),
+'1N914':dict(file='1n914',revision='1N914/D, September 2024, Rev. 6 (1N91x, 1N4x48, FDLL914, FDLL4x48)',package=DO35,model='1n914',
+  rows='''vrrm_V|2|//100|1|repetitive
+if_avg_A|2|//200|0.001|average rectified; falls from 25 C to about 33 mA at 150 C ambient (Figure 9)
+if_dc_A|2|//300|0.001|DC forward current
+ifrm_A|2|//400|0.001|recurrent peak
+ifsm_A|2|//1.0|1|1 s
+ifsm_1us_A|2|//4.0|1|1 us
+pd_W|2|//500|0.001|TA 25 C
+tj_max_C|2|-55//175|1|operating junction
+theta_K_W|2|//300|1|junction to ambient; no junction-to-lead value
+theta_ja_K_W|2|//300|1|junction to ambient
+v_br_V|2|100//|1|IR 100 uA
+ir_uA|2|//5.0|1|VR 75 V, 25 C
+ir_20V_uA|2|//0.025|1|VR 20 V, 25 C
+ir_20V_150C_uA|2|//50|1|VR 20 V, 150 C
+vf_V|2|//1.0|1|IF 10 mA, 25 C
+cj_pF|2|//4.0|1|VR 0 V, 1 MHz
+trr_ns|2|//4.0|1|IF 10 mA, VR 6 V, to 1 mA, 100 ohm''',
+  vf=(3,'Figure 6.',[65,25,-40],1e-3,None),vscale=1e-3,swapped=True,vf_high=(3,'Figure 5.'),ir=(3,'Figure 2.',[25],1e-3,None),cj=(4,'Figure 7.',None),fit=(.01,.1),ambient='TA',
+  parts={'1N914':{},'1N4148':{}},what='100 V 200 mA switching diode, DO-35',notes=['The sheet covers 1N914 and 1N4148 with the same limits and one set of curves; they differ in name only here.','The figures give leakage at 25 C only; the sheet\'s rule is that it doubles every 10 C.']),
+}
+PARTS = {}
+for _name,_f in SHEETS.items():
+    for _mpn,_c in _f.get('parts',{_name:_f.get('columns',{})}).items():
+        PARTS[_mpn] = (_f,_c)
+
+
+def figure(pdf,spec,strokes=None):
+    page,caption,ends = spec
+    rx = re.escape(caption)
+    hits = [g for g in figvec.figures(str(pdf),page,tol=.006,ends={rx:ends} if ends else None,strokes=strokes) if re.search(rx,g['title'])]
+    if len(hits)!=1 or 'limits' not in hits[0]:
+        raise ValueError(f'p. {page} {caption}: {[(g["title"][:40],g.get("error")) for g in hits]}')
+    fig = hits[0]
+    return fig,(figcurves.chains(fig) if strokes else figcurves.curves(fig,.25))
+
+
+def ordered(curves,temps,what,x_for=None):
+    """{temperature: curve} for curves listed in ascending value of x (at a common y) or of y (at a common x)."""
+    if len(curves)!=len(temps):
+        raise ValueError(f'{what}: {len(curves)} curves, {len(temps)} expected')
+    if x_for:                       # forward: voltage at the lowest current every curve reaches
+        at = max(min(p[1] for p in c) for c in curves)*1.05
+        key = lambda c:figcurves.crossing(c,at)
+    else:
+        at = max(c[0][0] for c in curves)
+        key = lambda c:figcurves.value(c,at)
+    return dict(zip(temps,sorted(curves,key=key)))
+
+
+def smooth(points,fig,most=40):
+    return [[sig(x),sig(y)] for x,y in figcurves.thin(points,fig,most=most)[0]]
+
+
+def record(mpn,cache):
+    f,col = PARTS[mpn]
+    pdf = cache/'onsemi'/(f['file']+'.pdf')
+    p = declared(pdf,re.sub(r'\{(\w+)\}',lambda m:col[m[1]],f['rows'].strip()))
+    for k,v in p.items():
+        v['loc'] = re.match(r'p\. \d+',v['loc'])[0]+(' Maximum ratings' if k[:3] in ('vrr','vrs','if_','ifs','ifr','tj_','dv_','pd_','vr_') else ' Thermal characteristics' if k.startswith('theta') else ' Electrical characteristics')
+    C,notes,amb = {},[],f.get('ambient','TJ')
+    vr = p['vrrm_V']['max']
+    how = 'line vertices read from the PDF vectors, axes from the grid; '
+    def put(key,x,y,points,t,cap,page,unc):
+        points = [q for i,q in enumerate(points) if not i or q[0]>max(r[0] for r in points[:i])]
+        C[key] = dict(x=x,y=y,points=points,cond=f'{amb} {t:g} C, typical',method='digitized',src='ds',loc=f'p. {page} {cap.rstrip(".")}',uncertainty=how+unc)
+    # forward
+    page,cap,temps,k,ends = f['vf']
+    fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
+    vs = f.get('vscale',1)
+    if f.get('swapped'):
+        at = max(c[0][0] for c in cs)
+        if len(cs)!=len(temps):
+            raise ValueError(f'{cap}: {len(cs)} curves')
+        fwd = dict(zip(temps,sorted(cs,key=lambda c:figcurves.value(c,at))))
+        fwd = {t:[(i*k,v*vs) for i,v in figcurves.thin(c,fig,most=40)[0]] for t,c in fwd.items()}
+    else:
+        fwd = {t:[(i*k,v) for v,i in figcurves.thin(c,fig,most=40)[0]] for t,c in ordered(cs,temps,cap,True).items()}
+    if 'cut' in f:
+        fwd = {t:[q for q in c if q[0]<=f['cut']] for t,c in fwd.items()}
+    if 'vf_high' in f:              # the 25 C curve to high current is a figure of its own
+        page5,cap5 = f['vf_high']
+        g,(c,) = figure(pdf,(page5,cap5,None))
+        top = [(i*k,v) for i,v in figcurves.thin(c,g,most=30)[0]]
+        fwd[25] = [q for q in fwd[25] if q[0]<top[0][0]]+top
+    for t,c in fwd.items():
+        put('vf_vs_if'+TAG(t),'if_A','vf_V',[[sig(i),sig(v)] for i,v in c],t,cap+(' and '+f['vf_high'][1] if t==25 and 'vf_high' in f else ''),page,'about +/- 5 mV')
+    def vf(t,i):
+        a = np.array(fwd[t])
+        return float(np.interp(math.log(i),np.log(a[:,0]),a[:,1])) if a[0,0]<=i<=a[-1,0]*1.001 else None
+    # reverse
+    for name in ('ir','ir2'):
+        if name not in f:
+            continue
+        page,cap,temps,k,ends = f[name]
+        fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
+        if f['file'] in ('1n5817','1n5820'):        # three parts in one figure, told apart by where they end
+            cs = [c for c in join(cs) if abs(c[-1][0]-vr)<(4.5 if vr<40 else 2)]
+        for t,c in ordered(cs,temps,cap).items():
+            pts = [(x*vr/100 if f.get('percent') else x,y*k) for x,y in c]
+            above = pts[0][0]>vr         # 1N4001: the shared figure starts just above its rating
+            if above:
+                pts = pts[:2]
+            elif pts[-1][0]>vr*1.003:
+                y = figcurves.value([(x,math.log(y)) for x,y in pts],vr)
+                pts = [q for q in pts if q[0]<vr]+[(vr,math.exp(y))]
+            put('ir_vs_vr'+TAG(t),'vr_V','ir_uA',[[sig(x),sig(y)] for x,y in figcurves.thin(pts,dict(x='linear',y='log',limits=(0,vr,pts[0][1]/2,pts[-1][1]*2)),most=20)[0]],t,cap,page,'about +/- 5 %')
+            if above:
+                C['ir_vs_vr'+TAG(t)]['cond'] += f'; the figure starts at {pts[0][0]:.3g} V, above this part\'s {vr:g} V rating'
+            if f.get('percent'):
+                C['ir_vs_vr'+TAG(t)]['cond'] += f'; x converted from percent of rated VRRM, {vr:g} V'
+    # capacitance
+    page,cap,ends = f['cj']
+    fig,cs = figure(pdf,(page,cap,ends),f.get('strokes'))
+    if f['file'] in ('1n5817','1n5820'):
+        cs = [c for c in cs if abs(c[-1][0]/vr-1)<.05]
+    c, = cs
+    cj = [[sig(max(x,0)),sig(y)] for x,y in figcurves.thin(c,fig,most=30)[0] if x<=vr*1.01]
+    put('cj_vs_vr','vr_V','cj_pF',cj,25,cap,page,'about +/- 2 %')
+    C['cj_vs_vr']['cond'] += ', 1 MHz'
+    xs,ys = np.array(cj).T
+    if 'cj_pF' not in p:
+        p['cj_pF'] = dict(typ=sig(float(np.interp(4,xs,ys)),3),cond='VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value',src='ds',loc=C['cj_vs_vr']['loc'],method='digitized',uncertainty='+/- 3 %')
+    g = np.linspace(0,xs[-1],4000)
+    charge = lambda y:float(((y[1:]+y[:-1])/2*np.diff(g)).sum())
+    q = charge(np.interp(g,xs,ys))/1e3
+    p['qc_nC'] = dict(typ=sig(q,3),cond=f'junction charge, integral of the typical capacitance curve from 0 to {xs[-1]:.3g} V'+('' if xs[0]<.2 else f', held constant below {xs[0]:g} V'),src='ds',loc=C['cj_vs_vr']['loc'],method='computed')
+    if 'surge' in f:
+        page,cap,ends = f['surge']
+        fig,(c,) = figure(pdf,(page,cap,ends))
+        C['ifsm_vs_cycles'] = dict(x='cycles_count',y='ifsm_A',points=smooth(c,fig,12),cond='8.3 ms half sine, 60 Hz',method='digitized',src='ds',loc=f'p. {page} {cap.rstrip(".")}',uncertainty=how+'about +/- 2 %')
+    # the straight-line forward model the converter solver wants
+    lo,hi = f['fit']
+    hot = max((t for t in fwd if 25<t<=125),default=max(t for t in fwd if t>=25))
+    for t in sorted({25,hot}):
+        end = min(hi,fwd[t][-1][0])
+        i = np.linspace(max(lo,fwd[t][0][0]),end,12)
+        y = [vf(t,x) for x in i]
+        if None in y:
+            raise ValueError(f'forward curve at {t} C does not cover {lo}-{hi} A')
+        rd,v0 = np.polyfit(i,y,1)
+        miss = float(np.abs(v0+rd*i-np.array(y)).max())*1e3
+        for key,val,what in (('vf_knee_fit'+TAG(t)+'_V',v0,'V0'),('rd_fit'+TAG(t)+'_ohm',rd,'Rd')):
+            p[key] = dict(typ=sig(val),cond=f'{what} of the least-squares line VF = V0 + Rd*IF, {amb} {t} C typical, max residual {miss:.1f} mV',src='ds',loc=f'fit to curves.vf_vs_if{TAG(t)} over {sig(i[0],3):g}-{sig(end,3):g} A',method='fit')
+    # curve against table
+    def rated(cond,unit):
+        m = re.search(unit+r' ([\d.]+) (m?)[AV]\b',cond)
+        return float(m[1])*(1e-3 if m[2] else 1) if m else vr if 'rated VR' in cond else None
+    for key,row in list(p.items()):
+        t = re.search(r'\b(-?\d+) C\b',row.get('cond',''))
+        t = int(t[1]) if t else 25
+        got = None
+        if re.match(r'vf_(?!knee)',key) and t in fwd:
+            got = vf(t,rated(row['cond'],'IF'))
+        elif re.match(r'ir_',key) and 'ir_vs_vr'+TAG(t) in C:
+            a = np.array(C['ir_vs_vr'+TAG(t)]['points'])
+            v = rated(row['cond'],'VR')
+            got = float(np.exp(np.interp(v,a[:,0],np.log(a[:,1])))) if a[0,0]<=v<=a[-1,0]*1.03 else None
+        elif key=='cj_pF' and row.get('method')!='digitized':
+            v = rated(row['cond'],'VR')
+            got = float(np.interp(v,xs,ys))
+        if got is None:
+            continue
+        if 'typ' in row and abs(got/row['typ']-1)>(.1 if key[:2]!='ir' else .3):
+            notes.append(f'{key}: the typical curve reads {sig(got,3):g}, the table {row["typ"]:g} typical ({got/row["typ"]-1:+.0%}). Both are kept.')
+        if 'max' in row and got>row['max']*1.02:
+            notes.append(f'{key}: the typical curve reads {sig(got,3):g}, above the table maximum of {row["max"]:g}.')
+    if 'shared' in f:
+        notes.append(f'Forward curves: {f["shared"]}, while their limits differ; the vf rows are this part\'s own.')
+    date = lambda path:datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+    source = lambda i,kind,url,rev,path:dict(id=i,kind=kind,url=url,revision=rev,retrieved=date(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf",f['revision'],pdf)]
+    models,gaps = [],[]
+    lib = col.get('model',f.get('model'))
+    if lib:
+        path = cache/'onsemi'/(lib+'.lib')
+        cards = spicediode.read(path.read_text(errors='replace'))
+        (name,card), = cards.items()
+        url = f'https://www.onsemi.com/download/models/lib/{lib}.lib'
+        sources.append(source('model','model',url,f'onsemi PSpice library, .model {name}, as served',path))
+        for key,arg,k in (('is_A','is',1),('n_ratio','n',1),('rs_ohm','rs',1),('cjo_pF','cjo',1e12),('tt_ns','tt',1e9)):
+            if card.get(arg):
+                rest = dict(is_A=('eg','xti','ikf','isr','nr','bv','ibv'),cjo_pF=('vj','m')).get(key,())
+                extra = ', '.join(f'{r.upper()} {card[r]:g}' for r in rest if r in card)
+                p['model_'+key] = dict(typ=sig(card[arg]*k,6),cond=f'.model {name}: {arg.upper()}'+(f' ({extra})' if extra else ''),src='model',loc=f'.model {name}',method='model')
+        said = []
+        for t in sorted({25,hot}):
+            pts = [[i,sig(spicediode.forward(cards,i,t))] for i,_ in C['vf_vs_if'+TAG(t)]['points']]
+            C['vf_vs_if_model'+TAG(t)] = dict(x='if_A',y='vf_V',points=pts,cond=f'TJ {t} C, maker\'s model by PSpice\'s diode equations',method='model',src='model',loc=f'.model {name}')
+            top = min(p['if_avg_A']['max'],hi,fwd[t][-1][0])
+            i,d = max(((i,m-v) for (i,v),(_,m) in zip(C['vf_vs_if'+TAG(t)]['points'],pts) if .02*top<=i<=2*top),key=lambda q:abs(q[1]))
+            if abs(d)>.06:
+                notes.append(f'The model misses the forward curve by {d*1e3:+.0f} mV at {t} C: use vf_vs_if{TAG(t)} at that temperature, not the model.')
+            said.append(f'VF at {t} C, {top:g} A: model {spicediode.forward(cards,top,t)*1e3:.0f} mV, curve {vf(t,top)*1e3:.0f} mV; largest gap from 2 % to 200 % of that current {d*1e3:+.0f} mV at {i:g} A')
+        pts = [[v,sig(spicediode.capacitance(cards,v)*1e12)] for v,_ in cj]
+        C['cj_vs_vr_model'] = dict(x='vr_V',y='cj_pF',points=pts,cond='depletion capacitance CJO/(1 + VR/VJ)^M of the maker\'s model',method='model',src='model',loc=f'.model {name}')
+        v,d = max(((v,m/c-1) for (v,c),(_,m) in zip(cj,pts)),key=lambda q:abs(q[1]))
+        qm = charge(np.array([spicediode.capacitance(cards,x)*1e12 for x in g]))/1e3
+        said.append(f'CJ up to {d:+.0%} off the curve (at {v:g} V); junction charge {sig(qm,3):g} nC against {p["qc_nC"]["typ"]:g} nC')
+        notes.append('Maker\'s model against the data sheet curves. '+'. '.join(said)+'.')
+        v,i = C['ir_vs_vr']['points'][-1]
+        leak = -spicediode.current(cards,-v)*1e6
+        if not .5<leak/i<2:
+            notes.append(f'The model leaks {sig(leak,2):g} uA at {v:g} V, 25 C against {i:g} uA on the curve: take leakage from ir_vs_vr, not from the model.')
+        if card.get('bv',1e9)<vr:
+            notes.append(f'The model breaks down at BV {card["bv"]:g} V, below the {vr:g} V rating: do not simulate it above {card["bv"]:g} V.')
+        differs = spicediode.ngspice_differs(cards)
+        if differs:
+            notes.append('Do not run the card unchanged in ngspice 41: it '+', '.join(differs)+'. The *_model curves here use the PSpice equations.')
+        models.append(dict(kind='spice',url=url,note=f'.model {name}; values in params model_*, evaluated curves *_model. Not committed.'))
+    else:
+        gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.'))
+    if 'qrr_nC' not in p:
+        gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve.'))
+    if 'theta_K_W' not in p:
+        gaps.append(dict(key='theta_K_W',reason='The sheet gives no thermal resistance, only 225 mW at 25 C ambient derated by 1.8 mW/C.' if mpn!='BAT54LT1G' else 'The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 1.6 mW/C.'))
+    if 'lands_mm' not in f['package']:
+        gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.'))
+    if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])<2:
+        gaps.append(dict(key='ir_vs_vr_hot',reason='Leakage is drawn at 25 C only; the hot limit is a table row.'))
+    gaps.append(dict(key='stock',reason='No distributor listing looked up.'))
+    row = p['vf_V']
+    summary = (f"{mpn}: {f['what'].format(**col)}; VF {row.get('typ',row['max']):g} V {'typ' if 'typ' in row else 'max'} ({row['cond'].split(',')[0]}), IR {p['ir_uA']['max']:g} uA max at 25 C, "
+        f"CJ {p['cj_pF'].get('typ',p['cj_pF'].get('max')):g} pF, {'maker SPICE model evaluated' if models else 'no SPICE model'}.")
+    package = {**{k:v for k,v in f['package'].items() if v is not None},'src':'ds'}
+    return dict(schema='haslam.part/1',mpn=mpn,manufacturer='onsemi',**{'class':'diode'},status='research record',summary=summary,
+        family='onsemi '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
+
+
+def join(curves):
+    """Curves still in two pieces: the end of one lies within reach of the start of the other."""
+    out = sorted(curves,key=lambda c:c[0][0])
+    k = 0
+    while k<len(out):
+        c = out[k]
+        for d in out[k+1:]:
+            if -6<d[0][0]-c[-1][0]<6 and abs(math.log(d[-1][1]/c[-1][1]))<.5 and d[0][0]>c[0][0]+15:
+                near = figcurves.value(c,d[0][0]) or c[-1][1]
+                if abs(math.log(d[0][1]/near))<.12:
+                    c.extend(q for q in d if q[0]>c[-1][0])
+                    out.remove(d)
+                    break
+        else:
+            k += 1
+    return out
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    a.add_argument('cache',type=Path)
+    a.add_argument('part',nargs='+',choices=[*PARTS,'all'])
+    a.add_argument('--out',type=Path,default=Path(__file__).parent/'parts/diode')
+    a = a.parse_args(argv)
+    bad = 0
+    for mpn in PARTS if 'all' in a.part else a.part:
+        try:
+            rec = record(mpn,a.cache)
+        except ValueError as e:
+            print(f'FAILED {mpn}: {e}')
+            bad += 1
+            continue
+        path = a.out/partlib.filename(mpn)
+        problems = partlib.check(rec,path)
+        if problems:
+            print(f'FAILED {mpn}: {problems}')
+            bad += 1
+            continue
+        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        print(rec['summary'])
+        for n in rec['notes']:
+            print('   -',n)
+    return bool(bad)
+
+
+if __name__=='__main__':
+    sys.exit(main())

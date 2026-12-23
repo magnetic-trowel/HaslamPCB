@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 
 FIT_TOL = 0.004     # largest label-to-grid residual accepted, fraction of the axis
-NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+]?\d+)?|[-–−]?\.\d+')
+NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
 
 
 def _paths(svg):
@@ -91,9 +91,10 @@ def _words(pdf,page):
 
 def _straight(l):
     xs,ys = [p[0] for p in l],[p[1] for p in l]
-    if max(ys)-min(ys)<0.05 and max(xs)-min(xs)>1:
+    slack = 0.5 if len(l)==2 and math.dist(*l)>100 else 0.05       # some sheets draw their grid tilted
+    if max(ys)-min(ys)<slack and max(xs)-min(xs)>1:
         return 'h'
-    if max(xs)-min(xs)<0.05 and max(ys)-min(ys)>1:
+    if max(xs)-min(xs)<slack and max(ys)-min(ys)>1:
         return 'v'
 
 
@@ -222,11 +223,35 @@ def _has_grid(items):
     return kinds.count('h')>=3 and kinds.count('v')>=3
 
 
-def figures(pdf,page,tol=FIT_TOL,crossing=False):
+def _declared(ends,labels,grid,lo,hi):
+    """An axis whose end values the caller read off the figure, in the form _axis returns, or None when
+    the printed labels or a logarithmic grid contradict it. The residual is that of the median grid line."""
+    kind,a,b = ends
+    loose,kind = kind.endswith('!'),kind.rstrip('!')       # 'log!': powers printed as 10 and a raised digit
+    fn,inv = (math.log10,lambda u:10**u) if kind=='log' else (lambda v:v,lambda u:u)
+    k = (fn(b)-fn(a))/(hi-lo)
+    to = lambda p:inv(fn(a)+k*(p-lo))
+    off = sorted(abs(lo+(fn(v)-fn(a))/k-p)/(hi-lo) for p,v in labels if kind!='log' or v>0)
+    if not loose and (len(off)>2 and off[len(off)//2]>0.03 or len(off)<3 and kind!='log'):
+        return None
+    if kind=='log':
+        lines = sorted(min(abs((fn(a)+k*(g-lo))%1-math.log10(m)) for m in (1,1.5,*range(2,11)))/abs(fn(b)-fn(a)) for g in grid)
+        tens = [lo+(e-fn(a))/k for e in range(math.ceil(min(fn(a),fn(b))-1e-9),math.floor(max(fn(a),fn(b))+1e-9)+1)]
+        drawn = len(tens)>2 and all(min(abs(g-t) for g in grid)<0.006*(hi-lo) for t in tens)
+        if lines[len(lines)//2]>0.006 and not drawn:
+            return None
+    return to,kind,lines[len(lines)//2] if kind=='log' else 0.
+
+
+def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None):
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
-    lines by the grid they touch from the start, for a sheet that draws a whole page under one transform."""
+    lines by the grid they touch from the start, for a sheet that draws a whole page under one transform.
+    ends = {caption regex: ((kind, left, right), (kind, bottom, top))} declares the axis ends of a figure
+    whose labels sit too far off their grid lines to be fitted; labels and grid still have to agree.
+    strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
+    that draws a curve as separate dashes (figcurves.chains joins them)."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
@@ -257,12 +282,21 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False):
         title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
         fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])
         ax,ay = _axis(lx,gx,x0,x1),_axis(ly,gy,y0,y1)
-        if not ax or not ay or max(ax[2],ay[2])>tol:
+        said = next((e for r,e in (ends or {}).items() if re.search(r,title)),None)
+        if said:
+            ax = _declared(said[0],lx,gx,x0,x1)
+            ay = _declared((said[1][0],said[1][2],said[1][1]),ly,gy,y0,y1)
+        if not ax or not ay or not said and max(ax[2],ay[2])>tol:
             fig['error'] = f'axes: x {ax and ax[1:]}, y {ay and ay[1:]}, labels {len(lx)}, {len(ly)}'
             out.append(fig)
             continue
         fig.update(x=ax[1],y=ay[1],residual=max(ax[2],ay[2]),limits=(ax[0](x0),ax[0](x1),ay[0](y1),ay[0](y0)))
         for col,w,l in items:
+            if strokes:
+                q = _clip(l,x0-.3,y0-.3,x1+.3,y1+.3) if w>=strokes else []
+                if len(q)>1 and not (_straight(l) and max(abs(l[-1][0]-l[0][0])/(x1-x0),abs(l[-1][1]-l[0][1])/(y1-y0))>.2):
+                    fig['traces'].append(dict(colour=col,width=round(w,2),points=[(ax[0](x),ay[0](y)) for x,y in q]))
+                continue
             if _straight(l):
                 n = abs(l[-1][0]-l[0][0])
                 if _straight(l)=='h' and 3<n<0.2*(x1-x0):
