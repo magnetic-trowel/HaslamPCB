@@ -97,7 +97,7 @@ def main(argv=None):
             BIPOLAR.add(r['mpn'])
         # designers draw a protector as a diode (D) or as a chip (U)
         for kind in {'controller':['chip'],'regulator':['chip'],'bjt':['mosfet'],'protection':['diode','chip']}.get(r['class'],[r['class']]):
-            stems[kind].append((stem(r['mpn']),r['mpn']))
+            stems[kind] += [(s,r['mpn']) for s in dict.fromkeys((stem(r['mpn']),plain(r['mpn'])))]
     projects,boards = defaultdict(set),defaultdict(set)
     names = defaultdict(lambda:defaultdict(int))
     for line in a.census.open():

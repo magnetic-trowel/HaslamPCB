@@ -332,7 +332,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
     lines by the grid they touch from the start, for a sheet that draws a whole page under one transform.
-    ends = {caption regex: ((kind, left, right), (kind, bottom, top))} declares the axis ends of a figure
+    ends = {caption regex or (page, x, y) inside the frame, in points: ((kind, left, right), (kind, bottom, top))} declares the axis ends of a figure
     whose labels sit too far off their grid lines to be fitted; labels and grid still have to agree.
     strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
     that draws a curve as separate dashes (figcurves.chains joins them).
@@ -376,7 +376,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
         title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
         fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])
         ax,ay = _axis(lx,gx,x0,x1),_axis(ly,gy,y0,y1)
-        said = next((e for r,e in (ends or {}).items() if re.search(r,title)),None)
+        said = next((e for r,e in (ends or {}).items() if (r[0]==page and x0<r[1]<x1 and y0<r[2]<y1 if isinstance(r,tuple) else re.search(r,title))),None)
         if said:
             ax = _declared(said[0],lx,gx,x0,x1)
             ay = _declared((said[1][0],said[1][2],said[1][1]),ly,gy,y0,y1)

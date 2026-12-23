@@ -10,7 +10,7 @@ Keys: parts library, partlib, part record, haslam.part/1, component data, datash
 - Fourth round, same branch: parts that the corpus boards name most, plus their families. `corpus_coverage.py` counts them; the share of (project, part name) pairs with a record went from 2 to 31 % for MOSFETs, 7 to 41 % for diodes, 59 to 86 % for capacitors, 1 to 4 % for inductors and 1 to 2 % for chips.
 - Fifth round, 2026-12-23, same branch: the class `regulator` with 132 linear regulators of 31 families, chosen by corpus frequency. Chip coverage went from 2 to 9 % of (project, part name) pairs.
 - Sixth round, 2026-12-23, same branch: the class `bjt` with 66 onsemi bipolar transistors, chosen by corpus frequency. Transistor coverage (MOSFET and bipolar together) went from 31 to 50 % of (project, part name) pairs.
-- Seventh round, 2026-12-23, same branch: the class `protection` with 148 ESD and surge protectors: Vishay SMAJ and SMBJ TVS diodes, and arrays and single-line parts of ST, TI, onsemi, Nexperia and ProTek. Coverage under the designator D went from 41 to 43 % of (project, part name) pairs; under U it stayed at 9 %.
+- Seventh round, 2026-12-23, same branch: the class `protection` with 148 ESD and surge protectors: Vishay SMAJ and SMBJ TVS diodes, and arrays and single-line parts of ST, TI, onsemi, Nexperia and ProTek. Coverage under the designator D went from 41 to 43 % of (project, part name) pairs; under U it stayed at 9 %. Also `DMG3402L-7`, `DMG3418L-7` and `SSM3J334R,LF`, and the bipolar `SS8050`, `S8050` (JSCJ) and `DMMT5401-7-F`; transistor coverage is 53 %. `corpus_coverage.py` now also matches full order codes (`DMG3415U-7`), which it had missed.
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -93,7 +93,7 @@ Generators (each reads cached downloads and refuses a part whose figures and tab
 | `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
-| `partgen_bjt.py` | onsemi bipolar transistors from data-sheet tables, vector figures and the maker's models |
+| `partgen_bjt.py` | bipolar transistors of onsemi, JSCJ and Diodes Incorporated from data-sheet tables, vector figures and the maker's models |
 | `partgen_protection.py` | ESD and surge protectors of Vishay, ST, TI, onsemi, Nexperia and ProTek from data-sheet tables and vector figures |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 
@@ -192,6 +192,7 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 
 ### Bipolar transistors
 
+- `SS8050` and `S8050` are generic type numbers; the records hold JSCJ's limits (1.5 A and 0.5 A). Other makers' parts of the same name differ in current, pinout and package.
 - A sheet gives hFE at several currents: `hfe_ratio` is the row with the main limits, `hfe_at_A` its current, and `hfe_vs_ic` the shape. Where a sheet prints normalized gain (27 records), `hfe_vs_ic` is a gap and `hfe_normalized_vs_ic` a fraction: multiply it by the table value at the current where it is 1.
 - VCE(sat) holds only at its `vce_sat_beta_ratio` (IC/IB, usually 10 or 20). A base drive sized from hFE instead does not saturate the transistor.
 - Storage and fall time are a gap where the sheet prints none (45 of 66 records, among them every BC8xx and TIP12x).

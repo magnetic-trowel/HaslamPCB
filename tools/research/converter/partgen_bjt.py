@@ -119,11 +119,11 @@ icbo_150C_uA|2|//5.0|1|VCB 20 V, 150 C
 
 # figures: quantity, page, place, condition, names top to bottom at `at`, at, axis ends, options.
 # hFE and VCE(sat) fall in the order hot, 25 C, cold unless said; VBE rises.
-def fig(what,page,place,cond,at=None,ends=None,names=None,x=1e-3,start=None,wide=None,label=None,**how):
+def fig(what,page,place,cond,at=None,ends=None,names=None,x=1e-3,start=None,wide=None,label=None,y=1,swap=False,**how):
     base = {'hfe':'hfe_vs_ic','norm':'hfe_normalized_vs_ic','vces':'vce_sat_vs_ic','vbes':'vbe_sat_vs_ic','vbeon':'vbe_on_vs_ic','ft':'ft_vs_ic'}.get(what)
     if names is None:
         names = {'ft':['ft_vs_ic'],'cap':['cib_vs_veb','cob_vs_vcb']}.get(what) or [base+t for t in (('_m55C','','_150C') if what[:3]=='vbe' else ('_150C','','_m55C'))]
-    return dict(what=what,page=page,place=place,cond=cond,names=names,at=at,ends=ends,x=1 if what=='cap' else x,start=start,wide=wide,label=label,how=how)
+    return dict(what=what,page=page,place=place,cond=cond,names=names,at=at,ends=ends,x=1 if what=='cap' else x,start=start,wide=wide,label=label,y=y,swap=swap,how=how)
 def on(base,*temps):
     return [base+t if t is not None else None for t in temps]
 ON3 = ['vbe_sat_vs_ic','vbe_on_vs_ic','vce_sat_vs_ic']
@@ -159,6 +159,36 @@ H0 = dict(A='90',B='150',C='270')
 OBSOLETE = 'onsemi marks this data sheet obsolete. Another maker\'s part of the same type number has its own limits.'
 NORMAL = 'The gain figure is normalized: multiply hfe_normalized_vs_ic by the gain at its reference current.'
 GAIN = 'The sheet draws the gain normalized to its value at a reference current only (hfe_normalized_vs_ic).'
+
+JSCJ23 = dict(name='SOT-23 (JSCJ)',body_mm=[2.9,1.3,1.0],pins={'1':'B','2':'E','3':'C'},lands_mm=[[1,-.95,1.01,.6,.8],[2,.95,1.01,.6,.8],[3,0,-1.01,.6,.8]],
+    loc='p. 3 "SOT-23 Suggested Pad Layout": pads 0.6 x 0.8 mm, 1.9 mm apart, 2.02 mm between the rows. Body middles',note='Top view, y down, origin at the pattern centre.')
+SOT26 = dict(name='SOT26 (SC74R, Diodes Incorporated)',body_mm=[3.0,1.6,1.1],pins={'1':'C1 (collector of transistor 1)','2':'B1 (base of transistor 1)','3':'B2 (base of transistor 2)','4':'C2 (collector of transistor 2)','5':'E2 (emitter of transistor 2)','6':'E1 (emitter of transistor 1)'},
+    lands_mm=[[n,x*.95,y*1.2,.55,.8] for n,x,y in ((1,-1,1),(2,0,1),(3,1,1),(4,1,-1),(5,0,-1),(6,-1,-1))],
+    loc='p. 4 "Suggested Pad Layout": X 0.55, Y 0.80, C1 0.95 pitch, C 2.40 between the rows. Pins counted from the dot of the pin-out drawing on p. 1. Body typical',
+    note='Top view, y down, origin at the pattern centre. Two transistors: every rating and curve in this record is for one of them unless its condition says package.')
+JSCJ = '''vceo_max_V|1|//25|1|collector to emitter, base open
+vcbo_max_V|1|//40|1|collector to base
+vebo_max_V|1|//5|1|emitter to base
+ic_max_A|1|//{ic}|{k}|continuous
+pd_W|1|//300|0.001|TA 25 C
+tj_max_C|1|-55//150|1|junction and storage
+theta_ja_K_W|1|//417|1|junction to ambient
+hfe_ratio|1|120//400|1|IC {i1} mA, VCE 1 V
+hfe_{i2}mA_ratio|1|{h2}//|1|IC {i2} mA, VCE 1 V
+vce_sat_V|1|//{vs}|1|IC {i2} mA, IB {ib} mA
+vbe_sat_V|1|//1.2|1|IC {i2} mA, IB {ib} mA
+ft_MHz|1|{ft}|1|{ftc}
+icbo_nA|1|//0.1|1000|VCB 40 V
+iebo_nA|1|//0.1|1000|VEB 5 V
+'''
+NOSW = dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',cob_pF='Not in the table; typical curve in cob_vs_vcb.',cib_pF='Not in the table; typical curve in cib_vs_veb.')
+RANKS = 'Sold in gain ranks at the current of hfe_ratio: L 120-200, H 200-350, J 300-400, as printed. The MPN here is the type number; the order code adds the rank.'
+def jscj(ic,ends,lift,temp='_100C'):
+    n = lambda b:on(b,temp,'')
+    e = (lambda *q:q) if ends else (lambda *q:None)
+    return [fig('hfe',2,1,ONV(1),3,e(log(1,ic),log(10,1000)),n('hfe_vs_ic'),label='h_FE - I_C'),fig('vces',2,2,SAT,200,e(log(1,ic),log(1,1000)),n('vce_sat_vs_ic'),y=1e-3,label='V_CEsat - I_C'),
+        fig('vbes',2,3,SAT,10,e(log(1,ic),lin(.2,1.2)),on('vbe_sat_vs_ic','',temp),label='V_BEsat - I_C'),
+        fig('vbeon',2,4,ONV(1),.6,e(lin(.2,1.2),log(1,ic)),n('vbe_on_vs_ic'),swap=True,label='I_C - V_BE'),fig('cap',2,5,'1 MHz',.5,e(log(.1,20),log(1,200)),label='C_ob / C_ib - V_CB / V_EB',**lift)]
 
 SHEETS = [
 dict(file='mmbt3904lt1',revision='MMBT3904LT1/D, Rev. 15',package=SOT23,what='40 V 200 mA NPN switching transistor in SOT-23',
@@ -361,6 +391,32 @@ r_base_emitter_2_ohm|3|/120/|1|about; base to emitter of the output transistor (
     {q:'Drawn only (Figure 4, typical, IC/IB 250, VCC 30 V), not specified.' for q in ('storage_time_ns','fall_time_ns')},
   notes=['Darlington: hFE is the product of two transistors and VCE(sat) includes one VBE, so it cannot fall below about 0.7 V.','A diode from emitter to collector is part of the chip (Figure 1); its rating is not specified.'],
   parts={n:dict(vceo=v,cob=c,**({'model':'tip120'} if n=='TIP120' else {})) for n,v in ns}) for pol,k,c,caps,ns in (('N',0,'200',[None,'cob_vs_vcb',None,'cib_vs_veb'],(('TIP120','60'),('TIP121','80'),('TIP122','100'))),('P',1,'300',['cob_vs_vcb',None,'cib_vs_veb',None],(('TIP125','60'),('TIP126','80'),('TIP127','100'))))]]
+SHEETS += [
+dict(maker='JSCJ',file='C2150',revision='Rev. 2.1',package=JSCJ23,what='25 V 1.5 A NPN transistor in SOT-23',rows=JSCJ,figs=jscj(1500,True,{}),gaps=NOSW,notes=[RANKS],
+  parts={'SS8050':dict(ic='1.5',k='1',i1='100',i2='800',ib='80',h2='40',vs='0.5',ft='100//',ftc='IC 50 mA, VCE 10 V, f 30 MHz')}),
+dict(maker='JSCJ',file='C2146',revision='Rev. 2.0',package=JSCJ23,what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ,figs=jscj(500,False,{}),gaps=NOSW,notes=[RANKS],
+  parts={'S8050':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='50',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
+dict(maker='Diodes Incorporated',file='C154733',revision='DS30437 Rev. 7 - 2, July 2017',package=SOT26,polarity='P',what='150 V 200 mA matched dual PNP transistor in SOT26',rows='''vceo_max_V|2|//150|1|collector to emitter, base open
+vcbo_max_V|2|//160|1|collector to base
+vebo_max_V|2|//5.0|1|emitter to base
+ic_max_A|2|//200|0.001|continuous
+pd_W|2|//300|0.001|package, both transistors; FR-4 board, TA 25 C
+tj_max_C|2|-55//150|1|operating and storage
+theta_ja_K_W|2|//417|1|package, both transistors
+hfe_ratio|2|60//240|1|IC 10 mA, VCE 5 V
+hfe_1mA_ratio|2|50//|1|IC 1 mA, VCE 5 V
+hfe_50mA_ratio|2|50//|1|IC 50 mA, VCE 5 V
+vce_sat_V|2|//0.2|1|IC 10 mA, IB 1 mA
+vce_sat_50mA_V|2|//0.5|1|IC 50 mA, IB 5 mA
+vbe_sat_V|2|//1|1|IC 10 mA, IB 1 mA
+ft_MHz|2|100//300|1|IC 10 mA, VCE 10 V, f 100 MHz
+cob_pF|2|//6|1|VCB 10 V, IE 0, 1 MHz
+match_pct|2|/1/2|1|hFE, VCE(sat) and VBE(sat) of the two transistors, IC 10 mA, VCE 5 V (note 8)
+''',
+  figs=[fig('vbeon',3,3,ONV(5),1,(loose(.1,100),('linear!',.1,1.0)),label='Fig. 4',names=on('vbe_on_vs_ic','_m50C','','_150C'),crossing=True,ribbons=True),
+    fig('ft',3,4,'VCE 10 V',2,(loose(1,100),loose(1,1000)),label='Fig. 5',crossing=True,ribbons=True)],
+  gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',cib_pF='Not in the sheet.',cob_vs_vcb='The sheet has no capacitance figure.',hfe_vs_ic='Fig. 2 draws three curves that cross near 100 mA in pieces that cannot be told apart; at 25 C it reads about 146 to 148 from 1 to 11 mA.',vce_sat_vs_ic='Fig. 3 draws three crossing curves whose labels do not say which is which; not taken over.'),
+  parts={'DMMT5401-7-F':{}})]
 PARTS = {mpn:(s,col) for s in SHEETS for mpn,col in s['parts'].items()}
 UNIT = {'hfe':('ic_A','hfe_ratio'),'norm':('ic_A','hfe_normalized_ratio'),'vce':('ic_A','vce_V'),'vbe':('ic_A','vbe_V'),'ft_':('ic_A','ft_MHz'),'cob':('vcb_V','c_pF'),'cib':('veb_V','c_pF')}
 FIGURES = {}
@@ -375,15 +431,17 @@ def drawn(pdf,f):
     g = figs[f['place']] if f['place']<len(figs) else {'title':'','error':f'only {len(figs)} figures'}
     if 'limits' not in g:
         raise ValueError(f"p. {f['page']} figure {f['place']} ({g['title'][:40]}): {g['error']}")
-    cs = figcurves.curves(g)
+    cs = figcurves.chains(g,lap=.03) if f['how'].get('ribbons') else figcurves.curves(g)     # ribbons: drawn as filled outlines
     at = f['at'] if f['at'] is not None else max(c[0][0] for c in cs)
     here = sorted((c for c in cs if c[0][0]<=at<=c[-1][0]),key=lambda c:-abs(figcurves.value(c,at)))
     if len(here)!=len(f['names']):
         raise ValueError(f"p. {f['page']} figure {f['place']}: {len(here)} curves at {at:g}, {len(f['names'])} named; they start at {[round(c[0][0],5) for c in cs]}")
     if f['names']==['cib_vs_veb','cob_vs_vcb']:         # the emitter junction is drawn to about 5 V, the collector junction further
         here.sort(key=lambda c:c[-1][0])
-    m = re.search(r'Figure (\d+)',g['title'])
-    return {n:c for n,c in zip(f['names'],here) if n},g,f['label'] or 'Figure '+m[1]
+    if f['swap']:                                       # drawn as current over voltage
+        here = [[(b,a) for a,b in c] for c in here]
+        g = {**g,'limits':(*g['limits'][2:],*g['limits'][:2]),'x':g['y'],'y':g['x']}
+    return {n:c for n,c in zip(f['names'],here) if n},g,f['label'] or 'Figure '+re.search(r'Figure (\d+)',g['title'])[1]
 
 
 def condition(cond,key):
@@ -406,7 +464,9 @@ def on_curve(points,x):
 def record(mpn,cache):
     s,col = PARTS[mpn]
     polarity = s.get('polarity','N')
-    pdf = cache/'onsemi'/(s['file']+'.pdf')
+    maker = s.get('maker','onsemi')
+    pdf = cache/('onsemi' if maker=='onsemi' else 'lcsc')/(s['file']+'.pdf')
+    url = f"https://www.onsemi.com/pdf/datasheet/{s['file']}-d.pdf" if maker=='onsemi' else pdf.with_suffix('.url').read_text().strip()
     fill = lambda t:re.sub(r'\{(\w+)\}',lambda m:col[m[1]],t)
     rows = declared(pdf,fill(s['rows']).strip())
     for k,p in rows.items():
@@ -433,7 +493,7 @@ def record(mpn,cache):
                 cond = 'IC/IB '+re.search(r'IC/IB (\d+)',cond)[1] if 'sat' in key else 'VCE '+re.search(r'VCE (\d+)',cond)[1]+' V'
             if '_1V' in key:
                 cond = 'VCE 1 V'
-            pts = [[sig(abs(a)*f['x']),sig(abs(b))] for a,b in figcurves.thin([q for q in c if not f['start'] or q[0]>=f['start']],g,most=30)[0]]
+            pts = [[sig(abs(a)*f['x']),sig(abs(b)*f['y'])] for a,b in figcurves.thin([q for q in c if not f['start'] or q[0]>=f['start']],g,most=30)[0]]
             pts = [q for i,q in enumerate(pts) if not i or q[0]>pts[i-1][0]]
             fine = 'about +/- 5 mV' if y in ('vbe_V','vce_V') and g['y']=='linear' else 'about +/- 2 %'
             C[key] = dict(x=x,y=y,points=pts,cond=', '.join(q for q in (cond,f'{t} C','typical') if q),method='digitized',src='ds',loc=f"p. {f['page']} {name}",uncertainty='line vertices read from the PDF vectors, axes from the grid; '+(f['wide'] or fine))
@@ -454,7 +514,7 @@ def record(mpn,cache):
             notes.append(f'{k}: the typical curve ({C[key]["cond"]}) reads {sig(v,3):g}, outside the table limit of {hi if hi and v>hi else lo:g} ({row["cond"]}). Both are kept.')
     date = lambda path:datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
     source = lambda i,kind,url,rev,path:dict(id=i,kind=kind,url=url,revision=rev,retrieved=date(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    sources,models = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{s['file']}-d.pdf",s['revision'],pdf)],[]
+    sources,models = [source('ds','datasheet',url,s['revision'],pdf)],[]
     if 'model' in col:
         path = cache/'onsemi'/(col['model']+'.lib')
         cards = spicebjt.read(path.read_text(errors='replace'))
@@ -467,7 +527,7 @@ def record(mpn,cache):
         notes.append('Maker\'s model against the data sheet curves, 25 C. '+'. '.join(said)+'.')
         models.append(dict(kind='spice',url=url,note=f'.model {name}; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed.'))
     else:
-        gaps['spice_model'] = 'onsemi\'s model library path returned no file under this part\'s name'+('; the TIP120 file covers the 60 V NPN type only.' if s['file']=='tip120' else '.')
+        gaps['spice_model'] = 'The sheet names no SPICE model and none was fetched.' if maker!='onsemi' else 'onsemi\'s model library path returned no file under this part\'s name'+('; the TIP120 file covers the 60 V NPN type only.' if s['file']=='tip120' else '.')
     if 'lands_mm' not in s['package']:
         gaps['lands_mm'] = 'Through-hole part: the data sheet gives no hole pattern.'
     if 'vbe_on_V' not in p:
@@ -479,7 +539,7 @@ def record(mpn,cache):
     h,v = p['hfe_ratio'],p['vce_sat_V']
     summary = (f"{mpn}: {fill(s['what'])}; hFE {h['min']:g}"+(f"-{h['max']:g}" if 'max' in h else ' or more')+f" ({h['cond'].split(',')[0]}), VCE(sat) {v['max']:g} V max ({v['cond'].split(', pulsed')[0]}), "
         +('maker SPICE model evaluated.' if models else 'no SPICE model.'))
-    return dict(schema='haslam.part/1',mpn=mpn,manufacturer='onsemi',**{'class':'bjt'},polarity=polarity,status='research record',summary=summary,family='onsemi '+s['file'].upper(),variants=[],sources=sources,
+    return dict(schema='haslam.part/1',mpn=mpn,manufacturer=maker,**{'class':'bjt'},polarity=polarity,status='research record',summary=summary,family=f"{maker} {s['file'].upper() if maker=='onsemi' else mpn}",variants=[],sources=sources,
         package={**s['package'],'src':'ds'},params=p,curves=C,models=models,gaps=gaps,notes=s.get('notes',[])+([NORMAL] if 'hfe_normalized_vs_ic' in C else [])+notes)
 
 

@@ -744,7 +744,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (98)
+### MOSFETs (101)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -769,7 +769,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
 | `DMG2301L-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/83/120 |  | 5.5 | 1.8 | 0.924 |  |  | 12/15 | 0 |
 | `DMG2305UX-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/40/52 |  | 10.2 | 2.2 |  |  |  | 12/15 | 0 |
+| `DMG3402L-7` | Diodes Incorporated | SOT23 | N | ≤30 | ≤65 | ≤52 | 5.5 | 1.8 | 1.28 |  |  | 13/15 | 0 |
 | `DMG3415U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/31/42.5 |  | 9.1 | 1.7 |  |  |  | 12/15 | 0 |
+| `DMG3418L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/30/70 | –/25/60 | 5.5 | 1.8 | 1.27 |  |  | 12/15 | 0 |
 | `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
 | `DMN6075S-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
@@ -830,6 +832,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CSD25310Q2` | Texas Instruments | Q2 | P | ≤20 | –/19.9/23.9 |  | –/3.6/4.7 | 0.5 | 5 | 9.2 |  | 15/15 | 1 |
 | `CSD25402Q3A` | Texas Instruments | Q3A | P | ≤20 | –/7.7/8.9 |  | –/7.5/9.7 | 1.1 | 7.6 | 10.3 |  | 15/15 | 1 |
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
+| `SSM3J334R,LF` | Toshiba | SOT-23F | P | ≤30 | –/80/105 | –/54/71 | 5.9 | 1.2 | 1.23 |  |  | 12/15 | 0 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
@@ -847,10 +850,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Bipolar transistors (66)
+### Bipolar transistors (69)
 
 | MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `DMMT5401-7-F` | Diodes Incorporated | SOT26 | PNP | ≤150 | ≤0.2 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `S8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 16/21 | 0 |
+| `SS8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 |  |  | 16/21 | 0 |
 | `2N3903` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 19/21 | 0 |
 | `2N3904` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
 | `2N3906` | onsemi | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
