@@ -73,10 +73,20 @@ def _paths(svg):
 
 
 def _words(pdf,page):
-    out = subprocess.run(['pdftotext','-bbox','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
+    """Words with their centre and left and right edges, in the drawing's coordinates: pdftotext
+    measures from the media box, pdftocairo from the crop box."""
+    run = lambda *c:subprocess.run([*c],check=True,capture_output=True).stdout.decode()
+    box = {k:[float(v) for v in vs.split()] for k,vs in re.findall(r'(MediaBox|CropBox):(.*)',run('pdfinfo','-box','-f',str(page),'-l',str(page),pdf))}
+    dx,dy = box['CropBox'][0]-box['MediaBox'][0],box['MediaBox'][3]-box['CropBox'][3]
+    out = run('pdftotext','-bbox','-f',str(page),'-l',str(page),pdf,'-')
+    found = []
     for m in re.finditer(r'<word xMin="([^"]*)" yMin="([^"]*)" xMax="([^"]*)" yMax="([^"]*)">(.*?)</word>',out):
         x0,y0,x1,y1 = (float(v) for v in m.groups()[:4])
-        yield (x0+x1)/2,(y0+y1)/2,html.unescape(m[5]),x0,x1
+        x0,x1,y,t = x0-dx,x1-dx,(y0+y1)/2-dy,html.unescape(m[5])
+        if t=='000' and found and re.fullmatch(r'\d{1,3}',found[-1][2]) and abs(found[-1][1]-y)<0.5 and 0<x0-found[-1][4]<3:
+            x0,t = found[-1][3],found.pop()[2]+t        # "10 000" is one number
+        found.append(((x0+x1)/2,y,t,x0,x1))
+    return found
 
 
 def _straight(l):
@@ -120,6 +130,20 @@ def _centre(l):
     if gaps[len(gaps)//2]>2.5:
         return l                # a real closed shape, not a stroke
     return [(v,(p+q)/2) for v,p,q in both]
+
+
+def _clip(l,x0,y0,x1,y1):
+    """The part of a polyline inside the frame, ending on the frame where the line crosses it."""
+    ins = lambda p:x0<=p[0]<=x1 and y0<=p[1]<=y1
+    out = []
+    for k,p in enumerate(l):
+        if k and ins(p)!=ins(l[k-1]):
+            (a,b),(c,d) = (l[k-1],p) if ins(l[k-1]) else (p,l[k-1])
+            t = min([1]+[(e-u)/(v-u) for u,v,lo,hi in ((a,c,x0,x1),(b,d,y0,y1)) if v!=u for e in (hi if v>u else lo,)])
+            out.append((a+t*(c-a),b+t*(d-b)))
+        if ins(p):
+            out.append(p)
+    return out
 
 
 def _axis(labels,grid,lo,hi):
@@ -166,17 +190,51 @@ def _axis(labels,grid,lo,hi):
     return best
 
 
+def _by_crossing(items):
+    """Group lines by the grid they belong to, for a sheet that gives every line its own transform.
+
+    Straight lines that cross or touch form one grid; every other path joins the grid it overlaps most
+    (a curve may run on past the frame, where the sheet clips it)."""
+    box = lambda l:(min(p[0] for p in l),min(p[1] for p in l),max(p[0] for p in l),max(p[1] for p in l))
+    grids,rest = [],[]              # grids: [boxes, items]
+    for it in items:
+        b = box(it[2])
+        if not _straight(it[2]) or max(b[2]-b[0],b[3]-b[1])<20:
+            rest.append((b,it))
+            continue
+        hit = [g for g in grids if any(b[0]<=c[2]+0.5 and c[0]<=b[2]+0.5 and b[1]<=c[3]+0.5 and c[1]<=b[3]+0.5 for c in g[0])]
+        new = [[b],[it]]
+        for g in hit:
+            new = [new[0]+g[0],new[1]+g[1]]
+            grids.remove(g)
+        grids.append(new)
+    grids = [(own,[f(b[k] for b in boxes) for k,f in enumerate((min,min,max,max))]) for boxes,own in grids if _has_grid(own)]
+    for b,it in rest:
+        share = [(min(b[2],e[2])-max(b[0],e[0])+1,min(b[3],e[3])-max(b[1],e[1])+1,own) for own,e in grids]
+        share = [(w*h,own) for w,h,own in share if w>0 and h>0]
+        if share:
+            max(share,key=lambda v:v[0])[1].append(it)
+    return dict(enumerate(own for own,_ in grids))
+
+
+def _has_grid(items):
+    kinds = [_straight(l) for _,_,l in items]
+    return kinds.count('h')>=3 and kinds.count('v')>=3
+
+
 def figures(pdf,page):
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
     for g,col,w,ls in _paths(svg):
         groups[g].extend((col,w,_thin(l)) for l in ls)
+    if not any(_has_grid(i) for i in groups.values()):
+        groups = _by_crossing([it for i in groups.values() for it in i])
     out = []
     for g,items in groups.items():
         hs = [l for _,_,l in items if _straight(l)=='h']
         vs = [l for _,_,l in items if _straight(l)=='v']
-        if len(hs)<3 or len(vs)<3:
+        if not _has_grid(items):
             continue
         # the frame: the extent shared by the longest grid lines
         width = max(abs(l[-1][0]-l[0][0]) for l in hs)
@@ -217,7 +275,7 @@ def figures(pdf,page):
                 continue        # the frame or a legend box
             l = _centre(l)
             eps = 0.3
-            pts = [(ax[0](x),ay[0](y)) for x,y in l if x0-eps<=x<=x1+eps and y0-eps<=y<=y1+eps]
+            pts = [(ax[0](x),ay[0](y)) for x,y in _clip(l,x0-eps,y0-eps,x1+eps,y1+eps)]
             if len(pts)>2:
                 fig['traces'].append(dict(colour=col,width=round(w,2),points=pts))
         out.append(fig)

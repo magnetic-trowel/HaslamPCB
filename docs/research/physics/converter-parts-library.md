@@ -68,6 +68,8 @@ It prints each schema problem and each required fact that is neither given nor d
 
 `python figvec.py FILE.pdf PAGE` lists the curves of a datasheet page whose figures are vector drawings, with calibrated axes; it returns an error instead of traces when the axis labels do not fit the grid.
 
+`python partgen_vishay_diode.py CACHE all` rebuilds the Vishay diode records from cached data sheets and model files; `python -m unittest test_diodes` checks the diode model evaluator (against ngspice when `NGSPICE` names it).
+
 `partlib.interpolate(record, curve, x, logx=False, logy=False)` reads a curve without extrapolating.
 
 ## Records
@@ -137,6 +139,25 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - `SBR3U40P1-7` is a Super Barrier Rectifier, not a metal-semiconductor Schottky. Its SPICE `CJO` (500 pF) is a quarter of its Fig. 4 junction capacitance at 0 V (about 2.2 nF).
 - A VF line fitted over 0.5–3 A misses by 34–72 mV at 6 A (`STPS3L40S`, `PDS340`). Refit over the current range in use, as `SS54` is fitted over 1–5 A.
 - `cj_pF` is at 4 V reverse bias except `MBRS340T3G` (12 V; 215.5 pF at 4 V).
+- Models: `spicediode.py` evaluates vendor SPICE cards with PSpice's diode equations. ngspice 41 does not give the same answer for `V3PM10-M3/H`, `V8PM10-M3/H` and `VSSA310S-E3/61T`: it limits `VJ` to 2 V and `M` to 0.9 (the cards have 6–10 V and 1.4–1.7), and applies `IKF` by another law. It also ignores `T_MEASURED` and `T_ABS`.
+- Nine Vishay parts (`partgen_vishay_diode.py`), model against data-sheet curve at 25 °C, for VF at rated current (0.1 A for `BAV21W-E3-08`) and junction charge over the curve:
+
+| Part | VF model / curve, mV | Charge model / curve, nC |
+|---|---|---|
+| `SS3H10-E3/57T` | 663 / 741 | 5.82 / 5.67 |
+| `SS2PH10-M3/84A`, SPICE3 file | 797 / 770 | 2.68 / 2.68 |
+| `SS2PH10-M3/84A`, PSPICE file | 730 / 770 | 2.82 / 2.68 |
+| `V3PM10-M3/H` | 670 / 670 | 5.56 / 6.48 |
+| `V8PM10-M3/H` | 696 / 692 | 14.3 / 16.8 |
+| `VSSA310S-E3/61T` | 710 / 710 | 3.60 / 4.19 |
+| `SS3P6-M3/84A` | 697 / 687 | 2.27 / 2.27 |
+| `BAV21W-E3-08` | 952 / 902 | 0.0281 / 0.0288 |
+| `1N4148W-E3-08`, `BAT46W-E3-08` | no vendor model | |
+
+- Model capacitance of the three trench parts (`V3PM10`, `V8PM10`, `VSSA310S`) is 67–75 % below the curve at 100 V. Model leakage is up to 56 times off the curve (`SS3H10`): take leakage from `ir_vs_vr`.
+- `qc_nC` is the integral of the typical CJ curve, the charge a switch node moves; it is not the reverse-recovery charge `qrr_nC`, which stays a gap.
+- `V8PM10-M3/H` typical leakage at 70 V, 25 °C: 10 µA in the table, 1.6 µA on the curve. Both are recorded.
+- `BAT46W-E3-08` curves stop at 60 °C.
 - File names are the MPN alone, so the generic `SS34` from a second maker (onsemi C154551) collides with the MDD record; it was skipped.
 
 ### Capacitors
@@ -192,6 +213,7 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 | `www.rohm.com` SPICE | login required | RBR3MM40B has no model |
 | Coilcraft HTML, REDEXPERT | bot challenge | Coilcraft PDFs and models were reachable; WE loss data was not |
 | `product.tdk.com` | 403 for characteristic sheets, product pages and catalogues | TDK catalogue facts came from `datasheet.lcsc.com` copies (C series Mar 2023, CGA Aug 2019); no TDK curves |
+| `www.vishay.com` | an empty file (HTTP 200) for the V8PM6 data sheet, twice | no record for that part |
 | Mouser, Digi-Key, Arrow | bot check, 403, stream reset | not used |
 | `ww1.microchip.com`, `www.microchip.com` | 403 | Microchip data sheets came from `datasheet.lcsc.com` copies; no Microchip model was checked |
 | `www.st.com` product pages | HTTP/2 INTERNAL_ERROR | ST data sheets were reached; product-page model links were not checked |

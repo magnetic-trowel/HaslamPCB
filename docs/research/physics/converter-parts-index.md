@@ -418,7 +418,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Diodes (23)
+### Diodes (32)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -443,5 +443,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 11/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 11/11 | 0 |
+| `SS2PH10-M3/84A` | Vishay General Semiconductor | SMP | ≤100 | ≤2 | –/0.77/0.8 | –/0.1/1 | ≤50 |  | 11/11 | 2 |
 | `SS34-E3/57T` | Vishay General Semiconductor | SMC | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 | extended C13354 | 11/11 | 1 |
 | `SS36-E3/57T` | Vishay General Semiconductor | SMC | ≤60 | ≤3 | ≤0.75 | ≤500 | ≤100 | preferred C35722 | 11/11 | 2 |
+| `SS3H10-E3/57T` | Vishay General Semiconductor | SMC | ≤100 | ≤3 | ≤0.8 | ≤20 | ≤100 |  | 11/11 | 1 |
+| `SS3P6-M3/84A` | Vishay General Semiconductor | SMP | ≤60 | ≤3 | –/0.71/0.78 | ≤100 | ≤45 |  | 11/11 | 1 |
+| `V3PM10-M3/H` | Vishay General Semiconductor | SMP | ≤100 | ≤3 | –/0.67/0.75 | ≤200 | ≤80 |  | 11/11 | 1 |
+| `V8PM10-M3/H` | Vishay General Semiconductor | SMPC | ≤100 | ≤8 | –/0.69/0.75 | ≤60 | ≤140 |  | 11/11 | 1 |
+| `VSSA310S-E3/61T` | Vishay General Semiconductor | SMA | ≤100 | ≤3 | –/0.71/0.8 | –/3.5/150 | ≤60 |  | 11/11 | 1 |
+| `1N4148W-E3-08` | Vishay Semiconductors | SOD-123 | ≤100 | ≤0.25 | ≤1.2 | ≤1 | ≤0.5 |  | 11/11 | 0 |
+| `BAT46W-E3-08` | Vishay Semiconductors | SOD-123 | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤0.75 |  | 11/11 | 0 |
+| `BAV21W-E3-08` | Vishay Semiconductors | SOD-123 | ≤250 | ≤0.2 | ≤1 | ≤0.1 | ≤1 |  | 11/11 | 1 |
