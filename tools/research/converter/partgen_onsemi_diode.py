@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Research records (partlib.py) for onsemi diodes from the data sheet and onsemi's SPICE models.
+"""Research records (partlib.py) for onsemi and some Vishay diodes from the data sheet and onsemi's SPICE models.
 
     python partgen_onsemi_diode.py CACHE_DIR PART [PART ...] | all [--out parts/diode]
 
-CACHE_DIR/onsemi holds `<file>.pdf` and `<model>.lib`. Nothing is downloaded and nothing from the cache is
+CACHE_DIR/onsemi holds `<file>.pdf` and `<model>.lib`, CACHE_DIR/vishay the sheets with maker='Vishay'. Nothing is downloaded and nothing from the cache is
 committed.
 
 Table rows are declared per sheet (partgen_fet.declared: every number must be printed on its page), with
@@ -52,6 +52,11 @@ S477 = dict(name='SOD-323 (onsemi CASE 477)',body_mm=[1.8,1.35,1.0],pins=KA,land
     loc='case outline 477 "Recommended mounting footprint": pads 0.630 x 0.830 mm, centres 2.230 mm apart; body maxima')
 S477AB = dict(name='SOD-323FL (onsemi CASE 477AB)',body_mm=[1.8,1.35,.9],pins=KA,lands_mm=TWO(2.25,.65,.5),
     loc='case outline 477AB "Recommended mounting footprint": pads 0.65 x 0.50 mm, 2.90 mm over both; body maxima')
+S502 = dict(name='SOD-523 (onsemi CASE 502)',body_mm=[1.3,.9,.7],pins=KA,lands_mm=TWO(1.32,.48,.4),
+    loc='case outline 502 "Recommended mounting footprint": pads 0.48 x 0.40 mm, 1.80 mm over both; body maxima')
+SOD80 = dict(name='MiniMELF (SOD-80), Vishay outline',body_mm=[3.7,1.6,1.6],pins=KA,lands_mm=TWO(3.75,1.25,2.),
+    loc='p. 3 "Foot print recommendation": pads at least 1.25 x 2.00 mm, gap at most 2.5 mm, 5.0 mm over both; body maxima',note='Pin numbers assigned here (cathode = 1).')
+DO35_VISHAY = dict(name='DO-35 (DO-204AH) axial, Vishay outline',body_mm=[3.9,1.7,1.7],pins=KA,loc='p. 3 package dimensions',note=AXIAL.format('0.4-0.6 mm')+' Pin numbers assigned here (cathode = 1).')
 def sot23(*pins):
     return dict(name='SOT-23-3 (TO-236-3, onsemi CASE 318)',body_mm=[2.9,1.3,1.0],pins=dict(zip('123',pins)),
         lands_mm=[[1,-.95,.975,.56,.95],[2,.95,.975,.56,.95],[3,0,-.975,.56,.95]],
@@ -382,6 +387,141 @@ cj_pF|2|//4.0|1|VR 0 V, 1 MHz
 trr_ns|2|//4.0|1|IF 10 mA, VR 6 V, to 1 mA, 100 ohm''',
   vf=(3,'Figure 6.',[65,25,-40],1e-3,None),vscale=1e-3,swapped=True,vf_high=(3,'Figure 5.'),ir=(3,'Figure 2.',[25],1e-3,None),cj=(4,'Figure 7.',None),fit=(.01,.1),ambient='TA',
   parts={'1N914':{},'1N4148':{}},what='100 V 200 mA switching diode, DO-35',notes=['The sheet covers 1N914 and 1N4148 with the same limits and one set of curves; they differ in name only here.','The figures give leakage at 25 C only; the sheet\'s rule is that it doubles every 10 C.']),
+'RB521S30T1G':dict(file='rb521s30t1',revision='RB521S30T1/D, October 2024, Rev. 12',package=S502,model='rb521s30t1',
+  rows='''vrrm_V|1|//30|1|reverse voltage; no separate repetitive rating
+if_avg_A|1|//200|0.001|DC forward current; no average rating is given
+ifsm_A|1|//1.0|1|60 Hz, one cycle
+pd_W|1|//200|0.001|FR-5 board, minimum pad, TA 25 C; derate 1.57 mW/C
+tj_max_C|1|-55//125|1|junction and storage
+theta_K_W|1|//635|1|junction to ambient, FR-5 minimum pad; no junction-to-lead value
+theta_ja_K_W|1|//635|1|junction to ambient, FR-5 minimum pad
+ir_uA|2|//30.0|1|VR 10 V, 25 C
+vf_V|2|//0.50|1|IF 200 mA, 25 C''',
+  vf=(2,'Figure 1.',[125,75,25,-25],1,(lin(0,.6),('log!',1e-6,1))),ir=(2,'Figure 2.',[-25,25,75,125],1e6,(lin(0,30),('log!',1e-9,1e-2))),cj=(2,'Figure 3.',None),fit=(.02,.2),ambient='TA',
+  what='30 V 200 mA low-VF Schottky diode in SOD-523'),
+'BAT54HT1G':bat('bat54ht1','BAT54HT1/D, November 2024, Rev. 9','30 V 200 mA Schottky diode in SOD-323',S477,'0.2',
+  'theta_K_W|1|//635|1|junction to ambient, FR-4 minimum pad; no junction-to-lead value\ntheta_ja_K_W|1|//635|1|junction to ambient, FR-4 minimum pad',[25,85,125,150]),
+'BAS40LT1G':dict(file='bas40lt1',revision='BAS40LT1/D, September 2026, Rev. 14',package=sot23('A (anode)','not connected','K (cathode)'),
+  rows='''vrrm_V|1|//40|1|reverse voltage; no separate repetitive rating
+if_avg_A|1|//120|0.001|continuous forward current; no average rating is given
+ifsm_A|1|//600|0.001|t up to 10 ms
+ifsm_1s_A|1|//200|0.001|t up to 1 s
+pd_W|1|//225|0.001|TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-55//150|1|operating junction and storage
+theta_K_W|1|//508|1|junction to ambient, FR-4 minimum pad; no junction-to-lead value
+theta_ja_K_W|1|//311|1|junction to ambient, FR-4 with a 1 x 1 inch pad
+v_br_V|2|40//|1|IR 10 uA
+cj_pF|2|//5.0|1|total capacitance, VR 1 V, 1 MHz
+ir_uA|2|//1.0|1|VR 25 V, 25 C
+vf_V|2|//1.0|1|IF 40 mA, 25 C
+vf_10mA_V|2|//500|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//380|0.001|IF 1 mA, 25 C''',
+  vf=(2,'Figure 1.',[150,125,85,25,-40,-55],1e-3,None),ir=(2,'Figure 2.',[25,85,125,150],1,(lin(0,25),log(.001,100))),cj=(2,'Figure 3.',None),fit=(.004,.04),ambient='TA',
+  what='40 V 120 mA Schottky diode in SOT-23'),
+'BAS70-04LT1G':dict(file='bas70-04lt1',revision='BAS70-04LT1/D, September 2026, Rev. 15',package=sot23('A1 (anode of diode 1)','K2 (cathode of diode 2)','K1 A2 (cathode of diode 1, anode of diode 2)'),
+  rows='''vrrm_V|1|//70|1|reverse voltage; no separate repetitive rating
+if_avg_A|1|//70|0.001|forward current; no average rating is given
+ifsm_A|1|//100|0.001|t up to 1 s
+pd_W|1|//225|0.001|TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-55//150|1|operating junction and storage
+theta_K_W|1|//508|1|junction to ambient, FR-4 minimum pad; no junction-to-lead value
+theta_ja_K_W|1|//311|1|junction to ambient, FR-4 with a 1 x 1 inch pad
+v_br_V|2|70//|1|IR 10 uA
+cj_pF|2|//2.0|1|total capacitance, VR 0 V, 1 MHz
+ir_uA|2|//10|1|VR 70 V, 25 C
+ir_50V_uA|2|//0.1|1|VR 50 V, 25 C
+vf_V|2|//1000|0.001|IF 15 mA, 25 C
+vf_10mA_V|2|//750|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//410|0.001|IF 1 mA, 25 C''',
+  vf=(2,'Figure 1.',[150,125,85,25,-40,-55],1e-3,(lin(0,1),log(.1,100))),ir=(2,'Figure 2.',[25,85,125,150],1,(lin(0,50),log(.001,100))),cj=(2,'Figure 3.',None),fit=(.002,.02),ambient='TA',
+  what='70 V 70 mA dual series Schottky diode in SOT-23'),
+'BAV70LT1G':dict(file='bav70lt1',revision='BAV70LT1/D, September 2026, Rev. 15',package=sot23('A1 (anode 1)','A2 (anode 2)','K (common cathode)'),
+  rows='''vrrm_V|1|//100|1|reverse voltage; no separate repetitive rating
+if_avg_A|1|//200|0.001|forward current; no average rating is given
+ifrm_A|1|//1.5|1|1 s pulses, 66 % duty
+ifsm_A|1|//2.5|1|10 ms square wave
+ifsm_1ms_A|1|//4.5|1|1 ms square wave
+ifsm_1us_A|1|//31|1|1 us square wave
+pd_W|1|//225|0.001|FR-5 board, TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-55//150|1|junction and storage
+theta_K_W|1|//556|1|junction to ambient, FR-5 board; no junction-to-lead value
+theta_ja_K_W|1|//417|1|junction to ambient, alumina
+v_br_V|2|100//|1|I 100 uA
+ir_uA|2|//1.0|1|VR 100 V, 25 C
+ir_70V_150C_uA|2|//100|1|VR 70 V, 150 C
+ir_25V_150C_uA|2|//60|1|VR 25 V, 150 C
+cj_pF|2|//1.5|1|VR 0 V, 1 MHz
+vf_V|2|//1250|0.001|IF 150 mA, 25 C
+vf_50mA_V|2|//1000|0.001|IF 50 mA, 25 C
+vf_10mA_V|2|//855|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//715|0.001|IF 1 mA, 25 C
+trr_ns|2|//6.0|1|IF = IR = 10 mA, to 1 mA, 100 ohm''',
+  vf=(3,'Figure 2.',[150,125,85,55,25,-40,-55],1e-3,None),ir=(3,'Figure 3.',[25,55,85,125,150],1,None),cj=(3,'Figure 4.',None),fit=(.01,.1),ambient='TA',
+  what='100 V 200 mA dual common-cathode switching diode in SOT-23'),
+'BAV199LT1G':dict(file='bav199lt1',revision='BAV199LT1/D, September 2026, Rev. 13',package=sot23('A1 (anode of diode 1)','K2 (cathode of diode 2)','K1 A2 (cathode of diode 1, anode of diode 2)'),
+  rows='''vrrm_V|1|//70|1|repetitive peak
+if_avg_A|1|//715|0.001|average rectified over any 20 ms, FR-5 board; the continuous rating is 215 mA
+if_dc_A|1|//215|0.001|forward current
+ifrm_A|1|//450|0.001|repetitive peak
+ifsm_A|1|//1.0|1|1 ms
+ifsm_1us_A|1|//2.0|1|1 us
+ifsm_1s_A|1|//0.5|1|1 s
+pd_W|1|//225|0.001|FR-5 board, TA 25 C; derate 1.8 mW/C
+tj_max_C|1|-65//150|1|junction and storage
+theta_K_W|1|//556|1|junction to ambient, FR-5 board; no junction-to-lead value
+theta_ja_K_W|1|//417|1|junction to ambient, alumina
+v_br_V|2|70//|1|I 100 uA
+ir_uA|2|//5.0|0.001|VR 70 V, 25 C (printed in nA)
+ir_150C_uA|2|//80|0.001|VR 70 V, 150 C (printed in nA)
+cj_pF|2|//2.0|1|VR 0 V, 1 MHz
+vf_V|2|//1250|0.001|IF 150 mA, 25 C
+vf_50mA_V|2|//1100|0.001|IF 50 mA, 25 C
+vf_10mA_V|2|//1000|0.001|IF 10 mA, 25 C
+vf_1mA_V|2|//900|0.001|IF 1 mA, 25 C
+trr_ns|2|//3.0|1000|IF = IR = 10 mA, to 1 mA (printed as 3.0 us)''',
+  vf=(3,'Figure 2.',[150,25,-55],1e-3,None),ir=(3,'Figure 4.',[-55,25,150],1e-3,None),cj=(3,'Figure 3.',None),fit=(.01,.1),ambient='TA',
+  what='70 V 215 mA dual series low-leakage diode in SOT-23'),
+'LL4148':dict(maker='Vishay',file='ll4148',address='85557/ll4148.pdf',revision='Rev. 2.2, 25-Jun-2024 (LL4148, LL4448), document 85557',package=SOD80,
+  rows='''vrrm_V|1|//100|1|repetitive peak
+vr_dc_V|1|//75|1|reverse voltage
+if_avg_A|1|//150|0.001|average forward current, VR 0
+if_dc_A|1|//300|0.001|forward continuous current
+ifrm_A|1|//500|0.001|repetitive peak
+ifsm_A|1|//2|1|tp 1 us
+pd_W|1|//500|0.001|electrodes kept at ambient temperature
+tj_max_C|1|//175|1|junction
+theta_K_W|1|//300|1|junction to ambient, electrodes kept at ambient temperature; no junction-to-lead value
+theta_ja_K_W|1|//300|1|junction to ambient, electrodes kept at ambient temperature
+v_br_V|2|100//|1|IR 100 uA, tp 0.3 ms
+ir_uA|2|//5|1|VR 75 V, 25 C
+ir_20V_uA|2|//25|0.001|VR 20 V, 25 C (printed in nA)
+ir_20V_150C_uA|2|//50|1|VR 20 V, 150 C
+vf_V|2|/0.860/1|1|IF 50 mA, 25 C
+cj_pF|2|//4|1|VR 0 V, 1 MHz
+trr_ns|2|//8|1|IF = IR = 10 mA, to 1 mA
+trr_6V_ns|2|//4|1|IF 10 mA, VR 6 V, to 0.1 IR, 100 ohm''',
+  vf=(2,'Fig. 1 ',[150,75,25],1e-3,None),ir=(2,'Fig. 2 ',[25,75,150],1,None),cj=(2,'Fig. 3 ',None),fit=(.01,.1),
+  what='100 V 150 mA switching diode in MiniMELF'),
+'BAT42':dict(maker='Vishay',file='bat42',address='85660/bat42.pdf',revision='Rev. 2.2, 12-May-2025 (BAT42, BAT43), document 85660',package=DO35_VISHAY,
+  rows='''vrrm_V|1|//30|1|repetitive peak
+if_avg_A|1|//200|0.001|forward continuous current; no average rating is given
+ifrm_A|1|//500|0.001|tp below 1 s, duty below 0.5
+ifsm_A|1|//4|1|tp below 10 ms
+pd_W|1|//200|0.001|TA 65 C, leads at ambient 4 mm from the case
+tj_max_C|1|//125|1|junction
+theta_K_W|1|//300|1|junction to ambient, leads at ambient 4 mm from the case; no junction-to-lead value
+theta_ja_K_W|1|//300|1|junction to ambient, leads at ambient 4 mm from the case
+v_br_V|2|30//|1|IR 100 uA, pulsed
+ir_uA|2|//0.5|1|VR 25 V, 25 C
+ir_100C_uA|2|//100|1|VR 25 V, 100 C
+vf_V|2|//1000|0.001|IF 200 mA, 25 C
+{low}
+cj_pF|2|/7/|1|VR 1 V, 1 MHz
+trr_ns|2|//5|1|IF = IR = 10 mA, to 1 mA, 100 ohm''',
+  vf=(2,'Fig. 2 ',[75,25],1e-3,None),ir=(2,'Fig. 3 ',[25,50,75,100,125],1,None),cj=(2,'Fig. 4 ',None),fit=(.02,.2),shared='BAT42 and BAT43 share one forward figure',
+  parts={'BAT42':dict(low='vf_50mA_V|2|//650|0.001|IF 50 mA, 25 C\nvf_10mA_V|2|//400|0.001|IF 10 mA, 25 C'),
+    'BAT43':dict(low='vf_15mA_V|2|//450|0.001|IF 15 mA, 25 C\nvf_2mA_V|2|260//330|0.001|IF 2 mA, 25 C')},
+  what='30 V 200 mA Schottky diode, DO-35'),
 }
 PARTS = {}
 for _name,_f in SHEETS.items():
@@ -418,7 +558,8 @@ def smooth(points,fig,most=40):
 
 def record(mpn,cache):
     f,col = PARTS[mpn]
-    pdf = cache/'onsemi'/(f['file']+'.pdf')
+    maker = f.get('maker','onsemi')
+    pdf = cache/maker.lower()/(f['file']+'.pdf')
     p = declared(pdf,re.sub(r'\{(\w+)\}',lambda m:col[m[1]],f['rows'].strip()))
     for k,v in p.items():
         v['loc'] = re.match(r'p\. \d+',v['loc'])[0]+(' Maximum ratings' if k[:3] in ('vrr','vrs','if_','ifs','ifr','tj_','dv_','pd_','vr_') else ' Thermal characteristics' if k.startswith('theta') else ' Electrical characteristics')
@@ -533,7 +674,7 @@ def record(mpn,cache):
         notes.append(f'Forward curves: {f["shared"]}, while their limits differ; the vf rows are this part\'s own.')
     date = lambda path:datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
     source = lambda i,kind,url,rev,path:dict(id=i,kind=kind,url=url,revision=rev,retrieved=date(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf",f['revision'],pdf)]
+    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf" if maker=='onsemi' else 'https://www.vishay.com/docs/'+f['address'],f['revision'],pdf)]
     models,gaps = [],[]
     lib = col.get('model',f.get('model'))
     if lib:
@@ -573,7 +714,7 @@ def record(mpn,cache):
             notes.append('Do not run the card unchanged in ngspice 41: it '+', '.join(differs)+'. The *_model curves here use the PSpice equations.')
         models.append(dict(kind='spice',url=url,note=f'.model {name}; values in params model_*, evaluated curves *_model. Not committed.'))
     else:
-        gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.'))
+        gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.' if maker=='onsemi' else 'The sheet names no SPICE model; Vishay\'s model list was not searched for it.'))
     if 'qrr_nC' not in p:
         gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve.'))
     if 'theta_K_W' not in p:
@@ -587,8 +728,8 @@ def record(mpn,cache):
     summary = (f"{mpn}: {f['what'].format(**col)}; VF {row.get('typ',row['max']):g} V {'typ' if 'typ' in row else 'max'} ({row['cond'].split(',')[0]}), IR {p['ir_uA']['max']:g} uA max at 25 C, "
         f"CJ {p['cj_pF'].get('typ',p['cj_pF'].get('max')):g} pF, {'maker SPICE model evaluated' if models else 'no SPICE model'}.")
     package = {**{k:v for k,v in f['package'].items() if v is not None},'src':'ds'}
-    return dict(schema='haslam.part/1',mpn=mpn,manufacturer='onsemi',**{'class':'diode'},status='research record',summary=summary,
-        family='onsemi '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
+    return dict(schema='haslam.part/1',mpn=mpn,manufacturer=maker,**{'class':'diode'},status='research record',summary=summary,
+        family=maker+' '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
 
 
 def join(curves):

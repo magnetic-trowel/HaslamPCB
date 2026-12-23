@@ -51,6 +51,9 @@ DPAK = dict(name='DPAK-3 (onsemi CASE 369AA)',body_mm=[6.54,6.1,2.28],pins={'1':
 TO92 = dict(name='TO-92-3 (onsemi CASE 135AN)',body_mm=[4.76,3.62,4.825],
     loc='case outline 135AN: body 4.32-5.20 wide, 3.05-4.19 deep, 4.32-5.33 high (middles); leads in line at 1.27 mm, 0.36-0.56 x 0.30-0.52 mm',
     note='Through-hole, straight leads (CASE 135AR is the lead-formed version). The sheet gives no hole or land pattern, so none is stored.')
+TO220 = dict(name='TO-220AB (Infineon PG-TO220-3-U05)',body_mm=[10.16,4.195,15.365],
+    loc='TO-220 package outline, PG-TO220-3-U05: E 9.65-10.67, A 3.56-4.83, D 14.22-16.51 (middles); leads in line at 2.54 mm, b 0.38-1.01 x c 0.36-0.61 mm',
+    note='Through-hole. The sheet gives no hole or land pattern, so none is stored. The tab is the drain.')
 MICRO3 = dict(name='Micro3 (SOT-23, TO-236AB)',body_mm=[2.92,1.3,1.005],pins={'1':'G','2':'S','3':'D'},
     lands_mm=[[1,-.95,.885,.802,.972],[2,.95,.885,.802,.972],[3,0,-.885,.802,.972]],
     loc='Micro3 package outline, "Recommended footprint": pads 0.802 x 0.972 mm, pitch 0.95, 2.742 over the pad rows. Body D x E1 x A middles. '
@@ -819,6 +822,153 @@ is_A|2|//0.4|1|continuous body diode current, TC 25 C
 body_diode_vf_V|2|/0.8/1.2|1|IS 1.1 A
 trr_ns|2|/8/16|1|IF 1.1 A, di/dt 100 A/us, TJ 25 C
 qrr_nC|2|/3/6|1|IF 1.1 A, di/dt 100 A/us, TJ 25 C'''),
+'IRLML0030TRPBF':dict(maker='Infineon',file='irlml0030',polarity='N',package=MICRO3,pkg_page=8,revision='PD - 96278B, 02/29/12',
+ temp_drive='VGS 10 V, ID 5.2 A',vgs_current=None,diode_t=(150,25),
+ skip=dict(gate='The gate-charge curves are not stroked paths in this PDF; the table values hold.',rds_v='The RDS(on) against VGS figure (Fig 12) has no readable grid in this PDF.'),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),
+  diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage')),
+ rows='''vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5.3|1|continuous, TA 25 C, VGS 10 V
+id_70C_A|1|//4.3|1|continuous, TA 70 C, VGS 10 V
+idm_A|1|//21|1|pulsed
+pd_W|1|//1.3|1|TA 25 C; derate 0.01 W/C
+tj_max_C|1|-55//150|1|junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient, steady state, board of note e
+theta_ja_10s_K_W|1|//99|1|junction to ambient, t below 10 s, board of note f
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 24 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 20 V
+vgs_th_V|2|1.3/1.7/2.3|1|VDS = VGS, ID 25 uA
+rds_on_mohm|2|/33/40|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+rds_on_10V_mohm|2|/22/27|1|VGS 10 V, ID 5.2 A, TJ 25 C
+gfs_S|2|9.5//|1|VDS 10 V, ID 5.2 A
+rg_ohm|2|/2.3/|1|internal gate resistance
+qg_nC|2|/2.6/|1|VDS 15 V, ID 5.2 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 15 V, ID 5.2 A, VGS 4.5 V
+qgd_nC|2|/1.1/|1|VDS 15 V, ID 5.2 A, VGS 4.5 V
+td_on_ns|2|/5.2/|1|VDD 15 V, ID 1.0 A, RG 6.8 ohm, VGS 4.5 V
+tr_ns|2|/4.4/|1|as td_on_ns
+td_off_ns|2|/7.4/|1|as td_on_ns
+tf_ns|2|/4.4/|1|as td_on_ns
+ciss_pF|2|/382/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/84/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/39/|1|VDS 15 V, VGS 0 V, f 1 MHz
+is_A|2|//1.6|1|continuous body diode current
+body_diode_vf_V|2|//1.0|1|VGS 0 V, IS 1.6 A, TJ 25 C
+trr_ns|2|/11/17|1|VR 15 V, IF 1.6 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/4.0/6.0|1|VR 15 V, IF 1.6 A, di/dt 100 A/us, TJ 25 C'''),
+'IRLML6244TRPBF':dict(maker='Infineon',file='irlml6244',polarity='N',package=MICRO3,pkg_page=8,revision='PD - 97535A, 03/09/12',
+ temp_drive='VGS 4.5 V, ID 6.3 A',vgs_current=None,diode_t=(150,25),
+ skip=dict(gate='The gate-charge curves are not stroked paths in this PDF; the table values hold.',rds_v='The RDS(on) against VGS figure (Fig 12) has no readable grid in this PDF.'),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),
+  diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage')),
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//6.3|1|continuous, TA 25 C
+id_70C_A|1|//5.1|1|continuous, TA 70 C
+idm_A|1|//32|1|pulsed
+pd_W|1|//1.3|1|TA 25 C; derate 0.01 W/C
+tj_max_C|1|-55//150|1|junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient, steady state, board of note e
+theta_ja_10s_K_W|1|//99|1|junction to ambient, t below 10 s, board of note f
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 16 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 12 V
+vgs_th_V|2|0.5/0.9/1.1|1|VDS = VGS, ID 10 uA
+rds_on_mohm|2|/16.0/21.0|1|VGS 4.5 V, ID 6.3 A, TJ 25 C
+rds_on_2V5_mohm|2|/22.0/27.0|1|VGS 2.5 V, ID 5.1 A, TJ 25 C
+gfs_S|2|17//|1|VDS 10 V, ID 6.3 A
+rg_ohm|2|/1.7/|1|internal gate resistance
+qg_nC|2|/8.9/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+qgs_nC|2|/0.68/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+qgd_nC|2|/4.4/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+td_on_ns|2|/4.9/|1|VDD 10 V, ID 1.0 A, RG 6.8 ohm, VGS 4.5 V
+tr_ns|2|/7.5/|1|as td_on_ns
+td_off_ns|2|/19/|1|as td_on_ns
+tf_ns|2|/12/|1|as td_on_ns
+ciss_pF|2|/700/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/140/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/98/|1|VDS 16 V, VGS 0 V, f 1 MHz
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 6.3 A, TJ 25 C
+trr_ns|2|/12/18|1|VR 15 V, IF 1.3 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/5.1/7.7|1|VR 15 V, IF 1.3 A, di/dt 100 A/us, TJ 25 C'''),
+'IRLML2244TRPBF':dict(maker='Infineon',file='irlml2244',polarity='P',rds_t_at_25=1.05,package=MICRO3,pkg_page=8,revision='PD - 97631, 1/24/11',
+ temp_drive='VGS 4.5 V, ID 4.3 A',vgs_current=None,diode_t=(150,25),
+ skip=dict(gate='The gate-charge curves are not stroked paths in this PDF; the table values hold.',rds_v='The RDS(on) against VGS figure (Fig 12) has no readable grid in this PDF.'),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),
+  diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage')),
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.3|1|continuous, TA 25 C, VGS 4.5 V
+id_70C_A|1|//3.4|1|continuous, TA 70 C, VGS 4.5 V
+idm_A|1|//18|1|pulsed
+pd_W|1|//1.3|1|TA 25 C; derate 0.01 W/C
+tj_max_C|1|-55//150|1|junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient, steady state, board of note e
+theta_ja_10s_K_W|1|//99|1|junction to ambient, t below 10 s, board of note f
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 16 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 12 V
+vgs_th_V|2|0.4//1.1|1|VDS = VGS, ID 10 uA
+rds_on_mohm|2|/42/54|1|VGS 4.5 V, ID 4.3 A, TJ 25 C
+rds_on_2V5_mohm|2|/71/95|1|VGS 2.5 V, ID 3.4 A, TJ 25 C
+gfs_S|2|6.5//|1|VDS 10 V, ID 4.3 A
+rg_ohm|2|/8.9/|1|internal gate resistance
+qg_nC|2|/6.9/|1|VDS 10 V, ID 4.3 A, VGS 4.5 V
+qgs_nC|2|/1.0/|1|VDS 10 V, ID 4.3 A, VGS 4.5 V
+qgd_nC|2|/2.9/|1|VDS 10 V, ID 4.3 A, VGS 4.5 V
+td_on_ns|2|/7.0/|1|VDD 10 V, ID 1 A, RG 6.8 ohm, VGS 4.5 V
+tr_ns|2|/12/|1|as td_on_ns
+td_off_ns|2|/34/|1|as td_on_ns
+tf_ns|2|/25/|1|as td_on_ns
+ciss_pF|2|/570/|1|VDS 16 V, VGS 0 V, f 1 kHz as printed
+coss_pF|2|/160/|1|VDS 16 V, VGS 0 V, f 1 kHz as printed
+crss_pF|2|/110/|1|VDS 16 V, VGS 0 V, f 1 kHz as printed
+is_A|2|//1.3|1|continuous body diode current
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 4.3 A, TJ 25 C
+trr_ns|2|/21/32|1|VR 16 V, IF 4.3 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/9.0/14|1|VR 16 V, IF 4.3 A, di/dt 100 A/us, TJ 25 C'''),
+'IRF540NPBF':dict(maker='Infineon',file='irf540n',polarity='N',package=TO220,pkg_page=8,leads='GDS',revision='Rev. 2.1, 2026-07-24',raster=True,
+ notes=['RDS(on), gate charge and body-diode voltage have maxima only in the table and the figures are bitmaps, so a loss computed from this record is a worst case, not a typical one.'],
+ rows='''vds_max_V|2|//100|1|drain-to-source breakdown voltage, TJ 25 C; the ratings table has no VDS row
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//33|1|continuous, TC 25 C, VGS 10 V
+id_100C_A|1|//23|1|continuous, TC 100 C, VGS 10 V
+idm_A|1|//110|1|pulsed
+pd_W|1|//130|1|TC 25 C; derate 0.87 W/C
+eas_J|2|//185|0.001|IAS 16 A, L 1.5 mH, starting TJ 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.15|1|junction to case
+theta_cs_K_W|1|/0.50/|1|case to sink, flat greased surface
+theta_ja_K_W|1|//62|1|junction to ambient
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//25|1|VDS 100 V, VGS 0 V
+idss_150C_uA|2|//250|1|VDS 80 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 20 V
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|//44|1|VGS 10 V, ID 16 A, TJ 25 C
+gfs_S|2|21//|1|VDS 50 V, ID 16 A
+qg_nC|2|//71|1|VDS 80 V, ID 16 A, VGS 10 V
+qgs_nC|2|//14|1|VDS 80 V, ID 16 A, VGS 10 V
+qgd_nC|2|//21|1|VDS 80 V, ID 16 A, VGS 10 V
+td_on_ns|2|/11/|1|VDD 50 V, ID 16 A, RG 5.1 ohm, VGS 10 V
+tr_ns|2|/35/|1|as td_on_ns
+td_off_ns|2|/39/|1|as td_on_ns
+tf_ns|2|/35/|1|as td_on_ns
+ld_nH|2|/4.5/|1|internal drain inductance, between lead 6 mm from package and die
+ls_nH|2|/7.5/|1|internal source inductance, between lead 6 mm from package and die
+ciss_pF|2|/1960/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/250/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+is_A|2|//33|1|continuous body diode current
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 16 A, TJ 25 C
+trr_ns|2|/115/170|1|IF 16 A, di/dt 100 A/us, TJ 25 C
+qrr_nC|2|/505/760|1|IF 16 A, di/dt 100 A/us, TJ 25 C'''),
 }
 # AOS part: polarity, record whose AOS package drawing it shares
 AOS = {'AO3401A':('P','AO3400A'),'AO3407A':('P','AO3400A'),'AO3402':('N','AO3400A'),'AO3404A':('N','AO3400A'),'AO3406':('N','AO3400A'),
@@ -1026,6 +1176,10 @@ def add_curves(rec,pdf,f):
     # on-resistance against temperature
     if 'rds_t' in figs:
         cs = figcurves.curves(figs['rds_t'][1])
+        if 'rds_t_at_25' in f:                 # drawn against another reference: rescaled to 1 at 25 C, and said so
+            printed = f['rds_t_at_25']
+            cs = [[(a,b/figcurves.value(c,25)) for a,b in c] for c in cs if abs(figcurves.value(c,25)-printed)<.01]
+            notes.append(f'The printed RDS(on) against temperature curve is labelled normalized but reads {printed:g} at 25 C; the curve here is divided by that.')
         cs = [c for c in cs if len(c)>2 and c[0][0]<30 and c[-1][0]>120 and abs(figcurves.value(c,max(25,c[0][0]))-1)<.04]
         if not cs:
             raise ValueError('no normalized RDS(on) curve')
@@ -1087,7 +1241,7 @@ def add_curves(rec,pdf,f):
         P['qgs_nC'],P['qgd_nC'] = dict(where,typ=sig(c[1][0],3)),dict(where,typ=sig(c[2][0]-c[1][0],3))
         P['vgs_plateau_V'] = dict(where,typ=sig(c[1][1],3))
     if 'gate_charge' not in C:
-        missing('gate_charge','The gate-charge figure could not be read as one curve.' if 'qg_nC' in P else 'No gate-charge table; see qg_nC.')
+        missing('gate_charge',f['skip']['gate'] if 'gate' in f.get('skip',()) else 'The gate-charge figure could not be read as one curve.' if 'qg_nC' in P else 'No gate-charge table; see qg_nC.')
     # on-resistance against gate voltage
     if 'rds_v' in figs:
         g = figs['rds_v'][1]
@@ -1159,7 +1313,7 @@ def record(name,cache):
             page,drawing = 6,cache/'onsemi/bss138.pdf'
         case = re.search(r'CASE (\w+)\)',f['package']['name'])
         if not case:
-            if not re.search(r'(?i)recommended\s+(minimum pads|f\s*oot\s*print)',text(pdf,page)):
+            if 'lands_mm' in f['package'] and not re.search(r'(?i)recommended\s+(minimum pads|f\s*oot\s*print)',text(pdf,page)):
                 raise ValueError(f'p. {page} has no land pattern')
         elif not re.search(rf'CASE {case[1]}\b',text(drawing,page)) or not re.search(rf'CASE {case[1]}\b',text(pdf,1)+text(drawing if drawing==pdf else pdf,page if drawing==pdf else 1)):
             raise ValueError(f'p. {page} is not case outline {case[1]}')
@@ -1202,9 +1356,9 @@ def record(name,cache):
         rec['notes'].append('P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude (the sheet prints them negative); polarity carries the sign.')
     r = P['rds_on_mohm']
     drive = cond_value(r,'VGS')
-    ohm = f"{r['typ']/1e3:g} / {r['max']/1e3:g} ohm" if r['typ']>=500 else f"{r['typ']:g} / {r['max']:g} mohm"
-    rec['summary'] = (f"{P['vds_max_V']['max']:g} V {polarity}-channel MOSFET in {package['name'].split(' (')[0]}; {ohm} typ/max at VGS {drive:g} V, "
-                      +(f"Qg {P['qg_nC']['typ']:g} nC at {cond_value(P['qg_nC'],'VGS'):g} V, " if 'qg_nC' in P else '')+f"VGS max {P['vgs_max_V']['max']:g} V, {P['id_A']['max']:g} A continuous.")
+    ohm = f"{r['max']:g} mohm max" if 'typ' not in r else f"{r['typ']/1e3:g} / {r['max']/1e3:g} ohm typ/max" if r['typ']>=500 else f"{r['typ']:g} / {r['max']:g} mohm typ/max"
+    rec['summary'] = (f"{P['vds_max_V']['max']:g} V {polarity}-channel MOSFET in {package['name'].split(' (')[0]}; {ohm} at VGS {drive:g} V, "
+                      +(f"Qg {P['qg_nC'].get('typ',P['qg_nC'].get('max')):g} nC{'' if 'typ' in P['qg_nC'] else ' max'} at {cond_value(P['qg_nC'],'VGS'):g} V, " if 'qg_nC' in P else '')+f"VGS max {P['vgs_max_V']['max']:g} V, {P['id_A']['max']:g} A continuous.")
     return rec,lib,f
 
 
