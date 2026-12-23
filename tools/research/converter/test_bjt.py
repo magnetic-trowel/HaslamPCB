@@ -105,11 +105,11 @@ class Records(TestCase):
         for r in RECORDS:
             c = r['curves']
             for base,rises in (('hfe_vs_ic',True),('vbe_on_vs_ic',False),('vbe_sat_vs_ic',False)):
-                hot = next((k for k in (base+'_125C',base+'_150C') if k in c),None)
-                if not hot:
+                have = [k for k in (base+t for t in ('_m55C','_m50C','','_100C','_125C','_150C')) if k in c]
+                if len(have)<2:
                     continue
-                x = max(c[k]['points'][0][0] for k in (base,hot,base+'_m55C'))
-                v = [partlib.interpolate(r,k,x) for k in (base+'_m55C',base,hot)]
+                x = max(c[k]['points'][0][0] for k in have)
+                v = [partlib.interpolate(r,k,x) for k in have]
                 self.assertEqual(v,sorted(v,reverse=not rises),(r['mpn'],base))
             if 'vbe_on_vs_ic' in c:
                 self.assertTrue(.5<partlib.interpolate(r,'vbe_on_vs_ic',max(c['vbe_on_vs_ic']['points'][0][0],r['params']['ic_max_A']['max']/50))<1.6,r['mpn'])
