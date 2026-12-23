@@ -1,0 +1,777 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S9013",
+ "manufacturer": "JSCJ",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "S9013: 25 V 500 mA NPN transistor in SOT-23; hFE 120-400 (IC 50 mA), VCE(sat) 0.6 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "JSCJ S9013",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf11abf8836c4d2b9000c65fe7847c35.pdf?productCode=C6749",
+   "revision": "B,Nov,2011",
+   "retrieved": "2026-12-23",
+   "sha256": "fee39c20da52831605f91a37094f41cfe473a6e772b181986a08ca6fc32e4c8b"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (JSCJ)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 1 pin list; this sheet draws no outline or land pattern, the body is that of the JSCJ SOT-23 in the SS8050 sheet",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 25.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 40.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 416.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 120.0,
+   "max": 400.0,
+   "cond": "IC 50 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.05,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.6,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.2,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 150.0,
+   "cond": "IC 20 mA, VCE 6 V, f 30 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 40 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 8.0,
+   "cond": "VCB 6 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001,
+     304.5
+    ],
+    [
+     0.004657,
+     312.8
+    ],
+    [
+     0.01182,
+     316.9
+    ],
+    [
+     0.04992,
+     317.3
+    ],
+    [
+     0.08973,
+     310.8
+    ],
+    [
+     0.1341,
+     296.4
+    ],
+    [
+     0.1948,
+     266.9
+    ],
+    [
+     0.2971,
+     207.6
+    ],
+    [
+     0.3609,
+     176.2
+    ],
+    [
+     0.4321,
+     147.2
+    ],
+    [
+     0.5049,
+     123.2
+    ]
+   ],
+   "cond": "VCE 1 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 h_FE - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001,
+     225.5
+    ],
+    [
+     0.002922,
+     232.7
+    ],
+    [
+     0.007417,
+     238.0
+    ],
+    [
+     0.03001,
+     242.3
+    ],
+    [
+     0.08892,
+     238.5
+    ],
+    [
+     0.1601,
+     224.5
+    ],
+    [
+     0.5049,
+     122.0
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 h_FE - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "vce_sat_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.001,
+     0.01711
+    ],
+    [
+     0.001453,
+     0.01659
+    ],
+    [
+     0.002271,
+     0.01616
+    ],
+    [
+     0.004458,
+     0.01623
+    ],
+    [
+     0.0171,
+     0.02003
+    ],
+    [
+     0.02372,
+     0.02225
+    ],
+    [
+     0.1085,
+     0.05538
+    ],
+    [
+     0.2291,
+     0.09937
+    ],
+    [
+     0.5049,
+     0.1939
+    ]
+   ],
+   "cond": "IC/IB 10, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 V_CEsat - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.001,
+     0.01681
+    ],
+    [
+     0.001456,
+     0.01622
+    ],
+    [
+     0.002273,
+     0.01571
+    ],
+    [
+     0.00444,
+     0.0156
+    ],
+    [
+     0.01714,
+     0.01875
+    ],
+    [
+     0.02725,
+     0.02191
+    ],
+    [
+     0.1283,
+     0.0587
+    ],
+    [
+     0.2809,
+     0.1102
+    ],
+    [
+     0.5049,
+     0.1826
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 V_CEsat - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001,
+     0.6291
+    ],
+    [
+     0.001835,
+     0.6496
+    ],
+    [
+     0.002926,
+     0.6655
+    ],
+    [
+     0.004666,
+     0.6817
+    ],
+    [
+     0.007439,
+     0.6983
+    ],
+    [
+     0.01186,
+     0.7154
+    ],
+    [
+     0.01889,
+     0.733
+    ],
+    [
+     0.03007,
+     0.7513
+    ],
+    [
+     0.04784,
+     0.7703
+    ],
+    [
+     0.089,
+     0.8
+    ],
+    [
+     0.1575,
+     0.8351
+    ],
+    [
+     0.2403,
+     0.8671
+    ],
+    [
+     0.3511,
+     0.9015
+    ],
+    [
+     0.5049,
+     0.9422
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 V_BEsat - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_sat_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001,
+     0.5382
+    ],
+    [
+     0.001835,
+     0.5621
+    ],
+    [
+     0.002925,
+     0.5807
+    ],
+    [
+     0.004664,
+     0.5995
+    ],
+    [
+     0.007436,
+     0.6187
+    ],
+    [
+     0.01185,
+     0.6382
+    ],
+    [
+     0.01889,
+     0.6582
+    ],
+    [
+     0.03007,
+     0.6787
+    ],
+    [
+     0.04992,
+     0.7024
+    ],
+    [
+     0.08908,
+     0.7335
+    ],
+    [
+     0.1579,
+     0.7726
+    ],
+    [
+     0.2348,
+     0.8055
+    ],
+    [
+     0.3494,
+     0.8451
+    ],
+    [
+     0.5049,
+     0.8899
+    ]
+   ],
+   "cond": "IC/IB 10, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 V_BEsat - I_C",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_on_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.4269
+    ],
+    [
+     0.0001837,
+     0.4447
+    ],
+    [
+     0.0002929,
+     0.4586
+    ],
+    [
+     0.0004669,
+     0.4726
+    ],
+    [
+     0.0007438,
+     0.4867
+    ],
+    [
+     0.001185,
+     0.5009
+    ],
+    [
+     0.001887,
+     0.5152
+    ],
+    [
+     0.003006,
+     0.5296
+    ],
+    [
+     0.004925,
+     0.5448
+    ],
+    [
+     0.007325,
+     0.5572
+    ],
+    [
+     0.01073,
+     0.5694
+    ],
+    [
+     0.01569,
+     0.582
+    ],
+    [
+     0.02748,
+     0.602
+    ],
+    [
+     0.04304,
+     0.619
+    ],
+    [
+     0.06987,
+     0.639
+    ],
+    [
+     0.1,
+     0.655
+    ]
+   ],
+   "cond": "VCE 1 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 I_C - V_BE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.538
+    ],
+    [
+     0.0001837,
+     0.5531
+    ],
+    [
+     0.000293,
+     0.565
+    ],
+    [
+     0.0004668,
+     0.5771
+    ],
+    [
+     0.0007435,
+     0.5893
+    ],
+    [
+     0.001184,
+     0.6017
+    ],
+    [
+     0.001886,
+     0.614
+    ],
+    [
+     0.003004,
+     0.6264
+    ],
+    [
+     0.004925,
+     0.6398
+    ],
+    [
+     0.007327,
+     0.6506
+    ],
+    [
+     0.01568,
+     0.6727
+    ],
+    [
+     0.02746,
+     0.6903
+    ],
+    [
+     0.0431,
+     0.7048
+    ],
+    [
+     0.07192,
+     0.7236
+    ],
+    [
+     0.1,
+     0.7369
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 I_C - V_BE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1,
+     43.24
+    ],
+    [
+     0.3103,
+     39.31
+    ],
+    [
+     0.6523,
+     35.6
+    ],
+    [
+     1.12,
+     31.93
+    ],
+    [
+     1.469,
+     29.94
+    ],
+    [
+     1.926,
+     27.92
+    ],
+    [
+     2.523,
+     25.92
+    ],
+    [
+     3.302,
+     23.95
+    ],
+    [
+     4.317,
+     22.04
+    ],
+    [
+     5.633,
+     20.2
+    ],
+    [
+     8.005,
+     17.87
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 C_ob / C_ib - V_CB / V_EB",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1,
+     12.4
+    ],
+    [
+     0.2125,
+     11.45
+    ],
+    [
+     0.3876,
+     10.58
+    ],
+    [
+     0.9325,
+     8.979
+    ],
+    [
+     1.461,
+     8.002
+    ],
+    [
+     2.131,
+     7.195
+    ],
+    [
+     2.812,
+     6.628
+    ],
+    [
+     3.702,
+     6.085
+    ],
+    [
+     4.867,
+     5.57
+    ],
+    [
+     6.39,
+     5.086
+    ],
+    [
+     8.384,
+     4.637
+    ],
+    [
+     11.0,
+     4.223
+    ],
+    [
+     14.44,
+     3.845
+    ],
+    [
+     20.0,
+     3.436
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 C_ob / C_ib - V_CB / V_EB",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; typical curve in cib_vs_veb."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Sold in gain ranks at the current of hfe_ratio: L 120-200, H 200-350, J 300-400, as printed. The MPN here is the type number; the order code adds the rank."
+ ]
+}

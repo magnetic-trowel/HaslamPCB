@@ -2551,6 +2551,42 @@ reference_V|3|1.184/1.22/1.256|1|ADJ pin, magnitude, over temperature, 1 to 200 
 line_regulation_mV_V|3|/1/12|1/17.2|at an output of -1.22 V, VIN -2.8 to -20 V, 1 mA|mV
 load_regulation_mV_A|3|/2/15|1/.199|at an output of -1.22 V, 1 to 200 mA; max over temperature|mV
 adjust_current_uA|4|/30/100|0.001|ADJ'''
+D99 = dict(output_setting=dict(expr='V_OUT = V_REF*(R1 + R2)/R2, R1 from OUT to FB, R2 from FB to ground, V_REF 1.193 V',loc='adjustable version, application section',check='R1 100 kohm, R2 56.2 kohm: 1.193*156.2/56.2 = 3.32 V (computed)'))
+L99 = {'01':320,'12':321,'13':322,'15':323,'18':324,'185':183,'195':220,'25':328,'27':330,'28':332,'285':333,'30':334,'315':335,'33':101,'42':337}
+V99 = {'185':1.85,'195':1.95,'285':2.85,'315':3.15}
+def tps799(code,pkg):
+    v = None if code=='01' else V99.get(code) or int(code)/10
+    drv = pkg=='DRV'
+    rows = f'theta_ja_K_W|4|/{74.2 if drv else 225.3}/|1|{pkg}\ntheta_jc_K_W|4|/{58.8 if drv else 39.3}/|1|{pkg}, case top'+('; 7.2 at the pad' if drv else '')
+    if v is None: rows += '\nreference_V|5|1.169/1.193/1.217|1|FB\nvout_V|5|1.193//|1|adjustable from VFB to 6.5 V less the dropout'
+    else: rows += '\nvout_V|5|±2%|1|VIN from VOUT + 0.3 V to 6.5 V, 0.5 to 200 mA, TJ -40 to 125 C; 1 % at 25 C\nline_regulation_mV_V|5|/0.02/|10*V|VIN from VOUT + 0.3 V to 6.5 V|%/V\nload_regulation_mV_A|5|/0.002/|10000*V|0.5 to 200 mA|%/mA'
+    gaps = {}
+    if v is None: gaps = dict(line_regulation_mV_V='0.02 % per V typ (p. 5): in mV/V it depends on the output that is set',load_regulation_mV_A='0.002 % per mA typ (p. 5): in mV/A it depends on the output that is set')
+    if v and v<2.8: gaps['dropout_mV'] = 'not measured below 2.8 V out, where the 2.7 V minimum input decides (p. 5, note 1)'
+    else: rows += '\ndropout@0.2|5|'+('/90/160|1|VIN = VOUT - 0.1 V' if v and v>3.3 else '/100/175|1|VIN = VOUT - 0.1 V'+('; 90 typ, 160 max from 3.3 V out' if v is None or v==3.3 else ''))
+    fb = 'FB' if v is None else 'NR'
+    return dict(mpn=f'TPS799{code}{pkg}R',v=v,pkg='DRV' if drv else 'DDC5',pins=f'OUT {fb} GND EN NC IN' if drv else f'IN GND EN {fb} OUT',rows=rows,gaps=gaps,locked=[f'SBVM{L99[code]}'],**(dict(equations=D99) if v is None else {}))
+fam(file='tps799',maker=TI,family='TPS799',
+ summary='200 mA low-noise low-dropout regulator with enable, {out}, 2.7-6.5 V input, 40 uA quiescent current',
+ rows='''vin_V|4|2.7//6.5|1|recommended operating conditions
+vin_abs_max_V|4|-0.3//7.0|1|IN
+iout_max_A|4|0.5//200|0.001|recommended operating conditions; 0.5 mA is the least load of the tolerance
+quiescent_uA|5|/40/60|1|0.5 to 200 mA
+shutdown_uA|5|/0.15/1|1|EN at or below 0.4 V
+current_limit_A|5|220/400/600|0.001|output at 90 %
+psrr@100|5|/70/|1|VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF
+psrr@1000|5|/66/|1|VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF
+psrr@10000|5|/51/|1|VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF
+psrr@100000|5|/38/|1|VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF
+tj_max_C|4|-40//125|1|recommended operating conditions
+en_high_V|5|1.2//|1|enabled
+en_low_V|5|0//0.4|1|disabled
+uvlo_rising_V|5|1.90/2.20/2.65|1|VIN rising
+thermal_shutdown_C|5|/165/|1|temperature rising
+cout_min_uF|1|/2/|1|typical output capacitance for stability (feature list)
+cout_esr_mohm|14|//1.0|1000|maximum for stability''',
+ parts=[tps799(c,p) for p,cs in (('DDC','12 13 15 18 185 25 27 28 285 30 315 33 42 01'),('DRV','12 18 195 27 28 285 33 01')) for c in cs.split()])
+
 fam(file='C461512',maker='Analog Devices (Linear Technology)',family='LT1964',rev='1964fb',polarity='N',pkg=('SOT-23-5 (S5)',2,None,'the land pattern was not taken from the sheet'),
  summary='200 mA micropower low-noise negative low-dropout regulator, {out}, input to -20 V, 30 uA quiescent current',
  rows='''vin_abs_max_V|2|//20|1|magnitude, IN pin

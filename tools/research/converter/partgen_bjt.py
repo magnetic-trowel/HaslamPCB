@@ -558,6 +558,64 @@ icbo_nA|1|//15|1|VCB 30 V''',
   gaps=NOSWITCH|dict(hfe_vs_ic='The sheet draws the gain normalized: hfe_normalized_vs_ic.',cib_pF='Not in the table; the typical curve is in cib_vs_veb.',**{k:'Figure 3 draws all three voltages in one frame; not taken over.' for k in ('vce_sat_vs_ic','vbe_on_vs_ic')}),
   parts={'BC549B':dict(v='30',cb='30',h='200/290/450',h0='100/150/'),'BC549C':dict(v='30',cb='30',h='420/500/800',h0='100/270/'),'BC550B':dict(v='45',cb='50',h='200/290/450',h0='100/150/'),'BC550C':dict(v='45',cb='50',h='420/500/800',h0='100/270/')}),
 ]
+S901X = {'cib_pF':NOSW['cib_pF'],'storage_time_ns':NOSW['storage_time_ns'],'fall_time_ns':NOSW['fall_time_ns']}
+SHEETS += [
+dict(maker='JSCJ',file='C6749',revision='B,Nov,2011',package=dict(name='SOT-23 (JSCJ)',body_mm=[2.9,1.3,1.0],pins={'1':'B','2':'E','3':'C'},loc='p. 1 pin list; this sheet draws no outline or land pattern, the body is that of the JSCJ SOT-23 in the SS8050 sheet'),
+  what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ.replace('//417','//416')+'cob_pF|1|//8|1|VCB 6 V, f 1 MHz',
+  figs=[fig('hfe',2,1,ONV(1),3,(log(1,500),log(10,1000)),on('hfe_vs_ic','_100C',''),label='h_FE - I_C'),fig('vces',2,2,SAT,200,(log(1,500),log(10,500)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='V_CEsat - I_C'),
+        fig('vbes',2,3,SAT,10,(log(1,500),lin(0,1.2)),on('vbe_sat_vs_ic','','_100C'),label='V_BEsat - I_C'),fig('vbeon',2,4,ONV(1),.6,(lin(0,1),log(.1,100)),on('vbe_on_vs_ic','_100C',''),swap=True,label='I_C - V_BE'),fig('cap',2,5,'1 MHz',.5,(log(.1,20),log(1,100)),label='C_ob / C_ib - V_CB / V_EB')],
+  gaps=S901X,notes=[RANKS],parts={'S9013':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='40',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
+dict(maker='JSCJ',file='C8543',revision='C,Oct,2014',polarity='P',package=JSCJ23,what='25 V 500 mA PNP transistor in SOT-23',
+  rows=''.join(l+'\n' for l in JSCJ.splitlines() if not l.startswith('hfe_{i2}')).replace('//417','//416')+'cob_pF|1|//5|1|VCB 10 V, f 1 MHz',
+  figs=[],
+  gaps=S901X|{k:'Drawn on p. 2 in a form the reader could not calibrate; not taken over.' for k in ('hfe_vs_ic','vce_sat_vs_ic')}|dict(vbe_on_V='Not in the sheet: only VBE(sat).',vbe_on_vs_ic='The sheet draws none.',cob_vs_vcb='Drawn on p. 2; not taken over.'),notes=[RANKS],parts={'S9012':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
+dict(maker='Blue Rocket',file='C358534',revision='Rev.E Mar.-2016',polarity='P',package=dict(name='TO-92 (Blue Rocket)',body_mm=[4.6,3.6,4.5],pins={'1':'C','2':'B','3':'E'},loc='p. 1 pinning and p. 4 dimensions A, C, B, middles',note='Through-hole; leads 1.27 mm apart; the sheet gives no hole pattern.'),
+  what='60 V 600 mA PNP switching transistor in TO-92',rows='''vceo_max_V|2|//60|1|collector to emitter, base open
+vcbo_max_V|2|//60|1|collector to base
+vebo_max_V|2|//5.0|1|emitter to base
+ic_max_A|2|//600|0.001|continuous
+pd_W|2|//625|0.001|TA 25 C
+tj_max_C|2|-55//150|1|junction 150 C; storage from -55 C
+hfe_ratio|2|100//300|1|IC 150 mA, VCE 10 V, pulsed
+hfe_500mA_ratio|2|50//|1|IC 500 mA, VCE 10 V, pulsed
+hfe_10mA_ratio|2|100//|1|IC 10 mA, VCE 10 V
+hfe_1mA_ratio|2|100//|1|IC 1.0 mA, VCE 10 V
+hfe_0A1m_ratio|2|75//|1|IC 0.1 mA, VCE 10 V
+vce_sat_V|2|//0.4|1|IC 150 mA, IB 15 mA, pulsed
+vce_sat_500mA_V|2|//1.6|1|IC 500 mA, IB 50 mA, pulsed
+vbe_sat_V|2|//1.3|1|IC 150 mA, IB 15 mA, pulsed
+vbe_sat_500mA_V|2|//2.6|1|IC 500 mA, IB 50 mA, pulsed
+ft_MHz|2|200//|1|IC 50 mA, VCE 20 V, f 100 MHz
+cob_pF|2|//30|1|VCB 10 V, IE 0
+icbo_nA|2|//0.1|1000|VCB 50 V''',figs=[],
+  gaps=NOFIG|dict(NOSWITCH,theta_ja_K_W='The sheet gives the power rating only.',cib_pF='Not in the sheet.'),
+  notes=['The pins are collector, base, emitter: the reverse of the original metal-can order and of many TO-92 parts. Check the footprint.'],parts={'2N2907A':{}}),
+dict(maker='Nexperia',file='C396099',revision='Rev. 06, 28 August 2009',package=NEX|dict(loc='p. 2 pinning table; body from the SOT363 of the BC847BS sheet; the footprint was not taken over'),what='matched dual 45 V 100 mA NPN transistor in SOT363',rows='''vceo_max_V|3|//45|1|collector to emitter, base open
+vcbo_max_V|3|//50|1|collector to base
+vebo_max_V|3|//6|1|emitter to base
+ic_max_A|3|//100|0.001|continuous
+icm_A|3|//200|0.001|single pulse, up to 1 ms
+pd_W|3|//200|0.001|per transistor, TA 25 C, standard footprint
+pd_package_W|3|//300|0.001|package, TA 25 C, standard footprint
+tj_max_C|3|//150|1|
+theta_ja_K_W|3|//625|1|per transistor, standard footprint
+theta_ja_package_K_W|4|//416|1|package, standard footprint
+hfe_ratio|4|200/290/450|1|IC 2 mA, VCE 5 V
+hfe_10uA_ratio|4|/250/|1|IC 10 uA, VCE 5 V
+hfe_match_ratio|5|0.9/1/|1|smaller over larger gain of the two, IC 2 mA, VCE 5 V
+vbe_match_mV|5|//2|1|larger minus smaller VBE of the two, IC 2 mA, VCE 5 V
+vce_sat_V|4|/50/200|0.001|IC 10 mA, IB 0.5 mA
+vce_sat_100mA_V|4|/200/400|0.001|IC 100 mA, IB 5 mA
+vbe_sat_V|4|/760/|0.001|IC 10 mA, IB 0.5 mA
+vbe_sat_100mA_V|4|/910/|0.001|IC 100 mA, IB 5 mA
+vbe_on_V|4|610/660/710|0.001|IC 2 mA, VCE 5 V
+cob_pF|4|//1.5|1|VCB 10 V, IE 0, 1 MHz
+cib_pF|4|/11/|1|VEB 0.5 V, IC 0, 1 MHz
+ft_MHz|5|100/250/|1|IC 10 mA, VCE 5 V, f 100 MHz
+icbo_nA|4|//15|1|VCB 30 V''',
+  figs=[fig('vbeon',7,1,ONV(5),1,(loose(.1,1000),lin(.4,1)),['vbe_on_vs_ic'],label='Fig 5',crossing=True),fig('ft',7,2,'VCE 5 V',ends=(loose(1,100),loose(10,1000)),label='Fig 6',crossing=True)],
+  gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',hfe_vs_ic='Drawn (Fig 2) without letters the reader can read; not taken over.',vce_sat_vs_ic='Drawn (Fig 4) without letters the reader can read; not taken over.',cob_vs_vcb='Drawn (Fig 7); not taken over.'),parts={'BCM847BS':{}}),
+]
 PARTS = {mpn:(s,col) for s in SHEETS for mpn,col in s['parts'].items()}
 UNIT = {'hfe':('ic_A','hfe_ratio'),'norm':('ic_A','hfe_normalized_ratio'),'vce':('ic_A','vce_V'),'vbe':('ic_A','vbe_V'),'ft_':('ic_A','ft_MHz'),'cob':('vcb_V','c_pF'),'cib':('veb_V','c_pF')}
 FIGURES = {}

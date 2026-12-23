@@ -122,6 +122,9 @@ class Records(TestCase):
             self.assertLessEqual(p['vceo_max_V']['max'],p.get('vcbo_max_V',p.get('vces_max_V'))['max'],r['mpn'])
             self.assertLessEqual(p['hfe_at_A']['typ'],p['ic_max_A']['max'],r['mpn'])
             self.assertTrue(10<=p['vce_sat_beta_ratio']['typ']<=250,r['mpn'])
+            if 'theta_ja_K_W' not in p:      # a declared gap: nothing to hold the power rating against
+                self.assertIn('theta_ja_K_W',{g['key'] for g in r['gaps']},r['mpn'])
+                continue
             rise = p['pd_W']['max']*p.get('theta_jc_K_W',p['theta_ja_K_W'])['max'] if p['pd_W']['max']>50 else p['pd_W']['max']*p['theta_ja_K_W']['max']
             whole = p.get('pd_package_W',{}).get('max',0)*p['theta_ja_K_W']['max']      # BC857BV: its resistance goes with the rating of the package, not of one transistor
             self.assertLess(min(abs(rise/125-1),abs(whole/125-1)),.25,r['mpn'])
