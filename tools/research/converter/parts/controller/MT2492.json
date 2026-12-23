@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT2492",
+ "manufacturer": "Aerosemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MT2492: 4.5 to 16 V input, 2 A synchronous buck, 90/70 mohm switches, 600 kHz, pulse skipping at light load, internal compensation, hiccup, SOT23-6.",
+ "family": "MT2492",
+ "variants": [
+  {
+   "mpn": "MT2492",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9fd100435d2385fd4d717149b36f71d5.pdf?productCode=C89358",
+   "revision": "MT2492 data sheet, undated",
+   "retrieved": "2026-12-23",
+   "sha256": "e0911b977bb50a63487a4d876ddfdbee56e1c864ca3e33acb85fa0e67cefed8d",
+   "note": "copy of the maker's sheet kept by LCSC under C89358"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6",
+  "loc": "p. 2 pin configuration",
+  "pins": {
+   "1": "BS",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 16.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_V": {
+   "max": 4.4,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "VEN 2 V, VFB 1.1 V (not switching)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN 4.5 V and up",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "upper switch (peak), minimum duty cycle",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "VIN 12 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 92.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "minimum on time",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "inductor_uH": {
+   "min": 4.7,
+   "max": 22.0,
+   "cond": "recommended for most applications; the circuit of p. 1 uses 10 uH",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 600 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 oscillation frequency",
+   "check": "Typical only."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7 setting the output voltage",
+   "check": "R1 49.9 kohm, R2 19 kohm: 2.18 V, the resistors of the circuit on p. 1 (its output voltage is not printed)"
+  }
+ },
+ "notes": [
+  "The reference row is printed for an input up to 18 V, above the 17 V absolute maximum of the input.",
+  "Below the current where the inductor current reaches zero the part skips pulses (PFM)."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating range of -40 to 85 C (ambient) and a 160 C thermal shutdown, but no maximum junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "efficiency",
+   "reason": "The efficiency figures are pictures."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

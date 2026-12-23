@@ -11,10 +11,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (191)
+### Controllers (194)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| `MT2492` | Aerosemi | SOT23-6 | sync buck | 4.5/–/16 | 600 | 3 | 0.588/0.6/0.612 | 60 |  | 8/10 | 0 |
 | `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 10/10 | 2 |
 | `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 10/10 | 2 |
 | `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 10/10 | 2 |
@@ -86,6 +87,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LN2220PAR` | Shanghai Natlinear Electronics | SOT-23-6L | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C2833712 | 7/10 | 0 |
 | `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 8/10 | 0 |
 | `SY8089A1AAC` | Silergy | SOT23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥3.5 | 0.591/0.6/0.609 | 60 | extended C479074 | 10/10 | 0 |
+| `SY8089AAAC` | Silergy | SOT23-5 | sync buck | 2.7/–/5.5 | 1000 | ≥3.5 | 0.588/0.6/0.612 | 75 |  | 10/10 | 0 |
 | `SY8113IADC` | Silergy Corp | TSOT23-6 | sync buck | 4.2/–/18 | 500 | ≥4.5 | 0.591/0.6/0.609 | 50 | extended C479075 | 10/10 | 0 |
 | `SY8120IABC` | Silergy Corp | SOT23-6 | sync buck | 4.2/–/18 | 500 | ≥3 | 0.591/0.6/0.609 | 50 | extended C479076 | 10/10 | 0 |
 | `SY8205FCC` | Silergy Corp | SO8E | sync buck | 4.5/–/30 | 500 | ≥5 | 0.591/0.6/0.609 | 80 | extended C111875 | 10/10 | 0 |
@@ -204,6 +206,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
 | `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |
 | `MT3608` | Xi'an Aerosemi Technology | SOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C84817 | 9/10 | 0 |
+| `XL4015E1` | XLSEMI | TO263-5L | async buck | 8/–/36 | 144/180/216 | 7 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
@@ -1330,7 +1333,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (220)
+### MOSFETs (222)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1418,6 +1421,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `DMP3099L-7` | Diodes Incorporated | SOT23 | P | ≤30 | ≤99 | ≤65 | 11 | 1.9 | 1.92 |  |  | 13/15 | 0 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
 | `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
+| `BSS214NW` | Infineon | PG-SOT323 | N | ≤20 | –/106/140 |  | 0.8 | 0.2 | 0.632 | 1.7 |  | 13/15 | 0 |
 | `IRF3205PBF` | Infineon | TO-220AB | N | ≤55 | ≤8 |  | ≤146 | ≤54 |  | –/143/215 |  | 11/15 | 0 |
 | `IRF4905PBF` | Infineon | TO-220AB | P | ≤55 | ≤20 |  | ≤180 | ≤86 |  | –/230/350 |  | 11/15 | 0 |
 | `IRF5305PBF` | Infineon | TO-220AB | P | ≤55 | ≤60 |  | ≤63 | ≤29 |  | –/170/250 |  | 11/15 | 0 |
@@ -1535,6 +1539,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SSM3J358R,LF` | Toshiba | SOT-23F | P | ≤20 | –/19.3/25.3 |  | 38.5 | 3.6 |  |  |  | 9/15 | 0 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
+| `SQS401EN-T1_BE3` | Vishay | PowerPAK 1212-8 | P | ≤40 | –/20/29 |  | –/17.7/21.2 | –/8.1/9.7 | 8.2 |  |  | 14/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
 | `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
 | `Si2302CDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
@@ -2126,7 +2131,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMSZ5270BT1G` | onsemi | SOD-123 | 86.45/91/95.55 | 1.4 | ≤400 | ≤2300 | ≤0.1 | 84.7 | 31.5 | ≤0.5 |  | 17/17 | 0 |
 | `MMSZ5272BT1G` | onsemi | SOD-123 | 104.5/110/115.5 | 1.1 | ≤750 | ≤3000 | ≤0.1 | 107 |  | ≤0.5 |  | 13/17 | 0 |
 
-### Chargers (35)
+### Chargers (37)
 
 | MPN | Maker | Package | VIN V | VREG V | ICHG,max A | I·RPROG V | Iterm/I | Rds mΩ | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2154,6 +2159,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MCP73832T-4ADI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.367/4.4/4.433 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
 | `MCP73832T-5ACI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.466/4.5/4.534 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 76 |  | 16/17 | 0 |
 | `MCP73832T-5ACI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.466/4.5/4.534 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
+| `BL4054B-42TPRN` | Shanghai Belling | SOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 250 |  | 16/17 | 0 |
+| `BL4054B-42TPTRN` | Shanghai Belling | TSOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 220 |  | 16/17 | 0 |
 | `BQ21040DBVR` | Texas Instruments | SOT-23-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.8 | 490/540/590 | 0.09/0.1/0.11 | –/650/1100 | 130.8 |  | 16/17 | 0 |
 | `BQ24040DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/570 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |
 | `BQ24045DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.3/4.35/4.4 | ≤1 | 510/560/585 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |

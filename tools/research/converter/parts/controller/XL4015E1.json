@@ -1,0 +1,798 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL4015E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL4015E1: 8 to 36 V input, 5 A buck with an internal 60 mohm P-channel switch and an external Schottky diode, 180 kHz, internal compensation, 100 % duty, TO263-5L.",
+ "family": "XL4015",
+ "variants": [
+  {
+   "mpn": "XL4015E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1b116d169095ef1c04e2be2ab89fcb89.pdf?productCode=C51661",
+   "revision": "Rev 2.0",
+   "retrieved": "2026-12-23",
+   "sha256": "3c15d21803d947670d6e39e58462d2cd368d52a54e782f8c9f84c6a8d66174d7",
+   "note": "copy of the maker's sheet kept by LCSC under C51661"
+  }
+ ],
+ "package": {
+  "name": "TO263-5L",
+  "loc": "p. 9 package information; pins and tab from p. 2",
+  "pins": {
+   "1": "GND",
+   "2": "FB",
+   "3": "SW",
+   "4": "VC",
+   "5": "VIN",
+   "6": "SW (tab)"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 36.0,
+   "cond": "input operation voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 5000.0,
+   "cond": "VFB 5 V (not switching)",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "VIN 8 to 40 V, VOUT 5 V, 0.5 to 5 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "internal PMOS, VIN 12 V, ISW 5 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 7.0,
+   "cond": "switch current limit, VFB 0",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 144.0,
+   "typ": 180.0,
+   "max": 216.0,
+   "cond": "VIN 12 V, IOUT 500 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_short_kHz": {
+   "typ": 48.0,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "efficiency_pct": {
+   "typ": 87.0,
+   "cond": "VIN 12 V, VOUT 5 V, 5 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "efficiency_24V_12V_pct": {
+   "typ": 93.0,
+   "cond": "VIN 24 V, VOUT 12 V, 4 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "TO263-5L, free air",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "constant output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "inductor_uH": {
+   "typ": 47.0,
+   "cond": "typical application circuit, 5 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cout_uF": {
+   "typ": 330.0,
+   "cond": "typical application circuit, 25 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "efficiency_8V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1005,
+     87.01
+    ],
+    [
+     0.1506,
+     89.0
+    ],
+    [
+     0.1883,
+     90.15
+    ],
+    [
+     0.2427,
+     91.33
+    ],
+    [
+     0.3075,
+     92.31
+    ],
+    [
+     0.4056,
+     93.24
+    ],
+    [
+     0.4997,
+     93.71
+    ],
+    [
+     0.6209,
+     93.94
+    ],
+    [
+     0.7401,
+     93.94
+    ],
+    [
+     1.194,
+     93.52
+    ],
+    [
+     2.722,
+     90.77
+    ],
+    [
+     3.046,
+     89.7
+    ],
+    [
+     5.0,
+     86.61
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 5 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1005,
+     81.17
+    ],
+    [
+     0.1506,
+     84.15
+    ],
+    [
+     0.1883,
+     85.83
+    ],
+    [
+     0.2113,
+     86.64
+    ],
+    [
+     0.2427,
+     87.51
+    ],
+    [
+     0.3012,
+     88.72
+    ],
+    [
+     0.3659,
+     89.62
+    ],
+    [
+     0.4726,
+     90.54
+    ],
+    [
+     0.6063,
+     91.1
+    ],
+    [
+     0.7735,
+     91.41
+    ],
+    [
+     1.014,
+     91.5
+    ],
+    [
+     1.166,
+     91.38
+    ],
+    [
+     2.74,
+     89.36
+    ],
+    [
+     3.1,
+     88.47
+    ],
+    [
+     3.706,
+     87.99
+    ],
+    [
+     4.02,
+     87.54
+    ],
+    [
+     5.0,
+     86.59
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_24V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1005,
+     71.77
+    ],
+    [
+     0.136,
+     74.72
+    ],
+    [
+     0.1402,
+     74.92
+    ],
+    [
+     0.1506,
+     75.79
+    ],
+    [
+     0.1779,
+     77.44
+    ],
+    [
+     0.1799,
+     77.69
+    ],
+    [
+     0.2113,
+     79.38
+    ],
+    [
+     0.2427,
+     80.75
+    ],
+    [
+     0.2719,
+     81.82
+    ],
+    [
+     0.3075,
+     82.97
+    ],
+    [
+     0.3597,
+     84.34
+    ],
+    [
+     0.4453,
+     86.03
+    ],
+    [
+     0.5123,
+     86.92
+    ],
+    [
+     0.6063,
+     87.74
+    ],
+    [
+     0.7401,
+     88.35
+    ],
+    [
+     0.9073,
+     88.61
+    ],
+    [
+     1.24,
+     88.55
+    ],
+    [
+     1.434,
+     88.72
+    ],
+    [
+     1.812,
+     88.55
+    ],
+    [
+     2.439,
+     88.69
+    ],
+    [
+     2.655,
+     88.33
+    ],
+    [
+     3.039,
+     87.01
+    ],
+    [
+     3.401,
+     86.67
+    ],
+    [
+     4.805,
+     86.48
+    ],
+    [
+     5.0,
+     86.73
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_36V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1005,
+     63.24
+    ],
+    [
+     0.1256,
+     65.66
+    ],
+    [
+     0.136,
+     66.81
+    ],
+    [
+     0.1402,
+     67.06
+    ],
+    [
+     0.1444,
+     67.59
+    ],
+    [
+     0.159,
+     68.69
+    ],
+    [
+     0.1611,
+     68.97
+    ],
+    [
+     0.1779,
+     70.15
+    ],
+    [
+     0.1799,
+     70.46
+    ],
+    [
+     0.1883,
+     71.04
+    ],
+    [
+     0.2113,
+     72.53
+    ],
+    [
+     0.2321,
+     73.68
+    ],
+    [
+     0.2594,
+     75.03
+    ],
+    [
+     0.3012,
+     76.79
+    ],
+    [
+     0.3659,
+     78.95
+    ],
+    [
+     0.4056,
+     80.02
+    ],
+    [
+     0.4453,
+     80.92
+    ],
+    [
+     0.5123,
+     82.07
+    ],
+    [
+     0.6125,
+     83.16
+    ],
+    [
+     0.7067,
+     83.78
+    ],
+    [
+     0.9721,
+     85.04
+    ],
+    [
+     1.139,
+     85.49
+    ],
+    [
+     1.355,
+     85.77
+    ],
+    [
+     2.579,
+     85.91
+    ],
+    [
+     2.908,
+     86.22
+    ],
+    [
+     3.246,
+     85.63
+    ],
+    [
+     3.946,
+     84.9
+    ],
+    [
+     4.333,
+     83.72
+    ],
+    [
+     4.607,
+     83.33
+    ],
+    [
+     4.858,
+     82.69
+    ],
+    [
+     5.0,
+     82.55
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 5 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_15V_12V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1004,
+     89.76
+    ],
+    [
+     0.1539,
+     91.69
+    ],
+    [
+     0.1974,
+     92.84
+    ],
+    [
+     0.2375,
+     93.63
+    ],
+    [
+     0.3077,
+     94.55
+    ],
+    [
+     0.3863,
+     95.26
+    ],
+    [
+     0.4934,
+     95.9
+    ],
+    [
+     0.6873,
+     96.41
+    ],
+    [
+     1.04,
+     96.58
+    ],
+    [
+     2.413,
+     95.85
+    ],
+    [
+     2.752,
+     95.51
+    ],
+    [
+     3.053,
+     94.78
+    ],
+    [
+     3.44,
+     94.36
+    ],
+    [
+     3.779,
+     94.3
+    ],
+    [
+     4.004,
+     93.99
+    ]
+   ],
+   "cond": "VIN 15 V, VOUT 12 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 8 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_24V_12V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1004,
+     83.16
+    ],
+    [
+     0.1723,
+     86.17
+    ],
+    [
+     0.2375,
+     88.3
+    ],
+    [
+     0.3144,
+     90.29
+    ],
+    [
+     0.393,
+     91.81
+    ],
+    [
+     0.4532,
+     92.62
+    ],
+    [
+     0.5402,
+     93.35
+    ],
+    [
+     0.7659,
+     94.3
+    ],
+    [
+     0.8997,
+     94.53
+    ],
+    [
+     1.234,
+     94.72
+    ],
+    [
+     2.326,
+     94.55
+    ],
+    [
+     2.726,
+     94.27
+    ],
+    [
+     3.04,
+     93.57
+    ],
+    [
+     3.739,
+     93.35
+    ],
+    [
+     4.004,
+     93.1
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 12 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 8 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_36V_12V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1004,
+     76.66
+    ],
+    [
+     0.1455,
+     77.55
+    ],
+    [
+     0.1857,
+     78.73
+    ],
+    [
+     0.2275,
+     80.39
+    ],
+    [
+     0.3077,
+     84.09
+    ],
+    [
+     0.3596,
+     86.25
+    ],
+    [
+     0.4131,
+     88.02
+    ],
+    [
+     0.4599,
+     89.08
+    ],
+    [
+     0.5134,
+     89.9
+    ],
+    [
+     0.5803,
+     90.49
+    ],
+    [
+     0.8997,
+     91.97
+    ],
+    [
+     1.054,
+     92.42
+    ],
+    [
+     1.52,
+     92.84
+    ],
+    [
+     2.221,
+     93.04
+    ],
+    [
+     2.681,
+     92.95
+    ],
+    [
+     3.047,
+     92.23
+    ],
+    [
+     3.786,
+     92.2
+    ],
+    [
+     4.004,
+     92.03
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 12 V, 47 uH, MBRD1045G",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 8 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 180 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "check": "144 to 216 kHz over the parts."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R2/R1), R2 from VOUT to FB, R1 from FB to GND",
+   "src": "ds",
+   "loc": "p. 3 figure 4",
+   "check": "R2 10 kohm, R1 3.3 kohm: 5.04 V for the 5 V circuit; R2 13 kohm, R1 1.5 kohm: 12.08 V for the 12 V circuit of p. 7"
+  }
+ },
+ "notes": [
+  "The sheet draws a 33 nF capacitor across the upper feedback resistor and 1 uF from VC to VIN; both belong to the circuit.",
+  "The current limit is a typical number without limits."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -136,6 +136,33 @@ iprecharge_ratio|3|15/25/35|.01|RPROG 10 k: 25 mA over 100 mA
 standby_uA|3|/45/100|1|charge complete''')},
  current=('I_BAT = 1000 V/R_PROG at low current; the table gives 400 mA at 1.66 kohm','p. 3 and p. 4','R_PROG 10 kohm: 100 mA'),
  notes=['At high current the charge current is below 1000 V/R_PROG: 400 mA typical at 1.66 kohm (602 by the formula).'],fixed_table=[[1.66,.4],[10.,.1]])
+BL4054 = '''vin_V|1|4.5//6.5|1|input supply of the application circuit
+vin_abs_max_V|2|-0.3//10|1|VCC
+vin_ovp_V|5|6.8/7/7.2|1|input overvoltage protection; hysteresis 200 mV
+uvlo_rising_V|5|3.7/3.9/4.1|1|VCC rising; hysteresis 200 mV
+vreg_V|5|4.158/4.2/4.242|1|VCC 5 V, 25 C
+prog_gain_V|9|/1000/|1|charge current times RPROG
+icharge_max_A|2|//800|.001|absolute maximum current of the BAT pin
+icharge_2k_A|5|465/500/535|.001|RPROG 2 k
+icharge_10k_A|5|93/100/107|.001|RPROG 10 k
+iprecharge_ratio|5|20/50/70|.002|RPROG 2 k: 50 mA over the 500 mA fast charge current
+vprecharge_V|5|2.8/2.9/3|1|battery rising; hysteresis 100 mV
+iterm_ratio|6|85/100/115|.001|PROG pin threshold of 100 mV over its 1 V while charging
+rds_on_mohm|6|/600/|1|between VCC and BAT
+quiescent_uA|5|/300/2000|1|charging, without the charge current, with the PROG pin current
+standby_uA|5|/100/500|1|charge complete
+shutdown_uA|5|/25/50|1|VCC below the battery voltage or the lockout
+battery_leakage_uA|5|//2|1|out of the battery, automatic shutdown (no input)
+tj_reg_C|6|/120/|1|the charge current falls to hold this junction temperature
+tj_max_C|2|//125|1|absolute maximum junction temperature
+'''
+F['C194062'] = dict(maker='Shanghai Belling',family='BL4054/BL4054B',revision='BL4054/BL4054B Rev 1.4',summary='800 mA linear charger for one lithium cell, {what}',
+ parts={m:dict(what='4.2 V, trickle charge, thermal regulation, 7 V overvoltage cutoff, one status output',pins='CHRG GND BAT VCC PROG',printed='BL4054B-4.2',package=dict(name=k,loc=f'p. 2 top view, p. {q} outline'),
+  calc=dict(recharge_drop_V=(dict(min=.1,typ=.15,max=.2),'4.2 V less the recharge threshold of 4, 4.05 and 4.1 V','p. 6 electrical characteristics')),
+  rows=BL4054+f'theta_ja_K_W|2|/{ja}/|1|about one square of 1 oz copper\ntheta_jc_K_W|2|/{jc}/|1|junction to case')
+  for m,k,q,ja,jc in (('BL4054B-42TPRN','SOT-23-5',16,250,130),('BL4054B-42TPTRN','TSOT-23-5',15,220,110))},
+ current=('I_CHG = 1000 V/R_PROG','p. 9','R_PROG 2 kohm: 500 mA, a row of the table'),gaps=dict(icharge_vs_tj='the sheet draws the charge current against ambient temperature only; it falls to hold the junction at 120 C'),
+ notes=['The order code is composed from the table on p. 1: BL4054B, 42 for 4.2 V, T trickle charge, P standard, RN for SOT23-5 or TRN for TSOT23-5. BL4054B starts charging at power-on whatever the battery voltage; BL4054 first waits for it to be below the recharge threshold.'])
 F['bq21040'] = dict(maker='Texas Instruments',family='bq21040',revision='SLUSCE2D – APRIL 2016 – REVISED JANUARY 2019',summary='800 mA linear charger for one lithium cell, {what}',
  parts={'BQ21040DBVR':dict(what='4.2 V, thermal regulation, input voltage regulation, 30 V input rating with 6.65 V overvoltage cutoff',pins='TS OUT CHG ISET GND VIN',ti='DBV6',rows='''vreg_V|5|4.16/4.2/4.23|1|25 mA, VIN 5.5 V
 vin_V|4|4.45//6.45|1|recommended operating conditions; cut off above 6.65 V
@@ -267,7 +294,7 @@ def record(mpn,cache):
     pages = [text(pdf,i) for i in range(1,page_count(pdf)+1)]
     if not f.get('nocheck') and not any(re.sub('[−–‐‑－]','-',f['revision']) in re.sub(r'\s+',' ',p) for p in pages):
         raise ValueError(f'{mpn}: {f["revision"]} is not printed')
-    if not any((mpn if mpn!='BQ21040DBVR' else 'BQ21040DBVR') in p for p in pages):
+    if not any(q.get('printed',mpn) in p for p in pages):
         raise ValueError(f'{mpn} is not in the data sheet')
     P = declared(pdf,q['rows'])
     for k,(v,cond,loc) in q.get('calc',{}).items():

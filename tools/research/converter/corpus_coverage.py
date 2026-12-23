@@ -72,7 +72,7 @@ def joined(name,mpn):
 
 # symbol names of the KiCad libraries, in plain() form, and the start of the MPNs they stand for
 SYMBOL = [(re.compile(a),b) for a,b in (
-    (r'1N5819S4(?:SOD123)?',r'1N5819HW'),(r'1N5822SS34(?:SMA)?',r'SS34'),(r'M7(?:SMA|DO214AC)?',r'S1M'),(r'M4(?:SMA|DO214AC)?',r'S1G'),(r'PESD1CAN\w*',r'PESD1CAN'),(r'P?SM712\w*',r'CDSOT23SM712'),(r'SP050(\d)\w*',r'SP050\1'),
+    (r'1N5819S4(?:SOD123)?',r'1N5819HW'),(r'1N5822SS34(?:SMA)?',r'SS34'),(r'M7(?:SMA|DO214AC)?',r'S1M'),(r'M4(?:SMA|DO214AC)?',r'S1G'),(r'PESD1CAN\w*',r'PESD1CAN'),(r'P?SM712\w*',r'CDSOT23SM712'),(r'AP(62\d0[01])TSOT\w*',r'AP\1'),(r'SP050(\d)\w*',r'SP050\1'),
     (r'BC337(16|25|40)?(?:TO92)?',r'BC337\1'),(r'NCP1117(\d\d)SOT223',r'NCP1117ST\1'),(r'AP1117(\d\d)(SOT223)?',r'AP1117E\1'),(r'LM78(\d\d)TO220',r'LM78\1CT'),(r'XC6206PXXXMR',r'XC6206P'),
     (r'AP2112(\d\d)',r'AP2112K\1'),(r'MCP1700(\d{4}E)SOT23',r'MCP1700T\1'),(r'MCP1702(\d{4}E)SOT23',r'MCP1702T\1'),
     (r'(MCP7383[12])(\d)(OT|MC)?',r'\1T\2'),(r'(L7[89]L\d\d)(?:SOT89|TO92|SO8)?',r'\1'),

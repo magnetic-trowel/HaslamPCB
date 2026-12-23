@@ -73,6 +73,10 @@ SOT23_VISHAY = dict(name='SOT-23 (TO-236, Vishay)',body_mm=[2.92,1.3,1.005],pins
     lands_mm=[[1,-.95,.984,.559,.724],[2,.95,.984,.559,.724],[3,0,-.984,.559,.724]],
     loc='"Recommended minimum pads for SOT-23" (application note 826): pads 0.559 x 0.724 mm, 2.459 over the columns, 2.692 over the rows. '
         'Origin at the pattern centre, y down, drain pad at -y as in the top view')
+SOT323_INF = dict(name='PG-SOT323 (Infineon)',body_mm=[2.,1.25,.9],pins={'1':'G','2':'S','3':'D'},
+    lands_mm=[[1,-.65,.8,.6,.8],[2,.65,.8,.6,.8],[3,0,-.8,.6,.8]],
+    loc='"Footprint", reflow soldering: pads 0.6 x 0.8 mm, leads 0.65 either side of the middle, 1.6 between the rows. Read from the drawing: its numbers are not in the text layer. '
+        'Origin at the pattern centre, y down, drain pad at -y as in the top view')
 SC70_VISHAY = dict(name='SOT-323 (SC-70-3, Vishay)',body_mm=[2.,1.25,1.],pins={'1':'G','2':'S','3':'D'},
     lands_mm=[[1,-.622,.895,.559,.648],[2,.622,.895,.559,.648],[3,0,-.895,.559,.648]],
     loc='"Recommended minimum pads for SC-70: 3-Lead" (application note 826): pads 0.559 x 0.648 mm, 1.803 over the columns, 2.438 over the rows. '
@@ -1551,6 +1555,80 @@ ism_A|2|//20|1|pulsed body diode current
 body_diode_vf_V|2|/0.8/1.2|1|VGS 0 V, IS 3.5 A
 trr_ns|2|/35/55|1|IF 3.5 A, di/dt 100 A/us, TJ 25 C
 qrr_nC|2|/14/25|1|IF 3.5 A, di/dt 100 A/us, TJ 25 C'''),
+'BSS214NW':dict(maker='Infineon',file='bss214nw',polarity='N',package=SOT323_INF,pkg_page=8,revision='Rev 2.2, 2011-07-13',
+ temp_drive='VGS 4.5 V, ID 1.5 A',diode_t=(150,None,25,None),typical=True,rds_t_mohm=True,strokes=1.68,
+ skip=dict(rds_v='The sheet draws RDS(on) against drain current for each gate voltage, not against gate voltage.'),
+ figures=dict(rds_t=(6,0,'9 Drain-source on-state resistance'),cap=(6,2,'11 Typ. capacitances'),diode=(6,3,'12 Forward characteristics of reverse diode'),gate=(7,1,'14 Typ. gate charge')),
+ ends={(6,200,600):(('linear!',0,20),('log!',1,1000)),(6,430,600):(('linear!',0,1.6),('log!',.001,10))},
+ rows='''vds_max_V|1|//20|1|TJ 25 C
+vgs_max_V|1|//±12|1|TJ 25 C
+id_A|1|//1.5|1|continuous, TA 25 C, 40 mm2 FR-4
+id_70C_A|1|//1.2|1|continuous, TA 70 C, 40 mm2 FR-4
+idm_A|1|//6|1|pulsed, TA 25 C
+eas_J|1|//3.7|.001|single pulse, ID 1.5 A, RGS 25 ohm
+pd_W|1|//0.5|1|TA 25 C, 40 mm2 FR-4
+tj_max_C|1|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|//250|1|minimal footprint, 40 mm2 FR-4 with 1 mm wide, 70 um thick, 20 mm long traces on both sides
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/0.95/1.2|1|VDS = VGS, ID 3.7 uA (the table prints "VDS=0 V"; figure 10 states VDS=VGS)
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V, TJ 25 C
+idss_150C_uA|2|//100|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|2|/106/140|1|VGS 4.5 V, ID 1.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/171/250|1|VGS 2.5 V, ID 0.7 A, TJ 25 C
+gfs_S|2|/4/|1|ID 1.2 A
+ciss_pF|3|/107/143|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/46/62|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/6/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|3|/0.8/|1|VDS 10 V, ID 1.5 A, VGS 5 V
+qgs_nC|3|/0.24/|1|VDS 10 V, ID 1.5 A, VGS 5 V
+qgd_nC|3|/0.2/|1|VDS 10 V, ID 1.5 A, VGS 5 V
+td_on_ns|3|/4.1/|1|VDD 10 V, VGS 4.5 V, ID 1.5 A, RG 6 ohm
+tr_ns|3|/7.8/|1|as td_on_ns
+td_off_ns|3|/6.8/|1|as td_on_ns
+tf_ns|3|/1.4/|1|as td_on_ns
+is_A|3|//0.5|1|continuous body diode current, TA 25 C
+ism_A|3|//6|1|pulsed body diode current
+body_diode_vf_V|3|/0.8/1.1|1|VGS 0 V, IS 1.5 A
+trr_ns|3|/8.4/|1|VR 10 V, IF 1.5 A, di/dt 100 A/us
+qrr_nC|3|/1.7/|1|VR 10 V, IF 1.5 A, di/dt 100 A/us'''),
+'SQS401EN-T1_BE3':dict(maker='Vishay',file='sqs401en',address='65529/sqs401en.pdf',polarity='P',package=PPAK1212,pkg_page=12,revision='S21-1246-Rev. D, 10-Jan-2022, document 65529',
+ temp_drive='VGS 10 V and 4.5 V as labelled, ID 11 A',vgs_t=(25,150),diode_t=(150,25),vgs_scale=1000,
+ rows='''vds_max_V|1|//40|1|TC 25 C
+vgs_max_V|1|//± 20|1|TC 25 C
+id_A|1|//16|1|continuous, TC 25 C and 125 C; package limited
+idm_A|1|//64|1|pulsed, 300 us, duty cycle 2 %
+ias_A|1|//26|1|single pulse avalanche current, L 0.1 mH
+eas_J|1|//33.8|.001|single pulse, L 0.1 mH
+pd_W|1|//62.5|1|TC 25 C
+tj_max_C|1|-55//+175|1|operating junction and storage temperature
+theta_ja_K_W|1|//81|1|1 in2 FR-4
+theta_jc_K_W|1|//2.4|1|junction to case (drain)
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.5/2.0/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//± 100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 40 V, VGS 0 V, TJ 125 C
+idss_175C_uA|2|//150|1|VDS 40 V, VGS 0 V, TJ 175 C
+rds_on_mohm|2|/0.020/0.029|1000|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_125C_mohm|2|/0.030/0.043|1000|VGS 10 V, ID 12 A, TJ 125 C
+rds_on_175C_mohm|2|/0.040/0.051|1000|VGS 10 V, ID 12 A, TJ 175 C
+rds_on_4V5_mohm|2|/0.035/0.047|1000|VGS 4.5 V, ID 9 A, TJ 25 C
+gfs_S|2|/12/|1|VDS 15 V, ID 7 A
+ciss_pF|2|/1565/1875|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/245/295|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/170/205|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17.7/21.2|1|VDS 20 V, ID 9.3 A, VGS 4.5 V
+qgs_nC|2|/5.6/6.6|1|VDS 20 V, ID 9.3 A, VGS 4.5 V
+qgd_nC|2|/8.1/9.7|1|VDS 20 V, ID 9.3 A, VGS 4.5 V
+rg_ohm|2|1.1/2.1/4.1|1|f 1 MHz
+td_on_ns|2|/11/14|1|VDD 20 V, RL 14.2 ohm, ID 1.4 A, VGEN 10 V, Rg 1 ohm
+tr_ns|2|/10/13|1|as td_on_ns
+td_off_ns|2|/36.5/44|1|as td_on_ns
+tf_ns|2|/10.2/13|1|as td_on_ns
+is_A|1|//16|1|continuous body diode current, TC 25 C; package limited
+ism_A|2|//64|1|pulsed body diode current
+body_diode_vf_V|2|/0.8/1.1|1|VGS 0 V, IS 8.8 A'''),
 'Si2319CDS-T1-GE3':dict(maker='Vishay',file='si2319cd',address='66709/si2319cd.pdf',polarity='P',package=SOT23_VISHAY,pkg_page=8,revision='S10-1286-Rev. A, 31-May-10, document 66709',
  temp_drive='VGS 10 V, ID 3.1 A, and VGS 4.5 V, ID 2.6 A',vgs_current='ID 3.1 A',diode_t=(150,25),
  rows='''vds_max_V|1|//40|1|TA 25 C
@@ -2994,6 +3072,11 @@ def add_curves(rec,pdf,f):
         if f.get('raster'):
             break
         found = figvec.figures(str(pdf),page,tol=f.get('tol',.006),crossing=True,rules=f.get('rules',False),ends=f.get('ends'))
+        if f.get('strokes'):                       # curves drawn as separate dashes of this width
+            for k,g in enumerate(figvec.figures(str(pdf),page,tol=f.get('tol',.006),crossing=True,strokes=f['strokes'],ends=f.get('ends'))):
+                cs = figcurves.chains(g,lap=.03) if 'limits' in g else []
+                if cs:
+                    found[k] = {**g,'traces':[dict(colour='',width=0.,points=c) for c in cs]}
         if f.get('ribbons'):                       # curves drawn as filled outlines; a figure without any keeps its strokes
             for k,g in enumerate(figvec.figures(str(pdf),page,tol=f.get('tol',.006),crossing=True,ribbons=True,ends=f.get('ends'))):
                 cs = figcurves.chains(g,lap=.03) if 'limits' in g else []
@@ -3051,6 +3134,8 @@ def add_curves(rec,pdf,f):
     # on-resistance against temperature
     if 'rds_t' in figs:
         cs = figcurves.curves(figs['rds_t'][1])
+        if f.get('typical'):                   # Infineon small-signal sheets draw the 98 % curve above the typical one
+            cs = [min((c for c in cs if len(c)>5),key=lambda c:c[-1][1])]
         if f.get('rds_t_mohm'):                # drawn as a resistance
             page,g,title = figs['rds_t']
             top = max(figcurves.value(c,25) for c in cs)        # the frame in the same unit, for thinning
@@ -3158,6 +3243,7 @@ def add_curves(rec,pdf,f):
         if len(cs)==len(temps):
             level = np.sqrt(max(1e-9,*(c[0][1] for c in cs))*min(c[-1][1] for c in cs))
             cs.sort(key=lambda c:figcurves.crossing(c,level))
+            cs,temps = [c for t,c in zip(temps,cs) if t is not None],[t for t in temps if t is not None]      # None: a 98 % curve
             if 'body_diode_vf_V' not in P:
                 i = P['id_A']['max']
                 P['body_diode_vf_V'] = dict(typ=sig(figcurves.crossing(cs[temps.index(25)],i),3),cond=f'IS {i:g} A, VGS 0 V, TJ 25 C; not tabulated for this part',method='digitized',src='ds',loc=f"p. {figs['diode'][0]}, \"{figs['diode'][2][:90]}\"")
