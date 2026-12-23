@@ -1323,7 +1323,7 @@ sig = lambda x,n=4:float(f'{x:.{n}g}')
 @functools.lru_cache(None)
 def text(pdf,page):
     out = subprocess.run(['pdftotext','-layout','-f',str(page),'-l',str(page),str(pdf),'-'],capture_output=True,text=True,check=True).stdout
-    return re.sub('[−–‐‑]','-',out)
+    return re.sub('[−–‐‑－]','-',out).replace('．','.')
 
 
 def page_count(pdf):

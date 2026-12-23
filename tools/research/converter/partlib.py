@@ -18,11 +18,11 @@ import sys
 
 SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'parts'
-CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','protection','diode')
+CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','protection','diode','zener','charger')
 UNITS = {'V','kV','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
-         'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A'}
+         'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A','mV_K'}
 STRINGS = {'cond','src','loc','note','type','method','uncertainty'}
 NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
@@ -72,6 +72,13 @@ REQUIRED = {
     # line and the reference pin named in the record's `topology`; the pulse shape is in cond.
     'protection': ['vrwm_V','vbr_V','vbr_at_mA','ir_uA','vclamp_V','vclamp_at_A','ipp_A','ppk_W','rdyn_ohm','cj_pF',
                    'esd_contact_kV','tj_max_C','vclamp_vs_ipp','cj_vs_vr'],
+    # A linear charger for one lithium cell. Fast charge current = prog_gain_V/RPROG; precharge and termination currents are ratios of
+    # it; recharge starts recharge_drop_V below vreg_V; tj_reg_C is where the charge current starts to fall to hold the temperature.
+    'charger': ['vin_V','uvlo_rising_V','vreg_V','icharge_max_A','prog_gain_V','iprecharge_ratio','vprecharge_V','iterm_ratio','recharge_drop_V','rds_on_mohm',
+                'quiescent_uA','battery_leakage_uA','tj_reg_C','tj_max_C','theta_ja_K_W','icharge_vs_tj','equations.charge_current'],
+    # A Zener diode used as a reference or a clamp. vz_V and zz_ohm hold at vz_at_mA, zzk_ohm at zzk_at_mA, ir_uA at ir_at_V.
+    'zener': ['vz_V','vz_at_mA','zz_ohm','zzk_ohm','zzk_at_mA','ir_uA','ir_at_V','tempco_mV_K','vf_V','vf_at_mA','cj_pF','pd_W',
+              'theta_ja_K_W','tj_max_C','zz_vs_iz','vz_vs_iz','cj_vs_vr'],
     'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
               'vf_vs_if','ir_vs_vr','cj_vs_vr'],
 }
@@ -332,6 +339,8 @@ INDEX_COLUMNS = {
             ('VCE(sat) V','vce_sat_V'),('at A','vce_sat_at_A'),('fT MHz','ft_MHz'),('Cob pF','cob_pF')],
     'protection': [('VRWM V','vrwm_V'),('VBR V','vbr_V'),('VCL V','vclamp_V'),('at A','vclamp_at_A'),('IPP A','ipp_A'),
                    ('PPK W','ppk_W'),('C pF','cj_pF'),('ESD kV','esd_contact_kV')],
+    'charger': [('VIN V','vin_V'),('VREG V','vreg_V'),('ICHG,max A','icharge_max_A'),('I·RPROG V','prog_gain_V'),('Iterm/I','iterm_ratio'),('Rds mΩ','rds_on_mohm'),('θJA K/W','theta_ja_K_W')],
+    'zener': [('VZ V','vz_V'),('at mA','vz_at_mA'),('ZZ Ω','zz_ohm'),('ZZK Ω','zzk_ohm'),('IR µA','ir_uA'),('TC mV/K','tempco_mV_K'),('C pF','cj_pF'),('PD W','pd_W')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
 

@@ -1,9 +1,9 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Converter parts library: sourced research records for switching regulators, linear regulators, inductors, capacitors, MOSFETs, bipolar transistors, diodes and ESD and surge protectors
+# Converter parts library: sourced research records for switching regulators, linear regulators, inductors, capacitors, MOSFETs, bipolar transistors, diodes, Zener diodes, ESD and surge protectors, and battery chargers
 
 Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`), what each class must supply, and the records collected so far. Not here: how the solvers use part data -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md); review findings that motivated several records -> [converter-synthesis-audit](converter-synthesis-audit.md).
-Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps, linear regulator, LDO, dropout voltage, ground current, PSRR, ripple rejection, bipolar transistor, BJT, NPN, PNP, Darlington, hFE, VCE(sat), Gummel-Poon, ESD protection, TVS diode, surge protector, clamping voltage, TLP, topology, steering diode
+Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps, linear regulator, LDO, dropout voltage, ground current, PSRR, ripple rejection, bipolar transistor, BJT, NPN, PNP, Darlington, hFE, VCE(sat), Gummel-Poon, ESD protection, TVS diode, surge protector, clamping voltage, TLP, topology, steering diode, Zener diode, temperature coefficient, dynamic impedance, linear charger, lithium cell, precharge, termination, thermal regulation
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values), 16 TI NexFETs from 20 to 100 V (three of them P-channel), and three TI bucks for 60 to 100 V inputs (`LM5164DDAR`, `LMR36015ARNXR`, `TPS54360BDDAR`).
@@ -12,11 +12,12 @@ Keys: parts library, partlib, part record, haslam.part/1, component data, datash
 - Sixth round, 2026-12-23, same branch: the class `bjt` with 66 onsemi bipolar transistors, chosen by corpus frequency. Transistor coverage (MOSFET and bipolar together) went from 31 to 50 % of (project, part name) pairs.
 - Seventh round, 2026-12-23, same branch: the class `protection` with 148 ESD and surge protectors: Vishay SMAJ and SMBJ TVS diodes, and arrays and single-line parts of ST, TI, onsemi, Nexperia and ProTek. Coverage under the designator D went from 41 to 43 % of (project, part name) pairs; under U it stayed at 9 %. Also `DMG3402L-7`, `DMG3418L-7` and `SSM3J334R,LF`, and the bipolar `SS8050`, `S8050` (JSCJ) and `DMMT5401-7-F`; transistor coverage is 53 %. `corpus_coverage.py` now also matches full order codes (`DMG3415U-7`), which it had missed.
 - Eighth round, 2026-12-23, same branch: 24 TI NexFET MOSFETs with model checks, Murata power inductors (DFE and LQH/LQM series, curves from the maker's own characteristic data), and the regulator families TLV767, TLV702, XC6220, AP2204, AP2210, HT75xx-1, MCP1703A, AP7361C, AP2114, L78L05, TLV757P, TLV743P, TPS7A05, TPS709, TPS7A47, TPS7A02, TPS745, uA78M and LM7805/12/15, and the TI converters TPS63030/31, LMR54406/10, TPS564242/7, TPS560200, TPS61099/995, LMR33620, LMR36006, TPS61220/1/2, TPS6220x and TPS62840. `partlib.py` rejects a regulator curve whose load-current axis runs past five times the rated current (milliamperes written as amperes). `spicefet.py` now moves the `RD`/`RS` of PSpice BSIM3 cards into series resistors, because ngspice ignores them there and would report too low an on-resistance.
+- Ninth round, 2026-12-23, same branch: the class `zener` with 130 records (onsemi MMSZ52xxB and MM3Z, Diodes Incorporated MMSZ52xxB-7-F) and the class `charger` with 35 linear lithium chargers (MCP73831/2, TP4056, TP4057, TP4054, BQ21040, BQ24040/45, BQ24073/74/75, BQ25185).
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
 
-One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`, `protection` (ESD and surge protectors).
+One JSON file per orderable part: `parts/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`, `protection` (ESD and surge protectors), `zener`, `charger` (linear, one lithium cell).
 
 | Field | Content |
 |---|---|
@@ -62,6 +63,8 @@ Curve methods:
 | bjt | `vceo_max_V`, `vebo_max_V`, `ic_max_A`, `pd_W`, `hfe_ratio` (with `hfe_at_A`), `vce_sat_V` (with `vce_sat_at_A`, `vce_sat_beta_ratio`), `vbe_on_V`, `ft_MHz`, `cob_pF`, `cib_pF`, `storage_time_ns`, `fall_time_ns`, `tj_max_C`, `theta_ja_K_W`, `hfe_vs_ic`, `vce_sat_vs_ic`, `vbe_on_vs_ic`, `cob_vs_vcb` |
 | diode | `vrrm_V`, `if_avg_A`, `ifsm_A`, `vf_V`, `ir_uA`, `cj_pF`, `tj_max_C`, `theta_K_W`, `vf_vs_if`, `ir_vs_vr`, `cj_vs_vr` |
 | protection | `vrwm_V`, `vbr_V` (with `vbr_at_mA`), `ir_uA`, `vclamp_V` (with `vclamp_at_A`), `ipp_A`, `ppk_W`, `rdyn_ohm`, `cj_pF`, `esd_contact_kV`, `tj_max_C`, `vclamp_vs_ipp`, `cj_vs_vr` |
+| zener | `vz_V`, `vz_at_mA`, `zz_ohm`, `zzk_ohm`, `zzk_at_mA`, `ir_uA`, `ir_at_V`, `tempco_mV_K`, `vf_V`, `vf_at_mA`, `cj_pF`, `pd_W`, `theta_ja_K_W`, `tj_max_C`, `zz_vs_iz`, `vz_vs_iz`, `cj_vs_vr` |
+| charger | `vin_V`, `uvlo_rising_V`, `vreg_V`, `icharge_max_A`, `prog_gain_V`, `iprecharge_ratio`, `vprecharge_V`, `iterm_ratio`, `recharge_drop_V`, `rds_on_mohm`, `quiescent_uA`, `battery_leakage_uA`, `tj_reg_C`, `tj_max_C`, `theta_ja_K_W`, `icharge_vs_tj`, `equations.charge_current` |
 
 Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
 
@@ -85,6 +88,10 @@ It prints each schema problem and each required fact that is neither given nor d
 
 `python protection.py MPN [--amps 5]` prints the clamping voltage at a pulse current and a SPICE subcircuit built from the record, with every assumption as a comment. `python -m unittest test_protection` checks all of them against the records when `NGSPICE` names ngspice.
 
+`python zener.py MPN [--ma 2] [--tj 85]` prints the Zener voltage at a current and temperature and a SPICE subcircuit. The dynamic impedance follows zz = NBV·VT/I + RS, fitted to the typical curve where the record has one and to the table maxima otherwise. `python -m unittest test_zener` checks voltage, temperature coefficient and forward drop in ngspice.
+
+`python charger.py MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` gives the charge current, the phase (precharge, fast, constant voltage, terminated), what limits it (programmed, dropout, voltage, thermal), the loss and the junction temperature. `charger.charge(record, cell, mah, rprog, ...)` runs a whole charge against an open-circuit voltage curve. Input current limits and the system load of power-path chargers are not modelled. `python -m unittest test_charger` checks the programmed current against the table rows.
+
 Generators (each reads cached downloads and refuses a part whose figures and tables cannot be read):
 
 | Script | Records |
@@ -96,6 +103,8 @@ Generators (each reads cached downloads and refuses a part whose figures and tab
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
 | `partgen_bjt.py` | bipolar transistors of onsemi, JSCJ and Diodes Incorporated from data-sheet tables, vector figures and the maker's models |
 | `partgen_protection.py` | ESD and surge protectors of Vishay, ST, TI, onsemi, Nexperia and ProTek from data-sheet tables and vector figures |
+| `partgen_zener.py` | Zener diodes of onsemi and Diodes Incorporated from data-sheet tables and vector figures |
+| `partgen_charger.py` | linear lithium chargers from declared data-sheet rows, each number checked against its page |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 
 `figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids.
@@ -310,7 +319,8 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 - The solver reads MOSFET records only (`switches=`, from Python; no request field or command-line option). `stage15.synthesize` still takes its L, DCR, C and ESR choices from constants, and `buck/caps5.py` and `catalog13.json` keep their own copies of curves. Wiring `partlib` into `stage15` and `caps5` (L(I), C(V), ESR(f), diode VF line, land sizes) is the next step.
 - TDK curves for the two in-use capacitors remain unverified read-offs; they need TDK's characteristic data or SEAT models.
 - Qrr is unpublished for every Schottky record. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the AOS, NCE, Winsok, Toshiba and Nexperia MOSFETs and most MPS and Chinese controllers.
-- No solver uses the `bjt` or `protection` records yet.
+- No solver uses the `bjt`, `protection`, `zener` or `charger` records yet; `protection.py`, `zener.py` and `charger.py` evaluate them.
+- `TP4056`, `TP4057` and `TP4054` are made by many companies with different constants (1100 or 1200 V/R_PROG for the TP4056). A record holds for the maker it names only.
 - No solver uses the `regulator` records yet; `regulator.py` is static only (no loop, no transient response).
 - Common corpus parts the library cannot hold: it has no class for ferrite beads or LEDs. `SP0503BAHTG`, `SM712`, `PESD1CAN` and `RCLAMP0524P` have no record: the only copies found are scans of second-source sheets without text. Most corpus inductors name only a value (`10UH`), which no record can match.
 - Schema limits the records work around (each noted where it applies): no rated-vs-typical field (Sunlord "Max." columns are stored as `isat_rated_A`, `irms_rated_A`); no clone or second-source link (`SX1308`, `LN2220PAR` → `MT3608`); no Darlington VCE(sat) switch field (`XL1509-*`); one `lands_mm` rectangle cannot carry a solder-mask opening and the copper under it separately, nor a C-shaped pad (`MSS7341-332NLD` uses three rectangles); file names are MPN only, so generic MPNs collide across makers; no `pA`, `mV/°C`, `V/°C`, `cm2` or `mJ` units.

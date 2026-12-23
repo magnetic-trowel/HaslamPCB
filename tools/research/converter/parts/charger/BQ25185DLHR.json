@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25185DLHR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25185DLHR: 1 A linear charger for one lithium cell, 3.6 to 4.4 V set by resistor, power path with a 4.5 V system output, thermal regulation, 25 V input rating, WSON-10 (DLH0010A).",
+ "family": "bq25185",
+ "variants": [
+  {
+   "mpn": "BQ25185DLHR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf",
+   "revision": "SLUSF65B – OCTOBER 2023 – REVISED AUGUST 2026",
+   "retrieved": "2026-12-23",
+   "sha256": "c73ed7d63e6532bb05e26df30edd37c6ac2de310c1222a84a77625e15e133684"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.6,
+   "max": 18.0,
+   "cond": "input voltage operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "VIN rising, threshold to start charging",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.18,
+   "typ": 4.2,
+   "max": 4.22,
+   "cond": "4.2 V setting, 0.5 % accuracy; other settings 3.6 to 4.4 V",
+   "src": "ds",
+   "loc": "p. 7 VREG_ACC",
+   "method": "computed"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "charge current range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "min": 285.0,
+   "typ": 300.0,
+   "max": 315.0,
+   "cond": "charge current times RISET",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.2,
+   "cond": "of the fast charge current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "battery rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "typ": 0.1,
+   "cond": "of the fast charge current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "typ": 0.1,
+   "cond": "regulated voltage less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 445.0,
+   "max": 610.0,
+   "cond": "input switch 330 mohm typ, 470 max plus battery switch 115 typ, 140 max",
+   "src": "ds",
+   "loc": "p. 7 battery charger",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 1000.0,
+   "cond": "charge enabled, without the charge current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "no input, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 100.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 68.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 18.0,
+   "typ": 18.5,
+   "max": 19.0,
+   "cond": "input overvoltage protection",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "icharge_375R_A": {
+   "min": 0.72,
+   "typ": 0.8,
+   "max": 0.88,
+   "cond": "RISET 375 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "icharge_600R_A": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "RISET 600 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "iin_limit_1050mA_A": {
+   "min": 0.995,
+   "typ": 1.05,
+   "max": 1.1,
+   "cond": "highest input current limit setting",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iin_limit_500mA_A": {
+   "min": 0.45,
+   "typ": 0.475,
+   "max": 0.498,
+   "cond": "500 mA setting",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iin_limit_100mA_A": {
+   "min": 0.08,
+   "typ": 0.09,
+   "max": 0.098,
+   "cond": "100 mA setting",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vsys_V": {
+   "typ": 4.5,
+   "cond": "system output regulation, charge voltage up to 4.3 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_in_mohm": {
+   "typ": 330.0,
+   "max": 470.0,
+   "cond": "input switch, 1 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 115.0,
+   "max": 140.0,
+   "cond": "battery switch, 400 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = K_ISET/R_ISET, K_ISET = 300 A*ohm",
+   "src": "ds",
+   "loc": "p. 7 battery charger",
+   "method": "text",
+   "check": "R_ISET 0.6 kohm: 500 mA, a row of the table"
+  }
+ },
+ "notes": [
+  "The system output has its own switch: a load there takes input current first, and the charge current falls when the input limit or the output voltage is reached. Below 1.8 V the battery gets 7 mA."
+ ],
+ "package": {
+  "name": "WSON-10 (DLH0010A)",
+  "body_mm": [
+   2.2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "SYS",
+   "2": "BAT",
+   "3": "STAT2",
+   "4": "CE",
+   "5": "GND",
+   "6": "TS/MR",
+   "7": "ILIM/VSET",
+   "8": "ISET",
+   "9": "STAT1",
+   "10": "IN",
+   "11": "PAD"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "2",
+    -1.05,
+    -0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "3",
+    -1.05,
+    0.0,
+    0.5,
+    0.2
+   ],
+   [
+    "4",
+    -1.05,
+    0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "5",
+    -1.05,
+    0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "6",
+    1.05,
+    0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "7",
+    1.05,
+    0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "8",
+    1.05,
+    0.0,
+    0.5,
+    0.2
+   ],
+   [
+    "9",
+    1.05,
+    -0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "10",
+    1.05,
+    -0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "11",
+    0,
+    0,
+    0.9,
+    1.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 DLH0010A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

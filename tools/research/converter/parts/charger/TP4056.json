@@ -1,0 +1,192 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TP4056",
+ "manufacturer": "UMW",
+ "class": "charger",
+ "status": "research record",
+ "summary": "TP4056: 1 A linear charger for one lithium cell, 4.2 V, thermal regulation, reverse battery protection, battery temperature input, two status outputs, ESOP-8 with thermal pad.",
+ "family": "TP4056",
+ "variants": [
+  {
+   "mpn": "TP4056",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/55a12534298c2fb7c6e8f83d04194082.pdf?productCode=C725790",
+   "revision": "May.2025",
+   "retrieved": "2026-12-23",
+   "sha256": "5b6992aca386df8bad241016880d691462da109698e9fbe3652fbb4722f40f1f",
+   "note": "copy of the maker's sheet kept by LCSC under C725790"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 6.5,
+   "cond": "input supply",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.8,
+   "max": 3.93,
+   "cond": "VCC rising; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.17,
+   "typ": 4.2,
+   "max": 4.263,
+   "cond": "0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "min": 0.93,
+   "typ": 1.0,
+   "max": 1.07,
+   "cond": "RPROG 1.2 k",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1200.0,
+   "cond": "charge current times RPROG, within 10 %",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.08,
+   "typ": 0.1,
+   "max": 0.12,
+   "cond": "RPROG 1.2 k: 100 mA over the 1000 mA fast charge current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "battery rising; hysteresis 80 mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.085,
+   "typ": 0.1,
+   "max": 0.115,
+   "cond": "RPROG 1.2 k: 0.1 A over the 1 A fast charge current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "typ": 0.05,
+   "max": 0.1,
+   "cond": "regulated voltage less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 240.0,
+   "max": 500.0,
+   "cond": "charging, without the charge current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "out of the battery, VCC 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "icharge_2k4_A": {
+   "min": 0.465,
+   "typ": 0.5,
+   "max": 0.535,
+   "cond": "RPROG 2.4 k",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "charge complete",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.5,
+   "cond": "maximum power dissipation",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_BAT = 1200 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "text",
+   "check": "R_PROG 1.2 kohm: 1000 mA"
+  }
+ },
+ "package": {
+  "name": "ESOP-8 with thermal pad",
+  "loc": "p. 2 pin description",
+  "pins": {
+   "1": "TEMP",
+   "2": "PROG",
+   "3": "GND",
+   "4": "VCC",
+   "5": "BAT",
+   "6": "STDBY",
+   "7": "CHRG",
+   "8": "CE"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "rds_on_mohm",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet names thermal regulation without a temperature"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet names thermal regulation without a temperature"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
