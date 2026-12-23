@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WEMOS D1 mini (ESP8266EX / ESP-12 module based)",
+ "manufacturer": "WEMOS (module core: Espressif ESP8266EX)",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)WEMOS_?D1_?mini",
+ "library": "wemos-d1-mini.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+   "revision": "Version 7.1",
+   "retrieved": "2026-11-17",
+   "sha256": "3a038e2fd3040ad06d95d41b16afc8292090339e9f8e728ce46a83db439cecf1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 3.6,
+   "cond": "ESP8266EX operating voltage; the D1 mini board adds its own regulator, not described here",
+   "src": "ds",
+   "loc": "p. 7, Table 1-1 Overview"
+  },
+  "supply_A": {
+   "typ": 0.08,
+   "cond": "operating current, average value",
+   "src": "ds",
+   "loc": "p. 7, Table 1-1 Overview"
+  },
+  "supply_max_A": {
+   "typ": 0.17,
+   "cond": "TX 802.11b CCK 11 Mbps, POUT=+17 dBm",
+   "src": "ds",
+   "loc": "p. 25, Power consumption"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating temperature range upper limit (-40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 7, Table 1-1 Overview"
+  }
+ },
+ "notes": [
+  "WEMOS publishes no PDF datasheet for the D1 mini board; the SoC datasheet is recorded instead. The 'light' D1 mini symbol is only a footprint/connector; board-level regulator and USB-serial currents are not covered. body size not stated in the datasheet"
+ ]
+}

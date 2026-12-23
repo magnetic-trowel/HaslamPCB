@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32 (QFN48 chip variants, e.g. ESP32-D0WD-V3)",
+ "manufacturer": "Espressif Systems",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^ESP32\\b",
+ "library": "esp32.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+   "revision": "Version 5.3",
+   "retrieved": "2026-11-17",
+   "sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating temperature range max (ambient/operating, not junction); storage up to 150 C",
+   "src": "ds",
+   "loc": "p. 51, Table 5-2. Recommended Power Supply Characteristics"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDDA, VDD3P3_RTC, VDD3P3, VDD_SDIO (3.3 V mode); min is 2.3 V (3.0 V for chips with 3.3 V in-package flash/PSRAM); absolute maximum 3.6 V",
+   "src": "ds",
+   "loc": "p. 51, Table 5-2. Recommended Power Supply Characteristics"
+  },
+  "supply_A": {
+   "min": 0.095,
+   "typ": 0.1,
+   "cond": "Receive 802.11b/g/n (datasheet gives 95 ~ 100 mA), 3.3 V, 25 C; Receive BT/BLE also 95 ~ 100 mA",
+   "src": "ds",
+   "loc": "p. 52, Table 5-4. Current Consumption Depending on RF Modes"
+  },
+  "supply_max_A": {
+   "max": 0.24,
+   "cond": "Highest listed: Transmit 802.11b DSSS 1 Mbps, POUT=+19.5 dBm, 50% duty cycle; the datasheet gives this in its Typ column (11g @+16 dBm: 190 mA; 11n MCS7 @+14 dBm: 180 mA; BT/BLE TX 0 dBm: 130 mA)",
+   "src": "ds",
+   "loc": "p. 52, Table 5-4. Current Consumption Depending on RF Modes"
+  }
+ },
+ "notes": [
+  "Series datasheet; no junction-to-ambient thermal resistance is given. Internal LDO for VDD_SDIO: max 40 mA at 1.8 V (page 51 note)."
+ ]
+}

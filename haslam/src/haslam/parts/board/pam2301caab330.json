@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2301CAAB330",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^PAM2301CAAB330",
+ "library": "pam2301caab330.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/PAM2301.pdf",
+   "revision": "DS36384 Rev. 5 - 3, February 2020 (marked not recommended for new design)",
+   "retrieved": "2026-11-17",
+   "sha256": "b0c0d7e5d6d9ae8072420b87036817625b50019ad868dfbf7761c00d0914c72a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature absolute max; junction temperature range -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 250,
+   "cond": "Thermal Resistance (Junction to Ambient), Max column (symbol misprinted as θJC in the sheet)",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "max": 130,
+   "cond": "Thermal Resistance (Junction to Case), Max column",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "recommended supply voltage 2.5 to 5.5 V; abs max -0.3 to +6.0 V",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "fixed 3.3 V version (suffix 330); output voltage accuracy -3 % to +3 % at IO = 100 mA (page 3)",
+   "src": "ds",
+   "loc": "p. 11, Ordering Information"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "output current up to 800 mA (Features); peak inductor current IPK 1.2 A typ at VIN = 3 V (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "quiescent current, no load, VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "oscillator frequency fOSC, VO = 100 %; 500 kHz when VFB = 0 V or VO = 0 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "P MOSFET drain-source on-state resistance, IDS = 100 mA",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "N MOSFET (synchronous rectifier) drain-source on-state resistance, IDS = 100 mA",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Marked NOT RECOMMENDED FOR NEW DESIGN. SW pin limit is -0.3 V to VIN + 0.3 V (page 3), not a single number, so V_sw_max_V is omitted. Application (page 9): inductor 1-4.7 uH (characterization uses 4.7 uH with CIN = CO = 10 uF, pages 3-8), ripple starting point 320 mA (40 % of 800 mA), inductor DC rating >= 1120 mA; low-ESR ceramic input and output capacitors. Peak inductor current 1.2 A typ."
+ ]
+}

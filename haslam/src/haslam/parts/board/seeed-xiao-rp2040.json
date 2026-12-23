@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XIAO RP2040 (RP2040 chip)",
+ "manufacturer": "Seeed Studio (chip: Raspberry Pi Ltd)",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)xiao[_ -]?rp2040",
+ "library": "rp2040.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "revision": "build-version 3184e62-clean; release history top entry 20 February 2025",
+   "retrieved": "2026-11-17",
+   "sha256": "be56fbb75ba0ae9e26558a73c93ac3e75c2ad4e6878d3b6703de2a76d886ea8c"
+  }
+ ],
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "RP2040 QFN-56 package",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 19.01,
+   "cond": "RP2040 QFN-56 package",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.03,
+   "cond": "RthetaJB, RP2040 QFN-56 package (psiJB is 29.20)",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "supply_A": {
+   "typ": 0.0357,
+   "cond": "Chip only: Popcorn use-case, typical average DVDD 10.9 mA + IOVDD 24.8 mA (sum computed here; DVDD is the internal regulator output)",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.0521,
+   "cond": "Chip only: Popcorn use-case, max average DVDD 16.6 mA + IOVDD 35.5 mA (sum computed here)",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  }
+ },
+ "notes": [
+  "Seeed XIAO RP2040 board datasheet not found; values are for the RP2040 chip on it (board adds 2 MB flash, regulator, USB). Board current is therefore a chip-level lower bound. No T_j max is given in the RP2040 datasheet text searched."
+ ]
+}

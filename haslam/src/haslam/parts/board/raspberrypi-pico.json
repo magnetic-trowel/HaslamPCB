@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Raspberry Pi Pico",
+ "manufacturer": "Raspberry Pi",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^Raspberry ?Pi[_ ]Pico\\b",
+ "library": "pico.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "revision": "Raspberry Pi Pico Datasheet",
+   "retrieved": "2026-11-17",
+   "sha256": "757ff485227493b9fcc0c2c96c4dea9de020e1d8b2b11e2aa4f9ee8b25aa89eb"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "operating temperature max, including self-heating (ambient max 70 C recommended); not a junction rating",
+   "src": "ds",
+   "loc": "p. 11, 2.3 Recommended operating conditions"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VSYS; VBUS 5 V +/-10%",
+   "src": "ds",
+   "loc": "p. 12, 2.3 Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0865,
+   "cond": "VBUS current at 5 V, mean of three boards at 25 C, 'Popcorn' demo; includes the VGA board",
+   "src": "ds",
+   "loc": "p. 13, Table 1"
+  },
+  "supply_max_A": {
+   "max": 0.0928,
+   "cond": "VBUS current at 5 V, mean of maximum at 85 C, 'Popcorn' demo; includes the VGA board",
+   "src": "ds",
+   "loc": "p. 13, Table 1"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "3V3(OUT) pin: recommended to keep load below 300 mA; depends on RP2040 load and VSYS",
+   "src": "ds",
+   "loc": "p. 9, Pin description"
+  }
+ },
+ "notes": [
+  "Board-level figures; the on-board SMPS is an RT6150 buck-boost (page 21). Chip-level data are in facts/rp2040.json."
+ ]
+}

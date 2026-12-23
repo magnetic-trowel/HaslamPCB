@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY7080ABC",
+ "manufacturer": "Silergy Corp.",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^SY7080",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e9885d890558648530505ee39719bcdf.pdf?productCode=C271254",
+   "revision": "AN_SY7080 Rev. 0.9A (2018)",
+   "retrieved": "2026-11-17",
+   "sha256": "de6c6e7ab811c43019ece942f4018befa83bf627f9b3dc45b2e05febd04cebd7"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "junction temperature range",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 170,
+   "cond": "package thermal resistance, SOT23-6, JEDEC 51-3 low-K board per Note 2 (page 3)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "package thermal resistance, SOT23-6",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 0.9,
+   "max": 4,
+   "cond": "IN 0.9 V to 4 V; abs max all pins to GND 4.5 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 1.164,
+   "typ": 1.2,
+   "max": 1.236,
+   "cond": "adjustable 2.5-4 V; feedback reference voltage VREF, VIN = 2.5 V, VOUT = 3.3 V (VOUT = 1.2 V x (R1/R2 + 1))",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "typ": 1.8,
+   "cond": "main FET current limit ILIM1 (switch current limit, not output current)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 65.0,
+   "cond": "quiescent current IQ, EN = high, VFB = 1.32 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "cond": "low side main FET RON RDS(ON)1",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "LCSC-hosted Silergy document (titled AN_SY7080, marked customer confidential, but laid out as the full datasheet); no public silergy.com download found. Efficiency graphed only (Figure 2, page 1, up to 95 % per features). Typical application (Figure 1, page 1, VIN 0.9-3 V, VOUT 3.3 V): L1 2.2 uH, CIN 22 uF, COUT 22 uF, R1 100 k, R2 57.1 k, feed-forward 10 pF. Application notes (page 7): CIN 22 uF low-ESR ceramic; COUT ceramic >= 22 uF, 6.3 V rating; inductor sized for ~40 % ripple, saturation above peak current, DCR < 50 mohm. Main FET current limit 1.8 A typ (page 3).",
+  "The sheet also gives the clock (1.0 to 1.4 MHz), the synchronous switch (0.2 ohm) and the pin limit (4.5 V, p. 2). They are left out because the part table never had them: adding them moves board results and needs an A/B run."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF24L01+",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^NRF24L01",
+ "library": "nrf24l01p.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/home_page_posts/2/6/7/3/nRF24L01P.pdf",
+   "revision": "Revision 1.0",
+   "retrieved": "2026-11-17",
+   "sha256": "4dc3ed775dc49cd365ec95c677d1d010a43c8539614eb4b312211096ca0ddf7e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.9,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "VDD (2.7 to 3.3 V if input signals exceed 3.6 V)",
+   "src": "ds",
+   "loc": "p. 13, Operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0113,
+   "cond": "TX at 0 dBm output power, VDD = 3 V, TA = -40..85 C",
+   "src": "ds",
+   "loc": "p. 14, Electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.0135,
+   "cond": "Supply current at 2 Mbps (receive), VDD = 3 V; only a typical value is tabulated",
+   "src": "ds",
+   "loc": "p. 14, Electrical specifications"
+  },
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Operating temperature TEMP max (not a junction limit)",
+   "src": "ds",
+   "loc": "p. 13, Operating conditions"
+  }
+ },
+ "notes": [
+  "The board part is a generic 'NRF24L01 SMD module' (a breakout carrying the nRF24L01+ chip); the chip datasheet is used because no module datasheet identifies it. Module PA/LNA variants draw more. Values are the chip's, typ only (the spec lists no max)."
+ ]
+}

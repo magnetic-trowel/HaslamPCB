@@ -1,0 +1,94 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR16006",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR16006",
+ "library": "lmr16006.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr16006.pdf",
+   "revision": "SNVSA24, Oct 2014 (as downloaded)",
+   "retrieved": "2026-11-17",
+   "sha256": "6a7945205357cafb3ee494b0de099cc32ce1cb1fcd270d8b5c2e44490c098a2c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature range -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 102,
+   "cond": "junction-to-ambient",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 36.9,
+   "cond": "RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.4,
+   "cond": "RthetaJB (row labelled 'Junction-to board characterization parameter' in the datasheet), SOT 6 pins, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 60,
+   "cond": "operating VIN 4 to 60 V; absolute maximum VIN 65 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 0.747,
+   "typ": 0.765,
+   "max": 0.782,
+   "cond": "feedback voltage VFB; output is adjustable via divider",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 0.6,
+   "cond": "rated load current (peak current limit 1.2 A typ, VIN = 12 V, TJ = 25 C)",
+   "src": "ds",
+   "loc": "p. 1, Title / Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 28.0,
+   "cond": "operating quiescent, no load, VIN = 12 V; shutdown current 1 uA typ (3 uA max)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 595.0,
+   "typ": 700.0,
+   "max": 805.0,
+   "cond": "LMR16006X; LMR16006Y is 2.1 MHz typ (1.785 to 2.415 MHz)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "VIN = 12 V, CB to SW = 5.8 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 65,
+   "cond": "SW to GND absolute maximum (60 V recommended)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck (low-side catch diode, no integrated low-side switch). Efficiency is shown only as curves (Figures 1-4, page 6); not read."
+ ]
+}

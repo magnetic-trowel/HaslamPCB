@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX17135",
+ "manufacturer": "Maxim Integrated (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MAX17135",
+ "library": "max17135.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/301/DOC043301173.pdf",
+   "revision": "19-5881; Rev 2; 5/12",
+   "retrieved": "2026-11-17",
+   "sha256": "73d58d988baf6ec3141fc5c725cb2b8042a0a90dd76b5b23449c2f72e5fa85b1"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 150,
+   "cond": "Junction Temperature +150 C (operating temperature range -40 to +85 C)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "IN voltage range (operating); absolute maximum IN to GND +6 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "LXP to PGND -0.3 V to +20 V (step-up switch node)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3500.0,
+   "cond": "IN quiescent current, VEN = 3.6 V, no switching, SHUTDOWN bit = 0, VIN = 3.6 V (3 mA typ with switching)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1150.0,
+   "cond": "step-up regulator operating frequency (500 kHz typ for the inverting/negative regulator oscillator, page 3)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: found at a distributor mirror (chipdip) of the Maxim document. Thermal resistance is not stated; only a power-dissipation derating (TQFN 24.9 mW/C above TA = +70 C, 1990 mW, page 2), so theta_ja_C_W is left out. Multi-output e-paper supply (boost for POS, inverting for NEG, VCOM amplifier); output current limits per rail are in the document but not recorded here."
+ ]
+}

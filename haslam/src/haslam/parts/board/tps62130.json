@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62130",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62130",
+ "library": "tps62130.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+   "revision": "SLVSAG7F Rev. F (Nov 2021)",
+   "retrieved": "2026-11-17",
+   "sha256": "f9b1af285622c0cf1a5991f9641a6e64c5e6d899e52cc0b1632808742019579f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating junction temperature (abs max); recommended 125 C",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "RGT 16",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "RthetaJC(bot); top is 53.6",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.4,
+   "cond": "RthetaJB, RGT 16 pins VQFN (psiJB is 17.4)",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 20,
+   "cond": "AVIN, PVIN absolute max; recommended 3 to 17 V",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 3,
+   "cond": "title / feature list",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "EN=High, IOUT=0 mA, not switching, TA=25C (25 uA max over -40..85 C)",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "FSW low = 2.5 MHz, FSW high = 1.25 MHz typical",
+   "src": "ds",
+   "loc": "p. 3, Pin functions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VIN>=6 V (0.120 ohm typ at VIN=3 V)",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "VIN=3 V; VIN>=6 V row not recoverable from the text",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "SW pin abs max is -0.3 to VIN+0.3 V (p4), no fixed number, so V_sw_max_V is omitted. Efficiency is only given in figures (Fig 9-x), not read. Library file shared slug tps62130; the board's footprint is VQFN-16 3x3."
+ ]
+}

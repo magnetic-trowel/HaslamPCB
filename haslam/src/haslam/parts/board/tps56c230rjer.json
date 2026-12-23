@@ -1,0 +1,98 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS56C230",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS56C230(?!\\d)",
+ "library": "tps56c230rjer.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps56c230.pdf",
+   "revision": "SLUSDE4A, Rev. A, August 2019",
+   "retrieved": "2026-12-02",
+   "sha256": "87126b6277befa9ed9d004dc1992966b43496aeea30d1244d5437edc76dc0366"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "RthetaJA, RJE VQFN 20 pins, standard board; 28.2 C/W effective on 70 x 70 mm 4-layer 2 oz custom board with 4 thermal vias",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 26.2,
+   "cond": "RthetaJC(top), RJE; RthetaJC(bot) 16.1 C/W (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13,
+   "cond": "RthetaJB, RJE (psiJB 12.4, page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 18,
+   "cond": "recommended VIN 4.5 to 18 V; abs max 20 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "adjustable output; this is the FB voltage, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 12,
+   "cond": "output current; valley over current threshold 14/15/16 A at TJ = 25 C (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "non-switching supply current, no load, VEN = 5 V, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "switching frequency, TJ = 25 C (D-CAP3 pseudo-fixed frequency; lower in Eco-mode at light load)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 17.0,
+   "cond": "high side switch resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 5.9,
+   "cond": "low side switch resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "SW absolute max (DC -1 to 20 V; 10-ns transient -3 to 22 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Recommended component values at 500 kHz (Table 3, page 16): 0.6 V: 0.47 uH; 1.2 V: 0.68 uH; 2.5 V: 1.2 uH; 3.3 V: 1.5 uH; 5.0 V: 1.8 uH; COUT 66 to 330 uF. Input: 40 uF X5R/X7R recommended on VIN (page 17). BST-SW 0.1 uF; VCC decoupled with minimum 1 uF ceramic (page 3). Switch current limit: valley 14/15/16 A at 25 C, 13/15/17.5 A over temperature (page 5). Efficiency graphed only (page 9)."
+ ]
+}

@@ -5,7 +5,7 @@
 haslam's evaluator reads numbers, never prose. For each part number it needs (regulators, converter
 switches and controllers, the larger loads), a model finds the manufacturer's datasheet, keeps the PDF
 in the local datasheet library, and records the values haslam uses, each with the page it came from. haslam
-then reads these through its part table (haslam.excite.parts.json); boards only state what is specific to
+then reads these through its part table (the board records of the parts library, haslam/src/haslam/parts/board); boards only state what is specific to
 them (their own load currents, their wiring).
 
 ## Library (on the benchmark host, never committed: datasheets are the manufacturers' copyright)
@@ -45,7 +45,7 @@ them (their own load currents, their wiring).
 ```
 
 `match` names this part's family and nothing wider: build_part_table.py refuses one outside
-`haslam.excite.beliefs.match_problem` (at most 48 characters; no `*`, `+`, `{}` or inline flag but a leading `(?i)`;
+`haslam.parts.library.match_problem` (at most 48 characters; no `*`, `+`, `{}` or inline flag but a leading `(?i)`;
 at most 4 `?` or `|`; at least 5 letters or digits that every match contains) and uses the part number instead.
 
 Value names (use these exact names and units; record only what the datasheet states):

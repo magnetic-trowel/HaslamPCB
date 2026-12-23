@@ -1,0 +1,97 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63802",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS63802",
+ "library": "tps63802dlar.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+   "revision": "SLVSEU9D, revised January 2021",
+   "retrieved": "2026-11-17",
+   "sha256": "be07deca1231c5493957bc64c2dc1cad5543bff330e49ae41caf3286fd80dca6"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature abs max; recommended operating max 125 C",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 81.0,
+   "cond": "VSON 10 pins, RthetaJA",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 36.4,
+   "cond": "VSON 10 pins, RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.4,
+   "cond": "VSON 10 pins, RthetaJB (psiJB 23.5)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage 1.3 to 5.5 V (start-up needs > 1.8 V); abs max 6 V",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.2,
+   "cond": "adjustable output 1.8 to 5.2 V; feedback regulation voltage VFB = 500 mV (page 6)",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "2-A output current for VI >= 2.3 V, VO = 3.3 V; peak current limit boost 4/5/5.75 A, buck-boost 5 A, buck 3.8 A (page 6)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 11.0,
+   "cond": "quiescent current into VIN, TJ = 25 C, EN = VIN = 3.6 V, VOUT = 3.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "buck-boost mode, VIN = 3.3 V, VOUT = 3.3 V, no load, MODE = HIGH, TJ = 25 C; boost mode 2.1 MHz (VIN 2.3 V), buck mode 1.6 MHz (VIN 4.3 V)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 47.0,
+   "cond": "buck high-side FET, VIN = 3 V, VOUT = 3.3 V; boost high-side FET 43 mOhm",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 30.0,
+   "cond": "buck low-side FET, VIN = 3 V, VOUT = 3.3 V; boost low-side FET 18 mOhm",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "L1, L2 DC abs max (-0.3 to 6 V); 9 V AC for less than 10 ns",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Application: 0.47 uH inductor (recommended effective L 0.37-0.57 uH, page 5; Table 10-2 page 19: XFL4015-471ME 5.4 A sat, DFE201612E 5.5 A sat; choose Isat 20 % above calculated peak, page 18). Output: single 22 uF for VOUT <= 3.6 V, 2x 22 uF above (page 19); min effective 7-10 uF (page 5). Input: 10 uF ceramic close to VIN/PGND, 47 uF bulk if supply is far (page 19). Peak switch current limit 5 A boost / buck-boost, 3.8 A buck (page 6). Efficiency graphed only (page 1 figure)."
+ ]
+}

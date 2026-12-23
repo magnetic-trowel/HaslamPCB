@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFM69HCW",
+ "manufacturer": "HOPE Microelectronics (HopeRF)",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^RFM69",
+ "library": "rfm69-9x.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pdf.direnc.net/upload/rfm69hcw-433s2-433-mhz-smd-rf-alici-verici-modulu-datasheet.pdf",
+   "revision": "v1.1 (HopeRF document; mirror copy from a reseller, the hoperf.com URL was not reachable)",
+   "retrieved": "2026-11-17",
+   "sha256": "ff8efc4e1fe4135400760b9da1cfcabd52fe929e1be5ecee8bc03d1512f3c45c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "junction temperature absolute maximum; operating -40 to +85 C",
+   "src": "ds",
+   "loc": "p. 11, Table 2 Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "receive mode, VDD = 3.3 V, 25 C, 915 MHz",
+   "src": "ds",
+   "loc": "p. 12, Table 4 Power Consumption Specification"
+  },
+  "supply_max_A": {
+   "typ": 0.13,
+   "cond": "transmit +20 dBm on PA_BOOST, typical (no maximum is stated); +17 dBm: 95 mA; +13 dBm: 45 mA",
+   "src": "ds",
+   "loc": "p. 12, Table 4 Power Consumption Specification"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "1.8-2.4 V gives 17 dBm, 2.4-3.6 V gives 20 dBm; absolute max 3.9 V",
+   "src": "ds",
+   "loc": "p. 11, Table 3 Operating Range"
+  }
+ },
+ "notes": [
+  "Board value 'RFM69/9x' is a footprint for RFM69 or RFM95-type modules; the footprint name is RFMHCW, so the RFM69HCW datasheet was used. Limit +20 dBm transmission to 1% duty cycle (abs max table)."
+ ]
+}

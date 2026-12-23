@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD90610EFJ-C",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^BD90610U?EFJ",
+ "library": "bd90610efj-ce2.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd906xxefj-c-e.pdf",
+   "revision": "Rev.006, 5.Aug.2021",
+   "retrieved": "2026-11-17",
+   "sha256": "257e79d428b1d5aa43a56aad11ddaaa6d28d705ba9ede240476000518efc4fa7"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature; operating Ta -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.3,
+   "cond": "HTSOP-J8, reference value, JESD51-5/-7 4-layer 114.3 x 76.2 x 1.6 mm board with 74.2 mm square inner/bottom copper and thermal vias; 189.4 C/W on a 1-layer PCB",
+   "src": "ds",
+   "loc": "p. 32, Power Dissipation (Reference Value)"
+  },
+  "theta_jc_K_W": {
+   "typ": 14,
+   "cond": "HTSOP-J8 reference value, theta_jc bottom; top is 44 C/W",
+   "src": "ds",
+   "loc": "p. 32, Power Dissipation (Reference Value)"
+  },
+  "vin_max_V": {
+   "max": 36,
+   "cond": "operating supply voltage 3.5 to 36 V (initial startup over 3.9 V); abs max -0.3 to +42 V",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "adjustable output 0.8 V to VIN; this is reference voltage VREF1, VVC = VFB, Ta = 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.25,
+   "cond": "output switch current ISW10 for BD90610EFJ-C (includes DC output current and ripple current), a switch current limit rating; OCP limit ISWLIMIT10 min 1.25 A, typ 2.20 A (page 6)",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "max": 3300.0,
+   "cond": "circuit current IIN, Io = 0 A, VFB = 2 V, VIN = 13.2 V",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RRT = 27 kOhm; adjustable 50 kHz to 600 kHz with RRT 22 to 330 kOhm (page 5); external sync within +/-20 %",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 160.0,
+   "max": 320.0,
+   "cond": "Pch POWER MOSFET ON resistance, ISW = 30 mA (non-synchronous; external catch diode D1)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Value BD90610EFJ-CE2 = BD90610EFJ-C in tape and reel (E2). ROHM recommends BD90610UEFJ-C for new designs (same electrical characteristics). SW node absolute max is not stated as its own rating, so V_sw_max_V is omitted. psiJT 5 C/W on 4-layer, 21 C/W on 1-layer (page 32). Efficiency is graphed only (Figure 22, page 24, Application Example 3). Application Example 3 (pages 23-24, BD90610EFJ-C, VIN 6-18 V, VO 5 V, IO max 0.8 A, fSW 500 kHz): L1 100 uH (TDK CLF10040T-101M-H), CIN 4.7 uF X7R 50 V ceramic, CO 44 uF (2 x 22 uF X7R 16 V), Cbulk 220 uF 50 V electrolytic. Input ceramic capacitance must stay above 2.4 uF after derating (pages 5, 15). Inductor selection method on pages 12-13."
+ ]
+}

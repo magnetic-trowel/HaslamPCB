@@ -1,0 +1,100 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62260",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62260",
+ "library": "tps62260.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62260.pdf",
+   "revision": "SLVS763E (Rev. E, July 2015)",
+   "retrieved": "2026-11-17",
+   "sha256": "d038c06261cfd705fe4a551e32b9ca088e5383463840b0efa987364d8ea2895d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature (also listed as 'Maximum operating junction temperature' in Absolute Maximum Ratings)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions / Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.8,
+   "cond": "DRV [WSON], 6 pins (SOT DDC 5-pin: 226.9)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.9,
+   "cond": "RthJC(bot), DRV [WSON] (RthJC(top) 88.5)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 37.2,
+   "cond": "RthetaJB, DRV [WSON] 6 pins (SOT DDC 5-pin: 48.8; psiJB is 37.6 for DRV)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 7,
+   "cond": "absolute maximum VIN; recommended supply 2 to 6 V, electrical-spec input range 2.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "TPS62260 is the adjustable version; output range 0.6 V to VIN, VREF 600 mV",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "VIN 2.5 V to 6 V (300 mA for VIN 2.3-2.5 V, 150 mA for 2-2.3 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "cond": "IOUT=0 mA, PFM mode (MODE=GND), device not switching, VIN=3.6 V (18.5 uA switching; 3.8 mA in forced PWM, VIN=3 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2250.0,
+   "max": 2500.0,
+   "cond": "2 V <= VIN <= 6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 240.0,
+   "max": 480.0,
+   "cond": "high-side MOSFET, VIN=VGS=3.6 V, TA=25C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 185.0,
+   "max": 380.0,
+   "cond": "low-side MOSFET, VIN=VGS=3.6 V, TA=25C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7,
+   "cond": "Voltage on SW, absolute maximum (-0.3 to 7)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "No dropout voltage or efficiency number is tabulated; efficiency is only in graphs (not read). Absolute-maximum table in the text extraction has MAX/MIN column headings swapped; values are the usual -0.3 min / 7 max. The board lists lib_id misc:WSON-6, so the DRV (WSON) thermal column is used."
+ ]
+}

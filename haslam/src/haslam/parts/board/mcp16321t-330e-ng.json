@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP16321T-330E/NG",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MCP16321T?-330",
+ "library": "mcp16321t-330e-ng.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20002285B.pdf",
+   "revision": "DS20002285B (2011-2016)",
+   "retrieved": "2026-11-17",
+   "sha256": "94241af961a573a6f7e6301e9074e9d92a2c8a3f6fbace56f4e2799fd9148d84"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature -40 to +125 C; maximum junction temperature 150 C transient (Table 1-1, page 5)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.5,
+   "cond": "Thermal Resistance, 16L 3x3-QFN; Note 1: 4-layer FR4 PCB with 13.5 in2 1 oz internal copper ground plane",
+   "src": "ds",
+   "loc": "p. 5, Table 1-1 Temperature Characteristics"
+  },
+  "vin_max_V": {
+   "min": 6.0,
+   "max": 24,
+   "cond": "Input Voltage VIN 6.0 to 24 V; abs max VIN -0.3 to 26.4 V",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "fixed 3.3 V option (330 = 3.3V, page 31); Output Voltage Tolerance in PWM Mode VOUT +/-2% at IOUT = 1A",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "Maximum Output Current MCP16321, VIN = 6V to 24V",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 5200.0,
+   "cond": "Quiescent Current (Switching), IOUT = 0 mA; non-switching 2.3 mA; shutdown 5 uA typ",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "Switching Frequency fSW, open loop VFB low",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "cond": "NMOS High-Side Switch On Resistance",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120.0,
+   "cond": "NMOS Low-Side Switch On Resistance",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 26.4,
+   "cond": "SW -1V to 26.4V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Obsolete device (page 1: refer to MIC24046 or MCP16311/2 for new designs). High-side switch current limit IN(MAX) 1.4/1.8/2.4 A min/typ/max for MCP16321 (page 4). Application: Table 5-1 CIN min 8 uF (page 19), COUT min 33 uF (page 20); recommended inductor 4.7 uH (Table 5-2, page 20); Table 5-4 recommended layout components CIN 2 x 10 uF, COUT 2 x 22 uF, L 4.7 uH (page 23); EC test circuit L = 4.7 uH, COUT = 2x22 uF, CIN = 2x10 uF (page 3). Efficiency graphed only ('up to 95%' in Features)."
+ ]
+}

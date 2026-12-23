@@ -96,7 +96,8 @@ def operating(m,field,vin,stress,direct=False,*,crossing_only=False,circuit_only
         source = switch = 0.
         extra = {}
         if 'switches' in m['card']:
-            from switches import switching_loss
+            import _haslam  # noqa: F401
+            from haslam.parts.switches import switching_loss
             extra['device_W'],extra['unpriced'] = switching_loss(m['card'],mode,vin,m['vo'],fs)
             switch = extra['device_W']
         events = []

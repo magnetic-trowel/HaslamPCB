@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Raspberry Pi Compute Module 5",
+ "manufacturer": "Raspberry Pi Ltd",
+ "class": "module",
+ "status": "board record",
+ "match": "Raspberry\\ Pi\\ Compute\\ Module\\ 5",
+ "library": "computemodule5-cm5.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+   "revision": "Release 3, build date 08/06/2026",
+   "retrieved": "2026-11-17",
+   "sha256": "80070fefd8db6e8abc6e146c8b7b5fb318ba129cc1e28826936d547fde79c863"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Overall operating temperature range -20 to +85 C (ambient, non-condensing); SoC case temperature may exceed 85 C only if throttling cannot cope",
+   "src": "ds",
+   "loc": "p. 28, Thermal characteristics (text)"
+  },
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "5V main power input pins 77..87 (absolute maximum VIN 6.0 V)",
+   "src": "ds",
+   "loc": "p. 20, Pin descriptions; Absolute maximum ratings Table 7 on page 26"
+  },
+  "supply_A": {
+   "typ": 0.9,
+   "cond": "Operating power consumption typically around 900 mA from the 5 V input (idle typically 400 mA); depends on OS and tasks",
+   "src": "ds",
+   "loc": "p. 16, Power consumption (text)"
+  }
+ },
+ "notes": [
+  "Page numbers are PDF page numbers (the datasheet footer shows one less on the power consumption page). Shutdown with PMIC_EN low is about 1.3 mA, software shutdown with PMIC_EN high about 3 mA. No theta_ja/theta_jc or junction limit stated for the module."
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TP5410",
+ "manufacturer": "Nanjing Top Power ASIC Corp. (TOPPOWER)",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)^TP5410",
+ "library": "tp5410.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5340625b6d374528acef751a07e940c4.pdf?productCode=C79927",
+   "revision": "TP5410 1A Li-ion charger and 5V/1A boost controller (Chinese)",
+   "retrieved": "2026-11-17",
+   "sha256": "18143d4bb46d54b6bd5a2e770e30bac7f6b0f79ffa6ff2d664fa3a1bc3804a38"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 145,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 4.0,
+   "typ": 5,
+   "max": 10,
+   "cond": "input supply voltage VCC 4.0 / 5 / 10 V min/typ/max (charger input); abs max VCC -0.3 to 12 V (page 2)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 4.875,
+   "typ": 5.0,
+   "max": 5.125,
+   "cond": "boost output 5 V, load RL = 1 kohm; charge float voltage 4.2 V (4.158-4.242 V, page 5)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "boost output current 1 A (Vbat = 3.3 V), up to 1.5 A (Vbat = 3.8 V); boost switch current limit Ilmt_nmos 4 A typ / 4.5 A max (page 6); charge current up to 1 A typ, 1.2 A max",
+   "src": "ds",
+   "loc": "p. 2, Features"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "boost no-load standby current below 10 uA at 5 V out (stated as an upper bound)",
+   "src": "ds",
+   "loc": "p. 2, Description"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "boost oscillation frequency FOSC (VFM, frequency varies with load)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120.0,
+   "cond": "boost NMOS switch on resistance, VLX = 0.4 V",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 10,
+   "cond": "LX pin -2 V to 10 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "LCSC-hosted copy of the TOPPOWER datasheet; no manufacturer download found. Linear charger (internal PMOS, RON 450 mohm VCC-BAT, page 6, thermal regulation at 120 C) plus an asynchronous boost with internal NMOS and external Schottky. No thermal resistance given. Charge current set by RPROG (0.68 kohm = 1000 mA, 1.2 kohm = 580 mA; table page 7). Application notes (page 11): BAT and VOUT capacitors two 22 uF in parallel plus 0.1 uF ceramic near the pins; inductor 3.3-22 uH, 4.7 uH recommended; VCC bypass at least 10 uF (page 6). Boost switch current limit 4 A typ (page 6). Application schematics on pages 3-4 are images only."
+ ]
+}

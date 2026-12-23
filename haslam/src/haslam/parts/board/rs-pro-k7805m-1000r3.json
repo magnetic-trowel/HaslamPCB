@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K7805M-1000R3",
+ "manufacturer": "MORNSUN (sold under RS PRO per the board value; RS PRO relabel not verified)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)K7805M-1000R3",
+ "library": "k7805m.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/386/DOC014386130.pdf",
+   "revision": "2020.01.08-A/5",
+   "retrieved": "2026-11-17",
+   "sha256": "c6fb0f73d4edbd9e7c8f80e3bdad4c9ea7cbc229e8b33b2cca9a0cd4dc2c3f6e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 85,
+   "max": 85,
+   "cond": "operating ambient temperature max (no junction temperature stated)",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_max_V": {
+   "max": 36,
+   "cond": "input voltage range 8-36 V (nominal 24 V) for the 5 V positive-output version; >30 V needs 22 uF/50 V input capacitor",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 5,
+   "cond": "positive-output K7805M-1000R3; accuracy +-1.5 % typ, +-3 % max",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "output current 1000 mA max",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "no-load input current, positive output",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "clock_kHz": {
+   "typ": 520.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  }
+ },
+ "notes": [
+  "Integrated module, so no discrete switch R_on / thermal resistance in the datasheet. Part identified as the Mornsun K7805M-1000R3; the board footprint is a Murata OKI-78SR pattern (pin-compatible)."
+ ]
+}

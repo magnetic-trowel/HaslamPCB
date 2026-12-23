@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP73831",
+ "manufacturer": "Microchip Technology",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)^MCP73831",
+ "library": "mcp73831.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+   "revision": "DS20001984H (June 2020)",
+   "retrieved": "2026-11-17",
+   "sha256": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 125,
+   "max": 125,
+   "cond": "Operating junction temperature range TJ -40 to +125; abs max TJ \"Internally Limited\"",
+   "src": "ds",
+   "loc": "p. 5, Temperature Ranges"
+  },
+  "theta_ja_K_W": {
+   "typ": 230,
+   "cond": "5-Lead SOT-23, 4-Layer JC51-7 standard board, natural convection",
+   "src": "ds",
+   "loc": "p. 5, Thermal Package Resistances"
+  },
+  "vin_max_V": {
+   "min": 3.75,
+   "max": 6,
+   "cond": "VDD abs max 7.0 V; operating VDD 3.75 to 6 V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings / DC Characteristics"
+  },
+  "vout_V": {
+   "min": 4.168,
+   "typ": 4.2,
+   "max": 4.232,
+   "cond": "VREG, MCP7383X-2 option (-3: 4.35, -4: 4.40, -5: 4.50)",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "Programmable charge current 15 mA to 500 mA (features list); IREG 505 mA typ at PROG = 2.0 k",
+   "src": "ds",
+   "loc": "p. 1, Features / DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 510.0,
+   "max": 1500.0,
+   "cond": "Supply current ISS while charging",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  }
+ },
+ "notes": [
+  "Linear charger: no switching. Suffix digit (-2/-3/-4/-5) sets VREG; board value does not state it so the 4.2 V option is recorded. Pass transistor on-resistance recorded under non-standard name R_on_pass_ohm. No dropout figure in datasheet."
+ ]
+}

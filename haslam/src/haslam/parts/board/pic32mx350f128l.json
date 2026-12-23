@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC32MX350F128L",
+ "manufacturer": "Microchip",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^PIC32MX350F128",
+ "library": "pic32mx350f128l.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/PIC32MX330350370430450470_Datasheet_DS60001185H.pdf",
+   "revision": "DS60001185H (2012-2019)",
+   "retrieved": "2026-11-17",
+   "sha256": "370a810479dca15a64476ee99922fa0075f900d89a6582f1ab8934dd30e99561"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "industrial temperature devices (115 commercial, 140 V-temp)",
+   "src": "ds",
+   "loc": "p. 282, Table 31-2 Thermal Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 43,
+   "cond": "100-pin TQFP, 12x12x1 and 14x14x1 mm; by simulation",
+   "src": "ds",
+   "loc": "p. 282, Table 31-3 Thermal Packaging Characteristics"
+  },
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "DC10 VDD",
+   "src": "ds",
+   "loc": "p. 283, Table 31-4"
+  },
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "DC25a: 100 MHz, -40C to +85C, no peripherals",
+   "src": "ds",
+   "loc": "p. 284, Table 31-5 Operating Current (IDD)"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "DC25a: 100 MHz, -40C to +85C, no peripherals (DC25c 120 MHz: 84 mA max)",
+   "src": "ds",
+   "loc": "p. 284, Table 31-5 Operating Current (IDD)"
+  }
+ },
+ "notes": [
+  "Pages are PDF page numbers (equal to printed numbers in this range). No theta-JC given."
+ ]
+}

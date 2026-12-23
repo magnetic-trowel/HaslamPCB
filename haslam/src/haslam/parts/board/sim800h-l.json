@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIM800L",
+ "manufacturer": "SIMCom",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^SIM800[HL]?(/L)?",
+ "library": "sim800l.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.electrokit.com/upload/product/41018/41018214/SIM800L-SIMCom.pdf",
+   "revision": "V2.02, 2015-07-27",
+   "retrieved": "2026-11-17",
+   "sha256": "ab6d82784ce50ecd61e31d88496541900d11b6ba0f5d8e90ec0bc767807f2940"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.4,
+   "typ": 4.0,
+   "max": 4.4,
+   "cond": "VBAT",
+   "src": "ds",
+   "loc": "p. 60, Table 49: Current consumption (VBAT voltage rows)"
+  },
+  "supply_A": {
+   "typ": 0.49179,
+   "cond": "Average IVBAT, GPRS data mode (1Rx,4Tx), GSM850, VBAT=3.8 V, PCL=5 (EGSM900 529.84 mA)",
+   "src": "ds",
+   "loc": "p. 60, Table 49: Current consumption"
+  },
+  "supply_max_A": {
+   "max": 2.0,
+   "cond": "IMAX peak current during Tx burst",
+   "src": "ds",
+   "loc": "p. 60, Table 49: Current consumption"
+  }
+ },
+ "notes": [
+  "Idle mode 17.38 mA, voice call GSM850 221 mA to EGSM900 238 mA (page 60). Page 21 states the input must not drop below 3.0 V during the 2 A Tx burst. I_supply_typ is the worst typical average listed (EGSM900 GPRS 1Rx4Tx is 529.84 mA); the table lists no tabulated max for average current. Package and thermal values are not stated in the sections searched."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Raspberry Pi Compute Module 4",
+ "manufacturer": "Raspberry Pi",
+ "class": "module",
+ "status": "board record",
+ "match": "Raspberry\\ Pi\\ Compute\\ Module\\ 4",
+ "library": "cm4.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf",
+   "revision": "Release 4, build date 30/06/2026",
+   "retrieved": "2026-11-17",
+   "sha256": "d6946f8bb3e0276defa95b99b9d402a01a4805d3de02d53f835e93044ea7af97"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Operating temperature range -20 to +85 C; BCM2711 throttles to keep its internal temperature below 85 C (not a junction maximum)",
+   "src": "ds",
+   "loc": "p. 15, 3.2 Thermal"
+  },
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "+5V main power input pins; absolute maximum VIN 6.0 V",
+   "src": "ds",
+   "loc": "p. 19, Pin descriptions; Table 3 (p.15)"
+  },
+  "supply_A": {
+   "typ": 0.4,
+   "cond": "Idle current, GLOBAL_EN > 2 V (shutdown 8 mA)",
+   "src": "ds",
+   "loc": "p. 16, Table 5 Power consumption"
+  },
+  "supply_max_A": {
+   "typ": 1.4,
+   "cond": "Operation (load) current, GLOBAL_EN > 2 V; given as typical, no maximum column value",
+   "src": "ds",
+   "loc": "p. 16, Table 5 Power consumption"
+  }
+ },
+ "notes": [
+  "Module datasheet used; no theta values apply."
+ ]
+}

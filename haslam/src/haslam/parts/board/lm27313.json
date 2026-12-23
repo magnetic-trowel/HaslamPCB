@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM27313",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LM27313",
+ "library": "lm27313.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm27313.pdf",
+   "revision": "SNVS487E, revised January 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "ab9c9334a2ce847344edf049454e4edaad5931c63189ed57f8f235323e9c0332"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "recommended junction temperature -40 to 125 C (no junction temperature in the Absolute Maximum Ratings)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 166.3,
+   "cond": "DBV 5 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 71.8,
+   "cond": "RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.1,
+   "cond": "RthetaJB (psiJB 27.7)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 2.7,
+   "max": 14,
+   "cond": "VIN 2.7 to 14 V; abs max input supply 14.5 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "min": 0.8,
+   "typ": 1.25,
+   "cond": "switch current limit (no output-current rating), duty cycle <= 50%; min 0.80 A, typ 1.25 A; depends on duty cycle (Figure 15)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "quiescent current, VSHDN = 5 V, not switching (2.1 mA typ / 3.0 mA max switching)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1150.0,
+   "typ": 1600.0,
+   "max": 1900.0,
+   "cond": "switching frequency; min/max over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "max": 650.0,
+   "cond": "switch ON resistance (low-side boost switch), ISW = 100 mA",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "SW pin voltage -0.4 to 30 V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost, external Schottky. FB 1.230 V (page 5). Application: typical circuit 5 V to 12 V at 260 mA with L1 10 uH, C1 2.2 uF input, C2 4.7 uF output, MBR0520 (page 1); output 4.7-10 uF ceramic, 10 uF required for VOUT < 10 V (page 11); input 2.2 uF nominal recommended (page 11); inductance discussion with 10 uH example (page 12), minimum inductance so the switch current stays under 800 mA (pages 14-15). Efficiency graphed only."
+ ]
+}

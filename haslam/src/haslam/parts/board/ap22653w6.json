@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22653W6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^AP22653",
+ "library": "ap22653w6.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP22652_53.pdf",
+   "revision": "DS41186 Rev. 5-2",
+   "retrieved": "2026-11-17",
+   "sha256": "972b6c1b8673f7a154e721162c5f1c5bf5d562e6f369341bf73c53565e017b40"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum junction temperature (-40 to +150); recommended operating TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 120,
+   "cond": "SOT26 (Type A1), JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 35,
+   "cond": "SOT26 (Type A1)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 6.0,
+   "cond": "abs max on IN; recommended 3.0 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 140.0,
+   "cond": "VIN=5.5 V, enabled, OUT open, RLIM=210 kohm",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 65.0,
+   "max": 90.0,
+   "cond": "switch RDS(ON), TJ=25C, VIN=5.0 V (0.135 ohm max over -40..85 C); SOT26 label printed beside this row in the text layout",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Current limit is adjustable (125 mA to 2665 mA via RLIM, p1). Current-limit table rows (p5) are set by RLIM and were not recorded; use the RLIM relation in the datasheet. Load switch, not a regulator: V_out follows V_in minus Rds*I."
+ ]
+}

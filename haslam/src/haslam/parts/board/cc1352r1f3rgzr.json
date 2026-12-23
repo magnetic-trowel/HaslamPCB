@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1352R1F3RGZ",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^CC1352R1F3",
+ "library": "cc1352r1f3rgzr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1352r.pdf",
+   "revision": "SWRS196I, revised February 2021",
+   "retrieved": "2026-11-17",
+   "sha256": "d477d5873939ff66ad61baa58af71a8985305b1684be8b085348633d7cf98b93"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 105,
+   "cond": "operating junction temperature -40 to 105 C (no junction abs max given; storage max 150 C)",
+   "src": "ds",
+   "loc": "p. 11, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 23.4,
+   "cond": "RGZ (VQFN) 48 pins, RthetaJA",
+   "src": "ds",
+   "loc": "p. 14, Thermal Resistance Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 13.3,
+   "cond": "RGZ (VQFN) 48 pins, RthetaJC(top); RthetaJC(bot) 1.7",
+   "src": "ds",
+   "loc": "p. 15, Thermal Resistance Characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.0,
+   "cond": "RGZ (VQFN) 48 pins, RthetaJB (psiJB 7.9)",
+   "src": "ds",
+   "loc": "p. 15, Thermal Resistance Characteristics"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.8,
+   "cond": "operating supply voltage VDDS 1.8 to 3.8 V (2.1 V min in boost mode for +14 dBm); abs max 4.1 V",
+   "src": "ds",
+   "loc": "p. 11, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00289,
+   "cond": "Active, MCU running CoreMark at 48 MHz, RCOSC_HF, VDDS = 3.6 V, DC/DC enabled, Tc = 25 C; radio RX 868 MHz 5.8 mA (page 14)",
+   "src": "ds",
+   "loc": "p. 13, Power Consumption - Power Modes"
+  },
+  "supply_max_A": {
+   "typ": 0.0249,
+   "cond": "radio transmit current, +14 dBm, boost mode, Sub-1 GHz PA, 868 MHz, VDDS = 3.6 V, DC/DC enabled (typ; worst stated condition)",
+   "src": "ds",
+   "loc": "p. 14, Power Consumption - Radio Modes"
+  }
+ },
+ "notes": [
+  "Kind mcu (wireless MCU with internal DC/DC). TX current vs power setting in Tables 8-1/8-2 (page 54): 24.2 mA at +14 dBm 915 MHz, 9.6 mA at +5 dBm 2.4 GHz. Standby 0.85 uA, shutdown 150 nA (page 13). For coin cells with high source resistance use a 22 uF VDDS input capacitor (page 11 note). Internal DC/DC inductor between DCDC_SW and VDDR can be removed if the DC/DC is not used (page 10)."
+ ]
+}

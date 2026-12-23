@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AO3415",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^AO3415",
+ "library": "ao3415.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/data_sheets/AO3415.pdf",
+   "revision": "Rev 7: Sep 2011",
+   "retrieved": "2026-11-17",
+   "sha256": "7043f486ac51a041682ee88bb63ba9df0076b944203d11fcdeb72ee58b23238e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction and Storage Temperature Range -55 to 150",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 85,
+   "max": 100,
+   "cond": "Maximum junction-to-ambient, steady state, 1 in2 FR-4 2 oz Cu (t<=10 s: 65 typ / 80 max)",
+   "src": "ds",
+   "loc": "p. 1, Thermal Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 34.0,
+   "max": 41.0,
+   "cond": "VGS=-4.5V, ID=-4A, TJ=25C (0.042 typ/0.053 max at VGS=-2.5V, ID=-4A)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 20,
+   "cond": "VDS = -20 V (P-channel)",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "id_A": {
+   "max": 4,
+   "cond": "continuous drain current, TA=25C (3.5 A at 70C); magnitude, P-channel",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "qg_nC": {
+   "min": 7.4,
+   "typ": 9.3,
+   "max": 11.0,
+   "cond": "VGS=-4.5V, VDS=-10V, ID=-4A",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "coss_pF": {
+   "min": 80.0,
+   "typ": 115.0,
+   "max": 150.0,
+   "cond": "VGS=0V, VDS=-10V, f=1MHz",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "P-channel load switch / reverse-protection FET. theta_jc not stated; the datasheet gives junction-to-lead RthJL 43 typ / 52 max C/W (page 1). I_d_max and V_ds_max are magnitudes of negative quantities."
+ ]
+}

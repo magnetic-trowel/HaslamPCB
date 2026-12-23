@@ -7,9 +7,10 @@ from unittest import TestCase,skipUnless
 import re
 import os
 import numpy as np
-import partlib
-import spicefet
-import switches
+import _haslam  # noqa: F401
+from haslam.parts import library as partlib
+import spicefet    # tools/parts
+from haslam.parts import switches
 from stage15 import synthesize,SPECS
 from switch15 import operating
 

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP12700 (MSOP-10, DN suffix)",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^NCP12700",
+ "library": "ncp12700.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp12700-d.pdf",
+   "revision": "Rev. 4, January 2024",
+   "retrieved": "2026-11-17",
+   "sha256": "1be90c4b1f86e3a82553adaad7cc0ebe85f3c3540c58f5ee7c25bc10c1eb51c0"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum Junction Temperature TJMAX; operating range -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5, Table 2. Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 165,
+   "cond": "Thermal Resistance Junction-to-Air, MSOP10, Note 2: JESD51.7 two 1 oz copper planes, board 80x80x1.6 mm (WQFN10: 51)",
+   "src": "ds",
+   "loc": "p. 5, Table 2. Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 9,
+   "max": 100,
+   "cond": "VIN Voltage (MSOP10) 9 - 100 V (HV startup pin); abs max VIN(MAX) 120 V (MSOP10), 200 V (WQFN10)",
+   "src": "ds",
+   "loc": "p. 5, Table 3. Recommended Operating Conditions"
+  },
+  "clock_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "programmable oscillator, single resistor RT, range 100 kHz to 1 MHz (page 1); min/max here are that range. At RT = 49.9k (table test condition) FOSC1 = 185/200/215 kHz; RT = 100k: 100 kHz; RT = 20k: 500 kHz; RT = 9.09k: 1000 kHz",
+   "src": "ds",
+   "loc": "p. 7, Table 4. Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Kind: PWM controller (flyback/forward, external MOSFET), no integrated switches. Junction-to-top characterization psiJT 10 C/W (MSOP10, page 5) - not a theta_jc, so not recorded. Gate driver 1 A source / 2.8 A sink (page 1, 4). Current limit comparator threshold 495 mV typ (250 mV for NCP12700CDNR2G) (page 6). Maximum duty cycle 80% typ (page 6). Recommended VCC decoupling 1-10 uF (page 4, page 9; the text renders the micro sign as 'm'). Supply currents are not recorded because the PDF text renders micro as 'm', making mA/uA ambiguous."
+ ]
+}

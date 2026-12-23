@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5817",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "board record",
+ "match": "1N5817",
+ "library": "1n5817.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/ds23001.pdf",
+   "revision": "DS23001 Rev. 10-2 (April 2023)",
+   "retrieved": "2026-11-17",
+   "sha256": "973674801eaa0c18f5cca6da502ae8c9aa7dc2e05d051505e201d9629926e1c3"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "TJ, TSTG range -65 to +125 C",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "RthJA typical, 0.375 in lead length, 1.5 x 1.5 in copper pads",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15,
+   "cond": "junction to lead (R_JL)",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  },
+  "vf_V": {
+   "max": 0.45,
+   "cond": "1N5817, IF = 1.0 A, TA = 25 C (0.75 V at 3.0 A)",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  },
+  "vrrm_V": {
+   "max": 20,
+   "cond": "1N5817 peak repetitive reverse voltage",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average rectified output current at TL = 90 C (IFSM 25 A, 8.3 ms)",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings and Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "VF row labelled 'Forward Voltage' 0.450/0.550/0.60 V for 1N5817/18/19 is a max rating per this sheet's layout (value columns carry no typ/max label)."
+ ]
+}

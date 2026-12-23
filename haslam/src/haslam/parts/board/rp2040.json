@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RP2040",
+ "manufacturer": "Raspberry Pi",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^RP2040",
+ "library": "rp2040.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "revision": "PDF created 2025-02-20 (no revision letter read)",
+   "retrieved": "2026-11-17",
+   "sha256": "be56fbb75ba0ae9e26558a73c93ac3e75c2ad4e6878d3b6703de2a76d886ea8c"
+  }
+ ],
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "QFN 56",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 19.01,
+   "cond": "QFN 56",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.03,
+   "cond": "RthetaJB (thetaJB column), QFN 56; psiJB is 29.20",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data"
+  },
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "datasheet gives only case temperature TC max (Table 624); no junction maximum stated",
+   "src": "ds",
+   "loc": "p. 616, Table 624 Thermal Performance"
+  },
+  "supply_V": {
+   "min": 1.62,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "IOVDD / VREG_VIN, typ is 1.8 or 3.3; core DVDD 1.05/1.1/1.16 V",
+   "src": "ds",
+   "loc": "p. 623, Table 634 Power Supply Specifications"
+  },
+  "supply_A": {
+   "typ": 0.0357,
+   "cond": "'Popcorn' use case (VGA, SD, I2S, 48 MHz): typical average DVDD 10.9 mA + IOVDD 24.8 mA, summed here",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  },
+  "supply_max_A": {
+   "max": 0.0521,
+   "cond": "'Popcorn' use case: max average DVDD 16.6 mA + IOVDD 35.5 mA, summed here",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  },
+  "vout_V": {
+   "min": 1.05,
+   "typ": 1.1,
+   "max": 1.16,
+   "cond": "internal core regulator output VREG_VOUT (DVDD)",
+   "src": "ds",
+   "loc": "p. 623, Table 634"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "internal core regulator VREG_VOUT, 100 mA max current",
+   "src": "ds",
+   "loc": "p. 13, Pin description"
+  },
+  "vin_max_V": {
+   "max": 3.63,
+   "cond": "VREG_VIN",
+   "src": "ds",
+   "loc": "p. 623, Table 634 Power Supply Specifications"
+  }
+ },
+ "notes": [
+  "Internal 1.1 V regulator feeds the core only; board supply current is the sum of DVDD+IOVDD(+USB_VDD) rails (rails listed separately in Table 637). Pages are PDF page numbers."
+ ]
+}

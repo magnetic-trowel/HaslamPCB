@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega2560-16AU",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^ATmega2560",
+ "library": "atmega2560-16au.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf",
+   "revision": "DS40002211A",
+   "retrieved": "2026-11-17",
+   "sha256": "978a018098bc1a136d3232b1b58aa3c652324c9b693a99830e0770bed2c76fb4"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "datasheet gives operating temperature -55 to +125 C (absolute maximum ratings); no junction temperature stated, ambient value recorded",
+   "src": "ds",
+   "loc": "p. 355, Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "Active mode 8 MHz, VCC = 5 V, TA -40..85 C (16 MHz not tabulated)",
+   "src": "ds",
+   "loc": "p. 356, DC Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "Active mode 8 MHz, VCC = 5 V, TA -40..85 C",
+   "src": "ds",
+   "loc": "p. 356, DC Characteristics"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VCC range for the DC characteristics; 16 MHz part needs 4.5 to 5.5 V (Figure 31-4)",
+   "src": "ds",
+   "loc": "p. 355, DC Characteristics"
+  }
+ },
+ "notes": [
+  "No thermal resistance is given in the datasheet. Per-pin source/sink current limits: 40 mA per I/O pin, 200 mA on VCC and GND pins (p355)."
+ ]
+}

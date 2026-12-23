@@ -1,0 +1,102 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24193",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)^BQ24193",
+ "library": "bq24193.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24193.pdf",
+   "revision": "SLUSBG7A, revised November 2017",
+   "retrieved": "2026-11-17",
+   "sha256": "7fc7b464c2cf7507f080951aca9763452e419bf57b59f146d47671c4f1d12493"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature abs max; thermal shutdown 160 C rising (page 8)",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.2,
+   "cond": "RGE 24 pin, RthetaJA",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 29.8,
+   "cond": "RGE 24 pin, RthetaJCtop; RthetaJCbot 2.2",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.1,
+   "cond": "RGE 24 pin, RthetaJB (psiJB 9.1)",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 17,
+   "cond": "input voltage 3.9 to 17 V; VBUS abs max 22 V; VBUS over-voltage threshold 17.4/18 V (page 6)",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 3.5,
+   "max": 4.35,
+   "cond": "typical system regulation voltage VSYS_RANGE, Isys = 0 A, Q4 off, VBAT up to 4.2 V, VSYSMIN = 3.5 V; battery voltage max 4.4 V (page 6)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 4.5,
+   "cond": "output current (SYS); fast charging current max 4.5 A; input current max 3 A; battery discharge 6 A continuous / 9 A peak; HSFET over-current threshold 5.3 A min (page 8)",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "input supply current (VBUS), VVBUS > VUVLO, VVBUS > VBAT, converter not switching (max 3 mA); 4 mA switching at VBAT = 3.2 V, ISYS = 0 A",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1700.0,
+   "cond": "PWM switching frequency and digital clock",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 27.0,
+   "max": 35.0,
+   "cond": "internal top switching MOSFET (HSFET) between PMID and SW, TJ = -40 to 85 C (max 35; 45 at -40 to 125 C); plus reverse-blocking RBFET VBUS-PMID 23 typ / 38 max mOhm in series",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32.0,
+   "max": 45.0,
+   "cond": "internal bottom switching MOSFET (LSFET) between SW and PGND, TJ = -40 to 85 C (max 45; 48 at -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "SW abs max -2 to 20 V",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Application (page 35, page 1 schematic, pin table page 5): 2.2 uH typical inductor, Isat >= ICHG + ripple/2, ripple 20-40 % of max charge current. Input: 1 uF on VBUS to PGND, remaining input capacitance on PMID (10 uF in schematic), X5R/X7R, 25 V rating for 15 V input. Output: ~20 uF on SYS with 2.2 uH (LC resonance 15-25 kHz), 6 V+ X5R/X7R; 10 uF close to BAT. BTST 47 nF from SW, REGN 4.7 uF 10 V (pin table; schematic shows 1 uF). Limits: HSFET over-current 5.3 A min (page 8), system over-load 9 A (BATFET). BATFET (SYS-BAT) 12 mOhm typ at 25 C (page 7). V_out_V here is the SYS rail regulation range, not a fixed output."
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3012",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP3012",
+ "library": "ap3012.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP3012.pdf",
+   "revision": "DS44577 Rev. 2 - 2, March 2024",
+   "retrieved": "2026-11-17",
+   "sha256": "f2fa083fb48cec67733d7d8495a734110c389b4ebb05d8e0b10327a35a4a52c2"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature (absolute maximum ratings); TOP -40 to +85 C",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265,
+   "cond": "junction to ambient, no heat sink",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 69.57,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "vin_max_V": {
+   "max": 16,
+   "cond": "recommended input voltage 2.6 to 16 V; abs max 20 V",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 1.17,
+   "typ": 1.25,
+   "max": 1.33,
+   "cond": "adjustable boost output up to 29 V (OVP 29 V typ), VOUT = 1.25 V*(1+R1/R2); this is the feedback voltage VFB at VIN = 5 V, VOUT = 24 V, IOUT = 30 mA",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "cond": "switching current limit at duty cycle = 80 % (switch current limit, not load current); '36V 500mA rugged integrated bipolar switch' (page 1)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3500.0,
+   "cond": "supply current ICC, VSHDN = VFB = VIN, no switching, VIN = 3 V (shutdown IQ 0.1 uA typ)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1500.0,
+   "max": 1900.0,
+   "cond": "switching frequency, VIN = 3 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "SW voltage absolute max",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost with integrated NPN bipolar switch: VCESAT 300 mV typ at ISW = 250 mA (page 4) instead of an on-resistance. Typical application (page 1, LCD/OLED bias, VOUT = 1.25*(1+R1/R2) = 24 V): L Sumida CDTH3D14/HPNP-100NC or equivalent (10 uH per the efficiency curve conditions on page 6), X5R/X7R ceramic capacitors; the capacitor values are only in the schematic image. External Schottky diode required. Switch current limit 500 mA typ at 80 % duty."
+ ]
+}

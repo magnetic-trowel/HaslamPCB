@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR62014XMF/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR62014",
+ "library": "lmr62014.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr62014.pdf",
+   "revision": "SNVS735B (Rev. B, Apr 2013)",
+   "retrieved": "2026-11-17",
+   "sha256": "c59c64b5b13ed33f3109a143650e3494f11a8418e93ef98d023cda445c0069dc"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating junction temperature range -40 to +125",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 2.7,
+   "max": 14,
+   "cond": "Input voltage range (abs max 14.5 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "vout_V": {
+   "max": 20,
+   "cond": "Output voltage up to 20 V (adjustable, VFB 1.23 V typ)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "VSHDN = 5 V, not switching (2 mA typ / 3 mA max when switching)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "Switching frequency",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "ISW = 100 mA, VIN = 5 V (0.30 typ / 0.45 max at VIN = 3.3 V); max over temperature 0.5",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 22,
+   "cond": "SW pin voltage -0.4 to +22 V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost converter with low-side switch only (diode is external). Output current depends on VIN/VOUT; datasheet gives minimum VOUT under load tables rather than I_out_max."
+ ]
+}

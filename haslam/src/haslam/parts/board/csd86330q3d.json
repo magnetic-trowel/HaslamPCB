@@ -1,0 +1,102 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSD86330Q3D",
+ "manufacturer": "Texas Instruments",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^CSD86330Q3D",
+ "library": "csd86330q3d.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/csd86330q3d.pdf",
+   "revision": "SLPS264D, October 2010 - revised May 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "1bc8a28ceca69929ec42f109a294f106bd2bb9b96a12ef8bd93d078f1a326c7b"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "min": -55,
+   "typ": 150,
+   "max": 150,
+   "cond": "Operating junction, TJ (absolute maximum); recommended operating TJ max 125",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 135,
+   "cond": "min Cu; 73 C/W with max Cu (1 in2, 2 oz)",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "PGND pin; 29 C/W top of package",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 25,
+   "cond": "VIN to PGND absolute maximum; recommended max 22 V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "vds_max_V": {
+   "min": 25,
+   "typ": 25,
+   "cond": "BVDSS, VGS = 0 V, IDS = 250 uA (both FETs)",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "id_A": {
+   "typ": 20,
+   "cond": "recommended operating current (max); pulsed current rating IDM = 60 A",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions / Absolute Maximum Ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 8.8,
+   "cond": "Q1 control FET effective AC on-impedance ZDS(on): VIN = 12 V, VGS = 5 V, VOUT = 1.3 V, IOUT = 15 A, fSW = 500 kHz, LOUT = 1 uH (not a DC RDS(on))",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "switch_low_side_mohm": {
+   "typ": 3.3,
+   "cond": "Q2 sync FET effective AC on-impedance ZDS(on), same conditions",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "rds_on_mohm": {
+   "typ": 8.8,
+   "cond": "control FET ZDS(on) (AC effective), see R_on_high_ohm",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "qg_nC": {
+   "typ": 4.8,
+   "max": 6.2,
+   "cond": "Q1 control FET gate charge total at 4.5 V, VDS = 12.5 V, IDS = 14 A (sync FET Q2: typ 9.2 nC, max 12 nC)",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "coss_pF": {
+   "typ": 350.0,
+   "max": 455.0,
+   "cond": "Q1 control FET, VGS = 0 V, VDS = 12.5 V, f = 1 MHz (Q2 sync FET: typ 680 pF, max 880 pF)",
+   "src": "ds",
+   "loc": "p. 4, Power Block Performance"
+  },
+  "clock_kHz": {
+   "min": 200.0,
+   "max": 1500.0,
+   "cond": "recommended switching frequency range, CBST = 0.1 uF min",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  }
+ },
+ "notes": [
+  "A two-MOSFET synchronous buck power block (Q1 control, Q2 sync), not a complete converter; the board pairs it with a controller. Datasheet states ZDS(on) (effective AC impedance), not a DC RDS(on); the values are stored in R_on_* and R_ds_on_ohm (control FET) accordingly."
+ ]
+}

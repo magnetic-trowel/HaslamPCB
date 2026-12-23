@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP64060WU-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP64060WU",
+ "library": "ap64060wu-7.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5bd14579caf9725a17ae9bed47e368e5.pdf",
+   "revision": "DS44123 Rev. 3 - 2, August 2024",
+   "retrieved": "2026-11-17",
+   "sha256": "e7541ef4d9386aeb9483aa0e9a84b62950b0173700475bd2c21cb158893aa340"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 170,
+   "cond": "junction temperature absolute max; operating TJ -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80,
+   "cond": "TSOT26, FR-4 single-layer PC board, 2 oz copper, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 39,
+   "cond": "TSOT26",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 40,
+   "cond": "recommended supply voltage 4.5 to 40 V; abs max 42 V DC (46 V for 400 ms)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "adjustable output 0.8 to 26 V; this is the feedback voltage VFB, CCM, TJ = -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "600 mA continuous output current (Features); HS peak current limit 0.80/0.90/1.30 A min/typ/max, LS valley 0.7 A typ (page 5)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "cond": "supply current (quiescent), VEN floating, R2 open, no load, VBST - VSW = 5 V, VIN = 12 V (PFM)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "oscillator frequency fSW, VIN = 12 V, TJ = 25 C (Features on page 1 say 2.2 MHz)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "high-side power MOSFET on-resistance RDS(ON)1",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "low-side power MOSFET on-resistance RDS(ON)2",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "PDF is Diodes' own AP64060 datasheet (DS44123) as hosted by LCSC; diodes.com/assets/Datasheets/AP64060.pdf returned an HTML page to our fetch. The automotive AP64060Q datasheet (DS44124) has the same figures except TJ ranges and HS peak limit 0.80/1.10/1.40 A. SW node limit is -0.3 V to VIN + 0.3 V DC (-2.5 V to VIN + 2.0 V for 20 ns) (page 4), not a single number, so V_sw_max_V is omitted. Efficiency is graphed only (Figures 4-5, page 6). Application (pages 13-14): Table 1: VOUT 3.3 V: L 8.2 uH, CIN 2.2 uF, COUT 2 x 10 uF, C3 (BST) 100 nF; VOUT 5 V: L 10 uH, same caps; VOUT 12 V: L 22 uH, COUT 3 x 10 uF. Inductor 4.7-22 uH generally; input ceramic > 10 uF 'sufficient for most applications', output 22-68 uF ceramic; BST-SW 100 nF. HS peak current limit 0.9 A typ."
+ ]
+}

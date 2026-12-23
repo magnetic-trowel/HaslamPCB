@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62175DQC",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62175",
+ "library": "tps62175dqc.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62175.pdf",
+   "revision": "SLVSB35C Rev. C (July 2015)",
+   "retrieved": "2026-11-17",
+   "sha256": "fe8b555aee6d480b35cb690d654e4f27373217873e43c20fd66f17c1f2919dea"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.6,
+   "cond": "DQC [WSON]",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.3,
+   "cond": "RthetaJC(bot); top is 65.5",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.5,
+   "cond": "RthetaJB, DQC [WSON] (psiJB is 22.4)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 28,
+   "cond": "recommended VIN range 4.75 to 28 V (abs max 30 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics / Absolute Maximum"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "cond": "title",
+   "src": "ds",
+   "loc": "p. 1, Title"
+  },
+  "quiescent_uA": {
+   "typ": 4.8,
+   "cond": "sleep mode, typical",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "'about 1 MHz' switching frequency, set by internal timer",
+   "src": "ds",
+   "loc": "p. 8, Detailed description"
+  },
+  "switch_high_side_mohm": {
+   "typ": 850.0,
+   "max": 1430.0,
+   "cond": "VIN>=6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 320.0,
+   "max": 530.0,
+   "cond": "VIN>=6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "f_sw: 'typically about 1 MHz' at nominal load in continuous conduction (frequency drops with load in power-save). Efficiency only in figures, not read."
+ ]
+}

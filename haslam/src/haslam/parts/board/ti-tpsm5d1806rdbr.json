@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM5D1806RDBR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TPSM5D1806",
+ "library": "tpsm5d1806rdbr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/gpn/TPSM5D1806",
+   "revision": "SLUSDV8B, November 2020, revised March 2021 (Rev. B)",
+   "retrieved": "2026-11-17",
+   "sha256": "900f6da89b262fb2bb844c24b222016ec772bc0867813b2e847a1893c07dfdd3"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating IC junction temperature (listed in Absolute Maximum Ratings: -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 5, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 13.9,
+   "cond": "RthetaJA, RDB (QFN) 51 pins, 100 mm x 100 mm 6-layer PCB with 2 oz copper, natural convection",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.4,
+   "cond": "psiJB (junction-to-board characterization parameter), RDB (QFN) 51 pins, JESD51-2A",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 4.5,
+   "max": 15,
+   "cond": "Operating input voltage range (absolute maximum VIN 16 V)",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 5.5,
+   "cond": "Output voltage range, set by resistor divider on FB; reference 0.5 V +/-1%",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "iout_max_A": {
+   "max": 12,
+   "cond": "Single parallel (2-phase) output; each of the two independent outputs is 6 A",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "cond": "Non-switching, VFB1,VFB2 > 0.5 V, TA=25 C, EN1=EN2=5 V (shutdown current typ 270 uA)",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "Pin-strap selectable (MODE2 resistor): 500 kHz, 1.0 MHz, 1.5 MHz, 2.0 MHz, each +/-10%; typ shown is the 1.0 MHz option",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 16,
+   "cond": "SW1, SW2 DC; transient 10 ns: 18 V",
+   "src": "ds",
+   "loc": "p. 5, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Power module with integrated inductors, so no separate R_on values are given for the switches. Efficiency is given only as curves (pages 8-10) and not read. Junction-to-case resistance not given (only psi values)."
+ ]
+}

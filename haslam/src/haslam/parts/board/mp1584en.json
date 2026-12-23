@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1584EN",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MP1584",
+ "library": "mp1584en.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/b924/A700000013716646.pdf",
+   "revision": "Rev. 1.0 (marked not recommended for new designs)",
+   "retrieved": "2026-11-17",
+   "sha256": "4b850bd18a8ce88b886490b299054005995f02a8199f8bf8e5136a68ad06dd07"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "SOIC8E",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 10,
+   "cond": "SOIC8E",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 28,
+   "cond": "operating input 4.5 to 28 V; absolute max VIN +30 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "adjustable; feedback voltage 0.8 V typ (0.776 to 0.824)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 3,
+   "cond": "rated output current 3 A; current limit 4.0 min, 4.7 max A",
+   "src": "ds",
+   "loc": "p. 1, Description / Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "No load, VFB = 0.9 V; shutdown 12 uA typ",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 100.0,
+   "typ": 900.0,
+   "max": 1500.0,
+   "cond": "typ at RFREQ = 100 kohm; programmable range 100 kHz to 1.5 MHz",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics / Features"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "VBST - VSW = 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: MPS Rev 1.0 datasheet from RS Components mirror; monolithicpower.com not used. Non-synchronous buck (only a high-side switch; no R_on_low). Efficiency exists only as curves (page 1, 500 kHz), not recorded. V_sw_max is a symbolic limit, so given as text."
+ ]
+}

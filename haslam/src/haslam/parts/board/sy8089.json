@@ -1,0 +1,94 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY8089",
+ "manufacturer": "Silergy",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^SY8089",
+ "library": "sy8089.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://dfsimg1.hqewimg.com/group1/M00/1B/FF/wKhk7WCxM76Af_NPAAy73C1sdyM461.pdf",
+   "revision": "not stated on the pages read; distributor (HQEW) copy of the datasheet, header does not name Silergy (SY8089 is Silergy's part number)",
+   "retrieved": "2026-11-17",
+   "sha256": "dd4e2ee7498f1ecdf24644f7b73cb54a4ad8516dacbf9f9b0a6aab4431484b3f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature absolute maximum (operating junction -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Rating"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "SOT23-5, as printed in the thermal performance row",
+   "src": "ds",
+   "loc": "p. 2, Thermal Performance"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "SOT23-5, as printed in the thermal performance row",
+   "src": "ds",
+   "loc": "p. 2, Thermal Performance"
+  },
+  "vin_max_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "Recommended input voltage; absolute maximum all pins 7.0 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "Output voltage 0.6 V to VIN; feedback reference 0.6 V (0.58-0.618)",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "Up to 2 A output current",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "VIN=5 V, TA=25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "IOUT = 2 A, VIN=5 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "PFET on-resistance, VIN=3.6 V (design/characterization value, note 5)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 130.0,
+   "cond": "NFET on-resistance, VIN=3.6 V (design/characterization value, note 5)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 8.5,
+   "cond": "Dynamic VIN and SW voltage: -1.7 V for 40 ns to 8.5 V for 70 ns; DC all pins 7.0 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Rating"
+  }
+ },
+ "notes": [
+  "Two SY8089 variants exist (e.g. SY8089A at other frequency/ratings per search listings); the file read here is the plain SY8089 document with 1.5 MHz, 2.5-6 V. Library copy is a distributor mirror, revision not stated."
+ ]
+}

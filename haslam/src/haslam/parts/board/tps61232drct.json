@@ -1,0 +1,102 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61232DRCT",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS61232",
+ "library": "tps61232drct.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61232.pdf",
+   "revision": "SLVSAQ2C, revised October 2014",
+   "retrieved": "2026-11-17",
+   "sha256": "dd7ff8bd35a03e5a83c13f95e026e7cd18a3569cb535945f742b663f30aff892"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature absolute max (recommended -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.1,
+   "cond": "DRC 11 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "RthetaJC(bottom) 4.5 recorded; RthetaJC(top) 57.2",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 26.6,
+   "cond": "RthetaJB (psiJB 23.8)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "supply voltage at VIN 2.3 to 5.5 V; abs max 7 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "TPS61232 output voltage accuracy, PWM mode (5.035 V in PFM)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2.1,
+   "cond": "2.1 A output current at 5 V out from 3.3 V in; switch valley current limit 4.0/5.0/6.0 A (page 5)",
+   "src": "ds",
+   "loc": "p. 1, Features / Description"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "quiescent current into VIN, enabled, no load, no switching, VOUT = 5 V, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "typical (quasi-constant on-time) operating frequency 2 MHz; not in the Electrical Characteristics table",
+   "src": "ds",
+   "loc": "p. 1, Features / Description"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "high-side (rectifier) MOSFET on resistance, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "low-side (boost switch) MOSFET on resistance, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7,
+   "cond": "voltage range at pins EN, FB, PG, SS, HYS, VIN, VOUT, SW",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Fixed 5 V version: FB pin tied to VOUT (page 13). Application (Tables 3-4, pages 13): L1 1.0 uH (XFL4020-102), C1 22 uF input, C2 3 x 22 uF output, C3 10 nF soft-start; L 1.0 uH with 20 uF effective COUT is the typical configuration (Table 4, also 0.47 uH and other COUT 10-100 uF combinations). 22 uF input sufficient for most applications (page 14)."
+ ]
+}

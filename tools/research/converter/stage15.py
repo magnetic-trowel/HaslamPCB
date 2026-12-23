@@ -125,7 +125,8 @@ def synthesize(spec,eligible=None,extra_lines=(),switches=None):
                 vo>card['feedback_typ_V'] and (v[0]<=vo<=v[1] if v else vo<card['switch_rating_V'])):
             continue
         if switches is not None:
-            from switches import external,POSITIONS
+            import _haslam  # noqa: F401
+            from haslam.parts.switches import external,POSITIONS
             if set(switches['fets'])!=set(POSITIONS[kind]):
                 continue
             card = dict(external(card,switches['fets'],switches['drive_V'],(lo,hi),vo),limit_min_A=switches['limit_A'])

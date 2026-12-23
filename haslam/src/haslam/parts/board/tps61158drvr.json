@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61158DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS61158",
+ "library": "tps61158drvr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61158.pdf",
+   "revision": "SLVSBR3A, revised June 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "4936f25a2b54521171d6e072b93f673496de78b9ef29503d86af265c86a2016a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature absolute max (recommended -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.4,
+   "cond": "DRV (WSON) 6 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.2,
+   "cond": "RthetaJC(bot) 10.2 recorded; RthetaJC(top) 94.8",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 39.8,
+   "cond": "RthetaJB (psiJB 40.2)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VIN 2.7 to 5.5 V; abs max 6 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 0.03,
+   "cond": "output (LED) load current max 30 mA; NMOS switch current limit 0.5/0.6/0.7 A (page 5)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "operating quiescent current into VIN, enabled, no switching, no load (VFB = 0.4 V); 0.5/1.65 mA switching",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 600.0,
+   "typ": 750.0,
+   "max": 900.0,
+   "cond": "oscillator frequency",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "N-channel MOSFET (boost switch) on-resistance, VIN = 3.6 V, TA = 25 C, IOUT = 100 mA",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "VOUT, LX -0.3 to 30 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "WLED boost driver with integrated power diode (VF 0.75 V typ at 0.2 A, page 5); output up to 29 V (8 LEDs), open-LED OVP 28.2 V typ. FB regulated to 200 mV (194-206 mV, page 5), LED current = 0.2 V / RFB. Application (Recommended Operating Conditions, page 4): L 10-22 uH, CIN 1-10 uF, COUT 0.47-2.2 uF; typical application (page 1): L 10-22 uH, Cin 2.2 uF, Cout 1 uF, RFB 10 ohm. Efficiency graphed only (page 6)."
+ ]
+}

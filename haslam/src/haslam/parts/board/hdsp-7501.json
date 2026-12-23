@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDSP-7501",
+ "manufacturer": "Broadcom",
+ "class": "diode",
+ "status": "board record",
+ "match": "(?i)^HDSP-?7501",
+ "library": "hdsp-7501.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.broadcom.com/doc/AV02-2553EN",
+   "revision": "HDSP-740x/750x/780x/A15x/A40x Series Data Sheet, 7.6-mm Micro Bright Seven-Segment Displays",
+   "retrieved": "2026-11-17",
+   "sha256": "aa3ae45fd655ff82b1cc47330f362e8487df02b4ec8e24931a4198168edc8769"
+  }
+ ],
+ "params": {
+  "vf_V": {
+   "typ": 2.05,
+   "max": 2.5,
+   "cond": "per segment or DP, IF = 20 mA, red HDSP-750x",
+   "src": "ds",
+   "loc": "p. 4, Electrical/Optical Characteristics at TA = 25 C"
+  },
+  "vrrm_V": {
+   "max": 3.0,
+   "cond": "reverse voltage per segment; for LED testing only, not an application condition",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "if_avg_A": {
+   "max": 0.03,
+   "cond": "DC forward current per segment or DP, red column (peak 90 mA)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 100,
+   "cond": "operating temperature range upper limit (-20 or -40 to +100 C depending on column); ambient, not junction",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Power dissipation per segment for red is 75 mW (page 4). Segment current is from per-segment drive; a lit display draws one IF per lit segment."
+ ]
+}

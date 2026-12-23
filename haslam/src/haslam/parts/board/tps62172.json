@@ -1,0 +1,100 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62172",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62172",
+ "library": "tps62172.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+   "revision": "SLVSAT8E, November 2011 - revised May 2017",
+   "retrieved": "2026-11-17",
+   "sha256": "8cb209c1347d758a96b072e260e6005607f12743be7735a1d1d8b58733fac6c6"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum (recommended 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.8,
+   "cond": "DSG (WSON) 8 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.6,
+   "cond": "junction-to-case (bottom); 61.3 C/W top",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.5,
+   "cond": "RthetaJB, DSG (WSON) 8 pins (psiJB is 15.4)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 20,
+   "cond": "VIN absolute maximum (recommended operating 3 V to 17 V)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "TPS62172 = 3.3 V fixed version",
+   "src": "ds",
+   "loc": "p. 3, Device Voltage Options"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "cond": "continuous output current; high-side current limit 0.85 / 1.05 / 1.35 A min/typ/max at VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "operating quiescent current, EN = high, IOUT = 0 mA, not switching, TJ = 25 C (max 30 uA over -40..125 C; 25 uA to 85 C)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2250.0,
+   "cond": "'switching frequency of typically 2.25 MHz' (DCS-Control, PWM mode)",
+   "src": "ds",
+   "loc": "p. 1, Description"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "high-side MOSFET, VIN >= 6 V (430 mohm typ at VIN = 3 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "low-side MOSFET, VIN >= 6 V (165 mohm typ at VIN = 3 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 24.5,
+   "cond": "SW (AC), less than 10 ns while switching; SW (DC) VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "eta not recorded: only read from graphs (Figures 8-15), not a table value."
+ ]
+}

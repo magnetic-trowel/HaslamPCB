@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S3-MINI-1-N4R2",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^ESP32-?S3-?MINI-?1",
+ "library": "esp32-s3-mini-1-n4r2.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf",
+   "revision": "v1.7",
+   "retrieved": "2026-11-17",
+   "sha256": "4d4b7f1c17b484c627aaa0f806566c48a6124a8e466c6d21d99210e6eacdef04"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Only operating ambient temperature (-40 to 85 C) is stated; no junction limit given",
+   "src": "ds",
+   "loc": "p. 27, Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.095,
+   "cond": "Wi-Fi RX 802.11b/g/n HT20, active (RF working), 3.3 V, 25 C; peak value as tabulated, CPU idle and peripherals disabled",
+   "src": "ds",
+   "loc": "p. 28, Current consumption for Wi-Fi (2.4 GHz) in active mode"
+  },
+  "supply_max_A": {
+   "max": 0.355,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @20.5 dBm, 100% duty cycle, peak",
+   "src": "ds",
+   "loc": "p. 28, Current consumption for Wi-Fi (2.4 GHz) in active mode"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33",
+   "src": "ds",
+   "loc": "p. 27, Recommended operating conditions"
+  }
+ },
+ "notes": [
+  "The board footprint is RF_Module:ESP32-S2-MINI-1 but the value is the ESP32-S3 module. The external supply must deliver at least 0.5 A (page 27). Bluetooth LE TX @20 dBm peak 340 mA (page 28)."
+ ]
+}

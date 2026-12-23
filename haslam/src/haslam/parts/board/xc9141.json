@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9141 series",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^XC9141",
+ "library": "xc9141.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.farnell.com/datasheets/3118423.pdf",
+   "revision": "ETR04018-002",
+   "retrieved": "2026-11-17",
+   "sha256": "cac21233c885a02642645a650140d1d9ed7e1fb7f79109df5020e131859e6a6c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Tj max used for board-mount power dissipation data",
+   "src": "ds",
+   "loc": "p. 30, SOT-25 Power Dissipation"
+  },
+  "theta_ja_K_W": {
+   "typ": 166.67,
+   "cond": "SOT-25 mounted on 40 x 40 mm FR-4, 1.6 mm, 50 % Cu both faces, natural convection (Pd 600 mW at 25 C)",
+   "src": "ds",
+   "loc": "p. 30, SOT-25 Power Dissipation"
+  },
+  "vin_max_V": {
+   "max": 6.0,
+   "cond": "input voltage VBAT max (range 0.65-6.0 V, page 1); abs max BAT -0.3 to +7.0 V (page 6)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "input current 0.8 A; output current 500 mA at VOUT = 5.0 V, VBAT = 3.3 V and 350 mA at VOUT = 3.3 V, VBAT = 1.8 V (typ); current limit ILIM 1.30 A typ, 2.30 A max for VOUT(T) >= 3.0 V (Table 2, page 9)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "fOSC for the 1.2 MHz option (designator 4 = C), VBAT = VOUT(T) x 0.5, IOUT = 100 mA; 3.0 MHz option (D): 2.40/3.00/3.60 MHz; board value does not say which",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "Lx SW Pch (synchronous) ON resistance RLXP, VBAT = VLx = 6.0 V, IOUT = 200 mA",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "Lx SW Nch (driver) ON resistance RLXN (designed value)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7.0,
+   "cond": "Lx pin voltage -0.3 to +7.0 V",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Farnell-hosted copy of the Torex datasheet (torexsemi.com refused automated download). Board value has no suffix: output voltage (1.8-5.5 V fixed, Table 2 page 9), frequency (C = 1.2 MHz, D = 3.0 MHz) and type (A/B/D/E) are unknown, so V_out_V is omitted and f_sw_Hz records the 1.2 MHz option. Quiescent current is specified only for XC9142 (17 uA typ at 1.2 MHz, page 7); XC9141 supply current IDD at VOUT(T) = 3.3 V is 0.506 mA (1.2 MHz) / 1.042 mA (3.0 MHz) typ (Table 2, page 9). Typical application (page 1): L = 4.7 uH, CIN = 10 uF, CL = 10 uF ceramic; 2.2 uH for 3.0 MHz (pages 10-11, recommended parts LQH5BPN4R7NT0L, GRM188R60J106M). Current limit 1.30 A typ for VOUT(T) >= 3.0 V (page 9)."
+ ]
+}

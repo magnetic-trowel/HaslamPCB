@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HT7733A",
+ "manufacturer": "Holtek Semiconductor",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^HT7733A",
+ "library": "ht7733a.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20170919/C131130_1505787255198976996.pdf",
+   "revision": "Rev 1.40, June 25, 2016",
+   "retrieved": "2026-11-17",
+   "sha256": "269e5f9499632b0b6e187f6acd3b1fdce35f15bac93d9fd061c98fdd85c8af0d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "operating temperature -40 to 85 C (the sheet gives no junction limit)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 320,
+   "cond": "SOT23-5, junction to ambient, no ambient airflow, no heat sink (max); SOT89 300, TO92 300, SOT23 330",
+   "src": "ds",
+   "loc": "p. 2, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 6,
+   "cond": "input voltage max; abs max supply voltage VSS+7 V (page 2)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "HT7733A fixed 3.3 V; output voltage tolerance -2.5 % to +2.5 % (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Selection Table"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "output current up to 200 mA",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "supply current IDD, VS = VOUT+0.5 V, measured at VOUT pin; the PDF's symbol font renders micro as 'm' (prints '5 mA'; unit read as uA, consistent with 'ultra low supply current')",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 200.0,
+   "cond": "maximum oscillator frequency fOSC (PFM), VS = VOUT x 0.95, VX = 6 V, measured at LX pin; duty 65-85 %",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "LCSC-hosted copy of the Holtek datasheet (file title 77xxav140); holtek.com was not reached. PFM boost with internal NMOS switch and external Schottky (1N5817 in the test circuit); no switch on-resistance or LX abs max given. The PDF's symbol font renders the micro sign as 'm': 47mF = 47 uF, 100mH = 100 uH. Application circuit (page 8): CIN 47 uF tantalum, COUT 22 uF tantalum; test circuit (page 3) uses 100 uH; performance curves (pages 4-6) use L = 47 uH and 100 uH. SOT23-5 version has CE (chip enable) on pin 1."
+ ]
+}

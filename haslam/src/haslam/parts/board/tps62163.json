@@ -1,0 +1,93 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62163",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62163(?!\\d)",
+ "library": "tps62160.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62160.pdf",
+   "revision": "SLVSAM2E, Rev. E, May 2017",
+   "retrieved": "2026-11-17",
+   "sha256": "abc824ca04ee985ede3a513172ccdd2a42c8e1fdcfc3af5acdbe2c1af31aaa72"
+  }
+ ],
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 61.8,
+   "cond": "RthetaJA, DSG (WSON) 8 pins",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 61.3,
+   "cond": "RthetaJC(top), DSG (WSON); RthetaJC(bot) 8.6 C/W",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.5,
+   "cond": "RthetaJB, DSG (WSON) (psiJB 15.4)",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "max": 17,
+   "cond": "recommended supply voltage 3 to 17 V; abs max VIN 20 V",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "up to 1-A output current; high-side forward current limit 1.45/1.95/2.45 A min/typ/max at VIN = 12 V, TJ = 25 C (page 6)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "operating quiescent current, EN = high, IOUT = 0 mA, device not switching",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2250.0,
+   "cond": "'typically about 2.25 MHz' in PWM continuous conduction mode (DCS-Control; varies with VIN/VOUT, decreases in power save mode); stated in text, not in the EC table",
+   "src": "ds",
+   "loc": "p. 8, 8.1 Overview"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "high-side MOSFET on-resistance, VIN >= 6 V (430 mOhm typ at VIN = 3 V)",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "low-side MOSFET on-resistance, VIN >= 6 V (165 mOhm typ at VIN = 3 V)",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "TPS62163 fixed 5.0 V output (WSON only); initial accuracy -3%/+3% in PWM mode (page 6)",
+   "src": "ds",
+   "loc": "p. 4, 5 Device Voltage Options"
+  }
+ },
+ "notes": [
+  "TPS62163 is the fixed 5.0 V version, WSON (DSG) only (page 4); FB should be tied to AGND. The datasheet is shared with tps62160 (pdf/tps62160.pdf). Recommended LC (Table 2, page 14): 2.2 uH or 3.3 uH with 10 to 400 uF output ceramics; one 2.2 uH combination marked standard; application curves use 2.2 uH (VLF3012ST) with 22 uF output and 10 uF/25 V input (Table 4, page 17). 3.3 uH recommended for low input voltages to allow full output current (page 15). Input capacitor: 10 uF sufficient and recommended (page 16). Switch current limit: high-side 1.45/1.95/2.45 A (page 6). SW node abs max is VIN + 0.3 V DC (24.5 V for < 10 ns), not a single number, so V_sw_max_V is omitted (page 5). Efficiency graphed only (page 18)."
+ ]
+}

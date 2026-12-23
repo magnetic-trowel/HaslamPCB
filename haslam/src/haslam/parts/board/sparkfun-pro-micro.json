@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SparkFun Pro Micro (ATmega32U4 module)",
+ "manufacturer": "SparkFun Electronics (MCU: Microchip/Atmel ATmega32U4)",
+ "class": "module",
+ "status": "board record",
+ "match": "SparkFun\\ Pro\\ Micro\\ \\(ATmega32U4\\ module\\)",
+ "library": "atmega32u4.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+   "revision": "Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016",
+   "retrieved": "2026-11-17",
+   "sha256": "8e8c81dd4119062397bc08d677e7033d7abb4292628414c4e6e0a234cc53203a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 85,
+   "max": 85,
+   "cond": "operating temperature -40 to +85 C (no junction temperature given)",
+   "src": "ds",
+   "loc": "p. 383, Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ATmega32U4 only: active 8 MHz, VCC = 5 V (15 mA max); module regulator, LEDs and USB not included",
+   "src": "ds",
+   "loc": "p. 384, DC Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "ATmega32U4 only: active 16 MHz, VCC = 5 V (value printed in the Max column)",
+   "src": "ds",
+   "loc": "p. 384, DC Characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC range of the ATmega32U4 (absolute maximum operating voltage 6.0 V)",
+   "src": "ds",
+   "loc": "p. 384, DC Characteristics"
+  }
+ },
+ "notes": [
+  "Values are the ATmega32U4 chip's, not a module figure; the SparkFun Pro Micro (3.3 V/8 MHz or 5 V/16 MHz variant not known from the board) has no manufacturer datasheet with current figures. Module-level draw (regulator, LEDs) is not covered."
+ ]
+}

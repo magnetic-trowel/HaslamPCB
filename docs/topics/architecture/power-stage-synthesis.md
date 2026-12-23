@@ -39,7 +39,7 @@ Humans avoid D1–D2 by drawing the power stage first, as copper shapes with the
 | Field | Source, in order | Interval when unknown |
 |---|---|---|
 | V_in, V_out, I_out, f_sw, topology, CCM/DCM | intent facts (`intent/facts.py` CELL_KEYS) → schematic + `SWITCHER_TABLE` | today's `excite/params.py` intervals |
-| C_oss(V) or Q_oss, C_rss, C_iss, R_g, Q_rr, V_sd, R_ds(on)(T) | datasheet facts (haslamsynth datasheet pipeline) → `excite/parts.json` (extend keys) | class interval, flagged in the report |
+| C_oss(V) or Q_oss, C_rss, C_iss, R_g, Q_rr, V_sd, R_ds(on)(T) | datasheet facts (haslamsynth datasheet pipeline) → `parts/board/` (extend keys) | class interval, flagged in the report |
 | Package/internal loop L, Kelvin pin present, SW pins, PGND pins | datasheet + footprint | 0.1–0.5 nH (QFN/flip-chip), 1–5 nH (SO-8 / leaded) |
 | t_r, t_f | datasheet; else from Q_gd·R_drive; else interval | 1–10 ns integrated, 5–30 ns discrete Si, 0.5–3 ns GaN |
 | V_abs (hard limit) | datasheet abs-max of the SW pin | smallest standard ≥ 1.25·V_in |

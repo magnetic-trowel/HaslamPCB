@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F411CEU6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^STM32F411CE",
+ "library": "stm32f411ce.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://mischianti.org/wp-content/uploads/2026/09/stm32f411ce_datasheet.pdf",
+   "revision": "DS10314 Rev 8",
+   "retrieved": "2026-11-17",
+   "sha256": "ec4a7521b0074f4ad5ca2d6a59d00886c946658014a456d364089e75ae008ece"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 130,
+   "cond": "Maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 62, Table 13 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 32,
+   "cond": "UFQFPN48",
+   "src": "ds",
+   "loc": "p. 140, Table 86 Package thermal characteristics"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD standard operating voltage",
+   "src": "ds",
+   "loc": "p. 63, General operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0217,
+   "cond": "Run mode from SRAM, 100 MHz, external clock, PLL ON, all peripherals enabled, VDD = 3.6 V, TA=25C",
+   "src": "ds",
+   "loc": "p. 70, Table 21"
+  },
+  "supply_max_A": {
+   "max": 0.0253,
+   "cond": "same condition, max at TA=125C",
+   "src": "ds",
+   "loc": "p. 70, Table 21"
+  }
+ },
+ "notes": [
+  "theta_jc not given in the datasheet. PDF is a third-party mirror (mischianti.org) of ST DS10314 Rev 8; st.com was unreachable from this host."
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62913",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62913",
+ "library": "tps62913.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62913.pdf",
+   "revision": "SLVSFP4B, August 2020, revised March 2021 (Rev. B)",
+   "retrieved": "2026-11-17",
+   "sha256": "6b27cbc00d3de5f5b838cbab15a37c5b136b835e43fdaf98bac290015b862bc5"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature absolute maximum and recommended operating maximum (lifetime derated above 125 C)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings / 6.3 Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 87.7,
+   "cond": "RPU 10-pin QFN, JEDEC 51-7 PCB (TPS6291xEVM-077: 56.6)",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 61.9,
+   "cond": "RthetaJC(top), JEDEC 51-7 PCB",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.2,
+   "cond": "RthetaJB, RPU 10-pin QFN, JEDEC 51-7 PCB (n/a on TPS6291xEVM-077; psiJB is 22.2)",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 3.0,
+   "max": 17,
+   "cond": "Recommended input voltage range; absolute maximum VIN 18 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "Recommended output voltage range",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "Output current for TPS62913 (TPS62912: 2 A)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "cond": "EN high, no load, device switching, fsw = 1 MHz, VIN=12 V, TJ=25 C (shutdown current typ 0.3 uA, max 70 uA)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1980.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "2.2-MHz setting (S-CONF pin); 1-MHz setting: min 0.9, typ 1, max 1.18 MHz",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 57.0,
+   "max": 95.0,
+   "cond": "High-side FET on-resistance, VIN >= 5 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "max": 39.0,
+   "cond": "Low-side FET on-resistance, VIN >= 5 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 21,
+   "cond": "SW AC (less than 10 ns); DC limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Efficiency is given only as curves in section 6.6 and not read. The 'part' in the library footprint is the VQFN-HR 2x2 package named RPU in the datasheet."
+ ]
+}
