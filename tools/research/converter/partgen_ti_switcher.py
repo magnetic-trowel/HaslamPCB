@@ -50,6 +50,8 @@ RHL = [['1',-.75,-1.65,.24,.6],*column(2,-1.65,.5,5,.6,.24),['7',-.75,1.65,.24,.
 RGX = [[str(i+1),0,(i-1)*.5,2.4,.25] for i in range(3)]+[[str(4+i),-.75+.5*i,1.4,.25,.6] for i in range(4)]+[[str(8+i),.75-.5*i,-1.4,.25,.6] for i in range(4)]
 KTT = [['1',6.545,3.4,2.16,1.07],['2',6.545,1.7,2.16,1.07],['3',6.545,0,2.16,1.07],['4',6.545,-1.7,2.16,1.07],['5',6.545,-3.4,2.16,1.07],
        ['TAB',-6.67,0,1.91,10.8],['TAB',-3.175,0,5.08,8.33]]
+RNX = [[str(i+1),-.9,y,.6,.25] for i,y in enumerate((-1.125,-.475,.175,.675))]+[[str(5+i),-.5+.5*i,1.4,.25,.6] for i in range(3)]+[
+       [str(8+i),.9,y,.6,.25] for i,y in enumerate((.675,.175,-.475,-1.125))]+[['12',0,-.788,.25,1.825]]
 # drawing: package name, body, lands, numbers the land drawing must print
 PACKAGE = {
  'DBV5':('DBV0005A','SOT-23-5 (DBV0005A)',[2.9,1.6,1.45],dual(5,2.6,.95,1.1,.6,left=3),'1.1 0.6 2.6 0.95'),
@@ -57,6 +59,9 @@ PACKAGE = {
  'DDC':('DDC0006A','SOT-23-THIN-6 (DDC0006A)',[2.9,1.6,1.1],dual(6,2.7,.95,1.1,.6),'1.1 0.6 2.7 0.95'),
  'DRL':('DRL0006A','SOT-563-6 (DRL0006A)',[1.6,1.2,.6],dual(6,1.48,.5,.67,.3),'0.67 0.3 1.48 0.5'),
  'DCK':('DCK0005A','SC70-5 (DCK0005A)',[2.0,1.25,1.1],dual(5,2.2,.65,.95,.4,left=3),'0.95 0.4 2.2 0.65'),
+ 'DCK6':('DCK0006A','SC70-6 (DCK0006A)',[2.0,1.25,1.1],dual(6,2.2,.65,.9,.4),'0.9 0.4 2.2 0.65'),
+ 'DDA8':('DDA0008B','HSOIC-8 with pad (DDA0008B)',[4.9,3.9,1.7],dual(8,5.4,1.27,1.55,.6,pad=(2.95,4.9)),'1.55 0.6 5.4 1.27 2.95 4.9'),
+ 'RNX':('RNX0012B','VQFN-HR-12 (RNX0012B)',[2,3,.9],RNX,'0.6 0.25 1.8 1.125 0.675 0.5 0.65 1.825 0.788 1.4'),
  'DRC':('DRC0010J','VSON-10 (DRC0010J)',[3,3,1],dual(10,2.8,.5,.6,.24,pad=(1.65,2.4)),'0.6 0.24 2.8 0.5 1.65 2.4'),
  'DSK':('DSK0010A','WSON-10 (DSK0010A)',[2.5,2.5,.8],dual(10,2.3,.5,.6,.25,pad=(1.2,2)),'0.6 0.25 2.3 0.5 1.2 2'),
  'DRV':('DRV0006A','WSON-6 (DRV0006A)',[2,2,.8],dual(6,1.95,.65,.45,.3,pad=(1,1.6)),'0.45 0.3 0.65 1.95 1 1.6'),
@@ -1196,6 +1201,203 @@ cin_uF|4|1.0/10/|1|input capacitor
 cout_uF|4|10/20/100|1|output capacitor''')
 
 
+RNXPINS = 'PGND VIN NC BOOT VCC AGND FB PG EN VIN PGND SW'
+F['lmr33620'] = fam(
+ family='LMR33620 (400 kHz A, 1.4 MHz B, 2.1 MHz C)',
+ libs=dict(A=('SNVMBH7','LMR33620A PSpice transient model'),B=('SNVMBH4','LMR33620B PSpice transient model'),C=('SNVMBG9','LMR33620C PSpice transient model')),
+ lib='SNVMBH7',lib_title='LMR33620A PSpice transient model',
+ parts={f'LMR33620{v}{k}R':dict(pkg=pkg,pins=pins,lib=v,f=ft,rows=clk+'\n'+more,model=f'model_clock_kHz|{mf}|oscillator|freq={mf}k\nmodel_error_amp_gm_uS|7|output limited to 3 uA each way|V({"U1_N16804021" if v=="B" else "U1_N16786757"}))*7u, -3u,3u)')
+  for v,ft,mf,clocks in (('A','400 kHz','400','340/400/460'),('B','1.4 MHz','1400','1.2/1.4/1.6'),('C','2.1 MHz','2100',None))
+  for k,pkg,pins,more in (
+   ('DDA','DDA8','PGND VIN EN PG FB VCC BOOT SW EP','''theta_ja_K_W|6|/42.9/|1|DDA, JEDEC board
+theta_jc_top_K_W|6|/54/|1|DDA, JEDEC board
+theta_jb_K_W|6|/13.6/|1|DDA, JEDEC board
+theta_jc_bot_K_W|6|/4.3/|1|DDA, JEDEC board
+switch_high_side_mohm|7|/95/160|1|DDA
+switch_low_side_mohm|7|/66/110|1|DDA
+on_time_min_ns|7|/75/108|1|DDA
+off_time_min_ns|7|/50/85|1|DDA'''),
+   ('RNX','RNX',RNXPINS,'''theta_ja_K_W|6|/72.5/|1|RNX, JEDEC board
+theta_jc_top_K_W|6|/35.9/|1|RNX, JEDEC board
+theta_jb_K_W|6|/23.3/|1|RNX, JEDEC board
+switch_high_side_mohm|7|/75/145|1|RNX
+switch_low_side_mohm|7|/50/95|1|RNX
+on_time_min_ns|7|/68/80|1|RNX
+off_time_min_ns|7|/52/70|1|RNX'''))
+  for clk in ['clock_kHz|7|'+(clocks or ('1.8/2.1/2.4' if k=='DDA' else '1.8/2.1/2.3'))+('|1' if v=='A' else '|1000')+f'|version {v}'+(f', {k}' if v=='C' else '')]},
+ summary='3.8-36 V input, 2 A synchronous step-down converter with integrated high-side and low-side switches, fixed {f} clock, peak-current control with internal compensation, light-load pulse skipping, {out}',
+ rows='''vin_V|5|3.8//36|1|recommended operating conditions
+vin_abs_max_V|5|//38|1|VIN to PGND
+vout_V|5|1//24|1|recommended operating conditions
+iout_max_A|5|//2|1|recommended operating conditions
+tj_max_C|6|-40//125|1|range over which the limits hold
+tj_abs_max_C|5|-40//150|1|junction temperature
+reference_V|6|0.985/1/1.015|1|FB, PWM
+quiescent_uA|6|/24/34|1|not switching, FB 1.2 V
+shutdown_uA|6|/5/10|1|EN 0 V
+en_threshold_V|6|1.2/1.231/1.26|1|rising; hysteresis 100 mV
+current_limit_A|6|2.9/3.5/4|1|high side, 12 V input|type:peak (high side)
+current_limit_low_side_A|6|1.95/2.45/2.9|1|low side: the next on time waits until the current is below it|type:valley (low side)
+current_peak_min_A|7|/0.54/|1|smallest peak current in light load
+on_time_max_us|7|/7/9|1|longest on time in dropout
+soft_start_ms|7|2.9/4/6|1|internal
+hiccup_ms|8|/94/|1|between bursts while the output is shorted
+tsd_C|8|/165/|1|recovery at 148''',
+ model='''model_reference_V|1|voltage reference|vref=1
+model_switch_high_side_mohm|95|also in the RNX version, which the sheet gives as 75|rdshs=95m
+model_switch_low_side_mohm|66|also in the RNX version, which the sheet gives as 50|rdsls=66m
+model_current_limit_A|3.5|high side, peak|imaxpk=3.5
+model_current_peak_min_A|0.65|smallest peak current; the sheet says 0.54|iminpk=0.65
+model_current_limit_low_side_A|2.45|low side, valley|imaxvy=2.45''',
+ equations=dict(clock_setting=dict(expr='Fixed by the version letter: A 400 kHz, B 1.4 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum',src='ds',loc='p. 7 oscillator'),
+  output_setting=dict(expr='V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)',src='ds',loc='p. 20 output voltage',check=check_top(1,5,24.9,'RFBT','RFBB')+'; the sheet lists 100 kohm with 24.9 kohm')),
+ gaps=[('compensation','internal; the model has it as a netlist, the sheet does not give it')])
+
+F['lmr36006'] = fam(
+ family='LMR36006 (1 MHz B, 2.1 MHz C)',
+ libs=dict(B=('SNVMBI7','LMR36006B PSpice transient model'),C=('SNVMBQ1','LMR36006C PSpice transient model')),
+ lib='SNVMBI7',lib_title='LMR36006B PSpice transient model',
+ parts={'LMR36006BRNXR':dict(pkg='RNX',pins=RNXPINS,lib='B',f='1 MHz',rows='clock_kHz|7|0.85/1/1.15|1000|version B',model='model_clock_kHz|1000|oscillator|freq=1000k'),
+  'LMR36006CRNXR':dict(pkg='RNX',pins=RNXPINS,lib='C',f='2.1 MHz',rows='clock_kHz|7|1.95/2.1/2.35|1000|version C',model='model_clock_kHz|2100|oscillator|freq=2100k')},
+ summary='4.2-60 V input, 0.6 A synchronous step-down converter with integrated high-side and low-side switches, fixed {f} clock, peak-current control with internal compensation, {out}',
+ rows='''vin_V|5|4.2//60|1|recommended operating conditions
+vin_abs_max_V|5|//66|1|VIN to PGND
+iout_max_A|5|//0.6|1|recommended operating conditions
+tj_max_C|6|-40//150|1|range over which the limits hold
+tj_abs_max_C|5|-40//150|1|junction temperature
+theta_ja_K_W|6|/72.5/|1|JEDEC board
+theta_jc_top_K_W|6|/35.9/|1|JEDEC board
+theta_jb_K_W|6|/23.3/|1|JEDEC board
+reference_V|6|0.985/1/1.015|1|FB, PWM
+quiescent_uA|6|18/26/36|1|not switching
+shutdown_uA|6|/5/|1|EN 0 V
+en_threshold_V|6|1.157/1.231/1.3|1|rising; hysteresis 110 mV
+current_limit_A|6|0.8/1/1.2|1|high side|type:peak (high side)
+current_limit_low_side_A|6|0.6/0.8/0.95|1|low side: the next on time waits until the current is below it|type:valley (low side)
+current_peak_min_A|6|/0.18/|1|smallest peak current in light load
+switch_high_side_mohm|7|/225/435|1|
+switch_low_side_mohm|7|/150/280|1|
+on_time_min_ns|7|/55/83|1|
+off_time_min_ns|7|/53/73|1|
+on_time_max_us|7|/7/12|1|longest on time in dropout
+soft_start_ms|7|3/4.5/6|1|internal
+hiccup_ms|15|/94/|1|between bursts while the output is shorted|text''',
+ model='''model_reference_V|1|voltage reference|vref=1
+model_switch_high_side_mohm|225||rdshs=225m
+model_switch_low_side_mohm|150||rdsls=150m
+model_current_limit_A|1|high side, peak|imaxpk=1
+model_current_peak_min_A|0.21|smallest peak current; the sheet says 0.18|iminpk=0.21
+model_current_limit_low_side_A|0.8|low side, valley|imaxvy=0.8
+model_error_amp_gm_uS|10|output limited to 3 uA each way|V(U1_N16823182))*10u, -3u,3u)''',
+ equations=dict(clock_setting=dict(expr='Fixed by the version letter: B 1 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum',src='ds',loc='p. 7 oscillator'),
+  output_setting=dict(expr='V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)',src='ds',loc='p. 22 output voltage',check=check_top(1,5,24.9,'RFBT','RFBB')+'; the sheet lists 100 kohm with 24.9 kohm')),
+ gaps=[('compensation','internal; the model has it as a netlist, the sheet does not give it')])
+
+F['tps61220'] = fam(
+ family='TPS61220 (adjustable), TPS61221 (3.3 V), TPS61222 (5 V)',lib='SLVMAK1',lib_title='TPS61220 PSpice transient model',
+ parts={'TPS61220DCKR':dict(pkg='DCK6',pins='VIN FB GND VOUT L EN',rows='vout_V|4|1.8//6.0|1|adjustable version\nreference_V|4|483/500/513|0.001|FB'),
+  'TPS61221DCKR':dict(pkg='DCK6',pins='VIN FB GND VOUT L EN',vout=3.3,rows='output_V|4|3.20/3.30/3.41|1|fixed',note='FB goes to VOUT on the fixed versions. The vendor model is of the adjustable TPS61220.'),
+  'TPS61222DCKR':dict(pkg='DCK6',pins='VIN FB GND VOUT L EN',vout=5.0,rows='output_V|4|4.82/5.00/5.13|1|fixed',note='FB goes to VOUT on the fixed versions. The vendor model is of the adjustable TPS61220.')},
+ summary='0.7-5.5 V input synchronous step-up converter with integrated switches, hysteretic 200 mA current ripple, {out}, 5.5 uA quiescent current',
+ rows='''vin_V|4|0.7//5.5|1|recommended operating conditions
+vin_abs_max_V|3|//7.5|1|VIN, L, VOUT, EN, FB
+tj_max_C|4|-40//125|1|operating junction temperature
+theta_ja_K_W|4|/231.2/|1|JEDEC board
+theta_jc_top_K_W|4|/61.8/|1|JEDEC board
+theta_jb_K_W|4|/78.8/|1|JEDEC board
+current_ripple_A|4|/200/|0.001|inductor current ripple
+current_limit_A|4|200/400/|0.001|VOUT 3.3 V, VIN 1.2 V; min 240 mA at 25 C|type:peak (low side)
+switch_high_side_mohm|4|/1000/|1|VOUT 3.3 V; 700 at 5 V
+switch_low_side_mohm|4|/600/|1|VOUT 3.3 V; 550 at 5 V
+quiescent_uA|4|/5/7.5|1|into VOUT, not switching; VIN takes 0.5 typ, 0.9 max more
+shutdown_uA|4|/0.2/0.5|1|EN 0 V
+en_high_V|4|1.2//|1|VIN above 1.5 V
+en_low_V|4|//0.4|1|VIN above 1.5 V
+uvlo_falling_V|5|/0.5/0.7|1|VIN falling
+ovp_V|5|6.0//7.5|1|VOUT
+tsd_C|5|/140/|1|hysteresis 20''',
+ model='''model_reference_V|0.5|soft-started reference|E_U2_ABM12 U2_N17638741 0 VALUE { if(V(ENCIR) >0.5, 500m, 0)
+model_switch_low_side_mohm|600|one switch for every output voltage|ron:_S18=0.6
+model_switch_high_side_mohm|1000|rectifier switch|ron:_S17=1''',
+ equations=dict(clock_setting=dict(expr='No clock: hysteretic current control. The inductor current swings by 200 mA, so f = V_IN*(1 - V_IN/V_OUT)/(L*0.2 A) in continuous conduction',src='ds',loc='p. 4 inductor current ripple',check=f'V_IN 1.2 V, V_OUT 3.3 V, L 4.7 uH: {1.2*(1-1.2/3.3)/(4.7e-6*.2)/1e3:.0f} kHz (computed)'),
+  output_setting=dict(expr='TPS61220: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)',src='ds',loc='feedback voltage, p. 4',check=check_top(.5,3.3,180))),
+ gaps=[('reference_V','fixed output: the divider is inside; the adjustable version regulates to 0.5 V'),('clock_kHz','there is no clock: the 200 mA ripple and the inductor set the frequency (equations.clock_setting)'),('on_time_min_ns','not in the data sheet')])
+
+F['tps62203'] = fam(
+ family='TPS62200 (adjustable) and the fixed TPS62201 to TPS62208',
+ lib='SLVM371',lib_title='TPS62203 PSpice transient model',
+ parts={f'TPS6220{d}DBVR':dict(pkg='DBV5',pins='VI GND EN FB SW',rows='' if v else 'vout_V|5|0.7//|1|up to VI',**(dict(vout=v) if v else {}),
+   **({} if d=='3' else dict(note='The vendor model is of the 3.3 V TPS62203: its divider is not for this part.')))
+  for d,v in (('0',None),('1',1.5),('2',1.8),('3',3.3),('4',1.6),('5',2.5),('7',1.2),('8',1.875))},
+ summary='2.5-6 V input, 300 mA synchronous step-down converter with integrated switches, 1 MHz voltage-mode clock, power save mode at light load, 100 % duty cycle, {out}',
+ rows='''vin_V|5|2.5//6|1|input voltage
+vin_abs_max_V|3|//7.0|1|supply voltage
+iout_max_A|4|//300|0.001|recommended operating conditions
+tj_max_C|4|//125|1|operating junction temperature
+tj_abs_max_C|3|-40//150|1|operating junction temperature
+theta_ja_K_W|4|/220/|1|JEDEC board
+theta_jc_top_K_W|4|/125/|1|JEDEC board
+theta_jb_K_W|4|/36/|1|JEDEC board
+reference_V|5|/0.5/|1|internal reference; output within 3 % over line and load
+output_accuracy_pct|5|-3//3|1|0 to 300 mA, over the input range of the version
+clock_kHz|5|650/1000/1500|1|PWM
+quiescent_uA|5|/15/30|1|no load, not switching
+shutdown_uA|5|/0.1/1|1|EN at ground
+uvlo_V|5|/1.5/2|1|undervoltage lockout threshold
+en_high_V|5|1.3//|1|
+en_low_V|5|//0.4|1|
+switch_high_side_mohm|5|/530/690|1|VIN 3.6 V; 670 typ, 850 max at 2.5 V
+switch_low_side_mohm|5|/430/540|1|VIN 3.6 V; 530 typ, 660 max at 2.5 V
+current_limit_A|5|380/480/670|0.001|2.5 to 6 V input|type:peak (high side)''',
+ model='''model_reference_V|0.5|reference|vref=0.5 rlower=150k rupper=840k
+model_current_limit_A|0.48|after soft start, which steps through 61, 120 and 240 mA|V(U4_FULL_CL) > 0.5, 480m
+model_divider_top_kohm|840|the divider in the 3.3 V TPS62203|rupper=840k
+model_divider_bottom_kohm|150|the divider in the 3.3 V TPS62203|rlower=150k''',
+ equations=dict(clock_setting=dict(expr='Fixed 1 MHz clock in PWM; pulses are skipped in power save mode',src='ds',loc='p. 5 oscillator'),
+  output_setting=dict(expr='TPS62200: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); the fixed versions connect FB to the output',src='ds',loc='reference voltage, p. 5',check=check_top(.5,1.8,100)+f'; the TPS62203 model has 840k over 150k: {divide(.5,840,150):.2f} V')),
+ gaps=[('on_time_min_ns','not in the data sheet')],notes=['The switch resistances of the vendor model are not one VSWITCH value, so no model_switch_ value is recorded.'])
+
+F['tps62840'] = fam(
+ family='TPS62840',lib='SLUM691',lib_title='TPS62840 PSpice transient model',
+ parts={'TPS62840DLCR':dict(pkg='DLC',pins='GND VIN MODE EN VSET STOP SW VOS',rows='')},
+ summary='1.8-6.5 V input, 750 mA synchronous step-down converter with integrated switches and 60 nA operating current, 1.8 MHz PWM, power save mode at light load, output set to 1.8-3.3 V by one resistor',
+ rows='''vin_V|6|1.8//6.5|1|recommended operating conditions
+vin_abs_max_V|6|-0.3//7|1|VIN
+tj_max_C|6|-40//125|1|operating junction temperature
+tj_abs_max_C|6|-40//150|1|operating junction temperature
+theta_ja_K_W|6|/105.6/|1|DLC, JEDEC board
+theta_jc_top_K_W|6|/75.7/|1|DLC, JEDEC board
+theta_jb_K_W|6|/31.9/|1|DLC, JEDEC board
+inductor_uH|6|1.51/2.2/2.9|1|effective inductance
+cout_uF|6|3/10/40|1|effective output capacitance
+cin_uF|6|1/4.7/|1|effective input capacitance
+vout_V|13|1.8//3.3|1|sixteen steps of 0.1 V, by the resistor at VSET
+output_accuracy_pct|8|-1.5/0/1.5|1|PWM, no load, 1.8 V and above
+quiescent_uA|7|/36/100|0.001|into VIN, 25 C, not switching; VOS takes 56 nA typ, 120 max
+input_current_no_load_uA|7|/60/|0.001|switching, no load, VOUT 1.8 V
+shutdown_uA|7|/25/300|0.001|EN at ground, -40 to 85 C
+uvlo_rising_V|7|/1.72/1.8|1|VIN rising
+uvlo_falling_V|7|/1.45/1.75|1|VIN falling
+en_high_V|7|1.1//|1|EN, MODE, STOP
+en_low_V|7|//0.4|1|EN, MODE, STOP
+switch_high_side_mohm|8|/430/600|1|VIN 3.6 V, 200 mA; 340 typ, 465 max at 5 V
+switch_low_side_mohm|8|/170/240|1|VIN 3.6 V, 200 mA; 135 typ, 180 max at 5 V
+current_limit_A|8|1.0/1.2/1.4|1|static; the comparator adds 50 ns of delay|type:peak (high side)
+current_limit_low_side_A|8|/1.0/|1|low side|type:valley (low side)
+current_limit_negative_A|8|/533/|0.001|PWM mode, low side
+clock_kHz|8|/1.8/|1000|VIN 3.6 V, VOUT 1.8 V, MODE high, no load
+soft_start_us|8|/120/|1|no load
+start_delay_us|8|/200/|1|from EN high to the first switching
+discharge_current_mA|8|16/35/44|1|EN at ground, into VOS
+tsd_C|8|/160/|1|hysteresis 5''',
+ model='''model_switch_high_side_mohm|452|VIN 3.6 V, from the table 961 at 1.8 V to 367 at 5 V|(3.6, 452m)(5, 367m)
+model_switch_low_side_mohm|181|VIN 3.6 V, from the table 534 at 1.8 V to 149 at 5 V|(3.6, 181m)(5, 149m)
+model_current_limit_negative_A|0.68|the sheet says 0.533|V_U21_V5 U21_LS_NEG_CURR_LIM 0 -680m''',
+ equations=dict(clock_setting=dict(expr='About 1.8 MHz in PWM, set inside; at light load with MODE low the part sends single pulses',src='ds',loc='p. 8 switching frequency'),
+  output_setting=dict(expr='A resistor from VSET to ground, read once at start: V_OUT = 1.8 V + 0.1 V*n with n = 0 to 15 for 0, 0.909, 1.74, 2.87, 4.32, 6.04, 8.45, 11.5, 15.8, 21.5, 28.7, 38.3, 52.3, 71.5, 102, 267 kohm (1 %)',src='ds',loc='p. 13 Table 1',check='2.5 V is n = 7: 11.5 kohm')),
+ gaps=[('reference_V','the output is set by a resistor code read at start; there is no feedback pin'),('on_time_min_ns','not in the data sheet')])
+
+
 def squash(s):
     return re.sub(r'\s+','',s).lower()
 
@@ -1259,7 +1461,7 @@ def clock_check(params,summary,vout):
     c = params['clock_kHz']
     f = c.get('typ',(c.get('min',0)+c.get('max',0))/2)
     of = f'{f:g} kHz'+('' if 'typ' in c else ' (middle of the range)')
-    low = params['vin_V']['max']<6
+    low = params['vin_V']['max']<=7
     if 'step-up' in summary:
         vin,vout = (3.6,12) if '38 V' in summary else (2.4,3.3) if low else (5,12)
         duty,law = 1-vin/vout,'1 - V_IN/V_OUT'

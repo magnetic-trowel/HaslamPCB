@@ -1,0 +1,368 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62840DLCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62840DLCR: 1.8-6.5 V input, 750 mA synchronous step-down converter with integrated switches and 60 nA operating current, 1.8 MHz PWM, power save mode at light load, output set to 1.8-3.3 V by one resistor, VQFN-8 (DLC0008B).",
+ "family": "TPS62840",
+ "variants": [
+  {
+   "mpn": "TPS62840DLCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62840.pdf",
+   "revision": "SLVSEC6D - JUNE 2019 - REVISED MARCH 2020",
+   "retrieved": "2026-12-22",
+   "sha256": "b715ae80beb8f08b5c4a417537c5f52e01ad0a52f3791c240146b72fec5f3214"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM691",
+   "revision": "SLUM691 \"TPS62840 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "99e9c2710d33317616cacf32c7ee96b0ec7a627ebc7eb805e211c941bb5fc568",
+   "note": "TPS62840_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.6,
+   "cond": "DLC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 75.7,
+   "cond": "DLC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.9,
+   "cond": "DLC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "inductor_uH": {
+   "min": 1.51,
+   "typ": 2.2,
+   "max": 2.9,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cout_uF": {
+   "min": 3.0,
+   "typ": 10.0,
+   "max": 40.0,
+   "cond": "effective output capacitance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cin_uF": {
+   "min": 1.0,
+   "typ": 4.7,
+   "cond": "effective input capacitance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 3.3,
+   "cond": "sixteen steps of 0.1 V, by the resistor at VSET",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "output_accuracy_pct": {
+   "min": -1.5,
+   "typ": 0.0,
+   "max": 1.5,
+   "cond": "PWM, no load, 1.8 V and above",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 0.036,
+   "max": 0.1,
+   "cond": "into VIN, 25 C, not switching; VOS takes 56 nA typ, 120 max",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "input_current_no_load_uA": {
+   "typ": 0.06,
+   "cond": "switching, no load, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.025,
+   "max": 0.3,
+   "cond": "EN at ground, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.72,
+   "max": 1.8,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.45,
+   "max": 1.75,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "EN, MODE, STOP",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, MODE, STOP",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 430.0,
+   "max": 600.0,
+   "cond": "VIN 3.6 V, 200 mA; 340 typ, 465 max at 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 240.0,
+   "cond": "VIN 3.6 V, 200 mA; 135 typ, 180 max at 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "static; the comparator adds 50 ns of delay",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_low_side_A": {
+   "typ": 1.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_negative_A": {
+   "typ": 0.533,
+   "cond": "PWM mode, low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1800.0,
+   "cond": "VIN 3.6 V, VOUT 1.8 V, MODE high, no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 120.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "start_delay_us": {
+   "typ": 200.0,
+   "cond": "from EN high to the first switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "discharge_current_mA": {
+   "min": 16.0,
+   "typ": 35.0,
+   "max": 44.0,
+   "cond": "EN at ground, into VOS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "hysteresis 5",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 452.0,
+   "cond": "VIN 3.6 V, from the table 961 at 1.8 V to 367 at 5 V",
+   "src": "model",
+   "loc": "TPS62840_TRANS.LIB: (3.6, 452m)(5, 367m)",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 181.0,
+   "cond": "VIN 3.6 V, from the table 534 at 1.8 V to 149 at 5 V",
+   "src": "model",
+   "loc": "TPS62840_TRANS.LIB: (3.6, 181m)(5, 149m)",
+   "method": "model"
+  },
+  "model_current_limit_negative_A": {
+   "typ": 0.68,
+   "cond": "the sheet says 0.533",
+   "src": "model",
+   "loc": "TPS62840_TRANS.LIB: V_U21_V5 U21_LS_NEG_CURR_LIM 0 -680m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "About 1.8 MHz in PWM, set inside; at light load with MODE low the part sends single pulses",
+   "src": "ds",
+   "loc": "p. 8 switching frequency",
+   "check": "1800 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 200 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "A resistor from VSET to ground, read once at start: V_OUT = 1.8 V + 0.1 V*n with n = 0 to 15 for 0, 0.909, 1.74, 2.87, 4.32, 6.04, 8.45, 11.5, 15.8, 21.5, 28.7, 38.3, 52.3, 71.5, 102, 267 kohm (1 %)",
+   "src": "ds",
+   "loc": "p. 13 Table 1",
+   "check": "2.5 V is n = 7: 11.5 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM691",
+   "kind": "spice",
+   "note": "TPS62840 PSpice transient model, TPS62840_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is set by a resistor code read at start; there is no feedback pin"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-8 (DLC0008B)",
+  "body_mm": [
+   2,
+   1.5,
+   1
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "MODE",
+   "4": "EN",
+   "5": "VSET",
+   "6": "STOP",
+   "7": "SW",
+   "8": "VOS"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -0.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    0.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    0.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    0.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    0.65,
+    -0.75,
+    0.6,
+    0.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DLC0008B land pattern"
+ }
+}

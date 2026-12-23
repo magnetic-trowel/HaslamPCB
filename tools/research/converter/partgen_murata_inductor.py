@@ -358,6 +358,9 @@ def record(mpn,cache):
             w = max(e,key=abs)
             worst = f' Against the measured |Z| up to half the resonance the largest difference is {100*w:+.0f} %.'
             if abs(w)>.3:
+                first = next(p[0] for p,v in zip(pts,e) if abs(v)>.1)
+                worst += f' It leaves the measured curve by more than 10 % from {first:g} MHz: use the impedance curve, not the netlist, from there up.'
+            if abs(w)>.3:
                 notes.append(f'The netlist misses the measured |Z| by {100*w:+.0f} % below half the resonance; prefer the measured curves.')
         models.append(dict(kind='spice',url=url,note=f'Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): {listing}. Evaluated: L(100 kHz) {sig(l1):g} µH, |Z| peak {sig(float(zz[i])):g} ohm at {sig(ff[i]/1e6):g} MHz, Re Z(500 kHz) {sig(r5):g} mΩ'+(f" (measured {P['ac_resistance_500kHz_mohm']['typ']:g})" if 'ac_resistance_500kHz_mohm' in P else '')+f'.{worst}'))
 

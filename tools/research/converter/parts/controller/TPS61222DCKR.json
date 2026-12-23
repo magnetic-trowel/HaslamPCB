@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61222DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61222DCKR: 0.7-5.5 V input synchronous step-up converter with integrated switches, hysteretic 200 mA current ripple, 5 V fixed output, 5.5 uA quiescent current, SC70-6 (DCK0006A).",
+ "family": "TPS61220 (adjustable), TPS61221 (3.3 V), TPS61222 (5 V)",
+ "variants": [
+  {
+   "mpn": "TPS61220DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61221DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61222DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61220.pdf",
+   "revision": "SLVS776B - JANUARY 2009 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "ca17c38d6ed40a7a6903942925a246e9c93ec29acc4c81bc3693e378e1c8b525"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMAK1",
+   "revision": "SLVMAK1 \"TPS61220 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "234ab1fa729b03068a81d4f71d06e65b0984a66ed1180486464813929904a08d",
+   "note": "TPS61220_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 7.5,
+   "cond": "VIN, L, VOUT, EN, FB",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 231.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 78.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "current_ripple_A": {
+   "typ": 0.2,
+   "cond": "inductor current ripple",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "typ": 0.4,
+   "cond": "VOUT 3.3 V, VIN 1.2 V; min 240 mA at 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak (low side)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "VOUT 3.3 V; 700 at 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "VOUT 3.3 V; 550 at 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "into VOUT, not switching; VIN takes 0.5 typ, 0.9 max more",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 0.5,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN above 1.5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN above 1.5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 0.5,
+   "max": 0.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 6.0,
+   "max": 7.5,
+   "cond": "VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "hysteresis 20",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 4.82,
+   "typ": 5.0,
+   "max": 5.13,
+   "cond": "fixed",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.5,
+   "cond": "soft-started reference",
+   "src": "model",
+   "loc": "TPS61220_TRANS.LIB: E_U2_ABM12 U2_N17638741 0 VALUE { if(V(ENCIR) >0.5, 500m, 0)",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "one switch for every output voltage",
+   "src": "model",
+   "loc": "TPS61220_TRANS.LIB: .MODEL _S18 Ron=0.6",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "rectifier switch",
+   "src": "model",
+   "loc": "TPS61220_TRANS.LIB: .MODEL _S17 Ron=1",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic current control. The inductor current swings by 200 mA, so f = V_IN*(1 - V_IN/V_OUT)/(L*0.2 A) in continuous conduction",
+   "src": "ds",
+   "loc": "p. 4 inductor current ripple",
+   "check": "V_IN 1.2 V, V_OUT 3.3 V, L 4.7 uH: 812 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS61220: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "feedback voltage, p. 4",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMAK1",
+   "kind": "spice",
+   "note": "TPS61220 PSpice transient model, TPS61220_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "fixed output: the divider is inside; the adjustable version regulates to 0.5 V"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "there is no clock: the 200 mA ripple and the inductor set the frequency (equations.clock_setting)"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "FB goes to VOUT on the fixed versions. The vendor model is of the adjustable TPS61220."
+ ],
+ "package": {
+  "name": "SC70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "FB",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "L",
+   "6": "EN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "6",
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DCK0006A land pattern"
+ }
+}
