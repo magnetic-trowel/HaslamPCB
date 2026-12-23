@@ -1,0 +1,365 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62823DLCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62823DLCR: 2.4-5.5 V input, 3 A synchronous step-down converter with integrated 26/25 mohm switches, 2.2 MHz on time that follows VOUT/VIN (DCS-Control), power save mode, 0.6 V reference, internal compensation, 100 % duty, VQFN-8 (DLC0008B).",
+ "family": "TPS62821 (1 A), TPS62822 (2 A), TPS62823 (3 A), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS62823DLCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62821DLCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62823.pdf",
+   "revision": "SLVSDV6C - NOVEMBER 2017 - REVISED NOVEMBER 2019",
+   "retrieved": "2026-12-22",
+   "sha256": "47217a4e3b559423e2962d2a5c51b62e4d47de22c3bb04184c2ceff8c03b2b60"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMCK4",
+   "revision": "SLVMCK4 \"TPS62823 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "8f0e4c4fdb432c7e0a7368f84084390597fa8f4761e8ae41fe93872c594d6d3f",
+   "note": "TPS62823_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, FB, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 114.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 69.9,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 90.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 43.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "EN high, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 0.5,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.25,
+   "cond": "EN high to 95 % of VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2200.0,
+   "cond": "PWM operation",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the on time"
+  },
+  "switch_low_side_mohm": {
+   "typ": 25.0,
+   "cond": "all versions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 10.0,
+   "max": 50.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "TPS62823",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 26.0,
+   "cond": "TPS62823",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.7,
+   "typ": 4.3,
+   "max": 5.0,
+   "cond": "TPS62823",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "inductor_uH": {
+   "typ": 0.47,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 26.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: .MODEL _U13_S3 Ron=26m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 25.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: .MODEL _U13_S4 Ron=25m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 4.3,
+   "cond": "high side",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: CL=4.3",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.36,
+   "cond": "0.16 V hysteresis",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: + 2.36)",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 0.9,
+   "cond": "0.2 V hysteresis",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: )+0.9)",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 7.5,
+   "cond": "into 7.5 nF: 1 ms to 1 V, which scales to the 0.6 V reference",
+   "src": "model",
+   "loc": "TPS62823_TRANS.LIB: )*7.5u",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_on = V_OUT/V_IN x 450 ns, so 2.2 MHz in PWM; no setting pin",
+   "src": "ds",
+   "loc": "p. 9",
+   "method": "text",
+   "check": "V_IN 5 V, V_OUT 1.8 V: t_on 162 ns. Model: 2.88 pF x 950 kohm x max(V_OUT/6, 0.04 V)/V_IN = 456 ns x V_OUT/V_IN, at least 21.9 ns at 5 V (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 120 kohm, feed-forward C = 12 us/R2 across R1 (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 setting the output voltage",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed); feed-forward 120 pF"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCK4",
+   "kind": "spice",
+   "note": "TPS62823 PSpice transient model, TPS62823_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet states no minimum on time; the vendor model has a floor of 109 ns x V/V_IN (21.9 ns at 5 V)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-8 (DLC0008B)",
+  "body_mm": [
+   2,
+   1.5,
+   1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "FB",
+   "3": "AGND",
+   "4": "NC",
+   "5": "PGND",
+   "6": "SW",
+   "7": "VIN",
+   "8": "PG"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -0.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    0.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    0.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    0.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    0.65,
+    -0.75,
+    0.6,
+    0.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 DLC0008B land pattern"
+ }
+}

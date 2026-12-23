@@ -1,0 +1,363 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR16006YDDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR16006YDDCR: 4-60 V input, 600 mA non-synchronous (external Schottky) step-down converter with an integrated 0.9 ohm high-side switch, 2.1 MHz fixed-frequency peak current mode, 0.765 V reference, internal compensation and soft start, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LMR16006X (700 kHz) and LMR16006Y (2.1 MHz), one data sheet",
+ "variants": [
+  {
+   "mpn": "LMR16006XDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR16006YDDCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr16006.pdf",
+   "revision": "SNVSA24 - OCTOBER 2014",
+   "retrieved": "2026-12-22",
+   "sha256": "6a7945205357cafb3ee494b0de099cc32ce1cb1fcd270d8b5c2e44490c098a2c"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM691",
+   "revision": "SNVM691 \"LMR16006Y PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "525b1b99e786523e5ea63e380a7ced0fc2617ed626e143f14134b34f7db478ed",
+   "note": "LMR16006Y_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 60.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "SW; -2 V below 30 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 102.0,
+   "cond": "3 in x 3 in, 4 layers, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.9,
+   "cond": "3 in x 3 in, 4 layers, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.4,
+   "cond": "3 in x 3 in, 4 layers, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 28.0,
+   "cond": "no load, VIN 12 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "SHDN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 4.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.38,
+   "cond": "SHDN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_pullup_uA": {
+   "typ": 1.0,
+   "cond": "SHDN 0.9 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_hysteresis_current_uA": {
+   "typ": 3.0,
+   "cond": "added above the threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "VIN 12 V, CB to SW 5.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.747,
+   "typ": 0.765,
+   "max": 0.782,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "max": 1.7,
+   "cond": "VIN 12 V, TJ 25 C typ; max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "fSW 2.1 MHz",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "guaranteed by design; typical only"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1785.0,
+   "typ": 2100.0,
+   "max": 2415.0,
+   "cond": "Y version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 97.0,
+   "cond": "Y version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 125.0,
+   "cond": "COMP to ground",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: R_U9_R294 0 COMP 125Meg",
+   "method": "model"
+  },
+  "model_comp_rc_kohm": {
+   "typ": 150.0,
+   "cond": "in series with model_comp_cc_pF from COMP to ground",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: R_U9_R4 U9_N16512974 COMP 150k",
+   "method": "model"
+  },
+  "model_comp_cc_pF": {
+   "typ": 180.0,
+   "cond": "in series with model_comp_rc_kohm",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: C_U9_C5 0 U9_N16512974 180p",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 1.15749,
+   "cond": "COMP to ground",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: C_U9_C172 0 COMP 1.15749p",
+   "method": "model"
+  },
+  "model_current_sense_gain_A_V": {
+   "typ": 2.499,
+   "cond": "COMP to peak switch current: 3 x 10 x 8.33k/100k",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: ((V(COMP) /100k) - 5u)*3",
+   "method": "computed"
+  },
+  "model_current_limit_A": {
+   "typ": 1.2,
+   "cond": "144 uA x 8.33 kohm",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: * 10) -9u,11u,144u)",
+   "method": "computed"
+  },
+  "model_en_rising_V": {
+   "typ": 2.5,
+   "cond": "SHDN",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: IF(V(SHDN) <2.5,0,1)",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 3.6,
+   "cond": "0.3 V hysteresis",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: V_U12_V64 U12_N6045018 0 3.6",
+   "method": "model"
+  },
+  "model_boot_uvlo_V": {
+   "typ": 3.0,
+   "cond": "CB to SW",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: IF((V(CB) - V(SW)) < 3.0,0,1)",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 2.0,
+   "cond": "into 9.8 nF: 3.75 ms to the 0.765 V reference",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: IF(V(U4_N7406804) > 0.5,2u,0)",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "LMR16006Y_TRANS.LIB: .MODEL _U14_S30 Ron=900m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 700 kHz (595 to 805), Y 2.1 MHz (1785 to 2415); no setting pin. The model lowers the frequency with the feedback voltage in overload",
+   "src": "ds",
+   "loc": "p. 5 fSW",
+   "method": "table",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 9 setting the output voltage; p. 3 FB pin",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 33.14 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM691",
+   "kind": "spice",
+   "note": "LMR16006Y PSpice transient model, LMR16006Y_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The vendor model of the Y version enables at SHDN 2.5 V; the data sheet gives 1.25 V for both versions."
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 DDC0006A land pattern"
+ }
+}

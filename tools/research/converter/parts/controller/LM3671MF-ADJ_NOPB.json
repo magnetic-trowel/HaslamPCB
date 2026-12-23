@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3671MF-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3671MF-ADJ: 2.7-5.5 V input, 600 mA synchronous step-down converter with integrated 380/250 mohm switches, 2 MHz fixed-frequency PWM with voltage feed-forward and PFM at light load, adjustable output, internal compensation, SOT-23-5 (DBV0005A).",
+ "family": "LM3671 (fixed 1.1 to 3.3 V and adjustable versions, one data sheet)",
+ "variants": [
+  {
+   "mpn": "LM3671MF-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3671.pdf",
+   "revision": "SNVS294S - NOVEMBER 2004 - REVISED MAY 2016",
+   "retrieved": "2026-12-22",
+   "sha256": "5fddbe8ad486a0804a294b6abfc1e600e9fbe576164021dfb726751d36023f36"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions; above VOUT plus the dropout for outputs from 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.2,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.6,
+   "cond": "recommended load current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature (also the absolute maximum)",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.7,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 116.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 26.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 13.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 26.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 16.0,
+   "max": 35.0,
+   "cond": "no load, not switching (PFM); max over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN 0 V; max over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "internal reference; feedback accuracy +/-4 % in PWM over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 380.0,
+   "max": 500.0,
+   "cond": "VIN = VGS 3.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "VIN = VGS 3.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.83,
+   "typ": 1.02,
+   "max": 1.15,
+   "cond": "open loop; limits over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1600.0,
+   "typ": 2000.0,
+   "max": 2600.0,
+   "cond": "PWM mode; limits over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "disengages at 130 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ (1.6 to 2.6 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "check": "2000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 180 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed versions: FB goes to V_OUT, the divider is inside",
+   "src": "ds",
+   "loc": "p. 3 FB pin; p. 6 VREF",
+   "check": "V_OUT 1.5 V with R2 200 kohm: R1 = 400 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM066",
+   "kind": "spice",
+   "note": "TINA-TI model only; no PSpice library"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "TINA-TI model only; no PSpice library"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DBV0005A land pattern"
+ }
+}

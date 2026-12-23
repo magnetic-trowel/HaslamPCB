@@ -1,0 +1,302 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR62014XMF/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR62014XMF: 2.7-14 V input, up to 20 V output non-synchronous (external Schottky) step-up (boost) converter with an integrated 0.26 ohm switch, 1.6 MHz fixed-frequency peak current mode, 1.23 V reference, internal compensation, SOT-23-5 (DBV0005A).",
+ "family": "LMR62014 (SIMPLE SWITCHER boost)",
+ "variants": [
+  {
+   "mpn": "LMR62014XMF/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr62014.pdf",
+   "revision": "SNVS735B - OCTOBER 2011 - REVISED APRIL 2013",
+   "retrieved": "2026-12-22",
+   "sha256": "c59c64b5b13ed33f3109a143650e3494f11a8418e93ef98d023cda445c0069dc"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM948",
+   "revision": "SNVM948 \"LMR62014 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "76ea29d4d2c0f6c501344db7d5595407054f0a20c9b42e1fbb2861df7b899b99",
+   "note": "LMR62014_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 14.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 14.5,
+   "cond": "input supply",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.4,
+   "max": 22.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "current_limit_A": {
+   "min": 1.8,
+   "typ": 2.0,
+   "cond": "TJ 25 C; 1.4 A min over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak (switch)",
+   "note": "falls with duty cycle (typical characteristics)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "ISW 100 mA, VIN 5 V, TJ 25 C; 500 mohm max over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_vin3v3_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "ISW 100 mA, VIN 3.3 V, TJ 25 C; 550 mohm max over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "device on",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "device off",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 60.0,
+   "max": 500.0,
+   "cond": "VFB 1.23 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "not switching, SHDN 5 V; 2 mA typ (3 max) switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.024,
+   "max": 1.0,
+   "cond": "SHDN 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 86.0,
+   "typ": 93.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 260.0,
+   "cond": "power switch; 33 mohm sense in series",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: S_VSWITCH_1 VSWITCH (RON=260m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 2.0,
+   "cond": "switch current",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: IF(I(VRSENSE) > 2 , 5 , 0)",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1600.0,
+   "cond": "period 625 ns",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: PULSE 5 0 0 .001U .001U 581.25E-9 625E-9",
+   "method": "computed"
+  },
+  "model_duty_max_pct": {
+   "typ": 93.0,
+   "cond": "581.25 ns of 625 ns",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: PULSE 5 0 0 .001U .001U 581.25E-9 625E-9",
+   "method": "computed"
+  },
+  "model_reference_V": {
+   "typ": 1.23,
+   "cond": "SHDN above 1.5 V",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: IF(V(SHDN) > 1.5 & V(Vin) > 1.23 , 1.23 , 0)",
+   "method": "model"
+  },
+  "model_ea_gm_uS": {
+   "typ": 83.33,
+   "cond": "100u x 250/300, output limited to +/-300 uA",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: E3 19 0 BG FDBACK {100u*250/300}",
+   "method": "computed"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 1.0,
+   "cond": "error-amplifier output resistance; 270 pF in parallel",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: Rm Vc1 0 1Meg",
+   "method": "model"
+  },
+  "model_comp_rc_kohm": {
+   "typ": 1500.0,
+   "cond": "in series with model_comp_cc_nF",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: R5 3 0 1500k",
+   "method": "model"
+  },
+  "model_comp_cc_nF": {
+   "typ": 1.75,
+   "cond": "in series with model_comp_rc_kohm",
+   "src": "model",
+   "loc": "LMR62014_TRANS.LIB: C3 Vc1 3 1.75n",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.6 MHz typ (1 to 1.85 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "check": "1600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 365 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R1/R2), R2 = 13.3 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 setting the output voltage",
+   "check": "V_OUT 12 V with R2 13.3 kohm: R1 = 116.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM948",
+   "kind": "spice",
+   "note": "LMR62014 PSpice transient model, LMR62014_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the electrical table gives test points only; the switch allows 20 V (feature list)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 DBV0005A land pattern"
+ }
+}

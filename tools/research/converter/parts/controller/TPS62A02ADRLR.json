@@ -1,0 +1,424 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62A02ADRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62A02ADRLR: 2.5-5.5 V input, 2 A synchronous step-down converter with integrated 100/67 mohm switches, 2.4 MHz adaptive off time with peak current control, forced PWM (A version), 0.6 V reference, internal compensation, power good, SOT-563-6 (DRL0006A).",
+ "family": "TPS62A01/TPS62A02 (1 A/2 A); suffix A: forced PWM, N: output sense pin; one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS62A02DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A02ADRLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62a02.pdf",
+   "revision": "SLUSEG9E - DECEMBER 2021 - REVISED JUNE 2024",
+   "retrieved": "2026-12-22",
+   "sha256": "cad0b23ab86368916991fc9bb2840df5f9b8013320eb8b62b28ae517e53f6518"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM827",
+   "revision": "SLUM827 \"TPS62A02 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "565c6437a9e85129716397d504e6abd7fa1bd9db97e7341ea8ab4d222c85cebf",
+   "note": "TPS62A02_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "up to VIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "TPS62A02; continuous 2 A below VIN 3.3 V or above TA 85 C may reach thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 23.0,
+   "cond": "not switching, EN high, VFB 610 mV",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.3,
+   "max": 2.4,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "PWM mode, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_leakage_nA": {
+   "max": 100.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2400.0,
+   "cond": "PWM operation, VIN 5 V, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the adaptive off time, not by an oscillator"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "EN high to VFB 0.56 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 67.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.4,
+   "cond": "TPS62A02",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_valley_A": {
+   "typ": 4.2,
+   "cond": "low side, DRL version",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "theta_ja_K_W": {
+   "typ": 157.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 92.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 45.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 45.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "inductor_uH": {
+   "typ": 1.0,
+   "cond": "effective inductance, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "cond": "VOUT 1.8 V or more; 22 uF from 1.2 V, 44 uF below 1.2 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.6,
+   "cond": "reference after soft start",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: E_U3_E11 INT_REF 0 U3_N16785317 0 600m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 3.074,
+   "cond": "COMP clamp 1.148 V: (1.148 - 0.61) x 5.714 A/V; 0.90 A in hiccup (0.7675 V)",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: IF(V(HICCUP)<0.5,1.148,0.7675)",
+   "method": "computed"
+  },
+  "model_current_sense_gain_A_V": {
+   "typ": 5.714,
+   "cond": "COMP to peak switch current, zero at COMP 0.61 V: 20000/3.5k",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: LIMIT(((V(COMP)-0.61)/3.5k)*20000,0,3.5)",
+   "method": "computed"
+  },
+  "model_ea_gm_uS": {
+   "typ": 40.0,
+   "cond": "output limited to +/-2 uA",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: LIMIT((V(INT_REF) - V(FB))*40u, -2u,2u)",
+   "method": "model"
+  },
+  "model_comp_rc_kohm": {
+   "typ": 200.0,
+   "cond": "in series with model_comp_cc_pF from COMP to ground",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: R_U4_Rc1 0 U4_N167721961 200k",
+   "method": "model"
+  },
+  "model_comp_cc_pF": {
+   "typ": 40.0,
+   "cond": "in series with model_comp_rc_kohm",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: C_U4_Cc1 COMP U4_N167721961 40p",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 0.5,
+   "cond": "COMP to ground",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: C_U4_Cc2 COMP 0 500f",
+   "method": "model"
+  },
+  "model_comp_clamp_V": {
+   "typ": 1.148,
+   "cond": "upper clamp of COMP",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: IF(V(HICCUP)<0.5,1.148,0.7675)",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.45,
+   "cond": "0.1 V hysteresis",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: (V(UVLO_OUT) * -100m) + 2.45",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 0.9,
+   "cond": "0.1 V hysteresis",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: (V(U30_EN_LOGIC_IN) * -0.1) + 0.9",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 1.0,
+   "cond": "into 1 nF: 1 ms to 1 V, which scales to the 0.6 V reference",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: G_U3_ABMII2",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: .MODEL _U7_S32 Ron=100m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 67.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB: .MODEL _U7_S31 Ron=67m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: adaptive off time for 2.4 MHz typ (V_IN 5 V, V_OUT 1.8 V); see off_time for the law the vendor model uses",
+   "src": "ds",
+   "loc": "p. 5 fSW; p. 8 overview",
+   "method": "text",
+   "check": "2400 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 150 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 100 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 setting the output voltage",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed)"
+  },
+  "off_time": {
+   "expr": "t_off = 0.8p*0.2001*(V_IN - V_OUT)/min(0.5129u*V_IN - 0.0214u, 8.7002*0.6168u*V_OUT - 0.1u) (A, F, V, s): the low side stays on this long, then the peak-current comparator ends the on time; f = (1 - V_OUT/V_IN)/t_off",
+   "src": "model",
+   "loc": "TPS62A02_TRANS.LIB MinToff: C_U10_C8, E_U10_ABM1-ABM4, G_U10_ABM2I4",
+   "method": "model",
+   "check": "V_IN 5 V, V_OUT 1.8 V: t_off 201 ns, f 3177 kHz before the comparator, latch and driver delays of the model, which lengthen both phases; data sheet 2.4 MHz typ (computed)."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM827",
+   "kind": "spice",
+   "note": "TPS62A02 PSpice transient model, TPS62A02_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "no minimum on time in the data sheet: the off time is timed and the on time ends at the peak current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "Current limit: 32 high-side trips in a row start hiccup, with about 100 us off (p. 9)."
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "EN",
+   "5": "FB",
+   "6": "PG"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DRL0006A land pattern"
+ }
+}
