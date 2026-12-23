@@ -1629,6 +1629,69 @@ tf_ns|2|/10.2/13|1|as td_on_ns
 is_A|1|//16|1|continuous body diode current, TC 25 C; package limited
 ism_A|2|//64|1|pulsed body diode current
 body_diode_vf_V|2|/0.8/1.1|1|VGS 0 V, IS 8.8 A'''),
+'PMGD280UN':dict(maker='Nexperia',file='C135817',polarity='N',pkg_page=10,revision='Rev. 01 — 10 February 2004',strokes=.5,
+ package=dict(name='SOT363 (SC-88)',body_mm=[2.,1.25,.95],pins={'1':'S1','2':'G1','3':'D2','4':'S2','5':'G2','6':'D1'},loc='pins from the p. 2 pinning table, body at the middle of the outline limits'),
+ temp_drive='drive not stated in the figure',diode_t=(150,25),skip=dict(rds_v='The sheet draws RDS(on) against drain current for each gate voltage, not against gate voltage.'),
+ figures=dict(rds_t=(7,4,'Fig 8. Normalized drain-source on-state resistance factor'),cap=(8,3,'Fig 11. Input, output and reverse transfer capacitances'),diode=(9,0,'Fig 12. Source (diode forward) current'),gate=(9,1,'Fig 13. Gate-source voltage as a function of gate charge')),
+ ends={(8,300,480):(('log!',.1,100),('log!',1,100))},
+ notes=['Two transistors in one package: every value is for one of them conducting unless its condition says otherwise.'],
+ rows='''vds_max_V|3|//20|1|TJ 25 to 150 C
+vgs_max_V|3|//±8|1|DC
+id_A|3|//0.87|1|continuous, solder point at 25 C, VGS 4.5 V, one transistor conducting
+id_100C_A|3|//0.55|1|continuous, solder point at 100 C, VGS 4.5 V, one transistor conducting
+idm_A|3|//1.75|1|pulse up to 10 us, solder point at 25 C
+pd_W|3|//0.4|1|solder point at 25 C
+tj_max_C|3|-55//150|1|junction temperature
+theta_js_K_W|5|//300|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 1 uA, TJ 25 C
+vgs_th_V|6|0.45/0.7/1|1|VDS = VGS, ID 0.25 mA, TJ 25 C
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V, TJ 25 C
+idss_150C_uA|6|//100|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|/10/100|1|VGS ±8 V, VDS 0 V
+rds_on_mohm|6|/280/340|1|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_150C_mohm|6|/448/544|1|VGS 4.5 V, ID 0.2 A, TJ 150 C
+rds_on_2V5_mohm|6|/360/430|1|VGS 2.5 V, ID 0.1 A, TJ 25 C
+rds_on_1V8_mohm|6|/460/660|1|VGS 1.8 V, ID 0.075 A, TJ 25 C
+ciss_pF|6|/45/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|6|/11/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|6|/7/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|6|/0.89/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+qgs_nC|6|/0.13/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+qgd_nC|6|/0.18/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+td_on_ns|6|/4.5/|1|VDD 10 V, RL 10 ohm, ID 1 A, VGS 4.5 V, RG 6 ohm
+tr_ns|6|/10/|1|as td_on_ns
+td_off_ns|6|/18.5/|1|as td_on_ns
+tf_ns|6|/5/|1|as td_on_ns
+is_A|3|//0.34|1|continuous body diode current, solder point at 25 C
+ism_A|3|//0.69|1|pulsed body diode current, up to 10 us
+body_diode_vf_V|6|/0.83/1.2|1|VGS 0 V, IS 0.3 A'''),
+'SSM6N58NU,LF':dict(maker='Toshiba',file='C262142',polarity='N',pkg_page=8,revision='2021-09-17',raster=True,
+ package=dict(name='UDFN6 (2 x 2 mm, 0.65 mm pitch, two drain pads)',body_mm=[2.,2.,.75],pins={'1':'S1','2':'G1','3':'D2','4':'S2','5':'G2','6':'D1','7':'D1 (pad)','8':'D2 (pad)'},loc='pins from p. 1 and the p. 4 pin condition drawing, body from the p. 8 outline; the sheet numbers the leads only, 7 and 8 are given here to the pads'),
+ notes=['Two transistors in one package: every value is for one of them unless its condition says otherwise.'],
+ rows='''vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//± 12|1|TA 25 C
+id_A|2|//4|1|continuous, TA 25 C
+idm_A|2|//10|1|pulse up to 10 ms, duty up to 1 %
+pd_W|2|//1|1|both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu
+pd_10s_W|2|//2|1|the same board, t up to 10 s
+tj_max_C|2|//150|1|channel temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 1 mA
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+igss_nA|3|//10|1000|VGS ±10 V, VDS 0 V
+vgs_th_V|3|0.4//1.0|1|VDS 3 V, ID 1 mA
+gfs_S|3|/5.2/|1|VDS 3 V, ID 1.0 A
+rds_on_mohm|3|/67/84|1|VGS 4.5 V, ID 2.0 A, TA 25 C
+rds_on_2V5_mohm|3|/84/117|1|VGS 2.5 V, ID 1.0 A, TA 25 C
+rds_on_1V8_mohm|3|/112/180|1|VGS 1.8 V, ID 0.5 A, TA 25 C
+ciss_pF|3|/129/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/34/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/13/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/1.8/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|3|/0.3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|3|/0.8/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+t_on_ns|3|/26/|1|VDD 15 V, ID 0.5 A, VGS 0 to 2.5 V, RG 4.7 ohm
+t_off_ns|3|/9/|1|as t_on_ns
+body_diode_vf_V|4|/0.86/1.2|1|VGS 0 V, IS 4.0 A'''),
 'Si2319CDS-T1-GE3':dict(maker='Vishay',file='si2319cd',address='66709/si2319cd.pdf',polarity='P',package=SOT23_VISHAY,pkg_page=8,revision='S10-1286-Rev. A, 31-May-10, document 66709',
  temp_drive='VGS 10 V, ID 3.1 A, and VGS 4.5 V, ID 2.6 A',vgs_current='ID 3.1 A',diode_t=(150,25),
  rows='''vds_max_V|1|//40|1|TA 25 C

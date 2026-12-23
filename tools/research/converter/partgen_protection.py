@@ -580,6 +580,19 @@ pd_W|1|//1.0|1|lead at 75 C
 theta_ja_K_W|1|/180/|1|
 tj_max_C|1|-55//150|1|'''+('' if _two else '\nifsm_A|1|//20|1|8.3 ms half sine wave'),col=dict(v=_v,lo=_lo,hi=_hi,it=_it,ir=_ir,ipp=_ipp),clamp=[2,'10/1000 us pulse, maxima; the first point is the highest VBR at its test current','max',(float(_it)/1e3,_hi),(float(_ipp),_vc)],
             gaps=dict(rdyn_ohm='Not given; the slope of vclamp_vs_ipp gives it.',esd_contact_kV='The sheet gives no ESD rating.',cj_pF='The sheet gives no capacitance.',cj_vs_vr='The sheet gives no capacitance.'))(f"SMF{_t}{'C' if _two else ''}A")
+sheet('LRC (Leshan Radio)','C383211','LESD5D5.0CT1G, Rev.O',lcsc=True,package='SOD523',net=one(k='K (cathode band)'),what='5 V unidirectional ESD protection diode in SOD-523',rows='''vrwm_V|2|//5.0|1|
+vbr_V|2|5.6//7.8|1|1 mA
+vbr_at_mA|2|/1.0/|1|
+ir_uA|2|//1|1|5 V
+vf_V|2|/0.9/|1|10 mA
+vclamp_5A_V|2|/11.6/|1|8/20 us, 5 A
+ipp_A|2|//9.4|1|8/20 us
+ppk_W|2|//174|1|8/20 us at the highest pulse current; p. 1 says 150 W
+cj_pF|2|/15/|1|bias not stated
+esd_contact_kV|1|//8|1|IEC 61000-4-2 contact discharge
+esd_air_kV|1|//15|1|IEC 61000-4-2 air discharge
+tj_max_C|1|//150|1|''',clamp=[2,'8/20 us pulse, maxima; the first point is the highest VBR at its test current','max',(1e-3,'7.8'),(9.4,'18.6')],
+    gaps=dict(rdyn_ohm='Not given; the slope of vclamp_vs_ipp gives it.',cj_vs_vr='The sheet draws none.'),notes=['The footprint is that of the same case outline (SC-79, SOD-523) of onsemi; this sheet prints the same pads.'])('LESD5D5.0CT1G')
 for _m,_pk,_io,_g,_n,_w in (('SP0502BAHTG','LF23','1 2','3',3,'0.225'),('SP0503BAHTG','LF143','2 3 4','1',4,'0.225'),('SP0504BAHTG','LF25','1 3 4 5','2',5,'0.225'),('SP0505BAHTG','LF26','1 3 4 5 6','2',6,'0.225'),
         ('SP0506BAATG','LFM8','2 3 4 5 6 7','1 8',8,'0.5'),('SP0502BAJTG','LFC3','1 2','3',3,'0.2'),('SP0504BAJTG','LFC5','1 3 4 5','2',5,'0.2'),('SP0505BAJTG','LFC6','1 3 4 5 6','2',6,'0.2')):
     sheet('Littelfuse','C7074','SP05 series, revised 08/12/15',lcsc=True,package=_pk,what={'2':'two','3':'three','4':'four','5':'five','6':'six'}[_m[5]]+'-line 30 pF common-anode TVS diode array',net=lines(_io,_g,count=_n),rows='''vrwm_V|2|//5.5|1|at 1 uA

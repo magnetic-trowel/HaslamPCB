@@ -668,6 +668,41 @@ ir_80C_uA|2|/18/|1000|VR 5 V, 80 C
 cj_pF|2|/20/35|1|VR 5 V, 1 MHz""",at={'Forward current IF = f(VF)':1,'Reverse current IR = f(VR)':0},
   vf=(3,'Forward current IF = f(VF)',[125,85,25,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[-40,25,85],1e6,(lin(0,11),powers(1e-7,.1))),
   cj_why='The sheet has no capacitance figure; CT is tabulated at 5 V only.',fit=(.1,.79),what='10 V 3 A Schottky diode in SOD-323 with very low forward voltage and high leakage'),
+'1N5711':dict(maker='STMicroelectronics',file='1n5711',address='https://www.st.com/resource/en/datasheet/1n5711.pdf',revision='October 2001 - Ed: 1B',ambient='Tamb',
+  package=dict(name='DO-35 axial (ST)',body_mm=[4.5,2.0,2.0],pins=KA,loc='p. 3 outline: length A and diameter B, maxima',note=AXIAL.format('0.458-0.558 mm')),
+  rows='''vrrm_V|1|//70|1|repetitive peak
+if_avg_A|1|//15|0.001|continuous, Ta 25 C
+pd_W|1|//430|0.001|Ta 25 C, on an infinite heat sink with 4 mm leads
+tj_max_C|1|//200|1|junction and storage
+theta_ja_K_W|1|//400|1|junction to ambient, on an infinite heat sink with 4 mm leads
+theta_K_W|1|//400|1|junction to ambient, on an infinite heat sink with 4 mm leads; no junction-to-lead value
+vf_V|1|//1|1|IF 15 mA, 25 C
+vf_1mA_V|1|//0.41|1|IF 1 mA, 25 C
+ir_uA|1|//0.2|1|VR 50 V, 25 C
+cj_pF|1|//2|1|VR 0 V, 1 MHz''',vf=(2,'Fig. 1',[150,25,-55],1e-3,None),ir=(2,'Fig. 4',[25,75,125],1,None),cj=(2,'Fig. 2',None),
+  eye={'Fig. 1':(('linear','log',(0,1.2,.01,100)),[[(0.052, 0.0135), (0.07, 0.0275), (0.095, 0.056), (0.13, 0.132), (0.167, 0.268), (0.199, 0.46), (0.235, 0.726), (0.301, 1.48), (0.385, 3.01), (0.452, 4.96), (0.503, 7.08), (0.57, 11.7), (0.618, 16.6)], [(0.239, 0.0135), (0.253, 0.0275), (0.272, 0.056), (0.295, 0.132), (0.323, 0.268), (0.348, 0.46), (0.371, 0.726), (0.417, 1.48), (0.484, 3.01), (0.55, 4.96), (0.612, 7.08)], [(0.375, 0.0135), (0.382, 0.0275), (0.394, 0.056), (0.407, 0.132), (0.424, 0.268), (0.439, 0.46), (0.456, 0.726), (0.486, 1.48), (0.528, 3.01), (0.575, 4.96), (0.612, 7.08)]]),
+       'Fig. 4':(('linear','log',(0,70,.01,100)),[[(6.6, 0.0162), (14.8, 0.0339), (21.5, 0.0442), (27.5, 0.0535), (31.9, 0.0604), (36.4, 0.0692), (42.4, 0.0832), (46.9, 0.0953), (52.8, 0.116), (57.3, 0.133), (63.3, 0.167), (67.8, 0.207)], [(3.6, 0.173), (6.6, 0.211), (14.8, 0.308), (24.5, 0.416), (31.9, 0.511), (42.4, 0.638), (46.9, 0.715), (57.3, 0.91), (63.3, 1.07), (67.8, 1.25)], [(3.6, 4.42), (6.6, 5.1), (14.8, 6.31), (24.5, 7.6), (31.9, 8.39), (42.4, 9.96), (52.8, 12.0), (57.3, 13.4), (63.3, 16.2), (67.8, 19.2)]]),
+       'Fig. 2':(('linear','linear',(0,70,0,2)),[[(0.8, 1.222), (1.8, 1.09), (3.0, 1.005), (4.5, 0.921), (6.9, 0.844), (12.2, 0.756), (15.3, 0.727), (24.6, 0.681), (35.3, 0.65), (44.6, 0.634), (53.8, 0.625), (64.6, 0.625)]])},fit=(.0005,.007),why=dict(ifsm_A='The sheet gives no surge rating.'),
+  notes=['The figures are pictures: the curves were traced pixel by pixel between the grid lines. The 25 C and -55 C forward curves meet at 7 mA and cannot be told apart above, so both end there; the sheet gives at most 1 V at 15 mA.'],
+  what='70 V 15 mA Schottky signal diode, DO-35'),
+'MBR540-D-AR':dict(maker='Jilin Sino-Microelectronics',file='C272410',revision='201806D',ambient='Tj',package=DO201,
+  rows='''vrrm_V|2|//40|1|repetitive peak
+if_avg_A|2|//5|1|average, case at 100 C
+ifsm_A|2|//120|1|8.3 ms half sine
+tj_max_C|2|//150|1|junction
+theta_K_W|2|//{jc}|1|junction to case
+theta_ja_K_W|2|//{ja}|1|junction to ambient
+vf_V|2|/0.51/0.58|1|IF 5 A, 25 C
+vf_125C_V|2|/0.46/0.5|1|IF 5 A, 125 C
+ir_uA|2|//50|1|VR 40 V, 25 C
+ir_125C_uA|2|//30|1000|VR 40 V, 125 C''',vf=(3,'IF vs VF',[125,75,25],1,None),ir=(3,'IR vs VR',[25,75,125],1,None),cj=(3,'CJ vs VR',None),
+  eye={'IF vs VF':(('linear','log',(0,1,1e-4,100)),[[(0.0095, 0.000127), (0.0262, 0.000427), (0.0453, 0.00113), (0.0691, 0.00286), (0.1001, 0.00756), (0.1263, 0.0163), (0.1502, 0.0338), (0.1764, 0.07), (0.2145, 0.185), (0.2551, 0.469), (0.292, 0.934), (0.3361, 1.65), (0.3838, 2.67), (0.4482, 4.34), (0.493, 5.54)], [(0.0548, 0.000127), (0.0882, 0.000427), (0.1144, 0.00113), (0.143, 0.00286), (0.174, 0.00756), (0.1979, 0.0163), (0.2193, 0.0338), (0.2431, 0.07), (0.2765, 0.185), (0.3099, 0.469), (0.3445, 0.934), (0.3814, 1.65), (0.4195, 2.67), (0.4768, 4.34), (0.514, 5.54)], [(0.1406, 0.000127), (0.1716, 0.000427), (0.199, 0.00113), (0.2241, 0.00286), (0.2503, 0.00756), (0.2694, 0.0163), (0.2884, 0.0338), (0.3099, 0.07), (0.3385, 0.185), (0.3695, 0.469), (0.3993, 0.934), (0.4267, 1.65), (0.4601, 2.67), (0.5054, 4.34), (0.536, 5.54)]]),
+       'IR vs VR':(('linear','log',(0,50,.1,1e4)),[[(6.03, 1.32), (8.77, 1.36), (13.78, 1.73), (18.79, 2.3), (23.93, 2.54), (28.82, 3.28), (33.83, 4.44), (41.35, 6.76)], [(6.03, 47.8), (8.77, 53.8), (13.78, 67), (23.93, 93.8), (28.82, 109), (33.83, 134), (38.84, 164), (41.35, 187)], [(6.03, 811), (13.78, 1040), (18.79, 1260), (23.93, 1460), (28.82, 1650), (36.34, 2120), (38.84, 2270), (41.35, 2510)]]),
+       'CJ vs VR':(('log','log',(1,100,100,1000)),[[(1.67, 607), (2.19, 535), (3.32, 436), (4.37, 383), (5.38, 346), (6.61, 312), (8.36, 279), (13.18, 223), (17.36, 194), (22.87, 170), (26.25, 159), (34.59, 139)]])},fit=(1,5.5),
+  notes=['The figures are pictures: the curves were traced pixel by pixel between the grid lines. The sheet labels all three reverse curves "Tj=25 C"; they are taken as 125, 75 and 25 C from the top, the temperatures of the forward figure, and the table limits agree with that order.'],
+  parts={'MBR540-D-AR':dict(jc='25',ja='70',case='DO-201AD'),'MBR540-XC-AR':dict(jc='40',ja='140',case='SMB',package=dict(name='SMB (Jilin Sino)',body_mm=[4.5,3.6,2.6],pins=KA,loc='p. 5 drawing: D 4.3 to 4.7, E 3.4 to 3.8 (middles), A2 2.60 maximum. The sheet has no land pattern',note='Pin numbers assigned here (cathode = 1).')),
+         'MBR540-XE-AR':dict(jc='37',ja='120',case='SMC',package=dict(name='SMC (Jilin Sino)',body_mm=[6.9,6.0,3.0],pins=KA,loc='p. 6 drawing: D 6.7 to 7.1, E 5.8 to 6.2 (middles), A1 3.00 maximum. The sheet has no land pattern',note='Pin numbers assigned here (cathode = 1).'))},
+  what='40 V 5 A Schottky rectifier in {case}'),
 'BAT20JFILM':dict(maker='STMicroelectronics',file='C155590',revision='April 2004 - Ed: 1',ambient='Tj',
   package=dict(name='SOD-323 (ST)',body_mm=[1.66,1.23,1.13],pins=KA,loc='p. 5: D 1.52-1.8, E 1.11-1.35 (middles), A 1.13 maximum. The sheet has no land pattern',note='Pin numbers assigned here (cathode = 1).'),
   rows="""vrrm_V|1|//23|1|repetitive peak
@@ -888,6 +923,9 @@ for _name,_f in SHEETS.items():
 
 def figure(pdf,spec,strokes=None,f={}):
     page,caption,ends = spec
+    if caption in f.get('eye',{}):          # a picture: points read off it, the frame beside them
+        (kx,ky,limits),curves = f['eye'][caption]
+        return dict(x=kx,y=ky,limits=limits),[list(c) for c in curves]
     if caption in f.get('at',{}):           # named by its place on the page: the text layer has no usable caption
         how = dict(f.get('how',{}).get(caption,{}))
         reach,whole = how.pop('reach',.04),how.pop('whole',None)
@@ -926,13 +964,13 @@ def record(mpn,cache):
     f,col = PARTS[mpn]
     maker = f.get('maker','onsemi')
     copy = re.fullmatch(r'C\d+',f['file'])          # LCSC's copy of the maker's sheet
-    pdf = cache/('lcsc' if copy else maker.lower())/(f['file']+'.pdf')
+    pdf = cache/('lcsc' if copy else {'STMicroelectronics':'st'}.get(maker,maker.lower()))/(f['file']+'.pdf')
     p = declared(pdf,re.sub(r'\{(\w+)\}',lambda m:col[m[1]],f['rows'].strip()))
     for k,v in p.items():
         v['loc'] = re.match(r'p\. \d+',v['loc'])[0]+(' Maximum ratings' if k[:3] in ('vrr','vrs','if_','ifs','ifr','tj_','dv_','pd_','vr_') else ' Thermal characteristics' if k.startswith('theta') else ' Electrical characteristics')
     C,notes,amb = {},[],f.get('ambient','TJ')
     vr = p['vrrm_V']['max']
-    how = 'line vertices read from the PDF vectors, axes from the grid; '
+    how = 'traced from the pixels of a picture, axes from its grid lines; ' if 'eye' in f else 'line vertices read from the PDF vectors, axes from the grid; '
     def put(key,x,y,points,t,cap,page,unc):
         points = [q for i,q in enumerate(points) if not i or q[0]>max(r[0] for r in points[:i])]
         C[key] = dict(x=x,y=y,points=points,cond=f'{amb} {t:g} C, typical',method='digitized',src='ds',loc=f'p. {page} {cap.rstrip(".")}',uncertainty=how+unc)
@@ -1044,7 +1082,7 @@ def record(mpn,cache):
         notes.append(f'Forward curves: {f["shared"]}, while their limits differ; the vf rows are this part\'s own.')
     date = lambda path:datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
     source = lambda i,kind,url,rev,path:dict(id=i,kind=kind,url=url,revision=rev,retrieved=date(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf" if maker=='onsemi' else pdf.with_suffix('.url').read_text().strip() if copy else 'https://www.vishay.com/docs/'+f['address'],f['revision'],pdf)]
+    sources = [source('ds','datasheet',f"https://www.onsemi.com/pdf/datasheet/{f['file']}-d.pdf" if maker=='onsemi' else pdf.with_suffix('.url').read_text().strip() if copy else ('' if '//' in f['address'] else 'https://www.vishay.com/docs/')+f['address'],f['revision'],pdf)]
     models,gaps = [],[]
     lib = col.get('model',f.get('model'))
     if lib:
@@ -1093,15 +1131,16 @@ def record(mpn,cache):
         gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published'+('; qc_nC is the junction charge from the capacitance curve.' if 'cj' in f else '.')))
     if 'theta_K_W' not in p:
         gaps.append(dict(key='theta_K_W',reason=f['theta_why'] if 'theta_why' in f else 'The sheet gives no thermal resistance, only 225 mW at 25 C ambient derated by 1.8 mW/C.' if mpn!='BAT54LT1G' else 'The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 1.6 mW/C.'))
-    if 'lands_mm' not in f['package']:
-        gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.'))
+    gaps += [dict(key=x,reason=y) for x,y in f.get('why',{}).items()]
+    if 'lands_mm' not in col.get('package',f['package']):
+        gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.' if 'eye' not in f or 'xial' in col.get('package',f['package'])['name'] else 'The data sheet gives no land pattern.'))
     if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])<2:
         gaps.append(dict(key='ir_vs_vr_hot',reason='Leakage is drawn at 25 C only; the hot limit is a table row.'))
     gaps.append(dict(key='stock',reason='No distributor listing looked up.'))
     row = p['vf_V']
     summary = (f"{mpn}: {f['what'].format(**col)}; VF {row.get('typ',row['max']):g} V {'typ' if 'typ' in row else 'max'} ({row['cond'].split(',')[0]}), IR {p['ir_uA']['max']:g} uA max at 25 C, "
         f"CJ {p['cj_pF'].get('typ',p['cj_pF'].get('max')):g} pF, {'maker SPICE model evaluated' if models else 'no SPICE model'}.")
-    package = {**{k:v for k,v in f['package'].items() if v is not None},'src':'ds'}
+    package = {**{k:v for k,v in col.get('package',f['package']).items() if v is not None},'src':'ds'}
     return dict(schema='haslam.part/1',mpn=mpn,manufacturer=maker,**{'class':'diode'},status='research record',summary=summary,
         family=maker+' '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
 

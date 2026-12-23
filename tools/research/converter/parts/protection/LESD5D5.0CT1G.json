@@ -1,0 +1,193 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LESD5D5.0CT1G",
+ "manufacturer": "LRC (Leshan Radio)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "LESD5D5.0CT1G: 5 V unidirectional ESD protection diode in SOD-523; stand-off 5 V, clamps at 18.6 V max at 9.4 A (8/20 us pulse), 15 pF.",
+ "family": "LRC (Leshan Radio) LESD5D5.0CT1G",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bbbd7bdeb4524bf824625ed8cadb10d6.pdf?productCode=C383211",
+   "revision": "LESD5D5.0CT1G, Rev.O",
+   "retrieved": "2026-12-23",
+   "sha256": "b51bbd445a6f5a6f4de514c1ee808b0fec73c185e660086b48bdf04a6b5af68b"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (onsemi CASE 502)",
+  "body_mm": [
+   1.3,
+   0.9,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.66,
+    0,
+    0.48,
+    0.4
+   ],
+   [
+    2,
+    0.66,
+    0,
+    0.48,
+    0.4
+   ]
+  ],
+  "loc": "case outline 502 \"Recommended mounting footprint\": pads 0.48 x 0.40 mm, 1.80 mm over both; body maxima",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.6,
+   "max": 7.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.9,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 11.6,
+   "cond": "8/20 us, 5 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 9.4,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 174.0,
+   "cond": "8/20 us at the highest pulse current; p. 1 says 150 W",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "cond": "bias not stated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 18.6,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 9.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.8
+    ],
+    [
+     9.4,
+     18.6
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The footprint is that of the same case outline (SC-79, SOD-523) of onsemi; this sheet prints the same pads."
+ ]
+}

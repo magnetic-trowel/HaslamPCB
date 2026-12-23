@@ -123,7 +123,8 @@ class Records(TestCase):
             self.assertLessEqual(p['hfe_at_A']['typ'],p['ic_max_A']['max'],r['mpn'])
             self.assertTrue(10<=p['vce_sat_beta_ratio']['typ']<=250,r['mpn'])
             rise = p['pd_W']['max']*p.get('theta_jc_K_W',p['theta_ja_K_W'])['max'] if p['pd_W']['max']>50 else p['pd_W']['max']*p['theta_ja_K_W']['max']
-            self.assertAlmostEqual(rise/125,1,delta=.25,msg=r['mpn'])
+            whole = p.get('pd_package_W',{}).get('max',0)*p['theta_ja_K_W']['max']      # BC857BV: its resistance goes with the rating of the package, not of one transistor
+            self.assertLess(min(abs(rise/125-1),abs(whole/125-1)),.25,r['mpn'])
 
     def test_corpus_names(self):
         corpus_coverage.BIPOLAR.update(r['mpn'] for r in RECORDS)

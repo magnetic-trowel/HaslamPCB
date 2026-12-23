@@ -513,6 +513,51 @@ ices_nA|3|/2/100|1|VCE 45 V, base shorted''',figs=[],
   gaps=NOFIG|dict(cib_pF='Not in the table.',storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.'),
   parts={'BC33716TA':dict(h='100//250',h3='60'),'BC33725TA':dict(h='160//400',h3='100'),'BC33740TA':dict(h='250//630',h3='170')}),
 ]
+S666 = dict(name='SOT666 (Nexperia)',body_mm=[1.6,1.2,.55],pins=NEX['pins'],loc='p. 1 pinning table, p. 2 ordering information; the footprint was not taken over',note=NEX['note'])
+NOSWITCH = dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.')
+SHEETS += [
+dict(maker='Nexperia',file='C282521',revision='27 December 2022',package=S666,polarity='P',what='dual 45 V 100 mA PNP transistor in SOT666',rows='''vceo_max_V|2|//45|1|collector to emitter, base open
+vcbo_max_V|2|//50|1|collector to base
+vebo_max_V|2|//5|1|emitter to base
+ic_max_A|2|//100|0.001|continuous
+icm_A|2|//200|0.001|single pulse, up to 1 ms
+pd_W|2|//200|0.001|per transistor, TA 25 C, standard footprint
+pd_package_W|2|//300|0.001|package, TA 25 C, standard footprint
+tj_max_C|2|//150|1|
+theta_ja_K_W|2|//416|1|per transistor, standard footprint
+hfe_ratio|3|200//450|1|IC 2 mA, VCE 5 V
+vce_sat_V|3|//100|0.001|IC 10 mA, IB 0.5 mA
+vce_sat_100mA_V|3|//400|0.001|IC 100 mA, IB 5 mA, pulsed
+vbe_sat_V|3|/755/|0.001|IC 10 mA, IB 0.5 mA
+vbe_on_V|3|600/655/750|0.001|IC 2 mA, VCE 5 V
+cob_pF|3|//2.2|1|VCB 10 V, IE 0, 1 MHz
+cib_pF|3|/10/|1|VEB 0.5 V, IC 0, 1 MHz
+ft_MHz|3|100//|1|IC 10 mA, VCE 5 V, f 100 MHz
+icbo_nA|3|//15|1|VCB 30 V''',
+  figs=[fig('hfe',3,2,ONV(5),1,(loose(.01,1000),lin(0,1000)),label='Fig. 1',crossing=True),fig('vbeon',3,3,ONV(5),1,(loose(.01,1000),lin(0,-1200)),y=1e-3,label='Fig. 2',crossing=True),
+        fig('vces',4,1,'IC/IB 20',10,(loose(.1,1000),loose(10,10000)),y=1e-3,label='Fig. 3',crossing=True),fig('vbes',4,2,'IC/IB 20',1,(loose(.1,1000),lin(0,-1200)),y=1e-3,label='Fig. 4',crossing=True)],
+  gaps=NOSWITCH|dict(cob_vs_vcb='The sheet draws none.'),notes=['The thermal resistance is printed per transistor, but 125 K of rise over 416 K/W is the 300 mW of the whole package, not the 200 mW of one transistor.'],parts={'BC857BV':{}}),
+dict(maker='LGE',file='C5455746',revision='BC549B,C BC550B,C, undated',package=CBE|dict(name='TO-92 (LGE, CASE 29-04 style 17)',loc='p. 1 pin drawing; body of CASE 29'),what='{v} V 100 mA low-noise NPN transistor in TO-92',rows='''vceo_max_V|1|//{v}|1|collector to emitter, base open
+vcbo_max_V|1|//{cb}|1|collector to base
+vebo_max_V|1|//5.0|1|emitter to base
+ic_max_A|1|//100|0.001|continuous
+pd_W|1|//625|0.001|TA 25 C; derate 5.0 mW/C
+tj_max_C|1|-55//150|1|operating and storage
+theta_ja_K_W|1|//200|1|
+theta_jc_K_W|1|//83.3|1|junction to case
+hfe_ratio|2|{h}|1|IC 2 mA, VCE 5 V
+hfe_10uA_ratio|2|{h0}|1|IC 10 uA, VCE 5 V
+vce_sat_V|2|/0.075/0.25|1|IC 10 mA, IB 0.5 mA
+vce_sat_100mA_V|2|/0.25/0.6|1|IC 100 mA, IB 5 mA
+vbe_sat_V|2|/1.1/|1|IC 100 mA, IB 5 mA
+vbe_on_V|2|0.55/0.62/0.7|1|IC 2 mA, VCE 5 V
+ft_MHz|2|/250/|1|IC 10 mA, VCE 5 V, f 100 MHz
+cob_pF|2|/2.5/|1|VCB 10 V, IE 0, 1 MHz
+icbo_nA|1|//15|1|VCB 30 V''',
+  figs=[fig('norm',3,0,ONV(10),2,(log(.2,200),log(.2,2)),['hfe_normalized_vs_ic'],label='Figure 2',crossing=True),fig('ft',3,2,ONV(10),1,(log(.5,50),loose(10,500)),label='Figure 4',crossing=True),fig('cap',3,3,'1 MHz',label='Figure 5',crossing=True)],
+  gaps=NOSWITCH|dict(hfe_vs_ic='The sheet draws the gain normalized: hfe_normalized_vs_ic.',cib_pF='Not in the table; the typical curve is in cib_vs_veb.',**{k:'Figure 3 draws all three voltages in one frame; not taken over.' for k in ('vce_sat_vs_ic','vbe_on_vs_ic')}),
+  parts={'BC549B':dict(v='30',cb='30',h='200/290/450',h0='100/150/'),'BC549C':dict(v='30',cb='30',h='420/500/800',h0='100/270/'),'BC550B':dict(v='45',cb='50',h='200/290/450',h0='100/150/'),'BC550C':dict(v='45',cb='50',h='420/500/800',h0='100/270/')}),
+]
 PARTS = {mpn:(s,col) for s in SHEETS for mpn,col in s['parts'].items()}
 UNIT = {'hfe':('ic_A','hfe_ratio'),'norm':('ic_A','hfe_normalized_ratio'),'vce':('ic_A','vce_V'),'vbe':('ic_A','vbe_V'),'ft_':('ic_A','ft_MHz'),'cob':('vcb_V','c_pF'),'cib':('veb_V','c_pF')}
 FIGURES = {}
