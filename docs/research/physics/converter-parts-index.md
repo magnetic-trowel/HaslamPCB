@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (160)
+### Controllers (171)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -117,6 +117,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LMR51430XDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
 | `LMR51430YDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
 | `LMR51430YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR54406DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
+| `LMR54406FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
+| `LMR54410DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
+| `LMR54410FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
 | `LMR62014XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1000/1600/1850 | 1.8/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
 | `TLV62565DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1500 | 1.5/1.7/– | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62568DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | 1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
@@ -134,12 +138,15 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS54620RGYR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
 | `TPS54620RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
+| `TPS560200DBVR` | Texas Instruments | SOT-23-5 | sync buck | 4.5/–/17 | 600 | 0.55/0.65/0.775 | 0.789/0.8/0.811 |  |  | 9/10 | 1 |
 | `TPS560430X3FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 |  | 60 |  | 9/10 | 5 |
 | `TPS560430XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 10/10 | 5 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
 | `TPS563201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 3.3/4.2/5.1 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
 | `TPS56339DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/24 | 420/500/600 | 3.9/4.7/5.4 | 0.782/0.802/0.822 | 55 |  | 10/10 | 1 |
+| `TPS564242DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
+| `TPS564247DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
@@ -147,6 +154,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS61085DGKR` | Texas Instruments | DGK0008A | async boost | 2.3/–/6 | 900/1200/1500 | 2/2.6/3.2 | 1.23/1.238/1.246 | 88 | extended C113659 | 10/10 | 2 |
 | `TPS61088RHLR` | Texas Instruments | RHL0020A | sync boost | 2.7/–/12 | 500 | 10/11.4/13 | 1.186/1.204/1.222 | –/90/160 | extended C87357 | 10/10 | 1 |
 | `TPS61089RNRR` | Texas Instruments | RNR0011A | sync boost | 2.7/–/12 | 500 | 7.3/8.1/8.9 | 1.188/1.212/1.236 | –/90/180 | extended C165129 | 10/10 | 2 |
+| `TPS610995DRVR` | Texas Instruments | WSON-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS61099DRVR` | Texas Instruments | WSON-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 | 0.98/1/1.02 |  |  | 8/10 | 1 |
 | `TPS61169DCKR` | Texas Instruments | SC70-5 | async boost | 2.7/–/5.5 | 750/1200/1500 | 1.2/1.8/2.4 | 0.188/0.204/0.22 |  |  | 9/10 | 1 |
 | `TPS61170DRVR` | Texas Instruments | DRV0006A | async boost/SEPIC | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 1.204/1.229/1.254 | 40 | extended C15163 | 10/10 | 2 |
 | `TPS61178RNWR` | Texas Instruments | RNW0013A | sync boost | 2.7/–/20 | 400/500/600 | 6.4/8/9.4 | 1.18/1.198/1.21 | –/105/135 | extended C127918 | 10/10 | 2 |
@@ -167,6 +176,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS63000DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63001DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |
+| `TPS63030DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS63031DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63060DSCR` | Texas Instruments | DSC | sync buck-boost | 2.5/–/12 | 2200/2400/2600 | 2/2.25/2.5 | 0.495/0.5/0.505 | –/42/83 | extended C48567 | 10/10 | 2 |
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
@@ -176,7 +187,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Regulators (229)
+### Regulators (258)
 
 | MPN | Maker | Package | VIN V | VOUT V | IOUT A | dropout mV | at A | IQ µA | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -373,16 +384,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV73318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.7748/1.8/1.8252 | 0/–/0.3 | ≤300 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV73325PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.465/2.5/2.535 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
 | `TLV73333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2538/3.3/3.3462 | 0/–/0.3 | –/125/270 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV74312PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.1832/1.2/1.2168 | 0/–/0.3 | ≤450 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV74315PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.479/1.5/1.521 | 0/–/0.3 | ≤400 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV74318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.7748/1.8/1.8252 | 0/–/0.3 | ≤300 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV74325PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.465/2.5/2.535 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV74328PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.7608/2.8/2.8392 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV74330PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.958/3/3.042 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV74333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2538/3.3/3.3462 | 0/–/0.3 | –/125/270 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV75512PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/0.5 | –/500/665 | 0.5 | 14/25/40 | 231.1 |  | 13/16 | 1 |
 | `TLV75518PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/0.5 | –/325/400 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75525PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.5 | –/250/325 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75533PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.5 | –/150/238 | 0.5 | 14/25/40 | 231.1 |  | 15/16 | 1 |
+| `TLV75712PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/1 | –/1000/1100 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75715PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.4775/1.5/1.5225 | 0/–/1 | –/700/850 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75718PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/1 | –/650/800 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75725PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.4625/2.5/2.5375 | 0/–/1 | –/500/650 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75728PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.758/2.8/2.842 | 0/–/1 | –/500/650 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75730PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.955/3/3.045 | 0/–/1 | –/500/650 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75733PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/300/475 | 1 | –/25/40 | 231.1 |  | 15/16 | 1 |
 | `TLV76701DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 0.8/–/14.6 | 0/–/1 | –/900/1400 | 1 | –/50/80 | 77.7 |  | 13/16 | 2 |
 | `TLV76708DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 0.792/0.8/0.808 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76718DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 1.782/1.8/1.818 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76728DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 2.772/2.8/2.828 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76733DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76750DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 4.95/5/5.05 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
+| `TPS70912DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 1.176/1.2/1.224 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 13/16 | 0 |
+| `TPS70918DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 1.764/1.8/1.836 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 13/16 | 0 |
+| `TPS70925DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 2.45/2.5/2.55 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 13/16 | 0 |
+| `TPS70930DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 2.94/3/3.06 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 13/16 | 0 |
+| `TPS70933DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 3.267/3.3/3.333 | ≤0.15 | –/960/1400 | 0.15 | –/1.3/2.05 | 212.1 |  | 15/16 | 1 |
+| `TPS70950DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 4.95/5/5.05 | ≤0.15 | –/690/1200 | 0.15 | –/1.4/2.25 | 212.1 |  | 15/16 | 0 |
+| `TPS7A0508PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 0.77/0.8/0.83 | 0/–/0.2 | ≤1004 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0510PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 0.97/1/1.03 | 0/–/0.2 | ≤837 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0512PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.164/1.2/1.236 | 0/–/0.2 | ≤679 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0515PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.455/1.5/1.545 | 0/–/0.2 | ≤525 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0518PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.746/1.8/1.854 | 0/–/0.2 | ≤382 | 0.2 | 0.6/1/3 | 185.6 |  | 15/16 | 1 |
+| `TPS7A0525PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.425/2.5/2.575 | 0/–/0.2 | ≤308 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0530PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.91/3/3.09 | 0/–/0.2 | ≤308 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
+| `TPS7A0533PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.201/3.3/3.399 | 0/–/0.2 | ≤235 | 0.2 | 0.6/1/3 | 185.6 |  | 15/16 | 1 |
 | `TPS7A2018PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 1.76/1.8/1.84 | 0/–/0.3 | ≤205 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2025PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.46/2.5/2.54 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2028PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.758/2.8/2.842 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
@@ -394,6 +433,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS7A2625DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 2.475/2.5/2.525 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
 | `TPS7A2633DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 3.267/3.3/3.333 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
 | `TPS7A2650DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 4.95/5/5.05 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
+| `TPS7A4701RGWR` | Texas Instruments | VQFN-20 | 3/–/35 | 1.4/–/34 | 0/–/1 | –/307/450 | 1 | –/580/1000 | 32.5 |  | 12/16 | 1 |
 | `UA78L05ACPK` | Texas Instruments | SOT-89 | 7/–/20 | 4.85/–/5.15 | ≤0.1 | 1700 | 0.04 | –/3530/3950 | 54.7 |  | 10/16 | 1 |
 | `UA78L12ACPK` | Texas Instruments | SOT-89 | 14.5/–/27 | 11.65/–/12.35 | ≤0.1 | 1700 | 0.04 | –/3840/4350 | 54.7 |  | 10/16 | 0 |
 | `XC6206P182MR-G` | Torex Semiconductor | SOT-23 | 1.8/–/6 | 1.764/–/1.836 | ≥0.08 | –/350/780 | 0.1 | –/1/3 |  |  | 8/16 | 0 |
@@ -410,7 +450,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XC6220B501MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 4.95/5/5.05 | ≥1 | –/53/85 | 0.3 | –/8/18 |  |  | 11/16 | 0 |
 | `78L05G-AB3-R` | Unisonic Technologies | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/2000/5500 |  |  | 9/16 | 0 |
 
-### Inductors (372)
+### Inductors (405)
 
 | MPN | Maker | Package | L µH | DCR mΩ | Isat A | Irms A | SRF MHz | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -704,22 +744,55 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LQH5BPB3R3NT0L` | Murata | LQH5BPB T0 | 3.3 | –/44/52.8 | ≤3.5 | ≤2.3 | 62.8 |  | 8/8 | 1 |
 | `LQH5BPB4R7NT0L` | Murata | LQH5BPB T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
 | `LQH5BPB6R8NT0L` | Murata | LQH5BPB T0 | 6.8 | –/83/99.6 | ≤2.5 | ≤1.65 | 41.3 |  | 8/8 | 1 |
+| `LQH5BPBR47NT0L` | Murata | LQH5BPB T0 | 0.47 | –/12/14.4 | ≤7.7 | ≤4 | 261 |  | 8/8 | 1 |
+| `LQH5BPN100MT0L` | Murata | LQH5BPN T0 | 10 | –/106/127.2 | ≤2 | ≤1.6 | 35.9 |  | 8/8 | 1 |
+| `LQH5BPN150MT0L` | Murata | LQH5BPN T0 | 15 | –/187/224.4 | ≤1.6 | ≤1.2 | 26.6 |  | 8/8 | 1 |
+| `LQH5BPN1R0NT0L` | Murata | LQH5BPN T0 | 1 | –/19/22.8 | ≤5.8 | ≤3.1 | 117 |  | 8/8 | 1 |
+| `LQH5BPN1R2NT0L` | Murata | LQH5BPN T0 | 1.2 | –/19/22.8 | ≤5.4 | ≤3.1 | 113 |  | 8/8 | 1 |
+| `LQH5BPN1R5NT0L` | Murata | LQH5BPN T0 | 1.5 | –/24/28.8 | ≤5 | ≤3 | 95.6 |  | 8/8 | 1 |
+| `LQH5BPN220MT0L` | Murata | LQH5BPN T0 | 22 | –/259/310.8 | ≤1.4 | ≤1.05 | 21.8 |  | 8/8 | 1 |
+| `LQH5BPN2R2NT0L` | Murata | LQH5BPN T0 | 2.2 | –/30/36 | ≤4 | ≤2.6 | 77.5 |  | 8/8 | 1 |
+| `LQH5BPN2R7NT0L` | Murata | LQH5BPN T0 | 2.7 | –/35/42 | ≤3.8 | ≤2.5 | 69.8 |  | 8/8 | 1 |
+| `LQH5BPN3R3NT0L` | Murata | LQH5BPN T0 | 3.3 | –/44/52.8 | ≤3.5 | ≤2.3 | 62.8 |  | 8/8 | 1 |
 | `LQH5BPN4R7NT0L` | Murata | LQH5BPN T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
+| `LQH5BPN6R8NT0L` | Murata | LQH5BPN T0 | 6.8 | –/83/99.6 | ≤2.5 | ≤1.65 | 41.3 |  | 8/8 | 1 |
+| `LQH5BPNR47NT0L` | Murata | LQH5BPN T0 | 0.47 | –/12/14.4 | ≤7.7 | ≤4 | 261 |  | 8/8 | 1 |
+| `LQM18DH100M70L` | Murata | LQM18DH 70 | 10 | –/1050/1370 | ≤0.1 | ≤0.3 | 39.8 |  | 8/8 | 1 |
+| `LQM18DH150M70L` | Murata | LQM18DH 70 | 15 | –/1950/2540 | ≤0.08 | ≤0.22 | 31.3 |  | 8/8 | 1 |
+| `LQM18DH220M70L` | Murata | LQM18DH 70 | 22 | –/2400/3120 | ≤0.05 | ≤0.2 | 23.6 |  | 8/8 | 1 |
+| `LQM18DH330M70L` | Murata | LQM18DH 70 | 33 | –/2400/3120 | ≤0.03 | ≤0.2 | 19.3 |  | 8/8 | 1 |
 | `LQM18DH470M70L` | Murata | LQM18DH 70 | 47 | –/2550/3320 | ≤0.02 | ≤0.18 | 10/14.6/– |  | 7/8 | 1 |
+| `LQM18DH6R8M70L` | Murata | LQM18DH 70 | 6.8 | –/740/960 | ≤0.12 | ≤0.33 | 50.6 |  | 8/8 | 1 |
 | `LQM18DN100M70L` | Murata | LQM18DN 70 | 10 | –/1050/1365 | ≤0.1 | ≤0.3 | 32/39.8/– |  | 8/8 | 1 |
+| `LQM18DN150M70L` | Murata | LQM18DN 70 | 15 | –/1950/2540 | ≤0.08 | ≤0.22 | 31.3 |  | 8/8 | 1 |
+| `LQM18DN220M70L` | Murata | LQM18DN 70 | 22 | –/2400/3120 | ≤0.05 | ≤0.2 | 23.6 |  | 8/8 | 1 |
+| `LQM18DN330M70L` | Murata | LQM18DN 70 | 33 | –/2400/3120 | ≤0.03 | ≤0.2 | 19.3 |  | 8/8 | 1 |
+| `LQM18DN470M70L` | Murata | LQM18DN 70 | 47 | –/2550/3320 | ≤0.02 | ≤0.18 | 14.6 |  | 7/8 | 1 |
 | `LQM18DN6R8M70L` | Murata | LQM18DN 70 | 6.8 | –/740/960 | ≤0.12 | ≤0.33 | 40/50.6/– |  | 8/8 | 1 |
 | `LQM18PN1R0MGHD` | Murata | LQM18PN GH | 1 | –/200/250 | ≤0.8 | ≤1.05 | ≥110 |  | 8/8 | 0 |
 | `LQM18PN2R2MGHD` | Murata | LQM18PN GH | 2.2 | –/200/250 | ≤0.25 | ≤1.05 | 70/86.1/– |  | 8/8 | 0 |
+| `LQM18PN3R3MGHD` | Murata | LQM18PN GH | 3.3 | –/200/250 | ≤0.15 | ≤1.05 | 65.6 |  | 8/8 | 0 |
+| `LQM21PN1R0NGCD` | Murata | LQM21PN GC | 1 | –/100/125 |  | ≤0.9 | 99 |  | 7/8 | 1 |
 | `LQM21PN1R0NGRD` | Murata | LQM21PN GR | 1 | –/66/82.5 | 0.446 | ≤1.3 | ≥50 |  | 8/8 | 1 |
 | `LQM21PN1R5MEHD` | Murata | LQM21PN EH | 1.5 | –/100/125 | ≤0.4 | ≤1.5 | 40/72.3/– |  | 8/8 | 0 |
 | `LQM21PN2R2NGCD` | Murata | LQM21PN GC | 2.2 | –/230/288 | 0.631 | ≤0.8 | 40/83.1/– |  | 8/8 | 1 |
+| `LQM21PN3R3MGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 | ≤1 | 67.4 |  | 8/8 | 0 |
+| `LQM21PN3R3NGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 | ≤1 | 67.4 |  | 8/8 | 0 |
 | `LQM21PN4R7MGHL` | Murata | LQM21PN GH | 4.7 | –/220/275 | ≤0.25 | ≤1 | 20/45.8/– |  | 8/8 | 0 |
+| `LQM21PN4R7MGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 | ≤0.8 | 62.8 |  | 8/8 | 1 |
 | `LQM21PN4R7NGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 | ≤0.8 | 30/62.8/– |  | 8/8 | 1 |
 | `LQM2HPN1R0MG0L` | Murata | LQM2HPN G0 | 1 | –/55/69 | 0.951 | ≤1.6 | 60/77.5/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MJ0L` | Murata | LQM2HPN J0 | 1 | –/90/113 | 1.66 | ≤1.5 | 106 |  | 8/8 | 1 |
 | `LQM2HPN1R0MJHL` | Murata | LQM2HPN JH | 1 | –/50/63 | ≤2.1 | ≤2.3 | 50/72.3/– |  | 8/8 | 0 |
+| `LQM2HPN1R5MG0L` | Murata | LQM2HPN G0 | 1.5 | –/70/88 | 0.534 | ≤1.5 | 65.1 |  | 8/8 | 1 |
 | `LQM2HPN2R2MG0L` | Murata | LQM2HPN G0 | 2.2 | –/80/100 | 0.453 | ≤1.3 | 40/52.7/– |  | 8/8 | 1 |
 | `LQM2HPN2R2MJ0L` | Murata | LQM2HPN J0 | 2.2 | –/120/150 |  | ≤1 | 40/72.3/– |  | 7/8 | 1 |
 | `LQM2HPN3R3MG0L` | Murata | LQM2HPN G0 | 3.3 | –/100/125 | 0.258 | ≤1.2 | 41.3 |  | 8/8 | 1 |
+| `LQM2HPN3R3MJ0L` | Murata | LQM2HPN J0 | 3.3 | –/120/150 | 0.423 | ≤1 | 56.6 |  | 8/8 | 1 |
+| `LQM2HPN4R7MG0L` | Murata | LQM2HPN G0 | 4.7 | –/110/138 | 0.18 | ≤1.1 | 34.6 |  | 8/8 | 1 |
+| `LQM2HPNR47MG0L` | Murata | LQM2HPN G0 | 0.47 | –/40/50 | 0.946 | ≤1.8 | ≥110 |  | 8/8 | 1 |
+| `LQM2MPN1R0NG0L` | Murata | LQM2MPN G0 | 1 | –/85/107 | 1.15 | ≤1.4 | 106 |  | 8/8 | 1 |
+| `LQM2MPN1R5MG0L` | Murata | LQM2MPN G0 | 1.5 | –/110/138 | 0.875 | ≤1.2 | 89.2 |  | 8/8 | 1 |
 | `LQM2MPN2R2NG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 | ≤1.2 | 40/69.8/– |  | 8/8 | 1 |
 | `LQM31PN1R5M00L` | Murata | LQM31PN 00 | 1.5 | –/140/175 | 1.09 | ≤1 | 50/74.8/– |  | 8/8 | 1 |
 | `MWSA0603S-100MT` | Sunlord | MWSA0603S | 10 | ≤68 | 5.5 | 4.5 |  | extended C132141 | 6/8 | 0 |

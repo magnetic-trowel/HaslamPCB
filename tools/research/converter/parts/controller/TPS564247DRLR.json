@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS564247DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS564247DRLR: 3-16 V input, 4 A synchronous step-down converter with integrated 28.8/15.4 mohm switches, 1.2 MHz adaptive on time (D-CAP3), forced continuous conduction, 0.6 V reference, internal ripple injection and 1.4 ms soft start, hiccup, SOT-563-6 (DRL0006A).",
+ "family": "TPS564242 (Eco-mode), TPS564247 (forced continuous), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS564242DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS564247DRLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps564247.pdf",
+   "revision": "SLUSEN2 - APRIL 2022",
+   "retrieved": "2026-12-23",
+   "sha256": "cd59523a03e670fd9f9c0a7acca795bad0f428ca97de2914365bd6f96ef92a55"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 16.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 18.0,
+   "cond": "SW; -6.5 to 20 V below 20 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 131.1,
+   "cond": "JEDEC board; 58 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "title; the operating table on p. 4 prints 6 A, the valley limit is 4.5 A at least",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 2.75,
+   "typ": 2.92,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.72,
+   "max": 2.9,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C; 594 to 606 mV at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 28.8,
+   "cond": "TJ 25 C, VIN at least 5 V; 30.5 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 15.4,
+   "cond": "TJ 25 C, VIN at least 5 V; 16.3 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 6.0,
+   "max": 7.5,
+   "cond": "valley current set point",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_negative_A": {
+   "min": 1.5,
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "negative current threshold, magnitude as printed",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "TJ 25 C, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.07,
+   "typ": 1.18,
+   "max": 1.33,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.39,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "hiccup_fb_pct": {
+   "min": 55.0,
+   "typ": 60.0,
+   "max": 65.0,
+   "cond": "output undervoltage trip",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "hiccup_off_ms": {
+   "typ": 13.0,
+   "cond": "undervoltage detect to restart",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "forced continuous version, EN 5 V, VFB 0.65 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_3V3_uH": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 4.7,
+   "cond": "3.3 V output",
+   "src": "ds",
+   "loc": "p. 16 Specifications"
+  },
+  "inductor_5V_uH": {
+   "min": 1.5,
+   "typ": 1.8,
+   "max": 4.7,
+   "cond": "5 V output",
+   "src": "ds",
+   "loc": "p. 16 Specifications"
+  },
+  "cout_uF": {
+   "min": 22.0,
+   "typ": 44.0,
+   "max": 100.0,
+   "cond": "table 8-2",
+   "src": "ds",
+   "loc": "p. 16 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 1200 kHz typ at V_OUT 3.3 V from an on time that follows V_OUT/V_IN",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "check": "1200 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 229 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground), feed-forward capacitor 10 to 470 pF across R1 from 1.8 V up",
+   "src": "ds",
+   "loc": "table 8-2, p. 16",
+   "check": "R1 135 kohm, R2 30 kohm (3.3 V row): V_OUT = 3.300 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM814",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "AGND",
+   "5": "EN",
+   "6": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DRL0006A land pattern"
+ }
+}

@@ -1360,6 +1360,131 @@ theta_jc_K_W|5|//15|1|SOT-89
 cout_min_uF|16|/0.1/|1|test circuit value; the sheet states no lower limit''',
  parts=[dict(mpn='L78L05ABUTR',v=5.0,rows='tj_max_C|5|-40//125|1|operating junction temperature'),dict(mpn='L78L05ACUTR',v=5.0,rows='tj_max_C|5|0//125|1|operating junction temperature')])
 
+fam(file='tlv757p',maker=TI,family='TLV757P',pins=SOT25,pkg='DBV5',
+ summary='1 A CMOS low-dropout regulator with enable and output discharge, {out}, 1.45-5.5 V input, 25 uA quiescent current',
+ rows='''vin_V|4|1.45//5.5|1|recommended operating conditions
+vin_abs_max_V|4|//6.0|1|supply voltage
+vout_V|5|±1.5%|1|TJ -40 to 125 C
+iout_max_A|4|0//1|1|recommended operating conditions
+line_regulation_mV_V|5|/2/|1/(5-V)|VIN from VOUT + 0.5 V to 5.5 V|mV
+load_regulation_mV_A|5|/0.060/|1000|0.1 mA to 1 A, DBV, VIN at least 2.4 V|V/A
+quiescent_uA|5|/25/40|1|no load; typ 25 C, max -40 to 125 C
+current_limit_A|5|1.2/1.55/1.78|1|VIN = VOUT + dropout + 0.25 V
+current_short_A|5|/755/|0.001|output shorted
+psrr@1000|6|/52/|1|50 mA, VIN = VOUT + 1 V
+psrr@100000|6|/46/|1|50 mA, VIN = VOUT + 1 V
+psrr@1000000|6|/52/|1|50 mA, VIN = VOUT + 1 V
+tj_max_C|4|-40//125|1|recommended operating conditions
+theta_ja_K_W|5|/231.1/|1|DBV, JEDEC board; 100.8 on the maker's evaluation board
+theta_jc_K_W|5|/118.4/|1|DBV, case top
+cout_min_uF|4|1//200|1|recommended operating conditions
+en_high_V|6|1//|1|enabled
+en_low_V|6|//0.3|1|disabled''',
+ figures=[at('ground',9,6,(1000,1400),(997.3,1153),'0 C; at 1 A 1103 uA at -40 C and 1304 uA at 125 C','Fig. 5-18 ground pin current vs. output current')],
+ parts=[dict(mpn=f'TLV757{n}PDBVR',v=v,lib=lib,rows=f'dropout@1|6|{d}|1|typ 25 C, max -40 to 125 C, output voltage band of the table',
+   figures=[at('dropout',9,2,(1000,400),(997.2,296.3),'VOUT 3.3 V, 25 C','Fig. 5-14 dropout voltage vs. output current')] if v==3.3 else [])
+  for n,v,lib,d in (('12',1.2,'SBVM773','/1000/1100'),('15',1.5,'SBVM761','/700/850'),('18',1.8,'SBVM780','/650/800'),('25',2.5,'SBVM762','/500/650'),('28',2.8,'SBVM759','/500/650'),('30',3.0,'SBVM771','/500/650'),('33',3.3,'SBVM764','/300/475'))])
+
+fam(file='tlv743p',maker=TI,family='TLV743P',pins=SOT25,pkg='DBV5',
+ summary='300 mA CMOS low-dropout regulator with enable and output discharge, {out}, 1.4-5.5 V input, 34 uA quiescent current, fold-back current limit',
+ rows='''vin_V|5|1.4//5.5|1|recommended operating conditions
+vin_abs_max_V|5|//6|1|VIN
+vout_V|6|±1.4%|1|TJ -40 to 125 C
+iout_max_A|5|0//300|0.001|recommended operating conditions
+line_regulation_mV_V|6|/1/|1|for 1 V of input change from the nominal test input|mV
+load_regulation_mV_A|6|/25/|1/.299|1 to 300 mA; the table prints 16 and 25 mV, both under the DBV package, and the larger is taken|mV
+psrr@100|6|/68/|1|VOUT 1.8 V, 300 mA
+psrr@10000|6|/35/|1|VOUT 1.8 V, 300 mA
+psrr@100000|6|/28/|1|VOUT 1.8 V, 300 mA
+tj_max_C|5|-40//125|1|recommended operating conditions
+theta_ja_K_W|5|/228.4/|1|DBV
+theta_jc_K_W|5|/151.5/|1|DBV, case top
+quiescent_uA|6|/34/60|1|no load
+cout_min_uF|6|/1/|1|the value the table is specified with
+en_high_V|6|0.9//|1|enabled
+en_low_V|6|//0.35|1|disabled''',
+ figures=[at('ground',10,1,(300,70),(299.2,59.6),'VOUT 1.8 V, 25 C','Fig. 14 ground pin current vs. output current')],
+ parts=[dict(mpn=f'TLV743{n}PDBVR',v=v,lib=lib,rows=f'dropout@0.3|6|{d}|1|output 2 % low, TJ -40 to 125 C',
+   figures=[at('dropout',9,*f)] if f else [])
+  for n,v,lib,d,f in (('12',1.2,'SBVM693','//450',(0,(300,400),(299.2,328.6),'VOUT 1.2 V, DBV, 25 C','Fig. 7 dropout voltage vs. output current')),
+   ('15',1.5,'SBVM695','//400',None),('18',1.8,'SBVM697','//300',(2,(300,275),(299.2,194.1),'VOUT 1.8 V, DBV, 25 C','Fig. 9 dropout voltage vs. output current')),
+   ('25',2.5,'SBVM700','//290',None),('28',2.8,'SBVM702','//290',None),('30',3.0,'SBVM705','//290',None),
+   ('33',3.3,'SBVM708','/125/270',(4,(300,300),(299.2,147.9),'VOUT 3.3 V, DBV, 25 C; the table has 125 mV typ','Fig. 11 dropout voltage vs. output current')))])
+
+fam(file='tps7a05',maker=TI,family='TPS7A05',pins=SOT25,pkg='DBV5',
+ summary='200 mA CMOS low-dropout regulator with enable and output discharge, {out}, 1.4-5.5 V input, 1 uA quiescent current',
+ rows='''vin_V|6|1.4//5.5|1|recommended operating conditions
+vin_abs_max_V|6|//6.0|1|IN
+iout_max_A|6|0//200|0.001|recommended operating conditions
+line_regulation_mV_V|7|/5/18|1/(5-V)|VIN from VOUT + 0.5 V to 5.5 V; typ over -40 to 85 C, max to 125 C|mV
+load_regulation_mV_A|7|/20/55|1/.1999|0.1 to 200 mA, DBV; typ over -40 to 85 C, max to 125 C|mV
+quiescent_uA|7|0.6/1/3|1|1 uA load; min and typ 25 C, max -40 to 125 C
+current_limit_A|7|210/450/700|0.001|output at 90 %
+short_circuit_A|7|65/150/|0.001|output at ground
+psrr@1000|8|/40/|1|30 mA
+psrr@500000|8|/30/|1|30 mA
+psrr@1000000|8|/40/|1|30 mA
+tj_max_C|6|-40//125|1|recommended operating conditions
+theta_ja_K_W|6|/185.6/|1|DBV
+theta_jc_K_W|6|/104.3/|1|DBV, case top
+cout_min_uF|6|0.47/1/22|1|recommended operating conditions
+en_high_V|8|0.9//|1|enabled
+en_low_V|8|//0.4|1|disabled''',
+ figures=[at('ground',10,4,(200,7),(199.5,5.943),'25 C','Fig. 5 ground current vs. output current up to 200 mA')],
+ parts=[dict(mpn=f'TPS7A05{n}PDBVR',v=v,lib=lib,rows=f"vout_V|7|{'±3%' if v>=1 else '±30mV'}|1|TJ -40 to 125 C\ndropout@0.2|8|//{d}|1|output 5 % low, TJ -40 to 125 C",
+   figures=[at('dropout',13,*f)] if f else [])
+  for n,v,lib,d,f in (('08',.8,'SBVM795','1004',None),('10',1.0,'SBVM788','837',None),('12',1.2,'SBVM792','679',None),('15',1.5,'SBVM787','525',None),
+   ('18',1.8,'SBVM794','382',(2,(200,600),(199.5,310.2),'VOUT 1.8 V, 25 C','Fig. 21 dropout voltage vs. output current')),('25',2.5,'SBVM786','308',None),
+   ('30',3.0,'SBVM852','308',None),('33',3.3,'SBVM783','235',(3,(200,600),(199.5,235.6),'VOUT 3.3 V, 25 C; above the 235 mV maximum of the table at full load','Fig. 22 dropout voltage vs. output current')))])
+
+fam(file='tps709',maker=TI,family='TPS709',pins=SOT25,pkg='DBV5',
+ summary='150 mA low-dropout regulator with enable and reverse current protection, {out}, 2.7-30 V input, 1.3 uA quiescent current',
+ rows='''vin_V|4|2.7//30|1|recommended operating conditions
+vin_abs_max_V|4|//32|1|VIN
+iout_max_A|5|//150|0.001|load regulation and dropout test range
+line_regulation_mV_V|5|/3/10|1/(29-V)|VIN from VOUT + 1 V to 30 V|mV
+load_regulation_mV_A|5|/20/50|1/.1499|0.1 to 150 mA|mV
+current_limit_A|5|200/320/500|0.001|output at 90 %
+ground@0.15|5|/350/|1|VIN = VOUT + 1 V
+psrr@10|5|/80/|1|
+psrr@100|5|/62/|1|
+psrr@1000|5|/52/|1|
+tj_max_C|4|-40//125|1|recommended operating conditions
+theta_ja_K_W|4|/212.1/|1|DBV
+theta_jc_K_W|4|/78.5/|1|DBV, case top
+cout_min_uF|14|1.5//47|1|the smallest and the largest value for stability
+en_high_V|5|0.9//|1|enabled
+en_low_V|5|//0.4|1|disabled''',
+ figures=[at('ground',8,4,(160,600),(150,332.1),'TPS70912, 25 C ambient','Fig. 6-16 ground current vs. output current')],
+ parts=[dict(mpn=f'TPS709{n}DBVR',v=v,rows=f"vout_V|5|{'±1%' if v>=3.3 else '±2%'}|1|TA -40 to 85 C\nground@0|5|{'/1.3/2.05' if v<=3.3 else '/1.4/2.25'}|1|no load\n"+d,gaps=g,**m)
+  for n,v,d,g,m in (('12',1.2,'',dict(dropout_mV='the table gives dropout for the 3.3, 5.0 and 6.5 V parts only; the 2.7 V minimum input sets the headroom of this one'),{}),
+   ('18',1.8,'',dict(dropout_mV='the table gives dropout for the 3.3, 5.0 and 6.5 V parts only; the 2.7 V minimum input sets most of the headroom of this one'),{}),
+   ('25',2.5,'',dict(dropout_mV='the table gives dropout for the 3.3, 5.0 and 6.5 V parts only, and it rises as the output voltage falls'),{}),
+   ('30',3.0,'',dict(dropout_mV='the table gives dropout for the 3.3, 5.0 and 6.5 V parts only, and it rises as the output voltage falls'),{}),
+   ('33',3.3,'dropout@0.05|5|/295/650|1|output 2 % low\ndropout@0.15|5|/960/1400|1|output 2 % low',{},dict(lib='SBVM571')),
+   ('50',5.0,'dropout@0.05|5|/245/500|1|output 2 % low\ndropout@0.15|5|/690/1200|1|output 2 % low',{},{}))])
+
+fam(file='tps7a47',maker=TI,family='TPS7A47',pins='OUT NC SENSE/FB 6P4V2 6P4V1 3P2V GND 1P6V 0P8V 0P4V 0P2V 0P1V EN NR IN IN NC NC NC OUT GND',pkg=('VQFN-20 (RGW), 5 x 5 mm; pin 21 is the thermal pad',3,None,RT),
+ summary='1 A low-noise RF regulator, output 1.4-20.5 V set by pins or to 34 V by a divider, 3-35 V input, 4.2 uVrms noise',
+ rows='''vin_V|5|3.0//35.0|1|recommended operating conditions
+vin_abs_max_V|4|//36|1|IN
+vout_V|5|1.4//34.0|1|recommended operating conditions; up to 20.5 V with the setting pins
+reference_V|6|/1.4/|1|FB; the output is within 1 % at 25 C and 2.5 % over line, load and temperature
+iout_max_A|5|0//1.0|1|recommended operating conditions
+psrr@1000|6|/78/|1|VIN 16 V, VOUT 15 V, 500 mA, 1 uF at NR
+tj_max_C|6|-40//125|1|operating junction temperature
+theta_ja_K_W|5|/32.5/|1|RGW
+theta_jc_K_W|5|/27/|1|RGW, case top; 1.7 to the thermal pad
+cout_min_uF|4|10/47/|1|10 uF is needed for stability, 47 uF ceramic recommended
+en_high_V|6|2.0//|1|enabled
+en_low_V|6|0.0//0.4|1|disabled''',
+ figures=[at('ground',8,1,(1000,10),(999.9,6.122),'25 C','Fig. 5-7 ground current vs. output current',scale=(1e-3,1e3))],
+ gaps=dict(line_regulation_mV_V='0.092 % of the output from VOUT + 1 V to 35 V, typ (p. 6): in mV/V it depends on the output that is set',
+           load_regulation_mV_A='0.3 % of the output from 0 to 1 A, typ (p. 6): in mV/A it depends on the output that is set'),
+ linked={'SBVM190':'TPS7A4700 transient model, plain text; its circuit differs from the other TI regulators and no value was taken from it'},
+ parts=[dict(mpn='TPS7A4701RGWR',rows='dropout@1|6|/307/450|1|\ndropout@0.5|6|/216/|1|\nquiescent_uA|6|/0.58/1.0|1000|no load|mA\ncurrent_limit_A|6|1/1.26/|1|output at 90 %',
+  equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 1.4 V; or 1.4 V plus the sum of the setting pins tied to ground',loc='adjustable operation and ANY-OUT sections',check='R1 25.7 kohm, R2 10 kohm: 1.4*(1 + 2.57) = 5.0 V (computed)')))])
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])

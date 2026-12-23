@@ -1,0 +1,345 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61099DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61099DRVR: 0.7-5.5 V input synchronous step-up converter with integrated 250/300 mohm switches, 1 A valley current limit with a 0.35 A current ripple, adjustable output, 1 uA quiescent current, pass-through when the input is higher than the output, WSON-6 (DRV0006A).",
+ "family": "TPS61099 (adjustable) and the fixed TPS610992 to TPS610997, one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS61099DRVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS610995DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61099.pdf",
+   "revision": "SLVSD88M - JULY 2016 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-23",
+   "sha256": "5059ccabb57f6543f43c9f9f45a69217f1d6856dc433443e8597d960e31b0948"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBL7",
+   "revision": "SLVMBL7 \"TPS61099 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "122bde6b050dd9afe8aee36e1da18b61a5ee97c3e4a4d7333d1d0fcfc613657f",
+   "note": "TPS61099_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, SW, VOUT, FB, EN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.7,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 83.0,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.9,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 14.4,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "VIN rising; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 0.6,
+   "max": 1.5,
+   "cond": "into VOUT, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "VIN takes 0.4 uA typ (1.1 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.6,
+   "cond": "VIN 3.7 V, VOUT 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 5.6,
+   "typ": 5.8,
+   "max": 6.0,
+   "cond": "VOUT rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "cond": "VOUT 5.0 V; 300 at 3.3 V, 400 at 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "VOUT 5.0 V; 350 typ at 3.3 V, 500 typ at 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_ripple_A": {
+   "typ": 0.35,
+   "cond": "VOUT 5.0 V; 300 mA at 3.3 V, 250 mA at 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.25,
+   "cond": "VOUT at least 2.5 V; 0.75 A typ below",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (rectifier)"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN above 1.5 V; 0.8 x VIN below",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN above 1.5 V; 0.2 x VIN below",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "PWM; 1.03 V typ in PFM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.7,
+   "typ": 2.2,
+   "max": 2.86,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cin_uF": {
+   "min": 1.0,
+   "typ": 10.0,
+   "cond": "input capacitor",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 1.0,
+   "cond": "soft-started reference",
+   "src": "model",
+   "loc": "TPS61099_TRANS.LIB: E_u2_ABM23 u2_VSS 0 VALUE { IF(V(u2_PG11)<0.5,",
+   "method": "model"
+  },
+  "model_error_amp_gm_uS": {
+   "typ": 7.5,
+   "cond": "transconductance to 23.5 pF with a series resistor, clamped to -0.5 and 5 uA",
+   "src": "model",
+   "loc": "TPS61099_TRANS.LIB: G_u2_ABM2I1 0 u2_ERR_AMP_1 VALUE { LIMIT((V(u2_REF)-V(u2_FB_1))*7.5u,-500n,5u) }",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 250.0,
+   "cond": "one switch for every output voltage",
+   "src": "model",
+   "loc": "TPS61099_TRANS.LIB: .MODEL _u3_S4 Ron=250m",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "rectifier switch",
+   "src": "model",
+   "loc": "TPS61099_TRANS.LIB: .MODEL _u3_S3 Ron=300m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic current control. The inductor current swings by the ripple set inside (0.35 A at 5 V out, 0.3 A at 3.3 V, 0.25 A at 1.8 V), so f = V_IN*(1 - V_IN/V_OUT)/(L*dI)",
+   "src": "ds",
+   "loc": "p. 5 inductor current ripple",
+   "check": "V_IN 3.7 V, V_OUT 5 V, L 2.2 uH, 0.35 A: 1.25 MHz (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS61099: V_OUT = 1.0 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "feedback reference voltage, p. 5",
+   "check": "V_OUT 5 V with R2 100 kohm: R1 = 400 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBL7",
+   "kind": "spice",
+   "note": "TPS61099 PSpice transient model, TPS61099_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "there is no clock: the current ripple and the inductor set the frequency (equations.clock_setting)"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VOUT",
+   "3": "FB",
+   "4": "EN",
+   "5": "SW",
+   "6": "VIN",
+   "7": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DRV0006A land pattern"
+ }
+}
