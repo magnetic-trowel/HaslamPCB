@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (120)
+### Controllers (160)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -94,14 +94,35 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `L7987TR` | STMicroelectronics | HTSSOP16 exposed pad | async buck | 4.5/–/61 | 233/250/267 | 3.4/4/4.6 | 0.788/0.8/0.812 | –/120/150 | extended C2832776 | 10/10 | 0 |
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
+| `LM2576S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
+| `LM3671MF-3.3/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-ADJ/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
 | `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
 | `LM5164DDAR` | Texas Instruments | DDA0008B | sync buck | 6/–/100 | ≤1000 | 1.25/1.5/1.75 | 1.181/1.2/1.218 | 50 |  | 10/10 | 2 |
 | `LMR14030SDDAR` | Texas Instruments | DDA0008B | async buck | 4/–/40 | 400/500/600 | 4.4/5.5/6.6 | 0.735/0.75/0.765 | 75 | extended C182078 | 10/10 | 1 |
+| `LMR16006XDDCR` | Texas Instruments | SOT-23-THIN-6 | async buck | 4/–/60 | 595/700/805 | –/1.2/1.7 | 0.747/0.765/0.782 | 80 |  | 10/10 | 1 |
+| `LMR16006YDDCR` | Texas Instruments | SOT-23-THIN-6 | async buck | 4/–/60 | 1785/2100/2415 | –/1.2/1.7 | 0.747/0.765/0.782 | 80 |  | 10/10 | 1 |
 | `LMR33630ADDAR` | Texas Instruments | DDA0008B / DDA0008J | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/75/108 | extended C841384 | 10/10 | 1 |
 | `LMR36015ARNXR` | Texas Instruments | RNX0012 | sync buck | 4.2/–/60 | 340/400/460 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 3 |
+| `LMR51430XDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51430YDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51430YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR62014XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1000/1600/1850 | 1.8/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
+| `TLV62565DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1500 | 1.5/1.7/– | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62568DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | 1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62568DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | 1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62569DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | 3 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62569DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | 2.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
@@ -109,9 +130,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
 | `TPS54360BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 4.5/5.5/6.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 3 |
 | `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
+| `TPS54561DPRR` | Texas Instruments | WSON-10 | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.5/8.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 2 |
+| `TPS54620RGYR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
+| `TPS54620RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
+| `TPS560430X3FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 |  | 60 |  | 9/10 | 5 |
+| `TPS560430XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 10/10 | 5 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
+| `TPS563201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 3.3/4.2/5.1 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
+| `TPS56339DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/24 | 420/500/600 | 3.9/4.7/5.4 | 0.782/0.802/0.822 | 55 |  | 10/10 | 1 |
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
@@ -119,13 +147,25 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS61085DGKR` | Texas Instruments | DGK0008A | async boost | 2.3/–/6 | 900/1200/1500 | 2/2.6/3.2 | 1.23/1.238/1.246 | 88 | extended C113659 | 10/10 | 2 |
 | `TPS61088RHLR` | Texas Instruments | RHL0020A | sync boost | 2.7/–/12 | 500 | 10/11.4/13 | 1.186/1.204/1.222 | –/90/160 | extended C87357 | 10/10 | 1 |
 | `TPS61089RNRR` | Texas Instruments | RNR0011A | sync boost | 2.7/–/12 | 500 | 7.3/8.1/8.9 | 1.188/1.212/1.236 | –/90/180 | extended C165129 | 10/10 | 2 |
+| `TPS61169DCKR` | Texas Instruments | SC70-5 | async boost | 2.7/–/5.5 | 750/1200/1500 | 1.2/1.8/2.4 | 0.188/0.204/0.22 |  |  | 9/10 | 1 |
 | `TPS61170DRVR` | Texas Instruments | DRV0006A | async boost/SEPIC | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 1.204/1.229/1.254 | 40 | extended C15163 | 10/10 | 2 |
 | `TPS61178RNWR` | Texas Instruments | RNW0013A | sync boost | 2.7/–/20 | 400/500/600 | 6.4/8/9.4 | 1.18/1.198/1.21 | –/105/135 | extended C127918 | 10/10 | 2 |
+| `TPS61200DRCR` | Texas Instruments | VSON-10 | sync boost | 0.3/–/5.5 | 1250/–/1650 | 1.2/1.35/1.5 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
 | `TPS61230ARNSR` | Texas Instruments | RNS0007A | sync boost | 2.5/–/4.5 | 805/1150/1495 | 4.8/6.3/7.8 | 1.171/1.195/1.219 | ≤180 | extended C376005 | 10/10 | 1 |
+| `TPS613221ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 0.75/1.2/1.6 |  |  |  | 7/10 | 1 |
+| `TPS613222ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 1.1/1.8/2.5 |  |  |  | 7/10 | 1 |
 | `TPS62130RGTR` | Texas Instruments | RGT0016C | sync buck | 3/–/17 | 2500 | 3.6/4.2/4.9 | 0.7856/0.8/0.8144 | 80 | extended C43590 | 10/10 | 1 |
+| `TPS62148RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 2500 | 2.8/3.5/4.2 | 0.7 | 50 |  | 10/10 | 1 |
 | `TPS62160DGKR` | Texas Instruments | DGK0008A | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.776/0.8/0.824 | 80 | extended C60726 | 10/10 | 1 |
+| `TPS62175DQCR` | Texas Instruments | WSON-10 | sync buck | 4.75/–/28 | 1000 | 0.8/1/1.2 | 0.8 | 90.6 |  | 10/10 | 1 |
+| `TPS62821DLCR` | Texas Instruments | VQFN-8 | sync buck | 2.4/–/5.5 | 2200 | 1.7/2.1/2.4 | 0.594/0.6/0.606 |  |  | 9/10 | 1 |
+| `TPS62823DLCR` | Texas Instruments | VQFN-8 | sync buck | 2.4/–/5.5 | 2200 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 1 |
 | `TPS62932DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 2.8/3.4/4 | 0.784/0.8/0.816 | 70 | extended C3032935 | 10/10 | 1 |
 | `TPS62933DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 4.2/5/5.8 | 0.784/0.8/0.816 | 70 | extended C3200405 | 10/10 | 2 |
+| `TPS62A02ADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A02DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS63000DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS63001DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |
 | `TPS63060DSCR` | Texas Instruments | DSC | sync buck-boost | 2.5/–/12 | 2200/2400/2600 | 2/2.25/2.5 | 0.495/0.5/0.505 | –/42/83 | extended C48567 | 10/10 | 2 |
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
@@ -136,10 +176,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Inductors (136)
+### Inductors (251)
 
 | MPN | Maker | Package | L µH | DCR mΩ | Isat A | Irms A | SRF MHz | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
+| `AOTA-B201610S3R3-101-T` | Abracon LLC | AOTA-B201610S | 3.3 | –/115/140 | 2.8 | 2.3 | ≥21 |  | 7/8 | 0 |
 | `ASPI-0630LR-4R7M-T15` | Abracon LLC | ASPI-0630LR | 4.7 | ≤35 | 6.5 | 5.5 |  | extended C2052652 | 6/8 | 0 |
 | `SRN6045TA-100M` | Bourns | SRN6045TA | 10 | 41.6/52/62.4 | 4.6 | 3.2 | 25 | extended C2046332 | 7/8 | 0 |
 | `SRN6045TA-220M` | Bourns | SRN6045TA | 22 | 76.8/96/115.2 | 3.3 | 2.3 | 17 | extended C2044314 | 7/8 | 0 |
@@ -148,6 +189,41 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SRP4020TA-2R2M` | Bourns | SRP4020TA | 2.2 | –/51/61 | 6 | 4 | 45 | extended C719179 | 7/8 | 0 |
 | `FNR4030S100MT` | Changjiang Microelectronics Tech | FNR4030S | 10 | –/100/130 | 2.4 | 1.6 | ≥21 | extended C167879 | 6/8 | 0 |
 | `FNR4030S4R7MT` | Changjiang Microelectronics Tech | FNR4030S | 4.7 | –/60/78 | 3.2 | 2.3 | ≥31 | extended C167874 | 6/8 | 0 |
+| `FXL0420-100-M` | Changjiang Microelectronics Tech | FXL0420 | 10 | ≤282 | 2.2 | 1.6 | ≥13 |  | 7/8 | 0 |
+| `FXL0420-1R0-M` | Changjiang Microelectronics Tech | FXL0420 | 1 | ≤27 | 7 | 6 | ≥45 |  | 7/8 | 0 |
+| `FXL0420-1R2-M` | Changjiang Microelectronics Tech | FXL0420 | 1.2 | ≤27 | 7 | 6 | ≥45 |  | 7/8 | 0 |
+| `FXL0420-1R5-M` | Changjiang Microelectronics Tech | FXL0420 | 1.5 | ≤46 | 6 | 5 | ≥37 |  | 7/8 | 0 |
+| `FXL0420-220-M` | Changjiang Microelectronics Tech | FXL0420 | 22 | ≤363 | 1.4 | 1.2 | ≥7.4 |  | 7/8 | 0 |
+| `FXL0420-2R2-M` | Changjiang Microelectronics Tech | FXL0420 | 2.2 | ≤58 | 5 | 4.5 | ≥27 |  | 7/8 | 0 |
+| `FXL0420-3R3-M` | Changjiang Microelectronics Tech | FXL0420 | 3.3 | ≤87 | 4 | 3.3 | ≥24 |  | 7/8 | 0 |
+| `FXL0420-4R7-M` | Changjiang Microelectronics Tech | FXL0420 | 4.7 | ≤105 | 3 | 2.8 | ≥17 |  | 7/8 | 0 |
+| `FXL0420-6R8-M` | Changjiang Microelectronics Tech | FXL0420 | 6.8 | ≤175 | 2.5 | 2.4 | ≥16 |  | 7/8 | 0 |
+| `FXL0630-100-M` | Changjiang Microelectronics Tech | FXL0630 | 10 | ≤68 | 5.5 | 4.5 | ≥10 |  | 7/8 | 0 |
+| `FXL0630-150-M` | Changjiang Microelectronics Tech | FXL0630 | 15 | ≤115 | 4 | 3 | ≥7.1 |  | 7/8 | 0 |
+| `FXL0630-1R0-M` | Changjiang Microelectronics Tech | FXL0630 | 1 | ≤7.4 | 15 | 12 | ≥33 |  | 7/8 | 0 |
+| `FXL0630-1R5-M` | Changjiang Microelectronics Tech | FXL0630 | 1.5 | ≤12.1 | 14 | 12 | ≥26 |  | 7/8 | 0 |
+| `FXL0630-220-M` | Changjiang Microelectronics Tech | FXL0630 | 22 | ≤200 | 3 | 2.5 | ≥6.3 |  | 7/8 | 0 |
+| `FXL0630-2R2-M` | Changjiang Microelectronics Tech | FXL0630 | 2.2 | ≤15 | 12 | 9.5 | ≥21 |  | 7/8 | 0 |
+| `FXL0630-330-M` | Changjiang Microelectronics Tech | FXL0630 | 33 | ≤310 | 2.5 | 2 | ≥4.4 |  | 7/8 | 0 |
+| `FXL0630-3R3-M` | Changjiang Microelectronics Tech | FXL0630 | 3.3 | ≤22 | 9.5 | 8.5 | ≥16 |  | 7/8 | 0 |
+| `FXL0630-4R7-M` | Changjiang Microelectronics Tech | FXL0630 | 4.7 | ≤33 | 9 | 6 | ≥12 |  | 7/8 | 0 |
+| `FXL0630-5R6-M` | Changjiang Microelectronics Tech | FXL0630 | 5.6 | ≤42 | 6.5 | 5.5 | ≥13 |  | 7/8 | 0 |
+| `FXL0630-6R8-M` | Changjiang Microelectronics Tech | FXL0630 | 6.8 | ≤48 | 6 | 5 | ≥12 |  | 7/8 | 0 |
+| `FXL0630-8R2-M` | Changjiang Microelectronics Tech | FXL0630 | 8.2 | ≤60 | 6 | 5 | ≥10 |  | 7/8 | 0 |
+| `FXL1040-100-M` | Changjiang Microelectronics Tech | FXL1040 | 10 | ≤30 | 8.5 | 7.8 | ≥7.1 |  | 7/8 | 0 |
+| `FXL1040-101-M` | Changjiang Microelectronics Tech | FXL1040 | 100 | ≤340 | 2.3 | 2 | ≥2.1 |  | 7/8 | 0 |
+| `FXL1040-150-M` | Changjiang Microelectronics Tech | FXL1040 | 15 | ≤45 | 7 | 6.5 | ≥6.5 |  | 7/8 | 0 |
+| `FXL1040-1R0-M` | Changjiang Microelectronics Tech | FXL1040 | 1 | ≤3.3 | 28 | 19 | ≥35 |  | 7/8 | 0 |
+| `FXL1040-1R5-M` | Changjiang Microelectronics Tech | FXL1040 | 1.5 | ≤4.2 | 26 | 16 | ≥27 |  | 7/8 | 0 |
+| `FXL1040-220-M` | Changjiang Microelectronics Tech | FXL1040 | 22 | ≤66 | 5.5 | 5 | ≥5 |  | 7/8 | 0 |
+| `FXL1040-2R2-M` | Changjiang Microelectronics Tech | FXL1040 | 2.2 | ≤7 | 18 | 12 | ≥18 |  | 7/8 | 0 |
+| `FXL1040-330-M` | Changjiang Microelectronics Tech | FXL1040 | 33 | ≤92 | 5 | 4.4 | ≥3.8 |  | 7/8 | 0 |
+| `FXL1040-3R3-M` | Changjiang Microelectronics Tech | FXL1040 | 3.3 | ≤11.8 | 16 | 11 | ≥13 |  | 7/8 | 0 |
+| `FXL1040-470-M` | Changjiang Microelectronics Tech | FXL1040 | 47 | ≤145 | 3.5 | 3.3 | ≥3.4 |  | 7/8 | 0 |
+| `FXL1040-4R7-M` | Changjiang Microelectronics Tech | FXL1040 | 4.7 | ≤20 | 15 | 9 | ≥10 |  | 7/8 | 0 |
+| `FXL1040-680-M` | Changjiang Microelectronics Tech | FXL1040 | 68 | ≤195 | 3 | 2.5 | ≥2.7 |  | 7/8 | 0 |
+| `FXL1040-6R8-M` | Changjiang Microelectronics Tech | FXL1040 | 6.8 | ≤25 | 12 | 8.5 | ≥9 |  | 7/8 | 0 |
+| `FXL1040-8R2-M` | Changjiang Microelectronics Tech | FXL1040 | 8.2 | ≤27 | 9 | 8 | ≥9.2 |  | 7/8 | 0 |
 | `MHCI06030-4R7M-R8` | Chilisin Electronics | MHCI06030 | 4.7 | ≤40 | 9 | 5.5 |  | extended C108295 | 6/8 | 0 |
 | `LPS4018-103MRC` | Coilcraft | LPS4018 | 10 | ≤200 | 1.3 | 1.25 | 40 | extended C6127589 | 8/8 | 2 |
 | `LPS4018-153MRC` | Coilcraft | LPS4018 | 15 | ≤260 | 0.94 | 1.12 | 32 | extended C3725409 | 8/8 | 2 |
@@ -238,8 +314,59 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XGL6060-472MEC` | Coilcraft | XGL6060 | 4.7 | –/9.1/10.1 | 10.2 | 14.3 | 19 | extended C3911555 | 8/8 | 2 |
 | `XGL6060-682MEC` | Coilcraft | XGL6060 | 6.8 | –/12.7/14 | 8.9 | 11.5 | 16 | extended C3911827 | 8/8 | 2 |
 | `HCM1A0703V2-100-R` | Eaton | HCM1A0703V2 | 10 | –/65/75 | 4.4 | 3.3 | 12 | extended C2618827 | 8/8 | 0 |
+| `DFE18SAN1R0MG0L` | Murata | DFE18SAN G0 | 1 | –/107/128 | ≤2.1 | ≤1.7 | ≥99.03 |  | 8/8 | 1 |
+| `DFE18SANR47ME0L` | Murata | DFE18SAN E0 | 0.47 | –/53/64 | ≤3.1 | ≤2.4 | ≥110 |  | 8/8 | 1 |
+| `DFE18SANR47MG0L` | Murata | DFE18SAN G0 | 0.47 | –/45/54 | ≤3.3 | ≤2.6 | ≥110 |  | 8/8 | 1 |
+| `DFE18SBN1R0ME0L` | Murata | DFE18SBN E0 | 1 | –/100/120 | ≤1.9 | ≤1.8 | 86.1 |  | 8/8 | 1 |
+| `DFE201210U-2R2M=P2` | Murata | DFE201210U | 2.2 | –/190/228 | ≤2 | ≤1.2 | 48.6 |  | 8/8 | 1 |
+| `DFE201610E-1R0M=P2` | Murata | DFE201610E | 1 | –/48/57 | ≤3.6 | ≤2.7 | 81.7 |  | 8/8 | 1 |
+| `DFE201610E-R47M=P2` | Murata | DFE201610E | 0.47 | –/26/32 | ≤4.8 | ≤3.6 | 127 |  | 8/8 | 1 |
+| `DFE201610P-2R2M=P2` | Murata | DFE201610P | 2.2 | –/140/168 | ≤2 | ≤1.4 | 52.6 |  | 8/8 | 1 |
+| `DFE201612E-2R2M=P2` | Murata | DFE201612E | 2.2 | –/97/116 | ≤2.4 | ≤1.8 | 44.8 |  | 8/8 | 1 |
+| `DFE201612E-R47M=P2` | Murata | DFE201612E | 0.47 | –/20/26 | ≤5.5 | ≤4.5 | 122 |  | 8/8 | 1 |
+| `DFE252012F-100M=P2` | Murata | DFE252012F | 10 | –/400/480 | ≤1.4 | ≤0.95 | 16.5 |  | 8/8 | 1 |
+| `DFE252012F-1R0M=P2` | Murata | DFE252012F | 1 | –/33/40 | ≤4.7 | ≤3.3 | 66.9 |  | 8/8 | 1 |
+| `DFE252012F-3R3M=P2` | Murata | DFE252012F | 3.3 | –/110/135 | ≤2.5 | ≤1.8 | 32.5 |  | 8/8 | 1 |
+| `DFE252012F-R47M=P2` | Murata | DFE252012F | 0.47 | –/17/23 | ≤6.7 | ≤4.9 | 113 |  | 8/8 | 1 |
+| `DFE252012P-1R0M=P2` | Murata | DFE252012P | 1 | –/35/42 | ≤4.3 | ≤3.2 | 69.6 |  | 8/8 | 1 |
+| `DFE252012P-1R5M=P2` | Murata | DFE252012P | 1.5 | –/50/60 | ≤3.5 | ≤2.6 | 54.8 |  | 8/8 | 1 |
+| `DFE252012P-2R2M=P2` | Murata | DFE252012P | 2.2 | –/70/84 | ≤3 | ≤2.2 | 43.1 |  | 8/8 | 1 |
+| `DFE252012P-4R7M=P2` | Murata | DFE252012P | 4.7 | –/165/200 | ≤2 | ≤1.4 | 26.6 |  | 8/8 | 1 |
+| `DFE252012P-R47M=P2` | Murata | DFE252012P | 0.47 | –/21/27 | ≤5.7 | ≤4 | 117 |  | 8/8 | 1 |
+| `DFE252012PD-2R2M=P2` | Murata | DFE252012P D | 2.2 | –/70/84 | ≤2.8 | ≤2.2 | 46.7 |  | 8/8 | 1 |
+| `DFE252012PD-R47M=P2` | Murata | DFE252012P D | 0.47 | –/21/27 | ≤5.2 | ≤4 | 122 |  | 8/8 | 1 |
+| `DFE322512F-2R2M=P2` | Murata | DFE322512F | 2.2 | –/55/66 | ≤3.4 | ≤2.6 | 36.7 |  | 8/8 | 1 |
+| `DFE322512F-R68M=P2` | Murata | DFE322512F | 0.68 | –/20/26 | ≤6.1 | ≤4.4 | 78.5 |  | 8/8 | 1 |
+| `DFE322520F-1R5M=P2` | Murata | DFE322520F | 1.5 | –/23/29 | ≤5.2 | ≤4 | 46.7 |  | 8/8 | 1 |
 | `DFE322520F-2R2M=P2` | Murata | DFE322520F | 2.2 | –/33/40 | ≤4.4 | ≤3.3 | 36.7 | extended C6021483 | 8/8 | 3 |
+| `DFE322520FD-2R2M=P2` | Murata | DFE322520F D | 2.2 | –/35/46 | ≤5 | ≤2.9 | 38.2 |  | 8/8 | 1 |
+| `LQH2MCN270K02L` | Murata | LQH2MCN 02 | 27 | –/2500/3250 |  | ≤0.18 | 30/37.2/– |  | 7/8 | 1 |
+| `LQH32NH2R2J23L` | Murata | LQH32NH 23 | 2.2 | –/97/116.4 | 1.71 | ≤0.61 | 75/167/– |  | 8/8 | 1 |
+| `LQH32PN101MN0L` | Murata | LQH32PN N0 | 100 | –/2700/3240 | ≤0.18 | ≤0.25 | 8/13.5/– |  | 8/8 | 1 |
+| `LQH32PN2R2NN0L` | Murata | LQH32PN N0 | 2.2 | –/76/91.2 | ≤1.55 | ≤1.6 | 70/110/– |  | 8/8 | 1 |
+| `LQH3NPN2R2MJRL` | Murata | LQH3NPN JR | 2.2 | –/68/81.6 | ≤1.8 | ≤2.2 | 45/90.1/– |  | 8/8 | 1 |
+| `LQH43NN561J03L` | Murata | LQH43NN 03 | 560 | –/11300/14500 |  | ≤0.07 | 2.7/4.39/– |  | 6/8 | 0 |
+| `LQH44PN100MPRL` | Murata | LQH44PN PR | 10 | –/150/180 | ≤1.45 | ≤1.25 | 25/32.3/– |  | 8/8 | 0 |
+| `LQH44PN3R3MPRL` | Murata | LQH44PN PR | 3.3 | –/55/66 | ≤2.3 | ≤2 | 40/62.8/– |  | 8/8 | 0 |
 | `LQH44PN4R7MPRL` | Murata | LQH44PN | 4.7 | 52/65/78 | ≤2.05 | ≤1.9 | ≥40 | extended C5752196 | 8/8 | 2 |
+| `LQH5BPB2R2NT0L` | Murata | LQH5BPB T0 | 2.2 | –/30/36 | ≤4 | ≤2.6 | 55/77.5/– |  | 8/8 | 1 |
+| `LQH5BPB4R7NT0L` | Murata | LQH5BPB T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
+| `LQH5BPN4R7NT0L` | Murata | LQH5BPN T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
+| `LQM18DH470M70L` | Murata | LQM18DH 70 | 47 | –/2550/3320 | ≤0.02 | ≤0.18 | 10/14.6/– |  | 7/8 | 1 |
+| `LQM18DN100M70L` | Murata | LQM18DN 70 | 10 | –/1050/1365 | ≤0.1 | ≤0.3 | 32/39.8/– |  | 8/8 | 1 |
+| `LQM18DN6R8M70L` | Murata | LQM18DN 70 | 6.8 | –/740/960 | ≤0.12 | ≤0.33 | 40/50.6/– |  | 8/8 | 1 |
+| `LQM18PN2R2MGHD` | Murata | LQM18PN GH | 2.2 | –/200/250 | ≤0.25 | ≤1.05 | 70/86.1/– |  | 8/8 | 0 |
+| `LQM21PN1R0NGRD` | Murata | LQM21PN GR | 1 | –/66/82.5 | 0.446 | ≤1.3 | ≥50 |  | 8/8 | 1 |
+| `LQM21PN1R5MEHD` | Murata | LQM21PN EH | 1.5 | –/100/125 | ≤0.4 | ≤1.5 | 40/72.3/– |  | 8/8 | 0 |
+| `LQM21PN2R2NGCD` | Murata | LQM21PN GC | 2.2 | –/230/288 | 0.631 | ≤0.8 | 40/83.1/– |  | 8/8 | 1 |
+| `LQM21PN4R7MGHL` | Murata | LQM21PN GH | 4.7 | –/220/275 | ≤0.25 | ≤1 | 20/45.8/– |  | 8/8 | 0 |
+| `LQM21PN4R7NGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 | ≤0.8 | 30/62.8/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MG0L` | Murata | LQM2HPN G0 | 1 | –/55/69 | 0.951 | ≤1.6 | 60/77.5/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MJHL` | Murata | LQM2HPN JH | 1 | –/50/63 | ≤2.1 | ≤2.3 | 50/72.3/– |  | 8/8 | 0 |
+| `LQM2HPN2R2MG0L` | Murata | LQM2HPN G0 | 2.2 | –/80/100 | 0.453 | ≤1.3 | 40/52.7/– |  | 8/8 | 1 |
+| `LQM2HPN2R2MJ0L` | Murata | LQM2HPN J0 | 2.2 | –/120/150 |  | ≤1 | 40/72.3/– |  | 7/8 | 1 |
+| `LQM2MPN2R2NG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 | ≤1.2 | 40/69.8/– |  | 8/8 | 1 |
+| `LQM31PN1R5M00L` | Murata | LQM31PN 00 | 1.5 | –/140/175 | 1.09 | ≤1 | 50/74.8/– |  | 8/8 | 1 |
 | `MWSA0603S-100MT` | Sunlord | MWSA0603S | 10 | ≤68 | 5.5 | 4.5 |  | extended C132141 | 6/8 | 0 |
 | `MWSA0603S-6R8MT` | Sunlord | MWSA0603S | 6.8 | ≤48 | 6 | 5 |  | extended C408449 | 5/8 | 0 |
 | `SWPA4030S100MT` | Sunlord | SWPA4030S | 10 | –/100/130 | 2.4 | 1.6 | ≥21 | extended C38117 | 7/8 | 0 |
@@ -248,6 +375,34 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SWPA6045S4R7MT` | Sunlord | SWPA6045S | 4.7 | –/26/34 | 5.5 | 3.6 | ≥24 | extended C78804 | 6/8 | 0 |
 | `SWPA6045S6R8MT` | Sunlord | SWPA6045S | 6.8 | –/31/40 | 4.3 | 3.3 | ≥20 | extended C57254 | 6/8 | 0 |
 | `SMNR4020-2.2UH` | SXN | SMNR4020 | 2.2 | 40 |  |  |  | extended C135262 | 3/8 | 0 |
+| `NR3012T4R7M` | Taiyo Yuden | NR3012 | 4.7 | –/130/156 | ≤0.77 | ≤0.98 | ≥48 |  | 6/8 | 0 |
+| `NR3015T100M` | Taiyo Yuden | NR3015 | 10 | –/230/276 | ≤0.7 | ≤0.71 | ≥28 |  | 6/8 | 0 |
+| `NR3015T2R2M` | Taiyo Yuden | NR3015 | 2.2 | –/60/72 | ≤1.48 | ≤1.5 | ≥64 |  | 6/8 | 0 |
+| `NR3015T4R7M` | Taiyo Yuden | NR3015 | 4.7 | –/120/144 | ≤1.02 | ≤1.04 | ≥40 |  | 6/8 | 0 |
+| `NR3015T6R8M` | Taiyo Yuden | NR3015 | 6.8 | –/160/192 | ≤0.87 | ≤0.88 | ≥36 |  | 6/8 | 0 |
+| `NR4012T220M` | Taiyo Yuden | NR4012 | 22 | –/480/576 | ≤0.51 | ≤0.54 | ≥18 |  | 6/8 | 0 |
+| `NR4012T2R2M` | Taiyo Yuden | NR4012 | 2.2 | –/90/108 | ≤1.65 | ≤1.2 | ≥66 |  | 6/8 | 0 |
+| `NR4018T470M` | Taiyo Yuden | NR4018 | 47 | –/650/780 | ≤0.57 | ≤0.42 | ≥10 |  | 6/8 | 0 |
+| `NR5040T1R5N` | Taiyo Yuden | NR5040 | 1.5 | –/20/26 | ≤6 | ≤3.6 | ≥60 |  | 6/8 | 0 |
+| `NR6028T2R2N` | Taiyo Yuden | NR6028 | 2.2 | –/20/26 | ≤4.2 | ≤3.7 | ≥68 |  | 6/8 | 0 |
+| `NR6028T4R7M` | Taiyo Yuden | NR6028 | 4.7 | –/31/40.3 | ≤2.7 | ≤3 | ≥39 |  | 6/8 | 0 |
+| `NR6028T6R0M` | Taiyo Yuden | NR6028 | 6 | –/40/52 | ≤2.5 | ≤2.5 | ≥30 |  | 6/8 | 0 |
+| `NR6045T100M` | Taiyo Yuden | NR6045 | 10 | –/47/61.1 | ≤3 | ≤2.5 | ≥12 |  | 6/8 | 0 |
+| `NRH2412T2R2MNGH` | Taiyo Yuden | NRH2412 | 2.2 | –/140/168 | 1.94 | 1.19 | ≥72 |  | 6/8 | 0 |
+| `NRS3015T2R2MNGH` | Taiyo Yuden | NRS3015 | 2.2 | –/58/69.6 | 1.7 | 1.8 | ≥64 |  | 6/8 | 0 |
+| `NRS4012T220MDGJ` | Taiyo Yuden | NRS4012 | 22 | –/400/480 | 0.62 | 0.65 | ≥18 |  | 6/8 | 0 |
+| `NRS4018T100MDGJ` | Taiyo Yuden | NRS4018 | 10 | –/150/180 | 1.44 | 1.25 | ≥25 |  | 6/8 | 0 |
+| `NRS4018T220MDGJ` | Taiyo Yuden | NRS4018 | 22 | –/290/348 | 0.92 | 0.81 | ≥15 |  | 6/8 | 0 |
+| `NRS4018T2R2MDGJ` | Taiyo Yuden | NRS4018 | 2.2 | –/42/50.4 | 3.11 | 2.59 | ≥60 |  | 6/8 | 0 |
+| `NRS4018T3R3MDGJ` | Taiyo Yuden | NRS4018 | 3.3 | –/55/66 | 2.56 | 2.24 | ≥45 |  | 6/8 | 0 |
+| `NRS4018T4R7MDGJ` | Taiyo Yuden | NRS4018 | 4.7 | –/70/84 | 2.33 | 1.88 | ≥35 |  | 6/8 | 0 |
+| `NRS5020T100MMGJ` | Taiyo Yuden | NRS5020 | 10 | –/120/144 | 1.48 | 1.85 | ≥24 |  | 6/8 | 0 |
+| `NRS5030T1R0NMGJ` | Taiyo Yuden | NRS5030 | 1 | –/15/19.5 | 7.4 | 4.9 | ≥110 |  | 6/8 | 0 |
+| `NRS5030T2R2NMGJ` | Taiyo Yuden | NRS5030 | 2.2 | –/23/29.9 | 5 | 4.1 | ≥46 |  | 6/8 | 0 |
+| `NRS5030T3R3MMGJ` | Taiyo Yuden | NRS5030 | 3.3 | –/30/39 | 3.9 | 3.6 | ≥36 |  | 6/8 | 0 |
+| `NRS5040T3R3NMGJ` | Taiyo Yuden | NRS5040 | 3.3 | –/27/35.1 | 4.28 | 3.77 | ≥32 |  | 6/8 | 0 |
+| `NRS8040T4R7NJGJ` | Taiyo Yuden | NRS8040 | 4.7 | –/18/23.4 | 5.9 | 5.2 | ≥30 |  | 6/8 | 0 |
+| `NRV2010T2R2MGF` | Taiyo Yuden | NRV2010 | 2.2 | –/175/210 | 1.2 | 1.2 |  |  | 5/8 | 0 |
 | `SPM5030T-4R7M-HZ` | TDK | SPM5030-HZ | 4.7 | –/45/49.5 | 4 | 4.7 | ≥23.4 | extended C435271 | 7/8 | 0 |
 | `VLS5045EX-100M` | TDK | VLS5045EX | 10 | 42.7/61/79.3 | ≤3.1 | 2.5 | ≥20.2 | extended C404485 | 7/8 | 0 |
 | `VLS6045EX-100M` | TDK | VLS6045EX | 10 | 32.9/47/61.1 | ≤3.9 | 3.4 | ≥22.6 | extended C360734 | 7/8 | 0 |
@@ -452,7 +607,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (76)
+### MOSFETs (98)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -474,10 +629,23 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
 | `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
 | `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
+| `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
+| `DMG2301L-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/83/120 |  | 5.5 | 1.8 | 0.924 |  |  | 12/15 | 0 |
+| `DMG2305UX-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/40/52 |  | 10.2 | 2.2 |  |  |  | 12/15 | 0 |
+| `DMG3415U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/31/42.5 |  | 9.1 | 1.7 |  |  |  | 12/15 | 0 |
 | `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
 | `DMN6075S-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
 | `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
+| `IRF540NPBF` | Infineon | TO-220AB | N | ≤100 | ≤44 |  | ≤71 | ≤21 |  | –/505/760 |  | 11/15 | 0 |
+| `IRLML0030TRPBF` | Infineon | Micro3 | N | ≤30 | –/33/40 | –/22/27 | 2.6 | 1.1 | 1.79 | –/4/6 |  | 14/15 | 0 |
+| `IRLML0100TRPBF` | Infineon | Micro3 | N | ≤100 | –/178/220 |  | 2.5 | 1.2 | 1.22 | –/13/20 |  | 14/15 | 0 |
+| `IRLML2060TRPBF` | Infineon | Micro3 | N | ≤60 | –/356/480 |  | 0.67 | 0.4 | 0.47 | –/8.3/12 |  | 14/15 | 0 |
+| `IRLML2244TRPBF` | Infineon | Micro3 | P | ≤20 | –/42/54 |  | 6.9 | 2.9 | 3.67 | –/9/14 |  | 14/15 | 0 |
+| `IRLML2502TRPBF` | Infineon | Micro3 | N | ≤20 | –/35/45 |  | –/8/12 | –/1.7/2.6 | 1.89 | –/8.6/13 |  | 13/15 | 0 |
+| `IRLML6244TRPBF` | Infineon | Micro3 | N | ≤20 | –/16/21 |  | 8.9 | 4.4 | 3.53 | –/5.1/7.7 |  | 14/15 | 0 |
+| `IRLML6401TRPBF` | Infineon | Micro3 | P | ≤12 | –/36.5/50 |  | –/10/15 | –/2.6/3.9 | 2.51 | –/8/12 |  | 13/15 | 0 |
+| `IRLML6402TRPBF` | Infineon | Micro3 | P | ≤20 | –/50/65 |  | –/8/12 | –/2.8/4.2 | 1.78 | –/11/17 |  | 13/15 | 0 |
 | `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | N | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
 | `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | N | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
 | `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | N | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
@@ -485,9 +653,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
 | `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
 | `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
+| `PMZB200UNEYL` | Nexperia | DFN1006B-3 | N | ≤30 | –/210/250 |  | –/1.6/2.7 | 0.4 | 0.279 |  |  | 12/15 | 0 |
 | `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
+| `2N7000` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
 | `2N7002` | onsemi | SOT-23-3 | N | ≤60 | –/1200/7500 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 1 |
 | `2N7002KT1G` | onsemi | SOT-23-3 | N | ≤60 | –/1330/2500 | –/1190/1600 | 0.7 | 0.1 | 0.122 |  |  | 12/15 | 0 |
+| `BS170` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
 | `BSS123` | onsemi | SOT-23-3 | N | ≤100 | –/1200/6000 |  | –/1.8/2.5 | 0.3 | 0.262 | 3 |  | 14/15 | 0 |
 | `BSS138` | onsemi | SOT-23-3 | N | ≤50 | –/700/3500 |  | –/1.7/2.4 | 0.4 | 0.546 |  |  | 13/15 | 1 |
 | `BSS84` | onsemi | SOT-23-3 | P | ≤50 | –/1200/10000 |  | –/0.9/1.3 | 0.3 | 0.391 | 3 |  | 14/15 | 0 |
@@ -498,6 +669,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FDS4435BZ` | onsemi | SOIC-8 | P | ≤30 | –/26/35 | –/16/20 | –/16/23 | 7.4 | 6.46 | –/23/35 |  | 15/15 | 1 |
 | `FDS8449` | onsemi | SOIC-8 | N | ≤40 | –/26/36 | –/21/29 | –/7.7/11 | 2.8 | 3.03 | 7 |  | 15/15 | 1 |
 | `FDV301N` | onsemi | SOT-23-3 | N | ≤25 | –/3100/4000 |  | –/0.49/0.7 | 0.07 | 0.0881 |  |  | 12/15 | 0 |
+| `MMBF170` | onsemi | SOT-23-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
+| `NDS7002A` | onsemi | SOT-23-3 | N | ≤60 | –/1200/2000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
 | `NTD5867NLT4G` | onsemi | DPAK-3 | N | ≤60 | –/33/50 | –/26/39 | 7.6 | 4.3 | 2.71 | 12 |  | 15/15 | 1 |
 | `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | N | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
 | `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | N | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
@@ -522,6 +695,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
+| `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
+| `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
+| `Si2302DDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
+| `Si2323DS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/31/39 |  | –/12.5/19 | 3.3 | 3.09 |  |  | 12/15 | 0 |
 | `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
 | `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
 | `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | N | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
@@ -533,21 +710,31 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Diodes (66)
+### Diodes (85)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
+| `1N5819HW-7-F` | Diodes Incorporated | SOD123 | ≤40 | ≤1 | ≤0.45 | ≤1000 | ≤25 |  | 11/11 | 0 |
 | `B340A-13-F` | Diodes Incorporated | SMA | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤80 | extended C85098 | 11/11 | 1 |
 | `DFLS240L-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤2 | –/0.45/0.5 | ≤100 | ≤50 | extended C74179 | 11/11 | 1 |
 | `PDS340-13` | Diodes Incorporated | POWERDI 5 | ≤40 | ≤3 | –/0.45/0.49 | –/15/500 | ≤90 | extended C332294 | 11/11 | 1 |
 | `SBR10U45SP5-13` | Diodes Incorporated | PowerDI5 | ≤45 | ≤10 | –/0.42/0.47 | –/50/300 | ≤275 | extended C94853 | 10/11 | 1 |
 | `SBR3U40P1-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤3 | –/0.42/0.47 | –/70/400 | ≤75 | extended C97127 | 11/11 | 1 |
+| `1N5819WS` | Hottech | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤500 | ≤25 |  | 11/11 | 0 |
+| `BAT60AE6327` | Infineon | SOD323 | ≤10 | ≤3 | 0.22/0.3/0.37 | –/300/1000 | ≤5 |  | 10/11 | 0 |
 | `B5819W` | Jiangsu Changjiang Electronics Technology | SOD-123 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 | basic C8598 | 10/11 | 0 |
+| `B5817WS` | Jingdao Microelectronics | SOD-323 | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤9 |  | 10/11 | 0 |
+| `B5818WS` | Jingdao Microelectronics | SOD-323 | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤9 |  | 10/11 | 0 |
+| `B5819WS` | Jingdao Microelectronics | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 |  | 10/11 | 0 |
 | `SS14` | MDD | SMA | ≤40 | ≤1 | ≤0.55 | ≤300 | ≤25 | basic C2480 | 10/11 | 0 |
 | `SS210` | MDD | SMA | ≤100 | ≤2 | ≤0.85 | ≤300 | ≤50 | basic C14996 | 10/11 | 0 |
 | `SS34` | MDD | SMA | ≤40 | ≤3 | ≤0.55 | ≤500 | ≤80 | basic C8678 | 10/11 | 0 |
 | `SS54` | MDD | SMA | ≤40 | ≤5 | ≤0.55 | ≤1000 | ≤120 | basic C22452 | 10/11 | 0 |
+| `SM4007PL` | MDD | SOD-123FL | ≤1000 | ≤1 | ≤1.1 | ≤10 | ≤25 |  | 11/11 | 0 |
+| `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 11/11 | 0 |
+| `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 11/11 | 0 |
 | `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 11/11 | 1 |
+| `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
 | `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
 | `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 11/11 | 1 |
 | `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 11/11 | 1 |
@@ -568,10 +755,15 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1N5822G` | onsemi | DO-201AD axial | ≤40 | ≤3 | ≤0.525 | ≤2000 | ≤80 |  | 11/11 | 0 |
 | `1N914` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
 | `BAS16LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 11/11 | 1 |
+| `BAS40LT1G` | onsemi | SOT-23-3 | ≤40 | ≤0.12 | ≤1 | ≤1 | ≤0.6 |  | 11/11 | 0 |
+| `BAS70-04LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.07 | ≤1 | ≤10 | ≤0.1 |  | 11/11 | 0 |
 | `BAT54ALT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
 | `BAT54CLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.5/2 | ≤0.6 |  | 11/11 | 0 |
+| `BAT54HT1G` | onsemi | SOD-323 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 11/11 | 0 |
 | `BAT54LT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
 | `BAT54SLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.15/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAV199LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.715 | ≤1.25 | ≤0.005 | ≤1 |  | 11/11 | 0 |
+| `BAV70LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤2.5 |  | 11/11 | 0 |
 | `BAV99LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.215 | ≤1.25 | ≤1 | ≤0.5 |  | 11/11 | 1 |
 | `MBR0520LT1G` | onsemi | SOD-123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 11/11 | 1 |
 | `MBR0530T1G` | onsemi | SOD-123 | ≤30 | ≤0.5 | ≤0.43 | ≤130 | ≤5.5 |  | 11/11 | 0 |
@@ -584,6 +776,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
 | `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
 | `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 11/11 | 1 |
+| `RB521S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.5 | ≤30 | ≤1 |  | 11/11 | 1 |
 | `S1G` | onsemi | SMA | ≤400 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1J` | onsemi | SMA | ≤600 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1M` | onsemi | SMA | ≤1000 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
@@ -592,6 +785,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 11/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 11/11 | 0 |
+| `BAT42` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 11/11 | 0 |
+| `BAT43` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 11/11 | 0 |
+| `LL4148` | Vishay | MiniMELF | ≤100 | ≤0.15 | –/0.86/1 | ≤5 | ≤2 |  | 11/11 | 0 |
 | `SS2PH10-M3/84A` | Vishay General Semiconductor | SMP | ≤100 | ≤2 | –/0.77/0.8 | –/0.1/1 | ≤50 |  | 11/11 | 2 |
 | `SS34-E3/57T` | Vishay General Semiconductor | SMC | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 | extended C13354 | 11/11 | 1 |
 | `SS36-E3/57T` | Vishay General Semiconductor | SMC | ≤60 | ≤3 | ≤0.75 | ≤500 | ≤100 | preferred C35722 | 11/11 | 2 |

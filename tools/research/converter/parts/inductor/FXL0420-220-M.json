@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXL0420-220-M",
+ "manufacturer": "Changjiang Microelectronics Tech (cjiang, CJIANG 長江微電)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % moulded power inductor, 4.4 x 4.2 x 2 mm, DCR 363 mΩ max, rated 1.12 A at about 30 % inductance drop, 1.2 A typ at 40 °C rise; L and temperature rise against current digitized.",
+ "family": "FXL0420",
+ "variants": [
+  "Suffixes: A1 higher current, R1 lower DCR, Y1 both, V50/V75 higher withstand voltage; each has its own table row"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cdeaf11c37761d852f97ebb5746bffdf.pdf?productCode=C177242",
+   "revision": "cjiang (SZ CJIANG TECHNOLOGY) FXL series catalogue, 110 pages, LCSC mirror",
+   "retrieved": "2026-12-22",
+   "sha256": "08581db7f8aec514acbd7cfbbe06b5677638edb607a749c2bb9527b590f6b7dd"
+  }
+ ],
+ "package": {
+  "name": "FXL0420",
+  "body_mm": [
+   4.4,
+   4.2,
+   2.0
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.85,
+    0,
+    1.5,
+    2.5
+   ],
+   [
+    2,
+    1.85,
+    0,
+    1.5,
+    2.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 5 dimensions table and Recommend Land Pattern (typ): a 2.2, b 5.2, c 2.5 mm; height is the maximum"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "cond": "100 kHz, 1 V; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "dcr_mohm": {
+   "max": 363.0,
+   "cond": "DC, 25 °C; the table has only the maximum",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "isat_A": {
+   "typ": 1.4,
+   "cond": "inductance about 30 % below its zero-current value, 25 °C, column TYP.",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "isat_rated_A": {
+   "max": 1.12,
+   "cond": "about 30 % drop, 25 °C, column MAX. (the rating)",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "irms_A": {
+   "typ": 1.2,
+   "cond": "40 °C temperature rise from 25 °C ambient, column TYP.",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.2,
+   "cond": "40 °C rise, column TYP.",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "irms_rated_A": {
+   "max": 0.9,
+   "cond": "20 °C temperature rise from 25 °C ambient, column MAX. (the rating)",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "irms_20K_rise_A": {
+   "max": 0.9,
+   "cond": "20 °C rise, column MAX.",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "srf_MHz": {
+   "min": 7.4,
+   "cond": "self-resonant frequency, minimum",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "quality_factor_ratio": {
+   "typ": 16.0,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 8 table, row FXL0420-220-M"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating range; ambient plus temperature rise must stay at or below 125 °C",
+   "src": "ds",
+   "loc": "p. 27 notes 2 and 9"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     21.88
+    ],
+    [
+     0.208,
+     21.37
+    ],
+    [
+     0.417,
+     20.79
+    ],
+    [
+     0.625,
+     20.06
+    ],
+    [
+     0.833,
+     19.22
+    ],
+    [
+     1.04,
+     18.29
+    ],
+    [
+     1.25,
+     17.27
+    ],
+    [
+     1.46,
+     16.11
+    ],
+    [
+     1.67,
+     14.87
+    ],
+    [
+     1.88,
+     13.5
+    ],
+    [
+     2.08,
+     12.05
+    ],
+    [
+     2.29,
+     10.46
+    ],
+    [
+     2.5,
+     8.925
+    ]
+   ],
+   "cond": "25 °C, typical; measurement frequency not stated on the graph",
+   "src": "ds",
+   "loc": "p. 79 graph FXL0420-220-M",
+   "method": "digitized",
+   "uncertainty": "about 1 % of full scale (picture in the sheet)",
+   "note": "At the table's typical saturation current (1.4 A) the curve is at 75 % of its zero-current value; the table says about 70 %."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.3289
+    ],
+    [
+     0.205,
+     3.55
+    ],
+    [
+     0.41,
+     7.401
+    ],
+    [
+     0.616,
+     12.39
+    ],
+    [
+     0.821,
+     18.44
+    ],
+    [
+     1.03,
+     25.4
+    ],
+    [
+     1.23,
+     33.29
+    ],
+    [
+     1.44,
+     42.13
+    ],
+    [
+     1.64,
+     51.78
+    ],
+    [
+     1.85,
+     62.38
+    ],
+    [
+     2.05,
+     74.2
+    ],
+    [
+     2.26,
+     87.01
+    ],
+    [
+     2.46,
+     99.52
+    ]
+   ],
+   "cond": "25 °C ambient; board not stated",
+   "src": "ds",
+   "loc": "p. 79 graph FXL0420-220-M",
+   "method": "digitized",
+   "uncertainty": "about 1 K",
+   "note": "At the 40 °C current of the table (1.2 A) the curve reads 32 K."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet publishes no AC resistance or core loss; copper loss from dcr_mohm is a lower bound."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "notes": [
+  "The curves are pictures in the catalogue; the saturation graph is smooth and typical, not a limit."
+ ]
+}

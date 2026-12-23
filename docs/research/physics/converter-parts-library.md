@@ -7,6 +7,7 @@ Keys: parts library, partlib, part record, haslam.part/1, component data, datash
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values), 16 TI NexFETs from 20 to 100 V (three of them P-channel), and three TI bucks for 60 to 100 V inputs (`LM5164DDAR`, `LMR36015ARNXR`, `TPS54360BDDAR`).
+- Fourth round, same branch: parts that the corpus boards name most, plus their families. `corpus_coverage.py` counts them; the share of (project, part name) pairs with a record went from 2 to 31 % for MOSFETs, 7 to 41 % for diodes, 59 to 86 % for capacitors, 1 to 4 % for inductors and 1 to 2 % for chips.
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -70,6 +71,20 @@ It prints each schema problem and each required fact that is neither given nor d
 
 `python partgen_vishay_diode.py CACHE all` rebuilds the Vishay diode records from cached data sheets and model files; `python -m unittest test_diodes` checks the diode model evaluator (against ngspice when `NGSPICE` names it).
 
+Generators (each reads cached downloads and refuses a part whose figures and tables cannot be read):
+
+| Script | Records |
+|---|---|
+| `partgen_fet.py` | MOSFETs of several makers from data-sheet tables and vector figures |
+| `partgen_onsemi_diode.py` | diodes of onsemi, Diodes Inc, Nexperia and other makers |
+| `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet |
+| `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
+| `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
+
+`figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids.
+
+`python corpus_coverage.py CENSUS.jsonl --class inductor --missing --top 60` lists the parts boards name most that have no record; `--summary` prints the share covered.
+
 `partlib.interpolate(record, curve, x, logx=False, logy=False)` reads a curve without extrapolating.
 
 ## Records
@@ -108,11 +123,15 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 ### Inductors
 
 - Isat and Irms definitions differ by maker: Coilcraft uses a 10/20/30 % inductance drop and a 20 K or 40 K temperature rise. Sunlord SWPA and cjiang FNR tables print a "Typ." column and a lower "Max." (rated) column; these are stored separately as `isat_rated_A` and `irms_rated_A`. MWSA0603S tables give Irms(typ) at a 40 K rise and Irms(max) at 20 K. `cond` names the definition in every record.
-- The XAL `loss_model` is a fit to the Coilcraft small-signal SPICE model (Doc 267), not a large-signal core-loss measurement. No Sunlord, cjiang, SXN, Bourns or TDK record has a loss model or vendor SPICE model: `loss_model` is a gap.
+- The XAL `loss_model` is a fit to the Coilcraft small-signal SPICE model (Doc 267), not a large-signal core-loss measurement. No Sunlord, cjiang, SXN, Bourns, TDK, Taiyo Yuden or Abracon record has a loss model or vendor SPICE model: `loss_model` is a gap.
 - Some vendor curves disagree with the vendor's own table. MWSA0603S-100MT's temperature curve reaches 20 K at 3.14 A, while the table gives 3.8 A for 20 K. SWPA6045S100MT's 2026 curve reaches 40 K at 2.96 A against 2.70 A typ. SWPA4030S4R7MT's 2023 curve has its 30 % drop at 3.42 A against 3.20 A typ. `DFE322520F-2R2M=P2`'s netlist DCR (41.3 mΩ) exceeds its 40 mΩ maximum. `MSS7341-332NLD`'s SPICE R2 (20 mΩ) exceeds its 18 mΩ maximum DCR, and the model SRF is 76.9 MHz against 85 MHz.
 - Vishay `IHLP-2525CZ-01` and `IHLP-2020CZ-01` cover 0.22–1.5 µH in both sizes (plus 2.2–10 µH). `partgen_ihlp.py CACHE all` reads the table row, the L(I) and temperature-rise curves, the SPICE element and the core-loss constants of each value; `--check` rebuilds the two hand-made records to within 0.2 % of full scale. At the table Isat the L curves of the generated parts are 15–25 % below their 0 A value (Vishay: "approximately 20 %").
 - `IHLP2020CZERR33M01`: the 2016 loss table and the SPICE element have a DCR of 5.3 mΩ, the 2026 data sheet 5.7 mΩ.
 - In these IHLP SPICE elements a single parallel resistor carries all AC loss, and it gives far less than Vishay's own loss formula at switching frequencies: use `loss_model` for loss.
+- Murata records from `partgen_murata_inductor.py`: `isat_A` and `irms_A` are the ratings of the sheet. Most LQM multilayer parts are rated by heating only and saturate well below that current: `LQM21PN2R2NGCD` is rated 0.8 A but has lost 30 % of its inductance at 0.63 A, `LQM21PN4R7NGRD` (0.8 A) at 0.08 A (20 °C). For parts without a saturation rating `isat_A` is the typical 30 % point of the curve, or a gap when the curve ends first.
+- Murata's `loss_model` is a fit to small-signal AC resistance; its largest fit error (0.8 to 32 %) is in the record's `note`. The netlist of `LQM31PN1R5M00L` resonates near 26 MHz against 75 MHz measured; netlists of `LQM2HPN2R2MJ0L` and `LQH3NPN2R2MJRL` are more than 30 % off below half the resonance.
+- Taiyo Yuden NR records hold table values only: `inductance_vs_current` and `loss_model` are gaps, and `inductance_drop_vs_current` has just the 0 and 30 % points.
+- cjiang FXL and Abracon AOTA curves are digitized pictures, with `loss_model` a gap. The FXL heating graphs read about 32 K at the current the table gives for 40 K in nearly every part. `FXL0630-4R7-M` has 54 % of its inductance left at the typical saturation current where the table says about 70 %.
 - Several DC-bias curves fall less at the table Isat than the Isat definition: `SPM5030` reaches 20 % at 3.71 A against a 4.0 A Isat, `SRP4020` 16.5 % at 2.3 A, and `MSS7341-332NLD` 10/20/30 % at 3.12/3.52/3.77 A against 2.74/3.28/3.72 A. The reverse also occurs: `XAL1010-472MED` reaches 30 % at 23.3 A against a 25.4 A table Isat. Plotted temperature rise at rated Irms is 19–22 K against a 40 K definition (SRN, SRP4020, DFE322520F). Records keep both; the table is the rating.
 
 ### MOSFETs
@@ -226,6 +245,9 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 | `pim.murata.com`, `search.murata.co.jp` | 403 for 3 of 9 spec sheets; 404 | those Murata records cite `datasheet.lcsc.com` copies; their page references were not re-checked (the `pim` sheets come in 30- and 33-page editions, one page apart) |
 | SimSurfing (`ds.murata.co.jp`) | HTTP 500 for `GRM32ER71H106KA12` | no record for that part |
 | `ds.yuden.co.jp` | 404 for spec-sheet PDFs | Taiyo Yuden facts from `datasheet.lcsc.com` copies plus the reachable models |
+| `ds.yuden.co.jp` graph, download and spec-sheet paths | closed by `robots.txt` | no L against current or loss for the NR inductors |
+| `www.diodes.com/assets/Datasheets/` | closed by `robots.txt` | Diodes Inc facts of the fourth round from `datasheet.lcsc.com` copies; no models |
+| `www.we-online.com`, REDEXPERT | 403 | `744230900`, `7447798720`, `74479335329222` (on 5 to 14 corpus projects) have no record |
 | `ksim3.kemet.com` SPICE export | "ModelState Invalid" | KEMET frequency-dependent RLC is described in `models` notes only |
 | `toshiba.semicon-storage.com` | 403 | data sheets from `datasheet.lcsc.com`; no Toshiba model or land pattern |
 | `www.infineon.com` part page for IRLML6344TRPBF | 404 | data sheet and model came from `www.infineon.com/assets/...` paths |
@@ -237,6 +259,7 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 - The solver reads MOSFET records only (`switches=`, from Python; no request field or command-line option). `stage15.synthesize` still takes its L, DCR, C and ESR choices from constants, and `buck/caps5.py` and `catalog13.json` keep their own copies of curves. Wiring `partlib` into `stage15` and `caps5` (L(I), C(V), ESR(f), diode VF line, land sizes) is the next step.
 - TDK curves for the two in-use capacitors remain unverified read-offs; they need TDK's characteristic data or SEAT models.
 - Qrr is unpublished for every Schottky record. Vendor SPICE models were not obtained for `RBR3MM40BTR`, `MBRA340T3G`, `MBR0540T1G`, the AOS, NCE, Winsok, Toshiba and Nexperia MOSFETs and most MPS and Chinese controllers.
+- Common corpus parts the library cannot hold: it has no class for linear regulators (`MIC5225`, `MIC5504`, `MIC5219`: the most common power chips), bipolar transistors (`MMBT3904`), TVS and ESD arrays (`PRTR5V0U2X`), ferrite beads or LEDs. Most corpus inductors name only a value (`10UH`), which no record can match.
 - Schema limits the records work around (each noted where it applies): no rated-vs-typical field (Sunlord "Max." columns are stored as `isat_rated_A`, `irms_rated_A`); no clone or second-source link (`SX1308`, `LN2220PAR` → `MT3608`); no Darlington VCE(sat) switch field (`XL1509-*`); one `lands_mm` rectangle cannot carry a solder-mask opening and the copper under it separately, nor a C-shaped pad (`MSS7341-332NLD` uses three rectangles); file names are MPN only, so generic MPNs collide across makers; no `pA`, `mV/°C`, `V/°C`, `cm2` or `mJ` units.
 - Slot conventions still differ: `esd_hbm_V` appears as min, typ, max or ± across controller records (a withstand rating belongs in `min`); `body_mm` is [D, E1, A] in the ST and MC34063 records but [L, W, H] along the lands elsewhere.
 - The ADI data sheets came from a mirror; confirm the revisions against analog.com.
