@@ -1,0 +1,322 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT3042EDD#PBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LT3042EDD: 200 mA ultralow-noise RF regulator, output 0-15 V set by one resistor at SET, input to 20 V, 0.8 uVrms noise, DFN-10 (DD), 3 x 3 mm; pin 11 is the thermal pad.",
+ "family": "LT3042",
+ "variants": [
+  {
+   "mpn": "LT3042EDD#PBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "LT3042EMSE#PBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/884a8fb67a4689f1cfb8b121a0c8de86.pdf?productCode=C461518",
+   "revision": "3042fb",
+   "retrieved": "2026-12-23",
+   "sha256": "c65c2b7406029d9b2f647145ea782ca056a717b414c2f37d9ccfbc0cd3e8a3e3",
+   "note": "copy of the maker's sheet kept by LCSC under C461518"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 20.0,
+   "cond": "range of the output tests; the minimum input at 200 mA is 1.78 V typ and 2 V max",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -22.0,
+   "max": 22.0,
+   "cond": "IN pin voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.0,
+   "max": 15.0,
+   "cond": "range of the set-current and offset tests",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "set_current_uA": {
+   "min": 98.0,
+   "typ": 100.0,
+   "max": 102.0,
+   "cond": "2 to 20 V in, 0 to 15 V out, 1 to 200 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "offset_mV": {
+   "min": -2.0,
+   "max": 2.0,
+   "cond": "VOUT - VSET, 2 to 20 V in, 0 to 15 V out, 1 to 200 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.0005,
+   "max": 0.003,
+   "cond": "offset voltage only, 2 to 20 V in, 1 mA; the set current adds 0.5 nA/V typ times R_SET",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.5025,
+   "max": 2.513,
+   "cond": "offset voltage only, 1 to 200 mA; the set current adds 3 nA typ times R_SET",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 mV; times 1/.199"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "typ": 0.27,
+   "max": 0.32,
+   "cond": "VIN 2 V, output at ground; 180 mA typ at 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "max": 0.01,
+   "cond": "needed for outputs below 1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, E and I grade",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "ceramic, ESR below 50 mohm and ESL below 2 nH",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.18,
+   "typ": 1.24,
+   "max": 1.32,
+   "cond": "EN/UV trip point, rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_hysteresis_mV": {
+   "typ": 170.0,
+   "cond": "EN/UV trip point",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.0,
+   "cond": "DFN-10 (DD), 3 x 3 mm; pin 11 is the thermal pad",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "DFN-10 (DD), 3 x 3 mm; pin 11 is the thermal pad",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1900.0,
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 95.0,
+   "typ": 117.0,
+   "cond": "200 mA, 2 V across the regulator, CSET 4.7 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     220.0
+    ],
+    [
+     0.15,
+     270.0
+    ],
+    [
+     0.2,
+     350.0
+    ]
+   ],
+   "cond": "0.05: typ 25 C, max over temperature; 0.15: 25 C; 0.2: 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     1e-05,
+     1900.0
+    ],
+    [
+     0.001,
+     2000.0
+    ],
+    [
+     0.05,
+     3200.0
+    ],
+    [
+     0.1,
+     4500.0
+    ],
+    [
+     0.2,
+     7600.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     3500.0
+    ],
+    [
+     0.05,
+     5000.0
+    ],
+    [
+     0.1,
+     7000.0
+    ],
+    [
+     0.2,
+     13000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     117.0
+    ],
+    [
+     10000.0,
+     91.0
+    ],
+    [
+     100000.0,
+     78.0
+    ],
+    [
+     1000000.0,
+     79.0
+    ],
+    [
+     10000000.0,
+     56.0
+    ]
+   ],
+   "cond": "120: 200 mA, 2 V across the regulator, CSET 4.7 uF; 10000: 200 mA, 2 V across the regulator, CSET 0.47 uF; 100000: 200 mA, 2 V across the regulator, CSET 0.47 uF; 1e+06: 200 mA, 2 V across the regulator, CSET 0.47 uF; 1e+07: 200 mA, 2 V across the regulator, CSET 0.47 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 100 uA*R_SET, R_SET from SET to ground",
+   "loc": "p. 3 SET pin current",
+   "check": "R_SET 33 kohm: 3.3 V (computed)"
+  }
+ },
+ "package": {
+  "name": "DFN-10 (DD), 3 x 3 mm; pin 11 is the thermal pad",
+  "pins": {
+   "1": "IN",
+   "2": "IN",
+   "3": "EN/UV",
+   "4": "PG",
+   "5": "ILIM",
+   "6": "PGFB",
+   "7": "SET",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

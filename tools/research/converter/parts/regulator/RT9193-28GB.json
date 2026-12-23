@@ -1,0 +1,217 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT9193-28GB",
+ "manufacturer": "Richtek Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "RT9193-28GB: 300 mA low-noise CMOS low-dropout regulator with enable and reference bypass, 2.8 V fixed output, 2.5-5.5 V input, 90 uA quiescent current, SOT-23-5.",
+ "family": "RT9193",
+ "variants": [
+  {
+   "mpn": "RT9193-15GB",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9193-18GB",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9193-25GB",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9193-28GB",
+   "note": "this record"
+  },
+  {
+   "mpn": "RT9193-30GB",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9193-33GB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/48528b639bd4406887c19b7ef6c39ed5.pdf?productCode=C15651",
+   "revision": "DS9193-16",
+   "retrieved": "2026-12-23",
+   "sha256": "bf255aae29036038330c5e17469577f7398d94e0e79d177b5ae68202d32dbf92",
+   "note": "copy of the maker's sheet kept by LCSC under C15651"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "1 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 4.941,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.3 %; times 10*V/(5.5-V-1)"
+  },
+  "load_regulation_mV_A": {
+   "max": 56.19,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.6 %; times 10*V/.299"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.36,
+   "typ": 0.4,
+   "cond": "load of 1 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT-23-5, single-layer JESD51-3 board",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 25.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "with more than 1 mohm of series resistance",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "10 mA, 1 uF; printed as a negative gain",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     10000.0,
+     50.0
+    ]
+   ],
+   "cond": "10 mA, 1 uF; printed as a negative gain",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The ordering information gives the pattern RT9193-<voltage>GB (G lead-free and halogen-free, B SOT-23-5) and does not list every part."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BP",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet specifies the dropout only for outputs above 2.8 V"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "given as a figure on p. 8 (allowed resistance against load current), not read; the text asks for more than 1 mohm"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the sheet specifies the dropout only for outputs above 2.8 V"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

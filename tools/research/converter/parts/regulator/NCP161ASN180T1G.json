@@ -1,0 +1,355 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP161ASN180T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP161ASN180T1G: 450 mA low-noise low-dropout regulator with enable and output discharge, 1.8 V fixed output, 1.9-5.5 V input, 98 dB ripple rejection at 1 kHz, SOT-23-5 (527AH).",
+ "family": "NCP161",
+ "variants": [
+  {
+   "mpn": "NCP161ASN180T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP161ASN280T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP161ASN300T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP161ASN330T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp161-d.pdf",
+   "revision": "May, 2024 - Rev. 20",
+   "retrieved": "2026-12-23",
+   "sha256": "50f5f27059c3f0f27bceae38c48af0de9e51b92e1eb7f865f06c5d243e8e7efb"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.9,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "VIN = VOUT + 1 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.45,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.36,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 90.0,
+   "max": 144.0,
+   "cond": "SOT-23-5, 1 to 450 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.005/0.008 %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.45,
+   "typ": 0.7,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.69,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 23.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 218.0,
+   "cond": "SOT-23-5, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 98.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 365.0,
+   "max": 480.0,
+   "cond": "SOT-23-5, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.45,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     91.0
+    ],
+    [
+     1000.0,
+     98.0
+    ],
+    [
+     10000.0,
+     82.0
+    ],
+    [
+     100000.0,
+     48.0
+    ]
+   ],
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     4.169e-06,
+     24.0
+    ],
+    [
+     0.0001468,
+     24.0
+    ],
+    [
+     0.0001471,
+     34.59
+    ],
+    [
+     0.0001489,
+     34.98
+    ],
+    [
+     0.00028,
+     37.39
+    ],
+    [
+     0.0002803,
+     46.32
+    ],
+    [
+     0.0002822,
+     46.51
+    ],
+    [
+     0.0004226,
+     46.83
+    ],
+    [
+     0.0004229,
+     54.28
+    ],
+    [
+     0.0004297,
+     55.26
+    ],
+    [
+     0.0005558,
+     57.07
+    ],
+    [
+     0.0005906,
+     63.11
+    ],
+    [
+     0.001357,
+     88.21
+    ],
+    [
+     0.005291,
+     161.9
+    ],
+    [
+     0.00781,
+     189.9
+    ],
+    [
+     0.01354,
+     225.5
+    ],
+    [
+     0.02596,
+     288.4
+    ],
+    [
+     0.03603,
+     327.0
+    ],
+    [
+     0.0711,
+     439.5
+    ],
+    [
+     0.08104,
+     460.7
+    ],
+    [
+     0.1059,
+     529.2
+    ],
+    [
+     0.1658,
+     665.3
+    ],
+    [
+     0.1849,
+     701.2
+    ],
+    [
+     0.2246,
+     788.4
+    ],
+    [
+     0.2309,
+     796.7
+    ],
+    [
+     0.2459,
+     832.9
+    ],
+    [
+     0.286,
+     908.5
+    ],
+    [
+     0.3104,
+     963.9
+    ],
+    [
+     0.3312,
+     1002.0
+    ],
+    [
+     0.416,
+     1183.0
+    ],
+    [
+     0.446,
+     1255.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Fig. 15 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (527AH)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the table gives one load current; the figures on p. 7 (288 and 153 mV at 450 mA) match the chip-scale package, not the SOT-23-5"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

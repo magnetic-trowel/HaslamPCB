@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP1117E25G-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP1117E25G-13: 1 A bipolar low-dropout regulator, 1.3 V dropout, 2.5 V fixed output, 18 V input; not recommended for new designs, SOT-223.",
+ "family": "AP1117",
+ "variants": [
+  {
+   "mpn": "AP1117E15G-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP1117E18G-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP1117E25G-13",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP1117E33G-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP1117E50G-13",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/971401e27bb4ca3e780fd32d8095cea3.pdf?productCode=C108785",
+   "revision": "DS31009 Rev. 24 - 3",
+   "retrieved": "2026-12-23",
+   "sha256": "102b3e3e42ab8cd5fe8ee89420706a2b33d8a0093358945b8fc68459929c90b2",
+   "note": "copy of the maker's sheet kept by LCSC under C108785"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 18.0,
+   "cond": "absolute maximum; the output limits are tested to 12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.625,
+   "cond": "10 mA, VIN from VOUT + 1.5 V to 12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/(12-V-1.5)"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "AP1117; the AP1117I starts at -40 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 107.0,
+   "cond": "SOT-223, 5 x 5 mm of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223, thermal tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 150.0,
+   "max": 500.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "minimum load for regulation, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "10 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "0 to 1 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1300.0,
+   "max": 1400.0,
+   "cond": "output 1 % low, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "1 A, VIN = VOUT + 3 V, 25 uF tantalum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 180.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.8,
+     1200.0
+    ],
+    [
+     1.0,
+     1300.0
+    ]
+   ],
+   "cond": "output 1 % low, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.8,
+     1300.0
+    ],
+    [
+     1.0,
+     1400.0
+    ]
+   ],
+   "cond": "output 1 % low, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives no ground current; its \"quiescent current\" is the minimum load, iout_min_mA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "printed as \"1. 1\" A minimum at 5 V across the part (p. 4)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

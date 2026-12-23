@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2202K-3.0TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2202K-3.0TRG1: 150 mA bipolar low-dropout regulator with enable and reference bypass, 3 V fixed output, 2.5-13.2 V input, 95 uA ground current, SOT-23-5.",
+ "family": "AP2202",
+ "variants": [
+  {
+   "mpn": "AP2202K-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2202K-2.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2202K-3.0TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2202K-3.3TRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ab34f372137bb2576b23eb888a6895b.pdf?productCode=C150442",
+   "revision": "DS38214 Rev. 6 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "ac902c499d16dc6193d84946d623a2e1aaad52b8115ed0377b7c19d459976bd3",
+   "note": "copy of the maker's sheet kept by LCSC under C150442"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 13.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "up to 150 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SOT-23-5, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 63.4,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 16 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "without a bypass capacitor; 2.2 uF with 100 pF at BYP",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "TJ -40 to 125 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2%,+2% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1087,
+   "max": 1.522,
+   "cond": "VIN 4 to 13.2 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/14 mV; times 1/(13.2-4)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 6.671,
+   "max": 100.1,
+   "cond": "0.1 to 150 mA, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/15 mV; times 1/.1499"
+  },
+  "short_circuit_A": {
+   "typ": 0.32,
+   "max": 0.55,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 165.0,
+   "max": 350.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 95.0,
+   "max": 150.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "0.1 mA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     15.0
+    ],
+    [
+     0.05,
+     110.0
+    ],
+    [
+     0.1,
+     140.0
+    ],
+    [
+     0.15,
+     165.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     70.0
+    ],
+    [
+     0.05,
+     230.0
+    ],
+    [
+     0.1,
+     300.0
+    ],
+    [
+     0.15,
+     350.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     95.0
+    ],
+    [
+     0.0001,
+     98.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.1,
+     600.0
+    ],
+    [
+     0.15,
+     1300.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     150.0
+    ],
+    [
+     0.0001,
+     160.0
+    ],
+    [
+     0.05,
+     800.0
+    ],
+    [
+     0.1,
+     1500.0
+    ],
+    [
+     0.15,
+     2500.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "given as figures on p. 19 (stable range against output current), not read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

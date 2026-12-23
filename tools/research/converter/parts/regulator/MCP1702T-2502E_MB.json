@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1702T-2502E/MB",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MCP1702T-2502E: 250 mA CMOS low-dropout regulator, 2.5 V fixed output, 2.7-13.2 V input, 2 uA quiescent current, SOT-89.",
+ "family": "MCP1702",
+ "variants": [
+  {
+   "mpn": "MCP1702T-1202E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-1502E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-1802E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-2502E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-2802E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-3002E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-3302E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-4002E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-5002E/CB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-1202E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-1502E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-1802E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-2502E/MB",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP1702T-2802E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-3002E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-3302E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-4002E/MB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1702T-5002E/MB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/efbae1483f6d432a9db3d79b1e8df872.pdf?productCode=C33844",
+   "revision": "DS22008E",
+   "retrieved": "2026-12-23",
+   "sha256": "eebbb32821ad97abd2476a321cae17d405442889940d2c70bd159563c4772ea9",
+   "note": "copy of the maker's sheet kept by LCSC under C33844"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 13.2,
+   "cond": "input operating voltage; at least the output maximum plus the dropout maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 14.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "100 uA, 25 C; 3 % over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.0% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 2.5,
+   "max": 7.5,
+   "cond": "VIN from its minimum to 13.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.3 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "no load, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.4,
+   "cond": "average current 10 ms after the short",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 22.0,
+   "cond": "stable with",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 153.3,
+   "cond": "SOT-89, 4-layer board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 100.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "iout_max_A": {
+   "min": 0.25,
+   "cond": "VOUT of 2.5 V or more",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 100.4,
+   "max": 251.0,
+   "cond": "1 to 250 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.0/2.5 %; times 10*V/.249"
+  },
+  "psrr_dB": {
+   "typ": 44.0,
+   "cond": "VOUT 1.2 V, 50 mA, no input capacitor",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 750.0,
+   "max": 1100.0,
+   "cond": "output 2 % low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.25,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "Package suffix: CB SOT-23A, MB SOT-89. The part number is built from the ordering table; the sheet prints only examples."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

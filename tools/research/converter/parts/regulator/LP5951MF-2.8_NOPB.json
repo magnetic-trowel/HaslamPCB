@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5951MF-2.8/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP5951MF-2.8: 150 mA CMOS low-dropout regulator with enable, 2.8 V fixed output, 1.8-5.5 V input, 29 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "LP5951",
+ "variants": [
+  {
+   "mpn": "LP5951MF-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5951MF-2.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5951MF-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5951MF-2.8/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP5951MF-3.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5951MF-3.3/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5951.pdf",
+   "revision": "SNVS345G - JUNE 2006 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "a6d29ed11a16f367be2353f4ac8808283b29431f1e0435a8e4160fd7c95ddd5e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.702,
+   "typ": 2.8,
+   "max": 2.898,
+   "cond": "1 mA, TJ -30 to 125 C; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -3.5%,+3.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 2.8,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 280.0,
+   "cond": "1 to 150 mA; printed with a minus sign",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/mA; times 10000*V"
+  },
+  "short_circuit_A": {
+   "min": 0.15,
+   "typ": 0.4,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 195.6,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 108.3,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 47.0,
+   "cond": "real minimum, with tolerance, temperature and bias",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 3.0,
+   "max": 300.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 29.0,
+   "max": 55.0,
+   "cond": "VEN 0.9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 250.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     29.0
+    ],
+    [
+     0.15,
+     33.0
+    ]
+   ],
+   "cond": "VEN 0.9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.15,
+     70.0
+    ]
+   ],
+   "cond": "VEN 0.9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     60.0
+    ],
+    [
+     1000.0,
+     60.0
+    ],
+    [
+     10000.0,
+     50.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the current into a short, short_circuit_A"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the table gives one load current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

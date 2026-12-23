@@ -6,9 +6,11 @@
 
 CENSUS.jsonl comes from tools/research/physics/corpus_part_census.py. A part counts once per project
 (repository), so forks of a file or revisions in one repository do not multiply it. Values are free text,
-compared as letters and digits only. A name is matched to a record in one of two ways:
+compared as letters and digits only. A name is matched to a record in one of three ways:
 
 - exact: the name starts with the record's stem (the MPN without packing codes), and no digit follows;
+- family, by a library symbol's own name: KiCad calls the NCP1117ST33T3G `NCP1117-3.3_SOT223`; SYMBOL lists
+  the spellings that are not the start of any MPN;
 - family: the record's stem starts with the name, which must itself look like a part number (`1N4007` for
   1N4007G, `SI2302` for Si2302DDS). The board did not say which variant it uses, so this is weaker.
 
@@ -68,12 +70,23 @@ def joined(name,mpn):
     return bool(m) and not mpn[m.end():][:1].isalnum()
 
 
+# symbol names of the KiCad libraries, in plain() form, and the start of the MPNs they stand for
+SYMBOL = [(re.compile(a),b) for a,b in (
+    (r'NCP1117(\d\d)SOT223',r'NCP1117ST\1'),(r'AP1117(\d\d)(SOT223)?',r'AP1117E\1'),(r'LM78(\d\d)TO220',r'LM78\1CT'),(r'XC6206PXXXMR',r'XC6206P'),
+    (r'AP2112(\d\d)',r'AP2112K\1'),(r'MCP1700(\d{4}E)SOT23',r'MCP1700T\1'),(r'MCP1702(\d{4}E)SOT23',r'MCP1702T\1'),
+    (r'(MCP7383[12])(\d)(OT|MC)?',r'\1T\2'),(r'L78L(\d\d)SOT89',r'L78L\1'))]
+
+
 def matches(name,records):
     """[(mpn, how)] of the records a plain name stands for; exact ones alone when there are any."""
     n = name.lstrip('#')
     exact = [m for s,m in records if len(s)>3 and n.startswith(s) and not n[len(s):][:1].isdigit() and (m not in BIPOLAR or SAME.match(n[len(s):]))]
     if exact:
         return [(m,'exact') for m in exact]
+    for pattern,start in SYMBOL:
+        t = pattern.fullmatch(n)
+        if t:
+            return [(m,'family') for s,m in records if s.startswith(t.expand(start))]
     return [(m,'family') for s,m in records if len(n)>3 and PARTLIKE.fullmatch(n) and s.startswith(n) and not (n[-1].isdigit() and s[len(n):][:1].isdigit() and not joined(n,m))]
 
 
