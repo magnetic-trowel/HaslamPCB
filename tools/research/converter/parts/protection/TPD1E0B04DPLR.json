@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD1E0B04DPLR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD1E0B04DPLR: one-line 0.13 pF bidirectional ESD protector in 0201; stand-off 3.6 V, clamps at 19 V typical at 16 A (100 ns transmission line pulse), 0.13 pF.",
+ "family": "TI SLVSDG9C",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd1e0b04.pdf",
+   "revision": "SLVSDG9C, March 2016, revised June 2025",
+   "retrieved": "2026-12-23",
+   "sha256": "efcfe1e14d1a95567cd3097cd412125cca95ffec3dc2000eba6bfd0316b566a3"
+  }
+ ],
+ "package": {
+  "name": "X2SON-2 (DPL)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "loc": "package table; no land pattern taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.6,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 6.7,
+   "cond": "the highest voltage before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "min": 5.0,
+   "typ": 5.7,
+   "max": 6.5,
+   "cond": "1 mA, after the snapback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.01,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.13,
+   "max": 0.15,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 582.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "ipp_A": {
+   "max": 1.7,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 15.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 7.2,
+   "cond": "1 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 10.1,
+   "cond": "5 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 19.0,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.2
+    ],
+    [
+     5.0,
+     10.1
+    ],
+    [
+     16.0,
+     19.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "VBR is defined as the voltage before the snapback, without a current."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figures 5-7 and 5-9 draw it for four temperatures; not taken over."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Package table; no land pattern taken over."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to VHOLD once it triggers: do not put it on a line held above 5 V."
+ ]
+}

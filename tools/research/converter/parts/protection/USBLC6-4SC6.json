@@ -1,0 +1,494 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USBLC6-4SC6",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "USBLC6-4SC6: four-line USB 2.0 ESD protector with supply clamp; stand-off 5.25 V, clamps at 17 V max at 5 A (8/20 us pulse), 3 pF.",
+ "family": "ST DocID11068 Rev 7",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/usblc6-4.pdf",
+   "revision": "DocID11068 Rev 7",
+   "retrieved": "2026-12-23",
+   "sha256": "433df99613e2506e2b31cf55857d577c5b757e4cebaaf6b45f799bd92e1ea1e2"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6L (ST)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "loc": "package drawing; the footprint was not taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VBUS",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.25,
+   "cond": "leakage test voltage, VBUS or I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 10.0,
+   "cond": "VBUS to GND, 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 0.15,
+   "cond": "5.25 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.86,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 3.0,
+   "max": 4.0,
+   "cond": "I/O to GND, 1.65 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 1.65,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 1.85,
+   "max": 2.7,
+   "cond": "I/O to I/O, 1.65 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "typ": 130.0,
+   "cond": "8/20 us, typical",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 12.0,
+   "cond": "1 A, 8/20 us pulse, any I/O pin to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.0,
+   "cond": "8/20 us pulse, any I/O pin to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "model_low_bv_V": {
+   "typ": 50,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_low_rs_ohm": {
+   "typ": 0.38,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_low_cjo_pF": {
+   "typ": 2.4,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_high_bv_V": {
+   "typ": 50,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_high_rs_ohm": {
+   "typ": 0.63,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_high_cjo_pF": {
+   "typ": 2.4,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_zener_bv_V": {
+   "typ": 7.3,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_zener_rs_ohm": {
+   "typ": 0.42,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_zener_cjo_pF": {
+   "typ": 20,
+   "cond": "SPICE model parameter",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_l_io_nH": {
+   "typ": 0.71,
+   "cond": "SPICE model, lead inductance",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_l_gnd_nH": {
+   "typ": 0.43,
+   "cond": "SPICE model, lead inductance",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  },
+  "model_cj_pF": {
+   "typ": 4.54,
+   "cond": "line to GND, 0 V, supply pin open; from the printed CJ0 values",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     12.0
+    ],
+    [
+     5.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, any I/O pin to GND, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     4.118
+    ],
+    [
+     0.09781,
+     3.964
+    ],
+    [
+     0.3008,
+     3.725
+    ],
+    [
+     0.4486,
+     3.595
+    ],
+    [
+     0.6023,
+     3.487
+    ],
+    [
+     1.002,
+     3.285
+    ],
+    [
+     1.149,
+     3.226
+    ],
+    [
+     1.5,
+     3.119
+    ],
+    [
+     1.648,
+     3.096
+    ],
+    [
+     1.851,
+     3.035
+    ],
+    [
+     2.251,
+     2.964
+    ],
+    [
+     2.349,
+     2.964
+    ],
+    [
+     2.447,
+     2.939
+    ],
+    [
+     2.749,
+     2.905
+    ],
+    [
+     3.149,
+     2.88
+    ],
+    [
+     3.597,
+     2.88
+    ],
+    [
+     3.752,
+     2.905
+    ],
+    [
+     3.8,
+     2.88
+    ],
+    [
+     4.999,
+     2.88
+    ]
+   ],
+   "cond": "I/O to GND, 1 MHz, 30 mV rms, supply open, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  },
+  "cj_line_line_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_line_line_pF",
+   "points": [
+    [
+     0.0,
+     2.095
+    ],
+    [
+     0.04854,
+     2.083
+    ],
+    [
+     0.09781,
+     2.095
+    ],
+    [
+     0.3993,
+     2.083
+    ],
+    [
+     0.897,
+     1.951
+    ],
+    [
+     1.549,
+     1.858
+    ],
+    [
+     2.202,
+     1.797
+    ],
+    [
+     2.65,
+     1.774
+    ],
+    [
+     2.847,
+     1.749
+    ],
+    [
+     3.8,
+     1.715
+    ],
+    [
+     3.849,
+     1.702
+    ],
+    [
+     4.999,
+     1.679
+    ]
+   ],
+   "cond": "I/O to I/O, 1 MHz, 30 mV rms, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  },
+  "vclamp_vs_ipp_model": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     8.501
+    ],
+    [
+     0.5,
+     9.114
+    ],
+    [
+     1,
+     9.771
+    ],
+    [
+     2,
+     11.03
+    ],
+    [
+     3,
+     12.26
+    ],
+    [
+     5,
+     14.7
+    ]
+   ],
+   "cond": "line to GND, 27 C, lead inductance left out",
+   "method": "model",
+   "src": "ds",
+   "loc": "p. 9 SPICE parameters"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.st.com/resource/en/datasheet/usblc6-4.pdf",
+   "note": "network and parameters printed on p. 9 of the data sheet; key values in params model_*, clamping voltage in vclamp_vs_ipp_model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating: clamping is specified up to 5 A (8/20 us)."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "The text assumes 0.5 ohm for the steering diode in its calculation example; not specified."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Package drawing; the footprint was not taken over."
+  }
+ ],
+ "notes": [
+  "The sheet prints a SPICE model (network and parameters). It clamps at 14.7 V at 5 A."
+ ]
+}

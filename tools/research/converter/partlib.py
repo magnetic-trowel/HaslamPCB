@@ -18,8 +18,8 @@ import sys
 
 SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'parts'
-CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','diode')
-UNITS = {'V','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
+CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','protection','diode')
+UNITS = {'V','kV','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
          'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A'}
@@ -33,12 +33,17 @@ SOURCE_KINDS = {'datasheet','model','web','characterization','application-note',
 DISTRIBUTORS = {'JLCPCB','LCSC','other'}
 STOCK_LIBRARIES = {'basic','preferred','extended','none'}
 TOP = {'schema','mpn','manufacturer','class','polarity','status','summary','family','variants','sources','package',
-       'params','curves','loss_model','equations','models','gaps','notes','stock'}
+       'params','curves','loss_model','equations','models','gaps','notes','stock','topology'}
 # MOSFET channel type, or N for an NPN and P for a PNP transistor. Every other number of these classes is a
 # magnitude: a P-channel record stores VDS, VGS, ID, threshold and charge as positive values, a PNP record its
 # VCE, VBE and IC, and `polarity` alone carries the sign.
 POLARITIES = ('N','P')
 MAGNITUDES = ('vds_max_','vgs_th_','rds_on_','qg_','qgs_','qgd_','qoss_','qrr_','body_diode_vf_','ciss_','coss_','crss_')
+# What a protection record's `topology.elements` may hold, each [kind, pin, pin]:
+#   avalanche      [cathode, anode]  clamps when the cathode is positive, conducts forward otherwise
+#   bidirectional  [pin, pin]        clamps both ways
+#   steering       [anode, cathode]  low-capacitance diode from ground to a line or from a line to the rail
+ELEMENTS = ('avalanche','bidirectional','steering')
 # Facts the converter and buck models consume. Each must be present or be named in
 # a gap with a reason. Keys are param names, curve names, 'loss_model' or 'equations.<name>'.
 REQUIRED = {
@@ -63,6 +68,10 @@ REQUIRED = {
     'bjt': ['vceo_max_V','vebo_max_V','ic_max_A','pd_W','hfe_ratio','hfe_at_A','vce_sat_V','vce_sat_at_A','vce_sat_beta_ratio',
             'vbe_on_V','ft_MHz','cob_pF','cib_pF','storage_time_ns','fall_time_ns','tj_max_C','theta_ja_K_W',
             'hfe_vs_ic','vce_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb'],
+    # An ESD or surge protector: TVS diode, diode array. vbr_V holds at vbr_at_mA and vclamp_V at vclamp_at_A, both between a
+    # line and the reference pin named in the record's `topology`; the pulse shape is in cond.
+    'protection': ['vrwm_V','vbr_V','vbr_at_mA','ir_uA','vclamp_V','vclamp_at_A','ipp_A','ppk_W','rdyn_ohm','cj_pF',
+                   'esd_contact_kV','tj_max_C','vclamp_vs_ipp','cj_vs_vr'],
     'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
               'vf_vs_if','ir_vs_vr','cj_vs_vr'],
 }
@@ -123,6 +132,22 @@ def check(record,path=None):
                 need(signless([v for q in c['points'] if isinstance(q,list) for v in q if number(v)]),f'curves.{k}: transistor values are magnitudes')
     else:
         need('polarity' not in record,'polarity belongs to the mosfet and bjt classes')
+    if kind=='protection':
+        top = record.get('topology')
+        pins = (record.get('package') or {}).get('pins') or {}
+        good = isinstance(top,dict) and set(top)<={'elements','lines','reference','supply'}
+        need(good,'topology: {elements, lines, reference, supply}')
+        if good:
+            rows = top.get('elements')
+            need(isinstance(rows,list) and rows and all(isinstance(e,list) and len(e)==3 and e[0] in ELEMENTS and
+                 e[1] in pins and e[2] in pins and e[1]!=e[2] for e in rows),
+                 'topology.elements rows [kind, pin, pin], kind one of '+', '.join(ELEMENTS))
+            need(isinstance(top.get('lines'),list) and top['lines'] and all(x in pins for x in top['lines']),'topology.lines: pins')
+            need(top.get('reference') in pins and top.get('supply',top.get('reference')) in pins,'topology.reference and supply: pins')
+            if isinstance(rows,list) and any(e[0]=='steering' for e in rows if isinstance(e,list) and e):
+                need('supply' in top,'topology.supply: the pin the steering diodes conduct to')
+    else:
+        need('topology' not in record,'topology belongs to the protection class')
     need(record.get('status')=='research record','status must be "research record"')
     if path is not None and isinstance(record.get('mpn'),str):
         need(Path(path).name==filename(record['mpn']),'file name must be '+filename(record['mpn']))
@@ -299,6 +324,8 @@ INDEX_COLUMNS = {
                ('Qg nC','qg_nC'),('Qgd nC','qgd_nC'),('Qoss nC','qoss_nC'),('Qrr nC','qrr_nC')],
     'bjt': [('type','polarity'),('VCEO V','vceo_max_V'),('IC A','ic_max_A'),('hFE','hfe_ratio'),('at A','hfe_at_A'),
             ('VCE(sat) V','vce_sat_V'),('at A','vce_sat_at_A'),('fT MHz','ft_MHz'),('Cob pF','cob_pF')],
+    'protection': [('VRWM V','vrwm_V'),('VBR V','vbr_V'),('VCL V','vclamp_V'),('at A','vclamp_at_A'),('IPP A','ipp_A'),
+                   ('PPK W','ppk_W'),('C pF','cj_pF'),('ESD kV','esd_contact_kV')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
 
@@ -332,7 +359,7 @@ INDEX_HEAD = """<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 # Converter parts index: every research record with its key ratings and JLCPCB tier
 
 Scope: one row per record in `tools/research/converter/parts/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema, methods, checks and disagreements -> [converter-parts-library](converter-parts-library.md); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, TVS diode list, ESD protection list, Schottky diode list
 
 - Regenerate from `tools/research/converter`: `python partlib.py --index > ../../../docs/research/physics/converter-parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
@@ -358,7 +385,7 @@ def index(recs):
         if not rows:
             continue
         cols = INDEX_COLUMNS[kind]
-        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor').get(kind,kind.capitalize())}s ({len(rows)})",'',
+        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor',protection='ESD and surge protector').get(kind,kind.capitalize())}s ({len(rows)})",'',
                 '| MPN | Maker | Package | '+('type | ' if kind=='controller' else '')+' | '.join(c for c,_ in cols)+
                 ' | JLC | req | models |',
                 '|'+'---|'*(len(cols)+6+(kind=='controller'))]

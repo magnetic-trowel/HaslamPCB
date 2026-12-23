@@ -48,7 +48,7 @@ def stem(mpn):
     """The MPN without what a design usually leaves off: packing, finish and reel codes."""
     s = re.split(r'[,/#]',mpn)[0]
     s = re.sub(r'-(7|13|7-F|13-F|T1-GE3|LF-Z|Z|G1|E3|M3|E2|TR|T|E3-08)$','',s)
-    s = re.sub(r'(TRPBF|NT1G|T1G|T3G|NTAG|LT1G|XNR|ATMA1|DDAR|DDCR|DRLR|DGKR|DSJR|DRVR|RNRR|RHLR|DSCR|RNMR|RWUR|RNWR|DBVR|PWPR|RGTR|DSGR|DGQR|DLAR|ARNSR|NXR|ADR2G|DR|KTR|AKTR|AKTTR)$','',s)
+    s = re.sub(r'(TRPBF|NT1G|T1G|T3G|NTAG|LT1G|XNR|ATMA1|DDAR|DDCR|DRLR|DGKR|DSJR|DRVR|RNRR|RHLR|DSCR|RNMR|RWUR|RNWR|DBVR|PWPR|RGTR|DSGR|DGQR|DLAR|ARNSR|NXR|DQAR|DRTR|DPYR|DPLR|DYAR|DBZR|DCKR|DRYR|RVZR|MR6T1G|HMR6T1G|UPXV6T1G|MUTAG|ST5G|ADR2G|DR|KTR|AKTR|AKTTR)$','',s)
     s = re.sub(r'(TRG1|PDBVR|DCYR|(?<=\d)TR|(?<=\d)YM5(-TR)?|MR-G|M5G-N|ACPK|(?<=[A-Z]{2}\d{4}-\d\d)G(J5|B))$','',s)
     s = re.sub(r'^(LM1117|LP5907)(MPX|MFX)',r'\1',s)      # TI puts the package before the voltage
     return plain(s)
@@ -95,7 +95,9 @@ def main(argv=None):
                 sized[f"{farads(f'{c*1e6:.0f}pF')} {size[1]}"].append(r['mpn'])
         if r['class']=='bjt':
             BIPOLAR.add(r['mpn'])
-        stems[{'controller':'chip','regulator':'chip','bjt':'mosfet'}.get(r['class'],r['class'])].append((stem(r['mpn']),r['mpn']))
+        # designers draw a protector as a diode (D) or as a chip (U)
+        for kind in {'controller':['chip'],'regulator':['chip'],'bjt':['mosfet'],'protection':['diode','chip']}.get(r['class'],[r['class']]):
+            stems[kind].append((stem(r['mpn']),r['mpn']))
     projects,boards = defaultdict(set),defaultdict(set)
     names = defaultdict(lambda:defaultdict(int))
     for line in a.census.open():

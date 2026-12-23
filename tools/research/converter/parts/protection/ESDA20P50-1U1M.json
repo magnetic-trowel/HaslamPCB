@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDA20P50-1U1M",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDA20P50-1U1M: 18.0 V 40 A unidirectional TVS diode; stand-off 18 V, clamps at 27.5 V typical at 40 A (8/20 us pulse), 240 pF.",
+ "family": "ST DS14419 - Rev 4",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/esda25p35-1u1m.pdf",
+   "revision": "DS14419 - Rev 4",
+   "retrieved": "2026-12-23",
+   "sha256": "ea57a4d81bb8cf98a3eb3d0f08a345d23e0b749bc6281d482509daad4111016a"
+  }
+ ],
+ "package": {
+  "name": "QFN-2L 1.6 x 1.0 (ST)",
+  "body_mm": [
+   1.6,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.625,
+    0,
+    0.55,
+    0.8
+   ],
+   [
+    2,
+    0.625,
+    0,
+    0.55,
+    0.8
+   ]
+  ],
+  "loc": "p. 10 Figure 14: pads 0.55 x 0.80 mm, gap 0.70, 1.80 mm over both; body nominal",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 18.5,
+   "typ": 19.5,
+   "max": 20.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.05,
+   "cond": "18.0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.75,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 40.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.2,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 240.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 27.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "max": 31.0
+  },
+  "vclamp_at_A": {
+   "typ": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     19.5
+    ],
+    [
+     40.0,
+     27.5
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is VBR at 1 mA",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "Given for the series only, 700 to 1400 W (8/20 us); Figures 2 and 3 show each type."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}
