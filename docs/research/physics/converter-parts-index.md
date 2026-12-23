@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (117)
+### Controllers (120)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -98,13 +98,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
 | `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
+| `LM5164DDAR` | Texas Instruments | DDA0008B | sync buck | 6/–/100 | ≤1000 | 1.25/1.5/1.75 | 1.181/1.2/1.218 | 50 |  | 10/10 | 2 |
 | `LMR14030SDDAR` | Texas Instruments | DDA0008B | async buck | 4/–/40 | 400/500/600 | 4.4/5.5/6.6 | 0.735/0.75/0.765 | 75 | extended C182078 | 10/10 | 1 |
 | `LMR33630ADDAR` | Texas Instruments | DDA0008B / DDA0008J | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/75/108 | extended C841384 | 10/10 | 1 |
+| `LMR36015ARNXR` | Texas Instruments | RNX0012 | sync buck | 4.2/–/60 | 340/400/460 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 3 |
 | `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
 | `TPS5430DDAR` | Texas Instruments | DDA0008B | async buck | 5.5/–/36 | 400/500/600 | 4/5/6 | 1.196/1.221/1.245 | –/150/200 | basic C9864 | 10/10 | 1 |
 | `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
+| `TPS54360BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 4.5/5.5/6.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 3 |
 | `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |

@@ -21,7 +21,10 @@ NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+]?\d+)?|[-–−]?\.\d+')
 
 
 def _paths(svg):
-    """Stroked paths in page points: (group, colour, width, [polyline])."""
+    """Stroked paths in page points: (group, colour, width, [polyline]).
+
+    The group is the origin of the path's transform: one figure keeps its origin,
+    while grid and traces may be drawn under different scales."""
     body = re.sub(r'<defs>.*?</defs>','',svg,flags=re.S)
     for tag in re.findall(r'<path\b[^>]*>',body,re.S):
         style = dict(re.findall(r'([\w-]+)\s*:\s*([^;"]+)',' '.join(re.findall(r'style="([^"]*)"',tag))))
@@ -66,7 +69,7 @@ def _paths(svg):
             lines.append(cur)
         pts = [[(a*x+c*y+e,b*x+d*y+f) for x,y in l] for l in lines]
         if pts:
-            yield m[1] if m else '',style['stroke'].strip(),float(style.get('stroke-width','1'))*math.sqrt(abs(a*d-b*c)),pts
+            yield (round(e,1),round(f,1)),style['stroke'].strip(),float(style.get('stroke-width','1'))*math.sqrt(abs(a*d-b*c)),pts
 
 
 def _words(pdf,page):
@@ -82,6 +85,41 @@ def _straight(l):
         return 'h'
     if max(xs)-min(xs)<0.05 and max(ys)-min(ys)>1:
         return 'v'
+
+
+def _thin(l):
+    """A line drawn as a thin closed box, as its centre line; anything else unchanged."""
+    if len(l)!=5 or l[0]!=l[-1]:
+        return l
+    (x0,x1),(y0,y1) = ((min(v),max(v)) for v in zip(*l))
+    if y1-y0<1.2 and x1-x0>8*(y1-y0):
+        return [(x0,(y0+y1)/2),(x1,(y0+y1)/2)]
+    if x1-x0<1.2 and y1-y0>8*(x1-x0):
+        return [((x0+x1)/2,y0),((x0+x1)/2,y1)]
+    return l
+
+
+def _centre(l):
+    """The centre line of a curve drawn as the outline of its stroke (out along one
+    edge, back along the other); any other polyline unchanged."""
+    if len(l)<20 or l[0]!=l[-1]:
+        return l
+    x = [p[0] for p in l]
+    lo,hi = x.index(min(x)),x.index(max(x))
+    ring = l[:-1]
+    n = len(ring)
+    walk = lambda a,b:[ring[(a+k)%n] for k in range((b-a)%n+1)]
+    sides = [sorted(walk(lo%n,hi%n)),sorted(walk(hi%n,lo%n))]
+    xs = sorted({round(p[0],2) for p in sides[0]+sides[1]})
+    def at(side,v):
+        k = next((k for k,p in enumerate(side) if p[0]>=v),len(side)-1)
+        (a,b),(c,d) = side[max(k-1,0)],side[k]
+        return d if c==a else b+(d-b)*min(1,max(0,(v-a)/(c-a)))
+    both = [(v,at(sides[0],v),at(sides[1],v)) for v in xs]
+    gaps = sorted(abs(p-q) for _,p,q in both)
+    if gaps[len(gaps)//2]>2.5:
+        return l                # a real closed shape, not a stroke
+    return [(v,(p+q)/2) for v,p,q in both]
 
 
 def _axis(labels,grid,lo,hi):
@@ -133,7 +171,7 @@ def figures(pdf,page):
     words = list(_words(pdf,page))
     groups = defaultdict(list)
     for g,col,w,ls in _paths(svg):
-        groups[g].extend((col,w,l) for l in ls)
+        groups[g].extend((col,w,_thin(l)) for l in ls)
     out = []
     for g,items in groups.items():
         hs = [l for _,_,l in items if _straight(l)=='h']
@@ -151,9 +189,9 @@ def figures(pdf,page):
             continue
         gx = sorted({round(l[0][0],2) for l in vs if abs(l[-1][1]-l[0][1])>0.3*height}|{x0,x1})
         gy = sorted({round(l[0][1],2) for l in hs if abs(l[-1][0]-l[0][0])>0.3*width}|{y0,y1})
-        val = lambda t:float(t.replace('–','-').replace('−','-'))
-        lx = [(x,val(t)) for x,y,t,_,_ in words if NUM.fullmatch(t) and x0-6<x<x1+6 and y1<y<y1+12]
-        ly = [(y,val(t)) for x,y,t,_,r in words if NUM.fullmatch(t) and y0-6<y<y1+6 and x0-26<x and r<x0+1]
+        val = lambda t:float(t.rstrip('%').replace('–','-').replace('−','-'))
+        lx = [(x,val(t)) for x,y,t,_,_ in words if NUM.fullmatch(t.rstrip('%')) and x0-6<x<x1+6 and y1<y<y1+12]
+        ly = [(y,val(t)) for x,y,t,_,r in words if NUM.fullmatch(t.rstrip('%')) and y0-6<y<y1+6 and x0-26<x and r<x0+1]
         title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
         fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])
         ax,ay = _axis(lx,gx,x0,x1),_axis(ly,gy,y0,y1)
@@ -175,6 +213,9 @@ def figures(pdf,page):
                     continue
             if max(p[0] for p in l)-min(p[0] for p in l)<0.03*(x1-x0) and max(p[1] for p in l)-min(p[1] for p in l)<0.03*(y1-y0):
                 continue
+            if len(l)==5 and l[0]==l[-1] and all(abs(a[0]-b[0])<0.05 or abs(a[1]-b[1])<0.05 for a,b in zip(l,l[1:])):
+                continue        # the frame or a legend box
+            l = _centre(l)
             eps = 0.3
             pts = [(ax[0](x),ay[0](y)) for x,y in l if x0-eps<=x<=x1+eps and y0-eps<=y<=y1+eps]
             if len(pts)>2:

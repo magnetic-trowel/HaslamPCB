@@ -6,7 +6,7 @@ Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`
 Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
-- Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values) and five TI NexFETs from 30 to 100 V.
+- Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values) five TI NexFETs from 30 to 100 V, and three TI bucks for 60 to 100 V inputs (`LM5164DDAR`, `LMR36015ARNXR`, `TPS54360BDDAR`).
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -98,6 +98,10 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - Data-sheet errors that change a design number (details in each record's `notes`): `TPS63060DSCR` Eq. 1 (boost duty) is wrong; `TPS61230ARNSR` Table 4 swaps R1 and R2; `TPS61178RNWR`'s slope-compensation equation is under-scaled; `L7987TR`'s RILIM equation, table and Fig. 9 disagree; `LTC3115EDHD-1#TRPBF` gives Burst Mode current as 30 µA (p. 1) and 50 µA (table); `LT3757IMSE#PBF` publishes only an RT table (the record's fit is within −4.7/+2.9 %). `RT6253BHGJ6F` (VFB 765 mV) shares its data sheet with a SOT-563 version at 807 mV.
 - Vendor models differ from the electrical tables: `TPS63802DLAR` current limit 4.5 A (model) against 5 A; the `LM5146RGYR` model is the -Q1 model (PGOOD 0.852/0.748 V against 0.864/0.736 V, drivers 1.42/0.85 Ω against 1.5/0.9 Ω); `TPS40210DGQR` model gate driver 5 Ω.
 
+- `LM5164DDAR` is a constant-on-time part: it needs at least 20 mV of in-phase ripple at FB, so a simulation with ideal ceramic outputs and no ripple-injection network bursts as the real part would. Its BST capacitor is 2.2 nF (2.5 nF maximum).
+- The TI PSpice models found for `LM5164DDAR` and `TPS54360BDDAR` are for the LM5164-Q1 and the TPS54360 (not B). Their constants were read and compared with the tables (`model_*` parameters); neither model was run. The LM5164-Q1 model ties GND to node 0, so it cannot simulate an inverting converter.
+- `TPS54360BDDAR` efficiency is recorded from both the linear and the light-load plots; read independently, they agree within 0.4 points from 0.2 to 0.95 A.
+
 ### Inductors
 
 - Isat and Irms definitions differ by maker: Coilcraft uses a 10/20/30 % inductance drop and a 20 K or 40 K temperature rise. Sunlord SWPA and cjiang FNR tables print a "Typ." column and a lower "Max." (rated) column; these are stored separately as `isat_rated_A` and `irms_rated_A`. MWSA0603S tables give Irms(typ) at a 40 K rise and Irms(max) at 20 K. `cond` names the definition in every record.
@@ -138,7 +142,7 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - KEMET K-SIM scales ESR with capacitance under bias (0.32× at 12 V); Murata netlists keep ESR flat or rising with bias. K-SIM's 20 K ripple rating for `C1206C106K3RACAUTO` (11.7 A, Rθ 18 K/W) is about 2.8× what Murata's measured heating implies (150–380 K/W, frequency dependent): small-signal ESR does not predict self-heating.
 - Samsung serves one netlist for several parts (`CL32A107MPV`/`MQV`; `CL10A105KB8`, `CL10B105KA8`, `CL10B105KO8`); those records say so, and their curves are not part-specific.
 - Curve units differ by vendor: Samsung DC-bias and temperature curves are `capacitance_change_pct`, Murata `capacitance_uF`, the TDK read-offs `capacitance_fraction`. Check the `y` unit before combining curves.
-- Design values at 48 V: `GRM31CR61H106KA12` (10 µF, 50 V, 1206, X5R) keeps 0.90 µF; read `capacitance_vs_dc_bias` before counting 50 V parts on a 48 V input.
+- Design values at 48 V: `GRM31CR61H106KA12` (10 µF, 50 V, 1206, X5R) keeps 0.90 µF for small ripple (0.01 Vrms) and 0.66 µF at the catalogue 1 Vrms; read `capacitance_vs_dc_bias` before counting 50 V parts on a 48 V input.
 - `python partgen_murata.py CACHE "PART=use"` writes a Murata record from Murata's data and netlists and refuses a part whose netlist misses the measured curves.
 - Lands: Samsung records carry the Product Manual §5-4 reflow lands (3216: ±1.475 mm, 1.25×1.80 mm; 3225: ±1.565 mm, 1.38×2.80 mm). The Murata records of the third round carry the reflow land table of the Murata reference sheet; the earlier Murata records and the TDK records have none.
 - The TDK curves are the `catalog13`/`caps5` read-offs, carried over as `digitized` and unverified: `product.tdk.com` refused every request. The 1.51 mΩ ESR of the 10 µF part is below every netlist value recorded here, including larger parts.
