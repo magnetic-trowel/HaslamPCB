@@ -257,7 +257,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `744393465100` | Würth Elektronik | WE-XHMI 6060 | 10 | –/18/19.4 | 9.9 | ≤10 | 12 | extended C49303197 | 7/8 | 2 |
 | `744393465150` | Würth Elektronik | WE-XHMI 6060 | 15 | –/28.6/31.1 | 7.8 | ≤8.5 | 8 | extended C49303145 | 7/8 | 2 |
 
-### Capacitors (75)
+### Capacitors (93)
 
 | MPN | Maker | Package | C µF | rated V | C(5 V) µF | C(12 V) µF | ESR 500 kHz mΩ | ESL nH | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -275,19 +275,37 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `12065C475KAT2A` | KYOCERA AVX | 1206 | 4.23/4.7/5.17 | ≤50 |  |  | 3.8208 | 0.8702 | extended C141667 | 8/8 | 3 |
 | `TAJA106K016RNJ` | KYOCERA AVX | KYOCERA AVX case A | 9/10/11 | ≤16 |  |  |  |  | basic C7171 | 3/8 | 0 |
 | `TAJB107K006RNJ` | KYOCERA AVX | KYOCERA AVX case B | 90/100/110 | ≤6.3 |  |  |  |  | basic C16133 | 3/8 | 0 |
+| `GRM155R61E105KA12` | Murata | 0402 | 0.9/1/1.1 | ≤25 | 0.3186 | 0.1477 | 31.68 | 0.239 |  | 8/8 | 1 |
+| `GRM155R71C104KA88` | Murata | 0402 | 0.09/0.1/0.11 | ≤16 | 0.09236 | 0.0671 | 44.55 | 0.254 |  | 8/8 | 1 |
+| `GRM1885C1H102JA01` | Murata | 0603 | 0.00095/0.001/0.00105 | ≤50 |  |  | 20.41 | 0.333 |  | 8/8 | 1 |
+| `GRM1885C1H471JA01` | Murata | 0603 | 0.0004465/0.00047/0.0004935 | ≤50 |  |  | 55.05 | 0.439 |  | 8/8 | 1 |
+| `GRM188R60J226MEA0` | Murata | 0603 | 17.6/22/26.4 | ≤6.3 | 4.844 |  | 2.9 | 0.353 |  | 8/8 | 1 |
 | `GRM188R61A226ME15` | Murata | 0603 | 17.6/22/26.4 | ≤10 | 5.222 |  | 2.642 | 0.355 | extended C84419 | 8/8 | 2 |
 | `GRM188R61E106KA73` | Murata | 0603 | 9/10/11 | ≤25 | 3.55 | 1.494 | 3.615 | 0.356 | extended C344022 | 8/8 | 2 |
+| `GRM188R61H105KAAL` | Murata | 0603 | 0.9/1/1.1 | ≤50 | 0.6474 | 0.3966 | 25.85 | 0.321 |  | 8/8 | 1 |
+| `GRM188R71H104KA93` | Murata | 0603 | 0.09/0.1/0.11 | ≤50 | 0.0976 | 0.09432 | 38.27 | 0.299 |  | 8/8 | 1 |
+| `GRM188R72A104KA35` | Murata | 0603 | 0.09/0.1/0.11 | ≤100 | 0.09885 | 0.09463 | 35.47 | 0.3 |  | 8/8 | 1 |
+| `GRM21BC71E106KE11` | Murata | 0805 | 9/10/11 | ≤25 | 5.692 | 2.742 | 3.076 | 0.366 |  | 8/8 | 1 |
+| `GRM21BC8YA106KE11` | Murata | 0805 | 9/10/11 | ≤35 | 5.667 | 2.75 | 3.499 | 0.384 |  | 8/8 | 1 |
 | `GRM21BR61C226ME44` | Murata | 0805 | 17.6/22/26.4 | ≤16 | 9.545 | 3.922 | 2.374 | 0.36 | extended C86817 | 8/8 | 2 |
 | `GRM21BR61E106KA73` | Murata | 0805 | 9/10/11 | ≤25 | 3.895 | 1.71 | 4.032 | 0.396 | extended C3909351 | 8/8 | 2 |
 | `GRM21BR71E475KA73` | Murata | 0805 | 4.23/4.7/5.17 | ≤25 | 2.606 | 1.412 | 6.896 | 0.374 | extended C162427 | 8/8 | 2 |
+| `GRM21BR71H105KA12` | Murata | 0805 | 0.9/1/1.1 | ≤50 | 0.9855 | 0.8806 | 5.473 | 0.368 |  | 8/8 | 1 |
 | `GRM31CR61A476KE15` | Murata | 1206 | 42.3/47/51.7 | ≤10 | 17.64 |  | 2.246 | 0.602 | extended C426659 | 8/8 | 2 |
 | `GRM31CR61C476ME44` | Murata | 1206 | 37.6/47/56.4 | ≤16 | 21.58 | 9.679 | 2.166 | 0.523 | extended C385047 | 8/8 | 2 |
 | `GRM31CR61E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.688 | 3.702 | 3.64 | 0.623 | extended C77090 | 8/8 | 2 |
 | `GRM31CR61E226KE15` | Murata | 1206 | 19.8/22/24.2 | ≤25 | 11.97 | 5.147 | 2.739 | 0.599 | extended C77091 | 8/8 | 2 |
+| `GRM31CR61H106KA12` | Murata | 1206 | 9/10/11 | ≤50 | 6.309 | 3.638 | 4.144 | 0.607 |  | 8/8 | 1 |
 | `GRM31CR71E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.293 | 3.722 | 4.365 | 0.606 | extended C77093 | 8/8 | 2 |
 | `GRM31CR71H475KA12` | Murata | 1206 | 4.23/4.7/5.17 | ≤50 | 4.446 | 3.9 | 3.143 | 0.544 | extended C77096 | 8/8 | 2 |
+| `GRM31CR72A105KA01` | Murata | 1206 | 0.9/1/1.1 | ≤100 | 0.981 | 0.9395 | 5.895 | 0.506 |  | 8/8 | 1 |
+| `GRM32EC72A106KE05` | Murata | 1210 | 9/10/11 | ≤100 | 9.166 | 8.002 | 1.829 | 0.456 |  | 8/8 | 1 |
+| `GRM32ER60G337ME05` | Murata | 1210 | 264/330/396 | ≤4 |  |  | 3.208 | 0.502 |  | 8/8 | 1 |
+| `GRM32ER60J107ME20` | Murata | 1210 | 80/100/120 | ≤6.3 | 39.59 |  | 1.691 | 0.446 |  | 8/8 | 1 |
 | `GRM32ER61E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.15 | 8.439 | 1.889 | 0.481 | extended C65428 | 8/8 | 2 |
 | `GRM32ER71E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.54 | 9.082 | 2.073 | 0.484 | extended C21397 | 8/8 | 2 |
+| `GRM32ER71J106KA12` | Murata | 1210 | 9/10/11 | ≤63 | 9.629 | 8.531 | 1.59 | 0.408 |  | 8/8 | 1 |
+| `GRM32ER72A225KA35` | Murata | 1210 | 1.98/2.2/2.42 | ≤100 | 2.091 | 2.002 | 3.428 | 0.559 |  | 8/8 | 1 |
 | `CL05A105KA5NQNC` | Samsung Electro-Mechanics | 0402 | 0.9/1/1.1 | ≤25 | 0.5332 | 0.2204 | 14.53 | 0.183 | basic C52923 | 8/8 | 2 |
 | `CL05A106MQ5NUNC` | Samsung Electro-Mechanics | 0402 | 8/10/12 | ≤6.3 | 1.989 |  | 3.471 | 0.196 | basic C15525 | 8/8 | 2 |
 | `CL05A225MQ5NSNC` | Samsung Electro-Mechanics | 0402 | 1.76/2.2/2.64 | ≤6.3 | 0.4858 |  | 11.52 | 0.206 | basic C12530 | 8/8 | 2 |
@@ -337,7 +355,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (39)
+### MOSFETs (44)
 
 | MPN | Maker | Package | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -367,7 +385,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
 | `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
 | `RQ3E130MNTB1` | ROHM | HSMT8 | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
+| `CSD17313Q2` | Texas Instruments | Q2 | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
 | `CSD17577Q3AT` | Texas Instruments | Q3A | ≤30 | –/5.3/6.4 |  | –/13/17 | 2.8 | 6 | 8.2 | extended C2876538 | 15/15 | 2 |
+| `CSD18540Q5B` | Texas Instruments | Q5B | ≤60 | –/2.6/3.3 | –/1.8/2.2 | –/20/26 | 6.7 | 83 | 145 |  | 15/15 | 2 |
+| `CSD18563Q5A` | Texas Instruments | Q5A | ≤60 | –/8.6/10.8 | –/5.7/6.8 | –/7.3/9.5 | 2.9 | 36 | 63 |  | 15/15 | 1 |
+| `CSD19531Q5A` | Texas Instruments | Q5A | ≤100 | –/6/7.8 | –/5.3/6.4 | –/37/48 | 6.6 | 97 | 226 |  | 15/15 | 2 |
+| `CSD19537Q3` | Texas Instruments | Q3 | ≤100 | –/13.8/16.6 | –/12.1/14.5 | –/16/21 | 2.9 | 44 | 134 |  | 15/15 | 2 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
 | `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |

@@ -6,6 +6,7 @@ Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`
 Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps
 
 - Provenance: 2026-12-18/19, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Two rounds: the parts the converter code names or needs, then parts stocked by JLCPCB that have a primary data sheet and, where one exists, a vendor model. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
+- Third round, 2026-12-22, branch `parts/converter-library-2612`: 18 Murata MLCCs (48 V input, bootstrap, bypass and bulk values) and five TI NexFETs from 30 to 100 V.
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -64,6 +65,8 @@ python partlib.py
 
 It prints each schema problem and each required fact that is neither given nor declared as a gap, then a coverage table, and exits 1 on any problem. `python partlib.py --index` prints the [index page](converter-parts-index.md). `python -m unittest test_partlib` runs the schema tests and validates every committed record.
 
+`python figvec.py FILE.pdf PAGE` lists the curves of a datasheet page whose figures are vector drawings, with calibrated axes; it returns an error instead of traces when the axis labels do not fit the grid.
+
 `partlib.interpolate(record, curve, x, logx=False, logy=False)` reads a curve without extrapolating.
 
 ## Records
@@ -72,7 +75,7 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 
 ### JLCPCB availability
 
-- Every record carries a `stock` entry for JLCPCB (tier, LCSC code, count, retrieval date). Tiers change; the date is the retrieval date.
+- Records of the first two rounds carry a `stock` entry for JLCPCB (tier, LCSC code, count, retrieval date). Later records have none: JLCPCB's `robots.txt` disallows the `/api` paths the lookup used. Tiers change; the date is the retrieval date.
 - Basic or Preferred (47 records, retrieved 2026-12-18/19; everything else is Extended):
 
 | Class | Basic | Preferred |
@@ -107,6 +110,11 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - Primary `rds_on_mohm` and gate charges are at VGS 4.5 V (the LM27402 drive); the 10 V values carry a `_10V_` name.
 - Check: integrating each digitized Coss curve from 0 to 15 V gives Qoss 20.3 nC (BSZ050N03LS, table 20), 30.4 nC (SiSA04DN, table 30.5) and 18.0 nC (NTTFS4C06N, no table value). Where a model exists too (table / curve integral / model): `BSC0902NS` 16 / 15.74 / 15.28 nC, `BSZ019N03LS` 25 / 25.15 / 24.36 nC, `BSC010N04LS` 84 / 84.5 / 84.3 nC (at 20 V).
 - Vendor models can sit outside the table: the `IRLML6344TRPBF` level-1 model has VTO 1.276 V (above the 1.1 V maximum Vth), RG 3.53 Ω against 1.7 Ω, and Rds(on) 19.8 mΩ against 22 mΩ at 4.5 V.
+- TI NexFETs above 30 V: the printed Coss curve integrates to far less than the table Qoss (curve / table): `CSD18540Q5B` 52 / 83 nC and `CSD18563Q5A` 26 / 36 nC at 30 V, `CSD19531Q5A` 59 / 97 nC and `CSD19537Q3` 25 / 44 nC at 50 V. The 30 V `CSD17313Q2` is closer (3.5 / 3.8 nC). Coss itself agrees with the table at its one test voltage within 9 %, so the choice between curve and table moves the output-charge loss by up to 1.8×. Both are recorded (`qoss_nC`, `qoss_fig5_nC`).
+- `CSD19531Q5A` and `CSD19537Q3` have no 4.5 V row: `rds_on_mohm` is at VGS 6 V and `qg_nC` at 10 V. Read `cond` before multiplying them.
+- TI's PSpice file for `CSD19531Q5A` (Rev. C) lacks the 1e15 factor its sibling files have in the Cgd and Cds sources, so as written it has no drain capacitance (found by reading the netlist, not by running it). The PSpice body diodes store far less charge than the rated Qrr at these voltages.
+- `CSD18563Q5A` Crss at 30 V: 3.9 pF in the table, 10 pF in the figure.
+- P-channel parts have no records: the schema has no polarity field, and a reader would take one for an N-channel part.
 - Alpha & Omega publishes no SPICE models. Its Miller plateaus (3.3–4.0 V) and Qoss (8.5–20 nC) differ from the CSD17577 constants in `buck/real8c.py` (finding 13). `AON7264E` Qrr is 65 nC, and `AO3400A` VGS max is ±12 V.
 - NCE, Winsok, HUAYI and the other Chinese makers publish no SPICE model, and only `NCEP3065QU` prints a land pattern. Their capacitance tables often disagree with their own figures: Crss 15.3 vs 39 pF (`NCEP3040Q`), 164.4 vs 88 pF (`NCE3020Q`), 15.5 vs 51 pF (`NCEP3065QU`), Coss 220 vs 521 pF (`WSD4070DN33`), Crss 10.2 vs about 64 pF (`HYG025N06LS1C2`, 200 kHz vs 1 MHz). Records keep the table value and note the figure; Qoss comes from the figure.
 
@@ -130,7 +138,9 @@ Every record, with its key ratings, JLCPCB tier, required-fact coverage and mode
 - KEMET K-SIM scales ESR with capacitance under bias (0.32× at 12 V); Murata netlists keep ESR flat or rising with bias. K-SIM's 20 K ripple rating for `C1206C106K3RACAUTO` (11.7 A, Rθ 18 K/W) is about 2.8× what Murata's measured heating implies (150–380 K/W, frequency dependent): small-signal ESR does not predict self-heating.
 - Samsung serves one netlist for several parts (`CL32A107MPV`/`MQV`; `CL10A105KB8`, `CL10B105KA8`, `CL10B105KO8`); those records say so, and their curves are not part-specific.
 - Curve units differ by vendor: Samsung DC-bias and temperature curves are `capacitance_change_pct`, Murata `capacitance_uF`, the TDK read-offs `capacitance_fraction`. Check the `y` unit before combining curves.
-- Lands: Samsung records carry the Product Manual §5-4 reflow lands (3216: ±1.475 mm, 1.25×1.80 mm; 3225: ±1.565 mm, 1.38×2.80 mm). Murata and TDK records have none: Murata publishes only the S-parameter fixture, TDK no land pattern.
+- Design values at 48 V: `GRM31CR61H106KA12` (10 µF, 50 V, 1206, X5R) keeps 0.90 µF; read `capacitance_vs_dc_bias` before counting 50 V parts on a 48 V input.
+- `python partgen_murata.py CACHE "PART=use"` writes a Murata record from Murata's data and netlists and refuses a part whose netlist misses the measured curves.
+- Lands: Samsung records carry the Product Manual §5-4 reflow lands (3216: ±1.475 mm, 1.25×1.80 mm; 3225: ±1.565 mm, 1.38×2.80 mm). The Murata records of the third round carry the reflow land table of the Murata reference sheet; the earlier Murata records and the TDK records have none.
 - The TDK curves are the `catalog13`/`caps5` read-offs, carried over as `digitized` and unverified: `product.tdk.com` refused every request. The 1.51 mΩ ESR of the 10 µF part is below every netlist value recorded here, including larger parts.
 
 ## Record facts that disagree with the code

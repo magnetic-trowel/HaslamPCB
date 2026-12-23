@@ -1,0 +1,212 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Read curves off a datasheet figure whose lines are vector paths in the PDF.
+
+    python figvec.py FILE.pdf PAGE        list the page's figures: axes, traces, legend
+
+figures(pdf, page) finds each plot by its grid, calibrates both axes (linear or log) by snapping the
+printed tick labels to grid lines, and returns the other stroked paths as traces in axis units with
+their colour. A figure whose labels do not fit a straight or logarithmic scale within FIT_TOL of the
+axis is returned with an 'error' and no traces: nothing is guessed. Needs pdftocairo and pdftotext.
+"""
+import html
+import math
+import re
+import subprocess
+import sys
+from collections import defaultdict
+
+FIT_TOL = 0.004     # largest label-to-grid residual accepted, fraction of the axis
+NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+]?\d+)?|[-–−]?\.\d+')
+
+
+def _paths(svg):
+    """Stroked paths in page points: (group, colour, width, [polyline])."""
+    body = re.sub(r'<defs>.*?</defs>','',svg,flags=re.S)
+    for tag in re.findall(r'<path\b[^>]*>',body,re.S):
+        style = dict(re.findall(r'([\w-]+)\s*:\s*([^;"]+)',' '.join(re.findall(r'style="([^"]*)"',tag))))
+        style.update(re.findall(r'\s(stroke|stroke-width|fill)="([^"]*)"',tag))
+        if style.get('stroke','none')=='none':
+            continue
+        m = re.search(r'transform="matrix\(([^)]*)\)"',tag)
+        a,b,c,d,e,f = (float(x) for x in re.split(r'[ ,]+',m[1].strip())) if m else (1,0,0,1,0,0)
+        toks = re.findall(r'[MLCHVZ]|-?\d*\.?\d+(?:e-?\d+)?',re.search(r'\sd="([^"]*)"',tag)[1])
+        lines,cur,i = [],[],0
+        def num(n):
+            nonlocal i
+            v = [float(t) for t in toks[i:i+n]]
+            i += n
+            return v
+        op = None
+        while i<len(toks):
+            if toks[i].isalpha():
+                op = toks[i]
+                i += 1
+                if op=='Z':
+                    if cur:
+                        cur.append(cur[0])
+                    continue
+            if op=='M':
+                if len(cur)>1:
+                    lines.append(cur)
+                cur = [tuple(num(2))]
+                op = 'L'
+            elif op=='L':
+                cur.append(tuple(num(2)))
+            elif op=='C':
+                p0 = cur[-1]
+                x1,y1,x2,y2,x3,y3 = num(6)
+                for k in range(1,9):
+                    t = k/8
+                    u = 1-t
+                    cur.append((u**3*p0[0]+3*u*u*t*x1+3*u*t*t*x2+t**3*x3,u**3*p0[1]+3*u*u*t*y1+3*u*t*t*y2+t**3*y3))
+            else:
+                raise ValueError('path operator '+str(op))
+        if len(cur)>1:
+            lines.append(cur)
+        pts = [[(a*x+c*y+e,b*x+d*y+f) for x,y in l] for l in lines]
+        if pts:
+            yield m[1] if m else '',style['stroke'].strip(),float(style.get('stroke-width','1'))*math.sqrt(abs(a*d-b*c)),pts
+
+
+def _words(pdf,page):
+    out = subprocess.run(['pdftotext','-bbox','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
+    for m in re.finditer(r'<word xMin="([^"]*)" yMin="([^"]*)" xMax="([^"]*)" yMax="([^"]*)">(.*?)</word>',out):
+        x0,y0,x1,y1 = (float(v) for v in m.groups()[:4])
+        yield (x0+x1)/2,(y0+y1)/2,html.unescape(m[5]),x0,x1
+
+
+def _straight(l):
+    xs,ys = [p[0] for p in l],[p[1] for p in l]
+    if max(ys)-min(ys)<0.05 and max(xs)-min(xs)>1:
+        return 'h'
+    if max(xs)-min(xs)<0.05 and max(ys)-min(ys)>1:
+        return 'v'
+
+
+def _axis(labels,grid,lo,hi):
+    """labels [(position, value)] -> (map position to value, 'linear' or 'log', residual) or None.
+
+    A printed label sits only roughly beside its grid line, and on a log axis the 9 line is close
+    enough to the 10 line to be taken for it. So each label keeps every line within reach, and a log
+    scale is accepted only if the grid lines themselves fall on 1..9 times a power of ten.
+    """
+    near = {}
+    for pos,val in labels:
+        c = [g for g in grid if abs(g-pos)<0.02*(hi-lo)]
+        if c and val not in near:
+            near[val] = sorted(c,key=lambda g:abs(g-pos))
+    if len(near)<3:
+        return None
+    best = None
+    for kind,fn,inv in (('linear',lambda v:v,lambda u:u),('log',math.log10,lambda u:10**u)):
+        if kind=='log' and min(near)<=0:
+            continue
+        first,last = min(near),max(near)
+        for ga in near[first]:
+            for gb in near[last]:
+                if ga==gb:
+                    continue
+                k = (fn(last)-fn(first))/(gb-ga)
+                pts = [(min(gs,key=lambda g:abs(fn(first)+k*(g-ga)-fn(v))),v) for v,gs in near.items()]
+                n = len(pts)
+                mx,mu = sum(p for p,_ in pts)/n,sum(fn(v) for _,v in pts)/n
+                den = sum((p-mx)**2 for p,_ in pts)
+                k = sum((p-mx)*(fn(v)-mu) for p,v in pts)/den if den else 0
+                if not k:
+                    continue
+                span = abs(k*(hi-lo))
+                res = max(abs(mu+k*(p-mx)-fn(v)) for p,v in pts)/span
+                if kind=='log':
+                    off = []
+                    for g in grid:
+                        u = (mu+k*(g-mx))%1
+                        off.append(min(abs(u-math.log10(m)) for m in range(1,11))/span)
+                    res = max(res,sorted(off)[int(0.9*(len(off)-1))])
+                if best is None or res<best[2]-1e-9:
+                    best = (lambda p,k=k,mx=mx,mu=mu,inv=inv:inv(mu+k*(p-mx)),kind,res)
+    return best
+
+
+def figures(pdf,page):
+    svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
+    words = list(_words(pdf,page))
+    groups = defaultdict(list)
+    for g,col,w,ls in _paths(svg):
+        groups[g].extend((col,w,l) for l in ls)
+    out = []
+    for g,items in groups.items():
+        hs = [l for _,_,l in items if _straight(l)=='h']
+        vs = [l for _,_,l in items if _straight(l)=='v']
+        if len(hs)<3 or len(vs)<3:
+            continue
+        # the frame: the extent shared by the longest grid lines
+        width = max(abs(l[-1][0]-l[0][0]) for l in hs)
+        height = max(abs(l[-1][1]-l[0][1]) for l in vs)
+        gh = [l for l in hs if abs(l[-1][0]-l[0][0])>0.97*width]
+        gv = [l for l in vs if abs(l[-1][1]-l[0][1])>0.97*height]
+        x0,x1 = min(min(p[0] for p in l) for l in gh),max(max(p[0] for p in l) for l in gh)
+        y0,y1 = min(min(p[1] for p in l) for l in gv),max(max(p[1] for p in l) for l in gv)
+        if x1-x0<40 or y1-y0<40:
+            continue
+        gx = sorted({round(l[0][0],2) for l in vs if abs(l[-1][1]-l[0][1])>0.3*height}|{x0,x1})
+        gy = sorted({round(l[0][1],2) for l in hs if abs(l[-1][0]-l[0][0])>0.3*width}|{y0,y1})
+        val = lambda t:float(t.replace('–','-').replace('−','-'))
+        lx = [(x,val(t)) for x,y,t,_,_ in words if NUM.fullmatch(t) and x0-6<x<x1+6 and y1<y<y1+12]
+        ly = [(y,val(t)) for x,y,t,_,r in words if NUM.fullmatch(t) and y0-6<y<y1+6 and x0-26<x and r<x0+1]
+        title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
+        fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])
+        ax,ay = _axis(lx,gx,x0,x1),_axis(ly,gy,y0,y1)
+        if not ax or not ay or max(ax[2],ay[2])>FIT_TOL:
+            fig['error'] = f'axes: x {ax and ax[1:]}, y {ay and ay[1:]}, labels {len(lx)}, {len(ly)}'
+            out.append(fig)
+            continue
+        fig.update(x=ax[1],y=ay[1],residual=max(ax[2],ay[2]))
+        for col,w,l in items:
+            if _straight(l):
+                n = abs(l[-1][0]-l[0][0])
+                if _straight(l)=='h' and 3<n<0.2*(x1-x0):
+                    y,right = l[0][1],max(p[0] for p in l)
+                    near = sorted((x,t) for x,yy,t,left,_ in words if abs(yy-y)<4.2 and right<left+1<right+75)
+                    if near:
+                        fig['legend'].append((col,' '.join(t for _,t in near)))
+                    continue
+                if n<0.9*(x1-x0) or len(l)<3:
+                    continue
+            if max(p[0] for p in l)-min(p[0] for p in l)<0.03*(x1-x0) and max(p[1] for p in l)-min(p[1] for p in l)<0.03*(y1-y0):
+                continue
+            eps = 0.3
+            pts = [(ax[0](x),ay[0](y)) for x,y in l if x0-eps<=x<=x1+eps and y0-eps<=y<=y1+eps]
+            if len(pts)>2:
+                fig['traces'].append(dict(colour=col,width=round(w,2),points=pts))
+        out.append(fig)
+    return sorted(out,key=lambda f:(round(f['frame'][1]/40),f['frame'][0]))
+
+
+def sample(points,xs,logx=False,logy=False):
+    """The trace at the given x (inside its range), as [x, y] rows; x must be monotonic along the trace."""
+    pts = sorted(set(points))
+    fx = math.log10 if logx else (lambda v:v)
+    out = []
+    for x in xs:
+        if not pts[0][0]-1e-9<=x<=pts[-1][0]+1e-9:
+            continue
+        j = next((k for k in range(1,len(pts)) if pts[k][0]>=x),len(pts)-1)
+        (a,b),(c,d) = pts[j-1],pts[j]
+        t = 0 if c==a else (fx(x)-fx(a))/(fx(c)-fx(a)) if a>0 or not logx else (x-a)/(c-a)
+        out.append([x,10**(math.log10(b)+t*(math.log10(d)-math.log10(b))) if logy else b+t*(d-b)])
+    return out
+
+
+def main(argv):
+    for f in figures(argv[1],int(argv[2])):
+        print('==',f['title'][:110],'|',f.get('error') or f"x {f['x']}, y {f['y']}, axis residual {f['residual']:.2%}")
+        for c,t in f['legend']:
+            print('   legend',c,t)
+        for t in f['traces']:
+            p = t['points']
+            print(f"   trace {t['colour']} w{t['width']} n={len(p)} ({p[0][0]:.4g}, {p[0][1]:.4g}) .. ({p[-1][0]:.4g}, {p[-1][1]:.4g})")
+
+
+if __name__=='__main__':
+    main(sys.argv)
