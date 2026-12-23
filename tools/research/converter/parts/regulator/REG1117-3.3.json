@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REG1117-3.3",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "REG1117-3.3: 800 mA bipolar low-dropout regulator, 1.1 V dropout, 3.3 V fixed output, 15 V input, SOT-223-4 (DCY0004A).",
+ "family": "REG1117",
+ "variants": [
+  {
+   "mpn": "REG1117-2.85",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG1117-3.3",
+   "note": "this record"
+  },
+  {
+   "mpn": "REG1117-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG1117F-3.3/500",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG1117",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/reg1117.pdf",
+   "revision": "SBVS001D - OCTOBER 1992 - REVISED JULY 2004",
+   "retrieved": "2026-12-23",
+   "sha256": "9612deef2bd34399ca91efc683cd91aded1d715227685c29fa86464c8b016224"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, absolute maximum ratings; the limits hold from 0 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 0.95,
+   "max": 1.2,
+   "cond": "VIN - VOUT 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "typ": 10.0,
+   "cond": "recommended tantalum; or aluminium of 50 uF and more",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "less than",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223, junction to tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vin_V": {
+   "min": 4.8,
+   "max": 10.0,
+   "cond": "input span over which the output voltage is specified; 15 V is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.24,
+   "typ": 3.3,
+   "max": 3.36,
+   "cond": "no load to full load, VIN up to 10 V, 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3846,
+   "max": 1.346,
+   "cond": "over the input span of the table, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/7 mV; times 1/5.2"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.75,
+   "max": 15.0,
+   "cond": "no load to full load, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3/12 mV; times 1/0.8"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 10000.0,
+   "cond": "VIN - VOUT 5 V, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1200.0,
+   "cond": "typ 25 C, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 62.0,
+   "cond": "VIN - VOUT 3 V, 1 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.5,
+     1050.0
+    ],
+    [
+     0.8,
+     1100.0
+    ]
+   ],
+   "cond": "typ 25 C, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1150.0
+    ],
+    [
+     0.8,
+     1200.0
+    ]
+   ],
+   "cond": "typ 25 C, max 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives the thermal resistance to ambient for the DDPAK only"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives the quiescent current at one load only"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
