@@ -768,6 +768,31 @@ cj_pF|4|/50/60|1|VR 5 V, 1 MHz""",at={'Fig 1. Forward current as a function of f
   cj=(5,'Fig 3. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what=f'20 V 2 A Schottky diode in {w}') for k,w,p,js,ja,pk in (
     ('EH','SOD-123F','375','60','330',two('SOD123F (Nexperia)',[2.6,1.6,1.1],2.8,1.2,1.2,'p. 7 "Reflow soldering footprint SOD123F": solder lands 1.2 wide between the 1.6 and 4.0 mm marks; p. 6 body, middles')),
     ('EJ','SOD-323F','360','55','350',two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 7 "Reflow soldering footprint SOD323F": solder lands 0.60 wide between the 1.60 and 2.80 mm marks; p. 6 body, middles')))},
+'PMEG6020AELRX':dict(maker='Nexperia',file='C552938',revision='PMEG6020AELR, 1 January 2023',ambient='Tamb',
+  package=two('SOD123W (CFP3, Nexperia)',[2.6,1.7,1.0],2.8,1.2,1.2,'p. 9 Fig. 17 "Reflow soldering footprint for CFP3": solder lands 1.2 x 1.2 mm, 2.8 mm between their centres; p. 2 body, nominal'),
+  rows="""vrrm_V|2|//60|1|reverse voltage, 25 C; the sheet gives no separate repetitive rating
+if_avg_A|2|//2|1|20 kHz square wave, duty 0.5, solder point up to 165 C
+if_dc_A|2|//2.83|1|DC, solder point at 160 C
+ifsm_A|2|//50|1|8.3 ms half sine, Tj 25 C before
+pd_W|2|//680|0.001|Tamb 25 C, standard footprint; 1.15 W with 1 cm2 cathode pad
+tj_max_C|2|//175|1|junction
+theta_K_W|3|//18|1|junction to solder point
+theta_ja_K_W|3|//130|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|3|//220|1|junction to ambient, standard footprint
+vf_V|4|/600/670|0.001|IF 2 A, 25 C
+vf_1A_V|4|/545/610|0.001|IF 1 A, 25 C
+vf_100mA_V|4|/450/510|0.001|IF 0.1 A, 25 C
+vf_125C_V|4|/510/630|0.001|IF 2 A, 125 C
+ir_uA|4|/235/700|0.001|VR 60 V, 25 C
+ir_40V_uA|4|/50/|0.001|VR 40 V, 25 C
+ir_10V_uA|4|/15/|0.001|VR 10 V, 25 C
+ir_125C_uA|4|/285/1400|1|VR 60 V, 125 C
+cj_pF|4|/220/|1|VR 1 V, 1 MHz
+cj_4V_pF|4|/135/|1|VR 4 V, 1 MHz
+cj_10V_pF|4|/88/|1|VR 10 V, 1 MHz
+trr_ns|4|/9/|1|IF 0.5 A, IR 0.5 A, measured at 0.1 A""",at={'Fig. 4. Forward current as a function of forward voltage':2,'Fig. 5. Reverse current as a function of reverse voltage':3,'Fig. 6. Diode capacitance as a function of reverse voltage':4},
+  vf=(5,'Fig. 4. Forward current as a function of forward voltage',[175,150,125,85,25,-40],1,(lin(0,1),powers(1e-4,10))),ir=(5,'Fig. 5. Reverse current as a function of reverse voltage',[-40,25,85,125,150,175],1e6,(lin(0,60),powers(1e-12,1e-2))),
+  cj=(5,'Fig. 6. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what='60 V 2 A low-leakage Schottky diode in SOD-123W'),
 'B0520LW-7-F':dict(maker='Diodes Incorporated',file='C155367',revision='DS30051 Rev. 18 - 2, October 2022',ambient='TA',
   package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.90, Y 0.95, X1 4.05 over both; body typical'),
   rows="""vrrm_V|2|//20|1|repetitive peak, working peak and DC blocking

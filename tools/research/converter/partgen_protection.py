@@ -32,6 +32,7 @@ from partgen_vishay_diode import sig
 
 TLP = '100 ns transmission line pulse'
 SURGE = '8/20 us pulse'
+HBM = 'MIL-STD-883 method 3015 human body model, 8 kV: 5.33 A peak through its 1.5 kohm'
 NC = 'not connected'
 VT = (25+spicediode.ZERO_C)/spicediode.Q_K
 
@@ -82,9 +83,25 @@ P = dict(
  SOT23=package('SOT-23-3 (TO-236-3, onsemi CASE 318)',[2.9,1.3,1.0],SOT23(1.95,1.9,.95,.56),'case outline 318 "Recommended mounting footprint": pads 0.95 x 0.56 mm, pitch 0.95, 2.90 mm over both rows; body nominal'),
  UDFN10=package('UDFN-10 2.5 x 1.0 (onsemi CASE 517BB)',[2.5,1.0,.55],[[n,(-1 if n<6 else 1)*.4,((n-1 if n<6 else 10-n)-2)*.5,.5,.45 if n in (3,8) else .25] for n in range(1,11)],
     'case outline 517BB "Recommended soldering footprint": pads 0.50 x 0.25 mm (3 and 8: 0.45 mm), pitch 0.50, 1.30 mm over both rows; body nominal, height maximum'),
- SOT143=package('SOT143B (Nexperia)',[2.9,1.3,1.1],[[1,-1.0,-.75,.6,.9],[2,1.0,-.95,.6,.5],[3,1.0,.95,.6,.5],[4,-1.0,.95,.6,.5]],
-    'p. 8 Fig. 7 reflow footprint: lands 0.6 x 0.5 mm (pin 1: 0.6 x 0.9 mm), rows 2 mm apart, pins 3 and 4 1.9 mm apart, pin 1 centred 0.75 mm from the middle; body middles, height maximum',
-    'Origin at the pattern centre, y down, the figure turned a quarter turn so that pins run counterclockwise. Pin 1 is the wide lead.'),
+ SOT143=package('SOT143B (Nexperia)',[2.9,1.3,1.1],[[1,-1.0,-.75,.6,.9],[2,-1.0,.95,.6,.5],[3,1.0,.95,.6,.5],[4,1.0,-.95,.6,.5]],
+    'p. 8 Fig. 7 reflow footprint: lands 0.6 x 0.5 mm (pin 1: 0.6 x 0.9 mm), rows 2 mm apart, pins 1 and 2 in one row and 3 and 4 in the other, 1.9 mm apart, pin 1 centred 0.75 mm from the middle; body middles, height maximum',
+    'Origin at the pattern centre, y down, the figure turned a quarter turn so that pins run counterclockwise from the top left. Pin 1 is the wide lead.'),
+ SOT886=package('XSON6 (SOT886, Nexperia)',[1.45,1.0,.5],SIX(.675,.5,.325,.27),'p. 9 Fig. 8 reflow footprint: solder lands 0.325 x 0.27 mm, pitch 0.5, rows 0.675 mm apart; body nominal'),
+ SOT1176=package('DFN2510A-10 (SOT1176-1, Nexperia)',[2.5,1.0,.5],[[n,(-1 if n<6 else 1)*.3875,((n-1 if n<6 else 10-n)-2)*.5,.475,.2] for n in range(1,11)],
+    'p. 11 Fig. 17 reflow footprint (a generic pattern): solder lands 0.475 x 0.2 mm, pitch 0.5, 1.25 mm over both rows; body nominal'),
+ LF143=package('SOT-143 (Littelfuse)',[2.92,1.3,1.22],[[1,-1.1,-.75,1.4,1.1],[2,-1.1,.95,1.4,.9],[3,1.1,.95,1.4,.9],[4,1.1,-.95,1.4,.9]],
+    'p. 3 "Recommended pad layout": pads 1.40 mm long, 0.80 to 1.00 mm wide (pin 1: 1.00 to 1.20 mm), middles taken, rows 2.20 mm apart, pins 3 and 4 1.90 mm apart, pins 1 and 2 1.70 mm; body middles, height maximum',
+    'Origin at the pattern centre, y down, pins counterclockwise from the top left. Pin 1 is the wide lead.'),
+ LF23=package('SOT-23-3 (Littelfuse)',[2.92,1.3,1.12],SOT23(2.29,1.9,.78,.78),'p. 5 "Recommended pad layout": pads 0.78 x 0.78 mm, 0.95 mm to the centre line, rows 2.29 mm apart; body middles, height maximum'),
+ LF25=package('SOT-23-5 (Littelfuse)',[2.9,1.6,1.45],[[1,-1.295,-.95,.99,.69],[2,-1.295,0,.99,.69],[3,-1.295,.95,.99,.69],[4,1.295,.95,.99,.69],[5,1.295,-.95,.99,.69]],
+    'p. 5 "Recommended pad layout": pads 0.99 x 0.69 mm, pitch 0.95, rows 2.59 mm apart; body middles, height maximum'),
+ LF26=package('SOT-23-6 (Littelfuse)',[2.9,1.6,1.45],SIX(2.59,.95,.99,.69),'p. 5 "Recommended pad layout": pads 0.99 x 0.69 mm, pitch 0.95, rows 2.59 mm apart; body middles, height maximum'),
+ LFC3=package('SC-70-3 (Littelfuse)',[2.05,1.25,1.1],None,'package outline on p. 4; the sheet prints no pad layout for it'),
+ LFC5=package('SC-70-5 (Littelfuse)',[2.05,1.25,1.1],None,'package outline on p. 4; the sheet prints no pad layout for it'),
+ LFC6=package('SC-70-6 (Littelfuse)',[2.05,1.25,1.1],SIX(1.6,.65,.9,.35),'p. 4 "Recommended pad layout": pads 0.90 x 0.35 mm, pitch 0.65, rows 1.60 mm apart; body middles, height maximum'),
+ LFM8=package('MSOP-8 (Littelfuse)',[3.0,3.0,1.17],[[n,(-1 if n<5 else 1)*2.12,((n-1 if n<5 else 8-n)-1.5)*.65,1.04,.38] for n in range(1,9)],
+    'p. 6 "Recommended pad layout": pads 1.04 x 0.38 mm, pitch 0.65, rows 4.24 mm apart; body nominal, height maximum'),
+ UMW23=package('SOT-23 (UMW)',[2.9,1.43,1.4],None,'package outline on p. 5; no land pattern is printed'),
  SOT363=package('SOT363 (SC-88, Nexperia)',[2.0,1.25,1.1],None,'package outline; the reflow footprint was not taken over'),
  SOD323=package('SOD323 (SC-76, Nexperia)',[1.7,1.25,.95],TWO(2.2,.6,.6),'Reflow soldering footprint for SOD323: solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; body nominal'),
  SOD882=package('DFN1006-2 (SOD882, Nexperia)',[1.0,.6,.48],TWO(.7,.4,.7),'p. 9 Fig. 11 reflow footprint: solder lands 0.4 x 0.7 mm, centres 0.7 mm apart; body nominal'),
@@ -460,6 +477,58 @@ esd_contact_kV|3|8//|1|IEC 61000-4-2 contact discharge''',col=dict(one='1'),clam
     cj=(4,2,((0.,1.173),(.5,1.139),(1.,1.105),(1.5,1.085),(2.,1.072),(2.5,1.058),(4.,1.058),(4.5,1.065),(5.,1.078)),'I/O to GND, 1 MHz, typical'),
     cll=(4,3,((0.,.613),(.5,.598),(1.,.576),(1.5,.564),(2.,.558),(2.5,.551),(3.,.547),(3.5,.544),(4.5,.544),(5.,.551)),'I/O to I/O, 1 MHz, typical'),
     gaps=dict(vbr_at_mA='The sheet gives no test current.',ipp_A='No surge current rating: clamping is given at 2.5 A (8/20 us).',ppk_W='No pulse power rating.',rdyn_ohm='Not in the table.',tj_max_C='Only the ambient temperature range is given (-40 to 85 C).'))('PRTR5V0U2X,215')
+sheet('Nexperia','C478118','PRTR5V0U2F_PRTR5V0U2K_2, Rev. 02, 19 February 2009',lcsc=True,package='SOT886',what='two-line 1 pF USB 2.0 ESD protector with supply clamp, each line on two pins',
+    net=rails('1 6 3 4','2','5',names={'1':'I/O 1','6':'I/O 1','3':'I/O 2','4':'I/O 2'}),rows='''vrwm_V|5|//5.5|1|
+vbr_V|5|6//9|1|VCC to GND
+ir_uA|5|//100|1e-3|5 V; the sheet gives "<1" nA typical
+vf_V|5|/0.7/|1|1 mA
+cj_pF|5|/1.0/1.5|1|I/O to GND, 0 V, 1 MHz
+cj_line_line_pF|5|/0.6/|1|I/O to I/O, 0 V, 1 MHz
+cj_supply_pF|5|/16/|1|VCC to GND, 0 V, 1 MHz
+esd_contact_kV|3|8//|1|IEC 61000-4-2 contact discharge''',
+    cj=(5,0,((0.,1.18),(1.,1.11),(2.,1.07),(3.,1.055),(4.,1.055),(5.,1.075)),'I/O to GND, 1 MHz, typical'),
+    cll=(5,1,((0.,.61),(1.,.575),(2.,.555),(3.,.545),(4.,.54),(5.,.55)),'I/O to I/O, 1 MHz, typical'),
+    gaps=dict(vbr_at_mA='The sheet gives no test current.',vclamp_V='The sheet gives no clamping voltage; the record of PRTR5V0U2X (SOT143B), a sister part, has one.',vclamp_vs_ipp='The sheet gives no clamping voltage.',vclamp_at_A='No clamping voltage is given.',
+        ipp_A='No surge current rating.',ppk_W='No pulse power rating.',rdyn_ohm='Not in the table.',tj_max_C='Only the ambient temperature range is given (-40 to 85 C).'))('PRTR5V0U2F,115')
+sheet('Nexperia','C478121','PUSB3F96, Rev. 3, 29 September 2014',lcsc=True,package='SOT1176',what='four-line 0.5 pF USB 3.0 / HDMI 2.0 ESD protector',net=lines('1 2 4 5','3 8',count=10),rows='''vrwm_V|2|//5.5|1|input voltage rating
+vbr_V|3|6//|1|1 mA, before the snapback
+vbr_at_mA|3|/1/|1|
+ir_uA|3|//1|1|3 V
+vf_V|3|/0.7/|1|1 mA
+cj_pF|3|/0.5/0.6|1|3.3 V, 1 MHz
+cj_at_V|3|/3.3/|1|
+rdyn_ohm|3|/0.43/|1|100 ns TLP, positive
+rdyn_negative_ohm|3|/0.28/|1|100 ns TLP, negative
+esd_contact_kV|2|10//|1|IEC 61000-4-2 contact discharge''',clamp=[3,SURGE+', line to GND, typical','typ',(5.2,'4.6')],negative=[3,SURGE+', GND to line, typical','typ',(4.4,'2.2')],
+    cj=(4,1,((0.,.617),(.5,.558),(1.,.529),(1.5,.515),(2.,.51),(2.5,.497),(3.,.497),(3.3,.5),(4.,.505),(4.5,.512),(5.,.525)),'line to GND, typical; the figure is relative to 0 V and was scaled to the 0.5 pF typical at 3.3 V of the table'),
+    tlp=(8,2,TLP+', line to GND, typical'),tln=(8,3,TLP+', GND to line, typical'),
+    gaps=dict(ipp_A='No surge current rating: clamping is given at 5.2 A (8/20 us).',ppk_W='No pulse power rating.',tj_max_C='Only the ambient temperature range is given (-40 to 85 C).'),
+    notes=['The part snaps back to about 2.5 V once it triggers: the sheet warns against a line whose DC source can hold it there.'])('PUSB3F96X')
+sheet('UMW','C2687121','PESD1CAN, Feb. 2025',lcsc=True,package='UMW23',what='two-line 24 V bidirectional CAN bus ESD protector',net=lines('1 2','3','bidirectional'),rows='''vrwm_V|3|//24|1|
+vbr_V|3|25.5/27.6/30.3|1|1 mA
+vbr_at_mA|3|/1/|1|
+ir_uA|3|/0.1/0.5|1|24 V
+cj_pF|3|/12/15|1|0 V, 1 MHz
+ipp_A|2|//3|1|8/20 us
+ppk_W|2|//200|1|8/20 us
+esd_contact_kV|2|30//|1|IEC 61000-4-2 contact discharge
+tj_max_C|2|-55//125|1|''',clamp=[3,SURGE+', maximum','max',(3,'70')],gaps=dict(rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.',cj_vs_vr='The sheet draws none.'))('PESD1CAN(UMW)')
+for _m,_pk,_io,_g,_n,_w in (('SP0502BAHTG','LF23','1 2','3',3,'0.225'),('SP0503BAHTG','LF143','2 3 4','1',4,'0.225'),('SP0504BAHTG','LF25','1 3 4 5','2',5,'0.225'),('SP0505BAHTG','LF26','1 3 4 5 6','2',6,'0.225'),
+        ('SP0506BAATG','LFM8','2 3 4 5 6 7','1 8',8,'0.5'),('SP0502BAJTG','LFC3','1 2','3',3,'0.2'),('SP0504BAJTG','LFC5','1 3 4 5','2',5,'0.2'),('SP0505BAJTG','LFC6','1 3 4 5 6','2',6,'0.2')):
+    sheet('Littelfuse','C7074','SP05 series, revised 08/12/15',lcsc=True,package=_pk,what={'2':'two','3':'three','4':'four','5':'five','6':'six'}[_m[5]]+'-line 30 pF common-anode TVS diode array',net=lines(_io,_g,count=_n),rows='''vrwm_V|2|//5.5|1|at 1 uA
+vbr_V|2|6.0//8.5|1|1 mA
+vbr_at_mA|2|/1/|1|
+ir_uA|2|//100|1e-3|5 V
+vf_V|2|0.4/0.8/1.2|1|10 mA; the sheet prints it negative
+cj_pF|2|/30/|1|2.5 V, 1 MHz
+cj_at_V|2|/2.5/|1|
+rdyn_ohm|2|/1.4/|1|reverse conduction
+rdyn_negative_ohm|2|/1.0/|1|forward conduction
+pd_W|2|//{w}|1|package dissipation
+esd_contact_kV|2|30//|1|IEC 61000-4-2 contact discharge
+tj_max_C|2|-55//125|1|operating temperature''',col=dict(w=_w),clamp=[2,HBM+', typical','typ',(5.33,'12')],negative=[2,HBM+', typical; the first point is the forward voltage at 10 mA','typ',(.01,'0.8'),(5.33,'8')],cj=(2,0,((0.,49.8),(.25,45.5),(.5,42.5),(1.,38.1),(1.5,35.),(2.,32.6),(3.,29.6),(4.,27.2),(5.,25.1)),'25 C, typical'),
+        gaps=dict(ipp_A='No surge current rating.',ppk_W='No pulse power rating.'),
+        notes=['The clamping voltages are given for 8 kV of the MIL-STD-883 method 3015 human body model without a current. The 5.33 A here is 8 kV over the 1.5 kohm of that model.'])(_m)
 _l5 = sheet('Nexperia','C477992','PESDxL5UF/V/Y, Rev. 02, 8 January 2008',lcsc=True,package='SOT363',net=lines('1 3 4 5 6','2',names={k:f'K (cathode of diode {n})' for n,k in enumerate('13456',1)}),what='{v} V five-line common-anode ESD protection array in SOT363',rows='''vrwm_V|5|//{v}|1|
 vbr_V|5|{lo}/{t}/{hi}|1|1 mA
 vbr_at_mA|5|/1/|1|

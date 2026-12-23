@@ -396,6 +396,37 @@ qgs_nC|2|/1.1/|1|VDS 15 V, ID 6.0 A, VGS 4.5 V
 qgd_nC|2|/2.2/|1|VDS 15 V, ID 6.0 A, VGS 4.5 V
 t_on_ns|2|/15/|1|VDD 15 V, ID 2.0 A, VGS 0 to 4.5 V, RG 10 ohm
 t_off_ns|2|/75/|1|as t_on_ns'''),
+'DMP3099L-7':dict(maker='Diodes Incorporated',file='C155244',polarity='P',ribbons=True,package=SOT23_DIODES,pkg_page=6,revision='DS36081 Rev. 4 - 2, July 2021',
+ temp_drive=None,diode_t=(25,),skip=dict(rds_v='The sheet has no RDS(on) against VGS figure.'),
+ figures=dict(rds_t=(4,4,'Figure 5 On-Resistance Variation with Temperature'),cap=(5,2,'Figure 9 Typical Junction Capacitance'),gate=(5,3,'Figure 10 Gate Charge'),diode=(5,1,'Figure 8 Diode Forward Voltage vs. Current')),
+ rows='''vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//3.8|1|TA 25 C, VGS 10 V, 0.5 in2 of 2 oz Cu, t up to 5 s
+id_70C_A|2|//2.9|1|TA 70 C, VGS 10 V, 0.5 in2 of 2 oz Cu, t up to 5 s
+idm_A|2|//11|1|10 us pulse, duty up to 1 %
+pd_W|2|//1.08|1|TA 25 C, 0.5 in2 of 2 oz Cu, t up to 5 s
+tj_max_C|2|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|//115|1|TA 25 C, 0.5 in2 of 2 oz Cu, FR-4, t up to 5 s
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+idss_uA|3|//800|0.001|VDS 30 V, VGS 0 V, TJ 25 C
+igss_nA|3|//100|1|VGS ±20 V, VDS 0 V
+vgs_th_V|3|1.0//2.1|1|VDS = VGS, ID 250 uA
+gfs_S|3|/3.6/|1|VDS 5 V, ID 2.7 A
+rds_on_10V_mohm|3|//65|1|VGS 10 V, ID 3.8 A, TA 25 C
+rds_on_mohm|3|//99|1|VGS 4.5 V, ID 3.0 A, TA 25 C
+body_diode_vf_V|3|//1.26|1|VGS 0 V, IS 2.7 A
+ciss_pF|3|/563/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/48/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/41/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|3|/10.3/|1|VGS 0 V, VDS 0 V, f 1 MHz
+qg_nC|3|/11/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+qg_4V5_nC|3|/5.2/|1|VDS 15 V, ID 3.8 A, VGS 4.5 V
+qgs_nC|3|/1.7/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+qgd_nC|3|/1.9/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+td_on_ns|3|/4.8/|1|VDS 15 V, VGS 10 V, RG 6.0 ohm, ID 1 A
+tr_ns|3|/5.0/|1|as td_on_ns
+td_off_ns|3|/31/|1|as td_on_ns
+tf_ns|3|/15/|1|as td_on_ns'''),
 'DMP3098L-7':dict(maker='Diodes Incorporated',file='C150492',polarity='P',ribbons=True,package=SOT23_DIODES,pkg_page=5,revision='DS31447 Rev. 8 - 2, October 2013',
  temp_drive=None,diode_t=(25,),ends={(3,450,600):(('linear!',0,30),('log!',10,1000))},
  skip=dict(gate='The sheet has no gate-charge figure.',rds_v='The sheet has no RDS(on) against VGS figure.'),
@@ -875,6 +906,38 @@ qgs_nC|2|/1.7/|1|VDS 10 V, ID 3.5 A, VGS 4.5 V
 qgd_nC|2|/1.5/|1|VDS 10 V, ID 3.5 A, VGS 4.5 V
 is_A|2|//0.42|1|continuous body diode current
 body_diode_vf_V|2|/0.7/1.2|1|VGS 0 V, IS 0.42 A'''),
+'NDS331N':dict(file='nds331n',polarity='N',package=SOT23_527,pkg_page=8,revision='NDS331N/D, October 2024, Rev. 8',
+ temp_drive='VGS 2.7 V, ID 1.3 A',diode_t=(125,25,-55),skip=dict(rds_v='The sheet has no RDS(on) against VGS figure.'),
+ rows='''vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|continuous
+id_A|1|//1.3|1|continuous, 250 C/W board (note 1a)
+idm_A|1|//10|1|pulsed
+pd_W|1|//0.5|1|note 1a
+tj_max_C|1|-55//150|1|operating and storage temperature
+theta_ja_K_W|2|/250/|1|0.02 in2 of 2 oz Cu (note 1a)
+theta_jc_K_W|2|/75/|1|junction to the solder surface of the drain pin
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 16 V, VGS 0 V, TJ 125 C
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+vgs_th_V|2|0.5/0.7/1|1|VDS = VGS, ID 250 uA, TA 25 C
+vgs_th_125C_V|2|0.3/0.53/0.8|1|VDS = VGS, ID 250 uA, TJ 125 C
+rds_on_mohm|2|/0.15/0.21|1000|VGS 2.7 V, ID 1.3 A, TA 25 C
+rds_on_125C_mohm|2|/0.24/0.4|1000|VGS 2.7 V, ID 1.3 A, TJ 125 C
+rds_on_4V5_mohm|2|/0.11/0.16|1000|VGS 4.5 V, ID 1.5 A, TA 25 C
+gfs_S|2|/3.5/|1|VDS 5 V, ID 1.3 A
+ciss_pF|2|/162/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/85/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/28/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/5/20|1|VDD 5 V, ID 1 A, VGS 5 V, RGEN 6 ohm
+tr_ns|2|/25/40|1|as td_on_ns
+td_off_ns|2|/10/20|1|as td_on_ns
+tf_ns|2|/5/20|1|as td_on_ns
+qg_nC|2|/3.5/5|1|VDS 5 V, ID 1.3 A, VGS 4.5 V
+qgs_nC|2|/0.3/|1|VDS 5 V, ID 1.3 A, VGS 4.5 V
+qgd_nC|2|/1/|1|VDS 5 V, ID 1.3 A, VGS 4.5 V
+is_A|2|//0.42|1|continuous body diode current
+body_diode_vf_V|3|/0.8/1.2|1|VGS 0 V, IS 0.42 A'''),
 'FDN360P':dict(file='fdn360p',polarity='P',package=SOT23_527,pkg_page=5,revision='FDN360P/D, January 2023, Rev. 8',
  temp_drive='VGS 10 V, ID 2 A',vgs_current='ID 1 A',diode_t=None,vgs_scale=1000,
  rows='''vds_max_V|1|//30|1|TA 25 C
