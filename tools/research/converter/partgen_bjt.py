@@ -394,6 +394,14 @@ r_base_emitter_2_ohm|3|/120/|1|about; base to emitter of the output transistor (
 SHEETS += [
 dict(maker='JSCJ',file='C2150',revision='Rev. 2.1',package=JSCJ23,what='25 V 1.5 A NPN transistor in SOT-23',rows=JSCJ,figs=jscj(1500,True,{}),gaps=NOSW,notes=[RANKS],
   parts={'SS8050':dict(ic='1.5',k='1',i1='100',i2='800',ib='80',h2='40',vs='0.5',ft='100//',ftc='IC 50 mA, VCE 10 V, f 30 MHz')}),
+dict(maker='JSCJ',file='C8542',revision='A,Apr,2011',polarity='P',package=dict(name='SOT-23 (JSCJ)',body_mm=[2.9,1.3,1.0],pins={'1':'B','2':'E','3':'C'},loc='p. 1 pin list; this sheet draws no outline or land pattern, the body is that of the JSCJ SOT-23 in the SS8050 sheet'),
+  what='25 V 1.5 A PNP transistor in SOT-23',
+  rows=JSCJ.replace('icbo_nA|1|//0.1|1000','icbo_nA|1|//100|1').replace('iebo_nA|1|//0.1|1000','iebo_nA|1|//100|1')+'cob_pF|1|//20|1|VCB 10 V, f 1 MHz',
+  figs=[fig('hfe',2,1,ONV(1),3,(loose(.1,1000),loose(10,500)),on('hfe_vs_ic','_100C',''),label='h_FE - I_C',crossing=True),fig('vces',2,3,SAT,200,(loose(.2,1000),loose(1,1000)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='V_CEsat - I_C',crossing=True),
+        fig('vbes',2,2,SAT,10,(loose(.1,1000),('linear!',200,1000)),on('vbe_sat_vs_ic','','_100C'),y=1e-3,label='V_BEsat - I_C',crossing=True),fig('vbeon',2,4,ONV(1),600,(('linear!',200,1000),loose(.1,1000)),on('vbe_on_vs_ic','_100C',''),y=1e-3,swap=True,label='I_C - V_BE',crossing=True),
+        fig('cap',2,5,'1 MHz',.5,(loose(.2,20),loose(1,100)),label='C_ob / C_ib - V_CB / V_EB',crossing=True),fig('ft',2,6,'VCE 10 V',10,(loose(1,100),loose(10,500)),label='f_T - I_C',crossing=True)],
+  gaps={k:v for k,v in NOSW.items() if k!='cob_pF'},notes=[RANKS],
+  parts={'SS8550':dict(ic='1.5',k='1',i1='100',i2='800',ib='80',h2='40',vs='0.5',ft='100//',ftc='IC 50 mA, VCE 10 V, f 30 MHz')}),
 dict(maker='JSCJ',file='C2146',revision='Rev. 2.0',package=JSCJ23,what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ,figs=jscj(500,False,{}),gaps=NOSW,notes=[RANKS],
   parts={'S8050':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='50',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
 dict(maker='Diodes Incorporated',file='C154733',revision='DS30437 Rev. 7 - 2, July 2017',package=SOT26,polarity='P',what='150 V 200 mA matched dual PNP transistor in SOT26',rows='''vceo_max_V|2|//150|1|collector to emitter, base open

@@ -668,6 +668,64 @@ ir_80C_uA|2|/18/|1000|VR 5 V, 80 C
 cj_pF|2|/20/35|1|VR 5 V, 1 MHz""",at={'Forward current IF = f(VF)':1,'Reverse current IR = f(VR)':0},
   vf=(3,'Forward current IF = f(VF)',[125,85,25,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[-40,25,85],1e6,(lin(0,11),powers(1e-7,.1))),
   cj_why='The sheet has no capacitance figure; CT is tabulated at 5 V only.',fit=(.1,.79),what='10 V 3 A Schottky diode in SOD-323 with very low forward voltage and high leakage'),
+'BAT20JFILM':dict(maker='STMicroelectronics',file='C155590',revision='April 2004 - Ed: 1',ambient='Tj',
+  package=dict(name='SOD-323 (ST)',body_mm=[1.66,1.23,1.13],pins=KA,loc='p. 5: D 1.52-1.8, E 1.11-1.35 (middles), A 1.13 maximum. The sheet has no land pattern',note='Pin numbers assigned here (cathode = 1).'),
+  rows="""vrrm_V|1|//23|1|repetitive peak
+if_avg_A|1|//1|1|average, duty 0.38
+if_rms_A|1|//2|1|as printed, "repetitive peak forward current"
+ifsm_A|1|//5|1|10 ms sinusoidal
+tj_max_C|1|//150|1|operating junction
+theta_K_W|2|//600|1|junction to ambient on epoxy board without a copper heat sink; no junction-to-lead value
+theta_ja_K_W|2|//600|1|junction to ambient on epoxy board without a copper heat sink
+vf_V|2|/0.54/0.62|1|IF 1 A, 25 C
+vf_10mA_V|2|/0.28/0.31|1|IF 10 mA, 25 C
+vf_100mA_V|2|/0.35/0.40|1|IF 100 mA, 25 C
+ir_uA|2|/3.00/12|1|VR 15 V, 25 C
+ir_5V_uA|2|/0.65/2|1|VR 5 V, 25 C
+ir_8V_uA|2|/0.88/3|1|VR 8 V, 25 C
+ir_23V_uA|2|/60/|1|VR 23 V, 25 C (note 1)
+ir_85C_uA|2|/120/250|1|VR 15 V, 85 C
+cj_pF|2|/20/30|1|VR 5 V, 1 MHz""",at={'Fig. 7-1':0,'Fig. 4':3,'Fig. 6':5},how={k:dict(dashes=True) for k in ('Fig. 7-1','Fig. 4','Fig. 6')},
+  vf=(4,'Fig. 7-1',[150,85,25],1,(lin(0,1.3),powers(1e-4,10))),ir=(3,'Fig. 4',[25,85,150],1,(lin(0,24),powers(.1,1e4))),cj=(3,'Fig. 6',None),fit=(.1,1),
+  what='23 V 1 A Schottky diode in SOD-323 for boost converters'),
+'BAT85,133':dict(maker='Nexperia',file='C134301',revision='BAT85, 24 July 2012',ambient='Tamb',
+  package=dict(name='DO-34 (SOD68) axial, Nexperia outline',body_mm=[3.04,1.6,1.6],pins=KA,loc='p. 5 package outline: body length G1 and diameter D, maxima',note=AXIAL.format('0.55 mm maximum')),
+  rows="""vrrm_V|2|//30|1|reverse voltage; the sheet gives no separate repetitive rating
+if_avg_A|2|//200|0.001|average, 20 kHz, duty up to 0.5, on a board with 4 mm leads
+ifrm_A|2|//300|0.001|repetitive peak, up to 1 s, duty up to 0.5
+ifsm_A|2|//5|1|up to 10 ms, Tj 25 C before
+tj_max_C|2|//125|1|junction
+theta_K_W|2|//320|1|junction to ambient on the standard footprint; no junction-to-lead value
+theta_ja_K_W|2|//320|1|junction to ambient, FR-4, standard footprint
+vf_V|3|//800|0.001|IF 100 mA, 25 C
+vf_100uA_V|3|//240|0.001|IF 0.1 mA, 25 C
+vf_1mA_V|3|//320|0.001|IF 1 mA, 25 C
+vf_10mA_V|3|//400|0.001|IF 10 mA, 25 C
+vf_30mA_V|3|//500|0.001|IF 30 mA, 25 C
+ir_uA|3|//2|1|VR 25 V, 25 C
+cj_pF|3|//10|1|VR 1 V, 1 MHz
+trr_ns|3|//4|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 1. Forward current as a function of forward voltage':1,'Fig. 2. Reverse current as a function of reverse voltage':2,'Fig. 3. Diode capacitance as a function of reverse voltage':1},
+  vf=(3,'Fig. 1. Forward current as a function of forward voltage',[125,85,25],1e-3,(lin(0,1.2),powers(.1,1e3))),ir=(3,'Fig. 2. Reverse current as a function of reverse voltage',[-40,25,85],1e-3,(lin(0,30),powers(.1,1e5))),
+  cj=(4,'Fig. 3. Diode capacitance as a function of reverse voltage',None),fit=(.001,.2),what='30 V 200 mA Schottky diode in DO-34'),
+'BAT165E6327':dict(maker='Infineon',file='C151511',revision='BAT165..., 2007-04-19',ambient='TA',
+  package=two('SOD323 (Infineon)',[1.7,1.25,.9],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal',note=CATHODE1),
+  rows="""vrrm_V|1|//40|1|diode reverse voltage at TA 25 C; derated above it (figure "Permissible reverse voltage")
+if_avg_A|1|//500|0.001|average rectified, 50/60 Hz sine
+if_A|1|//750|0.001|forward current
+ifsm_A|1|//2.5|1|up to 10 ms
+pd_W|1|//600|0.001|solder point up to 93 C
+tj_max_C|1|//150|1|junction
+theta_K_W|1|//95|1|junction to solder point
+vf_V|2|0.44/0.58/0.74|1|IF 750 mA, 25 C
+vf_10mA_V|2|0.23/0.315/0.4|1|IF 10 mA, 25 C
+vf_100mA_V|2|0.32/0.39/0.47|1|IF 100 mA, 25 C
+vf_250mA_V|2|0.35/0.44/0.54|1|IF 250 mA, 25 C
+ir_uA|2|//50|1|VR 40 V, 25 C
+ir_30V_uA|2|//12|1|VR 30 V, 25 C
+ir_65C_uA|2|//900|1|VR 40 V, 65 C
+cj_pF|2|/8.4/12|1|VR 10 V, 1 MHz""",at={'Forward current IF = f(VF)':3,'Reverse current IR = f(VR)':2,'Diode capacitance CT = f(VR)':0},
+  vf=(3,'Forward current IF = f(VF)',[85,65,45,25,0,-20,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[25,85,125],1e6,(lin(0,40),powers(1e-8,1e-2))),
+  cj=(3,'Diode capacitance CT = f(VR)',None),fit=(.05,.75),what='40 V 0.75 A Schottky diode in SOD-323'),
 'SM4007PL':dict(maker='MDD (Microdiode)',file='C64898',revision='SM4001PL THRU SM4007PL, Rev:2025A4',
   package=two('SOD-123FL (MDD)',[2.75,1.8,1.125],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles',note=CATHODE1),
   rows="""vrrm_V|1|//1000|1|repetitive peak and DC blocking

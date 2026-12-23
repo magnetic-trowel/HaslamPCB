@@ -72,6 +72,12 @@ class Orientation(TestCase):
             with self.assertRaises(ValueError):
                 switches.switch(record,position,rail,drive)
 
+    def test_threshold_with_a_minimum_only(self):
+        r = next(r for r in partlib.records().values() if r['mpn']=='BSH103,215')
+        self.assertLess(switches.switch(r,'high',(5,5),2.5)['ron_ohm'],.51)
+        with self.assertRaises(ValueError):
+            switches.switch(r,'high',(5,5),2.)
+
     def test_every_record_is_usable_or_refused_with_a_reason(self):
         for r in partlib.records().values():
             if r['class']!='mosfet':

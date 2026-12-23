@@ -112,7 +112,11 @@ def switch(record,position,rail_V,drive_V):
     vds = p['vds_max_V'].get('max',p['vds_max_V'].get('min',p['vds_max_V'].get('typ')))
     require(rail_V[1]<vds,f'{mpn}: {rail_V[1]:g} V rail against a {vds:g} V rating')
     vth = p['vgs_th_V'].get('max',p['vgs_th_V'].get('typ'))
-    require(vgs>vth,f'{mpn}: gate drive {vgs:g} V does not exceed the {vth:g} V threshold')
+    if vth is None:                     # only a minimum is printed: on is guaranteed from the lowest drive with a rated RDS(on)
+        low = min(table(record,[k for k in p if re.fullmatch(r'rds_on(_\w+V\w?)?_mohm',k)]))
+        require(vgs>=low,f'{mpn}: gate drive {vgs:g} V is below {low:g} V, the lowest drive with a rated on-resistance')
+    else:
+        require(vgs>vth,f'{mpn}: gate drive {vgs:g} V does not exceed the {vth:g} V threshold')
     ron,basis = on_resistance(record,vgs)
     terminals = dict(drain='upper',source='lower') if kind=='N' else dict(drain='lower',source='upper')
     return dict(mpn=mpn,position=position,polarity=kind,**terminals,vgs_on_V=vgs if kind=='N' else -vgs,

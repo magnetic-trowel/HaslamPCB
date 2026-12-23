@@ -1219,7 +1219,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
 | `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
-### MOSFETs (203)
+### MOSFETs (211)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1297,11 +1297,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
 | `DMG2301L-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/83/120 |  | 5.5 | 1.8 | 0.924 |  |  | 12/15 | 0 |
 | `DMG2305UX-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/40/52 |  | 10.2 | 2.2 |  |  |  | 12/15 | 0 |
+| `DMG2307L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/105/134 | –/70/90 | 8.2 | 1.2 | 1.15 |  |  | 13/15 | 0 |
 | `DMG3402L-7` | Diodes Incorporated | SOT23 | N | ≤30 | ≤65 | ≤52 | 5.5 | 1.8 | 1.28 |  |  | 13/15 | 0 |
 | `DMG3415U-7` | Diodes Incorporated | SOT23 | P | ≤20 | –/31/42.5 |  | 9.1 | 1.7 |  |  |  | 12/15 | 0 |
 | `DMG3418L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/30/70 | –/25/60 | 5.5 | 1.8 | 1.27 |  |  | 12/15 | 0 |
 | `DMN3404L-7` | Diodes Incorporated | SOT23 | N | ≤30 | –/33/42 | –/24/28 | –/5.3/7.5 | 2.1 | 1.33 |  | extended C155257 | 13/15 | 1 |
 | `DMN6075S-7` | Diodes Incorporated | SOT23 | N | ≤60 | –/75/120 | –/69/85 | 5.6 | 1.9 | 1.35 |  | extended C155242 | 13/15 | 1 |
+| `DMP3098L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/98/120 | –/56/70 | 7.8 | 2.5 | 2.86 |  |  | 13/15 | 0 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
 | `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
 | `IRF3205PBF` | Infineon | TO-220AB | N | ≤55 | ≤8 |  | ≤146 | ≤54 |  | –/143/215 |  | 11/15 | 0 |
@@ -1329,8 +1331,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | N | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
 | `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | N | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
 | `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
+| `BSH103,215` | Nexperia | SOT23 | N | ≤30 | ≤400 |  | 2.1 | 0.67 |  |  |  | 9/15 | 0 |
 | `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
 | `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
+| `PMV48XP,215` | Nexperia | SOT23 | P | ≤20 | –/48/55 |  | –/8.5/11 | 1.8 | 1.77 |  |  | 12/15 | 0 |
 | `PMZB200UNEYL` | Nexperia | DFN1006B-3 | N | ≤30 | –/210/250 |  | –/1.6/2.7 | 0.4 | 0.279 |  |  | 12/15 | 0 |
 | `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
 | `2N7000` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
@@ -1409,13 +1413,17 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CSD25310Q2` | Texas Instruments | Q2 | P | ≤20 | –/19.9/23.9 |  | –/3.6/4.7 | 0.5 | 5 | 9.2 |  | 15/15 | 1 |
 | `CSD25402Q3A` | Texas Instruments | Q3A | P | ≤20 | –/7.7/8.9 |  | –/7.5/9.7 | 1.1 | 7.6 | 10.3 |  | 15/15 | 1 |
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
+| `SSM3J332R,LF` | Toshiba | SOT-23F | P | ≤30 | –/42.5/50 | –/36/42 | 8.2 | 2.2 | 2.04 |  |  | 12/15 | 0 |
 | `SSM3J334R,LF` | Toshiba | SOT-23F | P | ≤30 | –/80/105 | –/54/71 | 5.9 | 1.2 | 1.23 |  |  | 12/15 | 0 |
+| `SSM3J358R,LF` | Toshiba | SOT-23F | P | ≤20 | –/19.3/25.3 |  | 38.5 | 3.6 |  |  |  | 9/15 | 0 |
 | `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
 | `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
 | `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
 | `Si2302DDS-T1-GE3` | Vishay | SOT-23 | N | ≤20 | –/45/57 |  | –/3.5/5.5 | 0.45 | 0.744 | –/2/4 |  | 14/15 | 0 |
 | `Si2323DS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/31/39 |  | –/12.5/19 | 3.3 | 3.09 |  |  | 12/15 | 0 |
+| `Si4425DDY-T1-GE3` | Vishay | SO-8 | P | ≤30 | –/13.7/16.5 | –/8.1/9.8 | –/53/80 | 13 | 10.9 | –/10/20 |  | 14/15 | 0 |
+| `Si7613DN-T1-GE3` | Vishay | PowerPAK 1212-8 | P | ≤20 | –/11/14 | –/7.2/8.7 | –/58/87 | 7.6 | 8.24 | –/20/30 |  | 15/15 | 0 |
 | `SiRA04DP-T1-GE3` | Vishay Siliconix | PowerPAK SO-8 single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C469519 | 15/15 | 2 |
 | `SiSA04DN-T1-GE3` | Vishay Siliconix | PowerPAK 1212-8 Single | N | ≤30 | –/2.5/3.1 | –/1.8/2.15 | –/22.5/34 | 4 | 30.5 | –/24/48 | extended C142571 | 15/15 | 0 |
 | `WSD3075DN56` | Winsok Semiconductor | DFN5X6-8 | N | ≤30 | –/11/14 | –/6.5/8.5 | –/12.6/17.6 | –/5.1/7.1 | 3.82 | 2 | extended C2758430 | 15/15 | 1 |
@@ -1427,13 +1435,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Bipolar transistors (69)
+### Bipolar transistors (70)
 
 | MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `DMMT5401-7-F` | Diodes Incorporated | SOT26 | PNP | ≤150 | ≤0.2 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
 | `S8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 16/21 | 0 |
 | `SS8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 |  |  | 16/21 | 0 |
+| `SS8550` | JSCJ | SOT-23 | PNP | ≤25 | ≤1.5 | 120/–/400 | 0.1 | ≤0.5 | 0.8 | ≥100 | ≤20 |  | 17/21 | 0 |
 | `2N3903` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 19/21 | 0 |
 | `2N3904` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
 | `2N3906` | onsemi | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
@@ -1654,7 +1663,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMBJ70A-E3/52` | Vishay | SMB | ≤70 | 77.8/–/86 | ≤113 | 5.3 | ≤5.3 | ≤600 | 699 |  |  | 12/14 | 0 |
 | `SMBJ8.5A-E3/52` | Vishay | SMB | ≤8.5 | 9.44/–/10.4 | ≤14.4 | 41.7 | ≤41.7 | ≤600 | 3900 |  |  | 12/14 | 0 |
 
-### Diodes (85)
+### Diodes (88)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1665,6 +1674,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SBR10U45SP5-13` | Diodes Incorporated | PowerDI5 | ≤45 | ≤10 | –/0.42/0.47 | –/50/300 | ≤275 | extended C94853 | 10/11 | 1 |
 | `SBR3U40P1-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤3 | –/0.42/0.47 | –/70/400 | ≤75 | extended C97127 | 11/11 | 1 |
 | `1N5819WS` | Hottech | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤500 | ≤25 |  | 11/11 | 0 |
+| `BAT165E6327` | Infineon | SOD323 | ≤40 | ≤0.5 | 0.44/0.58/0.74 | ≤50 | ≤2.5 |  | 11/11 | 0 |
 | `BAT60AE6327` | Infineon | SOD323 | ≤10 | ≤3 | 0.22/0.3/0.37 | –/300/1000 | ≤5 |  | 10/11 | 0 |
 | `B5819W` | Jiangsu Changjiang Electronics Technology | SOD-123 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 | basic C8598 | 10/11 | 0 |
 | `B5817WS` | Jingdao Microelectronics | SOD-323 | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤9 |  | 10/11 | 0 |
@@ -1677,6 +1687,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SM4007PL` | MDD | SOD-123FL | ≤1000 | ≤1 | ≤1.1 | ≤10 | ≤25 |  | 11/11 | 0 |
 | `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 11/11 | 0 |
 | `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 11/11 | 0 |
+| `BAT85,133` | Nexperia | DO-34 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤5 |  | 11/11 | 0 |
 | `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 11/11 | 1 |
 | `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
 | `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
@@ -1727,6 +1738,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SS16T3G` | onsemi | SMA | ≤60 | ≤1 | ≤0.72 | ≤200 | ≤40 |  | 11/11 | 1 |
 | `SS24T3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.5 | ≤400 | ≤75 |  | 11/11 | 0 |
 | `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
+| `BAT20JFILM` | STMicroelectronics | SOD-323 | ≤23 | ≤1 | –/0.54/0.62 | –/3/12 | ≤5 |  | 11/11 | 0 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 11/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 11/11 | 0 |
 | `BAT42` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 11/11 | 0 |
