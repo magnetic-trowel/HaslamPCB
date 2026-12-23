@@ -1,0 +1,362 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2401SCADJ",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PAM2401SCADJ: 0.9 to 4.75 V input, synchronous boost, 100/150 mohm switches, 1 MHz, current-mode control, resistor-set current limit of 1 to 3 A, internal compensation, output disconnect, pulse skipping, MSOP-8.",
+ "family": "PAM2401",
+ "variants": [
+  {
+   "mpn": "PAM2401SCADJ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b2fe88e1389eedfb630a2eaf6ff0a15.pdf?productCode=C508238",
+   "revision": "DS37285 Rev. 1 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "e3a025eaf6ee1a547fdf1168966994d9e439f5aeb86c96cf3545be23ceb35edd",
+   "note": "copy of the maker's sheet kept by LCSC under C508238"
+  }
+ ],
+ "package": {
+  "name": "MSOP-8",
+  "lands_mm": [
+   [
+    1,
+    -1.975,
+    -0.975,
+    1.35,
+    0.45
+   ],
+   [
+    2,
+    -1.975,
+    -0.325,
+    1.35,
+    0.45
+   ],
+   [
+    3,
+    -1.975,
+    0.325,
+    1.35,
+    0.45
+   ],
+   [
+    4,
+    -1.975,
+    0.975,
+    1.35,
+    0.45
+   ],
+   [
+    5,
+    1.975,
+    0.975,
+    1.35,
+    0.45
+   ],
+   [
+    6,
+    1.975,
+    0.325,
+    1.35,
+    0.45
+   ],
+   [
+    7,
+    1.975,
+    -0.325,
+    1.35,
+    0.45
+   ],
+   [
+    8,
+    1.975,
+    -0.975,
+    1.35,
+    0.45
+   ]
+  ],
+  "loc": "p. 9 \"Suggested Pad Layout\": Y1 5.3, Y 1.35, X 0.45, C 0.65. Pins from p. 2",
+  "pins": {
+   "1": "LX",
+   "2": "EN",
+   "3": "VIN",
+   "4": "AGND",
+   "5": "FB",
+   "6": "RSET",
+   "7": "OUT",
+   "8": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.9,
+   "max": 4.75,
+   "cond": "VOUT 5 V, no load; 2.7 V and up for 1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "input pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_start_V": {
+   "typ": 1.0,
+   "cond": "0.1 A, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 5.0,
+   "cond": "adjustable range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 150.0,
+   "cond": "no load, switching, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "oscillator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 87.5,
+   "cond": "maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "max": 170.0,
+   "cond": "N-channel switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "max": 250.0,
+   "cond": "P-channel synchronous rectifier",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "RSET open or above 200 kohm; 1.5 at 100 kohm, 1 at 66 kohm; by design",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "type": "peak"
+  },
+  "precharge_current_A": {
+   "typ": 0.5,
+   "cond": "while VOUT + 0.5 V is below VIN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "LX",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "typ": 1.5,
+   "cond": "VIN 3.3 V; 0.8 at 0.9 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "typ": 0.2,
+   "cond": "VIN above 1.2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "50 C hysteresis",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 180.0,
+   "cond": "MSOP-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 75.0,
+   "cond": "MSOP-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "efficiency_3p3V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.921,
+     82.07
+    ],
+    [
+     10.07,
+     90.42
+    ],
+    [
+     100.1,
+     92.86
+    ],
+    [
+     199.9,
+     94.16
+    ],
+    [
+     300.2,
+     94.44
+    ],
+    [
+     400.0,
+     94.11
+    ],
+    [
+     599.8,
+     92.93
+    ],
+    [
+     800.6,
+     91.23
+    ],
+    [
+     900.8,
+     90.88
+    ],
+    [
+     1000.0,
+     89.97
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4 efficiency, MSOP-8",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_4p5V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.921,
+     84.75
+    ],
+    [
+     10.07,
+     93.28
+    ],
+    [
+     100.1,
+     95.62
+    ],
+    [
+     199.9,
+     95.77
+    ],
+    [
+     300.2,
+     96.75
+    ],
+    [
+     400.0,
+     96.6
+    ],
+    [
+     700.0,
+     95.57
+    ],
+    [
+     900.8,
+     94.59
+    ],
+    [
+     1000.0,
+     93.84
+    ]
+   ],
+   "cond": "VIN 4.5 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4 efficiency, MSOP-8",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "check": "0.8 to 1.2 MHz."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 5 output voltage set equation",
+   "check": "R2 100 kohm, R1 750 kohm: 5.1 V (computed); the sheet gives them for 5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

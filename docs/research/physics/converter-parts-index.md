@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (224)
+### Controllers (225)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -47,6 +47,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AP64352SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 | extended C2071665 | 10/10 | 1 |
 | `AP64501SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 510/570/630 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 | extended C2071517 | 10/10 | 1 |
 | `AP65111AWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3/– | 0.776/0.8/0.824 | 90 | extended C441826 | 9/10 | 1 |
+| `PAM2401SCADJ` | Diodes Incorporated | MSOP-8 | sync boost | 0.9/–/4.75 | 800/1000/1200 | 3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
 | `AP3015AKTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 1/–/12 |  | 0.075/0.1/0.125 | 1.205/1.23/1.255 |  | extended C154879 | 8/10 | 1 |
 | `ETA1090D3M` | ETA Solutions | DFN3x3-12 | sync boost | 1.9/–/5.5 | 750/1000/1250 | 2.6/3.6/4.6 | 0.588/0.6/0.612 |  | extended C7465525 | 8/10 | 0 |
 | `ETA1611S2G` | ETA Solutions | SOT23-6 | async boost | 2.7/–/6 | 800/1000/1200 | 2.8 | 0.194/0.2/0.206 |  | extended C22362740 | 9/10 | 0 |
@@ -240,7 +241,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Regulators (616)
+### Regulators (621)
 
 | MPN | Maker | Package | VIN V | VOUT V | IOUT A | dropout mV | at A | IQ µA | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -261,6 +262,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LT1761ES5-3#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 2.9/3/3.09 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 14/16 | 0 |
 | `LT1761ES5-3.3#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 3.19/3.3/3.4 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 14/16 | 0 |
 | `LT1761ES5-5#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 4.85/5/5.12 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 14/16 | 0 |
+| `LT1761ES5-BYP#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.22/–/20 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 14/16 | 0 |
+| `LT1761ES5-SD#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.22/–/20 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 14/16 | 0 |
+| `LT1964ES5-5#PBF` | Analog Devices | SOT-23-5 | 6/–/20 | 4.85/5/5.15 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
+| `LT1964ES5-BYP#PBF` | Analog Devices | SOT-23-5 | 2.8/–/20 | 1.22/–/20 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
+| `LT1964ES5-SD#PBF` | Analog Devices | SOT-23-5 | 2.8/–/20 | 1.22/–/20 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
 | `LT3042EDD#PBF` | Analog Devices | DFN-10 | 2/–/20 | 0/–/15 | ≤0.2 | 350 | 0.2 | 1900 | 34 |  | 15/16 | 0 |
 | `LT3042EMSE#PBF` | Analog Devices | MSOP-10 | 2/–/20 | 0/–/15 | ≤0.2 | 350 | 0.2 | 1900 | 33 |  | 15/16 | 0 |
 | `AP2114H-1.2TRG1` | BCD Semiconductor | SOT-223 | 2.5/–/6 | 1.182/1.2/1.218 | ≥1 | –/1200/1300 | 1 | –/60/75 | 128 |  | 11/16 | 0 |
@@ -2268,10 +2274,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMSZ5270BT1G` | onsemi | SOD-123 | 86.45/91/95.55 | 1.4 | ≤400 | ≤2300 | ≤0.1 | 84.7 | 31.5 | ≤0.5 |  | 17/17 | 0 |
 | `MMSZ5272BT1G` | onsemi | SOD-123 | 104.5/110/115.5 | 1.1 | ≤750 | ≤3000 | ≤0.1 | 107 |  | ≤0.5 |  | 13/17 | 0 |
 
-### Chargers (37)
+### Chargers (44)
 
 | MPN | Maker | Package | VIN V | VREG V | ICHG,max A | I·RPROG V | Iterm/I | Rds mΩ | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `LTC4054ES5-4.2#TRPBF` | Analog Devices | TSOT-23-5 | 4.25/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 80/–/150 |  | 16/17 | 0 |
 | `MCP73831T-2ACI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 76 |  | 16/17 | 0 |
 | `MCP73831T-2ACI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
 | `MCP73831T-2ATI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.15/0.2/0.25 | 350 | 76 |  | 16/17 | 0 |
@@ -2296,6 +2303,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MCP73832T-4ADI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.367/4.4/4.433 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
 | `MCP73832T-5ACI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.466/4.5/4.534 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 76 |  | 16/17 | 0 |
 | `MCP73832T-5ACI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.466/4.5/4.534 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
+| `MCP73871-2AAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `MCP73871-2CAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `MCP73871-2CCI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `MCP73871T-2AAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `MCP73871T-2CAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `MCP73871T-2CCI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
 | `BL4054B-42TPRN` | Shanghai Belling | SOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 250 |  | 16/17 | 0 |
 | `BL4054B-42TPTRN` | Shanghai Belling | TSOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 220 |  | 16/17 | 0 |
 | `BQ21040DBVR` | Texas Instruments | SOT-23-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.8 | 490/540/590 | 0.09/0.1/0.11 | –/650/1100 | 130.8 |  | 16/17 | 0 |

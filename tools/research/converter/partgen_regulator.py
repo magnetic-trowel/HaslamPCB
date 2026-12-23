@@ -2537,6 +2537,47 @@ tj_max_C|4|-40//125|1|recommended operating conditions''',
   dict(mpn='TPS74801RGWR',pkg='RGW',lib='SBVM633',equations=dict(output_setting=dict(expr='V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm',loc='p. 23 table 7-1',check='R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V')),rows='theta_ja_K_W|5|/34.7/|1|RGW, new chip; 35.6 for the legacy chip\ntheta_jc_K_W|5|/3.6/|1|RGW, case bottom, new chip; 31.0 at the top')])
 
 
+E64 = lambda sign,r1,r2,v:dict(output_setting=dict(expr=f'V_OUT = {sign}1.22 V*(1 + R2/R1) {"-" if sign else "+"} 30 nA*R2, R1 from ADJ to ground, R2 from OUT to ADJ, R1 at most 250 kohm',loc='adjustable operation',check=f'R1 {r1} kohm, R2 {r2} kohm: {sign}{v} V (computed)'))
+A61 = '''vout_V|1|1.22//20|1|adjustable range
+reference_V|4|1.170/1.220/1.260|1|ADJ pin, over temperature, 1 to 100 mA
+line_regulation_mV_V|4|/1/10|1/18|at an output of 1.22 V, VIN 2 to 20 V, 1 mA|mV
+load_regulation_mV_A|5|/1/50|1/.099|at an output of 1.22 V, 1 to 100 mA; max over temperature|mV
+adjust_current_uA|6|/30/100|0.001|out of ADJ'''
+f61 = next(f for f in F if f['file']=='C399563')
+f61['parts'] += [dict(mpn=f'LT1761ES5-{n}#PBF',pins=p,rows=A61,equations=E64('',100,170,3.3)) for n,p in (('BYP','IN GND BYP ADJ OUT'),('SD','IN GND SHDN ADJ OUT'))]
+A64 = '''vin_V|3|2.8//20|1|magnitude, range of the output tests
+vout_V|1|1.22//20|1|magnitude, adjustable range
+reference_V|3|1.184/1.22/1.256|1|ADJ pin, magnitude, over temperature, 1 to 200 mA
+line_regulation_mV_V|3|/1/12|1/17.2|at an output of -1.22 V, VIN -2.8 to -20 V, 1 mA|mV
+load_regulation_mV_A|3|/2/15|1/.199|at an output of -1.22 V, 1 to 200 mA; max over temperature|mV
+adjust_current_uA|4|/30/100|0.001|ADJ'''
+fam(file='C461512',maker='Analog Devices (Linear Technology)',family='LT1964',rev='1964fb',polarity='N',pkg=('SOT-23-5 (S5)',2,None,'the land pattern was not taken from the sheet'),
+ summary='200 mA micropower low-noise negative low-dropout regulator, {out}, input to -20 V, 30 uA quiescent current',
+ rows='''vin_abs_max_V|2|//20|1|magnitude, IN pin
+iout_max_A|3|//200|0.001|range of the load regulation
+dropout@0.001|3|/0.1/0.19|1000|typ 25 C, max over temperature|V
+dropout@0.01|3|/0.15/0.25|1000|typ 25 C, max over temperature|V
+dropout@0.1|3|/0.26/0.39|1000|typ 25 C, max over temperature|V
+dropout@0.2|3|/0.34/0.49|1000|typ 25 C, max over temperature|V
+ground@0|3|/30/70|1|VIN at the nominal output voltage
+ground@0.001|3|/85/180|1|VIN at the nominal output voltage
+ground@0.01|3|/300/600|1|VIN at the nominal output voltage
+ground@0.1|3|/1.3/3|1000|VIN at the nominal output voltage|mA
+ground@0.2|3|/2.5/6|1000|VIN at the nominal output voltage|mA
+psrr@120|4|46/54/|1|200 mA, 1.5 V across the regulator
+current_limit_A|4|/350/|0.001|VIN -6 V, output at ground; 220 mA min at 1.5 V across it
+tj_max_C|2|-40//125|1|operating junction temperature, E and I grade
+theta_ja_K_W|2|125//250|1|depending on the board
+cout_min_uF|12|1//|1|
+cout_esr_mohm|12|//3|1000|at the 1 uF minimum|ohm''',
+ notes=['SHDN of the -SD and -5 versions works with either sign: on above 2.1 V or below -2.8 V, off within 0.25 V of ground. The -BYP version is always on.'],
+ parts=[dict(mpn='LT1964ES5-SD#PBF',pins='GND IN SHDN ADJ OUT',rows=A64,equations=E64('-',100,170,3.3)),dict(mpn='LT1964ES5-BYP#PBF',pins='GND IN BYP ADJ OUT',rows=A64,equations=E64('-',100,170,3.3)),
+  dict(mpn='LT1964ES5-5#PBF',v=5.,pins='GND IN BYP SHDN OUT',rows='''vin_V|3|6//20|1|magnitude, range of the output tests
+vout_V|3|4.850/5/5.150|1|magnitude, over temperature, 1 to 200 mA
+line_regulation_mV_V|3|/15/50|1/14.5|VIN -5.5 to -20 V, 1 mA|mV
+load_regulation_mV_A|3|/15/50|1/.199|1 to 200 mA; max over temperature|mV''')])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cache',type=Path)

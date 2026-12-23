@@ -1,0 +1,460 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP73871T-2CCI/ML",
+ "manufacturer": "Microchip",
+ "class": "charger",
+ "status": "research record",
+ "summary": "MCP73871T-2CCI/ML: 1 A linear charger for one lithium cell, 4.2 V, 6 h timer, 3.1 V low-battery output, power path (system output OUT before the battery), thermal regulation, resistor-set termination, voltage proportional current control, QFN-20 (ML).",
+ "family": "MCP73871",
+ "variants": [
+  {
+   "mpn": "MCP73871-2CCI/ML",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73871-2CAI/ML",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73871-2AAI/ML",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73871T-2CCI/ML",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP73871T-2CAI/ML",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73871T-2AAI/ML",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c4ab4be7edaa6aa125235ba8ad6da067.pdf?productCode=C5121473",
+   "revision": "DS20002090F",
+   "retrieved": "2026-12-23",
+   "sha256": "56654f56a8ac83ada87a05903bdecee9372f7d223719436f3b6d6de2d70b254f",
+   "note": "copy of the maker's sheet kept by LCSC under C5121473"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 6.0,
+   "cond": "VREG + 0.3 V to 6 V",
+   "src": "ds",
+   "loc": "p. 4 supply voltage",
+   "method": "computed"
+  },
+  "uvlo_rising_V": {
+   "min": 4.25,
+   "typ": 4.35,
+   "max": 4.45,
+   "cond": "VREG plus 0.05, 0.15 and 0.25 V; hysteresis 90 mV",
+   "src": "ds",
+   "loc": "p. 4 UVLO start threshold",
+   "method": "computed"
+  },
+  "vreg_V": {
+   "min": 4.179,
+   "typ": 4.2,
+   "max": 4.221,
+   "cond": "10 mA, -5 to 55 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "programmable range, 50 mA up",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG1, SEL high",
+   "src": "ds",
+   "loc": "p. 19 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "of the fast charge current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.02,
+   "max": 3.15,
+   "cond": "69, 72 and 75 % of VREG, battery rising; hysteresis 105 mV",
+   "src": "ds",
+   "loc": "p. 5 precondition current threshold ratio",
+   "method": "computed"
+  },
+  "iterm_ratio": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "PROG3 10 k (75, 100, 125 mA) over the 1 A of PROG1 1 k; in general R_PROG1/R_PROG3",
+   "src": "ds",
+   "loc": "p. 5 charge termination and fast charge current",
+   "method": "computed"
+  },
+  "recharge_drop_V": {
+   "min": 0.09,
+   "typ": 0.15,
+   "max": 0.21,
+   "cond": "VREG less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 200.0,
+   "cond": "charge transistor, OUT to VBAT, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3750.0,
+   "cond": "charging, without the charge current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "shutdown, or battery feeding OUT without load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "4-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "icharge_1k_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "PROG1 1 k, SEL high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "PROG1 10 k, SEL high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iin_limit_ac_A": {
+   "min": 1.5,
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "input, SEL high: system load and charge together",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iin_limit_500mA_A": {
+   "min": 0.4,
+   "typ": 0.45,
+   "max": 0.5,
+   "cond": "input, SEL low, PROG2 high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iin_limit_100mA_A": {
+   "min": 0.08,
+   "typ": 0.09,
+   "max": 0.1,
+   "cond": "input, SEL low, PROG2 low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vpcc_threshold_V": {
+   "typ": 1.23,
+   "cond": "the charge current falls to hold VPCC here",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iterm_10k_A": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "PROG3 10 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iterm_100k_A": {
+   "min": 0.0075,
+   "typ": 0.01,
+   "max": 0.0125,
+   "cond": "PROG3 100 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_in_mohm": {
+   "typ": 200.0,
+   "cond": "IN to OUT, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 200.0,
+   "cond": "VBAT to OUT, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 260.0,
+   "max": 350.0,
+   "cond": "charge complete",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 28.0,
+   "max": 50.0,
+   "cond": "input below the battery or the lockout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown, 10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_REG = 1000 V/R_PROG1 with SEL high; the termination current is 1000 V/R_PROG3",
+   "src": "ds",
+   "loc": "p. 19 section 4.5 and p. 21",
+   "method": "text",
+   "check": "R_PROG1 1 kohm: 1000 mA, a row of the table"
+  }
+ },
+ "notes": [
+  "T in the order code is tape and reel. The charge current is also bounded by the input current limit less the system load."
+ ],
+ "package": {
+  "name": "QFN-20 (ML)",
+  "body_mm": [
+   4,
+   4,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.0,
+    -1.0,
+    0.8,
+    0.3
+   ],
+   [
+    "2",
+    -2.0,
+    -0.5,
+    0.8,
+    0.3
+   ],
+   [
+    "3",
+    -2.0,
+    0.0,
+    0.8,
+    0.3
+   ],
+   [
+    "4",
+    -2.0,
+    0.5,
+    0.8,
+    0.3
+   ],
+   [
+    "5",
+    -2.0,
+    1.0,
+    0.8,
+    0.3
+   ],
+   [
+    "6",
+    -1.0,
+    2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "7",
+    -0.5,
+    2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "8",
+    0.0,
+    2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "9",
+    0.5,
+    2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "10",
+    1.0,
+    2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "11",
+    2.0,
+    1.0,
+    0.8,
+    0.3
+   ],
+   [
+    "12",
+    2.0,
+    0.5,
+    0.8,
+    0.3
+   ],
+   [
+    "13",
+    2.0,
+    -0.0,
+    0.8,
+    0.3
+   ],
+   [
+    "14",
+    2.0,
+    -0.5,
+    0.8,
+    0.3
+   ],
+   [
+    "15",
+    2.0,
+    -1.0,
+    0.8,
+    0.3
+   ],
+   [
+    "16",
+    1.0,
+    -2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "17",
+    0.5,
+    -2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "18",
+    -0.0,
+    -2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "19",
+    -0.5,
+    -2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "20",
+    -1.0,
+    -2.0,
+    0.3,
+    0.8
+   ],
+   [
+    "21",
+    0,
+    0,
+    2.8,
+    2.8
+   ]
+  ],
+  "loc": "p. 2 top view and recommended land pattern: pitch 0.5, C 4.0, X1 0.30, Y1 0.80, pad 2.8 mm",
+  "pins": {
+   "1": "OUT",
+   "2": "VPCC",
+   "3": "SEL",
+   "4": "PROG2",
+   "5": "THERM",
+   "6": "PG",
+   "7": "STAT2",
+   "8": "STAT1/LBO",
+   "9": "TE",
+   "10": "VSS",
+   "11": "VSS",
+   "12": "PROG3",
+   "13": "PROG1",
+   "14": "VBAT",
+   "15": "VBAT",
+   "16": "VBAT_SENSE",
+   "17": "CE",
+   "18": "IN",
+   "19": "IN",
+   "20": "OUT",
+   "21": "EP"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "tj_reg_C",
+   "reason": "no single temperature: the current falls gradually"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the figure of the charge current against temperature was not read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

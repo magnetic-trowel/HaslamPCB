@@ -203,6 +203,36 @@ iout_max_A|3|1.5//|1|recommended operating conditions''',
  notes=['The circuit of p. 1 uses 4.7 uH, 22 uF at the output and 10 nF between BS and SW.'])
 
 
+F['PAM2401SCADJ'] = dict(file='C508238',maker='Diodes Incorporated',revision='DS37285 Rev. 1 - 2',printed='PAM2401SCADJ',family='PAM2401',
+ summary='0.9 to 4.75 V input, synchronous boost, 100/150 mohm switches, 1 MHz, current-mode control, resistor-set current limit of 1 to 3 A, internal compensation, output disconnect, pulse skipping, MSOP-8',
+ pins='LX EN VIN AGND FB RSET OUT PGND',package=dict(name='MSOP-8',
+  lands_mm=[[i+1,-1.975 if i<4 else 1.975,round((i-1.5 if i<4 else 5.5-i)*.65,4),1.35,.45] for i in range(8)],loc='p. 9 "Suggested Pad Layout": Y1 5.3, Y 1.35, X 0.45, C 0.65. Pins from p. 2'),
+ rows='''vin_V|4|0.9//4.75|1|VOUT 5 V, no load; 2.7 V and up for 1 A
+vin_abs_max_V|3|-0.3//6.0|1|input pin
+vin_start_V|4|/1/|1|0.1 A, VOUT 3.3 V
+vout_V|4|2.5//5|1|adjustable range
+quiescent_uA|4|/150/|1|no load, switching, VOUT 5 V
+shutdown_uA|4|/0.1/1|1|EN low
+clock_kHz|4|0.8/1/1.2|1000|oscillator
+duty_max_pct|4|/87.5/|1|maximum duty cycle
+reference_V|4|0.588/0.6/0.612|1|no load
+switch_low_side_mohm|4|/100/170|1|N-channel switch
+switch_high_side_mohm|4|/150/250|1|P-channel synchronous rectifier
+current_limit_A|4|/3/|1|RSET open or above 200 kohm; 1.5 at 100 kohm, 1 at 66 kohm; by design
+precharge_current_A|4|/500/|0.001|while VOUT + 0.5 V is below VIN
+switch_leakage_uA|4|/0.1/2|1|LX
+en_high_V|4|/1.5/|1|VIN 3.3 V; 0.8 at 0.9 V
+en_low_V|4|/0.2/|1|VIN above 1.2 V
+tsd_C|4|/160/|1|50 C hysteresis
+tj_max_C|3|-40//125|1|recommended operating conditions
+theta_ja_K_W|3|//180|1|MSOP-8
+theta_jc_K_W|3|//75|1|MSOP-8''',
+ clock=('f_SW = 1 MHz fixed','p. 4 oscillator frequency','0.8 to 1.2 MHz.'),
+ output=('V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND','p. 5 output voltage set equation','R2 100 kohm, R1 750 kohm: 5.1 V (computed); the sheet gives them for 5 V'),
+ figures=[(6,0,[(f'Vin={v}V',f'efficiency_{v.replace(".","p")}V_5V',f'VIN {v} V, VOUT 5 V') for v in ('3.3','4.5')],'Figure 4 efficiency, MSOP-8')],
+ gaps={'on_time_min_ns':'Not in the sheet.'})
+
+
 def record(mpn,cache):
     f = F[mpn]
     pdf = cache/'lcsc'/(f['file']+'.pdf')

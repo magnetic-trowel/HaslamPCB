@@ -20,7 +20,7 @@ import figcurves
 import figvec
 import partlib
 from partgen_fet import declared,page_count,sig,text
-from partgen_ti_switcher import DS,PACKAGE,STOCK,column
+from partgen_ti_switcher import quad,DS,PACKAGE,STOCK,column
 
 F = {}
 RT = 'the package drawing gives no land pattern'
@@ -285,6 +285,67 @@ tsd_C|8|/150/|1|thermal shutdown
 theta_ja_K_W|5|/68.3/|1|JEDEC board
 theta_jb_K_W|5|/34.7/|1|JEDEC board''')},
  current=('I_CHG = K_ISET/R_ISET, K_ISET = 300 A*ohm','p. 7 battery charger','R_ISET 0.6 kohm: 500 mA, a row of the table'),gaps=dict(icharge_vs_tj=TJREG),notes=[PATH+'Below 1.8 V the battery gets 7 mA.'])
+
+
+F['C462648'] = dict(maker='Analog Devices (Linear Technology)',family='LTC4054-4.2',revision='405442xf',summary='800 mA linear charger for one lithium cell, {what}',
+ parts={'LTC4054ES5-4.2#TRPBF':dict(what='4.2 V, trickle charge, thermal regulation, one status output',pins='CHRG GND BAT VCC PROG',printed='LTC4054ES5-4.2',package=dict(name='TSOT-23-5 (S5)',loc='p. 2 pin configuration'),rows='''vin_V|2|4.25//6.5|1|input supply
+vin_abs_max_V|2|-0.3//10|1|VCC
+uvlo_rising_V|2|3.7/3.8/3.92|1|VCC rising; hysteresis 200 mV
+vreg_V|2|4.158/4.2/4.242|1|40 mA, 0 to 85 C
+prog_gain_V|3|/1000/|1|charge current times RPROG
+icharge_max_A|2|//800|.001|absolute maximum current of the BAT pin
+icharge_2k_A|2|465/500/535|.001|RPROG 2 k
+icharge_10k_A|2|93/100/107|.001|RPROG 10 k
+iprecharge_ratio|2|20/45/70|.002|RPROG 2 k: 45 mA over the 500 mA fast charge current
+vprecharge_V|2|2.8/2.9/3.0|1|battery rising; hysteresis 80 mV
+iterm_ratio|2|0.085/0.10/0.115|1|of the fast charge current
+recharge_drop_V|2|100/150/200|.001|float voltage less the recharge threshold
+rds_on_mohm|3|/600/|1|between VCC and BAT
+quiescent_uA|2|/300/2000|1|charging, RPROG 10 k, without the charge current, with the PROG pin current
+standby_uA|2|/200/500|1|charge complete
+shutdown_uA|2|/25/50|1|PROG open, or VCC below the battery voltage or the lockout
+battery_leakage_uA|2|/1/2|1|magnitude, VCC 0 V; 2.5 typ, 6 max into the pin in standby
+tj_reg_C|3|/120/|1|the charge current falls to hold this junction temperature
+tj_max_C|2|//125|1|absolute maximum junction temperature
+theta_ja_K_W|2|80//150|1|depending on the board''')},
+ current=('I_BAT = 1000 V/R_PROG','p. 2 and 3','R_PROG 2 kohm: 500 mA, a row of the table'),gaps=dict(icharge_vs_tj='the sheet draws the charge current against ambient temperature only; it falls to hold the junction at 120 C'))
+def mcp71(what,uv=(.05,.15,.25)):
+    v = 4.2
+    return dict(what=f'{v} V, {what}, power path (system output OUT before the battery), thermal regulation, resistor-set termination, voltage proportional current control',
+     pins='OUT VPCC SEL PROG2 THERM PG STAT2 STAT1/LBO TE VSS VSS PROG3 PROG1 VBAT VBAT VBAT_SENSE CE IN IN OUT EP',
+     package=dict(name='QFN-20 (ML)',body_mm=[4,4,.9],lands_mm=quad(20,4,.5,.8,.3,2.8),loc='p. 2 top view and recommended land pattern: pitch 0.5, C 4.0, X1 0.30, Y1 0.80, pad 2.8 mm'),
+     calc=dict(vin_V=(dict(min=v+.3,max=6.),'VREG + 0.3 V to 6 V','p. 4 supply voltage'),uvlo_rising_V=(dict(zip(('min','typ','max'),(v+x for x in uv))),'VREG plus 0.05, 0.15 and 0.25 V; hysteresis 90 mV','p. 4 UVLO start threshold'),
+       vprecharge_V=(dict(min=.69*v,typ=.72*v,max=.75*v),'69, 72 and 75 % of VREG, battery rising; hysteresis 105 mV','p. 5 precondition current threshold ratio'),
+       iterm_ratio=(dict(min=.075,typ=.1,max=.125),'PROG3 10 k (75, 100, 125 mA) over the 1 A of PROG1 1 k; in general R_PROG1/R_PROG3','p. 5 charge termination and fast charge current')),
+     rows='''vreg_V|4|4.179/4.20/4.221|1|10 mA, -5 to 55 C
+icharge_max_A|1|//1|1|programmable range, 50 mA up
+prog_gain_V|19|/1000/|1|charge current times RPROG1, SEL high
+icharge_1k_A|5|900/1000/1100|.001|PROG1 1 k, SEL high
+icharge_10k_A|5|90/100/110|.001|PROG1 10 k, SEL high
+iin_limit_ac_A|5|1500/1650/1800|.001|input, SEL high: system load and charge together
+iin_limit_500mA_A|5|400/450/500|.001|input, SEL low, PROG2 high
+iin_limit_100mA_A|5|80/90/100|.001|input, SEL low, PROG2 low
+vpcc_threshold_V|5|/1.23/|1|the charge current falls to hold VPCC here
+iprecharge_ratio|5|7.5/10/12.5|.01|of the fast charge current
+iterm_10k_A|5|75/100/125|.001|PROG3 10 k
+iterm_100k_A|5|7.5/10/12.5|.001|PROG3 100 k
+recharge_drop_V|5|0.09/0.15/0.21|1|VREG less the recharge threshold
+rds_on_mohm|6|/200/|1|charge transistor, OUT to VBAT, TJ 105 C
+rds_on_in_mohm|5|/200/|1|IN to OUT, TJ 105 C
+rds_on_bat_mohm|6|/200/|1|VBAT to OUT, TJ 105 C
+quiescent_uA|4|/2500/3750|1|charging, without the charge current
+standby_uA|4|/260/350|1|charge complete
+shutdown_uA|4|/28/50|1|input below the battery or the lockout
+battery_leakage_uA|6|/30/40|1|shutdown, or battery feeding OUT without load
+tsd_C|7|/150/|1|thermal shutdown, 10 C hysteresis
+tj_max_C|8|-40//125|1|operating junction temperature
+vin_abs_max_V|4|//7.0|1|IN
+theta_ja_K_W|8|/50/|1|4-layer JEDEC board''')
+F['C5121473'] = dict(maker='Microchip',family='MCP73871',revision='DS20002090F',summary='1 A linear charger for one lithium cell, {what}',
+ parts={f'MCP73871{t}-{c}I/ML':dict(mcp71(w),printed=c) for t in ('','T') for c,w in (('2CC','6 h timer, 3.1 V low-battery output'),('2CA','6 h timer, no low-battery output'),('2AA','no timer, no low-battery output'))},
+ current=('I_REG = 1000 V/R_PROG1 with SEL high; the termination current is 1000 V/R_PROG3','p. 19 section 4.5 and p. 21','R_PROG1 1 kohm: 1000 mA, a row of the table'),
+ gaps=dict(tj_reg_C='no single temperature: the current falls gradually',icharge_vs_tj='the figure of the charge current against temperature was not read'),
+ notes=['T in the order code is tape and reel. The charge current is also bounded by the input current limit less the system load.'])
 
 
 def record(mpn,cache):
