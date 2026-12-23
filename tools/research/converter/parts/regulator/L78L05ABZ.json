@@ -1,0 +1,257 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L78L05ABZ",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "L78L05ABZ: 100 mA bipolar regulator, 5 V fixed output, about 2 V dropout, TO-92.",
+ "family": "L78L",
+ "variants": [
+  {
+   "mpn": "L78L33ACZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L33ABUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L33ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L33ABD-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L33ACD13TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L05ACZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L05ABZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "L78L05ABD13TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L05ACD13TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L06ABUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L06ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L08ACZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L08ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L08ABD13TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L09ABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L09ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L10ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L12ACZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L12ABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L12ABUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L12ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L12ACD13TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L15ACZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L15ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L18ACUTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78L24ACUTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l78l.pdf",
+   "revision": "DS0424 - Rev 30",
+   "retrieved": "2026-12-23",
+   "sha256": "59f20e0433f1da567c06ecc7ceb74409695cf385ddded970d436e0f155a2c450"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 7.3,
+   "max": 20.0,
+   "cond": "input range of the line regulation test, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "1 to 40 mA over the input range, over temperature",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "output current in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 11.81,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //150 mV; times 1/12.7"
+  },
+  "load_regulation_mV_A": {
+   "max": 606.1,
+   "cond": "1 to 100 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //60 mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "max": 6000.0,
+   "cond": "TJ 25 C; maximum, the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "TO-92",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "psrr_dB": {
+   "min": 41.0,
+   "typ": 49.0,
+   "cond": "40 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "the current is the general test current of the table",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.04,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "TO-92",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "internal limiting; the tables give no value"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 0.1 uF at the output and 0.33 uF at the input; the sheet says no external components are required and states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no range"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

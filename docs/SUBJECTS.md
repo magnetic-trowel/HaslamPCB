@@ -3297,7 +3297,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - lineage: [ideas/physics-first/lens-in#a-the-epistemic-state](ideas/physics-first/lens-in.md#a-the-epistemic-state); [physics/lens-in#8-what-each-conductor-is-doing-and-how-the-system-knows-it](topics/physics/lens-in.md#8-what-each-conductor-is-doing-and-how-the-system-knows-it); [llm/code-and-objective-evolution#offline-track-for-our-system](topics/llm/code-and-objective-evolution.md#offline-track-for-our-system)
 - lineage log: [ux/design-rationale-and-intent-record#intent-capture-mechanisms-in-eda-systems](topics/ux/design-rationale-and-intent-record.md#intent-capture-mechanisms-in-eda-systems)
 - linear charger: [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
-- linear regulator: [research/physics/converter-parts-library#validation](research/physics/converter-parts-library.md#validation); [rules/power/ldo](topics/rules/power/ldo.md)
+- linear regulator: [research/physics/converter-parts-library#record-layout](research/physics/converter-parts-library.md#record-layout); [rules/power/ldo](topics/rules/power/ldo.md)
 - linear regulator list: [research/physics/converter-parts-index](research/physics/converter-parts-index.md)
 - list_changed: [kicad/mcp-server-lessons#tool-gating](topics/kicad/mcp-server-lessons.md#tool-gating)
 - lithium cell: [research/physics/converter-parts-library#record-layout](research/physics/converter-parts-library.md#record-layout)

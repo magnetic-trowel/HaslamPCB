@@ -10,7 +10,7 @@ compared as letters and digits only. A name is matched to a record in one of thr
 
 - exact: the name starts with the record's stem (the MPN without packing codes), and no digit follows;
 - family, by a library symbol's own name: KiCad calls the NCP1117ST33T3G `NCP1117-3.3_SOT223`; SYMBOL lists
-  the spellings that are not the start of any MPN;
+  the spellings that are not the start of any MPN, with bare `7805` and its like, made by many, read as ST's;
 - family: the record's stem starts with the name, which must itself look like a part number (`1N4007` for
   1N4007G, `SI2302` for Si2302DDS). The board did not say which variant it uses, so this is weaker.
 
@@ -74,7 +74,11 @@ def joined(name,mpn):
 SYMBOL = [(re.compile(a),b) for a,b in (
     (r'NCP1117(\d\d)SOT223',r'NCP1117ST\1'),(r'AP1117(\d\d)(SOT223)?',r'AP1117E\1'),(r'LM78(\d\d)TO220',r'LM78\1CT'),(r'XC6206PXXXMR',r'XC6206P'),
     (r'AP2112(\d\d)',r'AP2112K\1'),(r'MCP1700(\d{4}E)SOT23',r'MCP1700T\1'),(r'MCP1702(\d{4}E)SOT23',r'MCP1702T\1'),
-    (r'(MCP7383[12])(\d)(OT|MC)?',r'\1T\2'),(r'L78L(\d\d)SOT89',r'L78L\1'))]
+    (r'(MCP7383[12])(\d)(OT|MC)?',r'\1T\2'),(r'(L7[89]L\d\d)(?:SOT89|TO92|SO8)?',r'\1'),
+    (r'AZ1117(?:C?H?)(\d\d)V?(?:TRG1)?(?:SOT2233)?',r'AZ1117CH\1'),(r'AZ1117E(?:H?)(\d\d)V?(?:TRG1)?',r'AZ1117EH\1'),(r'AZ1117(EH|CH)?',r'AZ1117\1'),(r'AP2112(?:K|RT9080)?(\d\d)[VK]?',r'AP2112K\1'),
+    (r'LD1117(?:SOT223|S?TR)',r'LD1117S'),(r'L(7[89]\d\d)(?:TO220)?',r'L\1C'),(r'(7[89])(L|M)?(\d\d)(?:TV|T)?',lambda m:f'L{m[1]}{m[2] or ""}{m[3]}'+('' if m[2] else 'C')),(r'LM337TO220|LM337T?',r'LM337'),(r'LM1117MP(\d\d)(?:NOPB)?',r'LM1117MPX\1'),
+    (r'TPS7A4700RGWT',r'TPS7A4700RGWR'),(r'SPX3819(\d\d)',r'SPX3819M5L\1'),(r'SPX5205M5L(\d)(\d)TR?',r'SPX5205M5L\1\2'),(r'TLV1117(\d\d)',r'TLV1117LV\1'),
+    (r'MCP1700X330XXTT',r'MCP1700T3302ETT'),(r'XC6206P(\d\d)',r'XC6206P\1'),(r'XC6206PXXXMRREGULATORLINEAR',r'XC6206P'))]
 
 
 def matches(name,records):
@@ -86,7 +90,7 @@ def matches(name,records):
     for pattern,start in SYMBOL:
         t = pattern.fullmatch(n)
         if t:
-            return [(m,'family') for s,m in records if s.startswith(t.expand(start))]
+            return [(m,'family') for s,m in records if s.startswith(start(t) if callable(start) else t.expand(start))]
     return [(m,'family') for s,m in records if len(n)>3 and PARTLIKE.fullmatch(n) and s.startswith(n) and not (n[-1].isdigit() and s[len(n):][:1].isdigit() and not joined(n,m))]
 
 

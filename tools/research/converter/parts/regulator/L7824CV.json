@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L7824CV",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "L7824CV: 1.5 A bipolar regulator with 2 V dropout, 24 V fixed output, TO-220.",
+ "family": "L78",
+ "variants": [
+  {
+   "mpn": "L7805CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7805CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7805CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7812CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7812CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7806CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7806CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7808CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7808CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7809CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7809CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7815CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7815CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7818CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7824CV",
+   "note": "this record"
+  },
+  {
+   "mpn": "L7824CD2T-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/77e34ef2c3ad3b28f91e2b7178131c6e.pdf?productCode=C310413",
+   "revision": "DS0422 - Rev 36",
+   "retrieved": "2026-12-22",
+   "sha256": "f7b390b5c05e0abad21a6e902c7f58d25a02d568032dd036ed228294fc01673e",
+   "note": "copy of the maker's sheet kept by LCSC under C310413"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 27.0,
+   "max": 38.0,
+   "cond": "input range of the line regulation test, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 22.8,
+   "typ": 24.0,
+   "max": 25.2,
+   "cond": "5 mA to 1 A, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "load regulation test range; the sheet gives no rated current and limits it by temperature",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 43.64,
+   "cond": "500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //480 mV; times 1/11"
+  },
+  "load_regulation_mV_A": {
+   "max": 321.1,
+   "cond": "5 mA to 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //480 mV; times 1/1.495"
+  },
+  "quiescent_uA": {
+   "max": 8000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table",
+   "note": "maximum; the sheet gives no typical value"
+  },
+  "current_limit_A": {
+   "typ": 2.1,
+   "cond": "peak, TJ 25 C; folds back with the input voltage",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.15,
+   "cond": "output shorted, VIN 35 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "max": 5.0,
+   "cond": "minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 50.0,
+   "cond": "500 mA, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "TO-220",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 0.1 uF at the output (0.33 uF at the input); the sheet states no minimum for stability"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

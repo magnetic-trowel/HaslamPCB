@@ -1,0 +1,179 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM337SP",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "LM337SP: 1.5 A adjustable negative bipolar regulator, adjustable output, TO-220.",
+ "family": "LM337",
+ "variants": [
+  {
+   "mpn": "LM337SP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/lm337.pdf",
+   "revision": "DocID2167 Rev 5",
+   "retrieved": "2026-12-23",
+   "sha256": "e263f54354f259100f16ff6a8d0967719e7feeb7ccc2c3f5f80770297074d10a"
+  }
+ ],
+ "params": {
+  "vin_minus_vout_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "range of the reference voltage test",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "typ": 2.2,
+   "cond": "short-circuit current with up to 15 V across the part; 0.15 A minimum at 40 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.3,
+   "cond": "3 to 40 V across the part, 10 mA to full load, over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "cond": "the reference; the sheet states no upper end",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 2.5,
+   "max": 10.0,
+   "cond": "up to 40 V across the part; 6 mA maximum up to 10 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 65.0,
+   "max": 100.0,
+   "cond": "TJ 0 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "max": 70.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "max": 3.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "psrr_dB": {
+   "min": 66.0,
+   "typ": 77.0,
+   "cond": "output -10 V, 10 uF at ADJ; 60 dB without",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "|V_OUT| = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 65 uA typ",
+   "loc": "the relation of a floating regulator; values from p. 6 table 4",
+   "check": "R1 120 ohm, R2 1000 ohm: 1.25*(1 + 8.333) + 0.065 = 11.73 V (computed)"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign."
+ ],
+ "package": {
+  "name": "TO-220",
+  "pins": {
+   "1": "ADJ",
+   "2": "IN",
+   "3": "OUT",
+   "TAB": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 5"
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the part floats: its limit is vin_minus_vout_V"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet has a figure of it and no table; the reference is specified from 3 V across the part"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.04 %/V max at 25 C and 0.07 %/V over temperature (p. 6): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "70 mV max up to 5 V and 1.5 % above, over temperature (p. 6), from 10 mA to an IO(max) the table does not define"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "not stated in the tables"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

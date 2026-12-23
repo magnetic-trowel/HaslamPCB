@@ -99,6 +99,16 @@ wrdata out.txt vdb(x)
             self.assertAlmostEqual(regulator.model_psrr_dB(psrr,pole,zero,f),-y,places=3)
 
 
+class Negative(TestCase):
+    def test_mirror_of_the_positive_part(self):
+        neg = dict(FIXED,polarity='N')
+        a,b = regulator.operating_point(FIXED,5.,.25),regulator.operating_point(neg,-5.,.25)
+        self.assertEqual((b['vin_V'],b['vout_V'],b['vout_min_V'],b['vout_max_V']),(-5.,-a['vout_V'],-a['vout_max_V'],-a['vout_min_V']))
+        self.assertEqual((b['dissipation_W'],b['efficiency'],b['flags']),(a['dissipation_W'],a['efficiency'],a['flags']))
+        with self.assertRaises(ValueError):
+            regulator.operating_point(neg,5.,.25)
+
+
 class Records(TestCase):
     def test_every_record_evaluates(self):
         """Half load, 2 V of headroom (5 V for the parts that need 3 V): regulated, or flagged for heat only."""
@@ -109,6 +119,8 @@ class Records(TestCase):
             vo = 3.3 if adjustable else regulator.limits(p['vout_V'])[1]
             vin = vo+5 if 'vin_minus_vout_V' in p else max(min(vo+2,p['vin_V']['max']),p['vin_V'].get('min',0))
             with self.subTest(r['mpn']):
+                s = -1 if r.get('polarity')=='N' else 1
+                vo,vin = s*vo,s*vin
                 o = regulator.operating_point(r,vin,regulator.limits(p['iout_max_A'])[2]/2,vout=vo if adjustable else None)
                 self.assertEqual(o['vout_V'],vo)
                 self.assertLessEqual(set(o['flags']),{'junction above its limit'})

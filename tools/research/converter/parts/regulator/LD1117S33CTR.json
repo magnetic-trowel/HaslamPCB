@@ -1,0 +1,273 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD1117S33CTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LD1117S33CTR: 800 mA bipolar low-dropout regulator, 1.1 V dropout, 3.3 V fixed output, 15 V input, SOT-223.",
+ "family": "LD1117",
+ "variants": [
+  {
+   "mpn": "LD1117DT18TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117V18",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT25TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT33TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117V33",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT50TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117V50",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S18CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT18CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S25CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT25CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S33CTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LD1117DT33CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117V33C",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S50CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117DT50CTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117V50C",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/ld1117.pdf",
+   "revision": "DocID2572 Rev 38",
+   "retrieved": "2026-12-23",
+   "sha256": "4fd8415a20d932fdc1de5be99e1aa5d2af1546f05c0a785a047ff93420364348"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 15.0,
+   "cond": "absolute maximum and operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.8,
+   "cond": "guaranteed output current",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 0.95,
+   "max": 1.3,
+   "cond": "VIN - VOUT 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.16,
+   "max": 3.44,
+   "cond": "0 to 800 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.09756,
+   "max": 2.927,
+   "cond": "over the specified input span, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/30 mV; times 1/10.25"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.25,
+   "max": 37.5,
+   "cond": "0 to 800 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/30 mV; times 1/.8"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 10000.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1300.0,
+   "cond": "max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "40 mA, 1 Vpp ripple, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.5,
+     1050.0
+    ],
+    [
+     0.8,
+     1100.0
+    ]
+   ],
+   "cond": "0.1: typ TJ 0 to 125 C, max -40 to 125 C; 0.5: max TJ -40 to 125 C; 0.8: max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1200.0
+    ],
+    [
+     0.8,
+     1300.0
+    ]
+   ],
+   "cond": "0.1: typ TJ 0 to 125 C, max -40 to 125 C; 0.5: max TJ -40 to 125 C; 0.8: max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 7"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

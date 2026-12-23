@@ -294,8 +294,8 @@ def record(f,part,cache):
     if part.get('order'):
         notes.append(part['order'])
     equations = {k:dict(src='ds',method='text',**v) for k,v in part.get('equations',{}).items()}
-    out = 'adjustable output' if vout is None else f'{vout:g} V fixed output'
-    rec = dict(schema='haslam.part/1',mpn=mpn,manufacturer=f['maker'],**{'class':'regulator'},status='research record',
+    out = 'adjustable output' if vout is None else f"{'-' if f.get('polarity')=='N' else ''}{vout:g} V fixed output"
+    rec = dict(schema='haslam.part/1',mpn=mpn,manufacturer=f['maker'],**{'class':'regulator'},**({'polarity':f['polarity']} if 'polarity' in f else {}),status='research record',
                summary=f"{mpn.split('/')[0].split('#')[0]}: {f['summary'].format(out=out)}, {package['name']}.",family=f['family'],
                variants=[dict(mpn=q['mpn'],note='this record' if q is part else 'own record') for q in f['parts']],
                sources=sources,params=params,curves=curves,equations=equations,models=models,notes=notes,package=package)
@@ -435,7 +435,10 @@ adjust_current_uA|14|/60/120|1|VIN up to 15 V''',
             quiescent_uA='an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA'),
   equations=dict(output_setting=dict(expr='V_OUT = V_REF*(1 + R2/R1) + R2*I_ADJ, R1 from OUT to ADJ (normally 120 ohm), R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 60 uA typ',loc='application text, adjustable output',check='R1 120 ohm, R2 200 ohm: 1.25*(1 + 1.667) + 0.012 = 3.35 V (computed)')))])
 
-L78 = {5:(13,'4.75/5/5.25','7//25','/3/100','1/18','/100','62','0.75',35),12:(18,'11.4/12/12.6','14.5//30','//240','1/15.5','//240','55','0.35',35)}
+L78 = {5:(13,'4.75/5/5.25','7//25','/3/100','1/18','/100','62','0.75','2.2',35),12:(18,'11.4/12/12.6','14.5//30','//240','1/15.5','//240','55','0.35','2.2',35),
+       6:(14,'5.7/6/6.3','8//25','//120','1/17','//120','59','0.55','2.2',35),8:(15,'7.6/8/8.4','10.5//25','//160','1/14.5','//160','56','0.45','2.2',35),
+       9:(17,'8.55/9/9.45','11.5//26','//180','1/14.5','//180','55','0.40','2.2',35),15:(19,'14.25/15/15.75','17.5//30','//300','1/12.5','//300','54','0.23','2.2',35),
+       18:(20,'17.1/18/18.9','21//33','//360','1/12','//360','53','0.20','2.1',35),24:(21,'22.8/24/25.2','27//38','//480','1/11','//480','50','0.15','2.1',40)}
 fam(file='C310413',maker='STMicroelectronics',family='L78',rev='DS0422 - Rev 36',summary='1.5 A bipolar regulator with 2 V dropout, {out}',
  rows='',
  parts=[dict(mpn=m,v=float(v),pins='IN GND OUT',tab='GND',pkg=k,rows=f'''vin_V|{p}|{vi}|1|input range of the line regulation test, TJ 25 C
@@ -446,16 +449,16 @@ line_regulation_mV_V|{p}|{l}|{lk}|500 mA, TJ 25 C|mV
 load_regulation_mV_A|{p}|//{d.strip("/")}|1/1.495|5 mA to 1.5 A, TJ 25 C|mV
 dropout@1|{p}|/2/|1000|TJ 25 C|V
 quiescent_uA|{p}|//8|1000|TJ 25 C|mA|maximum; the sheet gives no typical value
-current_limit_A|{p}|/2.2/|1|peak, TJ 25 C; folds back with the input voltage
+current_limit_A|{p}|/{pk}/|1|peak, TJ 25 C; folds back with the input voltage
 current_short_A|{p}|/{s}/|1|output shorted, VIN 35 V, TJ 25 C
 psrr@120|{p}|{r}//|1|500 mA, TJ 0 to 125 C
 iout_min_mA|{p}|//5|1|minimum load for regulation
 tj_max_C|4|0//125|1|operating junction temperature
 theta_ja_K_W|4|/{ja}/|1|{k[0]}
-theta_jc_K_W|4|/{jc}/|1|{k[0]}''',**x) for v,(p,o,vi,l,lk,d,r,s,va) in L78.items() for m,k,ja,jc,x in (
+theta_jc_K_W|4|/{jc}/|1|{k[0]}''',**x) for v,(p,o,vi,l,lk,d,r,s,pk,va) in L78.items() for m,k,ja,jc,x in (
   (f'L78{v:02d}CV',('TO-220',4,None,'through-hole package'),50,5,{}),
   *([('L7805CDT-TR',('DPAK',4,None,'the land pattern was not taken from the sheet'),100,8,{})] if v==5 else []),
-  (f'L78{v:02d}CD2T-TR',('D2PAK',4,None,'the land pattern was not taken from the sheet'),62.5,3,{}))],
+  *([(f'L78{v:02d}CD2T-TR',('D2PAK',4,None,'the land pattern was not taken from the sheet'),62.5,3,{})] if v!=18 else []))],
  gaps=dict(cout_min_uF='the tables are specified with 0.1 uF at the output (0.33 uF at the input); the sheet states no minimum for stability'))
 
 XC = {1.8:('1.764/1.836','/45','150/390','350/780',.08,130),3.3:('3.234/3.366','/60','75/350','250/680',.2,100),5.0:('4.900/5.100','/80','50/290','175/600',.25,100)}
@@ -2054,6 +2057,166 @@ fam(file='ld39100',at='st',maker='STMicroelectronics',family='LD39100',rev='DS62
    gaps=dict(line_regulation_mV_V='0.01 % of the output per V, typ (p. 5): in mV/V it depends on the output that is set',
              load_regulation_mV_A='0.002 % of the output per mA, typ (p. 5): in mV/A it depends on the output that is set'),
    equations=dict(output_setting=dict(expr='V_OUT = V_ADJ*(1 + R1/R2), R1 from OUT to ADJ, R2 from ADJ to ground, V_ADJ 0.8 V',loc='application information, adjustable version',check='R1 31.25 kohm, R2 10 kohm: 3.3 V (computed)')))])
+
+# AZ1117: the C sheet prints its load regulation without a current range; its figure on p. 8 uses 10 to 800 mA
+AZC = {'1.2':(5,'1.152/1.2/1.228'),'1.5':(5,'1.470/1.5/1.530'),'1.8':(6,'1.764/1.8/1.836'),'2.5':(6,'2.455/2.5/2.545'),'3.3':(7,'3.235/3.3/3.365'),'5.0':(7,'4.900/5.0/5.100')}
+AZP = {'H':('SOT-223','GND OUT IN','OUT',100,15,'1.2/1.3'),'R':('SOT-89','GND OUT IN','OUT',150,30,None),'D':('TO-252-2','GND OUT IN','OUT',70,10,'1.3/1.4')}
+AZGAP = {'load_regulation_mV_A':'in percent of an output that is set (p. 4 for AZ1117C, 0.4 % typ and 1 % max; p. 3 for AZ1117E, 0.2 %/A typ and 0.6 %/A max)',
+  'line_regulation_mV_V':'in percent of an output that is set','quiescent_uA':'an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA'}
+SETS = lambda i,loc:dict(output_setting=dict(expr=f'V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ {i} uA typ',loc=loc,check=f'R1 124 ohm, R2 768 ohm: 1.25*(1 + 6.194) + {i*768e-6:.3f} = {1.25*(1+768/124)+i*768e-6:.2f} V (computed)'))
+azc = lambda k:f'''theta_ja_K_W|4|/{AZP[k][3]}/|1|{AZP[k][0]}, 10 x 10 mm of 2 oz copper with vias
+theta_jc_K_W|4|/{AZP[k][4]}/|1|{AZP[k][0]}
+'''+(f"dropout@0.8|4|/{AZP[k][5]}|1000|{AZP[k][0]}, output 1 % low, TJ 25 C|V\n" if AZP[k][5] else '')
+fam(file='C92102',maker='Diodes Incorporated',family='AZ1117C',rev='DS36676 Rev. 5 - 2',tab='OUT',
+ summary='800 mA bipolar low-dropout regulator, {out}, 15 V input, stable with ceramic capacitors',
+ rows='''vin_V|4|//15|1|recommended operating conditions
+vin_abs_max_V|4|//18|1|input voltage
+tj_max_C|4|-20//125|1|recommended operating junction temperature
+iout_max_A|4|//0.8|1|current of the dropout test; the sheet names no rated current
+current_limit_A|4|1/1.35/|1|TJ 25 C
+psrr@120|4|/70/|1|300 mA, 3 V across the part, 22 uF output
+cout_esr_mohm|3|//20|1000|the output capacitor must stay below this|ohm''',
+ parts=[dict(mpn=f'AZ1117C{k}-{v}TRG1',v=float(v),printed=f'AZ1117C{k}-{v}TRG1',pins=AZP[k][1],pkg=(AZP[k][0],2,None,'the land pattern was not taken from the sheet'),
+   rows=azc(k)+f'''vout_V|{p}|{o}|1|10 mA, 1.5 to 10 V across the part, TJ -20 to 125 C
+line_regulation_mV_V|{p}|/0.5/10|1/8.5|1.5 to 10 V across the part; typ 25 C, max over temperature|mV
+load_regulation_mV_A|{p}|/2/15|1/.79|the table prints no current range; 10 to 800 mA is the range of the figure on p. 8|mV
+quiescent_uA|{p}|/4/6|1000|no load|mA''') for k in 'HRD' for v,(p,o) in AZC.items()]
+ +[dict(mpn=f'AZ1117C{k}-ADJTRG1',pins='ADJ OUT IN',pkg=(AZP[k][0],2,None,'the land pattern was not taken from the sheet'),rows=azc(k)+'''reference_V|4|1.225/1.250/1.270|1|1.5 to 10 V across the part, TJ -20 to 125 C
+vout_V|4|1.250//|1|the reference; the upper end is the input less the dropout
+iout_min_mA|4|/1.7/5|1|minimum load for regulation
+adjust_current_uA|4|/60/120|1|TJ 25 C''',gaps=AZGAP,equations=SETS(60,'p. 3 typical application')) for k in 'HRD'],
+ gaps=dict(dropout_mV='the table gives the dropout of the SOT-223 and TO-252 parts only (p. 4); the SOT-89 part has the same chip',dropout_at_A='the table gives the dropout of the SOT-223 and TO-252 parts only (p. 4)',
+   cout_min_uF='the application circuit uses 22 uF; the sheet gives a limit for the series resistance and none for the capacitance'))
+fam(file='C108494',maker='Diodes Incorporated',family='AZ1117E',rev='DS37316 Rev. 3 - 2',tab='OUT',pkg=('SOT-223',1,None,'the land pattern was not taken from the sheet'),
+ summary='1 A bipolar low-dropout regulator, 1.1 V dropout, {out}, 13 V input, stable with 1 uF ceramic capacitors',
+ rows='''vin_V|2|//13|1|recommended operating conditions
+vin_abs_max_V|2|//16|1|supply voltage
+tj_max_C|2|-40//125|1|recommended operating junction temperature
+iout_max_A|3|1//|1|minimum of the maximum output current
+current_limit_A|3|1/1.3/|1|maximum output current row of the table, 1.5 V or more across the part
+dropout@1|3|/1.1/1.3|1000|TA 25 C|V
+psrr@120|3|/70/|1|100 mA, 2 V across the part, 1 Vpp ripple
+psrr@1000|3|/70/|1|100 mA, 2 V across the part, 1 Vpp ripple
+theta_ja_K_W|2|/65/|1|SOT-223, 16 x 12.5 mm of 2 oz copper with vias
+theta_jc_K_W|3|/40/|1|SOT-223
+cout_min_uF|2|1.0//|1|input and output, low-ESR ceramic allowed
+cout_esr_mohm|2|//1.5|1000|the output capacitor must stay below this|ohm''',
+ parts=[dict(mpn=f'AZ1117EH-{v}TRG1',v=float(v),pins='GND OUT IN',rows=f'''vout_V|3|{'96%,104%' if v=='1.2' else '98%,102%'}|1|10 mA, VIN from VOUT + 1.5 V to 12 V, TJ -40 to 125 C
+load_regulation_mV_A|3|/0.2/0.6|10*V|1 mA to 1 A|%/A
+line_regulation_mV_V|3|/0.001/0.04|10*V|30 mA, 1.5 to 10 V across the part|%/V
+quiescent_uA|3|/3.5/6|1000|no load|mA''') for v in ('1.2','1.5','1.8','2.5','3.3','5.0')]
+ +[dict(mpn='AZ1117EH-ADJTRG1',pins='ADJ OUT IN',rows='''reference_V|3|1.238/1.250/1.262|1|10 mA, TA 25 C; 2 % either way over temperature
+vout_V|3|1.250//|1|the reference; the upper end is the input less the dropout
+iout_min_mA|3|/2/5|1|minimum load for regulation, 1.5 to 10 V across the part
+adjust_current_uA|3|/45/90|1|TA 25 C''',gaps=AZGAP,equations=SETS(45,'the relation of a floating regulator; adjust current from p. 3'))])
+
+# ST's 78 and 79 families from the maker's own copies
+L78L = {'33':(9,'3.135//3.465','5.4//20','150','1/14.6','60','6','41/49','2',30),'05':(10,'4.75//5.25','7.3//20','150','1/12.7','60','6','41/49','2',30),'06':(10,'5.7//6.3','8.5//20','150','1/11.5','60','6','39/46','1.7',30),
+  '08':(11,'7.6//8.4','10.5//23','175','1/12.5','80','6','37/45','1.7',30),'09':(11,'8.55//9.45','11.5//23','225','1/11.5','80','6','37/44','1.7',30),'10':(12,'9.5//10.5','12.5//23','230','1/10.5','80','6','37/45','1.7',30),
+  '12':(12,'11.4//12.6','14.5//27','250','1/12.5','100','6.5','37/42','1.7',35),'15':(13,'14.25//15.75','17.5//30','300','1/12.5','150','6.5','34/39','1.7',35),'18':(13,'17.1//18.9','22//33','320','1/11','170','6.5','33/38','1.7',40),
+  '24':(14,'22.8//25.2','27//38','350','1/11','200','6.5','31/37','1.7',40)}
+TO92,SO8,SOT89 = ('TO-92',3,None,'through-hole package'),('SO-8',3,None,'the land pattern was not taken from the sheet'),('SOT-89',3,None,'the land pattern was not taken from the sheet')
+def small(p,vi,l,lk,d,q,r,dv,o,ja,jc,k,tj,at=4,svr=None,ma=None):
+    return f'''vin_V|{p}|{vi}|1|input range of the line regulation test, TJ 25 C
+vout_V|{p}|{o}|1|1 to 40 mA over the input range, over temperature
+iout_max_A|{at}|//100|0.001|output current in the absolute maximum table
+line_regulation_mV_V|{p}|//{l}|{lk}|TJ 25 C|mV
+load_regulation_mV_A|{p}|//{d}|1/.099|1 to 100 mA, TJ 25 C|mV
+quiescent_uA|{p}|//{q}|1000|TJ 25 C; maximum, the sheet gives no typical value|mA
+psrr@120|{svr or p}|{r}/|1|40 mA, TJ 25 C
+dropout@0.04|{svr or p}|/{dv}/|1000|the current is the general test current of the table|V
+tj_max_C|{at}|{tj}//125|1|operating junction temperature
+theta_ja_K_W|{at}|//{ja}|1|{k}
+'''+(f"theta_jc_K_W|{at}|//{jc}|1|{k}\n" if jc else '')
+L78LP = {'Z':('TO-92','OUT GND IN',None,200,None),'D':('SO-8','OUT GND GND NC NC GND GND IN',None,55,20),'U':('SOT-89','OUT GND IN','GND',55,15)}
+L78LN = dict(cout_min_uF='the tables are specified with 0.1 uF at the output and 0.33 uF at the input; the sheet says no external components are required and states no minimum',
+  current_limit_A='internal limiting; the tables give no value',**{'cout_esr_mohm':'the sheet gives no range'})
+fam(file='l78l',at='st',maker='STMicroelectronics',family='L78L',rev='DS0424 - Rev 30',summary='100 mA bipolar regulator, {out}, about 2 V dropout',rows='',gaps=L78LN,
+ parts=[dict(mpn=m,v=dict([('33',3.3)]).get(n) or float(n),pins=L78LP[k][1],tab=L78LP[k][2],pkg={'Z':TO92,'D':SO8,'U':SOT89}[k],
+   rows=small(p,vi,l,lk,d,q,r,dv,o,L78LP[k][3],L78LP[k][4],L78LP[k][0],-40 if 'AB' in m else 0)+f'vin_abs_max_V|4|//{va}|1|DC input voltage')
+  for m in 'L78L33ACZ L78L33ABUTR L78L33ACUTR L78L33ABD-TR L78L33ACD13TR L78L05ACZ L78L05ABZ L78L05ABD13TR L78L05ACD13TR L78L06ABUTR L78L06ACUTR L78L08ACZ L78L08ACUTR L78L08ABD13TR L78L09ABZ L78L09ACUTR L78L10ACUTR L78L12ACZ L78L12ABZ L78L12ABUTR L78L12ACUTR L78L12ACD13TR L78L15ACZ L78L15ACUTR L78L18ACUTR L78L24ACUTR'.split()
+  for n in [m[4:6]] for k in [m[8]] for p,o,vi,l,lk,d,q,r,dv,va in [L78L[n]]])
+NEG = ['A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign.']
+L79L = {'05':(6,'4.75//5.25','7//20','150','1/13','60','6','41/49',30,6),'12':(7,'11.4//12.6','14.5//27','250','1/12.5','100','6.5','37/42',35,7),'08':(6,'7.6//8.4','10.5//23','175','1/12.5','80','6','37/45',30,7)}
+L79LP = {'Z':('TO-92','GND IN OUT',None,200,None),'D':('SO-8','OUT IN IN NC GND IN IN NC',None,55,20),'U':('SOT-89','GND IN OUT','IN',115,15)}
+fam(file='l79l',at='st',maker='STMicroelectronics',family='L79L',polarity='N',rev='DocID2511 Rev 19',summary='100 mA negative bipolar regulator, {out}, 1.7 V dropout',rows='',gaps={**L78LN,'cout_min_uF':'the tables are specified with 0.1 uF at the output and 0.33 uF at the input; the sheet states no minimum'},notes=NEG,
+ parts=[dict(mpn=m,v=float(n),pins=L79LP[k][1],tab=L79LP[k][2],pkg=(L79LP[k][0],4,None,'through-hole package' if k=='Z' else 'the land pattern was not taken from the sheet'),
+   rows=small(p,vi,l,lk,d,q,r,'1.7',o,L79LP[k][3],L79LP[k][4],L79LP[k][0],-40 if 'AB' in m else 0,at=5,svr=sv)+f'vin_abs_max_V|5|//{va}|1|DC input voltage')
+  for m in 'L79L05ACZ L79L05ABUTR L79L05ACUTR L79L05ABD13TR L79L05ACD13TR L79L08ACD13TR L79L12ACZ-TR L79L12ACUTR L79L12ACD13TR'.split() for n in [m[4:6]] for k in [m[8]] for p,o,vi,l,lk,d,q,r,va,sv in [L79L[n]]])
+L79 = {5:(6,7,'4.75/5/5.25','7//25','100','1/18','100','1.4','1.8'),8:(7,7,'7.6/8/8.4','10.5//25','160','1/14.5','160','1.1','1.5'),12:(8,9,'11.4/12/12.6','14.5//30','240','1/15.5','240','1.1','1.0'),15:(10,10,'14.3/15/15.7','17.5//30','300','1/12.5','300','1.1','0.7')}
+fam(file='l79',at='st',maker='STMicroelectronics',family='L79',polarity='N',rev='DS0428 - Rev 24',pins='GND IN OUT',tab='IN',summary='1.5 A negative bipolar regulator with 1.1 to 1.4 V dropout, {out}',rows='',notes=NEG,
+ parts=[dict(mpn=m,v=float(v),pkg=k,rows=f'''vin_V|{p}|{vi}|1|input range of the line regulation test, TJ 25 C
+vin_abs_max_V|4|//35|1|DC input voltage
+vout_V|{p}|{o}|1|5 mA to 1 A, 15 W or less, TJ 0 to 125 C
+iout_max_A|{p}|//1.5|1|load regulation test range; the sheet gives no rated current and limits it by temperature
+line_regulation_mV_V|{p}|//{l}|{lk}|500 mA, TJ 25 C|mV
+load_regulation_mV_A|{p}|//{d}|1/1.495|5 mA to 1.5 A, TJ 25 C|mV
+dropout@1|{q}|/{dv}/|1000|TJ 25 C, output 100 mV low|V
+quiescent_uA|{p}|//3|1000|TJ 25 C; maximum, the sheet gives no typical value|mA
+current_short_A|{q}|/{s}/|1|short circuit current
+psrr@120|{q}|54/60/|1|10 V of ripple, 500 mA
+tj_max_C|4|0//150|1|operating junction temperature of the C grade
+theta_ja_K_W|4|/{ja}/|1|{k[0]}
+theta_jc_K_W|4|/{jc}/|1|{k[0]}''') for v,(p,q,o,vi,l,lk,d,dv,s) in L79.items() for m,k,ja,jc in (
+  (f'L79{v:02d}CV',('TO-220',4,None,'through-hole package'),50,5),
+  *([(f'L79{v:02d}CD2T-TR',('D2PAK',4,None,'the land pattern was not taken from the sheet'),62.5,3)] if v in (5,12) else []))],
+ gaps=dict(cout_min_uF='the tables are specified with 1 uF at the output and 2.2 uF at the input; the sheet states no minimum for stability'))
+fam(file='lm337',at='st',maker='STMicroelectronics',family='LM337',polarity='N',rev='DocID2167 Rev 5',pins='ADJ IN OUT',tab='IN',pkg=('TO-220',5,None,'through-hole package'),summary='1.5 A adjustable negative bipolar regulator, {out}',
+ rows='''vin_minus_vout_V|6|3//40|1|range of the reference voltage test
+iout_max_A|6|1.5/2.2/|1|short-circuit current with up to 15 V across the part; 0.15 A minimum at 40 V
+reference_V|6|1.2/1.25/1.3|1|3 to 40 V across the part, 10 mA to full load, over temperature
+vout_V|6|1.25//|1|the reference; the sheet states no upper end
+iout_min_mA|6|/2.5/10|1|up to 40 V across the part; 6 mA maximum up to 10 V
+adjust_current_uA|6|/65/100|1|TJ 0 to 150 C
+psrr@120|6|66/77/|1|output -10 V, 10 uF at ADJ; 60 dB without
+tj_max_C|5|0//125|1|operating junction temperature
+theta_ja_K_W|5|//70|1|TO-220
+theta_jc_K_W|5|//3|1|TO-220''',notes=NEG,
+ parts=[dict(mpn='LM337SP',equations=dict(output_setting=dict(expr='|V_OUT| = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 65 uA typ',loc='the relation of a floating regulator; values from p. 6 table 4',check='R1 120 ohm, R2 1000 ohm: 1.25*(1 + 8.333) + 0.065 = 11.73 V (computed)')))],
+ gaps=dict(line_regulation_mV_V='0.04 %/V max at 25 C and 0.07 %/V over temperature (p. 6): in mV/V it depends on the output that is set',load_regulation_mV_A='70 mV max up to 5 V and 1.5 % above, over temperature (p. 6), from 10 mA to an IO(max) the table does not define',
+  quiescent_uA='an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA',dropout_mV='the sheet has a figure of it and no table; the reference is specified from 3 V across the part',dropout_at_A='as dropout_mV',vin_V='the part floats: its limit is vin_minus_vout_V',
+  cout_min_uF='not stated in the tables'))
+L78M = {5:(7,'4.75/5/5.25','7//25','1/18','100','62','300',35),6:(8,'5.7/6/6.3','8//25','1/17','120','59','270',35),8:(9,'7.6/8/8.4','10.5//25','1/14.5','160','56','250',35),9:(10,'8.55/9/9.45','11.5//25','1/13.5','180','56','250',35),
+  12:(12,'11.4/12/12.6','14.5//30','1/15.5','240','55','240',35),15:(13,'14.25/15/15.75','17.5//30','1/12.5','300','54','240',35),24:(14,'22.8/24/25.2','27//38','1/11','480','50','240',40)}
+fam(file='l78m',at='st',maker='STMicroelectronics',family='L78M',rev='DS0425 - Rev 24',pins='IN GND OUT',tab='GND',summary='500 mA bipolar regulator with 2 V dropout, {out}',rows='',
+ parts=[dict(mpn=m,v=float(v),pkg=k,rows=f'''vin_V|{p}|{vi}|1|input range of the line regulation test, 200 mA
+vin_abs_max_V|5|//{va}|1|DC input voltage
+vout_V|{p}|{o}|1|5 to 350 mA, TJ 25 C
+iout_max_A|{p}|//500|0.001|load regulation test range; the sheet gives no rated current and limits it by temperature
+line_regulation_mV_V|{p}|//100|{lk}|200 mA|mV
+load_regulation_mV_A|{p}|//{d}|1/.495|5 to 500 mA, TJ 25 C|mV
+dropout@0.35|{p}|/2/|1000|the current is the general test current of the table|V
+quiescent_uA|{p}|//6|1000|maximum, the sheet gives no typical value|mA
+current_short_A|{p}|/{s}/|0.001|output shorted, VIN 35 V
+psrr@120|{p}|{r}//|1|300 mA
+tj_max_C|5|0//150|1|operating junction temperature of the C grade
+theta_ja_K_W|5|/{ja}/|1|{k[0]}
+theta_jc_K_W|5|/{jc}/|1|{k[0]}''') for v,(p,o,vi,lk,d,r,s,va) in L78M.items() for m,k,ja,jc in (
+  *([(f'L78M{v:02d}CV',('TO-220',5,None,'through-hole package'),50,5)] if v!=6 else []),(f'L78M{v:02d}CDT-TR',('DPAK',5,None,'the land pattern was not taken from the sheet'),100,8))],
+ gaps=dict(cout_min_uF='the tables are specified with 0.1 uF at the output and 0.33 uF at the input; the sheet states no minimum for stability'))
+
+# LD1117: the packages and the C grade that C86781 above does not carry
+LDC = {1.8:(16,'1.73//1.87','/1/30','1/4.7','/1/30'),2.5:(17,'2.4//2.6','/1/30','1/6.1','/1/30'),3.3:(18,'3.16//3.44','/1/30','1/10.25','/1/30'),5.0:(19,'4.8//5.2','/1/50','1/8.5','/1/50')}
+LDPK = {'S':('SOT-223',110,15),'DT':('DPAK',100,8),'V':('TO-220',50,5)}
+def ld1117(m,v,c):
+    k = 'V' if m[6]=='V' else 'DT' if m[6]=='D' else 'S'
+    n,ja,jc = LDPK[k]
+    p,o,l,lk,d = LDC[v] if c else LD[v][:4]+(LD[v][5],)
+    r = LDROWS.format(p=p)
+    if c:
+        r = r.replace('/1/1.1|1000|TJ 0 to 125 C','/1/1.1|1000|typ TJ 0 to 125 C, max -40 to 125 C').replace('/1.05/1.15|1000|TJ 0','/1.05/1.2|1000|max TJ -40').replace('/1.10/1.2|1000|TJ 0','/1.10/1.3|1000|max TJ -40')
+    t = 'TJ -40 to 125 C' if c else 'TJ 0 to 125 C'
+    return dict(mpn=m,v=v,pkg=(n,7,None,'through-hole package' if k=='V' else 'the land pattern was not taken from the sheet'),rows=r+f'''vout_V|{p}|{o}|1|0 to 800 mA, {t}
+line_regulation_mV_V|{p}|{l}|{lk}|over the specified input span, {t}|mV
+load_regulation_mV_A|{p}|{d}|1/.8|0 to 800 mA, {t}|mV
+quiescent_uA|{p}|/5/10|1000|{t}
+tj_max_C|7|{-40 if c else 0}//125|1|operating junction temperature
+theta_ja_K_W|7|/{ja}/|1|{n}
+theta_jc_K_W|7|/{jc}/|1|{n}''')
+fam(file='ld1117',at='st',maker='STMicroelectronics',family='LD1117',rev='DocID2572 Rev 38',pins='GND OUT IN',tab='OUT',summary='800 mA bipolar low-dropout regulator, 1.1 V dropout, {out}, 15 V input',
+ rows='''vin_V|7|//15|1|absolute maximum and operating input voltage
+cout_min_uF|1|10//|1|needed for stability''',
+ parts=[ld1117(m,int(re.search(r'\d\d(?=C|T|$)',m[7:])[0])/10,'C' in m[7:]) for m in 'LD1117DT18TR LD1117V18 LD1117DT25TR LD1117DT33TR LD1117V33 LD1117DT50TR LD1117V50 LD1117S18CTR LD1117DT18CTR LD1117S25CTR LD1117DT25CTR LD1117S33CTR LD1117DT33CTR LD1117V33C LD1117S50CTR LD1117DT50CTR LD1117V50C'.split()])
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])

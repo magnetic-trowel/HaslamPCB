@@ -83,7 +83,14 @@ def psrr_dB(rec,f):
 
 
 def operating_point(rec,vin,iout,ta=25.,vout=None):
-    """The static state at input voltage, load current and ambient temperature. vout sets an adjustable part."""
+    """The static state at input voltage, load current and ambient temperature. vout sets an adjustable part.
+    A record with `polarity` N regulates below ground: vin, vout and the voltages returned are negative, iout and every
+    drop and loss stay positive, and vout_min_V is the lower (more negative) limit."""
+    if rec.get('polarity')=='N':
+        if vin>=0 or vout is not None and vout>=0:
+            raise ValueError('negative regulator: input and output are below ground')
+        o = operating_point({k:v for k,v in rec.items() if k!='polarity'},-vin,iout,ta,None if vout is None else -vout)
+        return dict(o,vin_V=vin,vout_nominal_V=-o['vout_nominal_V'],vout_min_V=-o['vout_max_V'],vout_max_V=-o['vout_min_V'],vout_V=-o['vout_V'])
     if rec.get('class')!='regulator':
         raise ValueError(f"{rec.get('mpn')}: not a regulator record")
     p,notes,flags = rec['params'],[],[]

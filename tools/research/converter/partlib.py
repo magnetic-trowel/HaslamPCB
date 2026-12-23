@@ -137,8 +137,14 @@ def check(record,path=None):
         for k,c in (record.get('curves') or {}).items():
             if isinstance(c,dict) and isinstance(c.get('points'),list):
                 need(signless([v for q in c['points'] if isinstance(q,list) for v in q if number(v)]),f'curves.{k}: transistor values are magnitudes')
+    elif kind=='regulator':
+        need(record.get('polarity','N')=='N','polarity: "N" for a regulator below ground, absent for the others')
+        if 'polarity' in record:
+            for k,p in (record.get('params') or {}).items():
+                need(k.startswith('tj_') or not isinstance(p,dict) or all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
+                     f'params.{k}: the values of a negative regulator are magnitudes; polarity carries the sign')
     else:
-        need('polarity' not in record,'polarity belongs to the mosfet and bjt classes')
+        need('polarity' not in record,'polarity belongs to the mosfet, bjt and regulator classes')
     if kind=='regulator':
         rated = [v for v in ((record.get('params') or {}).get('iout_max_A') or {}).values() if number(v)]
         for k,c in (record.get('curves') or {}).items():

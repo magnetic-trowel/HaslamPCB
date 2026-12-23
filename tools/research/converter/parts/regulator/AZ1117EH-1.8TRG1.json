@@ -1,0 +1,217 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AZ1117EH-1.8TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AZ1117EH-1.8TRG1: 1 A bipolar low-dropout regulator, 1.1 V dropout, 1.8 V fixed output, 13 V input, stable with 1 uF ceramic capacitors, SOT-223.",
+ "family": "AZ1117E",
+ "variants": [
+  {
+   "mpn": "AZ1117EH-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117EH-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117EH-1.8TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AZ1117EH-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117EH-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117EH-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117EH-ADJTRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3bc8a3f8ce1abfac949dd4aa871e0f8c.pdf?productCode=C108494",
+   "revision": "DS37316 Rev. 3 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "251dc9d50fa429a053a7180a8e426a844f15a13b47c516f95b75f594023ad73d",
+   "note": "copy of the maker's sheet kept by LCSC under C108494"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 13.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 16.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "minimum of the maximum output current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.3,
+   "cond": "maximum output current row of the table, 1.5 V or more across the part",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.0,
+   "cond": "SOT-223, 16 x 12.5 mm of 2 oz copper with vias",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 40.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "input and output, low-ESR ceramic allowed",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 1500.0,
+   "cond": "the output capacitor must stay below this",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "10 mA, VIN from VOUT + 1.5 V to 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98%,102% of the nominal voltage"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.6,
+   "max": 10.8,
+   "cond": "1 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.2/0.6 %/A; times 10*V"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.018,
+   "max": 0.72,
+   "cond": "30 mA, 1.5 to 10 V across the part",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.001/0.04 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 6000.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1300.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "100 mA, 2 V across the part, 1 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     70.0
+    ],
+    [
+     1000.0,
+     70.0
+    ]
+   ],
+   "cond": "100 mA, 2 V across the part, 1 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
