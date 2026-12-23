@@ -89,9 +89,10 @@ def curves(fig,span=0.25):
     return out
 
 
-def chains(fig,gap=0.04,off=0.008,span=0.25):
+def chains(fig,gap=0.04,off=0.008,span=0.25,lap=0.004):
     """Curves drawn as separate dashes (figures(..., strokes=width)): each dash continues the curve whose
-    last direction points at it, over at most `gap` of the frame along the curve and `off` beside it."""
+    last direction points at it, over at most `gap` of the frame along the curve and `off` beside it.
+    lap = how far a dash may start before the end of the one it continues (dashes with round caps overlap)."""
     fx,fy = unit(fig)
     dashes = sorted(sorted((fx(x),fy(y),x,y) for x,y in t['points']) for t in fig['traces'])
     out = []
@@ -104,7 +105,7 @@ def chains(fig,gap=0.04,off=0.008,span=0.25):
                 continue
             ux,uy = (xb-xa)/n,(yb-ya)/n
             along,beside = (d[0][0]-xb)*ux+(d[0][1]-yb)*uy,abs((d[0][1]-yb)*ux-(d[0][0]-xb)*uy)
-            if -.004<=along<=gap and beside<=off and (best is None or along+4*beside<best[0]):
+            if -lap<=along<=gap and beside<=off and (best is None or along+4*beside<best[0]):
                 best = (along+4*beside,c)
         if best:
             best[1].extend(p for p in d if p[0]>best[1][-1][0])

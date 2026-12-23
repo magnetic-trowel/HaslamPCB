@@ -2,13 +2,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Which parts the corpus boards name most, and which of them have a record here.
 
-    python corpus_coverage.py CENSUS.jsonl [--class diode] [--top 60] [--missing]
+    python corpus_coverage.py CENSUS.jsonl [--class diode] [--top 60] [--missing] [--summary] [--parts DIR]
 
 CENSUS.jsonl comes from tools/research/physics/corpus_part_census.py. A part counts once per project
-(repository), so forks of a file or revisions in one repository do not multiply it. Values are free
-text: a string names a part when, letters and digits only, it starts with the part's stem (STEMS, or the
-MPN up to its packing suffix). Capacitors and inductors mostly carry only a value; for those the table
-is value and case size.
+(repository), so forks of a file or revisions in one repository do not multiply it. Values are free text,
+compared as letters and digits only. A name is matched to a record in one of two ways:
+
+- exact: the name starts with the record's stem (the MPN without packing codes), and no digit follows;
+- family: the record's stem starts with the name, which must itself look like a part number (`1N4007` for
+  1N4007G, `SI2302` for Si2302DDS). The board did not say which variant it uses, so this is weaker.
+
+A capacitor with a value matches a record of the same capacitance and case size. --summary prints only,
+per class, how many (project, part name) pairs have a record; --parts reads the records of another
+checkout, for a before and after.
 """
 import argparse
 import json
@@ -16,8 +22,6 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-
-import partlib
 
 CLASS = {'C':'capacitor','CP':'capacitor','L':'inductor','D':'diode','CR':'diode','Z':'diode','ZD':'diode','Q':'mosfet','T':'mosfet','M':'mosfet'}
 SIZE = re.compile(r'(?<!\d)(01005|0201|0402|0603|0805|1206|1210|1812|2220|2512)(?!\d)')
@@ -47,16 +51,34 @@ def stem(mpn):
     return plain(s)
 
 
+PARTLIKE = re.compile(r'(?=.*[A-Z])[A-Z0-9]*\d{3}[A-Z0-9]*|[A-Z]{2}\d{2}')
+
+
+def matches(name,records):
+    """[(mpn, how)] of the records a plain name stands for; exact ones alone when there are any."""
+    n = name.lstrip('#')
+    exact = [m for s,m in records if len(s)>3 and n.startswith(s) and not n[len(s):][:1].isdigit()]
+    if exact:
+        return [(m,'exact') for m in exact]
+    return [(m,'family') for s,m in records if len(n)>3 and PARTLIKE.fullmatch(n) and s.startswith(n) and not (n[-1].isdigit() and s[len(n):][:1].isdigit())]
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument('census',type=Path)
     a.add_argument('--class',dest='kind',choices=['capacitor','inductor','diode','mosfet','chip'])
     a.add_argument('--top',type=int,default=60)
     a.add_argument('--missing',action='store_true',help='only what has no record')
+    a.add_argument('--summary',action='store_true',help='one line per class')
+    a.add_argument('--parts',type=Path,default=Path(__file__).parent/'parts')
     a = a.parse_args(argv)
-    stems = defaultdict(list)
-    for path in sorted((Path(__file__).parent/'parts').glob('*/*.json')):
+    stems,sized = defaultdict(list),defaultdict(list)
+    for path in sorted(a.parts.glob('*/*.json')):
         r = json.loads(path.read_text())
+        if r['class']=='capacitor':
+            c,size = r['params'].get('capacitance_uF',{}).get('typ'),SIZE.search(r['package']['name']) or CASE.search(r['package']['name'])
+            if c and size:
+                sized[f"{farads(f'{c*1e6:.0f}pF')} {size[1]}"].append(r['mpn'])
         stems['chip' if r['class']=='controller' else r['class']].append((stem(r['mpn']),r['mpn']))
     projects,boards = defaultdict(set),defaultdict(set)
     names = defaultdict(lambda:defaultdict(int))
@@ -79,13 +101,20 @@ def main(argv=None):
                 names[k][value]+=n
     for kind in ([a.kind] if a.kind else ['chip','mosfet','diode','inductor','capacitor']):
         rows = sorted(((len(projects[k]),len(boards[k]),k[1]) for k in projects if k[0]==kind),reverse=True)
+        have = {name:[(m,'value and case') for m in sized[name]] if kind=='capacitor' and name in sized else matches(name,stems[kind]) for _,_,name in rows}
+        if a.summary:
+            named = [(p,name) for p,_,name in rows if kind=='capacitor' and re.match(r'[\d.e-]+ [pnu]F ',name) and '?' not in name or kind!='capacitor' and PARTLIKE.fullmatch(name)]
+            total = sum(p for p,_ in named)
+            how = lambda *w:sum(p for p,name in named if have[name] and have[name][0][1] in w)
+            print(f'{kind:10s} {len({m for _,name in named for m,_ in have[name]}):4d} records named; of {total} (project, part) pairs {how("exact","value and case")} exact, {how("family")} family: '
+                  f'{(how("exact","value and case","family"))/max(total,1):.0%}')
+            continue
         print(f'{kind}: {len(rows)} names\n{"projects":>8} {"boards":>7}  name -> record')
         shown = 0
         for p,b,name in rows:
-            have = [m for s,m in stems[kind] if len(s)>3 and name.lstrip('#').startswith(s)]
-            if a.missing and have:
+            if a.missing and have[name]:
                 continue
-            print(f'{p:8d} {b:7d}  {name} -> {", ".join(have) or "-"}')
+            print(f'{p:8d} {b:7d}  {name} -> {", ".join(m if how!="family" else m+" (family)" for m,how in have[name]) or "-"}')
             shown += 1
             if shown==a.top:
                 break

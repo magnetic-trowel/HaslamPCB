@@ -17,13 +17,17 @@ import sys
 from collections import defaultdict
 
 FIT_TOL = 0.004     # largest label-to-grid residual accepted, fraction of the axis
+RIBBON = 1.7                  # widest stroke, in points, that a filled outline is taken for
 NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
 
 
-def _paths(svg,rules=False):
+def _paths(svg,rules=False,ribbons=False):
     """Stroked paths in page points: (group, colour, width, [polyline]).
 
     rules adds the filled paths that are nothing but thin boxes: grid lines drawn as filled rectangles.
+
+    ribbons adds the filled paths that are long and thin, as centre lines (_ribbon): curves drawn as
+    the filled outline of their stroke.
 
     The group is the origin of the path's transform: one figure keeps its origin,
     while grid and traces may be drawn under different scales."""
@@ -32,7 +36,7 @@ def _paths(svg,rules=False):
         style = dict(re.findall(r'([\w-]+)\s*:\s*([^;"]+)',' '.join(re.findall(r'style="([^"]*)"',tag))))
         style.update(re.findall(r'\s(stroke|stroke-width|fill)="([^"]*)"',tag))
         filled = style.get('stroke','none')=='none'
-        if filled and not (rules and style.get('fill','none')!='none' and re.search(r'\sd="',tag)):
+        if filled and not ((rules or ribbons) and style.get('fill','none')!='none' and re.search(r'\sd="',tag)):
             continue
         m = re.search(r'transform="matrix\(([^)]*)\)"',tag)
         a,b,c,d,e,f = (float(x) for x in re.split(r'[ ,]+',m[1].strip())) if m else (1,0,0,1,0,0)
@@ -71,7 +75,12 @@ def _paths(svg,rules=False):
         if len(cur)>1:
             lines.append(cur)
         pts = [[(a*x+c*y+e,b*x+d*y+f) for x,y in l] for l in lines]
-        if filled:
+        if filled and ribbons:
+            if style['fill'].strip() in ('white','#fff','#ffffff') or style['fill'].count('100%')==3:
+                continue
+            pts = [q for q in map(_ribbon,pts) if q]
+            style['stroke'],style['stroke-width'] = style['fill'],str(RIBBON)
+        elif filled:
             pts = [_thin(l) for l in pts]
             if any(len(l)!=2 for l in pts):
                 continue
@@ -120,6 +129,44 @@ def _thin(l):
     if x1-x0<1.2 and y1-y0>8*(x1-x0):
         return [((x0+x1)/2,y0),((x0+x1)/2,y1)]
     return l
+
+
+def _ribbon(l):
+    """The centre line of a closed outline that is long and thin, whatever its direction; None for any other shape.
+
+    The two ends are the pair of vertices furthest apart; the two edges between them are averaged at equal
+    fractions of their length."""
+    ring = [p for k,p in enumerate(l) if k==0 or p!=l[k-1]]
+    if len(ring)<4 or math.dist(ring[0],ring[-1])>RIBBON:
+        return None
+    if ring[0]==ring[-1]:
+        ring.pop()
+    n = len(ring)
+    if n<3:
+        return None
+    area = abs(sum(ring[k-1][0]*ring[k][1]-ring[k][0]*ring[k-1][1] for k in range(n)))/2
+    half = sum(math.dist(ring[k-1],ring[k]) for k in range(n))/2
+    if area>RIBBON*half or area*3>half*half:
+        return None
+    a,b = max(((i,j) for i in range(n) for j in range(i)),key=lambda ij:math.dist(ring[ij[0]],ring[ij[1]]))
+    walk = lambda a,b:[ring[(a+k)%n] for k in range((b-a)%n+1)]
+    sides = []
+    for side in (walk(a,b),walk(b,a)[::-1]):
+        run = [0.]
+        for p,q in zip(side,side[1:]):
+            run.append(run[-1]+math.dist(p,q))
+        sides.append((side,run))
+    out = []
+    steps = max(1,round(half/2))
+    for k in range(steps+1):
+        at = []
+        for side,run in sides:
+            want = run[-1]*k/steps
+            j = next((j for j in range(1,len(run)) if run[j]>=want-1e-9),len(run)-1)
+            t = (want-run[j-1])/(run[j]-run[j-1]) if run[j]>run[j-1] else 0
+            at.append([side[j-1][i]+t*(side[j][i]-side[j-1][i]) for i in (0,1)])
+        out.append(tuple((u+v)/2 for u,v in zip(*at)))
+    return out
 
 
 def _centre(l):
@@ -255,7 +302,7 @@ def _declared(ends,labels,grid,lo,hi):
     return to,kind,lines[len(lines)//2] if kind=='log' else 0.
 
 
-def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=False):
+def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=False,ribbons=False):
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
@@ -264,11 +311,14 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     whose labels sit too far off their grid lines to be fitted; labels and grid still have to agree.
     strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
     that draws a curve as separate dashes (figcurves.chains joins them).
-    rules = True takes thin filled rectangles for grid lines."""
+    rules = True takes thin filled rectangles for grid lines. ribbons = True returns only the curves drawn as
+    filled outlines, piece by piece (figcurves.chains joins them)."""
+    if ribbons:
+        strokes = RIBBON
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
-    for g,col,w,ls in _paths(svg,rules):
+    for g,col,w,ls in _paths(svg,rules,ribbons):
         groups[g].extend((col,w,_thin(l)) for l in ls)
     if crossing or not any(_has_grid(i) for i in groups.values()):
         groups = _by_crossing([it for i in groups.values() for it in i])
@@ -306,7 +356,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
         fig.update(x=ax[1],y=ay[1],residual=max(ax[2],ay[2]),limits=(ax[0](x0),ax[0](x1),ay[0](y1),ay[0](y0)))
         for col,w,l in items:
             if strokes:
-                q = _clip(l,x0-.3,y0-.3,x1+.3,y1+.3) if w>=strokes else []
+                q = _clip(l,x0-.3,y0-.3,x1+.3,y1+.3) if (w==RIBBON if ribbons else w>=strokes) else []
                 if len(q)>1 and not (_straight(l) and max(abs(l[-1][0]-l[0][0])/(x1-x0),abs(l[-1][1]-l[0][1])/(y1-y0))>.2):
                     fig['traces'].append(dict(colour=col,width=round(w,2),points=[(ax[0](x),ay[0](y)) for x,y in q]))
                 continue
