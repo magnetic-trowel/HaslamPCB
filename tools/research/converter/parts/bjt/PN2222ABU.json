@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN2222ABU",
+ "manufacturer": "onsemi",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "PN2222ABU: 40 V 1 A NPN general-purpose transistor in TO-92; hFE 100-300 (IC 150 mA), VCE(sat) 0.3 V max (IC 150 mA, IB 15 mA), no SPICE model.",
+ "family": "onsemi PN2222A",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/pn2222a-d.pdf",
+   "revision": "PN2222A Rev. 1.1.0, July 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "f1eda8482f5f227f5c80c8ba750ae28ff2159139e268158bd656bc8f0db0a6d2"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (onsemi CASE 29)",
+  "body_mm": [
+   5.2,
+   4.19,
+   5.33
+  ],
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "case outline 29, body maxima",
+  "note": "Through-hole; the sheet gives no hole pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 75.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C; derate 5.0 mW/C",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "FR-4 board 76 x 114 mm, minimum land pattern",
+   "src": "ds",
+   "loc": "p. 3 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 83.3,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 150 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 35.0,
+   "cond": "IC 0.1 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 50.0,
+   "cond": "IC 1.0 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_10mA_ratio": {
+   "min": 75.0,
+   "cond": "IC 10 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_150mA_1V_ratio": {
+   "min": 50.0,
+   "cond": "IC 150 mA, VCE 1.0 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.3,
+   "cond": "IC 150 mA, IB 15 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_500mA_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "min": 0.6,
+   "max": 1.2,
+   "cond": "IC 150 mA, IB 15 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_500mA_V": {
+   "max": 2.0,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 300.0,
+   "cond": "IC 20 mA, VCE 20 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 8.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cib_pF": {
+   "max": 25.0,
+   "cond": "VEB 0.5 V, IC 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "icbo_uA": {
+   "max": 0.01,
+   "cond": "VCB 60 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "max": 10.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 25.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "max": 225.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 60.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "vbe_sat_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Pin order emitter, base, collector: the reverse of P2N2222A in the same package. Check it against the symbol."
+ ]
+}

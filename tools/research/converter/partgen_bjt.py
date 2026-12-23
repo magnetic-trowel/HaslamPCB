@@ -425,6 +425,32 @@ match_pct|2|/1/2|1|hFE, VCE(sat) and VBE(sat) of the two transistors, IC 10 mA, 
     fig('ft',3,4,'VCE 10 V',2,(loose(1,100),loose(1,1000)),label='Fig. 5',crossing=True,ribbons=True)],
   gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',cib_pF='Not in the sheet.',cob_vs_vcb='The sheet has no capacitance figure.',hfe_vs_ic='Fig. 2 draws three curves that cross near 100 mA in pieces that cannot be told apart; at 25 C it reads about 146 to 148 from 1 to 11 mA.',vce_sat_vs_ic='Fig. 3 draws three crossing curves whose labels do not say which is which; not taken over.'),
   parts={'DMMT5401-7-F':{}})]
+
+SHEETS += [
+dict(file='mpsa42',revision='MPSA42/D, February 2013, Rev. 8',package=EBC,what='{vceo} V 500 mA NPN high voltage transistor in TO-92',rows=re.sub(r'(?m)^(\w+)\|1\|',r'\1|2|',limits('{vceo}','{vceo}','6.0','500')+LEADED+JC)+'''hfe_ratio|3|40//|1|IC 10 mA, VCE 10 V, pulsed
+hfe_1mA_ratio|3|25//|1|IC 1.0 mA, VCE 10 V, pulsed
+hfe_30mA_ratio|3|40//|1|IC 30 mA, VCE 10 V, pulsed
+vce_sat_V|3|//{vs}|1|IC 20 mA, IB 2.0 mA, pulsed
+vbe_sat_V|3|//0.9|1|IC 20 mA, IB 2.0 mA, pulsed
+ft_MHz|3|50//|1|IC 10 mA, VCE 20 V, f 100 MHz
+cob_pF|3|//{cob}|1|VCB 20 V, IE 0, 1 MHz
+icbo_uA|3|//0.1|1|VCB {vcb} V, 25 C''',
+  figs=[fig('hfe',5,0,ONV(10),1,names=on('hfe_vs_ic','_125C','','_m55C'),crossing=True),fig('cap',5,1,'1 MHz',crossing=True)],
+  gaps=dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.',vce_sat_vs_ic='Figure 3 draws nine curves by dash pattern in one frame; they were not told apart.',vbe_sat_vs_ic='As vce_sat_vs_ic.',vbe_on_vs_ic='As vce_sat_vs_ic.'),
+  parts={'MPSA42G':dict(vceo='300',vs='0.5',cob='3.0',vcb='200'),'MPSA43':dict(vceo='200',vs='0.4',cob='4.0',vcb='160')}),
+dict(file='pn2222a',revision='PN2222A Rev. 1.1.0, July 2014',package=EBC,what='40 V 1 A NPN general-purpose transistor in TO-92',rows='''vceo_max_V|2|//40|1|collector to emitter, base open
+vcbo_max_V|2|//75|1|collector to base
+vebo_max_V|2|//6.0|1|emitter to base
+ic_max_A|2|//1.0|1|continuous
+tj_max_C|2|-55//150|1|operating and storage
+pd_W|3|//625|0.001|TA 25 C; derate 5.0 mW/C
+theta_ja_K_W|3|//200|1|FR-4 board 76 x 114 mm, minimum land pattern
+theta_jc_K_W|3|//83.3|1|junction to case
+'''+re.sub(r'(?m)^(\w+)\|2\|',r'\1|4|',T2222)+switching(4,'10','25','225','60','VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA'),figs=[],
+  gaps={k:'The sheet has no typical curves.' for k in ('hfe_vs_ic','vce_sat_vs_ic','vbe_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb')},
+  notes=['Pin order emitter, base, collector: the reverse of P2N2222A in the same package. Check it against the symbol.'],
+  parts={'PN2222ABU':dict(h500='40',vs='0.3',vs5='1.0',vb='0.6//1.2',vb5='2.0',ft='300',cib='25',vcb='60')}),
+]
 PARTS = {mpn:(s,col) for s in SHEETS for mpn,col in s['parts'].items()}
 UNIT = {'hfe':('ic_A','hfe_ratio'),'norm':('ic_A','hfe_normalized_ratio'),'vce':('ic_A','vce_V'),'vbe':('ic_A','vbe_V'),'ft_':('ic_A','ft_MHz'),'cob':('vcb_V','c_pF'),'cib':('veb_V','c_pF')}
 FIGURES = {}

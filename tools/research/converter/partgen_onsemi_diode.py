@@ -726,6 +726,83 @@ ir_65C_uA|2|//900|1|VR 40 V, 65 C
 cj_pF|2|/8.4/12|1|VR 10 V, 1 MHz""",at={'Forward current IF = f(VF)':3,'Reverse current IR = f(VR)':2,'Diode capacitance CT = f(VR)':0},
   vf=(3,'Forward current IF = f(VF)',[85,65,45,25,0,-20,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[25,85,125],1e6,(lin(0,40),powers(1e-8,1e-2))),
   cj=(3,'Diode capacitance CT = f(VR)',None),fit=(.05,.75),what='40 V 0.75 A Schottky diode in SOD-323'),
+'PMEG4005EJ,115':dict(maker='Nexperia',file='C426868',revision='PMEG4005EJ, 1 October 2022',ambient='Tamb',
+  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 5 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 4 body, middles'),
+  rows="""vrrm_V|2|//40|1|reverse voltage, Tamb 25 C; the sheet gives no separate repetitive rating
+if_avg_A|2|//0.5|1|forward current, solder point up to 55 C
+ifrm_A|2|//7|1|tp up to 1 ms, duty up to 0.25
+ifsm_A|2|//10|1|8 ms square wave, Tj 25 C before
+pd_W|2|//360|0.001|Tamb 25 C, standard footprint; 830 mW with 1 cm2 cathode pad
+tj_max_C|2|//150|1|junction
+theta_K_W|2|//55|1|junction to solder point
+theta_ja_K_W|2|//150|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|2|//350|1|junction to ambient, standard footprint
+vf_V|3|/420/470|0.001|IF 500 mA, 25 C
+vf_1mA_V|3|/155/210|0.001|IF 1 mA, 25 C
+vf_10mA_V|3|/220/270|0.001|IF 10 mA, 25 C
+vf_100mA_V|3|/295/350|0.001|IF 100 mA, 25 C
+ir_uA|3|/30/100|1|VR 40 V, 25 C
+ir_10V_uA|3|/7/20|1|VR 10 V, 25 C
+cj_pF|3|/43/50|1|VR 1 V, 1 MHz""",at={'Fig. 1. Forward current as a function of forward voltage':2,'Fig. 2. Reverse current as a function of reverse voltage':3,'Fig. 3. Diode capacitance as a function of reverse voltage':1},
+  vf=(3,'Fig. 1. Forward current as a function of forward voltage',[150,125,85,25,-40],1e-3,(lin(0,.6),powers(.01,1000))),ir=(3,'Fig. 2. Reverse current as a function of reverse voltage',[-40,25,85,125,150],1,(lin(0,40),powers(1e-3,1e5))),
+  cj=(4,'Fig. 3. Diode capacitance as a function of reverse voltage',None),fit=(.05,.5),what='40 V 0.5 A Schottky diode in SOD-323F'),
+**{f'PMEG2020{k},115':dict(maker='Nexperia',file='C841776',revision='PMEG2020EH; PMEG2020EJ, Rev. 04, 15 January 2010',ambient='Tamb',package=pk,
+  rows=f"""vrrm_V|3|//20|1|reverse voltage; the sheet gives no separate repetitive rating
+if_avg_A|3|//2|1|forward current, solder point up to 55 C
+ifrm_A|3|//7|1|tp up to 1 ms, duty up to 0.5
+ifsm_A|3|//9|1|8 ms square wave
+pd_W|3|//{p}|0.001|Tamb 25 C, standard footprint; 830 mW with 1 cm2 cathode pad
+tj_max_C|3|//150|1|junction
+theta_K_W|3|//{js}|1|junction to solder point
+theta_ja_K_W|3|//150|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|3|//{ja}|1|junction to ambient, standard footprint
+vf_V|4|/450/525|0.001|IF 2 A, 25 C
+vf_1A_V|4|/370/430|0.001|IF 1 A, 25 C
+vf_100mA_V|4|/260/290|0.001|IF 0.1 A, 25 C
+vf_10mA_V|4|/200/220|0.001|IF 0.01 A, 25 C
+ir_uA|4|/45/200|1|VR 20 V, 25 C
+ir_10V_uA|4|/20/80|1|VR 10 V, 25 C
+ir_5V_uA|4|/15/50|1|VR 5 V, 25 C
+cj_pF|4|/50/60|1|VR 5 V, 1 MHz""",at={'Fig 1. Forward current as a function of forward voltage':0,'Fig 2. Reverse current as a function of reverse voltage':1,'Fig 3. Diode capacitance as a function of reverse voltage':2},
+  vf=(5,'Fig 1. Forward current as a function of forward voltage',[125,85,25,-40],1e-3,(lin(0,.5),powers(.1,1e4))),ir=(5,'Fig 2. Reverse current as a function of reverse voltage',[-40,25,85,125],1e3,(lin(0,20),powers(1e-6,1e2))),
+  cj=(5,'Fig 3. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what=f'20 V 2 A Schottky diode in {w}') for k,w,p,js,ja,pk in (
+    ('EH','SOD-123F','375','60','330',two('SOD123F (Nexperia)',[2.6,1.6,1.1],2.8,1.2,1.2,'p. 7 "Reflow soldering footprint SOD123F": solder lands 1.2 wide between the 1.6 and 4.0 mm marks; p. 6 body, middles')),
+    ('EJ','SOD-323F','360','55','350',two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 7 "Reflow soldering footprint SOD323F": solder lands 0.60 wide between the 1.60 and 2.80 mm marks; p. 6 body, middles')))},
+'B0520LW-7-F':dict(maker='Diodes Incorporated',file='C155367',revision='DS30051 Rev. 18 - 2, October 2022',ambient='TA',
+  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.90, Y 0.95, X1 4.05 over both; body typical'),
+  rows="""vrrm_V|2|//20|1|repetitive peak, working peak and DC blocking
+if_avg_A|2|//0.5|1|average rectified
+ifsm_A|2|//5.5|1|8.3 ms half sine on rated load
+pd_W|2|//410|0.001|TA 25 C, 2 oz copper pads of 0.75 x 1 inch
+tj_max_C|2|-65//125|1|operating and storage
+theta_K_W|2|/244/|1|junction to ambient (note 5); no junction-to-lead value
+theta_ja_K_W|2|/244/|1|junction to ambient (note 5)
+vf_V|2|//0.385|1|IF 0.5 A, 25 C
+vf_100mA_V|2|//0.300|1|IF 0.1 A, 25 C
+vf_100C_V|2|//0.330|1|IF 0.5 A, 100 C
+vf_100mA_100C_V|2|//0.220|1|IF 0.1 A, 100 C
+ir_uA|2|//250|1|VR 20 V, 25 C
+ir_10V_uA|2|//75|1|VR 10 V, 25 C
+ir_100C_uA|2|//8.0|1000|VR 20 V, 100 C
+ir_10V_100C_uA|2|//5.0|1000|VR 10 V, 100 C
+cj_pF|2|/170/|1|VR 0 V, 1 MHz""",at={'Fig. 2 Typical Forward Characteristics':1,'Fig. 3 Total Capacitance vs. Reverse Voltage':2},how={'Fig. 2 Typical Forward Characteristics':dict(strokes=.4),'Fig. 3 Total Capacitance vs. Reverse Voltage':dict(ribbons=True)},
+  vf=(3,'Fig. 2 Typical Forward Characteristics',[125,100,85,25,-55],1,(lin(0,500),powers(1e-5,1))),vscale=1e-3,ir_why='The sheet has no leakage figure; the limits are table rows.',
+  cj=(3,'Fig. 3 Total Capacitance vs. Reverse Voltage',(lin(0,20),powers(1,1000))),fit=(.05,.5),what='20 V 0.5 A Schottky diode in SOD-123 with low forward voltage'),
+'MBRS540T3G':dict(file='mbrs540t3',revision='MBRS540T3/D, February, 2026, Rev. 13',package=dict(name='SMC (onsemi CASE 403AC)',body_mm=[7.15,6.25,2.61],pins=KA,lands_mm=TWO(6.5,2.25,3.79),
+    loc='case outline 403AC "Recommended soldering footprint": pads 2.25 x 3.79 mm, 8.75 over both; body maxima'),
+  rows="""vrrm_V|2|//40|1|repetitive peak, working peak and DC blocking
+if_avg_A|2|//5|1|average, at rated VR, TC 105 C
+ifrm_A|2|//10|1|at rated VR, 20 kHz square wave, TC 80 C
+ifsm_A|2|//190|1|60 Hz half wave on rated load
+tj_max_C|2|-65//150|1|operating junction
+theta_K_W|2|/12/|1|junction to lead, minimum pad
+theta_ja_K_W|2|/64/|1|junction to ambient, 700 mm2 of 2 oz copper
+theta_ja_min_pad_K_W|2|/111/|1|junction to ambient, minimum pad
+vf_V|2|//0.50|1|IF 5.0 A, 25 C
+ir_uA|2|//0.3|1000|VR 40 V, 25 C
+ir_100C_uA|2|//15|1000|VR 40 V, 100 C""",at={'Figure 1. Typical Forward Voltage':0,'Figure 3. Typical Reverse Current':2,'Figure 7. Capacitance':0},
+  vf=(3,'Figure 1. Typical Forward Voltage',[125,100,25,-40,-55],1,None),ir=(3,'Figure 3. Typical Reverse Current',[-55,25,100,125],1e6,(lin(0,40),powers(1e-10,.1))),
+  cj=(4,'Figure 7. Capacitance',(lin(0,40),log(100,1000))),fit=(.5,5),what='40 V 5 A Schottky rectifier in SMC'),
 'SM4007PL':dict(maker='MDD (Microdiode)',file='C64898',revision='SM4001PL THRU SM4007PL, Rev:2025A4',
   package=two('SOD-123FL (MDD)',[2.75,1.8,1.125],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles',note=CATHODE1),
   rows="""vrrm_V|1|//1000|1|repetitive peak and DC blocking
@@ -947,6 +1024,8 @@ def record(mpn,cache):
         gaps.append(dict(key='spice_model',reason='onsemi\'s model library path returns no file under this part\'s name.' if maker=='onsemi' else 'The sheet names no SPICE model; '+('none was looked for elsewhere.' if copy else 'Vishay\'s model list was not searched for it.')))
     if 'cj' not in f:
         gaps += [dict(key='cj_vs_vr',reason=f['cj_why']),dict(key='qc_nC',reason='No capacitance curve to integrate.')]
+    if 'ir' not in f:
+        gaps.append(dict(key='ir_vs_vr',reason=f['ir_why']))
     if 'qrr_nC' not in p:
         gaps.append(dict(key='qrr_nC',reason='Only a recovery time in a small-signal test is published, no charge.' if 'trr_ns' in p else 'No reverse-recovery data published'+('; qc_nC is the junction charge from the capacitance curve.' if 'cj' in f else '.')))
     if 'theta_K_W' not in p:

@@ -1435,7 +1435,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCEP3065QU` | Wuxi NCE Power Semiconductor Co., Ltd | DFN3.3X3.3-8L | N | ≤30 | 2.5/3/3.6 | 1.6/1.9/2.3 | 17.1 | –/5.1/7.7 | 20.98 | 21 | extended C502964 | 15/15 | 1 |
 | `NCEP40T11G` | Wuxi NCE Power Semiconductor Co., Ltd | DFN5X6-8L | N | ≤40 | –/3.3/3.9 | –/2.4/2.8 | 28 | 9.5 | 26.34 | ≤68 | extended C182465 | 14/15 | 1 |
 
-### Bipolar transistors (70)
+### Bipolar transistors (73)
 
 | MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1502,7 +1502,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMBT5401LT1G` | onsemi | SOT-23-3 | PNP | ≤150 | ≤0.5 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 17/21 | 1 |
 | `MMBT5550LT1G` | onsemi | SOT-23-3 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 0 |
 | `MMBT5551LT1G` | onsemi | SOT-23-3 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 1 |
+| `MPSA42G` | onsemi | TO-92 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 15/21 | 0 |
+| `MPSA43` | onsemi | TO-92 | NPN | ≤200 | ≤0.5 | ≥40 | 0.01 | ≤0.4 | 0.02 | ≥50 | ≤4 |  | 15/21 | 0 |
 | `P2N2222A` | onsemi | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 18/21 | 0 |
+| `PN2222ABU` | onsemi | TO-92 | NPN | ≤40 | ≤1 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 16/21 | 0 |
 | `TIP120` | onsemi | TO-220-3 | NPN | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 1 |
 | `TIP121` | onsemi | TO-220-3 | NPN | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
 | `TIP122` | onsemi | TO-220-3 | NPN | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤200 |  | 17/21 | 0 |
@@ -1663,11 +1666,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMBJ70A-E3/52` | Vishay | SMB | ≤70 | 77.8/–/86 | ≤113 | 5.3 | ≤5.3 | ≤600 | 699 |  |  | 12/14 | 0 |
 | `SMBJ8.5A-E3/52` | Vishay | SMB | ≤8.5 | 9.44/–/10.4 | ≤14.4 | 41.7 | ≤41.7 | ≤600 | 3900 |  |  | 12/14 | 0 |
 
-### Diodes (88)
+### Diodes (93)
 
 | MPN | Maker | Package | VRRM V | IF A | VF V | IR µA | IFSM A | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `1N5819HW-7-F` | Diodes Incorporated | SOD123 | ≤40 | ≤1 | ≤0.45 | ≤1000 | ≤25 |  | 11/11 | 0 |
+| `B0520LW-7-F` | Diodes Incorporated | SOD123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 10/11 | 0 |
 | `B340A-13-F` | Diodes Incorporated | SMA | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤80 | extended C85098 | 11/11 | 1 |
 | `DFLS240L-7` | Diodes Incorporated | PowerDI123 | ≤40 | ≤2 | –/0.45/0.5 | ≤100 | ≤50 | extended C74179 | 11/11 | 1 |
 | `PDS340-13` | Diodes Incorporated | POWERDI 5 | ≤40 | ≤3 | –/0.45/0.49 | –/15/500 | ≤90 | extended C332294 | 11/11 | 1 |
@@ -1688,8 +1692,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 11/11 | 0 |
 | `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 11/11 | 0 |
 | `BAT85,133` | Nexperia | DO-34 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤5 |  | 11/11 | 0 |
+| `PMEG2020EH,115` | Nexperia | SOD123F | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 11/11 | 0 |
+| `PMEG2020EJ,115` | Nexperia | SC-90 | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 11/11 | 0 |
 | `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 11/11 | 1 |
 | `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
+| `PMEG4005EJ,115` | Nexperia | SC-90 | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
 | `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
 | `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 11/11 | 1 |
 | `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 11/11 | 1 |
@@ -1729,6 +1736,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MBRA140T3G` | onsemi | SMA | ≤40 | ≤1 | ≤0.55 | ≤500 | ≤30 |  | 11/11 | 1 |
 | `MBRA340T3G` | onsemi | SMA | ≤40 | ≤3 | ≤0.45 | ≤300 | ≤100 | extended C26178 | 11/11 | 0 |
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
+| `MBRS540T3G` | onsemi | SMC | ≤40 | ≤5 | ≤0.5 | ≤300 | ≤190 |  | 11/11 | 0 |
 | `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
 | `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 11/11 | 1 |
 | `RB521S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.5 | ≤30 | ≤1 |  | 11/11 | 1 |
