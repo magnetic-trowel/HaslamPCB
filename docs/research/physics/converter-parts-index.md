@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (194)
+### Controllers (206)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LTC3119EFE#PBF` | Analog Devices | FE28 | sync buck-boost | 2.5/–/18 | 900/1000/1100 | 7/8/– | 0.787/0.795/0.803 |  | extended C131299 | 9/10 | 2 |
 | `MAX17504ATP+T` | Analog Devices | 20 TQFN-EP 5 mm x 5 mm | sync buck | 4.5/–/60 | 475/500/525 | 4.4/5.1/5.85 | 0.89/0.9/0.91 | ≤135 | extended C516781 | 10/10 | 1 |
 | `AP3012KTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 2.6/–/16 | 1100/1500/1900 | 0.5 | 1.17/1.25/1.33 |  | extended C102618 | 9/10 | 1 |
+| `AP3211KTR-G1` | Diodes Incorporated | SOT-23-6 | async buck | 4.5/–/18 | 1100/1400/1700 | 1.8/2.4/– | 0.785/0.81/0.835 | ≤100 |  | 9/10 | 0 |
 | `AP3429AKTTR-G1` | Diodes Incorporated | TSOT25 | sync buck | 2.7/–/5.5 | 1000 | ≥3 | 0.588/0.6/0.612 |  | extended C441814 | 9/10 | 1 |
+| `AP3441SHE-7B` | Diodes Incorporated | U-DFN2020-8 | sync buck | 2.7/–/5.5 | 800/1000/1200 | ≥3.5 | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
 | `AP61100Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.3/–/5.5 | 1700/2200/2700 | 1.7/2.5/– | 0.588/0.6/0.612 | 70 | extended C1858397 | 10/10 | 1 |
 | `AP62200TWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.747/0.763/0.778 | 90 | extended C2895288 | 10/10 | 1 |
 | `AP62201WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.784/0.8/0.816 | 90 | extended C3194236 | 10/10 | 1 |
@@ -74,6 +76,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MP3414AGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync boost | 1.8/–/5.5 | 800/1000/1200 | 3/3.6/– | 0.594/0.6/0.606 |  | extended C111682 | 9/10 | 1 |
 | `MP3437GRP` | Monolithic Power Systems | QFN-10 | sync boost | 0.8/–/16 | 500/600/700 | 8.5/9.5/11 | 0.985/1/1.015 | 130 | extended C6097138 | 10/10 | 2 |
 | `MC34063ADR2G` | onsemi | SOIC-8 NB | async buck/boost/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  | preferred C32078 | 8/10 | 0 |
+| `NCP3170ADR2G` | onsemi | SOIC-8 | sync buck | 4.5/–/18 | 450/500/550 | 4/–/6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `NCP3170BDR2G` | onsemi | SOIC-8 | sync buck | 4.5/–/18 | 900/1000/1100 | 4/–/6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
 | `RT6150AGQW` | Richtek Technology | WDFN-10L 3x3 | sync buck-boost | 1.8/–/5.5 | 800/1000/1200 | ≥1.6 | 0.495/0.5/0.505 |  | extended C147971 | 9/10 | 0 |
 | `RT6214BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/18 | 420/500/– | 4/4.5/– | 0.788/0.8/0.812 | 60 | extended C411868 | 10/10 | 0 |
 | `RT6253BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/17 | 580 | 3.2/4.2/5.2 | 0.758/0.765/0.772 | 60 | extended C2976605 | 10/10 | 0 |
@@ -100,10 +104,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM2576S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2576S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2576S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
 | `LM3671MF-3.3/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |

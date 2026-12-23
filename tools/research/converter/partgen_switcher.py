@@ -105,6 +105,103 @@ inductor_uH|7|4.7//22|1|recommended for most applications; the circuit of p. 1 u
  gaps={'tj_max_C':'The sheet gives an operating range of -40 to 85 C (ambient) and a 160 C thermal shutdown, but no maximum junction temperature.','theta_ja_K_W':'Not in the data sheet.','efficiency':'The efficiency figures are pictures.'},
  notes=['The reference row is printed for an input up to 18 V, above the 17 V absolute maximum of the input.','Below the current where the inductor current reaches zero the part skips pulses (PFM).'])
 
+def ncp3170(k,clock,clock_rows,page,eff):
+    F[f'NCP3170{k}DR2G'] = dict(file='C145192',maker='onsemi',revision='NCP3170/D',nocheck=True,printed=f'NCP3170{k}DR2G',family='NCP3170',
+     summary=f'4.5 to 18 V input, 3 A synchronous buck, 90/25 mohm P-channel and N-channel switches, {clock}, peak-current control with external compensation (OTA), diode emulation at light load, power good, SOIC-8',
+     pins='PGND VIN AGND FB COMP EN PG VSW',package=dict(name='SOIC-8',
+      lands_mm=[[i+1,-2.75 if i<4 else 2.75,(1.5-i if i<4 else i-5.5)*-1.27,1.52,.6] for i in range(8)],
+      loc='p. 26 "Soldering footprint": pads 1.52 x 0.6 mm, 1.27 pitch, 4.0 inside and 7.0 outside. Pins from p. 2'),
+     rows='''vin_V|3|4.5//18|1|recommended operating conditions
+vin_abs_max_V|3|-0.3//20|1|VIN
+uvlo_V|4|/4.41/|1|VIN rising; 4.13 V falling
+quiescent_uA|4|/1.7/2.0|1000|VFB 0.8 V (not switching)
+shutdown_uA|4|/13/17|1|EN 0
+reference_V|4|0.792/0.8/0.808|1|TA 25 C
+switch_high_side_mohm|4|/90/130|1|VIN 12 V; 100 typ, 150 max at 4.5 V
+switch_low_side_mohm|4|/25/35|1|VIN 12 V; 29 typ, 39 max at 4.5 V
+current_limit_A|4|4.0//6.0|1|by design
+ea_gm_uS|4|/201/|1|transconductance of the error amplifier
+ea_source_uA|4|/20.1/|1|FB at 0
+ea_sink_uA|4|/21.3/|1|FB at 2 V
+ea_dc_gain_dB|4|40/55/|1|by design
+slope_V_A|2|/0.030/|1|block diagram, sum of the current sense and the slope compensation
+soft_start_ms|4|3.5/4.6/6.0|1|ramp of the reference
+en_high_V|4|/1.41/|1|enable threshold, single value
+tsd_C|4|/164/|1|thermal shutdown, by design
+tj_max_C|3|-40//125|1|recommended junction temperature
+tj_abs_max_C|3|//150|1|absolute maximum junction temperature
+theta_ja_K_W|3|/87/|1|2 x 2 inch FR-4, 2 oz copper (note 2)
+theta_jc_K_W|3|/37.8/|1|note 2
+iout_max_A|1|//3|1|output current\n'''+clock_rows,
+     clock=(f'f_SW = {clock} fixed','p. 4 oscillator frequency','A: 450 to 550 kHz; B: 900 to 1100 kHz.'),
+     output=('V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to AGND','p. 21','R1 24.9 kohm, R2 8.06 kohm: 0.8*(1 + 3.089) = 3.27 V; table 7 lists the pair for 3.3 V'),
+     figures=[(page,i,[((.3,3.,y),f'efficiency_{vi}V_{vo}V'.replace('.','p'),f'VIN {vi} V, VOUT {vo} V, {clock}') for vo,y in c],f'{t} efficiency') for i,vi,t,c in eff],
+     gaps={'on_time_min_ns':'The sheet gives a minimum duty ratio, duty_min_pct, and no time.','en_low_V':'One threshold only, en_high_V.'},
+     notes=['The efficiency curves are read from 0.3 A up; below that the lines of the figure cross.','The part turns the lower switch off at zero inductor current, so the light-load behaviour is that of a diode rectifier.'])
+ncp3170('A','500 kHz','clock_kHz|4|450/500/550|1|A version\nduty_max_pct|4|91//96|1|A version\nduty_min_pct|4|6.0//11|1|A version, VIN 12 V',8,
+ [(0,12,'Figure 20',((5,92.77),(3.3,90.69),(1.8,85.93),(1.2,82.0))),(1,5,'Figure 21',((3.3,90.14),(1.8,86.69),(1.2,83.32)))])
+ncp3170('B','1 MHz','clock_kHz|4|900/1000/1100|1|B version\nduty_max_pct|4|90//96|1|B version\nduty_min_pct|4|4.0//11.5|1|B version, VIN 12 V',9,
+ [(0,12,'Figure 24',((5,94.47),(3.3,92.16),(1.8,82.33),(1.2,75.45))),(1,5,'Figure 25',((3.3,91.56),(1.8,82.6),(1.2,77.65)))])
+F['AP3441SHE-7B'] = dict(file='C2070918',maker='Diodes Incorporated',revision='DS39754 Rev. 3 - 2',printed='AP3441SHE-7B',family='AP3441 (AP3441L latches off after a short circuit or an overvoltage)',
+ summary='2.7 to 5.5 V input, 3 A synchronous buck, 72/53 mohm switches, 1 MHz, pulse skipping at light load, internal compensation, hiccup, 100 % duty, power good, U-DFN2020-8',
+ pins='FB PG VIN PGND NC LX EN SGND',package=dict(name='U-DFN2020-8 (Type E)',body_mm=[2.,2.,.6],
+  lands_mm=[[i+1,(i-1.5 if i<4 else 5.5-i)*.5,.9 if i<4 else -.9,.35,.5] for i in range(8)]+[['EP',0,0,1.8,1.]],
+  loc='p. 12 "Suggested Pad Layout": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside'),
+ rows='''vin_V|4|2.7//5.5|1|recommended operating conditions
+vin_abs_max_V|4|-0.3//6|1|input voltage
+uvlo_V|5|/2.4/2.5|1|VIN rising, hysteresis 0.2 V
+quiescent_uA|5|/55/|1|VFB 0.65 V (not switching)
+shutdown_uA|5|/0.1/1|1|EN 0
+reference_V|5|0.591/0.6/0.609|1|TA 25 C
+switch_high_side_mohm|5|/72/|1|100 mA, VIN 5 V
+switch_low_side_mohm|5|/53/|1|100 mA, VIN 5 V
+current_limit_A|5|3.5//|1|peak inductor current
+clock_kHz|5|0.8/1/1.2|1000|TA 25 C
+duty_max_pct|5|100//|1|maximum duty cycle
+soft_start_ms|5|0.7/1.0/1.3|1|internal
+en_high_V|5|1.5//|1|enabled
+en_low_V|5|//0.4|1|disabled
+lx_discharge_ohm|5|/50/|1|output discharge switch
+vin_ovp_V|5|/6.3/|1|VIN rising
+tsd_C|5|/150/|1|over temperature protection
+tj_max_C|4|-40//125|1|recommended junction temperature
+tj_abs_max_C|4|//150|1|absolute maximum
+theta_ja_K_W|4|/70/|1|absolute maximum table
+theta_jc_K_W|4|/8.2/|1|simulated
+iout_max_A|1|//3|1|maximum output current''',
+ clock=('f_SW = 1 MHz fixed','p. 5 oscillator frequency','0.8 to 1.2 MHz.'),
+ output=('V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to SGND','p. 2 typical application','R1 200 kohm, R2 100 kohm: 1.8 V, the circuit of p. 2'),
+ gaps={'on_time_min_ns':'Not in the data sheet.','efficiency':'The efficiency figure is drawn with markers on a logarithmic axis and was not read.'},
+ notes=['The circuit of p. 2 uses 2.2 uH, two 22 uF output capacitors and 22 pF across R1.'])
+F['AP3211KTR-G1'] = dict(file='C154863',maker='Diodes Incorporated',revision='DS41396 Rev. 2 - 2',printed='AP3211KTR-G1',family='AP3211',
+ summary='4.5 to 18 V input, 1.5 A non-synchronous (external Schottky) buck, 350 mohm switch, 1.4 MHz, peak-current control, internal compensation, hiccup, SOT-23-6',
+ pins='BS GND FB EN IN SW',package=dict(name='SOT-23-6',
+  lands_mm=[[i+1,-1.3 if i<3 else 1.3,(i-1 if i<3 else 4-i)*.95,1.,.7] for i in range(6)],loc='p. 10 "Suggested Pad Layout": Z 3.6, G 1.6, X 0.7, Y 1.0, E 0.95. Pins from p. 2'),
+ rows='''vin_V|3|4.5//18|1|recommended operating conditions
+vin_abs_max_V|3|-0.3//20|1|input pin
+uvlo_V|4|3.3/3.8/4.3|1|VIN rising, hysteresis 0.2 V
+quiescent_uA|4|/0.8/1.1|1000|VFB 0.9 V (not switching)
+shutdown_uA|4|/0.1/1.0|1|EN 0
+reference_V|4|0.785/0.810/0.835|1|TA 25 C
+switch_high_side_mohm|4|/0.35/|1000|1 A
+switch_leakage_uA|4|/0.1/10|1|VIN 18 V, EN 0
+current_limit_A|4|1.8/2.4/|1|switch current limit
+clock_kHz|4|1.1/1.4/1.7|1000|TA 25 C; 460 kHz typ in a short circuit
+duty_max_pct|4|/90/|1|VFB 0.6 V
+on_time_min_ns|4|//100|1|minimum on time
+soft_start_ms|4|/200/|0.001|internal
+en_high_V|4|1.5//|1|enabled
+en_low_V|4|//0.4|1|disabled
+fb_ovp_V|4|/0.972/|1|feedback overvoltage threshold
+tsd_C|4|/160/|1|thermal shutdown
+tj_abs_max_C|3|//150|1|absolute maximum
+theta_ja_K_W|3|/220/|1|absolute maximum table
+iout_max_A|3|1.5//|1|recommended operating conditions''',
+ clock=('f_SW = 1.4 MHz fixed; 460 kHz while FB is below 0.25 V','p. 4 oscillator frequency','1.1 to 1.7 MHz.'),
+ output=('V_OUT = 0.81 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND','p. 1 typical application','R1 49.9 kohm, R2 16.3 kohm: 3.29 V; the circuit of p. 1 says 3.3 V'),
+ gaps={'tj_max_C':'The sheet gives an ambient range of -40 to 85 C, a 150 C absolute maximum and a 160 C thermal shutdown.','switch_low_side_mohm':'External Schottky diode.','efficiency':'The efficiency figure has an uneven logarithmic axis and was not read.'},
+ notes=['The circuit of p. 1 uses 4.7 uH, 22 uF at the output and 10 nF between BS and SW.'])
+
 
 def record(mpn,cache):
     f = F[mpn]
@@ -120,8 +217,12 @@ def record(mpn,cache):
     for page,index,series,title in f.get('figures',()):
         g = figvec.figures(str(pdf),page,crossing=True)[index]
         for label,key,cond in series:
-            colour = next(c for c,l in g['legend'] if l.startswith(label))
-            c, = figcurves.curves({**g,'traces':[t for t in g['traces'] if t['colour']==colour]})
+            if isinstance(label,str):
+                colour = next(c for c,l in g['legend'] if l.startswith(label))
+                c, = figcurves.curves({**g,'traces':[t for t in g['traces'] if t['colour']==colour]})
+            else:                       # (first x used, last point): curves of one colour, told apart by where they end
+                x0,x1,y1 = label
+                c, = [[q for q in c if q[0]>=x0] for c in figcurves.curves(g) if abs(c[-1][0]/x1-1)<.01 and abs(c[-1][1]-y1)<.1]
             pts,tol = figcurves.thin(c,g)
             pts = [p for i,p in enumerate(pts) if i==0 or p[0]>pts[i-1][0]]
             C[key] = dict(x='load_current_A',y='efficiency_pct',points=[[sig(x),sig(y)] for x,y in pts],cond=cond,method='digitized',src='ds',loc=f'p. {page} {title}',

@@ -373,6 +373,14 @@ F['lm2596'] = fam(
   output_setting=dict(expr='Adjustable version: V_OUT = 1.23 V*(1 + R2/R1) (R1 from FEEDBACK to ground, about 1 kohm; R2 from V_OUT). Fixed versions: FEEDBACK goes to V_OUT',src='ds',loc='adjustable-output design procedure',check=check_top(1.23,5,1,'R2','R1'))),
  gaps=[('on_time_min_ns','the sheet gives a minimum duty of 0 % and no minimum on time')],
  ext='')
+TO220 = dict(pkg=None,pkgname='TO-220-5',nolands='through-hole package: the sheet gives no land pattern for it')
+def through_hole(f,rows,drop,**k):
+    """The versions of a TO-263 family in TO-220: the same chip, its own thermal rows."""
+    for m,p in list(f['parts'].items()):
+        q = dict(p,**{**TO220,**k},dropmodel=drop,rows='\n'.join(filter(None,[p['rows'],rows])))
+        f['parts'][m.replace('S-','T-')] = q
+through_hole(F['lm2596'],'theta_ja_K_W|5|/50/|1|TO-220 upright, no heat sink, on about 1 in2 of 1 oz copper\ntheta_jc_top_K_W|5|/2/|1|TO-220',['theta_ja_3in2_K_W'],body=[10.16,14.99,4.57])
+
 LM2576_MODEL = r'''model_current_limit_A|5.8|0.058 V across 0.01 ohm|V_U_V2 VIN1 U_N16793849 0.058|computed
 model_switch_drop_V|0.735|constant part of the output-stage drop|re:V_V2 \S+ OUT 0.735
 model_switch_resistance_mohm|225.5|on resistance 0.2155 ohm plus the 0.01 ohm sense resistor; with model_switch_drop_V 1.41 V at 3 A|ron:_S1=0.2155|computed
@@ -420,6 +428,8 @@ model_switch_high_side_mohm|900|high-side switch|ron:{sw}=900m'''
 def lmr(**k):
     return re.sub(r'\{(\w+)\}',lambda m:k[m[1]],LMR)
 
+
+through_hole(F['lm2576'],'theta_ja_K_W|4|/32.4/|1|TO-220\ntheta_jc_top_K_W|4|/41.2/|1|TO-220\ntheta_jb_K_W|4|/17.6/|1|TO-220\ntheta_jc_bot_K_W|4|/0.4/|1|TO-220',[],body=[10.67,16.51,4.83],nolands='through-hole package: pads 1.45 x 2 mm with 1.2 mm holes at 1.7 mm pitch (p. 42 KC0005A)')
 
 F['lmr16006'] = fam(
  family='LMR16006X (700 kHz) and LMR16006Y (2.1 MHz), one data sheet',lib='SNVM690',lib_title='LMR16006X PSpice transient model',libs={'Y':('SNVM691','LMR16006Y PSpice transient model')},
