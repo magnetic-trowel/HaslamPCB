@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The SPICE diode evaluator behind the diode records, and the page reading it relies on."""
+"""The evaluators behind the diode and IHLP inductor records, and the page reading they rely on."""
 from math import log
 from pathlib import Path
 from shutil import which
@@ -64,3 +64,19 @@ class Figures(TestCase):
         self.assertEqual(sorted((len(a),len(b))),[6,7])
         self.assertIn(curve,b if len(b)==7 else a)
         self.assertEqual(min(p[0] for _,_,l in (b if len(b)==7 else a) for p in l),200)
+
+
+class Inductors(TestCase):
+    def test_ihlp_losses(self):
+        """The generator's loss formula gives the values worked out by hand in the 2.2 uH record's note."""
+        import partgen_ihlp as g
+        c = dict(k0=5.62,k1=.0012,et100=1.)
+        core,ac = g.losses(c,2.2,.018,5e5,.5,1)
+        self.assertAlmostEqual(core*1e3,27.8,1)
+        self.assertAlmostEqual(ac*1e3,17.6,1)
+        e = dict(l=2.2e-6,Rser=.018,Rpar=4530,Cpar=7.9e-12)
+        self.assertAlmostEqual(g.model_loss(e,5e5,.5,1)*1e3,1.14,2)
+
+    def test_part_numbers(self):
+        import partgen_ihlp as g
+        self.assertEqual([g.mpn('2525CZ',l) for l in (.22,1.,6.8)],['IHLP2525CZERR22M01','IHLP2525CZER1R0M01','IHLP2525CZER6R8M01'])

@@ -222,7 +222,10 @@ def _has_grid(items):
     return kinds.count('h')>=3 and kinds.count('v')>=3
 
 
-def figures(pdf,page):
+def figures(pdf,page,tol=FIT_TOL):
+    """The page's figures in reading order: title (the caption below), frame in page points, limits
+    (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
+    whose grid is drawn less exactly; the residual found is returned with each figure."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
     words = list(_words(pdf,page))
     groups = defaultdict(list)
@@ -253,11 +256,11 @@ def figures(pdf,page):
         title = ' '.join(t for x,y,t,_,_ in words if x0-30<x<x1+30 and y1+30<y<y1+62)
         fig = dict(title=title,frame=(x0,y0,x1,y1),traces=[],legend=[])
         ax,ay = _axis(lx,gx,x0,x1),_axis(ly,gy,y0,y1)
-        if not ax or not ay or max(ax[2],ay[2])>FIT_TOL:
+        if not ax or not ay or max(ax[2],ay[2])>tol:
             fig['error'] = f'axes: x {ax and ax[1:]}, y {ay and ay[1:]}, labels {len(lx)}, {len(ly)}'
             out.append(fig)
             continue
-        fig.update(x=ax[1],y=ay[1],residual=max(ax[2],ay[2]))
+        fig.update(x=ax[1],y=ay[1],residual=max(ax[2],ay[2]),limits=(ax[0](x0),ax[0](x1),ay[0](y1),ay[0](y0)))
         for col,w,l in items:
             if _straight(l):
                 n = abs(l[-1][0]-l[0][0])

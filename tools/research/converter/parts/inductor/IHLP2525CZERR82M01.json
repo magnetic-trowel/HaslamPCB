@@ -1,0 +1,652 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IHLP2525CZERR82M01",
+ "manufacturer": "Vishay Dale (Vishay Intertechnology)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "0.82 µH ±20 % IHLP-2525CZ-01 composite-core shielded power inductor, 6.86 × 6.47 × 3.0 mm; DCR 6.7/8 mOhm typ/max at 25 °C; Isat 24 A typ (about 20 % drop); heat-rating current 13 A typ (about 40 K rise); SRF 60 MHz typ; Vishay core-loss constants and LTspice model available.",
+ "family": "IHLP-2525CZ-01",
+ "variants": [
+  "IHLP2525CZERR82M01 (ER: 2000 pcs on 13-inch reel)",
+  "IHLP2525CZEKR82M01 (EK: 2500 pcs on 13-inch reel; same electrical row)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/docs/34104/ihlp-2525cz-01.pdf",
+   "revision": "IHLP-2525CZ-01 Document Number 34104, Revision 01-Oct-2026 (7 pages)",
+   "retrieved": "2026-12-22",
+   "sha256": "85f5256c875b198d8e68ae72c0a2c60362687b1b2a59f26d40d61860f50aa24e"
+  },
+  {
+   "id": "spice",
+   "kind": "model",
+   "url": "https://www.vishay.com/docs/34715/spice_models_inductors.zip",
+   "revision": "Vishay Inductor SPICE Models, Commercial/IHLP_commercial_rev_2026-3-2/IHLP_commercial.sub \"Last updated: 2026-3-2\"",
+   "retrieved": "2026-12-22",
+   "sha256": "ff194872cbee1a05b5478e1a1257d4d86c6d08f63eaa0be9fceb04672cdf9c37"
+  },
+  {
+   "id": "an-loss",
+   "kind": "application-note",
+   "url": "https://www.vishay.com/docs/34252/ihlpse.pdf",
+   "revision": "\"IHLP Selection Example\" (IHLP Core Loss Calculator Formula), Document Number 34252, Revision 20-Mar-13",
+   "retrieved": "2026-12-22",
+   "sha256": "95496a6d006e56954b080c4f28ea0b476b9e0ac746cda89a6c3ccf6b2abd4c0f"
+  },
+  {
+   "id": "an-tables",
+   "kind": "application-note",
+   "url": "https://www.vishay.com/docs/34251/ihlptables.pdf",
+   "revision": "\"IHLP Selection Example\" constants tables, Document Number 34251, Revision 20-Apr-16 (product page links the same document number as ihlpselectionexample.pdf)",
+   "retrieved": "2026-12-22",
+   "sha256": "33f7bbca676ec40cdd8f66ef839031325ca0603bad0332c3a78d637d97d58985"
+  }
+ ],
+ "package": {
+  "name": "IHLP-2525 (6.86 × 6.47 × 3.0 mm max)",
+  "body_mm": [
+   6.86,
+   6.47,
+   3.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity or start mark defined)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.921,
+    0,
+    2.413,
+    3.429
+   ],
+   [
+    2,
+    2.921,
+    0,
+    2.413,
+    3.429
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 \"Dimensions\": 0.270 ±0.015 in [6.86 ±0.381 mm] across the terminals, 0.255 ±0.010 in [6.47 ±0.254 mm] body, 0.118 in [3.0 mm] max height, terminal 0.125 ±0.01 in [3.18 ±0.3 mm] wide; \"Typical Pad Layout (Min.)\": pads 0.135 in [3.429 mm] long, 0.135 in [3.429 mm] gap, 0.325 in [8.255 mm] outside span, so pad width (8.255-3.429)/2 = 2.413 mm and centres ±2.921 mm (computed)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.82,
+   "cond": "100 kHz, 0.25 V, 0 A; tolerance ±20 %; 25 °C",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 0.25 V, 0 A",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH; column header \"L0 INDUCTANCE ± 20 % AT 100 kHz, 0.25 V, 0 A\""
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "0.25 V, 0 A",
+   "src": "ds",
+   "loc": "p. 1 table column header"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "cond": "test signal as printed, 100 kHz, 0 A",
+   "src": "ds",
+   "loc": "p. 1 table column header"
+  },
+  "dcr_mohm": {
+   "typ": 6.7,
+   "cond": "25 °C",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH \"DCR TYP. 25 °C\", \"DCR MAX. 25 °C\"",
+   "max": 8.0
+  },
+  "srf_MHz": {
+   "typ": 60.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH \"SRF TYP.\""
+  },
+  "isat_A": {
+   "typ": 24.0,
+   "cond": "typical DC current that causes L to drop approximately 20 % (note 2); 25 °C",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH \"SATURATION CURRENT DC TYP.\" and note (2)"
+  },
+  "isat_20pct_A": {
+   "typ": 24.0,
+   "cond": "approximately 20 % drop, typical, 25 °C",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH; note (2)"
+  },
+  "irms_A": {
+   "typ": 13.0,
+   "cond": "typical DC current that causes an approximate ΔT of 40 °C (note 1), 25 °C ambient; Vishay calls it \"heat rating current\"",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH \"HEAT RATING CURRENT DC TYP.\" and note (1)"
+  },
+  "irms_40K_rise_A": {
+   "typ": 13.0,
+   "cond": "approximate 40 °C rise, 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH; note (1)"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "part temperature (ambient + temperature rise) under worst-case operating conditions",
+   "src": "ds",
+   "loc": "p. 1 notes \"Operating temperature range -55 °C to +125 °C\"; \"The part temperature (ambient + temp. rise) should not exceed 125 °C\""
+  },
+  "operating_temperature_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 notes"
+  },
+  "reference_ambient_C": {
+   "typ": 25,
+   "cond": "all test data referenced to 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 1 notes"
+  },
+  "voltage_max_V": {
+   "max": 75,
+   "cond": "rated operating voltage across the inductor",
+   "src": "ds",
+   "loc": "p. 1 notes \"Rated operating voltage (across inductor) = 75 V\""
+  },
+  "thermal_resistance_K_W": {
+   "typ": 30.61,
+   "cond": "part thermal resistance used by the Vishay loss method (ΔT = P_total × RTH)",
+   "src": "an-tables",
+   "loc": "Document 34251 (Rev. 20-Apr-16) p. 4 \"IHLP-2525 APPLICATIONS\" table IHLP-2525CZ-01 row 0.82 µH: DCR 0.0067, IHEAT 13 A, ISAT 24 A, RTH 30.61 °C/W, PHEAT 1.31 W, ET100 0.62 V-µs, K0 5.16, K1 0.0015"
+  },
+  "p_heat_40K_W": {
+   "typ": 1.31,
+   "cond": "total power loss that causes an approximate 40 °C rise",
+   "src": "an-tables",
+   "loc": "Document 34251 (Rev. 20-Apr-16) p. 4 \"IHLP-2525 APPLICATIONS\" table IHLP-2525CZ-01 row 0.82 µH: DCR 0.0067, IHEAT 13 A, ISAT 24 A, RTH 30.61 °C/W, PHEAT 1.31 W, ET100 0.62 V-µs, K0 5.16, K1 0.0015"
+  },
+  "et100_V_us": {
+   "typ": 0.62,
+   "cond": "volt-microsecond product that corresponds to a peak flux density of 100 G",
+   "src": "an-tables",
+   "loc": "Document 34251 (Rev. 20-Apr-16) p. 4 \"IHLP-2525 APPLICATIONS\" table IHLP-2525CZ-01 row 0.82 µH: DCR 0.0067, IHEAT 13 A, ISAT 24 A, RTH 30.61 °C/W, PHEAT 1.31 W, ET100 0.62 V-µs, K0 5.16, K1 0.0015"
+  },
+  "srf_model_MHz": {
+   "typ": 60.29,
+   "cond": "0 A, small signal",
+   "src": "spice",
+   "loc": "IHLP_commercial.sub (Commercial/IHLP_commercial_rev_2026-3-2) line 1085 .subckt IHLP2525CZ-01_0.82uH: flux=0.82u*24*2*tanh(x/2/24), Rser 6.7m, Rpar 2.49k, Cpar 8.5p, Ipk 13; evaluated with numpy as (L1 + Rser) || Rpar || Cpar (LTspice inductor element); first zero of Im Z",
+   "method": "model"
+  },
+  "thermal_resistance_check_K_W": {
+   "typ": 30.53,
+   "cond": "40 K / PHEAT; compare RTH",
+   "src": "an-tables",
+   "loc": "Document 34251 (Rev. 20-Apr-16) p. 4 \"IHLP-2525 APPLICATIONS\" table IHLP-2525CZ-01 row 0.82 µH: DCR 0.0067, IHEAT 13 A, ISAT 24 A, RTH 30.61 °C/W, PHEAT 1.31 W, ET100 0.62 V-µs, K0 5.16, K1 0.0015; computed 40/PHEAT",
+   "method": "computed"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 0.8212,
+   "cond": "typical curve at 0 A, 25 °C",
+   "src": "ds",
+   "loc": "p. 3 \"Performance Graphs\" 0.82 µH panel, L curve first vertex",
+   "method": "digitized",
+   "uncertainty": "±0.1 A, ±0.0037 µH, ±0.41 K (line vertices from the PDF vectors; worst distance of a tick label from its grid line 0.4% of the axis)"
+  },
+  "irms_40K_figure_A": {
+   "typ": 14.43,
+   "cond": "typical ΔT curve, 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 3 \"Performance Graphs\" 0.82 µH panel ΔT curve where ΔT = 40 °C, linear interpolation between vertices",
+   "method": "digitized",
+   "uncertainty": "±0.1 A, ±0.0037 µH, ±0.41 K (line vertices from the PDF vectors; worst distance of a tick label from its grid line 0.4% of the axis)"
+  },
+  "isat_20pct_figure_A": {
+   "typ": 24.3,
+   "cond": "typical L curve, 20 % below its 0 A value, 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 3 \"Performance Graphs\" 0.82 µH panel L curve, linear interpolation between vertices",
+   "method": "digitized",
+   "uncertainty": "±0.1 A, ±0.0037 µH, ±0.41 K (line vertices from the PDF vectors; worst distance of a tick label from its grid line 0.4% of the axis)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.093,
+     0.8212
+    ],
+    [
+     2.401,
+     0.8183
+    ],
+    [
+     5.118,
+     0.8096
+    ],
+    [
+     7.681,
+     0.7979
+    ],
+    [
+     10.194,
+     0.7833
+    ],
+    [
+     13.27,
+     0.7629
+    ],
+    [
+     17.064,
+     0.7308
+    ],
+    [
+     19.935,
+     0.7075
+    ],
+    [
+     22.447,
+     0.6813
+    ],
+    [
+     25.064,
+     0.6463
+    ]
+   ],
+   "cond": "typical, DC bias, 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 3 \"Performance Graphs\" 0.82 µH panel, curve \"L\"",
+   "method": "digitized",
+   "uncertainty": "±0.1 A, ±0.0037 µH, ±0.41 K (line vertices from the PDF vectors; worst distance of a tick label from its grid line 0.4% of the axis)",
+   "note": "Vendor polyline; these are all its vertices. 0 A value 0.8212 µH (nominal 0.82 µH); at 24 A, the table Isat, 0.661 µH, 19.6% below its 0 A value."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.042,
+     0.56
+    ],
+    [
+     3.221,
+     0.88
+    ],
+    [
+     5.015,
+     3.46
+    ],
+    [
+     6.912,
+     7.65
+    ],
+    [
+     8.963,
+     13.78
+    ],
+    [
+     11.117,
+     21.85
+    ],
+    [
+     13.167,
+     32.17
+    ],
+    [
+     16.038,
+     49.91
+    ],
+    [
+     17.782,
+     63.46
+    ],
+    [
+     19.32,
+     77.33
+    ],
+    [
+     20.345,
+     89.26
+    ],
+    [
+     21.217,
+     99.58
+    ]
+   ],
+   "cond": "DC current, 25 °C ambient, vendor test conditions (board not described); typical",
+   "src": "ds",
+   "loc": "p. 3 \"Performance Graphs\" 0.82 µH panel, curve \"ΔT °C\" (right axis 0-100 °C)",
+   "method": "digitized",
+   "uncertainty": "±0.1 A, ±0.0037 µH, ±0.41 K (line vertices from the PDF vectors; worst distance of a tick label from its grid line 0.4% of the axis)",
+   "note": "All vertices of the vendor polyline."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     24.0,
+     0.2
+    ]
+   ],
+   "cond": "approximately 20 % drop at the typical Isat (note 2); 25 °C",
+   "src": "ds",
+   "loc": "p. 1 \"Standard Electrical Specifications\" row 0.82 µH; note (2)",
+   "method": "table"
+  },
+  "inductance_vs_current_model": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.82
+    ],
+    [
+     2.4,
+     0.81795
+    ],
+    [
+     4.8,
+     0.81185
+    ],
+    [
+     7.2,
+     0.80182
+    ],
+    [
+     9.6,
+     0.78806
+    ],
+    [
+     12.0,
+     0.77081
+    ],
+    [
+     14.4,
+     0.75041
+    ],
+    [
+     16.8,
+     0.72722
+    ],
+    [
+     19.2,
+     0.70162
+    ],
+    [
+     21.6,
+     0.67404
+    ],
+    [
+     24.0,
+     0.64489
+    ],
+    [
+     26.4,
+     0.61457
+    ],
+    [
+     28.8,
+     0.58349
+    ],
+    [
+     31.2,
+     0.55202
+    ],
+    [
+     33.6,
+     0.52049
+    ],
+    [
+     36.0,
+     0.4892
+    ],
+    [
+     38.4,
+     0.45843
+    ],
+    [
+     40.8,
+     0.42839
+    ],
+    [
+     43.2,
+     0.39927
+    ],
+    [
+     45.6,
+     0.37123
+    ],
+    [
+     48.0,
+     0.34438
+    ]
+   ],
+   "cond": "vendor SPICE flux law, no temperature dependence",
+   "src": "spice",
+   "loc": "IHLP_commercial.sub (Commercial/IHLP_commercial_rev_2026-3-2) line 1085 .subckt IHLP2525CZ-01_0.82uH: flux=0.82u*24*2*tanh(x/2/24), Rser 6.7m, Rpar 2.49k, Cpar 8.5p, Ipk 13; evaluated with numpy as (L1 + Rser) || Rpar || Cpar (LTspice inductor element); L(I) = dflux/dI = L0·sech²(I/(2·24 A))",
+   "method": "model",
+   "note": "The SPICE flux law gives a 21.4 % drop at the table Isat and is pinned to the nominal L0, not to the typical curve."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.1,
+     0.51526
+    ],
+    [
+     0.2,
+     1.0305
+    ],
+    [
+     0.3,
+     1.5457
+    ],
+    [
+     0.5,
+     2.5763
+    ],
+    [
+     0.7,
+     3.607
+    ],
+    [
+     1,
+     5.1536
+    ],
+    [
+     1.5,
+     7.7331
+    ],
+    [
+     2,
+     10.316
+    ],
+    [
+     3,
+     15.495
+    ],
+    [
+     5,
+     25.938
+    ],
+    [
+     7,
+     36.554
+    ],
+    [
+     10,
+     52.968
+    ],
+    [
+     15,
+     82.338
+    ],
+    [
+     20,
+     115.66
+    ],
+    [
+     30,
+     204.75
+    ],
+    [
+     50,
+     783.49
+    ],
+    [
+     70,
+     956.06
+    ],
+    [
+     100,
+     292.1
+    ],
+    [
+     150,
+     148.61
+    ],
+    [
+     200,
+     102.89
+    ],
+    [
+     300,
+     65.018
+    ]
+   ],
+   "cond": "0 A, small signal",
+   "src": "spice",
+   "loc": "IHLP_commercial.sub (Commercial/IHLP_commercial_rev_2026-3-2) line 1085 .subckt IHLP2525CZ-01_0.82uH: flux=0.82u*24*2*tanh(x/2/24), Rser 6.7m, Rpar 2.49k, Cpar 8.5p, Ipk 13; evaluated with numpy as (L1 + Rser) || Rpar || Cpar (LTspice inductor element)",
+   "method": "model"
+  },
+  "ac_resistance_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "resistance_mohm",
+   "points": [
+    [
+     100,
+     6.8066
+    ],
+    [
+     200,
+     7.1266
+    ],
+    [
+     300,
+     7.6598
+    ],
+    [
+     500,
+     9.3664
+    ],
+    [
+     700,
+     11.927
+    ],
+    [
+     1000,
+     17.37
+    ],
+    [
+     1500,
+     30.724
+    ],
+    [
+     2000,
+     49.451
+    ],
+    [
+     3000,
+     103.15
+    ],
+    [
+     5000,
+     276.99
+    ]
+   ],
+   "cond": "0 A, small signal; Re Z of the vendor SPICE element, including Rser = DCR",
+   "src": "spice",
+   "loc": "IHLP_commercial.sub (Commercial/IHLP_commercial_rev_2026-3-2) line 1085 .subckt IHLP2525CZ-01_0.82uH: flux=0.82u*24*2*tanh(x/2/24), Rser 6.7m, Rpar 2.49k, Cpar 8.5p, Ipk 13; evaluated with numpy as (L1 + Rser) || Rpar || Cpar (LTspice inductor element)",
+   "method": "model"
+  }
+ },
+ "loss_model": {
+  "expr": "P_W = K0*fe_Hz**(Kf-1)*(100*L_uH*dI_A/ET100_V_us)**Kb*f_Hz*1e-14 + K1*dI_A**2*sqrt(f_Hz)*R_oper_ohm; fe_Hz = f_Hz/(2*pi*(D-D**2)); R_oper_ohm = DCR_typ_ohm*(274.5+T_amb_C)/259.5",
+  "coefficients": {
+   "K0": 5.16,
+   "Kf": 1.188,
+   "Kb": 2.118,
+   "ET100_V_us": 0.62,
+   "K1": 0.0015,
+   "L_uH": 0.82,
+   "DCR_typ_ohm": 0.0067
+  },
+  "valid": "continuous-mode converter, triangular ripple dI_A peak-to-peak at switching frequency f_Hz and duty D (Vishay core loss calculator method); first term core loss (modified Steinmetz with effective frequency, B in gauss), second term AC winding loss; DC copper loss I_DC²·R_oper is separate; R_oper assumes a 40 °C rise above T_amb",
+  "method": "vendor-data",
+  "src": "an-loss",
+  "loc": "Document 34252 p. 2 \"Governing Equations\" #1-#5 and notes (4)-(5) (Kf 1.188, Kb 2.118 for -01 material); constants from Document 34251 (Rev. 20-Apr-16) p. 4 \"IHLP-2525 APPLICATIONS\" table IHLP-2525CZ-01 row 0.82 µH: DCR 0.0067, IHEAT 13 A, ISAT 24 A, RTH 30.61 °C/W, PHEAT 1.31 W, ET100 0.62 V-µs, K0 5.16, K1 0.0015",
+  "note": "Check against the 34252 worked example (IHLP-4040DZ-01 0.56 µH, 300 kHz, D 0.46, ET 4.14 V-µs): the formula gives Pcore 0.248 W and Pac 0.217 W, as printed. For this part at 600 kHz, D 0.15, ripple 3.9 A pp (30 % of the heat rating), 25 °C: Pcore 219 mW, Pac 137 mW. The vendor SPICE element (Rpar) gives 13 mW for the same ripple (harmonic sum of Re Z - Rser to 100 MHz)."
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.vishay.com/docs/34715/spice_models_inductors.zip",
+   "note": "Vishay LTspice library (zip of .sub/.asy text files, rev 2026-3-2). Extracted the IHLP2525CZ-01_0.82uH element values (tanh flux law, Rser, Rpar, Cpar) and evaluated them with numpy. Vishay copyright notice; modelling guideline, not a specification."
+  },
+  {
+   "kind": "loss-tool",
+   "url": "https://www.vishay.com/en/inductors/calculator-home-list/",
+   "note": "Vishay IHLP core loss calculator (web tool); not run. Its published formula (Document 34252) and per-part constants (Document 34251) are in loss_model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The datasheet gives one L-vs-I curve per value, at 25 °C ambient; no temperature derating curve."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not stated; Vishay's loss method scales DCR by (234.5+T)/(234.5+25) (copper), which is a method assumption, not a measurement."
+  },
+  {
+   "key": "storage_temperature_C",
+   "reason": "Not stated in the datasheet."
+  },
+  {
+   "key": "inductance_vs_frequency_figure",
+   "reason": "The datasheet p. 6 L and Q vs frequency graphs were not digitized (time); the SPICE impedance curve covers the small-signal behaviour."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Isat (24 A) is a typical value at an approximate 20 % drop, not the 30 % drop many makers use; the heat rating (13 A) is a typical value for an approximate 40 K rise from 25 °C ambient. No minimum or guaranteed current is printed.",
+  "IHLP composite cores saturate softly: Vishay (34252 criterion 5) says IPEAK may exceed ISAT with caution. Maximum part temperature 125 °C including self-heating.",
+  "Loss model: Vishay's modified-Steinmetz core loss uses an effective frequency fe = f0/(2π(D-D²)) and B in gauss from ET/ET100; K0, ET100 and K1 are per part, Kf and Kb per material (-01). Vishay selection criterion: keep Pcore below 1/3 of PHEAT.",
+  "Material suffix matters: IHLP2525CZER…M11 (-11 material) and …M5A (automotive -5A) are different parts with different rows, constants (Kf 1.173, Kb 2.213 for -11) and curves; they are not covered by this record.",
+  "SPICE model: LTspice inductor with flux=L0*Ia*2*tanh(I/(2 Ia)) (Ia = table Isat), Rser = DCR typ, Rpar and Cpar; Ipk = heat rating. Model SRF 60.29 MHz, table 60 MHz. The flux= and Rpar syntax is LTspice's; the values are in the loc fields. Use the loss formula for loss and the model for small-signal impedance.",
+  "The ΔT curve reaches 40 K at 14.4 A against the 13 A table heat rating."
+ ]
+}

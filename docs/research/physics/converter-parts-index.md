@@ -136,7 +136,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Inductors (119)
+### Inductors (136)
 
 | MPN | Maker | Package | L µH | DCR mΩ | Isat A | Irms A | SRF MHz | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -251,12 +251,29 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SPM5030T-4R7M-HZ` | TDK | SPM5030-HZ | 4.7 | –/45/49.5 | 4 | 4.7 | ≥23.4 | extended C435271 | 7/8 | 0 |
 | `VLS5045EX-100M` | TDK | VLS5045EX | 10 | 42.7/61/79.3 | ≤3.1 | 2.5 | ≥20.2 | extended C404485 | 7/8 | 0 |
 | `VLS6045EX-100M` | TDK | VLS6045EX | 10 | 32.9/47/61.1 | ≤3.9 | 3.4 | ≥22.6 | extended C360734 | 7/8 | 0 |
+| `IHLP2020CZER1R0M01` | Vishay Dale | IHLP-2020 | 1 | –/13.1/13.7 | 12 | 9.2 | 59 |  | 8/8 | 2 |
+| `IHLP2020CZER1R5M01` | Vishay Dale | IHLP-2020 | 1.5 | –/19.7/20.7 | 11 | 7.2 | 42 |  | 8/8 | 2 |
+| `IHLP2020CZER2R2M01` | Vishay Dale | IHLP-2020 | 2.2 | –/27.8/29.2 | 10 | 5.8 | 39 |  | 8/8 | 2 |
 | `IHLP2020CZER3R3M01` | Vishay Dale | IHLP-2020 | 3.3 | –/52.1/54.7 | 8.5 | 5 | 31 | extended C553993 | 8/8 | 2 |
 | `IHLP2020CZER4R7M01` | Vishay Dale | IHLP-2020 | 4.7 | –/73.8/77.5 | 8.2 | 3.5 | 25 | extended C845006 | 8/8 | 2 |
+| `IHLP2020CZERR22M01` | Vishay Dale | IHLP-2020 | 0.22 | –/4.3/4.52 | 21 | 15.5 | 160 |  | 8/8 | 2 |
+| `IHLP2020CZERR33M01` | Vishay Dale | IHLP-2020 | 0.33 | –/5.7/6.1 | 19 | 13.7 | 128 |  | 8/8 | 2 |
+| `IHLP2020CZERR47M01` | Vishay Dale | IHLP-2020 | 0.47 | –/6.7/7.04 | 16 | 12.2 | 84 |  | 8/8 | 2 |
+| `IHLP2020CZERR68M01` | Vishay Dale | IHLP-2020 | 0.68 | –/8.53/8.96 | 13.5 | 10.2 | 80 |  | 8/8 | 2 |
+| `IHLP2020CZERR82M01` | Vishay Dale | IHLP-2020 | 0.82 | –/11.3/11.9 | 13 | 9.3 | 73 |  | 8/8 | 2 |
 | `IHLP2525CZER100M01` | Vishay Dale | IHLP-2525 | 10 | –/102/105 | 7 | 3 | 16 | extended C540965 | 8/8 | 2 |
+| `IHLP2525CZER1R0M01` | Vishay Dale | IHLP-2525 | 1 | –/9/10 | 22 | 11 | 55 |  | 8/8 | 2 |
+| `IHLP2525CZER1R5M01` | Vishay Dale | IHLP-2525 | 1.5 | –/14/15 | 18 | 9 | 40 |  | 8/8 | 2 |
 | `IHLP2525CZER2R2M01` | Vishay Dale | IHLP-2525 | 2.2 | –/18/20 | 14 | 8 | 38 | extended C540967 | 8/8 | 2 |
 | `IHLP2525CZER3R3M01` | Vishay Dale | IHLP-2525 | 3.3 | –/28/30 | 13.5 | 6 | 30 | extended C506574 | 8/8 | 2 |
 | `IHLP2525CZER4R7M01` | Vishay Dale | IHLP-2525 | 4.7 | –/37/40 | 10 | 5.5 | 25 | extended C553961 | 8/8 | 2 |
+| `IHLP2525CZER6R8M01` | Vishay Dale | IHLP-2525 | 6.8 | –/54/60 | 8 | 4.5 | 21 |  | 8/8 | 2 |
+| `IHLP2525CZER8R2M01` | Vishay Dale | IHLP-2525 | 8.2 | –/64/68 | 7.5 | 4 | 17 |  | 8/8 | 2 |
+| `IHLP2525CZERR22M01` | Vishay Dale | IHLP-2525 | 0.22 | –/2.5/2.8 | 40 | 23 | 126 |  | 8/8 | 2 |
+| `IHLP2525CZERR33M01` | Vishay Dale | IHLP-2525 | 0.33 | –/3.5/3.9 | 30 | 20 | 100 |  | 8/8 | 2 |
+| `IHLP2525CZERR47M01` | Vishay Dale | IHLP-2525 | 0.47 | –/4/4.2 | 26 | 17.5 | 75 |  | 8/8 | 2 |
+| `IHLP2525CZERR68M01` | Vishay Dale | IHLP-2525 | 0.68 | –/5/5.5 | 25 | 15.5 | 62 |  | 8/8 | 2 |
+| `IHLP2525CZERR82M01` | Vishay Dale | IHLP-2525 | 0.82 | –/6.7/8 | 24 | 13 | 60 |  | 8/8 | 2 |
 | `744393465100` | Würth Elektronik | WE-XHMI 6060 | 10 | –/18/19.4 | 9.9 | ≤10 | 12 | extended C49303197 | 7/8 | 2 |
 | `744393465150` | Würth Elektronik | WE-XHMI 6060 | 15 | –/28.6/31.1 | 7.8 | ≤8.5 | 8 | extended C49303145 | 7/8 | 2 |
 
