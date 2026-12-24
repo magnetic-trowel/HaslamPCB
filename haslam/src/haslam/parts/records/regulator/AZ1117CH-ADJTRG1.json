@@ -136,11 +136,17 @@
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
   },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "required (note 4); the application circuit uses 22 uF",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
   "cout_esr_mohm": {
    "max": 20000.0,
    "cond": "the output capacitor must stay below this",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics table"
+   "loc": "p. 3 output capacitor"
   },
   "theta_ja_K_W": {
    "typ": 100.0,
@@ -240,10 +246,6 @@
   {
    "key": "load_regulation_mV_A",
    "reason": "in percent of an output that is set (p. 4 for AZ1117C, 0.4 % typ and 1 % max; p. 3 for AZ1117E, 0.2 %/A typ and 0.6 %/A max)"
-  },
-  {
-   "key": "cout_min_uF",
-   "reason": "the application circuit uses 22 uF; the sheet gives a limit for the series resistance and none for the capacitance"
   },
   {
    "key": "dropout_vs_current",

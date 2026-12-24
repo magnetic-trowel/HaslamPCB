@@ -143,9 +143,9 @@
   "cout_min_uF": {
    "min": 1.0,
    "max": 200.0,
-   "cond": "recommended operating conditions",
+   "cond": "recommended operating conditions; the text asks for 0.47 uF effective for stability (p. 15)",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics table"
+   "loc": "p. 4 output capacitor"
   },
   "en_high_V": {
    "min": 1.0,
@@ -429,10 +429,6 @@
    "note": "TLV75733P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 1 A: data sheet 300.0 typ / 475.0 max mV, maker's model 540 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 50.9 dB."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -490,11 +486,25 @@
  "gaps": [
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it asks for a ceramic capacitor (p. 15)"
   },
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current_model"
+   ],
+   "says": "Dropout at 1 A: data sheet 300.0 typ / 475.0 max mV, maker's model 540 mV. The data sheet is used.",
+   "used": "the data sheet value; the table of the model is kept beside it"
+  }
+ ],
+ "notes": [
+  "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 50.9 dB."
  ]
 }

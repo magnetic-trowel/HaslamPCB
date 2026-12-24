@@ -40,6 +40,11 @@ def dropout_mV(rec,iout,which='typ'):
             if iout<c['points'][0][0]:
                 return c['points'][0][1],'bound'
             return partlib.interpolate(rec,name,iout),'curve'
+    if which=='typ' and 'dropout_max_vs_current' in rec.get('curves',{}):          # no typical value: the maximum at this load bounds it
+        top,how = dropout_mV(rec,iout,'max')
+        typ = rec['params'].get('dropout_mV',{})
+        if how and 'typ' not in typ:
+            return top,'bound'
     p = rec.get('params',{}).get('dropout_mV')
     if p and which in p and iout<=rec['params']['dropout_at_A']['typ']:
         return p[which],'bound'

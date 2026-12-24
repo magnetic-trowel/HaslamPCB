@@ -83,14 +83,14 @@
    "min": 4.7,
    "cond": "needed for stability",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 150.0,
    "max": 500.0,
    "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 output capacitor"
   },
   "iout_min_mA": {
    "typ": 5.0,
@@ -213,6 +213,17 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "cout_esr_mohm",
+    "cout_min_uF"
+   ],
+   "says": "The pin table on p. 2 asks for 0.15 to 0.5 ohm; the application text on p. 6 for less than 0.5 ohm and calls ceramic capacitors of 4.7 uF suitable. Aluminium needs at least 47 uF.",
+   "used": "the range of the pin table; the text allows a ceramic capacitor"
   }
  ]
 }

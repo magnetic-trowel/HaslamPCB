@@ -82,7 +82,7 @@
    "method": "computed",
    "note": "printed as /0.1/0.5 mV; times 1/.499"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.57,
    "typ": 0.71,
    "max": 0.85,
@@ -111,9 +111,15 @@
   },
   "cout_min_uF": {
    "min": 10.0,
-   "cond": "minimum output capacitor, ceramic",
+   "cond": "minimum output capacitor, ceramic, with less than 2 nH of series inductance",
    "src": "ds",
-   "loc": "p. 1 electrical characteristics table"
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 20.0,
+   "cond": "below, for stability",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
   },
   "dropout_mV": {
    "typ": 260.0,
@@ -298,15 +304,18 @@
    "5": "ILIM",
    "6": "PGFB",
    "7": "SET",
-   "8": "GND"
+   "8": "GND",
+   "9": "OUTS",
+   "10": "OUT",
+   "11": "GND"
   },
   "src": "ds",
   "loc": "p. 2"
  },
  "gaps": [
   {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
    "key": "package.lands_mm",

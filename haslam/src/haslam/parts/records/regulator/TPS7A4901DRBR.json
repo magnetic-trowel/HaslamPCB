@@ -118,7 +118,13 @@
    "max": 10.0,
    "cond": "recommended operating conditions; ceramic",
    "src": "ds",
-   "loc": "p. 5 electrical characteristics table"
+   "loc": "p. 5 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 200.0,
+   "cond": "less than, for stability",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
   },
   "dropout_mV": {
    "typ": 333.0,
@@ -442,10 +448,6 @@
   {
    "key": "load_regulation_mV_A",
    "reason": "0.04 % typ over the load range: in mV/A it depends on the output that is set"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
   },
   {
    "key": "psrr_vs_frequency",

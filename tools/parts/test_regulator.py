@@ -41,6 +41,14 @@ class Evaluator(TestCase):
         self.assertIn('in dropout',o['flags'])
         self.assertIn('may be in dropout',regulator.operating_point(FIXED,3.6,.5)['flags'])
 
+    def test_dropout_with_maxima_only(self):
+        """Without a typical value the maximum at the same load bounds it, not the one at full load."""
+        r = copy.deepcopy(FIXED)
+        r['params']['dropout_mV'] = dict(max=655.)
+        r['curves'] = dict(dropout_max_vs_current=dict(points=[[.3,150.],[.5,655.]]))
+        self.assertEqual(regulator.dropout_mV(r,.3),(150.,'bound'))
+        self.assertEqual(regulator.dropout_mV(r,.1),(150.,'bound'))
+
     def test_flags_and_limits(self):
         self.assertIn('above rated output current',regulator.operating_point(FIXED,5.,.55)['flags'])
         self.assertIn('may be in current limit',regulator.operating_point(FIXED,5.,.65)['flags'])
@@ -157,9 +165,68 @@ class Records(TestCase):
                 self.assertGreaterEqual(regulator.limits(p['current_limit_A'])[2],rated*.99,r['mpn'])
 
 
+    def test_one_name_for_the_current_into_a_short(self):
+        """A value measured with the output at ground is current_short_A; the limit is measured with the output up."""
+        for r in RECORDS:
+            p = r['params']
+            with self.subTest(r['mpn']):
+                self.assertFalse([k for k in [*p,*(g['key'] for g in r['gaps'])] if 'short_circuit' in k])
+                self.assertNotRegex(p.get('current_limit_A',{}).get('cond',''),r'shorted|at ground')
+                if any('current_short_A' in g['reason'] for g in r['gaps']):
+                    self.assertIn('current_short_A',p)
+
+    def test_capacitor_limits(self):
+        """The stable range of the output capacitor is a range in milliohms, and so is the region of the figure."""
+        for r in RECORDS:
+            p,c = r['params'],r.get('curves',{})
+            esr = p.get('cout_esr_mohm',{})
+            with self.subTest(r['mpn']):
+                self.assertTrue('cout_esr_mohm' in p or any(g['key']=='cout_esr_mohm' for g in r['gaps']))
+                self.assertLess(esr.get('min',0),esr.get('max',math.inf))
+                self.assertGreaterEqual(esr.get('max',math.inf),15)            # an ohm taken for a milliohm
+                self.assertLessEqual(esr.get('min',0),300)
+                for axis in ('current','cout'):
+                    lo,hi = (c.get(f'esr_{k}_vs_{axis}') for k in ('min','max'))
+                    if lo and hi:
+                        self.assertLess(max(y for _,y in lo['points']),min(y for _,y in hi['points']))
+
+    def test_tabs(self):
+        """SOT-89 and SOT-223 have a tab, and every land has a pin."""
+        for r in RECORDS:
+            k = r['package']
+            with self.subTest(r['mpn']):
+                if k['name'].startswith(('SOT-89','SOT-223','DPAK','TO-252','TO-263')):
+                    self.assertIn('TAB',k['pins'])
+                self.assertLessEqual({row[0] for row in k.get('lands_mm',[])},set(k['pins']))
+
+
 class Generator(TestCase):
+    def test_records_follow_the_generator(self):
+        """Pins and variants of every record are those of its generator entry: a record left over from an older run shows here."""
+        have = {r['mpn']:r for r in RECORDS}
+        entries = {q['mpn']:(f,q) for f in partgen_regulator.F for q in f['parts']}
+        self.assertEqual(set(have),set(entries))
+        for mpn,(f,q) in entries.items():
+            with self.subTest(mpn):
+                want = {str(i+1):x for i,x in enumerate(q.get('pins',f.get('pins')).split())}
+                pins = have[mpn]['package']['pins']
+                self.assertEqual({k:v for k,v in pins.items() if k in want},want)
+                self.assertLessEqual(set(pins)-set(want),{'TAB','7'})
+                self.assertEqual([v['mpn'] for v in have[mpn]['variants']],[x['mpn'] for x in f['parts']])
+
     def test_spice_numbers(self):
         self.assertEqual([partgen_regulator.spice(x) for x in ('1meg','2.5k','10m','3e-3','4u')],[1e6,2.5e3,1e-2,3e-3,4e-6])
+
+    def test_border_of_the_stable_region(self):
+        """The figure fills only the side for which the text gives no number, at its narrowest point."""
+        curve = lambda *y:dict(points=[[0,y[0]],[1,y[1]]],cond='c',loc='p. 1 figure',uncertainty='u')
+        c = dict(esr_min_vs_current=curve(.1,.02),esr_max_vs_current=curve(5.,3.))
+        p = {}
+        partgen_regulator.stable(p,c)
+        self.assertEqual((p['cout_esr_mohm']['min'],p['cout_esr_mohm']['max'],p['cout_esr_mohm']['method']),(100.,3000.,'digitized'))
+        p = dict(cout_esr_mohm=dict(min=5.,cond='text',src='ds',loc='p. 2'))
+        partgen_regulator.stable(p,c)
+        self.assertEqual((p['cout_esr_mohm']['min'],p['cout_esr_mohm']['max'],p['cout_esr_mohm']['loc']),(5.,3000.,'p. 2'))
 
     def test_corpus_names(self):
         """What boards write for a part against the stem of its record."""

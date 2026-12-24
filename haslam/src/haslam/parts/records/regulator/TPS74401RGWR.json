@@ -135,7 +135,7 @@
    "min": 2.2,
    "cond": "new chip; the legacy chip needs none",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics table"
+   "loc": "p. 4 output capacitor"
   },
   "en_high_V": {
    "min": 1.1,
@@ -355,12 +355,6 @@
    "note": "TPS74401_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "IN carries the load current; BIAS supplies the error amplifier and must be 2.7 V or V_OUT plus the bias dropout, whichever is higher. The dropout here is IN to OUT with enough bias; quiescent_uA is drawn from BIAS.",
-  "The maker ships two chips under this number (the reel label tells which; M3 in the order code is the new one). Typical values are of the new chip; limits are the wider of the two unless the condition names the chip.",
-  "Dropout at 3 A: data sheet 120.0 typ / 200.0 max mV, maker's model 100 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 60.0 dB, maker's model 72.0 dB."
- ],
  "package": {
   "name": "VQFN-20 (RGW0020A)",
   "body_mm": [
@@ -546,7 +540,7 @@
  "gaps": [
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet calls the part stable with any type of capacitor and states no limit"
   },
   {
    "key": "dropout_vs_current",
@@ -560,5 +554,29 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current_model"
+   ],
+   "says": "Dropout at 3 A: data sheet 120.0 typ / 200.0 max mV, maker's model 100 mV. The data sheet is used.",
+   "used": "the data sheet value; the table of the model is kept beside it"
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency_model"
+   ],
+   "says": "Ripple rejection at 1000 Hz: data sheet 60.0 dB, maker's model 72.0 dB.",
+   "used": "the data sheet value; the curve of the model is kept beside it"
+  }
+ ],
+ "notes": [
+  "IN carries the load current; BIAS supplies the error amplifier and must be 2.7 V or V_OUT plus the bias dropout, whichever is higher. The dropout here is IN to OUT with enough bias; quiescent_uA is drawn from BIAS.",
+  "The maker ships two chips under this number (the reel label tells which; M3 in the order code is the new one). Typical values are of the new chip; limits are the wider of the two unless the condition names the chip."
  ]
 }

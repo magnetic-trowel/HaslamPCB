@@ -116,12 +116,12 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "cout_min_uF": {
-   "min": 1.5,
-   "max": 47.0,
-   "cond": "the smallest and the largest value for stability",
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 200.0,
+   "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 14 electrical characteristics table"
+   "loc": "p. 14 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -144,6 +144,13 @@
    "loc": "p. 5 electrical characteristics table",
    "method": "computed",
    "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "cout_min_uF": {
+   "min": 1.5,
+   "max": 47.0,
+   "cond": "effective capacitance for stability, outputs of 1.5 V and more",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
   },
   "quiescent_uA": {
    "typ": 1.3,
@@ -465,10 +472,6 @@
   "loc": "p. 34 DBV0005A land pattern"
  },
  "gaps": [
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"

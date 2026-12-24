@@ -78,7 +78,7 @@
    "min": 1.0,
    "cond": "without a bypass capacitor; 2.2 uF with 100 pF at BYP",
    "src": "ds",
-   "loc": "p. 20 electrical characteristics table"
+   "loc": "p. 20 output capacitor"
   },
   "en_high_V": {
    "min": 2.0,
@@ -120,7 +120,7 @@
    "method": "computed",
    "note": "printed as /1/17 mV; times 1/.1499"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.32,
    "max": 0.55,
    "cond": "output at ground",
@@ -158,6 +158,15 @@
    "cond": "frequency of psrr_dB",
    "src": "ds",
    "loc": "p. 15 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 45.0,
+   "max": 24600.0,
+   "cond": "stable at every point of the figure: COUT 1.0 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 19 ESR vs. output current, COUT 1.0 uF",
+   "method": "digitized",
+   "uncertainty": "corners of a vector figure"
   }
  },
  "curves": {
@@ -272,6 +281,64 @@
    "src": "ds",
    "loc": "p. 15 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     99.5
+    ],
+    [
+     0.06,
+     99.5
+    ],
+    [
+     0.081,
+     51.3
+    ],
+    [
+     0.116,
+     31.2
+    ],
+    [
+     0.131,
+     27
+    ],
+    [
+     0.15,
+     24.6
+    ]
+   ],
+   "cond": "COUT 1.0 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 19 ESR vs. output current, COUT 1.0 uF",
+   "method": "digitized",
+   "uncertainty": "corners of a vector figure"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.000134,
+     0.045
+    ],
+    [
+     0.00097,
+     0.0321
+    ],
+    [
+     0.15,
+     0.0321
+    ]
+   ],
+   "cond": "COUT 1.0 uF, no bypass capacitor; below 0.13 mA the figure shows no stable resistance",
+   "src": "ds",
+   "loc": "p. 19 ESR vs. output current, COUT 1.0 uF",
+   "method": "digitized",
+   "uncertainty": "corners of a vector figure"
   }
  },
  "package": {
@@ -290,10 +357,6 @@
   {
    "key": "current_limit_A",
    "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "given as figures on p. 19 (stable range against output current), not read"
   },
   {
    "key": "psrr_vs_frequency",

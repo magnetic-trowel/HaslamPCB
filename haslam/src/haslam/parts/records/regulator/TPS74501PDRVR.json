@@ -88,7 +88,7 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.35,
    "cond": "output at ground",
    "src": "ds",
@@ -118,7 +118,7 @@
    "max": 220.0,
    "cond": "recommended operating conditions; at least 0.47 uF derated",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics table"
+   "loc": "p. 4 output capacitor"
   },
   "en_high_V": {
    "min": 1.0,
@@ -473,7 +473,7 @@
   },
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it asks for a low-ESR ceramic capacitor"
   },
   {
    "key": "stock",
@@ -481,6 +481,15 @@
   }
  ],
  "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency_model"
+   ],
+   "says": "Ripple rejection at 1000 Hz: data sheet 50.0 dB, maker's model 60.1 dB.",
+   "used": "the data sheet value; the curve of the model is kept beside it"
+  },
   {
    "kind": "model",
    "keys": [
@@ -492,7 +501,6 @@
   }
  ],
  "notes": [
-  "Dropout at 0.5 A: data sheet 95.0 typ / 130.0 max mV, maker's model 350 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 50.0 dB, maker's model 60.1 dB."
+  "Dropout at 0.5 A: data sheet 95.0 typ / 130.0 max mV, maker's model 350 mV. The data sheet is used."
  ]
 }

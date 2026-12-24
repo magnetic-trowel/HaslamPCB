@@ -124,9 +124,17 @@
   },
   "cout_min_uF": {
    "min": 1.0,
-   "cond": "with more than 1 mohm of series resistance",
+   "cond": "ceramic",
    "src": "ds",
-   "loc": "p. 8 electrical characteristics table"
+   "loc": "p. 8 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 8000.0,
+   "cond": "more than",
+   "src": "ds",
+   "loc": "p. 8 output capacitor",
+   "note": "max read from the figure: p. 8 Figure 1 region of stable COUT ESR vs. load current, RT9193-15, 1 uF at input and output"
   },
   "en_high_V": {
    "min": 1.2,
@@ -220,6 +228,56 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     100
+    ],
+    [
+     0.05,
+     9.5
+    ],
+    [
+     0.1,
+     9.5
+    ],
+    [
+     0.15,
+     8.1
+    ],
+    [
+     0.3,
+     8.0
+    ]
+   ],
+   "cond": "RT9193-15, 1 uF at input and output",
+   "src": "ds",
+   "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     0.001
+    ],
+    [
+     0.3,
+     0.001
+    ]
+   ],
+   "cond": "RT9193-15, 1 uF at input and output",
+   "src": "ds",
+   "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "notes": [
@@ -238,10 +296,6 @@
   "loc": "p. 2"
  },
  "gaps": [
-  {
-   "key": "cout_esr_mohm",
-   "reason": "given as a figure on p. 8 (allowed resistance against load current), not read; the text asks for more than 1 mohm"
-  },
   {
    "key": "ground_current_vs_current",
    "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"

@@ -167,7 +167,7 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.4,
    "cond": "average current 10 ms after the short",
    "src": "ds",
@@ -183,9 +183,16 @@
   "cout_min_uF": {
    "min": 1.0,
    "max": 22.0,
-   "cond": "output capacitance; ESR range on the same page",
+   "cond": "output capacitance",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 2000.0,
+   "cond": "ceramic, tantalum or aluminium",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
   },
   "theta_ja_K_W": {
    "typ": 180.0,
@@ -291,7 +298,8 @@
   "pins": {
    "1": "GND",
    "2": "IN",
-   "3": "OUT"
+   "3": "OUT",
+   "TAB": "IN"
   },
   "src": "ds",
   "loc": "p. 1"
@@ -304,10 +312,6 @@
   {
    "key": "current_limit_A",
    "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
   },
   {
    "key": "dropout_vs_current",

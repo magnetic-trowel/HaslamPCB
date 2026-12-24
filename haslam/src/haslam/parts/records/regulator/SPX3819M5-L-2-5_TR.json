@@ -94,7 +94,7 @@
    "src": "ds",
    "loc": "p. 2 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "typ": 0.8,
    "max": 0.95,
    "cond": "output shorted; max over temperature",
@@ -126,6 +126,13 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "max": 190.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
   "dropout_mV": {
    "typ": 340.0,
    "max": 700.0,
@@ -138,68 +145,9 @@
    "cond": "load current of dropout_mV",
    "src": "ds",
    "loc": "p. 2 electrical characteristics table"
-  },
-  "quiescent_uA": {
-   "typ": 90.0,
-   "max": 190.0,
-   "cond": "typ 25 C, max over temperature",
-   "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
   }
  },
  "curves": {
-  "dropout_vs_current": {
-   "x": "iout_A",
-   "y": "dropout_mV",
-   "points": [
-    [
-     0.0001,
-     10.0
-    ],
-    [
-     0.05,
-     125.0
-    ],
-    [
-     0.15,
-     180.0
-    ],
-    [
-     0.5,
-     340.0
-    ]
-   ],
-   "cond": "typ 25 C, max over temperature",
-   "src": "ds",
-   "loc": "p. 2 electrical characteristics table",
-   "method": "table"
-  },
-  "dropout_max_vs_current": {
-   "x": "iout_A",
-   "y": "dropout_mV",
-   "points": [
-    [
-     0.0001,
-     80.0
-    ],
-    [
-     0.05,
-     250.0
-    ],
-    [
-     0.15,
-     450.0
-    ],
-    [
-     0.5,
-     700.0
-    ]
-   ],
-   "cond": "typ 25 C, max over temperature",
-   "src": "ds",
-   "loc": "p. 2 electrical characteristics table",
-   "method": "table"
-  },
   "ground_current_vs_current": {
    "x": "iout_A",
    "y": "ground_current_uA",
@@ -251,11 +199,60 @@
    "src": "ds",
    "loc": "p. 2 electrical characteristics table",
    "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     10.0
+    ],
+    [
+     0.05,
+     125.0
+    ],
+    [
+     0.15,
+     180.0
+    ],
+    [
+     0.5,
+     340.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     80.0
+    ],
+    [
+     0.05,
+     250.0
+    ],
+    [
+     0.15,
+     450.0
+    ],
+    [
+     0.5,
+     700.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
   }
  },
- "notes": [
-  "The sheet does not give the dropout for outputs of 2 V or less (note 2)."
- ],
  "package": {
   "name": "SOT-23-5",
   "pins": {
@@ -270,12 +267,16 @@
  },
  "gaps": [
   {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
    "key": "cout_min_uF",
-   "reason": "the sheet says that 2.2 uF works in most circuits and that the value depends on the load current; no minimum is guaranteed"
+   "reason": "an output capacitor is required for stability and its value depends on the circuit and the load current: 2.2 uF of aluminium works in most, often 1 uF of tantalum (p. 7); no minimum is guaranteed"
   },
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit"
   },
   {
    "key": "psrr_vs_frequency",
