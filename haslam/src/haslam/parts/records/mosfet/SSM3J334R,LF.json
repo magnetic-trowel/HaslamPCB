@@ -200,7 +200,7 @@
   },
   "vgs_plateau_V": {
    "typ": 2.61,
-   "cond": "VDS 15 V, ID 4 A; VGS at Qgs + Qgd/2 = 1.4 nC",
+   "cond": "VDS 24 V, ID 4 A; VGS at Qgs + Qgd/2 = 1.4 nC",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Dynamic Input Characteristic\""
@@ -224,13 +224,13 @@
      1.607
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 3 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 2 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"RDS(ON) - Ta\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
-  "rds_on_vs_temperature_2": {
+  "rds_on_vs_temperature_4V": {
    "x": "temperature_C",
    "y": "rds_on_normalized_ratio",
    "points": [
@@ -251,13 +251,13 @@
      1.603
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 3 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4 V, ID 1 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"RDS(ON) - Ta\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
-  "rds_on_vs_temperature_3": {
+  "rds_on_vs_temperature_10V": {
    "x": "temperature_C",
    "y": "rds_on_normalized_ratio",
    "points": [
@@ -278,7 +278,7 @@
      1.551
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 3 of 3 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 10 V, ID 3 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"RDS(ON) - Ta\"",
@@ -485,14 +485,14 @@
      9.991
     ]
    ],
-   "cond": "VDS 15 V, ID 4 A",
+   "cond": "VDS 24 V, ID 4 A",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Dynamic Input Characteristic\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 10 V reads 6.05 against 5.9 typ in the table"
+   "note": "at 10 V reads 6.05 against 5.9 typ in the table at VDS 15 V, ID 4 A"
   },
-  "rds_on_vs_vgs_25C": {
+  "rds_on_vs_vgs_m25C": {
    "x": "vgs_V",
    "y": "rds_on_mohm",
    "points": [
@@ -597,12 +597,214 @@
      38.77
     ]
    ],
+   "cond": "ID 2.0 A, -25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"RDS(ON) - VGS, ID 2.0 A\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.907,
+     199.8
+    ],
+    [
+     2.959,
+     191.9
+    ],
+    [
+     3.158,
+     158.4
+    ],
+    [
+     3.241,
+     146.1
+    ],
+    [
+     3.333,
+     134.4
+    ],
+    [
+     3.436,
+     123.8
+    ],
+    [
+     3.55,
+     115.0
+    ],
+    [
+     3.676,
+     107.8
+    ],
+    [
+     3.814,
+     101.6
+    ],
+    [
+     3.964,
+     96.24
+    ],
+    [
+     4.292,
+     87.43
+    ],
+    [
+     4.829,
+     77.15
+    ],
+    [
+     5.016,
+     74.31
+    ],
+    [
+     5.405,
+     70.27
+    ],
+    [
+     5.823,
+     67.6
+    ],
+    [
+     6.783,
+     62.8
+    ],
+    [
+     7.899,
+     58.43
+    ],
+    [
+     9.615,
+     53.71
+    ],
+    [
+     11.66,
+     49.68
+    ],
+    [
+     13.34,
+     47.55
+    ],
+    [
+     20.03,
+     45.06
+    ]
+   ],
    "cond": "ID 2.0 A, 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"RDS(ON) - VGS, ID 2.0 A\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 10 V reads 43.1 against 54 typ in the table (-20%: the figure and the table disagree) (table at ID 3 A)"
+   "note": "at 10 V reads 52.9 against 54 typ in the table (table at ID 3 A)"
+  },
+  "rds_on_vs_vgs_100C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.313,
+     200.4
+    ],
+    [
+     3.334,
+     195.7
+    ],
+    [
+     3.398,
+     176.0
+    ],
+    [
+     3.43,
+     168.7
+    ],
+    [
+     3.474,
+     161.4
+    ],
+    [
+     3.531,
+     154.5
+    ],
+    [
+     3.606,
+     148.2
+    ],
+    [
+     3.697,
+     142.5
+    ],
+    [
+     3.803,
+     136.8
+    ],
+    [
+     4.05,
+     126.0
+    ],
+    [
+     4.338,
+     116.2
+    ],
+    [
+     4.493,
+     111.8
+    ],
+    [
+     4.823,
+     104.2
+    ],
+    [
+     5.002,
+     101.1
+    ],
+    [
+     5.385,
+     95.86
+    ],
+    [
+     6.233,
+     87.61
+    ],
+    [
+     6.951,
+     82.58
+    ],
+    [
+     8.627,
+     74.62
+    ],
+    [
+     9.188,
+     72.4
+    ],
+    [
+     10.14,
+     69.96
+    ],
+    [
+     12.53,
+     65.21
+    ],
+    [
+     15.28,
+     60.82
+    ],
+    [
+     17.28,
+     59.03
+    ],
+    [
+     19.98,
+     57.61
+    ]
+   ],
+   "cond": "ID 2.0 A, 100 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"RDS(ON) - VGS, ID 2.0 A\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   }
  },
  "models": [],
@@ -630,16 +832,6 @@
   {
    "key": "spice_model",
    "reason": "The sheet names no SPICE model and none was fetched."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "figure",
-   "keys": [
-    "rds_on_vs_vgs_25C"
-   ],
-   "says": "rds_on_vs_vgs_25C: at 10 V reads 43.1 against 54 typ in the table (-20%: the figure and the table disagree) (table at ID 3 A)",
-   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

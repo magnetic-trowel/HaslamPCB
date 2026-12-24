@@ -334,41 +334,6 @@
     ],
     [
      49.99,
-     1.112
-    ],
-    [
-     71.87,
-     1.229
-    ],
-    [
-     99.99,
-     1.394
-    ],
-    [
-     125.0,
-     1.536
-    ],
-    [
-     150.0,
-     1.701
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     24.98,
-     0.9999
-    ],
-    [
-     49.99,
      1.111
     ],
     [
@@ -388,7 +353,42 @@
      1.684
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 3.5 A and VGS 2.5 V, ID 2.5 A (no separate lines in the drawing); normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.98,
+     0.9999
+    ],
+    [
+     49.99,
+     1.112
+    ],
+    [
+     71.87,
+     1.229
+    ],
+    [
+     99.99,
+     1.394
+    ],
+    [
+     125.0,
+     1.536
+    ],
+    [
+     150.0,
+     1.701
+    ]
+   ],
+   "cond": "VGS 10 V, ID 4 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -771,6 +771,10 @@
      52.65
     ],
     [
+     19.12,
+     52.68
+    ],
+    [
      20.0,
      57.42
     ],
@@ -787,12 +791,20 @@
      43.51
     ],
     [
+     25.12,
+     43.86
+    ],
+    [
      26.0,
      51.12
     ],
     [
      27.0,
      44.33
+    ],
+    [
+     28.25,
+     47.4
     ],
     [
      30.0,

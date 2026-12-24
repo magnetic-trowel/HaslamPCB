@@ -253,7 +253,7 @@
   },
   "vgs_plateau_V": {
    "typ": 2.1,
-   "cond": "VDS 5 V, ID 0.2 A; VGS at Qgs + Qgd/2 = 0.255 nC",
+   "cond": "VDS 15 V, ID 0.2 A; VGS at Qgs + Qgd/2 = 0.255 nC",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8. Gate Charge Characteristics\""
@@ -460,12 +460,12 @@
      5.0
     ]
    ],
-   "cond": "VDS 5 V, ID 0.2 A",
+   "cond": "VDS 15 V, ID 0.2 A",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8. Gate Charge Characteristics\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 4.5 V reads 0.55 against 0.49 typ in the table (+12%: the figure and the table disagree)"
+   "note": "at 4.5 V reads 0.55 against 0.49 typ in the table (+12%: the figure and the table disagree) at VDS 5 V, ID 0.2 A"
   },
   "rds_on_vs_vgs_25C": {
    "x": "vgs_V",
@@ -753,7 +753,7 @@
    "keys": [
     "gate_charge"
    ],
-   "says": "gate_charge: at 4.5 V reads 0.55 against 0.49 typ in the table (+12%: the figure and the table disagree)",
+   "says": "gate_charge: at 4.5 V reads 0.55 against 0.49 typ in the table (+12%: the figure and the table disagree) at VDS 5 V, ID 0.2 A",
    "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],

@@ -61,12 +61,18 @@ def _ohmic(text):
     return re.sub(r'(?im)^(m\w*)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)(.*)$',card,text)
 
 
+class UnreadableModel(RuntimeError):
+    """A model ngspice cannot run at all."""
+
+
 class Fet:
-    """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS', or 'DGST' with a temperature pin."""
+    """One subcircuit. `pins` is the node order of its .subckt line, e.g. 'DGS', 'DGST' with a temperature pin or 'DGSK' with a source sense pin."""
     def __init__(self,lib,name,polarity,pins='DGS'):
         if polarity not in ('N','P'):
             raise ValueError('polarity must be N or P')
         text = Path(lib).read_text(encoding='latin-1')
+        if re.search(r'(?i)\blevel[ \t]*=[ \t]*6\b',text) and re.search(r'(?i)\bNPEAK\b',text):
+            raise UnreadableModel(f'{name}: PSpice MOSFET level 6 (BSIM3 version 2), which ngspice does not have')
         text = re.sub(r'(?im)^(\s*\.param\s+\w+)[ \t]+(?=[^=\s])',r'\1=',text)
         text = re.sub(r'(?im)^(d\w*(?:[ \t]+\w+){3}[ \t]+)(?=\{)',r'\1area=',text)
         text = re.sub(r'(?im)^(?=released by:)','* ',text)   # one TI file lost the comment star here
@@ -78,7 +84,7 @@ class Fet:
     def instance(self,**node):
         # T is a pin some onsemi models have for the junction temperature, one volt per degree.
         heat = '\nBtj tj 0 V=temper' if 'T' in self.pins else ''
-        return 'X1 '+' '.join('tj' if p=='T' else node[p] for p in self.pins)+' '+self.name+heat
+        return 'X1 '+' '.join('tj' if p=='T' else node['S' if p=='K' else p] for p in self.pins)+' '+self.name+heat
 
     def run(self,cards,control,temperature=25.,timeout=120):
         """Run one deck and return the columns `wrdata out.txt` saved."""
@@ -103,24 +109,56 @@ class Fet:
         """VDS/ID in ohm at a forced drain current (VGS swept downward from the largest)."""
         s,out = self.sign,[]
         for v in vgs:
-            r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*v}',f'Id 0 d {s*current}'],
-                         ['op','wrdata out.txt v(d)'],temperature)
-            out.append(s*r[-1][-1]/current)
+            try:
+                r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*v}',f'Id 0 d {s*current}'],
+                             ['op','wrdata out.txt v(d)'],temperature,timeout=20)
+                if s*r[-1][-1]>10:
+                    raise RuntimeError('avalanche')
+                out.append(s*r[-1][-1]/current)
+            except RuntimeError:                       # no operating point with a forced current, or one in avalanche: read the V(I) curve instead
+                out.append(self._swept(1,v,current,temperature)/current)
         return np.array(out)
 
     def threshold(self,current=250e-6,temperature=25.):
         """VGS with gate tied to drain at the data-sheet threshold current."""
         r = self.run([self.instance(D='d',G='d',S='0'),f'Id 0 d {self.sign*current}'],
                      ['op','wrdata out.txt v(d)'],temperature)
-        return self.sign*r[-1][-1]
+        forced = self.sign*r[-1][-1]
+        # Some models settle at a false point where the channel is off; the sweep shows where the current really crosses for good.
+        r = self.run([self.instance(D='d',G='d',S='0'),'Vd d 0 0'],[f'dc Vd 0 {self.sign*10} {self.sign*.01}','wrdata out.txt i(vd)'],temperature)
+        v,i = np.abs(r[0]),-self.sign*r[-1]
+        below = np.flatnonzero(i<current)
+        if len(below) and below[-1]+1<len(v):
+            k = below[-1]+1
+            swept = float(np.interp(current,i[k-1:k+1],v[k-1:k+1]))
+            if abs(forced/swept-1)>.1:
+                return swept
+        return forced
 
     def body_diode(self,currents,temperature=25.):
         """VSD in V, gate tied to source, current forced source to drain."""
         s,out = self.sign,[]
         for i in currents:
-            r = self.run([self.instance(D='d',G='0',S='0'),f'Id 0 d {-s*i}'],['op','wrdata out.txt v(d)'],temperature)
-            out.append(-s*r[-1][-1])
+            try:
+                r = self.run([self.instance(D='d',G='0',S='0'),f'Id 0 d {-s*i}'],['op','wrdata out.txt v(d)'],temperature,timeout=20)
+                if -s*r[-1][-1]>10:
+                    raise RuntimeError('false operating point')
+                out.append(-s*r[-1][-1])
+            except RuntimeError:
+                out.append(self._swept(-1,0.,i,temperature))
         return np.array(out)
+
+    def _swept(self,way,vgs,current,temperature):
+        """|VDS| at a drain current, from a sweep of the drain voltage away from zero; way -1 is the body diode. nan where 10 V do not reach the current."""
+        s = self.sign
+        for top in (.1,1.,3.,10.):
+            r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*vgs}','Vd d 0 0'],
+                         [f'dc Vd 0 {s*way*top} {s*way*top/400}','wrdata out.txt i(vd)'],temperature)
+            v,i = np.abs(r[0]),np.maximum.accumulate(-s*way*r[-1])
+            if i[-1]>=current:
+                k = int(np.argmax(i>=current))
+                return float(np.interp(current,i[k-1:k+1],v[k-1:k+1]))
+        return float('nan')
 
     def capacitances(self,vds,frequency=1e5):
         """(Ciss, Coss, Crss) in F at VGS = 0 for each drain bias."""
@@ -129,10 +167,10 @@ class Fet:
             return self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',
                              f'Vg g 0 dc 0 ac {ac_g}'],
                             [f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg)'],timeout=20)
-        for v in vds:
+        def at(v,nudges=(0,1e-3,-1e-3,5e-3,None)):
             got = []
             for ac_d,ac_g in ((1,0),(0,1)):
-                for nudge in (0,1e-3,-1e-3,5e-3,None):      # a few biases have no operating point; next to them there is one
+                for nudge in nudges:                        # a few biases have no operating point; next to them there is one
                     try:
                         r = small_signal(v+(nudge or 0),ac_d,ac_g)
                         break
@@ -141,7 +179,23 @@ class Fet:
                             raise
                 got.append((abs(r[2][-1])/w,abs(r[4][-1])/w))       # imaginary parts of the two currents
             (coss,crss),(_,ciss) = got
-            rows.append((ciss,coss,crss))
+            return ciss,coss,crss
+        rows = [at(v) for v in vds]
+        # A few biases settle at a false point: a value off the line through its neighbours is
+        # measured again beside it, and the median counts. A real step in the curve stays.
+        for k in range(1,len(rows)-1):
+            a,b,c = (np.log(np.maximum(rows[j],1e-18)) for j in (k-1,k,k+1))
+            part = (vds[k]-vds[k-1])/(vds[k+1]-vds[k-1])
+            if np.abs(b-a-(c-a)*part).max()>.05:
+                beside = [rows[k]]
+                for nudge in (2e-3,-2e-3,5e-3,-5e-3):
+                    try:
+                        beside.append(at(vds[k]+nudge,(0,)))
+                    except RuntimeError:
+                        pass
+                beside = np.array(beside)
+                if np.ptp(np.log(np.maximum(beside,1e-18)),axis=0).max()>.02:
+                    rows[k] = tuple(np.median(beside,axis=0))
         return np.array(rows).T
 
     def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9,hold=False):
@@ -172,12 +226,14 @@ def measure(record,fet,src,where):
     p,run = record['params'],where+' run in ngspice (spicefet.py)'
     params,curves,notes = {},{},[]
     def param(name,value,cond):
+        if value!=value:
+            raise RuntimeError(f'{where}: no value for {name}')
         params[name] = dict(typ=float(f'{value:.4g}'),cond=cond,method='model',src=src,loc=run)
     def curve(name,x,y,xs,ys,cond):
         pts = []
         for a,b in zip(xs,ys):
             a,b = float(f'{a:.4g}'),float(f'{b:.4g}')
-            if not pts or a>pts[-1][0]:
+            if b==b and (not pts or a>pts[-1][0]):       # b is nan where the channel cannot carry the current
                 pts.append([a,b])
         curves[name] = dict(x=x,y=y,points=pts,cond=cond,method='model',src=src,loc=run)
     rated = {}
@@ -203,10 +259,22 @@ def measure(record,fet,src,where):
     param('vgs_th_model_V',fet.threshold(i*1e-6),f'VGS = VDS, ID {i:g} uA, 25 C')
     diode = np.geomspace(.01,1,9)*current
     for t in (25,125):
-        curve(f'body_diode_vf_model_{t}C','if_A','vsd_V',diode,fet.body_diode(diode,t),f'VGS 0 V, {t} C')
+        vsd = fet.body_diode(diode,t)
+        drawn = record['curves'].get(f'body_diode_{t}C')
+        if drawn and drawn['x']=='vsd_V':
+            x,y = np.array(sorted(drawn['points'],key=lambda q:q[1])).T
+            inside = (diode>=y[0])&(diode<=y[-1])
+            off = np.abs(vsd/np.interp(diode,y,x)-1)[inside]
+        else:
+            off = np.zeros(1)
+        if np.isnan(vsd).any() or (off.size and off.max()>.5):      # ngspice settles some behavioural diodes at a false operating point
+            notes.append(f'{where}: ngspice gives no credible body diode at {t} C with this model ('+('no operating point below 10 V' if np.isnan(vsd).any() else
+                         f'up to {off.max():.0%} off the data sheet curve')+'), so none is recorded; use the data sheet curve.')
+            continue
+        curve(f'body_diode_vf_model_{t}C','if_A','vsd_V',diode,vsd,f'VGS 0 V, {t} C')
     rating = p['vds_max_V']
     rating = rating.get('max',rating.get('min',rating.get('typ')))
-    vds = sorted({0.,.25,.5,1.,1.5,2.,3.,4.,5.,6.,8.,*np.linspace(10,.95*rating,12)} if rating>10 else np.linspace(0,.95*rating,16))
+    vds = sorted({0.,.25,.5,1.,1.5,2.,3.,4.,5.,6.,8.,*np.linspace(10,.95*rating,12),*(range(12,60,4) if rating>200 else ())} if rating>10 else np.linspace(0,.95*rating,16))
     ciss,coss,crss = fet.capacitances(vds)*1e12
     if crss[0]<.5*crss[1]:                                  # an ideal switch inside the model, off at exactly 0 V
         vds,ciss,coss,crss = vds[1:],ciss[1:],coss[1:],crss[1:]
@@ -218,7 +286,8 @@ def measure(record,fet,src,where):
         curve(f'{name}_vs_vds_model','vds_V',name+'_pF',vds,y,'VGS 0 V, 100 kHz, 25 C')
     v = condition(p.get('qoss_nC',{}),'V_?D[SD]')
     if v:
-        x = np.linspace(0,v,41)
+        # A superjunction Coss falls a hundredfold within the first tens of volts.
+        x = np.linspace(0,v,41) if v<=100 else np.unique(np.concatenate([v*np.linspace(0,1,51)**2,np.linspace(10,60,26)]))
         c = fet.capacitances(x)[1]
         param('qoss_model_nC',float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
     q = p.get('qg_10V_nC',p['qg_nC'])
@@ -233,6 +302,12 @@ def measure(record,fet,src,where):
             at = ', gate current 100 mA'
             notes.append(f'{where}: a 1 mA gate current does not reach {full:g} V within four times the rated charge (the model leaks or stores '
                          'charge slowly beside the gate), so the simulated gate charge was taken at 100 mA.')
+        g = condition(q,'VGS') or max(rated)
+        got = float(np.interp(g,V,Q))/(charge/4)
+        if at and abs(got-1)>.4 or np.diff(V).max()>.1*full:   # the run jumps over the plateau
+            notes = [n for n in notes if '1 mA gate current' not in n]+[f'{where}: ngspice gives no credible gate charge with this model (the run '
+                     f'jumps over the gate plateau and gives {got:.0%} of the rated charge), so none is recorded.']
+            return params,curves,notes+disagreements(p,params,where)
         pick = np.unique(np.searchsorted(V,np.linspace(0,full,41)).clip(0,len(V)-1))
         curve('gate_charge_model','gate_charge_nC','vgs_V',Q[pick]*1e9,V[pick],f'VDS {v:g} V, ID {i:g} A, 25 C{at}')
         named = condition(p['qg_nC'],'VGS') or min(rated)
@@ -252,18 +327,22 @@ def disagreements(rated,params,where,limit=.25):
 
 
 def store(path,lib,name,pins='DGS'):
-    from haslam.parts.library import check
+    from haslam.parts import library as partlib
     path = Path(path)
     record = json.loads(path.read_text(encoding='utf-8'))
     src = [s['id'] for s in record['sources'] if s['kind']=='model']
     if len(src)!=1:
         raise ValueError(f'{path}: one model source expected, found {src}')
-    params,curves,notes = measure(record,Fet(lib,name,record['polarity'],pins),src[0],Path(lib).name)
+    try:
+        params,curves,notes = measure(record,Fet(lib,name,record['polarity'],pins),src[0],Path(lib).name)
+    except UnreadableModel as e:
+        params,curves,notes = {},{},[f'{Path(lib).name}: not run, nothing here is simulated: {e}.']
     record['params'].update(params)
     record['curves'].update(curves)
     record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
-    if check(record,path):
-        raise ValueError(check(record,path))
+    record = partlib.annotate(record)
+    if partlib.check(record,path):
+        raise ValueError(partlib.check(record,path))
     partlib.write(path,record)
     print(record['mpn'],{k:v['typ'] for k,v in params.items()},notes)
 
