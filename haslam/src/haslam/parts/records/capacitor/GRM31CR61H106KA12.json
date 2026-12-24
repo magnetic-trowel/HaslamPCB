@@ -6592,6 +6592,15 @@
    "keys": [],
    "says": "Vendor data disagree by more than 5 %: effective capacitance at 10 kHz from the netlist against the 0.01 Vrms bias curve: 3.3 V 6.31 against 7.05 uF, 5 V 5.7 against 6.31 uF, 12 V 3.43 against 3.64 uF.",
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "capacitance_vs_dc_bias",
+    "capacitance_vs_dc_bias_ac10mV"
+   ],
+   "says": "The two DC-bias curves Murata serves for this part separate at high bias (25 C, 0.01 Vrms against 1kHz, 1 Vrms): 36 V 1.197 against 1.087 uF; 48 V 0.9032 against 0.6577 uF.",
+   "used": "both. For a design value take the lower, capacitance_vs_dc_bias (capacitance_bias_*V_uF); the small-signal values stand under capacitance_vs_dc_bias_ac10mV and capacitance_bias_*V_smallsignal_uF."
   }
  ],
  "notes": [

@@ -406,6 +406,13 @@ def record(part,cache,use=''):
         ss = P['capacitance_bias_0V_smallsignal_uF']['typ']
         notes.append(f'Class II AC-level dependence: at 0 V and 25 C the catalogue condition ({cat}) curve gives {C["capacitance_vs_dc_bias"]["points"][0][1]:g} uF, the 0.01 Vrms curve {ss:g} uF. Converter ripple of tens of mV is nearer the small-signal condition (engineering judgement, not a vendor statement): use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple.')
         notes.append('Small-signal capacitance at DC bias (25 C, 0.01 Vrms): '+', '.join(f"{v:g} V {P[f'capacitance_bias_{key(v)}V_smallsignal_uF']['typ']:g} uF" for v in used)+'.')
+    ambiguities = []
+    pairs = [(v,P[f'capacitance_bias_{key(v)}V_smallsignal_uF']['typ'],P[f'capacitance_bias_{key(v)}V_uF']['typ']) for v in used
+             if {f'capacitance_bias_{key(v)}V_smallsignal_uF',f'capacitance_bias_{key(v)}V_uF'}<=set(P)]
+    if any(s>1.1*c for _,s,c in pairs):               # on nearly every part the two meet within 9 % at high bias
+        ambiguities.append(dict(kind='condition',keys=['capacitance_vs_dc_bias','capacitance_vs_dc_bias_ac10mV'],
+                                says=f'The two DC-bias curves Murata serves for this part separate at high bias (25 C, 0.01 Vrms against {cat}): '+'; '.join(f'{v:g} V {s:g} against {c:g} uF' for v,s,c in pairs if s>1.05*c)+'.',
+                                used=f"both. For a design value take the lower, capacitance_vs_dc_bias (capacitance_bias_*V_uF); the small-signal values stand under capacitance_vs_dc_bias_ac10mV and capacitance_bias_*V_smallsignal_uF."))
     if row['production_status_en-us']!='B':
         notes.append(f"mlcc.csv production_status_en-us is {row['production_status_en-us']} (most parts carry B; the list does not explain its codes). Check availability before designing it in.")
     split = []
@@ -427,7 +434,7 @@ def record(part,cache,use=''):
     model = dict(kind='spice',url=SERVICE+f'ReqType=GetNetList&partnumbers={part}&dc=0&tc=25',
                  note='Murata SPICE netlist (.mod, series R-L-C ladder, "Copyright(C) Murata Manufacturing Co., Ltd."); static small-signal, one per dc=<V> and tc=<degC>. First series capacitor per bias at 25 C: '+', '.join(f'{v:g} V {sig(x*1e6,3):g} uF' for v,x in mains.items())+'. Files not committed.')
     return dict(schema=partlib.SCHEMA,mpn=part,manufacturer='Murata',**{'class':'capacitor'},status='research record',summary=summary,
-                family=f'Murata {part[:3]} ({metric}M) {tc} {rated:g} V',sources=src,package=package,params=P,curves=C,models=[model],gaps=gaps,notes=notes)
+                family=f'Murata {part[:3]} ({metric}M) {tc} {rated:g} V',sources=src,package=package,params=P,curves=C,models=[model],gaps=gaps,**({'ambiguities':ambiguities} if ambiguities else {}),notes=notes)
 
 
 def _meta(cache,part,id):
