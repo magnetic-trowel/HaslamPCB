@@ -142,3 +142,9 @@ def test_add_only_leaves_existing_values(tmp_path):
     b.main([str(tmp_path), "--out", str(out), "--add-only", "f_sw_Hz,I_out_max_A"])
     board.table.cache_clear()
     assert board.table(out)[0]["data"] == {"f_sw_Hz": 2.5e6, "I_out_max_A": 3}
+
+
+def test_equally_long_names_are_taken_in_the_order_of_the_text():
+    """Two whole part numbers of one length: the first counts, whatever the hash seed (110 corpus texts name two)."""
+    assert board.full('1N4148 Diode_SMD:D_SOD-123 B5819W')[2]=='1N4148'
+    assert board.full('B5819W Diode_SMD:D_SOD-123 1N4148')[2]=='B5819W'

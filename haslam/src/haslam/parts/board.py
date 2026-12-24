@@ -158,15 +158,16 @@ def _names():
 @lru_cache(maxsize=4096)
 def full(text):
     """(paths of the full records a text names, True when it holds the whole part number of one, the word that names them). The longest name in the text
-    wins; a text that only starts part numbers must cover FAMILY_MIN characters and not stop inside a number
+    wins, the first of equally long ones; a text that only starts part numbers must cover FAMILY_MIN characters and not stop inside a number
     (TPS6213 does not name TPS62130)."""
     names,at = _names()
-    words = {plain(w) for t in re.split(r'[\s:,;()]+',text or '') for w in (t,*t.split('_'))}-{''}
-    words |= {w[:-1]+'R' for w in words if len(w)>=8 and w[-1]=='T' and w not in at}      # TI: the small reel (T) of the same part (R)
+    words = [w for t in re.split(r'[\s:,;()]+',text or '') for w in map(plain,(t,*t.split('_'))) if w]
+    words += [w[:-1]+'R' for w in words if len(w)>=8 and w[-1]=='T' and w not in at]      # TI: the small reel (T) of the same part (R)
+    words = list(dict.fromkeys(words))      # in the order of the text: of two names of one length the first counts, in every run
     exact = max((w for w in words if w in at),key=len,default=None)
     if exact:
         return (at[exact],),True,exact
-    for w in sorted(words,key=lambda w:(-len(w),w)):
+    for w in sorted(words,key=len,reverse=True):
         if len(w)<FAMILY_MIN or not re.search(r'[A-Z]',w) or not re.search(r'\d',w):
             continue
         hits = []
