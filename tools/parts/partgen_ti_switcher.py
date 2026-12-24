@@ -1221,8 +1221,8 @@ switch_low_side_mohm|5|/250/|1|VOUT 5.0 V; 300 at 3.3 V, 400 at 1.8 V
 switch_high_side_mohm|5|/300/350|1|VOUT 5.0 V; 350 typ at 3.3 V, 500 typ at 1.8 V
 current_ripple_A|5|/350/|0.001|VOUT 5.0 V; 300 mA at 3.3 V, 250 mA at 1.8 V
 current_limit_A|5|0.8/1/1.25|1|VOUT at least 2.5 V; 0.75 A typ below|type:valley (rectifier)
-en_high_V|6|1.2//|1|VIN above 1.5 V; 0.8 x VIN below
-en_low_V|6|//0.4|1|VIN above 1.5 V; 0.2 x VIN below
+en_high_V|6|//1.2|1|threshold, at most; VIN above 1.5 V; 0.8 x VIN below
+en_low_V|6|0.4//|1|threshold, at least; VIN above 1.5 V; 0.2 x VIN below
 tsd_C|6|/150/|1|junction temperature rising
 tsd_hysteresis_C|6|/25/|1|junction temperature falling''',
  model='''model_reference_V|1.0|soft-started reference|E_u2_ABM23 u2_VSS 0 VALUE { IF(V(u2_PG11)<0.5,

@@ -221,7 +221,7 @@ switch_low_side_mohm|4|/100/170|1|N-channel switch
 switch_high_side_mohm|4|/150/250|1|P-channel synchronous rectifier
 current_limit_A|4|/3/|1|RSET open or above 200 kohm; 1.5 at 100 kohm, 1 at 66 kohm; by design
 precharge_current_A|4|/500/|0.001|while VOUT + 0.5 V is below VIN
-switch_leakage_uA|4|/0.1/2|1|LX
+switch_leakage_uA|4|0.1//2|1|LX; the sheet prints 0.1 under MIN
 en_high_V|4|1.5//|1|VIN 3.3 V; 0.8 at 0.9 V
 en_low_V|4|//0.2|1|VIN above 1.2 V
 tsd_C|4|/160/|1|50 C hysteresis
