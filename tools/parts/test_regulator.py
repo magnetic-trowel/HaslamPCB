@@ -158,6 +158,19 @@ class Records(TestCase):
 
 
 class Generator(TestCase):
+    def test_records_follow_the_generator(self):
+        """Pins and variants of every record are those of its generator entry: a record left over from an older run shows here."""
+        have = {r['mpn']:r for r in RECORDS}
+        entries = {q['mpn']:(f,q) for f in partgen_regulator.F for q in f['parts']}
+        self.assertEqual(set(have),set(entries))
+        for mpn,(f,q) in entries.items():
+            with self.subTest(mpn):
+                want = {str(i+1):x for i,x in enumerate(q.get('pins',f.get('pins')).split())}
+                pins = have[mpn]['package']['pins']
+                self.assertEqual({k:v for k,v in pins.items() if k in want},want)
+                self.assertLessEqual(set(pins)-set(want),{'TAB','7'})
+                self.assertEqual([v['mpn'] for v in have[mpn]['variants']],[x['mpn'] for x in f['parts']])
+
     def test_spice_numbers(self):
         self.assertEqual([partgen_regulator.spice(x) for x in ('1meg','2.5k','10m','3e-3','4u')],[1e6,2.5e3,1e-2,3e-3,4e-6])
 
