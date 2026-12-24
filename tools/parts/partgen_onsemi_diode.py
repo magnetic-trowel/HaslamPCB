@@ -865,7 +865,7 @@ ir_100C_uA|2|//15|1000|VR 40 V, 100 C""",at={'Figure 1. Typical Forward Voltage'
   vf=(3,'Figure 1. Typical Forward Voltage',[125,100,25,-40,-55],1,None),ir=(3,'Figure 3. Typical Reverse Current',[-55,25,100,125],1e6,(lin(0,40),powers(1e-10,.1))),
   cj=(4,'Figure 7. Capacitance',(lin(0,40),log(100,1000))),fit=(.5,5),what='40 V 5 A Schottky rectifier in SMC'),
 **{f'SS3{n}':dict(maker='MDD (Microdiode)',file='C15874',revision='SS32 THRU SS3200, Rev:2024A5',
-  package=dict(name='SMA (DO-214AC, MDD)',body_mm=[4.15,2.55,2.15],loc='p. 1 outline, middles of the printed limits; the sheet gives no land pattern',note='Cathode band at pin 1. The onsemi SMA land in MBRA340T3G (2.0 x 2.0 mm pads at 2.0 mm) fits this outline.'),
+  package=two('SMA (DO-214AC, MDD)',[4.5,2.8,2.45],3.93,1.52,1.68,'p. 3 "Suggested Pad Layout": B 1.52, A 1.68, C 3.93 between centres, E 5.45 over both; p. 1 body 3.80-4.50 x 2.30-2.80 x 1.85-2.45 mm, maxima',note=CATHODE1),
   rows=f"""vrrm_V|1|//{v}|1|repetitive peak and DC blocking
 if_avg_A|1|//3.0|1|average forward rectified, lead temperature up to 100 C (Fig. 1)
 ifsm_A|1|//80|1|8.3 ms half sine on rated load
@@ -882,7 +882,7 @@ cj_pF|1|/{cj}/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2
   notes=['The forward figure draws 25 C only.'],
   what=f'{v} V 3 A Schottky diode in SMA') for n,v,a,b,c,cj,place in (('2',20,'0.55','0.5','5',250,0),('3',30,'0.55','0.5','5',250,0),('5',50,'0.70','0.5','5',180,0),('6',60,'0.70','0.5','5',180,1),
     ('8',80,'0.85','0.3','3.0',180,2),('10',100,'0.85','0.3','3.0',180,2),('150',150,'0.85','0.3','3.0',180,3),('200',200,'0.95','0.3','3.0',180,3))},
-'1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.145],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles',note='The sheet gives no land pattern. The cathode is at the band.'),
+'1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.145],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles',pins=KA,note='The sheet gives no land pattern. '+CATHODE1),
   rows="""vrrm_V|1|//75|1|repetitive peak and DC blocking
 if_avg_A|1|//250|0.001|average rectified
 ifsm_A|1|//4.0|1|1 us
@@ -1134,7 +1134,7 @@ def record(mpn,cache):
         gaps.append(dict(key='theta_K_W',reason=f['theta_why'] if 'theta_why' in f else 'The sheet gives no thermal resistance, only 225 mW at 25 C ambient derated by 1.8 mW/C.' if mpn!='BAT54LT1G' else 'The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 1.6 mW/C.'))
     gaps += [dict(key=x,reason=y) for x,y in f.get('why',{}).items()]
     if 'lands_mm' not in col.get('package',f['package']):
-        gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.' if 'eye' not in f or 'xial' in col.get('package',f['package'])['name'] else 'The data sheet gives no land pattern.'))
+        gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.' if 'xial' in col.get('package',f['package'])['name'] else 'The data sheet gives no land pattern.'))
     if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])<2:
         gaps.append(dict(key='ir_vs_vr_hot',reason='Leakage is drawn at 25 C only; the hot limit is a table row.'))
     gaps.append(dict(key='stock',reason='No distributor listing looked up.'))

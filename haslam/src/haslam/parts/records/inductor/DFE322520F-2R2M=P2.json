@@ -153,7 +153,23 @@
    "2": "winding terminal"
   },
   "src": "ds",
-  "loc": "p. 1 Physical Dimensions: 3.2 ±0.3 × 2.5 ±0.3 mm, 2.0 mm max high, terminal length 0.6 ±0.3 mm; unit mass 0.0913 g. The reference specification has no land pattern (see gaps)."
+  "loc": "p. 1 Physical Dimensions: 3.2 ±0.3 × 2.5 ±0.3 mm, 2.0 mm max high, terminal length 0.6 ±0.3 mm; unit mass 0.0913 g. p. 5 \"Recommended PCB pattern\": gap 1.8 mm, 3.7 mm overall, 2.8 mm high; lands 0.95 mm long.",
+  "lands_mm": [
+   [
+    1,
+    -1.375,
+    0,
+    0.95,
+    2.8
+   ],
+   [
+    2,
+    1.375,
+    0,
+    0.95,
+    2.8
+   ]
+  ]
  },
  "params": {
   "inductance_uH": {
@@ -1274,10 +1290,6 @@
   }
  ],
  "gaps": [
-  {
-   "key": "lands_mm",
-   "reason": "The Murata reference specification J(E)TE243A-0040B-01 has no land pattern and the www.murata.com product pages were not reachable (earlier agents: script 404). It does say \"Do not make any through holes and copper pattern under the coil\" (core has low insulation resistance)."
-  },
   {
    "key": "core_loss_large_signal",
    "reason": "No large-signal loss data retrieved (MPST tool not exercised); loss_model is the small-signal ACR fit."

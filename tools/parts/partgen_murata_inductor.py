@@ -56,7 +56,7 @@ SHEETS = {
     'JELF243A-0108':((1.8,5.5,4.1),8,30,'nominal',40,''),
     'JELF243A-0114':((1.4,3.0,2.7),7,30,'initial',40,''),
     'JELF243A-0116':((1.5,4.5,2.8),8,10,'one',20,'outer corners of each land are chamfered from 2.8 to 2.1 mm over the last 0.3 mm, and a 1.5 mm wide trace leaves it'),
-    'JELF243A-0190':((1.5,4.4,3.3),7,30,'nominal',40,'each land is a trapezoid, 3.3 mm at one edge and 2.7 mm at the other; the rectangle here is its bounding box'),
+    'JELF243A-0190':((1.5,4.4,3.3),7,30,'nominal',40,'each land is a trapezoid, 3.3 mm at the inner edge and 2.7 mm at the outer edge; the rectangle here is its bounding box'),
     'JELF243A-9146':((1.3,3.3,2.0),7,10,'one',20,'the drawn land continues outwards as a 1.0 mm wide neck to 5.5 mm overall; only the 1.0 x 2.0 mm part is recorded'),
     'JELF243B-0013':((2.0,4.2,1.2),6,None,'one',40,'overall length 4.2 to 5.2 mm, the smallest is recorded'),
     'JELF243B-0016':((1.6,3.0,1.5),6,None,'one',40,''),

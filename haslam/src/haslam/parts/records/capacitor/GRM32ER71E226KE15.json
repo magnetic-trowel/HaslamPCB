@@ -166,13 +166,22 @@
    "revision": "Murata SPICE netlist GRM32ER71E226KE15_DC12V_85degC (file name as served), \"Data Generated on Oct 1, 2020\"",
    "retrieved": "2026-12-18",
    "sha256": "9fcd760516d06ecb1431bc7946fb6b2bf3c6f4d36f3ce36b53d41124d465678e"
+  },
+  {
+   "id": "mount",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf?productCode=C77093",
+   "revision": "Murata general catalogue \"Chip Multilayer Ceramic Capacitors for General\" C02E.pdf (Nov.27,2017; \"Product specifications are as of September 2017\"; 296 pages), LCSC mirror linked from the C77093 listing",
+   "retrieved": "2026-12-18",
+   "sha256": "9a8a89cd730ba1b1b678b51bad5ab28083f45ed6a8d1ee61fcf7180834feebb5"
   }
  ],
  "package": {
   "name": "1210 (3225 metric)",
   "body_mm": [3.2, 2.5, 2.5],
-  "src": "tech",
-  "loc": "section 1 \"Dimension\" (L, W, T nominal)"
+  "src": "mount",
+  "loc": "PDF p. 287 (printed p. 285) \"Notice\" Table 2 Reflow Soldering Method, row GR3/GRJ/GRM 32, 3.2×2.5: a 2.0 to 2.4, b 1.0 to 1.2, c 1.8 to 2.3 mm; mid values used; a = gap between lands, b = land length along L, c = land width (figure on the preceding page, beside Table 1); centre x = (a + b)/2. Body: tech section 1 \"Dimension\" (L, W, T nominal)",
+  "lands_mm": [[1, -1.65, 0, 1.1, 2.05], [2, 1.65, 0, 1.1, 2.05]]
  },
  "params": {
   "capacitance_uF": {
@@ -721,7 +730,16 @@
   }
  ],
  "gaps": [],
- "notes": ["Class II AC-level dependence: at 0 V and 25 C the catalogue condition (120 Hz, 0.5 Vrms) gives 23.83 uF but the 0.01 Vrms curve gives 16.82 uF. Converter ripple of tens of mV is nearer the 0.01 Vrms (small-signal) condition (engineering judgement, not a vendor statement); the netlists' main capacitor C1 tracks the 0.01 Vrms curve (0 V: C1 16.8 uF). Use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple; the catalogue values for comparison with other vendors' catalogue curves.", "The ESR curves have narrow local peaks between 1 and 30 MHz, at 0 V as well as under bias, and the peaks move with bias (largest local maximum per condition: 0 V: 13.6 mohm at 2.29 MHz; dc3p3V: 13.5 mohm at 2.25 MHz; dc5V: 14.4 mohm at 2.36 MHz; dc9V: 18.2 mohm at 2.75 MHz; dc12V: 21.7 mohm at 3.07 MHz; dc16V: 27 mohm at 3.51 MHz; dc12V_85C: 20.9 mohm at 3 MHz). The netlists reproduce the SimSurfing measured curves within the stated deviation, so these are features of the measured part, not of the fitting. A switching-edge spectrum there sees several times the 500 kHz ESR.", "Netlists are static small-signal models per DC bias and temperature (one file per condition); they do not model large-signal ripple, ageing or the capacitance-tolerance spread. They describe the component alone: add the land pattern, via and plane inductance of the real board.", "Ripple-current temperature rise is measured at 50 % of rated voltage (12.5 V; tech PDF section 7 legend \"0.5 Rated Voltage\"). Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11), so the ripple_current_20K_* params are the currents at that limit on Murata's board.", "Murata publishes a recommended land pattern in its product pages and catalogues, which were not reachable (www.murata.com product-detail script 404, search.murata.co.jp datasheet 404, catalogue c02e redirected to PageNotFound). The SimSurfing measurement document gives only the S-parameter fixture land (meas p. 5 Fig. 2: 3216M a 2.4, b 0.9, c 1.4 mm; 3225M a 2.4, b 0.9, c 2.3 mm), which is a test fixture and not a production footprint, so lands_mm is left out.", "M15 stage assumptions (stage15.py ASSUMPTIONS: 22 uF input with 3 mohm ESR, 22 or 47 uF output with 4 mohm ESR) compared with this part at 0 V: ESR 2.15 / 2.07 / 2.06 mohm at 400 / 500 / 600 kHz.", "Effective small-signal capacitance at the M15 operating biases (25 C): 3.3 V 17 uF, 5 V 15.5 uF, 9 V 11.4 uF, 12 V 9.08 uF, 16 V 6.98 uF; catalogue condition at 12 V 9.16 uF. At the 12 V M15 output one part gives about 41 % of its 22 uF nominal; at 85 C and 12 V 9.51 uF.", "Voltage rating: Murata lists no 22 uF X5R/X7R/X6S/X7S part above 25 V in 3216M (1206) or 3225M (1210) (mlcc.csv, public parts, retrieved 2026-12-18), so the 35/50 V preference cannot be met by Murata in these sizes. This 25 V X7R 1210 part is in production (status B). In 1206 the 25 V 22 uF options are GRM31CR61E226KE15 (X5R, status C: to be discontinued), GRM31CC71E226ME15 (X7S, B) and GRM31CC81E226KE11 (X6S, B); not researched here. GRM32ER71E226ME15 is the +-20 % variant (B)."],
+ "notes": [
+  "Class II AC-level dependence: at 0 V and 25 C the catalogue condition (120 Hz, 0.5 Vrms) gives 23.83 uF but the 0.01 Vrms curve gives 16.82 uF. Converter ripple of tens of mV is nearer the 0.01 Vrms (small-signal) condition (engineering judgement, not a vendor statement); the netlists' main capacitor C1 tracks the 0.01 Vrms curve (0 V: C1 16.8 uF). Use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple; the catalogue values for comparison with other vendors' catalogue curves.",
+  "The ESR curves have narrow local peaks between 1 and 30 MHz, at 0 V as well as under bias, and the peaks move with bias (largest local maximum per condition: 0 V: 13.6 mohm at 2.29 MHz; dc3p3V: 13.5 mohm at 2.25 MHz; dc5V: 14.4 mohm at 2.36 MHz; dc9V: 18.2 mohm at 2.75 MHz; dc12V: 21.7 mohm at 3.07 MHz; dc16V: 27 mohm at 3.51 MHz; dc12V_85C: 20.9 mohm at 3 MHz). The netlists reproduce the SimSurfing measured curves within the stated deviation, so these are features of the measured part, not of the fitting. A switching-edge spectrum there sees several times the 500 kHz ESR.",
+  "Netlists are static small-signal models per DC bias and temperature (one file per condition); they do not model large-signal ripple, ageing or the capacitance-tolerance spread. They describe the component alone: add the land pattern, via and plane inductance of the real board.",
+  "Ripple-current temperature rise is measured at 50 % of rated voltage (12.5 V; tech PDF section 7 legend \"0.5 Rated Voltage\"). Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11), so the ripple_current_20K_* params are the currents at that limit on Murata's board.",
+  "Lands are the reflow land pattern of the Murata general catalogue C02E (source mount). The SimSurfing measurement document gives a different S-parameter fixture land (meas p. 5 Fig. 2), which is not a production footprint.",
+  "M15 stage assumptions (stage15.py ASSUMPTIONS: 22 uF input with 3 mohm ESR, 22 or 47 uF output with 4 mohm ESR) compared with this part at 0 V: ESR 2.15 / 2.07 / 2.06 mohm at 400 / 500 / 600 kHz.",
+  "Effective small-signal capacitance at the M15 operating biases (25 C): 3.3 V 17 uF, 5 V 15.5 uF, 9 V 11.4 uF, 12 V 9.08 uF, 16 V 6.98 uF; catalogue condition at 12 V 9.16 uF. At the 12 V M15 output one part gives about 41 % of its 22 uF nominal; at 85 C and 12 V 9.51 uF.",
+  "Voltage rating: Murata lists no 22 uF X5R/X7R/X6S/X7S part above 25 V in 3216M (1206) or 3225M (1210) (mlcc.csv, public parts, retrieved 2026-12-18), so the 35/50 V preference cannot be met by Murata in these sizes. This 25 V X7R 1210 part is in production (status B). In 1206 the 25 V 22 uF options are GRM31CR61E226KE15 (X5R, status C: to be discontinued), GRM31CC71E226ME15 (X7S, B) and GRM31CC81E226KE11 (X6S, B); not researched here. GRM32ER71E226ME15 is the +-20 % variant (B)."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",
