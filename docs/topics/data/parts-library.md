@@ -85,6 +85,9 @@ Curve methods:
 `equations.clock_setting.set_by` of a controller: `fixed`, `resistor`, `capacitor`, `pin`, `register`, or `none` (no clock: hysteretic). Any but `fixed` and `none` needs `clock_range_kHz` or a
 gap for it: `clock_kHz` then holds for the data sheet's test circuit only. `library.annotate` fills it where the text is plain.
 
+`en_high_V`, `en_low_V` stand in the column the sheet prints. A sheet gives either the level to apply (high: a `min`, low: a `max`) or the spread of the
+threshold (high: up to `max`, low: down to `min`); the part is surely on above the largest number of `en_high_V`.
+
 Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
 
 ## Board records
