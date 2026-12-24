@@ -77,7 +77,7 @@ battery_leakage_uA|{p}|/1/2|1|out of the battery, VCC 0 V
 quiescent_uA|{p}|/150/500|1|charging, without the charge current
 tj_max_C|2|//145|1|absolute maximum junction temperature'''
 F['C16581'] = dict(TOP,family='TP4056',revision='REV_2.4',summary='1 A linear charger for one lithium cell, {what}',
- parts={'TP4056-42-ESOP8':dict(what='4.2 V, thermal regulation, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',package=dict(name='ESOP-8 with thermal pad',loc='p. 7 pin functions'),
+ parts={'TP4056-42-ESOP8':dict(what='4.2 V, thermal regulation, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',pad='GND (exposed pad)',package=dict(name='ESOP-8 with thermal pad',loc='p. 7 pin functions; pad to ground: thermal considerations'),
   rows=TOPROWS.format(p=5,q=5)+'''
 vin_V|5|4.0/5/8.0|1|input supply
 vin_abs_max_V|2|//8|1|VCC
@@ -92,7 +92,7 @@ tj_reg_C|5|/145/|1|the charge current falls to hold this junction temperature
 theta_ja_K_W|12|/125/|1|value the sheet assumes in its worked example''')},
  current=('I_BAT = V_PROG/R_PROG*1100, V_PROG = 1 V','p. 7','R_PROG 1.1 kohm: 1000 mA'),notes=['Page 2 lists 145 C both as the absolute maximum and, on page 5, as the regulated temperature. Many other makers sell a chip under this number with other constants.'])
 F['C725790'] = dict(maker='UMW',family='TP4056',revision='May.2025',summary='1 A linear charger for one lithium cell, {what}',
- parts={'TP4056':dict(what='4.2 V, thermal regulation, reverse battery protection, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',package=dict(name='ESOP-8 with thermal pad',loc='p. 2 pin description'),
+ parts={'TP4056':dict(what='4.2 V, thermal regulation, reverse battery protection, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',pad='thermal pad (the data sheet does not say to which net)',package=dict(name='ESOP-8 with thermal pad',loc='p. 2 pin description'),
   rows='''vreg_V|6|4.17/4.2/4.263|1|0 to 85 C
 vin_V|6|4//6.5|1|input supply
 vin_abs_max_V|4|-0.3//6.5|1|VCC
@@ -380,6 +380,8 @@ def record(mpn,cache):
         C['icharge_vs_rprog'] = dict(x='rprog_kohm',y='icharge_A',points=f['fixed_table'],cond='typical values of the table',src='ds',loc='p. 3 electrical characteristics',method='table')
     expr,loc,check = f['current']
     pins = {str(i+1):x for i,x in enumerate(q['pins'].split())}
+    if 'pad' in q:
+        pins['EP'] = q['pad']
     why = {**f.get('gaps',{}),**q.get('gaps',{})}
     if q.get('ti'):
         drawing,name,body,lands,numbers = PACKAGE[q['ti']]

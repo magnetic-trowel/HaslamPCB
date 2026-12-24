@@ -320,6 +320,8 @@ def check(record,path=None):
                  all(isinstance(r,list) and len(r)==5 and isinstance(r[0],(int,str)) and
                      all(number(x) for x in r[1:]) and r[3]>0 and r[4]>0 for r in pkg['lands_mm']),
                  'package.lands_mm rows [pin, x, y, w, h]')
+            unnamed = [i for i in {str(r[0]) for r in pkg['lands_mm'] if isinstance(r,list) and r} if not _named(i,pkg.get('pins'))]
+            need(not unnamed,f"package.pins: no net for land {', '.join(sorted(unnamed))}")
             need(pkg.get('src') in ids and isinstance(pkg.get('loc'),str),'package: src and loc for lands')
         if 'pins' in pkg:
             need(isinstance(pkg['pins'],dict) and all(isinstance(v,str) for v in pkg['pins'].values()),
@@ -535,6 +537,15 @@ INDEX_COLUMNS = {
     'zener': [('VZ V','vz_V'),('at mA','vz_at_mA'),('ZZ Ω','zz_ohm'),('ZZK Ω','zzk_ohm'),('IR µA','ir_uA'),('TC mV/K','tempco_mV_K'),('C pF','cj_pF'),('PD W','pd_W')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
+
+
+def _named(land,pins):
+    """Does the pin map name the net of a land? Its id is a pin, or '1-3' for pins 1 to 3 that share one land and one net."""
+    if not isinstance(pins,dict) or land in pins:
+        return True
+    first,_,last = land.partition('-')
+    span = [pins.get(str(i)) for i in range(int(first),int(last)+1)] if first.isdigit() and last.isdigit() else []
+    return bool(span) and None not in span and len(set(span))==1
 
 
 def gap_keys(record):

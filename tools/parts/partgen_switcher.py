@@ -145,7 +145,7 @@ ncp3170('B','1 MHz','clock_kHz|4|900/1000/1100|1|B version\nduty_max_pct|4|90//9
  [(0,12,'Figure 24',((5,94.47),(3.3,92.16),(1.8,82.33),(1.2,75.45))),(1,5,'Figure 25',((3.3,91.56),(1.8,82.6),(1.2,77.65)))])
 F['AP3441SHE-7B'] = dict(file='C2070918',maker='Diodes Incorporated',revision='DS39754 Rev. 3 - 2',printed='AP3441SHE-7B',family='AP3441 (AP3441L latches off after a short circuit or an overvoltage)',
  summary='2.7 to 5.5 V input, 3 A synchronous buck, 72/53 mohm switches, 1 MHz, pulse skipping at light load, internal compensation, hiccup, 100 % duty, power good, U-DFN2020-8',
- pins='FB PG VIN PGND NC LX EN SGND',package=dict(name='U-DFN2020-8 (Type E)',body_mm=[2.,2.,.6],
+ pins='FB PG VIN PGND NC LX EN SGND',tab=('EP','no connection inside, to the ground plane for heat'),package=dict(name='U-DFN2020-8 (Type E)',body_mm=[2.,2.,.6],
   lands_mm=[[i+1,(i-1.5 if i<4 else 5.5-i)*.5,.9 if i<4 else -.9,.35,.5] for i in range(8)]+[['EP',0,0,1.8,1.]],
   loc='p. 12 "Suggested Pad Layout": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside'),
  rows='''vin_V|4|2.7//5.5|1|recommended operating conditions
@@ -260,7 +260,7 @@ def record(mpn,cache):
                           uncertainty=f'read from the vector drawing through its grid, thinned to within {tol:.1%} of the frame height; reading error about 0.3 % of full scale')
     pins = {str(i+1):x for i,x in enumerate(f['pins'].split())}
     if 'tab' in f:
-        pins[f['tab'][0]] = f['tab'][1]+' (tab)'
+        pins[f['tab'][0]] = f['tab'][1]+(' (exposed pad)' if f['tab'][0]=='EP' else ' (tab)')
     package = dict(f['package'],pins=pins,src='ds')
     why = dict(f.get('gaps',{}),**({} if 'lands_mm' in package else {'package.lands_mm':RT}),spice_model=NOMODEL)
     eq = lambda t:dict(expr=t[0],src='ds',loc=t[1],check=t[2])

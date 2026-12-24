@@ -24,7 +24,7 @@ A new or changed board record, and a new full record of a controller, MOSFET or 
 6. A P-channel or PNP part stores magnitudes; `polarity` carries the sign.
 7. Values computed from a curve (Qoss from Coss) have `method` `computed` and say how in `loc`.
 8. Never settle a doubt silently. Two sheets, a figure and a table, or two versions of a part that disagree: put both in `ambiguities` with what was used and why. A family name whose versions differ gets the range.
-9. A switch current limit is `current_limit_A`, never `iout_max_A`; the feedback reference is `reference_V`, never `vout_V`; a clock that a resistor, capacitor, pin or register sets (`set_by` of `clock_setting`) needs `clock_range_kHz` beside the test point. A boost's switch is `switch_low_side_mohm`, its rectifier `switch_high_side_mohm`.
+9. A switch current limit is `current_limit_A`, never `iout_max_A`; the feedback reference is `reference_V`, never `vout_V`; a clock that a resistor, capacitor, pin or register sets (`set_by` of `clock_setting`) needs `clock_range_kHz` beside the test point. A boost's switch is `switch_low_side_mohm`, its rectifier `switch_high_side_mohm`. Every land in `lands_mm`, the exposed pad too, has its net in `package.pins`.
 10. Hosts: one connection, 2 to 3 s between requests, `robots.txt` respected, every download cached, at most 2 retries, none against a host that refuses.
 
 ## Steps
