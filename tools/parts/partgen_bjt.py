@@ -564,6 +564,25 @@ icbo_nA|1|//15|1|VCB 30 V''',
 ]
 S901X = {'cib_pF':NOSW['cib_pF'],'storage_time_ns':NOSW['storage_time_ns'],'fall_time_ns':NOSW['fall_time_ns']}
 SHEETS += [
+dict(maker='JSCJ',file='C62892',revision='C,Oct,2015',what='two 50 V 100 mA NPN transistors, each with a built-in 4.7 k ohm series base resistor and no base-emitter resistor, in SOT-363',
+  package=dict(name='SOT-363 (JSCJ), dual',body_mm=[1.25,2.1,1.0],pins={'1':'E1','2':'B1 (input, through R1)','3':'C2','4':'E2','5':'B2 (input, through R1)','6':'C1'},
+    lands_mm=[[n,x*.65,y*.97,.4,.8] for n,x,y in ((1,-1,1),(2,0,1),(3,1,1),(4,1,-1),(5,0,-1),(6,-1,-1))],
+    loc='p. 3 Suggested Pad Layout: pads 0.40 x 0.80, pitch 0.65, rows 1.94 between centres; body E, D, A middles. Pin functions from the circuit on p. 1',note='Top view, y down, origin at the pattern centre.'),
+  rows='''vceo_max_V|1|//50|1|collector to emitter
+vcbo_max_V|1|//50|1|collector to base
+vebo_max_V|1|//5|1|emitter to base pin
+ic_max_A|1|//100|0.001|continuous
+pd_W|1|//150|0.001|TA 25 C; the sheet does not say whether for one transistor or both
+tj_max_C|1|-55//150|1|junction 150 C; storage from -55 C
+icbo_nA|1|//0.5|1000|VCB 50 V
+iebo_nA|1|//0.5|1000|VEB 4 V
+hfe_ratio|1|100//600|1|IC 1 mA, VCE 5 V
+vce_sat_V|1|//0.3|1|IC 5 mA, IB 0.25 mA
+ft_MHz|1|/250/|1|IC 5 mA, VCE 10 V, f 100 MHz
+r1_kohm|1|3.29/4.7/6.11|1|built in, from the base pin to the base; there is no base-emitter resistor''',figs=[],
+  gaps={k:'Drawn on p. 2; not taken over.' for k in ('hfe_vs_ic','vce_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb')}|dict(vbe_on_V='The base is behind R1; the sheet gives no input voltage.',cob_pF='Not in the table; a typical curve is drawn on p. 2 and not taken over.',cib_pF='Not in the table; a typical curve is drawn on p. 2 and not taken over.',
+    theta_ja_K_W='Not in the sheet; the power limit pd_W falls to zero at 150 C.',storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.'),
+  notes=['Two DTC143T chips in one package, as the sheet says; every value is for one of them unless its condition says otherwise. No resistor from base to emitter: the driver must pull the input low.'],parts={'UMH3N':{}}),
 dict(maker='JSCJ',file='C6749',revision='B,Nov,2011',package=dict(name='SOT-23 (JSCJ)',body_mm=[2.9,1.3,1.0],pins={'1':'B','2':'E','3':'C'},loc='p. 1 pin list; this sheet draws no outline or land pattern, the body is that of the JSCJ SOT-23 in the SS8050 sheet'),
   what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ.replace('//417','//416')+'cob_pF|1|//8|1|VCB 6 V, f 1 MHz\nvbe_on_V|1|//0.7|1|IC 10 mA, VCB 1 V as printed',
   figs=[fig('hfe',2,1,ONV(1),3,(log(1,500),log(10,1000)),on('hfe_vs_ic','_100C',''),label='h_FE - I_C'),fig('vces',2,2,SAT,200,(log(1,500),log(10,500)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='V_CEsat - I_C'),
@@ -735,7 +754,7 @@ def record(mpn,cache):
         gaps['spice_model'] = 'The sheet names no SPICE model and none was fetched.' if maker!='onsemi' else 'onsemi\'s model library path returned no file under this part\'s name'+('; the TIP120 file covers the 60 V NPN type only.' if s['file']=='tip120' else '.')
     if 'lands_mm' not in s['package']:
         gaps['lands_mm'] = 'Through-hole part: the data sheet gives no hole pattern.'
-    if 'vbe_on_V' not in p:
+    if 'vbe_on_V' not in p and ('vbe_on_V' not in gaps or any(k.startswith('vbe_sat') for k in p)):
         gaps['vbe_on_V'] = 'The table limits VBE(sat) only (vbe_sat_V)'+('; the typical curve is in vbe_on_vs_ic.' if 'vbe_on_vs_ic' in C else '.')
     if 'cib_pF' not in p and 'cib_pF' not in gaps:
         gaps['cib_pF'] = 'Not in the table'+('; the typical curve is in cib_vs_veb.' if 'cib_vs_veb' in C else '.')

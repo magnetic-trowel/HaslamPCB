@@ -115,7 +115,7 @@ PPAK1212 = dict(name='PowerPAK 1212-8 (Vishay, single)',body_mm=[3.3,3.3,1.04],p
         'Body nominal. Pin 1 is taken at the top left; origin at the pattern centre, y down')
 SOT23F = dict(name='SOT-23F (Toshiba 2-3Z1S)',body_mm=[2.9,1.8,.8],pins={'1':'G','2':'S','3':'D'},
     loc='Outline drawing: flat leads, 2.4 mm over the leads, pin pitch 0.95; body nominal. The sheet has no land pattern')
-MAKERS = {**{k:dict(folder='lcsc',url=None,why='The sheet names no SPICE model and none was fetched.') for k in ('Diodes Incorporated','Nexperia','Toshiba')},**dict(
+MAKERS = {**{k:dict(folder='lcsc',url=None,why='The sheet names no SPICE model and none was fetched.') for k in ('Diodes Incorporated','Nexperia','Toshiba','Fuxin Semiconductor')},**dict(
     onsemi=dict(folder='onsemi',url='https://www.onsemi.com/pdf/datasheet/{}-d.pdf',
         why='onsemi serves no SPICE library under this part name (its /download/models/lib/ address returns the documentation page).'),
     Vishay=dict(folder='vishay/fet',url='https://www.vishay.com/docs/{}',why='No SPICE model was fetched: the sheet names none, and the product page was not read.'),
@@ -280,6 +280,36 @@ tr_ns|6|/10/|1|as td_on_ns
 td_off_ns|6|/17/|1|as td_on_ns
 tf_ns|6|/3/|1|as td_on_ns
 body_diode_vf_V|6|/0.86/1.2|1|VGS 0 V, IS 0.7 A, TJ 25 C'''),
+'FS8205A':dict(maker='Fuxin Semiconductor',file='C908265',polarity='N',revision='Ver2.1',pkg_page=4,figures={},
+ package=dict(name='SOT-23-6L (Fuxin), dual with common drain',body_mm=[1.6,2.92,1.15],pins={'1':'S1','2':'D1/D2','3':'S2','4':'G2','5':'D1/D2','6':'G1'},
+  loc='SOT-23-6L Package Information: E1, D, A middles. Pin functions from the marking drawing on p. 1 (dot at S1)',note='The sheet gives no land pattern. The two drains are joined inside.'),
+ skip={k:'Drawn on p. 3 as a small picture (not vector lines); not read.' for k in ('gate','rds_t','cap')}|dict(rds_v='The sheet has no RDS(on) against VGS figure.',diode='The sheet has no body-diode figure.'),
+ gap_why={'package.lands_mm':'The sheet gives no land pattern.','body_diode_25C':'The sheet has no body-diode figure.','qoss_nC':'Not in the table; the capacitance figure is a small picture and was not read.','theta_ja_K_W':'The sheet gives no thermal resistance, only the power pd_W.','theta_jc_K_W':'The sheet gives no thermal resistance, only the power pd_W.'},
+ notes=['Two transistors with a common drain in one package, made for the protection switch of a lithium cell: every value is taken as that of one of them; the sheet does not say so for current and power. Several makers sell an FS8205A or 8205A with other values.'],
+ rows='''vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±12|1|TA 25 C
+id_A|2|//6|1|continuous, TA 25 C; the sheet names no board
+idm_A|2|//25|1|pulsed
+pd_W|2|//1.5|1|TA 25 C; the sheet names no board
+tj_max_C|2|-55//150|1|junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+vgs_th_V|2|0.5//1.2|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/18/25|1|VGS 4.5 V, ID 6 A
+rds_on_2V5_mohm|2|/23/32|1|VGS 2.5 V, ID 5 A
+gfs_S|2|9//|1|VDS 5 V, ID 7 A
+ciss_pF|2|/800/|1|VDS 8 V, VGS 0 V, f 1 MHz
+coss_pF|2|/155/|1|VDS 8 V, VGS 0 V, f 1 MHz
+crss_pF|2|/125/|1|VDS 8 V, VGS 0 V, f 1 MHz
+qg_nC|2|/11/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/2.3/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/2.5/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/13/|1|VDD 10 V, ID 1 A, VGS 4 V, RG 10 ohm
+tr_ns|2|/54/|1|as td_on_ns
+td_off_ns|2|/18/|1|as td_on_ns
+tf_ns|2|/11/|1|as td_on_ns
+body_diode_vf_V|2|//1.2|1|VGS 0 V, IS 4 A'''),
 'IRLML2060TRPBF':dict(maker='Infineon',file='C67275',polarity='N',package=MICRO3,pkg_page=8,revision='PD - 97448A, 03/09/12',
  diode_t=(150,25),
  skip=dict(gate='The gate-charge curves are not stroked paths in this PDF; the table values hold.',rds_v='The RDS(on) against VGS figure (Fig 12) has no readable grid in this PDF.'),
@@ -3613,6 +3643,9 @@ def record(name,cache):
                     ('stock','No distributor listing looked up.')):
         if key not in P and key not in {g['key'] for g in rec['gaps']}:
             rec['gaps'].append(dict(key=key,reason=f.get('gap_why',{}).get(key,why)))
+    for key in ('package.lands_mm','theta_ja_K_W'):
+        if key in f.get('gap_why',{}) and key not in {g['key'] for g in rec['gaps']}:
+            rec['gaps'].append(dict(key=key,reason=f['gap_why'][key]))
     if 'lands_mm' not in package and name in AOS:
         rec['gaps'].append(dict(key='package.lands_mm',reason='AOS publishes several land patterns for this package size; neither the sheet nor the product page says which one holds.'))
     if lib:
