@@ -59,6 +59,14 @@ $K sprint f54-branch --base staged --commit <pushed branch head> --note "F54 neu
 
 Verdict: neutral if f54-branch equals f54-main per board and seed (DRC, physics). Baselines to re-run: none for intent-less boards; haslamres `--intent` evaluations and any run with `HASLAM_HOTLOOP_OWN_WINDOW=1`.
 
+## 2026-12-24: parts library
+
+Before `bccc0bda` (origin/main), after the `parts/library` branch: board physics reads the full part records, wrong board records corrected ([part lookup](../data/parts-library.md)). This is a change of facts, so boards that use a changed part are expected to differ; boards whose part lookups are the same must not.
+
+Lookup, all 48,295 distinct part texts of the corpus: answered 1808 -> 3784. One text lost its answer (`MT3608L`: another part, not covered by the MT3608 data sheet).
+
+Sample: 87 boards evaluated on the human layout (67 with a changed lookup, 20 without), 22 of them also placed, `HASLAM_BUDGET=work`, seed 0. Merged before the sample had finished: the results are not in this section yet, and neutrality on the 20 unchanged boards is **not yet shown**.
+
 ## Sources
 
 Scratch results (not committed, third-party boards): `scratchpad/f54/out2/{before,after,own}/<stage>/<board>/`. Commits: c6d719a, 7cad586, 0a5e45f, 6379503, 51d1737, e360ef7, faae92a8, f686563, bf7a5de, 0ebfad6a, 4398cfa, e4fd6d79.
