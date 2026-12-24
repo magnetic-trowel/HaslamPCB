@@ -41,6 +41,8 @@ LIST = 'https://ds.murata.co.jp/simsurfing_data/data/mlcc.zip'
 MEAS = 'https://ds.murata.co.jp/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf'
 SPEC = 'https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/{}-01A-EN_PDF_CERAMICCAPACITORSMD'
 BIASES = (3.3,5,9,12,16,24,36,48,80)          # V; those within the rating are used
+DERATING = ('Murata marks this part "Volt. & temp. derating recommended product" (tech p. 1, below the rating row). The sheet gives no derating figures: '
+            'run it below its rated voltage and its maximum temperature.')
 NETLIST_BIASES = (0,3.3,5,12,24,48)
 SERIES_SHEET = 'GRM32EC72A106KE05'            # its Table 2 states the GRM reflow lands by chip size, not by part
 PAUSE_S = 1.0
@@ -413,6 +415,8 @@ def record(part,cache,use=''):
         ambiguities.append(dict(kind='condition',keys=['capacitance_vs_dc_bias','capacitance_vs_dc_bias_ac10mV'],
                                 says=f'The two DC-bias curves Murata serves for this part separate at high bias (25 C, 0.01 Vrms against {cat}): '+'; '.join(f'{v:g} V {s:g} against {c:g} uF' for v,s,c in pairs if s>1.05*c)+'.',
                                 used=f"both. For a design value take the lower, capacitance_vs_dc_bias (capacitance_bias_*V_uF); the small-signal values stand under capacitance_vs_dc_bias_ac10mV and capacitance_bias_*V_smallsignal_uF."))
+    if 'temp. derating recommended' in tech:
+        notes.append(DERATING)
     if row['production_status_en-us']!='B':
         notes.append(f"mlcc.csv production_status_en-us is {row['production_status_en-us']} (most parts carry B; the list does not explain its codes). Check availability before designing it in.")
     split = []
