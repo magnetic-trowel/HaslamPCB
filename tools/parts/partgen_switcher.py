@@ -27,7 +27,7 @@ PEAK = dict(type='peak')
 F = {}
 F['SY8089AAAC'] = dict(file='C78988',maker='Silergy',revision='AN_SY8089/A Rev. 0.9A',printed='SY8089AAAC',family='SY8089A (SY8089A1AAC is a later 1.5 MHz part with its own sheet)',
  summary='2.7 to 5.5 V input, 2 A (3 A peak) synchronous buck, 110/80 mohm switches, 1 MHz, internal compensation, hiccup short-circuit protection, 100 % duty, SOT23-5',
- pins='EN GND LX IN FB',package=dict(name='SOT23-5',body_mm=[1.6,2.95,1.3],
+ pins='EN GND LX IN FB',package=dict(name='SOT23-5',body_mm=[2.95,1.6,1.3],
   lands_mm=[[1,-1.2,-.95,.8,.55],[2,-1.2,0.,.8,.55],[3,-1.2,.95,.8,.55],[4,1.2,.95,.8,.55],[5,1.2,-.95,.8,.55]],
   loc='p. 9 "Recommended Pad Layout": pads 0.80 x 0.55 mm, 0.95 pitch, rows 2.40 apart centre to centre; body at mid tolerance, highest height. Pins from p. 2'),
  rows='''vin_V|2|2.7//5.5|1|recommended operating conditions
@@ -189,7 +189,7 @@ switch_leakage_uA|4|/0.1/10|1|VIN 18 V, EN 0
 current_limit_A|4|1.8/2.4/|1|switch current limit
 clock_kHz|4|1.1/1.4/1.7|1000|TA 25 C; 460 kHz typ in a short circuit
 duty_max_pct|4|/90/|1|VFB 0.6 V
-on_time_min_ns|4|//100|1|minimum on time
+on_time_min_ns|4|/100/|1|minimum on time
 soft_start_ms|4|/200/|0.001|internal
 en_high_V|4|1.5//|1|enabled
 en_low_V|4|//0.4|1|disabled
@@ -222,8 +222,8 @@ switch_high_side_mohm|4|/150/250|1|P-channel synchronous rectifier
 current_limit_A|4|/3/|1|RSET open or above 200 kohm; 1.5 at 100 kohm, 1 at 66 kohm; by design
 precharge_current_A|4|/500/|0.001|while VOUT + 0.5 V is below VIN
 switch_leakage_uA|4|/0.1/2|1|LX
-en_high_V|4|/1.5/|1|VIN 3.3 V; 0.8 at 0.9 V
-en_low_V|4|/0.2/|1|VIN above 1.2 V
+en_high_V|4|1.5//|1|VIN 3.3 V; 0.8 at 0.9 V
+en_low_V|4|//0.2|1|VIN above 1.2 V
 tsd_C|4|/160/|1|50 C hysteresis
 tj_max_C|3|-40//125|1|recommended operating conditions
 theta_ja_K_W|3|//180|1|MSOP-8

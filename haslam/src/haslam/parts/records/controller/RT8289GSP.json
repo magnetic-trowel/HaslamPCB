@@ -44,8 +44,8 @@
  "package": {
   "name": "SOP-8 exposed pad (option 1), PSOP-8",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.75
   ],
   "pins": {
@@ -60,7 +60,7 @@
    "9": "GND (exposed pad)"
   },
   "src": "ds",
-  "loc": "p. 13 Outline Dimension 8-Lead SOP (Exposed Pad): A (length) 4.801-5.004, B (width) 3.810-4.000, C (height) 1.346-1.753, D (lead width) 0.330-0.510, F (pitch) 1.194-1.346, J (lead span) 5.791-6.200, M 0.406-1.270, exposed pad option 1 X 2.000-2.300 x Y 2.000-2.300 mm. body_mm = [B mid, A mid, C max] (rounded). Pin map p. 1 Pin Configurations (GSP = option 1). No recommended land pattern is printed."
+  "loc": "p. 13 Outline Dimension 8-Lead SOP (Exposed Pad): A (length) 4.801-5.004, B (width) 3.810-4.000, C (height) 1.346-1.753, D (lead width) 0.330-0.510, F (pitch) 1.194-1.346, J (lead span) 5.791-6.200, M 0.406-1.270, exposed pad option 1 X 2.000-2.300 x Y 2.000-2.300 mm. body_mm = [A mid, B mid, C max] (rounded). Pin map p. 1 Pin Configurations (GSP = option 1). No recommended land pattern is printed."
  },
  "params": {
   "vin_V": {
@@ -1563,6 +1563,17 @@
   {
    "key": "spice_model",
    "reason": "Richtek product page static HTML lists no SIMPLIS/SPICE model (tabs are script-rendered and were not read); none retrieved."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "current_limit_A",
+    "current_limit_vs_temperature"
+   ],
+   "says": "current_limit_A: the table gives 6.8 A typ at 90 % duty; the curve of p. 6 reads 8.97 A at 25 C (VIN 12 V, VOUT 2.5 V, about 21 % duty).",
+   "used": "both, as printed: the table value holds at high duty, the curve at low duty. The sheet gives no law between them."
   }
  ],
  "notes": [

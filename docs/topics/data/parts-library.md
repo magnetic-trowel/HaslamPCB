@@ -31,7 +31,7 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
-| `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
+| `package` | `name`, `body_mm` [L, W, H] (L the longer side of the moulded body, without leads), `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
 | `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
 | `gaps[]` | `{key, reason}` for every required fact that could not be sourced |
 | `ambiguities[]` | `{kind, keys, says, used}`: where the sources do not agree or a value can be misread ([ambiguities](#ambiguities)) |
@@ -51,7 +51,7 @@ Read `ambiguities` before using a value it names. `keys` are the params, curves 
 
 `library.annotate(record)` writes the first three from the record's own params and notes; `library.write` (used by every generator) calls it. `library.check` refuses a `model_` value outside the data sheet without an entry.
 
-Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
+Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored), or a package that really is numbered clockwise (TPS61230A, RNS0007A): the drawing decides, never the rule. Pins of equal function (two anode leads) make the test meaningless.
 
 Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`).
 

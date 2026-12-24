@@ -1282,6 +1282,17 @@
    "reason": "RSENSE value not published; only VSENSE(MAX) = 45 mV typ."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "off_time_min_ns",
+    "off_time_min_vs_temperature"
+   ],
+   "says": "off_time_min_ns: the table gives 150 ns typ, 200 max at 25 C; the figure reads 170 ns at 25 C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Asynchronous: needs an external rectifier (the p. 26 boost uses a Vishay 20BQ030 Schottky). The switch is low side only; boost outputs are not short-circuit protected (input to output path through L and D).",
   "Card fields for stage15 (diode kind): vin_V [1.6, 40] (2.5 V start-up), vout_V null with switch_rating_V 40, clock_kHz [100, 1000], feedback_typ_V 1.6, ron_typ_ohm [0.0333] (derived), limit_min_A 6.0, on_min_max_ns 200. The current limit falls above ~40 % duty (typ 7.0 A to 6.0 A at 90 %), so a 5 V to 12 V boost at D = 0.58 has about 6.7 A typical; the 6 A minimum is not specified vs duty.",

@@ -84,7 +84,7 @@ In `tools/parts`; each reads cached downloads only.
 | Fault | Seen as |
 |---|---|
 | milliamperes read as amperes on a figure axis | `library.check` refuses a regulator curve past 5 times the rated current |
-| land pattern mirrored or written y up | pin numbers must run counterclockwise in the top view (y down) |
+| land pattern mirrored or written y up | pin numbers run counterclockwise in the top view (y down); where they do not, look at the top view of the pin-out and at the board layout and follow the drawing |
 | maximum stored as `typ` | the simulation is pessimistic without saying so |
 | two parts of one family with different data (clock, pin order, package) sharing a record | one record per orderable part; `variants` only for codes with the same facts |
 | dual parts: rating of the package taken for one transistor | say `per transistor` or `package` in `cond` |

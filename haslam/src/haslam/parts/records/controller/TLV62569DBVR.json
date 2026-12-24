@@ -150,12 +150,12 @@
    "note": "typical only; set by the adaptive off time, not by an oscillator"
   },
   "current_limit_A": {
-   "typ": 3.0,
+   "min": 3.0,
    "cond": "high side, VIN 5 V, TJ 25 C",
    "src": "ds",
    "loc": "p. 5 Specifications",
    "type": "peak (high side)",
-   "note": "typical only"
+   "note": "minimum only"
   },
   "soft_start_ms": {
    "typ": 0.8,
@@ -331,6 +331,9 @@
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
+ "notes": [
+  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
+ ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -384,19 +387,5 @@
   ],
   "src": "ds",
   "loc": "p. 23 DBV0005A land pattern"
- },
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [
-    "current_limit_A",
-    "model_current_limit_A"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "current_limit_A: the data sheet gives typ 3 (high side, VIN 5 V, TJ 25 C; p. 5 Specifications), the maker's model typ 3.5 (COMP clamp 1.2225 V on the peak-current command, which is itself limited to 3.5 A)."
-  }
- ],
- "notes": [
-  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
- ]
+ }
 }
