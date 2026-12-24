@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMAJ48A",
+ "manufacturer": "MDD (Microdiode)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMAJ48A: 48 V 400 W unidirectional glass-passivated TVS diode in SMA; stand-off 48 V, clamps at 77.4 V max at 5.2 A (10/1000 us pulse), 306 pF.",
+ "family": "MDD SMAJ, glass-passivated TVS diode, 400 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113966",
+   "revision": "SMAJ5.0(C)A THRU SMAJ440(C)A, Rev:2025A6",
+   "retrieved": "2026-12-24",
+   "sha256": "2bd81a6a2db3710efef792b2457c4265e285519cb58796af13d365b7a3f34e49"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC), MDD outline",
+  "body_mm": [
+   4.5,
+   2.8,
+   2.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.965,
+    0,
+    1.52,
+    1.68
+   ],
+   [
+    2,
+    1.965,
+    0,
+    1.52,
+    1.68
+   ]
+  ],
+  "loc": "p. 5 Suggested Pad Layout: pads 1.52 x 1.68 mm, centres 3.93 mm apart, 5.45 mm over both; p. 1 outline: body 3.80-4.50 x 2.30-2.80 x 1.85-2.45 mm, maxima",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 48.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_V": {
+   "min": 53.3,
+   "max": 58.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "48 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_V": {
+   "max": 77.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_at_A": {
+   "typ": 5.2,
+   "cond": "rated peak pulse current",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ipp_A": {
+   "max": 5.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ppk_W": {
+   "min": 400.0,
+   "cond": "10/1000 us pulse, 25 C; the sheet prints it as the minimum",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "pd_W": {
+   "max": 3.3,
+   "cond": "steady state, TA 50 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 30.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "ifsm_A": {
+   "max": 40.0,
+   "cond": "8.3 ms half sine wave on rated load; the sheet's Figure 6 is for unidirectional types only",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "feature statement on page 1, no test conditions printed",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "feature statement on page 1, no test conditions printed",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "cj_pF": {
+   "typ": 306.0,
+   "method": "digitized",
+   "uncertainty": "about 15 %: line ends read from the PDF vectors, logarithmic axes calibrated on the decades",
+   "cond": "0 V, 1 MHz, 50 mV peak to peak, 25 C, typical of the series at this breakdown voltage",
+   "src": "ds",
+   "loc": "p. 3 Figure 4, the unidirectional line at the middle of VBR"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     58.9
+    ],
+    [
+     5.2,
+     77.4
+    ]
+   ],
+   "cond": "maxima: VBR at its test current, VC at the rated peak pulse current (10/1000 us pulse)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     306.0
+    ],
+    [
+     48.0,
+     64.9
+    ]
+   ],
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4, the unidirectional line at the middle of VBR",
+   "cond": "typical, 1 MHz, 25 C; two points: 0 V, and \"VR\", taken as the stand-off voltage: the sheet does not define it",
+   "uncertainty": "about 15 %: line ends read from the PDF vectors, logarithmic axes calibrated on the decades; at VR the lines for one and both ways cross and cannot be told apart: the middle is taken, 2 % from either"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_jl_K_W",
+    "theta_ja_K_W"
+   ],
+   "says": "pd_W: the sheet is inconsistent: 3.3 W at an ambient temperature of 50 C needs 30 K/W to stay at 150 C, but theta_ja_K_W is 120; theta_jl_K_W is 30, so the rating holds with the leads at 50 C.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

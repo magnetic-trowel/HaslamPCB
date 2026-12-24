@@ -135,8 +135,8 @@ From `haslam/src`:
 | `python -m haslam.parts index` | the [index page](parts-index.md) |
 | `python -m haslam.parts.regulator MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` | operating point: output limits, dropout, ground current, loss, junction temperature |
 | `python -m haslam.parts.charger MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` | charge current, phase, what limits it, loss, junction temperature; no input-current limit or system load |
-| `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS fitted to the typical curve, else to the table maxima |
-| `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit, each assumption a comment |
+| `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS from a typical curve that shows it, else a printed typical value, else the table maxima (never above them); the basis and any scaling of a curve are printed; a missing fact is named |
+| `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit (leakage at VRWM, VBR and clamping points as printed; some parts need ngspice's pwl source), each assumption a comment |
 
 From Python: `library.load(path)`, `library.records()`, `library.interpolate(record, curve, x, logx=False, logy=False)` (never extrapolates), `regulator.psrr_dB(record, f)`, `charger.charge(record, cell, mah, rprog)`.
 

@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTVS7V0S1UR,115",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PTVS7V0S1UR,115: 7.0 V 400 W unidirectional TVS diode in SOD123W; stand-off 7 V, clamps at 12 V max at 33.3 A (10/1000 us pulse).",
+ "family": "Nexperia PTVSxS1UR, 400 W unidirectional transient voltage suppressor",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/870f5dbb701241a623a46574e09d3413.pdf?productCode=C478011",
+   "revision": "PTVSxS1UR series, Rev. 3, 10 January 2011",
+   "retrieved": "2026-12-24",
+   "sha256": "09923aed7cdbad3f588a5d3069416b8d8af4b55356d9dbe99602248b005c60ed"
+  }
+ ],
+ "package": {
+  "name": "SOD123W (Nexperia)",
+  "body_mm": [
+   2.6,
+   1.7,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.4,
+    0,
+    1.2,
+    1.2
+   ]
+  ],
+  "loc": "p. 8 Fig. 6 reflow footprint: solder lands 1.2 x 1.2 mm, centres 2.8 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.78,
+   "typ": 8.2,
+   "max": 8.6,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 3.0,
+   "max": 100.0,
+   "cond": "7.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 33.3,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 50.0,
+   "cond": "8.3 ms half sine",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 220.0,
+   "cond": "FR4, single-sided copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jsp_K_W": {
+   "max": 18.0,
+   "cond": "to the solder point",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "10/1000 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 33.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     8.2
+    ],
+    [
+     33.3,
+     12.0
+    ]
+   ],
+   "cond": "10/1000 us pulse, maximum; the first point is the typical breakdown voltage",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

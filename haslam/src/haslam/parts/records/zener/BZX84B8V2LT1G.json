@@ -1,0 +1,401 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84B8V2LT1G",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84B8V2LT1G: 8.2 V, 8.04 to 8.36 V, 250 mW Zener diode, SOT-23, at most 15 ohm at 5 mA.",
+ "family": "onsemi BZX84 series, Zener voltage regulator diode, 250 mW SOT-23",
+ "variants": [
+  {
+   "mpn": "BZX84B8V2LT1G",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9acbfbe7a0574aba9cc030127a4780a4.pdf?productCode=C154784",
+   "revision": "BZX84C2V4LT1/D, October 2016, Rev. 22",
+   "retrieved": "2026-12-24",
+   "sha256": "5a1a409db1310273c9da9bd2f8ed6f8b3a803991dbc2e60ef06898faba2695fc",
+   "note": "copy of the maker's sheet kept by LCSC under C154784"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.onsemi.com/download/models/lib/bzx84b8v2lt1.lib",
+   "revision": "Dec 11, 03",
+   "retrieved": "2026-12-24",
+   "sha256": "03906c335282fec5ddc9e4243827e02048cf266282cc6811a79803c94699fe52"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 8.04,
+   "typ": 8.2,
+   "max": 8.36,
+   "cond": "5 mA, pulse test, 25 C (note 3)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 15.0,
+   "cond": "5 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.7,
+   "cond": "VR 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 5.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 3.2,
+   "max": 6.2,
+   "cond": "at 5 mA (limits); typical read from the figure for -55 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 figure 1 of the page (typ), p. 4 electrical characteristics (min, max)",
+   "typ": 4.78,
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 95.8,
+   "cond": "VR 0 V, 1 MHz, typical; the table gives 135 max",
+   "loc": "p. 6 figure 1 of the page (typ), p. 4 electrical characteristics (max)",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis",
+   "max": 135.0
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "FR-5 board 25 C; derate 2.0 mW/K above (300 mW on alumina)",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "FR-5 board; 417 K/W on alumina",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "model_vz_V": {
+   "typ": 8.1896,
+   "cond": "5 mA, 25 C",
+   "src": "model",
+   "loc": ".SUBCKT bzx84b8v2lt1",
+   "method": "model"
+  },
+  "model_cj_pF": {
+   "typ": 65.0,
+   "cond": "VR 0 V, element value CJO",
+   "src": "model",
+   "loc": ".SUBCKT bzx84b8v2lt1",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     14.2
+    ],
+    [
+     5,
+     5.71
+    ],
+    [
+     20,
+     2.75
+    ]
+   ],
+   "cond": "25 C, 1 kHz, typical, read at this nominal voltage",
+   "loc": "p. 5 figure 3 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     8.1669
+    ],
+    [
+     1.5,
+     8.1732
+    ],
+    [
+     2,
+     8.1784
+    ],
+    [
+     3,
+     8.1869
+    ],
+    [
+     5.0,
+     8.2
+    ],
+    [
+     7,
+     8.2104
+    ],
+    [
+     10,
+     8.2234
+    ],
+    [
+     15,
+     8.2411
+    ],
+    [
+     20,
+     8.2559
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 5 figure 3 of the page and p. 4 electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 5 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     95.8
+    ],
+    [
+     1.0,
+     68.7
+    ],
+    [
+     4.1,
+     48.9
+    ]
+   ],
+   "cond": "25 C, 1 MHz, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 6 figure 1 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     1.5,
+     0.684
+    ],
+    [
+     2,
+     0.6931
+    ],
+    [
+     3,
+     0.7055
+    ],
+    [
+     5,
+     0.7225
+    ],
+    [
+     7,
+     0.735
+    ],
+    [
+     10,
+     0.7505
+    ],
+    [
+     20,
+     0.788
+    ],
+    [
+     30,
+     0.8111
+    ],
+    [
+     50,
+     0.8421
+    ],
+    [
+     70,
+     0.865
+    ],
+    [
+     100,
+     0.8953
+    ],
+    [
+     200,
+     0.9913
+    ],
+    [
+     300,
+     1.061
+    ]
+   ],
+   "cond": "25 C, typical, drawn for the 75 V part of the MMBZ52xxB series",
+   "loc": "p. 5 figure 4 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vz_vs_iz_model": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     0.01,
+     8.0718
+    ],
+    [
+     0.1,
+     8.1067
+    ],
+    [
+     0.5,
+     8.1327
+    ],
+    [
+     1.0,
+     8.1456
+    ],
+    [
+     2.0,
+     8.1609
+    ],
+    [
+     5.0,
+     8.1896
+    ],
+    [
+     10.0,
+     8.2249
+    ],
+    [
+     20.0,
+     8.2853
+    ]
+   ],
+   "cond": "25 C, the maker's subcircuit",
+   "method": "model",
+   "src": "model",
+   "loc": ".SUBCKT bzx84b8v2lt1 run in ngspice"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (TO-236, onsemi CASE 318-08)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.11
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "no connection",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 7 case 318-08 outline, maxima; soldering footprint of the same page: pads 0.90 x 0.80 mm, 2.90 mm over both rows (rows 2.00 mm apart), pitch 0.95 mm to the centre line. Origin at the pattern centre, y down, the drawing turned a quarter turn"
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/bzx84b8v2lt1.lib",
+   "note": "PSpice subcircuit bzx84b8v2lt1 (pins anode, cathode), generated by MODPEX and under its licence; breakdown voltage in vz_vs_iz_model. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "zzk_ohm",
+   "reason": "the table of the tight-tolerance types gives the impedance at one current only"
+  },
+  {
+   "key": "zzk_at_mA",
+   "reason": "the table of the tight-tolerance types gives the impedance at one current only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "cj_pF",
+    "model_cj_pF"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "cj_pF: the data sheet gives typ 95.8/max 135 (VR 0 V, 1 MHz, typical; the table gives 135 max; p. 6 figure 1 of the page (typ), p. 4 electrical characteristics (max)), the maker's model typ 65 (VR 0 V, element value CJO)."
+  }
+ ]
+}

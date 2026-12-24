@@ -220,6 +220,69 @@
    "src": "ds",
    "loc": "p. 5 figure",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     6.37
+    ],
+    [
+     0.25,
+     6.31
+    ],
+    [
+     0.5,
+     6.11
+    ],
+    [
+     1.0,
+     5.67
+    ],
+    [
+     1.5,
+     5.4
+    ],
+    [
+     2.5,
+     5.01
+    ],
+    [
+     4.0,
+     4.63
+    ],
+    [
+     6.0,
+     4.3
+    ],
+    [
+     9.0,
+     3.97
+    ],
+    [
+     12.0,
+     3.75
+    ],
+    [
+     16.0,
+     3.54
+    ],
+    [
+     20.0,
+     3.39
+    ],
+    [
+     23.4,
+     3.28
+    ]
+   ],
+   "cond": "line to pin 3, pin 3 at the lower voltage, typical; within 3 % of it the other way round",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axis from the grid lines, about 1 % of full scale"
   }
  },
  "models": [],
@@ -229,16 +292,22 @@
    "reason": "No pulse power rating."
   },
   {
-   "key": "cj_vs_vr",
-   "reason": "Fig. 4 draws it; not taken over."
-  },
-  {
    "key": "stock",
    "reason": "No distributor listing looked up."
   },
   {
    "key": "spice_model",
    "reason": "None found."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_vs_vr"
+   ],
+   "says": "p. 4 Fig. 4: the voltage axis contradicts itself. Its ends are -24 and 24 V and its six divisions are equal, 8 V each, but the grid lines at -8 and 8 V are labelled -12 and 12. The curve has 4.07 pF at the line labelled 12 V, and 3.75 pF at 12 V if the axis is linear between its ends.",
+   "used": "the axis linear from -24 to 24 V, the two labels -12 and 12 ignored; the stored voltages would differ if they were right."
   }
  ],
  "notes": [

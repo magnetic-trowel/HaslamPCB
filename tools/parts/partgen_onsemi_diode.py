@@ -829,6 +829,33 @@ cj_10V_pF|4|/88/|1|VR 10 V, 1 MHz
 trr_ns|4|/9/|1|IF 0.5 A, IR 0.5 A, measured at 0.1 A""",at={'Fig. 4. Forward current as a function of forward voltage':2,'Fig. 5. Reverse current as a function of reverse voltage':3,'Fig. 6. Diode capacitance as a function of reverse voltage':4},
   vf=(5,'Fig. 4. Forward current as a function of forward voltage',[175,150,125,85,25,-40],1,(lin(0,1),powers(1e-4,10))),ir=(5,'Fig. 5. Reverse current as a function of reverse voltage',[-40,25,85,125,150,175],1e6,(lin(0,60),powers(1e-12,1e-2))),
   cj=(5,'Fig. 6. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what='60 V 2 A low-leakage Schottky diode in SOD-123W'),
+'PMEG10010ELR':dict(maker='Nexperia',file='C179426',revision='PMEG10010ELR, 1 January 2023',ambient='Tamb',
+  package=two('SOD123W (CFP3, Nexperia)',[2.6,1.7,1.0],2.8,1.2,1.2,'p. 10 Fig. 17 "Reflow soldering footprint for CFP3": solder lands 1.2 x 1.2 mm, 2.8 mm between their centres; p. 2 body, nominal'),
+  rows="""vrrm_V|2|//100|1|reverse voltage, 25 C; the sheet gives no separate repetitive rating
+if_avg_A|2|//1|1|20 kHz square wave, duty 0.5, solder point up to 170 C (ceramic board, ambient up to 135 C)
+if_dc_A|2|//1.4|1|DC, solder point at 165 C
+ifsm_A|2|//50|1|8.3 ms half sine, Tj 25 C before
+pd_W|2|//680|0.001|Tamb 25 C, standard footprint; 1.15 W with 1 cm2 cathode pad
+tj_max_C|2|//175|1|junction
+theta_K_W|3|//18|1|junction to solder point
+theta_ja_K_W|3|//130|1|junction to ambient, 1 cm2 cathode pad
+theta_ja_min_pad_K_W|3|//220|1|junction to ambient, standard footprint
+v_br_V|5|100//|1|IR 1 mA, 25 C
+vf_V|5|/710/770|0.001|IF 1 A, 25 C
+vf_0A7_V|5|/675/740|0.001|IF 0.7 A, 25 C
+vf_0A5_V|5|/640/710|0.001|IF 0.5 A, 25 C
+vf_100mA_V|5|/505/565|0.001|IF 0.1 A, 25 C
+vf_125C_V|5|/575/680|0.001|IF 1 A, 125 C
+ir_uA|5|/40/150|0.001|VR 100 V, 25 C
+ir_60V_uA|5|/12/|0.001|VR 60 V, 25 C
+ir_10V_uA|5|/4/|0.001|VR 10 V, 25 C
+ir_125C_uA|5|/70/500|1|VR 100 V, 125 C (printed in uA, the 25 C rows in nA)
+cj_pF|5|/70/|1|VR 1 V, 1 MHz
+cj_4V_pF|5|/42/|1|VR 4 V, 1 MHz
+cj_10V_pF|5|/28/|1|VR 10 V, 1 MHz
+trr_ns|5|/3.7/|1|IF 0.5 A, IR 1 A, measured at 0.25 A""",at={'Fig. 4. Forward current as a function of forward voltage':1,'Fig. 5. Reverse current as a function of reverse voltage':2,'Fig. 6. Diode capacitance as a function of reverse voltage':3},
+  vf=(6,'Fig. 4. Forward current as a function of forward voltage',[175,150,125,85,25,-40],1,(lin(0,1.2),powers(1e-4,10))),ir=(6,'Fig. 5. Reverse current as a function of reverse voltage',[-40,25,85,125,150,175],1e6,(lin(0,100),powers(1e-11,1e-2))),
+  cj=(6,'Fig. 6. Diode capacitance as a function of reverse voltage',None),fit=(.1,1),family='Nexperia PMEG10010ELR, Schottky barrier rectifier (planar, integrated guard ring, clip-bonded), low leakage',what='100 V 1 A low-leakage Schottky diode in SOD-123W'),
 'B0520LW-7-F':dict(maker='Diodes Incorporated',file='C155367',revision='DS30051 Rev. 18 - 2, October 2022',ambient='TA',
   package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.90, Y 0.95, X1 4.05 over both; body typical'),
   rows="""vrrm_V|2|//20|1|repetitive peak, working peak and DC blocking
@@ -882,6 +909,24 @@ cj_pF|1|/{cj}/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2
   notes=['The forward figure draws 25 C only.'],
   what=f'{v} V 3 A Schottky diode in SMA') for n,v,a,b,c,cj,place in (('2',20,'0.55','0.5','5',250,0),('3',30,'0.55','0.5','5',250,0),('5',50,'0.70','0.5','5',180,0),('6',60,'0.70','0.5','5',180,1),
     ('8',80,'0.85','0.3','3.0',180,2),('10',100,'0.85','0.3','3.0',180,2),('150',150,'0.85','0.3','3.0',180,3),('200',200,'0.95','0.3','3.0',180,3))},
+**{f'SS3{n}C':dict(maker='MDD (Microdiode)',file='C13763',revision='SS32C THRU SS3200C, Rev:2025A4',
+  package=dict(name='SMC (DO-214AB, MDD)',body_mm=[7.1,6.25,2.65],loc='p. 1 outline: body 6.50-7.10 x 5.60-6.25 x 2.00-2.65 mm, maxima; the sheet gives no land pattern',note='Cathode band at pin 1.'),
+  rows=f"""vrrm_V|1|//{v}|1|repetitive peak and DC blocking
+if_avg_A|1|//3.0|1|average forward rectified; Fig. 1 holds 3.0 A to a case temperature of 100 C
+ifsm_A|1|//80|1|8.3 ms half sine on rated load
+theta_K_W|1|/50/|1|junction to ambient, 5.0 x 5.0 cm copper pads; no junction-to-lead value
+theta_ja_K_W|1|/50/|1|junction to ambient, 5.0 x 5.0 cm copper pads
+tj_max_C|1|-55//150|1|operating
+vf_V|1|//{a}|1|IF 3.0 A, 25 C
+ir_uA|1|//{b}|1000|VR {v} V, 25 C
+ir_100C_uA|1|//{c}|1000|VR {v} V, 100 C
+cj_pF|1|/{cj}/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2,'Fig.2 Typical Reverse Characteristics':1,'Fig.4 Typical Junction Capacitance':3},
+  how={k:dict(dashes=True) for k in ('Fig.3 Typical Forward Characteristic','Fig.2 Typical Reverse Characteristics','Fig.4 Typical Junction Capacitance')},
+  vf=(2,'Fig.3 Typical Forward Characteristic',[25 if k==place else None for k in range(4)],1,None),ir=(2,'Fig.2 Typical Reverse Characteristics',[None,25,None,75,None,100] if v<80 else [25,None,75,None,100,None],1,(lin(0,100),powers(1,1e4))),percent=True,
+  cj=(2,'Fig.4 Typical Junction Capacitance',None),cj_place=1 if v<=60 else 0,fit=(.3,3),
+  notes=['The forward figure draws 25 C only, in four groups: SS32C/SS34C, SS36C, SS38C/SS310C and SS3150C/SS3200C. Its legend does not name SS35C, which has no record.','The table cells are merged: VF 0.55 V covers SS32C to SS34C, 0.70 V SS35C and SS36C, 0.85 V SS38C and SS310C, 0.95 V SS3150C and SS3200C; leakage and capacitance split between SS36C and SS38C. The SMA sheet (SS32 to SS3200) groups the high voltages differently.'],
+  family='MDD SS32C to SS3200C, Schottky barrier rectifier (metal silicon junction, majority carrier)',what=f'{v} V 3 A Schottky diode in SMC') for n,v,a,b,c,cj,place in (('2',20,'0.55','0.5','5.0',450,0),('3',30,'0.55','0.5','5.0',450,0),('4',40,'0.55','0.5','5.0',450,0),('6',60,'0.70','0.5','5.0',450,1),
+    ('8',80,'0.85','0.3','3.0',350,2),('10',100,'0.85','0.3','3.0',350,2),('150',150,'0.95','0.3','3.0',350,3),('200',200,'0.95','0.3','3.0',350,3))},
 '1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.145],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles',note='The sheet gives no land pattern. The cathode is at the band.'),
   rows="""vrrm_V|1|//75|1|repetitive peak and DC blocking
 if_avg_A|1|//250|0.001|average rectified
@@ -1143,7 +1188,7 @@ def record(mpn,cache):
         f"CJ {p['cj_pF'].get('typ',p['cj_pF'].get('max')):g} pF, {'maker SPICE model evaluated' if models else 'no SPICE model'}.")
     package = {**{k:v for k,v in col.get('package',f['package']).items() if v is not None},'src':'ds'}
     return dict(schema='haslam.part/1',mpn=mpn,manufacturer=maker,**{'class':'diode'},status='research record',summary=summary,
-        family=maker+' '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
+        family=f.get('family') or maker+' '+(', '.join(f['parts']) if 'parts' in f else mpn),variants=[],sources=sources,package=package,params=p,curves=C,models=models,gaps=gaps,notes=f.get('notes',[])+notes)
 
 
 def join(curves):

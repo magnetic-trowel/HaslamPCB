@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The subcircuits of protection.py against the records they are built from, in ngspice."""
 import copy
+import math
 import os
 import re
 import shutil
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
-from haslam.parts import protection
+from haslam.parts import protection,spicediode
 
 NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice')
 RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'protection').glob('*.json'))]
@@ -34,7 +35,47 @@ def bench(record,body,control):
     nodes = ['0' if p=='p'+ref else p for p in ports[2].split()]
     # board joins nothing: every other pin hangs on 1 Gohm
     hang = [f'Rh{n} {n} 0 1g' for n in nodes if n!='0']
-    return spice('\n'.join(['t',text,'X1 '+' '.join(nodes)+' '+ports[1],*hang,*body,'.options temp=25 tnom=25 gmin=1e-15','.control',*control,'.endc','.end','']))
+    return spice('\n'.join(['t',text,'X1 '+' '.join(nodes)+' '+ports[1],*hang,*body,'.options temp=25 tnom=25','.control',*control,'.endc','.end','']))
+
+
+# Parts that the model misses by more than 3 % at the last point of the capacitance curve. RISING: the capacitance rises
+# with the voltage, a junction's falls.
+RISING = {'TPD4E02B04DQAR','TPD1E0B04DPLR','TPD1E0B04DPYR','TPD2E009DRTR','TPD2E009DBZR','TPD2EUSB30DRTR','TPD2EUSB30ADRTR','TPD4EUSB30DQAR','ESD7004MUTAG',
+    'ESD204DQAR','ESD224DQAR','ESD2CANFD24DBZR','ESD321DPYR','ESD321DYAR','ESD351DPYR','ESD751DYAR','ESDS302DBVR','ESDS304DBVR','ESDS311DYFR','ESDS312DBVR','ESDS314DBVR','TSD03DYFR'}
+
+
+def capacitance(jobs):
+    """pF of the first line of each (record, volts, ...) at 1 MHz, all in one netlist."""
+    text,known = ['t'],set()
+    for k,(r,v,*_) in enumerate(jobs):
+        sub = protection.subckt(r)[0]
+        name,ports = re.search(r'\.subckt (\S+) (.*)',sub).groups()
+        if name not in known:
+            known.add(name)
+            text.append(sub)
+        nodes = ['0' if p=='p'+r['topology']['reference'] else f'{p}_{k}' for p in ports.split()]
+        text += [f'X{k} '+' '.join(nodes)+' '+name,*(f'Rh{k}{n} {n} 0 1g' for n in nodes if n!='0'),f"V{k} p{r['topology']['lines'][0]}_{k} 0 dc {v} ac 1"]
+    out = spice('\n'.join([*text,'.options temp=25 tnom=25','.control','ac lin 1 1e6 1e6',*(f'print imag(i(v{k}))' for k in range(len(jobs))),'.endc','.end','']))
+    return [-float(x)/(2e6*math.pi)*1e12 for x in re.findall(r'^imag\(i\(v\d+\)\) = (\S+)',out,re.M)]
+
+
+# Parts whose clamping curve begins below the breakdown voltage because they snap back: the model follows it from the first point above
+SNAPBACK = {'PUSB3F96X':10,'TPD2E001DRLR':10,'AOZ8846DT-05':8,'PUSB3FR4Z':14,'DT1042-04SO-7':6}
+K1 = math.exp(-(1.1/2)*(1.8*2/1.1)**(1/1.8))            # IEC 61000-4-2, the normalising constants of its current waveform
+K2 = math.exp(-(12/37)*(1.8*37/12)**(1/1.8))
+
+
+def copies(record,drives,control):
+    """What ngspice prints for one netlist with a copy of the part per drive (pin, source line with @ for its number); its node is n@.
+
+    The other pins hang on 1 Tohm: several on one line would leak more than some parts through 1 Gohm."""
+    sub = protection.subckt(record)[0]
+    name,ports = re.search(r'\.subckt (\S+) (.*)',sub).groups()
+    text,ref = ['t',sub],record['topology']['reference']
+    for k,(pin,source) in enumerate(drives):
+        nodes = ['0' if p=='p'+ref else f'n{k}' if p=='p'+pin else f'{p}_{k}' for p in ports.split()]
+        text += [f'X{k} '+' '.join(nodes)+' '+name,*(f'Rh{k}{n} {n} 0 1t' for n in nodes if '_' in n),source.replace('@',str(k))]
+    return spice('\n'.join([*text,'.options temp=25 tnom=25','.control',*control,'.endc','.end','']))
 
 
 class Topology(unittest.TestCase):
@@ -67,12 +108,25 @@ class Topology(unittest.TestCase):
         for a in assumed:
             self.assertIn('* assumed: '+a,text)
 
+    def test_an_unpublished_capacitance_is_named(self):
+        without = [r for r in CLAMPED if 'cj_pF' not in r['params'] and 'cj_vs_vr' not in r['curves']]
+        self.assertGreaterEqual(sum(r['mpn'].startswith('PTVS') for r in without),66)
+        for r in CLAMPED:
+            self.assertEqual(any('no capacitance: the record has none' in a for a in protection.subckt(r)[1]),r in without,r['mpn'])
+
+    def test_forward_voltage_of_a_model_card_above_5_V(self):
+        # RCLAMP0504S: five times the resistance of the card and the junction's logarithm
+        card = {'d':{'is':1.53e-16,'n':1.1,'rs':.951}}
+        for amps in (1,10,100):
+            vt = (27+273.15)/11604.518
+            self.assertAlmostEqual(spicediode.forward(card,amps,27),.951*amps+1.1*vt*math.log(amps/1.53e-16),places=3)
+
 
 @unittest.skipUnless(NGSPICE,'needs ngspice (set NGSPICE)')
 class Ngspice(unittest.TestCase):
     def test_clamping_voltage(self):
         for r in CLAMPED:
-            pts = r['curves']['vclamp_vs_ipp']['points']
+            pts = [q for q in r['curves']['vclamp_vs_ipp']['points'] if q[0]>=SNAPBACK.get(r['mpn'],0)]
             line = 'p'+r['topology']['lines'][-1]
             for i,v in (pts[0],pts[-1]):
                 out = bench(r,[f'I1 0 {line} {i}'],['op',f'print v({line})'])
@@ -108,21 +162,104 @@ class Ngspice(unittest.TestCase):
         got = float(re.search(r'v\(\w+\) = (\S+)',bench(r,['I1 0 p6 5'],['op','print v(p6)']))[1])
         self.assertLess(abs(got/17-1),.015)
 
+    def test_leakage_and_breakdown_are_those_of_the_table(self):
+        """At VRWM no more than the largest printed leakage; at the VBR limits, 0.1 % beyond, no more and no less than the test current.
+
+        A voltage is applied, because ngspice ends an operating point of a driven current within 0.1 % of a volt per volt."""
+        compared = 0
+        for r in CLAMPED:
+            p,top = r['params'],r['topology']
+            two = top['elements'][0][0]=='bidirectional'
+            pin = protection.supply_pin(r) or top['lines'][0]
+            negative = r['curves'].get('vclamp_negative_vs_ipp')
+            ir = p.get('ir_uA',{})              # ESD204DQAR: none in the table
+            leak = ir.get('max',ir.get('typ',math.inf))*1e-6
+            amps = p.get('vbr_at_mA',{}).get('typ')
+            # a leakage limit and a breakdown voltage of a part with two different ways hold for the positive one
+            checks = [(top.get('supply',pin),s*p['vrwm_V']['max'],0,leak) for s in ((1,-1) if two and not negative else (1,))]
+            for s in ((1,-1) if two and not negative else (1,)) if amps else ():
+                checks += [(pin,s*p['vbr_V']['min']*.999,0,amps*1e-3)] if 'min' in p['vbr_V'] else []
+                checks += [(pin,s*p['vbr_V']['max']*1.001,amps*1e-3,math.inf)] if 'max' in p['vbr_V'] else []
+            out = copies(r,[(pin,f'V@ n@ 0 {v}') for pin,v,_,_ in checks],['op',*(f'print i(v{k})' for k in range(len(checks)))])
+            got = [abs(float(x)) for x in re.findall(r'^i\(v\d+\) = (\S+)',out,re.M)]
+            self.assertEqual(len(got),len(checks),r['mpn'])
+            for i,(_,v,low,high) in zip(got,checks):
+                compared += 1
+                self.assertTrue(low<=i<=high,f"{r['mpn']}: {i:g} A at {v:g} V, the table allows {low:g} to {high:g} A")
+        self.assertGreater(compared,2000)
+
+    def test_every_clamping_point_of_the_parts_with_a_table(self):
+        some = {r['mpn']:r for r in CLAMPED if ' V=pwl(' in protection.subckt(r)[0]}
+        self.assertEqual(len(some),63)
+        self.assertLess(set(SNAPBACK),set(some))
+        for mpn,r in some.items():
+            points = [q for q in r['curves']['vclamp_vs_ipp']['points'] if q[0]>=SNAPBACK.get(mpn,0) and q[0]>0]
+            for sign in (1,-1) if r['topology']['elements'][0][0]=='bidirectional' else (1,):
+                out = copies(r,[(r['topology']['lines'][0],f'I@ 0 n@ {sign*i}') for i,_ in points],['op',*(f'print v(n{k})' for k in range(len(points)))])
+                got = [float(x)*sign for x in re.findall(r'^v\(n\d+\) = (\S+)',out,re.M)]
+                self.assertEqual(len(got),len(points),mpn)
+                for v,(i,want) in zip(got,points):
+                    # the voltage of ESD321 still falls from 0.5 to 1 A, a last piece of its snapback; the table only rises
+                    self.assertLess(abs(v/want-1),.02 if mpn.startswith('ESD321') else .015,f'{mpn} at {i} A: {v} V, record {want} V')
+            self.assertEqual('snaps back' in ' '.join(protection.subckt(r)[1]),mpn in SNAPBACK)
+
+    def test_the_middle_of_a_clamping_curve_is_followed_or_its_error_stated(self):
+        for r in CLAMPED:
+            points = [q for q in r['curves']['vclamp_vs_ipp']['points'] if q[0]>=SNAPBACK.get(r['mpn'],0) and q[0]>0]
+            if len(points)<3:
+                continue
+            out = copies(r,[(r['topology']['lines'][0],f'I@ 0 n@ {i}') for i,_ in points],['op',*(f'print v(n{k})' for k in range(len(points)))])
+            got = [float(x) for x in re.findall(r'^v\(n\d+\) = (\S+)',out,re.M)]
+            self.assertEqual(len(got),len(points),r['mpn'])
+            off = max(abs(v/want-1) for v,(_,want) in zip(got,points))
+            stated = any(a.startswith('clamping voltage: ') for a in protection.subckt(r)[1])
+            self.assertTrue(stated or off<.032,f"{r['mpn']}: {off:.3f}")
+            self.assertLess(off,.05,r['mpn'])
+
+    def test_surge_and_discharge_converge(self):
+        """8/20 us at the rated current, and the contact discharge of IEC 61000-4-2, both polarities."""
+        for r in CLAMPED:
+            p,line = r['params'],r['topology']['lines'][0]
+            points = r['curves']['vclamp_vs_ipp']['points']
+            peak = p['ipp_A'].get('max',p['ipp_A'].get('typ')) if 'ipp_A' in p else points[-1][0]
+            kv = p.get('esd_contact_kV',{})
+            kv = kv.get('max',kv.get('typ',kv.get('min',8.)))
+            rise = lambda tau:f'((time/{tau})**1.8/(1+(time/{tau})**1.8))'
+            surge = f'{peak}*0.01243*(time*1e6)**3*exp(-time/3.911u)'
+            strike = f'{kv/4}*(16.6/{K1}*{rise("1.1n")}*exp(-time/2n)+9.3/{K2}*{rise("12n")}*exp(-time/37n))'
+            for wave,step,stop in ((surge,'50n',60e-6),(strike,'0.2n',300e-9)):
+                out = copies(r,[(line,f'B@ 0 n@ I={s}({wave})') for s in '+-'],[f'tran {step} {stop:g}','let last=time[length(time)-1]','print last','print vecmax(v(n0))','print vecmin(v(n1))'])
+                got = [float(x) for x in re.findall(r'^\S+ = (\S+)',out,re.M)]
+                self.assertEqual(len(got),3,f"{r['mpn']}: {out[-400:]}")
+                self.assertAlmostEqual(got[0]/stop,1,places=3,msg=r['mpn'])
+                self.assertTrue(all(math.isfinite(x) for x in got),r['mpn'])
+                if step=='50n' and math.isclose(peak,points[-1][0]):
+                    self.assertAlmostEqual(got[1]/points[-1][1],1,delta=.02,msg=r['mpn'])
+
     def test_line_capacitance(self):
+        """Both ends of the capacitance curve, or the table value, with ngspice's default options: each part alone and all in one netlist."""
+        jobs = []
         for r in CLAMPED:
             p = r['params'].get('cj_pF')
-            if not p:
-                continue
-            at = p and r['params'].get('cj_at_V',{}).get('typ',0.)
-            want = p.get('typ',p.get('max'))
-            curve = r['curves'].get('cj_vs_vr')
-            if curve and curve['points'][0][0]<=0 and 'steering' not in {e[0] for e in r['topology']['elements']}:
-                at,want = next(q for q in curve['points'] if q[0]>=0)
-            line = 'p'+r['topology']['lines'][0]
-            f = 1e6
-            out = bench(r,[f'V1 {line} 0 dc {at} ac 1'],[f'ac lin 1 {f} {f}','let q = -im(v1#branch)','print q'])
-            c = float(re.search(r'q = (\S+)',out)[1])/(2*3.141592653589793*f)*1e12
-            self.assertLess(abs(c/want-1),.03,f"{r['mpn']}: {c} pF, record {want} pF at {at} V")
+            curve = protection.capacitance_points(r)
+            if curve and 'steering' not in {e[0] for e in r['topology']['elements']}:
+                jobs += [(r,*curve[0]),(r,*curve[-1])]
+            elif p:
+                jobs.append((r,r['params'].get('cj_at_V',{}).get('typ',0.),p.get('typ',p.get('max'))))
+        self.assertGreater(len(jobs),700)
+        together = capacitance(jobs)
+        alone = [capacitance([j])[0] for j in jobs]
+        for how,got in (('alone',alone),('together',together)):
+            self.assertEqual(len(got),len(jobs))
+            out = {}
+            for (r,v,want),c in zip(jobs,got):
+                if not abs(c/want-1)<.03:
+                    out[r['mpn']] = f'{c/want-1:+.3f} at {v:g} V'
+            self.assertEqual(set(out),RISING,f'{how}: {out}')
+        for r in CLAMPED:           # and the subcircuit says so
+            said = ' '.join(protection.subckt(r)[1])
+            if r['mpn'] in RISING:
+                self.assertIn('capacitance constant: ',said,r['mpn'])
 
 
 if __name__=='__main__':

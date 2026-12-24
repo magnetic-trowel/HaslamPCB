@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD451DPYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD451DPYR: one-line 0.5 pF bidirectional ESD protector in 0402; stand-off 5.5 V, clamps at 11.5 V typical at 16 A (100 ns transmission line pulse), 0.5 pF.",
+ "family": "TI ESD451, bidirectional snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd451.pdf",
+   "revision": "SLVSH27B, April 2023, revised December 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "2661905fe64605e1bbcf49452031472b44d10faa3bb367cb268c05d348fa11ad"
+  }
+ ],
+ "package": {
+  "name": "X1SON-2 (DPY0002A)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.5
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DPY0002A: pads 0.3 x 0.5 mm, centres 0.7 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "leakage below 100 nA, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.05,
+   "cond": "5.5 V, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.24,
+   "cond": "I/O to GND, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.24,
+   "cond": "GND to I/O, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 10.0,
+   "cond": "6 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 57.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 305.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 8.2,
+   "cond": "1 A, 100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 9.2,
+   "cond": "5 A, 100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 11.5,
+   "cond": "100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     8.2
+    ],
+    [
+     5.0,
+     9.2
+    ],
+    [
+     16.0,
+     11.5
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either way, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-55 to 150 C)."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The capacitance figure is of the 0201 package (DPL)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

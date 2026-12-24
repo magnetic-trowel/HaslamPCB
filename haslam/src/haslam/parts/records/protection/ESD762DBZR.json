@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD762DBZR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD762DBZR: two-line 24 V 1.7 pF bidirectional ESD protector for CAN FD in SOT-23; stand-off 24 V, clamps at 38 V typical at 16 A (100 ns transmission line pulse), 1.7 pF.",
+ "family": "TI ESD762, bidirectional snapback ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd762.pdf",
+   "revision": "SLVSGX0D, May 2022, revised April 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "9e2e4acd771f09f6f7d1cc93f3f8d48ff6c11b106f071d23f06993ff06418167"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    2,
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    3,
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "loc": "example board layout DBZ0003A: pads 1.3 x 0.6 mm, 2X 0.95 mm to the centre line, rows 2.1 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.5,
+   "max": 35.5,
+   "cond": "10 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.05,
+   "cond": "24 V, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.57,
+   "cond": "either polarity, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 36.0,
+   "cond": "2.5 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.7,
+   "max": 2.8,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 90.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 325.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 18.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 38.0,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     30.5
+    ],
+    [
+     16.0,
+     38.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure of p. 6 is that of the ESD752, not of this part (ambiguities)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "vclamp_V",
+    "vclamp_vs_ipp",
+    "cj_pF"
+   ],
+   "says": "p. 6: the figures of the SOT-23 part are those of the ESD752, not of the ESD762. The transmission line pulse curves are the drawings of the ESD752 sheet (its p. 7) and read 34.5 V (I/O to GND) and 34.9 V (GND to I/O) at 16 A, where the table of the ESD762 (p. 5) gives 38 V and 0.57 ohm and that of the ESD752 35 V; the surge figure (p. 7 Figure 5-7) shows 5.7 A, the rating of the ESD752, where the ESD762 is rated 2.5 A (p. 4); the capacitance curve reads 3.0 pF at 0 V, where the table gives 1.7 pF typical and 2.8 pF at most and the ESD752 has 3 pF typical.",
+   "used": "The table of the ESD762. No curve of these figures is held."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 30 V once it triggers: do not put it on a line held above 30 V."
+ ]
+}

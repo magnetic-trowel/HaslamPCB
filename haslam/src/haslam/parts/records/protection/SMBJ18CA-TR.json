@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMBJ18CA-TR",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMBJ18CA-TR: 18 V 600 W bidirectional planar TVS diode in SMB; stand-off 18 V, clamps at 29.2 V max at 21.5 A (10/1000 us pulse).",
+ "family": "ST SMBJ Transil, planar-junction TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00449fef8fb04651a51a78f9cf74d83a.pdf?productCode=C133668",
+   "revision": "SMBJ, Doc ID 5616 Rev 10, October 2010",
+   "retrieved": "2026-12-24",
+   "sha256": "9662412d67b9544e88c5fa74e14fedd5c927bef0cee724b882b9cc30a0cf6d86"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), ST outline",
+  "body_mm": [
+   4.6,
+   3.95,
+   2.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.11,
+    0,
+    1.62,
+    2.18
+   ],
+   [
+    2,
+    2.11,
+    0,
+    1.62,
+    2.18
+   ]
+  ],
+  "loc": "p. 7 Figure 13 footprint (IPC 7531): pads 1.62 x 2.18 mm, 2.60 mm between them, 5.84 mm over both; Table 4 body E1 4.05-4.60, D 3.30-3.95, A1 1.90-2.45 mm, maxima",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 20.0,
+   "typ": 21.1,
+   "cond": "1 mA, pulse test tp < 50 ms; the sheet prints minimum and typical, no maximum",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ir_85C_uA": {
+   "max": 1.0,
+   "cond": "18 V, 85 C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 29.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 21.5,
+   "cond": "rated peak pulse current, 10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 21.5,
+   "cond": "10/1000 us pulse; both directions",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 39.3,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 102.0,
+   "cond": "8/20 us pulse; both directions",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "max": 0.328,
+   "cond": "10/1000 us pulse; the table gives no min/typ/max label for RD, it is the value of note 2 for VCLmax = VCL - RD x (IPP - IPPappli)",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "rdyn_8_20us_ohm": {
+   "max": 0.168,
+   "cond": "8/20 us pulse; as rdyn_ohm",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_tempco_pct_C": {
+   "max": 0.092,
+   "cond": "alpha T, VBR and VCL at TJ = value at 25 C x (1 + alpha T x (TJ - 25)); printed in 10^-4 per C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, TJ initial 25 C",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Table 1 Absolute maximum ratings"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to leads",
+   "src": "ds",
+   "loc": "p. 2 Table 2 Thermal resistances"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient, recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Table 2 Thermal resistances"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 level 4, contact discharge, as a rating",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 level 4, air discharge, as a rating",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     22.15
+    ],
+    [
+     21.5,
+     29.2
+    ]
+   ],
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics and its note 2",
+   "cond": "maxima, 10/1000 us pulse: first point VCL - RD x (IPP - I) at the test current of VBR, last point VCL at the rated peak pulse current"
+  },
+  "vclamp_8_20us_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     22.16
+    ],
+    [
+     102.0,
+     39.3
+    ]
+   ],
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics and its note 2",
+   "cond": "maxima, 8/20 us pulse: first point VCL - RD x (IPP - I) at the test current of VBR, last point VCL at the rated peak pulse current"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The maker's site did not answer the automated client. A web search found its TVS simulator and an application note on electro-thermal models, neither read, and no model file for this series."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The table has no capacitance; Figures 6 and 7 draw six labelled types only (5.0, 12, 24, 40, 85, 188 V)."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The table has no capacitance; Figures 6 and 7 draw six labelled types only (5.0, 12, 24, 40, 85, 188 V)."
+  }
+ ],
+ "notes": [
+  "Table 3 lists the A and CA types in one row: the leakage, breakdown and clamping values are printed once for both. Table 5 also names SMBJ43A and SMBJ43CA, which have no row in Table 3: no record.",
+  "Figure 5 (p. 4) draws the maximum clamping voltage of six types over current for both pulses: read from the PDF vectors, it agrees with VCL - RD x (IPP - I) within 1.5 % from 0.1 A up."
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD2ETH1G-TR",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD2ETH1G-TR: two-line 24 V 1.8 pF bidirectional ESD protector for 100BASE-T1 and 1000BASE-T1; stand-off 24 V, clamps at 38.26 V typical at 8 A (100 ns transmission line pulse), 1.8 pF.",
+ "family": "Nexperia PESD2ETH1G-T, bidirectional snapback ESD protection array for automotive Ethernet",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/abba82a9c4beea0ecf2ec42c8f852924.pdf?productCode=C2594873",
+   "revision": "PESD2ETH1G-T, 6 October 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "531fe0cf59f14bbb9ca0fbddc262c1ce7f5c1b042990feb7afa125c7586821fb"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (Nexperia)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.7,
+    0.6
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.7,
+    0.6
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.7,
+    0.6
+   ]
+  ],
+  "loc": "Reflow soldering footprint for SOT23: solder lands 0.7 x 0.6 mm, 1.9 mm apart, rows 2 mm apart; body nominal",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vtrigger_V": {
+   "min": 100.0,
+   "typ": 130.0,
+   "cond": "100 ns TLP",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vhold_V": {
+   "min": 28.0,
+   "cond": "after the snapback, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.1,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.6,
+   "cond": "100 ns TLP, 40 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.3,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vclamp_V": {
+   "typ": 38.26,
+   "cond": "100 ns transmission line pulse, line to CC, typical",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     8,
+     38.26
+    ],
+    [
+     10,
+     39.87
+    ],
+    [
+     12,
+     41.98
+    ],
+    [
+     14,
+     42.99
+    ],
+    [
+     16,
+     43.35
+    ],
+    [
+     18,
+     43.73
+    ],
+    [
+     20,
+     44.38
+    ],
+    [
+     24,
+     46.38
+    ],
+    [
+     28,
+     48.81
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, line to CC, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     3,
+     35.72
+    ],
+    [
+     4,
+     36.37
+    ],
+    [
+     5,
+     37.48
+    ],
+    [
+     6,
+     38.2
+    ],
+    [
+     8,
+     37.95
+    ],
+    [
+     10,
+     39.38
+    ],
+    [
+     12,
+     40.58
+    ],
+    [
+     14,
+     41.6
+    ],
+    [
+     16,
+     42.1
+    ],
+    [
+     18,
+     42.66
+    ],
+    [
+     20,
+     43.7
+    ],
+    [
+     24,
+     45.9
+    ],
+    [
+     28,
+     48.11
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, CC to line, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vbr_V",
+   "reason": "The part snaps back: the sheet gives the trigger voltage (vtrigger_V) and the holding voltage (vhold_V) instead."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "See vbr_V."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The trigger voltage is above 100 V on purpose (automotive Ethernet): the circuit behind must stand it for the first nanoseconds."
+ ]
+}

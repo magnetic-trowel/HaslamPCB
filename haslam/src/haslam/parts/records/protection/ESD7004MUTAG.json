@@ -15,6 +15,14 @@
    "revision": "ESD7004/D, as served December 2026",
    "retrieved": "2026-12-23",
    "sha256": "a6346bb7b1efe7dff5e6690888c0ee1c9f2c229f40a0c54e0708663459c59dba"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.onsemi.com/download/models/lib/esd7004mutag.lib",
+   "revision": "onsemi PSpice library, .SUBCKT esd7004mutag, Jan 18, 12",
+   "retrieved": "2026-12-24",
+   "sha256": "ca17b731f79c06eb2facbb9d608e3a5ca259ac4a12c0f488da4c3e39f400472b"
   }
  ],
  "package": {
@@ -471,9 +479,61 @@
    "src": "ds",
    "loc": "p. 3 figure",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  },
+  "vclamp_vs_ipp_model": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     6.201
+    ],
+    [
+     0.01,
+     6.235
+    ],
+    [
+     0.1,
+     6.317
+    ],
+    [
+     0.5,
+     6.57
+    ],
+    [
+     1,
+     6.868
+    ],
+    [
+     2,
+     7.457
+    ],
+    [
+     5,
+     9.208
+    ],
+    [
+     10,
+     12.12
+    ],
+    [
+     16.0,
+     15.6
+    ]
+   ],
+   "cond": "cathode to anode, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": ".SUBCKT esd7004mutag"
   }
  },
- "models": [],
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/esd7004mutag.lib",
+   "note": ".SUBCKT esd7004mutag (one line: node 7 anode, node 1 cathode); clamping voltage evaluated in vclamp_vs_ipp_model; get the file from the maker. Not committed."
+  }
+ ],
  "gaps": [
   {
    "key": "ipp_A",
@@ -490,13 +550,10 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  },
-  {
-   "key": "spice_model",
-   "reason": "onsemi's model library path returned no file under this part's name."
   }
  ],
  "notes": [
-  "cj_pF: the figure reads 0.327 pF at 0 V, the table 0.4 pF typical. Both are kept."
+  "cj_pF: the figure reads 0.327 pF at 0 V, the table 0.4 pF typical. Both are kept.",
+  "The maker's model clamps at 15.6 V at 16 A, the sheet gives 15.6 V typical (100 ns transmission line pulse). The model has no heating."
  ]
 }
