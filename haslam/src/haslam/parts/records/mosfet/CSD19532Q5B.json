@@ -3526,6 +3526,7 @@
   "Not specified for 4.5-5 V gate drive: the lowest RDS(on) row is VGS 6 V. rds_on_mohm is that 6 V row and qg_nC the 10 V row, so do not multiply the two as if they shared a gate voltage; qg_6V_nC is read from the gate-charge figure.",
   "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
   "The PSpice Cgs is a table capacitor (subcircuit cgs) whose sensing capacitor sits on the drain node, so its current follows dVDS/dt instead of dVGS/dt: about 1.5 nF acts as gate-drain capacitance. The same file structure in TI's CSD19533Q5A, CSD18504Q5A and others uses a plain Cgs capacitor. Do not use the model for gate charge or switching; its on-resistance, threshold and Coss are sound.",
+  "CSD19532Q5B.lib: the reverse capacitance of the model is larger than its output capacitance from 17.73 V on, which no real transistor shows (Coss contains Crss). Use the data sheet capacitances for switching loss.",
   "CSD19532Q5B.lib: the simulated model misses the data sheet typical values: qoss_nC 75.64 against 128 (-41%), qg_nC 105 against 48 (+119%), qg_6V_nC 96.18 against 29.4 (+227%). Both are kept; the solver uses the data sheet."
  ]
 }
