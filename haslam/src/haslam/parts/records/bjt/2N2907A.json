@@ -165,6 +165,18 @@
    "cond": "VCB 50 V",
    "src": "ds",
    "loc": "p. 2 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "max": 50.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 15 mA, VBE(off) printed as -1.5 V, which would be forward bias for a PNP",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "max": 100.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
   }
  },
  "curves": {},
@@ -188,11 +200,11 @@
   },
   {
    "key": "storage_time_ns",
-   "reason": "The sheet gives no switching times."
+   "reason": "The sheet gives the sum only: t_off_ns."
   },
   {
    "key": "fall_time_ns",
-   "reason": "The sheet gives no switching times."
+   "reason": "The sheet gives the sum only: t_off_ns."
   },
   {
    "key": "theta_ja_K_W",

@@ -97,6 +97,22 @@ class PartLib(unittest.TestCase):
         r['gaps'] = []
         self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
 
+    def test_curves_state_their_gate_drive(self):
+        r = fix(example())
+        r['class'],r['polarity'] = 'mosfet','N'
+        curve = dict(r['curves']['inductance_vs_current'],x='tj_C',y='rds_on_ratio')
+        for cond,ok in (('VGS 4.5 V, ID 3 A; normalized to 25 C',True),('normalized; the figure states no VGS or ID',True),
+                        ('drives as labelled, curve 1 of 2 from the top',False)):
+            r['curves'] = {'rds_on_vs_temperature':dict(curve,cond=cond)}
+            self.assertEqual(not any('must state VGS' in p for p in partlib.check(r)),ok,cond)
+
+    def test_a_gap_names_the_related_fact(self):
+        r = fix(example())
+        r['params']['theta_jl_K_W'] = dict(typ=30,cond='',src='ds',loc='table')
+        for reason,ok in (('Not published.',False),('Only theta_jl_K_W is published.',True)):
+            r['gaps'] = [dict(key='theta_jc_K_W',reason=reason)]
+            self.assertEqual(partlib.check(r)==[],ok)
+
     def test_stock(self):
         base = fix(example())
         good = dict(distributor='JLCPCB',part='C97253',library='extended',count=39267,

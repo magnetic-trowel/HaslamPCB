@@ -326,41 +326,6 @@
    "points": [
     [
      -49.99,
-     0.7745
-    ],
-    [
-     -0.05226,
-     0.9201
-    ],
-    [
-     24.96,
-     1.001
-    ],
-    [
-     49.96,
-     1.075
-    ],
-    [
-     99.91,
-     1.218
-    ],
-    [
-     149.9,
-     1.367
-    ]
-   ],
-   "cond": "VGS 4.5 V and 1.8 V, and 2.5 V, as labelled, ID 4.4 A; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     -49.99,
      0.8081
     ],
     [
@@ -384,7 +349,42 @@
      1.33
     ]
    ],
-   "cond": "VGS 4.5 V and 1.8 V, and 2.5 V, as labelled, ID 4.4 A; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 4.4 A and VGS 1.8 V, ID 4.4 A (no separate lines in the drawing); normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_2V5": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -49.99,
+     0.7745
+    ],
+    [
+     -0.05226,
+     0.9201
+    ],
+    [
+     24.96,
+     1.001
+    ],
+    [
+     49.96,
+     1.075
+    ],
+    [
+     99.91,
+     1.218
+    ],
+    [
+     149.9,
+     1.367
+    ]
+   ],
+   "cond": "VGS 2.5 V, ID 4.4 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"On-Resistance vs. Junction Temperature\"",
@@ -921,7 +921,7 @@
  "gaps": [
   {
    "key": "theta_jc_K_W",
-   "reason": "No junction-to-case value; only junction to ambient."
+   "reason": "No junction-to-case value (junction to foot is theta_jf_K_W)."
   },
   {
    "key": "stock",

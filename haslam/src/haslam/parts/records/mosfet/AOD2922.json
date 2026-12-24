@@ -144,6 +144,12 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
+  "vds_spike_V": {
+   "max": 120.0,
+   "cond": "10 us spike",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
   "tj_max_C": {
    "min": -55,
    "max": 175,
@@ -367,6 +373,41 @@
      1.0
     ],
     [
+     65.67,
+     1.276
+    ],
+    [
+     81.3,
+     1.393
+    ],
+    [
+     96.93,
+     1.518
+    ],
+    [
+     146.9,
+     1.962
+    ],
+    [
+     175.0,
+     2.24
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 3 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.05,
+     1.0
+    ],
+    [
      46.93,
      1.165
     ],
@@ -399,42 +440,7 @@
      2.526
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     25.05,
-     1.0
-    ],
-    [
-     65.67,
-     1.276
-    ],
-    [
-     81.3,
-     1.393
-    ],
-    [
-     96.93,
-     1.518
-    ],
-    [
-     146.9,
-     1.962
-    ],
-    [
-     175.0,
-     2.24
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 10 V, ID 5 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -665,8 +671,216 @@
      10.17
     ],
     [
+     15.01,
+     7.553
+    ],
+    [
+     17.01,
+     6.311
+    ],
+    [
+     22.88,
+     4.071
+    ],
+    [
+     24.01,
+     3.297
+    ],
+    [
+     25.14,
+     3.173
+    ],
+    [
      26.01,
      2.883
+    ],
+    [
+     27.01,
+     2.973
+    ],
+    [
+     28.01,
+     2.784
+    ],
+    [
+     29.01,
+     3.09
+    ],
+    [
+     30.13,
+     2.771
+    ],
+    [
+     32.13,
+     2.855
+    ],
+    [
+     34.88,
+     2.672
+    ],
+    [
+     36.01,
+     2.928
+    ],
+    [
+     37.38,
+     2.573
+    ],
+    [
+     39.0,
+     2.694
+    ],
+    [
+     40.76,
+     2.649
+    ],
+    [
+     42.0,
+     2.973
+    ],
+    [
+     42.88,
+     2.57
+    ],
+    [
+     43.25,
+     2.51
+    ],
+    [
+     44.88,
+     2.547
+    ],
+    [
+     46.88,
+     2.827
+    ],
+    [
+     49.76,
+     2.506
+    ],
+    [
+     51.0,
+     2.721
+    ],
+    [
+     53.0,
+     2.235
+    ],
+    [
+     54.63,
+     2.666
+    ],
+    [
+     56.0,
+     2.577
+    ],
+    [
+     57.0,
+     2.721
+    ],
+    [
+     59.12,
+     2.323
+    ],
+    [
+     61.0,
+     2.604
+    ],
+    [
+     64.0,
+     2.397
+    ],
+    [
+     65.0,
+     2.559
+    ],
+    [
+     66.25,
+     2.45
+    ],
+    [
+     68.25,
+     2.683
+    ],
+    [
+     70.0,
+     2.397
+    ],
+    [
+     72.12,
+     2.602
+    ],
+    [
+     74.5,
+     2.292
+    ],
+    [
+     76.62,
+     2.759
+    ],
+    [
+     77.12,
+     2.693
+    ],
+    [
+     78.0,
+     2.352
+    ],
+    [
+     79.87,
+     2.608
+    ],
+    [
+     81.0,
+     2.352
+    ],
+    [
+     82.74,
+     2.558
+    ],
+    [
+     83.99,
+     2.532
+    ],
+    [
+     85.0,
+     2.37
+    ],
+    [
+     87.99,
+     2.694
+    ],
+    [
+     88.99,
+     2.532
+    ],
+    [
+     90.12,
+     2.655
+    ],
+    [
+     91.5,
+     2.585
+    ],
+    [
+     92.87,
+     2.345
+    ],
+    [
+     93.99,
+     2.721
+    ],
+    [
+     95.0,
+     2.442
+    ],
+    [
+     95.99,
+     2.532
+    ],
+    [
+     96.99,
+     2.37
     ],
     [
      99.99,

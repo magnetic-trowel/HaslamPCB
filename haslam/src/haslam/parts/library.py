@@ -143,6 +143,20 @@ def match_problem(pattern):
     return None
 
 
+GATE_DRIVE = re.compile(r'VGS\s*=?\s*\d|states no VGS|VGS not printed',re.I)
+# A required fact and the keys that hold the same thing in another form: a gap has to name what the record does hold.
+RELATED = {'theta_jc_K_W':('theta_jl_','theta_jf_','theta_js_','theta_jsp_'),'storage_time_ns':('t_off_ns',),'fall_time_ns':('t_off_ns',),
+           'vbe_on_V':('vbe_on_',),'cob_pF':('cob_',),'cib_pF':('cib_',),'qoss_nC':('qoss_',),'qrr_nC':('qrr_',)}
+
+
+def gap_problem(gap,held):
+    """Why a gap says less than the record knows, or None: it must name a related key the record holds."""
+    near = [k for k in held if k.startswith(RELATED.get(gap.get('key'),())) and k!=gap['key'] and 'model' not in k]
+    if near and not any(k in str(gap.get('reason')) for k in near):
+        return f"gap {gap['key']}: the record holds {near[0]}; name it in the reason"
+    return None
+
+
 def check(record,path=None):
     """Return a list of schema problems. Missing facts belong in record['gaps']."""
     bad = []
@@ -169,6 +183,8 @@ def check(record,path=None):
                  all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
                  f'params.{k}: MOSFET values are magnitudes; polarity carries the sign')
         for k,c in (record.get('curves') or {}).items():
+            need(not k.startswith('rds_on_vs_temperature') or not isinstance(c,dict) or GATE_DRIVE.search(str(c.get('cond'))),
+                 f'curves.{k}: cond must state VGS (and ID), or that the figure states no VGS')
             if isinstance(c,dict) and isinstance(c.get('points'),list):
                 for axis,name in enumerate((c.get('x'),c.get('y'))):
                     need(name not in ('vds_V','vgs_V','id_A','vsd_V','coss_pF','ciss_pF','crss_pF','gate_charge_nC')
@@ -327,6 +343,10 @@ def check(record,path=None):
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
+    held = {**(params if isinstance(params,dict) else {}),**(curves if isinstance(curves,dict) else {})}
+    for g in gaps if isinstance(gaps,list) else []:
+        why = gap_problem(g,held) if isinstance(g,dict) and isinstance(g.get('key'),str) else None
+        need(why is None,why)
     doubts = record.get('ambiguities',[])
     need(isinstance(doubts,list) and doubts!=[] or 'ambiguities' not in record,'ambiguities: a list, absent when empty')
     for a in doubts if isinstance(doubts,list) else []:

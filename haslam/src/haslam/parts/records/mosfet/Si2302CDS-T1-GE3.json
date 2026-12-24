@@ -316,49 +316,6 @@
    "points": [
     [
      -50.0,
-     0.721
-    ],
-    [
-     -25.06,
-     0.8008
-    ],
-    [
-     -0.05549,
-     0.8909
-    ],
-    [
-     24.96,
-     1.001
-    ],
-    [
-     49.96,
-     1.101
-    ],
-    [
-     74.9,
-     1.21
-    ],
-    [
-     124.9,
-     1.451
-    ],
-    [
-     149.9,
-     1.59
-    ]
-   ],
-   "cond": "VGS 4.5 V, ID 3.6 A, and VGS 2.5 V, ID 3.1 A; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 4, \"On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     -50.0,
      0.731
     ],
     [
@@ -390,7 +347,50 @@
      1.561
     ]
    ],
-   "cond": "VGS 4.5 V, ID 3.6 A, and VGS 2.5 V, ID 3.1 A; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 3.6 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_2V5": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -50.0,
+     0.721
+    ],
+    [
+     -25.06,
+     0.8008
+    ],
+    [
+     -0.05549,
+     0.8909
+    ],
+    [
+     24.96,
+     1.001
+    ],
+    [
+     49.96,
+     1.101
+    ],
+    [
+     74.9,
+     1.21
+    ],
+    [
+     124.9,
+     1.451
+    ],
+    [
+     149.9,
+     1.59
+    ]
+   ],
+   "cond": "VGS 2.5 V, ID 3.1 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"On-Resistance vs. Junction Temperature\"",
@@ -713,7 +713,7 @@
    "cond": "current not stated, 25 C",
    "method": "digitized",
    "src": "ds",
-   "loc": "p. 4, \"10 On-Resistance vs. Gate-to-Source Voltage\"",
+   "loc": "p. 4, \"On-Resistance vs. Gate-to-Source Voltage\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 4.5 V reads 44.8 against 45 typ in the table (table at ID 3.6 A)"
   },
@@ -813,7 +813,7 @@
    "cond": "current not stated, 125 C",
    "method": "digitized",
    "src": "ds",
-   "loc": "p. 4, \"10 On-Resistance vs. Gate-to-Source Voltage\"",
+   "loc": "p. 4, \"On-Resistance vs. Gate-to-Source Voltage\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "body_diode_150C": {
@@ -1111,7 +1111,7 @@
  "gaps": [
   {
    "key": "theta_jc_K_W",
-   "reason": "No junction-to-case value; only junction to ambient."
+   "reason": "No junction-to-case value (junction to foot is theta_jf_K_W)."
   },
   {
    "key": "stock",
