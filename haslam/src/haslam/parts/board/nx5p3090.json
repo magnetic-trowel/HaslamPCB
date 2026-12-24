@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NX5P3090UK(Z)",
+ "manufacturer": "NXP Semiconductors",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^NX5P3090",
+ "library": "nx5p3090.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.chipsmall.com/NX5P3090UKZ/113519.pdf",
+   "revision": "Rev. 1 - 1 August 2016",
+   "retrieved": "2026-11-17",
+   "sha256": "9e7639092eb444eb4dbb83251f09b244f85b33c56344fa953eeb2ce58dfd68f3"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "Tj(max) maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 9, Limiting values"
+  },
+  "theta_ja_K_W": {
+   "typ": 109,
+   "cond": "Rth(j-a), board-layout dependent",
+   "src": "ds",
+   "loc": "p. 10, Thermal characteristics"
+  },
+  "vin_max_V": {
+   "max": 29,
+   "cond": "VBUS and EN input voltage absolute maximum (VINT supply 2.5 V to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 9, Limiting values"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "recommended switch current, Tj = -40 to +85 C (abs max 3.6 A); adjustable limit 0.4 to 3.3 A via RILIM",
+   "src": "ds",
+   "loc": "p. 9, Recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 196.0,
+   "max": 280.0,
+   "cond": "supply current I(VIN), VBUS open, VINT = 5.0 V, EN = VINT, RILIM = 33 kohm (0.9 uA typ in EN = GND low-power mode)",
+   "src": "ds",
+   "loc": "p. 10, Static characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 34.0,
+   "max": 37.0,
+   "cond": "RON at Tamb = 25 C, VINT = 2.5 to 5.5 V (max 46 mohm over -40 to +85 C)",
+   "src": "ds",
+   "loc": "p. 14, ON resistance"
+  }
+ },
+ "notes": [
+  "Current-limited high-side load switch, not a regulator. Voltage drop = I x RON."
+ ]
+}

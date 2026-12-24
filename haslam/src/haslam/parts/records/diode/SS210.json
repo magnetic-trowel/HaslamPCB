@@ -1,0 +1,540 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS210",
+ "manufacturer": "MDD (Microdiode Semiconductor)",
+ "class": "diode",
+ "status": "research record",
+ "summary": "100 V 2 A Schottky barrier rectifier in SMA (DO-214AC), MDD; JLCPCB Basic part C14996. The 100 V option among the Basic Schottkys (boost outputs above 40 V): VF 0.85 V max at 2 A (0.83 V typ curve), IR 0.3 mA max at 100 V, TJ to 150 °C; family curves only.",
+ "family": "MDD SS22–SS2200 (20–200 V, 2 A, SMA); SS210 = 100 V",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78d8cef4ab1bd9d0cc29c4349be0cd89.pdf",
+   "revision": "MDD SS22 THRU SS2200, Rev:2024A4 (LCSC copy linked from the JLC/LCSC part page lcsc_datasheet_2407101107_MDD-Microdiode-Semiconductor-SS210_C14996.pdf)",
+   "retrieved": "2026-12-18",
+   "sha256": "a456a883171824a32cec75ed39dae86d8a54b9a2c1774a4bc99262d3b05d3bae"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C14996",
+   "revision": "JLCPCB assembly parts search API response for keyword SS210, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "3c570b829392106a49ecd142ba8e6c6bbc84582ee329f10702af40f13c8572df"
+  }
+ ],
+ "package": {
+  "name": "SMA (JEDEC DO-214AC), MDD outline",
+  "body_mm": [
+   4.5,
+   2.8,
+   2.45
+  ],
+  "pins": {
+   "1": "K (cathode, colour band end)",
+   "2": "A (anode)"
+  },
+  "note": "MDD p.1 outline (min/max, inch drawing with mm in brackets): body length 3.80–4.50, body width 2.30–2.80, height 1.85–2.45, overall length incl. leads 4.70–5.30, lead width 1.30–1.70, lead foot 0.75–1.55, lead thickness 0.152–0.305 mm; body_mm lists the maxima (same outline as parts/diode/SS34.json). No recommended land pattern is given; pin numbers assigned here (cathode = 1)."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100,
+   "cond": "maximum repetitive peak reverse voltage; DC blocking voltage also 100 V",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VRRM and VDC, SS210 column"
+  },
+  "vr_rms_V": {
+   "max": 70,
+   "cond": "maximum RMS voltage",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VRMS, SS210 column"
+  },
+  "if_avg_A": {
+   "max": 2.0,
+   "cond": "maximum average forward rectified current; Fig. 1 derates it against case temperature (flat 2.0 A to TC = 100 °C, linear to 0 A at 150 °C, read from the drawing); single phase half-wave 60 Hz, derate 20 % for capacitive load",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, I(AV); p.2 Fig.1 Forward Current Derating Curve"
+  },
+  "ifsm_A": {
+   "max": 50,
+   "cond": "peak forward surge current, 8.3 ms single half sine-wave superimposed on rated load (JEDEC method)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IFSM"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating junction temperature range (SS26–SS2200 cell; SS22–SS25 are −55 to +125 °C)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, TJ, cell spanning SS26–SS2200"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "typical junction to ambient, PCB with 2.0 × 2.0 in (5.0 × 5.0 cm) copper pad areas (Note 2)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, RθJA"
+  },
+  "vf_V": {
+   "max": 0.85,
+   "cond": "IF = 2.0 A, 25 °C ambient (cell spanning SS28–SS210)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VF \"Maximum instantaneous forward voltage at 2.0A\""
+  },
+  "vf_1A_V": {
+   "typ": 0.7151,
+   "cond": "IF = 1 A, TJ = 25 °C, typical curve SS28/SS210",
+   "src": "ds",
+   "loc": "p.2 Fig.3 Typical Forward Characteristic, SS28/SS210 short-dash curve",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade in IF"
+  },
+  "vf_2A_typ_V": {
+   "typ": 0.832,
+   "cond": "IF = 2 A, TJ = 25 °C, typical curve SS28/SS210",
+   "src": "ds",
+   "loc": "p.2 Fig.3, SS28/SS210",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade in IF"
+  },
+  "ir_uA": {
+   "max": 300,
+   "cond": "at rated DC blocking voltage (100 V), TA = 25 °C (printed 0.3 mA; cell spanning SS28–SS2200)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IR"
+  },
+  "ir_100C_uA": {
+   "max": 3000,
+   "cond": "at rated DC blocking voltage (100 V), TA = 100 °C (printed 3 mA)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IR"
+  },
+  "ir_typ_100V_uA": {
+   "typ": 2.979,
+   "cond": "VR = 99.5 % of 100 V, TJ = 25 °C, typical SS26–SS2200 family curve",
+   "src": "ds",
+   "loc": "p.2 Fig.2 Typical Reverse Characteristics, SS26-SS2200 dashed curve, TJ = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "ir_75C_typ_100V_uA": {
+   "typ": 240.0,
+   "cond": "VR = 100 V, TJ = 75 °C, typical SS26–SS2200 family curve",
+   "src": "ds",
+   "loc": "p.2 Fig.2, TJ = 75 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "ir_100C_typ_100V_uA": {
+   "typ": 1755.0,
+   "cond": "VR = 100 V, TJ = 100 °C, typical SS26–SS2200 family curve",
+   "src": "ds",
+   "loc": "p.2 Fig.2, TJ = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "cj_pF": {
+   "typ": 80,
+   "cond": "VR = 4.0 V DC, f = 1 MHz (Note 1; cell spanning SS25–SS2200)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, CJ"
+  },
+  "cj_4V_curve_pF": {
+   "typ": 81.86,
+   "cond": "VR = 4 V, TJ = 25 °C, typical SS26–SS2200 family curve",
+   "src": "ds",
+   "loc": "p.2 Fig.4 Typical Junction Capacitance, SS26-SS2200 dashed curve",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of a decade"
+  },
+  "mass_g": {
+   "typ": 0.06,
+   "cond": "weight 0.0021 ounce, 0.06 grams",
+   "src": "ds",
+   "loc": "p.1 Mechanical Data"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.5889,
+   "cond": "least-squares line VF = V0 + Rd·IF, TJ = 25 °C typical SS28/SS210 curve, 7 points, max residual 22.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1148,
+   "cond": "slope Rd of the same line, TJ = 25 °C typical SS28/SS210 curve",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.15,
+     0.518
+    ],
+    [
+     0.2,
+     0.5382
+    ],
+    [
+     0.3,
+     0.5722
+    ],
+    [
+     0.5,
+     0.6243
+    ],
+    [
+     0.7,
+     0.6654
+    ],
+    [
+     1.0,
+     0.7151
+    ],
+    [
+     1.5,
+     0.7796
+    ],
+    [
+     2.0,
+     0.832
+    ],
+    [
+     2.5,
+     0.8765
+    ],
+    [
+     3.0,
+     0.9156
+    ],
+    [
+     4.0,
+     0.9838
+    ],
+    [
+     5.0,
+     1.042
+    ],
+    [
+     6.0,
+     1.095
+    ],
+    [
+     8.0,
+     1.189
+    ],
+    [
+     10.0,
+     1.275
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical, SS28/SS210 curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.3 Typical Forward Characteristic (log IF 0.1–20 A, VF 0–1.8 V), SS28/SS210 short-dash curve",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the page states \"The curve above is for reference only\""
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     1.236
+    ],
+    [
+     5.0,
+     1.238
+    ],
+    [
+     10.0,
+     1.246
+    ],
+    [
+     20.0,
+     1.281
+    ],
+    [
+     30.0,
+     1.333
+    ],
+    [
+     40.0,
+     1.404
+    ],
+    [
+     50.0,
+     1.492
+    ],
+    [
+     60.0,
+     1.601
+    ],
+    [
+     70.0,
+     1.738
+    ],
+    [
+     80.0,
+     1.92
+    ],
+    [
+     90.0,
+     2.268
+    ],
+    [
+     95.0,
+     2.568
+    ],
+    [
+     98.0,
+     2.821
+    ],
+    [
+     99.5,
+     2.979
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical, SS26–SS2200 family",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2 Typical Reverse Characteristics (x: percent of rated peak reverse voltage, converted with 100 V; log IR 1–10^4 uA), SS26-SS2200 dashed, TJ = 25 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the page states \"The curve above is for reference only\""
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     63.29
+    ],
+    [
+     5.0,
+     63.41
+    ],
+    [
+     10.0,
+     63.97
+    ],
+    [
+     20.0,
+     66.23
+    ],
+    [
+     30.0,
+     69.73
+    ],
+    [
+     40.0,
+     74.47
+    ],
+    [
+     50.0,
+     80.5
+    ],
+    [
+     60.0,
+     88.09
+    ],
+    [
+     70.0,
+     97.77
+    ],
+    [
+     80.0,
+     111.0
+    ],
+    [
+     90.0,
+     141.7
+    ],
+    [
+     95.0,
+     182.2
+    ],
+    [
+     98.0,
+     215.9
+    ],
+    [
+     100.0,
+     240.0
+    ]
+   ],
+   "cond": "TJ = 75 °C, typical, SS26–SS2200 family",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2, SS26-SS2200 dashed, TJ = 75 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the page states \"The curve above is for reference only\""
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     415.8
+    ],
+    [
+     5.0,
+     416.7
+    ],
+    [
+     10.0,
+     421.2
+    ],
+    [
+     20.0,
+     439.4
+    ],
+    [
+     30.0,
+     468.0
+    ],
+    [
+     40.0,
+     507.1
+    ],
+    [
+     50.0,
+     557.6
+    ],
+    [
+     60.0,
+     622.4
+    ],
+    [
+     70.0,
+     706.8
+    ],
+    [
+     80.0,
+     825.6
+    ],
+    [
+     90.0,
+     1079.0
+    ],
+    [
+     95.0,
+     1338.0
+    ],
+    [
+     98.0,
+     1563.0
+    ],
+    [
+     100.0,
+     1755.0
+    ]
+   ],
+   "cond": "TJ = 100 °C, typical, SS26–SS2200 family",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.2, SS26-SS2200 dashed, TJ = 100 °C",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the page states \"The curve above is for reference only\""
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.11,
+     187.0
+    ],
+    [
+     0.2,
+     166.9
+    ],
+    [
+     0.5,
+     137.3
+    ],
+    [
+     1.0,
+     116.8
+    ],
+    [
+     2.0,
+     98.29
+    ],
+    [
+     4.0,
+     81.86
+    ],
+    [
+     5.0,
+     76.98
+    ],
+    [
+     10.0,
+     62.98
+    ],
+    [
+     20.0,
+     50.49
+    ],
+    [
+     30.0,
+     43.62
+    ],
+    [
+     39.9,
+     38.66
+    ]
+   ],
+   "cond": "TJ = 25 °C, typical, SS26–SS2200 family",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig.4 Typical Junction Capacitance (log VR 0.1–100 V, log C 10–500 pF), SS26-SS2200 dashed curve",
+   "uncertainty": "vector path read from the PDF (pdftocairo -svg), axes calibrated on the grid lines: reading error below 0.5 % of a decade; the page states \"The curve above is for reference only\""
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_K_W",
+   "reason": "Only junction-to-ambient (80 °C/W on 5 × 5 cm pads) is published; no junction-to-lead or case value."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "vf_vs_if_hot",
+   "reason": "Fig. 3 gives forward curves at TJ = 25 °C only."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "No recommended land pattern in the datasheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MDD publishes no SPICE model on the datasheet or the LCSC page."
+  }
+ ],
+ "notes": [
+  "Table cells span column groups that differ by row (read from the cell borders): VF 0.85 V covers SS28–SS210; IR 0.3 / 3 mA covers SS28–SS2200; CJ 80 pF covers SS25–SS2200 (Fig. 4 groups SS25 with SS22–SS25 instead); TJ −55 to +150 °C covers SS26–SS2200 (SS22–SS25: +125 °C).",
+  "Fig. 3 typical VF at 2 A (0.832 V) is only 18 mV below the 0.85 V maximum; at 3 A the curve reads 0.916 V. At 1 A it is 0.715 V, against 0.44 V for the 40 V SS22–SS25 curve on the same plot.",
+  "Fig. 2 and Fig. 4 are family curves for SS26–SS2200, not SS210 alone. Typical IR at 100 V: 3.0 uA (25 °C), 0.24 mA (75 °C), 1.75 mA (100 °C).",
+  "Fig. 3 and Fig. 4 state TJ = 25 °C. The page states \"The curve above is for reference only\".",
+  "Fig. 1 x axis is case temperature; RθJA 80 °C/W needs 5 × 5 cm copper pads (Note 2)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C14996",
+   "library": "basic",
+   "count": 666324,
+   "url": "https://jlcpcb.com/partdetail/C14996",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

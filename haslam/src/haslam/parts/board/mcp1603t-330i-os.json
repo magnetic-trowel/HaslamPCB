@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1603T-330I/OS",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MCP1603T?-330",
+ "library": "mcp1603t-330i-os.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22042b.pdf",
+   "revision": "DS22042B (2007-2012)",
+   "retrieved": "2026-11-17",
+   "sha256": "617075bceda83c5eea6c815610109f3685cba5181d7c7577cc0ab47429fcd913"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature -40 to +125 C; maximum junction temperature +150 C transient (page 6)",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 207.4,
+   "cond": "Thermal Resistance, 5L-TSOT, typical 4-layer board with internal ground plane",
+   "src": "ds",
+   "loc": "p. 6, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "Input Voltage 2.7 to 5.5 V (Note 1); abs max VIN - GND +6.0 V",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "fixed 3.30 V option (330, page 31); Output Voltage Tolerance Fixed +/-2.5% (TA = +25 to +85 C), +/-3.0% (TA = -40 to +25 C)",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "Maximum Output Current (Note 1)",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 60.0,
+   "cond": "Quiescent Current - PFM, SHDN = VIN, IOUT = 0 mA, device switching",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1500.0,
+   "typ": 2000.0,
+   "max": 2800.0,
+   "cond": "Internal Oscillator Frequency FOSC",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500.0,
+   "cond": "RDSon P-Channel, IP = 100 mA",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "cond": "RDSon N-Channel, IN = 100 mA",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics"
+  }
+ },
+ "notes": [
+  "LX node abs max is -0.3 V to VIN + 0.3 V (page 5), not a single number, so V_sw_max_V is omitted. Positive current limit threshold (cycle-by-cycle peak) 860 mA typ (page 6). Application: inductor 3.3-10 uH, 4.7 uH recommended (page 18); Table 5-1 CIN min 4.7 uF, COUT min 4.7 uF, max 22 uF (page 17); EC test circuit COUT = CIN = 4.7 uF, L = 4.7 uH. Efficiency graphed only."
+ ]
+}

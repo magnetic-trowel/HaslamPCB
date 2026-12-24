@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TX4138",
+ "manufacturer": "XDS Semiconductor (xdssemi.com)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TX4138",
+ "library": "tx4138-esoic-8-.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d024c4d04581d564b9ef26614fc64acf.pdf?productCode=C329267",
+   "revision": "TX4138_V1.1",
+   "retrieved": "2026-11-17",
+   "sha256": "cd9a50cd5518466792e8d75385aa5ff688a823e27babec7d15f765a9abb18e52"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "ESOIC8, measured on approximately 42x45 mm^2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 15,
+   "cond": "ESOIC8",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "min": 4.5,
+   "max": 60,
+   "cond": "supply voltage VIN 4.5 V to 60 V; abs max VIN, VILIM 62 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.805,
+   "max": 0.825,
+   "cond": "adjustable 0.8 V to 40 V; feedback voltage VFB, 4.5 V <= VIN <= 80 V (as printed), VIN = 12 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 4,
+   "cond": "4 A continuous output current; peak current limit is set by the external ILIM sense resistor (Table 2, page 4: 30 mohm for 2 A, 20 mohm for 3 A, 15 mohm for 4 A)",
+   "src": "ds",
+   "loc": "p. 1, Description"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 700.0,
+   "cond": "supply current (quiescent), VEN = 2 V, VFB = 1 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "oscillator frequency fSW, VFB = 0.6 V; fold-back frequency 70 kHz at VFB = 0 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 32.0,
+   "cond": "switch on resistance RDS(ON) (internal high-side power MOSFET)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Distributor-hosted (LCSC) copy of the XDS datasheet; no manufacturer download was found. Non-synchronous buck with external Schottky (SS510), so no R_on_low. VSW abs max is -0.3 V to VIN + 0.3 V (page 2), not a single number, so V_sw_max_V is omitted. Application (pages 1 and 5, 5 V/3 A, BOM page 5): L1 33 uH (CDRH127, 3 A, 58 mohm), C1A 100 uF/100 V electrolytic + C1B 0.1 uF/100 V, COUT 470 uF/16 V, BS 100 nF + 5.1 ohm, R4 sense 20-30 mohm, CFF 12 pF. Guidance (page 4): inductor 33-100 uH rated >= 1.3x max load, DCR < 50 mohm; input 47-100 uF electrolytic; output 220-470 uF electrolytic. Efficiency curve on page 5."
+ ]
+}

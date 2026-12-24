@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR33620ARNXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR33620ARNXR: 3.8-36 V input, 2 A synchronous step-down converter with integrated high-side and low-side switches, fixed 400 kHz clock, peak-current control with internal compensation, light-load pulse skipping, adjustable output, VQFN-HR-12 (RNX0012B).",
+ "family": "LMR33620 (400 kHz A, 1.4 MHz B, 2.1 MHz C)",
+ "variants": [
+  {
+   "mpn": "LMR33620ADDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR33620ARNXR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR33620BDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR33620BRNXR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR33620CDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR33620CRNXR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr33620.pdf",
+   "revision": "SNVSAW1E - FEBRUARY 2018 - REVISED NOVEMBER 2020",
+   "retrieved": "2026-12-23",
+   "sha256": "865af73e62240338821cc0915dae0eeabec94f4602e0e7cc5fb1c1d49d3daf2b"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMBH7",
+   "revision": "SNVMBH7 \"LMR33620A PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "53fc9331facbe40fa4120b81275069752a929fd225a827c6f19c0b823e9f5bdc",
+   "note": "LMR33620A_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 24.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range over which the limits hold",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "FB, PWM",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "max": 34.0,
+   "cond": "not switching, FB 1.2 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_threshold_V": {
+   "min": 1.2,
+   "typ": 1.231,
+   "max": 1.26,
+   "cond": "rising; hysteresis 100 mV",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.9,
+   "typ": 3.5,
+   "max": 4.0,
+   "cond": "high side, 12 V input",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_low_side_A": {
+   "min": 1.95,
+   "typ": 2.45,
+   "max": 2.9,
+   "cond": "low side: the next on time waits until the current is below it",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_peak_min_A": {
+   "typ": 0.54,
+   "cond": "smallest peak current in light load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_max_us": {
+   "typ": 7.0,
+   "max": 9.0,
+   "cond": "longest on time in dropout",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 2.9,
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "hiccup_ms": {
+   "typ": 94.0,
+   "cond": "between bursts while the output is shorted",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "recovery at 148",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 340.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "version A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.5,
+   "cond": "RNX, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 35.9,
+   "cond": "RNX, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.3,
+   "cond": "RNX, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "max": 145.0,
+   "cond": "RNX",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "max": 95.0,
+   "cond": "RNX",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 68.0,
+   "max": 80.0,
+   "cond": "RNX",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 52.0,
+   "max": 70.0,
+   "cond": "RNX",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 1.0,
+   "cond": "voltage reference",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: vref=1",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "also in the RNX version, which the sheet gives as 75",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: rdshs=95m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 66.0,
+   "cond": "also in the RNX version, which the sheet gives as 50",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: rdsls=66m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 3.5,
+   "cond": "high side, peak",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: imaxpk=3.5",
+   "method": "model"
+  },
+  "model_current_peak_min_A": {
+   "typ": 0.65,
+   "cond": "smallest peak current; the sheet says 0.54",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: iminpk=0.65",
+   "method": "model"
+  },
+  "model_current_limit_low_side_A": {
+   "typ": 2.45,
+   "cond": "low side, valley",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: imaxvy=2.45",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 400.0,
+   "cond": "oscillator",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: freq=400k",
+   "method": "model"
+  },
+  "model_error_amp_gm_uS": {
+   "typ": 7.0,
+   "cond": "output limited to 3 uA each way",
+   "src": "model",
+   "loc": "LMR33620A_TRANS.LIB: V(U1_N16786757))*7u, -3u,3u)",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version letter: A 400 kHz, B 1.4 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum",
+   "src": "ds",
+   "loc": "p. 7 oscillator",
+   "check": "400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 688 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 20 output voltage",
+   "check": "V_OUT 5 V with RFBB 24.9 kohm: RFBT = 99.6 kohm (computed); the sheet lists 100 kohm with 24.9 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMBH7",
+   "kind": "spice",
+   "note": "LMR33620A PSpice transient model, LMR33620A_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "compensation",
+   "reason": "internal; the model has it as a netlist, the sheet does not give it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-12 (RNX0012B)",
+  "body_mm": [
+   2,
+   3,
+   0.9
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "NC",
+   "4": "BOOT",
+   "5": "VCC",
+   "6": "AGND",
+   "7": "FB",
+   "8": "PG",
+   "9": "EN",
+   "10": "VIN",
+   "11": "PGND",
+   "12": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -1.125,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.9,
+    -0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.9,
+    0.175,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -0.9,
+    0.675,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -0.5,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.0,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.5,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    0.9,
+    0.675,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.9,
+    0.175,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    0.9,
+    -0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0.9,
+    -1.125,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    0,
+    -0.788,
+    0.25,
+    1.825
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 RNX0012B land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "current_peak_min_A",
+    "model_current_peak_min_A"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_peak_min_A: the data sheet gives typ 0.54 (smallest peak current in light load; p. 7 Specifications), the maker's model typ 0.65 (smallest peak current; the sheet says 0.54)."
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61169DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61169DCKR: 2.7-5.5 V input, up to 38 V output non-synchronous (external Schottky) step-up (boost) white-LED driver with an integrated 40 V, 0.35 ohm switch, 1.2 MHz peak current mode, 204 mV feedback, PWM dimming, SC70-5 (DCK0005A).",
+ "family": "TPS61169",
+ "variants": [
+  {
+   "mpn": "TPS61169DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61169.pdf",
+   "revision": "SNVSA40B - OCTOBER 2014 - REVISED JUNE 2024",
+   "retrieved": "2026-12-22",
+   "sha256": "38fc70e3821b23c706048dfaf66bbbaf923313952b3625ae16e0b1babe64cbde"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAV9",
+   "revision": "SNVMAV9 \"TPS61169 PSpice transient model (Rev. A)\"",
+   "retrieved": "2026-12-22",
+   "sha256": "c9ee63ae566ee3b6db39d6785a326e8996915c277efb998f726fecd4bf9e8fa8",
+   "note": "TPS61169_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, CTRL, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 38.0,
+   "cond": "from VIN up",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "inductor_uH": {
+   "min": 4.7,
+   "max": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cin_uF": {
+   "min": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 1.0,
+   "max": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 263.8,
+   "cond": "JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 76.1,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 51.4,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "enabled, switching at 1.2 MHz, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "switching; the sheet gives no non-switching value"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "CTRL low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 2.6,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "CTRL minimum high-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "CTRL maximum low-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.188,
+   "typ": 0.204,
+   "max": 0.22,
+   "cond": "duty 100 %, TA 25 C or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_uA": {
+   "max": 2.5,
+   "cond": "VFB 204 mV",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 700.0,
+   "cond": "internal 40 V NMOS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 750.0,
+   "typ": 1200.0,
+   "max": 1500.0,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.8,
+   "max": 2.4,
+   "cond": "D = DMAX, TA up to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "current_limit_startup_A": {
+   "typ": 0.72,
+   "cond": "first 6.5 ms",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "ovp_V": {
+   "min": 36.0,
+   "typ": 37.5,
+   "max": 39.0,
+   "cond": "at SW",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 350.0,
+   "cond": "power switch; 20 mohm sense in series",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: Ron=350m",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1233.8,
+   "cond": "period 0.8105 us",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: GND PULSE 0 1 0 1n 1n 40n 0.8105u",
+   "method": "computed"
+  },
+  "model_current_limit_A": {
+   "typ": 1.8,
+   "cond": "0.72 A until the 6.5 ms timer ends",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: ilim=1.8",
+   "method": "model"
+  },
+  "model_ovp_V": {
+   "typ": 37.5,
+   "cond": "at SW",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: ovp_threshold=37.5",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.0,
+   "cond": "0.2 V hysteresis",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: undervoltage_lockout_threshold=2",
+   "method": "model"
+  },
+  "model_ea_gain_V_V": {
+   "typ": 350.0,
+   "cond": "then 4 kohm into 15.86 uF in series with 40 ohm: pole 2.5 Hz, zero 251 Hz",
+   "src": "model",
+   "loc": "TPS61169_TRANS.lib: E_E1 N15080404 GND N15080282 FB 350",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.2 MHz typ (0.75 to 1.5 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "check": "1200 kHz, V_IN 3.6 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 583 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.204 V/R_SET at 100 % CTRL duty; V_FB = Duty x 204 mV (5 to 100 kHz on CTRL)",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "20 mA: R_SET = 10.2 ohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAV9",
+   "kind": "spice",
+   "note": "TPS61169 PSpice transient model (Rev. A), TPS61169_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SC70-5 (DCK0005A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "CTRL",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.95,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    -0.65,
+    0.95,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 DCK0005A land pattern"
+ }
+}

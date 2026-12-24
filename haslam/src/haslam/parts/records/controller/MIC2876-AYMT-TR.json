@@ -1,0 +1,588 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2876-AYMT-TR",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC2876 (adjustable): 2.5-5.5 V input synchronous boost regulator, output up to 5.5 V, integrated NMOS switch (82 mohm) and PMOS rectifier (79 mohm), 4.8 A typ (3.8-5.8 A) low-side switch current limit, fixed 2 MHz current mode with pulse skipping at light load, bi-directional load disconnect, automatic bypass when VIN >= VOUT, /PG output, 2x2 mm UDFN-8.",
+ "family": "MIC2876 (data sheet DS20005572A): -A adjustable (FB) or fixed 4.75/5.0/5.25/5.5 V (OUTS); YMT = -40 to 125 C, 8-pin 2x2 UDFN; -TR 5000/reel, -T5 500/reel",
+ "variants": [
+  {
+   "mpn": "MIC2876-AYMT-TR",
+   "note": "adjustable, 5000/reel (this record); JLC C515514 extended, 500 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "MIC2876-AYMT-T5",
+   "note": "adjustable, 500/reel; JLC C633045, 25 in stock"
+  },
+  {
+   "mpn": "MIC2876-5.0YMT-TR",
+   "note": "fixed 5.0 V (pin 5 = OUTS, +/-1.5 %); JLC C621881 extended, 586 in stock"
+  },
+  {
+   "mpn": "MIC2876-5.5YMT-TR",
+   "note": "fixed 5.5 V; JLC C621883, 0 in stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b76d0843c0265c10f097d40f5b22945.pdf?productCode=C515514",
+   "revision": "Microchip DS20005572A (Revision A, July 2016), 26 pp., LCSC distributor mirror",
+   "retrieved": "2026-12-18",
+   "sha256": "53abb3b6c534182f0c1c871cbbe49a2b572df17a5f3c2a71ef8afc595767c26b",
+   "note": "LCSC mirror of the Microchip data sheet (linked from the JLC part page); Microchip hosts returned HTTP 403 to this client on 2026-12-18"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C515514",
+   "revision": "JLCPCB assembly parts library search \"MIC2876\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "1c9bdba5c46b4b379408a11aeb5820465f8bf9a933ddc4ef80667b6bbad7dfd5",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "UDFN-8 2x2 mm, 0.5 mm pitch, 1.20 x 0.60 mm exposed pad (Microchip MT, drawing TDFN22-8LD-PL-1)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.6
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "PGND",
+   "3": "IN (>= 1 uF ceramic to AGND)",
+   "4": "AGND",
+   "5": "FB (adjustable; OUTS on fixed versions)",
+   "6": "EN (internal 2.5 Mohm pull-down)",
+   "7": "/PG (open drain, active low, ~90 ohm; 1 Mohm pull-up)",
+   "8": "OUT",
+   "EP": "exposed pad, connect to AGND"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    -0.75,
+    0.35,
+    0.25
+   ],
+   [
+    2,
+    -0.9,
+    -0.25,
+    0.35,
+    0.25
+   ],
+   [
+    3,
+    -0.9,
+    0.25,
+    0.35,
+    0.25
+   ],
+   [
+    4,
+    -0.9,
+    0.75,
+    0.35,
+    0.25
+   ],
+   [
+    5,
+    0.9,
+    0.75,
+    0.35,
+    0.25
+   ],
+   [
+    6,
+    0.9,
+    0.25,
+    0.35,
+    0.25
+   ],
+   [
+    7,
+    0.9,
+    -0.25,
+    0.35,
+    0.25
+   ],
+   [
+    8,
+    0.9,
+    -0.75,
+    0.35,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.6,
+    1.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "Recommended land pattern, drawing TDFN22-8LD-PL-1 p. 19 (image, dimensions read from the drawing): pads 0.25 x 0.35 mm, pitch 0.50 BSC, row centres 1.80 BSC apart (+/-0.90), exposed land 1.20 x 0.60 mm; notes: thermal via 0.30-0.35 mm to GND, EP stencil opening 0.40 x 0.90 mm. The drawing has the rows horizontal; here rotated so rows are vertical (pins 1-4 at x = -0.90, pin 1 at y = -0.75). body_mm = [2.00, 2.00, 0.55 +/- 0.05 so 0.60 max] from the outline on p. 19. Pins from Table 3-1 p. 10."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "supply voltage range; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "IN, EN, OUT, FB, /PG to PGND",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "vout_V": {
+   "min": 3.2,
+   "max": 5.5,
+   "cond": "VOUT from VIN to 5.5 V; adjustable version recommended 3.2-5.5 V",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5; Section 5.6",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.8865,
+   "typ": 0.9,
+   "max": 0.9135,
+   "cond": "VFB adjustable version, IOUT 0 A; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "fb_bias_nA": {
+   "typ": 10,
+   "cond": "FB pin current",
+   "src": "ds",
+   "loc": "Section 5.6",
+   "method": "text",
+   "note": "\"typically 0.01 uA\""
+  },
+  "vout_accuracy_pct": {
+   "min": -1.5,
+   "max": 1.5,
+   "cond": "fixed versions, IOUT 0 A; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "line_regulation_pct_V": {
+   "typ": 0.3,
+   "cond": "2.5 V < VIN < 4.5 V, IOUT 500 mA",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "load_regulation_pct_A": {
+   "typ": 0.2,
+   "cond": "IOUT 200-1200 mA",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.32,
+   "max": 2.49,
+   "cond": "VUVLOR; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200,
+   "cond": "VUVLOH",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "quiescent_uA": {
+   "typ": 109,
+   "cond": "IVIN non-switching",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "shutdown_uA": {
+   "typ": 1,
+   "max": 3,
+   "cond": "IVINSD, VEN 0 V, VIN 5.5 V, VOUT 0 V; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "shutdown_vout_uA": {
+   "typ": 2,
+   "max": 5,
+   "cond": "IVOUTSD, VEN 0 V, VIN 0.3 V, VOUT 5.5 V; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "duty_max_pct": {
+   "typ": 92,
+   "cond": "DMAX",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "duty_min_pct": {
+   "typ": 6.5,
+   "cond": "DMIN",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "on_time_min_ns": {
+   "typ": 32.5,
+   "cond": "derived: DMIN 6.5 % typ x 1/FOSC typ (500 ns)",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5 DMIN; FOSC",
+   "method": "computed",
+   "note": "no minimum on-time is published; this is DMIN times the 2 MHz period"
+  },
+  "off_time_min_ns": {
+   "typ": 40,
+   "cond": "derived: (1 - DMAX 92 % typ) x 1/FOSC typ (500 ns)",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5 DMAX; FOSC",
+   "method": "computed",
+   "note": "no minimum off-time is published"
+  },
+  "current_limit_A": {
+   "min": 3.8,
+   "typ": 4.8,
+   "max": 5.8,
+   "cond": "ILS low-side switch current limit, VIN 2.5 V (note 2: by design and characterization); bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5",
+   "type": "peak (low-side NMOS switch), cycle by cycle",
+   "note": "Section 5.7: above the limit the NMOS turns off and the PMOS on until the next cycle"
+  },
+  "switch_low_side_mohm": {
+   "typ": 82,
+   "cond": "NMOS on-resistance, VIN 3.0 V, ISW 200 mA, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 79,
+   "cond": "PMOS (synchronous rectifier) on-resistance, VIN 3.0 V, ISW 200 mA, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.2,
+   "max": 5,
+   "cond": "ISW, VEN 0 V, VIN 5.5 V; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "clock_kHz": {
+   "min": 1600,
+   "typ": 2000,
+   "max": 2400,
+   "cond": "FOSC; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "soft_start_ms": {
+   "typ": 1.1,
+   "cond": "TSS, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "VEN, boost and logic on; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VEN, boost and logic off; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "en_current_uA": {
+   "typ": 1.5,
+   "max": 3,
+   "cond": "EN pin current, VIN = VEN = 3.6 V; bold in the table, so min/max apply over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "pg_rising_fraction": {
+   "typ": 0.9,
+   "cond": "/PG threshold rising, fraction of VOUT",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "pg_falling_fraction": {
+   "typ": 0.83,
+   "cond": "/PG threshold falling, fraction of VOUT",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "pg_ron_ohm": {
+   "typ": 90,
+   "cond": "/PG pull-down RDS(ON)",
+   "src": "ds",
+   "loc": "Table 3-1",
+   "method": "text"
+  },
+  "disconnect_min_vin_V": {
+   "typ": 0.3,
+   "cond": "IN voltage needed by the maximum-supply selector for the output disconnect",
+   "src": "ds",
+   "loc": "Section 5.2",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 155,
+   "cond": "TSD",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "",
+   "src": "ds",
+   "loc": "Table 1-1 Electrical characteristics pp. 4-5"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "Temperature Specifications p. 6"
+  },
+  "theta_ja_K_W": {
+   "typ": 90,
+   "cond": "UDFN-22-8Ld (board not stated)",
+   "src": "ds",
+   "loc": "Temperature Specifications p. 6"
+  },
+  "esd_hbm_V": {
+   "typ": 1500,
+   "cond": "HBM (1.5 kohm, 100 pF)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "inductor_uH": {
+   "min": 1,
+   "max": 2.2,
+   "cond": "inductance range for stability (internal compensation)",
+   "src": "ds",
+   "loc": "Section 6.1",
+   "method": "text"
+  },
+  "cout_min_uF": {
+   "min": 22,
+   "cond": "COUT ceramic, ESR < 10 mohm, VIN <= 5.0 V (66 uF for VIN > 5.0 V)",
+   "src": "ds",
+   "loc": "Sections 4.5, 6.4",
+   "method": "text"
+  },
+  "cin_min_uF": {
+   "min": 1,
+   "cond": "IN pin ceramic (power-path input capacitor >= 4.7 uF)",
+   "src": "ds",
+   "loc": "Sections 4.1, 6.2, 6.3",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     1999.1
+    ],
+    [
+     10.0,
+     2000.7
+    ],
+    [
+     40.0,
+     1999.2
+    ],
+    [
+     55.0,
+     1998.4
+    ],
+    [
+     70.0,
+     1997.3
+    ],
+    [
+     85.0,
+     1996.3
+    ],
+    [
+     115.0,
+     1994.0
+    ]
+   ],
+   "cond": "VIN 3.6 V, VOUT 5.0 V, L 1 uH, COUT 22 uF, IOUT 0 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-4, p. 7",
+   "uncertainty": "raster (JPEG) figure: gridline rows/columns located in the image, curve pixels sampled with gridline pixels masked (so samples on gridlines are missing); about +/-1 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     0.8989
+    ],
+    [
+     -25.0,
+     0.8992
+    ],
+    [
+     -10.0,
+     0.89946
+    ],
+    [
+     10.0,
+     0.89981
+    ],
+    [
+     40.0,
+     0.90017
+    ],
+    [
+     55.0,
+     0.90032
+    ],
+    [
+     70.0,
+     0.90045
+    ],
+    [
+     85.0,
+     0.90055
+    ],
+    [
+     115.0,
+     0.9008
+    ]
+   ],
+   "cond": "adjustable, VOUT 5.0 V, R2 910 kohm, R3 200 kohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-6, p. 7",
+   "uncertainty": "raster (JPEG) figure: gridline rows/columns located in the image, curve pixels sampled with gridline pixels masked (so samples on gridlines are missing); about +/-1 % of full scale"
+  },
+  "shutdown_vout_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_vout_uA",
+   "points": [
+    [
+     -40.0,
+     2.0888
+    ],
+    [
+     -10.0,
+     1.959
+    ],
+    [
+     10.0,
+     1.9405
+    ],
+    [
+     40.0,
+     2.1321
+    ],
+    [
+     55.0,
+     2.2989
+    ],
+    [
+     70.0,
+     2.4658
+    ],
+    [
+     85.0,
+     2.6697
+    ],
+    [
+     115.0,
+     3.0651
+    ]
+   ],
+   "cond": "output shutdown current, VEN 0 V, VIN 0.3 V, VOUT 5.5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-5, p. 7",
+   "uncertainty": "raster (JPEG) figure: gridline rows/columns located in the image, curve pixels sampled with gridline pixels masked (so samples on gridlines are missing); about +/-1 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz internally fixed (no RT pin, no sync input); pulse skipping at light load; bypass (PMOS fully on, NMOS off) when VIN >= target VOUT",
+   "src": "ds",
+   "loc": "Sections 5.1, 5.4; Table 1-1 FOSC",
+   "check": "Table 1-1: 1.6/2.0/2.4 MHz; Figure 2-4 reads 2.0007 MHz at 10 C and 1.994 MHz at 115 C"
+  },
+  "output_setting": {
+   "expr": "R2 = R3*(V_OUT/0.9 - 1) (R2 from OUT to FB, R3 from FB to AGND); R2 + R3 about 1 Mohm, 0.1 % resistors",
+   "src": "ds",
+   "loc": "Section 5.6 Equation 5-1, Examples 1-2",
+   "check": "R3 200 kohm, 5.0 V: R2 = 911.1 kohm (910k standard); R3 281.2 kohm, 3.3 V: R2 = 750 kohm"
+  },
+  "duty_cycle": {
+   "expr": "D = (V_OUT - V_IN)/V_OUT (boost)",
+   "src": "ds",
+   "loc": "Section 7.0 Equation 7-6",
+   "check": "3.6 V to 5.0 V: D = 0.28 (computed)"
+  },
+  "losses": {
+   "expr": "boost: P_DISS = P_OUT*(1/eta - 1) - (I_OUT/(1 - D))**2*DCR; bypass (linear): P_DISS = P_OUT*(1/eta - 1) - I_OUT**2*DCR; T_J = P_DISS*thetaJA + T_A",
+   "src": "ds",
+   "loc": "Section 7.0 Equations 7-3 to 7-6",
+   "check": "5 V, 1 A from 3.6 V, eta 0.90, DCR 20 mohm (example values): P_DISS = 0.556 - (1/0.72)**2*0.02 = 0.517 W, 90 C/W gives +47 C (computed)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "current_limit_type_detail",
+   "reason": "only the low-side switch limit is given; no short-circuit or hiccup behaviour is described for a shorted output while switching (bypass PMOS carries input current)"
+  },
+  {
+   "key": "ea_gm",
+   "reason": "current mode with internal compensation; no error amplifier or slope values published"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor model checked: www.microchip.com and ww1.microchip.com returned HTTP 403 to this client on 2026-12-18; the data sheet names no model"
+  }
+ ],
+ "notes": [
+  "Synchronous boost: NMOS switch SW to PGND, PMOS rectifier SW to OUT with its body diode switched to whichever of IN or OUT is higher, so the output is disconnected both ways when EN is low (needs only 0.3 V on IN).",
+  "Automatic bypass: when VIN is above the target VOUT the PMOS stays fully on and the NMOS off (VOUT follows VIN minus the PMOS drop).",
+  "An anti-ringing switch clamps SW to IN at the end of a DCM cycle.",
+  "Soft start: the PMOS first charges COUT slowly to about VIN, then boost switching ramps VOUT (TSS 1.1 ms typ at 5 V).",
+  "Current limit 4.8 A typ on the low-side switch (3.8-5.8 A, bold, by design/characterization) at VIN 2.5 V; cycle by cycle.",
+  "Minimum on/off times are not published; the record gives values derived from DMIN 6.5 % and DMAX 92 % at 2 MHz (method computed).",
+  "Output capacitor: >= 22 uF ceramic with ESR < 10 mohm for VIN <= 5 V, >= 66 uF for VIN > 5 V; 0805 size preferred for low ESL. Inductor 1-2.2 uH only (internal compensation).",
+  "Typical curves are JPEG images in this data sheet, so curve samples are raster-digitized and less precise than the vector figures in other records.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C515514",
+   "library": "extended",
+   "count": 500,
+   "url": "https://jlcpcb.com/partdetail/C515514",
+   "retrieved": "2026-12-18",
+   "note": "MIC2876-AYMT-TR UDFN-8-EP(2x2)"
+  }
+ ]
+}

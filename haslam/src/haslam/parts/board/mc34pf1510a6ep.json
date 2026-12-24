@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC34PF1510A6EP",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MC3[24]PF1510",
+ "library": "mc34pf1510a6ep.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.farnell.com/datasheets/2645826.pdf",
+   "revision": "Rev. 1.0 - 23 May 2018 (advance information)",
+   "retrieved": "2026-11-17",
+   "sha256": "c875e9ce43afa789b5bfeac109ca369ecda14ade051517312524db6535a66ff0"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating junction temperature range -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8, Table 3 Thermal ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 27,
+   "cond": "QFN40, natural convection, four-layer board (2s2p); 20.6 for 2s4p, 17.8 for 2s6p",
+   "src": "ds",
+   "loc": "p. 8, Table 3 Thermal ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.4,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 8, Table 3 Thermal ratings"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.8,
+   "cond": "RthetaJB, QFN40 5x5 mm, junction to board (single value, no board layer count stated)",
+   "src": "ds",
+   "loc": "p. 8, Table 3 Thermal ratings"
+  },
+  "vin_max_V": {
+   "max": 24,
+   "cond": "VIN absolute max (can withstand 22 V transient/DC per electrical table); operating 4.1 to 6.0 V",
+   "src": "ds",
+   "loc": "p. 9, Table 4 Maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "SW1 and SW2 rated output current (each)",
+   "src": "ds",
+   "loc": "p. 13, Table 11 SW1 and SW2 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1.0,
+   "cond": "ULP mode with light load",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "fSWx = 2.0 MHz stated in the SW1/SW2 table conditions",
+   "src": "ds",
+   "loc": "p. 13, Table 11"
+  },
+  "sw_abs_max_V": {
+   "max": 4.8,
+   "cond": "SW1LX buck 1 switching node",
+   "src": "ds",
+   "loc": "p. 9, Table 4 Maximum ratings"
+  }
+ },
+ "notes": [
+  "Complex multi-rail PMIC (SW1, SW2, SW3 bucks, LDOs); only the SW1 values are recorded. Efficiency 83-92 % at several conditions in Table 11 (not mapped to individual loads). The only retrievable copy is the advance-information Rev 1.0; NXP's own server returned 404."
+ ]
+}

@@ -1,0 +1,1280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBR10U45SP5-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "research record",
+ "summary": "45 V 10 A Super Barrier Rectifier (SBR) in PowerDI5, Diodes Inc; JLC Extended C94853 (8371 in stock). VF 0.42/0.47 V typ/max at 10 A (0.38 V at 125 °C), IR 0.05/0.3 mA at 45 V, RθJA 73 °C/W (min pad), TJ 150 °C at VR ≤ 80 % VRRM; vendor SPICE model with RS tempco.",
+ "family": "SBR10U45SP5 (marking S10U45S); -13 = 5000 per 13-inch reel; automotive SBR10U45SP5Q on a separate data sheet",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/SBR10U45SP5.pdf",
+   "revision": "SBR10U45SP5, Document number: DS31371 Rev. 12 - 2, January 2024",
+   "retrieved": "2026-12-18",
+   "sha256": "69de3502285ff42084f660b690f489c35e15c4518e3fc72276597d84c1a4fcac"
+  },
+  {
+   "id": "spice",
+   "kind": "model",
+   "url": "https://www.diodes.com/assets/Spice-Models/Discrete-Prodcut-Groups/Schottky-SBR-Rectifiers.txt",
+   "revision": "Diodes Inc. Schottky-SBR-Rectifiers SPICE library, entry [SBR10U45SP5]: *SIMULATOR=SIMETRIX, *DATE=3/10/2012, *VERSION=1",
+   "retrieved": "2026-12-18",
+   "sha256": "a23ace5bb8c4d2d6d59c8b4b91148aacee10efc01b9df8cdedfbf8fc5d66a22c"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C94853",
+   "revision": "JLCPCB assembly parts search API response for keyword SBR10U, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "e67035fb230884c8b8c788e8db89a9dd669981631582005a1f4315cfa38e933b"
+  }
+ ],
+ "package": {
+  "name": "PowerDI5 (Diodes Inc.)",
+  "body_mm": [
+   5.37,
+   3.966,
+   1.1
+  ],
+  "pins": {
+   "1": "A (anode lead)",
+   "2": "A (anode lead)",
+   "3": "K (cathode, large exposed pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.856,
+    0.92,
+    1.4,
+    1.39
+   ],
+   [
+    2,
+    -2.856,
+    -0.92,
+    1.4,
+    1.39
+   ],
+   [
+    3,
+    1.126,
+    0.0,
+    4.86,
+    3.36
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.5 Suggested Pad Layout PowerDI5: C 1.840 (anode pad pitch), G 0.852 (anode-to-cathode pad gap), X 1.400 × Y 1.390 (anode pads), X1 4.860 × Y1 3.360 (cathode pad), X2 1.310; p.5 Package Outline: E 6.51, E1 5.37, D 3.966, A 1.10, b1 0.89, b2 1.78, D2 3.054, E2 3.549 mm (typ)",
+  "note": "Origin at the centre of the land-pattern extent X + G + X1 = 7.112 mm (not the body centre); cathode pad centred on the anode-pad pair as drawn. Cathode = large pad per Note 6 (cathode pad 18.8 × 14.4 mm, anode pad 5.6 × 14.4 mm). Pin numbers assigned here. X2 (1.310) is not used. body_mm = E1 × D × A typical."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 45,
+   "cond": "peak repetitive reverse voltage, working peak reverse voltage and DC blocking voltage",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VRRM/VRWM/VRM"
+  },
+  "vr_rms_V": {
+   "max": 32,
+   "cond": "RMS reverse voltage",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VR(RMS)"
+  },
+  "v_br_V": {
+   "min": 45,
+   "cond": "reverse breakdown voltage at IR = 0.3 mA, short pulse",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, V(BR)R"
+  },
+  "if_avg_A": {
+   "max": 10,
+   "cond": "average rectified output current, single phase half wave 60 Hz, resistive or inductive load, TA = 25 °C; Fig. 5 derating: 10 A to TL ≈ 125 °C based on lead temperature, 4 A at TA = 25 °C on minimum pad (Note 9)",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IO; p.3 Figure 5"
+  },
+  "ifsm_A": {
+   "max": 275,
+   "cond": "8.3 ms single half sine-wave superimposed on rated load",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IFSM"
+  },
+  "parm_W": {
+   "max": 30000,
+   "cond": "repetitive peak avalanche power, 1 us, 25 °C",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, PARM"
+  },
+  "tj_max_C": {
+   "min": -65,
+   "max": 150,
+   "cond": "operating temperature with VR ≤ 80 % VRRM (≤ 180 °C with VR ≤ 50 % VRRM; ≤ 200 °C in DC forward mode for 2 h, Note 7)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, TJ"
+  },
+  "tstg_C": {
+   "min": -65,
+   "max": 175,
+   "cond": "storage temperature",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, TSTG"
+  },
+  "vf_V": {
+   "typ": 0.42,
+   "max": 0.47,
+   "cond": "IF = 10 A, TJ = 25 °C, short pulse",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_8A_V": {
+   "max": 0.42,
+   "cond": "IF = 8 A, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_10A_125C_V": {
+   "typ": 0.38,
+   "max": 0.41,
+   "cond": "IF = 10 A, TJ = 125 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_1A_V": {
+   "typ": 0.2865,
+   "cond": "IF = 1 A, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1.5 mV"
+  },
+  "vf_3A_V": {
+   "typ": 0.332,
+   "cond": "IF = 3 A, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1.5 mV"
+  },
+  "vf_5A_V": {
+   "typ": 0.3632,
+   "cond": "IF = 5 A, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1.5 mV"
+  },
+  "vf_5A_125C_V": {
+   "typ": 0.2985,
+   "cond": "IF = 5 A, TA = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1.5 mV"
+  },
+  "ir_uA": {
+   "typ": 50,
+   "max": 300,
+   "cond": "VR = 45 V, TJ = 25 °C, short pulse (printed 0.05/0.3 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_100C_uA": {
+   "max": 15000,
+   "cond": "VR = 45 V, TJ = 100 °C (printed 15 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_150C_uA": {
+   "typ": 28000,
+   "max": 75000,
+   "cond": "VR = 45 V, TJ = 150 °C (printed 28.0/75 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_125C_36V_uA": {
+   "typ": 9253.0,
+   "cond": "VR = 36 V, TA = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±3 %"
+  },
+  "cj_pF": {
+   "typ": 996.5,
+   "cond": "VR = 4 V, f = 1 MHz, typical curve (no table value)",
+   "src": "ds",
+   "loc": "p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz",
+   "method": "digitized",
+   "uncertainty": "±3 %"
+  },
+  "cj_10V_pF": {
+   "typ": 538.9,
+   "cond": "VR = 10 V, f = 1 MHz, typical curve",
+   "src": "ds",
+   "loc": "p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz",
+   "method": "digitized",
+   "uncertainty": "±3 %"
+  },
+  "theta_ja_K_W": {
+   "typ": 73,
+   "cond": "junction to ambient, FR-4 PCB, 2 oz copper, minimum recommended pad layout (Note 5)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJA"
+  },
+  "theta_ja_bigpad_K_W": {
+   "typ": 31,
+   "cond": "junction to ambient, polyimide PCB, 2 oz copper, cathode pad 18.8 × 14.4 mm, anode pad 5.6 × 14.4 mm (Note 6)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJA"
+  },
+  "mass_g": {
+   "typ": 0.093,
+   "cond": "weight (approximate)",
+   "src": "ds",
+   "loc": "p.1 Mechanical Data"
+  },
+  "spice_is_A": {
+   "typ": 2.8e-05,
+   "cond": ".MODEL SBR10U45SP5 D: IS (N 0.97, EG 0.48, XTI default 3, BV 46 V, IBV 300 uA)",
+   "src": "spice",
+   "loc": "[SBR10U45SP5] .MODEL line",
+   "method": "model"
+  },
+  "spice_n_ratio": {
+   "typ": 0.97,
+   "cond": "emission coefficient N",
+   "src": "spice",
+   "loc": "[SBR10U45SP5] .MODEL line",
+   "method": "model"
+  },
+  "spice_rs_ohm": {
+   "typ": 0.01,
+   "cond": "RS at TNOM 27 °C, TRS1 = 4e-3 /K (linear RS tempco)",
+   "src": "spice",
+   "loc": "[SBR10U45SP5] .MODEL line",
+   "method": "model"
+  },
+  "spice_cjo_pF": {
+   "typ": 12590,
+   "cond": "CJO (VJ 0.4 V, M 0.8)",
+   "src": "spice",
+   "loc": "[SBR10U45SP5] .MODEL line",
+   "method": "model"
+  },
+  "spice_tt_ns": {
+   "typ": 10,
+   "cond": "transit time TT",
+   "src": "spice",
+   "loc": "[SBR10U45SP5] .MODEL line",
+   "method": "model"
+  },
+  "vf_1A_spice_V": {
+   "typ": 0.2749,
+   "cond": "IF = 1 A, 25 °C, computed from the model",
+   "src": "spice",
+   "loc": "our evaluation of the .MODEL line",
+   "method": "model"
+  },
+  "vf_10A_spice_V": {
+   "typ": 0.4216,
+   "cond": "IF = 10 A, 25 °C, computed from the model",
+   "src": "spice",
+   "loc": "our evaluation of the .MODEL line",
+   "method": "model"
+  },
+  "cj_4V_spice_pF": {
+   "typ": 1848.9,
+   "cond": "VR = 4 V, CJO/(1+VR/VJ)^M",
+   "src": "spice",
+   "loc": "our evaluation of the .MODEL line",
+   "method": "model"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.2835,
+   "cond": "least-squares line VF = V0 + Rd·IF, TA = 25 °C typical, 6 points, max residual 11.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1–10 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.01431,
+   "cond": "slope Rd of the same line, TA = 25 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1–10 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1861,
+   "cond": "least-squares line VF = V0 + Rd·IF, TA = 125 °C typical, 6 points, max residual 14.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1–10 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.02007,
+   "cond": "slope Rd of the same line, TA = 125 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1–10 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0005,
+     0.07578
+    ],
+    [
+     0.001,
+     0.09438
+    ],
+    [
+     0.002,
+     0.1113
+    ],
+    [
+     0.005,
+     0.1358
+    ],
+    [
+     0.01,
+     0.1538
+    ],
+    [
+     0.02,
+     0.1722
+    ],
+    [
+     0.05,
+     0.1958
+    ],
+    [
+     0.1,
+     0.214
+    ],
+    [
+     0.2,
+     0.2331
+    ],
+    [
+     0.5,
+     0.2624
+    ],
+    [
+     1.0,
+     0.2865
+    ],
+    [
+     2.0,
+     0.3143
+    ],
+    [
+     3.0,
+     0.332
+    ],
+    [
+     5.0,
+     0.3632
+    ],
+    [
+     8.0,
+     0.3999
+    ],
+    [
+     10.0,
+     0.4199
+    ],
+    [
+     15.0,
+     0.4736
+    ],
+    [
+     20.0,
+     0.5126
+    ]
+   ],
+   "cond": "TA = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 25 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0005,
+     0.2001
+    ],
+    [
+     0.001,
+     0.213
+    ],
+    [
+     0.002,
+     0.2242
+    ],
+    [
+     0.005,
+     0.2444
+    ],
+    [
+     0.01,
+     0.257
+    ],
+    [
+     0.02,
+     0.2728
+    ],
+    [
+     0.05,
+     0.291
+    ],
+    [
+     0.1,
+     0.3052
+    ],
+    [
+     0.2,
+     0.3203
+    ],
+    [
+     0.5,
+     0.3393
+    ],
+    [
+     1.0,
+     0.359
+    ],
+    [
+     2.0,
+     0.378
+    ],
+    [
+     3.0,
+     0.3943
+    ],
+    [
+     5.0,
+     0.4168
+    ],
+    [
+     8.0,
+     0.4466
+    ],
+    [
+     10.0,
+     0.4657
+    ],
+    [
+     15.0,
+     0.4991
+    ],
+    [
+     20.0,
+     0.5268
+    ]
+   ],
+   "cond": "TA = −55 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = −55 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0005,
+     0.00926
+    ],
+    [
+     0.001,
+     0.01693
+    ],
+    [
+     0.002,
+     0.02988
+    ],
+    [
+     0.005,
+     0.05008
+    ],
+    [
+     0.01,
+     0.06724
+    ],
+    [
+     0.02,
+     0.08948
+    ],
+    [
+     0.05,
+     0.1191
+    ],
+    [
+     0.1,
+     0.1421
+    ],
+    [
+     0.2,
+     0.1645
+    ],
+    [
+     0.5,
+     0.1982
+    ],
+    [
+     1.0,
+     0.2256
+    ],
+    [
+     2.0,
+     0.2552
+    ],
+    [
+     3.0,
+     0.2813
+    ],
+    [
+     5.0,
+     0.3187
+    ],
+    [
+     8.0,
+     0.3613
+    ],
+    [
+     10.0,
+     0.3959
+    ],
+    [
+     15.0,
+     0.4586
+    ],
+    [
+     20.0,
+     0.5034
+    ]
+   ],
+   "cond": "TA = 85 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 85 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.005804
+    ],
+    [
+     0.002,
+     0.01019
+    ],
+    [
+     0.005,
+     0.01881
+    ],
+    [
+     0.01,
+     0.03172
+    ],
+    [
+     0.02,
+     0.04829
+    ],
+    [
+     0.05,
+     0.07358
+    ],
+    [
+     0.1,
+     0.09837
+    ],
+    [
+     0.2,
+     0.124
+    ],
+    [
+     0.5,
+     0.1587
+    ],
+    [
+     1.0,
+     0.1912
+    ],
+    [
+     2.0,
+     0.2275
+    ],
+    [
+     3.0,
+     0.255
+    ],
+    [
+     5.0,
+     0.2985
+    ],
+    [
+     8.0,
+     0.3481
+    ],
+    [
+     10.0,
+     0.3782
+    ],
+    [
+     15.0,
+     0.4496
+    ],
+    [
+     20.0,
+     0.5051
+    ]
+   ],
+   "cond": "TA = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 125 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.002,
+     0.003387
+    ],
+    [
+     0.005,
+     0.007172
+    ],
+    [
+     0.01,
+     0.01378
+    ],
+    [
+     0.02,
+     0.02958
+    ],
+    [
+     0.05,
+     0.04664
+    ],
+    [
+     0.1,
+     0.06535
+    ],
+    [
+     0.2,
+     0.09068
+    ],
+    [
+     0.5,
+     0.1299
+    ],
+    [
+     1.0,
+     0.1623
+    ],
+    [
+     2.0,
+     0.1989
+    ],
+    [
+     3.0,
+     0.2302
+    ],
+    [
+     5.0,
+     0.2744
+    ],
+    [
+     8.0,
+     0.3296
+    ],
+    [
+     10.0,
+     0.359
+    ],
+    [
+     15.0,
+     0.4335
+    ],
+    [
+     20.0,
+     0.4833
+    ]
+   ],
+   "cond": "TA = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 2 Typical Forward Characteristics (log IF 0.1 mA–100 A, VF 0–0.6 V; curves labelled TA), TA = 150 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     31.85
+    ],
+    [
+     5.0,
+     31.53
+    ],
+    [
+     10.0,
+     33.54
+    ],
+    [
+     15.0,
+     31.68
+    ],
+    [
+     20.0,
+     33.92
+    ],
+    [
+     25.0,
+     34.69
+    ],
+    [
+     30.0,
+     34.69
+    ],
+    [
+     35.0,
+     37.51
+    ],
+    [
+     40.0,
+     39.27
+    ],
+    [
+     45.0,
+     41.12
+    ]
+   ],
+   "cond": "TA = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = 25 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "ir_vs_vr_m55C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.0,
+     0.07834
+    ],
+    [
+     2.0,
+     0.07983
+    ],
+    [
+     5.0,
+     0.08451
+    ],
+    [
+     10.0,
+     0.09291
+    ],
+    [
+     15.0,
+     0.1018
+    ],
+    [
+     20.0,
+     0.1237
+    ],
+    [
+     25.0,
+     0.1254
+    ],
+    [
+     30.0,
+     0.1262
+    ],
+    [
+     35.0,
+     0.1393
+    ],
+    [
+     40.0,
+     0.1477
+    ]
+   ],
+   "cond": "TA = −55 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = −55 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     1364.0
+    ],
+    [
+     5.0,
+     1350.0
+    ],
+    [
+     10.0,
+     1436.0
+    ],
+    [
+     15.0,
+     1371.0
+    ],
+    [
+     20.0,
+     1462.0
+    ],
+    [
+     25.0,
+     1495.0
+    ],
+    [
+     30.0,
+     1512.0
+    ],
+    [
+     35.0,
+     1625.0
+    ],
+    [
+     40.0,
+     1736.0
+    ],
+    [
+     45.0,
+     1854.0
+    ]
+   ],
+   "cond": "TA = 85 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = 85 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     7541.0
+    ],
+    [
+     5.0,
+     7534.0
+    ],
+    [
+     10.0,
+     7984.0
+    ],
+    [
+     15.0,
+     7790.0
+    ],
+    [
+     20.0,
+     8562.0
+    ],
+    [
+     25.0,
+     8372.0
+    ],
+    [
+     30.0,
+     8934.0
+    ],
+    [
+     35.0,
+     9170.0
+    ],
+    [
+     40.0,
+     9592.0
+    ],
+    [
+     45.0,
+     10030.0
+    ]
+   ],
+   "cond": "TA = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = 125 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.0,
+     22070.0
+    ],
+    [
+     5.0,
+     23100.0
+    ],
+    [
+     10.0,
+     23250.0
+    ],
+    [
+     15.0,
+     22030.0
+    ],
+    [
+     20.0,
+     23490.0
+    ],
+    [
+     25.0,
+     24020.0
+    ],
+    [
+     30.0,
+     25680.0
+    ],
+    [
+     35.0,
+     27470.0
+    ],
+    [
+     40.0,
+     28760.0
+    ],
+    [
+     45.0,
+     30120.0
+    ]
+   ],
+   "cond": "TA = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3 Typical Reverse Characteristics (log IR 0.01 uA–100 mA, VR 0–45 V; curves labelled TA), TA = 150 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.16,
+     9849.0
+    ],
+    [
+     0.2,
+     9275.0
+    ],
+    [
+     0.3,
+     8280.0
+    ],
+    [
+     0.5,
+     7046.0
+    ],
+    [
+     0.7,
+     5766.0
+    ],
+    [
+     1.0,
+     4359.0
+    ],
+    [
+     1.5,
+     2857.0
+    ],
+    [
+     2.0,
+     2153.0
+    ],
+    [
+     3.0,
+     1334.0
+    ],
+    [
+     4.0,
+     996.5
+    ],
+    [
+     5.0,
+     784.7
+    ],
+    [
+     7.0,
+     625.4
+    ],
+    [
+     10.0,
+     538.9
+    ],
+    [
+     15.0,
+     431.3
+    ],
+    [
+     20.0,
+     392.5
+    ],
+    [
+     30.0,
+     312.7
+    ],
+    [
+     40.0,
+     309.4
+    ]
+   ],
+   "cond": "f = 1 MHz, typical (temperature not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line from the segment end midpoints; axes calibrated by a least-squares fit to the grid lines (decade lines irregular by ±0.35 pt): about ±1.5 mV in VF, ±3 % in log-axis values"
+  },
+  "vf_vs_if_spice": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.0934
+    ],
+    [
+     0.01,
+     0.1504
+    ],
+    [
+     0.1,
+     0.2086
+    ],
+    [
+     0.5,
+     0.2527
+    ],
+    [
+     1.0,
+     0.2749
+    ],
+    [
+     2.0,
+     0.3021
+    ],
+    [
+     3.0,
+     0.3221
+    ],
+    [
+     5.0,
+     0.3547
+    ],
+    [
+     8.0,
+     0.3962
+    ],
+    [
+     10.0,
+     0.4216
+    ],
+    [
+     15.0,
+     0.4813
+    ],
+    [
+     20.0,
+     0.538
+    ]
+   ],
+   "cond": ".MODEL SBR10U45SP5 evaluated at 25 °C (TNOM 27 °C; IS scaled with EG 0.48 and XTI 3; RS with TRS1)",
+   "method": "model",
+   "src": "spice",
+   "loc": "computed from the [SBR10U45SP5] .MODEL line"
+  },
+  "vf_vs_if_spice_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.0042
+    ],
+    [
+     0.01,
+     0.0285
+    ],
+    [
+     0.1,
+     0.0902
+    ],
+    [
+     0.5,
+     0.1475
+    ],
+    [
+     1.0,
+     0.1773
+    ],
+    [
+     2.0,
+     0.2141
+    ],
+    [
+     3.0,
+     0.2415
+    ],
+    [
+     5.0,
+     0.2863
+    ],
+    [
+     8.0,
+     0.3437
+    ],
+    [
+     10.0,
+     0.3789
+    ],
+    [
+     15.0,
+     0.462
+    ],
+    [
+     20.0,
+     0.5412
+    ]
+   ],
+   "cond": "same model at 125 °C",
+   "method": "model",
+   "src": "spice",
+   "loc": "computed from the [SBR10U45SP5] .MODEL line"
+  },
+  "cj_vs_vr_spice": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     12590.0
+    ],
+    [
+     0.5,
+     6580.8
+    ],
+    [
+     1.0,
+     4621.4
+    ],
+    [
+     2.0,
+     3002.7
+    ],
+    [
+     4.0,
+     1848.9
+    ],
+    [
+     5.0,
+     1569.5
+    ],
+    [
+     10.0,
+     929.1
+    ],
+    [
+     20.0,
+     542.0
+    ],
+    [
+     30.0,
+     393.9
+    ],
+    [
+     40.0,
+     313.7
+    ],
+    [
+     45.0,
+     285.8
+    ]
+   ],
+   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M",
+   "method": "model",
+   "src": "spice",
+   "loc": "computed from CJO, VJ, M"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/assets/Spice-Models/Discrete-Prodcut-Groups/Schottky-SBR-Rectifiers.txt",
+   "note": "Plain-text SIMetrix .MODEL SBR10U45SP5 D (IS 28E-6, RS 10m, BV 46, IBV 300u, N 0.97, TT 10n, EG 0.48, TRS1 4m, CJO 12590p, M 0.8, VJ 0.4) in the Diodes Schottky/SBR library, copyright Diodes Inc 2012, not committed. Values in params spice_*; curves *_spice are our evaluation."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "theta_K_W",
+   "reason": "No junction-to-lead or junction-to-case resistance published; only RθJA 73 °C/W (FR-4 minimum pad) and 31 °C/W (polyimide, large pads)."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; the model gives TT = 10 ns only."
+  },
+  {
+   "key": "vf_max_vs_if",
+   "reason": "Only typical curves; maxima at 8 A and 10 A only."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE vs datasheet at 25 °C: VF(1 A) model 0.275 V vs curve 0.286 V; VF(10 A) 0.422 vs 0.420 V (table typ 0.42); at 125 °C VF(10 A) 0.379 vs curve 0.378 V (table typ 0.38). Cj model 1849 pF vs curve 996 pF at 4 V, 929 vs 539 pF at 10 V: the model CJO is about 2× the curve; use the curve for switching charge.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
+ "notes": [
+  "Curves are labelled TA (ambient) on short-pulse tests; treated as junction temperature as in the table rows (TJ = 25/125 °C). Figure 2 at 25 °C reads 0.420 V at 10 A (table typ 0.42 V); at 125 °C 0.378 V (table typ 0.38 V).",
+  "Figure 3 at 25 °C reads 41 uA at 45 V (table typ 50 uA); 150 °C 30.1 mA (table typ 28 mA). Leakage is high for a 45 V part (about 9.3 mA at 36 V, 125 °C): check reverse loss and thermal runaway at 36 V input.",
+  "The model has no leakage path beyond the diode saturation current.",
+  "Figure 2 curves converge near 20–30 A; points above 20 A were not sampled. Figure 4 starts at 0.15 V and ends at 40 V.",
+  "Designed as a solar-panel bypass diode (TJ to 200 °C in DC forward mode for 2 h); for converters use TJ ≤ 150 °C with VR ≤ 80 % VRRM (36 V)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C94853",
+   "library": "extended",
+   "count": 8371,
+   "url": "https://jlcpcb.com/partdetail/C94853",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

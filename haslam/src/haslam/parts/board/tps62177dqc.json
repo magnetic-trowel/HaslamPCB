@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62177",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62177(?!\\d)",
+ "library": "tps62177dqc.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62177.pdf",
+   "revision": "SLVSB35C, Rev. C, July 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "fe8b555aee6d480b35cb690d654e4f27373217873e43c20fd66f17c1f2919dea"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature, absolute max (recommended max also 125 C)",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.6,
+   "cond": "RthetaJA, DQC (WSON) 10 pins",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 65.5,
+   "cond": "RthetaJC(top), DQC; RthetaJC(bot) 5.3 C/W",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.5,
+   "cond": "RthetaJB, DQC (psiJB 22.4)",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 28,
+   "cond": "supply voltage 4.75 to 28 V; abs max VIN 30 V",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TPS62177 3.3 V fixed, PWM mode accuracy -2%/+2% (min/max computed from the stated %); fixed version per Device Comparison Table (page 3)",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics (continued)"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "output current of 500 mA (features); high-side current limit 0.8/1.0/1.2 A normal operation (page 5)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "max": 36.0,
+   "cond": "operating quiescent current, EN = high, SLEEP = high, IOUT = 0 mA, not switching; sleep mode 4.8 uA typ",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "'switching frequency of typically 1 MHz' (feature list; DCS-Control, varies with VIN; lower in power save mode)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "switch_high_side_mohm": {
+   "typ": 850.0,
+   "max": 1430.0,
+   "cond": "high-side MOSFET on-resistance, VIN >= 6 V",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 320.0,
+   "max": 530.0,
+   "cond": "low-side MOSFET on-resistance, VIN >= 6 V",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Recommended LC (Table 2, page 14): 10 uH with 10 to 100 uF, or 22 uH with 22 to 47 uF; one 10 uH combination marked standard; for VOUT <= 2 V at least 2 x 22 uF. Application components (Table 1, page 13): 10 uH LPS4012, 2.2 uF/50 V input, 22 uF output. Input 2.2 uF typically sufficient and recommended (page 15). Switch current limit: high-side 0.8/1.0/1.2 A (page 5). SW abs max is VIN + 0.3 V, not a single number, so V_sw_max_V is omitted (page 4). Efficiency graphed only."
+ ]
+}

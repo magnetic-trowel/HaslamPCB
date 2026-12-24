@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Adafruit 16-Channel 12-bit PWM/Servo Driver (PCA9685)",
+ "manufacturer": "Adafruit (PCA9685 by NXP)",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^Adafruit[_ ]16.?channel[_ ]servo",
+ "library": "adafruit-16channel-servo-driver.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/PCA9685.pdf",
+   "revision": "Rev. 4 - 16 April 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "237d47f339cac4c3a0d56a5f0b4d3c93df71e3eb43f36ac57ea4ff38e6b2e585"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "operating mode; no load; fSCL = 1 MHz; VDD = 2.3 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 38, Static characteristics (Table 14)"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "operating mode; no load; fSCL = 1 MHz; VDD = 2.3 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 38, Static characteristics (Table 14)"
+  },
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 38, Static characteristics (Table 14)"
+  },
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "max operating ambient temperature Tamb (no Tj given; storage max +150 C)",
+   "src": "ds",
+   "loc": "p. 38, Limiting values (Table 13)"
+  }
+ },
+ "notes": [
+  "Second pass: PDF is the NXP PCA9685 Rev. 4 datasheet (the chip on the Adafruit breakout), downloaded from Adafruit's own CDN copy. Values are for the PCA9685 chip, not the whole breakout board; no servo load current or board regulator is included. No thermal resistance table in this datasheet. LED output sink limit 25 mA per pin, Ptot 400 mW (p38). body size not stated in the datasheet"
+ ]
+}

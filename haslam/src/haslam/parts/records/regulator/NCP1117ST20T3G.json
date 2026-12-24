@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1117ST20T3G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP1117ST20T3G: 1 A bipolar low-dropout regulator, 1.07 V dropout at 0.8 A, 2 V fixed output, 20 V input, SOT-223 (318H).",
+ "family": "NCP1117",
+ "variants": [
+  {
+   "mpn": "NCP1117ST15T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT15RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST18T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT18RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST20T3G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1117DT20RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST25T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT25RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST33T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT33RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST50T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT50RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117ST12T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DT12RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117STAT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1117DTARKG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1117-d.pdf",
+   "revision": "August, 2021 - Rev. 31",
+   "retrieved": "2026-12-23",
+   "sha256": "b2949141447133f6f2351fa7b6041a75b5ea1979c93d1eeb99e340c86e9107fc"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 20.0,
+   "cond": "absolute maximum; above 12 V the output current must stay below 1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "features: output current in excess of 1.0 A; the regulation limits hold to 0.8 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.2,
+   "cond": "VIN - VOUT 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating ambient range; the die may reach 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 33.0,
+   "cond": "typical lower limit with 10 uF, upper limit 2.2 ohm; figure 12 asks for more capacitance below it",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.97,
+   "typ": 2.0,
+   "max": 2.03,
+   "cond": "10 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.05814,
+   "max": 0.2907,
+   "cond": "no load, over the specified input span",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/2.5 mV; times 1/(12-3.4)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.75,
+   "max": 7.5,
+   "cond": "0 to 800 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3.0/6.0 mV; times 1/.8"
+  },
+  "quiescent_uA": {
+   "typ": 4500.0,
+   "max": 10000.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "SOT-223, minimum pad",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 1070.0,
+   "max": 1200.0,
+   "cond": "output 100 mV low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 64.0,
+   "typ": 70.0,
+   "cond": "VIN - VOUT 6.4 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1150.0
+    ],
+    [
+     0.8,
+     1200.0
+    ]
+   ],
+   "cond": "output 100 mV low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     950.0
+    ],
+    [
+     0.5,
+     1010.0
+    ],
+    [
+     0.8,
+     1070.0
+    ]
+   ],
+   "cond": "output 100 mV low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0005249,
+     936.3
+    ],
+    [
+     1.0,
+     1132.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Fig. 5 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "notes": [
+  "The lands are read from the drawings on p. 17 (SOT-223) and p. 18 (DPAK). A ceramic output capacitor alone is usually below the 33 mohm limit.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 950, figure 955.8; 0.5: table 1010, figure 1034; 0.8: table 1070, figure 1093. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-223 (318H)",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "2",
+    -3.15,
+    0.0,
+    2.0,
+    1.5
+   ],
+   [
+    "3",
+    -3.15,
+    2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "TAB",
+    3.15,
+    0,
+    2.0,
+    3.8
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

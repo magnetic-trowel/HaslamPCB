@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ETA3410D2I-T",
+ "manufacturer": "ETA Semiconductor (ETA Solutions)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^ETA3410",
+ "library": "eta3410d2i-t.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250320/DD65C5A769E8932264B9FDB8123B501F.pdf",
+   "revision": "REV1.7, Not Recommended for New Design",
+   "retrieved": "2026-11-17",
+   "sha256": "5253bc940986eb230840e9a2f12c57a27e2b2f06f9ec98db8a2ee0951a4bfc6b"
+  }
+ ],
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 75,
+   "cond": "DFN2X2-8",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 20,
+   "cond": "DFN2X2-8",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "max": 6,
+   "cond": "absolute maximum PVIN/AVIN/SW/FB/EN/MODE; operating 2.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "adjustable, 0.6 V to VIN; FB = 0.6 V typ (0.588 to 0.612)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 2,
+   "cond": "max output current; PMOS current limit 2.5 A min, 3 A typ",
+   "src": "ds",
+   "loc": "p. 1, Features / Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "input supply current, VFB = 0.65 V, MODE = GND, VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2400.0,
+   "typ": 3000.0,
+   "max": 3600.0,
+   "cond": "VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "PMOS switch, ISW = 200 mA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "NMOS switch, ISW = 200 mA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "SW pin absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "D2I-T is the DFN2x2-8 tape-and-reel orderable. Operating temperature -40 to 85 C; no junction maximum given (thermal shutdown 160 C). The PDF is a distributor-hosted copy of the ETA document."
+ ]
+}

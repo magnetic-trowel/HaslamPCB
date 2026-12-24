@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC33740TA",
+ "manufacturer": "onsemi (Fairchild)",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BC33740TA: 45 V 800 mA NPN transistor in TO-92; hFE 250-630 (IC 100 mA), VCE(sat) 0.7 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "onsemi (Fairchild) BC33740TA",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bfcaa0091bce14e09d346f0c30183a6b.pdf?productCode=C236949",
+   "revision": "BC337 / BC338 Rev. 1.5, September 2015",
+   "retrieved": "2026-12-23",
+   "sha256": "7f12256a2687b80c7202453dbf048970d85d4e75d9f782d218c3764291eec5e7"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (Fairchild)",
+  "body_mm": [
+   5.2,
+   4.19,
+   5.33
+  ],
+  "pins": {
+   "1": "C",
+   "2": "B",
+   "3": "E"
+  },
+  "loc": "p. 2 pin list; the drawings on p. 4 and 5 are pictures, the body is that of CASE 29",
+  "note": "Through-hole; the sheet gives no hole pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vces_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter, base shorted",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.8,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C; derate 5.0 mW/C",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "FR-4 board 76 x 114 mm, minimum land pattern",
+   "src": "ds",
+   "loc": "p. 3 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 250.0,
+   "max": 630.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_300mA_ratio": {
+   "min": 170.0,
+   "cond": "IC 300 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.7,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 1.2,
+   "cond": "IC 300 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 100.0,
+   "cond": "IC 10 mA, VCE 5 V, f 50 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 12.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ices_nA": {
+   "typ": 2.0,
+   "max": 100.0,
+   "cond": "VCE 45 V, base shorted",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet has no typical curves."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

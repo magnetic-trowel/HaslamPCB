@@ -1,0 +1,679 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JW5017SSOTB#TRPBF",
+ "manufacturer": "JoulWatt Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "JW5017S: 4.5-26 V input, 1.2 A synchronous current-mode buck with integrated 300 mohm top and 150 mohm bottom N-FETs (typ), fixed 1.2 MHz (typ only), PFM at light load, VFB 0.776/0.800/0.824 V, 2 A typ top-FET peak limit with hiccup, 80 ns minimum on-time, 40 uA IQ, valley-limit start-up run-away protection. SOT23-6 (BST, GND, FB, EN, VIN, SW).",
+ "family": "JW5017S (JoulWatt; one ordering code)",
+ "variants": [
+  {
+   "mpn": "JW5017SSOTB#TRPBF",
+   "note": "SOT23-6, tape and reel, Pb-free; top mark JWBVX"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ed548f468c4ae88d6500e66de3f009e6.pdf?productCode=C371172",
+   "revision": "JW5017S Rev.0.83 \"Parameters Subject to Change Without Notice\" (JoulWatt, 14 pages; PDF created 2018-10-08)",
+   "retrieved": "2026-12-18",
+   "sha256": "b068d73f0d8b1896354df5d2ae242a858e48d407ad61027e2d4c0b496871691d",
+   "note": "LCSC mirror linked from the C371172 listing via https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_JoulWatt-Tech-JW5017S_C371172.pdf (HTML wrapper, sha256 28a1e5bc8c09ca17a85fbac9a784ddd9ef20e4cbafcb93dc09ad78a4f6db4edc). joulwatt.com was not tried."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C371172",
+   "revision": "JLCPCB assembly parts library search \"Joulwatt\" page 1 (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cb721eb51bd83338f838c1ae9e233a2262ac85de4fbfc8673ab1138a405264a1",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 (outline on p. 13 is an image; dimensions not transcribed)",
+  "pins": {
+   "1": "BST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds",
+  "loc": "Pins from the p. 2 pin configuration (the p. 5 pin table numbers VIN and SW as 7 and 8, a typo for 5 and 6). No recommended land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 26,
+   "cond": "recommended operating input range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26,
+   "cond": "VIN, EN, SW pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 21,
+   "cond": "recommended output range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "VIN falling; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 300,
+   "cond": "VIN rising; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VEN 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 40,
+   "max": 60,
+   "cond": "VEN 5 V, VFB 1.2 V (not switching); VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "4.5 V < VIN < 26 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300,
+   "cond": "top switch RDS(ON); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150,
+   "cond": "bottom switch RDS(ON); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_leakage_top_uA": {
+   "max": 1,
+   "cond": "VIN 26 V, VEN 0 V, VSW 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_leakage_bottom_uA": {
+   "max": 1,
+   "cond": "VIN = VSW = 26 V, VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "current_limit_A": {
+   "typ": 2,
+   "cond": "top switch current limit at minimum duty cycle; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Over Current Protection and Hiccup p. 8",
+   "type": "peak",
+   "note": "cycle-by-cycle; a hit starts hiccup (restart periodically); typical only"
+  },
+  "clock_kHz": {
+   "typ": 1200,
+   "cond": "fSW; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80,
+   "cond": "TON_MIN; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 120,
+   "cond": "TOFF_MIN, VFB 0.6 V; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_falling_V": {
+   "min": 1.2,
+   "typ": 1.3,
+   "max": 1.4,
+   "cond": "VEN falling, FB 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_hysteresis_mV": {
+   "typ": 100,
+   "cond": "VEN rising, FB 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_shutdown_V": {
+   "typ": 0.3,
+   "cond": "full shutdown (below 0.1 uA) when EN is below 0.3 V",
+   "src": "ds",
+   "loc": "Shut-Down Mode p. 8",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 140,
+   "cond": "thermal shutdown (Note 5: guaranteed by design); restart below 125 C (p. 8)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Thermal Protection p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "thermal shutdown hysteresis (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "junction temperature (Note 2: robust -40 to 150 C)",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "SOT23-6, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "Thermal Performance p. 2"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "SOT23-6, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "Thermal Performance p. 2"
+  },
+  "r_fb_top_kohm": {
+   "typ": 16,
+   "cond": "R3 (VOUT to FB): text says choose about 10 k; table and reference designs use 16 k",
+   "src": "ds",
+   "loc": "Output Voltage Set p. 10; Reference Design p. 12",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "typ": 4.7,
+   "cond": "reference designs, 3.3 V and 5 V at 1.2 A",
+   "src": "ds",
+   "loc": "Reference Design p. 12",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 4.7,
+   "cond": "reference designs 4.7 uF; text recommends 22 uF ceramic",
+   "src": "ds",
+   "loc": "Reference Design p. 12; Input Capacitor p. 10",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 10,
+   "cond": "reference designs 10 uF; text recommends 22 uF ceramic",
+   "src": "ds",
+   "loc": "Reference Design p. 12; Output Capacitor p. 10",
+   "method": "text"
+  },
+  "ripple_fraction": {
+   "typ": 0.3,
+   "cond": "inductor ripple typically 30 % of the maximum switch current limit",
+   "src": "ds",
+   "loc": "Inductor pp. 10-11",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_4V7_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.013,
+     85.21
+    ],
+    [
+     0.02,
+     85.92
+    ],
+    [
+     0.03,
+     86.68
+    ],
+    [
+     0.05,
+     88.49
+    ],
+    [
+     0.08,
+     91.13
+    ],
+    [
+     0.1,
+     92.12
+    ],
+    [
+     0.15,
+     93.18
+    ],
+    [
+     0.2,
+     93.73
+    ],
+    [
+     0.3,
+     94.32
+    ],
+    [
+     0.4,
+     94.18
+    ],
+    [
+     0.5,
+     93.49
+    ],
+    [
+     0.6,
+     92.84
+    ],
+    [
+     0.8,
+     91.34
+    ],
+    [
+     1.0,
+     89.55
+    ],
+    [
+     1.18,
+     87.71
+    ]
+   ],
+   "cond": "VIN 4.7 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C (page conditions); inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ Vout=3.3V (blue trace, legend Vin=4.7V)",
+   "uncertainty": "raster image (embedded bitmap with a \"JoulWatt Confidential\" watermark, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 12/120/1200 mA decade gridlines (log), y through the 50 % and 100 % gridlines (5 % spacing agrees within 1 px); about +/-0.3 % efficiency; 13 and 1180 mA used for the plot edges at 12 and 1200 mA"
+  },
+  "efficiency_vs_load_12V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.013,
+     82.71
+    ],
+    [
+     0.02,
+     83.15
+    ],
+    [
+     0.03,
+     83.49
+    ],
+    [
+     0.05,
+     83.53
+    ],
+    [
+     0.08,
+     83.73
+    ],
+    [
+     0.1,
+     84.18
+    ],
+    [
+     0.15,
+     85.55
+    ],
+    [
+     0.2,
+     86.75
+    ],
+    [
+     0.3,
+     88.42
+    ],
+    [
+     0.4,
+     89.35
+    ],
+    [
+     0.5,
+     89.86
+    ],
+    [
+     0.6,
+     89.97
+    ],
+    [
+     0.8,
+     89.42
+    ],
+    [
+     1.0,
+     88.18
+    ],
+    [
+     1.18,
+     86.95
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C (page conditions); inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ Vout=3.3V (red trace, legend Vin=12V)",
+   "uncertainty": "raster image (embedded bitmap with a \"JoulWatt Confidential\" watermark, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 12/120/1200 mA decade gridlines (log), y through the 50 % and 100 % gridlines (5 % spacing agrees within 1 px); about +/-0.3 % efficiency; 13 and 1180 mA used for the plot edges at 12 and 1200 mA"
+  },
+  "efficiency_vs_load_24V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.013,
+     74.04
+    ],
+    [
+     0.02,
+     75.48
+    ],
+    [
+     0.03,
+     76.68
+    ],
+    [
+     0.05,
+     77.6
+    ],
+    [
+     0.08,
+     77.67
+    ],
+    [
+     0.1,
+     77.88
+    ],
+    [
+     0.15,
+     78.46
+    ],
+    [
+     0.2,
+     78.97
+    ],
+    [
+     0.3,
+     79.86
+    ],
+    [
+     0.4,
+     80.99
+    ],
+    [
+     0.5,
+     82.26
+    ],
+    [
+     0.6,
+     82.67
+    ],
+    [
+     0.8,
+     82.29
+    ],
+    [
+     1.0,
+     81.06
+    ],
+    [
+     1.18,
+     79.62
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C (page conditions); inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ Vout=3.3V (green trace, legend Vin=24V)",
+   "uncertainty": "raster image (embedded bitmap with a \"JoulWatt Confidential\" watermark, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 12/120/1200 mA decade gridlines (log), y through the 50 % and 100 % gridlines (5 % spacing agrees within 1 px); about +/-0.3 % efficiency; 13 and 1180 mA used for the plot edges at 12 and 1200 mA"
+  },
+  "efficiency_vs_load_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.013,
+     84.0
+    ],
+    [
+     0.02,
+     84.54
+    ],
+    [
+     0.03,
+     85.04
+    ],
+    [
+     0.05,
+     85.84
+    ],
+    [
+     0.08,
+     86.49
+    ],
+    [
+     0.1,
+     87.07
+    ],
+    [
+     0.15,
+     88.51
+    ],
+    [
+     0.2,
+     89.63
+    ],
+    [
+     0.3,
+     91.04
+    ],
+    [
+     0.4,
+     91.73
+    ],
+    [
+     0.5,
+     92.12
+    ],
+    [
+     0.6,
+     92.34
+    ],
+    [
+     0.8,
+     92.02
+    ],
+    [
+     1.0,
+     91.08
+    ],
+    [
+     1.18,
+     90.21
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, L 4.7 uH, COUT 10 uF, TA 25 C (page conditions); inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ Vout=5V (blue trace, legend Vin=12V)",
+   "uncertainty": "raster image (embedded bitmap with a \"JoulWatt Confidential\" watermark, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 12/120/1200 mA decade gridlines (log), y through the 50 % and 100 % gridlines (5 % spacing agrees within 1 px); about +/-0.3 % efficiency; 13 and 1180 mA used for the plot edges at 12 and 1200 mA"
+  },
+  "efficiency_vs_load_24V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.013,
+     77.67
+    ],
+    [
+     0.02,
+     78.9
+    ],
+    [
+     0.03,
+     79.88
+    ],
+    [
+     0.05,
+     80.13
+    ],
+    [
+     0.08,
+     80.74
+    ],
+    [
+     0.1,
+     81.07
+    ],
+    [
+     0.15,
+     81.83
+    ],
+    [
+     0.2,
+     82.48
+    ],
+    [
+     0.3,
+     83.6
+    ],
+    [
+     0.4,
+     85.04
+    ],
+    [
+     0.5,
+     86.31
+    ],
+    [
+     0.6,
+     86.89
+    ],
+    [
+     0.8,
+     86.85
+    ],
+    [
+     1.0,
+     85.95
+    ],
+    [
+     1.18,
+     85.01
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, L 4.7 uH, COUT 10 uF, TA 25 C (page conditions); inductor part not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ Vout=5V (red trace, legend Vin=24V)",
+   "uncertainty": "raster image (embedded bitmap with a \"JoulWatt Confidential\" watermark, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 12/120/1200 mA decade gridlines (log), y through the 50 % and 100 % gridlines (5 % spacing agrees within 1 px); about +/-0.3 % efficiency; 13 and 1180 mA used for the plot edges at 12 and 1200 mA"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed (typical only); no RT pin; PFM (frequency proportional to load) at light load",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; PFM Mode p. 8",
+   "check": "Minimum on-time 80 ns at 1.2 MHz gives D_min = 0.096: VOUT >= 2.5 V at VIN 26 V, and 3.3 V out needs VIN <= 34 V (not limiting below 26 V). Computed."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(R2 + R3)/R2; R3 from VOUT to FB, R2 from FB to GND; R2 = R3/(V_OUT/0.8 V - 1)",
+   "src": "ds",
+   "loc": "Output Voltage Set p. 10 and its table; Reference Design p. 12",
+   "check": "Table (R3 16 k): R2 5.1 k gives 3.310 V; R2 3.0 k gives 5.067 V; R2 7.5 k gives 2.507 V (computed). The printed solve-for equation is garbled in the PDF text layer; the table fixes which resistor is which."
+  },
+  "inductor_ripple": {
+   "expr": "L = V_OUT/(f_s*dI_L)*(1 - V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "Inductor p. 11",
+   "check": "12 V to 3.3 V, 1.2 MHz, dI_L = 0.3*2 A = 0.6 A: L = 3.32 uH; the reference design uses 4.7 uH (ripple 0.42 A). Computed."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE or other model in the datasheet or on the LCSC listing; joulwatt.com not checked."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "No recommended land pattern; package outline is an image."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "1.2 MHz typical only."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Top-switch limit 2 A typical only (guaranteed by design); the valley limit used at start-up is not quantified."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Internal soft start listed as a feature; no time given."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no error-amplifier, current-sense or slope values."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Datasheet inconsistencies: p. 5 pin table numbers VIN 7 and SW 8 (SOT23-6 has 6 pins; p. 2 shows 5 and 6); the text recommends R3 about 10 k and 22 uF CIN/COUT, the table and reference designs use 16 k, 4.7 uF and 10 uF; the layout note on p. 11 names JW5033 and the p. 9 note refers to an exposed pad the SOT23-6 does not have (copied text).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Topology: synchronous buck, peak current mode; PFM at light load; any current-limit hit enters hiccup (p. 8), so the 2 A typ limit is a hard ceiling for transients.",
+  "Pinout BST/GND/FB/EN/VIN/SW matches JW5026SOTB#TRPBF, MP2451DT-LF-Z and MP2359DJ-LF-Z in this library on the same SOT23-6 pins; JW5017S is 26 V, 1.2 A, 1.2 MHz, PFM (JW5026: 40 V, 1 A, 1.1 MHz, forced CCM).",
+  "Conduction loss at 25 C: I^2*(D*300 + (1 - D)*150) mohm, typical only.",
+  "Efficiency at 1.18 A: 87.7 % (4.7 V to 3.3 V), 87.0 % (12 V to 3.3 V), 79.6 % (24 V to 3.3 V), 90.2 % (12 V to 5 V), 85.0 % (24 V to 5 V), from the raster figures."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C371172",
+   "library": "extended",
+   "count": 12045,
+   "url": "https://jlcpcb.com/partdetail/C371172",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSPM0G3507SDGS28R (the X prefix marks a pre-production/prototype device)",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^X?MS(PM)?M0G3507",
+ "library": "mspm0g3507.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf",
+   "revision": "SLASEX6C (Rev. C, October 2025)",
+   "retrieved": "2026-11-17",
+   "sha256": "0cba2418fd28709c77829d98168988d3577628aa7dbb26f16587545a64a6b636"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 130,
+   "cond": "Max junction temperature, S version (Tj -40 to 130)",
+   "src": "ds",
+   "loc": "p. 25, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 78.9,
+   "cond": "VSSOP-28 (DGS28)",
+   "src": "ds",
+   "loc": "p. 27, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 38.6,
+   "cond": "RthJC(top), VSSOP-28 (DGS28)",
+   "src": "ds",
+   "loc": "p. 27, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.3,
+   "cond": "RthetaJB, VSSOP-28 (DGS28) (psiJB is 41.0)",
+   "src": "ds",
+   "loc": "p. 27, 7.4 Thermal Information (continued)"
+  },
+  "supply_A": {
+   "typ": 0.0081,
+   "cond": "RUN mode, VDD=3.3 V, MCLK=SYSPLL 80 MHz, CoreMark from flash, all peripherals disabled, 25C (8.7 mA at 125C; 4.9 mA at 48 MHz; 0.7 mA at 4 MHz SYSOSC)",
+   "src": "ds",
+   "loc": "p. 28, Supply Current Characteristics, RUN/SLEEP Modes"
+  },
+  "supply_V": {
+   "min": 1.62,
+   "max": 3.6,
+   "cond": "VDD supply voltage (absolute max 4.1 V)",
+   "src": "ds",
+   "loc": "p. 25, Recommended Operating Conditions"
+  }
+ },
+ "notes": [
+  "I_supply_max_A left out: the RUN rows of the table list only typical values at each temperature. Peripherals (ADC 1.75 mA at 4 MSPS, page 39; DAC 400 uA, page 43) add to the core current. The board value has an X prefix; the production part number is MSPM0G3507SDGS28R."
+ ]
+}

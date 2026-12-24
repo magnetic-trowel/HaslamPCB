@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MBR0540",
+ "manufacturer": "onsemi (also made by Micro Commercial, SMC Diode, others)",
+ "class": "diode",
+ "status": "board record",
+ "match": "(?i)^MBR0540",
+ "library": "mbr0540.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://storage.sea.com.ua/tech_info/vishay/mbr0540.pdf",
+   "revision": "Document 88664, 07-Feb-02",
+   "retrieved": "2026-11-17",
+   "sha256": "2caa739ecf9302e1ef0a28d029cb5adbec8035216917f6a0cb403548866ca6da"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction and storage temperature -55 to +150 C",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings and Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 206,
+   "cond": "typical, junction to ambient",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings and Thermal Characteristics"
+  },
+  "vf_V": {
+   "max": 0.51,
+   "cond": "IF = 0.5 A, TJ = 25 C (0.46 V at 100 C; 0.62 V max at 1.0 A, 25 C)",
+   "src": "ds",
+   "loc": "p. 1, Electrical Characteristics"
+  },
+  "vrrm_V": {
+   "max": 40,
+   "cond": "maximum repetitive peak reverse voltage",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings and Thermal Characteristics"
+  },
+  "if_avg_A": {
+   "max": 0.5,
+   "cond": "average forward rectified current at rated VR, TC = 115 C; IFSM 5.5 A, 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings and Thermal Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: onsemi (MBR0540T1/D) and Micro Commercial/SMC copies were not downloadable. This PDF is the VISHAY MBR0540 datasheet (2 pages) of the same 40 V 0.5 A SOD-123 type, hosted by a distributor (storage.sea.com.ua); values are Vishay's, not onsemi's. onsemi's MBR0540T1G ratings are similar (40 V, 0.5 A, SOD-123) but were not read. Page numbers equal the PDF page."
+ ]
+}

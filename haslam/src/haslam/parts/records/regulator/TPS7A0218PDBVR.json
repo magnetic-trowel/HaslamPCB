@@ -1,0 +1,454 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A0218PDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A0218PDBVR: 200 mA CMOS low-dropout regulator with enable and output discharge, 1.8 V fixed output, 1.5-6 V input, 25 nA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS7A02",
+ "variants": [
+  {
+   "mpn": "TPS7A0212PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0215PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0218PDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7A0220PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0222PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0225PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0228PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0230PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0233PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0236PDBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+   "revision": "SBVS277C - JULY 2019 - REVISED SEPTEMBER 2022",
+   "retrieved": "2026-12-23",
+   "sha256": "ed213c153f1db84762558fcac2ff9752e322151a1d44672cf554988b860cebc8"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SBVM950",
+   "revision": "SBVM950 tps7a02_03.lib",
+   "retrieved": "2026-12-23",
+   "sha256": "648220f117c0e6fca0cec8e9d7c8dc1b6505ba3acd32660bf255431cd9b56f33",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 100.5,
+   "max": 191.0,
+   "cond": "1 to 200 mA, TJ -40 to 85 C; 50 mV max to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/38 mV; times 1/.199"
+  },
+  "quiescent_uA": {
+   "typ": 0.025,
+   "max": 0.046,
+   "cond": "no load, 25 C; 60 nA max to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.24,
+   "typ": 0.45,
+   "max": 0.75,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.065,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 181.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 53.0,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 1.0,
+   "max": 22.0,
+   "cond": "recommended operating conditions; at least 0.5 uF effective",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.773,
+   "typ": 1.8,
+   "max": 1.827,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "max": 1.351,
+   "cond": "VIN from 2.3 to 6 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //5 mV; times 1/(3.7)"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 450.0,
+   "cond": "output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.00178,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "tps7a02_03.lib: psrr=1.78m",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 100.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "tps7a02_03.lib: pole=100",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 2000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "tps7a02_03.lib: zero=2000",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 4.9,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "tps7a02_03.lib: rout=4.9m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 0.45,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "tps7a02_03.lib: ilim=4.500e-1",
+   "method": "model"
+  },
+  "model_dropout_mV": {
+   "typ": 535.0,
+   "cond": "constant, at any load current",
+   "src": "model",
+   "loc": "tps7a02_03.lib: drop=0.535",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0006144,
+     1.941
+    ],
+    [
+     0.004998,
+     11.82
+    ],
+    [
+     0.05001,
+     78.97
+    ],
+    [
+     0.15,
+     214.0
+    ],
+    [
+     0.1994,
+     285.2
+    ]
+   ],
+   "cond": "VOUT 1.8 V, VIN 2.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Fig. 6-4 ground current vs. output current up to 200 mA",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0005086,
+     47.2
+    ],
+    [
+     0.01003,
+     47.59
+    ],
+    [
+     0.025,
+     63.0
+    ],
+    [
+     0.05002,
+     100.3
+    ],
+    [
+     0.1,
+     170.1
+    ],
+    [
+     0.15,
+     238.0
+    ],
+    [
+     0.1994,
+     303.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 13 Fig. 6-32 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     54.96
+    ],
+    [
+     30.0,
+     54.63
+    ],
+    [
+     100.0,
+     52.01
+    ],
+    [
+     300.0,
+     45.11
+    ],
+    [
+     1000.0,
+     35.99
+    ],
+    [
+     2000.0,
+     32.13
+    ],
+    [
+     3000.0,
+     30.78
+    ],
+    [
+     5000.0,
+     29.88
+    ],
+    [
+     10000.0,
+     29.43
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "tps7a02_03.lib: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM950",
+   "kind": "spice",
+   "note": "tps7a02_03.lib, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "model_dropout_mV"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dropout_mV: the data sheet gives max 450 (output 5 % low, TJ -40 to 125 C; p. 6 electrical characteristics table), the maker's model typ 535 (constant, at any load current)."
+  }
+ ],
+ "notes": [
+  "Dropout at 0.2 A: data sheet - typ / 450.0 max mV, maker's model 535 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 55.0 dB, maker's model 36.0 dB."
+ ]
+}

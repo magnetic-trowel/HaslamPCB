@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY7208",
+ "manufacturer": "Silergy",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^SY7208",
+ "library": "sy7208.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://monitor.espec.ws/download.php?id=203603",
+   "revision": "Rev. 0.6 (Silergy document, third-party copy; silergy.com not fetched)",
+   "retrieved": "2026-11-17",
+   "sha256": "f87ea1c20b177074eb751a8e8597243518fd13856d2c27fd460a65c8228a4f42"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature, absolute maximum (recommended 125 C)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250,
+   "cond": "SOT23-6",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings (Package Thermal Resistance)"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "SOT23-6",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings (Package Thermal Resistance)"
+  },
+  "vin_max_V": {
+   "max": 25,
+   "cond": "Recommended IN, LX range 3 V to 25 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "max": 25,
+   "cond": "Adjustable, VOUT = 0.6 V x (R1/R2 + 1) for SY7208; 25 V Vout max",
+   "src": "ds",
+   "loc": "p. 1, Features / Pin description"
+  },
+  "current_limit_A": {
+   "typ": 2,
+   "cond": "Titled 2A step-up regulator; main FET current limit ILIM1 2 to 2.6 A (switch current, not output current)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "IQ with FB = 0.66 V, VIN = 5 V (single value printed, read as typ)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Switching frequency",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "Low-side main FET RDS(ON)1",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 26,
+   "cond": "OUT, LX, IN, SEN absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Page numbers are the datasheet's own page numbers in the 4-page PDF (cover/features p1, pinout and ratings p2, electrical characteristics p3). Efficiency is not tabulated in the text read. The board value 'SY7208' is the base (0.6 V reference, 2 A) variant."
+ ]
+}

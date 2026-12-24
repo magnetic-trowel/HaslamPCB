@@ -1,0 +1,1131 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT6253BHGJ6F",
+ "manufacturer": "Richtek Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT6253B: 4.5-17 V input, 3 A synchronous buck (95/50 mohm), ACOT pseudo-fixed 580 kHz, forced PWM (B), VFB 0.765 V (758-772 mV), valley limit 3.2-5.2 A plus 5.6 A HS peak limit and negative-current limit, 1 ms soft start, UVP hiccup (65 %, 1.8/15 ms), TSOT-23-6 (FC).",
+ "family": "RT6253A/B: A = automatic PSM, B = forced PWM; H = hiccup UVP; J6F = TSOT-23-6 (FC) (3 A), H6F = SOT-563 (FC) (2.5 A; slightly different EC). Marking 35= for RT6253BHGJ6F.",
+ "variants": [
+  {
+   "mpn": "RT6253BHGJ6F",
+   "note": "forced PWM, TSOT-23-6 (FC); JLC C2976605"
+  },
+  {
+   "mpn": "RT6253AHGJ6F",
+   "note": "PSM, TSOT-23-6 (FC); JLC C2988423 (5011 stock)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590903321718964224-C2976605.pdf",
+   "revision": "DS6253A/B-03, October 2021",
+   "retrieved": "2026-12-18",
+   "sha256": "fcdf12d03320e652c3bd2a562398f30a36a0bb44235711cf02624b4fc1ea3982",
+   "note": "JLCPCB-hosted copy linked from the C2976605 listing (signed expiring link; object path given without the signature). JLC also names https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202211530_Richtek-Tech-RT6253BHGJ6F_C2976605.pdf (not fetched)."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2976605",
+   "revision": "JLCPCB assembly parts library search \"RT62\" (selectSmtComponentList API), 2026-12-19",
+   "retrieved": "2026-12-18",
+   "sha256": "c4019d37daacf326440c9ecf89a9288c2edbf38398227971fe04d9e6e1233eb4",
+   "note": "sha256 of the cached API response; stock read 2026-12-19"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-6 (FC) (flip chip lead frame)",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BOOT"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.3,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 Outline Dimension TSOT-23-6 (FC): body B 1.397-1.803 x D 2.692-3.099, lead span C 2.591-3.000, lead width b 0.300-0.559, pitch e 0.950, height A 0.700-1.000 (body_mm = [width nominal, length nominal, height max]). p. 30 Footprint Information TSOT-26 (FC): P1 0.95, A 3.60, B 1.60, C 1.00 (pad length), D 0.70 (pad width), M 2.60, tolerance +/-0.10; pad centres at +/-(B + C)/2 = +/-1.30 (computed). Pin map p. 2 (pin 1 GND bottom left in the Richtek top view). Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 7 Recommended Operating Conditions; EC VIN"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "EN (high-voltage rated; may be tied to VIN)",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20.3,
+   "cond": "SW DC",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "sw_transient_abs_V": {
+   "min": -5,
+   "max": 25,
+   "cond": "SW, < 100 ns",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 26,
+   "cond": "BOOT to GND",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "VBOOT - VSW",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "max": 2000,
+   "cond": "HBM (Note 2)",
+   "src": "ds",
+   "loc": "p. 7 ESD Ratings",
+   "note": "rating level, the part withstands 2 kV HBM"
+  },
+  "vout_V": {
+   "min": 0.765,
+   "max": 7,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "output_current_A": {
+   "max": 3,
+   "cond": "continuous, TSOT-23-6 (FC) (SOT-563 (FC): 2.5 A)",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Under-Voltage Lockout Threshold VUVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 400,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Under-Voltage Lockout Threshold Hysteresis"
+  },
+  "shutdown_uA": {
+   "max": 4,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Shutdown Current ISHDN"
+  },
+  "quiescent_uA": {
+   "typ": 280,
+   "cond": "VEN 2 V, VFB 0.8 V (not switching)",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Quiescent Current IQ"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "VIN 12 V, TA 25 C; internal, fixed; output starts rising 0.3 ms after the EN rising edge (p. 4)",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Soft-Start Time tSS"
+  },
+  "en_high_V": {
+   "min": 1.16,
+   "typ": 1.25,
+   "max": 1.34,
+   "cond": "EN high-level input voltage",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), VENH"
+  },
+  "en_low_V": {
+   "min": 1.01,
+   "typ": 1.1,
+   "max": 1.19,
+   "cond": "EN low-level input voltage",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), VENL"
+  },
+  "en_pulldown_kohm": {
+   "min": 225,
+   "typ": 450,
+   "max": 900,
+   "cond": "EN pin resistance to GND, VEN 12 V",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), REN_DN"
+  },
+  "reference_V": {
+   "min": 0.758,
+   "typ": 0.765,
+   "max": 0.772,
+   "cond": "VOUT 1.05 V, TA 25 C (printed 758/765/772 mV, about +/-0.9 %; Features: 1 %)",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Feedback Threshold Voltage VFB"
+  },
+  "fb_current_uA": {
+   "min": -0.1,
+   "typ": 0,
+   "max": 0.1,
+   "cond": "VFB 0.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Feedback Input Current IFB"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95,
+   "cond": "VBOOT - VSW 4.8 V",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), RDS(ON)_H",
+   "note": "Figure 13 (p. 26): 76 mohm at -40 C, 96.5 at 25 C, 133 at 125 C"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), RDS(ON)_L",
+   "note": "Figure 13: 42.8 mohm at -40 C, 50.9 at 25 C, 66.4 at 125 C"
+  },
+  "current_limit_A": {
+   "min": 3.2,
+   "typ": 4.2,
+   "max": 5.2,
+   "cond": "VIN 12 V, TA 25 C; low-side switch valley limit (on-time inhibited until the inductor current falls below it)",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Low-Side Switch Valley Current Limit ILIM_L",
+   "type": "valley"
+  },
+  "current_limit_high_side_A": {
+   "typ": 5.6,
+   "cond": "VIN 12 V, TA 25 C; high-side cycle-by-cycle peak limit",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), High-Side Switch Current Limit ILIM_H",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 580,
+   "cond": "VOUT 1.05 V, PWM mode (ACOT pseudo-fixed frequency)",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Switching Frequency fSW"
+  },
+  "on_time_min_ns": {
+   "typ": 60,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Minimum On-Time tON_MIN"
+  },
+  "off_time_min_ns": {
+   "typ": 200,
+   "max": 260,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Minimum Off-Time tOFF_MIN"
+  },
+  "uvp_pct": {
+   "typ": 65,
+   "cond": "hiccup detect; FB with respect to the reference",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), UVP Trip Threshold VUVP"
+  },
+  "hiccup_on_ms": {
+   "typ": 1.8,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Hiccup Power On-Time"
+  },
+  "hiccup_off_ms": {
+   "typ": 15,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Hiccup Power Off-Time"
+  },
+  "tsd_C": {
+   "typ": 155,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Thermal Shutdown Threshold"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8-9 Electrical Characteristics TSOT-23-6 (FC) (VIN 12 V, TA 25 C), Thermal Shutdown Hysteresis"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "Junction Temperature Range",
+   "src": "ds",
+   "loc": "p. 7 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.7,
+   "cond": "TSOT-23-6 (FC), JEDEC standard board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information (Notes 4, 5)",
+   "note": "61 C/W on the Richtek EVB"
+  },
+  "theta_ja_evb_K_W": {
+   "typ": 61,
+   "cond": "TSOT-23-6 (FC), specific EVB",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information (Notes 4, 5)"
+  },
+  "theta_jc_K_W": {
+   "typ": 6,
+   "cond": "TSOT-23-6 (FC), junction to case bottom (case top: 76.9 C/W)",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information (Notes 4, 5)"
+  },
+  "psi_jt_K_W": {
+   "typ": 13.9,
+   "cond": "TSOT-23-6 (FC), junction-to-top characterization parameter",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information (Notes 4, 5)"
+  },
+  "psi_jb_K_W": {
+   "typ": 31.53,
+   "cond": "TSOT-23-6 (FC), junction-to-board characterization parameter",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information (Notes 4, 5)"
+  },
+  "power_dissipation_W": {
+   "max": 1.64,
+   "cond": "TSOT-23-6 (FC), TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "input_cap_uF": {
+   "min": 20,
+   "cond": "MLCC on VIN; Typical Application uses 2 x 10 uF + 0.1 uF",
+   "src": "ds",
+   "loc": "p. 3 Functional Pin Description VIN; p. 12 Typical Application Circuit",
+   "method": "text"
+  },
+  "bst_cap_uF": {
+   "typ": 0.1,
+   "cond": "0603 X5R, 6.3 V or higher",
+   "src": "ds",
+   "loc": "p. 3 BOOT pin; p. 24 Bootstrap Driver Supply",
+   "method": "text"
+  },
+  "rboot_ohm": {
+   "max": 47,
+   "cond": "optional series BOOT resistor to slow HS turn-on for EMI: several ohms to 47 ohm, 0402/0603",
+   "src": "ds",
+   "loc": "p. 25 External Bootstrap Resistor",
+   "method": "text"
+  },
+  "cff_pF": {
+   "max": 100,
+   "cond": "feed-forward capacitor across RFB1; do not exceed 100 pF (noise coupling)",
+   "src": "ds",
+   "loc": "p. 12 Table 1 and Note (1)",
+   "method": "text"
+  },
+  "loop_bandwidth_kHz": {
+   "min": 100,
+   "max": 200,
+   "cond": "ACOT loop bandwidth order of magnitude",
+   "src": "ds",
+   "loc": "p. 23 Feed-Forward Capacitor Selection",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.01,
+     0.76586
+    ],
+    [
+     -36.45,
+     0.76619
+    ],
+    [
+     -33.35,
+     0.76683
+    ],
+    [
+     -29.79,
+     0.76716
+    ],
+    [
+     -25.36,
+     0.76749
+    ],
+    [
+     -20.02,
+     0.76782
+    ],
+    [
+     -13.79,
+     0.76847
+    ],
+    [
+     -7.13,
+     0.7688
+    ],
+    [
+     -0.48,
+     0.76912
+    ],
+    [
+     24.84,
+     0.76912
+    ],
+    [
+     37.28,
+     0.7688
+    ],
+    [
+     49.72,
+     0.76847
+    ],
+    [
+     62.15,
+     0.76782
+    ],
+    [
+     75.03,
+     0.76651
+    ],
+    [
+     87.91,
+     0.76489
+    ],
+    [
+     100.35,
+     0.76293
+    ],
+    [
+     112.78,
+     0.76098
+    ],
+    [
+     124.79,
+     0.75903
+    ]
+   ],
+   "cond": "measured on RT6253AHGJ6F (PSM variant, same TSOT-23-6 (FC) die family)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 16 Reference Voltage vs. Temperature (left, RT6253AHGJ6F)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.01,
+     550.6
+    ],
+    [
+     -36.45,
+     553.0
+    ],
+    [
+     -32.9,
+     556.3
+    ],
+    [
+     -28.9,
+     558.7
+    ],
+    [
+     -24.46,
+     562.0
+    ],
+    [
+     -19.13,
+     565.2
+    ],
+    [
+     -12.9,
+     569.3
+    ],
+    [
+     -6.25,
+     572.6
+    ],
+    [
+     -0.02,
+     575.8
+    ],
+    [
+     12.4,
+     579.9
+    ],
+    [
+     25.29,
+     583.1
+    ],
+    [
+     37.72,
+     584.8
+    ],
+    [
+     50.16,
+     585.6
+    ],
+    [
+     56.38,
+     584.8
+    ],
+    [
+     62.59,
+     584.0
+    ],
+    [
+     75.03,
+     580.7
+    ],
+    [
+     87.47,
+     576.6
+    ],
+    [
+     99.91,
+     572.6
+    ],
+    [
+     112.34,
+     567.6
+    ],
+    [
+     125.23,
+     562.8
+    ]
+   ],
+   "cond": "conditions not printed on the plot",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 17 Frequency vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "en_high_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_high_V",
+   "points": [
+    [
+     -40.01,
+     1.2901
+    ],
+    [
+     -36.45,
+     1.2901
+    ],
+    [
+     -33.35,
+     1.2917
+    ],
+    [
+     -29.79,
+     1.2917
+    ],
+    [
+     -25.36,
+     1.2933
+    ],
+    [
+     -19.58,
+     1.2949
+    ],
+    [
+     -13.35,
+     1.2965
+    ],
+    [
+     -6.69,
+     1.2965
+    ],
+    [
+     -0.02,
+     1.2982
+    ],
+    [
+     12.84,
+     1.2998
+    ],
+    [
+     25.29,
+     1.2998
+    ],
+    [
+     49.71,
+     1.2998
+    ],
+    [
+     62.15,
+     1.2998
+    ],
+    [
+     75.03,
+     1.2982
+    ],
+    [
+     87.91,
+     1.2965
+    ],
+    [
+     100.35,
+     1.2933
+    ],
+    [
+     125.22,
+     1.2868
+    ]
+   ],
+   "cond": "measured on RT6253AHGJ6F (PSM variant, same TSOT-23-6 (FC) die family); red curve labelled EN VIH",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 17 EN Threshold vs. Temperature (RT6253AHGJ6F)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "en_low_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_low_V",
+   "points": [
+    [
+     -40.01,
+     1.1777
+    ],
+    [
+     -29.79,
+     1.1777
+    ],
+    [
+     -25.36,
+     1.176
+    ],
+    [
+     -19.58,
+     1.1744
+    ],
+    [
+     -13.35,
+     1.1728
+    ],
+    [
+     -6.69,
+     1.1712
+    ],
+    [
+     -0.02,
+     1.1679
+    ],
+    [
+     12.84,
+     1.1614
+    ],
+    [
+     25.29,
+     1.1549
+    ],
+    [
+     37.27,
+     1.15
+    ],
+    [
+     49.71,
+     1.1451
+    ],
+    [
+     62.15,
+     1.1369
+    ],
+    [
+     75.03,
+     1.1288
+    ],
+    [
+     87.91,
+     1.1223
+    ],
+    [
+     100.35,
+     1.1142
+    ],
+    [
+     112.78,
+     1.1044
+    ],
+    [
+     125.22,
+     1.0947
+    ]
+   ],
+   "cond": "measured on RT6253AHGJ6F (PSM variant, same TSOT-23-6 (FC) die family); green curve labelled EN VIL",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 17 EN Threshold vs. Temperature (RT6253AHGJ6F)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "uvlo_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_rising_V",
+   "points": [
+    [
+     -40.01,
+     4.0104
+    ],
+    [
+     -30.23,
+     4.0169
+    ],
+    [
+     -20.46,
+     4.0234
+    ],
+    [
+     -0.48,
+     4.0234
+    ],
+    [
+     5.3,
+     4.0234
+    ],
+    [
+     11.96,
+     4.0266
+    ],
+    [
+     24.84,
+     4.0266
+    ],
+    [
+     50.16,
+     4.0234
+    ],
+    [
+     62.59,
+     4.0201
+    ],
+    [
+     75.03,
+     4.0169
+    ],
+    [
+     87.47,
+     4.0072
+    ],
+    [
+     99.9,
+     3.9973
+    ],
+    [
+     125.22,
+     3.9778
+    ]
+   ],
+   "cond": "measured on RT6253AHGJ6F (PSM variant, same TSOT-23-6 (FC) die family); red curve labelled UVLO_H",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 17 UVLO vs. Temperature (RT6253AHGJ6F)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "uvlo_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_falling_V",
+   "points": [
+    [
+     -40.01,
+     3.766
+    ],
+    [
+     -20.46,
+     3.7563
+    ],
+    [
+     -10.69,
+     3.753
+    ],
+    [
+     -5.8,
+     3.7498
+    ],
+    [
+     -0.48,
+     3.7465
+    ],
+    [
+     5.3,
+     3.7433
+    ],
+    [
+     11.96,
+     3.74
+    ],
+    [
+     24.84,
+     3.7303
+    ],
+    [
+     37.72,
+     3.714
+    ],
+    [
+     50.16,
+     3.6977
+    ],
+    [
+     62.59,
+     3.6815
+    ],
+    [
+     75.03,
+     3.665
+    ],
+    [
+     87.47,
+     3.6456
+    ],
+    [
+     99.9,
+     3.6227
+    ],
+    [
+     125.22,
+     3.5805
+    ]
+   ],
+   "cond": "measured on RT6253AHGJ6F (PSM variant, same TSOT-23-6 (FC) die family); green curve labelled UVLO_L",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 17 UVLO vs. Temperature (RT6253AHGJ6F)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "switch_high_side_mohm_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.01,
+     76.15
+    ],
+    [
+     -32.02,
+     78.58
+    ],
+    [
+     -24.47,
+     81.03
+    ],
+    [
+     -9.81,
+     85.11
+    ],
+    [
+     -2.26,
+     87.54
+    ],
+    [
+     6.18,
+     89.99
+    ],
+    [
+     15.06,
+     93.24
+    ],
+    [
+     24.84,
+     96.52
+    ],
+    [
+     35.5,
+     100.58
+    ],
+    [
+     47.5,
+     104.65
+    ],
+    [
+     59.92,
+     108.73
+    ],
+    [
+     72.81,
+     113.59
+    ],
+    [
+     99.47,
+     123.39
+    ],
+    [
+     112.34,
+     128.25
+    ],
+    [
+     125.22,
+     133.14
+    ]
+   ],
+   "cond": "junction temperature; red curve labelled RDS(ON)_H",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 26 Figure 13 RDS(ON) vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  },
+  "switch_low_side_mohm_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     -40.01,
+     42.76
+    ],
+    [
+     -32.02,
+     43.57
+    ],
+    [
+     -24.47,
+     44.39
+    ],
+    [
+     -9.81,
+     46.02
+    ],
+    [
+     -2.26,
+     47.64
+    ],
+    [
+     6.18,
+     48.45
+    ],
+    [
+     15.06,
+     49.27
+    ],
+    [
+     24.84,
+     50.92
+    ],
+    [
+     35.5,
+     52.53
+    ],
+    [
+     47.5,
+     54.16
+    ],
+    [
+     59.92,
+     55.78
+    ],
+    [
+     72.81,
+     58.23
+    ],
+    [
+     99.47,
+     62.31
+    ],
+    [
+     112.34,
+     64.74
+    ],
+    [
+     125.22,
+     66.37
+    ]
+   ],
+   "cond": "junction temperature; green curve labelled RDS(ON)_L",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 26 Figure 13 RDS(ON) vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "ACOT pseudo-fixed frequency, fSW 580 kHz typ (no RT pin): tON = VOUT/(VIN*fSW); DMAX = tON/(tON + tOFF_MIN); the minimum off-time one-shot is 200 ns typ / 260 ns max",
+   "src": "ds",
+   "loc": "p. 22 Output Transient Undershoot and Overshoot; p. 4 Operation; p. 8 EC fSW, tOFF_MIN",
+   "check": "12 V to 5 V: tON = 718 ns, DMAX = 73 % with 260 ns; 60 ns min on time allows 0.59 V at 17 V input (computed). p. 17 curve: 551 kHz at -40 C, 583 kHz at 25 C, 563 kHz at 125 C"
+  },
+  "output_setting": {
+   "expr": "VOUT = VREF*(1 + RFB1/RFB2), VREF 0.765 V, RFB1 upper (VOUT to FB); RFB2 10-100 kohm; RFB1 = RFB2*(VOUT - VREF)/VREF; FB resistors within 5 mm of FB, 1 % or better",
+   "src": "ds",
+   "loc": "p. 22 Output Voltage Setting; p. 12 Table 1",
+   "check": "Table 1 TSOT-23-6 (RFB2 10k): 5 V RFB1 54.9k -> 4.965 V; 3.3 V 33.2k -> 3.305 V; 2.5 V 22.6k; 1.8 V 13.7k; 1.5 V 9.53k; 1.2 V 5.76k -> 1.206 V; 1.0 V 3.09k (computed)"
+  },
+  "feedforward_cap": {
+   "expr": "CFF = 1/(2*pi*BW)*sqrt(1/RFB1*(1/RFB1 + 1/RFB2)), BW = loop bandwidth (100-200 kHz); CFF <= 100 pF; check load regulation after adding CFF",
+   "src": "ds",
+   "loc": "p. 23 Feed-Forward Capacitor Selection; p. 12 Table 1 note (1)",
+   "check": "5 V (RFB1 54.9k, RFB2 10k), BW 100 kHz: CFF = 74 pF, inside the Table 1 range 10-100 pF (computed)"
+  },
+  "inductor": {
+   "expr": "L = VOUT*(VIN - VOUT)/(VIN*fSW*dIL), dIL 20-50 % of rated current; IL(PEAK) = IOUT(MAX) + dIL/2 below the minimum current limit; saturation rating preferably >= switch current limit",
+   "src": "ds",
+   "loc": "p. 20 Inductor Selection",
+   "check": "datasheet example 12 V to 1.2 V 3 A, dIL 0.75 A: L = 2.48 uH; 2.2 uH gives dIL 0.85 A, IL(PEAK) 3.425 A (reproduced, computed)"
+  },
+  "input_cap": {
+   "expr": "dVCIN = D*IOUT*(1 - D)/(CIN*fSW) + IOUT*ESR, D = VOUT/VIN; CIN_MIN = IOUT_MAX*D*(1 - D)/(dVCIN_MAX*fSW) with dVCIN_MAX <= 200 mV; IRMS = IOUT_MAX*VOUT/VIN*sqrt(VIN/VOUT - 1), IOUT/2 at VIN = 2*VOUT",
+   "src": "ds",
+   "loc": "p. 20-21 Input Capacitor Selection",
+   "check": "12 V to 1.2 V, 3 A: CIN_MIN = 2.3 uF effective (computed)"
+  },
+  "output_ripple": {
+   "expr": "VRIPPLE = dIL*RESR + dIL/(8*COUT*fSW)",
+   "src": "ds",
+   "loc": "p. 21 Output Ripple",
+   "check": "datasheet example dIL 0.85 A, ESR 2 mohm, 2 x 22 uF derated to 18 uF each: 1.7 mV + 5.1 mV = 6.8 mV (reproduced: 5.09 mV capacitive, computed)"
+  },
+  "transient": {
+   "expr": "VESR_STEP = dIOUT*RESR; VSAG = L*dIOUT^2/(2*COUT*(VIN(MIN)*DMAX - VOUT)); VSOAR = L*dIOUT^2/(2*COUT*VOUT)",
+   "src": "ds",
+   "loc": "p. 22 Output Transient Undershoot and Overshoot",
+   "check": "formulas only; no worked example"
+  },
+  "enable": {
+   "expr": "Delay: CEN = t/(Rth*ln(Vth/(Vth - VEN_H))), Rth = REN||REN_DN, Vth = VIN*REN_DN/(REN_DN + REN). Lockout divider: VIN_STOP*(REN2||REN_DN)/(REN1 + REN2||REN_DN) < VEN_L; VIN_START = VEN_H*(REN1 + REN2||REN_DN)/(REN2||REN_DN)",
+   "src": "ds",
+   "loc": "p. 23-24 Enable Operation, Figures 6-9",
+   "check": "formulas only; REN_DN 225-900 kohm makes the divider tolerance wide"
+  },
+  "thermal": {
+   "expr": "PD(MAX) = (TJ(MAX) - TA)/theta_ja(EFFECTIVE); PD,RT = POUT*(1 - eta)/eta - IO^2*DCR - PCORE",
+   "src": "ds",
+   "loc": "p. 25-26 Thermal Considerations",
+   "check": "datasheet example 12 V to 5 V 3 A, eta 90.63 %, DCR 30 mohm, core 131 mW: PD 1.15 W (reproduced); with 67 C/W the printed TJ uses 1.08 W (102 C); 1.15 W gives 102 C, 1.08 W gives 97 C (computed)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Only 580 kHz typ is published; no tolerance."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "60 ns typ only."
+  },
+  {
+   "key": "negative_current_limit_A",
+   "reason": "RT6253B limits negative low-side current at an NOC threshold (p. 5) but the value is not in the EC table."
+  },
+  {
+   "key": "efficiency_and_regulation_curves",
+   "reason": "pp. 13-16 efficiency, load/line regulation, IQ and shutdown curves (several VIN/VOUT per plot, many for the A variant or SOT-563) were not digitized; p. 16 frequency-vs-VIN path covered only 6-15 V and was not recorded."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Richtek product page not fetched in this session (other Richtek product URLs returned 404); the datasheet names no model."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Datasheet example inconsistencies (p. 26): PD computed as 1.15 W but the TJ line multiplies 1.08 W by 67 C/W and prints 102 C (1.15 W gives 102 C). Figure 13 digitized values agree with the worked RDS(ON) numbers (124 vs 125 mohm at 102 C, 130.0 vs 130.4 mohm at 117 C).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Typical application (p. 12): CIN 2 x 10 uF + 0.1 uF, CBOOT 0.1 uF, optional RBOOT; Table 1 L 1.5-4.7 uH and COUT 20-68 uF effective (after DC-bias derating) depending on VOUT; CFF 10-100 pF for VOUT >= 1.8 V.",
+  "Current limits: HS peak 5.6 A typ (checked after a blanking delay); LS valley 3.2/4.2/5.2 A; output current available is clamped by the valley limit; RT6253B (forced PWM) also limits negative LS current (NOC). OCP and UVP (65 % of VREF) lead to hiccup 1.8 ms on / 15 ms off.",
+  "Bootstrap: optional external diode (1N4148 or BAT54) from a 5 V rail to BOOT recommended when VIN < 5.5 V; VBOOT must stay below 5.5 V (p. 24). If VIN can fall faster than VOUT with VOUT > 3.7 V, use an EN divider so EN shuts down first (reverse boost risk, p. 24).",
+  "Layout (p. 27): input MLCCs on the same layer, close to VIN/GND; short high-current loop CIN-HS-L-COUT; small SW area; feedback taken behind COUT with parts next to FB; wide GND plane with vias for heat."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2976605",
+   "library": "extended",
+   "count": 30831,
+   "url": "https://jlcpcb.com/partdetail/C2976605",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

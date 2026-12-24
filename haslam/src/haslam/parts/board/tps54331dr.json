@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54331",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS54331(?!\\d)",
+ "library": "tps54331dr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+   "revision": "SLVS839H, Rev. H, October 2023",
+   "retrieved": "2026-11-17",
+   "sha256": "cf72dfd0ac69eec645b7b493de628dc1c3aa66f5f925a2ea9be6bb5c38260730"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max (also recommended max)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 116.3,
+   "cond": "RthetaJA, D (SOIC) 8 pins (DDA: 48.7)",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 53.7,
+   "cond": "RthetaJC(top), D (SOIC)",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 57.1,
+   "cond": "RthetaJB, D (SOIC) (psiJB 56.5)",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 28,
+   "cond": "operating input voltage 3.5 to 28 V; abs max VIN 30 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.772,
+   "typ": 0.8,
+   "max": 0.828,
+   "cond": "adjustable output; this is the voltage reference",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "up to 3-A continuous output current; current-limit threshold 3.5 min / 5.8 max A at VIN = 12 V (page 5)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "quiescent_uA": {
+   "typ": 110.0,
+   "max": 190.0,
+   "cond": "operating non-switching supply current, VSENSE = 0.85 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 456.0,
+   "typ": 570.0,
+   "max": 684.0,
+   "cond": "fixed switching frequency, VIN = 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.6 Switching Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "high-side MOSFET on resistance, BOOT-PH = 6 V, VIN = 12 V (115/200 mOhm at BOOT-PH = 3 V, VIN = 3.5 V)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "PH absolute max (10-ns transient to -5 V min)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck: integrated high-side FET, external catch diode PH-GND required (page 20); no R_on_low. Design example (pages 14-18): 12 V to 3.3 V, 6.8 uH (min 5.7 uH; recommended range 6.8 to 47 uH, page 17), input 2 x 4.7 uF + 0.01 uF (typical recommended decoupling 10 uF, page 15), output 2 x 47 uF ceramic (page 18), BOOT 0.1 uF ceramic (page 3). Table of typical values at 570 kHz (page 12): 5 V: 6.8 uH, 2 x 33 uF; 3.3 V: 6.8 uH, 2 x 47 uF; 1.8 V: 4.7 uH, 100 uF; 0.9 V: 3.3 uH, 2 x 100 uF. Switch current limit 3.5 to 5.8 A (page 5). Efficiency graphed only."
+ ]
+}

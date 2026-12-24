@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD9B5.0ST5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD9B5.0ST5G: 5 V bidirectional ESD protection diode in SOD-923; stand-off 5 V, clamps at 15 V max at 2 A (8/20 us pulse), 15 pF.",
+ "family": "onsemi ESD9B/D",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd9b-d.pdf",
+   "revision": "ESD9B/D, January 2023, Rev. 7",
+   "retrieved": "2026-12-23",
+   "sha256": "d3ec56d4a718390d95216afacf4f94cfb20c2f447dfc3701ccc9da8f60bc4d40"
+  }
+ ],
+ "package": {
+  "name": "SOD-923 (onsemi CASE 514AB)",
+  "body_mm": [
+   0.8,
+   0.6,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.42,
+    0,
+    0.36,
+    0.25
+   ],
+   [
+    2,
+    0.42,
+    0,
+    0.36,
+    0.25
+   ]
+  ],
+  "loc": "case outline 514AB \"Recommended mounting footprint\": pads 0.36 x 0.25 mm, 1.20 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.8,
+   "max": 7.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "FR-5 board, 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 18.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 12.5,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 15.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     12.5
+    ],
+    [
+     2.0,
+     15.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "Clamping is specified up to 2 A (8/20 us); no rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

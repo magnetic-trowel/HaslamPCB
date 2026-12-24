@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-12S",
+ "manufacturer": "Ai-Thinker",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^ESP-?12S",
+ "library": "esp-12s.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.zbotic.in/wp-content/uploads/2023/03/AI1703-1.pdf",
+   "revision": "Version V1, 2018 (Ai-Thinker; distributor Zbotic's copy)",
+   "retrieved": "2026-11-17",
+   "sha256": "5acabf568eeb8c1c47d72334e4a71f6045926f7c9085a850181d050f4876070c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD, electrical characteristics table (the feature table on p6 says 3.0 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.071,
+   "cond": "continuous transmission, average (feature table); power-consumption table: Tx 802.11b 11 Mbps +17 dBm 170 mA, 11g 140 mA, 11n 120 mA, Rx 50-56 mA, at 3.3 V, 50 % duty",
+   "src": "ds",
+   "loc": "p. 6, Features / Power (typical values)"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "peak current during continuous transmission; power supply should provide >500 mA",
+   "src": "ds",
+   "loc": "p. 6, Features / Power (typical values)"
+  },
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "max operating ambient temperature (-20 to 85 C); no junction maximum stated; storage -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: Ai-Thinker's own ESP-12S datasheet V1 (2018), obtained from a distributor's copy; the newer V1.0 (2019) on docs.ai-thinker.com returned an HTML page and was not fetched further. Module only; the ESP8266 SoC is inside. Page numbers are PDF pages; text extraction is partly watermark-garbled, numbers re-read in context. No thermal resistance."
+ ]
+}

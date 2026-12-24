@@ -1,0 +1,573 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAT46W-E3-08",
+ "manufacturer": "Vishay Semiconductors",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAT46W-E3-08: 100 V 200 mA small-signal Schottky diode in SOD-123; VF 1 V max at 0.25 A, IR 5 uA max at 25 C, CJ 10 pF, no vendor SPICE model.",
+ "family": "Vishay BAT46W (SOD-123); marking LH",
+ "variants": [
+  "BAT46W-E3-18: 10 000-piece 13\" reel",
+  "BAT46W-HE3_A-08, BAT46W-HE3_A-18: AEC-Q101 qualified"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/docs/86406/bat46w.pdf",
+   "revision": "BAT46W, Document Number 86406, Rev. 1.1, 20-Nov-2025",
+   "retrieved": "2026-12-22",
+   "sha256": "4913578755adb8c128c72614222a1dc19a4a39c296962234bfe44d4e7f2ffd84"
+  },
+  {
+   "id": "tools",
+   "kind": "web",
+   "url": "https://www.vishay.com/en/product/86406/tab/designtools-ppg/",
+   "revision": "product page, Design Tools tab, read for the model list",
+   "retrieved": "2026-12-22",
+   "sha256": "d12717c374d7863dca63af43be74bfad810bbbb6bed18c277193c5719d91f41e"
+  }
+ ],
+ "package": {
+  "name": "SOD-123, Vishay outline",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.35
+  ],
+  "pins": {
+   "1": "K (cathode, cathode bar)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    0.85,
+    0.85
+   ],
+   [
+    2,
+    1.675,
+    0,
+    0.85,
+    0.85
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.4 Foot print recommendation: pads 0.85 x 0.85 mm, gap 2.5 mm; outline 2.7 +/- 0.15 x 1.55 +/- 0.15 x 1.175 +/- 0.175 mm, 3.7 +/- 0.15 mm over the leads",
+  "note": "body_mm lists outline maxima. Pin 1 = cathode, as in the p.1 circuit drawing."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100.0,
+   "cond": "repetitive peak reverse voltage",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VRRM"
+  },
+  "v_br_V": {
+   "min": 100.0,
+   "cond": "IR 100 uA, pulsed",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, V(BR)"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward continuous current, infinite heatsink; no half-wave average rating is given (printed in mA)",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, IF"
+  },
+  "ifrm_A": {
+   "max": 0.35,
+   "cond": "repetitive peak, infinite heatsink (printed in mA)",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, IFRM"
+  },
+  "ifsm_A": {
+   "max": 0.75,
+   "cond": "surge, duty cycle tp/T < 0.5, infinite heatsink; pulse length not stated (printed in mA)",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, IFSM"
+  },
+  "ptot_W": {
+   "max": 0.27,
+   "cond": "FR-4 board with recommended soldering footprint, Tamb 25 C; Fig. 2 falls linearly to 0 at 125 C (printed in mW)",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, Ptot; p.3 Fig. 2"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature; min is the operating range",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, Tj, Top"
+  },
+  "tstg_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "storage temperature",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, Tstg"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 250 mA, pulse <= 300 us (printed in mV)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_10mA_V": {
+   "max": 0.45,
+   "cond": "IF 10 mA, pulse <= 300 us (printed in mV)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_0A1m_V": {
+   "max": 0.25,
+   "cond": "IF 0.1 mA, pulse <= 300 us (printed in mV)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 75 V, Tamb 25 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_50V_uA": {
+   "max": 2.0,
+   "cond": "VR 50 V, Tamb 25 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_10V_uA": {
+   "max": 0.8,
+   "cond": "VR 10 V, Tamb 25 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_60C_uA": {
+   "max": 20.0,
+   "cond": "VR 75 V, Tj 60 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "cj_pF": {
+   "typ": 10.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, CD"
+  },
+  "cj_1V_pF": {
+   "typ": 6.0,
+   "cond": "VR 1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, CD"
+  },
+  "theta_K_W": {
+   "typ": 270.0,
+   "cond": "junction to lead, infinite heatsink",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RthJL"
+  },
+  "theta_ja_K_W": {
+   "typ": 370.0,
+   "cond": "junction to ambient, JEDEC 51-3, FR-4 with recommended soldering footprint",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RthJA"
+  },
+  "mass_g": {
+   "typ": 0.0106,
+   "cond": "package weight (printed in mg)",
+   "src": "ds",
+   "loc": "p.1 Mechanical Data"
+  },
+  "qc_nC": {
+   "typ": 0.189,
+   "cond": "junction charge, integral of the typical CJ curve from 0 to 100 V",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.293,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 9.886,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_60C_V": {
+   "typ": 0.245,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 60 C typical, max residual 16.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_60C over 0.002-0.02 A",
+   "method": "fit"
+  },
+  "rd_fit_60C_ohm": {
+   "typ": 11.71,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 60 C typical, max residual 16.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_60C over 0.002-0.02 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.1402
+    ],
+    [
+     2e-05,
+     0.1593
+    ],
+    [
+     3e-05,
+     0.1703
+    ],
+    [
+     5e-05,
+     0.1841
+    ],
+    [
+     0.0001,
+     0.2032
+    ],
+    [
+     0.0002,
+     0.2229
+    ],
+    [
+     0.0003,
+     0.2348
+    ],
+    [
+     0.0005,
+     0.2504
+    ],
+    [
+     0.001,
+     0.2733
+    ],
+    [
+     0.002,
+     0.2991
+    ],
+    [
+     0.003,
+     0.3172
+    ],
+    [
+     0.005,
+     0.345
+    ],
+    [
+     0.01,
+     0.3962
+    ],
+    [
+     0.02,
+     0.4843
+    ],
+    [
+     0.03,
+     0.5549
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 1 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_60C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.07175
+    ],
+    [
+     2e-05,
+     0.09238
+    ],
+    [
+     3e-05,
+     0.1047
+    ],
+    [
+     5e-05,
+     0.1206
+    ],
+    [
+     0.0001,
+     0.1427
+    ],
+    [
+     0.0002,
+     0.1647
+    ],
+    [
+     0.0003,
+     0.178
+    ],
+    [
+     0.0005,
+     0.1956
+    ],
+    [
+     0.001,
+     0.2213
+    ],
+    [
+     0.002,
+     0.2518
+    ],
+    [
+     0.003,
+     0.273
+    ],
+    [
+     0.005,
+     0.3061
+    ],
+    [
+     0.01,
+     0.3678
+    ],
+    [
+     0.02,
+     0.4697
+    ],
+    [
+     0.03,
+     0.5359
+    ],
+    [
+     0.05,
+     0.6013
+    ]
+   ],
+   "cond": "TJ 60 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 1 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1,
+     0.05839
+    ],
+    [
+     5,
+     0.07544
+    ],
+    [
+     10,
+     0.08848
+    ],
+    [
+     20,
+     0.1103
+    ],
+    [
+     30,
+     0.1291
+    ],
+    [
+     40,
+     0.1479
+    ],
+    [
+     50,
+     0.1688
+    ],
+    [
+     60,
+     0.1905
+    ],
+    [
+     75,
+     0.231
+    ],
+    [
+     80,
+     0.2482
+    ],
+    [
+     100,
+     0.3546
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "ir_vs_vr_60C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1,
+     1.02
+    ],
+    [
+     5,
+     1.316
+    ],
+    [
+     10,
+     1.532
+    ],
+    [
+     20,
+     1.856
+    ],
+    [
+     30,
+     2.14
+    ],
+    [
+     40,
+     2.412
+    ],
+    [
+     50,
+     2.676
+    ],
+    [
+     60,
+     2.959
+    ],
+    [
+     75,
+     3.478
+    ],
+    [
+     80,
+     3.695
+    ],
+    [
+     100,
+     4.98
+    ]
+   ],
+   "cond": "TJ 60 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0,
+     9.259
+    ],
+    [
+     1,
+     5.898
+    ],
+    [
+     2,
+     4.846
+    ],
+    [
+     4,
+     3.884
+    ],
+    [
+     5,
+     3.576
+    ],
+    [
+     10,
+     2.753
+    ],
+    [
+     20,
+     2.104
+    ],
+    [
+     30,
+     1.806
+    ],
+    [
+     40,
+     1.62
+    ],
+    [
+     50,
+     1.549
+    ],
+    [
+     60,
+     1.477
+    ],
+    [
+     80,
+     1.437
+    ],
+    [
+     100,
+     1.405
+    ]
+   ],
+   "cond": "TJ 25 C, 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the CJ curve."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Vishay's Design Tools tab for this part (product 86406) lists no SPICE model."
+  },
+  {
+   "key": "ifsm_vs_cycles",
+   "reason": "No surge curve digitized; the single-pulse rating is ifsm_A."
+  },
+  {
+   "key": "zth_vs_time",
+   "reason": "No transient thermal impedance published."
+  },
+  {
+   "key": "vf_max_vs_if",
+   "reason": "Only typical forward curves are published; the maxima are the table rows."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The curves and hot limits stop at 60 C, below the 125 C junction limit: leakage above 60 C has to be extrapolated.",
+  "The forward curves stop below 0.25 A, the current of the vf_V limit."
+ ]
+}

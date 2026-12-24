@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A4700RGWR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A4700RGWR: 1 A low-noise RF regulator, output 1.4-20.5 V set by pins or to 34 V by a divider, 3-35 V input, 4.2 uVrms noise, VQFN-20 (RGW), 5 x 5 mm; pin 21 is the thermal pad.",
+ "family": "TPS7A47",
+ "variants": [
+  {
+   "mpn": "TPS7A4700RGWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7A4701RGWR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a47.pdf",
+   "revision": "SBVS204G - JUNE 2012 - REVISED MAY 2026",
+   "retrieved": "2026-12-23",
+   "sha256": "8ca46a9968923d2ec9a4deedacfe37220ee5159f4570009cb7c3163661c5dfe0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 35.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "reference_V": {
+   "typ": 1.4,
+   "cond": "FB; the output is within 1 % at 25 C and 2.5 % over line, load and temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.5,
+   "cond": "RGW",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 27.0,
+   "cond": "RGW, case top; 1.7 to the thermal pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "typ": 47.0,
+   "cond": "10 uF is needed for stability, 47 uF ceramic recommended",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.4,
+   "max": 20.5,
+   "cond": "set by the pins; no divider mode",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 580.0,
+   "max": 1000.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.26,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 78.0,
+   "cond": "VIN 16 V, VOUT 15 V, 500 mA, 1 uF at NR",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 307.0,
+   "max": 450.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.5,
+     216.0
+    ],
+    [
+     1.0,
+     307.0
+    ]
+   ],
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0009999,
+     698.5
+    ],
+    [
+     0.01,
+     944.7
+    ],
+    [
+     0.025,
+     1052.0
+    ],
+    [
+     0.04999,
+     1258.0
+    ],
+    [
+     0.07499,
+     1395.0
+    ],
+    [
+     0.09998,
+     1584.0
+    ],
+    [
+     0.2,
+     2139.0
+    ],
+    [
+     0.9999,
+     6122.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Fig. 5-7 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.4 V plus the sum of the setting pins tied to ground (their names give the voltages)",
+   "loc": "ANY-OUT section",
+   "check": "1P6V, 0P2V and 0P1V grounded: 3.3 V = 1.4 + 1.6 + 0.2 + 0.1 (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM190",
+   "kind": "spice",
+   "note": "TPS7A4700 transient model, plain text; its circuit differs from the other TI regulators and no value was taken from it"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RGW), 5 x 5 mm; pin 21 is the thermal pad",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "SENSE",
+   "4": "6P4V2",
+   "5": "6P4V1",
+   "6": "3P2V",
+   "7": "GND",
+   "8": "1P6V"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.092 % of the output from VOUT + 1 V to 35 V, typ (p. 6): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.3 % of the output from 0 to 1 A, typ (p. 6): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

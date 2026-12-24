@@ -1,0 +1,330 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5260BT1G",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5260BT1G: 43 V 5 % 500 mW Zener diode, SOD-123, at most 93 ohm at 3 mA.",
+ "family": "MMSZ52xx series of onsemi",
+ "variants": [
+  {
+   "mpn": "MMSZ5260BT1G",
+   "note": "this record; the series is one record per voltage"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/03657490163bd8bf58522f8bf8ee19e0.pdf?productCode=C82088",
+   "revision": "MMSZ5221BT1/D, March 2015, Rev. 14",
+   "retrieved": "2026-12-23",
+   "sha256": "dd020fc5576bb75b00adaf5724224ed2538e9296eca2ec6325ba61cefc93760f",
+   "note": "copy of the maker's sheet kept by LCSC under C82088"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 40.85,
+   "typ": 43.0,
+   "max": 45.15,
+   "cond": "3 mA, junction in thermal equilibrium",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 3.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 93.0,
+   "cond": "3 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 900.0,
+   "cond": "0.25 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 33 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 33.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "typ": 33.0,
+   "cond": "at the test current, -55 to 150 C, typical",
+   "loc": "p. 5 figure 2 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 30.1,
+   "cond": "VR 0 V, 1 MHz, typical",
+   "loc": "p. 6 figure 1 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "lead at 75 C; derate 6.7 mW/K above",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 340.0,
+   "cond": "FR-5 board, minimum footprint",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jl_K_W": {
+   "typ": 150.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ppk_W": {
+   "typ": 29.7,
+   "cond": "rectangular pulse of 1 ms, 25 C, not repetitive: the maximum of the figure",
+   "loc": "p. 5 figure 4 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     111.0
+    ],
+    [
+     5,
+     32.3
+    ],
+    [
+     20,
+     13.1
+    ]
+   ],
+   "cond": "25 C, 1 kHz, typical, read at this nominal voltage",
+   "loc": "p. 5 figure 5 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     42.861
+    ],
+    [
+     1.5,
+     42.908
+    ],
+    [
+     2,
+     42.945
+    ],
+    [
+     3.0,
+     43.0
+    ],
+    [
+     5,
+     43.078
+    ],
+    [
+     7,
+     43.135
+    ],
+    [
+     10,
+     43.204
+    ],
+    [
+     15,
+     43.294
+    ],
+    [
+     20,
+     43.366
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 5 figure 5 of the page and p. 3 electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 3 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     30.1
+    ],
+    [
+     1.0,
+     22.2
+    ],
+    [
+     21.5,
+     9.12
+    ]
+   ],
+   "cond": "25 C, 1 MHz, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 6 figure 1 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     1.5,
+     0.6843
+    ],
+    [
+     2,
+     0.6933
+    ],
+    [
+     3,
+     0.7059
+    ],
+    [
+     5,
+     0.7229
+    ],
+    [
+     7,
+     0.7351
+    ],
+    [
+     10,
+     0.7506
+    ],
+    [
+     20,
+     0.7884
+    ],
+    [
+     30,
+     0.8114
+    ],
+    [
+     50,
+     0.8425
+    ],
+    [
+     70,
+     0.8657
+    ],
+    [
+     100,
+     0.8957
+    ],
+    [
+     200,
+     0.9916
+    ],
+    [
+     300,
+     1.062
+    ]
+   ],
+   "cond": "25 C, typical, drawn for the 91 V part",
+   "loc": "p. 5 figure 6 of the page",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (onsemi CASE 425)",
+  "body_mm": [
+   2.84,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.6375,
+    0,
+    0.91,
+    1.22
+   ],
+   [
+    2,
+    1.6375,
+    0,
+    0.91,
+    1.22
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 7 case outline 425 soldering footprint: pads 0.91 x 1.22 mm, gap 2.36 mm, 4.19 mm over both; body maxima"
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "the maker's model library returns no file under this part's name"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

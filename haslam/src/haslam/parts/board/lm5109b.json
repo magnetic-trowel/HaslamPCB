@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5109B",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)^LM5109B?",
+ "library": "lm5109b.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5109b.pdf",
+   "revision": "SNVS477C Rev. C (Jan 2016)",
+   "retrieved": "2026-11-17",
+   "sha256": "8e29b5a213117fac2df83c282b3f35d66b1750302327d8887e2b69edcb9dd199"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature (absolute max); recommended operating max 125 C",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "NGT (WSON); D (SOIC) is 117.6",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 34.0,
+   "cond": "RthetaJC(top), NGT (WSON); RthetaJC(bot) 8.1",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.3,
+   "cond": "RthetaJB, NGT (WSON) 8 pins, JEDEC board; D (SOIC) is 58.1",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "supply_V": {
+   "min": 8,
+   "max": 14,
+   "cond": "VDD recommended operating (abs max 18 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0018,
+   "cond": "IDDO VDD operating current, f = 500 kHz, VDD = VHB = 12 V, TJ = 25C, no load (IDD quiescent typ 0.3 mA)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0029,
+   "cond": "IDDO, f = 500 kHz, TJ = -40..125C; plus IHBO 2.8 mA max on HB supply",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 90,
+   "cond": "HS to VSS absolute max (HB to VSS 108 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Gate driver: only quiescent/operating supply current of the driver itself is given; gate-drive current depends on the MOSFET Qg and switching frequency. Extraction of table columns by pdftotext -raw/-layout; typ/max read from the TJ = 25C and TJ = -40..125C rows."
+ ]
+}

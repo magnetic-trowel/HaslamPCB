@@ -1,0 +1,257 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3211KTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3211KTR-G1: 4.5 to 18 V input, 1.5 A non-synchronous (external Schottky) buck, 350 mohm switch, 1.4 MHz, peak-current control, internal compensation, hiccup, SOT-23-6.",
+ "family": "AP3211",
+ "variants": [
+  {
+   "mpn": "AP3211KTR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d21d89947f602d1da915c19332af0984.pdf?productCode=C154863",
+   "revision": "DS41396 Rev. 2 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "e19ceaa554a5443e4f03feaad6ef6a0166a2cc075519ddd380924de488f02619",
+   "note": "copy of the maker's sheet kept by LCSC under C154863"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.3,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "p. 10 \"Suggested Pad Layout\": Z 3.6, G 1.6, X 0.7, Y 1.0, E 0.95. Pins from p. 2",
+  "pins": {
+   "1": "BS",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "input pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_V": {
+   "min": 3.3,
+   "typ": 3.8,
+   "max": 4.3,
+   "cond": "VIN rising, hysteresis 0.2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 1100.0,
+   "cond": "VFB 0.9 V (not switching)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.81,
+   "max": 0.835,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "VIN 18 V, EN 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.8,
+   "typ": 2.4,
+   "cond": "switch current limit",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1400.0,
+   "max": 1700.0,
+   "cond": "TA 25 C; 460 kHz typ in a short circuit",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "max": 100.0,
+   "cond": "minimum on time",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 0.2,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fb_ovp_V": {
+   "typ": 0.972,
+   "cond": "feedback overvoltage threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "absolute maximum table",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.4 MHz fixed; 460 kHz while FB is below 0.25 V",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "check": "1.1 to 1.7 MHz."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.81 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 1 typical application",
+   "check": "R1 49.9 kohm, R2 16.3 kohm: 3.29 V; the circuit of p. 1 says 3.3 V"
+  }
+ },
+ "notes": [
+  "The circuit of p. 1 uses 4.7 uH, 22 uF at the output and 10 nF between BS and SW."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C, a 150 C absolute maximum and a 160 C thermal shutdown."
+  },
+  {
+   "key": "switch_low_side_mohm",
+   "reason": "External Schottky diode."
+  },
+  {
+   "key": "efficiency",
+   "reason": "The efficiency figure has an uneven logarithmic axis and was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

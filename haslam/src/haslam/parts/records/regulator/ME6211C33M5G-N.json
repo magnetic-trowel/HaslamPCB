@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME6211C33M5G-N",
+ "manufacturer": "Nanjing Micro One Electronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "ME6211C33M5G-N: CMOS low-dropout regulator with chip enable, 3.3 V fixed output, 2-6 V input, 40-60 uA supply current, SOT23-5.",
+ "family": "ME6211",
+ "variants": [
+  {
+   "mpn": "ME6211C33M5G-N",
+   "note": "this record"
+  },
+  {
+   "mpn": "ME6211C30M5G-N",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6211C25M5G-N",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d15331d096a848ac81a26b001a32d4e3.pdf?productCode=C82942",
+   "revision": "V14",
+   "retrieved": "2026-12-22",
+   "sha256": "7e33d6651f019782b16169a5b26b7cad43e9d462b5e25dc54815b458f88fd59b",
+   "note": "copy of the maker's sheet kept by LCSC under C82942"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "operating voltage range (features); line regulation is tested to 6.5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "SOT23",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "maximum output current, VIN = VOUT + 1 V; a single number, not marked as a guarantee",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 90.91,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /9/ mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.65,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "start up",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "shut down",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.15,
+   "cond": "output shorted, VIN = VOUT + 1 V; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "10 mA, 1 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     120.0
+    ],
+    [
+     0.2,
+     260.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     70.0
+    ],
+    [
+     10000.0,
+     62.0
+    ]
+   ],
+   "cond": "1000: 10 mA, 1 Vpp ripple; 10000: 100 mA, 1 Vpp ripple",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The junction limit is not stated: the sheet prints an operating temperature range up to 150 C."
+ ],
+ "package": {
+  "name": "SOT23-5",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "CE",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 1 uF at input and output; the sheet states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet, which gives only a power rating"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

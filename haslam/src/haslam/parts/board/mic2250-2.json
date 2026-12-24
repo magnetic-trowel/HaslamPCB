@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2250-2YD5",
+ "manufacturer": "Micrel (Microchip Technology)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MIC2250-2",
+ "library": "mic2250-2.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/mic2250.pdf",
+   "revision": "M9999-041811-B (April 2011)",
+   "retrieved": "2026-11-17",
+   "sha256": "2e5fb2b9ed1c954c4b57bcb1ddf3fdcbcbbe8a34138b7c5e214c7e8bc5bdea6c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Junction Temperature (TJ) -40 C to +125 C",
+   "src": "ds",
+   "loc": "p. 3, Operating Ratings"
+  },
+  "vin_max_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "Supply Voltage (VIN) 2.5V to 5.5V; abs max 6V",
+   "src": "ds",
+   "loc": "p. 3, Operating Ratings"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 2.0,
+   "cond": "Switch Current Limit ISW, Note 7 (guaranteed by design) (switch current limit, not output current); abs max switch current 3.5A",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 52.0,
+   "max": 80.0,
+   "cond": "Quiescent Current, VFB = 1.5V (not switching)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "Switch ON-resistance RON, ISW = 200mA (internal power NMOS, low-side boost switch)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 34,
+   "cond": "Switch Voltage (VSW) -0.3V to 34V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "PFM boost (non-synchronous, external diode), no fixed switching frequency: switch off-time 1.6 us typ at VIN = 3.6V, +/-20% pseudo-random off-time dithering on -2 (page 3), so f_sw_Hz is omitted. theta_JA is given only for the 2x2 MLF-8 (90 C/W, page 3), not for the TSOT-23-5, so theta_ja is omitted. Adjustable VOUT to 32 V, VFB 1.24 V typ (page 3). Application: inductor 4.7-22 uH, ceramic capacitors 1-22 uF (page 1); inductor saturation current 20-30% above the 2A switch current spec (page 10); input capacitor 10-22 uF ceramic (page 10). Efficiency: 'up to 90% at 100mA, 80% at 1mA' (page 1, General Description); graphs page 4 ff."
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MHCI06030-4R7M-R8",
+ "manufacturer": "Chilisin Electronics",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % molded power choke (Chilisin MHCI06030), 7.3 × 6.6 × 3.0 mm max; DCR 40 mOhm max; Isat 9 A typ (30 % drop); Irms 5.5 A typ (40 K rise from 25 °C); no SRF, typical DCR or loss data published.",
+ "family": "MHCC/MHCI molding power choke, size 06030",
+ "variants": [
+  "MHCI06030-4R7M-R8 (M ±20 %, material code R8)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a8c88491c6eccf1203c96061e881ed6.pdf?productCode=C108295",
+   "revision": "\"Molding Power Choke - MHCC/MHCI Series\", 23 pages, no revision or date printed; PDF ModDate 2017-03-23 (LCSC mirror, the datasheet link JLC gives for C108295)",
+   "retrieved": "2026-12-19",
+   "sha256": "b5e20874ad2aff2f728300822c16d5a60974fea2a54ca6e6ced8e874fee8fdef"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"MHCI06\", 2026-12-18 (C108295 row)",
+   "retrieved": "2026-12-18",
+   "sha256": "9e048253fd711ab2d10176649191b6153807d80eb3b276c22d0056af05179bc8"
+  }
+ ],
+ "package": {
+  "name": "MHCI06030 (7.3 × 6.6 × 3.0 mm max)",
+  "body_mm": [
+   7.3,
+   6.6,
+   3.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity defined)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.025,
+    0,
+    2.35,
+    3.5
+   ],
+   [
+    2,
+    3.025,
+    0,
+    2.35,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 \"Shape and Dimensions\" row 06030: A 6.6 ±0.2, B 7.3 max (across the terminals), C 3.0 max (height), D 2.9 (terminal width), F 1.6 ±0.5 (terminal length); \"Recommended Pattern\" row 06030: A 3.5 (pad length), B 6.05 (pad centre to pad centre, per the drawing), C 2.35 (pad width), mm; centres ±3.025 mm (computed)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "cond": "100 kHz, 0.5 V; tolerance ±20 % (M)",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8; note \"Measure Equipment\" (WK 3260B or WK 6500P, 100 kHz 0.5 V)"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 0.5 V",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8 Tolerance 20; note M = ±20 %"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "0.5 V",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8 \"Test Frequency (kHz)\""
+  },
+  "inductance_test_level_V": {
+   "typ": 0.5,
+   "cond": "test signal as printed, 100 kHz",
+   "src": "ds",
+   "loc": "p. 16 note \"Measure Equipment\""
+  },
+  "dcr_mohm": {
+   "max": 40,
+   "cond": "maximum only; measured with CHEN HWA 502 or 46502B; temperature not stated",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8 \"RDC (mΩ) Max\""
+  },
+  "isat_A": {
+   "typ": 9,
+   "cond": "typical; inductance 30 % below its value without current",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8 \"Isat (A) Typ.\"; note \"Isat for Inductance drop 30%\""
+  },
+  "isat_30pct_A": {
+   "typ": 9,
+   "cond": "typical, 30 % drop",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8"
+  },
+  "irms_A": {
+   "typ": 5.5,
+   "cond": "typical; 40 °C temperature rise from 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8 \"Irms (A) Typ.\"; note \"Irms for a 40℃ temperature rise from 25℃ ambient\""
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.5,
+   "cond": "typical, 40 °C rise from 25 °C ambient",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "including self temperature rise",
+   "src": "ds",
+   "loc": "p. 16 note \"Operating temperature range -55℃~125℃ (Including self-temperature rise)\""
+  },
+  "operating_temperature_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "including self temperature rise",
+   "src": "ds",
+   "loc": "p. 16 note"
+  },
+  "voltage_max_V": {
+   "max": 30,
+   "cond": "absolute maximum, DC",
+   "src": "ds",
+   "loc": "p. 16 note \"Absolute maximum voltage 30VDC\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 4.24,
+   "cond": "typical curve, flat from 0 to 1.5 A",
+   "src": "ds",
+   "loc": "p. 16 \"Inductance v.s DC Current\" chart, 4R7 trace (orange)",
+   "method": "digitized",
+   "uncertainty": "±0.2 A and ±0.07 µH: vector chart (pdftocairo SVG), but the plotting program snapped every vertex to a 0.75 pt (1 px at 96 dpi) grid; x axis fitted to the frame edge (0 A) and 25 gridlines (2-50 A, residual 0.09 A), y to 7 gridlines (0-12 µH, residual 0.03 µH)",
+   "note": "10 % below the 4.7 µH nominal, inside the ±20 % tolerance."
+  },
+  "inductance_at_9A_figure_uH": {
+   "typ": 3.33,
+   "cond": "typical curve at the table Isat (9 A)",
+   "src": "ds",
+   "loc": "p. 16 \"Inductance v.s DC Current\" chart, 4R7 trace, linear interpolation",
+   "method": "digitized",
+   "uncertainty": "±0.2 A and ±0.07 µH: vector chart (pdftocairo SVG), but the plotting program snapped every vertex to a 0.75 pt (1 px at 96 dpi) grid; x axis fitted to the frame edge (0 A) and 25 gridlines (2-50 A, residual 0.09 A), y to 7 gridlines (0-12 µH, residual 0.03 µH)",
+   "note": "21.5 % below the curve's 0 A value, 29 % below the 4.7 µH nominal."
+  },
+  "irms_40K_figure_A": {
+   "typ": 5.92,
+   "cond": "typical curve",
+   "src": "ds",
+   "loc": "p. 16 \"Temperature Change v.s DC Current\" chart, 4R7 trace (orange) where ΔT = 40 K (a vertex that sits on the 6 A / 40 K gridline crossing)",
+   "method": "digitized",
+   "uncertainty": "±0.2 A and ±0.6 K: vector chart, vertices snapped to a 0.75 pt grid; x axis fitted to the frame edge (0 A) and 25 gridlines (residual 0.08 A), y to 11 gridlines (0-100 K, residual 0.02 K)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0,
+     4.24
+    ],
+    [
+     0.93,
+     4.24
+    ],
+    [
+     1.5,
+     4.24
+    ],
+    [
+     2.06,
+     4.17
+    ],
+    [
+     3.0,
+     4.1
+    ],
+    [
+     3.94,
+     4.02
+    ],
+    [
+     4.51,
+     3.96
+    ],
+    [
+     5.07,
+     3.88
+    ],
+    [
+     6.01,
+     3.82
+    ],
+    [
+     6.95,
+     3.67
+    ],
+    [
+     7.52,
+     3.6
+    ],
+    [
+     8.07,
+     3.53
+    ],
+    [
+     8.65,
+     3.46
+    ],
+    [
+     9.02,
+     3.32
+    ],
+    [
+     9.95,
+     3.18
+    ]
+   ],
+   "cond": "typical, DC bias; temperature not stated",
+   "src": "ds",
+   "loc": "p. 16 \"Inductance v.s DC Current\" family chart (L(uH) 0-12 vs DC Current (A) 0-50), trace labelled 4R7 (orange)",
+   "method": "digitized",
+   "uncertainty": "±0.2 A and ±0.07 µH: vector chart (pdftocairo SVG), but the plotting program snapped every vertex to a 0.75 pt (1 px at 96 dpi) grid; x axis fitted to the frame edge (0 A) and 25 gridlines (2-50 A, residual 0.09 A), y to 7 gridlines (0-12 µH, residual 0.03 µH)",
+   "note": "Every vertex of the trace (the plotted data points, likely 1, 1.5, 2, 3, ... 10 A before pixel snapping). 20 % below its 0 A value at 8.83 A and 25 % at 9.95 A, where the trace ends; it never reaches the 30 % drop that defines Isat 9 A. It is 30 % below the 4.7 µH nominal at 9.21 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     0.36,
+     0.6
+    ],
+    [
+     0.91,
+     1.8
+    ],
+    [
+     1.48,
+     2.9
+    ],
+    [
+     2.02,
+     4.7
+    ],
+    [
+     2.39,
+     6.5
+    ],
+    [
+     2.96,
+     8.8
+    ],
+    [
+     3.5,
+     11.8
+    ],
+    [
+     4.07,
+     15.9
+    ],
+    [
+     4.62,
+     21.2
+    ],
+    [
+     4.99,
+     27.1
+    ],
+    [
+     5.18,
+     30.0
+    ],
+    [
+     5.36,
+     32.4
+    ],
+    [
+     5.73,
+     35.9
+    ],
+    [
+     5.92,
+     40.0
+    ],
+    [
+     6.1,
+     45.9
+    ],
+    [
+     6.47,
+     52.4
+    ],
+    [
+     6.66,
+     60.0
+    ],
+    [
+     7.03,
+     67.1
+    ]
+   ],
+   "cond": "DC current, typical; 25 °C ambient per the Irms note, test board not stated",
+   "src": "ds",
+   "loc": "p. 16 \"Temperature Change v.s DC Current\" family chart (ΔT (℃) 0-100 vs DC Current (A) 0-50), trace labelled 4R7 (orange)",
+   "method": "digitized",
+   "uncertainty": "±0.2 A and ±0.6 K: vector chart, vertices snapped to a 0.75 pt grid; x axis fitted to the frame edge (0 A) and 25 gridlines (residual 0.08 A), y to 11 gridlines (0-100 K, residual 0.02 K)",
+   "note": "Reaches 40 K at 5.92 A and 33.7 K at the table Irms 5.5 A. With DCR 40 mOhm max (cold), P = 1.21 W at 5.5 A."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     9,
+     0.3
+    ]
+   ],
+   "cond": "typical Isat definition: 30 % drop from the zero-current value",
+   "src": "ds",
+   "loc": "p. 16 \"Electrical Characteristics\" (MHCI06030 table) row MHCI06030-4R7M-R8; note on Isat",
+   "method": "table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the MHCC/MHCI datasheet (no SRF column, no impedance curve)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "Chilisin publishes no core-loss data, AC resistance, impedance curve or SPICE model in this datasheet, and none is linked from it."
+  },
+  {
+   "key": "dcr_typ_mohm",
+   "reason": "Only RDC max (40 mOhm) is printed; JLC lists 40 mOhm, the same maximum."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One typical curve family, temperature not stated."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "storage_temperature_C",
+   "reason": "Not printed in the datasheet text."
+  },
+  {
+   "key": "datasheet_revision",
+   "reason": "No revision or date is printed; only the PDF metadata (ModDate 2017-03-23) dates the file."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "The chart disagrees with the table Isat: the 4R7 curve starts at 4.24 µH and is only 21.5 % down at 9 A (25 % at 10 A), while the note defines Isat as a 30 % drop from the zero-current value. Counting the drop from the 4.7 µH nominal instead gives 30 % at 9.2 A, which matches the table. Use the curve, not 9 A, for ripple and peak-current design.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat (30 % drop) and Irms (40 K rise from 25 °C) are typical values; no rated or guaranteed currents are printed.",
+  "L falls steadily with bias above 1.5 A (metal-composite molded core): 5 % down at 3 A, 10 % at 6 A, 21.5 % at 9 A from the curve's 0 A value.",
+  "Both charts are vector families for the whole MHCI06030 size (R10 to 100); the 4R7 trace is the orange one, identified by the 4R7 labels next to its ends in both charts.",
+  "Do not confuse with MHCI06030-4R7M-R8A (C285712: 33 mOhm, Isat 6.5 A per JLC, a different material) or MHCI06030-4R7M-S8 (C285711); neither is covered here."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C108295",
+   "library": "extended",
+   "count": 13634,
+   "url": "https://jlcpcb.com/partdetail/C108295",
+   "retrieved": "2026-12-18",
+   "note": "JLC \"describe\": 4.7uH 40mΩ 5.5A 9A Consumer grade, SMD 7.3x6.6mm"
+  }
+ ]
+}

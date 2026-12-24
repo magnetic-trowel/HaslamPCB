@@ -1,0 +1,995 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XAL1010-472MED",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % shielded composite-core power inductor (XAL1010), 10.0 × 11.3 × 10.0 mm, DCR 5.2/5.7 mOhm typ/max at 25 °C, Isat 25.4 A at 30 % drop, Irms 17.5/24 A at 20/40 °C rise, SRF 19 MHz; 60 V; AEC-Q200.",
+ "family": "XAL1010",
+ "variants": [
+  "XAL1010-472MED (Sn-Ag over Cu, 13-inch reel, 300 parts; the only reel size)",
+  "XAL1010-472MEB (less than full reel; Coilcraft is replacing B by D)",
+  "XAL1010-472MTD / -472MSD (special-order Sn-Ag-Cu / Sn-Pb terminations)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/dd74e670-e705-456a-9a69-585fe02eaf3c/xal1010.pdf",
+   "revision": "Document 804-1 to 804-4 (Shielded Power Inductors - XAL1010), Revised 02/25/26",
+   "retrieved": "2026-12-18",
+   "sha256": "c79a8bd74ae55bc8ca60d251b926c15fdb66f02d8dd1f249846fdd4505158990"
+  },
+  {
+   "id": "spice",
+   "kind": "model",
+   "url": "https://www.coilcraft.com/getmedia/e1a33650-70d2-4864-8242-e8c269ac07c0/spice_xal1010.pdf",
+   "revision": "Document 267-1/267-2 (SPICE Model for Coilcraft XAL1010 Power Inductors), Revised 04/10/19; fetched via the legacy URL https://www.coilcraft.com/pdfs/spice_xal1010.pdf, which answered HTTP 301 to this getmedia address",
+   "retrieved": "2026-12-18",
+   "sha256": "a259c772156c7379a3270c65d88fe10f0a5877d66f8cd66368d3c601571a457b"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C19271849",
+   "revision": "JLCPCB assembly parts search API response for keyword XAL1010, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "78bb297cc942e8109b4568fb6ac24be0d77d2a55be48ae70f90c6f0eebb8f019"
+  }
+ ],
+ "package": {
+  "name": "XAL1010",
+  "body_mm": [
+   10.0,
+   11.3,
+   10.0
+  ],
+  "pins": {
+   "1": "winding start (short lead, marked by the top bar; connect the high dv/dt node here)",
+   "2": "winding end"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.325,
+    0,
+    2.38,
+    9.0
+   ],
+   [
+    2,
+    3.325,
+    0,
+    2.38,
+    9.0
+   ]
+  ],
+  "src": "ds",
+  "loc": "Doc 804-4 (p. 4) mechanical drawing and Recommended Land Pattern (2.38 × 9.0 mm pads, 6.65 mm centre to centre, dimension drawn between pad centre lines); body 10.0 ±0.50 mm along the terminal axis × 11.3 ±0.50 mm, height 10.0 mm max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, column header \"Inductance ±20% (µH)\""
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 804-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 804-1 note 2"
+  },
+  "dcr_mohm": {
+   "typ": 5.2,
+   "max": 5.7,
+   "cond": "25 °C, micro-ohmmeter",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_; note 3"
+  },
+  "srf_MHz": {
+   "typ": 19,
+   "cond": "typical; Agilent/HP 4395A or equivalent",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_; note 4"
+  },
+  "isat_A": {
+   "typ": 25.4,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 25.4,
+   "cond": "DC, 25 °C, 30 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "irms_A": {
+   "typ": 24.0,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient; reference only (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Irms 40°C rise column; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 17.5,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Irms 20°C rise column; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 24.0,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Irms 40°C rise column; note 6"
+  },
+  "temperature_max_C": {
+   "max": 165,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "with Irms (40 °C rise) current",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 165,
+   "cond": "component; tape and reel −55 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 60,
+   "cond": "series operating voltage; may be higher for some part numbers (note 7)",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) \"Operating voltage\"; note 7"
+  },
+  "mass_g": {
+   "min": 5.7,
+   "max": 6.3,
+   "cond": "XAL1010 series range",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) \"Weight\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 4.643,
+   "cond": "25 °C, typical curve at 0 A",
+   "src": "ds",
+   "loc": "Doc 804-2 (p. 2) \"Typical L vs Current\", 4.7 µH panel (right column, fourth row); axes 0-50 A, 0-6 µH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: coordinates from the vector path in the PDF (pdftocairo SVG) scaled to the panel frame grid lines; the vendor curve is itself a smoothed typical curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 4.567,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 804-4 (p. 4) \"Typical L vs Frequency\", curve labelled 4.7 µH",
+   "method": "digitized",
+   "uncertainty": "±1 % in log f and log L (one vector path per value, log-log axes mapped to the decade grid lines of the PDF); curve identified by its 0.1 MHz level and the order of the legend labels; smoothed typical vendor curve"
+  },
+  "srf_model_MHz": {
+   "typ": 18.89,
+   "cond": "0 A DC, small signal; first zero crossing of Im Z",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "impedance_peak_ohm": {
+   "typ": 2116,
+   "cond": "at 18.97 MHz; 0 A DC, small signal",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy; maximum |Z|",
+   "method": "model"
+  },
+  "model_series_resistance_mohm": {
+   "typ": 5.2,
+   "cond": "R2 of the lumped model (DC resistance of the model)",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472, column R2",
+   "method": "table"
+  },
+  "ac_excess_100kHz_ohm": {
+   "typ": 0.0569,
+   "cond": "0 A DC, small signal; Re Z(100 kHz) - R2",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ac_excess_500kHz_ohm": {
+   "typ": 0.5966,
+   "cond": "0 A DC, small signal; Re Z(500 kHz) - R2",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.643
+    ],
+    [
+     2.0,
+     4.586
+    ],
+    [
+     4.0,
+     4.509
+    ],
+    [
+     6.0,
+     4.412
+    ],
+    [
+     8.0,
+     4.298
+    ],
+    [
+     10.0,
+     4.171
+    ],
+    [
+     12.0,
+     4.035
+    ],
+    [
+     14.0,
+     3.895
+    ],
+    [
+     16.0,
+     3.754
+    ],
+    [
+     18.0,
+     3.613
+    ],
+    [
+     20.0,
+     3.475
+    ],
+    [
+     22.0,
+     3.339
+    ],
+    [
+     24.0,
+     3.206
+    ],
+    [
+     26.0,
+     3.078
+    ],
+    [
+     28.0,
+     2.952
+    ],
+    [
+     30.0,
+     2.83
+    ],
+    [
+     32.0,
+     2.711
+    ],
+    [
+     34.0,
+     2.595
+    ],
+    [
+     36.0,
+     2.482
+    ],
+    [
+     38.0,
+     2.372
+    ],
+    [
+     40.0,
+     2.264
+    ],
+    [
+     42.0,
+     2.159
+    ],
+    [
+     44.0,
+     2.057
+    ],
+    [
+     46.0,
+     1.956
+    ],
+    [
+     48.0,
+     1.858
+    ],
+    [
+     50.0,
+     1.762
+    ]
+   ],
+   "cond": "25 °C, DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 804-2 (p. 2) \"Typical L vs Current\", 4.7 µH panel (right column, fourth row); axes 0-50 A, 0-6 µH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: coordinates from the vector path in the PDF (pdftocairo SVG) scaled to the panel frame grid lines; the vendor curve is itself a smoothed typical curve",
+   "note": "Curve ends at 50.0 A, 1.762 µH. Relative to its own 0 A value (4.643 µH, -1.2 % from the 4.7 µH nominal measured at 1 MHz) the curve drops 10/20/30 % at 9.881/16.558/23.336 A (table: 25.4 A at 30 % drop); at the table currents it is down 32.9 %."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     25.4,
+     0.3
+    ]
+   ],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Isat column(s); note 5",
+   "method": "table",
+   "note": "Table knots (the form catalog13.json uses in typical_drop_fraction_by_A). The 0 A point is definitional."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     17.5,
+     20
+    ],
+    [
+     24.0,
+     40
+    ]
+   ],
+   "cond": "25 °C ambient, DC, vendor test board; reference only (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Irms columns; note 6",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     4.53
+    ],
+    [
+     0.2,
+     4.541
+    ],
+    [
+     0.5,
+     4.556
+    ],
+    [
+     1,
+     4.567
+    ],
+    [
+     2,
+     4.578
+    ],
+    [
+     3,
+     4.585
+    ],
+    [
+     4,
+     4.625
+    ],
+    [
+     5,
+     4.724
+    ],
+    [
+     6,
+     4.873
+    ],
+    [
+     7,
+     5.068
+    ],
+    [
+     8,
+     5.313
+    ],
+    [
+     9,
+     5.611
+    ],
+    [
+     10,
+     5.971
+    ],
+    [
+     12,
+     6.918
+    ],
+    [
+     15,
+     9.18
+    ],
+    [
+     15.68,
+     9.9
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 804-4 (p. 4) \"Typical L vs Frequency\", curve labelled 4.7 µH",
+   "method": "digitized",
+   "uncertainty": "±1 % in log f and log L (one vector path per value, log-log axes mapped to the decade grid lines of the PDF); curve identified by its 0.1 MHz level and the order of the legend labels; smoothed typical vendor curve",
+   "note": "The plotted curve starts at 0.1 MHz and ends at 15.68 MHz, 9.9 µH (table SRF 19 MHz)."
+  },
+  "inductance_vs_frequency_model": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     4.903
+    ],
+    [
+     0.15,
+     4.866
+    ],
+    [
+     0.2,
+     4.84
+    ],
+    [
+     0.3,
+     4.804
+    ],
+    [
+     0.4,
+     4.778
+    ],
+    [
+     0.5,
+     4.758
+    ],
+    [
+     0.6,
+     4.741
+    ],
+    [
+     0.7,
+     4.728
+    ],
+    [
+     0.8,
+     4.717
+    ],
+    [
+     1.0,
+     4.699
+    ],
+    [
+     1.2,
+     4.686
+    ],
+    [
+     1.5,
+     4.673
+    ],
+    [
+     2.0,
+     4.665
+    ],
+    [
+     2.5,
+     4.668
+    ],
+    [
+     3.0,
+     4.682
+    ],
+    [
+     4.0,
+     4.738
+    ],
+    [
+     5.0,
+     4.828
+    ],
+    [
+     6.0,
+     4.956
+    ],
+    [
+     7.0,
+     5.124
+    ],
+    [
+     8.0,
+     5.337
+    ],
+    [
+     9.0,
+     5.605
+    ],
+    [
+     10.0,
+     5.938
+    ],
+    [
+     12.0,
+     6.86
+    ]
+   ],
+   "cond": "0 A DC bias, small signal; Im Z/(2 pi f) of the vendor model, to 0.7 SRF",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ac_resistance_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "resistance_mohm",
+   "points": [
+    [
+     100,
+     62.05
+    ],
+    [
+     150,
+     107.92
+    ],
+    [
+     200,
+     161.55
+    ],
+    [
+     300,
+     287.91
+    ],
+    [
+     400,
+     435.69
+    ],
+    [
+     500,
+     601.82
+    ],
+    [
+     600,
+     784.28
+    ],
+    [
+     700,
+     981.63
+    ],
+    [
+     800,
+     1192.78
+    ],
+    [
+     1000,
+     1653.3
+    ],
+    [
+     1200,
+     2160.92
+    ],
+    [
+     1500,
+     3003.92
+    ],
+    [
+     2000,
+     4612.03
+    ],
+    [
+     2500,
+     6464.59
+    ],
+    [
+     3000,
+     8563.33
+    ],
+    [
+     4000,
+     13555.04
+    ],
+    [
+     5000,
+     19780.74
+    ]
+   ],
+   "cond": "0 A DC bias, small signal (impedance analyser level), de-embedded; Re of the terminal impedance including R2",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model",
+   "note": "Multiply (Re Z - R2) by |I_n|^2/2 of each inductor-current harmonic only well below SRF; near SRF use the voltage-driven sum of loss_model."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.1,
+     3.0812
+    ],
+    [
+     0.15,
+     4.5877
+    ],
+    [
+     0.2,
+     6.0847
+    ],
+    [
+     0.3,
+     9.059
+    ],
+    [
+     0.4,
+     12.0152
+    ],
+    [
+     0.5,
+     14.9584
+    ],
+    [
+     0.6,
+     17.8922
+    ],
+    [
+     0.7,
+     20.8188
+    ],
+    [
+     0.8,
+     23.7402
+    ],
+    [
+     1.0,
+     29.5732
+    ],
+    [
+     1.2,
+     35.4007
+    ],
+    [
+     1.5,
+     44.1486
+    ],
+    [
+     2.0,
+     58.7988
+    ],
+    [
+     2.5,
+     73.6121
+    ],
+    [
+     3.0,
+     88.6694
+    ],
+    [
+     4.0,
+     119.8
+    ],
+    [
+     5.0,
+     153.0
+    ],
+    [
+     6.0,
+     188.9
+    ],
+    [
+     7.0,
+     228.4
+    ],
+    [
+     8.0,
+     272.9
+    ],
+    [
+     9.0,
+     323.9
+    ],
+    [
+     10.0,
+     383.6
+    ],
+    [
+     12.0,
+     542.9
+    ],
+    [
+     15.0,
+     989.5
+    ],
+    [
+     20.0,
+     1950.2
+    ],
+    [
+     25.0,
+     863.2
+    ],
+    [
+     30.0,
+     537.6
+    ],
+    [
+     40.0,
+     318.5
+    ]
+   ],
+   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ripple_loss_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "loss_mW",
+   "points": [
+    [
+     100,
+     5.156
+    ],
+    [
+     200,
+     14.183
+    ],
+    [
+     300,
+     25.648
+    ],
+    [
+     400,
+     39.053
+    ],
+    [
+     500,
+     54.114
+    ],
+    [
+     600,
+     70.642
+    ],
+    [
+     800,
+     107.572
+    ],
+    [
+     1000,
+     149.076
+    ],
+    [
+     1200,
+     194.61
+    ],
+    [
+     1500,
+     269.671
+    ],
+    [
+     2000,
+     410.625
+    ]
+   ],
+   "cond": "1 A peak-to-peak triangular ripple, D = 0.5, 0 A DC, voltage-driven harmonic sum (see loss_model), loss above R2",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ripple_loss_vs_frequency_current_driven": {
+   "x": "frequency_kHz",
+   "y": "loss_mW",
+   "points": [
+    [
+     100,
+     5.135
+    ],
+    [
+     200,
+     14.154
+    ],
+    [
+     300,
+     25.668
+    ],
+    [
+     400,
+     39.219
+    ],
+    [
+     500,
+     54.561
+    ],
+    [
+     600,
+     71.545
+    ],
+    [
+     800,
+     110.062
+    ],
+    [
+     1000,
+     154.291
+    ],
+    [
+     1200,
+     203.987
+    ],
+    [
+     1500,
+     288.597
+    ],
+    [
+     2000,
+     458.123
+    ]
+   ],
+   "cond": "1 A peak-to-peak triangular ripple, D = 0.5, 0 A DC; ideal triangle imposed on the terminals, sum of (A_n^2/2)(Re Z - R2) to the model limit (the method of XAL6060-103MEC.json)",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
+   "method": "model",
+   "note": "Kept for comparison with XAL6060-103MEC.json; it exceeds the voltage-driven value where harmonics reach the SRF peak."
+  },
+  "ripple_loss_duty_factor": {
+   "x": "duty_fraction",
+   "y": "loss_ratio",
+   "points": [
+    [
+     0.1,
+     1.9007
+    ],
+    [
+     0.2,
+     1.3303
+    ],
+    [
+     0.25,
+     1.2031
+    ],
+    [
+     0.3,
+     1.119
+    ],
+    [
+     0.4,
+     1.0268
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     1.0268
+    ],
+    [
+     0.7,
+     1.119
+    ],
+    [
+     0.75,
+     1.2031
+    ],
+    [
+     0.8,
+     1.3303
+    ],
+    [
+     0.9,
+     1.9007
+    ]
+   ],
+   "cond": "voltage-driven loss at duty D divided by the D = 0.5 value, same peak-to-peak ripple, 500 kHz",
+   "src": "spice",
+   "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy; ratio of harmonic sums",
+   "method": "model"
+  }
+ },
+ "loss_model": {
+  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
+  "coefficients": {
+   "k": 0.1491,
+   "a": 1.4617,
+   "b": 2
+  },
+  "valid": "switching frequency 0.2-1.2 MHz; triangular ripple of peak-to-peak dI_A at D = 0.5 (multiply by curves.ripple_loss_duty_factor for other D); 0 A DC bias; small signal (the vendor model is linear, so b = 2 exactly); loss above the DC resistance R2",
+  "method": "fit",
+  "src": "spice",
+  "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy; rectangular winding voltage V_n = A_n*2 pi n f*LVAR(f) with A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)) (the ideal-inductor triangle), P = sum over n f <= model limit of |V_n|^2/2*Re(1/Z) - |V_n/Z|^2/2*R2; least squares on ln P at 31 log-spaced frequencies",
+  "note": "Fit max error 0.02 %, rms 0.01 %. Values at dI = 1 A pp, D = 0.5: 14.2 mW at 200 kHz, 54.1 mW at 500 kHz, 149.1 mW at 1 MHz. At 500 kHz 99.8 % of it is in RVAR2 (parallel element, usually read as core loss), 0.11 % in RVAR1 (series element, usually read as winding AC resistance) and 0.04 % in the R1-C branch; Document 267 does not assign physical meaning to the elements. Imposing the ideal triangle on the terminals instead (XAL6060-103MEC.json method) gives k = 0.1537, a = 1.4866 (fit max error 1.2 %) and 54.6 / 154.3 mW at 500 kHz / 1 MHz. Large-signal loss under DC bias and large flux swing is not in this model (see gaps)."
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/getmedia/e1a33650-70d2-4864-8242-e8c269ac07c0/spice_xal1010.pdf",
+   "kind": "spice",
+   "note": "Coilcraft Document 267 SPICE model table (PDF, Revised 04/10/19). Extracted the row element values and evaluated Z(f) with numpy. Coilcraft disclaimer; no licence terms stated."
+  },
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Coilcraft core and winding loss calculator named in Doc 804-1 (p. 1). coilcraft.com HTML/tool pages answered HTTP 403 (Cloudflare challenge) on 2026-12-18; nothing extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Coilcraft core and winding loss calculator (www.coilcraft.com/coreloss) is behind a Cloudflare challenge (HTTP 403 on 2026-12-18); no large-signal (DC bias, ripple amplitude) loss numbers. loss_model is the small-signal SPICE-model fit."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The datasheet note 5 and the \"Derating\" link point to a Coilcraft web page for temperature derating; coilcraft.com HTML pages answered HTTP 403 (Cloudflare challenge) on 2026-12-18."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 804."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 18.89 MHz (table 19 MHz); model R2 5.2 mOhm equals the table typical DCR; model inductance at 1 MHz 4.699 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 4.643 µH, +1.7 % from the L vs Frequency curve at 1 MHz (4.567 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The L vs Current vector curve begins at 0.004 A (inside the x uncertainty); the 0 A point is that start value.",
+  "The L vs Frequency curve ends at 15.68 MHz, 9.9 µH, still rising, below the table SRF 19 MHz.",
+  "JLC also lists C7020196 \"XAL1010-472MEB\" (packaging code B; stock 0 on 2026-12-18).",
+  "Package: bottom terminations 2.20 ±0.10 mm wide, 4.45 ±0.25 mm apart (inner edges), 8.0 mm long typ; recommended lands 2.38 × 9.0 mm on 6.65 mm centres. Body 10.0 ±0.50 (terminal axis) × 11.3 ±0.50 × 10.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. Parts made before March 2014 may have a raised circular portion on top (8.74 mm typ across); the maximum height is the same. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
+  "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 (+125 °C) icon; halogen free; \"High temperature\" banner; PCB washing tested to MIL-STD-202 Method 215. Packaging: 13-inch reel only (code D, 300 parts); 24 mm tape, 0.4 mm thick, 16 mm pocket spacing, 10.21 mm pocket depth; code B = less than full reel (being replaced by D). Core material composite. Only the 30 % drop Isat is tabulated (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C19271849",
+   "library": "extended",
+   "count": 72,
+   "url": "https://jlcpcb.com/partdetail/C19271849",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM33606S5QRDNRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPSM33606",
+ "library": "tpsm33606s5qrdnrq1.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm33606-q1.pdf",
+   "revision": "SNVSCS7E, April 2025, revised September 2026",
+   "retrieved": "2026-11-17",
+   "sha256": "9ecee6f360918744113c28355ba10f58bc178cca6d25dcd95ea934037c5ba52e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Absolute maximum and operating junction temperature -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.1,
+   "cond": "JESD 51-7 4-layer board (22 C/W on TPSM33625EVM; datasheet says the JESD value is for comparison only)",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 52.1,
+   "cond": "Junction-to-case (top)",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.6,
+   "cond": "RthetaJB, RDN (QFN-FCMOD) 11 pins (psiJB is 16.3)",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 40,
+   "cond": "Absolute maximum VIN to GND; recommended operating 3 to 36 V",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings / Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "S5 = fixed 5 V output variant (adjustable 1 to 7 V range)",
+   "src": "ds",
+   "loc": "p. 4, Device options"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "TPSM33606-Q1 recommended IOUT 0 to 0.6 A, may be derated with frequency/temperature",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 1.2,
+   "cond": "Non-switching operating IQ, TA = 25 C, VEN = 3.3 V, VFB = 1.5 V, VIN = 13.5 V",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2100.0,
+   "typ": 2200.0,
+   "max": 2300.0,
+   "cond": "Fixed switching frequency",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 132.0,
+   "max": 260.0,
+   "cond": "High-side MOSFET, load = 1 A",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 75.0,
+   "max": 140.0,
+   "cond": "Low-side MOSFET, load = 1 A",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Efficiency is only given in graphs (Figures 8-3, 8-4, p.31), not read here. Dropout not tabulated. Module has integrated inductor."
+ ]
+}

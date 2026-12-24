@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF24L01+",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^nRF24L01P?",
+ "library": "nrf24l01p.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf",
+   "revision": "v1.0 (the document is headed Preliminary Product Specification on the host)",
+   "retrieved": "2026-11-17",
+   "sha256": "4dc3ed775dc49cd365ec95c677d1d010a43c8539614eb4b312211096ca0ddf7e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Only the operating temperature range is given (-40 to +85 C); no junction temperature limit stated",
+   "src": "ds",
+   "loc": "p. 13, Operating conditions"
+  },
+  "supply_V": {
+   "min": 1.9,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "VDD supply voltage (absolute maximum 3.6 V; 2.7 to 3.3 V if input signals exceed 3.6 V)",
+   "src": "ds",
+   "loc": "p. 13, Operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0113,
+   "cond": "Supply current, TX at 0 dBm output power",
+   "src": "ds",
+   "loc": "p. 14, Power consumption"
+  },
+  "supply_max_A": {
+   "max": 0.0135,
+   "cond": "Highest stated active current: RX at 2 Mbps (TX at 0 dBm is 11.3 mA); values are typical, no maximum column is given",
+   "src": "ds",
+   "loc": "p. 14, Power consumption"
+  }
+ },
+ "notes": [
+  "theta_ja and theta_jc are not in this document. The role 'regulator' in the board scan refers to the chip's on-chip regulator, not a power converter; the part is a radio load. Standby-I 26 uA, power down 900 nA (page 14). body size not stated in the datasheet"
+ ]
+}

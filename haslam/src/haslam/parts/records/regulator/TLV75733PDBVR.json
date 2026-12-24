@@ -1,0 +1,500 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV75733PDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV75733PDBVR: 1 A CMOS low-dropout regulator with enable and output discharge, 3.3 V fixed output, 1.45-5.5 V input, 25 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TLV757P",
+ "variants": [
+  {
+   "mpn": "TLV75712PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75715PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75718PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75725PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75728PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75730PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV75733PDBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+   "revision": "SBVS322C - OCTOBER 2017 - REVISED MARCH 2024",
+   "retrieved": "2026-12-23",
+   "sha256": "88996005b5d6a27de74b1248d571c2e468b2a68438b104b9c824e37a1c9d383b"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SBVM764",
+   "revision": "SBVM764 TLV75733P_TRANS.lib",
+   "retrieved": "2026-12-23",
+   "sha256": "9b3c2985cfa1c2da8ba965dc517b4719d63339f02eefa7877a2a6e58d48b0c5b",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.45,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.2505,
+   "typ": 3.3,
+   "max": 3.3495,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.176,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/ mV; times 1/(5-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 60.0,
+   "cond": "0.1 mA to 1 A, DBV, VIN at least 2.4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "no load; typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.55,
+   "max": 1.78,
+   "cond": "VIN = VOUT + dropout + 0.25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.755,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 231.1,
+   "cond": "DBV, JEDEC board; 100.8 on the maker's evaluation board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 118.4,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 52.0,
+   "cond": "50 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 475.0,
+   "cond": "typ 25 C, max -40 to 125 C, output voltage band of the table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.00056234,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: psrr=562.34u",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 200.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: pole=200",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 10000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: zero=10k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 60.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: rout=60m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 1.55,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: ilim=1.55",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     52.0
+    ],
+    [
+     100000.0,
+     46.0
+    ],
+    [
+     1000000.0,
+     52.0
+    ]
+   ],
+   "cond": "50 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.002571,
+     145.9
+    ],
+    [
+     0.005041,
+     202.3
+    ],
+    [
+     0.01,
+     234.8
+    ],
+    [
+     0.01508,
+     261.9
+    ],
+    [
+     0.02004,
+     284.6
+    ],
+    [
+     0.03008,
+     321.0
+    ],
+    [
+     0.04509,
+     361.1
+    ],
+    [
+     0.1,
+     447.0
+    ],
+    [
+     0.1501,
+     498.9
+    ],
+    [
+     0.2,
+     542.1
+    ],
+    [
+     0.2999,
+     615.8
+    ],
+    [
+     0.6,
+     814.4
+    ],
+    [
+     0.7499,
+     924.3
+    ],
+    [
+     0.8999,
+     1055.0
+    ],
+    [
+     0.9973,
+     1153.0
+    ]
+   ],
+   "cond": "0 C; at 1 A 1103 uA at -40 C and 1304 uA at 125 C",
+   "src": "ds",
+   "loc": "p. 9 Fig. 5-18 ground pin current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.002647,
+     5.552
+    ],
+    [
+     0.01107,
+     26.49
+    ],
+    [
+     0.1,
+     37.66
+    ],
+    [
+     0.2,
+     60.62
+    ],
+    [
+     0.6001,
+     177.6
+    ],
+    [
+     0.9972,
+     296.3
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Fig. 5-14 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "dropout_vs_current_model": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     25.0
+    ],
+    [
+     0.1,
+     50.0
+    ],
+    [
+     0.5,
+     150.0
+    ],
+    [
+     1.0,
+     540.0
+    ]
+   ],
+   "cond": "dropout table of the model, constant outside it, typical",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: the DROP table",
+   "method": "model"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     64.99
+    ],
+    [
+     30.0,
+     64.91
+    ],
+    [
+     100.0,
+     64.04
+    ],
+    [
+     300.0,
+     59.89
+    ],
+    [
+     1000.0,
+     50.9
+    ],
+    [
+     2000.0,
+     45.14
+    ],
+    [
+     3000.0,
+     41.86
+    ],
+    [
+     5000.0,
+     38.06
+    ],
+    [
+     10000.0,
+     34.15
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "TLV75733P_TRANS.lib: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM764",
+   "kind": "spice",
+   "note": "TLV75733P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "Dropout at 1 A: data sheet 300.0 typ / 475.0 max mV, maker's model 540 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 50.9 dB."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

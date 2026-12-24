@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMF24CT1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMF24CT1G: 24 V five-line common-anode TVS array in SC-88; stand-off 24 V, clamps at 44 V max at 2.5 A (8/20 us pulse), 21 pF.",
+ "family": "onsemi SMF05C/D",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9efe6df3fc944554a605fd8cd66f61d7.pdf?productCode=C15879",
+   "revision": "SMF05C/D, February 2012, Rev. 4",
+   "retrieved": "2026-12-23",
+   "sha256": "ac5bab09e1958a1d72e22ac33bf79cc47f801e4d1d73c4e63b307bba9f0bb941"
+  }
+ ],
+ "package": {
+  "name": "SC-88 (SOT-363, onsemi CASE 419B)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.92,
+    -0.65,
+    0.66,
+    0.3
+   ],
+   [
+    2,
+    -0.92,
+    0.0,
+    0.66,
+    0.3
+   ],
+   [
+    3,
+    -0.92,
+    0.65,
+    0.66,
+    0.3
+   ],
+   [
+    4,
+    0.92,
+    0.65,
+    0.66,
+    0.3
+   ],
+   [
+    5,
+    0.92,
+    0.0,
+    0.66,
+    0.3
+   ],
+   [
+    6,
+    0.92,
+    -0.65,
+    0.66,
+    0.3
+   ]
+  ],
+  "loc": "case outline 419B \"Recommended mounting footprint\": pads 0.66 x 0.30 mm, pitch 0.65, 2.50 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "I/O 5"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.7,
+   "max": 32.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 21.0,
+   "max": 25.0,
+   "cond": "line to common anode, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 100.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 40.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 44.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     40.0
+    ],
+    [
+     2.5,
+     44.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figure 4 draws it, but its curves run through their labels; not taken over."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

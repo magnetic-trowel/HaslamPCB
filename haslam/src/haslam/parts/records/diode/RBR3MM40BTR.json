@@ -1,0 +1,1046 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RBR3MM40BTR",
+ "manufacturer": "ROHM",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 3 A low-VF Schottky barrier diode in SOD-123FL (ROHM PMDU); candidate for the TPS55340 boost rectifier D1 on the existing SOD-123 land.",
+ "family": "RBR3MM40B (taping code TR; marking A4; 3000 pcs per 180 mm reel)",
+ "variants": [
+  "RBR3MM40A: same package, 40 V 3 A, VF max 0.62 V at 3 A, IR max 80 uA at 40 V, Io rated at Tc = 35 °C max (source ds_a, p.1)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/diode/schottky_barrier/rbr3mm40btr-e.pdf",
+   "kind": "datasheet",
+   "revision": "2022/01/18_Rev.003",
+   "retrieved": "2026-12-18",
+   "sha256": "8d730c2f25750a4514a5a553bf4c66c9f5d7ac7f4ad1c51c263fb8ee5902d4fc"
+  },
+  {
+   "id": "web",
+   "url": "https://www.rohm.com/products/diodes/schottky-barrier-diodes/low-vf/rbr3mm40b-product",
+   "kind": "web",
+   "revision": "product page as retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "621f4e73503ac88ffcb6edf051b1f3f3f6248b7eecd30cf14b0e125ba25b8fa5"
+  },
+  {
+   "id": "dl",
+   "url": "https://www.rohm.com/web/global/download-basic/RBR3MM40B",
+   "kind": "web",
+   "revision": "download page as retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "3bc2191645c75b14af7cea76eb3d88c6f75ceaf071a8461485b15065ec26d041"
+  },
+  {
+   "id": "ds_a",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/diode/schottky_barrier/rbr3mm40atr-e.pdf",
+   "kind": "datasheet",
+   "revision": "2019/05/28_Rev.002",
+   "retrieved": "2026-12-18",
+   "sha256": "57aea5440c9890aefa1342339f1dde8caf7e3d5d4b4c076244126d08eb38ba23"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (ROHM PMDU, JEITA SC-109B)",
+  "body_mm": [
+   2.6,
+   1.6,
+   0.8
+  ],
+  "pins": {
+   "1": "K (cathode, marking bar side)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.525,
+    0.0,
+    0.85,
+    1.2
+   ],
+   [
+    2,
+    1.525,
+    0.0,
+    0.85,
+    1.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.5 Dimensions and recommended land pattern: l1 = 0.85, b3 = 1.20, e1 = 3.05 (pad centres at ±e1/2); body E 2.60, D 1.60, A 0.80 (avg); HE 3.50",
+  "note": "Land row x = ±e1/2 = ±1.525 mm is derived from e1 as printed (centre-to-centre), pad length l1 along x."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "repetitive peak reverse voltage, duty ≤ 0.5, Tc = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, VRM"
+  },
+  "vr_dc_V": {
+   "max": 40,
+   "cond": "reverse direct voltage",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, VR"
+  },
+  "if_avg_A": {
+   "max": 3,
+   "cond": "glass-epoxy board mounted, 60 Hz half-sine, resistive load, Tc = 94 °C max",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, Io"
+  },
+  "ifsm_A": {
+   "max": 30,
+   "cond": "60 Hz half-sine, non-repetitive, one cycle, Ta = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, IFSM"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, Tj"
+  },
+  "tstg_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.1 Absolute maximum ratings, Tstg"
+  },
+  "vf_V": {
+   "max": 0.58,
+   "cond": "IF = 3 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Characteristics, VF"
+  },
+  "vf_1A_V": {
+   "typ": 0.407,
+   "cond": "IF = 1.093 A, Tj = 25 °C, typical curve",
+   "method": "digitized",
+   "uncertainty": "±2.4 mV",
+   "src": "ds",
+   "loc": "p.2 Fig. VF-IF characteristics (log IF 0.1 mA–100 A), 25 °C curve at 1.093 A"
+  },
+  "ir_uA": {
+   "max": 100,
+   "cond": "VR = 40 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Characteristics, IR"
+  },
+  "ir_125C_uA": {
+   "typ": 7551,
+   "cond": "VR = 39.47 V, Tj = 125 °C, typical curve",
+   "method": "digitized",
+   "uncertainty": "±3 %",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-IR characteristics, 125 °C curve at 39.47 V"
+  },
+  "cj_pF": {
+   "typ": 64.1,
+   "cond": "VR = 12 V, f = 1 MHz, Tj = 25 °C, typical curve",
+   "method": "digitized",
+   "uncertainty": "±2 %",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-Ct characteristics at VR = 12.00 V"
+  },
+  "cj_0V_pF": {
+   "typ": 370,
+   "cond": "VR = 0 V, f = 1 MHz, Tj = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±5 %",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-Ct characteristics, curve start at 0 V"
+  },
+  "trr_ns": {
+   "typ": 12.7,
+   "cond": "IF = 0.1 A, IR = 0.1 A, Irr = 0.01 A, Tj = 25 °C, n = 10 samples",
+   "method": "text",
+   "src": "ds",
+   "loc": "p.2 trr dispersion map, Ave."
+  },
+  "theta_K_W": {
+   "typ": 25,
+   "cond": "junction to case, saturated value of the transient curve; FR4 25×25×0.8 mm, both sides 35 um Cu",
+   "method": "text",
+   "src": "ds",
+   "loc": "p.3 Rth-t characteristics, legend Rth(j-c)"
+  },
+  "theta_ja_K_W": {
+   "typ": 93,
+   "cond": "junction to ambient, saturated value; FR4 25×25×0.8 mm, both sides 35 um Cu",
+   "method": "text",
+   "src": "ds",
+   "loc": "p.3 Rth-t characteristics, legend Rth(j-a)"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3525,
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 25 °C typical, 11 points, max residual 4.9 mV",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3.0 A"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.0488,
+   "cond": "slope Rd of the same line, Tj = 25 °C typical",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3.0 A"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2202,
+   "cond": "least-squares line, Tj = 125 °C typical, 9 points, max residual 6.8 mV",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–2.46 A"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.07823,
+   "cond": "slope of the same line, Tj = 125 °C typical",
+   "method": "fit",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–2.46 A"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.00012,
+     0.127
+    ],
+    [
+     0.0002,
+     0.142
+    ],
+    [
+     0.0003,
+     0.154
+    ],
+    [
+     0.0005,
+     0.166
+    ],
+    [
+     0.001093,
+     0.188
+    ],
+    [
+     0.00202,
+     0.205
+    ],
+    [
+     0.00299,
+     0.215
+    ],
+    [
+     0.00495,
+     0.227
+    ],
+    [
+     0.0111,
+     0.248
+    ],
+    [
+     0.02,
+     0.265
+    ],
+    [
+     0.0296,
+     0.276
+    ],
+    [
+     0.0504,
+     0.291
+    ],
+    [
+     0.11,
+     0.314
+    ],
+    [
+     0.198,
+     0.332
+    ],
+    [
+     0.302,
+     0.347
+    ],
+    [
+     0.499,
+     0.366
+    ],
+    [
+     0.698,
+     0.382
+    ],
+    [
+     0.898,
+     0.393
+    ],
+    [
+     1.093,
+     0.407
+    ],
+    [
+     1.486,
+     0.43
+    ],
+    [
+     1.616,
+     0.436
+    ],
+    [
+     1.912,
+     0.448
+    ],
+    [
+     2.079,
+     0.455
+    ],
+    [
+     2.261,
+     0.463
+    ],
+    [
+     2.459,
+     0.471
+    ],
+    [
+     2.674,
+     0.481
+    ],
+    [
+     2.908,
+     0.492
+    ],
+    [
+     3.162,
+     0.503
+    ],
+    [
+     3.439,
+     0.515
+    ],
+    [
+     5.38,
+     0.591
+    ],
+    [
+     9.41,
+     0.747
+    ],
+    [
+     13.2,
+     0.881
+    ],
+    [
+     14.32,
+     0.914
+    ],
+    [
+     18.42,
+     1.023
+    ],
+    [
+     20.03,
+     1.06
+    ],
+    [
+     25.76,
+     1.172
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VF-IF characteristics (log IF 0.1 mA–100 A), 25 °C curve",
+   "uncertainty": "±1 px ≈ ±2.4 mV in VF and ±3 % in IF below 3.5 A; points at 5.4 A and 9.4 A sit where the 75/25/-25 °C curves merge (±13 mV and ±28 mV); 13–26 A ±10 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001093,
+     0.023
+    ],
+    [
+     0.00202,
+     0.038
+    ],
+    [
+     0.00299,
+     0.046
+    ],
+    [
+     0.00495,
+     0.061
+    ],
+    [
+     0.0111,
+     0.086
+    ],
+    [
+     0.02,
+     0.105
+    ],
+    [
+     0.0296,
+     0.12
+    ],
+    [
+     0.0504,
+     0.139
+    ],
+    [
+     0.11,
+     0.17
+    ],
+    [
+     0.198,
+     0.194
+    ],
+    [
+     0.302,
+     0.216
+    ],
+    [
+     0.499,
+     0.245
+    ],
+    [
+     0.698,
+     0.268
+    ],
+    [
+     0.898,
+     0.288
+    ],
+    [
+     1.093,
+     0.308
+    ],
+    [
+     1.486,
+     0.343
+    ],
+    [
+     1.616,
+     0.353
+    ],
+    [
+     1.912,
+     0.373
+    ],
+    [
+     2.079,
+     0.384
+    ],
+    [
+     2.261,
+     0.3915
+    ],
+    [
+     2.459,
+     0.408
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VF-IF characteristics (log IF 0.1 mA–100 A), 125 °C curve (lowest-VF pair at low current)",
+   "uncertainty": "±2.4 mV below 2.5 A; above about 2.9 A the 125 °C and 150 °C curves merge and are not separable"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.28,
+     0.901
+    ],
+    [
+     1.02,
+     1.077
+    ],
+    [
+     1.99,
+     1.227
+    ],
+    [
+     2.97,
+     1.352
+    ],
+    [
+     4.02,
+     1.515
+    ],
+    [
+     5.16,
+     1.67
+    ],
+    [
+     5.98,
+     1.754
+    ],
+    [
+     8.01,
+     1.997
+    ],
+    [
+     10.2,
+     2.238
+    ],
+    [
+     11.99,
+     2.467
+    ],
+    [
+     14.02,
+     2.719
+    ],
+    [
+     15.98,
+     2.998
+    ],
+    [
+     18.01,
+     3.305
+    ],
+    [
+     20.12,
+     3.643
+    ],
+    [
+     21.99,
+     3.95
+    ],
+    [
+     24.02,
+     4.356
+    ],
+    [
+     25.98,
+     4.8
+    ],
+    [
+     28.01,
+     5.29
+    ],
+    [
+     30.2,
+     5.93
+    ],
+    [
+     31.99,
+     6.65
+    ],
+    [
+     34.02,
+     7.57
+    ],
+    [
+     35.98,
+     8.62
+    ],
+    [
+     39.47,
+     11.0
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-IR characteristics (log IR 0.01 uA–100 mA), 25 °C curve",
+   "uncertainty": "±1 px ≈ ±3.3 % (log axis, 71 px per decade at 100 dpi extraction)"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.28,
+     61.6
+    ],
+    [
+     1.02,
+     71.3
+    ],
+    [
+     1.99,
+     81.1
+    ],
+    [
+     2.97,
+     86.6
+    ],
+    [
+     4.02,
+     92.4
+    ],
+    [
+     5.16,
+     107.0
+    ],
+    [
+     5.98,
+     110.5
+    ],
+    [
+     8.01,
+     119.8
+    ],
+    [
+     10.2,
+     132.1
+    ],
+    [
+     11.99,
+     143.3
+    ],
+    [
+     14.02,
+     152.9
+    ],
+    [
+     15.98,
+     163.2
+    ],
+    [
+     18.01,
+     177.0
+    ],
+    [
+     20.12,
+     192.0
+    ],
+    [
+     21.99,
+     204.9
+    ],
+    [
+     24.02,
+     222.2
+    ],
+    [
+     25.98,
+     241.0
+    ],
+    [
+     28.01,
+     257.2
+    ],
+    [
+     30.2,
+     283.5
+    ],
+    [
+     31.99,
+     312.6
+    ],
+    [
+     34.02,
+     344.6
+    ],
+    [
+     35.98,
+     379.9
+    ],
+    [
+     38.01,
+     425.6
+    ],
+    [
+     39.47,
+     461.7
+    ]
+   ],
+   "cond": "Tj = 75 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-IR characteristics, 75 °C curve",
+   "uncertainty": "±3 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.28,
+     1185.0
+    ],
+    [
+     1.02,
+     1349.0
+    ],
+    [
+     1.99,
+     1512.0
+    ],
+    [
+     2.97,
+     1640.0
+    ],
+    [
+     4.02,
+     1750.0
+    ],
+    [
+     5.16,
+     1929.0
+    ],
+    [
+     5.98,
+     1992.0
+    ],
+    [
+     8.01,
+     2197.0
+    ],
+    [
+     10.2,
+     2382.0
+    ],
+    [
+     11.99,
+     2501.0
+    ],
+    [
+     14.02,
+     2713.0
+    ],
+    [
+     15.98,
+     2895.0
+    ],
+    [
+     18.01,
+     3090.0
+    ],
+    [
+     20.12,
+     3297.0
+    ],
+    [
+     21.99,
+     3519.0
+    ],
+    [
+     24.02,
+     3755.0
+    ],
+    [
+     25.98,
+     4007.0
+    ],
+    [
+     28.01,
+     4346.0
+    ],
+    [
+     30.2,
+     4638.0
+    ],
+    [
+     31.99,
+     5113.0
+    ],
+    [
+     34.02,
+     5636.0
+    ],
+    [
+     35.98,
+     6214.0
+    ],
+    [
+     38.01,
+     6962.0
+    ],
+    [
+     39.47,
+     7551.0
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-IR characteristics, 125 °C curve",
+   "uncertainty": "±3 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.28,
+     4276.0
+    ],
+    [
+     1.02,
+     4949.0
+    ],
+    [
+     1.99,
+     5456.0
+    ],
+    [
+     2.97,
+     5918.0
+    ],
+    [
+     4.02,
+     6214.0
+    ],
+    [
+     5.16,
+     6850.0
+    ],
+    [
+     5.98,
+     7076.0
+    ],
+    [
+     8.01,
+     7801.0
+    ],
+    [
+     10.2,
+     8461.0
+    ],
+    [
+     11.99,
+     9177.0
+    ],
+    [
+     14.02,
+     9480.0
+    ],
+    [
+     15.98,
+     10796.0
+    ],
+    [
+     18.01,
+     11153.0
+    ],
+    [
+     20.12,
+     11902.0
+    ],
+    [
+     21.99,
+     12496.0
+    ],
+    [
+     24.02,
+     13554.0
+    ],
+    [
+     25.98,
+     14231.0
+    ],
+    [
+     28.01,
+     15435.0
+    ],
+    [
+     30.2,
+     16741.0
+    ],
+    [
+     31.99,
+     18158.0
+    ],
+    [
+     34.02,
+     20018.0
+    ],
+    [
+     35.98,
+     22429.0
+    ],
+    [
+     38.01,
+     25131.0
+    ],
+    [
+     39.47,
+     26818.0
+    ]
+   ],
+   "cond": "Tj = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-IR characteristics, 150 °C curve",
+   "uncertainty": "±3 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.202,
+     329.8
+    ],
+    [
+     0.283,
+     300.4
+    ],
+    [
+     0.444,
+     271.0
+    ],
+    [
+     0.646,
+     239.9
+    ],
+    [
+     0.889,
+     210.5
+    ],
+    [
+     1.172,
+     179.5
+    ],
+    [
+     1.49,
+     161.9
+    ],
+    [
+     1.98,
+     145.4
+    ],
+    [
+     3.03,
+     121.7
+    ],
+    [
+     4.0,
+     105.8
+    ],
+    [
+     5.13,
+     93.7
+    ],
+    [
+     6.02,
+     86.9
+    ],
+    [
+     7.96,
+     76.6
+    ],
+    [
+     10.14,
+     69.1
+    ],
+    [
+     12.0,
+     64.1
+    ],
+    [
+     15.15,
+     57.8
+    ],
+    [
+     17.98,
+     53.4
+    ],
+    [
+     20.16,
+     50.3
+    ],
+    [
+     22.02,
+     48.9
+    ],
+    [
+     25.17,
+     46.4
+    ],
+    [
+     28.0,
+     45.3
+    ],
+    [
+     30.18,
+     44.3
+    ],
+    [
+     32.04,
+     43.9
+    ],
+    [
+     35.19,
+     43.5
+    ],
+    [
+     38.02,
+     43.3
+    ],
+    [
+     39.64,
+     43.3
+    ]
+   ],
+   "cond": "f = 1 MHz, Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. VR-Ct characteristics (log Ct 10–1000 pF)",
+   "uncertainty": "±2 % (log axis)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.rohm.com/web/global/download-basic/RBR3MM40B",
+   "note": "ROHM lists SPICE/LTspice design models for this part on the product page \"Design Models\" tab; the download is behind a ROHM account login and was not retrieved. No parameters extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery charge published; only a trr dispersion map (average 12.7 ns at IF = IR = 0.1 A) is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Vendor SPICE model is login-gated on rohm.com; not retrieved."
+  }
+ ],
+ "notes": [
+  "Pin convention: datasheet pin 1 = cathode (marking bar), pin 2 = anode. tools/research/converter/stage15.py wires D1.1 to the switch node (anode) and D1.2 to OUT (cathode), i.e. the opposite numbering; a footprint swap or a pin map is needed if this part is placed on that land.",
+  "stage15.py ASSUMPTIONS diode_V = 0.36 V, diode_ohm = 0.018 Ω give 0.378 V at 1 A; the 25 °C typical curve reads 0.407 V at 1.093 A, and the 0.5–3 A line fit is in params vf_knee_fit_V / rd_fit_ohm (25 °C) and *_125C_* (125 °C).",
+  "VF curves: at low current the hottest curves have the lowest VF; above about 3 A the 150/125 °C pair and the 75/25/-25 °C trio each merge on the printed figure, so 25 °C points at 5.4 A and 9.4 A are the middle of the merged trio (larger uncertainty), and at 14.3 A the 150/125 °C pair reads 0.751/0.783 V with identity ambiguous (not recorded as a curve).",
+  "IFSM: the rating is 30 A (one cycle); the p.3 IFSM-cycle figure shows typical capability around 105 A for one cycle and about 40 A at 100 cycles, and the IFSM-t figure about 190 A at 1 ms falling to about 35 A at 100 ms. Use the 30 A rating for design.",
+  "theta_K_W here is junction-to-case Rth(j-c) read from the Rth-t figure legend (saturated value), not a table entry; Rth(j-a) = 93 °C/W on the stated 25×25 mm FR4 board.",
+  "Absolute maximum note (1): to avoid thermal runaway, the board must satisfy dPd/dTj < 1/Rth(j-a) (leakage rises steeply: about 7.6 mA at 40 V, 125 °C, typical).",
+  "Selected over RBR3MM40A for lower VF max (0.58 V vs 0.62 V at 3 A) and the higher Io case-temperature rating (Tc 94 °C vs 35 °C), at the cost of IR max 100 uA vs 80 uA."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C5336650",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C5336650",
+   "retrieved": "2026-12-18",
+   "note": "record mpn; not counted (not the record mpn or a listed variant): RBR3MM40BTFTR C3012878 (1)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C5189742",
+   "library": "extended",
+   "count": 73,
+   "url": "https://jlcpcb.com/partdetail/C5189742",
+   "retrieved": "2026-12-18",
+   "note": "variant RBR3MM40A with taping code TR; not counted (not the record mpn or a listed variant): RBR3MM40ATFTR C3759902 (1932)"
+  }
+ ]
+}

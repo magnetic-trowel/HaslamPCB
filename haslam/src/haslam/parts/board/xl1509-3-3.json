@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL1509-3.3",
+ "manufacturer": "XLSEMI (Shanghai XinLong Semiconductor)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^XL1509-3\\.3",
+ "library": "xl1509-3-3.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.xlsemi.com/datasheet/XL1509-EN.pdf",
+   "revision": "Rev 2.6",
+   "retrieved": "2026-11-17",
+   "sha256": "d0226589787aa1ec629f0a1365aec4e017799ae79594891fa48f7733b4c1ebc2"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "RJA, junction to ambient, no heatsink, free air (SOP8)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 4.5,
+   "max": 40,
+   "cond": "input operation voltage 4.5 to 40 V; abs max input voltage -0.3 to 45 V (page 4); 3.3 V regulation spec is Vin = 4.75 V to 40 V (page 5)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (DC Parameters)"
+  },
+  "vout_V": {
+   "min": 3.168,
+   "typ": 3.3,
+   "max": 3.432,
+   "cond": "output voltage, Vin = 4.75 V to 40 V, Iload = 0.2 A to 2 A",
+   "src": "ds",
+   "loc": "p. 5, XL1509-3.3 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "2 A constant output current capability; switch current limit IL = 4 A typ (VFB = 0 V, page 6)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 10000.0,
+   "cond": "quiescent supply current Iq, VEN = 0 V, VFB = 6 V (ADJ, 3.3 V, 5 V versions), Vin = 12 V",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (DC Parameters)"
+  },
+  "clock_kHz": {
+   "min": 127.0,
+   "typ": 150.0,
+   "max": 173.0,
+   "cond": "oscillator frequency Fosc, Vin = 12 V, Iout = 500 mA; drops to 50 kHz in second current limit (page 1)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (DC Parameters)"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck with external Schottky (1N5820 in the 3.3 V circuit); no switch on-resistance given. SW pin abs max is -0.3 V to Vin (page 4), so V_sw_max_V is omitted. 3.3 V test circuit (Figure 6, page 10, +12 V in, 3.3 V/2 A): L1 47 uH/2 A, CIN 470 uF/35 V plus 105 (1 uF), COUT 330 uF/35 V, D1 1N5820. General application (Figure 4, page 3, 12 V to 5 V/2 A): L1 68 uH/2 A, CIN 470 uF, COUT 180 uF. Switch current limit 4 A typ (page 6). EN is active low (high = regulator off, page 6)."
+ ]
+}

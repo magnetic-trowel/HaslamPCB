@@ -1,0 +1,401 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL1509-ADJE1",
+ "manufacturer": "XLSEMI (Shanghai XinLong Semiconductor)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL1509-ADJ: 4.5-40 V input, 2 A asynchronous buck regulator with an internal NPN Darlington switch (VCE(sat) 1.2/1.4 V at 2 A), fixed 150 kHz (127-173) voltage-mode PWM with internal compensation, 100 % maximum duty, 4 A typical switch current limit with frequency foldback to 50 kHz, active-low ON/OFF, 1.23 V feedback (1.193-1.267 V), output 1.23-37 V, SOP8 (pins 5-8 GND). Needs an external Schottky.",
+ "family": "XL1509 (XL1509-ADJE1, -3.3E1, -5.0E1, -12E1; one datasheet). UMW, HXY and other \"XL1509\" parts on JLC are second sources with their own datasheets, not covered.",
+ "variants": [
+  {
+   "mpn": "XL1509-ADJE1",
+   "note": "adjustable, JLC C74192 (Extended, preferred)"
+  },
+  {
+   "mpn": "XL1509-5.0E1",
+   "note": "fixed 5 V, JLC C61063 (Basic)"
+  },
+  {
+   "mpn": "XL1509-3.3E1",
+   "note": "fixed 3.3 V (3.168-3.432 V, VIN 4.75-40 V), JLC C74193"
+  },
+  {
+   "mpn": "XL1509-12E1",
+   "note": "fixed 12 V (11.52-12.48 V, VIN 15-40 V), JLC C62594"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1dee0cefe60d4918a226de351b533c0a.pdf?productCode=C74192",
+   "revision": "XL1509 Datasheet Rev 2.0 (XLSEMI, 13 pages; PDF created 2015-12-04)",
+   "retrieved": "2026-12-18",
+   "sha256": "301858b666b868e1e731734355f93f9e290ad68b1cf633d64fc821c4eb88a457",
+   "note": "LCSC mirror linked from the C74192 (XL1509-ADJE1) listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XLSEMI-XL1509-ADJE1_C74192.pdf, sha256 2789b1ae44ea9e30ed910c563f79d3f7d498c63e294ce14017c6ed04ce14bd37). One datasheet covers ADJ, 3.3, 5.0 and 12 versions."
+  },
+  {
+   "id": "ds5",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6764d4cba2504b189b593202c77b9bd6.pdf?productCode=C61063",
+   "revision": "XL1509 Datasheet Rev 2.0 (XLSEMI, 13 pages; PDF created 2014-11-17; \"SOIC8\" wording instead of \"SOP8L\")",
+   "retrieved": "2026-12-18",
+   "sha256": "8b10b01cdcb052767549f29a014c0cb9983ef957b89b95c325cbea5d1316a660",
+   "note": "LCSC mirror linked from the C61063 (XL1509-5.0E1) listing (wrapper sha256 4b818354ec51d03e51f4cb5151e8114e76e18e239d52d359709f4740a0a8656c). Same numbers as ds; its figure text (pin-out, Figures 4, 6-9) is extractable."
+  },
+  {
+   "id": "dk",
+   "kind": "other",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6283/XL1509-12-EV.pdf",
+   "revision": "untitled XL1509 datasheet copy hosted by DigiKey as \"XL1509-12-EV\" (14 pages, no revision mark, PDF created 2014-11-17)",
+   "retrieved": "2026-12-18",
+   "sha256": "ffb2f6d5a51137aacd91d547256c3e17a223bb9de7d638ee0bbb2d34c69ff2dd",
+   "note": "Same tables as Rev 2.0 except the rating: \"3A Constant Output Current Capability\" and EC loads 0.2-3 A, with the same 4 A switch limit. Used only to record the disagreement."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C74192",
+   "revision": "JLCPCB assembly parts library search \"XL1509\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "6a4da8156830c616fa9dcbd9164579d31a6f51230cf16ad9a651f039bd174b42",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOP8 / SOIC-8 150 mil (body 4.70-5.10 x 3.80-4.00 mm, 1.35-1.75 mm high, lead span 5.80-6.20 mm, 1.27 mm pitch)",
+  "body_mm": [
+   3.9,
+   4.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "OUTPUT (switch node, SW)",
+   "3": "FEEDBACK",
+   "4": "ON/OFF (active low; floating = ON)",
+   "5": "GND",
+   "6": "GND",
+   "7": "GND",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] using mid-tolerance body 3.90 x 4.90 and 1.75 max height (p. 13 SOP8 Package Mechanical Dimensions). Pins from Table 1 p. 2 and the ds5 pin-out text. No land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 40,
+   "cond": "input operation voltage; VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 5"
+  },
+  "pin_abs_max_V": {
+   "min": -0.3,
+   "cond": "FEEDBACK, ON/OFF and OUTPUT (switch) pins: -0.3 V to VIN",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 5"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "constant output current capability (Rev 2.0; a DigiKey-hosted copy says 3 A)",
+   "src": "ds",
+   "loc": "Features p. 1; General Description p. 1",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 2000,
+   "max": 10000,
+   "cond": "VON/OFF 0 V, VFB = VIN (not switching); VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "shutdown_uA": {
+   "typ": 80,
+   "max": 200,
+   "cond": "VON/OFF 5 V; VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "clock_kHz": {
+   "min": 127,
+   "typ": 150,
+   "max": 173,
+   "cond": "oscillator frequency; VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "clock_foldback_kHz": {
+   "typ": 50,
+   "cond": "operating frequency when the second current limit acts",
+   "src": "ds",
+   "loc": "General Description p. 1",
+   "method": "text"
+  },
+  "current_limit_A": {
+   "typ": 4,
+   "cond": "switch current limit, VFB 0 V; typical only; VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)",
+   "type": "peak"
+  },
+  "current_sense_ohm": {
+   "typ": 0.044,
+   "cond": "internal sense resistor in the VIN-to-collector path (block diagram label \"44m ohm\")",
+   "src": "ds",
+   "loc": "Figure 3 Function Block Diagram p. 3",
+   "method": "text"
+  },
+  "current_limit_threshold_1_mV": {
+   "typ": 200,
+   "cond": "first current-limit comparator reference on the 44 mohm sense resistor (block diagram label \"200mv\"); 200 mV/44 mohm = 4.55 A (computed)",
+   "src": "ds",
+   "loc": "Figure 3 Function Block Diagram p. 3",
+   "method": "text"
+  },
+  "current_limit_threshold_2_mV": {
+   "typ": 220,
+   "cond": "second current-limit comparator reference (block diagram label \"220mv\"); 220 mV/44 mohm = 5.0 A (computed); the second limit folds the frequency back to 50 kHz",
+   "src": "ds",
+   "loc": "Figure 3 Function Block Diagram p. 3",
+   "method": "text"
+  },
+  "switch_vce_sat_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "output saturation voltage (NPN Darlington switch), VFB 0 V, IOUT 2 A; VIN 12 V, IOUT 0.5 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "dropout_V": {
+   "min": 1.5,
+   "cond": "minimum drop out (VIN - VOUT)",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "duty_max_pct": {
+   "typ": 100,
+   "cond": "VFB 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C); Features p. 1"
+  },
+  "en_off_threshold_V": {
+   "typ": 1.4,
+   "cond": "ON/OFF high (regulator OFF); active-low enable, floating = ON",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C); Table 1 p. 2"
+  },
+  "en_on_threshold_V": {
+   "typ": 0.8,
+   "cond": "ON/OFF low (regulator ON)",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "en_current_off_uA": {
+   "typ": 5,
+   "max": 15,
+   "cond": "ON/OFF input current at 2.5 V (OFF)",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "en_current_on_uA": {
+   "typ": 0.2,
+   "max": 5,
+   "cond": "ON/OFF input current at 0.5 V (ON)",
+   "src": "ds",
+   "loc": "Electrical Characteristics (DC Parameters) p. 7 (VIN 12 V for 3.3 V, 5 V and ADJ versions, 24 V for the 12 V version, 220 uF/50 V across VIN, IOUT 500 mA, TA 25 C)"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature -40 to 125 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 5"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "ordering temperature range",
+   "src": "ds",
+   "loc": "Ordering Information p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "SOIC8, junction to ambient, no heatsink, free air (board not stated)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 5"
+  },
+  "esd_hbm_V": {
+   "min": 2000,
+   "cond": "HBM",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 5"
+  },
+  "cin_bulk_uF": {
+   "typ": 470,
+   "cond": "input electrolytic in the typical circuits (plus 1 uF ceramic C1 \"105\")",
+   "src": "ds5",
+   "loc": "Figures 4, 6-9 pp. 3, 11-12",
+   "method": "text"
+  },
+  "efficiency_12V_3V3_2A_pct": {
+   "typ": 75,
+   "cond": "XL1509-3.3, VIN 12 V, VOUT 3.3 V, IOUT 2 A, Figure 6 circuit",
+   "src": "ds",
+   "loc": "XL1509-3.3 Electrical Characteristics p. 6"
+  },
+  "efficiency_12V_5V_2A_pct": {
+   "typ": 82,
+   "cond": "XL1509-5.0, VIN 12 V, VOUT 5 V, IOUT 2 A, Figure 7 circuit (L 68 uH, 1N5820, 180 uF)",
+   "src": "ds",
+   "loc": "XL1509-5.0 Electrical Characteristics p. 6"
+  },
+  "efficiency_25V_12V_2A_pct": {
+   "typ": 90,
+   "cond": "XL1509-12, VIN 25 V, VOUT 12 V, IOUT 2 A, Figure 8 circuit",
+   "src": "ds",
+   "loc": "XL1509-12 Electrical Characteristics p. 6"
+  },
+  "efficiency_12V_3V_2A_pct": {
+   "typ": 74,
+   "cond": "XL1509-ADJ, VIN 12 V, VOUT 3 V, IOUT 2 A",
+   "src": "ds",
+   "loc": "XL1509-ADJ Electrical Characteristics p. 6"
+  },
+  "reference_V": {
+   "min": 1.193,
+   "typ": 1.23,
+   "max": 1.267,
+   "cond": "feedback voltage in the ADJ test circuit over VIN 4.5-40 V and ILOAD 0.2-2 A, TA 25 C (+/-3 %)",
+   "src": "ds",
+   "loc": "XL1509-ADJ Electrical Characteristics p. 6"
+  },
+  "vout_V": {
+   "min": 1.23,
+   "max": 37,
+   "cond": "output adjustable range",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "feedback_r1_kohm": {
+   "typ": 1,
+   "cond": "R1 (FB to GND) about 1 k, 1 % resistor",
+   "src": "ds",
+   "loc": "Test Circuit and Layout guidelines p. 8",
+   "method": "text"
+  },
+  "cff_nF": {
+   "min": 0.1,
+   "max": 33,
+   "cond": "feed-forward capacitor across R2; required above about 10 V output, typically 0.1-33 nF",
+   "src": "ds",
+   "loc": "Test Circuit and Layout guidelines p. 8",
+   "method": "text"
+  }
+ },
+ "curves": {},
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW_kHz = 150 fixed (127-173 kHz); no RT pin. When the second current limit trips the frequency drops from 150 kHz to 50 kHz.",
+   "src": "ds",
+   "loc": "General Description p. 1; Electrical Characteristics (DC Parameters) p. 7",
+   "check": "EC Fosc 127/150/173 kHz (+/-15 %) at VIN 12 V, IOUT 0.5 A; foldback 50 kHz is a text value only."
+  },
+  "duty_limits": {
+   "expr": "D_MAX = 100 % (VFB 0 V); VIN,min ~= VOUT + 1.5 V (minimum drop out, Features); no minimum on-time published",
+   "src": "ds",
+   "loc": "Features p. 1; Electrical Characteristics p. 7",
+   "check": "XL1509-5.0 regulation is specified from VIN 7 V (2 V headroom) and XL1509-3.3 from 4.75 V (1.45 V), consistent with the 1.5 V drop out."
+  },
+  "fixed_divider": {
+   "expr": "internal divider R1 = 2.5 kohm (FB to GND), R2 = 4.2 k (3.3 V), 7.6 k (5 V), 21.8 k (12 V); ADJ: R2 = 0, R1 open",
+   "src": "ds",
+   "loc": "Figure 3 Function Block Diagram p. 3",
+   "check": "1.23*(1 + R2/R1): 3.296 V, 4.969 V, 11.96 V (computed) against 3.3, 5.0 and 12 V nominal (-0.1 %, -0.6 %, -0.3 %)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R2/R1), R1 (FB to GND) about 1 kohm",
+   "src": "ds",
+   "loc": "Figure 9 p. 12 (VOUT=1.23*(1+R2/R1)); Test Circuit and Layout guidelines p. 8",
+   "check": "Figure 9: R1 1 k, R2 3.1 k gives 5.04 V (labelled 5 V/2 A, +0.9 %). For 12 V with R1 1 k: R2 = 8.76 k (computed)."
+  },
+  "cff": {
+   "expr": "C_FF = 1/(31*1000*R2) (printed formula, R2 in ohm), across R2",
+   "src": "ds",
+   "loc": "Test Circuit and Layout guidelines p. 8; Design Procedure (Adjustable Output) table p. 10",
+   "check": "Formula disagrees with the same datasheet: R1 1 k, 12 V (R2 8.76 k) gives 3.7 nF but the p. 10 table gives 1 nF; Figure 9 (5 V, R2 3.1 k) gives 10.4 nF but uses 3.3 nF; p. 10 table: 2 V 33 nF, 4 V 10 nF, 6 V 3.3 nF, 9 V 1.5 nF, 12 V 1 nF, 15 V 680 pF, 24 V 560/220 pF, 28 V 390/220 pF (electrolytic/tantalum)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on-time or minimum off-time is published (bipolar Darlington switch, voltage-mode PWM; duty adjusts 0-100 %)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "XLSEMI publishes no SPICE model; the www.xlsemi.com site was not used (datasheets came from the LCSC mirror)."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Switch current limit 4 A is typical only (VFB 0 V); the block-diagram thresholds (200/220 mV on 44 mohm = 4.5/5.0 A) are labels, not specifications."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The datasheet gives the SOP8 outline only (p. 13), no recommended land pattern."
+  },
+  {
+   "key": "vce_sat_vs_current",
+   "reason": "VCE(sat) is given at 2 A only (1.2 typ, 1.4 max); no curve versus current or temperature."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internal compensation; no error-amplifier or ramp data."
+  },
+  {
+   "key": "tsd_C",
+   "reason": "Thermal shutdown exists (Features) but no threshold is given."
+  },
+  {
+   "key": "uvlo_V",
+   "reason": "No input UVLO threshold is published (only the 4.5 V minimum operating input)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Inconsistencies: (1) the CFF formula 1/(31*1000*R2) gives 3-4x the CFF values in the p. 10 table and Figure 9 (see equations.cff); it appears copied from LM2576/LM2596 datasheets. (2) The ADJ efficiency row is specified at VIN 12 V, VOUT 3 V, but Figure 9 is a 24 V to 5 V circuit. (3) A DigiKey-hosted copy rates the part 3 A with the same 4 A typical limit; the LCSC Rev 2.0 copies say 2 A.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Topology: asynchronous (non-synchronous) buck with an NPN Darlington switch in the VIN-OUTPUT path and an external Schottky (1N5820 in the 12 V to 5 V circuits, 1N5821 for 24 V input; selection table p. 10: 3 A class, VR = maximum input voltage). This is an LM2576/LM2596-style regulator: switch conduction loss is VCE(sat) x I x D (1.2 V typ, 1.4 V max at 2 A), not I^2 R.",
+  "Current limit: a typical 4 A only (VFB 0 V). The block diagram shows a 44 mohm sense resistor with two comparators at 200 mV and 220 mV (4.5 A and 5.0 A by division); \"when second current limit function happens, the operation frequency will be reduced from 150KHz to 50KHz\". No minimum, so the 2 A rating cannot be checked against a guaranteed limit.",
+  "Thermal (computed): at 12 V to 5 V, 2 A the switch alone dissipates about VCE(sat) 1.2 V x 2 A x D 0.49 = 1.2 W (D from (5 + 0.5)/(12 - 1.2 + 0.5) with an assumed 0.5 V Schottky drop); with thetaJA 100 C/W (free air, no heatsink) that is about 120 K rise, so 2 A continuous at TA 25 C exceeds TJ 125 C before diode and drive losses. The EC efficiency 82 % at 12 V to 5 V, 2 A implies 2.2 W total loss. Treat 2 A as a short-term rating unless the board spreads heat well; the datasheet gives no board condition for thetaJA.",
+  "Efficiency (EC typicals, 2 A): 75 % 12 V to 3.3 V; 82 % 12 V to 5 V; 90 % 25 V to 12 V; 74 % 12 V to 3 V (ADJ). No efficiency curves are printed.",
+  "Fixed-output design table p. 9 (VOUT, load 2 A, max VIN: L): 3.3 V: 6 V 22 uH, 10 V 33 uH, 40 V 47 uH; 5 V: 9 V 22 uH, 20 V 68 uH, 40 V 68 uH; 12 V: 15 V 33 uH, 20 V 68 uH, 40 V 150 uH; output capacitors are electrolytic or tantalum (e.g. 470 uF/25 V HFQ, 220 uF/10 V TPS). The typical circuits use 470 uF/35-50 V electrolytic input plus a 1 uF ceramic.",
+  "ON/OFF is active low (low or floating = ON, high = OFF; TTL thresholds 0.8 V ON, 1.4 V OFF typical, with hysteresis).",
+  "Pins 5-8 are all GND and carry the heat; pin 2 OUTPUT is the switch node."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C74192",
+   "library": "preferred",
+   "count": 278611,
+   "url": "https://jlcpcb.com/partdetail/C74192",
+   "retrieved": "2026-12-18",
+   "note": "Extended library with JLC preferred flag true"
+  }
+ ]
+}

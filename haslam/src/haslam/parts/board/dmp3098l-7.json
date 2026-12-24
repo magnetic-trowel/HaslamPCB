@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DMP3098L-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^DMP3098L",
+ "library": "dmp3098l.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/ds31447.pdf",
+   "revision": "DS31447 Rev. 8-2, October 2013",
+   "retrieved": "2026-11-17",
+   "sha256": "63ed7e3b1baeffab7278f50472161759e4c2db18f25bdf321e1ea2b05c51b215"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating and storage temperature range -55 to +150 C",
+   "src": "ds",
+   "loc": "p. 2, Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 115,
+   "cond": "junction to ambient, TA = 25 C, FR-4 PCB 2 oz 0.5 in2 pad, t <= 5 s (Note 5)",
+   "src": "ds",
+   "loc": "p. 2, Thermal Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 56.0,
+   "max": 70.0,
+   "cond": "VGS = -10 V, ID = -3.8 A (VGS = -4.5 V, ID = -3.0 A: typ 98 mohm, max 120 mohm)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 30,
+   "cond": "VDSS = -30 V (p-channel; magnitude)",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings"
+  },
+  "id_A": {
+   "max": 3.8,
+   "cond": "ID continuous, steady state, TA = 25 C, VGS = -10 V (magnitude); pulsed -11 A",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings"
+  },
+  "coss_pF": {
+   "typ": 70.0,
+   "max": 210.0,
+   "cond": "VDS = -25 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "rds_on_mohm"
+   ],
+   "says": "rds_on_mohm: this record holds typ 56/max 70 (VGS = -10 V, ID = -3.8 A (VGS = -4.5 V, ID = -3.0 A: typ 98 mohm, max 120 mohm)); the full record of DMP3098L-7 holds typ 98/max 120 (VGS 4.5 V, ID 3.0 A, TA 25 C).",
+   "used": "the value at the condition named; the two do not contradict each other."
+  }
+ ],
+ "notes": [
+  "Q_g left out: the extracted table layout for total gate charge is ambiguous (values 4.0/8.0 and 7.8 nC appear for VGS = -4.5 V and -10 V rows). theta_jc not stated. P-channel: signs shown as magnitudes."
+ ]
+}

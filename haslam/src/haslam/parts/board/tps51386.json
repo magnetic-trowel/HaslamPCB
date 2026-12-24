@@ -1,0 +1,98 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51386",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS51386(?!\\d)",
+ "library": "tps51386.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51386.pdf",
+   "revision": "SLUSF01, initial release, August 2023",
+   "retrieved": "2026-11-17",
+   "sha256": "89aa44badd76fcac98138c11a679b39d54b5419976b06c5f4a0813696d7fc5e6"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.7,
+   "cond": "RthetaJA, RJN QFN 12 pins, JEDEC; 37.2 C/W on TI EVM",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 50.1,
+   "cond": "RthetaJC(top), RJN QFN, JEDEC",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.7,
+   "cond": "RthetaJB, RJN QFN, JEDEC (psiJB 18.4, page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 24,
+   "cond": "recommended VIN 4.5 to 24 V; abs max 28 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "adjustable output; this is the feedback regulation voltage, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 8,
+   "cond": "output current IOUT; low-side valley current limit 9.5/11/12.5 A min/typ/max (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 84.0,
+   "cond": "VIN supply current (quiescent), no load, VEN = 3.3 V, non-switching",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "switching frequency, CCM operation (D-CAP3)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 22.0,
+   "cond": "high-side MOSFET on-resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 11.0,
+   "cond": "low-side MOSFET on-resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 28,
+   "cond": "SW absolute max (DC -1.0 to 28 V; 10 ns transient -4 to 28 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Recommended component values at 600 kHz (Table 8-2, page 14): 1 V: 0.68/0.82 uH; 1.8 V: 1.0/1.2 uH; 3.3 V and 5 V: 1.5/2.2 uH; COUT range 44 to 500 uF. Input: 22 uF X5R/X7R recommended (page 14). VCC bypass minimum 1 uF, 10 V X5R (page 11). Switch current limit: low-side valley 9.5/11/12.5 A (page 5). Efficiency graphed only (page 15)."
+ ]
+}

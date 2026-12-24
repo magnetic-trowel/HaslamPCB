@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1402",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^NCP1402",
+ "library": "ncp1402.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1402-d.pdf",
+   "revision": "Rev. 10, July 2014",
+   "retrieved": "2026-11-17",
+   "sha256": "0e5e048a441d2e593cfaadc88d9aaf1e9d6b7a61efa181cc0f9f578292d61c12"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating Junction Temperature Range -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250,
+   "cond": "Thermal Resistance, Junction-to-Air RthetaJA",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "capable of up to 200 mA of output current at Vin = 2.0 V, VOUT = 3.0 V",
+   "src": "ds",
+   "loc": "p. 2, Description"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 15.0,
+   "cond": "Operating Current 2 IDD2, VOUT = VCE = VSET + 0.5 V (not switching), Note 5; the PDF text renders the micro sign as 'm' (unit printed 'mA'), uA per the Features line 'Low Operating Current of 30 uA' (page 2)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6.0,
+   "cond": "LX (Pin 5) VLX -0.3 to 6.0 V; Internal Switching N-Channel FET Drain Voltage max 6.0 V (page 5)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "PFM boost with fixed output (VOUT pin powers the device), options 19T1/27T1/30T1/33T1/40T1/50T1 = 1.9/2.7/3.0/3.3/4.0/5.0 V (page 5); the value has no suffix, so V_out_V is not recorded (board name suggests the 3.3 V SN33T1: 3.218/3.3/3.383 V). No fixed switching frequency: switch on time 5.5 us typ (3.6-7.6), minimum off time 1.45 us (page 5; text renders micro as 'm'), so f_sw_Hz omitted. Input voltage max is not stated (startup 0.8 V, VOUT pin abs max 6.0 V). LX on-state sink current at VLX = 0.4 V: 200 mA typ, 130 min (33T1) (page 5). Application: L 47 uH, COUT 68 uF, CIN 10 uF in typical application circuit (page 16); inductor values below 27 uH not recommended (page 16); inductor DCR < 1 ohm; Schottky diode VF < 0.3 V."
+ ]
+}

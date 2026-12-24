@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FPF2286UCX",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^FPF2286",
+ "library": "fpf2286ucx.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.eicom.ru/media/PDF/1482096.pdf",
+   "revision": "April 2019 - Rev. 0 (FPF2286UCX/D)",
+   "retrieved": "2026-11-17",
+   "sha256": "1cbbb6f26ecc6999c5f1b179c6ca2dbd9ace39ef4122dee918c6cd166e56309d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3, Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 121.7,
+   "cond": "WLCSP-6 (Note 4)",
+   "src": "ds",
+   "loc": "p. 3, Thermal Characteristics"
+  },
+  "vin_max_V": {
+   "max": 28,
+   "cond": "absolute maximum; recommended operating 2.8 to 23 V",
+   "src": "ds",
+   "loc": "p. 3, Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 4,
+   "cond": "internal FET continuous current",
+   "src": "ds",
+   "loc": "p. 3, Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 85.0,
+   "cond": "VIN = 5 V, VOVLO = 0.6 V (200 uA typ at VIN = 20 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "VIN = 5 V, IOUT = 500 mA, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: onsemi FPF2286UCX/D from a distributor mirror (eicom.ru; a second copy from chipdip.ru was seen). pdftotext renders the micro sign as m, so the datasheet text's 85 'mA' IQ and 25 'mW' rON are read as uA and mohm (the features list states 25 mohm class). Default OVLO trip 6.6/6.8/7.0 V (page 4) not in the standard value names. theta_jc not stated."
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AO3401A",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^AO3401A?\\b",
+ "library": "ao3401a.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf",
+   "revision": "Rev 3.1: December 2023",
+   "retrieved": "2026-11-17",
+   "sha256": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction and Storage Temperature Range -55 to 150 C",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "max": 125,
+   "cond": "Junction-to-ambient, steady state, 1 in2 FR-4 2 oz Cu, TA=25 C (t<=10 s: typ 70, max 90)",
+   "src": "ds",
+   "loc": "p. 1, Thermal Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 41.0,
+   "max": 50.0,
+   "cond": "VGS=-10 V, ID=-4.0 A, TJ=25 C (at VGS=-4.5 V, ID=-3.5 A: typ 0.047, max 0.060; at VGS=-2.5 V, ID=-2.5 A: typ 0.060, max 0.085; TJ=125 C at -10 V: typ 0.062, max 0.075)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 30,
+   "cond": "P-channel; datasheet value is -30 V (magnitude given)",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "id_A": {
+   "max": 4,
+   "cond": "Continuous drain current TA=25 C, magnitude (datasheet -4 A); TA=70 C: 3.2 A; pulsed IDM 27 A",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "qg_nC": {
+   "typ": 14.0,
+   "cond": "Qg(10V), VGS=-10 V, VDS=-15 V, ID=-4.0 A (Qg(4.5V) typ 7 nC)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "coss_pF": {
+   "typ": 80.0,
+   "cond": "VGS=0 V, VDS=-15 V, f=1 MHz",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "qg_nC"
+   ],
+   "says": "qg_nC: this record holds typ 14 (Qg(10V), VGS=-10 V, VDS=-15 V, ID=-4.0 A (Qg(4.5V) typ 7 nC)); the full record of AO3401A holds typ 7 (VDS 15 V, ID 4 A, VGS 4.5 V).",
+   "used": "the value at the condition named; the two do not contradict each other."
+  }
+ ],
+ "notes": [
+  "P-channel MOSFET; signs dropped, magnitudes recorded. Used as a load switch / regulator-pass element on the asking boards. Package value left null in numeric field: the package is SOT23."
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2114H-1.8TRG1",
+ "manufacturer": "BCD Semiconductor (Diodes Incorporated)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2114H-1.8TRG1: 1 A CMOS low-dropout regulator, 1.8 V fixed output, 2.5-6 V input, fold-back to 50 mA into a short, SOT-223.",
+ "family": "AP2114",
+ "variants": [
+  {
+   "mpn": "AP2114H-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114H-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114H-1.8TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2114H-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114H-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114HA-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114HA-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114HA-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114HA-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2114HA-3.3TRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/11925722caecb155eb3f8664b8021015.pdf?productCode=C150716",
+   "revision": "Rev. 2. 2",
+   "retrieved": "2026-12-23",
+   "sha256": "d20cd46c5f472fe220f3e1ffb82b2679bc37e3dd145891bfdedf0acb78089d51",
+   "note": "copy of the maker's sheet kept by LCSC under C150716"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 128.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 4.7,
+   "cond": "stable with 4.7 uF ceramic, tantalum or aluminium",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "output 1.5 % low",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.6,
+   "max": 18.0,
+   "cond": "1 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.2/1.0 %/A; times 10*V"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.36,
+   "max": 1.8,
+   "cond": "VIN from VOUT + 1 V to 6 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.1 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 75.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.05,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 50.9,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 10 thermal data"
+  },
+  "vout_V": {
+   "min": 1.773,
+   "typ": 1.8,
+   "max": 1.827,
+   "cond": "1 to 30 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 500.0,
+   "max": 700.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0003481,
+     58.97
+    ],
+    [
+     0.09965,
+     90.08
+    ],
+    [
+     0.1999,
+     117.0
+    ],
+    [
+     0.5003,
+     195.1
+    ],
+    [
+     0.6009,
+     220.0
+    ],
+    [
+     1.002,
+     327.0
+    ]
+   ],
+   "cond": "AP2114-1.8, TA -40 C; the 25 and 85 C curves lie on it",
+   "src": "ds",
+   "loc": "p. 14 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "notes": [
+  "AP2114H has GND, OUT, IN on pins 1 to 3 and OUT on the tab; AP2114HA has OUT, GND, IN and GND on the tab."
+ ],
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "150 C is the absolute maximum junction temperature (p. 7); the sheet gives an ambient range of -40 to 85 C and no operating junction range"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

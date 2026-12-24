@@ -1,0 +1,463 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A4901DRBR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A4901DRBR: 150 mA low-noise bipolar regulator with enable and soft start, adjustable output 1.2-33 V, 3-35 V input, VSON-8 (DRB).",
+ "family": "TPS7A49",
+ "variants": [
+  {
+   "mpn": "TPS7A4901DRBR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a49.pdf",
+   "revision": "SBVS121E - AUGUST 2010 - REVISED MAY 2015",
+   "retrieved": "2026-12-23",
+   "sha256": "f98168c5f4fc333de504673864ed21a04ac1ca2b022c202fccda4a6063a7322c"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SBVM528",
+   "revision": "SBVM528 TPS7A4901_TRANS.LIB",
+   "retrieved": "2026-12-23",
+   "sha256": "45e211bc72fea46f7fbc1c084c062873890cd85ac4db9dd4bd8b3bc1daf66c49",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 35.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "IN to GND",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 1.176,
+   "typ": 1.188,
+   "max": 1.212,
+   "cond": "TJ 25 C, at the NR/SS pin; 1.185 V typ at FB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.185,
+   "max": 33.0,
+   "cond": "from the feedback voltage to the recommended maximum",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "typ": 0.309,
+   "max": 0.5,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 3.0,
+   "cond": "EN 0.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.1,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.7,
+   "cond": "DRB",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.3,
+   "cond": "DRB, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 10.0,
+   "cond": "recommended operating conditions; ceramic",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 333.0,
+   "max": 600.0,
+   "cond": "input at 95 % of the output, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 49.0,
+   "max": 100.0,
+   "cond": "max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 72.0,
+   "cond": "VIN 6.2 V, VOUT 5 V, 10 uF, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.000224,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: psrr=224u",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 500.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: pole=500",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 100000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: zero=100k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 1.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: rout=1m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 0.39,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: ilim=390m",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     260.0
+    ],
+    [
+     0.15,
+     333.0
+    ]
+   ],
+   "cond": "0.1: input at 95 % of the output; 0.15: input at 95 % of the output, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     1.542e-05,
+     26.83
+    ],
+    [
+     0.0009024,
+     49.63
+    ],
+    [
+     0.001934,
+     61.7
+    ],
+    [
+     0.003997,
+     76.45
+    ],
+    [
+     0.005913,
+     87.19
+    ],
+    [
+     0.01004,
+     102.6
+    ],
+    [
+     0.01992,
+     129.4
+    ],
+    [
+     0.02995,
+     149.5
+    ],
+    [
+     0.03997,
+     167.7
+    ],
+    [
+     0.06002,
+     200.5
+    ],
+    [
+     0.15,
+     334.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 9 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     49.0
+    ],
+    [
+     0.1,
+     800.0
+    ]
+   ],
+   "cond": "0: max -40 to 125 C; 0.1: typ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     1.612e-05,
+     63.34
+    ],
+    [
+     0.001054,
+     108.0
+    ],
+    [
+     0.009951,
+     182.5
+    ],
+    [
+     0.05,
+     394.9
+    ],
+    [
+     0.09998,
+     752.6
+    ],
+    [
+     0.15,
+     1151.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 5 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  },
+  "dropout_vs_current_model": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.005,
+     80.0
+    ],
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.015,
+     120.0
+    ],
+    [
+     0.15,
+     330.0
+    ]
+   ],
+   "cond": "dropout table of the model, constant outside it, typical",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: the DROP table",
+   "method": "model"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     73.0
+    ],
+    [
+     30.0,
+     72.98
+    ],
+    [
+     100.0,
+     72.83
+    ],
+    [
+     300.0,
+     71.66
+    ],
+    [
+     1000.0,
+     66.01
+    ],
+    [
+     2000.0,
+     60.69
+    ],
+    [
+     3000.0,
+     57.32
+    ],
+    [
+     5000.0,
+     52.97
+    ],
+    [
+     10000.0,
+     47.01
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "TPS7A4901_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground and at most 237 kohm",
+   "loc": "application section, setting the output voltage",
+   "check": "R1 76.5 kohm, R2 23.9 kohm: 1.185*(1 + 3.201) = 4.98 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM528",
+   "kind": "spice",
+   "note": "TPS7A4901_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 260, figure 259.8; 0.15: table 333, figure 334. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.1: table 800, figure 752.8. The figure curve is used between them.",
+  "Dropout at 0.15 A: data sheet 333.0 typ / 600.0 max mV, maker's model 330 mV. The data sheet is used.",
+  "Ripple rejection at 120 Hz: data sheet 72.0 dB, maker's model 72.8 dB."
+ ],
+ "package": {
+  "name": "VSON-8 (DRB)",
+  "pins": {
+   "1": "OUT",
+   "2": "FB",
+   "3": "NC",
+   "4": "GND",
+   "5": "EN",
+   "6": "NR/SS",
+   "7": "DNC",
+   "8": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.086 % typ from VOUT + 1 V to 35 V: in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.04 % typ over the load range: in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

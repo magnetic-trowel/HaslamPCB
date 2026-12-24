@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S2-WROVER",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^ESP32-S2[-_]?(MODULE[-_])?WROVER",
+ "library": "esp32-s2-wrover.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-s2-wrover_esp32-s2-wrover-i_datasheet_en.pdf",
+   "revision": "Version 1.4 (marked End of Life)",
+   "retrieved": "2026-11-17",
+   "sha256": "1d09a3001192c1be579c5353aac97d2ed20690fa99f3fd9f93980dc35e631f8b"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Operating ambient temperature max (no junction temperature given for the module)",
+   "src": "ds",
+   "loc": "p. 14, Table 9: Recommended Operating Conditions"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33 power supply voltage; absolute maximum 3.6 V",
+   "src": "ds",
+   "loc": "p. 14, Table 9: Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.081,
+   "cond": "Active, RX 802.11b/g/n 20 MHz, peripherals disabled and CPU idle, 3.3 V, 25 C (peak figure)",
+   "src": "ds",
+   "loc": "p. 15, Table 11: Current Consumption Depending on RF Modes"
+  },
+  "supply_max_A": {
+   "max": 0.34,
+   "cond": "Active TX 802.11b 20 MHz 1 Mbps @19.5 dBm, 100% duty cycle, peak; 11n 40 MHz MCS7 @13.5 dBm: 300 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 11: Current Consumption Depending on RF Modes"
+  }
+ },
+ "notes": [
+  "Module datasheet; the chip-level ESP32-S2 series datasheet is referenced but not in the library. Modem-sleep and light/deep-sleep currents are in Tables 12 and 13 (pages 15-16) and not recorded. theta values: none stated."
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2359DJ-LF-Z",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MP2359",
+ "library": "mp2359dj-lf-z.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/48a6/A700000013717454.pdf",
+   "revision": "Rev. 1.21, 7/18/2011 (watermarked NOT RECOMMENDED FOR NEW DESIGNS)",
+   "retrieved": "2026-11-17",
+   "sha256": "efc1c8a32b5e8d1c8662af9069c442d7ab8b08c41b0eaac947dbb7d383f5d1ca"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature absolute max; ambient -40 to +85 C recommended",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "TSOT23-6 and SOT23-6, measured on JESD51-7 4-layer PCB",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 110,
+   "cond": "TSOT23-6 and SOT23-6",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 24,
+   "cond": "recommended supply voltage 4.5 to 24 V; abs max 26 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.79,
+   "typ": 0.81,
+   "max": 0.83,
+   "cond": "adjustable output 0.81 V to 15 V; this is the feedback voltage VFB, 4.5 V <= VIN <= 24 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "1.2 A peak output current (Features); max recommended load 1 A if duty cycle exceeds 35 % (page 7); switch current limit 1.8 A typ (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 1000.0,
+   "cond": "supply current (quiescent), VEN = 2 V, VFB = 1 V, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1400.0,
+   "max": 1700.0,
+   "cond": "oscillator frequency, VFB = 0.6 V; foldback 460 kHz at VFB = 0 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "cond": "switch-on resistance RDS(ON), guaranteed by design (non-synchronous; external Schottky catch diode)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 27,
+   "cond": "VSW absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "PDF is the MPS datasheet as hosted by RS Components (monolithicpower.com serves documents only through a bot-protected viewer). Part is marked not recommended for new designs. Non-synchronous: external Schottky catch diode (B230A in the typical application, page 1). Application (pages 7-8): inductor 1-10 uH with DC rating >= 1.25x max load, DCR < 200 mOhm, ripple 30 % of max load (Table 2 suggests 4.7 uH parts); input cap 4.7 uF ceramic X5R/X7R; output cap 22 uF ceramic; BST cap 10 nF in the typical application (page 1). Current limit 1.8 A typ (page 3)."
+ ]
+}

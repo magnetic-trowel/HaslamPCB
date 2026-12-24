@@ -1,0 +1,2412 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRLML6344TRPBF",
+ "manufacturer": "Infineon Technologies (International Rectifier HEXFET)",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V logic-level N-MOSFET in SOT-23 (Micro3): 22/29 mΩ typ/max at VGS = 4.5 V and 27/37 at 2.5 V, VGS(th) 0.5–1.1 V, Qg 6.8 nC at 4.5 V, Ciss/Coss/Crss 650/65/46 pF at 25 V, RθJA 100 K/W. A load switch or small low-side switch (5 A at TA 25 °C); far too resistive for the main switch of a multi-amp converter. Unencrypted level-1 SPICE subckt (Symmetry MODPEX) on the Infineon model page.",
+ "family": "IR HEXFET small-signal family (marking code U). The datasheet is the IR December 19, 2014 issue under the Infineon URL.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlml6344-datasheet-en.pdf",
+   "revision": "IRLML6344TRPbF data sheet dated December 19, 2014 (revision history entry 12/19/2014)",
+   "retrieved": "2026-12-18",
+   "sha256": "fc12d243f636fdbf423159e3d5e5eaf858bc29c204d9dc7592b168189efd4275"
+  },
+  {
+   "id": "web",
+   "kind": "web",
+   "url": "https://www.infineon.com/part/IRLML6344",
+   "revision": "product page as retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "64de0593cadd50edb946d14a731a545c1a92c2c596b0e389fb9a1081e94e126f",
+   "note": "https://www.infineon.com/part/IRLML6344TRPBF returned 404"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/50/infineon-saber-file-irlml6344-sm-en.spi",
+   "revision": "\"Saber File IRLML6344\" on the Infineon power-MOSFET simulation-model page: SPICE3 subckt irlml6344trpbf, \"Model generated on Jan 21, 19\", Symmetry POWER MOS Model (Version 1.0)",
+   "retrieved": "2026-12-18",
+   "sha256": "f23273a5cd96695e29f2ceb7b8bf00f74716a459abd84a5a4b6104069f092ddf",
+   "note": "1544-byte text file; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C53550",
+   "revision": "JLCPCB assembly parts search API response for keyword IRLML6344, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "afae1de8a80fa1bba4b68d27136a92af3d37fc020aa3bf89aec554063a3fe9f3"
+  }
+ ],
+ "package": {
+  "name": "Micro3 (SOT-23, JEDEC TO-236AB), 3 leads",
+  "body_mm": [
+   1.3,
+   2.92,
+   1.005
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.885,
+    -0.95,
+    0.972,
+    0.802
+   ],
+   [
+    2,
+    -0.885,
+    0.95,
+    0.972,
+    0.802
+   ],
+   [
+    3,
+    0.885,
+    0.0,
+    0.972,
+    0.802
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.8 Micro3 (SOT-23) Package Outline, Recommended Footprint: three pads 0.802 (along the pin row) × 0.972; pins 1 and 2 at 1.900 pitch, pin 3 offset 0.950 from each; 2.742 overall across the rows, so row centres are 2.742 − 0.972 = 1.770 apart. body_mm = [E1, D, A] midpoints (E1 1.20–1.40, D 2.80–3.04, A 0.89–1.12); E 2.10–2.64, b 0.30–0.50, L 0.40–0.60, e 0.95, e1 1.90",
+  "note": "Rows placed symmetric about the package centre (±0.885), which the drawing implies but does not dimension. Rotated from the top view so pins 1 and 2 (gate, source) sit at −x with pin 1 at top-left, y down; pad w is the 0.972 dimension. Pinout from p.1: G 1, S 2, D 3."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VDS"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "VGS = 0 V, ID = 250 uA",
+   "src": "ds",
+   "loc": "p.2 Electric Characteristics, V(BR)DSS"
+  },
+  "vgs_max_V": {
+   "min": -12,
+   "max": 12,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VGS"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "typ": 0.8,
+   "max": 1.1,
+   "cond": "VDS = VGS, ID = 10 uA",
+   "src": "ds",
+   "loc": "p.2, VGS(th)"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS = 24 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "idss_125C_uA": {
+   "max": 150,
+   "cond": "VDS = 24 V, VGS = 0 V, TJ = 125 °C",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "igss_nA": {
+   "min": -100,
+   "max": 100,
+   "cond": "VGS = ±12 V",
+   "src": "ds",
+   "loc": "p.2, IGSS"
+  },
+  "rds_on_mohm": {
+   "typ": 22,
+   "max": 29,
+   "cond": "VGS = 4.5 V, ID = 5.0 A",
+   "src": "ds",
+   "loc": "p.2, RDS(on) (pulse width ≤ 400 us, duty ≤ 2 %)"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 27,
+   "max": 37,
+   "cond": "VGS = 2.5 V, ID = 4.0 A",
+   "src": "ds",
+   "loc": "p.2, RDS(on)"
+  },
+  "rg_ohm": {
+   "typ": 1.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, RG Internal Gate Resistance"
+  },
+  "gfs_S": {
+   "min": 19,
+   "cond": "VDS = 10 V, ID = 5.0 A",
+   "src": "ds",
+   "loc": "p.2, gfs"
+  },
+  "qg_nC": {
+   "typ": 6.8,
+   "cond": "ID = 5.0 A, VDS = 15 V, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, Qg"
+  },
+  "qgs_nC": {
+   "typ": 0.3,
+   "cond": "ID = 5.0 A, VDS = 15 V, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, Qgs (printed 0.3)"
+  },
+  "qgd_nC": {
+   "typ": 2.4,
+   "cond": "ID = 5.0 A, VDS = 15 V, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, Qgd"
+  },
+  "v_plateau_V": {
+   "typ": 1.44,
+   "cond": "ID = 5.0 A, VDS = 6, 15 and 24 V (one plateau line)",
+   "src": "ds",
+   "loc": "p.4 Fig 6 Typical Gate Charge, plateau of the drawn traces",
+   "method": "digitized"
+  },
+  "td_on_ns": {
+   "typ": 4.2,
+   "cond": "VDD = 15 V, ID = 1.0 A, RG = 6.8 Ω, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, td(on)"
+  },
+  "tr_ns": {
+   "typ": 5.6,
+   "cond": "VDD = 15 V, ID = 1.0 A, RG = 6.8 Ω, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, tr"
+  },
+  "td_off_ns": {
+   "typ": 22,
+   "cond": "VDD = 15 V, ID = 1.0 A, RG = 6.8 Ω, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, td(off)"
+  },
+  "tf_ns": {
+   "typ": 9.1,
+   "cond": "VDD = 15 V, ID = 1.0 A, RG = 6.8 Ω, VGS = 4.5 V",
+   "src": "ds",
+   "loc": "p.2, tf"
+  },
+  "ciss_pF": {
+   "typ": 650,
+   "cond": "VGS = 0 V, VDS = 25 V, f = 1.0 MHz",
+   "src": "ds",
+   "loc": "p.2, Ciss"
+  },
+  "coss_pF": {
+   "typ": 65,
+   "cond": "VGS = 0 V, VDS = 25 V, f = 1.0 MHz",
+   "src": "ds",
+   "loc": "p.2, Coss"
+  },
+  "crss_pF": {
+   "typ": 46,
+   "cond": "VGS = 0 V, VDS = 25 V, f = 1.0 MHz",
+   "src": "ds",
+   "loc": "p.2, Crss"
+  },
+  "qoss_nC": {
+   "typ": 2.13,
+   "cond": "VDS 0 to 15 V, VGS = 0 V; not tabulated in the datasheet",
+   "src": "ds",
+   "loc": "computed: ∫Coss dV, 1–15 V from curves.capacitance_vs_vds (Fig 5 starts at 1 V) plus 0–1 V from the vendor model (curves.coss_vs_vds_model)",
+   "method": "computed",
+   "note": "1.735 nC (Fig 5, 1–15 V) + 0.392 nC (model, 0–1 V). The model alone gives 2.121 nC over 0–15 V."
+  },
+  "qoss_model_nC": {
+   "typ": 2.126,
+   "cond": "VDS 0 to 15 V, VGS 0 V, integral of the simulated Coss",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "eoss_15V_nJ": {
+   "typ": 11.8,
+   "cond": "energy stored in Coss at 15 V",
+   "src": "ds",
+   "loc": "computed: ∫Coss·V dV, 1–15 V from Fig 5 plus 0–1 V from the model",
+   "method": "computed"
+  },
+  "is_A": {
+   "max": 1.3,
+   "cond": "continuous, body diode",
+   "src": "ds",
+   "loc": "p.2 Source-Drain Ratings, IS"
+  },
+  "is_pulse_A": {
+   "max": 25,
+   "cond": "pulsed, body diode",
+   "src": "ds",
+   "loc": "p.2, ISM"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "TJ = 25 °C, IS = 5.0 A, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2, VSD"
+  },
+  "body_diode_vf_fig7_V": {
+   "typ": 0.803,
+   "cond": "TJ = 25 °C, ISD = 5 A, VGS = 0 V, typical",
+   "src": "ds",
+   "loc": "p.4 Fig 7 Typical Source-Drain Diode Forward Voltage, 25 °C trace at 5 A",
+   "method": "digitized"
+  },
+  "trr_ns": {
+   "typ": 10,
+   "max": 15,
+   "cond": "TJ = 25 °C, VR = 15 V, IF = 1.3 A, di/dt = 100 A/us",
+   "src": "ds",
+   "loc": "p.2, trr"
+  },
+  "qrr_nC": {
+   "typ": 3.8,
+   "max": 5.7,
+   "cond": "TJ = 25 °C, VR = 15 V, IF = 1.3 A, di/dt = 100 A/us",
+   "src": "ds",
+   "loc": "p.2, Qrr"
+  },
+  "id_A": {
+   "max": 5.0,
+   "cond": "VGS = 10 V, TA = 25 °C (1 in² Cu board)",
+   "src": "ds",
+   "loc": "p.1, ID"
+  },
+  "id_ta70_A": {
+   "max": 4.0,
+   "cond": "VGS = 10 V, TA = 70 °C",
+   "src": "ds",
+   "loc": "p.1, ID"
+  },
+  "id_pulse_A": {
+   "max": 25,
+   "cond": "pulsed, limited by TJ max",
+   "src": "ds",
+   "loc": "p.1, IDM"
+  },
+  "ptot_W": {
+   "max": 1.3,
+   "cond": "TA = 25 °C (1 in² Cu board)",
+   "src": "ds",
+   "loc": "p.1, PD"
+  },
+  "ptot_ta70_W": {
+   "max": 0.8,
+   "cond": "TA = 70 °C",
+   "src": "ds",
+   "loc": "p.1, PD"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p.1, TJ, TSTG"
+  },
+  "theta_ja_K_W": {
+   "max": 100,
+   "cond": "surface mounted on 1 in square Cu board, steady state",
+   "src": "ds",
+   "loc": "p.1 Thermal Resistance, RθJA"
+  },
+  "theta_ja_10s_K_W": {
+   "max": 99,
+   "cond": "surface mounted on 1 in square Cu board",
+   "src": "ds",
+   "loc": "p.1 Thermal Resistance, RθJA (t < 10 s)"
+  },
+  "rg_model_ohm": {
+   "typ": 3.534,
+   "cond": "series gate resistance",
+   "src": "model",
+   "loc": "subckt element RG 2 7",
+   "method": "model"
+  },
+  "vth_model_V": {
+   "typ": 1.276,
+   "cond": "level-1 extrapolated threshold (square law, no subthreshold current)",
+   "src": "model",
+   "loc": "subckt .MODEL MM NMOS LEVEL=1 VTO",
+   "method": "model"
+  },
+  "kp_model_A_V": {
+   "typ": 44.52,
+   "cond": "transconductance parameter; Id = KP·(Vov·Vds − Vds²/2)(1 + λVds), λ = 0.0393 1/V",
+   "src": "model",
+   "loc": "subckt .MODEL MM KP = 44.5235 A/V² with W = L = 100u (A/V per V of overdrive)",
+   "method": "model"
+  },
+  "rd_model_mohm": {
+   "typ": 12.71,
+   "cond": "drain series resistance (no temperature coefficient)",
+   "src": "model",
+   "loc": "subckt element RD 9 1",
+   "method": "model"
+  },
+  "rs_model_mohm": {
+   "typ": 0.1,
+   "cond": "source series resistance",
+   "src": "model",
+   "loc": "subckt element RS 8 3",
+   "method": "model"
+  },
+  "rds_on_model_mohm": {
+   "typ": 19.74,
+   "cond": "VGS 4.5 V, ID 5 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "cgs_model_pF": {
+   "typ": 619.4,
+   "cond": "constant gate-source capacitance",
+   "src": "model",
+   "loc": "CGSO·W = 6.19376e-6 F/m × 100 um",
+   "method": "model"
+  },
+  "diode_is_model_A": {
+   "typ": 2.31667e-08,
+   "cond": "body diode saturation current",
+   "src": "model",
+   "loc": "subckt .MODEL MD (D1 3 1) IS",
+   "method": "model"
+  },
+  "diode_n_model_ratio": {
+   "typ": 1.465,
+   "cond": "emission coefficient",
+   "src": "model",
+   "loc": ".MODEL MD N",
+   "method": "model"
+  },
+  "diode_rs_model_mohm": {
+   "typ": 12.22,
+   "cond": "body-diode series resistance",
+   "src": "model",
+   "loc": ".MODEL MD RS",
+   "method": "model"
+  },
+  "diode_tt_model_ns": {
+   "typ": 100,
+   "cond": "transit time",
+   "src": "model",
+   "loc": ".MODEL MD TT",
+   "method": "model"
+  },
+  "diode_cjo_model_pF": {
+   "typ": 171.3,
+   "cond": "VDS = 0 V",
+   "src": "model",
+   "loc": ".MODEL MD CJO (VJ 0.5, M 0.5674): drain-source junction capacitance",
+   "method": "model"
+  },
+  "body_diode_vf_model_V": {
+   "typ": 0.788,
+   "cond": "IF = 5 A",
+   "src": "model",
+   "loc": "computed: N·Vt·ln(I/IS + 1) + I·RS at TNOM 27 °C",
+   "method": "model"
+  },
+  "rds_on_2V5_model_mohm": {
+   "typ": 31.53,
+   "cond": "VGS 2.5 V, ID 4 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "vgs_th_model_V": {
+   "typ": 1.278,
+   "cond": "VGS = VDS, ID 10 uA, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "qg_2V5_model_nC": {
+   "typ": 4.557,
+   "cond": "VDS 15 V, ID 5 A, VGS 0 to 2.5 V",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "qg_model_nC": {
+   "typ": 7.16,
+   "cond": "VDS 15 V, ID 5 A, VGS 0 to 4.5 V",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -55,
+     0.6845
+    ],
+    [
+     -40,
+     0.7341
+    ],
+    [
+     -25,
+     0.7884
+    ],
+    [
+     0.0,
+     0.8882
+    ],
+    [
+     25,
+     0.9998
+    ],
+    [
+     50,
+     1.128
+    ],
+    [
+     75,
+     1.261
+    ],
+    [
+     100,
+     1.409
+    ],
+    [
+     125,
+     1.57
+    ],
+    [
+     150,
+     1.736
+    ]
+   ],
+   "cond": "ID = 5.0 A, VGS = 4.5 V, normalized to 25 °C (multiply by rds_on_mohm)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig 4 Normalized On-Resistance Vs. Temperature (0.5–2.0, −60 to 160 °C; trace −55 to 150 °C)",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
+   "note": "25 °C reads 0.9998"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.876,
+     46.43
+    ],
+    [
+     2.084,
+     35.13
+    ],
+    [
+     2.466,
+     28.17
+    ],
+    [
+     2.779,
+     25.91
+    ],
+    [
+     3.282,
+     24.0
+    ],
+    [
+     3.768,
+     22.7
+    ],
+    [
+     4.48,
+     21.83
+    ],
+    [
+     5.366,
+     21.04
+    ],
+    [
+     7.988,
+     20.09
+    ],
+    [
+     12.0,
+     19.74
+    ]
+   ],
+   "cond": "ID = 5.0 A, TJ = 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig 12 Typical On-Resistance Vs. Gate Voltage (10–70 mΩ, 0–12 V), lower trace",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
+   "note": "4.5 V reads 21.8 mΩ, 2.5 V 27.9, 10 V 19.9; the trace leaves the 70 mΩ frame below 1.88 V (vertex above the frame dropped)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.771,
+     67.04
+    ],
+    [
+     1.98,
+     52.61
+    ],
+    [
+     2.379,
+     43.04
+    ],
+    [
+     2.674,
+     39.91
+    ],
+    [
+     3.178,
+     36.96
+    ],
+    [
+     3.682,
+     35.04
+    ],
+    [
+     4.376,
+     33.48
+    ],
+    [
+     5.279,
+     32.35
+    ],
+    [
+     7.988,
+     30.7
+    ],
+    [
+     10.0,
+     30.26
+    ],
+    [
+     12.0,
+     29.91
+    ]
+   ],
+   "cond": "ID = 5.0 A, TJ = 125 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig 12, upper trace",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
+   "note": "4.5 V reads 33.3 mΩ (ratio 1.53 to 25 °C; Fig 4 gives 1.57)"
+  },
+  "rds_on_vs_id_4V5": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.9855,
+     22.0
+    ],
+    [
+     2.667,
+     22.0
+    ],
+    [
+     9.333,
+     22.58
+    ],
+    [
+     12.29,
+     22.81
+    ],
+    [
+     14.38,
+     22.92
+    ],
+    [
+     15.83,
+     23.15
+    ],
+    [
+     17.28,
+     23.27
+    ],
+    [
+     18.32,
+     23.5
+    ],
+    [
+     19.59,
+     23.62
+    ],
+    [
+     20.41,
+     23.85
+    ],
+    [
+     24.99,
+     24.89
+    ],
+    [
+     29.57,
+     26.51
+    ],
+    [
+     30.43,
+     26.86
+    ],
+    [
+     32.7,
+     28.02
+    ],
+    [
+     33.57,
+     28.48
+    ],
+    [
+     34.14,
+     28.94
+    ],
+    [
+     35.01,
+     29.52
+    ],
+    [
+     37.28,
+     31.37
+    ],
+    [
+     39.59,
+     33.69
+    ],
+    [
+     40.0,
+     34.15
+    ]
+   ],
+   "cond": "VGS = 4.5 V, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig 13 Typical On-Resistance Vs. Drain Current (0–80 mΩ, 0–40 A), Vgs = 4.5 V trace",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale"
+  },
+  "rds_on_vs_id_2V5": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.9855,
+     26.05
+    ],
+    [
+     3.014,
+     26.51
+    ],
+    [
+     3.652,
+     26.74
+    ],
+    [
+     4.348,
+     26.86
+    ],
+    [
+     4.986,
+     27.09
+    ],
+    [
+     5.449,
+     27.21
+    ],
+    [
+     6.261,
+     27.32
+    ],
+    [
+     7.072,
+     27.55
+    ],
+    [
+     7.942,
+     27.67
+    ],
+    [
+     8.58,
+     27.9
+    ],
+    [
+     9.391,
+     28.02
+    ],
+    [
+     10.03,
+     28.25
+    ],
+    [
+     12.52,
+     28.83
+    ],
+    [
+     13.16,
+     29.06
+    ],
+    [
+     13.74,
+     29.29
+    ],
+    [
+     14.38,
+     29.41
+    ],
+    [
+     15.01,
+     29.75
+    ],
+    [
+     16.06,
+     29.87
+    ],
+    [
+     16.7,
+     30.1
+    ],
+    [
+     17.28,
+     30.33
+    ],
+    [
+     19.59,
+     31.95
+    ],
+    [
+     20.41,
+     33.23
+    ],
+    [
+     22.49,
+     38.21
+    ],
+    [
+     23.77,
+     42.14
+    ],
+    [
+     25.45,
+     48.63
+    ],
+    [
+     30.03,
+     73.17
+    ]
+   ],
+   "cond": "VGS = 2.5 V, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig 13, Vgs = 2.5 V trace (rises to 73 mΩ at 30 A)",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     1.0,
+     300.8
+    ],
+    [
+     1.098,
+     283.3
+    ],
+    [
+     1.297,
+     266.7
+    ],
+    [
+     1.396,
+     251.2
+    ],
+    [
+     1.606,
+     234.2
+    ],
+    [
+     1.799,
+     211.9
+    ],
+    [
+     2.002,
+     201.5
+    ],
+    [
+     2.198,
+     193.6
+    ],
+    [
+     2.495,
+     184.2
+    ],
+    [
+     2.795,
+     175.2
+    ],
+    [
+     3.089,
+     166.6
+    ],
+    [
+     3.507,
+     158.5
+    ],
+    [
+     3.902,
+     150.8
+    ],
+    [
+     4.4,
+     143.4
+    ],
+    [
+     4.896,
+     135.0
+    ],
+    [
+     5.484,
+     128.4
+    ],
+    [
+     6.102,
+     122.2
+    ],
+    [
+     6.881,
+     116.2
+    ],
+    [
+     7.708,
+     110.5
+    ],
+    [
+     8.577,
+     104.1
+    ],
+    [
+     9.672,
+     99.0
+    ],
+    [
+     10.76,
+     94.17
+    ],
+    [
+     12.06,
+     89.57
+    ],
+    [
+     12.47,
+     87.8
+    ],
+    [
+     15.14,
+     80.23
+    ],
+    [
+     17.08,
+     76.31
+    ],
+    [
+     19.01,
+     72.59
+    ],
+    [
+     24.03,
+     65.67
+    ],
+    [
+     25.02,
+     64.37
+    ]
+   ],
+   "cond": "Coss = Cds + Cgd, VGS = 0 V, f = 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 5 Typical Capacitance Vs. Drain-to-Source Voltage (log 10–10^4 pF, log 1–100 V; traces 1–25 V), Coss",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
+   "note": "reads 64.4 pF at 25 V (table 65); no data below 1 V"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     1.0,
+     860.6
+    ],
+    [
+     1.098,
+     843.5
+    ],
+    [
+     1.297,
+     826.8
+    ],
+    [
+     1.396,
+     810.4
+    ],
+    [
+     1.606,
+     794.3
+    ],
+    [
+     1.799,
+     778.6
+    ],
+    [
+     2.002,
+     770.8
+    ],
+    [
+     2.198,
+     755.5
+    ],
+    [
+     2.495,
+     748.0
+    ],
+    [
+     2.795,
+     740.6
+    ],
+    [
+     3.089,
+     733.2
+    ],
+    [
+     3.507,
+     725.9
+    ],
+    [
+     3.902,
+     718.7
+    ],
+    [
+     4.4,
+     718.7
+    ],
+    [
+     4.896,
+     711.5
+    ],
+    [
+     5.484,
+     704.4
+    ],
+    [
+     6.102,
+     697.4
+    ],
+    [
+     6.881,
+     697.4
+    ],
+    [
+     7.708,
+     690.4
+    ],
+    [
+     8.577,
+     683.6
+    ],
+    [
+     9.672,
+     676.8
+    ],
+    [
+     10.76,
+     676.8
+    ],
+    [
+     12.06,
+     670.0
+    ],
+    [
+     12.47,
+     670.0
+    ],
+    [
+     15.14,
+     656.7
+    ],
+    [
+     17.08,
+     656.7
+    ],
+    [
+     19.01,
+     650.2
+    ],
+    [
+     19.93,
+     650.2
+    ],
+    [
+     24.03,
+     643.7
+    ],
+    [
+     25.02,
+     637.3
+    ]
+   ],
+   "cond": "Ciss = Cgs + Cgd, VGS = 0 V, f = 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 5, Ciss",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
+   "note": "reads 637 pF at 25 V (table 650)"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     1.0,
+     207.7
+    ],
+    [
+     1.098,
+     195.6
+    ],
+    [
+     1.799,
+     140.5
+    ],
+    [
+     2.002,
+     133.7
+    ],
+    [
+     2.198,
+     128.4
+    ],
+    [
+     2.495,
+     122.2
+    ],
+    [
+     2.795,
+     116.2
+    ],
+    [
+     3.089,
+     110.5
+    ],
+    [
+     3.507,
+     105.1
+    ],
+    [
+     3.902,
+     101.0
+    ],
+    [
+     4.4,
+     96.07
+    ],
+    [
+     4.896,
+     91.38
+    ],
+    [
+     5.484,
+     87.8
+    ],
+    [
+     6.102,
+     83.51
+    ],
+    [
+     6.881,
+     79.43
+    ],
+    [
+     19.93,
+     50.12
+    ],
+    [
+     24.03,
+     46.26
+    ],
+    [
+     25.02,
+     45.8
+    ]
+   ],
+   "cond": "Crss = Cgd, VGS = 0 V, f = 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 5, Crss",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
+   "note": "reads 45.8 pF at 25 V (table 46)"
+  },
+  "coss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     583.7
+    ],
+    [
+     0.25,
+     446.8
+    ],
+    [
+     0.5,
+     370.8
+    ],
+    [
+     1.0,
+     286.7
+    ],
+    [
+     1.5,
+     239.9
+    ],
+    [
+     2.0,
+     209.7
+    ],
+    [
+     3.0,
+     172.1
+    ],
+    [
+     4.0,
+     149.3
+    ],
+    [
+     5.0,
+     133.8
+    ],
+    [
+     6.0,
+     122.4
+    ],
+    [
+     8.0,
+     106.6
+    ],
+    [
+     10.0,
+     96.13
+    ],
+    [
+     11.68,
+     89.62
+    ],
+    [
+     13.36,
+     84.46
+    ],
+    [
+     15.05,
+     80.27
+    ],
+    [
+     16.73,
+     76.78
+    ],
+    [
+     18.41,
+     73.82
+    ],
+    [
+     20.09,
+     71.27
+    ],
+    [
+     21.77,
+     69.05
+    ],
+    [
+     23.45,
+     67.1
+    ],
+    [
+     25.14,
+     65.36
+    ],
+    [
+     26.82,
+     63.81
+    ],
+    [
+     28.5,
+     62.41
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "is_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.1,
+     0.5874
+    ],
+    [
+     0.2,
+     0.6063
+    ],
+    [
+     0.5,
+     0.6345
+    ],
+    [
+     1,
+     0.6652
+    ],
+    [
+     1.3,
+     0.6813
+    ],
+    [
+     2,
+     0.7153
+    ],
+    [
+     3,
+     0.7518
+    ],
+    [
+     5,
+     0.8025
+    ],
+    [
+     7,
+     0.8427
+    ],
+    [
+     10,
+     0.8869
+    ],
+    [
+     15,
+     0.9448
+    ],
+    [
+     20,
+     0.9997
+    ],
+    [
+     25,
+     1.061
+    ]
+   ],
+   "cond": "VGS = 0 V, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 7 Typical Source-Drain Diode Forward Voltage (log 0.1–100 A, 0.4–1.1 V), 25 °C trace",
+   "uncertainty": "±0.003 V"
+  },
+  "body_diode_vf_vs_if_150C": {
+   "x": "is_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.2,
+     0.4553
+    ],
+    [
+     0.5,
+     0.481
+    ],
+    [
+     1,
+     0.5118
+    ],
+    [
+     1.3,
+     0.5253
+    ],
+    [
+     2,
+     0.5487
+    ],
+    [
+     3,
+     0.5771
+    ],
+    [
+     5,
+     0.6238
+    ],
+    [
+     7,
+     0.6693
+    ],
+    [
+     10,
+     0.7337
+    ],
+    [
+     15,
+     0.8142
+    ],
+    [
+     20,
+     0.8873
+    ],
+    [
+     25,
+     0.9583
+    ]
+   ],
+   "cond": "VGS = 0 V, TJ = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 7, 150 °C trace",
+   "uncertainty": "±0.003 V"
+  },
+  "threshold_vs_temperature": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -54.78,
+     1.058
+    ],
+    [
+     -44.67,
+     1.032
+    ],
+    [
+     -31.63,
+     0.9951
+    ],
+    [
+     -18.26,
+     0.9569
+    ],
+    [
+     18.26,
+     0.8353
+    ],
+    [
+     27.39,
+     0.8041
+    ],
+    [
+     33.59,
+     0.7815
+    ],
+    [
+     39.78,
+     0.7572
+    ],
+    [
+     45.98,
+     0.7346
+    ],
+    [
+     52.17,
+     0.7085
+    ],
+    [
+     58.37,
+     0.6842
+    ],
+    [
+     66.85,
+     0.6495
+    ],
+    [
+     73.04,
+     0.6252
+    ],
+    [
+     79.24,
+     0.6009
+    ],
+    [
+     102.1,
+     0.5071
+    ],
+    [
+     125.2,
+     0.3942
+    ],
+    [
+     137.6,
+     0.3143
+    ],
+    [
+     143.8,
+     0.2726
+    ],
+    [
+     147.1,
+     0.2501
+    ],
+    [
+     150.3,
+     0.2275
+    ]
+   ],
+   "cond": "VGS = VDS, ID = 10 uA, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.7 Fig 15 Typical Threshold Voltage Vs. Junction Temperature (0–1.2 V, −75 to 150 °C), lower (ID = 10 µA) trace",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
+   "note": "25 °C reads 0.813 V (table 0.8 typ)"
+  },
+  "threshold_vs_temperature_250uA": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -54.78,
+     1.179
+    ],
+    [
+     -44.67,
+     1.157
+    ],
+    [
+     -31.63,
+     1.127
+    ],
+    [
+     -18.26,
+     1.094
+    ],
+    [
+     18.26,
+     0.9986
+    ],
+    [
+     27.39,
+     0.9725
+    ],
+    [
+     33.59,
+     0.9551
+    ],
+    [
+     41.74,
+     0.9291
+    ],
+    [
+     47.93,
+     0.91
+    ],
+    [
+     54.13,
+     0.8909
+    ],
+    [
+     60.65,
+     0.87
+    ],
+    [
+     70.76,
+     0.837
+    ],
+    [
+     77.28,
+     0.8162
+    ],
+    [
+     102.1,
+     0.7381
+    ],
+    [
+     110.5,
+     0.7103
+    ],
+    [
+     116.7,
+     0.686
+    ],
+    [
+     122.9,
+     0.6634
+    ],
+    [
+     127.2,
+     0.646
+    ],
+    [
+     139.9,
+     0.5904
+    ],
+    [
+     149.0,
+     0.5453
+    ],
+    [
+     150.3,
+     0.5401
+    ]
+   ],
+   "cond": "VGS = VDS, ID = 250 uA, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.7 Fig 15, upper (ID = 250 µA) trace",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
+   "note": "25 °C reads 0.980 V"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2609,
+     1.441
+    ],
+    [
+     2.768,
+     1.441
+    ],
+    [
+     16.62,
+     11.99
+    ]
+   ],
+   "cond": "ID = 5.0 A, VDS = 15 V, 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Fig 6 Typical Gate Charge Vs. Gate-to-Source Voltage (0–20 nC, 0–14 V), VDS = 15 V trace; the vendor drew straight segments (vertices are the centre lines of the filled stroke outlines)",
+   "uncertainty": "±0.05 nC, ±0.03 V",
+   "note": "4.5 V at 6.79 nC (table Qg 6.8); plateau 1.44 V from 0.26 to 2.77 nC (Qgs 0.3, Qgd 2.4 → 2.51). VDS 6 V: plateau ends 2.20 nC, 4.5 V at 6.22 nC; VDS 24 V: plateau ends 3.78 nC, 4.5 V at 7.77 nC; traces end near 12 V at 16.1/16.6/17.5 nC (6/15/24 V)."
+  },
+  "rds_on_vs_vgs_model_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     6077.0
+    ],
+    [
+     2.0,
+     47.6
+    ],
+    [
+     2.5,
+     31.67
+    ],
+    [
+     3.0,
+     25.94
+    ],
+    [
+     3.5,
+     22.92
+    ],
+    [
+     4.0,
+     21.03
+    ],
+    [
+     4.5,
+     19.74
+    ],
+    [
+     5.0,
+     18.8
+    ],
+    [
+     5.5,
+     18.09
+    ],
+    [
+     6.0,
+     17.53
+    ],
+    [
+     6.5,
+     17.08
+    ],
+    [
+     7.0,
+     16.7
+    ],
+    [
+     7.5,
+     16.39
+    ],
+    [
+     8.0,
+     16.12
+    ],
+    [
+     8.5,
+     15.89
+    ],
+    [
+     9.0,
+     15.69
+    ],
+    [
+     9.5,
+     15.52
+    ],
+    [
+     10.0,
+     15.36
+    ],
+    [
+     10.5,
+     15.22
+    ],
+    [
+     11.0,
+     15.1
+    ],
+    [
+     11.5,
+     14.99
+    ],
+    [
+     12.0,
+     14.89
+    ]
+   ],
+   "cond": "ID 5 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "rds_on_vs_vgs_model_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     6115.0
+    ],
+    [
+     2.0,
+     61.29
+    ],
+    [
+     2.5,
+     40.02
+    ],
+    [
+     3.0,
+     32.08
+    ],
+    [
+     3.5,
+     27.79
+    ],
+    [
+     4.0,
+     25.07
+    ],
+    [
+     4.5,
+     23.2
+    ],
+    [
+     5.0,
+     21.83
+    ],
+    [
+     5.5,
+     20.78
+    ],
+    [
+     6.0,
+     19.95
+    ],
+    [
+     6.5,
+     19.27
+    ],
+    [
+     7.0,
+     18.71
+    ],
+    [
+     7.5,
+     18.25
+    ],
+    [
+     8.0,
+     17.85
+    ],
+    [
+     8.5,
+     17.5
+    ],
+    [
+     9.0,
+     17.2
+    ],
+    [
+     9.5,
+     16.94
+    ],
+    [
+     10.0,
+     16.7
+    ],
+    [
+     10.5,
+     16.49
+    ],
+    [
+     11.0,
+     16.31
+    ],
+    [
+     11.5,
+     16.14
+    ],
+    [
+     12.0,
+     15.98
+    ]
+   ],
+   "cond": "ID 5 A, 125 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "rds_on_vs_temperature_model": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -50.0,
+     0.8119
+    ],
+    [
+     -25.0,
+     0.8735
+    ],
+    [
+     0.0,
+     0.9363
+    ],
+    [
+     25.0,
+     1.0
+    ],
+    [
+     50.0,
+     1.064
+    ],
+    [
+     75.0,
+     1.13
+    ],
+    [
+     100.0,
+     1.195
+    ],
+    [
+     125.0,
+     1.261
+    ],
+    [
+     150.0,
+     1.326
+    ]
+   ],
+   "cond": "VGS 2.5 V, ID 4 A, relative to 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "body_diode_vf_model_25C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.05,
+     0.5568
+    ],
+    [
+     0.08891,
+     0.579
+    ],
+    [
+     0.1581,
+     0.6015
+    ],
+    [
+     0.2812,
+     0.6247
+    ],
+    [
+     0.5,
+     0.649
+    ],
+    [
+     0.8891,
+     0.6755
+    ],
+    [
+     1.581,
+     0.7056
+    ],
+    [
+     2.812,
+     0.7423
+    ],
+    [
+     5.0,
+     0.7907
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "body_diode_vf_model_125C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.05,
+     0.3783
+    ],
+    [
+     0.08891,
+     0.4077
+    ],
+    [
+     0.1581,
+     0.4375
+    ],
+    [
+     0.2812,
+     0.4679
+    ],
+    [
+     0.5,
+     0.4995
+    ],
+    [
+     0.8891,
+     0.5332
+    ],
+    [
+     1.581,
+     0.5706
+    ],
+    [
+     2.812,
+     0.6146
+    ],
+    [
+     5.0,
+     0.6703
+    ]
+   ],
+   "cond": "VGS 0 V, 125 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "ciss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     1033.0
+    ],
+    [
+     0.25,
+     930.7
+    ],
+    [
+     0.5,
+     875.0
+    ],
+    [
+     1.0,
+     814.4
+    ],
+    [
+     1.5,
+     781.5
+    ],
+    [
+     2.0,
+     760.5
+    ],
+    [
+     3.0,
+     734.8
+    ],
+    [
+     4.0,
+     719.5
+    ],
+    [
+     5.0,
+     709.2
+    ],
+    [
+     6.0,
+     701.8
+    ],
+    [
+     8.0,
+     691.7
+    ],
+    [
+     10.0,
+     685.1
+    ],
+    [
+     11.68,
+     681.0
+    ],
+    [
+     13.36,
+     677.9
+    ],
+    [
+     15.05,
+     675.3
+    ],
+    [
+     16.73,
+     673.2
+    ],
+    [
+     18.41,
+     671.4
+    ],
+    [
+     20.09,
+     669.9
+    ],
+    [
+     21.77,
+     668.6
+    ],
+    [
+     23.45,
+     667.4
+    ],
+    [
+     25.14,
+     666.4
+    ],
+    [
+     26.82,
+     665.5
+    ],
+    [
+     28.5,
+     664.7
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "crss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     413.5
+    ],
+    [
+     0.25,
+     311.3
+    ],
+    [
+     0.5,
+     255.6
+    ],
+    [
+     1.0,
+     195.1
+    ],
+    [
+     1.5,
+     162.1
+    ],
+    [
+     2.0,
+     141.1
+    ],
+    [
+     3.0,
+     115.4
+    ],
+    [
+     4.0,
+     100.1
+    ],
+    [
+     5.0,
+     89.87
+    ],
+    [
+     6.0,
+     82.45
+    ],
+    [
+     8.0,
+     72.34
+    ],
+    [
+     10.0,
+     65.71
+    ],
+    [
+     11.68,
+     61.66
+    ],
+    [
+     13.36,
+     58.48
+    ],
+    [
+     15.05,
+     55.92
+    ],
+    [
+     16.73,
+     53.81
+    ],
+    [
+     18.41,
+     52.03
+    ],
+    [
+     20.09,
+     50.51
+    ],
+    [
+     21.77,
+     49.2
+    ],
+    [
+     23.45,
+     48.05
+    ],
+    [
+     25.14,
+     47.03
+    ],
+    [
+     26.82,
+     46.13
+    ],
+    [
+     28.5,
+     45.32
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  },
+  "gate_charge_model": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0001513
+    ],
+    [
+     0.1836,
+     0.2554
+    ],
+    [
+     0.3604,
+     0.5171
+    ],
+    [
+     0.5236,
+     0.7584
+    ],
+    [
+     0.7004,
+     1.02
+    ],
+    [
+     0.8636,
+     1.261
+    ],
+    [
+     1.04,
+     1.519
+    ],
+    [
+     3.366,
+     1.75
+    ],
+    [
+     3.869,
+     2.004
+    ],
+    [
+     4.223,
+     2.253
+    ],
+    [
+     4.563,
+     2.505
+    ],
+    [
+     4.889,
+     2.751
+    ],
+    [
+     5.229,
+     3.01
+    ],
+    [
+     5.556,
+     3.26
+    ],
+    [
+     5.868,
+     3.5
+    ],
+    [
+     6.195,
+     3.752
+    ],
+    [
+     6.521,
+     4.005
+    ],
+    [
+     6.848,
+     4.257
+    ],
+    [
+     7.174,
+     4.511
+    ],
+    [
+     7.487,
+     4.753
+    ],
+    [
+     7.813,
+     5.007
+    ],
+    [
+     8.14,
+     5.26
+    ],
+    [
+     8.452,
+     5.503
+    ],
+    [
+     8.779,
+     5.757
+    ],
+    [
+     9.092,
+     6.0
+    ],
+    [
+     9.418,
+     6.254
+    ],
+    [
+     9.744,
+     6.508
+    ],
+    [
+     10.06,
+     6.752
+    ],
+    [
+     10.38,
+     7.006
+    ],
+    [
+     10.71,
+     7.26
+    ],
+    [
+     11.02,
+     7.504
+    ],
+    [
+     11.35,
+     7.758
+    ],
+    [
+     11.66,
+     8.002
+    ],
+    [
+     11.99,
+     8.256
+    ],
+    [
+     12.31,
+     8.51
+    ],
+    [
+     12.63,
+     8.754
+    ],
+    [
+     12.95,
+     9.008
+    ],
+    [
+     13.27,
+     9.252
+    ],
+    [
+     13.59,
+     9.506
+    ],
+    [
+     13.92,
+     9.76
+    ],
+    [
+     14.23,
+     10.0
+    ]
+   ],
+   "cond": "VDS 15 V, ID 5 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "irlml6344.spi run in ngspice (spicefet.py)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/50/infineon-saber-file-irlml6344-sm-en.spi",
+   "note": "Labelled \"Saber File IRLML6344\" on https://www.infineon.com/design-resources/simulation-modeling/power-mosfet-simulation-models but the file is a plain SPICE3 subckt irlml6344trpbf (nodes 1 drain, 2 gate, 3 source), Symmetry MODPEX \"POWER MOS Model (Version 1.0)\", generated Jan 21, 19: level-1 NMOS (VTO 1.27575, KP 44.5235, LAMBDA 0.0393046, CGSO 6.19376e-6, CGDO 2.79786e-7, W = L = 100u), RS 0.1 mΩ, RD 12.7131 mΩ, RG 3.53435 Ω, body diode D1 (IS 2.31667e-8, RS 12.2168 mΩ, N 1.46524, BV 30, TT 100 ns, CJO 171.255 pF, M 0.567395), nonlinear Cgd network (MD1 CJO 388.793 pF, M 0.765756; CAP 634.97 pF). No thermal nodes, no temperature coefficients beyond SPICE defaults. Unencrypted; not committed. Run in ngspice 41 with spicefet.py; the results are the *_model entries. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "theta_jc_K_W",
+   "reason": "Not specified: the datasheet rates only RθJA (100 K/W max, 1 in² Cu board; 99 K/W for t < 10 s) and gives a junction-to-ambient Zth curve (Fig 11)."
+  },
+  {
+   "key": "rg_ohm_max",
+   "reason": "RG given as 1.7 Ω typical only."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr/trr only at IF = 1.3 A, 100 A/us, VR 15 V."
+  },
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "p.5 Fig 11 (junction-to-ambient) not digitized."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "p.4 Fig 8 not digitized."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs datasheet: the model gives 19.8 mΩ at 4.5 V/5 A (table 22 typ), 31.7 at 2.5 V/4 A (27 typ) and 15.4 at 10 V (Fig 12: 19.9); RG 3.53 Ω vs table 1.7 Ω typ; the level-1 VTO 1.276 V sits above the table VGS(th) max 1.1 V (10 uA), and the square-law model conducts almost nothing below VTO, so it turns on later than the part.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qg_nC",
+    "qg_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qg_nC: the data sheet gives typ 6.8 (ID = 5.0 A, VDS = 15 V, VGS = 4.5 V; p.2, Qg), the maker's model typ 7.16 (VDS 15 V, ID 5 A, VGS 0 to 4.5 V)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rds_on_mohm: the data sheet gives typ 22/max 29 (VGS = 4.5 V, ID = 5.0 A; p.2, RDS(on) (pulse width ≤ 400 us, duty ≤ 2 %)), the maker's model typ 19.74 (VGS 4.5 V, ID 5 A, 25 C)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rg_ohm",
+    "rg_model_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rg_ohm: the data sheet gives typ 1.7 (no condition stated; p.2, RG Internal Gate Resistance), the maker's model typ 3.534 (series gate resistance)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "vgs_th_V",
+    "vgs_th_model_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "vgs_th_V: the data sheet gives min 0.5/typ 0.8/max 1.1 (VDS = VGS, ID = 10 uA; p.2, VGS(th)), the maker's model typ 1.278 (VGS = VDS, ID 10 uA, 25 C)."
+  }
+ ],
+ "notes": [
+  "Gate drive: RDS(on) is specified at 4.5 V and 2.5 V only (no 10 V row); Fig 12 reads 19.9 mΩ at 10 V. VGS max is ±12 V, so a 12 V gate rail leaves no margin.",
+  "Qoss check: Fig 5 Coss 1–15 V integrates to 1.735 nC; the model gives 1.729 nC over 1–15 V and 0.392 nC over 0–1 V.",
+  "Rds(on) tempco from Fig 4 (4.5 V, 5 A): ratio 0.685 at -55 °C, 1.261 at 75 °C, 1.409 at 100 °C, 1.570 at 125 °C, 1.737 at 150 °C.",
+  "ΔV(BR)DSS/ΔTJ 0.02 V/°C typ (reference 25 °C, ID = 1 mA); linear derating 0.01 W/°C (p.1, p.2).",
+  "Second-source clones listed on JLCPCB under similar names are other manufacturers' parts with their own datasheets (e.g. C6285738 IRLML6344TRPBF-HXY, 129980 in stock; C5364313 IRLML6344 by Guangdong Hottech, 24429); they are not this part.",
+  "Diagrams not recorded: output (Figs 1–2), transfer (Fig 3), SOA (Fig 8), ID vs TA (Fig 9), Zth (Fig 11), power vs time (Fig 16).",
+  "irlml6344.spi: the simulated model misses the data sheet typical values: vgs_th_V 1.278 against 0.8 (+60%). Both are kept; the solver uses the data sheet."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C53550",
+   "library": "extended",
+   "count": 16562,
+   "url": "https://jlcpcb.com/partdetail/C53550",
+   "retrieved": "2026-12-18",
+   "note": "listed as IRLML6344TRPBF, Infineon Technologies, SOT-23"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3032",
+ "manufacturer": "Diodes Incorporated (document BCD Semiconductor)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP3032",
+ "library": "ap3032.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP3032.pdf",
+   "revision": "Rev. 1.2, Dec. 2012 (BCD Semiconductor)",
+   "retrieved": "2026-11-17",
+   "sha256": "8cc5ac7ed639b8c66ed9048b1772b79d6f91f22569aae437118b1864d1e5bc0f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating junction temperature (absolute maximum)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265,
+   "cond": "Junction to ambient, no heat sink",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "max": 20,
+   "cond": "Absolute maximum VIN; recommended 2.7 to 9 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "SW pin voltage absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "min": 3000.0,
+   "typ": 4000.0,
+   "max": 5000.0,
+   "cond": "VFB = VIN, not switching, VIN = VCTRL = 5.0 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 750.0,
+   "typ": 1000.0,
+   "max": 1300.0,
+   "cond": "VIN = VCTRL = 5.0 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Boost LED driver with a bipolar switch; theta_jc is not stated. Document is BCD-branded; Diodes Incorporated acquired BCD."
+ ]
+}

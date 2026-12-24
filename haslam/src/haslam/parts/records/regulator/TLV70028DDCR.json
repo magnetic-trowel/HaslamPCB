@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV70028DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV70028DDCR: 200 mA CMOS low-dropout regulator with enable, 2.8 V fixed output, 2-5.5 V input, 31 uA quiescent current, SOT-23-THIN-5 (DDC0005A).",
+ "family": "TLV700",
+ "variants": [
+  {
+   "mpn": "TLV70012DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70018DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70025DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70028DDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV70030DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV70033DDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv700.pdf",
+   "revision": "SLVSA00E - SEPTEMBER 2009 - REVISED APRIL 2015",
+   "retrieved": "2026-12-22",
+   "sha256": "fdb008365c01d2be8c61a79a9087b133cbcb93b5e86a40764981d574e3a882aa"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.4167,
+   "max": 2.083,
+   "cond": "10 mA, VIN from VOUT + 0.3 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5 mV; times 1/(5.2-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 5.0,
+   "max": 75.0,
+   "cond": "0 to 200 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/15 mV; times 1/.2"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "max": 0.86,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.9,
+   "cond": "DDC",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 61.9,
+   "cond": "DDC, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "effective capacitance for stability",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 200.0,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 31.0,
+   "max": 55.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "VIN 2.3 V, VOUT 1.8 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 175.0,
+   "max": 250.0,
+   "cond": "2.35 V part, output 2 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     31.0
+    ],
+    [
+     0.2,
+     270.0
+    ]
+   ],
+   "cond": "0: TJ -40 to 125 C; 0.2: VIN = VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     43.0
+    ],
+    [
+     0.1,
+     85.0
+    ],
+    [
+     0.2,
+     175.0
+    ]
+   ],
+   "cond": "0.05: 2.8 V part, output 2 % low; 0.1: 2.8 V part, output 2 % low; 0.2: 2.35 V part, output 2 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-THIN-5 (DDC0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DDC0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

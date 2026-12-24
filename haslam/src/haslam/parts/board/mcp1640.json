@@ -1,0 +1,92 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1640",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MCP1640[BCD]?(?![0-9])",
+ "library": "mcp1640.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20002234D.pdf",
+   "revision": "DS20002234D (2010-2015)",
+   "retrieved": "2026-11-17",
+   "sha256": "9bc12658806b9639e6b32419f0ac103e08b2170449fa7da4402be427c7abc7db"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature -40 to +125 C; maximum junction temperature +150 C transient (Temperature Specifications, page 4)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.5,
+   "cond": "Thermal Resistance, 6LD-SOT-23",
+   "src": "ds",
+   "loc": "p. 4, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "Maximum Input Voltage <= VOUT < 5.5V (boost: VIN must stay below VOUT); abs max EN, VFB, VIN, VSW, VOUT - GND +6.5 V (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "current_limit_A": {
+   "min": 0.6,
+   "typ": 0.85,
+   "cond": "NMOS Peak Switch Current Limit IN(MAX) (switch/input current limit, not output current; characterized, not production tested, Note 4). Maximum output current 150 mA at 1.5V VIN/3.3V VOUT, 350 mA at 3.3V VIN/5.0V VOUT (page 3)",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "Quiescent Current - PFM Mode, measured at VOUT = 4.0V, EN = VIN, IOUT = 0 mA, Note 3 (PWM mode 220 uA typ)",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "clock_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "Switching Frequency fSW (PWM)",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "PMOS (synchronous rectifier, VOUT side) Switch On Resistance RDS(ON)P, VIN = 3.3V, ISW = 100 mA",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "NMOS (boost switch) Switch On Resistance RDS(ON)N, VIN = 3.3V, ISW = 100 mA",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6.5,
+   "cond": "EN, VFB, VIN, VSW, VOUT - GND +6.5V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "quiescent_uA: this record holds typ 19/max 30 (Quiescent Current - PFM Mode, measured at VOUT = 4.0V, EN = VIN, IOUT = 0 mA, Note 3 (PWM mode 220 uA typ)); the full record of MCP1640BT-I_CHY holds typ 220 (IQPWM, measured at VOUT forced to 4.0 V (not switching), EN = VIN, no load (note 3); VIN current about IQ*VOUT/VIN).",
+   "used": "the value at the condition named; the two do not contradict each other."
+  }
+ ],
+ "notes": [
+  "Synchronous boost, adjustable VOUT 2.0-5.5 V via feedback divider, VFB 1.21 V typ (1.175-1.245 V, page 3). Application: inductor 2.2-10 uH, 4.7 uH recommended (page 16); Table 5-1 capacitor range CIN min 4.7 uF, COUT min 10 uF, max 100 uF (page 16); input 4.7 uF for most applications, 10 uF for high-source-impedance/long battery leads (page 15). Typical application uses 4.7 uH, 4.7 uF in, 10 uF out (page 2). NMOS peak switch current limit 850 mA typ. Efficiency graphed only (pages 2, 5; 'up to 96%' in Features without conditions)."
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3015",
+ "manufacturer": "Diodes Incorporated (BCD Semiconductor)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP3015(?!A)",
+ "library": "ap3015.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP3015_A.pdf",
+   "revision": "May 2010 Rev. 1.4 (BCD Semiconductor)",
+   "retrieved": "2026-11-17",
+   "sha256": "427fa16a0414eaf71ce28df9918373cf7b51d26d1f594c15af32154bf16a021c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature (absolute maximum ratings); TA -40 to 85 C recommended",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265,
+   "cond": "junction to ambient, no heat sink",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 52,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "vin_max_V": {
+   "max": 12,
+   "cond": "AP3015 input voltage 1.2 to 12 V; abs max 15 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "adjustable boost output up to 34 V (Features), VOUT = 1.23 V*(1+R1/R2); this is the feedback voltage VFB",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "switching current limit IL of the AP3015 (switch current limit, not load current); AP3015A is 75/100/125 mA",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "quiescent current, not switching, VIN = VSHDN = 1.2 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "SW voltage absolute max",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "PFM boost with constant 400 ns off-time (1.5 us when VFB < 0.6 V, page 5); there is no fixed switching frequency, so f_sw_Hz is omitted. Integrated NPN switch: VCESAT 200 mV typ / 300 mV max at ISW = 300 mA (page 5) instead of an on-resistance. Efficiency graphed only (Figure 12, page 8: VOUT = 20 V, L = 10 uH, COUT = 1 uF). Typical application (page 9, Figure 14): VIN 2.5-4.2 V to 20 V, L1 10 uH (Sumida CDRH4D16FB/NP-100MC), D1 SS14 Schottky, C1 4.7 uF input, C2 1 uF output, X5R/X7R ceramic. Switch current limit 350 mA typ."
+ ]
+}

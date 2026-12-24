@@ -1,0 +1,410 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV62568DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TLV62568DRLR: 2.5-5.5 V input, 1 A synchronous step-down converter with integrated 150/100 mohm switches, 1.5 MHz adaptive off time with peak current control, pulse skipping at light load, 0.6 V reference, internal compensation, SOT-563-6 (DRL0006A).",
+ "family": "TLV62568/TLV62568P (one data sheet); 2-A sister part TLV62569",
+ "variants": [
+  {
+   "mpn": "TLV62568DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV62568DRLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv62568.pdf",
+   "revision": "SLVSD89B - NOVEMBER 2016 - REVISED NOVEMBER 2017",
+   "retrieved": "2026-12-22",
+   "sha256": "fa2ae3f5343f767f19f93532be18987ace26afc14b1c5b8f5258413a9f8dd0d9"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBV4",
+   "revision": "SLVMBV4 \"TLV62568 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "cbbead2f94e07375f259b7931cac8e1f27594b65548dcaba7c08632965916ca7",
+   "note": "TLV62568_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "up to VIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "cond": "not switching, VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.3,
+   "max": 2.45,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "typ": 0.95,
+   "max": 1.2,
+   "cond": "VIN 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "typ": 0.85,
+   "cond": "VIN 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "high side, VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)",
+   "note": "typical only"
+  },
+  "clock_kHz": {
+   "typ": 1500.0,
+   "cond": "VOUT 1.8 V, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the adaptive off time, not by an oscillator"
+  },
+  "soft_start_ms": {
+   "typ": 0.9,
+   "cond": "DRL version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 149.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 31.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "inductor_uH": {
+   "typ": 2.2,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 10.0,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 4.7,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "model_reference_V": {
+   "typ": 0.6,
+   "cond": "reference after soft start",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: LIMIT(V(U3_N16639490), 0, 0.6)",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 2.0,
+   "cond": "the peak-current command stops at 2 A; the 1.2 V COMP clamp alone would allow 2.36 A",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: LIMIT(((V(COMP)-0.61)/2.5k)*10000,0,2)",
+   "method": "model"
+  },
+  "model_current_sense_gain_A_V": {
+   "typ": 4.0,
+   "cond": "COMP to peak switch current, zero at COMP 0.61 V: 10000/2.5k",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: LIMIT(((V(COMP)-0.61)/2.5k)*10000,0,2)",
+   "method": "computed"
+  },
+  "model_ea_gm_uS": {
+   "typ": 40.0,
+   "cond": "output limited to +/-2 uA",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: LIMIT((V(INT_REF) - V(FB))*40u, -2u,2u)",
+   "method": "model"
+  },
+  "model_comp_rc_kohm": {
+   "typ": 200.0,
+   "cond": "in series with model_comp_cc_pF from COMP to ground",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: R_U4_Rc1 0 U4_N167721960 200k",
+   "method": "model"
+  },
+  "model_comp_cc_pF": {
+   "typ": 40.0,
+   "cond": "in series with model_comp_rc_kohm",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: C_U4_Cc1 U4_N167721960 COMP 40p",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 0.5,
+   "cond": "COMP to ground",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: C_U4_Cc2 0 COMP 500f",
+   "method": "model"
+  },
+  "model_comp_clamp_V": {
+   "typ": 1.2,
+   "cond": "upper clamp of COMP",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: V_U4_V6 U4_N7407271 0 1.2",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.45,
+   "cond": "0.1 V hysteresis",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: (V(U30_UVLO_OUT) * -100m + 2.45)",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 0.9,
+   "cond": "0.1 V hysteresis",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: (V(U30_EN_LOGIC) * -0.1) + 0.9",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 1.1,
+   "cond": "into 1 nF; SS_TR reaches the 0.6 V reference shape at 0.8 V",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB: G_U3_ABMII1",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: adaptive off time for 1.5 MHz typ (V_OUT 1.8 V); see off_time for the law the vendor model uses",
+   "src": "ds",
+   "loc": "p. 5 fSW; p. 6 overview",
+   "method": "text",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 200 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 9-10 setting the output voltage",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed)"
+  },
+  "off_time": {
+   "expr": "t_off = 1.46p*0.2001*(V_IN - V_OUT)/min(0.5129u*V_IN - 0.0214u, 8.7002*0.6168u*V_OUT - 0.1u) (A, F, V, s): the low side stays on this long, then the peak-current comparator ends the on time; f = (1 - V_OUT/V_IN)/t_off",
+   "src": "model",
+   "loc": "TLV62568_TRANS.LIB MinToff: C_U10_C8, E_U10_ABM1-ABM4, G_U10_ABM2I4",
+   "method": "model",
+   "check": "V_IN 5 V, V_OUT 1.8 V: t_off 368 ns, f 1741 kHz before the comparator, latch and driver delays of the model, which lengthen both phases; data sheet 1.5 MHz typ (computed)."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBV4",
+   "kind": "spice",
+   "note": "TLV62568 PSpice transient model, TLV62568_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "no minimum on time in the data sheet: the off time is timed and the on time ends at the peak current; in light load the part skips pulses"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "GND",
+   "3": "VIN",
+   "4": "SW",
+   "5": "EN",
+   "6": "NC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 23 DRL0006A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "current_limit_A",
+    "model_current_limit_A"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_limit_A: the data sheet gives typ 1.5 (high side, VIN 5 V, TJ 25 C; p. 5 Specifications), the maker's model typ 2 (the peak-current command stops at 2 A; the 1.2 V COMP clamp alone would allow 2.36 A)."
+  }
+ ],
+ "notes": [
+  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
+ ]
+}

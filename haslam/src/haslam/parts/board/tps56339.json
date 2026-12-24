@@ -1,0 +1,100 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS56339",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS56339(?!\\d)",
+ "library": "tps56339.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps56339.pdf",
+   "revision": "SLVSEI2A, Rev. A, May 2019",
+   "retrieved": "2026-11-17",
+   "sha256": "f74e7982b0b81390dcaaae185702d6543f756cff2e97d713fceaa67b57032801"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max (above 125 C degrades lifetime); recommended TJ max 125 C",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 119.1,
+   "cond": "RthetaJA, DDC (SOT23) 6 pins, JEDEC board; about 62.4 C/W on TPS56339EVM (VIN 19 V, VOUT 5 V, 3 A, 25 C)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 58.1,
+   "cond": "RthetaJC(top), DDC",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.7,
+   "cond": "RthetaJB, DDC (psiJB 36.2, page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 24,
+   "cond": "recommended VIN 4.5 to 24 V; abs max 26 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.79,
+   "typ": 0.802,
+   "max": 0.814,
+   "cond": "adjustable output; this is the FB reference voltage, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "output current IOUT 0 to 3 A; high-side current limit 3.9/4.7/5.4 A min/typ/max (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 98.0,
+   "cond": "non switching quiescent current, VFB forced to 1.2 V, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "switching frequency (fixed)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 70.0,
+   "cond": "high-side MOSFET on-resistance, TJ = 25 C, VBOOT-SW = 5 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 35.0,
+   "cond": "low-side MOSFET on-resistance, TJ = 25 C, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 26,
+   "cond": "SW absolute max (DC -0.3 to 26 V; < 10 ns transient -3 to 26 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Recommended component values (Table 2, page 17): 1.05 V: 1.5 uH; 1.8 V: 2.2 uH; 2.5 V: 3.3 uH; 3.3 V: 4.7 uH; 5 V: 5.6 uH (all 2 x 22 uF out); 12 V: 6.8 uH, 3 x 22 uF. Reference design (Figure 17, page 15): 5 V/3 A, 5.6 uH, 2 x 10 uF + 0.1 uF in, 3 x 22 uF out. Input: ceramic over 10 uF plus 0.1 uF (page 18). BOOT: 30 ohm resistor and 0.1 uF required (page 3). Switch current limit: high-side 3.9/4.7/5.4 A, low-side 2.7/3.6/4.7 A (page 5). Efficiency graphed only (Figures 11-14, page 8)."
+ ]
+}

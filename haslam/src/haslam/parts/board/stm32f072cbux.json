@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F072CBU6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^STM32F072CB",
+ "library": "stm32f072cb.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/877/DOC028877158.pdf",
+   "revision": "DocID025004 Rev 2 (page footer)",
+   "retrieved": "2026-11-17",
+   "sha256": "38b3020a4ba32a1ffeafdc7977f5a2f42c27b4b9f0f9c5d6d63219b3cbcadf11"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 50, Table 23 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 32,
+   "cond": "UFQFPN48 - 7 x 7 mm",
+   "src": "ds",
+   "loc": "p. 119, Table 80 Package thermal characteristics"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "VDD standard operating voltage",
+   "src": "ds",
+   "loc": "p. 51, General operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0243,
+   "cond": "Run mode from Flash, 48 MHz HSI48, all peripherals enabled, VDD = 3.6 V (Table 29 first group), TA=25C",
+   "src": "ds",
+   "loc": "p. 54, Table 29"
+  },
+  "supply_max_A": {
+   "max": 0.0279,
+   "cond": "same condition, max at TA=105C",
+   "src": "ds",
+   "loc": "p. 54, Table 29"
+  }
+ },
+ "notes": [
+  "theta_jc not given. Mirror copy (chipdip) of ST datasheet; st.com unreachable from this host. Table 29 column grouping read from text layout: first Typ/Max group is 'all peripherals enabled'."
+ ]
+}

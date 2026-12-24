@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME2188 (ME2188A..PG, SOT89-3)",
+ "manufacturer": "Nanjing Micro One Electronics (Microne)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^ME2188",
+ "library": "me2188.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/33870c76934836e2f096c29b8558affb.pdf?productCode=C236774",
+   "revision": "V07",
+   "retrieved": "2026-11-17",
+   "sha256": "aaef5a1b10071fe3c52153e86e587c6d09be590beaca836411e6eb0c625a9081"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating temperature range TOPR -40 to 125 C (not stated as junction)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 0.9,
+   "max": 5,
+   "cond": "maximum input voltage Vinmax 0.9 to 5 V; abs max VOUT, LX, CE pins -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "output current 300 mA; LX current limit Ilimit 0.8/1.0/1.2 A min/typ/max (page 4); LX pin current abs max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 7.5,
+   "max": 15.0,
+   "cond": "quiescent current ISS, VOUT = VOUT+0.5 (as printed), VIN = 2 V, VOUT = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 320.0,
+   "cond": "oscillation frequency (PFM), duty DCosc 74 %",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "LX pin voltage -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "LCSC-hosted copy of the Microne datasheet (ME2188A33PG product); microne.com.cn was not reached. The board value has no voltage suffix, so V_out_V is omitted (options 2.2-5.0 V, +/-2 %, page 2). No thermal resistance given; package power dissipation PD: SOT89-3 500 mW, SOT23-3/5 300 mW, SOT23 250 mW, TO92 750 mW (page 4). Synchronous rectifier (no external diode); no on-resistance given. Typical application (page 1): L 22 uH, CIN 10 uF, COUT 100 uF. Component notes (page 6): output capacitor not below 40 uF, 47 uF suggested (tantalum), 0.1 uF ceramic across VOUT-GND. LX current limit 1.0 A typ (page 4)."
+ ]
+}

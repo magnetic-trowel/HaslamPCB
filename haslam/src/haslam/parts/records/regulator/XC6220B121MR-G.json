@@ -1,0 +1,213 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6220B121MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "XC6220B121MR-G: 1 A CMOS low-dropout regulator with enable and output discharge, 1.2 V fixed output, 1.6-6 V input, 8 uA at light load, switches to its fast mode by itself, SOT-25.",
+ "family": "XC6220",
+ "variants": [
+  {
+   "mpn": "XC6220B121MR-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "XC6220B151MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B181MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B251MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B281MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B301MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B331MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6220B501MR-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a2ba3a0a4d164b74a2b24c8a2a4beaa9.pdf?productCode=C86534",
+   "revision": "XC6220; undated",
+   "retrieved": "2026-12-23",
+   "sha256": "36c8215b268fff0c5639ebb77568148075a60efae11801a025ecd3c91648e8ea",
+   "note": "copy of the maker's sheet kept by LCSC under C86534"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "output current with VOUT held",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.12,
+   "max": 2.4,
+   "cond": "input line",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.20 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 34.48,
+   "max": 155.2,
+   "cond": "10 to 300 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/45 mV; times 1/.29"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "max": 18.0,
+   "cond": "power-save mode, 0.1 mA output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.005,
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.18,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "CE high",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "CE low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "the smallest output capacitor the sheet tests with; it states no lower limit",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.18,
+   "typ": 1.2,
+   "max": 1.22,
+   "cond": "high-speed mode",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 215.0,
+   "cond": "typ and max of the voltage chart",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "Type B: CE active high without a pull-down, output discharge through the internal switch. The regulator is in power-save mode at light load and changes to the high-speed mode by itself above a few milliamperes."
+ ],
+ "package": {
+  "name": "SOT-25",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "CE",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives power dissipation ratings per package and no thermal resistance"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

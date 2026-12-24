@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2937ET-10/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM2937ET-10: 500 mA bipolar low-dropout regulator, 500 mV dropout, 10 V fixed output, 26 V input, TO-220-3 (NDE).",
+ "family": "LM2937",
+ "variants": [
+  {
+   "mpn": "LM2937ET-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2937ET-8.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2937ET-10/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2937ET-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2937ET-15/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2937.pdf",
+   "revision": "SNVS100F - MARCH 2000 - REVISED JULY 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "de6b9175f075271f9994f6281dc875ba0d11eb921b36cf3badb4c906f96bf062"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 26.0,
+   "cond": "continuous; 60 V for 100 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions of this package",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "IOUT(MAX) of this package",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 77.9,
+   "cond": "NDE, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 35.5,
+   "cond": "NDE, case top; 1 at the tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "over the whole operating temperature range",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 10.0,
+   "max": 3000.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "vin_V": {
+   "max": 26.0,
+   "cond": "maximum operational input voltage; at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 9.5,
+   "typ": 10.0,
+   "max": 10.5,
+   "cond": "5 mA to full load, over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 2.143,
+   "max": 7.143,
+   "cond": "VIN VOUT + 2 V to 26 V, 5 mA, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /30/100 mV; times 1/(24-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.2,
+   "max": 202.0,
+   "cond": "5 mA to full load, max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/100 mV; times 1/0.495"
+  },
+  "current_limit_A": {
+   "min": 0.6,
+   "typ": 1.0,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     110.0
+    ],
+    [
+     0.5,
+     500.0
+    ]
+   ],
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     250.0
+    ],
+    [
+     0.5,
+     1000.0
+    ]
+   ],
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.005,
+     2000.0
+    ],
+    [
+     0.5,
+     10000.0
+    ]
+   ],
+   "cond": "0.005: VIN VOUT + 2 V to 26 V, max over temperature; 0.5: VIN VOUT + 5 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.005,
+     10000.0
+    ],
+    [
+     0.5,
+     20000.0
+    ]
+   ],
+   "cond": "0.005: VIN VOUT + 2 V to 26 V, max over temperature; 0.5: VIN VOUT + 5 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "TO-220-3 (NDE)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the smallest load of the table is 5 mA; the ground current there is in ground_current_vs_current"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table gives no ripple rejection; the sheet has a figure of it that was not read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

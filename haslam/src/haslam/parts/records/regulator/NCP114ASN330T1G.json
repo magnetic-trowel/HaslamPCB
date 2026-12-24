@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP114ASN330T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP114ASN330T1G: 300 mA CMOS low-dropout regulator with enable, 3.3 V fixed output, 1.7-5.5 V input, 50 uA quiescent current, TSOP-5 (483).",
+ "family": "NCP114",
+ "variants": [
+  {
+   "mpn": "NCP114ASN150T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114ASN280T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114ASN300T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114ASN330T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP114BSN330T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf",
+   "revision": "January, 2024 - Rev. 31",
+   "retrieved": "2026-12-23",
+   "sha256": "73af7f97e2e4140f2f5b3deed28c75e719ede390e629ac79b0dfc50f7191a33b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.33,
+   "max": 3.3,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 93.65,
+   "max": 150.5,
+   "cond": "TSOP-5, 1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /28/45 mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.6,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 95.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 236.0,
+   "cond": "TSOP-5, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.22,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "VIN 3.6 V, VOUT 3.1 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 225.0,
+   "cond": "TSOP-5, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "With active output discharge."
+ ],
+ "package": {
+  "name": "TSOP-5 (483)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures on p. 5 are of the UDFN package, whose dropout is lower; the table gives one load current"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63070",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS63070(?![12])",
+ "library": "tps63070rnmr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+   "revision": "SLVSC58B, revised March 2019",
+   "retrieved": "2026-11-17",
+   "sha256": "a88ef66f3493156ff6e7da0849de0e0e1068647f2553d08c1844d4a90c5c65ef"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature abs max; recommended operating max 125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 63,
+   "cond": "TPS63070x VQFN, RthetaJA",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 42,
+   "cond": "TPS63070x VQFN, RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13,
+   "cond": "TPS63070x VQFN, RthetaJB (psiJB 13)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 16,
+   "cond": "supply voltage at VIN 2.0 to 16 V; abs max 20 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "typ": 2,
+   "cond": "output current during operation with VIN >= 4.5 V or VOUT >= 4.5 V and boost factor VOUT/VIN <= 1; average positive input current limit 3.05/3.6/4.15 A (page 7)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 54.0,
+   "max": 103.0,
+   "cond": "quiescent current into VIN, IOUT = 0 mA, VEN = VIN = 6 V, VOUT = 5 V, PFM, Tj = -40 to 85 C; plus 5 uA typ into VOUT",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2100.0,
+   "typ": 2400.0,
+   "max": 2700.0,
+   "cond": "oscillator frequency",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "buck high-side switch, VIN = 5 V (max 80 mOhm); boost high-side 40 mOhm typ, 70 max",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "buck low-side switch, VIN = 5 V (max 160 mOhm); boost low-side 80 mOhm typ, 125 max",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 9,
+   "cond": "TPS63070 adjustable output 2.5 to 9 V; feedback voltage VFB = 800 mV (PS/SYNC = VIN)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Same datasheet covers TPS63070 (adjustable), TPS630701 (fixed 5 V) and TPS630702 (adjustable, output discharge), page 3. Switch-node abs max differs per pin: L1 -0.3 to 20 V (25 V transient < 10 ns), L2 -0.3 to 12 V (15 V transient), page 4, so V_sw_max_V is omitted. Application: 1.5 uH nominal (effective 0.7-2.8 uH, page 4); Table 5 page 18: XFL4015-122ME 1.2 uH 4.5 A, XFL4020-152ME 1.5 uH 4.6 A, XFL4020-102ME 1.0 uH 5.4 A, 1277AS-H-1R0M 1 uH 3.7 A; Isat 20 % above calculated peak; RHPZ > 400 kHz. Input: 4.7-10 uF on VIN (page 4), 2x10 uF 0805 in simplified schematic (page 1); VAUX 100 nF. Output: total 15/47/470 uF min/nom/max (page 4), 3x22 uF 0805 + 10 uF 0603 in simplified schematic (page 1). Average input current limit 3.6 A typ (page 7). Device thermal section 10.1 on page 31."
+ ]
+}

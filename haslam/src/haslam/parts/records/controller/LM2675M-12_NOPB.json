@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2675M-12/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2675M-12: 8-40 V input, 1 A non-synchronous (external Schottky) step-down converter with an integrated 0.25 ohm high-side switch, 260 kHz fixed frequency, internal voltage-mode compensation, 12 V fixed output, SOIC-8 (D0008A).",
+ "family": "LM2675",
+ "variants": [
+  {
+   "mpn": "LM2675M-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2675M-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2675M-12/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2675M-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2675.pdf",
+   "revision": "SNVS129G - MAY 2004 - REVISED JUNE 2025",
+   "retrieved": "2026-12-23",
+   "sha256": "ff6467e607c414035b46221edf249a69620375ef83b27834ae67ff3b35ebbfd3"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM876",
+   "revision": "SNVM876 \"LM2675-ADJ PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "3c4d63d99040e6e0a0ccd02c4099ac94f121bb2a904995a9177fed857729b482",
+   "note": "LM2675-ADJ_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "load range of the output specification",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "SOIC-8 with about 1 in2 of copper",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 275.0,
+   "cond": "typical at 25 C, limits -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.55,
+   "max": 2.2,
+   "cond": "-40 to 125 C; 1.25 to 2.1 at 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "1 A, limit at -40 to 125 C; 0.3 max at 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 150.0,
+   "cond": "ON/OFF 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "ON/OFF, limit for on over temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "ON/OFF, limit for off over temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "enable_pullup_uA": {
+   "min": 7.0,
+   "typ": 20.0,
+   "max": 37.0,
+   "cond": "out of ON/OFF at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_V": {
+   "min": 15.0,
+   "max": 40.0,
+   "cond": "full load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 11.64,
+   "typ": 12.0,
+   "max": 12.36,
+   "cond": "-40 to 125 C; 11.82 to 12.18 at 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "model_current_limit_A": {
+   "typ": 1.55,
+   "cond": "peak switch current",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: IF( I(VSENSE) > 1.55 , 5 , 0)",
+   "method": "model"
+  },
+  "model_ea_gm_mS": {
+   "typ": 0.48,
+   "cond": "error amplifier",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: GM1 GND 15 EA1 REFV 4.8E-4",
+   "method": "model"
+  },
+  "model_comp_r_kohm": {
+   "typ": 15.0,
+   "cond": "in series with model_comp_c_nF at the amplifier output",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: R5 17 18 15K",
+   "method": "model"
+  },
+  "model_comp_c_nF": {
+   "typ": 10.0,
+   "cond": "in series with model_comp_r_kohm",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: C1 18 GND 10NF",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 105.0,
+   "cond": "across model_comp_r_kohm",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: C6 17 18 105P",
+   "method": "model"
+  },
+  "model_ea_ro_kohm": {
+   "typ": 300.0,
+   "cond": "amplifier output to ground",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: R10 17 GND 300K",
+   "method": "model"
+  },
+  "model_ea_gain_ratio": {
+   "typ": 0.8,
+   "cond": "from the compensation node to the comparator",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: E1 ErrOut Gnd 17 Gnd 0.8",
+   "method": "model"
+  },
+  "model_startup_V": {
+   "typ": 7.9,
+   "cond": "the model does not run below this input",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: IF((V(VIN,GND) > 7.90",
+   "method": "model"
+  },
+  "model_switch_drain_mohm": {
+   "typ": 70.5,
+   "cond": "drain resistance of the switch; the channel comes on top",
+   "src": "model",
+   "loc": "LM2675-ADJ_TRANS.LIB: RD  10  1  70.5M",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 260 kHz typ, 225 to 275 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "table",
+   "check": "260 kHz, V_IN 24 V, V_OUT 12 V: on time (V_OUT/V_IN)/f = 1923 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "ADJ: V_OUT = 1.21 V*(1 + R2/R1), R1 from FB to ground, 240 ohm to 1.5 kohm, R2 from V_OUT to FB; fixed versions: FB to the output capacitor",
+   "src": "ds",
+   "loc": "section 7.2.2.2.1, eq. 3",
+   "check": "R1 1 kohm, R2 15.4 kohm: 1.21*16.4 = 19.8 V (computed); the example of the sheet asks for 20 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM876",
+   "kind": "spice",
+   "note": "LM2675-ADJ PSpice transient model, LM2675-ADJ_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM533",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.21 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "LM2675MX is the same part on a reel.",
+  "Model values are of the ADJ version; the fixed ones differ by the divider inside."
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "NC",
+   "3": "NC",
+   "4": "FB",
+   "5": "ON/OFF",
+   "6": "GND",
+   "7": "VIN",
+   "8": "VSW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 D0008A land pattern"
+ }
+}

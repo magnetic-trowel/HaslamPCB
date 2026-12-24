@@ -1,0 +1,223 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP164ASN280T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP164ASN280T1G: 300 mA low-noise low-dropout regulator with enable and power good, 2.8 V fixed output, 1.6-5.5 V input, 85 dB ripple rejection at 1 kHz, TSOP-5.",
+ "family": "NCP164",
+ "variants": [
+  {
+   "mpn": "NCP164ASN180T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP164ASN280T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP164ASN330T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp164-d.pdf",
+   "revision": "February, 2025 - Rev. 2",
+   "retrieved": "2026-12-23",
+   "sha256": "e6828b210e9854050c58651b52189139f1ab921dd1f38ddaadc8c3dc8351b16f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "0.1 to 300 mA, VIN from VOUT + 0.5 V to 5 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "cond": "VIN from VOUT + 0.5 V to 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 6.689,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/ mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.35,
+   "typ": 0.56,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.58,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "range of the electrical characteristics",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 158.0,
+   "cond": "TSOP-5, simulated on a JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 155.0,
+   "cond": "TSOP-5, case top; 102 at the bottom",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "the design value; no minimum resistance is needed",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.7,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 85.0,
+   "cond": "VOUT 3.3 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 115.0,
+   "max": 185.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     83.0
+    ],
+    [
+     1000.0,
+     85.0
+    ],
+    [
+     10000.0,
+     80.0
+    ],
+    [
+     100000.0,
+     61.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "TSOP-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "PG",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

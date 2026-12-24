@@ -1,0 +1,491 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XAL8080-222MED",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % shielded composite-core power inductor (XAL8080), 8.1 × 8.6 × 8.0 mm, DCR 4.08/4.49 mOhm typ/max at 25 °C, Isat 24 A at 30 % drop, Irms 16/21.5 A at 20/40 °C rise, SRF 36.7 MHz; 60 V; AEC-Q200.",
+ "family": "XAL8080",
+ "variants": [
+  "XAL8080-222MED (Sn-Ag over Cu, 13-inch reel, 450 parts; the only reel size)",
+  "XAL8080-222MEB (less than full reel; Coilcraft is replacing B by D)",
+  "XAL8080-222MTD / -222MSD (special-order Sn-Ag-Cu / Sn-Pb terminations)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/345e50d6-a804-4ecb-9a92-5185221faf3e/xal8080.pdf",
+   "revision": "Document 839-1 and 839-2 (Shielded Power Inductors - XAL8080; 3 pages, pages 2 and 3 both carry the 839-2 header), Revised 05/01/26",
+   "retrieved": "2026-12-19",
+   "sha256": "8a4abee472a7f7b1e48c49b20cc5eaf3718fda3c248e156fe314563247349218"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C20417081",
+   "revision": "JLCPCB assembly parts search API response for keyword XAL8080, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "74e674702dc3225273d2057c50b8ae3adade3aa773ce829df3017d1c6dfbc9e0"
+  }
+ ],
+ "package": {
+  "name": "XAL8080",
+  "body_mm": [
+   8.1,
+   8.6,
+   8.0
+  ],
+  "pins": {
+   "1": "winding start (short lead, marked by the top bar; connect the high dv/dt node here)",
+   "2": "winding end"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.58,
+    0,
+    1.78,
+    7.0
+   ],
+   [
+    2,
+    2.58,
+    0,
+    1.78,
+    7.0
+   ]
+  ],
+  "src": "ds",
+  "loc": "Doc 839-2 (p. 3) mechanical drawing and Recommended Land Pattern (1.78 × 7.0 mm pads, 5.16 mm centre to centre, dimension drawn between pad centre lines); body 8.10 ±0.2 mm along the terminal axis × 8.60 ±0.2 mm, height 8.0 mm max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, column header \"Inductance ±20% (µH)\""
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 839-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 839-1 note 2"
+  },
+  "dcr_mohm": {
+   "typ": 4.08,
+   "max": 4.49,
+   "cond": "25 °C, micro-ohmmeter",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_; note 3"
+  },
+  "srf_MHz": {
+   "typ": 36.7,
+   "cond": "typical; Agilent/HP 4395A or equivalent",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_; note 4"
+  },
+  "isat_A": {
+   "typ": 24.0,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 24.0,
+   "cond": "DC, 25 °C, 30 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "irms_A": {
+   "typ": 21.5,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient; reference only (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Irms 40°C rise column; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 16.0,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Irms 20°C rise column; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 21.5,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Irms 40°C rise column; note 6"
+  },
+  "temperature_max_C": {
+   "max": 165,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "with Irms current",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 165,
+   "cond": "component; tape and reel −55 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 60,
+   "cond": "series operating voltage; may be higher for some part numbers (note 7)",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) \"Operating voltage\"; note 7"
+  },
+  "mass_g": {
+   "typ": 3,
+   "cond": "XAL8080 series value",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) \"Weight 3 g\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 2.153,
+   "cond": "25 °C, typical curve at 0 A",
+   "src": "ds",
+   "loc": "Doc 839-2 (p. 2) \"L vs Current\", 2.2 µH panel (left column, fourth row); axes 0-30 A, 0-4.0 µH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: coordinates from the vector path in the PDF (pdftocairo SVG) scaled to the panel frame grid lines; the vendor curve is itself a smoothed typical curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 2.009,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 839-2 (p. 3) \"L vs Frequency\", curve labelled 2.2 µH",
+   "method": "digitized",
+   "uncertainty": "±1 % in log f and log L (one vector path per value, log-log axes mapped to the decade grid lines of the PDF); curve identified by its 0.1 MHz level and the order of the legend labels; smoothed typical vendor curve"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     2.153
+    ],
+    [
+     1.0,
+     2.138
+    ],
+    [
+     2.0,
+     2.123
+    ],
+    [
+     3.0,
+     2.106
+    ],
+    [
+     4.0,
+     2.088
+    ],
+    [
+     5.0,
+     2.068
+    ],
+    [
+     6.0,
+     2.047
+    ],
+    [
+     7.0,
+     2.024
+    ],
+    [
+     8.0,
+     1.998
+    ],
+    [
+     9.0,
+     1.971
+    ],
+    [
+     10.0,
+     1.942
+    ],
+    [
+     11.0,
+     1.912
+    ],
+    [
+     12.0,
+     1.881
+    ],
+    [
+     13.0,
+     1.849
+    ],
+    [
+     14.0,
+     1.817
+    ],
+    [
+     15.0,
+     1.786
+    ],
+    [
+     16.0,
+     1.754
+    ],
+    [
+     17.0,
+     1.722
+    ],
+    [
+     18.0,
+     1.691
+    ],
+    [
+     19.0,
+     1.659
+    ],
+    [
+     20.0,
+     1.628
+    ],
+    [
+     21.0,
+     1.597
+    ],
+    [
+     22.0,
+     1.567
+    ],
+    [
+     23.0,
+     1.537
+    ],
+    [
+     24.0,
+     1.507
+    ],
+    [
+     25.0,
+     1.477
+    ],
+    [
+     26.0,
+     1.447
+    ],
+    [
+     27.0,
+     1.418
+    ],
+    [
+     28.0,
+     1.388
+    ],
+    [
+     29.0,
+     1.359
+    ],
+    [
+     29.652,
+     1.341
+    ]
+   ],
+   "cond": "25 °C, DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 839-2 (p. 2) \"L vs Current\", 2.2 µH panel (left column, fourth row); axes 0-30 A, 0-4.0 µH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: coordinates from the vector path in the PDF (pdftocairo SVG) scaled to the panel frame grid lines; the vendor curve is itself a smoothed typical curve",
+   "note": "Curve ends at 29.652 A, 1.341 µH. Relative to its own 0 A value (2.153 µH, -2.1 % from the 2.2 µH nominal measured at 1 MHz) the curve drops 10/20/30 % at 10.14/16.983/23.975 A (table: 24 A at 30 % drop); at the table currents it is down 30.0 %."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     24.0,
+     0.3
+    ]
+   ],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Isat column(s); note 5",
+   "method": "table",
+   "note": "Table knots (the form catalog13.json uses in typical_drop_fraction_by_A). The 0 A point is definitional."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     16.0,
+     20
+    ],
+    [
+     21.5,
+     40
+    ]
+   ],
+   "cond": "25 °C ambient, DC, vendor test board; reference only (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-222ME_, Irms columns; note 6",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     2.036
+    ],
+    [
+     0.2,
+     2.021
+    ],
+    [
+     0.5,
+     2.007
+    ],
+    [
+     1,
+     2.009
+    ],
+    [
+     2,
+     2.027
+    ],
+    [
+     3,
+     2.033
+    ],
+    [
+     4,
+     2.026
+    ],
+    [
+     5,
+     2.006
+    ],
+    [
+     6,
+     1.992
+    ],
+    [
+     7,
+     1.993
+    ],
+    [
+     8,
+     2.003
+    ],
+    [
+     9,
+     2.021
+    ],
+    [
+     10,
+     2.044
+    ],
+    [
+     12,
+     2.104
+    ],
+    [
+     15,
+     2.223
+    ],
+    [
+     20,
+     2.5
+    ],
+    [
+     25,
+     2.993
+    ],
+    [
+     25.8,
+     3.14
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 839-2 (p. 3) \"L vs Frequency\", curve labelled 2.2 µH",
+   "method": "digitized",
+   "uncertainty": "±1 % in log f and log L (one vector path per value, log-log axes mapped to the decade grid lines of the PDF); curve identified by its 0.1 MHz level and the order of the legend labels; smoothed typical vendor curve",
+   "note": "The plotted curve starts at 0.1 MHz and ends at 25.8 MHz, 3.14 µH (table SRF 36.7 MHz)."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Coilcraft core and winding loss calculator (not named in Doc 839; other Coilcraft power-inductor datasheets, e.g. Doc 1621-1, name it). coilcraft.com HTML/tool pages answered HTTP 403 (Cloudflare challenge) on 2026-12-18; nothing extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "No Coilcraft Document 267 SPICE table for XAL8080 was obtained: the legacy URL https://www.coilcraft.com/pdfs/spice_xal8080.pdf answered HTTP 404 on 2026-12-19 (the same path redirected to the XAL7030 and XAL1010 tables), the Coilcraft product pages that link the model answer HTTP 403 (Cloudflare challenge), and a web search restricted to coilcraft.com found only product pages, no getmedia model address. Doc 839 has no core-loss data."
+  },
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Coilcraft core and winding loss calculator (www.coilcraft.com/coreloss) is behind a Cloudflare challenge (HTTP 403 on 2026-12-18); no large-signal (DC bias, ripple amplitude) loss numbers."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The datasheet note 5 and the \"Derating\" link point to a Coilcraft web page for temperature derating; coilcraft.com HTML pages answered HTTP 403 (Cloudflare challenge) on 2026-12-18."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 839."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 2.153 µH, +7.2 % from the L vs Frequency curve at 1 MHz (2.009 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The L vs Frequency curve ends at 25.8 MHz, 3.14 µH, still rising, below the table SRF 36.7 MHz.",
+  "Package: bottom terminations 1.60 ±0.10 mm wide, 3.56 ±0.25 mm apart (inner edges), 6.5 mm long typ; recommended lands 1.78 × 7.0 mm on 5.16 mm centres. Body 8.10 ±0.2 (terminal axis) × 8.60 ±0.2 × 8.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
+  "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 (+125 °C) icon; halogen free. PCB washing tested to MIL-STD-202 Method 215. Packaging: 13-inch reel only (code D, 450 parts); 24 mm tape, 0.4 mm thick, 16 mm pocket spacing, 8.36 mm pocket depth; code B = less than full reel (being replaced by D). Core material composite. Only the 30 % drop Isat is tabulated (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only. Weight 3 g (series)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C20417081",
+   "library": "extended",
+   "count": 11,
+   "url": "https://jlcpcb.com/partdetail/C20417081",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

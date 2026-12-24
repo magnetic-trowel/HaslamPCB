@@ -1,0 +1,467 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FDV303N",
+ "manufacturer": "onsemi",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "25 V N-channel MOSFET in SOT-23-3; 330 / 450 mohm typ/max at VGS 4.5 V, Qg 1.64 nC at 4.5 V, VGS max 8 V, 0.68 A continuous.",
+ "family": "FDV303N",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fdv303n-d.pdf",
+   "revision": "FDV303N/D, September 2024, Rev. 6",
+   "retrieved": "2026-12-23",
+   "sha256": "993f3b3b324b8a8dee240e404686003e1ab58652d48e1f1ff582be7238806efc"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236-3, onsemi CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    2,
+    0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    3,
+    0,
+    -0.975,
+    0.56,
+    0.95
+   ]
+  ],
+  "loc": "p. 6 case outline 318 \"Recommended mounting footprint\": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 over the pad rows. Body D x E x A nominal. Origin at the pattern centre, y down, drain pad at -y as in the top view",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 25.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 8.0,
+   "cond": "TA 25 C; protected gate, the sheet gives one sign",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 0.68,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 2.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 357.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 25.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_55C_uA": {
+   "max": 10.0,
+   "cond": "VDS 20 V, VGS 0 V, TJ 55 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 330.0,
+   "max": 450.0,
+   "cond": "VGS 4.5 V, ID 0.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_125C_mohm": {
+   "typ": 520.0,
+   "max": 800.0,
+   "cond": "VGS 4.5 V, ID 0.5 A, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_2V7_mohm": {
+   "typ": 440.0,
+   "max": 600.0,
+   "cond": "VGS 2.7 V, ID 0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 1.45,
+   "cond": "VDS 5 V, ID 0.5 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 50.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 28.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 9.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "VDD 6 V, ID 0.5 A, VGS 4.5 V, RGEN 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 8.5,
+   "max": 18.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 1.64,
+   "max": 2.3,
+   "cond": "VDS 5 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.38,
+   "cond": "VDS 5 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.45,
+   "cond": "VDS 5 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "is_A": {
+   "max": 0.3,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.83,
+   "max": 1.2,
+   "cond": "VGS 0 V, IS 0.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 1.7,
+   "cond": "VDS 5 V, ID 0.5 A; VGS at Qgs + Qgd/2 = 0.605 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 7. Gate Charge Characteristics\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -50.08,
+     0.625
+    ],
+    [
+     24.96,
+     1.001
+    ],
+    [
+     50.05,
+     1.123
+    ],
+    [
+     100.0,
+     1.356
+    ],
+    [
+     149.9,
+     1.578
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 0.5 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 3. On-Resistance Variation with Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     9.203e-05,
+     0.0
+    ],
+    [
+     0.3643,
+     1.701
+    ],
+    [
+     0.9664,
+     1.701
+    ],
+    [
+     1.925,
+     4.999
+    ]
+   ],
+   "cond": "VDS 5 V, ID 0.5 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 7. Gate Charge Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 4.5 V reads 1.78 against 1.64 typ in the table"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.548,
+     1999.0
+    ],
+    [
+     1.631,
+     1224.0
+    ],
+    [
+     1.735,
+     850.3
+    ],
+    [
+     1.835,
+     722.9
+    ],
+    [
+     1.941,
+     648.8
+    ],
+    [
+     2.04,
+     594.6
+    ],
+    [
+     2.245,
+     530.9
+    ],
+    [
+     2.449,
+     482.5
+    ],
+    [
+     2.754,
+     437.8
+    ],
+    [
+     3.162,
+     398.8
+    ],
+    [
+     3.368,
+     383.6
+    ],
+    [
+     4.081,
+     349.4
+    ],
+    [
+     4.999,
+     324.7
+    ]
+   ],
+   "cond": "ID 0.5 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 4. On Resistance Variation with Gate-to-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 4.5 V reads 339 against 330 typ in the table (table at ID 0.5 A)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.548,
+     1999.0
+    ],
+    [
+     1.735,
+     1218.0
+    ],
+    [
+     1.835,
+     1057.0
+    ],
+    [
+     1.941,
+     958.7
+    ],
+    [
+     2.04,
+     884.5
+    ],
+    [
+     2.245,
+     791.3
+    ],
+    [
+     2.349,
+     757.2
+    ],
+    [
+     2.555,
+     703.0
+    ],
+    [
+     2.754,
+     664.0
+    ],
+    [
+     3.268,
+     594.6
+    ],
+    [
+     4.081,
+     530.9
+    ],
+    [
+     4.999,
+     492.0
+    ]
+   ],
+   "cond": "ID 0.5 A, 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 4. On Resistance Variation with Gate-to-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The axes of the capacitance figure could not be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The axes of the capacitance figure could not be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi serves no SPICE library under this part name (its /download/models/lib/ address returns the documentation page)."
+  }
+ ],
+ "notes": []
+}

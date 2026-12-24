@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP64501SP-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP64501SP",
+ "library": "ap64501sp-13.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP64501.pdf",
+   "revision": "DS41980 Rev. 5 - 2, December 2024",
+   "retrieved": "2026-11-17",
+   "sha256": "71e2d1e8b53137e82fac54fc23a79a96882cc2c320c2227b783f66f5abf81d65"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 160,
+   "cond": "junction temperature absolute max; operating TJ -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "SO-8EP, FR-4 four-layer PC board, 2 oz copper, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 5, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 5,
+   "cond": "SO-8EP",
+   "src": "ds",
+   "loc": "p. 5, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 40,
+   "cond": "recommended supply voltage 3.8 to 40 V; abs max 42 V DC (45 V for 400 ms)",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "adjustable output 0.8 to 39 V; this is the feedback voltage VFB in CCM",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "5 A continuous output current (Features); HS peak current limit 6.8/8/9.2 A min/typ/max, LS valley 9 A typ (page 6)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "cond": "quiescent supply current, VEN floating, R2 open, no load, VBST - VSW = 5 V, VIN = 12 V (PFM)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 510.0,
+   "typ": 570.0,
+   "max": 630.0,
+   "cond": "oscillator frequency, VIN = 12 V; frequency spread spectrum +/-6 % (page 1)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "cond": "high-side power MOSFET on-resistance RDS(ON)1",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "cond": "low-side power MOSFET on-resistance RDS(ON)2",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "SW node limit is -0.3 V to VIN + 0.3 V DC (-2.5 V to VIN + 2.0 V for 20 ns) (page 5), not a single number, so V_sw_max_V is omitted. External compensation on COMP (R5/C5) and soft-start cap on SS. Application (pages 14-16): Table 1: VOUT 3.3 V: L 3.3 uH, C1 (input) 10 uF, C2 (output) 3 x 22 uF, C3 (BST) 100 nF, R5 10.5 kOhm, C5 2.7 nF; VOUT 5 V: L 3.6 uH, R5 15.8 kOhm; VOUT 12 V: L 10 uH. Inductor 1-10 uH generally; input ceramic > 10 uF; output 22-68 uF ceramic; BST-SW 100 nF. HS peak current limit 8 A typ."
+ ]
+}

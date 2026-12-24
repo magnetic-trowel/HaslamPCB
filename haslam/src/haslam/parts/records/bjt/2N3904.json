@@ -1,0 +1,1285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2N3904",
+ "manufacturer": "onsemi",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2N3904: 40 V 200 mA NPN switching transistor in TO-92; hFE 100-300 (IC 10 mA), VCE(sat) 0.2 V max (IC 10 mA, IB 1.0 mA), maker SPICE model evaluated.",
+ "family": "onsemi 2N3903",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "revision": "2N3903/D, August 2021, Rev. 9",
+   "retrieved": "2026-12-23",
+   "sha256": "f882afe7a67be4f6be921e38fca799acebe2ebdf7547f7a9ff96b634de8aaa2d"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.onsemi.com/download/models/lib/2n3904.lib",
+   "revision": "onsemi PSpice library, .model Q2n3904, as served",
+   "retrieved": "2026-12-23",
+   "sha256": "5608c109b8d68d57798557991cee506661d031916f589325fad5ed10d82ccbf7"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (onsemi CASE 29)",
+  "body_mm": [
+   5.2,
+   4.19,
+   5.33
+  ],
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "case outline 29, body maxima",
+  "note": "Through-hole; the sheet gives no hole pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 60.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 1.5,
+   "cond": "TC 25 C; derate 12 mW/C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 83.3,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 10 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 40.0,
+   "cond": "IC 0.1 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 70.0,
+   "cond": "IC 1.0 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_50mA_ratio": {
+   "min": 60.0,
+   "cond": "IC 50 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_100mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 100 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.2,
+   "cond": "IC 10 mA, IB 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.3,
+   "cond": "IC 50 mA, IB 5.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "min": 0.65,
+   "max": 0.85,
+   "cond": "IC 10 mA, IB 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_50mA_V": {
+   "max": 0.95,
+   "cond": "IC 50 mA, IB 5.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 300.0,
+   "cond": "IC 10 mA, VCE 20 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.0,
+   "cond": "VCB 5.0 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cib_pF": {
+   "max": 8.0,
+   "cond": "VEB 0.5 V, IC 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icex_nA": {
+   "max": 50.0,
+   "cond": "VCE 30 V, VEB 3.0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3.0 V, IC 10 mA, IB1 = IB2 = 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3.0 V, IC 10 mA, IB1 = IB2 = 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "max": 200.0,
+   "cond": "VCC 3.0 V, IC 10 mA, IB1 = IB2 = 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 50.0,
+   "cond": "VCC 3.0 V, IC 10 mA, IB1 = IB2 = 1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "model_is_A": {
+   "typ": 1.26532e-10,
+   "cond": ".model Q2n3904: IS",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_bf_ratio": {
+   "typ": 206.302,
+   "cond": ".model Q2n3904: BF",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_tf_ns": {
+   "typ": 0.419578,
+   "cond": ".model Q2n3904: TF",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_tr_ns": {
+   "typ": 68.2023,
+   "cond": ".model Q2n3904: TR",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_cje_pF": {
+   "typ": 4.64214,
+   "cond": ".model Q2n3904: CJE",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_cjc_pF": {
+   "typ": 3.76961,
+   "cond": ".model Q2n3904: CJC",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  },
+  "model_hfe_ratio": {
+   "typ": 118.3,
+   "cond": "IC 10 mA, VCE 1.0 V, 25 C; evaluated from the maker's model",
+   "src": "model",
+   "loc": ".model Q2n3904",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "hfe_normalized_vs_ic_125C": {
+   "x": "ic_A",
+   "y": "hfe_normalized_ratio",
+   "points": [
+    [
+     0.0001009,
+     0.6556
+    ],
+    [
+     0.0001362,
+     0.723
+    ],
+    [
+     0.0001727,
+     0.7742
+    ],
+    [
+     0.0002364,
+     0.8418
+    ],
+    [
+     0.0003205,
+     0.9067
+    ],
+    [
+     0.0005702,
+     1.031
+    ],
+    [
+     0.0009097,
+     1.14
+    ],
+    [
+     0.001609,
+     1.279
+    ],
+    [
+     0.00279,
+     1.424
+    ],
+    [
+     0.003623,
+     1.479
+    ],
+    [
+     0.00495,
+     1.514
+    ],
+    [
+     0.01031,
+     1.416
+    ],
+    [
+     0.01671,
+     1.198
+    ],
+    [
+     0.02383,
+     0.994
+    ],
+    [
+     0.02975,
+     0.8598
+    ],
+    [
+     0.03968,
+     0.6752
+    ],
+    [
+     0.04701,
+     0.5712
+    ],
+    [
+     0.05909,
+     0.4522
+    ],
+    [
+     0.07108,
+     0.3705
+    ],
+    [
+     0.08197,
+     0.3168
+    ],
+    [
+     0.0931,
+     0.275
+    ],
+    [
+     0.1054,
+     0.2384
+    ],
+    [
+     0.1183,
+     0.207
+    ],
+    [
+     0.1406,
+     0.1654
+    ],
+    [
+     0.1603,
+     0.1399
+    ],
+    [
+     0.1793,
+     0.1223
+    ],
+    [
+     0.1979,
+     0.1091
+    ]
+   ],
+   "cond": "VCE 1 V, 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 15",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "hfe_normalized_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_normalized_ratio",
+   "points": [
+    [
+     0.0001011,
+     0.4438
+    ],
+    [
+     0.0001483,
+     0.4981
+    ],
+    [
+     0.0002002,
+     0.5417
+    ],
+    [
+     0.0002806,
+     0.5938
+    ],
+    [
+     0.0003859,
+     0.6441
+    ],
+    [
+     0.0006659,
+     0.7205
+    ],
+    [
+     0.001196,
+     0.804
+    ],
+    [
+     0.002023,
+     0.8773
+    ],
+    [
+     0.00349,
+     0.9394
+    ],
+    [
+     0.005065,
+     0.987
+    ],
+    [
+     0.007542,
+     1.017
+    ],
+    [
+     0.0119,
+     0.9812
+    ],
+    [
+     0.0266,
+     0.7491
+    ],
+    [
+     0.03637,
+     0.621
+    ],
+    [
+     0.04516,
+     0.5284
+    ],
+    [
+     0.05731,
+     0.437
+    ],
+    [
+     0.06679,
+     0.3852
+    ],
+    [
+     0.07942,
+     0.3332
+    ],
+    [
+     0.08943,
+     0.3018
+    ],
+    [
+     0.1118,
+     0.2473
+    ],
+    [
+     0.1361,
+     0.2022
+    ],
+    [
+     0.1549,
+     0.1765
+    ],
+    [
+     0.179,
+     0.1516
+    ],
+    [
+     0.1987,
+     0.1355
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 15",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "hfe_normalized_vs_ic_m55C": {
+   "x": "ic_A",
+   "y": "hfe_normalized_ratio",
+   "points": [
+    [
+     0.000102,
+     0.2326
+    ],
+    [
+     0.0001603,
+     0.2676
+    ],
+    [
+     0.0002211,
+     0.2951
+    ],
+    [
+     0.0002935,
+     0.3179
+    ],
+    [
+     0.0004558,
+     0.3564
+    ],
+    [
+     0.0005813,
+     0.3776
+    ],
+    [
+     0.0008064,
+     0.4029
+    ],
+    [
+     0.001085,
+     0.4263
+    ],
+    [
+     0.001296,
+     0.4396
+    ],
+    [
+     0.00169,
+     0.4571
+    ],
+    [
+     0.00225,
+     0.4746
+    ],
+    [
+     0.00363,
+     0.4993
+    ],
+    [
+     0.005983,
+     0.5216
+    ],
+    [
+     0.008549,
+     0.5259
+    ],
+    [
+     0.0101,
+     0.521
+    ],
+    [
+     0.01674,
+     0.4769
+    ],
+    [
+     0.02235,
+     0.4279
+    ],
+    [
+     0.0266,
+     0.3963
+    ],
+    [
+     0.03938,
+     0.3217
+    ],
+    [
+     0.04728,
+     0.2862
+    ],
+    [
+     0.05606,
+     0.2562
+    ],
+    [
+     0.07169,
+     0.2152
+    ],
+    [
+     0.08324,
+     0.1912
+    ],
+    [
+     0.09804,
+     0.168
+    ],
+    [
+     0.1066,
+     0.1573
+    ],
+    [
+     0.1186,
+     0.1446
+    ],
+    [
+     0.1401,
+     0.1263
+    ],
+    [
+     0.1647,
+     0.1094
+    ],
+    [
+     0.1807,
+     0.1007
+    ]
+   ],
+   "cond": "VCE 1 V, -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 15",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001009,
+     0.6546
+    ],
+    [
+     0.001838,
+     0.6753
+    ],
+    [
+     0.002592,
+     0.6872
+    ],
+    [
+     0.006488,
+     0.723
+    ],
+    [
+     0.01172,
+     0.7551
+    ],
+    [
+     0.01624,
+     0.7745
+    ],
+    [
+     0.02655,
+     0.8043
+    ],
+    [
+     0.05527,
+     0.859
+    ],
+    [
+     0.07481,
+     0.8916
+    ],
+    [
+     0.113,
+     0.9407
+    ],
+    [
+     0.1587,
+     0.9865
+    ],
+    [
+     0.1994,
+     1.019
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 17",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0009999,
+     0.6517
+    ],
+    [
+     0.003826,
+     0.6767
+    ],
+    [
+     0.005696,
+     0.689
+    ],
+    [
+     0.01133,
+     0.7136
+    ],
+    [
+     0.01844,
+     0.7344
+    ],
+    [
+     0.02954,
+     0.757
+    ],
+    [
+     0.06511,
+     0.816
+    ],
+    [
+     0.09553,
+     0.8586
+    ],
+    [
+     0.1355,
+     0.9228
+    ],
+    [
+     0.1663,
+     0.9658
+    ],
+    [
+     0.1974,
+     1.003
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 17",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.0009999,
+     0.1001
+    ],
+    [
+     0.008127,
+     0.09967
+    ],
+    [
+     0.01393,
+     0.1063
+    ],
+    [
+     0.02963,
+     0.136
+    ],
+    [
+     0.04747,
+     0.1889
+    ],
+    [
+     0.07406,
+     0.2815
+    ],
+    [
+     0.1008,
+     0.3584
+    ],
+    [
+     0.1435,
+     0.4628
+    ],
+    [
+     0.1646,
+     0.5067
+    ],
+    [
+     0.1974,
+     0.5653
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 17",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1023,
+     4.361
+    ],
+    [
+     0.1789,
+     4.275
+    ],
+    [
+     0.5198,
+     3.729
+    ],
+    [
+     0.7058,
+     3.529
+    ],
+    [
+     0.8866,
+     3.383
+    ],
+    [
+     1.105,
+     3.242
+    ],
+    [
+     1.409,
+     3.093
+    ],
+    [
+     2.003,
+     2.895
+    ],
+    [
+     2.94,
+     2.696
+    ],
+    [
+     4.051,
+     2.528
+    ],
+    [
+     4.932,
+     2.425
+    ],
+    [
+     6.075,
+     2.322
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1023,
+     3.558
+    ],
+    [
+     0.6392,
+     3.049
+    ],
+    [
+     0.8955,
+     2.859
+    ],
+    [
+     1.218,
+     2.674
+    ],
+    [
+     1.624,
+     2.51
+    ],
+    [
+     2.03,
+     2.39
+    ],
+    [
+     2.415,
+     2.301
+    ],
+    [
+     2.93,
+     2.206
+    ],
+    [
+     3.639,
+     2.106
+    ],
+    [
+     4.957,
+     1.975
+    ],
+    [
+     6.922,
+     1.842
+    ],
+    [
+     8.497,
+     1.766
+    ],
+    [
+     10.68,
+     1.685
+    ],
+    [
+     13.08,
+     1.616
+    ],
+    [
+     16.54,
+     1.542
+    ],
+    [
+     20.27,
+     1.484
+    ],
+    [
+     24.36,
+     1.437
+    ],
+    [
+     29.51,
+     1.4
+    ],
+    [
+     38.51,
+     1.381
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  },
+  "vbe_on_vs_ic_model": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0009999,
+     0.627
+    ],
+    [
+     0.003826,
+     0.6831
+    ],
+    [
+     0.005696,
+     0.701
+    ],
+    [
+     0.01133,
+     0.7345
+    ],
+    [
+     0.01844,
+     0.7608
+    ],
+    [
+     0.02954,
+     0.7889
+    ],
+    [
+     0.06511,
+     0.8446
+    ],
+    [
+     0.09553,
+     0.8781
+    ],
+    [
+     0.1355,
+     0.916
+    ],
+    [
+     0.1663,
+     0.9438
+    ],
+    [
+     0.1974,
+     0.972
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, maker's model by the Gummel-Poon equations",
+   "method": "model",
+   "src": "model",
+   "loc": ".model Q2n3904"
+  },
+  "vce_sat_vs_ic_model": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.0009999,
+     0.08589
+    ],
+    [
+     0.008127,
+     0.0888
+    ],
+    [
+     0.01393,
+     0.1049
+    ],
+    [
+     0.02963,
+     0.153
+    ],
+    [
+     0.04747,
+     0.2084
+    ],
+    [
+     0.07406,
+     0.2899
+    ],
+    [
+     0.1008,
+     0.3708
+    ],
+    [
+     0.1435,
+     0.4989
+    ],
+    [
+     0.1646,
+     0.5619
+    ],
+    [
+     0.1974,
+     0.6602
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
+   "method": "model",
+   "src": "model",
+   "loc": ".model Q2n3904"
+  },
+  "vbe_sat_vs_ic_model": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.001009,
+     0.6315
+    ],
+    [
+     0.001838,
+     0.6565
+    ],
+    [
+     0.002592,
+     0.6714
+    ],
+    [
+     0.006488,
+     0.7147
+    ],
+    [
+     0.01172,
+     0.747
+    ],
+    [
+     0.01624,
+     0.7669
+    ],
+    [
+     0.02655,
+     0.801
+    ],
+    [
+     0.05527,
+     0.8635
+    ],
+    [
+     0.07481,
+     0.8951
+    ],
+    [
+     0.113,
+     0.9456
+    ],
+    [
+     0.1587,
+     0.996
+    ],
+    [
+     0.1994,
+     1.036
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
+   "method": "model",
+   "src": "model",
+   "loc": ".model Q2n3904"
+  },
+  "cob_vs_vcb_model": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1023,
+     3.571
+    ],
+    [
+     0.6392,
+     3.003
+    ],
+    [
+     0.8955,
+     2.85
+    ],
+    [
+     1.218,
+     2.703
+    ],
+    [
+     1.624,
+     2.562
+    ],
+    [
+     2.03,
+     2.453
+    ],
+    [
+     2.415,
+     2.369
+    ],
+    [
+     2.93,
+     2.276
+    ],
+    [
+     3.639,
+     2.174
+    ],
+    [
+     4.957,
+     2.032
+    ],
+    [
+     6.922,
+     1.887
+    ],
+    [
+     8.497,
+     1.801
+    ],
+    [
+     10.68,
+     1.709
+    ],
+    [
+     13.08,
+     1.631
+    ],
+    [
+     16.54,
+     1.545
+    ],
+    [
+     20.27,
+     1.473
+    ],
+    [
+     24.36,
+     1.411
+    ],
+    [
+     29.51,
+     1.349
+    ],
+    [
+     38.51,
+     1.267
+    ]
+   ],
+   "cond": "depletion capacitance of the maker's model, without package capacitance",
+   "method": "model",
+   "src": "model",
+   "loc": ".model Q2n3904"
+  },
+  "cib_vs_veb_model": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.1023,
+     4.379
+    ],
+    [
+     0.1789,
+     4.223
+    ],
+    [
+     0.5198,
+     3.75
+    ],
+    [
+     0.7058,
+     3.577
+    ],
+    [
+     0.8866,
+     3.441
+    ],
+    [
+     1.105,
+     3.306
+    ],
+    [
+     1.409,
+     3.153
+    ],
+    [
+     2.003,
+     2.932
+    ],
+    [
+     2.94,
+     2.695
+    ],
+    [
+     4.051,
+     2.504
+    ],
+    [
+     4.932,
+     2.391
+    ],
+    [
+     6.075,
+     2.275
+    ]
+   ],
+   "cond": "depletion capacitance of the maker's model, without package capacitance",
+   "method": "model",
+   "src": "model",
+   "loc": ".model Q2n3904"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/2n3904.lib",
+   "note": ".model Q2n3904; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws the gain normalized to its value at a reference current only (hfe_normalized_vs_ic)."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.02954 A, model 0.789, curve 0.757. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.1974 A, model 0.66, curve 0.565. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.001009 A, model 0.631, curve 0.655. Cob: up to -8% (at 38.51 V). Cib: up to -2% (at 6.075 V). hFE at the table's 0.01 A, 1 V: model 118, inside the limits.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
+ "notes": [
+  "onsemi marks this data sheet obsolete. Another maker's part of the same type number has its own limits.",
+  "The gain figure is normalized: multiply hfe_normalized_vs_ic by the gain at its reference current."
+ ]
+}

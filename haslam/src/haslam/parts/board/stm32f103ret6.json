@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F103RET6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^STM32F103R[CDE]",
+ "library": "stm32f103ret6.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pdf.direnc.net/upload/stm32f103xc-stm32f103xd-stm32f103xe-datasheet.pdf",
+   "revision": "DocID14611 Rev 12 (distributor copy of ST's document; st.com not reachable from this host)",
+   "retrieved": "2026-11-17",
+   "sha256": "d299e206272355033da6e7ed3889744026fa3a5fcc4ecebceeaf2f323eece56d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum junction temperature (Table 9); operating TJ -40..105 C for suffix 6",
+   "src": "ds",
+   "loc": "p. 44, Table 9. Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "LQFP64 10 x 10 mm junction-ambient",
+   "src": "ds",
+   "loc": "p. 133, Table 74. Package thermal characteristics"
+  },
+  "supply_A": {
+   "typ": 0.037,
+   "cond": "reading Table 14 'max' at fHCLK = 72 MHz, all peripherals disabled, TA = 85 C (no typical in this table)",
+   "src": "ds",
+   "loc": "p. 47, Table 14. Maximum current consumption in Run mode"
+  },
+  "supply_max_A": {
+   "max": 0.069,
+   "cond": "Run mode from Flash, 72 MHz, all peripherals enabled, TA = 85 C (70 mA at 105 C)",
+   "src": "ds",
+   "loc": "p. 47, Table 14. Maximum current consumption in Run mode"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "VDD standard operating voltage",
+   "src": "ds",
+   "loc": "p. 44, Table 10. General operating conditions"
+  }
+ },
+ "notes": [
+  "theta_jc not given. I_supply_typ_A holds the max-table value for all peripherals disabled, so it is a conservative lower-load figure, not a datasheet typical."
+ ]
+}

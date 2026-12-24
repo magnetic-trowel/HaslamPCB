@@ -1,0 +1,430 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62148RGXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62148RGXR: 3-17 V input, 2 A synchronous step-down converter with integrated 100/39 mohm switches, 1.25 or 2.5 MHz on time that follows VOUT/VIN (DCS-Control), PFM/PWM or forced PWM, 0.7 V reference, internal compensation, VQFN-11 (RGX0011A).",
+ "family": "TPS62147 and TPS62148 (one data sheet)",
+ "variants": [
+  {
+   "mpn": "TPS62148RGXR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62148.pdf",
+   "revision": "SLVSDR8B - APRIL 2018 - REVISED FEBRUARY 2023",
+   "retrieved": "2026-12-22",
+   "sha256": "66e345f0328b88812e1f8885f961fd033b87105528b11f00c3079520f46995f4"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMCK3",
+   "revision": "SLVMCK3 \"TPS62148 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "8d419f9da4631154d02465019e6e779c4f43a7588e0b6d76541d131797a759f8",
+   "note": "TPS62148_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 25.5,
+   "cond": "SW below 10 ns; VIN + 0.3 V steady",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "max": 12.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.6,
+   "typ": 1.0,
+   "max": 2.9,
+   "cond": "effective, 2.5 MHz; 1.5 or 2.2 uH at 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 6.0,
+   "typ": 22.0,
+   "max": 200.0,
+   "cond": "effective, 2.5 MHz; 12 to 200 uF, 47 typ, at 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cin_uF": {
+   "min": 3.0,
+   "typ": 10.0,
+   "cond": "effective",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 3.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 46.0,
+   "cond": "EN high, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 8.0,
+   "cond": "EN 0 V; max at TJ 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.5,
+   "typ": 2.6,
+   "max": 2.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 0.77,
+   "typ": 0.8,
+   "max": 0.83,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 0.67,
+   "typ": 0.7,
+   "max": 0.73,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 2.5,
+   "cond": "SS/TR source current, +/-0.2 uA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 180.0,
+   "cond": "VIN 4 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 39.0,
+   "max": 67.0,
+   "cond": "VIN 4 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.8,
+   "typ": 3.5,
+   "max": 4.2,
+   "cond": "high side, DC value",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.8,
+   "typ": 3.5,
+   "max": 4.2,
+   "cond": "low side, DC value",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_negative_A": {
+   "typ": 1.5,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.7,
+   "cond": "+/-1 % in PWM with VIN at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 1.0,
+   "max": 70.0,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "minimum on time",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "off_time_min_ns": {
+   "typ": 80.0,
+   "cond": "minimum off time",
+   "src": "ds",
+   "loc": "p. 13 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "typ": 2500,
+   "cond": "FSEL high; 1250 kHz with FSEL low; PWM operation",
+   "src": "ds",
+   "loc": "p. 3 FSEL pin; p. 12 text",
+   "method": "text",
+   "note": "nominal: the on time is V_OUT/V_IN x 400 ns (800 ns); no tolerance in the data sheet"
+  },
+  "model_current_limit_A": {
+   "typ": 3.6,
+   "cond": "high side",
+   "src": "model",
+   "loc": "TPS62148_TRANS.LIB: V_U5_V2 U5_N16802246 0 3.6",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 3.6,
+   "cond": "low side",
+   "src": "model",
+   "loc": "TPS62148_TRANS.LIB: V_U5_V3 U5_N16783160 0 3.6",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 2.5,
+   "cond": "SS/TR source current",
+   "src": "model",
+   "loc": "TPS62148_TRANS.LIB: G_U11_ABMII1",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 0.8,
+   "cond": "0.1 V hysteresis",
+   "src": "model",
+   "loc": "TPS62148_TRANS.LIB: V_U4_V4 U4_N99602 0 0.8",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.9,
+   "cond": "2.6 V falling",
+   "src": "model",
+   "loc": "TPS62148_TRANS.LIB: V_U4_V8 U4_N100537 0 2.9",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_on = V_OUT/V_IN x 400 ns with FSEL high (2.5 MHz), x 800 ns with FSEL low (1.25 MHz)",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "text",
+   "check": "V_IN 12 V, V_OUT 3.3 V, FSEL high: t_on = 110 ns. Model: 4 pF x 800 kohm x V_OUT/8/V_IN = 400 ns x V_OUT/V_IN, 8 pF for FSEL low (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.7 V*(1 + R1/R2); R2 at most 400 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 setting the output voltage",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 371.4 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCK3",
+   "kind": "spice",
+   "note": "TPS62148 PSpice transient model, TPS62148_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
+ ],
+ "package": {
+  "name": "VQFN-11 (RGX0011A)",
+  "body_mm": [
+   3,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "AGND",
+   "5": "FB",
+   "6": "VOS",
+   "7": "PG",
+   "8": "EN",
+   "9": "SS/TR",
+   "10": "MODE",
+   "11": "FSEL"
+  },
+  "lands_mm": [
+   [
+    "1",
+    0,
+    -0.5,
+    2.4,
+    0.25
+   ],
+   [
+    "2",
+    0,
+    0.0,
+    2.4,
+    0.25
+   ],
+   [
+    "3",
+    0,
+    0.5,
+    2.4,
+    0.25
+   ],
+   [
+    "4",
+    -0.75,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "5",
+    -0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.75,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    0.25,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    -0.25,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    -0.75,
+    -1.4,
+    0.25,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 44 RGX0011A land pattern"
+ }
+}

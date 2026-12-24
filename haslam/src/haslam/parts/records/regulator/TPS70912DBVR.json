@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS70912DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS70912DBVR: 150 mA low-dropout regulator with enable and reverse current protection, 1.2 V fixed output, 2.7-30 V input, 1.3 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS709",
+ "variants": [
+  {
+   "mpn": "TPS70912DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS70918DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS70925DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS70930DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS70933DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS70950DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps709.pdf",
+   "revision": "SBVS186H - MARCH 2012 - REVISED JULY 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "79ca23bb0ca882fe1b126f13b7e416ff3e200b0108520e01554da85c473a3d67"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 30.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 32.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "load regulation and dropout test range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1079,
+   "max": 0.3597,
+   "cond": "VIN from VOUT + 1 V to 30 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3/10 mV; times 1/(29-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 133.4,
+   "max": 333.6,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/50 mV; times 1/.1499"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "typ": 0.32,
+   "max": 0.5,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 212.1,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 78.5,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.5,
+   "max": 47.0,
+   "cond": "the smallest and the largest value for stability",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.176,
+   "typ": 1.2,
+   "max": 1.224,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 1.3,
+   "max": 2.05,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 52.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     80.0
+    ],
+    [
+     100.0,
+     62.0
+    ],
+    [
+     1000.0,
+     52.0
+    ]
+   ],
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.3
+    ],
+    [
+     0.15,
+     350.0
+    ]
+   ],
+   "cond": "0: no load; 0.15: VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.101
+    ],
+    [
+     0.0009993,
+     13.24
+    ],
+    [
+     0.009999,
+     32.82
+    ],
+    [
+     0.05,
+     84.72
+    ],
+    [
+     0.1,
+     193.2
+    ],
+    [
+     0.15,
+     332.1
+    ]
+   ],
+   "cond": "TPS70912, 25 C ambient",
+   "src": "ds",
+   "loc": "p. 8 Fig. 6-16 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 1.3, figure 1.101; 0.15: table 350, figure 332.1. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives dropout for the 3.3, 5.0 and 6.5 V parts only; the 2.7 V minimum input sets the headroom of this one"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

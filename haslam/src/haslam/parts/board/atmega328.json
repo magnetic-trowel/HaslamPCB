@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega328",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^ATmega328",
+ "library": "atmega328.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+   "revision": "DS40002061B (2020)",
+   "retrieved": "2026-11-17",
+   "sha256": "b9b9d83cda56a95d999ea8d54fe5a540748ae9020e5e7ae19b913d384ba9320e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "operating voltage; speed 0-4 MHz @1.8-5.5 V, 0-10 MHz @2.7-5.5 V, 0-20 MHz @4.5-5.5 V",
+   "src": "ds",
+   "loc": "p. 2, Features"
+  },
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "ATmega328, Active 8 MHz, VCC = 5 V, 25 C (ATmega328P: 5.2 mA too)",
+   "src": "ds",
+   "loc": "p. 311, Table 29-7 ATmega328 DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "ATmega328 (non-P), Active 8 MHz, VCC = 5 V (ATmega328P: 9 mA, page 312)",
+   "src": "ds",
+   "loc": "p. 311, Table 29-7 ATmega328 DC characteristics"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating temperature rating in Absolute Maximum Ratings (-55 to +125 C); electrical tables apply -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 308, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "The board value is ambiguous between ATmega328 and ATmega328P (same datasheet); non-P values recorded, P values quoted in conditions. 20 MHz active current not tabulated. No thermal resistance in datasheet."
+ ]
+}

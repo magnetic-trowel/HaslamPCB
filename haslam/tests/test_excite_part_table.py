@@ -1,15 +1,16 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The part table's match patterns (parts.json): a model writes them from datasheets (tools/research/physics/
+"""The match patterns of the board records (haslam.parts.board): a model writes them from datasheets (tools/research/physics/
 build_part_table.py), and every board's parts are looked up in them, so each must name one part family and match
-in bounded time (haslam.excite.beliefs.match_problem). Checked over the committed table, whatever wrote it."""
+in bounded time (haslam.parts.library.match_problem). Checked over the committed records, whatever wrote it."""
 import importlib.util
 import json
 from pathlib import Path
 
 import pytest
 
-from haslam.excite.beliefs import best_match, match_problem, parts_table
+from haslam.excite.beliefs import best_match, lookup, match_problem, parts_table
+from haslam.parts import board, library
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -32,6 +33,66 @@ def test_part_family_matches_pass(pat):
     assert match_problem(pat) is None
 
 
+def test_every_board_record_is_valid_and_reaches_the_evaluator():
+    recs = board.records()
+    assert not {p.name: library.check(r, p) for p, r in recs.items() if library.check(r, p)}
+    assert [r["match"] for r in recs.values() if not board.facts(r)] == []
+    assert len(parts_table()) == len(recs)
+
+
+def test_facts_of_a_record():
+    ds = dict(cond="", src="ds", loc="p. 1")
+    rec = {"class": "controller", "params": {"clock_kHz": dict(ds, min=500, typ=570, max=640), "switch_high_side_mohm": dict(ds, typ=90),
+                                             "iout_max_A": dict(ds, max=3)}}
+    assert board.facts(rec) == {"f_sw_Hz": [5e5, 5.7e5, 6.4e5], "r_on_ohm": 0.09, "I_out_max_A": 3}
+    assert board.facts({"class": "mcu", "params": {"supply_A": dict(ds, typ=0.03), "supply_max_A": dict(ds, max=0.05)}}) == \
+        {"I_supply_A": [0.01, 0.03, 0.05]}
+    # a driver's "maximum" can be its load's current
+    assert board.facts({"class": "module", "params": {"supply_A": dict(ds, typ=0.03), "supply_max_A": dict(ds, max=5)}}) == \
+        {"I_supply_A": [0.01, 0.03, 0.09]}
+
+
+    # a switch current limit is no output current, and an absolute maximum is its upper value
+    rec = {"class": "controller", "params": {"current_limit_A": dict(ds, min=1.5, typ=1.8), "sw_abs_max_V": dict(ds, min=-0.3, max=30),
+                                             "switch_low_side_mohm": dict(ds, typ=80, max=150)}}
+    assert board.facts(rec) == {"I_sw_max_A": 1.5, "v_sw_max_V": 30, "r_on_ohm": [0.08, 0.08, 0.15]}
+    assert "I_sw_max_A" not in board.facts(dict(rec, summary="synchronous buck controller for external MOSFETs"))
+    # a clock set on the board: its range, and nothing when only the value at the data sheet's test resistor is known
+    at = dict(ds, min=450, typ=500, max=550, cond="RT 200 kohm")
+    assert board.facts({"class": "controller", "params": {"clock_kHz": at}}) == {}
+    assert board.facts({"class": "controller", "params": {"clock_kHz": at, "clock_range_kHz": dict(ds, min=100, max=2500)}}) == {"f_sw_Hz": [1e5, 2.5e6]}
+
+
+def test_a_full_part_number_gets_its_own_record_and_a_family_its_range():
+    f = lambda t: lookup(t)["f_sw_Hz"]
+    assert f("LMR51430XDDCR Package_TO_SOT_SMD:SOT-23-6")[:3] == (5e5, 4.5e5, 5.6e5)
+    assert f("LMR51430YFDDCR")[:3] == (1.1e6, 9.5e5, 1.25e6)
+    assert f("LMR51430")[1:3] == (4.5e5, 1.25e6)
+    assert f("LMR16006X")[1:3] == (5.95e5, 8.05e5) and f("LMR16006Y")[1:3] == (1.785e6, 2.415e6)
+    assert f("LMR16006")[1:3] == (5.95e5, 2.415e6)
+    many = f("LMR33620")
+    assert many[1:3] == (3.4e5, 2.4e6) and many[3].startswith("AMBIGUOUS (variant)") and "LMR33620CDDAR" in many[3]
+    assert lookup("TPS62130RGTT")["r_on_ohm"][:3] == (0.09, 0.09, 0.17)       # the small reel of TPS62130RGTR
+    assert lookup("TPS6213") == {}                                            # stops inside a number
+    assert lookup("AP3015")["I_sw_max_A"][0] == 0.3                           # not the AP3015A's 75 mA
+
+
+def test_corrected_records():
+    mt = lookup("MT3608 SOT-23-6")
+    assert mt["v_sw_max_V"][0] == 30 and mt["r_on_ohm"][:3] == (0.08, 0.08, 0.15) and "I_out_max_A" not in mt
+    assert lookup("MT3608L") == {}                                            # another data sheet
+    sy = lookup("SY8089")
+    assert sy["f_sw_Hz"][1:3] == (1e6, 1.8e6) and "AMBIGUOUS (variant)" in sy["f_sw_Hz"][3]
+    assert lookup("SY8089AAAC(SOT23-5)")["f_sw_Hz"][0] == 1e6
+    assert lookup("TPS63802DLAR")["f_sw_Hz"][1:3] == (1.4e6, 2.1e6)
+    assert lookup("SY7080")["I_sw_max_A"][0] == 1.5
+
+
+def test_board_and_full_records_agree_or_say_why():
+    from haslam.parts.__main__ import compare
+    assert compare() == []
+
+
 def _build():
     spec = importlib.util.spec_from_file_location("build_part_table", ROOT / "tools/research/physics/build_part_table.py")
     mod = importlib.util.module_from_spec(spec)
@@ -41,26 +102,43 @@ def _build():
 
 def _facts(match, part="TPS62130"):
     return {"identified": True, "kind": "switching_regulator", "part": part, "query": part, "match": match,
+            "manufacturer": "TI", "datasheet": {"url": "https://example.com/a.pdf", "revision": "A", "pdf": "pdf/a.pdf"},
             "values": {"f_sw_Hz": {"typ": 2.5e6, "verified": True, "page": 5}}}
 
 
 def test_build_part_table_refuses_a_broad_match_and_keeps_a_part_family(tmp_path, capsys):
     b = _build()
     for pat in (".*", "(?i).*", "(?i)^TPS|x", "(?i)^.?", "(("):     # refused: the values stay on the part number
-        assert b.entry(_facts(pat))["match"] == "TPS62130"
+        assert b.record(_facts(pat), "2026-01-01")["match"] == "TPS62130"
         assert "refused" in capsys.readouterr().err
-    assert b.entry(_facts(".*", part="TPS")) is None             # a part number too short to name one part
-    assert b.entry(_facts("(?i)^TPS62130(?!\\d)"))["match"] == "(?i)^TPS62130(?!\\d)"
-    assert b.entry(_facts("(?i)^TPS62130$"))["match"] == "(?i)^TPS62130\\b"
+    assert b.record(_facts(".*", part="TPS"), "2026-01-01") is None             # a part number too short to name one part
+    assert b.record(_facts("(?i)^TPS62130(?!\\d)"), "2026-01-01")["match"] == "(?i)^TPS62130(?!\\d)"
+    assert b.record(_facts("(?i)^TPS62130$"), "2026-01-01")["match"] == "(?i)^TPS62130\\b"
     # a whole run: a hostile facts file's numbers reach only its own part, the hand-written entry stays
     (tmp_path / "facts").mkdir()
     (tmp_path / "facts" / "bad.json").write_text(json.dumps(_facts(".*", "EVIL1")))
     (tmp_path / "facts" / "ok.json").write_text(json.dumps(_facts("(?i)^TPS62130")))
-    table = tmp_path / "parts.json"
-    table.write_text(json.dumps({"parts": [{"match": "MT3608", "data": {}}]}))
-    b.main([str(tmp_path), "--table", str(table)])
-    parts = json.loads(table.read_text())["parts"]
+    out = tmp_path / "board"
+    out.mkdir()
+    hand = {k: v for k, v in b.record(_facts("MT3608", "MT3608"), "2026-01-01").items() if k != "library"}
+    (out / "mt3608.json").write_text(json.dumps(hand))
+    b.main([str(tmp_path), "--out", str(out)])
+    parts = board.table(out)
     assert [e["match"] for e in parts] == ["MT3608", "EVIL1", "(?i)^TPS62130"]
     assert [best_match(parts, lambda e: e["match"], n, n)["match"] for n in ("MT3608", "TPS62130RGT")] == \
         ["MT3608", "(?i)^TPS62130"]
     assert best_match(parts, lambda e: e["match"], "LM2596S-5.0", "LM2596S-5.0") is None
+
+
+def test_add_only_leaves_existing_values(tmp_path):
+    b = _build()
+    out, facts = tmp_path / "board", tmp_path / "facts"
+    facts.mkdir()
+    f = _facts("(?i)^TPS62130")
+    (facts / "a.json").write_text(json.dumps(f))
+    b.main([str(tmp_path), "--out", str(out)])
+    f["values"] = {"f_sw_Hz": {"typ": 1e6, "verified": True, "page": 5}, "I_out_max_A": {"typ": 3, "verified": True, "page": 1}}
+    (facts / "a.json").write_text(json.dumps(f))
+    b.main([str(tmp_path), "--out", str(out), "--add-only", "f_sw_Hz,I_out_max_A"])
+    board.table.cache_clear()
+    assert board.table(out)[0]["data"] == {"f_sw_Hz": 2.5e6, "I_out_max_A": 3}

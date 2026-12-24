@@ -1,0 +1,590 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS74801RGWR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS74801RGWR: 1.5 A low-dropout regulator with separate bias supply, programmable soft start, enable and power good, adjustable output 0.8-3.3 V, 0.8-5.5 V input, VQFN-20 (RGW0020A).",
+ "family": "TPS748",
+ "variants": [
+  {
+   "mpn": "TPS74801DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS74801RGWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps74801.pdf",
+   "revision": "SBVS074N - JANUARY 2007 - REVISED JUNE 2024",
+   "retrieved": "2026-12-23",
+   "sha256": "d84ecc96353e5d17dfac2bf979be2aca15a87690e132e5bb39ee86dd8f29f596"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SBVM633",
+   "revision": "SBVM633 TPS74801_TRANS.lib",
+   "retrieved": "2026-12-23",
+   "sha256": "c193ad5220c1d5b626e99195b7d3dfae993efc3fdde2b4311a0ced9851453764",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "input; at least VOUT plus dropout",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vbias_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "BIAS; note 2, at least VOUT plus the bias dropout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VBIAS, EN, PG, SS, FB",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 3.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 0.796,
+   "typ": 0.8,
+   "max": 0.804,
+   "cond": "FB, 25 C; output within 1 % (new chip), 2 % (legacy chip) over line, load and temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.008,
+   "cond": "new chip, at an output of 0.8 V; 0.03 %/V for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.001/ %/V; times 8"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.72,
+   "cond": "50 mA to 1.5 A, at an output of 0.8 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.09/ %/A; times 8"
+  },
+  "bias_dropout_V": {
+   "typ": 1.31,
+   "max": 1.6,
+   "cond": "1.5 A, IN and BIAS together; 1.43 max for the new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "into BIAS; 1.2 mA max for the new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.85,
+   "max": 50.0,
+   "cond": "EN at 0.4 V or less; 2.75 max for the new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "output at 80 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "soft_start_current_uA": {
+   "typ": 0.53,
+   "cond": "out of SS, new chip; 440 nA for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.7,
+   "cond": "RGW, new chip; 35.6 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "RGW, case bottom, new chip; 31.0 at the top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 50.0,
+   "max": 165.0,
+   "cond": "IN to OUT, VBIAS 3.25 V above VOUT; new chip 100 max, legacy chip 60 typ",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "IN to OUT, 1.5 A, VIN 1.8 V, VOUT 1.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.0003625,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: psrr=3.625e-4",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 300.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: pole=300",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 300000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: zero=300k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 1.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: rout=1m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 2.0,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: ilim=2",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     60.0
+    ],
+    [
+     300000.0,
+     30.0
+    ]
+   ],
+   "cond": "1000: IN to OUT, 1.5 A, VIN 1.8 V, VOUT 1.5 V; 300000: as above",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current_model": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.001,
+     1.0
+    ],
+    [
+     0.1,
+     3.6
+    ],
+    [
+     0.2,
+     7.0
+    ],
+    [
+     0.3,
+     10.5
+    ],
+    [
+     0.4,
+     14.2
+    ],
+    [
+     0.5,
+     18.0
+    ],
+    [
+     0.6,
+     21.0
+    ],
+    [
+     0.7,
+     25.0
+    ],
+    [
+     0.8,
+     27.8
+    ],
+    [
+     0.9,
+     33.0
+    ],
+    [
+     1.0,
+     38.0
+    ],
+    [
+     1.2,
+     46.7
+    ],
+    [
+     1.5,
+     58.0
+    ]
+   ],
+   "cond": "dropout table of the model, constant outside it, typical",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: the DROP table",
+   "method": "model"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     68.81
+    ],
+    [
+     30.0,
+     68.77
+    ],
+    [
+     100.0,
+     68.36
+    ],
+    [
+     300.0,
+     65.81
+    ],
+    [
+     1000.0,
+     57.99
+    ],
+    [
+     2000.0,
+     52.24
+    ],
+    [
+     3000.0,
+     48.77
+    ],
+    [
+     5000.0,
+     44.37
+    ],
+    [
+     10000.0,
+     38.36
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "TPS74801_TRANS.lib: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.8 V, R2 at most 4.99 kohm",
+   "loc": "p. 23 table 7-1",
+   "check": "R1 3.57 kohm, R2 1.15 kohm: 0.8*(1 + 3.57/1.15) = 3.28 V (computed); the table has them for 3.3 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM633",
+   "kind": "spice",
+   "note": "TPS74801_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "IN carries the load current; BIAS supplies the error amplifier and must be 2.7 V or V_OUT plus the bias dropout, whichever is higher. The dropout here is IN to OUT with enough bias; quiescent_uA is drawn from BIAS.",
+  "The maker ships two chips under this number (the reel label tells which; M3 in the order code is the new one). Typical values are of the new chip; limits are the wider of the two unless the condition names the chip.",
+  "Dropout at 1.5 A: data sheet 50.0 typ / 165.0 max mV, maker's model 58 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 60.0 dB, maker's model 58.0 dB."
+ ],
+ "package": {
+  "name": "VQFN-20 (RGW0020A)",
+  "body_mm": [
+   5,
+   5,
+   1
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "NC",
+   "4": "NC",
+   "5": "IN",
+   "6": "IN",
+   "7": "IN",
+   "8": "IN",
+   "9": "PG",
+   "10": "BIAS",
+   "11": "EN",
+   "12": "GND",
+   "13": "NC",
+   "14": "NC",
+   "15": "SS",
+   "16": "FB",
+   "17": "NC",
+   "18": "OUT",
+   "19": "OUT",
+   "20": "OUT",
+   "21": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.325,
+    -1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "2",
+    -2.325,
+    -0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "3",
+    -2.325,
+    0.0,
+    0.75,
+    0.31
+   ],
+   [
+    "4",
+    -2.325,
+    0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "5",
+    -2.325,
+    1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "6",
+    -1.3,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "7",
+    -0.65,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "8",
+    0.0,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "9",
+    0.65,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "10",
+    1.3,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "11",
+    2.325,
+    1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "12",
+    2.325,
+    0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "13",
+    2.325,
+    -0.0,
+    0.75,
+    0.31
+   ],
+   [
+    "14",
+    2.325,
+    -0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "15",
+    2.325,
+    -1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "16",
+    1.3,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "17",
+    0.65,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "18",
+    -0.0,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "19",
+    -0.65,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "20",
+    -1.3,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.15,
+    3.15
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 RGW0020A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

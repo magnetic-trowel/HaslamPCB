@@ -1,0 +1,106 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25306RTER",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)BQ25306",
+ "library": "bq25306rter.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/pdf/SLUSDC7",
+   "revision": "SLUSDC7A (March 2020, revised November 2020)",
+   "retrieved": "2026-11-17",
+   "sha256": "da548264dfcf966fb1ecddcca88435d97e0828d4ecc64bb848c5fc1cf49a39cf"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 150,
+   "max": 150,
+   "cond": "Absolute maximum TJ; electrical characteristics specified to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 7, 8.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.8,
+   "cond": "JEDEC, RTE 16-pin",
+   "src": "ds",
+   "loc": "p. 8, 8.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 48.5,
+   "cond": "Junction-to-case (top); bottom is 7.9 C/W",
+   "src": "ds",
+   "loc": "p. 8, 8.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.0,
+   "cond": "RthetaJB, RTE 16-pin WQFN (psiJB is 19)",
+   "src": "ds",
+   "loc": "p. 8, 8.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 4.1,
+   "typ": 17,
+   "max": 17,
+   "cond": "VBUS operating range 4.1 to 17 V; abs max VBUS 28 V",
+   "src": "ds",
+   "loc": "p. 8, 8.3 Recommended Operating Conditions / 8.1"
+  },
+  "vout_V": {
+   "min": 3.4,
+   "max": 9.0,
+   "cond": "Charge voltage regulation range, programmed by FB resistor divider (VBATREG = 1.1 (1 + R1/R2)), VBUS=12 V",
+   "src": "ds",
+   "loc": "p. 9, 8.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 3.0,
+   "cond": "Up to 3 A fast charge current (features); ICHG programmed by resistor",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 0.17,
+   "max": 1.0,
+   "cond": "IQ_BAT_HIZ, VBAT=VSW=4.5 V, VBUS floating (battery-side leakage; max 1.0 uA)",
+   "src": "ds",
+   "loc": "p. 8, 8.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "PWM switching frequency, SW node",
+   "src": "ds",
+   "loc": "p. 10, 8.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "max": 82.0,
+   "cond": "RDSON_Q2 PMID to SW, VREGN=5 V",
+   "src": "ds",
+   "loc": "p. 9, 8.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "max": 72.0,
+   "cond": "RDSON_Q3 SW to GND, VREGN=5 V",
+   "src": "ds",
+   "loc": "p. 9, 8.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "typ": 20,
+   "max": 20,
+   "cond": "SW pin absolute max (min -2 V)",
+   "src": "ds",
+   "loc": "p. 7, 8.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Efficiency not stated in a table (only graphs, not read). Table column for RDSON rows shows typ/max only; min blank."
+ ]
+}

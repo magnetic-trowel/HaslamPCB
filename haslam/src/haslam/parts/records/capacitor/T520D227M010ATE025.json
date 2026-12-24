@@ -1,0 +1,3529 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "T520D227M010ATE025",
+ "manufacturer": "KEMET (YAGEO)",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "KEMET T520 KO-CAP polymer tantalum, 220 uF +-20 % 10 V, D case (7343-31), 25 mohm max ESR at 100 kHz, 3 A rms ripple; bulk output capacitor for 5 V and lower rails (9 V under KEMET derating). K-SIM impedance, ESR and element-value data at nine temperatures.",
+ "family": "KEMET T520 (KO-CAP, molded polymer tantalum, 105 C); same rating with ESR suffixes E018 (and T525/T530 125 C variants) in Table 1",
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/specsheet/T520D227M010ATE025",
+   "revision": "KEMET (YAGEO) part spec sheet T520D227M010ATE025, 4 pages, printed \"Generated 12/19/2026\"; pages 2-4 K-SIM plots",
+   "retrieved": "2026-12-19",
+   "sha256": "44f110511ebb9b4a23fbea798800e64e0880e9454a26576d5594de7a8b420b7e"
+  },
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/datasheet/T520B107M006ATE040",
+   "revision": "KEMET series datasheet \"KEMET Organic Capacitor (KO-CAP) T52X/T530 Polymer Electrolytic Capacitors\" T2076_T52X-530 (2026-12-03), 50 pages; fetched from the search.kemet.com datasheet link of T520B107M006ATE040 (same series PDF)",
+   "retrieved": "2026-12-19",
+   "sha256": "3e09ebf0eae98b94ae866603ddacfbbf74e45ce105d23728017f5bd46efd52ac"
+  },
+  {
+   "id": "ksim_pn",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/pn",
+   "revision": "K-SIM 3 part lookup (HTTP POST, JSON body partNumber=T520D227M010ATE025); returns capType Tantalum, dielectric TaPoly, 220 uF, 10 V, maxTemp 105 C, series T520",
+   "retrieved": "2026-12-19",
+   "sha256": "38fd3e5c38c1bef16d68ccf21b6dacbc8c13bcbe8e906ba64a22c5601db8659a"
+  },
+  {
+   "id": "ksim_z_m55C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient -55 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "4cb427a1f869f96b9b4664234a6b3c93bdbfb36fbfb90ce3fc2ac8dc71bf2c1b"
+  },
+  {
+   "id": "ksim_z_m40C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient -40 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "67e612033b547f5e24d756ca8a838bebcf00221c62a6bbb8fbe4a097588f8932"
+  },
+  {
+   "id": "ksim_z_m20C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient -20 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "01c00e0212fa3b0346a743196607c14b2ebd6f11357ad45ebecf764926e33007"
+  },
+  {
+   "id": "ksim_z_0C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 0 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "8c266bc1c5f21fe2fdd2e81827d82479a4a56a9fb35f0e926c76cbc4f1d352cd"
+  },
+  {
+   "id": "ksim_z_25C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 25 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "0519ad0aa1dd08015d3e18979eabffa768193dabac44752799d4e1191ba001dc"
+  },
+  {
+   "id": "ksim_z_45C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 45 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "2c69ba2dab6410a51993b5cdab8c8500c7119205aeecbd26ee80f638464a9ea7"
+  },
+  {
+   "id": "ksim_z_65C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 65 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "5549a7a5006a79ac17e1ab2e6ce7d9b66f1f8d238887df4f7b4e1ed67469f49f"
+  },
+  {
+   "id": "ksim_z_85C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 85 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "4007b02ec4138583413a78e63cc015958613b0d3aeb59f7d3f4d49ba5dc530b1"
+  },
+  {
+   "id": "ksim_z_105C",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 0 V, ambient 105 C, shunt path, 100 Hz-10 GHz, 401 log-spaced points); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "0f67485e363db99f5f7557ba8c5d2fa19dd321e1a1458f704d1bf526d6caa969"
+  },
+  {
+   "id": "ksim_z_dc5V",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 5 V, ambient 25 C); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "ec2067174275b177800f6f730e2a1b3005eb9232375b37d333c93482fe29aa81"
+  },
+  {
+   "id": "ksim_z_dc8V",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Imp,ESR\", bias 8 V, ambient 25 C); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "e511c5a9ad4c1c37331da6ea269632eda7939f4506bef0b128e1e5fa36ffbe5e"
+  },
+  {
+   "id": "ksim_spice",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Spice\" (SPICE model element values vs frequency), bias 0 V, ambient 25 C); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "8f0fab623c38292e81d9771d18d236613b2c61f58466f6d7db5d8dda445cc53a"
+  },
+  {
+   "id": "ksim_vbias",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"Vbias\" (capacitance change vs DC bias)); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "740c25ecdd42f84cdb8effc2a540f4f4c3b8eb7997e63043309d0c4ab7580d20"
+  },
+  {
+   "id": "ksim_tcc",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"TCC\" (capacitance change vs temperature)); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "25f20a318086d79749b25bedb2d7a50547e319f6d80decae3f7809ab52259bac"
+  },
+  {
+   "id": "ksim_ripple",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/plot",
+   "revision": "K-SIM 3 plot service JSON (HTTP POST; request body as built by the K-SIM web app, one part, chart \"MultFreq\" (temperature rise vs ripple current), bias 0 V, ambient 25 C, frequencies 10 k/50 k/100 k/500 k/1 M/5 M/10 MHz (app defaults)); K-SIM gives no model version or date",
+   "retrieved": "2026-12-19",
+   "sha256": "7ff94b71cbc794d2b9bb121faae5bb2ac8d5ac14b6cfe7d2e603dd85c6546d02"
+  },
+  {
+   "id": "jlc_C116743",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C116743",
+   "revision": "JLCPCB assembly parts search API response for keyword T520D, 2026-12-18 (listing C116743, brand KEMET, package CASE-D-7343-31(mm))",
+   "retrieved": "2026-12-18",
+   "sha256": "4e6a98919280b92bc26b6c70591de57563a9d84806b1e94795e652e6ff341944"
+  }
+ ],
+ "package": {
+  "name": "KEMET case D, EIA 7343-31, molded polymer tantalum chip",
+  "body_mm": [
+   7.3,
+   4.3,
+   2.8
+  ],
+  "pins": {
+   "1": "anode (+), polarity-band end",
+   "2": "cathode (-)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.12,
+    0,
+    2.37,
+    2.43
+   ],
+   [
+    2,
+    3.12,
+    0,
+    2.37,
+    2.43
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 Table 2 \"Land Dimensions/Courtyard\", case D 7343-31, Density Level B (median): W 2.43, L 2.37, S 3.87 mm; pad centres at +-(S/2 + L/2) = +-3.12 mm (computed); courtyard V1 9.12 x V2 5.1 mm. Body from the spec sheet p. 1. Pin numbering (1 = anode) is this record's convention, not KEMET's"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 176.0,
+   "typ": 220,
+   "max": 264.0,
+   "cond": "120 Hz, 25 C, M tolerance +-20 % (limits computed from the tolerance)",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Capacitance\", \"Tolerance\""
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "120 Hz, 25 C",
+   "src": "spec",
+   "loc": "p. 1 \"Tolerance 20%\""
+  },
+  "rated_V": {
+   "max": 10,
+   "cond": "rated DC voltage up to the rated temperature 105 C (peak DC operating voltage)",
+   "src": "spec",
+   "loc": "p. 1 \"Voltage DC 10 VDC (105C)\"; ds p. 7 Terms"
+  },
+  "category_V": {
+   "max": 10,
+   "cond": "category voltage at category temperature 105 C (105 C / 105 C class)",
+   "src": "ds",
+   "loc": "p. 7 Reliability Table 1, row 105 C (TR) / 105 C (TC)"
+  },
+  "recommended_application_V": {
+   "max": 9.0,
+   "cond": "KEMET derating category 3: recommended application voltage 90 % of rated from -55 to 105 C (9 V = 0.9 x 10 V, computed)",
+   "src": "ds",
+   "loc": "p. 32 \"Derating category 3\" graph (90 % line, read from the figure); category 3 from p. 25 Table 1 row T520D227M010ATE025",
+   "method": "computed"
+  },
+  "recommended_application_voltage_pct": {
+   "max": 90,
+   "cond": "% of rated voltage, -55 to 105 C, derating category 3",
+   "src": "ds",
+   "loc": "p. 32 \"Derating category 3\" graph",
+   "method": "digitized",
+   "uncertainty": "read from a graph with gridlines every 10 %; the line sits on the 90 % gridline"
+  },
+  "surge_V": {
+   "max": 13,
+   "cond": "peak surge voltage, -55 to 105 C, 1,000 cycles through 33 ohm (not for periodic charging)",
+   "src": "ds",
+   "loc": "p. 36 \"Surge Voltage\" table, 10 V row"
+  },
+  "reverse_voltage_25C_pct": {
+   "max": 15,
+   "cond": "permissible transient reverse voltage, % of rated, 25 C",
+   "src": "ds",
+   "loc": "p. 36 \"Reverse Voltage\" table"
+  },
+  "reverse_voltage_85C_pct": {
+   "max": 5,
+   "cond": "permissible transient reverse voltage, % of rated, 85 C",
+   "src": "ds",
+   "loc": "p. 36 \"Reverse Voltage\" table"
+  },
+  "reverse_voltage_105C_pct": {
+   "max": 3,
+   "cond": "permissible transient reverse voltage, % of rated, 105 C",
+   "src": "ds",
+   "loc": "p. 36 \"Reverse Voltage\" table"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "operating temperature",
+   "src": "spec",
+   "loc": "p. 1 \"Temperature Range -55/+105°C\""
+  },
+  "temperature_max_C": {
+   "max": 105,
+   "cond": "operating temperature (maximum operating temperature 105 C)",
+   "src": "spec",
+   "loc": "p. 1 \"Temperature Range\"; ds p. 25 Table 1 row T520D227M010ATE025"
+  },
+  "esr_100kHz_mohm": {
+   "max": 25,
+   "cond": "100 kHz, 25 C",
+   "src": "spec",
+   "loc": "p. 1 \"ESR 25 mOhms (100kHz 25C)\"; ds p. 25 Table 1 row T520D227M010ATE025"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "120 Hz, 25 C",
+   "src": "spec",
+   "loc": "p. 1 \"Dissipation Factor 10% 120Hz 25C\"; ds p. 25 Table 1 row T520D227M010ATE025"
+  },
+  "leakage_current_uA": {
+   "max": 220,
+   "cond": "DC leakage at rated voltage, 25 C, after 5 minutes",
+   "src": "spec",
+   "loc": "p. 1 \"Leakage Current 220 uA (5min 25°C)\"; ds p. 25 Table 1 row T520D227M010ATE025"
+  },
+  "ripple_current_100kHz_45C_A": {
+   "max": 3.0,
+   "cond": "maximum allowable rms ripple, 100 kHz, ambient up to 45 C",
+   "src": "spec",
+   "loc": "p. 1 \"Ripple Current\"; ds p. 25 Table 1 row T520D227M010ATE025; check: sqrt(Pmax/ESRmax) = sqrt(0.225 W/0.025 ohm) = 3 A (ds p. 34-35)"
+  },
+  "ripple_current_100kHz_85C_A": {
+   "max": 2.1,
+   "cond": "maximum allowable rms ripple, 100 kHz, 45 C < T <= 85 C (0.7 x the 45 C value)",
+   "src": "spec",
+   "loc": "p. 1 \"Ripple Current\" 85C; ds p. 34 multiplier 0.7"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 0.75,
+   "cond": "maximum allowable rms ripple, 100 kHz, 85 C < T <= 105 C (0.25 x the 45 C value)",
+   "src": "spec",
+   "loc": "p. 1 \"Ripple Current\" 105C; ds p. 34 multiplier 0.25"
+  },
+  "power_dissipation_max_W": {
+   "max": 0.225,
+   "cond": "case D (7343-31), T520, at 45 C with +30 C rise; I(max) = sqrt(Pmax/ESR)",
+   "src": "ds",
+   "loc": "p. 35 \"Maximum Power Dissipation (Pmax) mWatts at 45°C with +30°C Rise\" table"
+  },
+  "endurance_s": {
+   "min": 7200000.0,
+   "cond": "2,000 h at 105 C and 1.0 x rated voltage; after test dC/C within -20/+10 %, DCL within 1.25 x initial limit, ESR within 2 x initial limit, DF within initial limit",
+   "src": "ds",
+   "loc": "p. 5 Qualification \"Endurance\"; spec p. 1 \"Life 2000 Hrs (105C)\""
+  },
+  "failure_rate_pct": {
+   "typ": 0.5,
+   "cond": "average failure rate per 1,000 hours at category voltage and category temperature",
+   "src": "ds",
+   "loc": "p. 7 Reliability"
+  },
+  "leakage_current_105C_uA": {
+   "max": 2200,
+   "cond": "DC leakage at +85 C and +105 C in the temperature-stability test: 10 x initial limit (10 x 220 uA, computed)",
+   "src": "ds",
+   "loc": "p. 6 \"Temperature Stability\", DCL row",
+   "method": "computed"
+  },
+  "msl_count": {
+   "typ": 3,
+   "cond": "moisture sensitivity level, reflow <= 260 C",
+   "src": "ds",
+   "loc": "p. 25 Table 1 row T520D227M010ATE025 \"MSL\""
+  },
+  "mass_g": {
+   "typ": 0.43483,
+   "cond": "typical component weight 434.83 mg",
+   "src": "spec",
+   "loc": "p. 1 \"Typical Component Weight\""
+  },
+  "capacitance_change_m55C_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "temperature stability test, -55 C, relative to initial 25 C value",
+   "src": "ds",
+   "loc": "p. 6 \"Temperature Stability\" dC/C row"
+  },
+  "capacitance_change_85C_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "temperature stability test, +85 C",
+   "src": "ds",
+   "loc": "p. 6 \"Temperature Stability\" dC/C row"
+  },
+  "capacitance_change_105C_pct": {
+   "min": -30,
+   "max": 30,
+   "cond": "temperature stability test, +105/125 C",
+   "src": "ds",
+   "loc": "p. 6 \"Temperature Stability\" dC/C row"
+  },
+  "esr_100kHz_model_mohm": {
+   "typ": 18.35,
+   "cond": "100 kHz, 25 C, small signal, any DC bias (K-SIM ESR does not depend on bias for this part)",
+   "src": "ksim_z_25C",
+   "loc": "ESR curve, log-log interpolation between grid points",
+   "method": "vendor-data"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 18.09,
+   "cond": "500 kHz, 25 C, small signal, any DC bias",
+   "src": "ksim_z_25C",
+   "loc": "ESR curve, log-log interpolation between grid points",
+   "method": "vendor-data"
+  },
+  "esr_1MHz_mohm": {
+   "typ": 17.5,
+   "cond": "1 MHz, 25 C, small signal",
+   "src": "ksim_z_25C",
+   "loc": "ESR curve, log-log interpolation between grid points",
+   "method": "vendor-data"
+  },
+  "esl_nH": {
+   "typ": 1.466,
+   "cond": "Im(Z)/(2 pi f) at 10 MHz, 25 C, component only (K-SIM trace R and L inputs 0)",
+   "src": "ksim_spice",
+   "loc": "numpy nodal analysis of all \"Spice\" chart elements at the 10 MHz grid point; equals sqrt(|Z|^2-ESR^2)/(2 pi f) of the Imp,ESR curve",
+   "method": "model"
+  },
+  "esl_100MHz_nH": {
+   "typ": 1.5,
+   "cond": "Im(Z)/(2 pi f) at 100 MHz, 25 C, component only",
+   "src": "ksim_spice",
+   "loc": "numpy nodal analysis of the \"Spice\" chart elements at the 100 MHz grid point",
+   "method": "model"
+  },
+  "srf_model_MHz": {
+   "typ": 0.631,
+   "cond": "frequency of minimum |Z| (18.09 mohm), 25 C, any bias",
+   "src": "ksim_z_25C",
+   "loc": "argmin of the 401-point Impedance curve",
+   "method": "vendor-data"
+  },
+  "ripple_current_20K_100kHz_A": {
+   "typ": 3.501,
+   "cond": "100kHz sine, 25 C ambient, current for a 20 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 100kHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  },
+  "ripple_current_30K_100kHz_A": {
+   "typ": 4.287,
+   "cond": "100kHz sine, 25 C ambient, current for a 30 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 100kHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  },
+  "ripple_current_20K_500kHz_A": {
+   "typ": 3.526,
+   "cond": "500kHz sine, 25 C ambient, current for a 20 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 500kHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  },
+  "ripple_current_30K_500kHz_A": {
+   "typ": 4.317,
+   "cond": "500kHz sine, 25 C ambient, current for a 30 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 500kHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  },
+  "ripple_current_20K_1MHz_A": {
+   "typ": 3.585,
+   "cond": "1MHz sine, 25 C ambient, current for a 20 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 1MHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  },
+  "ripple_current_30K_1MHz_A": {
+   "typ": 4.39,
+   "cond": "1MHz sine, 25 C ambient, current for a 30 K rise (K-SIM thermal model; not a rating)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" 1MHz series, linear interpolation in rise",
+   "method": "vendor-data"
+  }
+ },
+ "curves": {
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     100.0,
+     153.8
+    ],
+    [
+     120.226,
+     130.7
+    ],
+    [
+     144.544,
+     111.6
+    ],
+    [
+     173.78,
+     95.78
+    ],
+    [
+     208.93,
+     82.62
+    ],
+    [
+     251.189,
+     71.69
+    ],
+    [
+     301.995,
+     62.6
+    ],
+    [
+     363.078,
+     55.06
+    ],
+    [
+     436.516,
+     48.78
+    ],
+    [
+     524.807,
+     43.57
+    ],
+    [
+     630.957,
+     39.24
+    ],
+    [
+     758.578,
+     35.64
+    ],
+    [
+     912.011,
+     32.64
+    ],
+    [
+     1096.48,
+     30.15
+    ],
+    [
+     1318.26,
+     28.08
+    ],
+    [
+     1584.89,
+     26.36
+    ],
+    [
+     1905.46,
+     24.93
+    ],
+    [
+     2290.87,
+     23.74
+    ],
+    [
+     2754.23,
+     22.75
+    ],
+    [
+     3311.31,
+     21.93
+    ],
+    [
+     3981.07,
+     21.25
+    ],
+    [
+     4786.3,
+     20.68
+    ],
+    [
+     5754.4,
+     20.21
+    ],
+    [
+     6918.31,
+     19.83
+    ],
+    [
+     8317.64,
+     19.5
+    ],
+    [
+     10000.0,
+     19.24
+    ],
+    [
+     12022.6,
+     19.02
+    ],
+    [
+     14454.4,
+     18.84
+    ],
+    [
+     17378.0,
+     18.7
+    ],
+    [
+     20893.0,
+     18.58
+    ],
+    [
+     25118.9,
+     18.49
+    ],
+    [
+     30199.5,
+     18.42
+    ],
+    [
+     36307.8,
+     18.37
+    ],
+    [
+     43651.6,
+     18.34
+    ],
+    [
+     52480.7,
+     18.32
+    ],
+    [
+     63095.8,
+     18.31
+    ],
+    [
+     75857.8,
+     18.32
+    ],
+    [
+     91201.1,
+     18.33
+    ],
+    [
+     109648.0,
+     18.36
+    ],
+    [
+     131826.0,
+     18.39
+    ],
+    [
+     158489.0,
+     18.42
+    ],
+    [
+     190546.0,
+     18.44
+    ],
+    [
+     229087.0,
+     18.45
+    ],
+    [
+     275423.0,
+     18.44
+    ],
+    [
+     331131.0,
+     18.39
+    ],
+    [
+     398107.0,
+     18.28
+    ],
+    [
+     478630.0,
+     18.13
+    ],
+    [
+     575440.0,
+     17.95
+    ],
+    [
+     691831.0,
+     17.75
+    ],
+    [
+     831764.0,
+     17.59
+    ],
+    [
+     1000000.0,
+     17.5
+    ],
+    [
+     1202260.0,
+     17.49
+    ],
+    [
+     1445440.0,
+     17.58
+    ],
+    [
+     1737800.0,
+     17.78
+    ],
+    [
+     2089300.0,
+     18.09
+    ],
+    [
+     2511890.0,
+     18.55
+    ],
+    [
+     3019950.0,
+     19.17
+    ],
+    [
+     3630780.0,
+     19.99
+    ],
+    [
+     4365160.0,
+     21.05
+    ],
+    [
+     5248070.0,
+     22.4
+    ],
+    [
+     6309580.0,
+     24.13
+    ],
+    [
+     7585780.0,
+     26.33
+    ],
+    [
+     9120110.0,
+     29.12
+    ],
+    [
+     10964800.0,
+     32.6
+    ],
+    [
+     13182600.0,
+     36.87
+    ],
+    [
+     15848900.0,
+     42.07
+    ],
+    [
+     19054600.0,
+     48.37
+    ],
+    [
+     22908700.0,
+     55.97
+    ],
+    [
+     27542300.0,
+     65.12
+    ],
+    [
+     33113100.0,
+     76.12
+    ],
+    [
+     39810700.0,
+     89.36
+    ],
+    [
+     47863000.0,
+     105.3
+    ],
+    [
+     57544000.0,
+     124.4
+    ],
+    [
+     69183100.0,
+     147.5
+    ],
+    [
+     83176400.0,
+     175.1
+    ],
+    [
+     100000000.0,
+     208.4
+    ],
+    [
+     120226000.0,
+     248.4
+    ],
+    [
+     144544000.0,
+     296.5
+    ],
+    [
+     173780000.0,
+     354.3
+    ],
+    [
+     208929000.0,
+     423.8
+    ],
+    [
+     251188000.0,
+     507.4
+    ],
+    [
+     301995000.0,
+     607.9
+    ],
+    [
+     363078000.0,
+     728.7
+    ],
+    [
+     436516000.0,
+     873.9
+    ],
+    [
+     524808000.0,
+     1049.0
+    ],
+    [
+     630958000.0,
+     1258.0
+    ],
+    [
+     758578000.0,
+     1511.0
+    ],
+    [
+     912011000.0,
+     1814.0
+    ],
+    [
+     1096480000.0,
+     2179.0
+    ],
+    [
+     1318260000.0,
+     2618.0
+    ],
+    [
+     1584890000.0,
+     3145.0
+    ],
+    [
+     1905460000.0,
+     3779.0
+    ],
+    [
+     2290870000.0,
+     4541.0
+    ],
+    [
+     2754230000.0,
+     5457.0
+    ],
+    [
+     3311310000.0,
+     6559.0
+    ],
+    [
+     3981080000.0,
+     7883.0
+    ],
+    [
+     4786300000.0,
+     9475.0
+    ],
+    [
+     5754400000.0,
+     11390.0
+    ],
+    [
+     6918310000.0,
+     13690.0
+    ],
+    [
+     8317640000.0,
+     16460.0
+    ],
+    [
+     10000000000.0,
+     19780.0
+    ]
+   ],
+   "cond": "25 C, small signal, any DC bias 0-8 V (curves at those biases are identical), shunt path, component only (K-SIM trace R and L inputs 0)",
+   "src": "ksim_z_25C",
+   "loc": "K-SIM \"Imp,ESR\" chart, ESR series, every 4th of 401 points",
+   "method": "vendor-data",
+   "note": "the K-SIM \"Spice\" element values reproduce this curve within 0.00128 % (numpy nodal analysis)"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     100.0,
+     7236.0
+    ],
+    [
+     120.226,
+     6019.0
+    ],
+    [
+     144.544,
+     5006.0
+    ],
+    [
+     173.78,
+     4164.0
+    ],
+    [
+     208.93,
+     3464.0
+    ],
+    [
+     251.189,
+     2881.0
+    ],
+    [
+     301.995,
+     2396.0
+    ],
+    [
+     363.078,
+     1993.0
+    ],
+    [
+     436.516,
+     1658.0
+    ],
+    [
+     524.807,
+     1379.0
+    ],
+    [
+     630.957,
+     1147.0
+    ],
+    [
+     758.578,
+     954.4
+    ],
+    [
+     912.011,
+     793.9
+    ],
+    [
+     1096.48,
+     660.5
+    ],
+    [
+     1318.26,
+     549.5
+    ],
+    [
+     1584.89,
+     457.2
+    ],
+    [
+     1905.46,
+     380.5
+    ],
+    [
+     2290.87,
+     316.7
+    ],
+    [
+     2754.23,
+     263.6
+    ],
+    [
+     3311.31,
+     219.6
+    ],
+    [
+     3981.07,
+     182.9
+    ],
+    [
+     4786.3,
+     152.5
+    ],
+    [
+     5754.4,
+     127.3
+    ],
+    [
+     6918.31,
+     106.4
+    ],
+    [
+     8317.64,
+     89.1
+    ],
+    [
+     10000.0,
+     74.81
+    ],
+    [
+     12022.6,
+     63.05
+    ],
+    [
+     14454.4,
+     53.41
+    ],
+    [
+     17378.0,
+     45.55
+    ],
+    [
+     20893.0,
+     39.2
+    ],
+    [
+     25118.9,
+     34.11
+    ],
+    [
+     30199.5,
+     30.09
+    ],
+    [
+     36307.8,
+     26.96
+    ],
+    [
+     43651.6,
+     24.56
+    ],
+    [
+     52480.7,
+     22.75
+    ],
+    [
+     63095.8,
+     21.42
+    ],
+    [
+     75857.8,
+     20.46
+    ],
+    [
+     91201.1,
+     19.78
+    ],
+    [
+     109648.0,
+     19.31
+    ],
+    [
+     131826.0,
+     18.99
+    ],
+    [
+     158489.0,
+     18.79
+    ],
+    [
+     190546.0,
+     18.65
+    ],
+    [
+     229087.0,
+     18.55
+    ],
+    [
+     275423.0,
+     18.47
+    ],
+    [
+     331131.0,
+     18.39
+    ],
+    [
+     398107.0,
+     18.29
+    ],
+    [
+     478630.0,
+     18.19
+    ],
+    [
+     575440.0,
+     18.11
+    ],
+    [
+     691831.0,
+     18.11
+    ],
+    [
+     831764.0,
+     18.29
+    ],
+    [
+     1000000.0,
+     18.75
+    ],
+    [
+     1202260.0,
+     19.55
+    ],
+    [
+     1445440.0,
+     20.79
+    ],
+    [
+     1737800.0,
+     22.53
+    ],
+    [
+     2089300.0,
+     24.86
+    ],
+    [
+     2511890.0,
+     27.89
+    ],
+    [
+     3019950.0,
+     31.7
+    ],
+    [
+     3630780.0,
+     36.56
+    ],
+    [
+     4365160.0,
+     43.17
+    ],
+    [
+     5248070.0,
+     51.37
+    ],
+    [
+     6309580.0,
+     61.43
+    ],
+    [
+     7585780.0,
+     73.7
+    ],
+    [
+     9120110.0,
+     88.56
+    ],
+    [
+     10964800.0,
+     106.5
+    ],
+    [
+     13182600.0,
+     128.0
+    ],
+    [
+     15848900.0,
+     153.8
+    ],
+    [
+     19054600.0,
+     184.9
+    ],
+    [
+     22908700.0,
+     222.1
+    ],
+    [
+     27542300.0,
+     266.8
+    ],
+    [
+     33113100.0,
+     320.6
+    ],
+    [
+     39810700.0,
+     385.2
+    ],
+    [
+     47863000.0,
+     462.8
+    ],
+    [
+     57544000.0,
+     556.1
+    ],
+    [
+     69183100.0,
+     668.2
+    ],
+    [
+     83176400.0,
+     803.0
+    ],
+    [
+     100000000.0,
+     965.0
+    ],
+    [
+     120226000.0,
+     1160.0
+    ],
+    [
+     144544000.0,
+     1394.0
+    ],
+    [
+     173780000.0,
+     1676.0
+    ],
+    [
+     208929000.0,
+     2014.0
+    ],
+    [
+     251188000.0,
+     2421.0
+    ],
+    [
+     301995000.0,
+     2910.0
+    ],
+    [
+     363078000.0,
+     3499.0
+    ],
+    [
+     436516000.0,
+     4206.0
+    ],
+    [
+     524808000.0,
+     5056.0
+    ],
+    [
+     630958000.0,
+     6078.0
+    ],
+    [
+     758578000.0,
+     7307.0
+    ],
+    [
+     912011000.0,
+     8785.0
+    ],
+    [
+     1096480000.0,
+     10560.0
+    ],
+    [
+     1318260000.0,
+     12700.0
+    ],
+    [
+     1584890000.0,
+     15260.0
+    ],
+    [
+     1905460000.0,
+     18350.0
+    ],
+    [
+     2290870000.0,
+     22060.0
+    ],
+    [
+     2754230000.0,
+     26530.0
+    ],
+    [
+     3311310000.0,
+     31890.0
+    ],
+    [
+     3981080000.0,
+     38340.0
+    ],
+    [
+     4786300000.0,
+     46090.0
+    ],
+    [
+     5754400000.0,
+     55420.0
+    ],
+    [
+     6918310000.0,
+     66630.0
+    ],
+    [
+     8317640000.0,
+     80100.0
+    ],
+    [
+     10000000000.0,
+     96300.0
+    ]
+   ],
+   "cond": "25 C, small signal, any DC bias 0-8 V (curves at those biases are identical), shunt path, component only (K-SIM trace R and L inputs 0)",
+   "src": "ksim_z_25C",
+   "loc": "K-SIM \"Imp,ESR\" chart, Impedance series, every 4th of 401 points",
+   "method": "vendor-data",
+   "note": "the K-SIM \"Spice\" element values reproduce this curve within 7.15e-05 % (numpy nodal analysis)"
+  },
+  "esr_vs_frequency_m55C": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     100.0,
+     387.7
+    ],
+    [
+     120.226,
+     328.5
+    ],
+    [
+     144.544,
+     279.3
+    ],
+    [
+     173.78,
+     238.5
+    ],
+    [
+     208.93,
+     204.5
+    ],
+    [
+     251.189,
+     176.2
+    ],
+    [
+     301.995,
+     152.7
+    ],
+    [
+     363.078,
+     133.2
+    ],
+    [
+     436.516,
+     116.9
+    ],
+    [
+     524.807,
+     103.4
+    ],
+    [
+     630.957,
+     92.17
+    ],
+    [
+     758.578,
+     82.83
+    ],
+    [
+     912.011,
+     75.05
+    ],
+    [
+     1096.48,
+     68.59
+    ],
+    [
+     1318.26,
+     63.22
+    ],
+    [
+     1584.89,
+     58.75
+    ],
+    [
+     1905.46,
+     55.03
+    ],
+    [
+     2290.87,
+     51.94
+    ],
+    [
+     2754.23,
+     49.38
+    ],
+    [
+     3311.31,
+     47.24
+    ],
+    [
+     3981.07,
+     45.47
+    ],
+    [
+     4786.3,
+     44.0
+    ],
+    [
+     5754.4,
+     42.78
+    ],
+    [
+     6918.31,
+     41.76
+    ],
+    [
+     8317.64,
+     40.93
+    ],
+    [
+     10000.0,
+     40.23
+    ],
+    [
+     12022.6,
+     39.66
+    ],
+    [
+     14454.4,
+     39.19
+    ],
+    [
+     17378.0,
+     38.81
+    ],
+    [
+     20893.0,
+     38.49
+    ],
+    [
+     25118.9,
+     38.23
+    ],
+    [
+     30199.5,
+     38.02
+    ],
+    [
+     36307.8,
+     37.85
+    ],
+    [
+     43651.6,
+     37.7
+    ],
+    [
+     52480.7,
+     37.56
+    ],
+    [
+     63095.8,
+     37.42
+    ],
+    [
+     75857.8,
+     37.26
+    ],
+    [
+     91201.1,
+     37.06
+    ],
+    [
+     109648.0,
+     36.79
+    ],
+    [
+     131826.0,
+     36.43
+    ],
+    [
+     158489.0,
+     35.94
+    ],
+    [
+     190546.0,
+     35.32
+    ],
+    [
+     229087.0,
+     34.58
+    ],
+    [
+     275423.0,
+     33.76
+    ],
+    [
+     331131.0,
+     32.91
+    ],
+    [
+     398107.0,
+     32.13
+    ],
+    [
+     478630.0,
+     31.46
+    ],
+    [
+     575440.0,
+     30.94
+    ],
+    [
+     691831.0,
+     30.58
+    ],
+    [
+     831764.0,
+     30.4
+    ],
+    [
+     1000000.0,
+     30.39
+    ],
+    [
+     1202260.0,
+     30.6
+    ],
+    [
+     1445440.0,
+     31.03
+    ],
+    [
+     1737800.0,
+     31.74
+    ],
+    [
+     2089300.0,
+     32.78
+    ],
+    [
+     2511890.0,
+     34.19
+    ],
+    [
+     3019950.0,
+     36.07
+    ],
+    [
+     3630780.0,
+     38.52
+    ],
+    [
+     4365160.0,
+     41.7
+    ],
+    [
+     5248070.0,
+     45.77
+    ],
+    [
+     6309580.0,
+     50.89
+    ],
+    [
+     7585780.0,
+     57.22
+    ],
+    [
+     9120110.0,
+     64.96
+    ],
+    [
+     10964800.0,
+     74.35
+    ],
+    [
+     13182600.0,
+     85.7
+    ],
+    [
+     15848900.0,
+     99.37
+    ],
+    [
+     19054600.0,
+     115.8
+    ],
+    [
+     22908700.0,
+     135.6
+    ],
+    [
+     27542300.0,
+     159.4
+    ],
+    [
+     33113100.0,
+     188.1
+    ],
+    [
+     39810700.0,
+     222.5
+    ],
+    [
+     47863000.0,
+     263.9
+    ],
+    [
+     57544000.0,
+     313.6
+    ],
+    [
+     69183100.0,
+     373.5
+    ],
+    [
+     83176400.0,
+     445.4
+    ],
+    [
+     100000000.0,
+     531.9
+    ],
+    [
+     120226000.0,
+     635.8
+    ],
+    [
+     144544000.0,
+     760.8
+    ],
+    [
+     173780000.0,
+     911.1
+    ],
+    [
+     208929000.0,
+     1092.0
+    ],
+    [
+     251188000.0,
+     1309.0
+    ],
+    [
+     301995000.0,
+     1570.0
+    ],
+    [
+     363078000.0,
+     1884.0
+    ],
+    [
+     436516000.0,
+     2262.0
+    ],
+    [
+     524808000.0,
+     2715.0
+    ],
+    [
+     630958000.0,
+     3261.0
+    ],
+    [
+     758578000.0,
+     3917.0
+    ],
+    [
+     912011000.0,
+     4706.0
+    ],
+    [
+     1096480000.0,
+     5654.0
+    ],
+    [
+     1318260000.0,
+     6794.0
+    ],
+    [
+     1584890000.0,
+     8164.0
+    ],
+    [
+     1905460000.0,
+     9811.0
+    ],
+    [
+     2290870000.0,
+     11790.0
+    ],
+    [
+     2754230000.0,
+     14170.0
+    ],
+    [
+     3311310000.0,
+     17040.0
+    ],
+    [
+     3981080000.0,
+     20480.0
+    ],
+    [
+     4786300000.0,
+     24610.0
+    ],
+    [
+     5754400000.0,
+     29590.0
+    ],
+    [
+     6918310000.0,
+     35560.0
+    ],
+    [
+     8317640000.0,
+     42750.0
+    ],
+    [
+     10000000000.0,
+     51390.0
+    ]
+   ],
+   "cond": "-55 C ambient, small signal, shunt path, component only",
+   "src": "ksim_z_m55C",
+   "loc": "K-SIM \"Imp,ESR\" chart, ESR series, every 4th of 401 points",
+   "method": "vendor-data"
+  },
+  "impedance_vs_frequency_m55C": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     100.0,
+     7960.0
+    ],
+    [
+     120.226,
+     6621.0
+    ],
+    [
+     144.544,
+     5507.0
+    ],
+    [
+     173.78,
+     4581.0
+    ],
+    [
+     208.93,
+     3811.0
+    ],
+    [
+     251.189,
+     3170.0
+    ],
+    [
+     301.995,
+     2637.0
+    ],
+    [
+     363.078,
+     2194.0
+    ],
+    [
+     436.516,
+     1825.0
+    ],
+    [
+     524.807,
+     1519.0
+    ],
+    [
+     630.957,
+     1263.0
+    ],
+    [
+     758.578,
+     1051.0
+    ],
+    [
+     912.011,
+     875.1
+    ],
+    [
+     1096.48,
+     728.4
+    ],
+    [
+     1318.26,
+     606.5
+    ],
+    [
+     1584.89,
+     505.2
+    ],
+    [
+     1905.46,
+     421.0
+    ],
+    [
+     2290.87,
+     351.1
+    ],
+    [
+     2754.23,
+     293.0
+    ],
+    [
+     3311.31,
+     244.9
+    ],
+    [
+     3981.07,
+     205.0
+    ],
+    [
+     4786.3,
+     172.0
+    ],
+    [
+     5754.4,
+     144.9
+    ],
+    [
+     6918.31,
+     122.5
+    ],
+    [
+     8317.64,
+     104.3
+    ],
+    [
+     10000.0,
+     89.43
+    ],
+    [
+     12022.6,
+     77.47
+    ],
+    [
+     14454.4,
+     67.94
+    ],
+    [
+     17378.0,
+     60.43
+    ],
+    [
+     20893.0,
+     54.6
+    ],
+    [
+     25118.9,
+     50.14
+    ],
+    [
+     30199.5,
+     46.78
+    ],
+    [
+     36307.8,
+     44.29
+    ],
+    [
+     43651.6,
+     42.45
+    ],
+    [
+     52480.7,
+     41.11
+    ],
+    [
+     63095.8,
+     40.11
+    ],
+    [
+     75857.8,
+     39.35
+    ],
+    [
+     91201.1,
+     38.73
+    ],
+    [
+     109648.0,
+     38.17
+    ],
+    [
+     131826.0,
+     37.61
+    ],
+    [
+     158489.0,
+     36.99
+    ],
+    [
+     190546.0,
+     36.26
+    ],
+    [
+     229087.0,
+     35.41
+    ],
+    [
+     275423.0,
+     34.46
+    ],
+    [
+     331131.0,
+     33.47
+    ],
+    [
+     398107.0,
+     32.51
+    ],
+    [
+     478630.0,
+     31.67
+    ],
+    [
+     575440.0,
+     31.01
+    ],
+    [
+     691831.0,
+     30.59
+    ],
+    [
+     831764.0,
+     30.44
+    ],
+    [
+     1000000.0,
+     30.62
+    ],
+    [
+     1202260.0,
+     31.2
+    ],
+    [
+     1445440.0,
+     32.29
+    ],
+    [
+     1737800.0,
+     34.0
+    ],
+    [
+     2089300.0,
+     36.45
+    ],
+    [
+     2511890.0,
+     39.79
+    ],
+    [
+     3019950.0,
+     44.19
+    ],
+    [
+     3630780.0,
+     49.83
+    ],
+    [
+     4365160.0,
+     56.91
+    ],
+    [
+     5248070.0,
+     65.61
+    ],
+    [
+     6309580.0,
+     76.13
+    ],
+    [
+     7585780.0,
+     89.12
+    ],
+    [
+     9120110.0,
+     105.6
+    ],
+    [
+     10964800.0,
+     125.5
+    ],
+    [
+     13182600.0,
+     149.4
+    ],
+    [
+     15848900.0,
+     178.1
+    ],
+    [
+     19054600.0,
+     212.6
+    ],
+    [
+     22908700.0,
+     254.1
+    ],
+    [
+     27542300.0,
+     303.9
+    ],
+    [
+     33113100.0,
+     363.7
+    ],
+    [
+     39810700.0,
+     435.7
+    ],
+    [
+     47863000.0,
+     522.2
+    ],
+    [
+     57544000.0,
+     626.1
+    ],
+    [
+     69183100.0,
+     751.1
+    ],
+    [
+     83176400.0,
+     901.4
+    ],
+    [
+     100000000.0,
+     1082.0
+    ],
+    [
+     120226000.0,
+     1299.0
+    ],
+    [
+     144544000.0,
+     1560.0
+    ],
+    [
+     173780000.0,
+     1874.0
+    ],
+    [
+     208929000.0,
+     2251.0
+    ],
+    [
+     251188000.0,
+     2705.0
+    ],
+    [
+     301995000.0,
+     3251.0
+    ],
+    [
+     363078000.0,
+     3906.0
+    ],
+    [
+     436516000.0,
+     4695.0
+    ],
+    [
+     524808000.0,
+     5643.0
+    ],
+    [
+     630958000.0,
+     6782.0
+    ],
+    [
+     758578000.0,
+     8152.0
+    ],
+    [
+     912011000.0,
+     9799.0
+    ],
+    [
+     1096480000.0,
+     11780.0
+    ],
+    [
+     1318260000.0,
+     14160.0
+    ],
+    [
+     1584890000.0,
+     17020.0
+    ],
+    [
+     1905460000.0,
+     20460.0
+    ],
+    [
+     2290870000.0,
+     24600.0
+    ],
+    [
+     2754230000.0,
+     29580.0
+    ],
+    [
+     3311310000.0,
+     35560.0
+    ],
+    [
+     3981080000.0,
+     42740.0
+    ],
+    [
+     4786300000.0,
+     51390.0
+    ],
+    [
+     5754400000.0,
+     61780.0
+    ],
+    [
+     6918310000.0,
+     74270.0
+    ],
+    [
+     8317640000.0,
+     89290.0
+    ],
+    [
+     10000000000.0,
+     107300.0
+    ]
+   ],
+   "cond": "-55 C ambient, small signal, shunt path, component only",
+   "src": "ksim_z_m55C",
+   "loc": "K-SIM \"Imp,ESR\" chart, Impedance series, every 4th of 401 points",
+   "method": "vendor-data"
+  },
+  "esr_vs_frequency_105C": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     100.0,
+     69.79
+    ],
+    [
+     120.226,
+     60.07
+    ],
+    [
+     144.544,
+     51.99
+    ],
+    [
+     173.78,
+     45.28
+    ],
+    [
+     208.93,
+     39.7
+    ],
+    [
+     251.189,
+     35.05
+    ],
+    [
+     301.995,
+     31.2
+    ],
+    [
+     363.078,
+     27.99
+    ],
+    [
+     436.516,
+     25.32
+    ],
+    [
+     524.807,
+     23.1
+    ],
+    [
+     630.957,
+     21.26
+    ],
+    [
+     758.578,
+     19.72
+    ],
+    [
+     912.011,
+     18.45
+    ],
+    [
+     1096.48,
+     17.39
+    ],
+    [
+     1318.26,
+     16.5
+    ],
+    [
+     1584.89,
+     15.77
+    ],
+    [
+     1905.46,
+     15.16
+    ],
+    [
+     2290.87,
+     14.65
+    ],
+    [
+     2754.23,
+     14.23
+    ],
+    [
+     3311.31,
+     13.88
+    ],
+    [
+     3981.07,
+     13.59
+    ],
+    [
+     4786.3,
+     13.35
+    ],
+    [
+     5754.4,
+     13.15
+    ],
+    [
+     6918.31,
+     12.98
+    ],
+    [
+     8317.64,
+     12.85
+    ],
+    [
+     10000.0,
+     12.73
+    ],
+    [
+     12022.6,
+     12.64
+    ],
+    [
+     14454.4,
+     12.56
+    ],
+    [
+     17378.0,
+     12.5
+    ],
+    [
+     20893.0,
+     12.45
+    ],
+    [
+     25118.9,
+     12.42
+    ],
+    [
+     30199.5,
+     12.39
+    ],
+    [
+     36307.8,
+     12.37
+    ],
+    [
+     43651.6,
+     12.35
+    ],
+    [
+     52480.7,
+     12.35
+    ],
+    [
+     63095.8,
+     12.35
+    ],
+    [
+     75857.8,
+     12.36
+    ],
+    [
+     91201.1,
+     12.37
+    ],
+    [
+     109648.0,
+     12.39
+    ],
+    [
+     131826.0,
+     12.42
+    ],
+    [
+     158489.0,
+     12.46
+    ],
+    [
+     190546.0,
+     12.5
+    ],
+    [
+     229087.0,
+     12.56
+    ],
+    [
+     275423.0,
+     12.62
+    ],
+    [
+     331131.0,
+     12.69
+    ],
+    [
+     398107.0,
+     12.76
+    ],
+    [
+     478630.0,
+     12.83
+    ],
+    [
+     575440.0,
+     12.89
+    ],
+    [
+     691831.0,
+     12.93
+    ],
+    [
+     831764.0,
+     12.96
+    ],
+    [
+     1000000.0,
+     12.97
+    ],
+    [
+     1202260.0,
+     12.97
+    ],
+    [
+     1445440.0,
+     12.99
+    ],
+    [
+     1737800.0,
+     13.04
+    ],
+    [
+     2089300.0,
+     13.15
+    ],
+    [
+     2511890.0,
+     13.32
+    ],
+    [
+     3019950.0,
+     13.57
+    ],
+    [
+     3630780.0,
+     13.89
+    ],
+    [
+     4365160.0,
+     14.31
+    ],
+    [
+     5248070.0,
+     14.84
+    ],
+    [
+     6309580.0,
+     15.51
+    ],
+    [
+     7585780.0,
+     16.36
+    ],
+    [
+     9120110.0,
+     17.43
+    ],
+    [
+     10964800.0,
+     18.78
+    ],
+    [
+     13182600.0,
+     20.49
+    ],
+    [
+     15848900.0,
+     22.62
+    ],
+    [
+     19054600.0,
+     25.25
+    ],
+    [
+     22908700.0,
+     28.46
+    ],
+    [
+     27542300.0,
+     32.34
+    ],
+    [
+     33113100.0,
+     37.02
+    ],
+    [
+     39810700.0,
+     42.66
+    ],
+    [
+     47863000.0,
+     49.45
+    ],
+    [
+     57544000.0,
+     57.62
+    ],
+    [
+     69183100.0,
+     67.44
+    ],
+    [
+     83176400.0,
+     79.24
+    ],
+    [
+     100000000.0,
+     93.44
+    ],
+    [
+     120226000.0,
+     110.5
+    ],
+    [
+     144544000.0,
+     131.0
+    ],
+    [
+     173780000.0,
+     155.7
+    ],
+    [
+     208929000.0,
+     185.4
+    ],
+    [
+     251188000.0,
+     221.0
+    ],
+    [
+     301995000.0,
+     263.9
+    ],
+    [
+     363078000.0,
+     315.4
+    ],
+    [
+     436516000.0,
+     377.4
+    ],
+    [
+     524808000.0,
+     451.9
+    ],
+    [
+     630958000.0,
+     541.5
+    ],
+    [
+     758578000.0,
+     649.2
+    ],
+    [
+     912011000.0,
+     778.6
+    ],
+    [
+     1096480000.0,
+     934.3
+    ],
+    [
+     1318260000.0,
+     1121.0
+    ],
+    [
+     1584890000.0,
+     1346.0
+    ],
+    [
+     1905460000.0,
+     1617.0
+    ],
+    [
+     2290870000.0,
+     1942.0
+    ],
+    [
+     2754230000.0,
+     2333.0
+    ],
+    [
+     3311310000.0,
+     2803.0
+    ],
+    [
+     3981080000.0,
+     3368.0
+    ],
+    [
+     4786300000.0,
+     4048.0
+    ],
+    [
+     5754400000.0,
+     4865.0
+    ],
+    [
+     6918310000.0,
+     5847.0
+    ],
+    [
+     8317640000.0,
+     7028.0
+    ],
+    [
+     10000000000.0,
+     8447.0
+    ]
+   ],
+   "cond": "105 C ambient, small signal, shunt path, component only",
+   "src": "ksim_z_105C",
+   "loc": "K-SIM \"Imp,ESR\" chart, ESR series, every 4th of 401 points",
+   "method": "vendor-data"
+  },
+  "impedance_vs_frequency_105C": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     100.0,
+     6520.0
+    ],
+    [
+     120.226,
+     5423.0
+    ],
+    [
+     144.544,
+     4511.0
+    ],
+    [
+     173.78,
+     3752.0
+    ],
+    [
+     208.93,
+     3121.0
+    ],
+    [
+     251.189,
+     2596.0
+    ],
+    [
+     301.995,
+     2159.0
+    ],
+    [
+     363.078,
+     1796.0
+    ],
+    [
+     436.516,
+     1494.0
+    ],
+    [
+     524.807,
+     1243.0
+    ],
+    [
+     630.957,
+     1034.0
+    ],
+    [
+     758.578,
+     859.7
+    ],
+    [
+     912.011,
+     715.1
+    ],
+    [
+     1096.48,
+     594.9
+    ],
+    [
+     1318.26,
+     494.9
+    ],
+    [
+     1584.89,
+     411.7
+    ],
+    [
+     1905.46,
+     342.5
+    ],
+    [
+     2290.87,
+     285.0
+    ],
+    [
+     2754.23,
+     237.1
+    ],
+    [
+     3311.31,
+     197.4
+    ],
+    [
+     3981.07,
+     164.3
+    ],
+    [
+     4786.3,
+     136.8
+    ],
+    [
+     5754.4,
+     114.0
+    ],
+    [
+     6918.31,
+     95.06
+    ],
+    [
+     8317.64,
+     79.34
+    ],
+    [
+     10000.0,
+     66.32
+    ],
+    [
+     12022.6,
+     55.56
+    ],
+    [
+     14454.4,
+     46.67
+    ],
+    [
+     17378.0,
+     39.36
+    ],
+    [
+     20893.0,
+     33.38
+    ],
+    [
+     25118.9,
+     28.52
+    ],
+    [
+     30199.5,
+     24.6
+    ],
+    [
+     36307.8,
+     21.47
+    ],
+    [
+     43651.6,
+     19.01
+    ],
+    [
+     52480.7,
+     17.11
+    ],
+    [
+     63095.8,
+     15.66
+    ],
+    [
+     75857.8,
+     14.59
+    ],
+    [
+     91201.1,
+     13.81
+    ],
+    [
+     109648.0,
+     13.26
+    ],
+    [
+     131826.0,
+     12.9
+    ],
+    [
+     158489.0,
+     12.68
+    ],
+    [
+     190546.0,
+     12.57
+    ],
+    [
+     229087.0,
+     12.56
+    ],
+    [
+     275423.0,
+     12.63
+    ],
+    [
+     331131.0,
+     12.78
+    ],
+    [
+     398107.0,
+     12.98
+    ],
+    [
+     478630.0,
+     13.26
+    ],
+    [
+     575440.0,
+     13.62
+    ],
+    [
+     691831.0,
+     14.08
+    ],
+    [
+     831764.0,
+     14.67
+    ],
+    [
+     1000000.0,
+     15.45
+    ],
+    [
+     1202260.0,
+     16.5
+    ],
+    [
+     1445440.0,
+     17.92
+    ],
+    [
+     1737800.0,
+     19.79
+    ],
+    [
+     2089300.0,
+     22.2
+    ],
+    [
+     2511890.0,
+     25.29
+    ],
+    [
+     3019950.0,
+     29.59
+    ],
+    [
+     3630780.0,
+     34.95
+    ],
+    [
+     4365160.0,
+     41.56
+    ],
+    [
+     5248070.0,
+     49.65
+    ],
+    [
+     6309580.0,
+     59.51
+    ],
+    [
+     7585780.0,
+     71.47
+    ],
+    [
+     9120110.0,
+     85.94
+    ],
+    [
+     10964800.0,
+     103.4
+    ],
+    [
+     13182600.0,
+     124.5
+    ],
+    [
+     15848900.0,
+     149.9
+    ],
+    [
+     19054600.0,
+     180.3
+    ],
+    [
+     22908700.0,
+     216.9
+    ],
+    [
+     27542300.0,
+     260.9
+    ],
+    [
+     33113100.0,
+     313.7
+    ],
+    [
+     39810700.0,
+     377.1
+    ],
+    [
+     47863000.0,
+     453.4
+    ],
+    [
+     57544000.0,
+     545.0
+    ],
+    [
+     69183100.0,
+     655.2
+    ],
+    [
+     83176400.0,
+     787.7
+    ],
+    [
+     100000000.0,
+     946.9
+    ],
+    [
+     120226000.0,
+     1138.0
+    ],
+    [
+     144544000.0,
+     1368.0
+    ],
+    [
+     173780000.0,
+     1645.0
+    ],
+    [
+     208929000.0,
+     1978.0
+    ],
+    [
+     251188000.0,
+     2378.0
+    ],
+    [
+     301995000.0,
+     2858.0
+    ],
+    [
+     363078000.0,
+     3436.0
+    ],
+    [
+     436516000.0,
+     4131.0
+    ],
+    [
+     524808000.0,
+     4967.0
+    ],
+    [
+     630958000.0,
+     5971.0
+    ],
+    [
+     758578000.0,
+     7179.0
+    ],
+    [
+     912011000.0,
+     8631.0
+    ],
+    [
+     1096480000.0,
+     10380.0
+    ],
+    [
+     1318260000.0,
+     12470.0
+    ],
+    [
+     1584890000.0,
+     15000.0
+    ],
+    [
+     1905460000.0,
+     18030.0
+    ],
+    [
+     2290870000.0,
+     21680.0
+    ],
+    [
+     2754230000.0,
+     26060.0
+    ],
+    [
+     3311310000.0,
+     31330.0
+    ],
+    [
+     3981080000.0,
+     37670.0
+    ],
+    [
+     4786300000.0,
+     45290.0
+    ],
+    [
+     5754400000.0,
+     54450.0
+    ],
+    [
+     6918310000.0,
+     65470.0
+    ],
+    [
+     8317640000.0,
+     78710.0
+    ],
+    [
+     10000000000.0,
+     94630.0
+    ]
+   ],
+   "cond": "105 C ambient, small signal, shunt path, component only",
+   "src": "ksim_z_105C",
+   "loc": "K-SIM \"Imp,ESR\" chart, Impedance series, every 4th of 401 points",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     -55,
+     200.2
+    ],
+    [
+     -40,
+     203.6
+    ],
+    [
+     -20,
+     208.3
+    ],
+    [
+     0,
+     213.3
+    ],
+    [
+     25,
+     220.0
+    ],
+    [
+     45,
+     225.6
+    ],
+    [
+     65,
+     231.5
+    ],
+    [
+     85,
+     237.7
+    ],
+    [
+     105,
+     244.1
+    ]
+   ],
+   "cond": "120 Hz, 0 V DC, small signal, K-SIM ambient temperature setting",
+   "src": "ksim_z_25C",
+   "loc": "C = 1/(2 pi 120 Hz sqrt(|Z|^2-ESR^2)), |Z| and ESR log-interpolated to 120 Hz on the K-SIM \"Imp,ESR\" curves at each temperature (sources ksim_z_m55C, ksim_z_m40C, ksim_z_m20C, ksim_z_0C, ksim_z_25C, ksim_z_45C, ksim_z_65C, ksim_z_85C, ksim_z_105C)",
+   "method": "computed",
+   "note": "the K-SIM \"TCC\" chart for this part returns 0 % at every temperature (ksim_tcc) while its impedance model does change capacitance with temperature; this curve follows the impedance model"
+  },
+  "esr_100kHz_vs_temperature": {
+   "x": "temperature_C",
+   "y": "esr_mohm",
+   "points": [
+    [
+     -55,
+     36.93
+    ],
+    [
+     -40,
+     32.02
+    ],
+    [
+     -20,
+     26.62
+    ],
+    [
+     0,
+     22.37
+    ],
+    [
+     25,
+     18.35
+    ],
+    [
+     45,
+     16.23
+    ],
+    [
+     65,
+     14.58
+    ],
+    [
+     85,
+     13.32
+    ],
+    [
+     105,
+     12.38
+    ]
+   ],
+   "cond": "100 kHz, 0 V DC, small signal",
+   "src": "ksim_z_25C",
+   "loc": "ESR log-log interpolated to 100 kHz on the K-SIM \"Imp,ESR\" curves at each temperature (sources ksim_z_m55C, ksim_z_m40C, ksim_z_m20C, ksim_z_0C, ksim_z_25C, ksim_z_45C, ksim_z_65C, ksim_z_85C, ksim_z_105C)",
+   "method": "vendor-data"
+  },
+  "esr_500kHz_vs_temperature": {
+   "x": "temperature_C",
+   "y": "esr_mohm",
+   "points": [
+    [
+     -55,
+     31.32
+    ],
+    [
+     -40,
+     27.94
+    ],
+    [
+     -20,
+     24.19
+    ],
+    [
+     0,
+     21.14
+    ],
+    [
+     25,
+     18.09
+    ],
+    [
+     45,
+     16.36
+    ],
+    [
+     65,
+     14.93
+    ],
+    [
+     85,
+     13.77
+    ],
+    [
+     105,
+     12.84
+    ]
+   ],
+   "cond": "500 kHz, 0 V DC, small signal",
+   "src": "ksim_z_25C",
+   "loc": "ESR log-log interpolated to 500 kHz on the K-SIM \"Imp,ESR\" curves at each temperature (sources ksim_z_m55C, ksim_z_m40C, ksim_z_m20C, ksim_z_0C, ksim_z_25C, ksim_z_45C, ksim_z_65C, ksim_z_85C, ksim_z_105C)",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_100kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.2476,
+     0.1
+    ],
+    [
+     0.3502,
+     0.2
+    ],
+    [
+     0.4289,
+     0.3
+    ],
+    [
+     0.4953,
+     0.4
+    ],
+    [
+     0.5537,
+     0.5
+    ],
+    [
+     0.6066,
+     0.6
+    ],
+    [
+     0.6552,
+     0.7
+    ],
+    [
+     0.7004,
+     0.8
+    ],
+    [
+     0.7429,
+     0.9
+    ],
+    [
+     0.7831,
+     1.0
+    ],
+    [
+     1.107,
+     2.0
+    ],
+    [
+     1.356,
+     3.0
+    ],
+    [
+     1.566,
+     4.0
+    ],
+    [
+     1.751,
+     5.0
+    ],
+    [
+     1.918,
+     6.0
+    ],
+    [
+     2.072,
+     7.0
+    ],
+    [
+     2.215,
+     8.0
+    ],
+    [
+     2.349,
+     9.0
+    ],
+    [
+     2.476,
+     10.0
+    ],
+    [
+     2.597,
+     11.0
+    ],
+    [
+     2.824,
+     13.0
+    ],
+    [
+     3.033,
+     15.0
+    ],
+    [
+     3.229,
+     17.0
+    ],
+    [
+     3.413,
+     19.0
+    ],
+    [
+     3.589,
+     21.0
+    ],
+    [
+     3.993,
+     26.0
+    ],
+    [
+     4.36,
+     31.0
+    ],
+    [
+     4.699,
+     36.0
+    ],
+    [
+     5.014,
+     41.0
+    ],
+    [
+     5.311,
+     46.0
+    ],
+    [
+     5.592,
+     51.0
+    ],
+    [
+     5.86,
+     56.0
+    ]
+   ],
+   "cond": "100kHz sine, 0 V DC, 25 C ambient; K-SIM thermal model, ESR adjusted to each temperature rise (spec sheet note)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" chart, series 100000 Hz",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_500kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.2494,
+     0.1
+    ],
+    [
+     0.3527,
+     0.2
+    ],
+    [
+     0.4319,
+     0.3
+    ],
+    [
+     0.4987,
+     0.4
+    ],
+    [
+     0.5576,
+     0.5
+    ],
+    [
+     0.6108,
+     0.6
+    ],
+    [
+     0.6598,
+     0.7
+    ],
+    [
+     0.7053,
+     0.8
+    ],
+    [
+     0.7481,
+     0.9
+    ],
+    [
+     0.7886,
+     1.0
+    ],
+    [
+     1.115,
+     2.0
+    ],
+    [
+     1.366,
+     3.0
+    ],
+    [
+     1.577,
+     4.0
+    ],
+    [
+     1.763,
+     5.0
+    ],
+    [
+     1.932,
+     6.0
+    ],
+    [
+     2.086,
+     7.0
+    ],
+    [
+     2.23,
+     8.0
+    ],
+    [
+     2.366,
+     9.0
+    ],
+    [
+     2.494,
+     10.0
+    ],
+    [
+     2.615,
+     11.0
+    ],
+    [
+     2.843,
+     13.0
+    ],
+    [
+     3.054,
+     15.0
+    ],
+    [
+     3.251,
+     17.0
+    ],
+    [
+     3.437,
+     19.0
+    ],
+    [
+     3.614,
+     21.0
+    ],
+    [
+     4.021,
+     26.0
+    ],
+    [
+     4.391,
+     31.0
+    ],
+    [
+     4.732,
+     36.0
+    ],
+    [
+     5.049,
+     41.0
+    ],
+    [
+     5.348,
+     46.0
+    ],
+    [
+     5.632,
+     51.0
+    ],
+    [
+     5.901,
+     56.0
+    ]
+   ],
+   "cond": "500kHz sine, 0 V DC, 25 C ambient; K-SIM thermal model, ESR adjusted to each temperature rise (spec sheet note)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" chart, series 500000 Hz",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_1MHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.2536,
+     0.1
+    ],
+    [
+     0.3586,
+     0.2
+    ],
+    [
+     0.4392,
+     0.3
+    ],
+    [
+     0.5072,
+     0.4
+    ],
+    [
+     0.567,
+     0.5
+    ],
+    [
+     0.6211,
+     0.6
+    ],
+    [
+     0.6709,
+     0.7
+    ],
+    [
+     0.7172,
+     0.8
+    ],
+    [
+     0.7607,
+     0.9
+    ],
+    [
+     0.8019,
+     1.0
+    ],
+    [
+     1.134,
+     2.0
+    ],
+    [
+     1.389,
+     3.0
+    ],
+    [
+     1.604,
+     4.0
+    ],
+    [
+     1.793,
+     5.0
+    ],
+    [
+     1.964,
+     6.0
+    ],
+    [
+     2.122,
+     7.0
+    ],
+    [
+     2.268,
+     8.0
+    ],
+    [
+     2.406,
+     9.0
+    ],
+    [
+     2.536,
+     10.0
+    ],
+    [
+     2.66,
+     11.0
+    ],
+    [
+     2.891,
+     13.0
+    ],
+    [
+     3.106,
+     15.0
+    ],
+    [
+     3.306,
+     17.0
+    ],
+    [
+     3.495,
+     19.0
+    ],
+    [
+     3.675,
+     21.0
+    ],
+    [
+     4.089,
+     26.0
+    ],
+    [
+     4.465,
+     31.0
+    ],
+    [
+     4.811,
+     36.0
+    ],
+    [
+     5.135,
+     41.0
+    ],
+    [
+     5.439,
+     46.0
+    ],
+    [
+     5.727,
+     51.0
+    ],
+    [
+     6.001,
+     56.0
+    ]
+   ],
+   "cond": "1MHz sine, 0 V DC, 25 C ambient; K-SIM thermal model, ESR adjusted to each temperature rise (spec sheet note)",
+   "src": "ksim_ripple",
+   "loc": "K-SIM \"MultFreq\" chart, series 1000000 Hz",
+   "method": "vendor-data"
+  }
+ },
+ "equations": {
+  "lifetime_acceleration": {
+   "expr": "Life(UA,TA) = Life(UC,TC) * (UC/UA)^16 * exp(Ea/k * (1/(273+TA) - 1/(273+TC))), Ea = 1.4 eV, k = 8.617e-5 eV/K; failure = enough current to blow a 1 A fuse; estimate, not a guarantee",
+   "src": "ds",
+   "loc": "p. 7 \"Reliability\" (VAF, TAF, AF equations); UC = 10 V and TC = 105 C from p. 7 Reliability Table 1",
+   "check": "UA 5 V, TA 65 C, UC 10 V, TC 105 C: VAF = (10/5)^16 = 6.554e+04, TAF = 161.8, AF = 1.061e+07; with the 2,000 h endurance as Life(UC,TC) this gives 2.12e+10 h (KEMET defines Life(UC,TC) as the guaranteed life; using the 2,000 h endurance for it is our choice)"
+  }
+ },
+ "models": [
+  {
+   "kind": "simulation-tool",
+   "url": "https://ksim3.kemet.com/?pn=T520D227M010ATE025",
+   "note": "KEMET K-SIM 3 (YAGEO; spec sheet points to Y-SIM). \"Spice\" chart title \"RLC Tant5RC\" (image Tantalum/RLC_Tant5RC.jpg), port 1-8, elements (value or value vs frequency): R1 2-3 0.01088 at 100 kHz, 0.0304 at 10 MHz; R2 3-4 0.002888 at 100 kHz, 0.01265 at 10 MHz; R3 4-5 0.002888 at 100 kHz, 0.01265 at 10 MHz; R4 5-6 0.002888 at 100 kHz, 0.01265 at 10 MHz; R5 6-7 0.002888 at 100 kHz, 0.01265 at 10 MHz; R6 2-8 45450.0; L1 1-2 2e-09 at 100 kHz, 1.5e-09 at 10 MHz; C1 3-8 7.097e-06; C2 4-8 1.419e-05; C3 5-8 2.839e-05; C4 6-8 5.677e-05; C5 7-8 0.0001135. Element values change with frequency, so a fixed-element SPICE netlist matches only near its centre frequency. The Imp,ESR curves are reproduced by these elements within 0.0013 % (numpy). ESR and |Z| do not change with the K-SIM DC-bias input; they change with the ambient-temperature input. No SPICE file downloaded; nothing committed but numbers. No licence terms seen."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "KEMET publishes no capacitance-vs-DC-bias data for this polymer tantalum part: the K-SIM \"Vbias\" chart returns 0 % change at all 100 points from 0 to 9.9 V (ksim_vbias), and the K-SIM Imp,ESR curves at 5, 8 V bias are identical to 0 V (ksim_z_dc5V, ksim_z_dc8V), i.e. bias is not modelled. The series datasheet (ds p. 1 Benefits) states \"Stable capacitance across temperature and voltage\". No curve is recorded rather than a flat line."
+  }
+ ],
+ "notes": [
+  "Technology: conductive-polymer cathode tantalum (KO-CAP). No measured DC-bias capacitance loss is published; see gaps. Use capacitance_vs_temperature for temperature (K-SIM impedance model at 120 Hz).",
+  "Ripple: the table rating (3 A at 100 kHz, <= 45 C) is sqrt(Pmax/ESRmax) with Pmax 225 mW for a 30 C rise; the K-SIM temperature-rise curves use the typical ESR at 25 C ambient and give higher currents; rate parts with the table and the 0.7/0.25 multipliers above 45/85 C.",
+  "Voltage derating: KEMET recommends designing to 90 % of rated (9 V) for derating category 3; surge 13 V is a transient limit, not an operating voltage.",
+  "The T520D227M010ATE025 row is printed in black on p. 25 (checked by rendering), i.e. not in the blue \"not recommended for new designs\" font."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C116743",
+   "library": "extended",
+   "count": 2003,
+   "url": "https://jlcpcb.com/partdetail/C116743",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

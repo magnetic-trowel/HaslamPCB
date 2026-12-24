@@ -1,0 +1,111 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP62301WU-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP6230[01]",
+ "library": "ap62301-tsot.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf",
+   "revision": "DS41958 Rev. 4-2, July 2023",
+   "retrieved": "2026-11-17",
+   "sha256": "a9c6bcf391ba2df0e2e81cd1c881f579b4fdf000e9ba87073920cb4ffba1e1cc"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 160,
+   "cond": "Absolute maximum junction temperature (recommended operating junction -40 to +125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 70,
+   "cond": "TSOT26 (Standard), FR-4 two-layer PCB, 2 oz Cu, minimum recommended pad layout (SOT563: 110)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 12,
+   "cond": "TSOT26 (Standard) (SOT563: 8)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 18.0,
+   "cond": "Recommended operating supply voltage 4.2 to 18 V; absolute maximum 20 V DC (22 V for 400 ms)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions / Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 7.0,
+   "cond": "Adjustable output voltage range (VFB 0.800 V typ)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "3A continuous output current (feature list)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 275.0,
+   "cond": "AP62301 (PFM-less variant), VFB=0.85 V, VIN=12 V, TJ=25 C (AP62300/AP62300T: 155 uA)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 750.0,
+   "cond": "VOUT=5 V, CCM, VIN=12 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "cond": "High-side power MOSFET RDS(ON), VIN=12 V, TJ=25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "cond": "Low-side power MOSFET RDS(ON), VIN=12 V, TJ=25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "quiescent_uA: this record holds typ 275 (AP62301 (PFM-less variant), VFB=0.85 V, VIN=12 V, TJ=25 C (AP62300/AP62300T: 155 uA)); the full record of AP62300TWU-7, AP62300Z6-7 holds typ 155 (AP62300/AP62300T, VFB = 0.85 V (non-switching)).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 70 (TSOT26 (Standard), FR-4 two-layer PCB, 2 oz Cu, minimum recommended pad layout (SOT563: 110)); the full record of AP62300Z6-7 holds typ 110 (SOT563 (Standard) on FR-4, two-layer board, 2 oz copper, minimum recommended pad layout (Note 6); TSOT26: 70 C/W).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jc_K_W"
+   ],
+   "says": "theta_jc_K_W: this record holds typ 12 (TSOT26 (Standard) (SOT563: 8)); the full record of AP62300Z6-7 holds typ 8 (SOT563 (Standard), same board; TSOT26: 12 C/W).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  }
+ ],
+ "notes": [
+  "AP62301 operates in PWM regardless of output load (AP62300 uses PFM at light load), hence its higher IQ. Efficiency only in graphs (Figure 3 for AP62301, page 2) and not read. The library PDF slug is ap62301-tsot (same file, sha256 identical to the older ap62301.pdf copy)."
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS621361",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62136",
+ "library": "tps621361.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62136.pdf",
+   "revision": "SLVSDV2",
+   "retrieved": "2026-11-17",
+   "sha256": "b445aeace2de2d6b9f657bb692104d848c17b8158f727f8e15a6ac738a13a70a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature (absolute max); recommended up to 125 C",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.4,
+   "cond": "RGX, JEDEC 51-5, 4-layer PCB, 6 thermal vias",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "RthetaJC(top); RthetaJC(bot) 3.2",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.6,
+   "cond": "RthetaJB, RGX (VQFN-11) (psiJB is 7.6)",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 17,
+   "cond": "recommended VIN 3 to 17 V; abs max 20 V",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 12,
+   "cond": "adjustable output voltage range",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 4,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 1, Description"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 46.0,
+   "cond": "EN high, IOUT = 0 mA, device not switching, VIN = 12 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "PWM switching, MODE = high, VIN = 12 V, VOUT = 3.3 V, IOUT = 1 A",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 180.0,
+   "cond": "high-side MOSFET, VIN >= 4 V",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 39.0,
+   "max": 67.0,
+   "cond": "low-side MOSFET, VIN >= 4 V",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 25.5,
+   "cond": "SW transient for t < 10 ns while switching; DC limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Query value is the TPS621361 variant (no output discharge / hiccup differences per datasheet family); the DCS-Control converter's efficiency is in graphs only and not recorded."
+ ]
+}

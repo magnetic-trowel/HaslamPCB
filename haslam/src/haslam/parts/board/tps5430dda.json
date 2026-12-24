@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS5430",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS5430(?!\\d)",
+ "library": "tps5430dda.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps5430.pdf",
+   "revision": "SLVS632L, Rev. L, April 2026",
+   "retrieved": "2026-11-17",
+   "sha256": "78a50620c7ce4b116244964347627364f2b816888e3aa46413fa4adbc71bb6a5"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating virtual junction temperature, absolute max; recommended operating TJ max 125 C (page 4, 5.3)",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "RthetaJA, JESD 51-7 4-layer JEDEC board; 45 C/W on TPS5430EVM",
+   "src": "ds",
+   "loc": "p. 4, 5.4 Thermal Information (DDA Package)"
+  },
+  "theta_jc_K_W": {
+   "typ": 46,
+   "cond": "RthetaJC(top), DDA; RthetaJC(bot) = 6 C/W (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 5.4 Thermal Information (DDA Package)"
+  },
+  "theta_jb_K_W": {
+   "typ": 15,
+   "cond": "RthetaJB, DDA (psiJB 15.3, page 5)",
+   "src": "ds",
+   "loc": "p. 4, 5.4 Thermal Information (DDA Package)"
+  },
+  "vin_max_V": {
+   "max": 36,
+   "cond": "recommended input voltage range TPS5430 5.5 to 36 V; abs max VIN 40 V",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 1.202,
+   "typ": 1.221,
+   "max": 1.239,
+   "cond": "adjustable output; this is the FB reference voltage, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "up to 3 A continuous (4 A peak) output current; high-side peak current limit 4.0/5.0/6.0 A min/typ/max (page 5)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4400.0,
+   "cond": "VIN quiescent current, non-switching, VSENSE = 2 V, PH pin open",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "fixed switching frequency",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 230.0,
+   "cond": "high-side MOSFET on-resistance, VIN = 12 V, VBOOT-SW = 4.5 V (125 mOhm typ at VIN = 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "PH to GND steady-state absolute max, TPS5430 (transient < 10 ns min -1.2 V)",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck: integrated high-side FET only, needs an external catch diode PH-GND (design example B340A 40 V/3 A, page 16); no R_on_low. Design example (pages 13-16): input decoupling C1 10 uF X5R/X7R (page 13), minimum bypass 4.7 uF (page 23); inductor 15 uH (min 12.5 uH; recommended range 10 to 100 uH, page 14); output 220 uF (page 15), alternate design 15 uH with 100 uF (page 22); BOOT capacitor must be 0.01 uF (page 16). Switch current limit: high-side peak 4.0/5.0/6.0 A (page 5)."
+ ]
+}

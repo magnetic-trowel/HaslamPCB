@@ -1,0 +1,415 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63000DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63000DRCR: 1.8-5.5 V input synchronous buck-boost converter with four integrated 100 mohm switches, 1.8 A switch current, average current mode at 1.25-1.5 MHz, power save mode, adjustable output, internal compensation, VSON-10 (DRC0010J).",
+ "family": "TPS63000 (adjustable), TPS63001 (3.3 V), TPS63002 (5 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS63001DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63000DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+   "revision": "SLVS520C - MARCH 2006 - REVISED OCTOBER 2015",
+   "retrieved": "2026-12-22",
+   "sha256": "9cac9b7c360f493fcd5a765c25718ce6df4fc26134e7d7ca39ced0dcfc760b95"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLIM105",
+   "revision": "SLIM105 \"TPS63001 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "5e899df7ee10c9420ee17756624b49191d2925de168547fe63786c2179268bde",
+   "note": "TPS63001_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions; 1.9 V to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_startup_V": {
+   "max": 1.9,
+   "cond": "input voltage range for start-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 62.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 21.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 4.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "TPS63000 feedback voltage, PS/SYNC = VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "max": 1500.0,
+   "cond": "oscillator; no typical value printed; 1250 to 1800 kHz with an external clock",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "average (inductor)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "into VINA, no load, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "VIN takes 1 uA typ (1.5 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0 V, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.5,
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VINA falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "cin_uF": {
+   "min": 4.7,
+   "cond": "input capacitor",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 15.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 60.0,
+   "cond": "input and output high-side switches",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: drivefet3 PARAMS: PARAMS: TH=0.5 RH=0.06 RL=0.06",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "both low-side switches",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: drivefet3 PARAMS: PARAMS: TH=0.5 RH=0.06 RL=0.06",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1334.0,
+   "cond": "1.334 mA into 1 nF to 1 V, before a 20 ns reset pulse",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: I_U1111_I1 0 U1111_N138794 DC 1.334m",
+   "method": "computed"
+  },
+  "model_reference_V": {
+   "typ": 0.5,
+   "cond": "reference",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: V_U5_V1 VREF 0 0.5",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 1.58,
+   "cond": "average current command for VOUT 1.2 V or more; 0.74 A at VOUT 0",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: (-10,0.74, 0,0.74, 1.2,1.58, 10, 1.58)",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 1.8,
+   "cond": "0.2 V hysteresis at VINA",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: X_U5_U2 VINA U5_N6053135 COMP_HYS2 PARAMS: TH=1.8 HYS=0.2",
+   "method": "model"
+  },
+  "model_voltage_loop_r_kohm": {
+   "typ": 500.0,
+   "cond": "in series with 100 pF at the voltage error amplifier, whose gm is 8 uS per volt of output",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: R_U4_RZV U4_N134364 U4_VVA 500k",
+   "method": "model"
+  },
+  "model_current_loop_r_kohm": {
+   "typ": 250.0,
+   "cond": "in series with 20 pF at the 16 uS current error amplifier",
+   "src": "model",
+   "loc": "TPS63001_TRANS.lib: R_U4_RZI U4_N138646 VCA 250K",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1250 to 1500 kHz; 1250 to 1800 kHz from a clock on PS/SYNC",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "check": "1375 kHz (middle of the range): period 727 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS63000: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground), feed-forward C = 2.2 us/R1 across R1. TPS63001/2: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 11 programming the output voltage",
+   "check": "V_OUT 3.3 V with R2 200 kohm: R1 = 1120 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLIM105",
+   "kind": "spice",
+   "note": "TPS63001 PSpice transient model, TPS63001_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "L2",
+   "3": "PGND",
+   "4": "L1",
+   "5": "VIN",
+   "6": "EN",
+   "7": "PS/SYNC",
+   "8": "VINA",
+   "9": "GND",
+   "10": "FB",
+   "11": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 DRC0010J land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (input and output high-side switches)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (both low-side switches)."
+  }
+ ],
+ "notes": [
+  "Model values are from the vendor model of the TPS63001 (3.3 V version), which shares the control circuit; the TPS63000 has no internal divider."
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DMMT5401-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "DMMT5401-7-F: 150 V 200 mA matched dual PNP transistor in SOT26; hFE 60-240 (IC 10 mA), VCE(sat) 0.2 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "Diodes Incorporated DMMT5401-7-F",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/05b35e50c47741f69d8631d18fa1a261.pdf?productCode=C154733",
+   "revision": "DS30437 Rev. 7 - 2, July 2017",
+   "retrieved": "2026-12-23",
+   "sha256": "518af048f97ff78b8e5999f8c062556f22fc021ccc4b5f2e03254337791349ab"
+  }
+ ],
+ "package": {
+  "name": "SOT26 (SC74R, Diodes Incorporated)",
+  "body_mm": [
+   3.0,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "C1 (collector of transistor 1)",
+   "2": "B1 (base of transistor 1)",
+   "3": "B2 (base of transistor 2)",
+   "4": "C2 (collector of transistor 2)",
+   "5": "E2 (emitter of transistor 2)",
+   "6": "E1 (emitter of transistor 1)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.2,
+    0.55,
+    0.8
+   ],
+   [
+    2,
+    0.0,
+    1.2,
+    0.55,
+    0.8
+   ],
+   [
+    3,
+    0.95,
+    1.2,
+    0.55,
+    0.8
+   ],
+   [
+    4,
+    0.95,
+    -1.2,
+    0.55,
+    0.8
+   ],
+   [
+    5,
+    0.0,
+    -1.2,
+    0.55,
+    0.8
+   ],
+   [
+    6,
+    -0.95,
+    -1.2,
+    0.55,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": X 0.55, Y 0.80, C1 0.95 pitch, C 2.40 between the rows. Pins counted from the dot of the pin-out drawing on p. 1. Body typical",
+  "note": "Top view, y down, origin at the pattern centre. Two transistors: every rating and curve in this record is for one of them unless its condition says package.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 150.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 160.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "package, both transistors; FR-4 board, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 417.0,
+   "cond": "package, both transistors",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 60.0,
+   "max": 240.0,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_1mA_ratio": {
+   "min": 50.0,
+   "cond": "IC 1 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_50mA_ratio": {
+   "min": 50.0,
+   "cond": "IC 50 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.2,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.5,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 10 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 6.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "match_pct": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "hFE, VCE(sat) and VBE(sat) of the two transistors, IC 10 mA, VCE 5 V (note 8)",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "vbe_on_vs_ic_m50C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001,
+     0.6977
+    ],
+    [
+     0.0001059,
+     0.6959
+    ],
+    [
+     0.0002446,
+     0.7151
+    ],
+    [
+     0.0004166,
+     0.7274
+    ],
+    [
+     0.0006574,
+     0.7383
+    ],
+    [
+     0.0006996,
+     0.7373
+    ],
+    [
+     0.0007373,
+     0.741
+    ],
+    [
+     0.000926,
+     0.7464
+    ],
+    [
+     0.001834,
+     0.7627
+    ],
+    [
+     0.003121,
+     0.7753
+    ],
+    [
+     0.004925,
+     0.7856
+    ],
+    [
+     0.007773,
+     0.7959
+    ],
+    [
+     0.01541,
+     0.8115
+    ],
+    [
+     0.02831,
+     0.8253
+    ],
+    [
+     0.04826,
+     0.8366
+    ],
+    [
+     0.08225,
+     0.8479
+    ],
+    [
+     0.1012,
+     0.8501
+    ]
+   ],
+   "cond": "VCE 5 V, -50 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001008,
+     0.5513
+    ],
+    [
+     0.0001067,
+     0.5547
+    ],
+    [
+     0.0001672,
+     0.5645
+    ],
+    [
+     0.0003641,
+     0.5848
+    ],
+    [
+     0.0006548,
+     0.5994
+    ],
+    [
+     0.0007469,
+     0.6003
+    ],
+    [
+     0.0007855,
+     0.6041
+    ],
+    [
+     0.001657,
+     0.6222
+    ],
+    [
+     0.003003,
+     0.6385
+    ],
+    [
+     0.005438,
+     0.6551
+    ],
+    [
+     0.006796,
+     0.6613
+    ],
+    [
+     0.00722,
+     0.6604
+    ],
+    [
+     0.008195,
+     0.6668
+    ],
+    [
+     0.01608,
+     0.6874
+    ],
+    [
+     0.03149,
+     0.7091
+    ],
+    [
+     0.04571,
+     0.7217
+    ],
+    [
+     0.08281,
+     0.7426
+    ],
+    [
+     0.1012,
+     0.7481
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vbe_on_vs_ic_150C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001018,
+     0.2776
+    ],
+    [
+     0.0001339,
+     0.2894
+    ],
+    [
+     0.0002098,
+     0.3041
+    ],
+    [
+     0.000354,
+     0.3215
+    ],
+    [
+     0.0005025,
+     0.3364
+    ],
+    [
+     0.0005064,
+     0.3316
+    ],
+    [
+     0.0005757,
+     0.3387
+    ],
+    [
+     0.0008372,
+     0.3525
+    ],
+    [
+     0.001641,
+     0.3778
+    ],
+    [
+     0.002923,
+     0.4013
+    ],
+    [
+     0.002951,
+     0.3965
+    ],
+    [
+     0.003339,
+     0.4041
+    ],
+    [
+     0.005472,
+     0.4241
+    ],
+    [
+     0.005525,
+     0.4193
+    ],
+    [
+     0.007309,
+     0.4309
+    ],
+    [
+     0.01332,
+     0.4532
+    ],
+    [
+     0.02976,
+     0.4923
+    ],
+    [
+     0.03398,
+     0.4972
+    ],
+    [
+     0.03545,
+     0.5028
+    ],
+    [
+     0.05269,
+     0.5336
+    ],
+    [
+     0.05971,
+     0.5417
+    ],
+    [
+     0.06139,
+     0.5478
+    ],
+    [
+     0.08169,
+     0.5778
+    ],
+    [
+     0.0965,
+     0.5965
+    ],
+    [
+     0.1012,
+     0.5989
+    ]
+   ],
+   "cond": "VCE 5 V, 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.0009923,
+     100.7
+    ],
+    [
+     0.001637,
+     112.9
+    ],
+    [
+     0.001709,
+     111.9
+    ],
+    [
+     0.001766,
+     114.7
+    ],
+    [
+     0.002605,
+     124.6
+    ],
+    [
+     0.002693,
+     128.4
+    ],
+    [
+     0.00279,
+     126.4
+    ],
+    [
+     0.00397,
+     136.6
+    ],
+    [
+     0.00625,
+     150.6
+    ],
+    [
+     0.008039,
+     159.5
+    ],
+    [
+     0.008349,
+     157.1
+    ],
+    [
+     0.008613,
+     162.2
+    ],
+    [
+     0.01001,
+     168.7
+    ],
+    [
+     0.01652,
+     191.3
+    ],
+    [
+     0.02343,
+     212.3
+    ],
+    [
+     0.03006,
+     228.5
+    ],
+    [
+     0.0313,
+     227.1
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the sheet."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Fig. 2 draws three curves that cross near 100 mA in pieces that cannot be told apart; at 25 C it reads about 146 to 148 from 1 to 11 mA."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Fig. 3 draws three crossing curves whose labels do not say which is which; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR14010A",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR14010A",
+ "library": "lmr14010a.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr14010a.pdf",
+   "revision": "SLUSD87A, revised January 2024",
+   "retrieved": "2026-11-17",
+   "sha256": "df4a152006f28ac08632b3cc5be1fd7a260a2fb3e65290489b1bfad4354b2f9e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature absolute max (recommended -40 to 125 C; thermal shutdown 170 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 102,
+   "cond": "SOT (DDC) 6 pins, 3 in x 3 in board, 2 oz copper, 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 36.9,
+   "cond": "RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.4,
+   "cond": "psiJB (no RthetaJB given)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 4,
+   "max": 40,
+   "cond": "Vin 4 to 40 V; abs max 45 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "output current up to 1 A; current limit threshold 1500 mA typ at VIN = 12 V (page 5)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "Eco-mode, no load, VIN = 12 V, not switching",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 550.0,
+   "typ": 700.0,
+   "max": 850.0,
+   "cond": "switching frequency, VIN = 12 V, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500.0,
+   "cond": "high-side MOSFET on-resistance, VIN = 12 V, CB to SW = 5.8 V (non-synchronous, external diode)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 45,
+   "cond": "SW to GND -1 V to 45 V (-2 V for < 30 ns)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck (external catch diode). Feedback 0.765 V (0.74-0.79, page 5). Application: recommended L/COUT (page 13): 5 V out L = 22 uH, COUT 22 uF; 5.7 V 22 uH/22 uF; 12 V 22 uH/10 uF. Output caps 4.7-100 uF with ESR <= 0.7 ohm are a good start (page 12). Input 1-10 uF X5R/X7R, design example 2.2 uF 50 V; bootstrap 0.1 uF or larger (page 13). Efficiency graphed only (Figures 5-1, 5-2, page 6)."
+ ]
+}

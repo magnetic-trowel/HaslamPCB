@@ -1,0 +1,365 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2210N-3.6TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP2210N-3.6TRG1: 300 mA low-dropout bipolar regulator, 3.6 V fixed output, 2.5-13.2 V input, 250 mV dropout at 300 mA, SOT-23-3.",
+ "family": "AP2210",
+ "variants": [
+  {
+   "mpn": "AP2210K-2.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210K-3.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210K-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210K-3.6TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210K-4.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210K-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210N-2.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210N-3.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210N-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210N-3.6TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2210N-4.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2210N-5.0TRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/989c91a7db1ec960ab06a2066ec6e3be.pdf?productCode=C176959",
+   "revision": "DS37517 Rev. 4 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "8d83ef61593fff5ef0ad0f0d767fa53f7e459b6bf64acd48fbfea8165dc81e22",
+   "note": "copy of the maker's sheet kept by LCSC under C176959"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 13.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "supply input",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 2.2,
+   "cond": "the value the table is specified with; the sheet states no lower limit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "load regulation and dropout test current",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1744,
+   "max": 0.5233,
+   "cond": "VIN from VOUT + 1 V to 13.2 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.5/4.5 mV; times 1/(12.2-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.334,
+   "max": 20.01,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/6 mV; times 1/.2999"
+  },
+  "current_limit_A": {
+   "typ": 0.45,
+   "max": 0.9,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.564,
+   "typ": 3.6,
+   "max": 3.636,
+   "cond": "100 uA, TJ 25 C; 2 % over temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "100 uA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     15.0
+    ],
+    [
+     0.05,
+     110.0
+    ],
+    [
+     0.1,
+     140.0
+    ],
+    [
+     0.15,
+     165.0
+    ],
+    [
+     0.3,
+     250.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.05,
+     150.0
+    ],
+    [
+     0.1,
+     250.0
+    ],
+    [
+     0.15,
+     275.0
+    ],
+    [
+     0.3,
+     400.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     150.0
+    ],
+    [
+     0.05,
+     600.0
+    ],
+    [
+     0.15,
+     1900.0
+    ],
+    [
+     0.3,
+     10000.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     100.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.15,
+     1300.0
+    ],
+    [
+     0.3,
+     4000.0
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001369,
+     107.8
+    ],
+    [
+     0.006721,
+     113.7
+    ],
+    [
+     0.01344,
+     142.9
+    ],
+    [
+     0.04288,
+     342.0
+    ],
+    [
+     0.08175,
+     652.1
+    ],
+    [
+     0.1136,
+     956.4
+    ],
+    [
+     0.1572,
+     1457.0
+    ],
+    [
+     0.3,
+     3230.0
+    ]
+   ],
+   "cond": "AP2210-3.0, 25 C; the table has 4 mA typ at 300 mA",
+   "src": "ds",
+   "loc": "p. 20 ground pin current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.05: table 350, figure 398.8; 0.15: table 1300, figure 1374; 0.3: table 4000, figure 3230. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,1410 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSZ019N03LS",
+ "manufacturer": "Infineon Technologies",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V OptiMOS logic-level N-MOSFET in PG-TSDSON-8 FL (3.3 × 3.3 mm, fused source leads), 2.0/2.5 mΩ typ/max at VGS = 4.5 V (1.6/1.9 at 10 V), Qg 22 nC (4.5 V), Qgd 6.5 nC, Qoss 25 nC, Rg 0.8 Ω. Unencrypted PSpice/LTspice model in the OptiMOS 30 V library.",
+ "family": "OptiMOS 30 V (marking 019N03L); orderable SP part BSZ019N03LSATMA1 (package page PG-TSDSON-8-26)",
+ "variants": [
+  {
+   "mpn": "BSZ019N03LSATMA1",
+   "note": "Infineon orderable code; JLC C5358566 (stock 3) and C513239 (stock 0) on 2026-12-18"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsz019n03ls-datasheet-en.pdf",
+   "revision": "Final Data Sheet Rev. 2.4, 2020-11-13 (package PG-TSDSON-8-U03, revision 03, 20.10.2020)",
+   "retrieved": "2026-12-18",
+   "sha256": "f62b94d7a34993790e68ef4d3be30886909abbfc02bd6c3eea92b5baa662423f"
+  },
+  {
+   "id": "web",
+   "kind": "web",
+   "url": "https://www.infineon.com/part/BSZ019N03LS",
+   "revision": "product page as retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "99df6eba7f5ffe744eb5892be7ea0d8b0b5452e2281a33b5e744c226e94d3ac7"
+  },
+  {
+   "id": "pkg",
+   "kind": "other",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/76/infineon-pg-tsdson-8-26-bsz019n03lsatma1-pd-en.pdf",
+   "revision": "Packaging PG-TSDSON-8-26, Revision 01.00, 2016-04-11",
+   "retrieved": "2026-12-18",
+   "sha256": "8511c01a47b7e5f2c4d9768baab9a1f83144ac38c9dabcd1d8b1709405be9acc"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/50/infineon-optimos-powermosfet-pspice-30v-n-channel-simulationmodels-en.zip",
+   "revision": "OptiMOS 30V n-channel PSpice library, Version 101122 (02_OptiMOS/OptiMOS_30V_Spice.lib in the zip)",
+   "retrieved": "2026-12-18",
+   "sha256": "c75d66679fb16128eac17f185e735a20a5e8ff20796806899f6f3df769efc07d",
+   "note": "inner OptiMOS_30V_Spice.lib sha256 e67f956f0550ce526d3c7b8f1e19b798a48e5a8a7e077110784f086825abe55d; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C152374",
+   "revision": "JLCPCB assembly parts search API response for keyword BSZ019N03LS, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cfc09644ae819e382ac1f75803de82816cb070ba7b7c49dc5ed052b730341599"
+  }
+ ],
+ "package": {
+  "name": "PG-TSDSON-8 FL (PG-TSDSON-8-26, 3.3 × 3.3 mm, fused source leads, exposed drain pad)",
+  "body_mm": [
+   3.3,
+   3.3,
+   1.0
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (exposed drain pad)"
+  },
+  "src": "ds",
+  "loc": "p.10 Figure 1 Outline PG-TSDSON-8 FL: D = E 3.20–3.40, A 0.90–1.10, e 0.65, b 0.24–0.44, D1 2.19–2.39, E1 2.01–2.21, D2 1.54–1.74, E2 0.10–0.30, L 0.30–0.50, L1 0.40–0.60, L2 0.50–0.70; body_mm = D, E, A midpoints. Pinout p.1 (S1 S2 S3 G4, D5–D8).",
+  "note": "No recommended land pattern in the datasheet or on the package page; lands_mm not recorded (gap). Bottom view shows the gate lead 4 separate and source leads 1–3 fused into one terminal of width D2."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.1 Table 1 Key Performance Parameters, VDS"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "VGS = 0 V, ID = 1 mA, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4 Static characteristics, V(BR)DSS"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "TA = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2 Maximum ratings, VGS"
+  },
+  "vgs_th_V": {
+   "min": 1.2,
+   "max": 2,
+   "cond": "VDS = VGS, ID = 250 uA, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, VGS(th)"
+  },
+  "idss_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VDS = 30 V, VGS = 0 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, IDSS"
+  },
+  "idss_125C_uA": {
+   "typ": 10,
+   "max": 100,
+   "cond": "VDS = 30 V, VGS = 0 V, Tj = 125 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, IDSS"
+  },
+  "igss_nA": {
+   "typ": 10,
+   "max": 100,
+   "cond": "VGS = 20 V, VDS = 0 V",
+   "src": "ds",
+   "loc": "p.4 Table 4, IGSS"
+  },
+  "rds_on_mohm": {
+   "typ": 2.0,
+   "max": 2.5,
+   "cond": "VGS = 4.5 V, ID = 20 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, RDS(on)"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "VGS = 10 V, ID = 20 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, RDS(on)"
+  },
+  "rg_ohm": {
+   "min": 0.4,
+   "typ": 0.8,
+   "max": 1.6,
+   "cond": "Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 4, RG"
+  },
+  "gfs_S": {
+   "min": 70,
+   "typ": 140,
+   "cond": "|VDS| > 2|ID|RDS(on)max, ID = 30 A",
+   "src": "ds",
+   "loc": "p.4 Table 4, gfs"
+  },
+  "ciss_pF": {
+   "typ": 2800,
+   "max": 3800,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.4 Table 5 Dynamic characteristics, Ciss (defined by design)"
+  },
+  "coss_pF": {
+   "typ": 960,
+   "max": 1300,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.4 Table 5, Coss (defined by design)"
+  },
+  "crss_pF": {
+   "typ": 140,
+   "cond": "VGS = 0 V, VDS = 15 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.4 Table 5, Crss"
+  },
+  "td_on_ns": {
+   "typ": 5.4,
+   "cond": "VDD = 15 V, VGS = 10 V, ID = 30 A, RG,ext = 1.6 Ω",
+   "src": "ds",
+   "loc": "p.4 Table 5, td(on)"
+  },
+  "tr_ns": {
+   "typ": 6.8,
+   "cond": "VDD = 15 V, VGS = 10 V, ID = 30 A, RG,ext = 1.6 Ω",
+   "src": "ds",
+   "loc": "p.4 Table 5, tr"
+  },
+  "td_off_ns": {
+   "typ": 28,
+   "cond": "VDD = 15 V, VGS = 10 V, ID = 30 A, RG,ext = 1.6 Ω",
+   "src": "ds",
+   "loc": "p.4 Table 5, td(off)"
+  },
+  "tf_ns": {
+   "typ": 4.6,
+   "cond": "VDD = 15 V, VGS = 10 V, ID = 30 A, RG,ext = 1.6 Ω",
+   "src": "ds",
+   "loc": "p.4 Table 5, tf"
+  },
+  "qgs_nC": {
+   "typ": 7.0,
+   "max": 9.3,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6 Gate charge characteristics, Qgs (defined by design)"
+  },
+  "qg_th_nC": {
+   "typ": 4.6,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qg(th)"
+  },
+  "qgd_nC": {
+   "typ": 6.5,
+   "max": 8.5,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qgd (defined by design)"
+  },
+  "qsw_nC": {
+   "typ": 9.0,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qsw"
+  },
+  "qg_nC": {
+   "typ": 22,
+   "max": 29,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qg (defined by design)"
+  },
+  "v_plateau_V": {
+   "typ": 2.5,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Vplateau"
+  },
+  "qg_10V_nC": {
+   "typ": 44,
+   "max": 59,
+   "cond": "VDD = 15 V, ID = 30 A, VGS = 0 to 10 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qg (defined by design)"
+  },
+  "qg_sync_nC": {
+   "typ": 18,
+   "cond": "VDS = 0.1 V, VGS = 0 to 4.5 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qg(sync)"
+  },
+  "qoss_nC": {
+   "typ": 25,
+   "max": 33,
+   "cond": "VDD = 15 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.4 Table 6, Qoss (defined by design)"
+  },
+  "qoss_from_coss_nC": {
+   "typ": 25.15,
+   "cond": "computed: ∫Coss dV, 0–15 V",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (p.8 Diagram 11 Coss) from 0 to 15 V, log interpolation between vertices",
+   "method": "computed"
+  },
+  "qoss_model_nC": {
+   "typ": 24.36,
+   "cond": "computed from the PSpice core S5_30_g_var element values (act = 3.612), VGS = 0 V, 25 °C",
+   "src": "model",
+   "loc": "integral of curves.coss_vs_vds_model from 0 to 15 V",
+   "method": "model"
+  },
+  "eoss_from_coss_nJ": {
+   "typ": 145.7,
+   "cond": "computed: energy stored in Coss at 15 V",
+   "src": "ds",
+   "loc": "integral of Coss·V dV over curves.capacitance_vs_vds, 0–15 V",
+   "method": "computed"
+  },
+  "is_A": {
+   "max": 69,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.5 Table 7 Reverse diode, IS"
+  },
+  "is_pulse_A": {
+   "max": 596,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.5 Table 7, IS,pulse"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1,
+   "cond": "VGS = 0 V, IF = 20 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.5 Table 7, VSD"
+  },
+  "qrr_nC": {
+   "typ": 20,
+   "cond": "VR = 15 V, IF = IS, diF/dt = 400 A/us",
+   "src": "ds",
+   "loc": "p.5 Table 7, Qrr"
+  },
+  "id_A": {
+   "max": 149,
+   "cond": "VGS = 10 V, TC = 25 °C (product-only rating, footnote 1)",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID"
+  },
+  "id_tc100_A": {
+   "max": 94,
+   "cond": "VGS = 10 V, TC = 100 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID"
+  },
+  "id_4v5_A": {
+   "max": 130,
+   "cond": "VGS = 4.5 V, TC = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID"
+  },
+  "id_4v5_tc100_A": {
+   "max": 82,
+   "cond": "VGS = 4.5 V, TC = 100 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID"
+  },
+  "id_ta25_A": {
+   "max": 22,
+   "cond": "VGS = 4.5 V, TA = 25 °C, RthJA = 60 K/W",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID"
+  },
+  "id_pulse_A": {
+   "max": 596,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, ID,pulse"
+  },
+  "ias_A": {
+   "max": 20,
+   "cond": "single pulse, TC = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, IAS"
+  },
+  "eas_J": {
+   "max": 0.15,
+   "cond": "single pulse, ID = 20 A, RGS = 25 Ω (printed 150 mJ)",
+   "src": "ds",
+   "loc": "p.3 Table 2, EAS"
+  },
+  "ptot_W": {
+   "max": 69,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 2, Ptot"
+  },
+  "ptot_ta25_W": {
+   "max": 2.1,
+   "cond": "TA = 25 °C, RthJA = 60 K/W",
+   "src": "ds",
+   "loc": "p.3 Table 2, Ptot"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating and storage; IEC climatic category DIN IEC 68-1: 55/150/56",
+   "src": "ds",
+   "loc": "p.3 Table 2, Tj, Tstg"
+  },
+  "theta_jc_K_W": {
+   "max": 1.8,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p.3 Table 3 Thermal characteristics, RthJC"
+  },
+  "theta_ja_K_W": {
+   "max": 60,
+   "cond": "device on 40 × 40 × 1.5 mm FR4 with 6 cm² (one layer, 70 um) drain copper, PCB vertical in still air",
+   "src": "ds",
+   "loc": "p.3 Table 3, RthJA (footnote 4)"
+  },
+  "theta_jc_model_K_W": {
+   "typ": 1.2424,
+   "max": 1.8,
+   "cond": "sum of the thermal ladder from Tj to Tcase",
+   "src": "model",
+   "loc": "BSZ019N03LS subckt Rth1–Rth5 (Zthtype = 0 typ, 1 max)",
+   "method": "model"
+  },
+  "rg_model_ohm": {
+   "typ": 0.8,
+   "cond": "internal gate resistance element",
+   "src": "model",
+   "loc": "BSZ019N03LS .PARAM Rg",
+   "method": "model"
+  },
+  "lg_model_nH": {
+   "typ": 3,
+   "cond": "package gate inductance (user parameter)",
+   "src": "model",
+   "loc": "BSZ019N03LS subckt PARAMS default Lg = 3n",
+   "method": "model"
+  },
+  "ls_model_nH": {
+   "typ": 0.3,
+   "cond": "package source inductance (user parameter)",
+   "src": "model",
+   "loc": "BSZ019N03LS subckt PARAMS default Ls = 0.3n",
+   "method": "model"
+  },
+  "ld_model_nH": {
+   "typ": 1,
+   "cond": "package drain inductance (user parameter)",
+   "src": "model",
+   "loc": "BSZ019N03LS subckt PARAMS default Ld = 1n",
+   "method": "model"
+  },
+  "rs_model_mohm": {
+   "typ": 0.513,
+   "cond": "source-path resistance element",
+   "src": "model",
+   "loc": "BSZ019N03LS .PARAM Rs = 513u (Gs element, 4m/K tempco; includes Rm = 150u inside the core)",
+   "method": "model"
+  },
+  "rdrift_model_mohm": {
+   "typ": 0.789,
+   "cond": "25 °C; 73 % constant (Rf = 0.73), 27 % scales as (T/298 K)^3.68",
+   "src": "model",
+   "loc": "core S5_30_g_var Rd = 2.85m divided by act = 3.612 (G_RMos)",
+   "method": "model"
+  },
+  "diode_is_model_A": {
+   "typ": 3.59e-11,
+   "cond": "body diode saturation current, 25 °C",
+   "src": "model",
+   "loc": "core .model dbody IS = a·exp(lnIsj), a = 3.612, lnIsj = −25.334",
+   "method": "model"
+  },
+  "diode_n_model_ratio": {
+   "typ": 1.119,
+   "cond": "emission coefficient",
+   "src": "model",
+   "loc": "core .model dbody n = ndi",
+   "method": "model"
+  },
+  "diode_rs_model_mohm": {
+   "typ": 0.554,
+   "cond": "body-diode series resistance at 25 °C",
+   "src": "model",
+   "loc": "core G_Rdio: Rdi/a = 2m/3.612, × (T/298 K)^0.70",
+   "method": "model"
+  },
+  "diode_tt_model_ns": {
+   "typ": 2,
+   "cond": "transit time",
+   "src": "model",
+   "loc": "core .model dbody TT = ta = 2n",
+   "method": "model"
+  },
+  "body_diode_vf_model_V": {
+   "typ": 0.789,
+   "cond": "IF = 20 A, 25 °C (table VSD 0.8 typ)",
+   "src": "model",
+   "loc": "computed: n·Vt·ln(I/IS + 1) + I·Rdi/a at 25 °C",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -55,
+     1.206
+    ],
+    [
+     -40,
+     1.27
+    ],
+    [
+     -25,
+     1.338
+    ],
+    [
+     -10,
+     1.411
+    ],
+    [
+     0.0,
+     1.462
+    ],
+    [
+     10,
+     1.516
+    ],
+    [
+     25,
+     1.6
+    ],
+    [
+     40,
+     1.69
+    ],
+    [
+     50,
+     1.754
+    ],
+    [
+     60,
+     1.82
+    ],
+    [
+     75,
+     1.926
+    ],
+    [
+     90,
+     2.039
+    ],
+    [
+     100,
+     2.118
+    ],
+    [
+     110,
+     2.201
+    ],
+    [
+     125,
+     2.333
+    ],
+    [
+     140,
+     2.474
+    ],
+    [
+     149,
+     2.563
+    ]
+   ],
+   "cond": "ID = 30 A, VGS = 10 V, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 9: Drain-source on-state resistance RDS(on) = f(Tj), typ curve; vector vertices resampled at the listed Tj",
+   "uncertainty": "±0.005 mΩ (vector vertices); curve ends at 149.8 °C"
+  },
+  "rds_on_vs_id_4V5": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.0,
+     2.032
+    ],
+    [
+     9.952,
+     2.037
+    ],
+    [
+     19.95,
+     2.042
+    ],
+    [
+     29.96,
+     2.047
+    ],
+    [
+     39.95,
+     2.053
+    ],
+    [
+     49.95,
+     2.059
+    ]
+   ],
+   "cond": "VGS = 4.5 V, Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.7 Diagram 6: Typ. drain-source on resistance RDS(on) = f(ID), 4.5 V curve (vector vertices)",
+   "uncertainty": "±0.005 mΩ",
+   "note": "reads 2.04 mΩ at 20 A vs 2.0 typ in Table 4; the 10 V curve reads 1.57 mΩ at 20 A vs 1.6"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     4213.0
+    ],
+    [
+     0.9717,
+     3134.0
+    ],
+    [
+     1.973,
+     2556.0
+    ],
+    [
+     2.972,
+     2187.0
+    ],
+    [
+     3.973,
+     1928.0
+    ],
+    [
+     4.973,
+     1735.0
+    ],
+    [
+     5.972,
+     1584.0
+    ],
+    [
+     6.973,
+     1462.0
+    ],
+    [
+     7.973,
+     1362.0
+    ],
+    [
+     8.972,
+     1277.0
+    ],
+    [
+     9.972,
+     1205.0
+    ],
+    [
+     10.97,
+     1142.0
+    ],
+    [
+     11.97,
+     1087.0
+    ],
+    [
+     12.97,
+     1038.0
+    ],
+    [
+     13.97,
+     994.3
+    ],
+    [
+     14.97,
+     955.1
+    ],
+    [
+     15.97,
+     919.8
+    ],
+    [
+     16.97,
+     887.4
+    ],
+    [
+     17.97,
+     858.1
+    ],
+    [
+     18.97,
+     830.9
+    ],
+    [
+     19.97,
+     806.0
+    ],
+    [
+     20.97,
+     782.7
+    ],
+    [
+     21.97,
+     761.2
+    ],
+    [
+     22.97,
+     741.1
+    ],
+    [
+     23.97,
+     722.4
+    ],
+    [
+     24.97,
+     705.0
+    ],
+    [
+     25.97,
+     688.6
+    ],
+    [
+     26.97,
+     673.0
+    ],
+    [
+     27.97,
+     658.4
+    ],
+    [
+     28.97,
+     644.6
+    ],
+    [
+     29.97,
+     631.4
+    ]
+   ],
+   "cond": "Coss, VGS = 0 V, f = 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 11: Typ. capacitances C = f(VDS) (log 10 pF–10 nF), Coss curve; vector vertices every 1 V",
+   "uncertainty": "vector vertices (pdftocairo SVG) mapped through the grid lines; ±0.03 V offset at the axis (first vertex read at −0.03 V, set to 0); ±0.3 % in C (log axis 80.2 pt/decade)",
+   "note": "reads 954 pF at 15 V (Table 5: 960 typ)"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     3642.0
+    ],
+    [
+     0.9717,
+     3323.0
+    ],
+    [
+     1.973,
+     3175.0
+    ],
+    [
+     2.972,
+     3088.0
+    ],
+    [
+     3.973,
+     3032.0
+    ],
+    [
+     4.973,
+     2991.0
+    ],
+    [
+     5.972,
+     2961.0
+    ],
+    [
+     6.973,
+     2938.0
+    ],
+    [
+     7.973,
+     2918.0
+    ],
+    [
+     8.972,
+     2903.0
+    ],
+    [
+     9.972,
+     2890.0
+    ],
+    [
+     10.97,
+     2879.0
+    ],
+    [
+     11.97,
+     2870.0
+    ],
+    [
+     12.97,
+     2862.0
+    ],
+    [
+     13.97,
+     2855.0
+    ],
+    [
+     14.97,
+     2848.0
+    ],
+    [
+     15.97,
+     2842.0
+    ],
+    [
+     16.97,
+     2837.0
+    ],
+    [
+     17.97,
+     2832.0
+    ],
+    [
+     18.97,
+     2828.0
+    ],
+    [
+     19.97,
+     2825.0
+    ],
+    [
+     20.97,
+     2821.0
+    ],
+    [
+     21.97,
+     2818.0
+    ],
+    [
+     22.97,
+     2815.0
+    ],
+    [
+     23.97,
+     2812.0
+    ],
+    [
+     24.97,
+     2810.0
+    ],
+    [
+     25.97,
+     2807.0
+    ],
+    [
+     26.97,
+     2805.0
+    ],
+    [
+     27.97,
+     2803.0
+    ],
+    [
+     28.97,
+     2801.0
+    ],
+    [
+     29.97,
+     2799.0
+    ]
+   ],
+   "cond": "Ciss, VGS = 0 V, f = 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 11, Ciss curve",
+   "uncertainty": "vector vertices (pdftocairo SVG) mapped through the grid lines; ±0.03 V offset at the axis (first vertex read at −0.03 V, set to 0); ±0.3 % in C (log axis 80.2 pt/decade)",
+   "note": "reads 2848 pF at 15 V (Table 5: 2800)"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     933.4
+    ],
+    [
+     0.9717,
+     614.4
+    ],
+    [
+     1.973,
+     466.2
+    ],
+    [
+     2.972,
+     379.8
+    ],
+    [
+     3.973,
+     322.9
+    ],
+    [
+     4.973,
+     282.4
+    ],
+    [
+     5.972,
+     252.2
+    ],
+    [
+     6.973,
+     228.7
+    ],
+    [
+     7.973,
+     209.9
+    ],
+    [
+     8.972,
+     194.4
+    ],
+    [
+     9.972,
+     181.5
+    ],
+    [
+     10.97,
+     170.5
+    ],
+    [
+     11.97,
+     161.1
+    ],
+    [
+     12.97,
+     152.9
+    ],
+    [
+     13.97,
+     145.7
+    ],
+    [
+     14.97,
+     139.3
+    ],
+    [
+     15.97,
+     133.7
+    ],
+    [
+     16.97,
+     128.5
+    ],
+    [
+     17.97,
+     123.9
+    ],
+    [
+     18.97,
+     119.8
+    ],
+    [
+     19.97,
+     115.9
+    ],
+    [
+     20.97,
+     112.5
+    ],
+    [
+     21.97,
+     109.2
+    ],
+    [
+     22.97,
+     106.3
+    ],
+    [
+     23.97,
+     103.6
+    ],
+    [
+     24.97,
+     101.0
+    ],
+    [
+     25.97,
+     98.66
+    ],
+    [
+     26.97,
+     96.45
+    ],
+    [
+     27.97,
+     94.39
+    ],
+    [
+     28.97,
+     92.43
+    ],
+    [
+     29.97,
+     90.62
+    ]
+   ],
+   "cond": "Crss, VGS = 0 V, f = 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 11, Crss curve",
+   "uncertainty": "vector vertices (pdftocairo SVG) mapped through the grid lines; ±0.03 V offset at the axis (first vertex read at −0.03 V, set to 0); ±0.3 % in C (log axis 80.2 pt/decade)",
+   "note": "reads 139 pF at 15 V (Table 5: 140)"
+  },
+  "coss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     4209.0
+    ],
+    [
+     0.5,
+     3557.0
+    ],
+    [
+     1,
+     3104.0
+    ],
+    [
+     2,
+     2511.0
+    ],
+    [
+     3,
+     2134.0
+    ],
+    [
+     4,
+     1871.0
+    ],
+    [
+     5,
+     1676.0
+    ],
+    [
+     6,
+     1524.0
+    ],
+    [
+     8,
+     1303.0
+    ],
+    [
+     10,
+     1147.0
+    ],
+    [
+     12,
+     1031.0
+    ],
+    [
+     15,
+     903.3
+    ],
+    [
+     18,
+     809.2
+    ],
+    [
+     20,
+     759.0
+    ],
+    [
+     25,
+     662.2
+    ],
+    [
+     30,
+     592.1
+    ]
+   ],
+   "cond": "Coss = Cds + Cdg of the PSpice core at VGS = 0 V (small-signal dQ/dV of the model charge equations)",
+   "method": "model",
+   "src": "model",
+   "loc": "OptiMOS_30V_Spice.lib S5_30_g_var with a = act = 3.612 (same core equations as the BSC0902NS record)",
+   "note": "0 V: 4209 pF (Diagram 11: 4213); 15 V: 903 pF (Diagram 11: 954, Table 5: 960); 30 V: 592 pF (Diagram 11: 631)"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     2,
+     0.7132
+    ],
+    [
+     5,
+     0.7426
+    ],
+    [
+     10,
+     0.7683
+    ],
+    [
+     20,
+     0.7992
+    ],
+    [
+     30,
+     0.8213
+    ],
+    [
+     50,
+     0.8585
+    ],
+    [
+     100,
+     0.9328
+    ],
+    [
+     200,
+     1.061
+    ],
+    [
+     300,
+     1.181
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 12: Forward characteristics of reverse diode IF = f(VSD) (log IF 1–1000 A), 25 °C typ (solid) curve; VSD read at the listed IF",
+   "uncertainty": "±0.002 V"
+  },
+  "body_diode_vf_vs_if_25C_max": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     2,
+     0.8615
+    ],
+    [
+     5,
+     0.9076
+    ],
+    [
+     10,
+     0.9482
+    ],
+    [
+     20,
+     1.0
+    ],
+    [
+     30,
+     1.039
+    ],
+    [
+     50,
+     1.105
+    ]
+   ],
+   "cond": "Tj = 25 °C, max curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 12, \"25 °C, max\" (long-dash) curve",
+   "uncertainty": "±0.002 V"
+  },
+  "body_diode_vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     2,
+     0.4999
+    ],
+    [
+     5,
+     0.5422
+    ],
+    [
+     10,
+     0.5781
+    ],
+    [
+     20,
+     0.621
+    ],
+    [
+     30,
+     0.6528
+    ],
+    [
+     50,
+     0.7036
+    ],
+    [
+     100,
+     0.8077
+    ],
+    [
+     200,
+     0.9868
+    ],
+    [
+     300,
+     1.154
+    ]
+   ],
+   "cond": "Tj = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 12, 150 °C (short-dash) curve",
+   "uncertainty": "±0.002 V"
+  },
+  "body_diode_vf_vs_if_150C_max": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     2,
+     0.6892
+    ],
+    [
+     5,
+     0.7537
+    ],
+    [
+     10,
+     0.8119
+    ],
+    [
+     20,
+     0.8843
+    ],
+    [
+     30,
+     0.9392
+    ],
+    [
+     50,
+     1.031
+    ]
+   ],
+   "cond": "Tj = 150 °C, max curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 12, \"150 °C, max\" (dotted) curve",
+   "uncertainty": "±0.002 V"
+  },
+  "threshold_vs_temperature": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55.23,
+     1.757
+    ],
+    [
+     -37.4,
+     1.711
+    ],
+    [
+     -19.57,
+     1.663
+    ],
+    [
+     -1.743,
+     1.612
+    ],
+    [
+     16.07,
+     1.557
+    ],
+    [
+     33.91,
+     1.496
+    ],
+    [
+     51.73,
+     1.428
+    ],
+    [
+     69.56,
+     1.352
+    ],
+    [
+     87.39,
+     1.268
+    ],
+    [
+     105.2,
+     1.173
+    ],
+    [
+     123.0,
+     1.067
+    ],
+    [
+     140.9,
+     0.9468
+    ],
+    [
+     149.8,
+     0.8801
+    ]
+   ],
+   "cond": "VGS = VDS, ID = 250 uA, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Diagram 10: Typ. gate threshold voltage VGS(th) = f(Tj) (vector vertices)",
+   "uncertainty": "±0.003 V"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.928,
+     2.449
+    ],
+    [
+     13.47,
+     2.449
+    ],
+    [
+     23.68,
+     5.0
+    ],
+    [
+     43.69,
+     10.0
+    ]
+   ],
+   "cond": "VDD = 15 V, ID = 30 A pulsed, Tj = 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.9 Diagram 14: Typ. gate charge VGS = f(Qgate), 15 V curve; the vendor trace is 4 straight segments (vertices listed)",
+   "uncertainty": "±0.05 nC, ±0.005 V",
+   "note": "VGS = 4.5 V at 21.7 nC (Table 6: 22); 10 V at 43.7 nC (44); plateau 2.449 V from 6.93 to 13.47 nC (Qgs 7.0, Qgd 6.5, Vplateau 2.5). VDD 6 V: plateau 2.50 V, 7.36–11.98 nC; VDD 24 V: 2.415 V, 6.75–14.41 nC."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/50/infineon-optimos-powermosfet-pspice-30v-n-channel-simulationmodels-en.zip",
+   "note": "OptiMOS 30V n-channel library Version 101122, unencrypted text: subckts BSZ019N03LS (drain gate source Tj Tcase), BSZ019N03LS_L1 and BSZ019N03LS_L0 in OptiMOS_30V_Spice.lib / _LTSpice.lib / _PCadence_PSpice.lib. Wrapper params Rs 513u, Rg 0.8, Rd 20u, Rm 150u, Inn 30, Unn 10, Rmax 1.9m, gmin 46.34, act 3.612, Rsp 0.7 on the shared core S5_30_g_var. Infineon as-is disclaimer. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "Neither the datasheet (Rev. 2.4) nor the PG-TSDSON-8-26 package page gives a recommended land pattern; only terminal dimensions (package.loc)."
+  },
+  {
+   "key": "trr_ns",
+   "reason": "Reverse recovery time not published; Qrr is typical only."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr given only at VR 15 V, IF = IS, 400 A/us."
+  },
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "p.6 Diagram 4 (ZthJC) not digitized; model thermal ladder in the library."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "p.6 Diagram 3 (SOA) and p.9 Diagram 13 (avalanche) not digitized."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "body_diode_vf_V",
+    "body_diode_vf_model_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "body_diode_vf_V: the data sheet gives typ 0.8/max 1 (VGS = 0 V, IF = 20 A, Tj = 25 °C; p.5 Table 7, VSD), the maker's model typ 0.789 (IF = 20 A, 25 °C (table VSD 0.8 typ))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 25/max 33 (VDD = 15 V, VGS = 0 V; p.4 Table 6, Qoss (defined by design)), the maker's model typ 24.36 (computed from the PSpice core S5_30_g_var element values (act = 3.612), VGS = 0 V, 25 °C)."
+  }
+ ],
+ "notes": [
+  "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values have *_10V_* names.",
+  "Qoss check: Table 6 25 nC typ (33 max); integrating Diagram 11 Coss from 0 to 15 V gives 25.1 nC; the PSpice core gives 24.4 nC.",
+  "Rds(on) tempco from Diagram 9 (10 V, 30 A): ratio to 25 °C = 0.754 at -55 °C, 1.204 at 75 °C, 1.324 at 100 °C, 1.458 at 125 °C, 1.602 at 149 °C.",
+  "Diagram 11 at 0 V equals the PSpice core (Coss 4213 vs 4209 pF); at 15 V the model Coss is 5 % below curve and table, as for BSC0902NS.",
+  "Body diode VSD at 20 A: Table 7 0.8 typ, Diagram 12 25 °C typ 0.799 V, model 0.789 V.",
+  "Thermal footnote: RthJA 60 K/W on 6 cm² one-layer copper; ID at TA 25 °C (22 A) is quoted at VGS 4.5 V, unlike most OptiMOS sheets (10 V).",
+  "Ciss, Coss, Qgs, Qgd, Qg and Qoss are \"defined by design, not subject to production test\" (Tables 5–6 footnote 1).",
+  "Diagrams not recorded: power dissipation and ID vs TC (p.6), output and transfer characteristics, gfs vs ID (p.7), V(BR)DSS vs Tj (p.9)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C152374",
+   "library": "extended",
+   "count": 4741,
+   "url": "https://jlcpcb.com/partdetail/C152374",
+   "retrieved": "2026-12-18",
+   "note": "listed as BSZ019N03LS, TSDSON-8FL, Infineon"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C5358566",
+   "library": "extended",
+   "count": 3,
+   "url": "https://jlcpcb.com/partdetail/C5358566",
+   "retrieved": "2026-12-18",
+   "note": "listed as BSZ019N03LS, TSDSON-8 (LCSC datasheet file names BSZ019N03LSATMA1)"
+  }
+ ]
+}

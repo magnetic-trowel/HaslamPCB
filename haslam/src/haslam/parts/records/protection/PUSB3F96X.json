@@ -1,0 +1,406 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PUSB3F96X",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PUSB3F96X: four-line 0.5 pF USB 3.0 / HDMI 2.0 ESD protector; stand-off 5.5 V, clamps at 4.6 V typical at 5.2 A (8/20 us pulse), 0.5 pF.",
+ "family": "Nexperia PUSB3F96",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8391fd50c2e18dc5908212b98152022.pdf?productCode=C478121",
+   "revision": "PUSB3F96, Rev. 3, 29 September 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "c0c7de6db7b6c3a830d14d5a9e7bd2347c5a78631b539874aa3dccefbcc60ab0"
+  }
+ ],
+ "package": {
+  "name": "DFN2510A-10 (SOT1176-1, Nexperia)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.3875,
+    -1.0,
+    0.475,
+    0.2
+   ],
+   [
+    2,
+    -0.3875,
+    -0.5,
+    0.475,
+    0.2
+   ],
+   [
+    3,
+    -0.3875,
+    0.0,
+    0.475,
+    0.2
+   ],
+   [
+    4,
+    -0.3875,
+    0.5,
+    0.475,
+    0.2
+   ],
+   [
+    5,
+    -0.3875,
+    1.0,
+    0.475,
+    0.2
+   ],
+   [
+    6,
+    0.3875,
+    1.0,
+    0.475,
+    0.2
+   ],
+   [
+    7,
+    0.3875,
+    0.5,
+    0.475,
+    0.2
+   ],
+   [
+    8,
+    0.3875,
+    0.0,
+    0.475,
+    0.2
+   ],
+   [
+    9,
+    0.3875,
+    -0.5,
+    0.475,
+    0.2
+   ],
+   [
+    10,
+    0.3875,
+    -1.0,
+    0.475,
+    0.2
+   ]
+  ],
+  "loc": "p. 11 Fig. 17 reflow footprint (a generic pattern): solder lands 0.475 x 0.2 mm, pitch 0.5, 1.25 mm over both rows; body nominal",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "GND",
+   "9": "not connected",
+   "10": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ],
+   [
+    "avalanche",
+    "4",
+    "3"
+   ],
+   [
+    "avalanche",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "input voltage rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "3.3 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.43,
+   "cond": "100 ns TLP, positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.28,
+   "cond": "100 ns TLP, negative",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 10.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 4.6,
+   "cond": "8/20 us pulse, line to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     2.575
+    ],
+    [
+     1,
+     2.906
+    ],
+    [
+     2,
+     3.405
+    ],
+    [
+     3,
+     3.823
+    ],
+    [
+     4,
+     4.198
+    ],
+    [
+     5,
+     4.534
+    ],
+    [
+     6,
+     4.86
+    ],
+    [
+     8,
+     5.552
+    ],
+    [
+     10,
+     6.328
+    ],
+    [
+     12,
+     7.188
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, line to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.157
+    ],
+    [
+     1,
+     1.365
+    ],
+    [
+     2,
+     1.7
+    ],
+    [
+     3,
+     2.007
+    ],
+    [
+     4,
+     2.292
+    ],
+    [
+     5,
+     2.571
+    ],
+    [
+     6,
+     2.851
+    ],
+    [
+     8,
+     3.418
+    ],
+    [
+     10,
+     3.975
+    ],
+    [
+     12,
+     4.565
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to line, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.617
+    ],
+    [
+     0.5,
+     0.558
+    ],
+    [
+     1.0,
+     0.529
+    ],
+    [
+     1.5,
+     0.515
+    ],
+    [
+     2.0,
+     0.51
+    ],
+    [
+     2.5,
+     0.497
+    ],
+    [
+     3.0,
+     0.497
+    ],
+    [
+     3.3,
+     0.5
+    ],
+    [
+     4.0,
+     0.505
+    ],
+    [
+     4.5,
+     0.512
+    ],
+    [
+     5.0,
+     0.525
+    ]
+   ],
+   "cond": "line to GND, typical; the figure is relative to 0 V and was scaled to the 0.5 pF typical at 3.3 V of the table",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating: clamping is given at 5.2 A (8/20 us)."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The part snaps back to about 2.5 V once it triggers: the sheet warns against a line whose DC source can hold it there."
+ ]
+}

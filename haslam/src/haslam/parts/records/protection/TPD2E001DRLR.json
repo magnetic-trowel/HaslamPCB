@@ -1,0 +1,323 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD2E001DRLR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD2E001DRLR: two-line 1.5 pF ESD protector with supply clamp; stand-off 5.5 V, clamps at 10.04 V typical at 5 A (100 ns transmission line pulse), 1.5 pF.",
+ "family": "TI SLLS684I",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd2e001.pdf",
+   "revision": "SLLS684I, July 2006, revised March 2016",
+   "retrieved": "2026-12-23",
+   "sha256": "b648c5d12f3e5b48c4b8ce3a9c4d5c4f1d40abb084d097e88465ba2f48d98d79"
+  }
+ ],
+ "package": {
+  "name": "SOT-553 (DRL0005A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.74,
+    0,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "loc": "example board layout DRL0005A: pads 0.67 x 0.3 mm, pitch 0.5, rows 1.48 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "VCC",
+   "2": "not connected",
+   "3": "I/O 1",
+   "4": "GND",
+   "5": "I/O 2"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "4",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "1"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "5",
+    "1"
+   ],
+   [
+    "avalanche",
+    "1",
+    "4"
+   ]
+  ],
+  "lines": [
+   "3",
+   "5"
+  ],
+  "reference": "4",
+  "supply": "1"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "highest supply voltage; a line must stay between GND and VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.65,
+   "max": 0.95,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 11.0,
+   "cond": "10 mA, VCC to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.001,
+   "cond": "line at GND or VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.5,
+   "cond": "VCC 5 V, line at VCC/2, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "half of VCC 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 257.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 10.04,
+   "cond": "100 ns transmission line pulse, I/O to GND, DRS package, VCC open, typical",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     7.402
+    ],
+    [
+     1,
+     7.688
+    ],
+    [
+     2,
+     8.249
+    ],
+    [
+     3,
+     8.867
+    ],
+    [
+     4,
+     9.424
+    ],
+    [
+     5,
+     10.04
+    ],
+    [
+     6,
+     10.52
+    ],
+    [
+     8,
+     11.48
+    ],
+    [
+     10,
+     12.64
+    ],
+    [
+     12,
+     13.75
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, DRS package, VCC open, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.276
+    ],
+    [
+     1,
+     1.551
+    ],
+    [
+     2,
+     2.021
+    ],
+    [
+     3,
+     2.457
+    ],
+    [
+     4,
+     2.894
+    ],
+    [
+     5,
+     3.326
+    ],
+    [
+     6,
+     3.752
+    ],
+    [
+     8,
+     4.65
+    ],
+    [
+     10,
+     5.493
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, DRS package, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has a figure of capacitance against voltage that was not taken over."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The maker specifies the clamp as VCC + 25 V at 10 A (HBM), VCC + 60 V at 24 A and VCC + 100 V at 45 A: steering diodes into an external supply, not a clamp between line and ground."
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS565208",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS565208(?!\\d)",
+ "library": "tps565208ddc.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps565208.pdf",
+   "revision": "SLVSE72B, Rev. B, June 2018",
+   "retrieved": "2026-11-17",
+   "sha256": "0c1e3c8b479a77d638f4a669419ab15b8813b2b0d913486dce118c5691de5e71"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.9,
+   "cond": "RthetaJA, DDC (SOT) 6 pins",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 35.6,
+   "cond": "RthetaJC(top), DDC",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.4,
+   "cond": "RthetaJB, DDC (psiJB 16.4)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 17,
+   "cond": "supply input voltage range 4.5 to 17 V; abs max VIN 19 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.753,
+   "typ": 0.76,
+   "max": 0.767,
+   "cond": "adjustable output; this is the VFB threshold voltage",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "5-A maximum output current; current limit IOCL 5.3/6.7/8 A min/typ/max (page 5)",
+   "src": "ds",
+   "loc": "p. 1, 1 Features"
+  },
+  "quiescent_uA": {
+   "typ": 590.0,
+   "max": 780.0,
+   "cond": "operating non-switching supply current, EN = 5 V, VFB = 1 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "switching frequency, VIN = 12 V, VOUT = 5 V, CCM mode (D-CAP2, adaptive on-time)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 31.0,
+   "cond": "high-side switch resistance, TA = 25 C, VBST - VSW = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 16.0,
+   "cond": "low-side switch resistance, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 19,
+   "cond": "SW absolute max (DC -2 to 19 V; 10 ns transient -3.5 to 21 V)",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Recommended component values (Table 2, page 14): L1 min/typ/max 1/2.2/4.7 uH for 1.0-1.2 V out, 1.5/2.2/4.7 uH for 1.5-1.8 V, 2.2/2.2/4.7 uH for 2.5-3.3 V, 3.3/3.3/4.7 uH for 5-6.5 V; output C8 + C9 20 to 68 uF (design uses 2 x 22 uF). Input decoupling: ceramic over 10 uF plus 0.1 uF (page 14). VBST-SW 0.1 uF ceramic (page 15). Current limit IOCL 5.3/6.7/8 A (page 5). Efficiency graphed only (Figures 9-13, pages 7-8)."
+ ]
+}

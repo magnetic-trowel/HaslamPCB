@@ -1,0 +1,498 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS74501PDRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS74501PDRVR: 500 mA CMOS low-dropout regulator with enable and power good, adjustable output, 1.5-6 V input, 25 uA quiescent current, WSON-6 (DRV0006A).",
+ "family": "TPS745",
+ "variants": [
+  {
+   "mpn": "TPS74501PDRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps745.pdf",
+   "revision": "SBVS326A - APRIL 2018 - REVISED DECEMBER 2018",
+   "retrieved": "2026-12-23",
+   "sha256": "e2e8f46e66831bbe8997b9c6a99fea4ef34d156f5c524a472e507555da6e9fef"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SBVM931",
+   "revision": "SBVM931 TPS74501P_TRANS.lib",
+   "retrieved": "2026-12-23",
+   "sha256": "ed9b028a85981384c702e0db8b27c92099b582652eaff9eb6e81ab1bf89f1d06",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.55,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "typ": 0.55,
+   "cond": "FB, 25 C; output within 0.7 % at 25 C and 1.5 % from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 30.0,
+   "cond": "0.1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "min": 10.0,
+   "typ": 25.0,
+   "max": 31.0,
+   "cond": "no load, 25 C; 35 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.53,
+   "typ": 0.72,
+   "max": 0.865,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.35,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.3,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 98.7,
+   "cond": "DRV, case top; 20.8 at the pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 220.0,
+   "cond": "recommended operating conditions; at least 0.47 uF derated",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 95.0,
+   "max": 130.0,
+   "cond": "VOUT 3.3 V and above, output 5 % low; 102 typ, 140 max from 2.5 V; 140, 185 from 1.8 V; 180, 235 from 1.5 V; 285, 400 from 1.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.0004,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: psrr=400u",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 300.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: pole=300",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 1000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: zero=1k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 50.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: rout=50m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 0.72,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: ilim=720m",
+   "method": "model"
+  },
+  "model_dropout_mV": {
+   "typ": 350.0,
+   "cond": "constant, at any load current",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: drop=350m",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     50.0
+    ],
+    [
+     100000.0,
+     45.0
+    ],
+    [
+     1000000.0,
+     30.0
+    ]
+   ],
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001303,
+     2.046
+    ],
+    [
+     0.02003,
+     30.55
+    ],
+    [
+     0.03001,
+     31.73
+    ],
+    [
+     0.1,
+     35.36
+    ],
+    [
+     0.2,
+     41.54
+    ],
+    [
+     0.3001,
+     53.2
+    ],
+    [
+     0.4,
+     68.26
+    ],
+    [
+     0.4987,
+     83.97
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Fig. 4 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001303,
+     197.4
+    ],
+    [
+     0.005026,
+     249.4
+    ],
+    [
+     0.01005,
+     285.7
+    ],
+    [
+     0.01501,
+     312.4
+    ],
+    [
+     0.02003,
+     334.3
+    ],
+    [
+     0.03001,
+     369.7
+    ],
+    [
+     0.03998,
+     397.6
+    ],
+    [
+     0.05004,
+     420.9
+    ],
+    [
+     0.1,
+     500.2
+    ],
+    [
+     0.15,
+     553.9
+    ],
+    [
+     0.2,
+     597.1
+    ],
+    [
+     0.25,
+     634.7
+    ],
+    [
+     0.35,
+     700.3
+    ],
+    [
+     0.4987,
+     785.4
+    ]
+   ],
+   "cond": "every temperature from -50 to 150 C, within 1 %",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     67.96
+    ],
+    [
+     30.0,
+     67.92
+    ],
+    [
+     100.0,
+     67.55
+    ],
+    [
+     300.0,
+     65.33
+    ],
+    [
+     1000.0,
+     60.14
+    ],
+    [
+     2000.0,
+     58.38
+    ],
+    [
+     3000.0,
+     57.93
+    ],
+    [
+     5000.0,
+     57.67
+    ],
+    [
+     10000.0,
+     57.55
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "TPS74501P_TRANS.lib: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.55 V",
+   "loc": "p. 5 feedback voltage",
+   "check": "R1 100 kohm, R2 20 kohm: 0.55*(1 + 5) = 3.30 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM931",
+   "kind": "spice",
+   "note": "TPS74501P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "FB",
+   "3": "GND",
+   "4": "EN",
+   "5": "PG",
+   "6": "IN",
+   "7": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DRV0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "2 mV typ, 7.5 mV max from VOUT + 0.5 V to 6 V (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "model_dropout_mV"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dropout_mV: the data sheet gives typ 95/max 130 (VOUT 3.3 V and above, output 5 % low; 102 typ, 140 max from 2.5 V; 140, 185 from 1.8 V; 180, 235 from 1.5 V; 285, 400 from 1.2 V; p. 5 electrical characteristics table), the maker's model typ 350 (constant, at any load current)."
+  }
+ ],
+ "notes": [
+  "Dropout at 0.5 A: data sheet 95.0 typ / 130.0 max mV, maker's model 350 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 50.0 dB, maker's model 60.1 dB."
+ ]
+}

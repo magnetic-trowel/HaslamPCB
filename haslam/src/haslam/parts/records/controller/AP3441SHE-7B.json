@@ -1,0 +1,292 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3441SHE-7B",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3441SHE-7B: 2.7 to 5.5 V input, 3 A synchronous buck, 72/53 mohm switches, 1 MHz, pulse skipping at light load, internal compensation, hiccup, 100 % duty, power good, U-DFN2020-8.",
+ "family": "AP3441 (AP3441L latches off after a short circuit or an overvoltage)",
+ "variants": [
+  {
+   "mpn": "AP3441SHE-7B",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9fd873a8ae0bb3a4884eb3d38500e0e4.pdf?productCode=C2070918",
+   "revision": "DS39754 Rev. 3 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "c159ff2133de34dd771faf914df62a8bb8067dd490a9bc3e5df72b97d88de27c",
+   "note": "copy of the maker's sheet kept by LCSC under C2070918"
+  }
+ ],
+ "package": {
+  "name": "U-DFN2020-8 (Type E)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    0.9,
+    0.35,
+    0.5
+   ],
+   [
+    2,
+    -0.25,
+    0.9,
+    0.35,
+    0.5
+   ],
+   [
+    3,
+    0.25,
+    0.9,
+    0.35,
+    0.5
+   ],
+   [
+    4,
+    0.75,
+    0.9,
+    0.35,
+    0.5
+   ],
+   [
+    5,
+    0.75,
+    -0.9,
+    0.35,
+    0.5
+   ],
+   [
+    6,
+    0.25,
+    -0.9,
+    0.35,
+    0.5
+   ],
+   [
+    7,
+    -0.25,
+    -0.9,
+    0.35,
+    0.5
+   ],
+   [
+    8,
+    -0.75,
+    -0.9,
+    0.35,
+    0.5
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.8,
+    1.0
+   ]
+  ],
+  "loc": "p. 12 \"Suggested Pad Layout\": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside",
+  "pins": {
+   "1": "FB",
+   "2": "PG",
+   "3": "VIN",
+   "4": "PGND",
+   "5": "NC",
+   "6": "LX",
+   "7": "EN",
+   "8": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_V": {
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "VIN rising, hysteresis 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "cond": "VFB 0.65 V (not switching)",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 72.0,
+   "cond": "100 mA, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 53.0,
+   "cond": "100 mA, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "cond": "peak inductor current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "lx_discharge_ohm": {
+   "typ": 50.0,
+   "cond": "output discharge switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "typ": 6.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "over temperature protection",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.2,
+   "cond": "simulated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "maximum output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "check": "0.8 to 1.2 MHz."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to SGND",
+   "src": "ds",
+   "loc": "p. 2 typical application",
+   "check": "R1 200 kohm, R2 100 kohm: 1.8 V, the circuit of p. 2"
+  }
+ },
+ "notes": [
+  "The circuit of p. 2 uses 2.2 uH, two 22 uF output capacitors and 22 pF across R1."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "efficiency",
+   "reason": "The efficiency figure is drawn with markers on a logarithmic axis and was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

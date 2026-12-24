@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65086100",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS650861",
+ "library": "tps65086100.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps650861.pdf",
+   "revision": "SWCS142A, July 2018, revised January 2025",
+   "retrieved": "2026-11-17",
+   "sha256": "c6fdba442dcac71419784d24942526c1f7fb4f305cfb5b601799a2b4c55eb7f6"
+  }
+ ],
+ "params": {
+  "vin_max_V": {
+   "max": 28,
+   "cond": "absolute maximum at VSYS (recommended operating 5.6 to 21 V, 13 V nominal)",
+   "src": "ds",
+   "loc": "p. 8, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 9, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 25.8,
+   "cond": "RSK (VQFN) 64 pins",
+   "src": "ds",
+   "loc": "p. 9, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.3,
+   "cond": "junction-to-case (top); junction-to-case (bottom) 0.7 C/W",
+   "src": "ds",
+   "loc": "p. 9, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 4.4,
+   "cond": "RthetaJB, RSK (VQFN) 64 pins (psiJB is 4.4)",
+   "src": "ds",
+   "loc": "p. 9, Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "cond": "VIN = 13 V, IOUT = 0 A (column header for quiescent current, VSYS input)",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics: Reference and Monitoring System / VSYS"
+  },
+  "sw_abs_max_V": {
+   "max": 28,
+   "cond": "SW1, SW2, SW6 absolute maximum (LX3-5: 8 V)",
+   "src": "ds",
+   "loc": "p. 8, Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "buck controllers switching frequency, 1000 kHz (value column not labelled in extracted text; typical assumed); buck converters 3-5 follow Figure 5-10",
+   "src": "ds",
+   "loc": "p. 17, Switching Characteristics"
+  }
+ },
+ "notes": [
+  "Multi-rail PMIC: 3 buck controllers (BUCK1, 2, 6), 3 integrated buck converters (BUCK3-5), 4 LDOs, 3 load switches. The kae board uses TPS65086100 = orderable variant of TPS650861. Per-rail output currents and switch resistances depend on external FETs/configuration and were not recorded. Shutdown current 65 uA (page 9)."
+ ]
+}

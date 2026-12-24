@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2459GJ-Z",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MP2459",
+ "library": "mp2459gj-z-ms.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://hobbielektronika.hu/forum/getfile.php?id=380960",
+   "revision": "Rev. 1.01, 6/19/2014",
+   "retrieved": "2026-11-17",
+   "sha256": "dc6ed6192c7be9ba8dc3992fa846720525a307379af46f498fbb3a0047ddb851"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature absolute max; operating junction temp -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "TSOT23-6, measured on JESD51-7 4-layer PCB",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 110,
+   "cond": "TSOT23-6",
+   "src": "ds",
+   "loc": "p. 2, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 55,
+   "cond": "recommended supply voltage 4.5 to 55 V; abs max -0.3 to 60 V",
+   "src": "ds",
+   "loc": "p. 2, Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.812,
+   "max": 0.832,
+   "cond": "adjustable output 0.81 V to 0.95*VIN; this is the feedback voltage VFB, 4.5 V <= VIN <= 55 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "0.5 A peak output current (Features); switch current limit ILIM 1.0/1.25/1.5 A min/typ/max (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 730.0,
+   "max": 850.0,
+   "cond": "supply current (quiescent), VEN = 2 V, VFB = 1 V, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 380.0,
+   "typ": 480.0,
+   "max": 580.0,
+   "cond": "oscillator frequency, VFB = 0.6 V; foldback 150 kHz at VFB = 0 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "switch-on resistance RDS(ON) of the internal high-side MOSFET (non-synchronous; external Schottky catch diode)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "PDF is a copy of the MPS datasheet Rev. 1.01 from a forum upload (monolithicpower.com serves the datasheet only through a bot-protected document viewer: https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP2459GJ-Z/document_id/259/). Value '-MS' suffix is not in the ordering table; MP2459GJ-Z is the tape-and-reel TSOT23-6 part. Non-synchronous buck: needs an external Schottky catch diode. SW abs max is -0.3 V to VIN+0.3 V (page 2), not a single number, so V_sw_max_V is omitted. Application (pages 10-11): inductor 10-22 uH (Table 2 suggests 10/15/22 uH parts; typical curves use 15 uH and 22 uH), DC rating >= 1.25x max load, DCR < 200 mOhm, ripple ~30 % of max load; input cap 4.7 uF ceramic X5R/X7R; output cap 22 uF ceramic; BST cap 0.1-1 uF (page 12). Switch current limit 1.0-1.5 A (page 3)."
+ ]
+}

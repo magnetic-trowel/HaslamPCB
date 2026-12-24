@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2940IMP-10/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM2940IMP-10: 1 A bipolar low-dropout regulator, 500 mV dropout, 10 V fixed output, 26 V input, SOT-223-4 (DCY0004A).",
+ "family": "LM2940-N",
+ "variants": [
+  {
+   "mpn": "LM2940IMP-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2940IMP-9.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2940IMP-10/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2940IMP-12/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2940-n.pdf",
+   "revision": "SNVS769J - MARCH 2000 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-23",
+   "sha256": "54cf633a44bf454569065b4b495c4236c298ea43bbe804adcd0e038fb91b2e29"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMA77",
+   "revision": "SNVMA77 LM2940-N_10P0_TRANS.LIB",
+   "retrieved": "2026-12-23",
+   "sha256": "6fcdf0ce1a2b1698c3480c779956b207322be377c2e532d4550b0a3f76b75644",
+   "note": "plain text netlist"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 1.9,
+   "cond": "output shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 59.3,
+   "cond": "DCY, board and heat sink as in the notes of the table",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 38.9,
+   "cond": "DCY, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 22.0,
+   "cond": "over the whole operating range",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 100.0,
+   "cond": "range for stability, 1 ohm at most",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 11.5,
+   "max": 26.0,
+   "cond": "5 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 9.5,
+   "typ": 10.0,
+   "max": 10.5,
+   "cond": "5 mA to 1 A, over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.429,
+   "max": 7.143,
+   "cond": "VIN VOUT + 2 V to 26 V, 5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/100 mV; times 1/(24-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 68.42,
+   "max": 173.7,
+   "cond": "50 mA to 1 A, max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /65/165 mV; times 1/.95"
+  },
+  "dropout_mV": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 45.0,
+   "typ": 63.0,
+   "cond": "100 mA, min over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "model_psrr_ratio": {
+   "typ": 0.0007088,
+   "cond": "ripple rejection at low frequency, output over input",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: psrr=7.088e-4",
+   "method": "model"
+  },
+  "model_pole_Hz": {
+   "typ": 20000.0,
+   "cond": "above it the rejection falls",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: pole=20k",
+   "method": "model"
+  },
+  "model_zero_Hz": {
+   "typ": 80000.0,
+   "cond": "corner of the section to the reference",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: zero=80k",
+   "method": "model"
+  },
+  "model_rout_mohm": {
+   "typ": 15.0,
+   "cond": "series output resistance",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: rout=15m",
+   "method": "model"
+  },
+  "model_ilim_A": {
+   "typ": 1.9,
+   "cond": "output current limit",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: ilim=1.9",
+   "method": "model"
+  },
+  "model_dropout_mV": {
+   "typ": 500.0,
+   "cond": "constant, at any load current",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: drop=0.5",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     110.0
+    ],
+    [
+     1.0,
+     500.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     200.0
+    ],
+    [
+     1.0,
+     1000.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.005,
+     10000.0
+    ],
+    [
+     1.0,
+     30000.0
+    ]
+   ],
+   "cond": "0.005: VIN VOUT + 2 V to 26 V, typ 25 C, max over temperature; 1: VIN VOUT + 5 V, typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.005,
+     20000.0
+    ],
+    [
+     1.0,
+     60000.0
+    ]
+   ],
+   "cond": "0.005: VIN VOUT + 2 V to 26 V, typ 25 C, max over temperature; 1: VIN VOUT + 5 V, typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency_model": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     63.0
+    ],
+    [
+     30.0,
+     63.0
+    ],
+    [
+     100.0,
+     63.0
+    ],
+    [
+     300.0,
+     62.99
+    ],
+    [
+     1000.0,
+     62.99
+    ],
+    [
+     2000.0,
+     62.96
+    ],
+    [
+     3000.0,
+     62.91
+    ],
+    [
+     5000.0,
+     62.75
+    ],
+    [
+     10000.0,
+     62.09
+    ]
+   ],
+   "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
+   "src": "model",
+   "loc": "LM2940-N_10P0_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMA77",
+   "kind": "spice",
+   "note": "LM2940-N_10P0_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
+  }
+ ],
+ "notes": [
+  "The output capacitor must have a series resistance of 100 mohm to 1 ohm (p. 15): a plain ceramic capacitor makes the regulator oscillate.",
+  "Dropout at 1 A: data sheet 500.0 typ / 1000.0 max mV, maker's model 500 mV. The data sheet is used.",
+  "Ripple rejection at 120 Hz: data sheet 63.0 dB, maker's model 63.0 dB."
+ ],
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the smallest load of the table is 5 mA; the ground current there is in ground_current_vs_current"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet gives this package a temperature range of -40 to 85 C (p. 4) without saying whether it is junction or ambient; the absolute maximum of the junction is tj_abs_max_C"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

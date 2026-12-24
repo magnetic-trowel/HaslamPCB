@@ -11,7 +11,7 @@ keyed by haslam.intent.facts CELL_KEYS (V_V, I_A, f_sw_Hz, t_i_s, v_sw_max_V, I_
 I_switch_A), plus `device` facts the evaluator has no facts path for yet (R_on_ohm, C_oss_F, L_pkg_H, V_ref_V).
 SOURCE is one of SOURCES, tried in PST1's order: the intent (the commander's facts), the datasheet (the haslamsynth
 datasheet library, ~/haslam-datasheets/facts/*.json, kae.part-facts/1, verified values only), the part table
-(haslam/src/haslam/excite/parts.json and the comprehension's SWITCHER_TABLE), schematic inference (rail names,
+(haslam/src/haslam/parts/board and the comprehension's SWITCHER_TABLE), schematic inference (rail names,
 regulators, a feedback divider times the controller's datasheet V_ref, an input capacitor's voltage rating), and
 the class prior (PRIORS: generic part-class intervals, flagged). A value derived by physics from other
 facts (the commutated current from I_out through the topology) carries the weakest source among its inputs and

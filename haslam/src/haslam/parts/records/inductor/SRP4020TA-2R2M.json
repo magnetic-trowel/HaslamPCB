@@ -1,0 +1,367 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRP4020TA-2R2M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % shielded carbonyl-powder molded power inductor (SRP4020TA), 4.45 × 4.06 × 1.8 mm, DCR 51/61 mOhm typ/max at 25 °C, Isat 6.0 A at 20 % drop, Irms 4.0 A at 40 °C rise, SRF 45 MHz typ; AEC-Q200.",
+ "family": "SRP4020TA",
+ "variants": [
+  "SRP4020TA-2R2M (only orderable form; 3000 pcs per 13-inch reel)",
+  "SRP4020-2R2M is the older series, not recommended for new designs (per Bourns)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf",
+   "revision": "SRP4020TA Series - Shielded Power Inductors, PDF dated 2020-07-16 (CreationDate/ModDate; no revision code printed on the pages), 4 pages",
+   "retrieved": "2026-12-18",
+   "sha256": "601b2bd60f01531d3dd98df00eab15635fa971ebc03cf7ae4ccb5679faf03485"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts-library search API (POST keyword \"SRP4020TA\", page 1, 50 per page) JSON response; stockCount, componentLibraryType and preferredComponentFlag as served on 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "fe8ac2b1e7d66f442c0f43bfdef26fc700d0179f8a569545ae87138421f2be2c"
+  }
+ ],
+ "package": {
+  "name": "SRP4020TA (4.45 × 4.06 mm molded, lead-frame terminals)",
+  "body_mm": [
+   4.45,
+   4.06,
+   1.8
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.85,
+    0,
+    1.5,
+    2.4
+   ],
+   [
+    2,
+    1.85,
+    0,
+    1.5,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Recommended Layout: two 1.5 × 2.4 mm pads, 5.2 mm overall, 2.2 mm gap between inner edges (centres 3.7 mm apart; the 2.2 dimension's extension lines sit on the pads' inner edges); Product Dimensions (Lead Frame Terminal): 4.45 ±0.25 mm along the terminal axis × 4.06 ±0.25 mm, height 1.8 ±0.2 mm, terminals 2.0 ±0.2 mm wide, 0.76 ±0.3 mm on the bottom"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "cond": "100 kHz, 1.0 V test signal, 0 A DC, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Tol. (%) column"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1.0 V test voltage",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Test Frequency 100 KHz"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test voltage at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Test Voltage 1.0 V"
+  },
+  "q_ratio": {
+   "min": 10,
+   "cond": "minimum quality factor at 100 kHz / 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Q (Min.) @100 KHz/1 V column"
+  },
+  "dcr_mohm": {
+   "typ": 51,
+   "max": 61,
+   "cond": "25 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, DCR (mΩ) Typ. and Max. columns"
+  },
+  "srf_MHz": {
+   "typ": 45,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, SRF (MHz) Typ. column"
+  },
+  "isat_A": {
+   "typ": 6.0,
+   "cond": "DC current at which inductance drops 20 % (General Specifications \"Rated Current ... Inductance drops 20 % at Isat\"); 25 °C; the column is not marked typ or max",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Isat (A) column; General Specifications"
+  },
+  "isat_20pct_A": {
+   "typ": 6.0,
+   "cond": "20 % inductance drop, 25 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Isat (A) column"
+  },
+  "irms_A": {
+   "typ": 4.0,
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); footnote 1: board, trace size and cooling affect the part temperature",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Irms (A) column; General Specifications"
+  },
+  "irms_40K_rise_A": {
+   "typ": 4.0,
+   "cond": "40 °C rise; test board not stated",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Irms (A) column"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature -55 °C to +150 °C"
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 2.209,
+   "cond": "25 °C, typical curve",
+   "src": "ds",
+   "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, blue curve at 0 A",
+   "method": "digitized",
+   "uncertainty": "±0.02 µH in y (0.5 % of the 4 µH full scale) and ±0.03 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the 1.5 A and 1 µH grid lines; one Bezier segment, so the vendor curve is itself a smoothed typical curve"
+  },
+  "temperature_rise_at_irms_figure_K": {
+   "typ": 25.7,
+   "cond": "at the table Irms 4.0 A; typical curve",
+   "src": "ds",
+   "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, red curve (right axis)",
+   "method": "digitized",
+   "uncertainty": "±0.5 °C in y and ±0.03 A in x: vector path from the PDF mapped piecewise-linearly between the right-axis 10 °C ticks (tick spacing uneven by up to 10 %); the curve is a smoothed typical curve and its Bezier undershoots slightly below 1.2 A (values under 1 °C there are not meaningful)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     2.209
+    ],
+    [
+     0.5,
+     2.191
+    ],
+    [
+     1.0,
+     2.17
+    ],
+    [
+     1.5,
+     2.145
+    ],
+    [
+     2.0,
+     2.119
+    ],
+    [
+     2.5,
+     2.089
+    ],
+    [
+     3.0,
+     2.057
+    ],
+    [
+     3.5,
+     2.022
+    ],
+    [
+     4.0,
+     1.985
+    ],
+    [
+     4.5,
+     1.942
+    ],
+    [
+     5.0,
+     1.899
+    ],
+    [
+     5.5,
+     1.847
+    ],
+    [
+     5.994,
+     1.797
+    ]
+   ],
+   "cond": "25 °C (electrical specifications at 25 °C), DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, blue curve (left axis)",
+   "method": "digitized",
+   "uncertainty": "±0.02 µH in y (0.5 % of the 4 µH full scale) and ±0.03 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the 1.5 A and 1 µH grid lines; one Bezier segment, so the vendor curve is itself a smoothed typical curve",
+   "note": "Curve ends at 5.994 A, 1.797 µH = 18.7 % below its own 0 A value (2.209 µH); the table Isat (6.0 A) is defined at 20 % drop. 10 % below at 3.96 A. Carbonyl powder core: soft saturation, no knee within the plotted range."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.2
+    ]
+   ],
+   "cond": "25 °C; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Isat column; General Specifications",
+   "method": "table"
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.12
+    ],
+    [
+     1.0,
+     0.53
+    ],
+    [
+     1.5,
+     1.8
+    ],
+    [
+     2.0,
+     3.98
+    ],
+    [
+     2.5,
+     7.12
+    ],
+    [
+     3.0,
+     11.44
+    ],
+    [
+     3.5,
+     17.76
+    ],
+    [
+     4.0,
+     25.73
+    ],
+    [
+     4.5,
+     35.57
+    ],
+    [
+     5.0,
+     46.94
+    ],
+    [
+     5.5,
+     59.68
+    ],
+    [
+     5.994,
+     74.78
+    ]
+   ],
+   "cond": "typical, DC, ambient and test board not stated; the 0 A point is definitional",
+   "src": "ds",
+   "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, red curve (right axis \"Temperature Rise (°C)\")",
+   "method": "digitized",
+   "uncertainty": "±0.5 °C in y and ±0.03 A in x: vector path from the PDF mapped piecewise-linearly between the right-axis 10 °C ticks (tick spacing uneven by up to 10 %); the curve is a smoothed typical curve and its Bezier undershoots slightly below 1.2 A (values under 1 °C there are not meaningful)",
+   "note": "At the table Irms (4.0 A, rated for 40 °C rise) the curve shows 25.7 °C; the curve reaches 40 °C at 4.71 A and 20 °C at 3.67 A. Ends at 5.994 A, 74.78 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The datasheet has no core-loss, AC-resistance or impedance data. Bourns states (2013 press release) that LTspice (.lib) and S-parameter files exist for many inductor families, but bourns.com HTML pages (technical library, product pages) answered HTTP 403 to the fetcher on 2026-12-18 and no direct model URL is known; nothing retrieved. Carbonyl-iron powder cores have markedly higher core loss at high ripple and frequency than ferrite."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published; no vendor model retrieved."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One L vs I curve (25 °C) only."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the datasheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; curves.temperature_rise_vs_current gives other rises."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "temperature_rise_vs_current"
+   ],
+   "says": "The temperature-rise curve and the 40 °C Irms rating disagree (see curves.temperature_rise_vs_current.note); the datasheet does not state the test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms columns are not marked \"Typ.\" or \"Max.\"; they are recorded as typ. DCR has typ and max columns. Electrical specifications at 25 °C.",
+  "Construction: shielded, carbonyl powder core, enameled copper wire, Sn lead-frame terminals (Materials). Soft saturation: 20 % drop at 6.0 A, and the plotted L only falls about 19 % at 6 A.",
+  "MSL 1. Reflow peak 260 °C for 10 s max, 3 reflows max (p. 1 Soldering Profile). Packaging 3000 pcs per 13-inch reel.",
+  "Pin numbers are this record's convention; the part has no start-of-winding mark in the drawing."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C719179",
+   "library": "extended",
+   "count": 1309,
+   "url": "https://jlcpcb.com/partdetail/C719179",
+   "retrieved": "2026-12-18",
+   "note": "JLC Extended part, preferredComponentFlag false; erpComponentName \"2.2uH ±20% 6A\""
+  }
+ ]
+}

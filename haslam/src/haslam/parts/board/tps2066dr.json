@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2066DR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^TPS2066",
+ "library": "tps2066dr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2066.pdf",
+   "revision": "SLVS490K (December 2003, revised June 2024)",
+   "retrieved": "2026-11-17",
+   "sha256": "1b2fc55eb08034e1256e9e2d3f13b97e4f762d2ceda600482cffa225541d341c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Absolute maximum operating virtual junction temperature (recommended 125 C)",
+   "src": "ds",
+   "loc": "p. 6, Absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 119.3,
+   "cond": "D package, SOIC 8 pins",
+   "src": "ds",
+   "loc": "p. 6, Thermal information"
+  },
+  "theta_jc_K_W": {
+   "typ": 67.6,
+   "cond": "Junction-to-case (top), D package 8 pins",
+   "src": "ds",
+   "loc": "p. 6, Thermal information"
+  },
+  "theta_jb_K_W": {
+   "typ": 59.6,
+   "cond": "RthetaJB, D package (SOIC) 8 pins (psiJB is 59.1)",
+   "src": "ds",
+   "loc": "p. 6, Thermal information"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "Recommended input 2.7 to 5.5 V (absolute maximum 6 V)",
+   "src": "ds",
+   "loc": "p. 6, Recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "Continuous output current per channel (recommended)",
+   "src": "ds",
+   "loc": "p. 6, Recommended operating conditions"
+  },
+  "rds_on_mohm": {
+   "typ": 70.0,
+   "max": 135.0,
+   "cond": "D package, VI(IN) = 5 V or 3.3 V, IO = 1 A, -40 to 125 C junction (150 mohm max at 2.7 V)",
+   "src": "ds",
+   "loc": "p. 6, Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 95.0,
+   "max": 120.0,
+   "cond": "TPS2062/TPS2066 supply current, switch enabled (high-level output), no load",
+   "src": "ds",
+   "loc": "p. 7, Electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 9.5e-05,
+   "cond": "Device supply current, enabled, no load",
+   "src": "ds",
+   "loc": "p. 7, Electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VI(IN)",
+   "src": "ds",
+   "loc": "p. 6, Recommended operating conditions"
+  }
+ },
+ "notes": [
+  "Dual-channel switch. Short-circuit output current limit IOS 1.1 / 1.5 / 1.9 A (min/typ/max, 25 C, VI(IN) = 5 V), page 7."
+ ]
+}

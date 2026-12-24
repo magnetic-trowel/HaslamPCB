@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV62565DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TLV62565DBVR: 2.7-5.5 V input, 1.5 A synchronous step-down converter with integrated 173/105 mohm switches, 1.5 MHz constant on time with valley current control, pulse skipping at light load, 0.6 V reference, internal compensation, SOT-23-5 (DBV0005A).",
+ "family": "TLV62565/TLV62566 (one data sheet; the TLV62566 has PG in place of EN)",
+ "variants": [
+  {
+   "mpn": "TLV62565DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv62565.pdf",
+   "revision": "SLVSBC1D - OCTOBER 2013 - REVISED OCTOBER 2016",
+   "retrieved": "2026-12-22",
+   "sha256": "acec9293334c09b585b5f5a8f0ac901aa64b65a2a7b06a3b54c6b9018b5de543"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "up to DMAX x VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature; the sheet recommends TA -40 to 85 C and gives no recommended TJ",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 208.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 73.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 35.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "cond": "IOUT 0, not switching, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "minimum high-level input, VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "maximum low-level input, VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "PWM operation, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 173.0,
+   "cond": "ISW 500 mA, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 105.0,
+   "cond": "ISW 500 mA, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.7,
+   "cond": "low side, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)",
+   "note": "the control loop limits the valley; the high side also stops at current_limit_peak_A"
+  },
+  "current_limit_peak_A": {
+   "min": 1.8,
+   "typ": 2.0,
+   "cond": "high side, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 40.0,
+   "cond": "minimum off time",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1500.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the on time"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 1.5 MHz typ from an on time that follows the input and output voltage",
+   "src": "ds",
+   "loc": "p. 5 fSW; p. 7 overview",
+   "method": "text",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground; 120 kohm gives 5 uA in the divider)",
+   "src": "ds",
+   "loc": "p. 12 setting the output voltage",
+   "check": "V_OUT 1.8 V with R2 120 kohm: R1 = 240 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMA94",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "no minimum on time in the data sheet; at 1.5 MHz the nominal on time is V_OUT/V_IN x 667 ns"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "SW",
+   "4": "VIN",
+   "5": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 DBV0005A land pattern"
+ }
+}

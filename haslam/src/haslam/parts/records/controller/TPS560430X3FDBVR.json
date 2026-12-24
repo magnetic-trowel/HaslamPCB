@@ -1,0 +1,357 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS560430X3FDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS560430X3FDBVR: 4-36 V input, 600 mA synchronous step-down converter with integrated 450/240 mohm switches, 1.1 MHz fixed-frequency peak current mode, forced PWM, 3.3 V fixed output, internal compensation and soft start, hiccup, SOT-23-6 (DBV0006A).",
+ "family": "TPS560430 (X 1.1 MHz, Y 2.1 MHz; F forced PWM; 3 fixed 3.3 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS560430XDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS560430X3FDBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps560430.pdf",
+   "revision": "SLVSE22B - SEPTEMBER 2017 - REVISED JUNE 2018",
+   "retrieved": "2026-12-22",
+   "sha256": "3c5e30aa5ce3422f804d4415232b5840db3f0f2cb527b9b7b847973e4fb1986b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.6,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 173.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 116.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 31.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 3.55,
+   "typ": 3.75,
+   "max": 4.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.25,
+   "typ": 3.45,
+   "max": 3.65,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "PFM version, EN 3.3 V, VFB 1.1 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.23,
+   "max": 1.36,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 0.95,
+   "typ": 1.1,
+   "max": 1.22,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.1,
+   "max": 1.4,
+   "cond": "inductor current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.62,
+   "typ": 0.8,
+   "max": 0.98,
+   "cond": "inductor current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "hiccup_fb_pct": {
+   "typ": 40.0,
+   "cond": "of the reference",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 240.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 12.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.8,
+   "cond": "10 to 90 % of the reference, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "hiccup_off_ms": {
+   "typ": 135.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "IOUT 600 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "IOUT 600 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_max_us": {
+   "typ": 7.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 935.0,
+   "typ": 1100.0,
+   "max": 1265.0,
+   "cond": "X version",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "min": 3.25,
+   "typ": 3.3,
+   "max": 3.35,
+   "cond": "fixed output, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_negative_A": {
+   "min": -0.7,
+   "typ": -0.5,
+   "max": -0.3,
+   "cond": "forced PWM version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "bst_cap_nF": {
+   "typ": 100.0,
+   "cond": "CB to SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 1.1 MHz (0.935 to 1.265), Y 2.1 MHz (1.785 to 2.415); no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.0 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground). 3.3 V version: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 11 and p. 17 output voltage setting",
+   "check": "V_OUT 5 V with R_FBB 22.1 kohm: R_FBT = 88.4 kohm (computed); the sheet finds 88.4 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM621",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM625",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM631",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM635",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM639",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "3.3 V version: the divider is inside; the adjustable version regulates to 1.0 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DBV0006A land pattern"
+ }
+}

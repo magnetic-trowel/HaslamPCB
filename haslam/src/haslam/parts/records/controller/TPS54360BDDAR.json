@@ -1,0 +1,3839 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54360BDDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54360B: 4.5-60 V input (65 V abs max), 3.5-A non-synchronous step-down converter with integrated 92 mohm high-side MOSFET (external catch diode); peak-current-mode control, 100 kHz-2.5 MHz RT-set frequency with PLL sync, pulse-skipping Eco-mode, 146 uA IQ, 2 uA shutdown, internal 1024-cycle soft start, frequency foldback, BOOT recharge FET; 8-pin HSOIC PowerPAD (DDA).",
+ "family": "TPS54360B (data sheet SNVSB93); 5-A sibling TPS54560B has its own record; TI lists the TPS54360 simulation models on the TPS54360B product page",
+ "variants": [
+  {
+   "mpn": "TPS54360BDDAR",
+   "note": "2500-unit reel, marking 54360C, MSL 2 260 C 1 year, Active; this record"
+  },
+  {
+   "mpn": "TPS54360BDDA",
+   "note": "75-unit tube, Active"
+  },
+  {
+   "mpn": "TPS54360BDDARG4",
+   "note": "2500-unit reel, Active"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54360b.pdf",
+   "revision": "SNVSB93 - DECEMBER 2018 (package option addendum dated 10-Nov-2025)",
+   "retrieved": "2026-12-22",
+   "sha256": "37d66e8642a126af9ca15f1bfbe4f17d8dbbd46815280fa6e528e50a2f41d15f"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS54360B",
+   "revision": "product page, viewed 2026-12-22 for the model list",
+   "retrieved": "2026-12-22",
+   "sha256": "52c733810a91032feeb50e6eecceb5b00f99788da878284ed3214a2473132d98"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMCT7",
+   "revision": "TPS54360 Unencrypted PSpice Transient Model, slvmct7.zip; Final 1.10 dated 02SEP2014, refs SLVSBB4E (March 2014)",
+   "retrieved": "2026-12-22",
+   "sha256": "1ee0c24bacdf18ef241fc062dba526ed162c2464efb0b71f4dde0fe2a3e6c492",
+   "note": "inner TPS54360_TRANS.LIB sha256 84de74e80f9abcc6cce316de4c7532187e23d198bc988612993136cb38dbec77; not committed"
+  }
+ ],
+ "package": {
+  "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
+  "body_mm": [
+   3.9,
+   4.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT (bootstrap capacitor to SW)",
+   "2": "VIN (4.5-60 V)",
+   "3": "EN (internal pull-up current; float to enable, < 1.2 V off; UVLO divider)",
+   "4": "RT/CLK (RT to GND or external clock)",
+   "5": "FB (gm error-amplifier inverting input, 0.8 V)",
+   "6": "COMP (error-amplifier output; compensation network)",
+   "7": "GND (tie to PowerPAD)",
+   "8": "SW (high-side source; inductor and catch-diode cathode)",
+   "9": "PowerPAD (GND, solder to board)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    9,
+    0.0,
+    0.0,
+    2.71,
+    3.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "DDA0008B outline p. 45 (4214849/B 09/2025): body 3.8-4.0 x 4.8-5.0, lead span 5.8-6.2, 1.7 max, pitch 1.27. Example Board Layout p. 46: 8X (1.55) x 8X (0.6), 6X (1.27), rows (5.4) apart, thermal pad mask opening (2.71) x (3.4) (metal up to (2.95) x (4.9), note 9). Pin 1 top left, y down; pins from 5 Pin Configuration, p. 3."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 60,
+   "cond": "operating input voltage (ROC minimum VO + VDO, Eq. 1)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings, p. 4"
+  },
+  "en_abs_max_V": {
+   "min": -0.3,
+   "max": 8.4,
+   "cond": "EN; clamp it if a UVLO divider can exceed this at high VIN",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings, p. 4"
+  },
+  "boot_abs_max_V": {
+   "max": 73,
+   "cond": "BOOT to GND (BOOT to SW 8 V)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings, p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 65,
+   "cond": "SW (-2 V for 10 ns)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings, p. 4"
+  },
+  "esd_hbm_V": {
+   "min": 2000,
+   "cond": "JS-001",
+   "src": "ds",
+   "loc": "6.2 ESD Ratings, p. 4"
+  },
+  "esd_cdm_V": {
+   "min": 500,
+   "cond": "JESD22-C101",
+   "src": "ds",
+   "loc": "6.2 ESD Ratings, p. 4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions, p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.5,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions, p. 4"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 58.8,
+   "cond": "output range",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions, p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.48,
+   "cond": "internal, rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 325,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 2.25,
+   "max": 4.5,
+   "cond": "EN 0 V, 25 C, VIN 4.5 to 60 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 146,
+   "max": 175,
+   "cond": "non-switching, FB 0.9 V, TA 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "en_threshold_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "rising and falling, no voltage hysteresis",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "en_pullup_uA": {
+   "min": -1.8,
+   "typ": -1.2,
+   "max": -0.58,
+   "cond": "EN threshold - 50 mV, sourced out of the pin",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "en_current_above_uA": {
+   "typ": -4.6,
+   "cond": "EN threshold + 50 mV, sourced out of the pin",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "en_hysteresis_current_uA": {
+   "min": -4.5,
+   "typ": -3.4,
+   "max": -2.2,
+   "cond": "sourced out of the pin above the threshold",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 60 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 92,
+   "max": 190,
+   "cond": "VIN 12 V, BOOT-SW 6 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "fb_current_nA": {
+   "typ": 50,
+   "cond": "error amplifier input current",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 350,
+   "cond": "ICOMP +/-2 uA, VCOMP 1 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "ea_gm_ss_uS": {
+   "typ": 77,
+   "cond": "during soft start, VFB 0.4 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "ea_dc_gain_ratio": {
+   "typ": 10000,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "ea_bandwidth_kHz": {
+   "min": 2500,
+   "cond": "minimum unity-gain bandwidth",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "ea_current_uA": {
+   "typ": 30,
+   "cond": "source and sink, VCOMP 1 V, 100 mV overdrive",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 12,
+   "cond": "COMP to SW current transconductance",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.5,
+   "max": 6.8,
+   "cond": "all VIN and temperatures, open loop",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5",
+   "type": "peak (high side)",
+   "note": "VIN 12 V: 4.5/5.5/6.25 A over temperature, 5.2/5.5/5.85 A at 25 C"
+  },
+  "current_limit_delay_ns": {
+   "typ": 60,
+   "cond": "adds VIN/L x delay to the peak inductor current",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "tsd_C": {
+   "typ": 176,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 12,
+   "cond": "thermal shutdown hysteresis",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "clock_kHz": {
+   "min": 450,
+   "typ": 500,
+   "max": 550,
+   "cond": "RT 200 kohm",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2500,
+   "cond": "RT mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "sync_range_kHz": {
+   "min": 160,
+   "max": 2300,
+   "cond": "CLK mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "clk_high_threshold_V": {
+   "typ": 1.55,
+   "max": 2,
+   "cond": "RT/CLK high",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "clk_low_threshold_V": {
+   "min": 0.5,
+   "typ": 1.2,
+   "cond": "RT/CLK low",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, p. 5"
+  },
+  "clk_min_pulse_ns": {
+   "typ": 15,
+   "cond": "minimum CLK pulse width",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "clk_to_sw_delay_ns": {
+   "typ": 55,
+   "cond": "500 kHz, RT in series",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "pll_lock_us": {
+   "typ": 78,
+   "cond": "500 kHz",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "rt_pin_V": {
+   "typ": 0.5,
+   "cond": "RT/CLK pin voltage",
+   "src": "ds",
+   "loc": "7.3.9, p. 14",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 135,
+   "cond": "VIN 12 V, TA 25 C; no maximum given",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "ss_time_ms": {
+   "typ": 2.1,
+   "cond": "fSW 500 kHz, 10-90 % (1024 cycles)",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, p. 6"
+  },
+  "boot_uvlo_V": {
+   "typ": 2.1,
+   "cond": "high side turns off to recharge BOOT below this",
+   "src": "ds",
+   "loc": "7.3.4, p. 12",
+   "method": "text"
+  },
+  "eco_mode_comp_V": {
+   "typ": 0.6,
+   "cond": "COMP clamp in pulse skipping",
+   "src": "ds",
+   "loc": "7.3.3, p. 12",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 42,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 3.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, p. 4"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "BOOT to SW, X7R or X5R, 10 V or higher",
+   "src": "ds",
+   "loc": "7.3.4, p. 12",
+   "method": "text"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 92,
+   "cond": "VSWITCH _U8_S30 Ron",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 5.59,
+   "cond": "command clamp 61.2 uA x 91.4 k in 1 V/A (E_U6_ABM163, E_U6_ABM165)",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "computed"
+  },
+  "model_uvlo_V": {
+   "typ": 4.3,
+   "cond": "V_U11_V64",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "model"
+  },
+  "model_en_threshold_V": {
+   "typ": 1.2,
+   "cond": "E_U1_ABM1; 1.2 uA pull-up plus 3.4 uA above threshold",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "model"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 28.57,
+   "cond": "R_U5_R4; with 350 uS gives 10000 V/V",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "model"
+  },
+  "model_boot_uvlo_V": {
+   "typ": 2.1,
+   "cond": "E_U8_ABM167",
+   "src": "model",
+   "loc": "TPS54360_TRANS.LIB",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "rdson_high_side_vs_tj_boot3v": {
+   "x": "tj_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.01,
+     88.49
+    ],
+    [
+     0.002768,
+     106.1
+    ],
+    [
+     25.0,
+     118.2
+    ],
+    [
+     85.0,
+     153.5
+    ],
+    [
+     125.0,
+     180.8
+    ],
+    [
+     150.0,
+     200.1
+    ]
+   ],
+   "cond": "VIN 12 V, BOOT-SW 3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "rdson_high_side_vs_tj_boot6v": {
+   "x": "tj_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.01,
+     66.6
+    ],
+    [
+     0.002768,
+     81.41
+    ],
+    [
+     25.0,
+     91.61
+    ],
+    [
+     85.0,
+     121.4
+    ],
+    [
+     125.0,
+     144.5
+    ],
+    [
+     150.0,
+     160.8
+    ]
+   ],
+   "cond": "VIN 12 V, BOOT-SW 6 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "vref_vs_tj": {
+   "x": "tj_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.01,
+     0.797
+    ],
+    [
+     0.002768,
+     0.7987
+    ],
+    [
+     25.0,
+     0.7991
+    ],
+    [
+     85.0,
+     0.799
+    ],
+    [
+     125.0,
+     0.7981
+    ],
+    [
+     150.0,
+     0.797
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_tj": {
+   "x": "tj_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.01,
+     5.741
+    ],
+    [
+     0.002768,
+     5.618
+    ],
+    [
+     25.0,
+     5.541
+    ],
+    [
+     85.0,
+     5.3
+    ],
+    [
+     125.0,
+     5.127
+    ],
+    [
+     150.0,
+     5.02
+    ]
+   ],
+   "cond": "VIN 12 V, open loop",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_vin_tjm40": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     4.498,
+     5.62
+    ],
+    [
+     9.183,
+     5.709
+    ],
+    [
+     11.03,
+     5.733
+    ],
+    [
+     13.02,
+     5.746
+    ],
+    [
+     15.27,
+     5.752
+    ],
+    [
+     32.4,
+     5.759
+    ],
+    [
+     39.6,
+     5.783
+    ],
+    [
+     44.4,
+     5.81
+    ],
+    [
+     48.0,
+     5.847
+    ],
+    [
+     50.59,
+     5.887
+    ],
+    [
+     60.0,
+     6.077
+    ]
+   ],
+   "cond": "TJ -40 C, open loop",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_vin_tj25": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     4.498,
+     5.42
+    ],
+    [
+     9.183,
+     5.509
+    ],
+    [
+     12.0,
+     5.541
+    ],
+    [
+     14.11,
+     5.55
+    ],
+    [
+     16.48,
+     5.554
+    ],
+    [
+     34.8,
+     5.557
+    ],
+    [
+     43.2,
+     5.578
+    ],
+    [
+     46.8,
+     5.595
+    ],
+    [
+     49.25,
+     5.613
+    ],
+    [
+     53.38,
+     5.655
+    ],
+    [
+     60.0,
+     5.732
+    ]
+   ],
+   "cond": "TJ 25 C, open loop",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_vin_tj150": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     4.498,
+     4.9
+    ],
+    [
+     7.499,
+     4.96
+    ],
+    [
+     9.183,
+     4.989
+    ],
+    [
+     11.03,
+     5.013
+    ],
+    [
+     13.02,
+     5.026
+    ],
+    [
+     16.48,
+     5.03
+    ],
+    [
+     22.78,
+     5.024
+    ],
+    [
+     32.4,
+     5.025
+    ],
+    [
+     44.4,
+     5.034
+    ],
+    [
+     50.59,
+     5.051
+    ],
+    [
+     60.0,
+     5.098
+    ]
+   ],
+   "cond": "TJ 150 C, open loop",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 6",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "fsw_vs_tj": {
+   "x": "tj_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.01,
+     494.4
+    ],
+    [
+     0.002768,
+     497.2
+    ],
+    [
+     25.0,
+     498.3
+    ],
+    [
+     54.07,
+     499.8
+    ],
+    [
+     73.73,
+     500.9
+    ],
+    [
+     85.0,
+     501.7
+    ],
+    [
+     98.95,
+     502.9
+    ],
+    [
+     111.0,
+     504.1
+    ],
+    [
+     118.3,
+     505.2
+    ],
+    [
+     121.7,
+     505.8
+    ],
+    [
+     125.0,
+     506.4
+    ],
+    [
+     128.2,
+     507.3
+    ],
+    [
+     131.4,
+     508.3
+    ],
+    [
+     137.3,
+     510.5
+    ],
+    [
+     142.5,
+     512.8
+    ],
+    [
+     150.0,
+     516.3
+    ]
+   ],
+   "cond": "VIN 12 V, RT 200 kohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 7",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "fsw_vs_rt_low": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     200.0,
+     498.3
+    ],
+    [
+     206.1,
+     483.0
+    ],
+    [
+     212.4,
+     468.4
+    ],
+    [
+     218.9,
+     454.4
+    ],
+    [
+     225.6,
+     441.0
+    ],
+    [
+     232.5,
+     428.0
+    ],
+    [
+     246.9,
+     403.5
+    ],
+    [
+     262.1,
+     380.2
+    ],
+    [
+     285.8,
+     347.9
+    ],
+    [
+     301.7,
+     328.5
+    ],
+    [
+     318.7,
+     310.4
+    ],
+    [
+     328.0,
+     301.6
+    ],
+    [
+     348.5,
+     284.2
+    ],
+    [
+     373.0,
+     266.3
+    ],
+    [
+     387.7,
+     257.0
+    ],
+    [
+     403.8,
+     247.5
+    ],
+    [
+     437.5,
+     228.9
+    ],
+    [
+     510.0,
+     191.9
+    ],
+    [
+     518.7,
+     186.5
+    ],
+    [
+     522.1,
+     182.8
+    ],
+    [
+     528.1,
+     180.7
+    ],
+    [
+     545.1,
+     176.9
+    ],
+    [
+     630.1,
+     160.3
+    ],
+    [
+     1000.0,
+     92.32
+    ]
+   ],
+   "cond": "low frequency range",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6, p. 7",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "fsw_vs_rt_high": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     36.69,
+     2467.0
+    ],
+    [
+     38.95,
+     2328.0
+    ],
+    [
+     40.78,
+     2225.0
+    ],
+    [
+     41.34,
+     2185.0
+    ],
+    [
+     42.17,
+     2115.0
+    ],
+    [
+     42.66,
+     2083.0
+    ],
+    [
+     43.33,
+     2049.0
+    ],
+    [
+     44.29,
+     2012.0
+    ],
+    [
+     45.65,
+     1970.0
+    ],
+    [
+     47.53,
+     1923.0
+    ],
+    [
+     53.38,
+     1795.0
+    ],
+    [
+     62.06,
+     1618.0
+    ],
+    [
+     72.5,
+     1417.0
+    ],
+    [
+     78.08,
+     1316.0
+    ],
+    [
+     89.36,
+     1128.0
+    ],
+    [
+     94.82,
+     1047.0
+    ],
+    [
+     100.0,
+     980.4
+    ],
+    [
+     107.1,
+     905.6
+    ],
+    [
+     110.6,
+     877.4
+    ],
+    [
+     114.2,
+     852.8
+    ],
+    [
+     122.8,
+     807.6
+    ],
+    [
+     169.0,
+     597.7
+    ],
+    [
+     183.5,
+     545.8
+    ],
+    [
+     200.0,
+     498.4
+    ]
+   ],
+   "cond": "high frequency range",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 7",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "ea_gm_vs_tj": {
+   "x": "tj_C",
+   "y": "ea_gm_uS",
+   "points": [
+    [
+     -40.0,
+     416.5
+    ],
+    [
+     0.002932,
+     375.5
+    ],
+    [
+     25.0,
+     355.0
+    ],
+    [
+     85.0,
+     313.0
+    ],
+    [
+     125.0,
+     291.0
+    ],
+    [
+     150.0,
+     278.8
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 7",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "foldback_vs_fb_falling": {
+   "x": "fb_V",
+   "y": "clock_pct",
+   "points": [
+    [
+     4.302e-06,
+     12.5
+    ],
+    [
+     0.1717,
+     12.5
+    ],
+    [
+     0.3508,
+     25.0
+    ],
+    [
+     0.5345,
+     50.0
+    ],
+    [
+     0.8,
+     100.0
+    ]
+   ],
+   "cond": "FB falling; percent of the set frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 14, p. 8",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin8_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1501,
+     91.11
+    ],
+    [
+     0.1548,
+     91.24
+    ],
+    [
+     0.1599,
+     91.3
+    ],
+    [
+     0.1883,
+     91.11
+    ],
+    [
+     0.2016,
+     91.13
+    ],
+    [
+     0.2142,
+     91.29
+    ],
+    [
+     0.2529,
+     92.0
+    ],
+    [
+     0.3022,
+     92.6
+    ],
+    [
+     0.352,
+     93.03
+    ],
+    [
+     0.4003,
+     93.36
+    ],
+    [
+     0.4531,
+     93.61
+    ],
+    [
+     0.5499,
+     93.9
+    ],
+    [
+     0.6497,
+     94.05
+    ],
+    [
+     0.8521,
+     94.1
+    ],
+    [
+     0.9628,
+     94.05
+    ],
+    [
+     1.149,
+     93.9
+    ],
+    [
+     1.399,
+     93.59
+    ],
+    [
+     1.798,
+     93.01
+    ],
+    [
+     1.904,
+     92.79
+    ],
+    [
+     2.295,
+     92.17
+    ],
+    [
+     2.902,
+     91.03
+    ],
+    [
+     3.1,
+     90.75
+    ],
+    [
+     3.744,
+     89.47
+    ],
+    [
+     3.981,
+     89.08
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin12_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1507,
+     85.62
+    ],
+    [
+     0.1862,
+     85.69
+    ],
+    [
+     0.1969,
+     85.87
+    ],
+    [
+     0.2037,
+     86.09
+    ],
+    [
+     0.2118,
+     86.49
+    ],
+    [
+     0.2313,
+     87.68
+    ],
+    [
+     0.2437,
+     88.33
+    ],
+    [
+     0.2565,
+     88.68
+    ],
+    [
+     0.2638,
+     88.68
+    ],
+    [
+     0.3003,
+     88.2
+    ],
+    [
+     0.3127,
+     88.27
+    ],
+    [
+     0.3999,
+     89.42
+    ],
+    [
+     0.4542,
+     89.98
+    ],
+    [
+     0.5012,
+     90.36
+    ],
+    [
+     0.602,
+     90.91
+    ],
+    [
+     0.7499,
+     91.38
+    ],
+    [
+     0.9643,
+     91.67
+    ],
+    [
+     1.399,
+     91.6
+    ],
+    [
+     1.8,
+     91.25
+    ],
+    [
+     2.298,
+     90.63
+    ],
+    [
+     3.008,
+     89.61
+    ],
+    [
+     3.485,
+     88.79
+    ],
+    [
+     3.889,
+     88.25
+    ],
+    [
+     4.003,
+     87.98
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin24_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1501,
+     74.05
+    ],
+    [
+     0.1618,
+     75.11
+    ],
+    [
+     0.186,
+     77.83
+    ],
+    [
+     0.1943,
+     78.6
+    ],
+    [
+     0.2035,
+     79.17
+    ],
+    [
+     0.2152,
+     79.45
+    ],
+    [
+     0.2494,
+     79.15
+    ],
+    [
+     0.2785,
+     79.74
+    ],
+    [
+     0.3059,
+     80.69
+    ],
+    [
+     0.3392,
+     82.61
+    ],
+    [
+     0.3552,
+     83.14
+    ],
+    [
+     0.3661,
+     83.13
+    ],
+    [
+     0.4016,
+     82.58
+    ],
+    [
+     0.4279,
+     82.65
+    ],
+    [
+     0.454,
+     82.89
+    ],
+    [
+     0.5527,
+     84.35
+    ],
+    [
+     0.6738,
+     85.53
+    ],
+    [
+     0.8023,
+     86.35
+    ],
+    [
+     0.9732,
+     87.07
+    ],
+    [
+     1.356,
+     87.81
+    ],
+    [
+     1.824,
+     87.93
+    ],
+    [
+     2.295,
+     87.71
+    ],
+    [
+     3.003,
+     87.09
+    ],
+    [
+     4.002,
+     85.89
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin36_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1548,
+     67.66
+    ],
+    [
+     0.1932,
+     70.01
+    ],
+    [
+     0.2315,
+     73.01
+    ],
+    [
+     0.2471,
+     73.98
+    ],
+    [
+     0.2599,
+     74.29
+    ],
+    [
+     0.2926,
+     73.65
+    ],
+    [
+     0.3031,
+     73.81
+    ],
+    [
+     0.3197,
+     74.57
+    ],
+    [
+     0.3454,
+     76.18
+    ],
+    [
+     0.3704,
+     77.47
+    ],
+    [
+     0.401,
+     78.6
+    ],
+    [
+     0.4142,
+     78.62
+    ],
+    [
+     0.4507,
+     77.85
+    ],
+    [
+     0.464,
+     77.88
+    ],
+    [
+     0.5986,
+     80.08
+    ],
+    [
+     0.7036,
+     81.36
+    ],
+    [
+     0.8034,
+     82.37
+    ],
+    [
+     1.003,
+     83.42
+    ],
+    [
+     1.203,
+     84.14
+    ],
+    [
+     1.509,
+     84.71
+    ],
+    [
+     1.776,
+     84.95
+    ],
+    [
+     2.194,
+     85.0
+    ],
+    [
+     3.004,
+     84.55
+    ],
+    [
+     3.978,
+     83.52
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin48_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1514,
+     67.67
+    ],
+    [
+     0.2018,
+     67.66
+    ],
+    [
+     0.2499,
+     68.41
+    ],
+    [
+     0.2875,
+     68.13
+    ],
+    [
+     0.2977,
+     68.23
+    ],
+    [
+     0.32,
+     69.08
+    ],
+    [
+     0.3448,
+     70.58
+    ],
+    [
+     0.3903,
+     73.8
+    ],
+    [
+     0.3984,
+     74.24
+    ],
+    [
+     0.4093,
+     74.55
+    ],
+    [
+     0.4176,
+     74.55
+    ],
+    [
+     0.4535,
+     73.9
+    ],
+    [
+     0.4988,
+     73.93
+    ],
+    [
+     0.6038,
+     75.99
+    ],
+    [
+     0.7523,
+     78.16
+    ],
+    [
+     0.9732,
+     79.89
+    ],
+    [
+     1.204,
+     80.99
+    ],
+    [
+     1.401,
+     81.57
+    ],
+    [
+     1.61,
+     81.93
+    ],
+    [
+     2.198,
+     82.3
+    ],
+    [
+     3.016,
+     82.0
+    ],
+    [
+     3.102,
+     81.75
+    ],
+    [
+     3.88,
+     81.2
+    ],
+    [
+     3.977,
+     81.01
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin60_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1531,
+     67.68
+    ],
+    [
+     0.2022,
+     68.45
+    ],
+    [
+     0.2492,
+     68.8
+    ],
+    [
+     0.3031,
+     69.5
+    ],
+    [
+     0.3499,
+     69.89
+    ],
+    [
+     0.4022,
+     69.74
+    ],
+    [
+     0.4531,
+     70.12
+    ],
+    [
+     0.486,
+     69.75
+    ],
+    [
+     0.5022,
+     69.73
+    ],
+    [
+     0.604,
+     71.94
+    ],
+    [
+     0.6984,
+     73.54
+    ],
+    [
+     0.7999,
+     74.83
+    ],
+    [
+     0.8987,
+     75.81
+    ],
+    [
+     1.023,
+     76.72
+    ],
+    [
+     1.149,
+     77.43
+    ],
+    [
+     1.4,
+     78.37
+    ],
+    [
+     1.8,
+     79.12
+    ],
+    [
+     2.354,
+     79.35
+    ],
+    [
+     3.014,
+     79.12
+    ],
+    [
+     3.078,
+     78.91
+    ],
+    [
+     3.288,
+     78.68
+    ],
+    [
+     3.512,
+     78.6
+    ],
+    [
+     3.801,
+     78.23
+    ],
+    [
+     3.976,
+     78.15
+    ]
+   ],
+   "cond": "VIN 60 V, VOUT 5 V, 600 kHz; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 43, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin8_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     45.56
+    ],
+    [
+     0.001506,
+     48.75
+    ],
+    [
+     0.002521,
+     51.5
+    ],
+    [
+     0.005034,
+     58.1
+    ],
+    [
+     0.01067,
+     64.26
+    ],
+    [
+     0.0111,
+     64.86
+    ],
+    [
+     0.01383,
+     70.58
+    ],
+    [
+     0.01498,
+     72.0
+    ],
+    [
+     0.01598,
+     72.57
+    ],
+    [
+     0.02088,
+     73.79
+    ],
+    [
+     0.03383,
+     77.5
+    ],
+    [
+     0.0407,
+     79.73
+    ],
+    [
+     0.04752,
+     81.95
+    ],
+    [
+     0.06569,
+     87.37
+    ],
+    [
+     0.07861,
+     86.97
+    ],
+    [
+     0.09138,
+     87.22
+    ],
+    [
+     0.1182,
+     88.58
+    ],
+    [
+     0.141,
+     90.66
+    ],
+    [
+     0.1519,
+     91.22
+    ],
+    [
+     0.2015,
+     91.17
+    ],
+    [
+     0.3268,
+     92.88
+    ],
+    [
+     0.5022,
+     93.84
+    ],
+    [
+     0.7029,
+     94.14
+    ],
+    [
+     1.003,
+     94.09
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin12_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     39.54
+    ],
+    [
+     0.001738,
+     44.57
+    ],
+    [
+     0.002758,
+     47.95
+    ],
+    [
+     0.004525,
+     50.48
+    ],
+    [
+     0.006011,
+     51.24
+    ],
+    [
+     0.006997,
+     51.24
+    ],
+    [
+     0.008453,
+     53.23
+    ],
+    [
+     0.01189,
+     55.9
+    ],
+    [
+     0.01961,
+     58.43
+    ],
+    [
+     0.0223,
+     60.26
+    ],
+    [
+     0.029,
+     65.28
+    ],
+    [
+     0.03429,
+     69.02
+    ],
+    [
+     0.04598,
+     76.58
+    ],
+    [
+     0.05267,
+     78.92
+    ],
+    [
+     0.08305,
+     79.84
+    ],
+    [
+     0.09235,
+     80.76
+    ],
+    [
+     0.1102,
+     83.1
+    ],
+    [
+     0.1206,
+     84.7
+    ],
+    [
+     0.1512,
+     85.69
+    ],
+    [
+     0.2014,
+     86.01
+    ],
+    [
+     0.2527,
+     88.67
+    ],
+    [
+     0.3149,
+     88.35
+    ],
+    [
+     0.5536,
+     90.73
+    ],
+    [
+     1.003,
+     91.74
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin24_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     36.66
+    ],
+    [
+     0.001521,
+     42.91
+    ],
+    [
+     0.00275,
+     50.64
+    ],
+    [
+     0.004492,
+     55.33
+    ],
+    [
+     0.007031,
+     58.85
+    ],
+    [
+     0.01199,
+     62.7
+    ],
+    [
+     0.03148,
+     67.39
+    ],
+    [
+     0.03419,
+     68.19
+    ],
+    [
+     0.03861,
+     70.42
+    ],
+    [
+     0.0433,
+     69.05
+    ],
+    [
+     0.04784,
+     68.66
+    ],
+    [
+     0.08985,
+     69.65
+    ],
+    [
+     0.1119,
+     74.29
+    ],
+    [
+     0.1376,
+     73.59
+    ],
+    [
+     0.1503,
+     73.84
+    ],
+    [
+     0.2073,
+     79.35
+    ],
+    [
+     0.2458,
+     79.19
+    ],
+    [
+     0.2782,
+     79.72
+    ],
+    [
+     0.304,
+     80.57
+    ],
+    [
+     0.3592,
+     83.23
+    ],
+    [
+     0.4049,
+     82.65
+    ],
+    [
+     0.453,
+     82.93
+    ],
+    [
+     0.6532,
+     85.43
+    ],
+    [
+     1.004,
+     87.22
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin36_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     28.04
+    ],
+    [
+     0.002027,
+     38.45
+    ],
+    [
+     0.003535,
+     45.87
+    ],
+    [
+     0.006539,
+     52.53
+    ],
+    [
+     0.01042,
+     56.39
+    ],
+    [
+     0.028,
+     62.53
+    ],
+    [
+     0.02994,
+     62.45
+    ],
+    [
+     0.03341,
+     61.15
+    ],
+    [
+     0.035,
+     61.25
+    ],
+    [
+     0.04752,
+     64.73
+    ],
+    [
+     0.05246,
+     65.48
+    ],
+    [
+     0.07994,
+     66.63
+    ],
+    [
+     0.1209,
+     66.65
+    ],
+    [
+     0.1508,
+     67.41
+    ],
+    [
+     0.2004,
+     70.43
+    ],
+    [
+     0.2509,
+     74.19
+    ],
+    [
+     0.2646,
+     74.34
+    ],
+    [
+     0.2957,
+     73.71
+    ],
+    [
+     0.3072,
+     73.94
+    ],
+    [
+     0.3753,
+     77.74
+    ],
+    [
+     0.4025,
+     78.7
+    ],
+    [
+     0.4677,
+     77.97
+    ],
+    [
+     0.7993,
+     82.4
+    ],
+    [
+     1.004,
+     83.52
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin48_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     22.78
+    ],
+    [
+     0.001351,
+     26.69
+    ],
+    [
+     0.003283,
+     39.25
+    ],
+    [
+     0.004985,
+     44.23
+    ],
+    [
+     0.008525,
+     49.48
+    ],
+    [
+     0.0149,
+     53.21
+    ],
+    [
+     0.03401,
+     60.11
+    ],
+    [
+     0.03857,
+     60.7
+    ],
+    [
+     0.04346,
+     59.9
+    ],
+    [
+     0.04794,
+     61.7
+    ],
+    [
+     0.05256,
+     62.35
+    ],
+    [
+     0.05714,
+     63.68
+    ],
+    [
+     0.07465,
+     65.76
+    ],
+    [
+     0.08874,
+     66.61
+    ],
+    [
+     0.1419,
+     67.71
+    ],
+    [
+     0.2016,
+     67.78
+    ],
+    [
+     0.2523,
+     68.53
+    ],
+    [
+     0.3014,
+     68.4
+    ],
+    [
+     0.3298,
+     69.69
+    ],
+    [
+     0.4065,
+     74.61
+    ],
+    [
+     0.4545,
+     74.01
+    ],
+    [
+     0.5029,
+     74.07
+    ],
+    [
+     0.7469,
+     78.19
+    ],
+    [
+     1.005,
+     80.16
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin60_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009973,
+     17.95
+    ],
+    [
+     0.001735,
+     25.41
+    ],
+    [
+     0.003745,
+     36.73
+    ],
+    [
+     0.004992,
+     40.71
+    ],
+    [
+     0.007064,
+     44.82
+    ],
+    [
+     0.00947,
+     47.64
+    ],
+    [
+     0.01972,
+     52.79
+    ],
+    [
+     0.02948,
+     55.19
+    ],
+    [
+     0.0432,
+     56.91
+    ],
+    [
+     0.05132,
+     58.77
+    ],
+    [
+     0.06134,
+     59.17
+    ],
+    [
+     0.06331,
+     59.56
+    ],
+    [
+     0.07081,
+     61.98
+    ],
+    [
+     0.07924,
+     63.09
+    ],
+    [
+     0.08949,
+     64.68
+    ],
+    [
+     0.1143,
+     66.6
+    ],
+    [
+     0.1628,
+     67.9
+    ],
+    [
+     0.2533,
+     68.89
+    ],
+    [
+     0.3543,
+     69.98
+    ],
+    [
+     0.4062,
+     69.84
+    ],
+    [
+     0.4576,
+     70.19
+    ],
+    [
+     0.5062,
+     69.82
+    ],
+    [
+     0.728,
+     73.96
+    ],
+    [
+     1.006,
+     76.65
+    ]
+   ],
+   "cond": "VIN 60 V, VOUT 5 V, 600 kHz, light load; design example circuit of 8.2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 44, p. 32",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin8_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.151,
+     85.81
+    ],
+    [
+     0.1828,
+     86.64
+    ],
+    [
+     0.2005,
+     86.98
+    ],
+    [
+     0.2122,
+     87.07
+    ],
+    [
+     0.2512,
+     87.04
+    ],
+    [
+     0.2985,
+     87.55
+    ],
+    [
+     0.3498,
+     87.72
+    ],
+    [
+     0.3982,
+     88.25
+    ],
+    [
+     0.448,
+     88.29
+    ],
+    [
+     0.545,
+     88.87
+    ],
+    [
+     0.6479,
+     89.19
+    ],
+    [
+     0.793,
+     89.43
+    ],
+    [
+     0.9773,
+     89.43
+    ],
+    [
+     1.293,
+     89.11
+    ],
+    [
+     1.485,
+     88.83
+    ],
+    [
+     2.18,
+     87.5
+    ],
+    [
+     2.307,
+     87.13
+    ],
+    [
+     2.471,
+     86.83
+    ],
+    [
+     2.841,
+     85.91
+    ],
+    [
+     3.018,
+     85.52
+    ],
+    [
+     3.089,
+     85.47
+    ],
+    [
+     3.371,
+     84.71
+    ],
+    [
+     3.848,
+     83.65
+    ],
+    [
+     3.992,
+     83.24
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin12_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1534,
+     81.87
+    ],
+    [
+     0.1694,
+     82.3
+    ],
+    [
+     0.1973,
+     82.83
+    ],
+    [
+     0.2133,
+     82.96
+    ],
+    [
+     0.2518,
+     83.07
+    ],
+    [
+     0.2978,
+     83.83
+    ],
+    [
+     0.3498,
+     83.99
+    ],
+    [
+     0.3997,
+     84.46
+    ],
+    [
+     0.448,
+     84.58
+    ],
+    [
+     0.4983,
+     85.22
+    ],
+    [
+     0.5458,
+     85.16
+    ],
+    [
+     0.6466,
+     85.82
+    ],
+    [
+     0.7932,
+     86.42
+    ],
+    [
+     0.9553,
+     86.75
+    ],
+    [
+     1.142,
+     86.85
+    ],
+    [
+     1.484,
+     86.78
+    ],
+    [
+     2.156,
+     85.94
+    ],
+    [
+     2.358,
+     85.54
+    ],
+    [
+     2.481,
+     85.4
+    ],
+    [
+     2.606,
+     85.12
+    ],
+    [
+     2.701,
+     85.01
+    ],
+    [
+     3.021,
+     84.35
+    ],
+    [
+     3.104,
+     84.27
+    ],
+    [
+     3.99,
+     82.48
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin24_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1545,
+     73.26
+    ],
+    [
+     0.1928,
+     75.45
+    ],
+    [
+     0.2079,
+     76.02
+    ],
+    [
+     0.2273,
+     76.37
+    ],
+    [
+     0.2983,
+     77.28
+    ],
+    [
+     0.3496,
+     78.4
+    ],
+    [
+     0.398,
+     78.49
+    ],
+    [
+     0.45,
+     79.3
+    ],
+    [
+     0.5458,
+     79.76
+    ],
+    [
+     0.5951,
+     80.69
+    ],
+    [
+     0.6472,
+     80.55
+    ],
+    [
+     0.7926,
+     81.69
+    ],
+    [
+     0.8955,
+     82.27
+    ],
+    [
+     0.9656,
+     82.59
+    ],
+    [
+     1.143,
+     83.14
+    ],
+    [
+     1.294,
+     83.45
+    ],
+    [
+     1.512,
+     83.68
+    ],
+    [
+     2.179,
+     83.61
+    ],
+    [
+     2.976,
+     82.8
+    ],
+    [
+     3.021,
+     82.58
+    ],
+    [
+     3.092,
+     82.64
+    ],
+    [
+     3.219,
+     82.37
+    ],
+    [
+     3.72,
+     81.78
+    ],
+    [
+     3.963,
+     81.39
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin36_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.154,
+     67.33
+    ],
+    [
+     0.1951,
+     69.81
+    ],
+    [
+     0.2101,
+     70.32
+    ],
+    [
+     0.2395,
+     70.7
+    ],
+    [
+     0.2537,
+     71.1
+    ],
+    [
+     0.3023,
+     73.27
+    ],
+    [
+     0.3468,
+     73.44
+    ],
+    [
+     0.399,
+     74.98
+    ],
+    [
+     0.4497,
+     74.91
+    ],
+    [
+     0.497,
+     76.33
+    ],
+    [
+     0.5467,
+     76.03
+    ],
+    [
+     0.5976,
+     76.94
+    ],
+    [
+     0.6468,
+     77.52
+    ],
+    [
+     0.6982,
+     77.51
+    ],
+    [
+     0.895,
+     79.22
+    ],
+    [
+     1.142,
+     80.45
+    ],
+    [
+     1.484,
+     81.31
+    ],
+    [
+     2.177,
+     81.69
+    ],
+    [
+     2.986,
+     81.19
+    ],
+    [
+     3.023,
+     80.84
+    ],
+    [
+     3.094,
+     80.95
+    ],
+    [
+     3.222,
+     80.65
+    ],
+    [
+     3.534,
+     80.49
+    ],
+    [
+     3.994,
+     79.88
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin48_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1517,
+     64.11
+    ],
+    [
+     0.1962,
+     65.02
+    ],
+    [
+     0.2441,
+     65.69
+    ],
+    [
+     0.2563,
+     66.19
+    ],
+    [
+     0.2989,
+     68.74
+    ],
+    [
+     0.3117,
+     69.0
+    ],
+    [
+     0.3462,
+     68.89
+    ],
+    [
+     0.3993,
+     71.11
+    ],
+    [
+     0.4116,
+     71.18
+    ],
+    [
+     0.4485,
+     70.92
+    ],
+    [
+     0.4983,
+     72.5
+    ],
+    [
+     0.5827,
+     72.91
+    ],
+    [
+     0.6038,
+     73.31
+    ],
+    [
+     0.6483,
+     74.56
+    ],
+    [
+     0.6982,
+     74.22
+    ],
+    [
+     0.8441,
+     75.72
+    ],
+    [
+     0.9777,
+     76.76
+    ],
+    [
+     1.292,
+     78.22
+    ],
+    [
+     1.689,
+     79.04
+    ],
+    [
+     2.203,
+     79.4
+    ],
+    [
+     2.983,
+     79.06
+    ],
+    [
+     3.024,
+     78.79
+    ],
+    [
+     3.22,
+     78.52
+    ],
+    [
+     3.965,
+     77.87
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vin60_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1513,
+     62.95
+    ],
+    [
+     0.1977,
+     63.4
+    ],
+    [
+     0.2729,
+     64.66
+    ],
+    [
+     0.3434,
+     64.95
+    ],
+    [
+     0.3594,
+     65.52
+    ],
+    [
+     0.4001,
+     67.52
+    ],
+    [
+     0.4476,
+     67.55
+    ],
+    [
+     0.5002,
+     69.12
+    ],
+    [
+     0.5433,
+     69.84
+    ],
+    [
+     0.5916,
+     69.87
+    ],
+    [
+     0.6485,
+     71.77
+    ],
+    [
+     0.7184,
+     71.62
+    ],
+    [
+     0.8465,
+     73.04
+    ],
+    [
+     0.9894,
+     74.27
+    ],
+    [
+     1.139,
+     75.19
+    ],
+    [
+     1.342,
+     76.05
+    ],
+    [
+     1.664,
+     76.83
+    ],
+    [
+     2.161,
+     77.39
+    ],
+    [
+     2.98,
+     77.21
+    ],
+    [
+     3.022,
+     76.84
+    ],
+    [
+     3.092,
+     76.99
+    ],
+    [
+     3.266,
+     76.58
+    ],
+    [
+     3.531,
+     76.56
+    ],
+    [
+     3.963,
+     76.12
+    ]
+   ],
+   "cond": "VIN 60 V, VOUT 3.3 V, 300 kHz; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 45, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin8_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     33.77
+    ],
+    [
+     0.001,
+     33.35
+    ],
+    [
+     0.001508,
+     35.2
+    ],
+    [
+     0.00199,
+     38.23
+    ],
+    [
+     0.002761,
+     42.82
+    ],
+    [
+     0.002998,
+     43.5
+    ],
+    [
+     0.003759,
+     44.09
+    ],
+    [
+     0.004142,
+     45.52
+    ],
+    [
+     0.005019,
+     49.58
+    ],
+    [
+     0.005921,
+     52.42
+    ],
+    [
+     0.006981,
+     54.64
+    ],
+    [
+     0.0086,
+     58.32
+    ],
+    [
+     0.01677,
+     67.85
+    ],
+    [
+     0.0262,
+     75.52
+    ],
+    [
+     0.03108,
+     77.74
+    ],
+    [
+     0.05053,
+     80.28
+    ],
+    [
+     0.06907,
+     83.46
+    ],
+    [
+     0.0868,
+     83.8
+    ],
+    [
+     0.1208,
+     85.63
+    ],
+    [
+     0.151,
+     85.77
+    ],
+    [
+     0.2014,
+     86.97
+    ],
+    [
+     0.2519,
+     87.03
+    ],
+    [
+     0.5993,
+     89.05
+    ],
+    [
+     1.0,
+     89.43
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin12_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     35.96
+    ],
+    [
+     0.001007,
+     35.61
+    ],
+    [
+     0.001857,
+     42.5
+    ],
+    [
+     0.002754,
+     46.09
+    ],
+    [
+     0.003727,
+     47.95
+    ],
+    [
+     0.004587,
+     48.04
+    ],
+    [
+     0.00568,
+     49.73
+    ],
+    [
+     0.008926,
+     55.59
+    ],
+    [
+     0.01677,
+     61.25
+    ],
+    [
+     0.02643,
+     66.06
+    ],
+    [
+     0.03066,
+     68.09
+    ],
+    [
+     0.04599,
+     74.64
+    ],
+    [
+     0.05895,
+     75.47
+    ],
+    [
+     0.08244,
+     79.07
+    ],
+    [
+     0.1103,
+     79.82
+    ],
+    [
+     0.15,
+     81.74
+    ],
+    [
+     0.2,
+     82.86
+    ],
+    [
+     0.2509,
+     83.06
+    ],
+    [
+     0.3019,
+     83.85
+    ],
+    [
+     0.4483,
+     84.58
+    ],
+    [
+     0.4993,
+     85.22
+    ],
+    [
+     0.547,
+     85.16
+    ],
+    [
+     0.7929,
+     86.41
+    ],
+    [
+     0.9938,
+     86.78
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin24_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     26.78
+    ],
+    [
+     0.001009,
+     26.45
+    ],
+    [
+     0.003509,
+     38.93
+    ],
+    [
+     0.005978,
+     43.47
+    ],
+    [
+     0.009807,
+     48.78
+    ],
+    [
+     0.01186,
+     51.38
+    ],
+    [
+     0.0182,
+     54.82
+    ],
+    [
+     0.01948,
+     55.63
+    ],
+    [
+     0.02328,
+     59.32
+    ],
+    [
+     0.02529,
+     60.46
+    ],
+    [
+     0.04655,
+     63.98
+    ],
+    [
+     0.0634,
+     65.02
+    ],
+    [
+     0.07473,
+     67.43
+    ],
+    [
+     0.09821,
+     69.38
+    ],
+    [
+     0.1113,
+     70.68
+    ],
+    [
+     0.1199,
+     72.03
+    ],
+    [
+     0.15,
+     72.97
+    ],
+    [
+     0.2012,
+     75.8
+    ],
+    [
+     0.3008,
+     77.3
+    ],
+    [
+     0.3507,
+     78.41
+    ],
+    [
+     0.5452,
+     79.75
+    ],
+    [
+     0.5962,
+     80.69
+    ],
+    [
+     0.6508,
+     80.56
+    ],
+    [
+     0.9956,
+     82.69
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin36_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     20.33
+    ],
+    [
+     0.0009993,
+     19.9
+    ],
+    [
+     0.001995,
+     27.49
+    ],
+    [
+     0.002987,
+     31.03
+    ],
+    [
+     0.005753,
+     38.25
+    ],
+    [
+     0.01034,
+     43.78
+    ],
+    [
+     0.01477,
+     46.56
+    ],
+    [
+     0.0289,
+     54.48
+    ],
+    [
+     0.03306,
+     56.59
+    ],
+    [
+     0.03813,
+     60.08
+    ],
+    [
+     0.0446,
+     61.8
+    ],
+    [
+     0.05951,
+     63.37
+    ],
+    [
+     0.1213,
+     65.19
+    ],
+    [
+     0.2005,
+     69.97
+    ],
+    [
+     0.2531,
+     70.98
+    ],
+    [
+     0.3037,
+     73.25
+    ],
+    [
+     0.351,
+     73.45
+    ],
+    [
+     0.4022,
+     74.98
+    ],
+    [
+     0.454,
+     74.91
+    ],
+    [
+     0.5012,
+     76.33
+    ],
+    [
+     0.5511,
+     76.03
+    ],
+    [
+     0.652,
+     77.53
+    ],
+    [
+     0.7059,
+     77.52
+    ],
+    [
+     1.002,
+     79.81
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin48_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     16.76
+    ],
+    [
+     0.0009989,
+     16.32
+    ],
+    [
+     0.001408,
+     20.01
+    ],
+    [
+     0.003972,
+     31.8
+    ],
+    [
+     0.008428,
+     37.97
+    ],
+    [
+     0.01085,
+     39.46
+    ],
+    [
+     0.02181,
+     46.77
+    ],
+    [
+     0.03293,
+     50.28
+    ],
+    [
+     0.04502,
+     55.63
+    ],
+    [
+     0.05041,
+     55.27
+    ],
+    [
+     0.05566,
+     58.97
+    ],
+    [
+     0.0708,
+     61.61
+    ],
+    [
+     0.0828,
+     62.5
+    ],
+    [
+     0.2389,
+     65.52
+    ],
+    [
+     0.259,
+     66.21
+    ],
+    [
+     0.3007,
+     68.77
+    ],
+    [
+     0.3491,
+     68.9
+    ],
+    [
+     0.3993,
+     71.08
+    ],
+    [
+     0.4515,
+     70.93
+    ],
+    [
+     0.5021,
+     72.53
+    ],
+    [
+     0.5929,
+     73.02
+    ],
+    [
+     0.6512,
+     74.56
+    ],
+    [
+     0.7017,
+     74.22
+    ],
+    [
+     0.9982,
+     76.86
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  },
+  "efficiency_light_vin60_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009971,
+     13.81
+    ],
+    [
+     0.001,
+     13.38
+    ],
+    [
+     0.001334,
+     16.13
+    ],
+    [
+     0.004521,
+     30.79
+    ],
+    [
+     0.0114,
+     39.93
+    ],
+    [
+     0.01573,
+     42.17
+    ],
+    [
+     0.03079,
+     45.28
+    ],
+    [
+     0.03971,
+     49.38
+    ],
+    [
+     0.0509,
+     51.96
+    ],
+    [
+     0.06685,
+     53.72
+    ],
+    [
+     0.07134,
+     54.89
+    ],
+    [
+     0.07556,
+     54.8
+    ],
+    [
+     0.07827,
+     55.55
+    ],
+    [
+     0.08335,
+     57.98
+    ],
+    [
+     0.1114,
+     61.36
+    ],
+    [
+     0.151,
+     62.92
+    ],
+    [
+     0.3501,
+     65.01
+    ],
+    [
+     0.4024,
+     67.51
+    ],
+    [
+     0.4536,
+     67.58
+    ],
+    [
+     0.5273,
+     69.56
+    ],
+    [
+     0.5964,
+     69.87
+    ],
+    [
+     0.6539,
+     71.77
+    ],
+    [
+     0.7259,
+     71.63
+    ],
+    [
+     1.001,
+     74.3
+    ]
+   ],
+   "cond": "VIN 60 V, VOUT 3.3 V, 300 kHz, light load; circuit not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 46, p. 33",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT(kohm) = 101756 / f_SW(kHz)^1.008 (Eq. 7); f_SW(kHz) = 92417 / RT(kohm)^0.991 (Eq. 8)",
+   "src": "ds",
+   "loc": "7.3.9 Equations 7-8",
+   "check": "RT 200 k: 92417/200^0.991 = 485 kHz (computed; EC 450/500/550 kHz, Figure 6 reads 498 kHz); 600 kHz: RT 161 k (data sheet 8.2.2.2)"
+  },
+  "output_setting": {
+   "expr": "R_HS = R_LS x (V_OUT/0.8 V - 1) (Eq. 3)",
+   "src": "ds",
+   "loc": "7.3.6 Equation 3",
+   "check": "V_OUT 5 V, R_LS 10.2 k: R_HS = 53.55 k (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS(ms) = 1024 / f_SW(kHz) (Eq. 6), 10-90 %; reset by EN low, UVLO, thermal shutdown or overload",
+   "src": "ds",
+   "loc": "7.3.8 Equation 6",
+   "check": "500 kHz: 2.05 ms (computed; timing table 2.1 ms); 2.5 MHz: 0.41 ms (table 0.42 ms)"
+  },
+  "uvlo_divider": {
+   "expr": "R_UVLO1 = (V_START - V_STOP)/I_HYS (Eq. 4); R_UVLO2 = V_ENA/((V_START - V_ENA)/R_UVLO1 + I_1) (Eq. 5); I_1 1.2 uA, I_HYS 3.4 uA, V_ENA 1.2 V",
+   "src": "ds",
+   "loc": "7.3.7 Equations 4-5",
+   "check": "V_START 8 V, V_STOP 6.25 V: R_UVLO1 515 k, R_UVLO2 84.5 k with 523 k fitted (data sheet Equations 40-41)",
+   "method": "text"
+  },
+  "fsw_max": {
+   "expr": "f_SW(max skip) = (1/t_ON) x (I_O R_dc + V_OUT + V_d)/(V_IN - I_O R_DS(on) + V_d) (Eq. 9); f_SW(shift) = (f_DIV/t_ON) x (I_CL R_dc + V_OUT(sc) + V_d)/(V_IN - I_CL R_DS(on) + V_d), f_DIV 1/2/4/8 (Eq. 10)",
+   "src": "ds",
+   "loc": "7.3.10 Equations 9-10",
+   "check": "60 V to 5 V, 3.5 A, R_dc 25 mohm, V_d 0.7 V, t_ON 135 ns: 710 kHz and 902 kHz (data sheet Equations 25-26)",
+   "method": "text"
+  },
+  "loop": {
+   "expr": "power stage gm_ps 12 A/V, A_dc = gm_ps*R_L; error amplifier gm_ea 350 uA/V, R_o = A_0/gm_ea",
+   "src": "ds",
+   "loc": "6.5; 7.3.14-7.3.16",
+   "check": "A_0 10000 V/V: R_o = 28.6 Mohm (computed; the PSpice model uses 28.57 Mohm)",
+   "method": "text"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCT7",
+   "kind": "spice",
+   "note": "TPS54360 unencrypted PSpice transient model: subckt TPS54360_TRANS BOOT COMP EN GND SW RT_CLK VIN FB ThermalPAD, PARAMS STEADY_STATE. Modelled part is TPS54360, not the B version. Read, not run. Not committed."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM673",
+   "kind": "spice",
+   "note": "TPS54360 PSpice transient model (Rev. A, encrypted); not downloaded."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM954",
+   "kind": "spice",
+   "note": "TPS54360 PSpice average model (Rev. A); not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "switch_low_side_mohm",
+   "reason": "Non-synchronous: external catch diode, no low-side switch."
+  },
+  {
+   "key": "current_limit_valley_A",
+   "reason": "Peak current limit only."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "Not specified; BOOT refresh is handled by the BOOT recharge FET."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: Ron, UVLO, EN threshold and error-amplifier output resistance match the typical values; the current clamp works out at 5.59 A against 5.5 A.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
+ "notes": [
+  "Control: fixed-frequency peak-current-mode with slope compensation (limit independent of duty), transconductance error amplifier on COMP, pulse skipping via a 600 mV COMP clamp, frequency foldback /1 /2 /4 /8 as FB falls from 0.8 V to 0 V.",
+  "Typical minimum on-time is 135 ns at 25 C with no maximum: at 48 V to 3.3 V that is already the full on-time at about 500 kHz.",
+  "The Eq. 8 fit gives 485 kHz at RT 200 k; the EC typical is 500 kHz and Figure 6 reads 498 kHz.",
+  "The timing table prints the soft-start transconductance as 77 uS; 7.3.5 says 78 uA/V."
+ ]
+}

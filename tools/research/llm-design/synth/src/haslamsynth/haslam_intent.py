@@ -149,7 +149,7 @@ class HaslamIntent:
 
     def fsw_priors(self, parts):
         """`haslam_intent.fsw_prior` (warning): a commutation cell whose switching frequency neither the cell, its
-        controller's part facts nor haslam's curated part table (haslam.excite.parts.json) states, so haslam.excite
+        controller's part facts nor haslam's curated part table (haslam.parts.board) states, so haslam.excite
         evaluates it at a 1 MHz class prior (0.3-3 MHz): dcdc-50v-buck's 388 kHz LMR38020 was scored at 1 MHz
        . State it: d.converter(..., f_sw_Hz=...) or d.haslam.part(ref, f_sw_Hz=...)."""
         try:

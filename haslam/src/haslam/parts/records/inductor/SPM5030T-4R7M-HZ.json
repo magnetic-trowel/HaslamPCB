@@ -1,0 +1,226 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SPM5030T-4R7M-HZ",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % magnetically shielded wound metal-alloy molded power inductor (SPM-HZ, AEC-Q200), 5.2 × 5.0 × 3.0 mm max, DCR 45.0/49.5 mOhm typ/max, Isat 4.0 A typ (20 % below initial L), Itemp 4.7 A typ (40 °C self-heating rise), operating −40 to +125 °C including self-heating.",
+ "family": "SPM5030-HZ",
+ "variants": ["SPM5030T-4R7M-HZ (T = taping, 500 pcs per reel); series 0.47 to 10 µH in the same table"],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4be4562c8e5af92ac5021938f32d3ffd.pdf?productCode=C435271",
+   "revision": "TDK catalogue \"Inductors for power circuits, Wound metal, SPM-HZ series (for automotive), SPM5030-HZ type\", 4 pages, page footer code 20210423, file name inductor_automotive_power_spm5030-hz_en; LCSC mirror linked from the JLC listing (product.tdk.com answered HTTP 403 on 2026-12-18)",
+   "retrieved": "2026-12-18",
+   "sha256": "19ca97a92ed8f0f352a033bff3c153926c86d59c6484345f1c22c965996075f8"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts-library search API (POST keyword \"SPM5030\", page 1, 50 per page) JSON response; stockCount, componentLibraryType and preferredComponentFlag as served on 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "10e80abc6d736afc3a77d540de5df1b31f3da86d85bb0d21bbe57150ae7522c1"
+  }
+ ],
+ "package": {
+  "name": "SPM5030-HZ (5.2 × 5.0 mm molded metal, two bottom terminals)",
+  "body_mm": [5.2, 5.0, 3.0],
+  "pins": {
+   "1": "winding terminal (no polarity mark in the drawing; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [[1, -2.1, 0, 1.5, 2.2], [2, 2.1, 0, 1.5, 2.2]],
+  "src": "ds",
+  "loc": "p. 3 RECOMMENDED LAND PATTERN: two 1.5 mm wide × 2.2 mm pads with a 2.7 mm gap (centres 4.2 mm apart, computed); SHAPE & DIMENSIONS: 5.2 ±0.3 mm along the terminal axis × 5.0 ±0.3 mm, height 3.0 mm max, bottom terminals 1.15 ±0.2 mm × 2.0 ±0.2 mm with (2.9) mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "cond": "100 kHz, 0 A DC; measured with Keysight 4284A (p. 1 Measurement equipment); tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, L (µH) column"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Tolerance column"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "test signal level not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Measuring frequency (kHz) column"
+  },
+  "dcr_mohm": {
+   "typ": 45.0,
+   "max": 49.5,
+   "cond": "temperature not stated; measured with ADEX AX-111A",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, DC resistance (mΩ) max. and typ. columns"
+  },
+  "isat_A": {
+   "typ": 4.0,
+   "cond": "typical DC current at which L falls 20 % below its initial value (footnote \"Isat: When based on the inductance change rate (20% below the initial value)\"); temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Rated current Isat (A) typ. column; table footnote"
+  },
+  "isat_20pct_A": {
+   "typ": 4.0,
+   "cond": "typical, 20 % below the initial value",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Rated current Isat column"
+  },
+  "irms_A": {
+   "typ": 4.7,
+   "cond": "typical DC current for a 40 °C temperature increase by self-heating (footnote \"Itemp: ... temperature increase of 40°C by self heating\"); test board and ambient not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Rated current Itemp (A) typ. column; table footnote"
+  },
+  "irms_40K_rise_A": {
+   "typ": 4.7,
+   "cond": "typical, 40 °C self-heating rise",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Itemp column"
+  },
+  "rated_current_A": {
+   "typ": 4.0,
+   "cond": "rated current = the smaller of Isat and Itemp (table footnote); here Isat 4.0 A",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ; footnote \"Rated current: smaller value of either Isat or Itemp.\"",
+   "method": "computed"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating temperature range, self-temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Operating temperature range and footnote"
+  },
+  "storage_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "after assembly (footnote)",
+   "src": "ds",
+   "loc": "p. 1 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Storage temperature range"
+  },
+  "mass_g": {
+   "typ": 0.38,
+   "cond": "individual weight",
+   "src": "ds",
+   "loc": "p. 1 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Individual weight"
+  },
+  "srf_MHz": {
+   "min": 23.4,
+   "cond": "not tabulated; lower bound from the L-f curve: the apparent inductance of the 4R7M curve peaks at this frequency and then falls; for a lossy parallel resonance the reactance is still inductive at that peak, so the self-resonant frequency lies above it",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS (Keysight 4294A), curve 4R7M",
+   "method": "digitized",
+   "uncertainty": "±0.15 µH in y and ±1.5 % in f: vector path from the PDF mapped linearly in y (3.31 pt per µH) and log-linearly in x (151.2 pt per decade); the path is a dense polyline (measured trace)"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 4.481,
+   "cond": "typical curve; temperature and test frequency not stated (4284A+42841A+42842C per p. 2)",
+   "src": "ds",
+   "loc": "p. 2 INDUCTANCE VS. DC BIAS CHARACTERISTICS, curve 4R7M at 0 A",
+   "method": "digitized",
+   "uncertainty": "±0.03 µH in y and ±0.03 A in x: vector path from the PDF (pdftocairo SVG) mapped linearly between the 2 µH and 5 A grid lines (19.85 pt per µH, 22.68 pt per A); the path starts 0.04 A right of the y axis (line cap) and that point is taken as 0 A; the curve is a few Bezier segments, so it is a smoothed typical curve"
+  },
+  "inductance_100kHz_figure_uH": {
+   "typ": 4.7,
+   "cond": "typical curve, 0 A, first plotted point",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS, curve 4R7M at 0.101 MHz",
+   "method": "digitized",
+   "uncertainty": "±0.15 µH in y and ±1.5 % in f: vector path from the PDF mapped linearly in y (3.31 pt per µH) and log-linearly in x (151.2 pt per decade); the path is a dense polyline (measured trace)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [[0.0, 4.481], [0.5, 4.436], [1.0, 4.37], [1.5, 4.247], [2.0, 4.098], [2.5, 3.952], [3.0, 3.802], [3.5, 3.648], [4.0, 3.496], [4.5, 3.35], [4.7, 3.293], [5.0, 3.209], [5.5, 3.068], [6.0, 2.932], [6.5, 2.802], [7.028, 2.667]],
+   "cond": "DC bias, typical vendor curve; temperature and test frequency not stated",
+   "src": "ds",
+   "loc": "p. 2 INDUCTANCE VS. DC BIAS CHARACTERISTICS, curve 4R7M",
+   "method": "digitized",
+   "uncertainty": "±0.03 µH in y and ±0.03 A in x: vector path from the PDF (pdftocairo SVG) mapped linearly between the 2 µH and 5 A grid lines (19.85 pt per µH, 22.68 pt per A); the path starts 0.04 A right of the y axis (line cap) and that point is taken as 0 A; the curve is a few Bezier segments, so it is a smoothed typical curve",
+   "note": "0 A: 4.481 µH. 10/20/30 % below that at 2.22/3.71/5.26 A; at the table Isat (4.0 A, defined at 20 % drop) the curve is 22.0 % down. Metal-alloy core: soft roll-off, no knee. Curve ends at 7.028 A, 2.667 µH."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0.0, 0.0], [4.0, 0.2]],
+   "cond": "typical; drop relative to the initial inductance",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row SPM5030T-4R7M-HZ, Isat column; table footnote",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [[0.1012, 4.696], [0.1334, 4.687], [0.1778, 4.686], [0.2371, 4.677], [0.3162, 4.666], [0.4217, 4.657], [0.5623, 4.646], [0.7499, 4.637], [1.0, 4.621], [1.334, 4.617], [1.778, 4.607], [2.371, 4.617], [3.162, 4.632], [4.217, 4.676], [5.623, 4.776], [7.499, 4.952], [10.0, 5.33], [13.335, 6.163], [17.783, 8.545], [19.0, 9.722], [20.0, 10.98], [21.0, 12.658], [22.0, 14.736], [23.0, 16.594], [23.356, 16.804], [24.361, 11.916]],
+   "cond": "0 A, typical vendor curve; apparent (series) inductance including the self-capacitance; measured with Keysight 4294A",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS (log f, linear L), curve 4R7M",
+   "method": "digitized",
+   "uncertainty": "±0.15 µH in y and ±1.5 % in f: vector path from the PDF mapped linearly in y (3.31 pt per µH) and log-linearly in x (151.2 pt per decade); the path is a dense polyline (measured trace)",
+   "note": "4.70 µH at 0.101 MHz, minimum 4.61 µH at 1.4 MHz, rising to a peak of 16.8 µH at 23.36 MHz; the plotted curve stops at 24.36 MHz (11.9 µH)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The catalogue has no core-loss, AC-resistance or impedance data. TDK publishes SPICE/S-parameter models and the SEAT tool on product.tdk.com, which answered HTTP 403 to the fetcher on 2026-12-18 (one test, not retried); nothing retrieved. Metal-alloy cores have higher core loss than ferrite at large ripple."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the catalogue; no vendor model retrieved."
+  },
+  {
+   "key": "srf_typ_MHz",
+   "reason": "No SRF in the table; params.srf_MHz is a digitized lower bound only."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "Not published; only the 40 °C-rise Itemp is tabulated."
+  },
+  {
+   "key": "inductance_vs_temperature",
+   "reason": "Not published (the features text claims low inductance variance at high temperature, without numbers)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One L vs DC-bias curve per value, temperature not stated."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated."
+  },
+  {
+   "key": "isat_30pct_A",
+   "reason": "Only the 20 % Isat is tabulated; curves.inductance_vs_current gives the 30 % point."
+  }
+ ],
+ "notes": ["Isat and Itemp columns are both \"(A)typ.\"; DC resistance has max. and typ. columns.", "The DC-bias curve starts at 4.481 µH and the L-f curve at 4.70 µH (100 kHz); both within ±20 % of 4.7 µH. The DC-bias curve falls 20 % at 3.71 A, below the 4.0 A typical Isat in the table.", "Construction: magnetic-shield wound inductor with metallic magnetic material, integrated molded coil (p. 1 FEATURES); AEC-Q200 compliant.", "Reflow profile (p. 3): preheat 150-180 °C for 120 s, above 230 °C for 30 s, peak 260 °C for 10 s max. Storage before use under 12 months at 5-40 °C, 10-75 % RH (p. 4).", "Pin numbers are this record's convention; the drawing shows no start-of-winding mark."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C435271",
+   "library": "extended",
+   "count": 7552,
+   "url": "https://jlcpcb.com/partdetail/C435271",
+   "retrieved": "2026-12-18",
+   "note": "JLC Extended part, preferredComponentFlag false; erpComponentName \"4.7uH ±20% 3A\", package \"SMD,5.2x5mm\" (the listing's 3 A does not match the catalogue Isat 4.0 A / Itemp 4.7 A)"
+  }
+ ]
+}

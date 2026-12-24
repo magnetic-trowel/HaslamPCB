@@ -1,0 +1,385 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRN6045TA-100M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % semi-shielded ferrite drum power inductor (SRN6045TA, magnetic-epoxy coating), 6.0 × 6.0 × 4.2 mm, DCR 52 mOhm ±20 % at 25 °C, Isat 4.6 A typ at 30 % drop, Irms 3.2 A typ at 40 °C rise, SRF 25 MHz typ; AEC-Q200.",
+ "family": "SRN6045TA",
+ "variants": [
+  "SRN6045TA-100M (only orderable form; 1000 pcs per 13-inch reel)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srn6045ta.pdf",
+   "revision": "SRN6045TA Series – Semi-shielded Power Inductors, REV. 06/24 (p. 3 footer); legal page K2540 05/26R; PDF ModDate 2026-05-17 (4 pages)",
+   "retrieved": "2026-12-18",
+   "sha256": "a5144a82a215a9176eef5deb8baa5879f8a261f6cc56027fda4ac47c303905be"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts-library search API (POST keyword \"SRN6045TA\", page 1, 50 per page) JSON response; stockCount, componentLibraryType and preferredComponentFlag as served on 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "1e40063190254fd23dea274de3194236b95a19587bc708e0e4aded8dcdab63a3"
+  }
+ ],
+ "package": {
+  "name": "SRN6045TA (6.0 × 6.0 mm semi-shielded drum)",
+  "body_mm": [
+   6.0,
+   6.0,
+   4.2
+  ],
+  "pins": {
+   "1": "winding terminal (the part is not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.35,
+    0,
+    1.8,
+    5.1
+   ],
+   [
+    2,
+    2.35,
+    0,
+    1.8,
+    5.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10,
+   "cond": "1 MHz, 1 V test signal, 0 A DC, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "1 MHz, 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Tol. % column"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000,
+   "cond": "1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header \"Inductance @ 1 MHz / 1 V\""
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test signal at 1 MHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header \"Inductance @ 1 MHz / 1 V\""
+  },
+  "q_ratio": {
+   "min": 15,
+   "cond": "minimum quality factor at 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Q (Min.) @ 1 MHz column"
+  },
+  "dcr_mohm": {
+   "min": 41.6,
+   "typ": 52,
+   "max": 62.4,
+   "cond": "25 °C; table value is nominal with ±20 % tolerance (column header \"DCR (mΩ) ±20 %\"); min and max computed from that tolerance",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, DCR column",
+   "method": "computed"
+  },
+  "srf_MHz": {
+   "typ": 25,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, SRF (MHz) Typ. column"
+  },
+  "isat_A": {
+   "typ": 4.6,
+   "cond": "typical DC current at which inductance drops 30 % (General Specifications \"Rated Current ... Inductance drops 30 % at Isat\"); 25 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Isat (A) Typ. column; General Specifications"
+  },
+  "isat_30pct_A": {
+   "typ": 4.6,
+   "cond": "typical, 30 % inductance drop, 25 °C",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Isat (A) Typ. column"
+  },
+  "irms_A": {
+   "typ": 3.2,
+   "cond": "typical DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); test board not stated",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Irms (A) Typ. column; General Specifications"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.2,
+   "cond": "typical, 40 °C rise; test board not stated",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Irms (A) Typ. column"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temp. -55 °C to +125 °C"
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 9.406,
+   "cond": "25 °C, typical curve",
+   "src": "ds",
+   "loc": "p. 2 \"Inductance vs. Current\", panel SRN6045TA-4R7M ~ SRN6045TA-220M, curve 100M at 0 A",
+   "method": "digitized",
+   "uncertainty": "±0.1 µH in y (0.4 % of the 25 µH full scale) and ±0.05 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the plotted grid lines, whose spacing is uneven by up to 5 %; each vendor curve is drawn with one to three Bezier segments, so it is itself a smoothed typical curve"
+  },
+  "temperature_rise_at_irms_figure_K": {
+   "typ": 21.6,
+   "cond": "at the table Irms 3.2 A; typical curve",
+   "src": "ds",
+   "loc": "p. 2 \"Temperature Rise vs. Current\", curve 100M",
+   "method": "digitized",
+   "uncertainty": "±0.3 °C in y and ±0.05 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the 1 A and 8 °C grid lines; typical curve"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     9.406
+    ],
+    [
+     0.25,
+     9.414
+    ],
+    [
+     0.5,
+     9.413
+    ],
+    [
+     0.75,
+     9.402
+    ],
+    [
+     1.0,
+     9.383
+    ],
+    [
+     1.25,
+     9.353
+    ],
+    [
+     1.5,
+     9.311
+    ],
+    [
+     1.75,
+     9.249
+    ],
+    [
+     2.0,
+     9.171
+    ],
+    [
+     2.25,
+     9.087
+    ],
+    [
+     2.5,
+     8.997
+    ],
+    [
+     2.75,
+     8.899
+    ],
+    [
+     3.0,
+     8.791
+    ],
+    [
+     3.25,
+     8.672
+    ],
+    [
+     3.5,
+     8.534
+    ],
+    [
+     3.75,
+     8.351
+    ],
+    [
+     4.0,
+     8.129
+    ],
+    [
+     4.25,
+     7.896
+    ],
+    [
+     4.5,
+     7.664
+    ],
+    [
+     4.75,
+     7.44
+    ],
+    [
+     4.982,
+     7.235
+    ]
+   ],
+   "cond": "25 °C (electrical specifications at 25 °C), DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "p. 2 \"Inductance vs. Current\", panel SRN6045TA-4R7M ~ SRN6045TA-220M, curve 100M",
+   "method": "digitized",
+   "uncertainty": "±0.1 µH in y (0.4 % of the 25 µH full scale) and ±0.05 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the plotted grid lines, whose spacing is uneven by up to 5 %; each vendor curve is drawn with one to three Bezier segments, so it is itself a smoothed typical curve",
+   "note": "Curve ends at 4.98 A, 7.235 µH. At the table Isat (4.6 A, 30 % drop) the curve is at 7.573 µH = 19.5 % below its own 0 A value (9.406 µH); the curve never reaches 30 % below, 20 % at 4.65 A, 10 % at 3.60 A."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.6,
+     0.3
+    ]
+   ],
+   "cond": "typical, 25 °C; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-100M, Isat column; General Specifications",
+   "method": "table"
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.68
+    ],
+    [
+     1.0,
+     1.97
+    ],
+    [
+     1.5,
+     4.61
+    ],
+    [
+     2.0,
+     8.39
+    ],
+    [
+     2.5,
+     13.08
+    ],
+    [
+     3.0,
+     18.52
+    ],
+    [
+     3.5,
+     27.49
+    ],
+    [
+     3.813,
+     34.94
+    ]
+   ],
+   "cond": "typical, DC, ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Temperature Rise vs. Current\", curve 100M (identified by the label at its end point)",
+   "method": "digitized",
+   "uncertainty": "±0.3 °C in y and ±0.05 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the 1 A and 8 °C grid lines; typical curve",
+   "note": "Curve ends at 3.81 A, 34.9 °C. At the table Irms (3.2 A, rated for 40 °C rise) the curve shows 21.6 °C: the table rating is conservative relative to this curve (or measured on a different board); the datasheet does not say which."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "Bourns publishes no core-loss data, AC-resistance curve or impedance curve for SRN6045TA in the datasheet. Bourns states (2013 press release) that LTspice (.lib) and S-parameter files exist for many inductor families, but the bourns.com HTML pages (technical library, product pages) answered HTTP 403 to the fetcher on 2026-12-18 and no direct model URL is known; nothing retrieved. Ferrite core: expect low core loss but a sharp saturation knee."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published; no vendor model retrieved (see loss_model gap)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The datasheet gives one L vs I curve per value (25 °C electrical specifications); no temperature dependence of L or Isat is published. Ferrite saturation flux falls with temperature, so Isat at 100 °C is lower than the 25 °C value."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published (enameled copper wire)."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the datasheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; curves.temperature_rise_vs_current gives other rises."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The table Isat (30 % drop) and the plotted L vs I curve disagree: see curves.inductance_vs_current.note. The curve is a single smoothed Bezier per value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical values (column headers \"Typ.\"), not guaranteed limits; Q is a minimum. Electrical specifications at 25 °C.",
+  "Semi-shielded construction: ferrite drum core with magnetic epoxy resin coating (General Specifications, Materials: Core Ferrite; Coating Magnetic epoxy resin); stray field is higher than in fully shielded or molded parts.",
+  "Inductance is specified at 1 MHz / 1 V, not the 100 kHz common for power inductors; the 0 A curve value is the figure's own level.",
+  "Packaging 1000 pcs per 13-inch reel; tape pitch 12 mm, 16 mm tape (p. 3). MSL 1. Reflow peak 260 °C for 10 s max (p. 3 profile).",
+  "Pin numbers are this record's convention; SRN6045TA has no start-of-winding mark in the datasheet drawing."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2046332",
+   "library": "extended",
+   "count": 2545,
+   "url": "https://jlcpcb.com/partdetail/C2046332",
+   "retrieved": "2026-12-18",
+   "note": "JLC Extended part, preferredComponentFlag false; erpComponentName \"10uH ±20% 4.6A\""
+  }
+ ]
+}

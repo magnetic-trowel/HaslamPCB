@@ -1,0 +1,195 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L7912CV",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "L7912CV: 1.5 A negative bipolar regulator with 1.1 to 1.4 V dropout, -12 V fixed output, TO-220.",
+ "family": "L79",
+ "variants": [
+  {
+   "mpn": "L7905CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7905CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7908CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7912CV",
+   "note": "this record"
+  },
+  {
+   "mpn": "L7912CD2T-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L7915CV",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l79.pdf",
+   "revision": "DS0428 - Rev 24",
+   "retrieved": "2026-12-23",
+   "sha256": "6bdb1e0a1c61a10d7b6855b22c6de260c752faba065d346cf3083b8d1d0ac639"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 14.5,
+   "max": 30.0,
+   "cond": "input range of the line regulation test, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 11.4,
+   "typ": 12.0,
+   "max": 12.6,
+   "cond": "5 mA to 1 A, 15 W or less, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "load regulation test range; the sheet gives no rated current and limits it by temperature",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 15.48,
+   "cond": "500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //240 mV; times 1/15.5"
+  },
+  "load_regulation_mV_A": {
+   "max": 160.5,
+   "cond": "5 mA to 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //240 mV; times 1/1.495"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "TJ 25 C; maximum, the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 1.0,
+   "cond": "short circuit current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 150.0,
+   "cond": "operating junction temperature of the C grade",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "cond": "TJ 25 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 54.0,
+   "typ": 60.0,
+   "cond": "10 V of ripple, 500 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign."
+ ],
+ "package": {
+  "name": "TO-220",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT",
+   "TAB": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 1 uF at the output and 2.2 uF at the input; the sheet states no minimum for stability"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

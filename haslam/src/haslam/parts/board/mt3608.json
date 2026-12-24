@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT3608",
+ "manufacturer": "Aerosemi Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)MT3608(?!L)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf",
+   "revision": "MT3608/V1.0",
+   "retrieved": "2026-11-17",
+   "sha256": "fe848b6e4af5cf5a8245b98a14d677f923e47799b47fb83e0d1d02dc817ddede"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 160,
+   "cond": "Junction Temperature absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "typ": 24,
+   "max": 26,
+   "cond": "operating input 2 V to 24 V; IN/EN absolute max 26 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics / Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 28,
+   "cond": "adjustable output up to 28 V, FB = 0.6 V (0.588-0.612)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "Quiescent current (PFM), VFB = 0.7 V, no switch, VIN = VEN = 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "VIN = VEN = 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "SW voltage absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "switch_mohm": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "the one power MOSFET, SW to GND, VIN = VEN = 5 V; the maximum is guaranteed by design",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "typ": 4.0,
+   "cond": "SW current limit, VIN = 5 V, duty 50 %, guaranteed by design; a switch current, not an output current",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Boost converter with an external diode. Switch current limit 4 A typical (p. 3, VIN = 5 V, duty 50 %). No output current is rated."
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM7805MPX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM7805MPX: 1.5 A fixed bipolar regulator, 5 V fixed output, SOT-223-4 (DCY0004A).",
+ "family": "LM340, LM7805, LM7812, LM7815",
+ "variants": [
+  {
+   "mpn": "LM7805CT/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM7805MPX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM7805SX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM7812CT/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM7812SX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM7815CT/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm340.pdf",
+   "revision": "SNOSBT0L - FEBRUARY 2000 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-23",
+   "sha256": "49391342cf3b05f89ae94607257ef03f678ae9f1a3bdd388252adb8b00da043d"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "current_limit_A": {
+   "typ": 2.4,
+   "cond": "peak output current, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "range over which the limits hold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 7.5,
+   "max": 20.0,
+   "cond": "range of the output voltage limits",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "5 mA to 1 A, at most 15 W, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "load regulation test range at 25 C; the voltage limits hold to 1 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1667,
+   "max": 2.778,
+   "cond": "500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3/50 mV; times 1/18"
+  },
+  "load_regulation_mV_A": {
+   "typ": 6.689,
+   "max": 33.44,
+   "cond": "5 mA to 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/50 mV; times 1/1.495"
+  },
+  "quiescent_uA": {
+   "max": 8000.0,
+   "cond": "TJ 25 C, up to 1 A; 8.5 max over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 2.1,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.1,
+   "cond": "DCY",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 44.0,
+   "cond": "DCY, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "psrr_dB": {
+   "min": 62.0,
+   "typ": 80.0,
+   "cond": "1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "SOT-223-4 (DCY0004A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "INPUT",
+   "2": "GND",
+   "3": "OUTPUT",
+   "TAB": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "2",
+    -2.9,
+    0.0,
+    2.15,
+    0.95
+   ],
+   [
+    "3",
+    -2.9,
+    2.3,
+    2.15,
+    0.95
+   ],
+   [
+    "TAB",
+    2.9,
+    0,
+    2.15,
+    3.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DCY0004A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "0.1 uF is recommended for the transient response; the part does not need a capacitor for stability"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

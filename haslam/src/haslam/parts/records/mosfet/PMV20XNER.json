@@ -1,0 +1,967 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMV20XNER",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel Trench MOSFET in SOT23, 19/23 mΩ typ/max at VGS = 4.5 V (rated down to 1.8 V drive, VGS max ±12 V, ESD-protected gate), Qg 12.4 nC, Qgs 1.2, Qgd 2.1 nC, Ciss/Coss/Crss 1150/110/85 pF at 15 V, Rg 1.8 Ω, Rth(j-sp) 13/18 K/W: low-voltage (≤ 12 V gate) switch for 1–3 A converters.",
+ "family": "PMV20XNE (data sheet type number, marking %G9); PMV20XNER is the orderable code listed by JLC/LCSC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/21f4776a1853c5cd45d69378b3acf2cc.pdf",
+   "revision": "PMV20XNE Product data sheet v.1, 10 November 2014 (Table 8 revision history; page footer © Nexperia B.V. 2017); LCSC mirror of the Nexperia PDF, linked from https://www.lcsc.com/datasheet/lcsc_datasheet_2006111217_Nexperia-PMV20XNER_C553085.pdf",
+   "retrieved": "2026-12-18",
+   "sha256": "ee38510a26efa8e5ecd27d80a426844435ae83b524b2f4cbd982e44a3cc3a390"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C553085",
+   "revision": "JLCPCB assembly parts search API response for keyword PMV, page 1, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "9a2731e13c0b33c3d7f97043f96a67189f6cd29fc855c484be253684ad54dc05"
+  }
+ ],
+ "package": {
+  "name": "TO-236AB (SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.6,
+    0.7
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.6,
+    0.7
+   ],
+   [
+    3,
+    0.0,
+    -1.0,
+    0.6,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.11 Fig. 19 Reflow soldering footprint for TO-236AB (SOT23): pad pitch 1.9, rows 2.0 apart (centre to centre), solder lands 0.6 × 0.7 (3×), solder paste 0.5 × 0.6 (3×), occupied area 3.3 × 3; body_mm midpoints of p.10 Fig. 18 (D 2.8–3.0, E 1.2–1.4, A 0.9–1.1); pins p.2 Table 2",
+  "note": "Land width (x) 0.6 and height (y) 0.7 assigned from the drawing proportions (the dimension text gives \"0.6 (3×)\" and \"0.7 (3×)\"; my reading). Origin at the package centre, y down, drain pad on top."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.3 Table 5 Limiting values, VDS"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "ID = 250 uA, VGS = 0 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, V(BR)DSS"
+  },
+  "vgs_max_V": {
+   "min": -12,
+   "max": 12,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.3 Table 5, VGS"
+  },
+  "vgs_th_V": {
+   "min": 0.4,
+   "typ": 0.65,
+   "max": 0.9,
+   "cond": "ID = 250 uA, VDS = VGS, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, VGSth"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VDS = 30 V, VGS = 0 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, IDSS"
+  },
+  "igss_uA": {
+   "max": 10,
+   "cond": "VGS = ±8 V, VDS = 0 V, Tj = 25 °C (ESD-protected gate)",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, IGSS"
+  },
+  "rds_on_mohm": {
+   "typ": 19,
+   "max": 23,
+   "cond": "VGS = 4.5 V, ID = 5.7 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, RDSon"
+  },
+  "rds_on_150C_mohm": {
+   "typ": 31,
+   "max": 37,
+   "cond": "VGS = 4.5 V, ID = 5.7 A, Tj = 150 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, RDSon"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 22,
+   "max": 30,
+   "cond": "VGS = 2.5 V, ID = 5 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, RDSon"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 27,
+   "max": 38,
+   "cond": "VGS = 1.8 V, ID = 1.9 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, RDSon"
+  },
+  "gfs_S": {
+   "typ": 11,
+   "cond": "VDS = 10 V, ID = 2 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, gfs"
+  },
+  "rg_ohm": {
+   "typ": 1.8,
+   "cond": "f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, RG"
+  },
+  "qg_nC": {
+   "typ": 12.4,
+   "max": 18.6,
+   "cond": "VDS = 10 V, ID = 5 A, VGS = 4.5 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, QG(tot)"
+  },
+  "qgs_nC": {
+   "typ": 1.2,
+   "cond": "VDS = 10 V, ID = 5 A, VGS = 4.5 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, QGS"
+  },
+  "qgd_nC": {
+   "typ": 2.1,
+   "cond": "VDS = 10 V, ID = 5 A, VGS = 4.5 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, QGD"
+  },
+  "v_plateau_V": {
+   "typ": 1.11,
+   "cond": "ID = 5 A, VDS = 15 V, Tamb = 25 °C",
+   "src": "ds",
+   "loc": "p.9 Fig. 14 Gate-source voltage as a function of gate charge, flat segment (vector vertices)",
+   "method": "digitized",
+   "uncertainty": "±0.01 V (vector vertices)"
+  },
+  "ciss_pF": {
+   "typ": 1150,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, Ciss"
+  },
+  "coss_pF": {
+   "typ": 110,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, Coss"
+  },
+  "crss_pF": {
+   "typ": 85,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, Crss"
+  },
+  "td_on_ns": {
+   "typ": 8,
+   "cond": "VDS = 15 V, ID = 5 A, VGS = 4.5 V, RG(ext) = 6 Ω, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, td(on)"
+  },
+  "tr_ns": {
+   "typ": 17,
+   "cond": "VDS = 15 V, ID = 5 A, VGS = 4.5 V, RG(ext) = 6 Ω, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, tr"
+  },
+  "td_off_ns": {
+   "typ": 33,
+   "cond": "VDS = 15 V, ID = 5 A, VGS = 4.5 V, RG(ext) = 6 Ω, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, td(off)"
+  },
+  "tf_ns": {
+   "typ": 32,
+   "cond": "VDS = 15 V, ID = 5 A, VGS = 4.5 V, RG(ext) = 6 Ω, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, tf"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.7,
+   "max": 1.2,
+   "cond": "IS = 1.2 A, VGS = 0 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.6 Table 7 Characteristics, VSD"
+  },
+  "qoss_nC": {
+   "typ": 2.21,
+   "cond": "computed: ∫Coss dV, VGS = 0 V, 0–15 V; no Qoss in the table; Fig. 13 Coss is 15 % below the table value at 15 V (see notes)",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (p.8 Fig. 13 Coss) from 0 to 15 V, log-log interpolation, 0–0.21 V at Coss(0.21 V)",
+   "method": "computed"
+  },
+  "qoss_24V_nC": {
+   "typ": 2.99,
+   "cond": "computed: ∫Coss dV, VGS = 0 V, 0–24 V",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds from 0 to 24 V",
+   "method": "computed"
+  },
+  "eoss_15V_nJ": {
+   "typ": 12.8,
+   "cond": "computed",
+   "src": "ds",
+   "loc": "integral of Coss·V dV over curves.capacitance_vs_vds, 0–15 V",
+   "method": "computed"
+  },
+  "id_A": {
+   "max": 5.7,
+   "cond": "VGS = 4.5 V, Tamb = 25 °C, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.3 Table 5, ID"
+  },
+  "id_5s_A": {
+   "max": 7.2,
+   "cond": "VGS = 4.5 V, Tamb = 25 °C, t ≤ 5 s, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.3 Table 5, ID"
+  },
+  "id_ta100_A": {
+   "max": 3.6,
+   "cond": "VGS = 4.5 V, Tamb = 100 °C, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.3 Table 5, ID"
+  },
+  "id_pulse_A": {
+   "max": 24,
+   "cond": "Tamb = 25 °C, single pulse, tp ≤ 10 µs",
+   "src": "ds",
+   "loc": "p.3 Table 5, IDM"
+  },
+  "is_A": {
+   "max": 1.2,
+   "cond": "Tamb = 25 °C, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.3 Table 5, IS"
+  },
+  "ptot_W": {
+   "max": 1.2,
+   "cond": "Tamb = 25 °C, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.3 Table 5, Ptot (printed 1200 mW)"
+  },
+  "ptot_stdfp_W": {
+   "max": 0.51,
+   "cond": "Tamb = 25 °C, standard footprint",
+   "src": "ds",
+   "loc": "p.3 Table 5, Ptot (printed 510 mW)"
+  },
+  "ptot_tsp_W": {
+   "max": 6.94,
+   "cond": "Tsp = 25 °C (solder point)",
+   "src": "ds",
+   "loc": "p.3 Table 5, Ptot (printed 6940 mW)"
+  },
+  "theta_jc_K_W": {
+   "typ": 13,
+   "max": 18,
+   "cond": "junction to solder point (drain lead); Nexperia gives no junction-to-case value for SOT23, Rth(j-sp) is the device-only resistance",
+   "src": "ds",
+   "loc": "p.5 Table 6, Rth(j-sp)"
+  },
+  "theta_ja_K_W": {
+   "typ": 88,
+   "max": 104,
+   "cond": "in free air, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.4 Table 6, Rth(j-a)"
+  },
+  "theta_ja_stdfp_K_W": {
+   "typ": 208,
+   "max": 245,
+   "cond": "in free air, standard footprint",
+   "src": "ds",
+   "loc": "p.4 Table 6, Rth(j-a)"
+  },
+  "theta_ja_5s_K_W": {
+   "typ": 55,
+   "max": 65,
+   "cond": "in free air, t ≤ 5 s, FR4, single-sided copper, 6 cm² drain mounting pad",
+   "src": "ds",
+   "loc": "p.4 Table 6, Rth(j-a)"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "junction (Tamb -55 to 150 °C; Tstg -65 to 150 °C)",
+   "src": "ds",
+   "loc": "p.3 Table 5, Tj"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -55,
+     13.27
+    ],
+    [
+     -40,
+     14.29
+    ],
+    [
+     -25,
+     15.26
+    ],
+    [
+     0,
+     16.97
+    ],
+    [
+     25,
+     19.0
+    ],
+    [
+     50,
+     21.31
+    ],
+    [
+     75,
+     23.75
+    ],
+    [
+     100,
+     26.25
+    ],
+    [
+     125,
+     28.76
+    ],
+    [
+     150,
+     31.21
+    ]
+   ],
+   "cond": "VGS = 4.5 V, ID = 5.7 A basis: Fig. 11 factor a × RDSon typ 19 mΩ (Table 7); typical",
+   "method": "computed",
+   "src": "ds",
+   "loc": "computed from curves.rds_on_vs_temperature_normalized × p.6 Table 7 RDSon typ (19 mΩ at 4.5 V, 5.7 A, 25 °C); check: 150 °C gives 31.2 mΩ vs Table 7 31 mΩ typ"
+  },
+  "rds_on_vs_temperature_normalized": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -55,
+     0.6983
+    ],
+    [
+     -40,
+     0.7521
+    ],
+    [
+     -25,
+     0.803
+    ],
+    [
+     0,
+     0.8934
+    ],
+    [
+     25,
+     1.0002
+    ],
+    [
+     50,
+     1.1217
+    ],
+    [
+     75,
+     1.2501
+    ],
+    [
+     100,
+     1.3816
+    ],
+    [
+     125,
+     1.5136
+    ],
+    [
+     150,
+     1.6426
+    ]
+   ],
+   "cond": "a = RDSon/RDSon(25 °C), typical (test current and VGS not printed on the figure)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 11 Normalized drain-source on-state resistance as a function of junction temperature (vector Bezier path sampled)",
+   "uncertainty": "±0.003 (vector path)"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.21,
+     542.1
+    ],
+    [
+     0.3,
+     473.8
+    ],
+    [
+     0.5,
+     372.5
+    ],
+    [
+     1,
+     260.7
+    ],
+    [
+     2,
+     196.7
+    ],
+    [
+     3,
+     169.2
+    ],
+    [
+     5,
+     139.6
+    ],
+    [
+     8,
+     116.8
+    ],
+    [
+     10,
+     107.7
+    ],
+    [
+     12,
+     100.8
+    ],
+    [
+     15,
+     93.4
+    ],
+    [
+     20,
+     85.3
+    ],
+    [
+     25,
+     80.1
+    ],
+    [
+     30,
+     76.8
+    ]
+   ],
+   "cond": "Coss, f = 1 MHz, VGS = 0 V, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 13 Input, output and reverse transfer capacitances vs VDS (log-log, 53.3 pt per decade), Coss curve (vector)",
+   "uncertainty": "±1 % reading; the figure is 15 % below the Table 7 Coss at 15 V"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.21,
+     1239.8
+    ],
+    [
+     0.3,
+     1238.1
+    ],
+    [
+     0.5,
+     1234.7
+    ],
+    [
+     1,
+     1230.4
+    ],
+    [
+     2,
+     1215.7
+    ],
+    [
+     3,
+     1204.7
+    ],
+    [
+     5,
+     1188.6
+    ],
+    [
+     8,
+     1170.7
+    ],
+    [
+     10,
+     1161.6
+    ],
+    [
+     12,
+     1153.6
+    ],
+    [
+     15,
+     1144.6
+    ],
+    [
+     20,
+     1130.4
+    ],
+    [
+     25,
+     1120.6
+    ],
+    [
+     30,
+     1112.4
+    ]
+   ],
+   "cond": "Ciss, f = 1 MHz, VGS = 0 V, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 13, Ciss curve",
+   "uncertainty": "±1 %"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.21,
+     464.8
+    ],
+    [
+     0.3,
+     402.2
+    ],
+    [
+     0.5,
+     310.6
+    ],
+    [
+     1,
+     211.6
+    ],
+    [
+     2,
+     158.5
+    ],
+    [
+     3,
+     136.1
+    ],
+    [
+     5,
+     112.1
+    ],
+    [
+     8,
+     93.8
+    ],
+    [
+     10,
+     86.4
+    ],
+    [
+     12,
+     80.9
+    ],
+    [
+     15,
+     74.9
+    ],
+    [
+     20,
+     68.5
+    ],
+    [
+     25,
+     64.4
+    ],
+    [
+     30,
+     61.8
+    ]
+   ],
+   "cond": "Crss, f = 1 MHz, VGS = 0 V, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 13, Crss curve",
+   "uncertainty": "±1 % reading; 12 % below Table 7 at 15 V"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.05,
+     0.574
+    ],
+    [
+     0.1,
+     0.605
+    ],
+    [
+     0.2,
+     0.634
+    ],
+    [
+     0.5,
+     0.674
+    ],
+    [
+     1,
+     0.71
+    ],
+    [
+     1.2,
+     0.72
+    ],
+    [
+     1.5,
+     0.733
+    ],
+    [
+     2,
+     0.751
+    ],
+    [
+     3,
+     0.778
+    ],
+    [
+     4,
+     0.8
+    ]
+   ],
+   "cond": "VGS = 0 V, Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.9 Fig. 16 Source current as a function of source-drain voltage (linear 0–5 A, 0–1.2 V), 25 °C curve; VSD at the listed IS",
+   "uncertainty": "±0.003 V"
+  },
+  "body_diode_vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.05,
+     0.309
+    ],
+    [
+     0.1,
+     0.347
+    ],
+    [
+     0.2,
+     0.383
+    ],
+    [
+     0.5,
+     0.435
+    ],
+    [
+     1,
+     0.483
+    ],
+    [
+     1.2,
+     0.498
+    ],
+    [
+     1.5,
+     0.517
+    ],
+    [
+     2,
+     0.543
+    ],
+    [
+     3,
+     0.587
+    ],
+    [
+     4,
+     0.623
+    ]
+   ],
+   "cond": "VGS = 0 V, Tj = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.9 Fig. 16, 150 °C curve",
+   "uncertainty": "±0.003 V"
+  },
+  "threshold_vs_temperature": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55,
+     0.846
+    ],
+    [
+     -40,
+     0.811
+    ],
+    [
+     -25,
+     0.776
+    ],
+    [
+     0,
+     0.717
+    ],
+    [
+     25,
+     0.651
+    ],
+    [
+     50,
+     0.58
+    ],
+    [
+     75,
+     0.506
+    ],
+    [
+     100,
+     0.432
+    ],
+    [
+     125,
+     0.357
+    ],
+    [
+     150,
+     0.283
+    ]
+   ],
+   "cond": "ID = 0.25 mA, VDS = VGS, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 12 Gate-source threshold voltage vs junction temperature, typ line",
+   "uncertainty": "±0.003 V"
+  },
+  "threshold_vs_temperature_min": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55,
+     0.596
+    ],
+    [
+     -40,
+     0.561
+    ],
+    [
+     -25,
+     0.527
+    ],
+    [
+     0,
+     0.467
+    ],
+    [
+     25,
+     0.401
+    ],
+    [
+     50,
+     0.33
+    ],
+    [
+     75,
+     0.257
+    ],
+    [
+     100,
+     0.182
+    ],
+    [
+     125,
+     0.107
+    ],
+    [
+     150,
+     0.033
+    ]
+   ],
+   "cond": "ID = 0.25 mA, VDS = VGS, min",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 12, min line",
+   "uncertainty": "±0.003 V"
+  },
+  "threshold_vs_temperature_max": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55,
+     1.095
+    ],
+    [
+     -40,
+     1.06
+    ],
+    [
+     -25,
+     1.026
+    ],
+    [
+     0,
+     0.966
+    ],
+    [
+     25,
+     0.9
+    ],
+    [
+     50,
+     0.83
+    ],
+    [
+     75,
+     0.756
+    ],
+    [
+     100,
+     0.681
+    ],
+    [
+     125,
+     0.606
+    ],
+    [
+     150,
+     0.532
+    ]
+   ],
+   "cond": "ID = 0.25 mA, VDS = VGS, max",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.8 Fig. 12, max line",
+   "uncertainty": "±0.003 V"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.038,
+     0.011
+    ],
+    [
+     1.218,
+     1.109
+    ],
+    [
+     3.279,
+     1.109
+    ],
+    [
+     12.359,
+     4.489
+    ]
+   ],
+   "cond": "ID = 5 A, VDS = 15 V, Tamb = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.9 Fig. 14 Gate-source voltage as a function of gate charge (vector polyline vertices)",
+   "uncertainty": "±0.03 nC, ±0.01 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data (trr, Qr) in the PMV20XNE data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Nexperia publishes SPICE models for its MOSFETs on assets.nexperia.com, which answered 403 to every request in this pass (also the data sheet; the PDF came from the LCSC mirror). No model values extracted."
+  },
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "p.4–5 Figs 4–5 Zth(j-a) (standard footprint and 6 cm²) not digitized."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "p.3 Fig. 3 SOA not digitized."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Checks: Fig. 11 a(150 °C) = 1.643, × 19 mΩ = 31.2 mΩ vs Table 7 31 mΩ typ at 150 °C; Fig. 14 vertices give Qgs 1.22, Qgd 2.06 and QG 12.36 nC at 4.5 V (table 1.2/2.1/12.4); Fig. 16 reads 0.720 V at 1.2 A (table 0.7 typ).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "qoss_nC"
+   ],
+   "says": "Table/figure disagreement: Fig. 13 at 15 V reads Ciss 1145, Coss 93.4, Crss 74.9 pF against Table 7 1150/110/85 pF; Coss and Crss in the figure are 12–15 % below the table. qoss_nC (2.21 nC) integrates the figure and may be low by the same factor (about 2.6 nC if scaled to the table Coss).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Gate drive: rated at 4.5, 2.5 and 1.8 V; VGS max is only ±12 V, so it cannot be driven from a 12 V rail. Primary values are at 4.5 V.",
+  "Rds(on) ratio to 25 °C (Fig. 11): 0.698 at -55 °C, 1.382 at 100 °C, 1.514 at 125 °C, 1.643 at 150 °C.",
+  "The gate plateau (1.11 V) is very low: at turn-off the gate must be pulled well below 1 V to hold the switch off against dv/dt (threshold 0.4 V min at 25 °C, about 0.11 V min at 125 °C by Fig. 12).",
+  "Thermal: 1.2 W / 88 K/W apply to a 6 cm² drain pad; on the standard footprint Rth(j-a) is 208 K/W (0.51 W). theta_jc_K_W holds Rth(j-sp).",
+  "Diagrams not digitized: Pder/Ider derating (Figs 1–2), SOA (Fig. 3), Zth (Figs 4–5), output, subthreshold, Rds vs ID/VGS and transfer characteristics (Figs 6–10)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C553085",
+   "library": "extended",
+   "count": 32292,
+   "url": "https://jlcpcb.com/partdetail/C553085",
+   "retrieved": "2026-12-18",
+   "note": "listed as PMV20XNER, SOT-23, Nexperia; preferred flag false"
+  }
+ ]
+}

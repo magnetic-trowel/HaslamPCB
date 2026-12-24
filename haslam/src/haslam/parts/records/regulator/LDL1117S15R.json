@@ -1,0 +1,207 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LDL1117S15R",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LDL1117S15R: 1.2 A low-dropout regulator, 350 mV dropout, 1.5 V fixed output, 2.6-18 V input, 250 uA quiescent current, SOT-223.",
+ "family": "LDL1117",
+ "variants": [
+  {
+   "mpn": "LDL1117S15R",
+   "note": "this record"
+  },
+  {
+   "mpn": "LDL1117S18R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDL1117S25R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDL1117S30R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDL1117S33R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDL1117S50R",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/ldl1117.pdf",
+   "revision": "DS12022 - Rev 7",
+   "retrieved": "2026-12-23",
+   "sha256": "ffbb9e03f7f6d0c4e9d33df10fadef5204022bf6208d93f95e516e69badb62b1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.6,
+   "max": 18.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.455,
+   "typ": 1.5,
+   "max": 1.545,
+   "cond": "10 mA, TJ -40 to 125 C; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.03,
+   "max": 0.3,
+   "cond": "VIN from VOUT + 1 V to 18 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/0.02 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 4.202,
+   "max": 12.61,
+   "cond": "10 mA to 1.2 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5/15 mV; times 1/1.19"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "0 to 1.2 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.0,
+   "cond": "output current; falls with the voltage across the part (figures 16 and 17)",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 4.7,
+   "cond": "the suggested value, with 1 uF at the input",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 80.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     87.0
+    ],
+    [
+     1000.0,
+     80.0
+    ],
+    [
+     100000.0,
+     65.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 14"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet gives no dropout for outputs of 2.5 V and less; the input must be at least 2.6 V"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "given only as stability plots (figures 20 and 21, bitmaps): about 20 mohm to several ohm"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the sheet gives no dropout for outputs of 2.5 V and less; the input must be at least 2.6 V"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives one value for 0 to 1.2 A: 250 uA typ, 500 uA max"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

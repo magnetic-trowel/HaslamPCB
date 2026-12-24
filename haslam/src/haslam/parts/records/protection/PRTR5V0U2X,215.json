@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PRTR5V0U2X,215",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PRTR5V0U2X,215: two-line 1 pF USB 2.0 ESD protector with supply clamp; stand-off 5.5 V, clamps at 17 V typical at 2.5 A (8/20 us pulse), 1 pF.",
+ "family": "Nexperia PRTR5V0U2X",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a46d0db476ee6243f6185ddf79ff89f8.pdf?productCode=C12333",
+   "revision": "PRTR5V0U2X, 1 April 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "70105e57571142f00f389b9bf6fe5145cc4832232ec71730d818a77a655bde11"
+  }
+ ],
+ "package": {
+  "name": "SOT143B (Nexperia)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.75,
+    0.6,
+    0.9
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.6,
+    0.5
+   ],
+   [
+    3,
+    1.0,
+    0.95,
+    0.6,
+    0.5
+   ],
+   [
+    4,
+    1.0,
+    -0.95,
+    0.6,
+    0.5
+   ]
+  ],
+  "loc": "p. 8 Fig. 7 reflow footprint: lands 0.6 x 0.5 mm (pin 1: 0.6 x 0.9 mm), rows 2 mm apart, pins 1 and 2 in one row and 3 and 4 in the other, 1.9 mm apart, pin 1 centred 0.75 mm from the middle; body middles, height maximum",
+  "note": "Origin at the pattern centre, y down, the figure turned a quarter turn so that pins run counterclockwise from the top left. Pin 1 is the wide lead.",
+  "pins": {
+   "1": "GND",
+   "2": "I/O 1",
+   "3": "I/O 2",
+   "4": "VCC"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "1",
+    "2"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "1",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "4"
+   ],
+   [
+    "avalanche",
+    "4",
+    "1"
+   ]
+  ],
+  "lines": [
+   "2",
+   "3"
+  ],
+  "reference": "1",
+  "supply": "4"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 9.0,
+   "cond": "VCC to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.1,
+   "cond": "3 V; the sheet gives \"<1\" nA typical",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.7,
+   "cond": "no current given",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.6,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_supply_pF": {
+   "typ": 16.0,
+   "cond": "VCC to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_negative_V": {
+   "typ": 4.0,
+   "cond": "2.2 A out of the line, 8/20 us; magnitude",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 17.0,
+   "cond": "8/20 us pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     8.2
+    ],
+    [
+     2.5,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to GND, typical at 2.5 A; the first point is the middle of the VBR limits plus the 0.7 V diode drop at 1 mA",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1.173
+    ],
+    [
+     0.5,
+     1.139
+    ],
+    [
+     1.0,
+     1.105
+    ],
+    [
+     1.5,
+     1.085
+    ],
+    [
+     2.0,
+     1.072
+    ],
+    [
+     2.5,
+     1.058
+    ],
+    [
+     4.0,
+     1.058
+    ],
+    [
+     4.5,
+     1.065
+    ],
+    [
+     5.0,
+     1.078
+    ]
+   ],
+   "cond": "I/O to GND, 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  },
+  "cj_line_line_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_line_line_pF",
+   "points": [
+    [
+     0.0,
+     0.613
+    ],
+    [
+     0.5,
+     0.598
+    ],
+    [
+     1.0,
+     0.576
+    ],
+    [
+     1.5,
+     0.564
+    ],
+    [
+     2.0,
+     0.558
+    ],
+    [
+     2.5,
+     0.551
+    ],
+    [
+     3.0,
+     0.547
+    ],
+    [
+     3.5,
+     0.544
+    ],
+    [
+     4.5,
+     0.544
+    ],
+    [
+     5.0,
+     0.551
+    ]
+   ],
+   "cond": "I/O to I/O, 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vbr_at_mA",
+   "reason": "The sheet gives no test current."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating: clamping is given at 2.5 A (8/20 us)."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "cj_pF: the figure reads 1.17 pF at 0 V, the table 1 pF typical. Both are kept."
+ ]
+}

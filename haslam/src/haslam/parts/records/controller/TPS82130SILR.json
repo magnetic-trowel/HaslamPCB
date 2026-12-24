@@ -1,0 +1,382 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS82130SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS82130SILR: 3-17 V input, 3 A synchronous step-down power module with the 1 uH inductor and 90/40 mohm switches inside, DCS-Control at 2 MHz with power save mode, internal compensation, adjustable output 0.9-6 V, MicroSiP-8 (SIL0008D).",
+ "family": "TPS82130",
+ "variants": [
+  {
+   "mpn": "TPS82130SILR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps82130.pdf",
+   "revision": "SLVSCY5F - FEBRUARY 2016 - REVISED JANUARY 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "c585e42af054fbfa55c634a5fcf2d22ac7b66df1277d87ff59930b2c1aafe01f"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBG8",
+   "revision": "SLVMBG8 \"TPS82130 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "00e4e13d71e9d1f42ca7ce071c11d716b2ea450e18d2a3e2a75d18ff3214356e",
+   "note": "TPS82130_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum module temperature, inductor included; 110 for 100 000 h",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.2,
+   "cond": "JEDEC board; 46.1 on the maker's evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 9.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 21.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.8,
+   "max": 0.815,
+   "cond": "PWM; up to 823 mV in power save mode with 22 uF",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "1 A, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "approximately, by which low outputs lower the frequency",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.2,
+   "max": 4.9,
+   "cond": "VIN 6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 170.0,
+   "cond": "VIN 6 V and up; 120 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VIN 6 V and up; 50 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "dropout_resistance_mohm": {
+   "typ": 125.0,
+   "cond": "100 % duty, VIN 6 V and up, inductor included; 160 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 1.0,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 7.4,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "EN, guaranteed on; 0.65 typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "EN, guaranteed off; 0.45 typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "out of SS/TR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_inductor_uH": {
+   "typ": 1.0,
+   "cond": "power inductor",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: L_L2         SW N303031  1u",
+   "method": "model"
+  },
+  "model_inductor_dcr_mohm": {
+   "typ": 10.8,
+   "cond": "in series with the inductor",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: R_R6         N303031 VOS  10.8m",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 115.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: .MODEL _U7_S1 Ron=115m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 52.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: .MODEL _U7_S2 Ron=52m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 4.2,
+   "cond": "high side; 2.5 while the limit is latched",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: IF(V(U5_CL_MASK) > 0.5, 2.5, 4.2)",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 3.2,
+   "cond": "low side",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: E_U5_ABM4         U5_N20257 0 VALUE { 3.2    }",
+   "method": "model"
+  },
+  "model_diode_drop_mV": {
+   "typ": 545.0,
+   "cond": "body diodes",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: V_U7_V1         U7_N14956521 SW 545m",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.9,
+   "cond": "0.2 V hysteresis",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: (V(U5_N06443) + 2.9)",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 2.5,
+   "cond": "out of SS/TR",
+   "src": "model",
+   "loc": "TPS82130_TRANS.LIB: V(U11_N220353)*2.5u",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON = 500 ns*V_OUT/V_IN, f = V_OUT/(V_IN*t_ON) = 2 MHz in continuous conduction; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 eq. 1",
+   "check": "V_OUT 1.8 V, V_IN 12 V: t_ON = 75 ns (computed), at the 80 ns minimum"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, at most 100 kohm",
+   "src": "ds",
+   "loc": "eq. 6",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 312.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBG8",
+   "kind": "spice",
+   "note": "TPS82130 PSpice transient model, TPS82130_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-8 (SIL0008D)",
+  "body_mm": [
+   3,
+   2.8,
+   1.53
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "VOUT",
+   "6": "FB",
+   "7": "PG",
+   "8": "SS/TR",
+   "9": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "2",
+    -1.05,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "3",
+    -1.05,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "4",
+    -1.05,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "5",
+    1.05,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "6",
+    1.05,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "7",
+    1.05,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "8",
+    1.05,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.1,
+    1.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 SIL0008D land pattern"
+ }
+}

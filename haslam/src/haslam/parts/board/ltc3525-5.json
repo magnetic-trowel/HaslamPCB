@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3525-5",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LTC3525(E?SC6)?-5",
+ "library": "ltc3525-5.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.datasheets.com/doc/4693366-analog-devices-ltc3525esc6-5-ds.pdf",
+   "revision": "3525f",
+   "retrieved": "2026-11-17",
+   "sha256": "5a79b050a53d7387f798e4180de7241b6399500a6bc4a81c2e1a380e0f8f09bd"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "TJMAX = 125 C; operating temperature range -40 C to 85 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  },
+  "theta_ja_K_W": {
+   "typ": 150,
+   "cond": "SC70, on board over ground plane; 256 C/W in free air",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  },
+  "vin_max_V": {
+   "min": 1,
+   "max": 4.5,
+   "cond": "input range 1 V to 4.5 V; abs max VIN, VOUT -0.3 V to 6 V (page 2)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "vout_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "fixed 5 V output, full operating temperature range, VIN = 2.4 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics (LTC3525-5)"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.5,
+   "cond": "this is the switch PEAK CURRENT LIMIT, not output current; rated output: delivers 175 mA at 5 V from a 3 V input (page 1); IO(MAX) = 0.3*VIN*eta/VO (page 9)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics (LTC3525-5)"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "max": 18.0,
+   "cond": "quiescent current into VOUT, SHDN = VIN, not switching; plus 1.5/5 uA into VIN",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics (LTC3525-5)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "NMOS switch on-resistance (boost main switch, SW to GND)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics (LTC3525-5)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 700.0,
+   "cond": "PMOS switch on-resistance (synchronous rectifier, SW to VOUT)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics (LTC3525-5)"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "SW voltage -0.3 V to 6 V (7 V for < 100 ns)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  }
+ },
+ "notes": [
+  "Burst Mode (hysteretic) converter: no fixed switching frequency in the tables; frequency depends on load and VIN, graphed in 'Switching Frequency vs VIN' (Typical Performance Characteristics, page 5), so f_sw_Hz is omitted. Peak inductor current adapts 150 mA to 400 mA with load (page 9). Efficiency up to 95% (page 1), graphed ('LTC3525-5 Efficiency and Power Loss vs Load Current', page 4). Application: inductor 4.7 uH to 15 uH, 10 uH best compromise, rated for >= 400 mA peak without saturating (page 10); input ceramic >= 1 uF (bulk tantalum >= 10 uF if battery is more than a few inches away); output ceramic >= 10 uF, 22 uF for lower ripple; the LTC3525-5 uses a 22 uF output capacitor because of DC bias (page 9); output capacitance above 47 uF lowers light-load efficiency (page 9); X5R/X7R (page 10). PDF is Linear Technology's original 3525f revision (from a datasheets.com copy; analog.com not reachable from this host)."
+ ]
+}

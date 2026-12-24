@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXL0630-5R6-M",
+ "manufacturer": "Changjiang Microelectronics Tech (cjiang, CJIANG 長江微電)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "5.6 µH ±20 % moulded power inductor, 7 x 6.6 x 3 mm, DCR 42 mΩ max, rated 5.5 A at about 30 % inductance drop, 5.5 A typ at 40 °C rise; L and temperature rise against current digitized.",
+ "family": "FXL0630",
+ "variants": [
+  "Suffixes: A1 higher current, R1 lower DCR, Y1 both, V50/V75 higher withstand voltage; each has its own table row"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cdeaf11c37761d852f97ebb5746bffdf.pdf?productCode=C177242",
+   "revision": "cjiang (SZ CJIANG TECHNOLOGY) FXL series catalogue, 110 pages, LCSC mirror",
+   "retrieved": "2026-12-22",
+   "sha256": "08581db7f8aec514acbd7cfbbe06b5677638edb607a749c2bb9527b590f6b7dd"
+  }
+ ],
+ "package": {
+  "name": "FXL0630",
+  "body_mm": [
+   7.0,
+   6.6,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.025,
+    0,
+    2.35,
+    3.5
+   ],
+   [
+    2,
+    3.025,
+    0,
+    2.35,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 5 dimensions table and Recommend Land Pattern (typ): a 3.7, b 8.4, c 3.5 mm; height is the maximum"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 5.6,
+   "cond": "100 kHz, 1 V; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "dcr_mohm": {
+   "max": 42.0,
+   "cond": "DC, 25 °C; the table has only the maximum",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "isat_A": {
+   "typ": 6.5,
+   "cond": "inductance about 30 % below its zero-current value, 25 °C, column TYP.",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "isat_rated_A": {
+   "max": 5.5,
+   "cond": "about 30 % drop, 25 °C, column MAX. (the rating)",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "irms_A": {
+   "typ": 5.5,
+   "cond": "40 °C temperature rise from 25 °C ambient, column TYP.",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.5,
+   "cond": "40 °C rise, column TYP.",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "irms_rated_A": {
+   "max": 5.0,
+   "cond": "20 °C temperature rise from 25 °C ambient, column MAX. (the rating)",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "irms_20K_rise_A": {
+   "max": 5.0,
+   "cond": "20 °C rise, column MAX.",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "srf_MHz": {
+   "min": 13.0,
+   "cond": "self-resonant frequency, minimum",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "quality_factor_ratio": {
+   "typ": 23.0,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating range; ambient plus temperature rise must stay at or below 125 °C",
+   "src": "ds",
+   "loc": "p. 27 notes 2 and 9"
+  },
+  "voltage_max_V": {
+   "max": 30.0,
+   "cond": "withstand voltage",
+   "src": "ds",
+   "loc": "p. 14 table, row FXL0630-5R6-M"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     5.568
+    ],
+    [
+     0.833,
+     5.453
+    ],
+    [
+     1.67,
+     5.318
+    ],
+    [
+     2.5,
+     5.13
+    ],
+    [
+     3.33,
+     4.933
+    ],
+    [
+     4.17,
+     4.745
+    ],
+    [
+     5.0,
+     4.537
+    ],
+    [
+     5.83,
+     4.347
+    ],
+    [
+     6.67,
+     4.14
+    ],
+    [
+     7.5,
+     3.952
+    ],
+    [
+     8.33,
+     3.799
+    ],
+    [
+     9.17,
+     3.611
+    ],
+    [
+     10.0,
+     3.449
+    ]
+   ],
+   "cond": "25 °C, typical; measurement frequency not stated on the graph",
+   "src": "ds",
+   "loc": "p. 89 graph FXL0630-5R6-M",
+   "method": "digitized",
+   "uncertainty": "about 1 % of full scale (picture in the sheet)",
+   "note": "At the table's typical saturation current (6.5 A) the curve is at 75 % of its zero-current value; the table says about 70 %."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.4656
+    ],
+    [
+     0.718,
+     0.52
+    ],
+    [
+     1.44,
+     2.936
+    ],
+    [
+     2.16,
+     6.291
+    ],
+    [
+     2.87,
+     10.74
+    ],
+    [
+     3.59,
+     16.49
+    ],
+    [
+     4.31,
+     23.14
+    ],
+    [
+     5.03,
+     30.82
+    ],
+    [
+     5.75,
+     40.33
+    ],
+    [
+     6.47,
+     51.31
+    ],
+    [
+     7.18,
+     64.23
+    ],
+    [
+     7.9,
+     80.29
+    ],
+    [
+     8.62,
+     99.3
+    ]
+   ],
+   "cond": "25 °C ambient; board not stated",
+   "src": "ds",
+   "loc": "p. 89 graph FXL0630-5R6-M",
+   "method": "digitized",
+   "uncertainty": "about 1 K",
+   "note": "At the 40 °C current of the table (5.5 A) the curve reads 37 K."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet publishes no AC resistance or core loss; copper loss from dcr_mohm is a lower bound."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "notes": [
+  "The curves are pictures in the catalogue; the saturation graph is smooth and typical, not a limit."
+ ]
+}

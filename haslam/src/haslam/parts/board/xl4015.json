@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL4015",
+ "manufacturer": "XLSEMI (Shanghai XinLong Semiconductor)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^XL4015",
+ "library": "xl4015.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.xlsemi.com/datasheet/XL4015-EN.pdf",
+   "revision": "Rev 2.0",
+   "retrieved": "2026-11-17",
+   "sha256": "3c15d21803d947670d6e39e58462d2cd368d52a54e782f8c9f84c6a8d66174d7"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30,
+   "cond": "Thermal Resistance (TO263-5L) RJA, junction to ambient, no heatsink, free air",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 8,
+   "max": 36,
+   "cond": "input operation voltage 8 to 36 V; abs max input voltage -0.3 to 40 V (page 4)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (DC Parameters)"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "adjustable; feedback voltage VFB, Vin = 8 V to 40 V, Vout = 5 V, Iload = 0.5 A to 5 A (Vout = 1.25*(1+R2/R1), page 3)",
+   "src": "ds",
+   "loc": "p. 5, XL4015 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "5 A constant output current capability; switch current limit IL = 7 A typ (VFB = 0 V, page 5, Electrical Characteristics (DC Parameters))",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 5000.0,
+   "cond": "quiescent supply current Iq, VFB = 5 V, Vin = 12 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (DC Parameters)"
+  },
+  "clock_kHz": {
+   "min": 144.0,
+   "typ": 180.0,
+   "max": 216.0,
+   "cond": "oscillator frequency Fosc, Vin = 12 V, Iout = 500 mA; output short frequency 48 kHz",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (DC Parameters)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "output power PMOS Rdson, VFB = 0 V, Vin = 12 V, ISW = 5 A",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (DC Parameters)"
+  }
+ },
+ "notes": [
+  "Non-synchronous PMOS buck; needs an external Schottky (MBRD1045G in the application circuit) so there is no R_on_low. SW pin abs max is -0.3 V to Vin (page 4), not a single number, so V_sw_max_V is omitted. Typical application (Figure 4, page 3, VIN 8-36 V, VOUT 5 V/5 A): L1 47 uH/5 A, CIN 220 uF/50 V plus 105 (1 uF) ceramic, COUT 330 uF/25 V plus 1 uF, VC pin 1 uF to VIN (page 2), D1 MBRD1045G. High-power circuit (Figure 10, page 8): 47 uH/12 A, 470 uF in and out. Switch current limit 7 A typ (page 5). Efficiency curves Figures 6 and 8 (pages 6-7)."
+ ]
+}

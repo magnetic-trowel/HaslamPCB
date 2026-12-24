@@ -1,0 +1,1340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM27402MH/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM27402: 3-20 V input synchronous buck controller, voltage mode with input-voltage feedforward (PWM gain 7), external N-MOSFETs (1.7/1.2 ohm high-side and 1.7/1 ohm low-side drivers, 4.5 V VDD LDO), 200 kHz-1.2 MHz set by RFADJ or SYNC, inductor-DCR (or shunt) current sensing with a 10-uA CS- source and RSET, hiccup after 5 OC events in 32 cycles, HTSSOP-16 PowerPAD (PWP0016A).",
+ "family": "LM27402 (PWP HTSSOP-16 and RUM WQFN-16)",
+ "variants": [
+  {
+   "mpn": "LM27402MH/NOPB",
+   "note": "HTSSOP-16 PWP0016A, tube; product page lists it ACTIVE"
+  },
+  {
+   "mpn": "LM27402MHX/NOPB",
+   "note": "same, tape and reel"
+  },
+  {
+   "mpn": "LM27402SQ/NOPB",
+   "note": "WQFN-16 RUM0016A (also SQX), different land pattern; RθJA 35.3 C/W; not this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm27402.pdf",
+   "revision": "SNVS615K - JANUARY 2010 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-18",
+   "sha256": "5f7e2f12ffd922eb6d19ce3f13b37e88e239b4debedd50cbb01d70304a7d875b"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/LM27402",
+   "revision": "product page, status ACTIVE, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "808d5c2a1cd1de032f5fdfed518b39c812237377093450677a9d6e7a5bb075d1"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM844",
+   "revision": "LM27402 Unencrypted PSpice Transient Model; LM27402_TRANS.LIB Final 1.00 dated 20MAR2013, refs SNVS615H (January 2012) and EVM guide SNVA406A",
+   "retrieved": "2026-12-18",
+   "sha256": "a71d4e82115f9dec5ef3f550cb1ff55606974860c868f4055842741197f7f9d9",
+   "note": "inner LM27402_TRANS.LIB sha256 841c9ba611ad0b2072d8832010380162c8aed74665fd83acb1f6506dda37876c"
+  }
+ ],
+ "package": {
+  "name": "PWP0016A (HTSSOP-16 PowerPAD, 1.2 mm max)",
+  "body_mm": [
+   4.4,
+   5.0,
+   1.2
+  ],
+  "pins": {
+   "1": "CS+",
+   "2": "CS-",
+   "3": "SS/TRACK",
+   "4": "FB",
+   "5": "COMP",
+   "6": "FADJ",
+   "7": "SYNC",
+   "8": "EN",
+   "9": "PGOOD",
+   "10": "VIN",
+   "11": "GND",
+   "12": "VDD",
+   "13": "LG",
+   "14": "SW",
+   "15": "HG",
+   "16": "CBOOT",
+   "17": "EP (exposed pad, GND)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    2,
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    3,
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    4,
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    5,
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    6,
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    7,
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    8,
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    9,
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    10,
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    11,
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    12,
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    13,
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    14,
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    15,
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    16,
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    17,
+    0,
+    0,
+    3.3,
+    3.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] (body 4.3-4.5 x 4.9-5.1, lead span 6.2-6.6, thermal pad 2.7-3.3 x 2.7-3.3; outline p. 51, 4214868/A 02/2017). Lands from PWP0016A Example Board Layout p. 52: 16X (1.5) x (0.45), 14X 0.65 pitch, rows (5.8) apart; pad 17 = solder-mask-defined (3.3) x (3.3) opening on (3.4) x (5) metal (note 9). Pins from 5 Pin Configuration."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 20,
+   "cond": "VDD from internal LDO; VIN pin RC filter RF 2.2 ohm, CF 1 uF recommended and the VIN pin must stay within 150 mV of the input rail (8.1.1)",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vin_vdd_tied_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VDD tied to VIN (ROC note 1: a 1-ohm and 1-uF RC filter to VDD may be used; 8.1.11 Figure 40 ties VDD to VIN through 1 ohm)",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vdd_range_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "VDD pin",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22,
+   "cond": "VIN, CS+, CS-, SW to GND (SW -3 V for < 20 ns)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "cboot_abs_max_V": {
+   "min": -0.3,
+   "max": 24,
+   "cond": "CBOOT to GND (CBOOT to SW 6 V max)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vdd_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "VDD, PGOOD",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "cs_differential_abs_max_V": {
+   "min": -2,
+   "max": 2,
+   "cond": "CS+ to CS-",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 4500,
+   "max": 6000,
+   "cond": "VFB 0.6 V, not switching; typ TJ 25 C, max TJ -40 to 125 C (table unit mA: 4.5 typ, 6 max)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_quiescent_uA": {
+   "typ": 25,
+   "max": 45,
+   "cond": "VEN 0 V; max over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IQSD"
+  },
+  "uvlo_rising_V": {
+   "min": 2.7,
+   "typ": 2.9,
+   "max": 2.99,
+   "cond": "VIN and VDD rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, UVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 300,
+   "cond": "VIN and VDD falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "VIN 12 V; typ and single limits at TJ 25 C, min/max over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB"
+  },
+  "fb_bias_nA": {
+   "min": -50,
+   "typ": 0,
+   "max": 50,
+   "cond": "VFB 0.65 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 400,
+   "typ": 500,
+   "max": 600,
+   "cond": "RFADJ 20 kohm. typ: TJ 25 C; limits row (TJ -40 to 125 C) is printed with the label \"RFADJ = 4.12 kohm\" and a stray \"0\" in the TYP column; read as the 20-kohm limits by row grouping",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, SWITCHING FSW (p. 6)",
+   "note": "label conflict in the data sheet; catalog13 notes the same"
+  },
+  "clock_rfadj4k12_kHz": {
+   "min": 950,
+   "typ": 1150,
+   "max": 1350,
+   "cond": "RFADJ 4.12 kohm",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, SWITCHING FSW"
+  },
+  "clock_rfadj95k3_kHz": {
+   "min": 175,
+   "typ": 214,
+   "max": 265,
+   "cond": "RFADJ 95.3 kohm (limits row also labelled 4.12 kohm in the table)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, SWITCHING FSW"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 1200,
+   "cond": "RFADJ or SYNC",
+   "src": "ds",
+   "loc": "8.1.8",
+   "method": "text"
+  },
+  "sync_range_kHz": {
+   "min": 200,
+   "max": 1200,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, SYNCFSW_L/H"
+  },
+  "sync_above_free_run_max_kHz": {
+   "max": 400,
+   "cond": "SYNC clock may be at most 400 kHz above the RFADJ frequency, and only above it",
+   "src": "ds",
+   "loc": "8.1.8",
+   "method": "text"
+  },
+  "sync_high_V": {
+   "min": 2.0,
+   "cond": "VVDD 4.7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "sync_low_V": {
+   "max": 0.8,
+   "cond": "VVDD 4.7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "duty_max_pct": {
+   "min": 93,
+   "typ": 95,
+   "cond": "FSW 300 kHz; typ TJ 25 C, min TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, DMAX"
+  },
+  "off_time_min_ns": {
+   "min": 125,
+   "typ": 165,
+   "max": 205,
+   "cond": "VFB 0.5 V; typ 25 C, limits TJ -40 to 125 C (the over-temperature row prints a stray \"5\" in the TYP column)",
+   "src": "ds",
+   "loc": "6.7 Switching Characteristics, TOFF_MIN"
+  },
+  "dead_time_ns": {
+   "typ": 40,
+   "cond": "FSW 500 kHz; adaptive dead time on both edges",
+   "src": "ds",
+   "loc": "6.7 Switching Characteristics, TDT"
+  },
+  "vdd_V": {
+   "min": 4,
+   "typ": 4.5,
+   "max": 5,
+   "cond": "IDD 25 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VDD SUB-REGULATOR"
+  },
+  "ea_bandwidth_MHz": {
+   "typ": 2,
+   "cond": "open loop -3 dB",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ERROR AMPLIFIER"
+  },
+  "ea_gain_dB": {
+   "typ": 50,
+   "cond": "DC gain",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ea_slew_rise_V_us": {
+   "typ": 5,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ea_slew_fall_V_us": {
+   "typ": 3,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "comp_source_mA": {
+   "min": 8,
+   "typ": 12,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "comp_sink_mA": {
+   "min": 4,
+   "typ": 12,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "comp_max_V": {
+   "typ": 3.1,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "comp_min_V": {
+   "typ": 0.5,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "pwm_gain_V_V": {
+   "typ": 7,
+   "cond": "G_PWM = 1/kFF with input-voltage feedforward (ramp amplitude = VIN/7)",
+   "src": "ds",
+   "loc": "8.1.10 Equation 15; 7.3.6",
+   "method": "text"
+  },
+  "feedforward_ratio": {
+   "typ": 0.143,
+   "cond": "kFF = VRAMP/VIN (1/7)",
+   "src": "ds",
+   "loc": "7.2 Functional Block Diagram; 7.3.6",
+   "method": "text"
+  },
+  "cs_offset_mV": {
+   "min": -5,
+   "typ": 0,
+   "max": 5,
+   "cond": "current-limit comparator offset; typ 25 C, limits TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, OVER CURRENT VOFFSET"
+  },
+  "cs_minus_current_uA": {
+   "min": 9.5,
+   "typ": 10,
+   "max": 10.5,
+   "cond": "CS- current source (out of CS-), VCS- 5 V; typ 25 C, limits TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, OVER CURRENT ICS-"
+  },
+  "cs_headroom_V": {
+   "min": 1,
+   "cond": "VIN - VOUT needed to drive the ICS- source (else premature hiccup)",
+   "src": "ds",
+   "loc": "8.1.9",
+   "method": "text"
+  },
+  "cs_filter_cap_pF": {
+   "min": 47,
+   "max": 100,
+   "cond": "CSBY across CS+/CS- (working range)",
+   "src": "ds",
+   "loc": "8.1.9",
+   "method": "text"
+  },
+  "dcr_sense_cap_uF": {
+   "min": 0.1,
+   "max": 1,
+   "cond": "CS of the RS-CS DCR network (choose > 0.1 uF)",
+   "src": "ds",
+   "loc": "7.3.9; 8.1.9",
+   "method": "text"
+  },
+  "hiccup_events_count": {
+   "typ": 5,
+   "cond": "overcurrent events within 32 switching cycles that start hiccup; counter resets after 32 clean cycles",
+   "src": "ds",
+   "loc": "7.4.1.2",
+   "method": "text"
+  },
+  "hiccup_off_ms": {
+   "typ": 1.28,
+   "cond": "shutdown time in hiccup",
+   "src": "ds",
+   "loc": "7.4.1.2",
+   "method": "text"
+  },
+  "negative_limit_sw_mV": {
+   "typ": 100,
+   "cond": "low-side turns off when SW exceeds +100 mV during LS conduction, only while in OV",
+   "src": "ds",
+   "loc": "7.4.1.3",
+   "method": "text"
+  },
+  "hg_pullup_ohm": {
+   "typ": 1.7,
+   "cond": "VCBOOT-VSW 4.7 V, IHG +100 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, GATE DRIVE RDSON1"
+  },
+  "hg_pulldown_ohm": {
+   "typ": 1.2,
+   "cond": "VCBOOT-VSW 4.7 V, IHG -100 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDSON2"
+  },
+  "lg_pullup_ohm": {
+   "typ": 1.7,
+   "cond": "VVDD 4.7 V, ILG +100 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDSON3"
+  },
+  "lg_pulldown_ohm": {
+   "typ": 1,
+   "cond": "VVDD 4.7 V, ILG -100 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDSON4"
+  },
+  "soft_start_uA": {
+   "min": 2,
+   "typ": 3,
+   "max": 4,
+   "cond": "VSS/TRACK 0 V; typ 25 C, limits TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISS"
+  },
+  "ss_pulldown_ohm": {
+   "typ": 288,
+   "cond": "VSS/TRACK 0.6 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RSS_PD"
+  },
+  "soft_start_internal_ms": {
+   "typ": 1.28,
+   "cond": "minimum start-up time (no CSS)",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, TSS_INT"
+  },
+  "pgood_deglitch_us": {
+   "typ": 20,
+   "cond": "VPGOOD rising and falling",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements"
+  },
+  "pgood_sink_uA": {
+   "min": 60,
+   "cond": "VPGOOD 0.2 V, VFB 0.75 V, TJ 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IPGS",
+   "note": "over-temperature row prints 0 (MIN) and 100 (TYP); not recorded"
+  },
+  "pgood_leakage_uA": {
+   "typ": 1,
+   "max": 10,
+   "cond": "VPGOOD 5 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ovp_pct": {
+   "min": 114,
+   "typ": 117,
+   "max": 120,
+   "cond": "VFB rising, % of VREF",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, OVT"
+  },
+  "ovp_hysteresis_pct": {
+   "typ": 2,
+   "cond": "VFB falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "uvp_pct": {
+   "min": 91,
+   "typ": 94,
+   "max": 97,
+   "cond": "VFB rising, % of VREF (PGOOD only; no switching action)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, UVT"
+  },
+  "uvp_hysteresis_pct": {
+   "typ": 3,
+   "cond": "VFB falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "en_threshold_V": {
+   "min": 1.1,
+   "typ": 1.17,
+   "max": 1.24,
+   "cond": "VEN rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN"
+  },
+  "en_hysteresis_mV": {
+   "typ": 100,
+   "cond": "VEN falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "en_pullup_uA": {
+   "typ": 2,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IEN"
+  },
+  "en_deep_shutdown_V": {
+   "max": 0.8,
+   "cond": "below 0.8 V deep shutdown (~35 uA)",
+   "src": "ds",
+   "loc": "7.3.3",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature -40 to 125 C",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.8,
+   "cond": "PWP, four-layer JEDEC board with nine vias under the pad",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.6,
+   "cond": "PWP",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.8,
+   "cond": "PWP",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "PWP",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 18.6,
+   "cond": "PWP",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 2.5,
+   "cond": "PWP",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "ramp_valley_model_V": {
+   "typ": 1.0,
+   "cond": "RAMP = SAWTOOTH*VIN/7 + 1.0 V",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "ovp_model_mV": {
+   "typ": 700,
+   "cond": "FB OVP comparator reference (data sheet block diagram 702 mV)",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "uvp_model_mV": {
+   "typ": 560,
+   "cond": "FB UVP comparator reference (block diagram 546 mV)",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "uvlo_model_V": {
+   "typ": 2.85,
+   "cond": "VIN UVLO comparator",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "en_threshold_model_V": {
+   "typ": 1.2,
+   "cond": "EN comparator; EN biased by 1 Mohm to an internal 3.6 V and 1 Mohm to GND (data sheet: 2-uA pull-up source)",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "cs_minus_current_model_uA": {
+   "typ": 10,
+   "cond": "G_B1 VIN to CSN 10 uA; OCP comparator CSP vs CSN without offset",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "comparator_delay_model_ns": {
+   "typ": 40,
+   "cond": "COMPWDEL_0 transmission-line delay used for OCP/OVP/UVLO comparators",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  },
+  "dead_time_model_ns": {
+   "typ": 30,
+   "cond": "UTD_0 delay in NEWDT_0 (data sheet TDT 40 ns)",
+   "src": "model",
+   "loc": "SNVM844 LM27402_TRANS.LIB",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     516.73
+    ],
+    [
+     -25.0,
+     514.12
+    ],
+    [
+     0.0,
+     509.35
+    ],
+    [
+     25.0,
+     503.98
+    ],
+    [
+     50.0,
+     498.14
+    ],
+    [
+     75.0,
+     491.66
+    ],
+    [
+     100.0,
+     484.66
+    ],
+    [
+     110.0,
+     481.67
+    ],
+    [
+     120.0,
+     478.58
+    ],
+    [
+     124.0,
+     477.36
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions), RFADJ 20 kohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 9",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale"
+  },
+  "clock_vs_rfadj": {
+   "x": "rfadj_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     5.0,
+     1105.1
+    ],
+    [
+     6.0,
+     1030.7
+    ],
+    [
+     8.0,
+     869.6
+    ],
+    [
+     10.0,
+     768.2
+    ],
+    [
+     15.0,
+     608.3
+    ],
+    [
+     20.0,
+     495.6
+    ],
+    [
+     25.0,
+     433.4
+    ],
+    [
+     30.0,
+     385.5
+    ],
+    [
+     40.0,
+     321.0
+    ],
+    [
+     45.3,
+     298.5
+    ],
+    [
+     50.0,
+     281.9
+    ],
+    [
+     60.0,
+     253.8
+    ],
+    [
+     70.0,
+     233.0
+    ],
+    [
+     80.0,
+     217.5
+    ],
+    [
+     90.0,
+     206.7
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 9",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale; below 8 kohm the curve is nearly vertical and the per-column centre is uncertain by tens of kHz"
+  },
+  "cs_minus_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "cs_minus_current_uA",
+   "points": [
+    [
+     -40.0,
+     10.081
+    ],
+    [
+     -25.0,
+     10.085
+    ],
+    [
+     0.0,
+     10.089
+    ],
+    [
+     25.0,
+     10.086
+    ],
+    [
+     50.0,
+     10.074
+    ],
+    [
+     75.0,
+     10.053
+    ],
+    [
+     100.0,
+     10.02
+    ],
+    [
+     110.0,
+     10.003
+    ],
+    [
+     120.0,
+     9.983
+    ],
+    [
+     124.0,
+     9.975
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 9",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale (full scale 0.5 uA)"
+  },
+  "dead_time_vs_temperature": {
+   "x": "temperature_C",
+   "y": "dead_time_ns",
+   "points": [
+    [
+     -40.0,
+     35.74
+    ],
+    [
+     -25.0,
+     36.5
+    ],
+    [
+     0.0,
+     37.83
+    ],
+    [
+     25.0,
+     39.4
+    ],
+    [
+     50.0,
+     41.35
+    ],
+    [
+     75.0,
+     43.79
+    ],
+    [
+     100.0,
+     46.87
+    ],
+    [
+     110.0,
+     48.26
+    ],
+    [
+     120.0,
+     49.78
+    ],
+    [
+     124.0,
+     50.42
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 10, p. 9",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale"
+  },
+  "cs_minus_current_vs_headroom": {
+   "x": "vin_minus_vcs_V",
+   "y": "cs_minus_current_uA",
+   "points": [
+    [
+     0.3,
+     0.805
+    ],
+    [
+     0.4,
+     3.0
+    ],
+    [
+     0.5,
+     4.87
+    ],
+    [
+     0.6,
+     6.49
+    ],
+    [
+     0.7,
+     7.82
+    ],
+    [
+     0.8,
+     9.11
+    ],
+    [
+     0.9,
+     9.64
+    ],
+    [
+     1.0,
+     9.95
+    ],
+    [
+     1.1,
+     10.06
+    ],
+    [
+     1.2,
+     10.06
+    ],
+    [
+     1.3,
+     10.06
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions); x = VIN - VCS-",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 11, p. 9",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -45.0,
+     4.09
+    ],
+    [
+     -40.0,
+     4.099
+    ],
+    [
+     -25.0,
+     4.15
+    ],
+    [
+     0.0,
+     4.243
+    ],
+    [
+     25.0,
+     4.324
+    ],
+    [
+     50.0,
+     4.385
+    ],
+    [
+     75.0,
+     4.418
+    ],
+    [
+     100.0,
+     4.434
+    ],
+    [
+     110.0,
+     4.437
+    ],
+    [
+     120.0,
+     4.442
+    ],
+    [
+     124.0,
+     4.443
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 19, p. 11",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -45.0,
+     0.59863
+    ],
+    [
+     -40.0,
+     0.59872
+    ],
+    [
+     -25.0,
+     0.59896
+    ],
+    [
+     0.0,
+     0.59939
+    ],
+    [
+     25.0,
+     0.59963
+    ],
+    [
+     30.0,
+     0.59964
+    ],
+    [
+     50.0,
+     0.59953
+    ],
+    [
+     75.0,
+     0.5993
+    ],
+    [
+     90.0,
+     0.59924
+    ],
+    [
+     100.0,
+     0.59926
+    ],
+    [
+     110.0,
+     0.59929
+    ],
+    [
+     120.0,
+     0.59932
+    ],
+    [
+     124.0,
+     0.59936
+    ]
+   ],
+   "cond": "VIN 12 V, Example Circuit 1 (data sheet curve conditions)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 20, p. 11",
+   "uncertainty": "raster: 1-bit 2000x2000 embedded figure image, curve centre per pixel column after removing grid lines; about +/-0.5 % of full scale (full scale 6 mV)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FADJ_kohm = 100/(f_SW_kHz/100 - 1) - 5; inverse f_SW_kHz = 100*(1 + 100/(R_FADJ_kohm + 5)); RFADJ from FADJ to GND; SYNC may only raise the frequency (by at most 400 kHz)",
+   "src": "ds",
+   "loc": "8.1.8 Equation 11",
+   "check": "500 kHz: R_FADJ = 20.0 kohm, matching the EC 20 kohm row (500 kHz typ); 300 kHz: 45.0 kohm (design example uses 45.3 kohm); inverse at 4.12 kohm: 1196 kHz vs EC typ 1150; at 95.3 kohm: 200 kHz vs EC typ 214"
+  },
+  "output_setting": {
+   "expr": "V_OUT_V = 0.6*(R_FB1 + R_FB2)/R_FB2 (R_FB1 VOUT to FB, about 20 kohm suggested)",
+   "src": "ds",
+   "loc": "8.1.10 Equation 14",
+   "check": "Example Circuit 1 (8.2.1, Table 1): R_FB1 20.0 kohm, R_FB2 13.3 kohm: V_OUT = 1.502 V (1.5 V design)"
+  },
+  "soft_start": {
+   "expr": "C_SS_F = t_SS_s*I_SS_A/0.6 V, I_SS 3 uA; start-up never faster than 1.28 ms",
+   "src": "ds",
+   "loc": "8.1.6 Equation 10",
+   "check": "Example Circuit 1 (8.2.1, Table 1): t_SS 10 ms gives C_SS = 50 nF; 47 nF is used"
+  },
+  "enable_divider": {
+   "expr": "R_A = R_B*(V_IN - 1.17 V)/(1.17 V - I_EN*R_B), I_EN = 2 uA; R_A from VIN to EN, R_B from EN to GND (R_B typically 10-100 kohm); equivalently V_IN,on = 1.17*(1 + R_A/R_B) - I_EN*R_A",
+   "src": "ds",
+   "loc": "8.1.5 Equation 9",
+   "check": "catalog13 networks.discrete R7 100 kohm, R8 18 kohm: V_IN,on = 7.47 V typ (1.10-1.24 V threshold gives 7.01-7.93 V)",
+   "method": "computed"
+  },
+  "current_limit_setting": {
+   "expr": "R_SET_ohm = I_LIMIT_A*R_DCR_ohm/I_CS-_A, I_CS- = 10 uA (RSET from CS- to VOUT; optional R_CS = R_SET in series with CS+); comparator trips when V(CS+) - V(CS-) crosses its offset, i.e. at V_Cs = I_CS-*R_SET + V_OFFSET; the device trips at the peak of the sensed inductor current",
+   "src": "ds",
+   "loc": "8.1.9 Equation 13 and Figure 33",
+   "check": "Example Circuit 1 (8.2.1, Table 1) states a 25-A setpoint at 25 C with R_DCR 2.34 mohm: Eq. 13 gives R_SET = 5.85 kohm for 25 A; the BOM fits 6.34 kohm, which Eq. 13 maps to 27.1 A (a peak); see dcr_trip_mismatched for the dc value"
+  },
+  "dcr_time_constant": {
+   "expr": "R_S*C_S = L/R_DCR for the voltage on C_S to replicate the DCR voltage (C_S 100 nF-1 uF)",
+   "src": "ds",
+   "loc": "8.1.9 Equation 12",
+   "check": "Example Circuit 1 (8.2.1, Table 1): L 0.68 uH, R_DCR 2.34 mohm: L/R_DCR = 290.6 us; R_S 1.3 kohm x C_S 0.22 uF = 286 us"
+  },
+  "dcr_trip_mismatched": {
+   "expr": "With tau_C = R_S*C_S >> 1/f_SW, the peak capacitor voltage in CCM is about R_DCR*(I_dc + (dI_L/2)*(L/R_DCR)/tau_C), so the dc load current at trip is I_dc,trip = (I_CS-*R_SET + V_OFFSET)/R_DCR - (dI_L/2)*L/(R_DCR*R_S*C_S); matched tau_C gives I_dc,trip = I_peak,trip - dI_L/2",
+   "src": "ds",
+   "loc": "derived from Figure 32/33 circuit, Equations 12-13 and the 7.3.9 statement that the trip is at the inductor current peak",
+   "check": "Example Circuit 1 (8.2.1, Table 1; VIN 12 V, VOUT 1.5 V, 300 kHz, L 0.68 uH, R_DCR 2.34 mohm, R_SET 6.34 kohm, R_S*C_S 286 us): dI_L = 6.43 A, peak trip 27.09 A, dc trip 23.83 A",
+   "method": "computed",
+   "note": "First-order triangle-ripple approximation; ignores CS+/CS- bias error and CSBY filtering. Tolerances: I_CS- 9.5-10.5 uA, V_OFFSET +/-5 mV, DCR tolerance and copper tempco (about 3900 ppm/C per 8.1.12.6)."
+  },
+  "loop_compensation": {
+   "expr": "G_PWM = 1/kFF = 7 (Eq. 15); f_LC = 1/(2*pi*sqrt(L*C_OUT))*sqrt((R_O + R_DCR)/(R_O + R_ESR)) (Eq. 16); f_ESR = 1/(2*pi*C_OUT*R_ESR) (Eq. 17); G_P(s) = (1 + s/(2*pi*f_ESR))/(1 + s/(Q_O*2*pi*f_LC) + (s/(2*pi*f_LC))^2) (Eq. 18); G_EA(s) = K_m*(2*pi*f_Z1/s + 1)*(s/(2*pi*f_Z2) + 1)/((s/(2*pi*f_P1) + 1)*(s/(2*pi*f_P2) + 1)) (Eq. 19); K_m = f_C*kFF/f_LC (Eq. 20); f_Z1 = 1/(2*pi*R_C1*C_C1), f_Z2 = 1/(2*pi*(R_C2 + R_FB1)*C_C3), f_P1 = 1/(2*pi*R_C2*C_C3), f_P2 = (C_C1 + C_C2)/(2*pi*R_C1*C_C1*C_C2), K_m = R_C1/R_FB1 (Eq. 21); placement f_Z1 = f_Z2 = f_LC, f_P1 = f_ESR, f_P2 = f_SW/2 (Eq. 22); R_C1 = R_FB1*K_m, C_C1 = 1/(2*pi*f_LC*R_C1), R_C2 = R_FB1*f_LC/(f_ESR - f_LC), C_C3 = 1/(2*pi*f_ESR*R_C2), C_C2 = C_C1/(pi*f_SW*R_C1*C_C1 - 1) (Eq. 23); f_C between f_SW/10 and f_SW/5; phase margin 45-70 deg",
+   "src": "ds",
+   "loc": "8.1.10 Equations 15-23 (Type III network of Figure 35)",
+   "check": "Example Circuit 1 (8.2.1, Table 1; L 0.68 uH, C_OUT 4 x 100 uF nominal, R_FB1 20 kohm, R_C1 8.06 kohm, C_C1 3.9 nF): f_LC = 9.65 kHz without derating or the resistive term; f_Z1 = 5.06 kHz; K_m = R_C1/R_FB1 = 0.403",
+   "method": "computed",
+   "note": "Voltage-mode loop; the EA is a voltage amplifier (A_VOL 50 dB, 2 MHz bandwidth), not a transconductance stage."
+  },
+  "gate_drive": {
+   "expr": "I_DBOOT = f_SW*Q_GHS (Eq. 24); P_CND_HS = I_OUT^2*R_DS(on)_HS*D*1.3, P_SW_HS = V_IN*I_OUT*f_SW*(t_r + t_f)/2 (Eq. 25); P_CND_LS = I_OUT^2*R_DS(on)_LS*(1 - D)*1.3, P_D = T_deadtime*f_SW*I_OUT*V_FD, P_RR = Q_RR*f_SW*V_IN (Eq. 26); P_QG = V_IN*(Q_GHS + Q_GLS)*f_SW (Eq. 27); P_IQ = V_IN*I_Q with I_Q 4 mA (Eq. 31); P_LDO = (V_VIN - 4.5)*(Q_GLS + Q_GHS)*f_SW (Eq. 32); P_DCR = I_RMS^2*R_DCR*1.2 (Eq. 30, copper about 3900 ppm/C)",
+   "src": "ds",
+   "loc": "8.1.11 Equation 24; 8.1.12 Equations 25-27 and 32",
+   "check": "CSD17577Q3A as both FETs (Q_G 13 nC typ at 4.5 V), 500 kHz, V_IN 12 V: P_QG = 156 mW, P_LDO = 98 mW, I_DBOOT = 6.5 mA",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM844",
+   "kind": "spice",
+   "note": "Unencrypted PSpice transient model LM27402_TRANS.LIB (Final 1.00, 20MAR2013, refs SNVS615H). TI as-is disclaimer. Extracted: ramp = sawtooth*VIN/7 + 1.0 V, CS- source 10 uA from VIN, OCP comparator CSP vs CSN (no offset), OVP 700 mV, UVP 560 mV, UVLO 2.85 V, EN 1.2 V with 1 Mohm pullup to 3.6 V, comparator delays 40 ns, dead time 30 ns; VDD is modelled as min(VIN, 6 V), not the 4.5 V LDO; oscillator 25 nF sawtooth set by FS resistor. Not committed."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM843",
+   "kind": "spice",
+   "note": "LM27402 Unencrypted PSpice Average Model (SNVM843.ZIP, 1 KB) listed on the product page; not downloaded."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM429",
+   "kind": "spice",
+   "note": "LM27402 PSpice Transient Model (SNVM429.ZIP, 228 KB) listed on the product page; not downloaded."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM430",
+   "kind": "spice",
+   "note": "LM27402 PSpice Average Model (SNVM430.ZIP, 55 KB) listed on the product page; not downloaded."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM469",
+   "kind": "spice",
+   "note": "LM27402 TINA-TI Transient Spice Model listed on the product page (TINA reference designs SNVM468 load transient and SNVM470 start-up are also listed); not downloaded."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/snvu047",
+   "kind": "loss-tool",
+   "note": "LM27402DESIGN-CALC, LM27402 Design Calculator (product page Calculation tool download link); data sheet 8.2.1.2 calls it the Quick-Start Design Tool; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is set by RSET, the inductor DCR (or shunt) and the RS-CS network (Eq. 13); the IC specifies only ICS- 9.5/10/10.5 uA and the comparator offset +/-5 mV (params cs_minus_current_uA, cs_offset_mV). See equations.current_limit_setting and dcr_trip_mismatched."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "SNVS615K publishes no minimum on-time (only TOFF_MIN 125/165/205 ns and DMAX); the model has 40-ns comparator delays only."
+  },
+  {
+   "key": "cs_blanking_ns",
+   "reason": "No current-sense blanking time is published."
+  },
+  {
+   "key": "cs_bias_cs_plus_nA",
+   "reason": "CS+ pin bias current is not specified (CS- sources 10 uA by design)."
+  },
+  {
+   "key": "cs_offset_tempco",
+   "reason": "No tempco is given for VOFFSET; ICS- vs temperature is Figure 9 (10.09 uA at 0 C to 9.97 uA at 125 C)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dead_time_ns",
+    "dead_time_model_ns"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dead_time_ns: the data sheet gives typ 40 (FSW 500 kHz; adaptive dead time on both edges; 6.7 Switching Characteristics, TDT), the maker's model typ 30 (UTD_0 delay in NEWDT_0 (data sheet TDT 40 ns))."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "Frequency table label conflict (6.5, p. 6): the 400/600 kHz and 175/265 kHz limit rows are printed with \"RFADJ = 4.12 kohm\" and the 400/600 row has a stray \"0\" TYP; Equation 11 gives exactly 20 kohm for 500 kHz, so catalog13 clock_kHz [400, 500, 600] at R5 = 20 kohm is the consistent reading. Figure 7 shows -7 % drift (517 to 477 kHz) from -40 to 125 C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "catalog13 networks.discrete vs the data sheet: R6 1 ohm + C11 1 uF VIN filter where 8.1.1 recommends 2.2 ohm + 1 uF (both keep the VIN pin well within 150 mV at about 17 mA bias plus gate charge, computed); R5 20 kohm gives 500 kHz by Eq. 11; C14 10 nF gives t_SS = 2.0 ms by Eq. 10 (above the 1.28-ms floor); R1/R2 13.6k/3k give 3.32 V by Eq. 14; CSBY is not in the network (8.1.9 uses 47-100 pF across CS+/CS-).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: label conflict in the data sheet; catalog13 notes the same",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Current-limit comparator: CS+ connects to the RS-CS node (optionally through R_CS = R_SET), CS- connects to VOUT through R_SET; ICS- (10 uA from VIN) flows out of CS- so the threshold is V_Cs = ICS-*R_SET (offset +/-5 mV). Trip is cycle by cycle at the peak; HG turns off for the rest of the cycle; 5 events within 32 cycles start a 1.28-ms hiccup with SS discharge.",
+  "Worst-case threshold from the EC: ICS- 9.5-10.5 uA (+/-5 %) and offset +/-5 mV. With catalog13 networks.discrete R11 = 12 kohm the threshold is 120 mV typ, 109-131 mV over limits (computed).",
+  "DCR sensing audit (computed): catalog13 R10 806 ohm and C15 220 nF give tau_C = 177.3 us; the catalog13 choke XGL4030-562MEC (5.6 uH, DCR 31.5 typ / 34.7 max mohm) gives L/DCR = 177.8 us at typical DCR, so the network is matched at zero current; the choke card lists inductance falling 20 % at 3.1 A, which scales the sensed ripple by about 0.8 near the trip point. If L/DCR differs from tau_C the dc trip current moves by (dI/2)*(L/(DCR*tau_C) - 1) relative to the matched case (equations.dcr_trip_mismatched). With R11 12 kohm the threshold is 109-131 mV (ICS- 9.5-10.5 uA, VOFFSET +/-5 mV, resistor tolerance ignored), i.e. a 3.1-4.2 A peak trip over DCR 31.5-34.7 mohm at 25 C (3.8 A typ); copper tempco (about 3900 ppm/C, 8.1.12.6) lowers it when hot.",
+  "ICS- headroom: needs VIN - VCS- >= about 1 V (Figure 11 shows the source collapsing below ~1 V); otherwise premature hiccup. Not an issue at 11-15 V in, 3.3 V out.",
+  "Voltage mode with feedforward: no current-sense gain, slope compensation or gm; the EA is a voltage amplifier (50 dB, 2 MHz). package15b/catalog13 averaged-loop models should use G_PWM = 7.",
+  "VDD: 4.5 V typ LDO (4-5 V at 25 mA) drives both gates; with VIN < 5.5 V tie VDD to VIN through 1 ohm (8.1.11). The high-side gate sees close to VDD (8.1.11), so CSD17577Q3A runs at about 4.5 V gate drive: use its 4.5-V RDS(on) and Qg. Model: VDD = min(VIN, 6 V) with a 4.7 V comparator, not an LDO.",
+  "Dead time: adaptive, 40 ns typ at 500 kHz, rising from 36 ns at -40 C to 50 ns at 125 C (Figure 10).",
+  "catalog13 discrete card (3-20 V, abs 22 V, clock 400/500/600, VFB 0.594/0.6/0.606, EN 1.24 max, UVLO 2.99 max, VDD 4/4.5/5, EN pullup 2 uA) and its lands agree with SNVS615K.",
+  "Example Circuit 1 (8.2.1) is 4.5-20 V in, 1.5 V at 20 A, 300 kHz; all 6.8 curves were recorded on it at VIN 12 V."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C1530069",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C1530069",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C2658435",
+   "library": "extended",
+   "count": 15,
+   "url": "https://jlcpcb.com/partdetail/C2658435",
+   "retrieved": "2026-12-18",
+   "note": "variant LM27402MHX/NOPB (tape and reel)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C390089",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C390089",
+   "retrieved": "2026-12-18",
+   "note": "variant LM27402SQ/NOPB: WQFN-16, different land pattern, not this record"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C2658449",
+   "library": "extended",
+   "count": 10,
+   "url": "https://jlcpcb.com/partdetail/C2658449",
+   "retrieved": "2026-12-18",
+   "note": "SQX named in the LM27402SQ/NOPB variant: WQFN-16, not this record"
+  }
+ ]
+}

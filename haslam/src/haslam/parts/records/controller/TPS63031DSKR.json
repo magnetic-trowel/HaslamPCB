@@ -1,0 +1,376 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63031DSKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63031DSKR: 1.8-5.5 V input synchronous buck-boost converter with four integrated 200 mohm switches, 1 A average switch current, average current mode at 2.4 MHz, power save mode, 3.3 V fixed output, internal compensation, WSON-10 (DSK0010A).",
+ "family": "TPS63030 (adjustable), TPS63031 (3.3 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS63031DSKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS63030DSKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63031.pdf",
+   "revision": "SLVS696D - OCTOBER 2008 - REVISED APRIL 2020",
+   "retrieved": "2026-12-23",
+   "sha256": "7332b6b39605281419571ff4564e6bda5217dbaa2458b77b130bb81956d20a54"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBA5",
+   "revision": "SLVMBA5 \"TPS63031 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "90829ce2c3826cd0e4f5670644d7bd096cab29f07a1419b2a61c866ba534715e",
+   "note": "TPS63031_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions; 1.8 V typ, 2.0 V max to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_startup_V": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "minimum input voltage for start-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 26.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 6.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "TPS63030 feedback voltage, PS/SYNC = VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2200.0,
+   "typ": 2400.0,
+   "max": 2600.0,
+   "cond": "oscillator, also the range for an external clock",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VIN = VINA = 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "average (inductor)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "into VIN and VINA, no load, 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "VOUT takes 4 uA typ (6 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.9,
+   "cond": "EN 0 V, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "VINA falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "PS/SYNC = VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_clock_kHz": {
+   "typ": 2398.0,
+   "cond": "417 ns ramp period",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: V_U2_V10 U2_N16693861 0 PULSE 0 1 0 1n 1n 22n 417n",
+   "method": "computed"
+  },
+  "model_reference_V": {
+   "typ": 0.5,
+   "cond": "reference",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: E_U5_ABM15 VREF 0 VALUE { IF(V(U5_N16833115)>0.5, 0.5, V(U5_N16833115)) }",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "power switches",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: .MODEL _U3_S2 Ron=200m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "power switches",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: .MODEL _U3_S4 Ron=200m",
+   "method": "model"
+  },
+  "model_voltage_loop_r_kohm": {
+   "typ": 500.0,
+   "cond": "in series with 40 pF at the voltage error amplifier, whose gm is 10 uS per volt of output, limited to 2 uA",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: R_U4_RZV U4_N134364 VVA 500k",
+   "method": "model"
+  },
+  "model_current_loop_r_kohm": {
+   "typ": 250.0,
+   "cond": "in series with 20 pF at the 10 uS current error amplifier",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: R_U4_RZI U4_N138646 U4_N138578 250k",
+   "method": "model"
+  },
+  "model_feedback_top_kohm": {
+   "typ": 1008.0,
+   "cond": "FB (= VOUT) to the internal feedback node",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: R_R1 FB_INT FB 1008K",
+   "method": "model"
+  },
+  "model_feedback_bottom_kohm": {
+   "typ": 180.0,
+   "cond": "internal feedback node to ground; with 1008 kohm 3.3 V at 0.5 V",
+   "src": "model",
+   "loc": "TPS63031_TRANS.LIB: R_R2 0 FB_INT 180K",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2200 to 2600 kHz, 2400 typ; the same range from a clock on PS/SYNC",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "check": "2400 kHz: period 417 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS63030: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground, below 500 kohm). TPS63031: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 11 programming the output voltage",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBA5",
+   "kind": "spice",
+   "note": "TPS63031 PSpice transient model, TPS63031_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSK0010A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   0.8
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "L2",
+   "3": "PGND",
+   "4": "L1",
+   "5": "VIN",
+   "6": "EN",
+   "7": "PS/SYNC",
+   "8": "VINA",
+   "9": "GND",
+   "10": "FB",
+   "11": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.2,
+    2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DSK0010A land pattern"
+ }
+}

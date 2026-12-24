@@ -1,0 +1,1068 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMEG6020ER,115",
+ "manufacturer": "Nexperia",
+ "class": "diode",
+ "status": "research record",
+ "summary": "60 V 2 A low-VF planar Schottky rectifier in CFP3 (SOD123W), Nexperia; JLC Extended C98663 (48825 in stock). VF 460/530 mV typ/max at 2 A, IR 60/150 uA at 60 V, Cd 80 pF at 10 V, Rth(j-sp) 18 K/W, Tj 150 °C; a 60 V catch diode for 36 V inputs.",
+ "family": "PMEG6020ER (marking BC); ,115 = 12NC packing code (3000 per 7-inch reel); package version SOD123W (CFP3); PMEG6020EP is the same rating in CFP5 (SOD128)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8c47fdf17954d2d6d99c6f09fc1f6798.pdf",
+   "revision": "PMEG6020ER Product data sheet v.3, 1 January 2023 (Nexperia), LCSC mirror of C98663",
+   "retrieved": "2026-12-18",
+   "sha256": "7a02eb10e41d67a3cc1e5e8c9d2220880c954531e35075ab2e202a8bc65f11d0"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C98663",
+   "revision": "JLCPCB assembly parts search API response for keyword PMEG, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "6cc305abfec557494ea08a4952d0e2283b0148e9c7b70739f717eb72b35c2ccb"
+  }
+ ],
+ "package": {
+  "name": "CFP3 (SOD123W), Nexperia",
+  "body_mm": [
+   2.6,
+   1.7,
+   1.0
+  ],
+  "pins": {
+   "1": "K (cathode, marking bar)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    0.0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.4,
+    0.0,
+    1.2,
+    1.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.9 Fig. 15 Reflow soldering footprint for CFP3 (SOD123W): land centre pitch 2.8, solder land 1.2 × 1.2 mm, paste 1.1 × 1.1 mm, resist opening 1.4 × 1.4 mm, occupied area 4.4 × 2.1 mm (2.9 and 1.6 are occupied-area inner dimensions); p.8 Fig. 14 outline: body 2.4–2.8 × 1.5–1.9 × 0.9–1.1 mm, length over leads 3.3–3.7 mm, lead width 0.75–1.05 mm; p.1 Table 3 nominal body 2.6 × 1.7 × 1 mm",
+  "note": "Land assignment (2.8 = centre pitch, 1.2 = land side) measured on Fig. 15 rendered at 120 dpi (2.8 mm spans the two land centres; land outline 139 px = 1.2 mm at 115.5 px/mm). Pin 1 = cathode per Table 2."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 60,
+   "cond": "reverse voltage, Tj = 25 °C (only VR is given; no separate VRRM)",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, VR"
+  },
+  "if_avg_A": {
+   "max": 2,
+   "cond": "δ = 0.5, f = 20 kHz square wave, Tsp ≤ 135 °C (also 2 A at Tamb ≤ 75 °C on ceramic Al2O3 PCB, note [1])",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, IF(AV)"
+  },
+  "ifsm_A": {
+   "max": 50,
+   "cond": "tp = 8.3 ms half sine wave, Tj(init) = 25 °C, non-repetitive",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, IFSM"
+  },
+  "ptot_W": {
+   "max": 0.57,
+   "cond": "Tamb ≤ 25 °C, FR4 PCB single-sided copper, standard footprint (note [2]); 0.95 W with 1 cm² cathode pad, 1.8 W on ceramic Al2O3",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, Ptot"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, Tj"
+  },
+  "tamb_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "ambient temperature",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, Tamb"
+  },
+  "tstg_C": {
+   "min": -65,
+   "max": 150,
+   "cond": "storage temperature",
+   "src": "ds",
+   "loc": "p.2 Table 5 Limiting values, Tstg"
+  },
+  "vf_V": {
+   "typ": 0.46,
+   "max": 0.53,
+   "cond": "IF = 2 A, Tj = 25 °C (printed 460/530 mV)",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, VF"
+  },
+  "vf_1A5_V": {
+   "typ": 0.43,
+   "max": 0.5,
+   "cond": "IF = 1.5 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, VF"
+  },
+  "vf_1A_V": {
+   "typ": 0.4,
+   "max": 0.46,
+   "cond": "IF = 1 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, VF"
+  },
+  "vf_0A5_V": {
+   "typ": 0.36,
+   "max": 0.42,
+   "cond": "IF = 0.5 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, VF"
+  },
+  "vf_0A1_V": {
+   "typ": 0.3,
+   "max": 0.34,
+   "cond": "IF = 0.1 A, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, VF"
+  },
+  "vf_2A_125C_V": {
+   "typ": 0.4018,
+   "cond": "IF = 2 A, Tj = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (2) Tj = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "vf_2A_150C_V": {
+   "typ": 0.3877,
+   "cond": "IF = 2 A, Tj = 150 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (1) Tj = 150 °C",
+   "method": "digitized",
+   "uncertainty": "±0.5 mV"
+  },
+  "ir_uA": {
+   "typ": 60,
+   "max": 150,
+   "cond": "VR = 60 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, IR"
+  },
+  "ir_5V_uA": {
+   "typ": 2.5,
+   "cond": "VR = 5 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, IR"
+  },
+  "ir_10V_uA": {
+   "typ": 3.5,
+   "cond": "VR = 10 V, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, IR"
+  },
+  "ir_125C_60V_uA": {
+   "typ": 32120.0,
+   "cond": "VR = 59.7 V (curve end), Tj = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (1) Tj = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_125C_36V_uA": {
+   "typ": 8920.0,
+   "cond": "VR = 36 V, Tj = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (1) Tj = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_85C_60V_uA": {
+   "typ": 3016.0,
+   "cond": "VR = 59.7 V (curve end), Tj = 85 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (2) Tj = 85 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "cj_pF": {
+   "typ": 80,
+   "cond": "VR = 10 V, f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, Cd"
+  },
+  "cj_1V_pF": {
+   "typ": 240,
+   "cond": "VR = 1 V, f = 1 MHz, Tj = 25 °C",
+   "src": "ds",
+   "loc": "p.4 Table 7 Characteristics, Cd"
+  },
+  "cj_10V_curve_pF": {
+   "typ": 86.57,
+   "cond": "VR = 10 V, f = 1 MHz, Tamb = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 6 Diode capacitance as a function of reverse voltage; typical values (linear Cd 0–500 pF, VR 0–60 V), f = 1 MHz, Tamb = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1 pF"
+  },
+  "cj_1V_curve_pF": {
+   "typ": 263.0,
+   "cond": "VR = 1 V, f = 1 MHz, Tamb = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.5 Fig. 6 Diode capacitance as a function of reverse voltage; typical values (linear Cd 0–500 pF, VR 0–60 V), f = 1 MHz, Tamb = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±4 pF (steep part of the curve)"
+  },
+  "theta_K_W": {
+   "max": 18,
+   "cond": "junction to solder point (soldering point of cathode tab, note [5])",
+   "src": "ds",
+   "loc": "p.3 Table 6 Thermal characteristics, Rth(j-sp)"
+  },
+  "theta_ja_K_W": {
+   "max": 220,
+   "cond": "junction to ambient in free air, FR4 PCB single-sided copper, standard footprint (note [2])",
+   "src": "ds",
+   "loc": "p.3 Table 6 Thermal characteristics, Rth(j-a)"
+  },
+  "theta_ja_1cm2_K_W": {
+   "max": 130,
+   "cond": "junction to ambient in free air, FR4 PCB, 1 cm² cathode mounting pad (note [3])",
+   "src": "ds",
+   "loc": "p.3 Table 6 Thermal characteristics, Rth(j-a)"
+  },
+  "theta_ja_ceramic_K_W": {
+   "max": 70,
+   "cond": "junction to ambient in free air, ceramic Al2O3 PCB, standard footprint (note [4])",
+   "src": "ds",
+   "loc": "p.3 Table 6 Thermal characteristics, Rth(j-a)"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.332,
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 25 °C typical, 5 points, max residual 6.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.06154,
+   "cond": "slope Rd of the same line, Tj = 25 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2032,
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 125 °C typical, 5 points, max residual 11.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.09555,
+   "cond": "slope Rd of the same line, Tj = 125 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_150C_V": {
+   "typ": 0.1772,
+   "cond": "least-squares line VF = V0 + Rd·IF, Tj = 150 °C typical, 5 points, max residual 16.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_150C_ohm": {
+   "typ": 0.09889,
+   "cond": "slope Rd of the same line, Tj = 150 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002,
+     0.1299
+    ],
+    [
+     0.0005,
+     0.153
+    ],
+    [
+     0.001,
+     0.1717
+    ],
+    [
+     0.002,
+     0.1899
+    ],
+    [
+     0.005,
+     0.2138
+    ],
+    [
+     0.01,
+     0.2323
+    ],
+    [
+     0.02,
+     0.2511
+    ],
+    [
+     0.05,
+     0.2762
+    ],
+    [
+     0.1,
+     0.2976
+    ],
+    [
+     0.2,
+     0.3194
+    ],
+    [
+     0.5,
+     0.3566
+    ],
+    [
+     1.0,
+     0.3965
+    ],
+    [
+     1.5,
+     0.4287
+    ],
+    [
+     2.0,
+     0.4581
+    ],
+    [
+     3.0,
+     0.5125
+    ],
+    [
+     4.0,
+     0.5572
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (4) Tj = 25 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002,
+     0.2592
+    ],
+    [
+     0.0005,
+     0.2774
+    ],
+    [
+     0.001,
+     0.2919
+    ],
+    [
+     0.002,
+     0.3061
+    ],
+    [
+     0.005,
+     0.3253
+    ],
+    [
+     0.01,
+     0.339
+    ],
+    [
+     0.02,
+     0.3544
+    ],
+    [
+     0.05,
+     0.3735
+    ],
+    [
+     0.1,
+     0.3903
+    ],
+    [
+     0.2,
+     0.4062
+    ],
+    [
+     0.5,
+     0.4338
+    ],
+    [
+     1.0,
+     0.4626
+    ],
+    [
+     1.5,
+     0.4843
+    ],
+    [
+     2.0,
+     0.5052
+    ],
+    [
+     3.0,
+     0.542
+    ],
+    [
+     4.0,
+     0.5713
+    ]
+   ],
+   "cond": "Tj = −40 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (5) Tj = −40 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002,
+     0.02685
+    ],
+    [
+     0.0005,
+     0.04515
+    ],
+    [
+     0.001,
+     0.06315
+    ],
+    [
+     0.002,
+     0.08307
+    ],
+    [
+     0.005,
+     0.1106
+    ],
+    [
+     0.01,
+     0.1309
+    ],
+    [
+     0.02,
+     0.1537
+    ],
+    [
+     0.05,
+     0.1847
+    ],
+    [
+     0.1,
+     0.2098
+    ],
+    [
+     0.2,
+     0.2372
+    ],
+    [
+     0.5,
+     0.2853
+    ],
+    [
+     1.0,
+     0.3384
+    ],
+    [
+     1.5,
+     0.3828
+    ],
+    [
+     2.0,
+     0.4234
+    ],
+    [
+     3.0,
+     0.497
+    ],
+    [
+     4.0,
+     0.5541
+    ]
+   ],
+   "cond": "Tj = 85 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (3) Tj = 85 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002,
+     0.006066
+    ],
+    [
+     0.0005,
+     0.01094
+    ],
+    [
+     0.001,
+     0.01741
+    ],
+    [
+     0.002,
+     0.0282
+    ],
+    [
+     0.005,
+     0.04961
+    ],
+    [
+     0.01,
+     0.0688
+    ],
+    [
+     0.02,
+     0.09151
+    ],
+    [
+     0.05,
+     0.1238
+    ],
+    [
+     0.1,
+     0.1523
+    ],
+    [
+     0.2,
+     0.1832
+    ],
+    [
+     0.5,
+     0.2396
+    ],
+    [
+     1.0,
+     0.3027
+    ],
+    [
+     1.5,
+     0.3553
+    ],
+    [
+     2.0,
+     0.4018
+    ],
+    [
+     3.0,
+     0.4811
+    ],
+    [
+     4.0,
+     0.5312
+    ],
+    [
+     5.0,
+     0.5734
+    ],
+    [
+     7.0,
+     0.6339
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (2) Tj = 125 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002,
+     0.00388
+    ],
+    [
+     0.0005,
+     0.005031
+    ],
+    [
+     0.001,
+     0.008027
+    ],
+    [
+     0.002,
+     0.01317
+    ],
+    [
+     0.005,
+     0.02381
+    ],
+    [
+     0.01,
+     0.0375
+    ],
+    [
+     0.02,
+     0.05637
+    ],
+    [
+     0.05,
+     0.08861
+    ],
+    [
+     0.1,
+     0.1171
+    ],
+    [
+     0.2,
+     0.1504
+    ],
+    [
+     0.5,
+     0.2105
+    ],
+    [
+     1.0,
+     0.2807
+    ],
+    [
+     1.5,
+     0.3379
+    ],
+    [
+     2.0,
+     0.3877
+    ],
+    [
+     3.0,
+     0.4604
+    ],
+    [
+     4.0,
+     0.5051
+    ],
+    [
+     5.0,
+     0.5424
+    ],
+    [
+     7.0,
+     0.5958
+    ]
+   ],
+   "cond": "Tj = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 4 Forward current as a function of forward voltage; typical values (log IF 0.1 mA–10 A, VF 0–0.8 V), curve (1) Tj = 150 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.0,
+     1.867
+    ],
+    [
+     2.0,
+     2.111
+    ],
+    [
+     5.0,
+     2.844
+    ],
+    [
+     10.0,
+     3.874
+    ],
+    [
+     15.0,
+     5.015
+    ],
+    [
+     20.0,
+     6.214
+    ],
+    [
+     25.0,
+     7.696
+    ],
+    [
+     30.0,
+     9.583
+    ],
+    [
+     35.0,
+     12.37
+    ],
+    [
+     40.0,
+     15.46
+    ],
+    [
+     45.0,
+     21.35
+    ],
+    [
+     50.0,
+     29.55
+    ],
+    [
+     55.0,
+     41.69
+    ],
+    [
+     59.7,
+     60.13
+    ]
+   ],
+   "cond": "Tj = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (3) Tj = 25 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "ir_vs_vr_m40C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     25.0,
+     0.01231
+    ],
+    [
+     30.0,
+     0.02672
+    ],
+    [
+     35.0,
+     0.0591
+    ],
+    [
+     40.0,
+     0.1269
+    ],
+    [
+     45.0,
+     0.2791
+    ],
+    [
+     50.0,
+     0.5442
+    ],
+    [
+     55.0,
+     1.083
+    ],
+    [
+     59.7,
+     1.693
+    ]
+   ],
+   "cond": "Tj = −40 °C, typical (curve starts at VR ≈ 24 V at the 10 nA axis floor)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (4) Tj = −40 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.0,
+     211.8
+    ],
+    [
+     2.0,
+     239.3
+    ],
+    [
+     5.0,
+     290.9
+    ],
+    [
+     10.0,
+     385.7
+    ],
+    [
+     15.0,
+     458.4
+    ],
+    [
+     20.0,
+     544.1
+    ],
+    [
+     25.0,
+     618.7
+    ],
+    [
+     30.0,
+     737.7
+    ],
+    [
+     35.0,
+     875.4
+    ],
+    [
+     40.0,
+     1089.0
+    ],
+    [
+     45.0,
+     1349.0
+    ],
+    [
+     50.0,
+     1683.0
+    ],
+    [
+     55.0,
+     2268.0
+    ],
+    [
+     59.7,
+     3016.0
+    ]
+   ],
+   "cond": "Tj = 85 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (2) Tj = 85 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.0,
+     2251.0
+    ],
+    [
+     2.0,
+     2545.0
+    ],
+    [
+     5.0,
+     3159.0
+    ],
+    [
+     10.0,
+     3937.0
+    ],
+    [
+     15.0,
+     4674.0
+    ],
+    [
+     20.0,
+     5546.0
+    ],
+    [
+     25.0,
+     6345.0
+    ],
+    [
+     30.0,
+     7508.0
+    ],
+    [
+     35.0,
+     8719.0
+    ],
+    [
+     40.0,
+     10640.0
+    ],
+    [
+     45.0,
+     13780.0
+    ],
+    [
+     50.0,
+     17900.0
+    ],
+    [
+     55.0,
+     24150.0
+    ],
+    [
+     59.7,
+     32120.0
+    ]
+   ],
+   "cond": "Tj = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 5 Reverse current as a function of reverse voltage; typical values (log IR 10 nA–100 mA, VR 0–60 V; read in A, recorded in uA), curve (1) Tj = 125 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.25,
+     424.5
+    ],
+    [
+     0.5,
+     344.8
+    ],
+    [
+     1.0,
+     263.0
+    ],
+    [
+     1.5,
+     223.6
+    ],
+    [
+     2.0,
+     194.8
+    ],
+    [
+     3.0,
+     159.9
+    ],
+    [
+     4.0,
+     138.3
+    ],
+    [
+     5.0,
+     122.7
+    ],
+    [
+     6.0,
+     113.2
+    ],
+    [
+     8.0,
+     97.35
+    ],
+    [
+     10.0,
+     86.57
+    ],
+    [
+     12.0,
+     78.59
+    ],
+    [
+     15.0,
+     70.7
+    ],
+    [
+     20.0,
+     61.6
+    ],
+    [
+     25.0,
+     55.51
+    ],
+    [
+     30.0,
+     50.95
+    ],
+    [
+     40.0,
+     44.88
+    ],
+    [
+     50.0,
+     43.65
+    ],
+    [
+     59.5,
+     43.36
+    ]
+   ],
+   "cond": "f = 1 MHz, Tamb = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 6 Diode capacitance as a function of reverse voltage; typical values (linear Cd 0–500 pF, VR 0–60 V), f = 1 MHz, Tamb = 25 °C",
+   "uncertainty": "curve drawn as stroked vector segments (pdftocairo -svg), chained and read on the stroke centre line; axes calibrated on the grid lines: about ±0.5 mV in VF, ±1 % in log-axis values, ±1 pF in Cd"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.nexperia.com/product/PMEG6020ER",
+   "note": "Nexperia publishes plain-text SPICE models for PMEG rectifiers on the product page; www.nexperia.com and assets.nexperia.com answered 403 (Akamai) to the cache fetcher on 2026-12-18, so no model was retrieved and no parameters were extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Vendor SPICE model not retrievable: nexperia.com hosts answered 403."
+  },
+  {
+   "key": "vf_max_vs_if",
+   "reason": "Only typical curves; maxima are given at 0.1, 0.5, 1, 1.5 and 2 A only (Table 7)."
+  },
+  {
+   "key": "zth_vs_time",
+   "reason": "Figs. 1–3 (Zth(j-a) vs pulse duration for three boards) were not digitized."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Fig. 4 at 25 °C vs Table 7 typical: 0.298/0.397/0.429/0.458 V at 0.1/1/1.5/2 A vs 0.30/0.40/0.43/0.46 V.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Datasheet obtained from the LCSC mirror (datasheet.lcsc.com) because both Nexperia hosts answered 403; the PDF is Nexperia data sheet v.3 of 1 January 2023 (non-automotive; the -Q part is separate).",
+  "Fig. 4: the 25, 85 and −40 °C curves converge above about 4 A (25 °C and 85 °C read the same 0.607 V at 5 A and the −40 °C curve crosses below them); those three curves are recorded only up to 4 A. The 125 °C and 150 °C curves stay apart and are recorded to 7 A.",
+  "Fig. 6 reads 263 pF at 1 V and 87 pF at 10 V against 240 and 80 pF typical in Table 7 (curve 8–10 % higher); cj_pF keeps the table value.",
+  "Fig. 5 at 25 °C reads 2.8/3.9/60 uA at 5/10/59.7 V (table typ 2.5/3.5/60 uA). Hot leakage at 125 °C is about 32 mA at 60 V and 8.9 mA at 36 V (typical); the data sheet warns that reverse power must be considered for thermal runaway (Table 6 note [1]).",
+  "IF(AV) rating 2 A is for δ = 0.5 square wave at Tsp ≤ 135 °C; Figs. 9–12 (derating vs Tamb and Tsp) and Fig. 7 (PF(AV) at Tj = 150 °C) were not digitized.",
+  "MPN written with the ,115 packing suffix as listed on JLC; the Nexperia type number is PMEG6020ER."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C98663",
+   "library": "extended",
+   "count": 48825,
+   "url": "https://jlcpcb.com/partdetail/C98663",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

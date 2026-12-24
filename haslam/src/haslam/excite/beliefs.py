@@ -8,8 +8,8 @@ came from, in order of trust:
     intent      the commanding program's intent file (a datasheet it read, a design target, a
                 measurement); points or intervals as it states them
     board       the board's own fields (part values, net names)
-    part_table  a curated table of part data in this package (parts.json), each entry citing its
-                document
+    part_table  the parts library (haslam.parts.board): full records by part number, board records by
+                pattern, each fact citing its document and saying where records disagree
     physics     derived from other parameters by a stated law (e.g. a voltage edge from the switch
                 node's capacitance and the current that charges it)
     prior       a class default, always as a wide interval, flagged
@@ -27,8 +27,10 @@ from pathlib import Path
 
 import numpy as np
 
+from haslam.parts import board as part_records
+from haslam.parts.library import match_problem  # noqa: F401  the limits of a record's match, re-exported
+
 SOURCES = ("intent", "board", "part_table", "physics", "prior")
-PARTS_FILE = Path(__file__).with_name("parts.json")
 
 
 @dataclass
@@ -89,43 +91,9 @@ def board_facts(intent, board_path):
 
 
 def parts_table():
-    """The curated part table: list of {match (regex), data {name: value | [lo, hi]}, source}."""
-    if not PARTS_FILE.exists():
-        return []
-    return json.loads(PARTS_FILE.read_text()).get("parts", [])
-
-
-# what a part-table match may be: a model writes it from a datasheet (tools/research/physics/build_part_table.py), so it
-# must name one part family, never every part, and match in bounded time. Every committed entry meets this
-# (test_part_table_matches_are_narrow_and_bounded); the limits leave room above the widest of them (27 characters,
-# 2 choice points, 6 letters or digits).
-MATCH_MAX, MATCH_CHOICES, MATCH_LITERALS = 48, 4, 5
-_OPTIONAL = re.compile(r"\((?:[^()]|\([^()]*\))*\)\??|\[[^\]]*\]\??|\\.\??|.\?")   # groups, classes, escapes, X?
-
-
-def match_problem(pattern):
-    """Why a part-table pattern is refused, else None. Allowed: a leading (?i); at most MATCH_MAX characters; no
-    * + {} repetition and no inline flag, so no backtracking blow-up; at most MATCH_CHOICES choice points (? and |),
-    so at most 2**MATCH_CHOICES paths from each start; and at least MATCH_LITERALS letters or digits that every
-    match contains (outside groups, classes and optional items, no | between them), so '.?' or 'TPS' names no part."""
-    p = re.sub(r"^\(\?i\)", "", pattern or "")
-    bare = re.sub(r"\\.", "", p)
-    if len(pattern or "") > MATCH_MAX:
-        return f"longer than {MATCH_MAX} characters"
-    if re.search(r"[*+{]|\(\?[A-Za-z#]", bare):
-        return "repetition (* + {}) or an inline flag"
-    if len(re.findall(r"(?<!\()[?|]", bare)) > MATCH_CHOICES:
-        return f"more than {MATCH_CHOICES} choice points (? or |)"
-    try:
-        re.compile(p)
-    except re.error as e:
-        return f"not a regex ({e})"
-    rest = _OPTIONAL.sub("", p)
-    if re.search(r"[()\[\]|?\\]", rest):
-        return "an alternative (|) or structure outside a group"
-    if len(re.findall(r"[A-Za-z0-9]", rest)) < MATCH_LITERALS:
-        return f"fewer than {MATCH_LITERALS} letters or digits every match must contain"
-    return None
+    """The part table: ({match (regex), data {name: value | [lo, hi]}, source}, ...), from the board records of the parts
+    library (haslam.parts.board)."""
+    return part_records.table()
 
 
 def match_rank(pattern, text, value=None):
@@ -162,16 +130,13 @@ def best_match(entries, pattern_of, text, value=None, name_of=None):
 
 
 def lookup(text):
-    """{name: (typ, lo, hi, source text)} for the table entry whose regex names the part text best
-    (match_rank: from a word boundary, the most specific)."""
-    e = best_match(parts_table(), lambda e: e["match"], text)
-    if e is None:
-        return {}
-    out = {}
+    """{name: (typ, lo, hi, source text)} for the part a board's text names: the full record with that part number, else the
+    range over the family it starts, with the board record that names it best (match_rank: from a word boundary, the most
+    specific) for what those leave out (haslam.parts.board.lookup). The source text starts with the document and says
+    AMBIGUOUS where the records disagree."""
     from haslam.intent.facts import interval
-    for k, v in e.get("data", {}).items():
-        out[k] = (*interval(v, f"parts.json {e.get('match')}: {k}"), e.get("source", ""))
-    return out
+    best = best_match(parts_table(), lambda e: e["match"], text)
+    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(text, best).items()}
 
 
 def intent_value(intent, section, key, name):

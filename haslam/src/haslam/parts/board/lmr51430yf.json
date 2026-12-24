@@ -1,0 +1,107 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR51430",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR51430",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr51430.pdf",
+   "revision": "SLUSEF4A, June 2022, revised November 2022",
+   "retrieved": "2026-11-17",
+   "sha256": "f7d8053844fb07ae773844f023373c0c570507ca61603fe28dda15364987296c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature, absolute maximum (operating -40 to +150 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 107.8,
+   "cond": "DDC package, JEDEC value, for comparison only per datasheet note",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 52.4,
+   "cond": "RthetaJC(top), DDC package",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.3,
+   "cond": "RthetaJB, DDC (SOT-23) 6 pins, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 36,
+   "cond": "Recommended operating VIN maximum (absolute maximum 38 V)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "Adjustable output, minimum 0.6 V, maximum 95% of VIN",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "Recommended maximum output current",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "VIN quiescent current non-switching, VEN = 3 V, PFM variant only (the YF part is FPWM so this value does not apply to it)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "max": 1250.0,
+   "cond": "CCM: 450 / 500 / 560 kHz of the X and XF versions, 950 / 1100 / 1250 kHz of the Y and YF versions",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "cond": "High-side MOSFET on-resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "Low-side MOSFET on-resistance, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "SW pin DC absolute maximum (transient <20 ns: -3.0 to 38 V)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "LMR51430X and XF switch at 500 kHz, LMR51430Y and YF at 1.1 MHz (p. 3 and p. 5); the family name alone does not say which.",
+   "used": "the range over both versions; a board text with the full part number gets that part's own record."
+  }
+ ],
+ "notes": [
+  "Orderable table decodes LMR51430YF as 1.1 MHz, forced PWM, adjustable output (page 3). Efficiency is only given as graphs (Figures 7-1 to 7-4) and is not recorded. V_dropout not applicable (buck, max duty 98 percent)."
+ ]
+}

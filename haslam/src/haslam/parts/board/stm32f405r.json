@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F405RG",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^STM32F405R",
+ "library": "stm32f407zg.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/dm00037051.pdf",
+   "revision": "DS8626 Rev 9, August 2020",
+   "retrieved": "2026-11-17",
+   "sha256": "1356a8eec66c7d484090f6f3548f29bb32805165ed645386aa0a32f8fec84646"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 79, Table 13. Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 46,
+   "cond": "Thermal resistance junction-ambient, LQFP64 10 x 10 mm / 0.5 mm pitch",
+   "src": "ds",
+   "loc": "p. 184, Table 98. Package thermal characteristics"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.6,
+   "cond": "VDD standard operating voltage (min 1.8 V carries footnote (2) in the datasheet)",
+   "src": "ds",
+   "loc": "p. 79, Table 14. General operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.087,
+   "cond": "Run mode, 168 MHz, all peripherals enabled, code from Flash with ART accelerator enabled or RAM, TA=25 C, VDD=3.3 V, external clock (with peripherals disabled at 168 MHz: typ 40 mA)",
+   "src": "ds",
+   "loc": "p. 85, Table 20. Typical and maximum current consumption in Run mode"
+  },
+  "supply_max_A": {
+   "max": 0.109,
+   "cond": "Run mode, 168 MHz, all peripherals enabled, ART enabled or RAM, TA=105 C, VDD=3.6 V (TA=85 C: 102 mA); ART disabled, TA=105 C: 117 mA (Table 21)",
+   "src": "ds",
+   "loc": "p. 85, Table 20. Typical and maximum current consumption in Run mode"
+  }
+ },
+ "notes": [
+  "The datasheet covers the STM32F405xx and STM32F407xx; the library copy is stored as stm32f407zg.pdf (same document). Query STM32F405R is read as STM32F405RG ; the DS8626 device list names STM32F405RG as the only R-suffix F405 part. Internal 1.2 V regulator has no separate datasheet values."
+ ]
+}

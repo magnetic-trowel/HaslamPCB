@@ -296,6 +296,10 @@ def _cell_current(s, ex, tab, text, ref):
         r, _, _, doc = tab['I_out_max_A']
         return typ * r, lo_f * r, hi_f * r, 'prior', (f"{typ:g} x the controller's {r:g} A I_out max "
                                                           f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
+    if 'I_sw_max_A' in tab:                  # no output current rated: the switch current limit bounds the same current
+        r, _, _, doc = tab['I_sw_max_A']
+        return typ * r, lo_f * r, hi_f * r, 'prior', (f"{typ:g} x the controller's {r:g} A switch current limit "
+                                                          f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
     ctrl = s.get('controller')
     # a converter's controller with no rating: the datasheet library's prior for its class and package. Not for a
     # cell that converts no power (a motor driver's or a discrete half bridge's): the library has converters only

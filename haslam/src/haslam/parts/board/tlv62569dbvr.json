@@ -1,0 +1,110 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV62569",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TLV62569(?![0-9P])",
+ "library": "tlv62569dbvr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf",
+   "revision": "SLVSDG1C, Rev. C, October 2017",
+   "retrieved": "2026-11-17",
+   "sha256": "1ba6f55dfe678d06d563acd6632f1f950a497d812270806021097b55cd81d3c4"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C (page 4)",
+   "src": "ds",
+   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 188.2,
+   "cond": "RthetaJA, DBV (5 pins)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 137.5,
+   "cond": "RthetaJC(top), DBV",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.2,
+   "cond": "RthetaJB, DBV (psiJB 40.6)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "recommended input voltage 2.5 to 5.5 V; abs max 6 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "adjustable output (0.6 V to VIN); this is the feedback regulation voltage, VIN = 5 V, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 4, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current 0 to 2 A; high-side FET current limit 3 A typ for TLV62569DBV (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "cond": "quiescent current into VIN pin, not switching, VIN = 5 V",
+   "src": "ds",
+   "loc": "p. 4, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1500.0,
+   "cond": "switching frequency, VOUT = 2.5 V, VIN = 5 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics (continued)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "high-side FET on resistance, VIN = 5 V, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics (continued)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "low-side FET on resistance, VIN = 5 V, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics (continued)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 188.2 (RthetaJA, DBV (5 pins)); the full record of TLV62569DRLR holds typ 146.3 (JEDEC board).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jb_K_W"
+   ],
+   "says": "theta_jb_K_W: this record holds typ 41.2 (RthetaJB, DBV (psiJB 40.6)); the full record of TLV62569DRLR holds typ 27 (JEDEC board).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  }
+ ],
+ "notes": [
+  "Match excludes TLV62569P (power-good variant). Typical application (Table 3, page 8): 4.7 uF input, 10 uF output, 2.2 uH (XAL4020-222ME). Output filter matrix (Table 4, page 9): 1 or 2.2 uH with 10 to 100 uF; 2.2 uH + 10 uF marked typical. Input 4.7 uF sufficient for most applications; output 10 to 47 uF (page 10). High-side current limit 3 A typ (DBV, PDDC) / 2.5 A (DRL) (page 5). SW abs max is VIN + 0.3 V DC (9 V AC < 10 ns), not a single number, so V_sw_max_V is omitted (page 3). Efficiency graphed only (pages 10-11)."
+ ]
+}

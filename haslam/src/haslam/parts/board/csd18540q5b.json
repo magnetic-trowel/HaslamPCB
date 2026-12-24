@@ -1,0 +1,94 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSD18540Q5B",
+ "manufacturer": "Texas Instruments",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^CSD18540Q5B",
+ "library": "csd18540q5b.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf",
+   "revision": "SLPS488B Rev. B (April 2017)",
+   "retrieved": "2026-11-17",
+   "sha256": "2e43c4a2ac82af8a089be0a9e413282326f8d7857254ac07390b458deca854e0"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 175,
+   "cond": "Operating junction, absolute maximum",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "max": 50,
+   "cond": "typ 40 on 1 in2 2-oz Cu pad (abs max table note); max 50 per Thermal Information (board-dependent)",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "max": 0.8,
+   "cond": "1 in2 2-oz Cu pad on 1.5 x 1.5 in FR4",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "rds_on_mohm": {
+   "typ": 1.8,
+   "max": 2.2,
+   "cond": "VGS = 10 V, ID = 28 A (at VGS = 4.5 V: typ 2.6 mohm, max 3.3 mohm)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 60,
+   "cond": "Drain-to-source voltage",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "id_A": {
+   "max": 100,
+   "cond": "continuous drain current, package limited (silicon limited 205 A at TC=25 C; 29 A at TA=25 C on 1 in2 Cu)",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "qg_nC": {
+   "typ": 41.0,
+   "max": 53.0,
+   "cond": "gate charge total at VGS = 10 V, VDS = 30 V, ID = 28 A (4.5 V: typ 20 nC)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "coss_pF": {
+   "typ": 622.0,
+   "max": 808.0,
+   "cond": "VGS = 0 V, VDS = 30 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "qg_nC"
+   ],
+   "says": "qg_nC: this record holds typ 41/max 53 (gate charge total at VGS = 10 V, VDS = 30 V, ID = 28 A (4.5 V: typ 20 nC)); the full record of CSD18540Q5B holds typ 20/max 26 (VDS 30 V, ID 28 A, VGS 0 to 4.5 V).",
+   "used": "the value at the condition named; the two do not contradict each other."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "rds_on_mohm"
+   ],
+   "says": "rds_on_mohm: this record holds typ 1.8/max 2.2 (VGS = 10 V, ID = 28 A (at VGS = 4.5 V: typ 2.6 mohm, max 3.3 mohm)); the full record of CSD18540Q5B holds typ 2.6/max 3.3 (VGS 4.5 V, ID 28 A, TA 25 C).",
+   "used": "the value at the condition named; the two do not contradict each other."
+  }
+ ],
+ "notes": [
+  "Board footprint named TDSON-8; datasheet package is SON 5x6 mm."
+ ]
+}

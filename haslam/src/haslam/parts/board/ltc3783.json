@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3783",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LTC3783",
+ "library": "ltc3783.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/0f65/0900766b812c32cf.pdf",
+   "revision": "3783fb",
+   "retrieved": "2026-11-17",
+   "sha256": "0886512185a149318a35f605c90982e6b64dcf2a5d236bc8fd0c62793c59a618"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "junction temperature -40 C to 125 C; TJMAX = 125 C (both packages)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "theta_ja_K_W": {
+   "typ": 38,
+   "cond": "FE package (16-lead TSSOP, exposed pad soldered to PCB); DHD (DFN) package 43 C/W",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "vin_max_V": {
+   "min": 3,
+   "max": 36,
+   "cond": "input voltage range 3 V to 36 V; abs max VIN, SENSE, FBP, FBN -0.3 V to 42 V (page 2)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 1.212,
+   "typ": 1.23,
+   "max": 1.248,
+   "cond": "adjustable output: OV/FB pin regulation voltage, 2.5 V < VFBP < 36 V (VREF 1.218/1.230/1.242 V)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "cond": "input supply current, continuous mode, VOV/FB = 1.5 V, VITH = 0.75 V (not including gate charge QG*fOSC); shutdown 20 uA",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 20.0,
+   "max": 1000.0,
+   "cond": "programmable with one resistor on FREQ, range 20 kHz to 1000 kHz; min/max here are that range, no default. At RFREQ = 20 kOhm (table test condition) fOSC = 250/300/350 kHz; sync up to 1.25-1.3 x fOSC",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Controller driving external N-channel power MOSFET and N-channel PWM load switch: no integrated switches, so no R_on and no V_sw_max (switch node rating is the external FET's; No RSENSE mode for VDS < 36 V, page 1). No output-current rating: switch peak current is set by RSENSE, maximum current sense threshold VSENSE(MAX) = 125/150/180 mV min/typ/max (page 3), I_peak = VSENSE(MAX)/RSENSE. Max duty cycle 85/90/97 % (page 3). Overtemperature shutdown 165 C (page 3). Application: INTVCC bypass >= 4.7 uF low-ESR ceramic (page 7); boost input capacitor typically 10-100 uF (page 18). Boost design example (12 V in, 25 V/0.7 A out, 1 MHz, RFREQ 6k): L = 11 uH, IIN(PEAK) = 1.8 A, RSENSE = 42 mOhm, input 20 uF, output 4.7 uF X7R ceramic plus bulk >= 8 uF for PWM dimming (pages 18-19); page-1 typical application (350 mA LED boost, 6-16 V in): 2.2 uH, 2 x 10 uF in, 0.05 Ohm sense, Si4470EY FETs; page-20 circuit uses 10 uH, 10 uF 50 V. PDF from an RS Components copy of Linear's document (analog.com not reachable from this host)."
+ ]
+}

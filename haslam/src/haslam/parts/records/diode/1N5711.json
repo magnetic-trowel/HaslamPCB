@@ -1,0 +1,537 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5711",
+ "manufacturer": "STMicroelectronics",
+ "class": "diode",
+ "status": "research record",
+ "summary": "1N5711: 70 V 15 mA Schottky signal diode, DO-35; VF 1 V max (IF 15 mA), IR 0.2 uA max at 25 C, CJ 2 pF, no SPICE model.",
+ "family": "STMicroelectronics 1N5711",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/1n5711.pdf",
+   "revision": "October 2001 - Ed: 1B",
+   "retrieved": "2026-12-23",
+   "sha256": "508c40b50ae0f25e9a66abffce86de0d6e21ad61f20c8d4e5672a213e68c1458"
+  }
+ ],
+ "package": {
+  "name": "DO-35 axial (ST)",
+  "body_mm": [
+   4.5,
+   2.0,
+   2.0
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 3 outline: length A and diameter B, maxima",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 0.458-0.558 mm. body_mm is length x diameter x diameter, maxima.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 70.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.015,
+   "cond": "continuous, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.43,
+   "cond": "Ta 25 C, on an infinite heat sink with 4 mm leads",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 200.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 400.0,
+   "cond": "junction to ambient, on an infinite heat sink with 4 mm leads",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_K_W": {
+   "max": 400.0,
+   "cond": "junction to ambient, on an infinite heat sink with 4 mm leads; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 15 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_1mA_V": {
+   "max": 0.41,
+   "cond": "IF 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "VR 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 2.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.0457,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 64.6 V, held constant below 0.8 V",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3606,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tamb 25 C typical, max residual 27.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.0005-0.007 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 37.68,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tamb 25 C typical, max residual 27.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.0005-0.007 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_150C_V": {
+   "typ": 0.2367,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tamb 150 C typical, max residual 52.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.0005-0.007 A",
+   "method": "fit"
+  },
+  "rd_fit_150C_ohm": {
+   "typ": 41.78,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tamb 150 C typical, max residual 52.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.0005-0.007 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1.35e-05,
+     0.052
+    ],
+    [
+     2.75e-05,
+     0.07
+    ],
+    [
+     5.6e-05,
+     0.095
+    ],
+    [
+     0.000132,
+     0.13
+    ],
+    [
+     0.000268,
+     0.167
+    ],
+    [
+     0.00046,
+     0.199
+    ],
+    [
+     0.000726,
+     0.235
+    ],
+    [
+     0.00148,
+     0.301
+    ],
+    [
+     0.00301,
+     0.385
+    ],
+    [
+     0.00496,
+     0.452
+    ],
+    [
+     0.00708,
+     0.503
+    ],
+    [
+     0.0117,
+     0.57
+    ],
+    [
+     0.0166,
+     0.618
+    ]
+   ],
+   "cond": "Tamb 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1.35e-05,
+     0.239
+    ],
+    [
+     2.75e-05,
+     0.253
+    ],
+    [
+     5.6e-05,
+     0.272
+    ],
+    [
+     0.000132,
+     0.295
+    ],
+    [
+     0.000268,
+     0.323
+    ],
+    [
+     0.00046,
+     0.348
+    ],
+    [
+     0.000726,
+     0.371
+    ],
+    [
+     0.00148,
+     0.417
+    ],
+    [
+     0.00301,
+     0.484
+    ],
+    [
+     0.00496,
+     0.55
+    ],
+    [
+     0.00708,
+     0.612
+    ]
+   ],
+   "cond": "Tamb 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1.35e-05,
+     0.375
+    ],
+    [
+     2.75e-05,
+     0.382
+    ],
+    [
+     5.6e-05,
+     0.394
+    ],
+    [
+     0.000132,
+     0.407
+    ],
+    [
+     0.000268,
+     0.424
+    ],
+    [
+     0.00046,
+     0.439
+    ],
+    [
+     0.000726,
+     0.456
+    ],
+    [
+     0.00148,
+     0.486
+    ],
+    [
+     0.00301,
+     0.528
+    ],
+    [
+     0.00496,
+     0.575
+    ],
+    [
+     0.00708,
+     0.612
+    ]
+   ],
+   "cond": "Tamb -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.6,
+     0.0162
+    ],
+    [
+     14.8,
+     0.0339
+    ],
+    [
+     31.9,
+     0.0604
+    ],
+    [
+     36.4,
+     0.0692
+    ],
+    [
+     42.4,
+     0.0832
+    ],
+    [
+     46.9,
+     0.0953
+    ],
+    [
+     52.8,
+     0.116
+    ],
+    [
+     57.3,
+     0.133
+    ],
+    [
+     63.3,
+     0.167
+    ],
+    [
+     67.8,
+     0.207
+    ]
+   ],
+   "cond": "Tamb 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 4",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     3.6,
+     0.173
+    ],
+    [
+     6.6,
+     0.211
+    ],
+    [
+     14.8,
+     0.308
+    ],
+    [
+     24.5,
+     0.416
+    ],
+    [
+     42.4,
+     0.638
+    ],
+    [
+     46.9,
+     0.715
+    ],
+    [
+     57.3,
+     0.91
+    ],
+    [
+     63.3,
+     1.07
+    ],
+    [
+     67.8,
+     1.25
+    ]
+   ],
+   "cond": "Tamb 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 4",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     3.6,
+     4.42
+    ],
+    [
+     6.6,
+     5.1
+    ],
+    [
+     14.8,
+     6.31
+    ],
+    [
+     24.5,
+     7.6
+    ],
+    [
+     31.9,
+     8.39
+    ],
+    [
+     42.4,
+     9.96
+    ],
+    [
+     52.8,
+     12.0
+    ],
+    [
+     57.3,
+     13.4
+    ],
+    [
+     63.3,
+     16.2
+    ],
+    [
+     67.8,
+     19.2
+    ]
+   ],
+   "cond": "Tamb 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 4",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.8,
+     1.222
+    ],
+    [
+     1.8,
+     1.09
+    ],
+    [
+     3.0,
+     1.005
+    ],
+    [
+     4.5,
+     0.921
+    ],
+    [
+     6.9,
+     0.844
+    ],
+    [
+     12.2,
+     0.756
+    ],
+    [
+     15.3,
+     0.727
+    ],
+    [
+     24.6,
+     0.681
+    ],
+    [
+     35.3,
+     0.65
+    ],
+    [
+     53.8,
+     0.625
+    ],
+    [
+     64.6,
+     0.625
+    ]
+   ],
+   "cond": "Tamb 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; Vishay's model list was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives no surge rating."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Axial part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The figures are pictures: the curves were traced pixel by pixel between the grid lines. The 25 C and -55 C forward curves meet at 7 mA and cannot be told apart above, so both end there; the sheet gives at most 1 V at 15 mA."
+ ]
+}

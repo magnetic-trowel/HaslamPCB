@@ -1,0 +1,426 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUP2105LT1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NUP2105LT1G: 24 V two-line bidirectional CAN bus protector; stand-off 24 V, clamps at 37 V typical at 8 A (8/20 us pulse), 26 pF.",
+ "family": "onsemi NUP2105L/D",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nup2105l-d.pdf",
+   "revision": "NUP2105L/D, December 2026, Rev. 13",
+   "retrieved": "2026-12-23",
+   "sha256": "e0cf95a4eb5ceef0744aeeaf82063a3535d3bc1f8676c90ef4d0426a52a48ca6"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.onsemi.com/download/models/lib/nup2105l.lib",
+   "revision": "onsemi PSpice library, .SUBCKT nup2105lt1, generated Apr 8, 10",
+   "retrieved": "2026-12-23",
+   "sha256": "a94d6f1c5b718de016cdf5a83c0959a98776720666091e2a14198ba1c5f86135"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236-3, onsemi CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.975,
+    -0.95,
+    0.95,
+    0.56
+   ],
+   [
+    2,
+    -0.975,
+    0.95,
+    0.95,
+    0.56
+   ],
+   [
+    3,
+    0.975,
+    0,
+    0.95,
+    0.56
+   ]
+  ],
+  "loc": "case outline 318 \"Recommended mounting footprint\": pads 0.95 x 0.56 mm, pitch 0.95, 2.90 mm over both rows; body nominal",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "CAN_H (line 1)",
+   "2": "CAN_L (line 2)",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "the sheet prints it as a minimum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.2,
+   "max": 32.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0015,
+   "max": 0.1,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 26.0,
+   "max": 30.0,
+   "cond": "line to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 8.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us, per line",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_5A_V": {
+   "typ": 33.0,
+   "cond": "5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 37.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 44.0
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     29.03
+    ],
+    [
+     1,
+     29.82
+    ],
+    [
+     2,
+     30.89
+    ],
+    [
+     3,
+     32.04
+    ],
+    [
+     4,
+     33.1
+    ],
+    [
+     5,
+     33.94
+    ],
+    [
+     6,
+     34.81
+    ],
+    [
+     8,
+     36.7
+    ],
+    [
+     10,
+     38.52
+    ],
+    [
+     12,
+     40.24
+    ],
+    [
+     14,
+     41.91
+    ],
+    [
+     16,
+     43.6
+    ],
+    [
+     18,
+     44.9
+    ],
+    [
+     20,
+     45.84
+    ],
+    [
+     24,
+     47.52
+    ],
+    [
+     28,
+     49.83
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     24.88
+    ],
+    [
+     0.1591,
+     24.37
+    ],
+    [
+     0.3778,
+     23.66
+    ],
+    [
+     0.6356,
+     22.83
+    ],
+    [
+     0.9183,
+     21.94
+    ],
+    [
+     1.212,
+     21.06
+    ],
+    [
+     1.501,
+     20.26
+    ],
+    [
+     1.773,
+     19.61
+    ],
+    [
+     2.013,
+     19.18
+    ],
+    [
+     2.576,
+     18.45
+    ],
+    [
+     3.102,
+     17.85
+    ],
+    [
+     3.601,
+     17.36
+    ],
+    [
+     4.081,
+     16.95
+    ],
+    [
+     4.552,
+     16.6
+    ],
+    [
+     5.023,
+     16.31
+    ],
+    [
+     5.503,
+     16.03
+    ],
+    [
+     6.0,
+     15.77
+    ],
+    [
+     6.402,
+     15.58
+    ],
+    [
+     6.844,
+     15.4
+    ],
+    [
+     7.318,
+     15.25
+    ],
+    [
+     7.819,
+     15.11
+    ],
+    [
+     8.341,
+     15.0
+    ],
+    [
+     8.877,
+     14.91
+    ],
+    [
+     9.422,
+     14.84
+    ],
+    [
+     9.97,
+     14.8
+    ]
+   ],
+   "cond": "line to GND, 1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  },
+  "vclamp_vs_ipp_model": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     28.61
+    ],
+    [
+     0.1,
+     28.88
+    ],
+    [
+     0.5,
+     29.74
+    ],
+    [
+     1,
+     30.76
+    ],
+    [
+     2,
+     32.77
+    ],
+    [
+     4,
+     36.77
+    ],
+    [
+     8,
+     44.73
+    ],
+    [
+     16,
+     60.64
+    ],
+    [
+     20,
+     68.6
+    ]
+   ],
+   "cond": "line to GND, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": ".SUBCKT nup2105l-tvs"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/nup2105l.lib",
+   "note": ".SUBCKT nup2105lt1 (pins 1 and 2 lines, 3 ground); clamping voltage evaluated in vclamp_vs_ipp_model; get the file from the maker. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the table, typical: 38.8 V against 33 V at 5 A, 44.7 V against 37 V at 8 A (8/20 us). The model has no heating and more resistance than the TLP figure (60.6 V against 43.6 V at 16 A).",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ]
+}

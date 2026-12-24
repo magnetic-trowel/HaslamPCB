@@ -1,0 +1,409 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP73831T-3ACI/OT",
+ "manufacturer": "Microchip",
+ "class": "charger",
+ "status": "research record",
+ "summary": "MCP73831T-3ACI/OT: 500 mA linear charger for one lithium cell, 4.35 V, 10 % preconditioning, push-pull status output, SOT-23-5.",
+ "family": "MCP73831, MCP73832",
+ "variants": [
+  {
+   "mpn": "MCP73831T-2ACI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-2ACI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-2ATI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-2ATI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-2DCI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-2DCI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-3ACI/OT",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP73831T-3ACI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-4ADI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-4ADI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-5ACI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73831T-5ACI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2ACI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2ACI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2ATI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2ATI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2DCI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-2DCI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-3ACI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-3ACI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-4ADI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-4ADI/MC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-5ACI/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP73832T-5ACI/MC",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c7ec00710e742b7fb9393e620ae1332b.pdf?productCode=C424093",
+   "revision": "DS20001984G",
+   "retrieved": "2026-12-23",
+   "sha256": "f2123088a8b39764716e3607c789b1eee8cf92059664c2a753bcd6be890718e4",
+   "note": "copy of the maker's sheet kept by LCSC under C424093"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.75,
+   "max": 6.0,
+   "cond": "recommended supply",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.45,
+   "max": 3.6,
+   "cond": "VDD rising; hysteresis 70 mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.317,
+   "typ": 4.35,
+   "max": 4.383,
+   "cond": "10 mA, -5 to 55 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "min": 0.45,
+   "typ": 0.505,
+   "max": 0.55,
+   "cond": "RPROG 2 k, the lowest allowed value",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "of the fast charge current, RPROG 2 to 10 k",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.784,
+   "typ": 2.89275,
+   "max": 3.0015,
+   "cond": "battery rising, from its ratio to the regulated voltage; hysteresis 110 mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.056,
+   "typ": 0.075,
+   "max": 0.094,
+   "cond": "of the fast charge current, RPROG 2 to 10 k",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.0435,
+   "typ": 0.152,
+   "max": 0.261,
+   "cond": "regulated voltage less the recharge threshold; the sheet gives the threshold as 94/96.5/99 % of it",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "computed"
+  },
+  "rds_on_mohm": {
+   "typ": 350.0,
+   "cond": "VDD 3.75 V, 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 510.0,
+   "max": 1500.0,
+   "cond": "charging, without the charge current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.15,
+   "max": 2.0,
+   "cond": "out of the battery, VDD below the stop threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.0,
+   "cond": "SOT-23-5, 4-layer JC51-7 board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "RPROG 10 k",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_2k_A": {
+   "min": 0.45,
+   "typ": 0.505,
+   "max": 0.55,
+   "cond": "RPROG 2 k",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rprog_kohm": {
+   "min": 2.0,
+   "max": 67.0,
+   "cond": "allowed range; at least 70 k or open shuts the part down",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 53.0,
+   "max": 200.0,
+   "cond": "charge complete, no battery",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "hysteresis 10 K",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "icharge_vs_tj": {
+   "x": "tj_C",
+   "y": "icharge_A",
+   "points": [
+    [
+     50.05,
+     0.5057
+    ],
+    [
+     70.68,
+     0.5057
+    ],
+    [
+     76.4,
+     0.5078
+    ],
+    [
+     78.6,
+     0.5042
+    ],
+    [
+     80.06,
+     0.4988
+    ],
+    [
+     81.84,
+     0.4872
+    ],
+    [
+     84.05,
+     0.4689
+    ],
+    [
+     86.07,
+     0.4489
+    ],
+    [
+     90.03,
+     0.4045
+    ],
+    [
+     93.83,
+     0.3567
+    ],
+    [
+     98.71,
+     0.2873
+    ],
+    [
+     100.7,
+     0.2609
+    ],
+    [
+     106.0,
+     0.1783
+    ],
+    [
+     109.4,
+     0.1299
+    ],
+    [
+     111.5,
+     0.1056
+    ],
+    [
+     113.5,
+     0.08613
+    ],
+    [
+     116.9,
+     0.0584
+    ],
+    [
+     120.0,
+     0.03832
+    ],
+    [
+     121.5,
+     0.03111
+    ],
+    [
+     124.5,
+     0.02141
+    ],
+    [
+     127.7,
+     0.01512
+    ],
+    [
+     132.6,
+     0.008594
+    ],
+    [
+     138.8,
+     0.007121
+    ],
+    [
+     150.0,
+     0.0008672
+    ]
+   ],
+   "cond": "R_PROG 2 kohm, typical",
+   "src": "ds",
+   "loc": "p. 8 Fig. 2-10",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHARGE = 1000 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 15 equation 5-1",
+   "method": "text",
+   "check": "R_PROG 2 kohm: 500 mA; the table gives 505 mA typical"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "loc": "p. 11",
+  "pins": {
+   "1": "STAT",
+   "2": "VSS",
+   "3": "VBAT",
+   "4": "VDD",
+   "5": "PROG"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "tj_reg_C",
+   "reason": "no single temperature: the current falls gradually, see icharge_vs_tj"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS566231PRQFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS566231PRQFR: 3-18 V input, 6 A synchronous step-down converter with integrated 20.8/10.6 mohm switches, D-CAP3 constant on-time control at 600 kHz, pulse skipping at light load, power good, adjustable output, VQFN-HR-9 (RQF0009A).",
+ "family": "TPS566231, TPS566238 (forced PWM), P versions with power good in place of the soft-start pin, one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS566231RQFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS566231PRQFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS566238PRQFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps566231.pdf",
+   "revision": "SLUSDQ7B - MAY 2020 - REVISED DECEMBER 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "24c72a31e4467e1fcdff8bf5c54f624b691a192b91cc6900665cc5752dae1e62"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 89.6,
+   "cond": "JEDEC board; 44 on the maker's evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 72.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 3.2,
+   "max": 5.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.62,
+   "typ": 2.74,
+   "max": 2.86,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.44,
+   "typ": 2.54,
+   "max": 2.64,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C; 594 to 606 mV at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 20.8,
+   "cond": "VIN 5 V and up, TJ 25 C; 25.8 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 10.6,
+   "cond": "VIN 5 V and up, TJ 25 C; 13 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.1,
+   "typ": 7.4,
+   "max": 8.9,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low-side switch)"
+  },
+  "current_limit_negative_A": {
+   "min": 2.0,
+   "typ": 3.4,
+   "max": 5.3,
+   "cond": "magnitude",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "VOUT 1.0 V, TJ 25 C, continuous conduction",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 90.0,
+   "cond": "by design, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 100.0,
+   "cond": "VFB 0.5 V, by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.13,
+   "typ": 1.19,
+   "max": 1.25,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 1.01,
+   "typ": 1.08,
+   "max": 1.16,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_pullup_uA": {
+   "typ": 2.0,
+   "cond": "EN 1.0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "lx_discharge_ohm": {
+   "typ": 114.0,
+   "cond": "EN 0 V, output 0.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 4.7,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 25.0,
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "EN 5 V, not switching, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 0.93,
+   "typ": 1.9,
+   "max": 2.9,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 600 kHz (adaptive on time, D-CAP3); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER), R_UPPER from V_OUT to FB, R_LOWER from FB to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 4",
+   "check": "V_OUT 3.3 V with R_LOWER 10 kohm: R_UPPER = 45 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM729",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM730",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM773",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-9 (RQF0009A)",
+  "body_mm": [
+   2,
+   1.5,
+   1
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "FB",
+   "3": "EN",
+   "4": "PGND",
+   "5": "VIN",
+   "6": "VIN",
+   "7": "BST",
+   "8": "SW",
+   "9": "PG"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.925,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    2,
+    -0.925,
+    0,
+    0.55,
+    0.25
+   ],
+   [
+    3,
+    -0.925,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    4,
+    -0.25,
+    0.45,
+    0.25,
+    1
+   ],
+   [
+    5,
+    0.925,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    6,
+    0.925,
+    0,
+    0.55,
+    0.25
+   ],
+   [
+    7,
+    0.925,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    8,
+    0.25,
+    -0.3,
+    0.25,
+    1.3
+   ],
+   [
+    9,
+    -0.25,
+    -0.675,
+    0.25,
+    0.55
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 RQF0009A land pattern"
+ }
+}

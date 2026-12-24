@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP5424GRM",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MP5424",
+ "library": "mp5424.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.farnell.com/datasheets/3771793.pdf",
+   "revision": "Rev. 1.0, 12/6/2021",
+   "retrieved": "2026-11-17",
+   "sha256": "dec1c4072b23715e54b4578bdb3f5c73cc99021ddc4d6bd62c3ce2e7b8380a8b"
+  }
+ ],
+ "params": {
+  "vin_max_V": {
+   "max": 6.5,
+   "cond": "VIN1..VIN5, VAVIN absolute maximum (6.8 V for 300 ms); recommended 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 4.5,
+   "cond": "Buck 1 and Buck 3 (the 4.5 A/2.5 A/4.5 A/2 A bucks are Buck1..Buck4)",
+   "src": "ds",
+   "loc": "p. 1, Features / Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 220.0,
+   "max": 450.0,
+   "cond": "supply current IIN, FBx high, no switching, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1100.0,
+   "max": 1400.0,
+   "cond": "default switching frequency",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "Buck 1 and Buck 3 HS-FET, 500 mA, TJ = 25 C (max 45 mohm over -40..125 C)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 12.0,
+   "max": 16.0,
+   "cond": "Buck 1 and Buck 3 LS-FET, 500 mA, TJ = 25 C (max 20 mohm over -40..125 C)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature (operating 125 C)",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 44,
+   "cond": "QFN-26, JESD51-7 4-layer board (20 C/W on EV5424-R-00A board)",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings (thermal resistance)"
+  },
+  "theta_jc_K_W": {
+   "typ": 9,
+   "cond": "QFN-26, JESD51-7 (5 C/W on EV5424-R-00A)",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings (thermal resistance)"
+  },
+  "sw_abs_max_V": {
+   "max": 6.8,
+   "cond": "VSWx absolute maximum = VINx + 0.3 V (7 V for <10 ns), with VINx max 6.5 V",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "4 buck converters (4.5/2.5/4.5/2 A), 3 x 300 mA LDOs, one 3 A load switch (50 mohm at VIN = 5 V, page 9). V_out of each rail is programmed via I2C/MTP. Datasheet copy is MPS Rev 1.0 via Farnell."
+ ]
+}

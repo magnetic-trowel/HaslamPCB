@@ -1,0 +1,92 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS563300DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS563300",
+ "library": "tps563300drlr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps563300.pdf",
+   "revision": "SLUSES9 (July 2022)",
+   "retrieved": "2026-11-17",
+   "sha256": "c49b1bcb6231805f0bb3d83a1bbb0c2f1a5be791e01aed985ba1c4efd774a129"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating junction temperature, absolute maximum table (operation above 150 C degrades lifetime)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 112.2,
+   "cond": "JEDEC board (simulated, comparison only); on TI EVM approx 60.2",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 29.1,
+   "cond": "R_theta_JC(top)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.3,
+   "cond": "RthetaJB, DRL (SOT583) 8 pins, JEDEC board (psiJB is 19.2)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 30,
+   "cond": "VIN absolute maximum; recommended operating 3.8 to 28 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 3,
+   "cond": "rated output current (title: 3-A synchronous buck)",
+   "src": "ds",
+   "loc": "p. 1, Title/Features"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "cond": "non-switching quiescent current, EN = 5 V, VFB = 0.85 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "switching center frequency (RT floating)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 76.0,
+   "cond": "TJ = 25 C, VBST-SW = 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32.0,
+   "cond": "TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "SW DC (transient < 10 ns: -3 to 31 V)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Output voltage is set by feedback divider; eta is graph-only (not recorded)."
+ ]
+}

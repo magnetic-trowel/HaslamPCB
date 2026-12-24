@@ -1,0 +1,353 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS563201DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS563201DDCR: 4.5-17 V input, 3 A synchronous step-down converter with integrated 95/57 mohm switches, 580 kHz adaptive on time (D-CAP2), pulse skipping at light load, 0.768 V reference, internal ripple injection and 1 ms soft start, hiccup, SOT-23-THIN-6 (DDC0006A).",
+ "family": "TPS563201 (pulse skipping) and TPS563208 (forced continuous), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS563201DDCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+   "revision": "SLVSD90B - DECEMBER 2015 - REVISED SEPTEMBER 2024",
+   "retrieved": "2026-12-22",
+   "sha256": "b655603033f6fd5b9aedfa0c9cfb7698587e76a9aad2af5ca7f695704e40c247"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBD1",
+   "revision": "SLVMBD1 \"TPS563201 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "13292444f224df3d39c93ffe8e40e2a06da02bbf03df453fba5d83e12d148bb6",
+   "note": "TPS563201_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19.0,
+   "cond": "VIN, EN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 19.0,
+   "cond": "SW; -3.5 to 21 V for 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 48.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "TPS563201, EN 5 V, VFB 0.9 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 8.0,
+   "max": 20.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.749,
+   "typ": 0.768,
+   "max": 0.787,
+   "cond": "VO 1.05 V, continuous mode; 774 mV typ at light load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "TA 25 C, VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 57.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.3,
+   "typ": 4.2,
+   "max": 5.1,
+   "cond": "DC output current, VOUT 1.05 V, L 1.5 uH",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)",
+   "note": "the comparator limits the valley of the inductor current; the table states the DC load current at the limit"
+  },
+  "tsd_C": {
+   "typ": 172.0,
+   "cond": "shutdown temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 37.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "max": 310.0,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 580.0,
+   "cond": "VIN 12 V, VO 3.3 V, IO 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "note": "typical only; set by the on time"
+  },
+  "hiccup_fb_pct": {
+   "typ": 65.0,
+   "cond": "output undervoltage, falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "hiccup_off_ms": {
+   "typ": 10.0,
+   "cond": "time before restart",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.8,
+   "max": 4.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.3,
+   "typ": 3.4,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "inductor_3V3_uH": {
+   "typ": 2.2,
+   "cond": "3.3 V output",
+   "src": "ds",
+   "loc": "p. 15 text",
+   "method": "text"
+  },
+  "bst_cap_nF": {
+   "typ": 100.0,
+   "cond": "VBST to SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "model_reference_V": {
+   "typ": 0.762,
+   "cond": "reference after soft start",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB: if(V(U1_SS)>0.762, 0.762, V(U1_SS))",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 4.2,
+   "cond": "0.231 V across the 55 mohm low-side sense",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB: V_U5_U10_V1 U5_U10_OCLTHR GND -0.231",
+   "method": "computed"
+  },
+  "model_off_time_min_ns": {
+   "typ": 240.0,
+   "cond": "one-shot",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB: X_U5_U13_U12 U5_U13_N16272912 U5_U13_N16272106 one_shot PARAMS: T=240",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB: .MODEL _U5_U21_S17 Ron=95m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB: .MODEL _U5_U21_S18 Ron=55m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 580 kHz typ (V_IN 12 V, V_O 3.3 V) from an on time that follows V_O/V_IN",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "check": "580 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 474 ns without the switch and diode drops (computed)"
+  },
+  "on_time": {
+   "expr": "t_on = 5.9 pF x 0.3077 x V_OUT/(1.18 uS x V_IN) = 1538 ns x V_OUT/V_IN",
+   "src": "model",
+   "loc": "TPS563201_TRANS.LIB C_U5_U13_C5, G_U5_U13_ABM2I3, divider R_U5_U18_R37/R39",
+   "method": "model",
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_on 423 ns, 650 kHz before the drops of the switches raise it; data sheet 580 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.768 V*(1 + R1/R2) (R1 from V_OUT to VFB, R2 from VFB to ground)",
+   "src": "ds",
+   "loc": "p. 14; table p. 15",
+   "check": "R1 33.2 kohm, R2 10 kohm (3.3 V row): V_OUT = 3.318 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBD1",
+   "kind": "spice",
+   "note": "TPS563201 PSpice transient model, TPS563201_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; the on time is 1538 ns x V_OUT/V_IN in the vendor model"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "VFB",
+   "5": "EN",
+   "6": "VBST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DDC0006A land pattern"
+ }
+}

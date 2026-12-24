@@ -1,0 +1,226 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BL4054B-42TPTRN",
+ "manufacturer": "Shanghai Belling",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BL4054B-42TPTRN: 800 mA linear charger for one lithium cell, 4.2 V, trickle charge, thermal regulation, 7 V overvoltage cutoff, one status output, TSOT-23-5.",
+ "family": "BL4054/BL4054B",
+ "variants": [
+  {
+   "mpn": "BL4054B-42TPRN",
+   "note": "own record"
+  },
+  {
+   "mpn": "BL4054B-42TPTRN",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/85f5f665547028bc7aea6184bf7c9e4a.pdf?productCode=C194062",
+   "revision": "BL4054/BL4054B Rev 1.4",
+   "retrieved": "2026-12-23",
+   "sha256": "cc904e50cf195376893e0699a1ddacbcadb8dd9aa1bf51b47d4ddf8916aa62fd",
+   "note": "copy of the maker's sheet kept by LCSC under C194062"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 6.5,
+   "cond": "input supply of the application circuit",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VCC rising; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.158,
+   "typ": 4.2,
+   "max": 4.242,
+   "cond": "VCC 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 0.8,
+   "cond": "absolute maximum current of the BAT pin",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.04,
+   "typ": 0.1,
+   "max": 0.14,
+   "cond": "RPROG 2 k: 50 mA over the 500 mA fast charge current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "battery rising; hysteresis 100 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.085,
+   "typ": 0.1,
+   "max": 0.115,
+   "cond": "PROG pin threshold of 100 mV over its 1 V while charging",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.1,
+   "typ": 0.15,
+   "max": 0.2,
+   "cond": "4.2 V less the recharge threshold of 4, 4.05 and 4.1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "rds_on_mohm": {
+   "typ": 600.0,
+   "cond": "between VCC and BAT",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 2000.0,
+   "cond": "charging, without the charge current, with the PROG pin current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "max": 2.0,
+   "cond": "out of the battery, automatic shutdown (no input)",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "about one square of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 6.8,
+   "typ": 7.0,
+   "max": 7.2,
+   "cond": "input overvoltage protection; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_2k_A": {
+   "min": 0.465,
+   "typ": 0.5,
+   "max": 0.535,
+   "cond": "RPROG 2 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "min": 0.093,
+   "typ": 0.1,
+   "max": 0.107,
+   "cond": "RPROG 10 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 100.0,
+   "max": 500.0,
+   "cond": "charge complete",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "VCC below the battery voltage or the lockout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 110.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = 1000 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 9",
+   "method": "text",
+   "check": "R_PROG 2 kohm: 500 mA, a row of the table"
+  }
+ },
+ "notes": [
+  "The order code is composed from the table on p. 1: BL4054B, 42 for 4.2 V, T trickle charge, P standard, RN for SOT23-5 or TRN for TSOT23-5. BL4054B starts charging at power-on whatever the battery voltage; BL4054 first waits for it to be below the recharge threshold."
+ ],
+ "package": {
+  "name": "TSOT-23-5",
+  "loc": "p. 2 top view, p. 15 outline",
+  "pins": {
+   "1": "CHRG",
+   "2": "GND",
+   "3": "BAT",
+   "4": "VCC",
+   "5": "PROG"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet draws the charge current against ambient temperature only; it falls to hold the junction at 120 C"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

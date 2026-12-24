@@ -1,0 +1,92 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63900",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS63900",
+ "library": "tps63900.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63900.pdf",
+   "revision": "SLVSET3D, revised October 2020",
+   "retrieved": "2026-11-17",
+   "sha256": "06ee84ef9067de0feb67614d3f9c29ab21878b1cac84c0c229fcaf36ebc79b0b"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature abs max; recommended operating max 125 C",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 64.6,
+   "cond": "DSK (WSON) 10 pins, RthetaJA",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 62.3,
+   "cond": "DSK (WSON) 10 pins, RthetaJC(top); RthetaJC(bot) 10.0 (page 5)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.1,
+   "cond": "DSK (WSON) 10 pins, RthetaJB (psiJB 31.0, page 5)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "supply voltage 1.8 to 5.5 V; abs max 5.9 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.0,
+   "cond": "output 1.8 to 5.0 V in 100 mV steps, set by CFG resistors (no feedback pin)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "output current, VI >= 2.0 V, VO = 3.6 V; peak switch current limit (Q1) 1.33/1.45/1.6 A at VI = 1.8 V, VO = 3.6 V, unlimited setting (page 5)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 0.075,
+   "max": 1.0,
+   "cond": "quiescent current into VIN, V(EN) = 3 V, no load, not switching, unlimited current setting",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 155.0,
+   "cond": "Q1 (input-side high switch), VI = 3 V, VO = 5 V, test current 1 A; Q4 (output-side high switch) 155 mOhm at VI = 5 V, VO = 3 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "cond": "Q2 and Q3 (low-side switches), VI = 3 V, VO = 3 V, test current 1 A",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 5.9,
+   "cond": "LX1, LX2 (listed with VIN, VOUT, EN, CFGx, SEL) abs max -0.3 to 5.9 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "No fixed switching frequency: it varies with load, lowest at low IO (page 8); burst frequency graphed in Figures 8-3..8-5. Application: 2.2 uH inductor (page 4; Table 8-2 page 19: XFL4020-222ME 3.5 A sat, SRN3015TA-2R2M 1.7 A, DFE252010F-2R2M 3.1 A, DFE201612E-2R2M 2.4 A; Isat >= 2 A for unlimited current setting, >= 1 A for <= 100 mA settings, page 4). Output: single 22 uF (min 10 uF effective), page 20/4. Input: 10 uF X5R/X7R close to VIN/GND, 47 uF bulk if source is far (page 20); min 5 uF effective (page 4). CFG pins max 10 pF. Typical circuit page 21: DFE252012F-2R2M, 10 uF and 22 uF 0603 6.3 V. Peak current limit 1.45 A typ (page 5)."
+ ]
+}

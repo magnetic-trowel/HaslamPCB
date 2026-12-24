@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP63203WU",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP63203WU",
+ "library": "ap63203wu.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf",
+   "revision": "November 2024",
+   "retrieved": "2026-12-02",
+   "sha256": "ef99daa3789d835bc025dfcb4c605c5c2e6d3e7223e86d40b33e6b497ea5a722"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 160,
+   "cond": "junction temperature absolute max",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 89,
+   "cond": "TSOT26",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 39,
+   "cond": "TSOT26",
+   "src": "ds",
+   "loc": "p. 4, Thermal Resistance"
+  },
+  "vin_max_V": {
+   "max": 32,
+   "cond": "recommended supply voltage 3.8 to 32 V; abs max 35 V DC (40 V for 400 ms)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 3.27,
+   "typ": 3.3,
+   "max": 3.33,
+   "cond": "AP63203 fixed 3.3 V, feedback voltage VFB in CCM, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "2 A continuous output current (Features); HS peak current limit 2.5/2.8/3.1 A, LS valley limit 2.5/3.2/3.9 A (page 5)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "cond": "supply current (quiescent), VEN = open, VFB = 1.0 V, VIN = 12 V, AP63200/AP63203/AP63205",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1100.0,
+   "cond": "AP63203/AP63205 oscillator frequency, with +/-6 % spread spectrum",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 125.0,
+   "cond": "high-side switch on-resistance, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 68.0,
+   "cond": "low-side switch on-resistance, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Same family datasheet as facts/ap63205.json. SW node limit is -1.0 V to VIN + 0.3 V (page 4), not a single number, so V_sw_max_V is omitted. Efficiency is graphed only. Application (pages 13-14): Table 2 for AP63203 at 3.3 V: L 3.9 uH, C1 (input) 10 uF, C2 (output) 2 x 22 uF, C3 (BST) 100 nF; inductor 2.2-10 uH with DC rating >= 1.35x max load and DCR < 100 mOhm, ripple 30-50 % of 2 A; input ceramic > 10 uF; output 22-68 uF ceramic; BST-SW 100 nF. HS peak current limit 2.8 A typ (page 5)."
+ ]
+}

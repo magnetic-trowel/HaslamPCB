@@ -1,0 +1,244 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSH103,215",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in SOT23; 400 mohm max at VGS 4.5 V, Qg 2.1 nC at 4.5 V, VGS max 8 V, 0.85 A continuous.",
+ "family": "BSH103,215",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9068fcc728715fc99cf375b5e0d56592.pdf?productCode=C329197",
+   "revision": "1998 Feb 11, Philips Semiconductors sheet reissued by Nexperia",
+   "retrieved": "2026-12-23",
+   "sha256": "e1807734815f327b193be063d1e291ffa4e790e3210817b8c3984c41dc2859b1"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (TO-236AB, Philips/Nexperia)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "loc": "p. 10 package outline SOT23: D 2.8-3.0, E 1.2-1.4, A 0.9-1.1 (middles). The sheet has no land pattern",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vgs_max_V": {
+   "max": 8.0,
+   "min": -8.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "id_A": {
+   "max": 0.85,
+   "cond": "DC, solder point at 80 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "idm_A": {
+   "max": 3.4,
+   "cond": "peak, limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "solder point at 80 C; 0.54 W at TA 25 C on a board of 90 K/W",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "is_A": {
+   "max": 0.5,
+   "cond": "body diode current, solder point at 80 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jsp_K_W": {
+   "typ": 140.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 10 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 0.1,
+   "cond": "VDS 24 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS ±8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.4,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "max": 400.0,
+   "cond": "VGS 4.5 V, ID 0.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "max": 500.0,
+   "cond": "VGS 2.5 V, ID 0.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.0,
+   "cond": "IS 0.5 A, gate at drain",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 25.0,
+   "cond": "IS 0.5 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 83.0,
+   "cond": "VDS 24 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 27.0,
+   "cond": "VDS 24 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 14.0,
+   "cond": "VDS 24 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 2.1,
+   "cond": "VDS 15 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.095,
+   "cond": "VDS 15 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.67,
+   "cond": "VDS 15 V, ID 0.5 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 2.5,
+   "cond": "VGS 0 to 8 V, VDD 15 V, ID 0.5 A, Rgen 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 3.5,
+   "cond": "drain falling at turn-on, as printed: VGS 0 to 8 V, VDD 15 V, ID 0.5 A, Rgen 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 20.0,
+   "cond": "VGS 8 to 0 V, VDD 15 V, ID 0.5 A, Rgen 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 7.0,
+   "cond": "drain rising at turn-off, as printed: VGS 8 to 0 V, VDD 15 V, ID 0.5 A, Rgen 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The axes of the figures in this 1998 sheet could not be read; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The axes of the figures in this 1998 sheet could not be read; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The axes of the figures in this 1998 sheet could not be read; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The axes of the figures in this 1998 sheet could not be read; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The axes of the figures in this 1998 sheet could not be read; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  }
+ ],
+ "notes": []
+}

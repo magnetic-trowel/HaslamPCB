@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR33630ADDA",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR33630ADDA",
+ "library": "lmr33630adda.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr33630.pdf",
+   "revision": "SNVSAN3F, revised November 2020",
+   "retrieved": "2026-11-17",
+   "sha256": "3b0920a4e56a0b3f5f214a6317d3c06cff6e541e5054024adc31c30acc50c04a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature absolute max (recommended -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.9,
+   "cond": "DDA (HSOIC) 8 pins, JESD 51-7 4-layer JEDEC board; for comparison only",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.3,
+   "cond": "DDA RthetaJC(top) 54 C/W; RthetaJC(bot) 4.3 C/W recorded here",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.6,
+   "cond": "DDA RthetaJB (psiJB 13.8)",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 3.8,
+   "max": 36,
+   "cond": "VIN to PGND 3.8 to 36 V; abs max 38 V",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "output current 0 to 3 A; high-side current limit 3.85/4.5/5.05 A, low-side 2.9/3.5/4.1 A (page 7)",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "max": 34.0,
+   "cond": "non-switching input current at VIN pin, VFB = 1.2 V, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 340.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "'A' version switching frequency",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "max": 160.0,
+   "cond": "high-side MOSFET on-resistance, DDA package, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 66.0,
+   "max": 110.0,
+   "cond": "low-side MOSFET on-resistance, DDA package, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "SW to PGND abs max is -0.3 V to VIN + 0.3 V (38 V for < 100 ns transients, page 6), not a single number, so V_sw_max_V is omitted. Feedback 1.0 V (0.985-1.015, page 7); adjustable output 1-24 V. Application (Table 9-2, page 20): 400 kHz, 3.3 V out: L = 6.8 uH, COUT 4 x 22 uF, CIN 10 uF + 220 nF, CBOOT 100 nF, CVCC 1 uF; 400 kHz 5 V: L = 8 uH; 400 kHz 12 V: L = 15 uH. A minimum of 10 uF ceramic input capacitance is required (page 23). Efficiency graphed only."
+ ]
+}

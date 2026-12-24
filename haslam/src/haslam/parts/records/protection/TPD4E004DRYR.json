@@ -1,0 +1,251 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4E004DRYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4E004DRYR: four-line 1.6 pF ESD protector with supply clamp; stand-off 5.5 V, clamping voltage not given, 1.6 pF.",
+ "family": "TI SLVS729C",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4e004.pdf",
+   "revision": "SLVS729C, February 2008, revised July 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "5388f4694815b497d26249fe2b0cb5ca9196840e0265fc83e60781fd611d19f0"
+  }
+ ],
+ "package": {
+  "name": "USON-6 (DRY0006A)",
+  "body_mm": [
+   1.45,
+   1.0,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.275,
+    -0.5,
+    0.35,
+    0.2
+   ],
+   [
+    2,
+    -0.3,
+    0.0,
+    0.3,
+    0.2
+   ],
+   [
+    3,
+    -0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    4,
+    0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    5,
+    0.3,
+    0.0,
+    0.3,
+    0.2
+   ],
+   [
+    6,
+    0.3,
+    -0.5,
+    0.3,
+    0.2
+   ]
+  ],
+  "loc": "example board layout DRY0006A: pads 0.3 x 0.2 mm (pin 1 0.35 mm), pitch 0.5, rows 0.6 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "VCC"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "3",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "6"
+   ],
+   [
+    "steering",
+    "3",
+    "2"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "3",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "6"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "5",
+    "6"
+   ],
+   [
+    "avalanche",
+    "6",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3",
+  "supply": "6"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "highest supply voltage; a line must stay between GND and VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 8.0,
+   "cond": "10 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.6,
+   "max": 2.0,
+   "cond": "VCC 5 V, line at VCC/2, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "half of VCC 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 414.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has a figure of capacitance against voltage that was not taken over."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

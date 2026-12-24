@@ -1,0 +1,1409 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LQH3NPN1R0MJRL",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % Murata LQH3NPN JR inductor, 3 x 3 x 1.2 mm, DCR 40 mΩ typ / 48 mΩ max, rated 2.25 A at 30 % inductance change and 2.78 A at 40 °C rise; SimSurfing curves and SPICE netlist.",
+ "family": "LQH3NPN_JR",
+ "variants": [
+  "SimSurfing lists the part as LQH3NPN1R0MJR; the characters after that are the packing code"
+ ],
+ "sources": [
+  {
+   "id": "list",
+   "kind": "web",
+   "url": "https://ds.murata.co.jp/simsurfing_data/data/powerinductor.zip",
+   "retrieved": "2026-12-22",
+   "sha256": "709fc636e7a3364e1396412bba80d18d2650600d0ab52a1c57b2d1fa80d995b2",
+   "revision": "SimSurfing power-inductor product list powerinductor.csv inside powerinductor.zip, as served 2026-12-22; row LQH3NPN1R0MJR"
+  },
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/JELF243A-0114_PDF_INDUCTOR",
+   "retrieved": "2026-12-22",
+   "sha256": "0094e4ba11bba3a46a62913eb3c47fffc7010448dc1d3a439c94383fe562b6b6",
+   "revision": "Murata reference specification JELF243A_0114Q-01 (10 pages)"
+  },
+  {
+   "id": "ss_lc20",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22l_current%22%2C%22parameter%22%3A%7B%22temperature%22%3A%2220%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "41b86771925b60a546cb86f683cf641e775c889bd781f83ce01f05568089ba29",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, L against DC current at 20 °C"
+  },
+  {
+   "id": "ss_lcm40",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22l_current%22%2C%22parameter%22%3A%7B%22temperature%22%3A%22-40%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "d371204e1579276a44ac634ef19d32d91f13fc1461a2e9fd009e39898486e9f4",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, L against DC current at -40 °C"
+  },
+  {
+   "id": "ss_lc105",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22l_current%22%2C%22parameter%22%3A%7B%22temperature%22%3A%22105%22%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "1e81e83f2f1ccc1e6ca0851b6b4c42f878c4e04a05134e3b98522933413b7efc",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, L against DC current at 105 °C"
+  },
+  {
+   "id": "ss_temprisepi",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22temp_rise_pi%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "356f70faed34b10602ee52370ab13e5f708205b831c44963e0a1581221c5b9cf",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, temperature rise against DC current"
+  },
+  {
+   "id": "ss_dcrtemp",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22dcr_temp%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "1dd51658f440de2044d039ff293c4001ad941d93006848292028704e973c211a",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, DCR against temperature"
+  },
+  {
+   "id": "ss_z",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22z%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "9198a0f24702b81e3239a4c9e461c75cbe5485416d9db389ce497eef563af58f",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, |Z| against frequency"
+  },
+  {
+   "id": "ss_l",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22l%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "740ee8c9ca179bb78101bf7c59196655afd7e5dc661d1ebd3e92e0a02bf748be",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, L against frequency"
+  },
+  {
+   "id": "ss_acrf",
+   "kind": "characterization",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?callback=nothing&ReqType=Characteristics&ReqChara=%5B%7B%22partnumber%22%3A%22LQH3NPN1R0MJR%22%2C%22chara_type%22%3A%22acr_f%22%2C%22parameter%22%3A%7B%7D%2C%22WorkInfo%22%3A%7B%22color%22%3A%22%23EA002A%22%2C%22graph_set_y_name%22%3A%22%22%7D%7D%5D&CallBack=&WorkInfo=0",
+   "retrieved": "2026-12-23",
+   "sha256": "afdc191167d268cd918af0cf19c704347807a2c3a45a6a495d9c506789f2afab",
+   "revision": "Murata SimSurfing characteristics service, LQH3NPN1R0MJR, AC resistance against frequency"
+  },
+  {
+   "id": "net",
+   "kind": "model",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH3NPN1R0MJR",
+   "retrieved": "2026-12-23",
+   "sha256": "444979e77097a74c741cdf5ba567484a7e39c68873c26e286585d3fa782718f6",
+   "revision": "Murata SPICE netlist for LQH3NPN1R0MJR, small signal, 0 A DC bias, range not stated"
+  }
+ ],
+ "package": {
+  "name": "LQH3NPN JR (3030 metric / 1212 inch)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.2
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.8,
+    2.7
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.8,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 7 land drawing: gap 1.4 mm, 3 mm overall, 2.7 mm across; body from the list, height is the maximum"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "cond": "1 MHz, 0 A DC; tolerance -20/+20 %",
+   "src": "list",
+   "loc": "columns inductance_uH, f_ind_test; p. 1 ratings table, row LQH3NPN1R0MJRL"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "1 MHz",
+   "src": "list",
+   "loc": "columns inductance_tol1, inductance_tol2; p. 1 ratings table, row LQH3NPN1R0MJRL"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000.0,
+   "cond": "",
+   "src": "list",
+   "loc": "column f_ind_test"
+  },
+  "dcr_mohm": {
+   "typ": 40.0,
+   "max": 48.0,
+   "cond": "DC, 25 °C",
+   "src": "list",
+   "loc": "columns dcr, dcr_max; p. 1 ratings table, row LQH3NPN1R0MJRL"
+  },
+  "irms_A": {
+   "max": 2.78,
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN1R0MJRL; list column rated_current_temp"
+  },
+  "irms_40K_rise_A": {
+   "max": 2.78,
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN1R0MJRL; list column rated_current_temp"
+  },
+  "isat_A": {
+   "max": 2.25,
+   "cond": "rated current based on inductance change: L within 30 % of its initial value",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN1R0MJRL; list column rated_current_sat"
+  },
+  "isat_30pct_A": {
+   "max": 2.25,
+   "cond": "rated current based on inductance change: L within 30 % of its initial value",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN1R0MJRL; list column rated_current_sat"
+  },
+  "temperature_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "product temperature including self-heating",
+   "src": "list",
+   "loc": "columns temperature_low, temperature_high"
+  },
+  "ambient_temperature_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "ambient, not including self-heating",
+   "src": "ds",
+   "loc": "section 3 Part Number and Rating"
+  },
+  "mass_g": {
+   "typ": 0.045,
+   "cond": "typical unit mass",
+   "src": "list",
+   "loc": "column weight_typ"
+  },
+  "inductance_zero_current_20C_uH": {
+   "typ": 1.0129,
+   "cond": "first point of the 20 °C curve (0 A)",
+   "src": "ss_lc20",
+   "loc": "L-Current 20degC, 0 mA",
+   "method": "vendor-data"
+  },
+  "isat_30pct_curve_A": {
+   "typ": 2.33,
+   "cond": "20 °C, 30 % below the 0 A value",
+   "src": "ss_lc20",
+   "loc": "interpolated in the L-Current data",
+   "method": "vendor-data"
+  },
+  "temperature_rise_at_irms_K": {
+   "typ": 31.8,
+   "cond": "at the 2.78 A rating",
+   "src": "ss_temprisepi",
+   "loc": "interpolated in the Temp. rise data",
+   "method": "vendor-data"
+  },
+  "srf_MHz": {
+   "typ": 143.0,
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 143.3",
+   "src": "ss_z",
+   "loc": "|Z| curve maximum",
+   "method": "vendor-data"
+  },
+  "impedance_peak_ohm": {
+   "typ": 1584.0,
+   "cond": "at 143.3 MHz, no DC bias",
+   "src": "ss_z",
+   "loc": "|Z| curve maximum",
+   "method": "vendor-data"
+  },
+  "inductance_1MHz_small_signal_uH": {
+   "typ": 1.002,
+   "cond": "1 MHz, no DC bias",
+   "src": "ss_l",
+   "loc": "L-f curve, log interpolation",
+   "method": "vendor-data"
+  },
+  "ac_resistance_500kHz_mohm": {
+   "typ": 95.57,
+   "cond": "small signal, no DC bias",
+   "src": "ss_acrf",
+   "loc": "ACR-f curve, log interpolation at 0.5 MHz",
+   "method": "vendor-data"
+  },
+  "srf_model_MHz": {
+   "typ": 115.6,
+   "cond": "|Z| maximum of the netlist",
+   "src": "net",
+   "loc": "nodal analysis of the netlist",
+   "method": "model"
+  },
+  "ac_resistance_500kHz_model_mohm": {
+   "typ": 137.7,
+   "cond": "real part of the netlist impedance at 500 kHz",
+   "src": "net",
+   "loc": "nodal analysis of the netlist",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.0129
+    ],
+    [
+     0.1,
+     1.0142
+    ],
+    [
+     0.2,
+     1.015
+    ],
+    [
+     0.3,
+     1.0155
+    ],
+    [
+     0.4,
+     1.0142
+    ],
+    [
+     0.5,
+     1.0119
+    ],
+    [
+     0.6,
+     1.0085
+    ],
+    [
+     0.7,
+     1.0038
+    ],
+    [
+     0.8,
+     0.99803
+    ],
+    [
+     0.9,
+     0.99095
+    ],
+    [
+     1.0,
+     0.98243
+    ],
+    [
+     1.1,
+     0.97361
+    ],
+    [
+     1.2,
+     0.96194
+    ],
+    [
+     1.3,
+     0.94957
+    ],
+    [
+     1.4,
+     0.93545
+    ],
+    [
+     1.5,
+     0.92006
+    ],
+    [
+     1.6,
+     0.90261
+    ],
+    [
+     1.7,
+     0.88367
+    ],
+    [
+     1.8,
+     0.86254
+    ],
+    [
+     1.9,
+     0.83921
+    ],
+    [
+     2.0,
+     0.8129
+    ],
+    [
+     2.1,
+     0.78459
+    ],
+    [
+     2.2,
+     0.75333
+    ],
+    [
+     2.3,
+     0.71973
+    ],
+    [
+     2.4,
+     0.6838
+    ],
+    [
+     2.5,
+     0.64794
+    ],
+    [
+     2.6,
+     0.61034
+    ],
+    [
+     2.7,
+     0.57313
+    ],
+    [
+     2.8,
+     0.53618
+    ]
+   ],
+   "cond": "20 °C, DC bias; measurement frequency not stated by the service",
+   "src": "ss_lc20",
+   "loc": "L-Current 20degC",
+   "method": "vendor-data",
+   "note": "Below the 0 A value 1.0129 µH by: 10 % at 1.55 A, 20 % at 2.01 A, 30 % at 2.33 A; 47.1 % at the last point (2.8 A)."
+  },
+  "inductance_vs_current_m40C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.94474
+    ],
+    [
+     0.1,
+     0.97426
+    ],
+    [
+     0.2,
+     0.97934
+    ],
+    [
+     0.3,
+     0.97925
+    ],
+    [
+     0.4,
+     0.97739
+    ],
+    [
+     0.5,
+     0.97414
+    ],
+    [
+     0.6,
+     0.9704
+    ],
+    [
+     0.7,
+     0.96563
+    ],
+    [
+     0.8,
+     0.96085
+    ],
+    [
+     0.9,
+     0.95547
+    ],
+    [
+     1.0,
+     0.94892
+    ],
+    [
+     1.1,
+     0.94203
+    ],
+    [
+     1.2,
+     0.929
+    ],
+    [
+     1.3,
+     0.91952
+    ],
+    [
+     1.4,
+     0.90945
+    ],
+    [
+     1.5,
+     0.89849
+    ],
+    [
+     1.6,
+     0.88635
+    ],
+    [
+     1.7,
+     0.87359
+    ],
+    [
+     1.8,
+     0.85939
+    ],
+    [
+     1.9,
+     0.8441
+    ],
+    [
+     2.0,
+     0.82723
+    ],
+    [
+     2.1,
+     0.80915
+    ],
+    [
+     2.2,
+     0.78921
+    ],
+    [
+     2.3,
+     0.76745
+    ],
+    [
+     2.4,
+     0.74393
+    ],
+    [
+     2.5,
+     0.71893
+    ],
+    [
+     2.6,
+     0.69187
+    ],
+    [
+     2.7,
+     0.66368
+    ],
+    [
+     2.8,
+     0.63372
+    ]
+   ],
+   "cond": "-40 °C, DC bias; measurement frequency not stated by the service",
+   "src": "ss_lcm40",
+   "loc": "L-Current -40degC",
+   "method": "vendor-data",
+   "note": "Below the 0 A value 0.94474 µH by: 10 % at 1.86 A, 20 % at 2.35 A, 30 % at 2.71 A; 32.9 % at the last point (2.8 A)."
+  },
+  "inductance_vs_current_105C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.1208
+    ],
+    [
+     0.1,
+     1.122
+    ],
+    [
+     0.2,
+     1.1238
+    ],
+    [
+     0.3,
+     1.1248
+    ],
+    [
+     0.4,
+     1.1238
+    ],
+    [
+     0.5,
+     1.1189
+    ],
+    [
+     0.6,
+     1.1102
+    ],
+    [
+     0.7,
+     1.0982
+    ],
+    [
+     0.8,
+     1.0839
+    ],
+    [
+     0.9,
+     1.0679
+    ],
+    [
+     1.0,
+     1.0496
+    ],
+    [
+     1.1,
+     1.0319
+    ],
+    [
+     1.2,
+     1.0088
+    ],
+    [
+     1.3,
+     0.98319
+    ],
+    [
+     1.4,
+     0.95354
+    ],
+    [
+     1.5,
+     0.92009
+    ],
+    [
+     1.6,
+     0.88175
+    ],
+    [
+     1.7,
+     0.8397
+    ],
+    [
+     1.8,
+     0.79309
+    ],
+    [
+     1.9,
+     0.74288
+    ],
+    [
+     2.0,
+     0.68917
+    ],
+    [
+     2.1,
+     0.63412
+    ],
+    [
+     2.2,
+     0.57852
+    ],
+    [
+     2.3,
+     0.52357
+    ],
+    [
+     2.4,
+     0.47071
+    ],
+    [
+     2.5,
+     0.42471
+    ],
+    [
+     2.6,
+     0.38142
+    ],
+    [
+     2.7,
+     0.0
+    ],
+    [
+     2.8,
+     0.0
+    ]
+   ],
+   "cond": "105 °C, DC bias; measurement frequency not stated by the service",
+   "src": "ss_lc105",
+   "loc": "L-Current 105degC",
+   "method": "vendor-data",
+   "note": "Below the 0 A value 1.1208 µH by: 10 % at 1.2 A, 20 % at 1.56 A, 30 % at 1.82 A; 100.0 % at the last point (2.8 A)."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3991,
+     0.1932
+    ],
+    [
+     0.7888,
+     1.956
+    ],
+    [
+     1.179,
+     5.244
+    ],
+    [
+     1.569,
+     9.691
+    ],
+    [
+     1.958,
+     15.27
+    ],
+    [
+     2.348,
+     22.2
+    ],
+    [
+     2.737,
+     30.68
+    ],
+    [
+     3.127,
+     41.18
+    ],
+    [
+     3.517,
+     53.11
+    ],
+    [
+     3.906,
+     66.98
+    ]
+   ],
+   "cond": "DC; board and ambient not stated by the service",
+   "src": "ss_temprisepi",
+   "loc": "Temp. rise curve",
+   "method": "vendor-data"
+  },
+  "dcr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "dcr_mohm",
+   "points": [
+    [
+     -40.0,
+     29.64
+    ],
+    [
+     25.0,
+     40.0
+    ],
+    [
+     125.0,
+     49.24
+    ]
+   ],
+   "cond": "DC",
+   "src": "ss_dcrtemp",
+   "loc": "DCR-Temp.",
+   "method": "vendor-data"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.1,
+     0.6456
+    ],
+    [
+     0.116723,
+     0.7524
+    ],
+    [
+     0.14345,
+     0.9232
+    ],
+    [
+     0.167439,
+     1.076
+    ],
+    [
+     0.205778,
+     1.32
+    ],
+    [
+     0.24019,
+     1.539
+    ],
+    [
+     0.280357,
+     1.794
+    ],
+    [
+     0.344552,
+     2.2
+    ],
+    [
+     0.402172,
+     2.564
+    ],
+    [
+     0.494258,
+     3.145
+    ],
+    [
+     0.576913,
+     3.664
+    ],
+    [
+     0.673391,
+     4.269
+    ],
+    [
+     0.82758,
+     5.23
+    ],
+    [
+     0.965977,
+     6.091
+    ],
+    [
+     1.12752,
+     7.091
+    ],
+    [
+     1.38569,
+     8.684
+    ],
+    [
+     1.61742,
+     10.11
+    ],
+    [
+     1.98777,
+     12.37
+    ],
+    [
+     2.32018,
+     14.4
+    ],
+    [
+     2.70819,
+     16.77
+    ],
+    [
+     3.32829,
+     20.57
+    ],
+    [
+     3.88488,
+     23.99
+    ],
+    [
+     4.77442,
+     29.49
+    ],
+    [
+     5.57285,
+     34.47
+    ],
+    [
+     6.5048,
+     40.25
+    ],
+    [
+     7.99423,
+     49.47
+    ],
+    [
+     9.33111,
+     57.72
+    ],
+    [
+     11.4677,
+     70.86
+    ],
+    [
+     13.3854,
+     82.58
+    ],
+    [
+     15.6239,
+     96.16
+    ],
+    [
+     19.2014,
+     117.7
+    ],
+    [
+     22.4124,
+     137.1
+    ],
+    [
+     26.1605,
+     159.9
+    ],
+    [
+     32.1505,
+     197.0
+    ],
+    [
+     37.5271,
+     231.6
+    ],
+    [
+     46.1198,
+     290.5
+    ],
+    [
+     53.8324,
+     348.5
+    ],
+    [
+     62.8349,
+     424.2
+    ],
+    [
+     77.2224,
+     571.3
+    ],
+    [
+     90.1364,
+     742.9
+    ],
+    [
+     110.775,
+     1124.0
+    ],
+    [
+     129.3,
+     1495.0
+    ],
+    [
+     150.923,
+     1489.0
+    ],
+    [
+     185.481,
+     984.3
+    ],
+    [
+     216.499,
+     710.2
+    ],
+    [
+     266.071,
+     489.9
+    ],
+    [
+     310.566,
+     384.9
+    ],
+    [
+     362.503,
+     308.7
+    ],
+    [
+     445.506,
+     234.2
+    ],
+    [
+     520.009,
+     191.9
+    ],
+    [
+     606.97,
+     157.5
+    ],
+    [
+     745.95,
+     120.9
+    ],
+    [
+     870.696,
+     98.75
+    ],
+    [
+     1070.06,
+     74.98
+    ],
+    [
+     1249.01,
+     61.32
+    ],
+    [
+     1457.88,
+     51.58
+    ],
+    [
+     1791.7,
+     46.48
+    ],
+    [
+     2091.33,
+     48.89
+    ],
+    [
+     2570.19,
+     53.44
+    ],
+    [
+     3000.0,
+     57.71
+    ]
+   ],
+   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "src": "ss_z",
+   "loc": "|Z| curve",
+   "method": "vendor-data"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     1.0254
+    ],
+    [
+     0.116723,
+     1.0243
+    ],
+    [
+     0.136243,
+     1.0232
+    ],
+    [
+     0.167439,
+     1.0217
+    ],
+    [
+     0.19544,
+     1.0207
+    ],
+    [
+     0.228123,
+     1.0194
+    ],
+    [
+     0.266273,
+     1.0182
+    ],
+    [
+     0.310802,
+     1.0169
+    ],
+    [
+     0.362777,
+     1.0153
+    ],
+    [
+     0.445844,
+     1.0133
+    ],
+    [
+     0.520403,
+     1.0115
+    ],
+    [
+     0.60743,
+     1.0097
+    ],
+    [
+     0.709011,
+     1.0077
+    ],
+    [
+     0.82758,
+     1.0053
+    ],
+    [
+     1.01707,
+     1.0021
+    ],
+    [
+     1.18716,
+     0.99966
+    ],
+    [
+     1.38569,
+     0.99692
+    ],
+    [
+     1.61742,
+     0.99401
+    ],
+    [
+     1.8879,
+     0.99118
+    ],
+    [
+     2.20362,
+     0.98848
+    ],
+    [
+     2.70819,
+     0.98534
+    ],
+    [
+     3.16108,
+     0.98362
+    ],
+    [
+     3.68971,
+     0.98256
+    ],
+    [
+     4.30675,
+     0.98229
+    ],
+    [
+     5.02697,
+     0.98278
+    ],
+    [
+     6.17801,
+     0.98379
+    ],
+    [
+     7.21116,
+     0.98361
+    ],
+    [
+     8.41709,
+     0.98289
+    ],
+    [
+     9.82469,
+     0.98178
+    ],
+    [
+     11.4677,
+     0.97999
+    ],
+    [
+     13.3854,
+     0.97729
+    ],
+    [
+     16.4503,
+     0.97203
+    ],
+    [
+     19.2014,
+     0.96743
+    ],
+    [
+     22.4124,
+     0.96291
+    ],
+    [
+     26.1605,
+     0.95932
+    ],
+    [
+     30.5353,
+     0.95762
+    ],
+    [
+     37.5271,
+     0.96004
+    ],
+    [
+     43.8028,
+     0.96738
+    ],
+    [
+     51.1279,
+     0.98125
+    ],
+    [
+     59.6781,
+     1.0043
+    ],
+    [
+     69.6582,
+     1.0392
+    ],
+    [
+     81.3072,
+     1.0872
+    ],
+    [
+     99.9243,
+     1.1366
+    ],
+    [
+     116.635,
+     0.96754
+    ],
+    [
+     136.14,
+     0.1214
+    ]
+   ],
+   "cond": "no DC bias, small signal; at most 45 log-spaced of 141 vendor points",
+   "src": "ss_l",
+   "loc": "L-f curve",
+   "method": "vendor-data"
+  },
+  "ac_resistance_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "resistance_mohm",
+   "points": [
+    [
+     100.0,
+     41.68
+    ],
+    [
+     116.723,
+     42.81
+    ],
+    [
+     129.398,
+     44.88
+    ],
+    [
+     143.45,
+     45.62
+    ],
+    [
+     167.439,
+     48.56
+    ],
+    [
+     185.621,
+     50.61
+    ],
+    [
+     216.663,
+     54.2
+    ],
+    [
+     240.19,
+     57.0
+    ],
+    [
+     280.357,
+     62.5
+    ],
+    [
+     310.802,
+     66.47
+    ],
+    [
+     362.777,
+     73.95
+    ],
+    [
+     402.172,
+     80.24
+    ],
+    [
+     469.427,
+     90.52
+    ],
+    [
+     520.403,
+     99.32
+    ],
+    [
+     607.43,
+     114.2
+    ],
+    [
+     673.391,
+     125.2
+    ],
+    [
+     786.003,
+     145.8
+    ],
+    [
+     871.356,
+     161.8
+    ],
+    [
+     1017.07,
+     190.5
+    ],
+    [
+     1127.52,
+     215.0
+    ],
+    [
+     1316.07,
+     253.0
+    ],
+    [
+     1458.99,
+     282.1
+    ],
+    [
+     1702.98,
+     330.8
+    ],
+    [
+     1887.9,
+     366.8
+    ],
+    [
+     2203.62,
+     425.3
+    ],
+    [
+     2442.91,
+     471.9
+    ],
+    [
+     2851.44,
+     549.6
+    ],
+    [
+     3161.08,
+     611.0
+    ],
+    [
+     3689.71,
+     722.9
+    ],
+    [
+     4090.38,
+     816.8
+    ],
+    [
+     4774.42,
+     1017.0
+    ],
+    [
+     5292.88,
+     1263.0
+    ],
+    [
+     6178.01,
+     1703.0
+    ],
+    [
+     6848.88,
+     2112.0
+    ],
+    [
+     7994.23,
+     2919.0
+    ],
+    [
+     8862.33,
+     3601.0
+    ],
+    [
+     10344.4,
+     4893.0
+    ],
+    [
+     11467.7,
+     5976.0
+    ],
+    [
+     13385.4,
+     8025.0
+    ],
+    [
+     14839.0,
+     9724.0
+    ],
+    [
+     17320.5,
+     12870.0
+    ],
+    [
+     19201.4,
+     15430.0
+    ],
+    [
+     22412.4,
+     20160.0
+    ],
+    [
+     26160.5,
+     26250.0
+    ],
+    [
+     29001.2,
+     31300.0
+    ]
+   ],
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 111 vendor points",
+   "src": "ss_acrf",
+   "loc": "ACR-f",
+   "method": "vendor-data"
+  }
+ },
+ "loss_model": {
+  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
+  "coefficients": {
+   "k": 0.0134,
+   "a": 1.4875,
+   "b": 2
+  },
+  "valid": "switching frequency 0.2-1.2 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",
+  "method": "fit",
+  "src": "ss_acrf",
+  "loc": "ACR-f data 0.1-29 MHz; P = sum over the harmonics inside the data of (A_n^2/2)*(ACR(n f) - 0.04 ohm), A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)), ACR interpolated log-log; least squares on ln P at 31 log-spaced frequencies",
+  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 7.6 %, rms 3.3 %. Summed values at 1 A pp, D = 0.5: 1.14 mW at 200 kHz, 4.95 mW at 500 kHz, 13 mW at 1000 kHz. At D = 0.25 the sum is 1.18 times the D = 0.5 value at 490 kHz."
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH3NPN1R0MJR",
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 9.473e-07; L2 1-2 1e-07; L3 2-3 1e-07; R1 port1-1 1210.71; R2 1-2 0.094; R3 2-3 24.2726; R4 3-port2 0.04; CP port1-2 1.9908e-12. Evaluated: L(100 kHz) 1.116 µH, |Z| peak 1232 ohm at 115.6 MHz, Re Z(500 kHz) 137.7 mΩ (measured 95.57). Against the measured |Z| up to half the resonance the largest difference is +21 %."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; loss_model comes from small-signal AC resistance and leaves out the rise with ripple amplitude and DC bias."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "ac_resistance_500kHz_mohm",
+    "ac_resistance_500kHz_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 95.57 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 137.7 (real part of the netlist impedance at 500 kHz)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 143 (|Z| maximum, no DC bias; list column SRF(MHz) 143.3; |Z| curve maximum), the maker's model typ 115.6 (|Z| maximum of the netlist)."
+  }
+ ],
+ "notes": [
+  "SimSurfing curves are typical vendor measurements, not limits."
+ ]
+}

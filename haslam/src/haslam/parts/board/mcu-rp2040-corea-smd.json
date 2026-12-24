@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RP2040",
+ "manufacturer": "Raspberry Pi",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)RP2040",
+ "library": "rp2040.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "revision": "build-date 2025-02-20, build-version 3184e62-clean",
+   "retrieved": "2026-11-17",
+   "sha256": "be56fbb75ba0ae9e26558a73c93ac3e75c2ad4e6878d3b6703de2a76d886ea8c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "No junction maximum stated; this is the operating case temperature TC, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 616, Table 624 Thermal Performance"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "QFN 56",
+   "src": "ds",
+   "loc": "p. 609, Table 611"
+  },
+  "theta_jc_K_W": {
+   "typ": 19.01,
+   "cond": "QFN 56",
+   "src": "ds",
+   "loc": "p. 609, Table 611"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.03,
+   "cond": "RthetaJB (thetaJB column), QFN 56; psiJB is 29.20",
+   "src": "ds",
+   "loc": "p. 609, Table 611 Thermal data for the RP2040 QFN 56 package"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.3,
+   "cond": "IOVDD nominal 1.8 to 3.3 V (absolute max 3.63 V); DVDD core nominal 1.1 V (on-chip regulator from IOVDD)",
+   "src": "ds",
+   "loc": "p. 12, Pin descriptions; Table 622 (p.615)"
+  },
+  "supply_A": {
+   "typ": 0.0357,
+   "cond": "Derived: 'Popcorn' media-player demo at 48 MHz, DVDD 10.9 mA + IOVDD 24.8 mA (typical average)",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  },
+  "supply_max_A": {
+   "max": 0.0521,
+   "cond": "Derived: 'Popcorn' demo, max average DVDD 16.6 mA + IOVDD 35.5 mA, worst-case device, temperature extremes, max voltage",
+   "src": "ds",
+   "loc": "p. 624, Table 637 Power Consumption"
+  }
+ },
+ "notes": [
+  "Page numbers are PDF pages (the printed numbers are one lower). DVDD is normally fed from IOVDD by the on-chip regulator, so the summed value approximates the 3.3 V rail current. Sleep: 0.39 mA typ DVDD; dormant 0.18 mA typ (p.624-625). The board symbol 'CoreA' is a keyboard core library part; assumed to be an RP2040 MCU."
+ ]
+}

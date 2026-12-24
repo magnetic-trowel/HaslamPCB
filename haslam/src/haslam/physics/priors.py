@@ -130,7 +130,7 @@ def budget_v_abs(excite):
     """The V_abs the placer's and the critical router's hot-loop allocation uses. A rating the commander's facts
     state (facts parts.<ref>.v_sw_max_V or cells.<id>.v_sw_max_V; haslam.intent.facts.apply writes it as excite
     V_abs with V_abs_source 'intent') always: a stated fact reaches every consumer. A rating from the part
-    table (structure excite V_abs, from parts.json) only under CR.shared_overshoot() (HASLAM_SHARED_OVERSHOOT=1;
+    table (structure excite V_abs, from haslam.parts.board) only under CR.shared_overshoot() (HASLAM_SHARED_OVERSHOOT=1;
     its A/B, components-overshoot-ab, kept it off: the known rating loosened 11 boards' loops 1.4x with no gain
     elsewhere); else None (the 1.25 V_in ladder prior). Hazards always use the known rating."""
     ex = excite or {}
@@ -183,7 +183,7 @@ def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, d
         L_max = sigma^2 / (2 C ln(1/a')),  a' = a exp(pi/(2Q)),
     with a = (derate V_abs - V_in) / V_in: the switch node's peak at most 0.85 of the switch's
     absolute maximum (haslam.physics.criteria, the evaluators' criterion too). V_abs is the switch's
-    rating when the brief has it (structure excite V_abs, from haslam/src/haslam/excite/parts.json), else
+    rating when the brief has it (structure excite V_abs, from haslam/src/haslam/parts/board), else
     the next standard rating at or above 1.25 V_in; V_in is the bus's nominal voltage (a +10 %
     input tolerance is not added: the rating prior already sits one or two ladder steps above it).
     Example: 12 V (a 16 V rating), 120 pF, 1.5 ns -> 0.78 nH. The research case
@@ -236,7 +236,7 @@ V_IN_UNKNOWN = Belief(24.0, 'V', 'unnamed converter input: high prior, above 90 
 
 def cell_v_in(excite, named_v=None):
     """Input voltage a commutation cell is priced at: the brief's (excite V), else the rail's named
-    voltage, else V_IN_UNKNOWN. When only the switch's rating is known (excite V_abs, parts.json), the
+    voltage, else V_IN_UNKNOWN. When only the switch's rating is known (excite V_abs, haslam.parts.board), the
     prior is capped at V_abs / RATING_MARGIN: a part is not run above its rating, and E5 rates parts one
     step above 1.25 x their bus. Without the cap a 20 V converter on an unnamed rail was priced at 24 V,
     past its own rating, so its loop budget hit the floor and the place report called any loop over

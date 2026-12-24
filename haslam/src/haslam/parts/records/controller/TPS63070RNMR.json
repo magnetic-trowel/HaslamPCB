@@ -1,0 +1,825 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63070RNMR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63070: 2-16 V input, 2.5-9 V output 4-switch synchronous buck-boost, 3.6 A average input current limit, 2.4 MHz clock (halved at VIN > 9 V with VOUT < 2.2 V) with sync, average current mode with internal compensation, precise 0.8 V enable, PG, VSEL/FB2 output-voltage scaling, negative current limit for forced PWM. VQFN-HR RNM 15 pins 2.5 x 3 mm.",
+ "family": "TPS6307x: TPS63070 (adjustable), TPS630701 (fixed 5 V), TPS630702 (adjustable with output discharge)",
+ "variants": [
+  {
+   "mpn": "TPS63070RNMR",
+   "note": "3000 reel; JLC C109322"
+  },
+  {
+   "mpn": "TPS63070RNMT",
+   "note": "250 reel; JLC C964639 (271 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS630701RNMR",
+   "note": "fixed 5 V, FB to VOUT; JLC C2876599 (4507 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS630702RNMR",
+   "note": "adjustable, output discharge 200 ohm; JLC C2071354 (285 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+   "revision": "SLVSC58B - JUNE 2016 - REVISED MARCH 2019 (RNM0015A drawing 4222000/B 03/2020)",
+   "retrieved": "2026-12-18",
+   "sha256": "a88ef66f3493156ff6e7da0849de0e0e1068647f2553d08c1844d4a90c5c65ef"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS63070",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "600bdd9d2b5645160319d554f42fd9d701847c675b809e3b1d13c2ce3ff72560"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBP8",
+   "revision": "TPS63070 Unencrypted PSpice Transient Model Package (Rev. A) per product page; TPS63070_TRANS.LIB Final 1.00 dated 22JULY2016 (WEBENCH), cites SLVSC58 June 2016 and EVM TPS63070EVM-693 (SLVUAO5)",
+   "retrieved": "2026-12-18",
+   "sha256": "235d1a8efd991f8340dafd2e5b7f2d72280a1e1ab129fcc26b6cabf6a0e1cb5f",
+   "note": "sha256 of the zip; inner TPS63070_TRANS.LIB sha256 251545a36d3a9d9295eb00a061f622ef492035feacaaef2a61bf33f606caddb8; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C109322",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "RNM0015A (VQFN-HR 15 pins, 2.5 x 3.0 mm, 1 mm max)",
+  "body_mm": [
+   3.0,
+   2.5,
+   1.0
+  ],
+  "pins": {
+   "1": "PS/SYNC",
+   "2": "PG",
+   "3": "VAUX",
+   "4": "GND",
+   "5": "FB",
+   "6": "FB2",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "L2",
+   "10": "PGND",
+   "11": "L1",
+   "12": "VIN",
+   "13": "VIN",
+   "14": "EN",
+   "15": "VSEL"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.15,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -1.15,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -1.15,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    -1.15,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    -0.725,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    6,
+    -0.225,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    7,
+    0.525,
+    1.4,
+    0.75,
+    0.6
+   ],
+   [
+    8,
+    0.525,
+    1.4,
+    0.75,
+    0.6
+   ],
+   [
+    9,
+    0.775,
+    0.5,
+    1.35,
+    0.25
+   ],
+   [
+    10,
+    0.6,
+    0.0,
+    1.7,
+    0.25
+   ],
+   [
+    11,
+    0.775,
+    -0.5,
+    1.35,
+    0.25
+   ],
+   [
+    12,
+    0.525,
+    -1.4,
+    0.75,
+    0.6
+   ],
+   [
+    13,
+    0.525,
+    -1.4,
+    0.75,
+    0.6
+   ],
+   [
+    14,
+    -0.225,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    15,
+    -0.725,
+    -1.4,
+    0.25,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "RNM0015A Example Board Layout (4222000/B 03/2020), p. 40, read from the vector drawing (20X = 56.69 pt/mm, checked on the 0.5 pitch), coordinates from the PKG centre lines: pins 1-6, 14, 15 non-solder-mask-defined metal 0.6 x 0.25 / 0.25 x 0.6 ((1.15), 2X (0.725), (0.6) offsets); pins 7-13 solder-mask-defined, listed size is the mask opening (metal under mask 0.05 larger per side): 9 and 11 1.35 x 0.25 at y +/-0.5, 10 1.7 x 0.25, pins 7+8 (VOUT) and 12+13 (VIN) share one 0.75 x 0.6 opening each over an L-shaped metal land, listed once per pin. Top view, x right, y down, pin 1 upper left. Pin Functions p. 4. Body 2.4-2.6 x 2.9-3.1, 1.0 max (p. 39)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 16,
+   "cond": "once started, VOUT >= 3.0 V; VIN 2-16 V, Tj -40 to 125 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, SUPPLY"
+  },
+  "vin_startup_V": {
+   "min": 3.0,
+   "max": 16,
+   "cond": "input voltage for start-up, VOUT < 3.0 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "VIN, PS/SYNC, EN, VSEL, L1 (L2, PG, VOUT, FB: 12 V; VAUX 7 V; FB2 3 V)",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "l1_transient_V": {
+   "min": -3,
+   "max": 25,
+   "cond": "L1, t < 10 ns while switching (L2: -3 to 15 V)",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 9,
+   "cond": "TPS63070/TPS630702",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, OUTPUT (also 7.3)"
+  },
+  "output_current_A": {
+   "typ": 2,
+   "cond": "VIN >= 4.5 V or VOUT >= 4.5 V, and VOUT/VIN <= 1",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IOUT"
+  },
+  "quiescent_uA": {
+   "typ": 54,
+   "max": 103,
+   "cond": "into VIN; IOUT 0, VEN = VIN = 6 V, PFM, VOUT 5 V, Tj -40 to 85 C (max 133 uA to 125 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 5,
+   "max": 9,
+   "cond": "into VOUT; same, Tj -40 to 85 C (max 17 uA to 125 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 2,
+   "max": 12,
+   "cond": "VEN 0 V, VIN 5 V, Tj -40 to 85 C (26 uA max over full VIN)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISD"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.85,
+   "max": 1.95,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VUVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 525,
+   "typ": 850,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VUVLO,TH"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, TSD"
+  },
+  "en_rising_V": {
+   "min": 0.77,
+   "typ": 0.8,
+   "max": 0.83,
+   "cond": "EN and PS/SYNC (PWM/PFM change), rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTHR"
+  },
+  "en_falling_V": {
+   "min": 0.67,
+   "typ": 0.7,
+   "max": 0.73,
+   "cond": "EN and PS/SYNC, falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTHF"
+  },
+  "sync_low_V": {
+   "max": 0.3,
+   "cond": "VSEL low; PS/SYNC low for synchronization",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIL"
+  },
+  "sync_high_V": {
+   "min": 1.1,
+   "cond": "VSEL high; PS/SYNC high for synchronization",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VIH"
+  },
+  "pg_low_V": {
+   "max": 0.4,
+   "cond": "IPG -1 mA",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VOL"
+  },
+  "pg_rising_pct": {
+   "min": 94.5,
+   "typ": 96,
+   "max": 98.5,
+   "cond": "power good threshold, rising VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTH_PG"
+  },
+  "pg_falling_pct": {
+   "min": 90,
+   "typ": 92,
+   "max": 94.5,
+   "cond": "power good threshold, falling VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTH_PG"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "FB, PS/SYNC = GND (PWM): 800 mV with -1/+1 % accuracy",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VFB and VFB accuracy",
+   "method": "computed",
+   "note": "min/max computed from the published -1/+1 % PWM accuracy; PFM: -1/+3 % (VIN >= 3 V)"
+  },
+  "fb_leakage_nA": {
+   "max": 100,
+   "cond": "adjustable, VFB 0.8 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2100,
+   "typ": 2400,
+   "max": 2700,
+   "cond": "VIN 2-16 V, Tj -40 to 125 C, typ at 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, fSW"
+  },
+  "sync_kHz": {
+   "min": 2100,
+   "max": 2800,
+   "cond": "synchronization range",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.05,
+   "typ": 3.6,
+   "max": 4.15,
+   "cond": "VIN 5.0 V, VOUT 6.5 V, Tj 0 to 125 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IIN,max",
+   "type": "average input",
+   "note": "Average positive INPUT current limit (not inductor or switch peak); reduced to typically 1 A while VOUT is below the PG threshold during start-up. Negative (reverse) limit 1.1 typ / 1.8 max A."
+  },
+  "current_limit_negative_A": {
+   "typ": 1.1,
+   "max": 1.8,
+   "cond": "VIN 5.0 V, VOUT 6.5 V, Tj 0 to 125 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IIN,max negative"
+  },
+  "switch_buck_high_side_mohm": {
+   "typ": 50,
+   "max": 80,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)-BUCK"
+  },
+  "switch_buck_low_side_mohm": {
+   "typ": 100,
+   "max": 160,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)-BUCK"
+  },
+  "switch_boost_high_side_mohm": {
+   "typ": 40,
+   "max": 70,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)-BOOST"
+  },
+  "switch_boost_low_side_mohm": {
+   "typ": 80,
+   "max": 125,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)-BOOST"
+  },
+  "fb2_ohm": {
+   "typ": 25,
+   "max": 100,
+   "cond": "FB2 to GND with VSEL high",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)-FB2"
+  },
+  "line_regulation_pct_V": {
+   "typ": 0.07,
+   "cond": "power save disabled",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "load_regulation_pct_A": {
+   "typ": 0.2,
+   "cond": "power save disabled",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "vaux_max_V": {
+   "max": 7,
+   "cond": "VAUX = VIN - 0.3 (VIN >= VOUT, VIN < 6 V) or VOUT - 0.3 (VIN < VOUT); must not be loaded",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VAUX"
+  },
+  "output_discharge_ohm": {
+   "typ": 200,
+   "cond": "TPS630702 only, VIN 5 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ROD"
+  },
+  "startup_delay_us": {
+   "typ": 70,
+   "cond": "EN = VIH to start of switching",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, tdelay"
+  },
+  "soft_start_us": {
+   "typ": 400,
+   "cond": "5-95 % of VOUT, buck: VIN 7.2 V, VOUT 3.3 V, 500 mA (boost: VIN 3 V, 3.3 V, 250 mA: 850 us)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, tSS"
+  },
+  "soft_start_current_A": {
+   "typ": 1,
+   "cond": "input current limit while VOUT is below the PG threshold",
+   "src": "ds",
+   "loc": "8.4.4; 8.5.2",
+   "method": "text"
+  },
+  "pfm_threshold_mA": {
+   "typ": 650,
+   "cond": "inductor current below which power-save mode is used (PS/SYNC high)",
+   "src": "ds",
+   "loc": "8.5.1",
+   "method": "text"
+  },
+  "pfm_positioning_pct": {
+   "typ": 1,
+   "cond": "VOUT above nominal in PFM",
+   "src": "ds",
+   "loc": "8.5.1",
+   "method": "text"
+  },
+  "duty_min_buck_pct": {
+   "min": 30,
+   "cond": "buck mode over recommended conditions (20 % with Cout,eff >= 40 uF and L,eff 0.7-1.8 uH)",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "on_time_min_ns": {
+   "typ": 125,
+   "cond": "minimum buck duty 30 % x typical period 1/2.4 MHz = 125 ns (20 % case: 83 ns); computed",
+   "src": "ds",
+   "loc": "7.3; 7.5 fSW",
+   "method": "computed",
+   "note": "not a published minimum on-time; frequency halves at VIN > 9 V with VOUT < 2.2 V to respect it"
+  },
+  "inductor_uH": {
+   "min": 0.7,
+   "typ": 1.5,
+   "max": 2.8,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "cout_uF": {
+   "min": 15,
+   "typ": 47,
+   "max": 470,
+   "cond": "total capacitance on VOUT (for 1.5 uH); effective C (uF) at least 10 x effective L (uH)",
+   "src": "ds",
+   "loc": "7.3; 9.2.2"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "operating junction temperature (-40 to 125 C)",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 63,
+   "cond": "VQFN 13 pins (table heading)",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "switch_model_mohm": {
+   "min": 40,
+   "max": 90,
+   "cond": "model VSWITCH Ron 50 / 90 / 40 / 70 mohm for the four drivers (buck HS 50, boost HS 40 by matching the EC)",
+   "src": "model",
+   "loc": "SLVMBP8 TPS63070_TRANS.LIB, DRIVER_U3_S2..S5",
+   "method": "model"
+  },
+  "ea_gm_model_uS_V": {
+   "typ": 10,
+   "cond": "voltage EA current = LIMIT(V(VOUT) x 10 uS x (0.8 V - FB), +/-2 uA) into 500 kohm + 190 pF",
+   "src": "model",
+   "loc": "SLVMBP8 TPS63070_TRANS.LIB, G_ABM3I1, R_RZV, C_CCV",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "switch_buck_high_side_vs_vin": {
+   "x": "vin_V",
+   "y": "switch_buck_high_side_mohm",
+   "points": [
+    [
+     2.49,
+     46.66
+    ],
+    [
+     2.99,
+     46.48
+    ],
+    [
+     3.59,
+     46.52
+    ],
+    [
+     4.99,
+     48.67
+    ],
+    [
+     5.99,
+     51.71
+    ],
+    [
+     6.99,
+     52.08
+    ],
+    [
+     8.99,
+     52.62
+    ],
+    [
+     11.99,
+     51.57
+    ],
+    [
+     15.99,
+     52.17
+    ]
+   ],
+   "cond": "VOUT 5 V, I 1 A, 30 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 8",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG) mapped through the axis tick labels; about +/-0.5 mohm"
+  },
+  "switch_boost_high_side_vs_vin": {
+   "x": "vin_V",
+   "y": "switch_boost_high_side_mohm",
+   "points": [
+    [
+     2.5,
+     41.52
+    ],
+    [
+     3.0,
+     41.51
+    ],
+    [
+     3.6,
+     41.5
+    ],
+    [
+     5.0,
+     41.48
+    ],
+    [
+     6.0,
+     41.51
+    ],
+    [
+     7.0,
+     38.82
+    ],
+    [
+     9.0,
+     36.26
+    ],
+    [
+     12.0,
+     36.11
+    ],
+    [
+     15.99,
+     36.1
+    ]
+   ],
+   "cond": "VOUT 5 V, I 1 A, 30 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 8",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG) mapped through the axis tick labels; about +/-0.5 mohm"
+  },
+  "switch_boost_low_side_vs_vin": {
+   "x": "vin_V",
+   "y": "switch_boost_low_side_mohm",
+   "points": [
+    [
+     2.5,
+     78.0
+    ],
+    [
+     3.0,
+     77.98
+    ],
+    [
+     3.6,
+     78.0
+    ],
+    [
+     5.0,
+     78.1
+    ],
+    [
+     6.0,
+     78.04
+    ],
+    [
+     7.0,
+     77.71
+    ],
+    [
+     9.0,
+     77.69
+    ],
+    [
+     12.0,
+     77.66
+    ],
+    [
+     16.0,
+     77.69
+    ]
+   ],
+   "cond": "VOUT 5 V, I 1 A, 30 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 8",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG) mapped through the axis tick labels; about +/-0.5 mohm"
+  },
+  "switch_buck_low_side_vs_vin": {
+   "x": "vin_V",
+   "y": "switch_buck_low_side_mohm",
+   "points": [
+    [
+     2.5,
+     100.68
+    ],
+    [
+     3.0,
+     100.7
+    ],
+    [
+     3.6,
+     100.7
+    ],
+    [
+     5.0,
+     100.82
+    ],
+    [
+     6.0,
+     100.74
+    ],
+    [
+     7.0,
+     100.31
+    ],
+    [
+     9.0,
+     100.27
+    ],
+    [
+     12.0,
+     100.24
+    ],
+    [
+     16.0,
+     100.27
+    ]
+   ],
+   "cond": "VOUT 5 V, I 1 A, 30 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 8",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG) mapped through the axis tick labels; about +/-0.5 mohm"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 2.4 MHz (2.1-2.7 MHz), synchronizable 2.1-2.8 MHz on PS/SYNC; halved for VIN > 9 V with VOUT < 2.2 V",
+   "src": "ds",
+   "loc": "7.5 fSW; 8.4.1; 8.4.6",
+   "check": "Model clock PULSE period 416 ns (2.40 MHz) and a second source at 832 ns for the halved frequency."
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT/0.8 V - 1); R2 <= 400 kohm (at least 2 uA divider current); with VSEL: R3 = V_o1*R1*R2^2/((V_o2 - V_o1)*(R1*R2 + R2^2)) for V_o2 > V_o1, resistors 50-500 kohm",
+   "src": "ds",
+   "loc": "9.2.2.1 Equation 6; 8.4.7 Equation 1",
+   "check": "R2 100 kohm, VOUT 5 V: R1 = 525 kohm (computed). VSEL: R1 525 k, R2 100 k, V_o1 5 V, V_o2 6 V: R3 = 5*525e3*1e10/(1*(5.25e10 + 1e10)) = 420 kohm, check 0.8*(1 + 525/(100 || 420)) = 6.0 V (computed)."
+  },
+  "max_output_current": {
+   "expr": "Boost: D = (V_OUT - V_IN)/V_OUT, I_OUT = eta*I_IN*(1 - D); buck: D = V_OUT/V_IN, I_OUT = eta*I_IN/D; I_IN = minimum average input current limit, eta about 0.9",
+   "src": "ds",
+   "loc": "8.5.2 Equations 2-5",
+   "check": "VIN 3 V, VOUT 5 V, I_IN 3.05 A, eta 0.9: D 0.4, I_OUT 1.65 A (computed)."
+  },
+  "inductor_peak_current": {
+   "expr": "I_PEAK = I_OUT/(eta*(1 - D)) + V_IN*D/(2*f*L) (boost, minimum VIN); f_RHPZ = (1 - D)^2*V_OUT/(2*pi*I_OUT*L), keep > 400 kHz",
+   "src": "ds",
+   "loc": "9.2.2.2 Equations 7-9",
+   "check": "VIN 3 V, VOUT 5 V, IOUT 1.5 A, L 1.5 uH, eta 0.9: D 0.4, I_PEAK 2.78 + 0.17 = 2.94 A; f_RHPZ 127 kHz < 400 kHz, so more COUT is needed (computed)."
+  },
+  "soft_start": {
+   "expr": "Input current limited to about 1 A until VOUT passes the PG threshold (96 %); then full limit; soft-start time follows from that limit, load, COUT and VIN/VOUT",
+   "src": "ds",
+   "loc": "8.4.4; 7.5 tSS",
+   "check": "Model: ILIMIT = 1 A before PG, 3.6 A after."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLVMBP8",
+   "note": "Unencrypted PSpice transient model Final 1.00 (2016, WEBENCH), TI as-is disclaimer, not committed. Average current mode: voltage EA LIMIT(VOUT x 10 uS x (0.8 - FB), +/-2 uA) into 500 kohm + 190 pF; current EA with 400 kohm + 20 pF; switch Ron 50/90/40/70 mohm; clock 416 ns (832 ns halved); input current limit 1 A before PG, 3.6 A after; PG at 96 % (32 mV hysteresis on FB); PFM upper threshold FB 812 mV; UVLO 2.7 V rising / 1.85 V falling; EN 0.8 V / 0.7 V; VOUT OVP 10.5 V; VIN above 16.5 V pulls FB; no temperature model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns.datasheet",
+   "reason": "No minimum on-time published; computed from the 30 % minimum buck duty and the typical clock."
+  },
+  {
+   "key": "error_amp",
+   "reason": "Internal compensation; gm and output resistance not published (model values only)."
+  },
+  {
+   "key": "theta_ja.package",
+   "reason": "Thermal table is headed VQFN 13 pins although the package has 15."
+  }
+ ],
+ "notes": [
+  "Current limit is an average INPUT current limit (3.05/3.6/4.15 A at VIN 5 V, VOUT 6.5 V), not a switch or inductor limit; output current depends on VIN/VOUT (Equations 2-5).",
+  "Effective output capacitance (uF) must be at least 10 x effective inductance (uH) for stability (internal compensation).",
+  "Use a 1 kohm-1 Mohm series resistor if EN or PS/SYNC is tied to VIN.",
+  "Rds(on) curves (Figures 1-4, 30 C): buck HS 47-52, boost HS 41.5 to 36 above VIN 7 V, boost LS 78, buck LS 101 mohm, close to the EC typicals."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C109322",
+   "library": "extended",
+   "count": 10941,
+   "url": "https://jlcpcb.com/partdetail/C109322",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

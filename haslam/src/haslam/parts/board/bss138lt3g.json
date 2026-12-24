@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSS138LT3G",
+ "manufacturer": "onsemi",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^BSS138L?T[13]G?",
+ "library": "bss138lt3g.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.components.ru/media/PDF/3584508.pdf",
+   "revision": "March 2019 - Rev. 12 (onsemi publication BSS138LT1/D; distributor copy)",
+   "retrieved": "2026-11-17",
+   "sha256": "d4c4fb84950433254678d72441f603b60e951055bff86c4dbb4e3e03e4ff4752"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating and storage temperature range -55 to 150 C",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 556,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "rds_on_mohm": {
+   "max": 3500.0,
+   "cond": "VGS = 5.0 V, ID = 200 mA (VGS = 2.75 V: typ 5.6, max 10)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 50,
+   "cond": "VDSS",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "id_A": {
+   "max": 0.2,
+   "cond": "continuous at TA = 25 C (pulsed 0.8 A, tp <= 10 ms)",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "coss_pF": {
+   "typ": 12.0,
+   "max": 25.0,
+   "cond": "VDS = 25 V, VGS = 0, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: onsemi's own BSS138L/BVSS138L datasheet (Rev. 12) from a distributor copy (components.ru). BSS138LT3G is the 10,000-piece reel option of the same die as BSS138LT1G. Gate charge Q_g is not tabulated in this datasheet (only capacitances), so it is left out."
+ ]
+}

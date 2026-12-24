@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L78M12CDT-TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "L78M12CDT-TR: 500 mA bipolar regulator with 2 V dropout, 12 V fixed output, DPAK.",
+ "family": "L78M",
+ "variants": [
+  {
+   "mpn": "L78M05CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M05CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M06CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M08CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M08CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M09CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M09CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M12CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M12CDT-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L78M15CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M15CDT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M24CV",
+   "note": "own record"
+  },
+  {
+   "mpn": "L78M24CDT-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/l78m.pdf",
+   "revision": "DS0425 - Rev 24",
+   "retrieved": "2026-12-23",
+   "sha256": "aab13a77a9bc7601cf49028e6bcb8de15bc823fd2bef807b2df18a4cbf254ebf"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 14.5,
+   "max": 30.0,
+   "cond": "input range of the line regulation test, 200 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 11.4,
+   "typ": 12.0,
+   "max": 12.6,
+   "cond": "5 to 350 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "load regulation test range; the sheet gives no rated current and limits it by temperature",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 6.452,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //100 mV; times 1/15.5"
+  },
+  "load_regulation_mV_A": {
+   "max": 484.8,
+   "cond": "5 to 500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //240 mV; times 1/.495"
+  },
+  "quiescent_uA": {
+   "max": 6000.0,
+   "cond": "maximum, the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.24,
+   "cond": "output shorted, VIN 35 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 150.0,
+   "cond": "operating junction temperature of the C grade",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "DPAK",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "DPAK",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "the current is the general test current of the table",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.35,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 55.0,
+   "cond": "300 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "DPAK",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 5"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 0.1 uF at the output and 0.33 uF at the input; the sheet states no minimum for stability"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,1184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ1282CI",
+ "manufacturer": "Alpha and Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ1282CI EZBuck: 4.5-36 V input, 1.2 A non-synchronous (external Schottky) peak-current-mode buck, 420 mohm internal high-side NMOS, fixed 450 kHz, internal compensation and soft start, FB 0.8 V, SOT23-6L.",
+ "family": "AOZ1282 EZBuck (AOZ1282CI 450 kHz SOT23-6; AOZ1282CI-1 and -2 SOT23-6 options; AOZ1282DI DFN-8 2x2)",
+ "variants": [
+  {
+   "mpn": "AOZ1282CI",
+   "note": "SOT23-6L, 3000-unit reel, Full Production (product page)"
+  },
+  {
+   "mpn": "AOZ1282CI-1",
+   "note": "different option: the AOS design tool lists it at 1000 kHz, 0.95 A current limit, 0.6 A output; separate data sheet not used here (JLC C2070766)"
+  },
+  {
+   "mpn": "AOZ1282DI",
+   "note": "DFN-8 2x2 package; not covered by this data sheet"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ1282CI.pdf",
+   "revision": "Rev. 1.4 June 2022",
+   "retrieved": "2026-12-18",
+   "sha256": "7a8aed79444e75b80c0fd74ded5559ff72b66bcdcf64561e83f40bacbfcb5d5a"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.aosmd.com/products/power-ics/ezbuck-dc-dc-buck-regulators/aoz1282ci",
+   "revision": "product page, Status: Full Production, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "1e34eaf8c26cf33852944837250325c96f61fc6ae8d352fa1d4cdc94312c90d5"
+  },
+  {
+   "id": "tool",
+   "kind": "other",
+   "url": "https://www.aosmd.com/sites/default/files/2024-01/EZBuckDesignTool-20230516.xlsx",
+   "revision": "EZBuck Design Tool, file EZBuckDesignTool-20230516.xlsx (linked from the product page Design & Simulation Tools)",
+   "retrieved": "2026-12-18",
+   "sha256": "3e390360ac21d4a677511f1bc26463a51c1876616e54124e4b8f2889acbf4599"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C111916",
+   "revision": "JLCPCB assembly parts library, search API result for AOZ1282, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 6bd10228e8b98425fe23019e278b4dd0dc49939f234617b0f256340d254e50d2"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6L (JEDEC MO-178C/MO-193C)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.25
+  ],
+  "pins": {
+   "1": "BST (100 nF to LX)",
+   "2": "GND",
+   "3": "FB (0.8 V)",
+   "4": "EN (active high, do not float)",
+   "5": "VIN",
+   "6": "LX (switch node; Schottky cathode and inductor)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.2,
+    0.63,
+    0.8
+   ],
+   [
+    2,
+    0.0,
+    1.2,
+    0.63,
+    0.8
+   ],
+   [
+    3,
+    0.95,
+    1.2,
+    0.63,
+    0.8
+   ],
+   [
+    4,
+    0.95,
+    -1.2,
+    0.63,
+    0.8
+   ],
+   [
+    5,
+    0.0,
+    -1.2,
+    0.63,
+    0.8
+   ],
+   [
+    6,
+    -0.95,
+    -1.2,
+    0.63,
+    0.8
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 11 Package Dimensions SOT23-6L: body_mm = [D 2.90 nom, E1 1.60 nom, A 1.25 max] (lead span E 2.80 nom). Recommended Land Pattern p. 11: 6 pads 0.63 x 0.80 mm, 0.95 pitch, rows 2.40 apart (centres +/-1.20). Top view, x along the rows, pins 1-3 on the y = +1.2 row left to right, 4-6 on the y = -1.2 row right to left (pin 6 opposite pin 1); pins from p. 2 Pin Description."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "VIN = EN = 12 V, -40 to +85 C (bold)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "max": 40,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "max": 6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "bst_lx_abs_max_V": {
+   "max": 6,
+   "cond": "BST to LX (BST to GND rated VLX + 6 V)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "lx_abs_min_V": {
+   "min": -0.7,
+   "cond": "LX to GND DC; -3 V for transients < 10 ns",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "max": 2000,
+   "cond": "human body model 1.5 kohm, 100 pF",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "0.8 V to 0.85*VIN",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "vout_max_vin_ratio": {
+   "max": 0.85,
+   "cond": "VOUT <= 0.85*VIN",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "max": 2.9,
+   "cond": "VIN rising; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.3,
+   "cond": "VIN falling; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 260,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000,
+   "max": 1500,
+   "cond": "IOUT = 0, FB = 1 V (not switching), EN > 1.2 V; -40 to +85 C (bold row), VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IIN (printed 1 / 1.5 mA)"
+  },
+  "shutdown_uA": {
+   "max": 8,
+   "cond": "EN = 0 V; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IOFF"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics VFB (784/800/816 mV)"
+  },
+  "load_regulation_pct": {
+   "typ": 0.5,
+   "cond": "0.12 A < load < 1.08 A; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "line_regulation_per_V_pct": {
+   "typ": 0.03,
+   "cond": "load 600 mA; unit %/V; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "typ": 500,
+   "cond": "FB = 800 mV; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics IFB"
+  },
+  "en_off_V": {
+   "max": 0.4,
+   "cond": "off threshold; -40 to +85 C (bold row), VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_on_V": {
+   "min": 1.2,
+   "cond": "on threshold; -40 to +85 C (bold row), VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_hysteresis_mV": {
+   "typ": 200,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_current_uA": {
+   "max": 3,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 360,
+   "typ": 450,
+   "max": 540,
+   "cond": "fixed internal oscillator; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics fO"
+  },
+  "duty_max_pct": {
+   "typ": 87,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics DMAX"
+  },
+  "on_time_min_ns": {
+   "typ": 150,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics tON_MIN"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.9,
+   "cond": "TA 25 C, VIN = EN = 12 V; peak (cycle-by-cycle) high-side switch current",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics ILIM; type from p. 7 Over Current Protection",
+   "type": "peak",
+   "note": "cycle-by-cycle limit on the sensed high-side current, which \"directly limits inductor peak current\" (p. 7)"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics TSD"
+  },
+  "tsd_release_C": {
+   "typ": 110,
+   "cond": "TJ falling",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics TSD"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics tSS",
+   "note": "p. 7 text says the output ramps in typically 400 us; product page parametrics say 1.5 ms"
+  },
+  "soft_start_text_us": {
+   "typ": 400,
+   "cond": "output ramp time stated in the text",
+   "src": "ds",
+   "loc": "p. 7 Enable and Soft Start",
+   "method": "text"
+  },
+  "scp_fb_V": {
+   "typ": 0.2,
+   "cond": "FB below this triggers short-circuit protection: shutdown and hiccup restart through soft start",
+   "src": "ds",
+   "loc": "p. 8 (protection text)",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 420,
+   "cond": "TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics RDS(ON) NMOS On-Resistance"
+  },
+  "switch_leakage_uA": {
+   "max": 10,
+   "cond": "EN = 0 V, LX = 0 V; TA 25 C, VIN = EN = 12 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics ILEAKAGE"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature; thermal shutdown 150 C typ; no TJ operating range is given (TA -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings; p. 10 (\"maximum junction temperature of AOZ1282CI is 150 C\")"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "SOT23-6L, board not stated",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions, Package Thermal Resistance"
+  },
+  "tool_clock_kHz": {
+   "typ": 500,
+   "cond": "design-tool value (data sheet 450 kHz)",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Switching frequency\"",
+   "method": "vendor-data"
+  },
+  "tool_slope_comp_peak_V": {
+   "typ": 0.5,
+   "cond": "slope-compensation ramp peak voltage",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Se peak voltage\"",
+   "method": "vendor-data"
+  },
+  "tool_current_sense_gain_ratio": {
+   "typ": 8,
+   "cond": "current sense amplifier gain (unit not stated in the tool)",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Current sense amplifier gain\"",
+   "method": "vendor-data"
+  },
+  "tool_ea_gm_uS": {
+   "typ": 192,
+   "cond": "error amplifier transconductance",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Error amplifier transconductance(Gm)(uA/V)\"",
+   "method": "vendor-data"
+  },
+  "tool_ea_output_resistance_Mohm": {
+   "typ": 18,
+   "cond": "error amplifier output impedance Rm",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column Rm",
+   "method": "vendor-data"
+  },
+  "tool_comp_r_kohm": {
+   "typ": 500,
+   "cond": "internal compensation Rc",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Rc(kohm)\"",
+   "method": "vendor-data"
+  },
+  "tool_comp_c_pF": {
+   "typ": 20,
+   "cond": "internal compensation Cc (0.02 nF in the tool)",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Cc(nF)\"",
+   "method": "vendor-data"
+  },
+  "tool_comp_r3_kohm": {
+   "typ": 25,
+   "cond": "column R3 (role not documented in the tool)",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"R3(kohm)\"",
+   "method": "vendor-data"
+  },
+  "tool_gate_pullup_ohm": {
+   "typ": 43,
+   "cond": "high-side driver pull-up (turn-on) resistance",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Pull-up (Turn on) Resistance\"",
+   "method": "vendor-data"
+  },
+  "tool_gate_pulldown_ohm": {
+   "typ": 6.2,
+   "cond": "high-side driver pull-down (turn-off) resistance",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Pull-down (Turn off) Resistance\"",
+   "method": "vendor-data"
+  },
+  "tool_gate_drive_V": {
+   "typ": 5,
+   "cond": "high-side drive voltage",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side drive voltage\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_vth_V": {
+   "typ": 1,
+   "cond": "high-side gate threshold voltage",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Gate threshold voltage\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_gfs_S": {
+   "typ": 2,
+   "cond": "high-side transconductance gfs",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side transconductance(Gfs)\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_rg_ohm": {
+   "typ": 1,
+   "cond": "high-side gate resistance",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Rgate\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_qg_nC": {
+   "typ": 0.86,
+   "cond": "high-side total gate charge",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Tatal gate charge Qg\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_qgs_nC": {
+   "typ": 0.07,
+   "cond": "high-side gate-source charge",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Gate source charge Qgs\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_qgd_nC": {
+   "typ": 0.2,
+   "cond": "high-side gate-drain charge",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Gate drain charge Qgd\"",
+   "method": "vendor-data"
+  },
+  "tool_switch_mohm": {
+   "typ": 420,
+   "cond": "high-side Rds(on) at 12 V, 25 C",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"High-Side Rdson@12V 25C\"",
+   "method": "vendor-data"
+  },
+  "tool_quiescent_mA": {
+   "typ": 1,
+   "cond": "controller quiescent current",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Controller Quiescent Current (mA)\"",
+   "method": "vendor-data"
+  },
+  "tool_theta_ja_K_W": {
+   "typ": 55,
+   "cond": "thermal resistance used by the tool (data sheet 220)",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"theta ja (C/W)\" (AG)",
+   "method": "vendor-data"
+  },
+  "tool_current_limit_A": {
+   "typ": 1.9,
+   "cond": "",
+   "src": "tool",
+   "loc": "EZBuckDesignTool-20230516.xlsx, embedded workbook Microsoft_Excel_Worksheet.xlsx (AOZ1282CI/AOZ1282CI-1 calculator), sheet \"Controller parameters\", row AOZ1282, column \"Current Limit\"",
+   "method": "vendor-data"
+  }
+ },
+ "curves": {
+  "efficiency_vin12_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     77.7676
+    ],
+    [
+     0.05,
+     86.0783
+    ],
+    [
+     0.1,
+     88.8015
+    ],
+    [
+     0.15,
+     89.0058
+    ],
+    [
+     0.2,
+     89.3852
+    ],
+    [
+     0.3,
+     89.8647
+    ],
+    [
+     0.4,
+     90.1744
+    ],
+    [
+     0.5,
+     90.4718
+    ],
+    [
+     0.6,
+     90.4964
+    ],
+    [
+     0.7,
+     90.369
+    ],
+    [
+     0.8,
+     90.0854
+    ],
+    [
+     0.9,
+     89.7871
+    ],
+    [
+     1.0,
+     89.3676
+    ],
+    [
+     1.1,
+     88.9211
+    ],
+    [
+     1.2,
+     88.4301
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=5V) vs. Load Current, navy trace (12V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin18_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     70.0021
+    ],
+    [
+     0.05,
+     79.4281
+    ],
+    [
+     0.1,
+     83.7322
+    ],
+    [
+     0.15,
+     85.5471
+    ],
+    [
+     0.2,
+     86.2226
+    ],
+    [
+     0.3,
+     86.8863
+    ],
+    [
+     0.4,
+     87.4702
+    ],
+    [
+     0.5,
+     88.0597
+    ],
+    [
+     0.6,
+     88.6622
+    ],
+    [
+     0.7,
+     88.8542
+    ],
+    [
+     0.8,
+     88.8651
+    ],
+    [
+     0.9,
+     88.8651
+    ],
+    [
+     1.0,
+     88.7383
+    ],
+    [
+     1.1,
+     88.5873
+    ],
+    [
+     1.2,
+     88.4232
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 5 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=5V) vs. Load Current, magenta trace (18V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin24_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     66.1375
+    ],
+    [
+     0.05,
+     74.1961
+    ],
+    [
+     0.1,
+     80.2122
+    ],
+    [
+     0.15,
+     82.64
+    ],
+    [
+     0.2,
+     84.4064
+    ],
+    [
+     0.3,
+     85.5386
+    ],
+    [
+     0.4,
+     86.2887
+    ],
+    [
+     0.5,
+     86.4649
+    ],
+    [
+     0.6,
+     87.1525
+    ],
+    [
+     0.7,
+     87.638
+    ],
+    [
+     0.8,
+     87.8134
+    ],
+    [
+     0.9,
+     88.1025
+    ],
+    [
+     1.0,
+     88.123
+    ],
+    [
+     1.1,
+     88.0094
+    ],
+    [
+     1.2,
+     87.9746
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=5V) vs. Load Current, yellow trace (24V-5V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin5_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     84.9613
+    ],
+    [
+     0.05,
+     89.9879
+    ],
+    [
+     0.1,
+     91.4377
+    ],
+    [
+     0.15,
+     91.7335
+    ],
+    [
+     0.2,
+     92.0223
+    ],
+    [
+     0.3,
+     91.9801
+    ],
+    [
+     0.4,
+     91.4108
+    ],
+    [
+     0.5,
+     90.5462
+    ],
+    [
+     0.6,
+     89.647
+    ],
+    [
+     0.7,
+     88.6186
+    ],
+    [
+     0.8,
+     87.44
+    ],
+    [
+     0.9,
+     86.1328
+    ],
+    [
+     1.0,
+     84.7908
+    ],
+    [
+     1.1,
+     83.1867
+    ],
+    [
+     1.2,
+     81.361
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=3.3V) vs. Load Current, cyan trace (5V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin12_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     67.5322
+    ],
+    [
+     0.05,
+     78.2357
+    ],
+    [
+     0.1,
+     82.1079
+    ],
+    [
+     0.15,
+     82.9177
+    ],
+    [
+     0.2,
+     83.5809
+    ],
+    [
+     0.3,
+     84.3829
+    ],
+    [
+     0.4,
+     85.1327
+    ],
+    [
+     0.5,
+     85.7569
+    ],
+    [
+     0.6,
+     86.0912
+    ],
+    [
+     0.7,
+     86.1105
+    ],
+    [
+     0.8,
+     85.9874
+    ],
+    [
+     0.9,
+     85.8328
+    ],
+    [
+     1.0,
+     85.5542
+    ],
+    [
+     1.1,
+     85.1248
+    ],
+    [
+     1.2,
+     84.7727
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=3.3V) vs. Load Current, navy trace (12V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin18_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     61.8809
+    ],
+    [
+     0.05,
+     70.7828
+    ],
+    [
+     0.1,
+     76.763
+    ],
+    [
+     0.15,
+     78.8274
+    ],
+    [
+     0.2,
+     79.5221
+    ],
+    [
+     0.3,
+     81.2951
+    ],
+    [
+     0.4,
+     82.4135
+    ],
+    [
+     0.5,
+     83.4675
+    ],
+    [
+     0.6,
+     84.1161
+    ],
+    [
+     0.7,
+     84.4438
+    ],
+    [
+     0.8,
+     84.7443
+    ],
+    [
+     0.9,
+     84.7677
+    ],
+    [
+     1.0,
+     84.7677
+    ],
+    [
+     1.1,
+     84.6414
+    ],
+    [
+     1.2,
+     84.4724
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 3.3 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=3.3V) vs. Load Current, magenta trace (18V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "efficiency_vin24_vout3p3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.02,
+     58.4733
+    ],
+    [
+     0.05,
+     68.5779
+    ],
+    [
+     0.1,
+     72.2918
+    ],
+    [
+     0.15,
+     75.296
+    ],
+    [
+     0.2,
+     76.7034
+    ],
+    [
+     0.3,
+     78.6131
+    ],
+    [
+     0.4,
+     80.1226
+    ],
+    [
+     0.5,
+     81.6314
+    ],
+    [
+     0.6,
+     82.5954
+    ],
+    [
+     0.7,
+     83.0874
+    ],
+    [
+     0.8,
+     83.532
+    ],
+    [
+     0.9,
+     83.711
+    ],
+    [
+     1.0,
+     83.8648
+    ],
+    [
+     1.1,
+     83.8746
+    ],
+    [
+     1.2,
+     83.8746
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 3.3 V, circuit of Figure 1, TA 25 C (inductor and diode not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency (VOUT=3.3V) vs. Load Current, yellow trace (24V-3.3V)",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)"
+  },
+  "current_limit_vs_vin": {
+   "x": "vin_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     7.1,
+     1.6115
+    ],
+    [
+     9.0,
+     1.6049
+    ],
+    [
+     11.0,
+     1.6069
+    ],
+    [
+     13.0,
+     1.6249
+    ],
+    [
+     15.0,
+     1.6514
+    ],
+    [
+     17.0,
+     1.6819
+    ],
+    [
+     19.0,
+     1.7096
+    ],
+    [
+     21.0,
+     1.7357
+    ],
+    [
+     23.0,
+     1.7471
+    ],
+    [
+     25.0,
+     1.7449
+    ],
+    [
+     27.0,
+     1.7262
+    ],
+    [
+     29.0,
+     1.6914
+    ],
+    [
+     31.0,
+     1.6451
+    ],
+    [
+     33.0,
+     1.593
+    ],
+    [
+     35.0,
+     1.4986
+    ],
+    [
+     36.0,
+     1.4244
+    ]
+   ],
+   "cond": "VOUT 3.3 V, TA 25 C, circuit of Figure 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Current Limit vs. Input Voltage",
+   "uncertainty": "bezier vertices of the vector figure (pdftocairo SVG) mapped through tick labels snapped to grid lines; about +/-0.3 % of full scale (efficiency +/-0.2 points, current limit +/-0.01 A)",
+   "note": "reads 1.42-1.75 A; below the EC min 1.5 A above VIN 35 V (curve end 1.42 A at 36 V)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 450 kHz fixed by the internal oscillator (no RT pin, no synchronisation)",
+   "src": "ds",
+   "loc": "p. 7 Switching Frequency; p. 3 EC fO",
+   "check": "EC 360/450/540 kHz (+/-20 %); one cycle at 450 kHz is 2.22 us, so tON_MIN 150 ns is 6.75 % of the period (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7 Output Voltage Programming, Table 1",
+   "check": "Table 1: 3.3 V with R1 49.9 k / R2 15.8 k gives 3.327 V; 5.0 V with 49.9 k / 9.53 k gives 4.989 V; 1.8 V with 80.6 k / 64.2 k gives 1.804 V; 2.5 V with 49.9 k / 23.4 k gives 2.506 V"
+  },
+  "inductor_ripple": {
+   "expr": "dI_L = V_OUT/(f*L)*(1 - V_OUT/V_IN); I_Lpeak = I_OUT + dI_L/2",
+   "src": "ds",
+   "loc": "p. 8 Inductor",
+   "check": "VIN 12 V, VOUT 3.3 V, 450 kHz, L 10 uH: dI_L = 0.532 A, I_Lpeak = 1.47 A at 1.2 A load, below ILIM min 1.5 A (computed)"
+  },
+  "input_cap_rms": {
+   "expr": "I_CIN_RMS = I_OUT*sqrt(m*(1-m)), m = V_OUT/V_IN; dV_IN = I_OUT/(f*C_IN)*m*(1-m)",
+   "src": "ds",
+   "loc": "p. 8 Input Capacitor, Figure 2",
+   "check": "m = 0.5: I_CIN_RMS = 0.5*I_OUT (text: worst case 0.5 x IOUT)"
+  },
+  "output_ripple": {
+   "expr": "dV_OUT = dI_L*(ESR_CO + 1/(8*f*C_O)); I_CO_RMS = dI_L/sqrt(12)",
+   "src": "ds",
+   "loc": "p. 9 Output Capacitor",
+   "check": "dI_L 0.532 A, C_O 22 uF, ESR 5 mohm, 450 kHz: 2.66 mV + 6.72 mV = 9.4 mV; I_CO_RMS 0.154 A (computed)"
+  },
+  "diode_loss": {
+   "expr": "P_diode = I_OUT*(1 - D)*V_FW_Schottky; P_inductor = I_OUT**2*R_inductor*1.1; T_junction = (P_total - P_diode - P_inductor)*theta_JA + T_ambient",
+   "src": "ds",
+   "loc": "p. 10 Thermal Management",
+   "check": "I_OUT 1.2 A, D 0.275, VF 0.45 V: P_diode 0.39 W; IC loss 0.2 W with theta_JA 220 K/W gives a 44 K rise (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "loss-tool",
+   "url": "https://www.aosmd.com/sites/default/files/2024-01/EZBuckDesignTool-20230516.xlsx",
+   "note": "AOS EZBuck Design Tool (Excel). The AOZ1282CI/-1 calculator workbook embedded in it holds a \"Controller parameters\" row (extracted under tool_* params: Se 0.5 V, gm 192 uA/V, Rm 18 Mohm, internal Rc 500 k / Cc 20 pF, driver 43/6.2 ohm, Qg/Qgs/Qgd 0.86/0.07/0.2 nC, Rds 420 mohm) and efficiency/Bode formulas. Its Rds(on) model is Rds = (0.42 ohm/(VIN - 1 V)**0.433)*(1 + 2*Tj*0.0048) (cell X2), which gives 0.148 ohm at VIN 20 V, Tj 27 C and does not reproduce the 420 mohm EC value; not used. Not committed."
+  },
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.aosmd.com/products/power-ics/ezbuck-dc-dc-buck-regulators/aoz1282ci",
+   "note": "product page links the online \"Power Esim\" simulator; not used."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "models.spice",
+   "reason": "AOS publishes no SPICE/SIMPLIS model for AOZ1282CI (product page lists only the EZBuck Excel design tool and Power Esim)."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Only a typical 150 ns is published."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "Only min 1.5 A and typ 1.9 A are published."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No switch Rds(on) curve or temperature coefficient is published; only 420 mohm typ at 25 C."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "Only theta_JA 220 C/W is published."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Design tool vs data sheet: the tool uses 500 kHz and theta_JA 55 C/W, the data sheet 450 kHz and 220 C/W. The tool values are recorded as tool_* params only.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Soft start disagreement: EC tSS 1.5 ms typ and product page 1.5 ms vs p. 7 text \"typically 400 us\".",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Current limit is a peak (cycle-by-cycle) limit on the sensed high-side switch current: 1.5 A min, 1.9 A typ at 25 C. Figure p. 6 shows 1.6-1.75 A with VOUT 3.3 V, falling to 1.42 A at VIN 36 V.",
+  "Asynchronous: needs an external Schottky from LX to GND rated above VIN max and the load current (p. 9).",
+  "Figure 1 (p. 1) labels VIN as pin 6, but the pin table (p. 2) and pin-out give VIN = pin 5 and LX = pin 6; the record follows the pin table.",
+  "Product page parametrics: Light Load Mode Yes, max VOUT 30 V, Iq 1000 uA, max duty 87 %; the data sheet does not describe a light-load mode (p. 7 says CCM at fixed frequency in steady state). Efficiency curves below about 0.1 A show the light-load behaviour.",
+  "Short-circuit protection: FB < 0.2 V shuts the converter down and it hiccups with soft-start restarts (p. 8).",
+  "Thermal shutdown at 150 C, restart at 110 C (p. 3, p. 8). Junction temperature limit 150 C is the absolute maximum rating."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C111916",
+   "library": "extended",
+   "count": 60530,
+   "url": "https://jlcpcb.com/partdetail/C111916",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

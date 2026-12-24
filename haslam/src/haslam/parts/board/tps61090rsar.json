@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61090RSAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS61090",
+ "library": "tps61090.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61090.pdf",
+   "revision": "SLVS484C (Rev. C, Dec 2014)",
+   "retrieved": "2026-11-17",
+   "sha256": "6378e47289a28cc3f5a3198b506b91b4a14dae9e14f43c74be65925207e416b7"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Maximum junction temperature (operating virtual junction 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.1,
+   "cond": "16-pin QFN PowerPAD (RSA), PowerPAD soldered and layout optimized",
+   "src": "ds",
+   "loc": "p. 20, 12.3 Thermal Considerations"
+  },
+  "vin_max_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "Supply voltage at VBAT (min 1.8 V)",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "TPS61090 adjustable output range",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "into VBAT, IO = 0 mA, VEN = VBAT = 1.8 V, VOUT = 5 V; additional 10 uA typ / 20 uA max into VOUT",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "Oscillator frequency",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "rectifying switch on resistance, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "boost switch on resistance, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7,
+   "cond": "Input voltage on SW, VOUT, LBO, VBAT, SYNC, EN, FB",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost converter; output current capability is not stated as a number, only the switch current limit. Efficiency typ is the headline peak, not a load-specific point (curves on pages 6-7 not read)."
+ ]
+}

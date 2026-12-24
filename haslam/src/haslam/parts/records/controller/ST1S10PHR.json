@@ -1,0 +1,863 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST1S10PHR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ST1S10: 2.5-18 V input, 3 A synchronous step-down regulator with integrated PMOS high side (0.12 ohm) and NMOS low side (0.10 ohm), current mode, internally compensated, fixed 900 kHz (0.7-1.1 MHz at 25 C) or synchronized 0.4-1.2 MHz on SYNC, internal soft start, pulse skipping at light load, PowerSO-8 with exposed pad.",
+ "family": "ST1S10 (one data sheet DocID13844: PowerSO-8 ST1S10PHR, DFN8 4x4 ST1S10PUR)",
+ "variants": [
+  {
+   "mpn": "ST1S10PHR",
+   "note": "PowerSO-8 exposed pad (this record); RthJA 40, RthJC 12 C/W"
+  },
+  {
+   "mpn": "ST1S10PUR",
+   "note": "DFN8 4x4 mm; same electrical table, RthJA 40, RthJC 4 C/W; JLC C361029 extended, 4101 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "ST1S10BPHR",
+   "note": "listed on JLC (C2072492, 0 stock); not covered by DocID13844 Rev 7"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/st1s10.pdf",
+   "revision": "DocID13844 Rev 7, February 2020",
+   "retrieved": "2026-12-18",
+   "sha256": "ca494d95d94841cb663deee65b2fa3eb32e4fb0532f92172389f4d7391a64cbd"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C11175",
+   "revision": "JLCPCB assembly parts library search \"ST1S10\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "483d09ecdb920ff0fd51d0baf568b924b1f314d41ac29d88a79435ac52d9b23f",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "PowerSO-8 with exposed pad (SO-8 EP, 1.27 mm pitch)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "VIN_A (analog supply, tie to VIN)",
+   "2": "INH/EN (active low inhibit; tie to VIN_A if unused)",
+   "3": "VFB",
+   "4": "AGND",
+   "5": "SYNC (GND = 900 kHz, or 0.4-1.2 MHz clock)",
+   "6": "VIN_SW (power input)",
+   "7": "SW",
+   "8": "PGND",
+   "EP": "exposed pad, connect to ground"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.65,
+    -1.905,
+    0.9,
+    0.51
+   ],
+   [
+    2,
+    -2.65,
+    -0.635,
+    0.9,
+    0.51
+   ],
+   [
+    3,
+    -2.65,
+    0.635,
+    0.9,
+    0.51
+   ],
+   [
+    4,
+    -2.65,
+    1.905,
+    0.9,
+    0.51
+   ],
+   [
+    5,
+    2.65,
+    1.905,
+    0.9,
+    0.51
+   ],
+   [
+    6,
+    2.65,
+    0.635,
+    0.9,
+    0.51
+   ],
+   [
+    7,
+    2.65,
+    -0.635,
+    0.9,
+    0.51
+   ],
+   [
+    8,
+    2.65,
+    -1.905,
+    0.9,
+    0.51
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.6,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "Figure 24 recommended footprint p. 25: 8x 0.51 x 0.90 mm pads, pitch 1.27, outer pad edges 6.20 apart (centres +/-2.65), exposed land 3.50 x 2.60 centred. Rows drawn here vertical (pins 1-4 at x = -2.65, pin 1 at y = -1.905). body_mm = [D 4.90, E1 3.90, A max 1.70] from Table 7 p. 24. Pins from Table 2 p. 7."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 18,
+   "cond": "VIN = 2.5 V to 18 V, VOUT 0.8-13.6 V, IOUT 3 A (output current row conditions)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "method": "text",
+   "note": "Description and Table 6 output-current conditions; no separate recommended-operating table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "VIN_SW and VIN_A",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "VSW",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 2.5,
+   "cond": "VFB",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "sync_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "SYNC",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "VOUT from VFB up to 85 % of VIN (duty < 0.85)",
+   "src": "ds",
+   "loc": "Section 5.5",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "min": 3.0,
+   "cond": "IOUT, VIN 2.5-18 V, VOUT 0.8-13.6 V; guaranteed by design (note 1)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "reference_25C_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "fb_bias_nA": {
+   "max": 600,
+   "cond": "IFB",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1500,
+   "max": 2500,
+   "cond": "VINH > 1.2 V, not switching",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "note": "1.5 mA typ: not a low-IQ part"
+  },
+  "shutdown_uA": {
+   "typ": 2,
+   "max": 6,
+   "cond": "VINH < 0.4 V",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "inh_on_V": {
+   "min": 1.2,
+   "cond": "device ON (VINH threshold)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "inh_off_V": {
+   "max": 0.4,
+   "cond": "device OFF",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "inh_current_uA": {
+   "typ": 2,
+   "cond": "IINH",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200,
+   "cond": "",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 700,
+   "typ": 900,
+   "max": 1100,
+   "cond": "PWM fs: VFB = 0.7 V, SYNC = GND, TJ 25 C",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 400,
+   "max": 1200,
+   "cond": "FSYNC capture range, VIN 2.5-18 V, VSYNC 0-5 V",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_pulse_ns": {
+   "min": 250,
+   "cond": "SYNC pulse width",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_low_V": {
+   "max": 0.4,
+   "cond": "VIL_SYNC",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "sync_high_V": {
+   "min": 1.6,
+   "cond": "VIH_SYNC",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 85,
+   "typ": 90,
+   "cond": "DMAX (note 2: keep D < 85 % in all conditions, Section 5.5)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120,
+   "cond": "RDSon-P, PMOS high side, ISW 750 mA",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100,
+   "cond": "RDSon-N, NMOS synchronous rectifier, ISW 750 mA",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 5.0,
+   "cond": "ISWL switch current limitation",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics",
+   "type": "peak (switch)",
+   "note": "typical only; Section 5.8.3: on reaching the limit the device shuts down for TOFF(OCP) 135 us and restarts for TON(OCP) 22 us (typ), repeated"
+  },
+  "ocp_off_us": {
+   "typ": 135,
+   "cond": "TOFF(OCP), typical application conditions",
+   "src": "ds",
+   "loc": "Section 5.8.3",
+   "method": "text"
+  },
+  "ocp_on_us": {
+   "typ": 22,
+   "cond": "TON(OCP)",
+   "src": "ds",
+   "loc": "Section 5.8.3",
+   "method": "text"
+  },
+  "scp_fb_threshold_V": {
+   "typ": 0.3,
+   "cond": "short-circuit detect when VFB drops below",
+   "src": "ds",
+   "loc": "Section 5.8.4",
+   "method": "text"
+  },
+  "scp_off_us": {
+   "typ": 288,
+   "cond": "TOFF(SCP)",
+   "src": "ds",
+   "loc": "Section 5.8.4",
+   "method": "text"
+  },
+  "scp_on_us": {
+   "typ": 130,
+   "cond": "TON(SCP)",
+   "src": "ds",
+   "loc": "Section 5.8.4",
+   "method": "text"
+  },
+  "soft_start_us": {
+   "typ": 275,
+   "cond": "internal soft start and power-ON delay",
+   "src": "ds",
+   "loc": "Section 5.1",
+   "method": "text"
+  },
+  "efficiency_pct": {
+   "typ": 90,
+   "cond": "IOUT 300 mA to 3 A (85 % at 100-300 mA)",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "line_regulation_pct": {
+   "typ": 0.4,
+   "cond": "%VOUT/dVIN, 2.5 V < VIN < 18 V",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "load_regulation_pct": {
+   "typ": 0.5,
+   "cond": "%VOUT/dIOUT, 10 mA < IOUT < 3 A",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TSHDN",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "THYS",
+   "src": "ds",
+   "loc": "Table 6 Electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "TOP operating junction temperature range -40 to 125 C",
+   "src": "ds",
+   "loc": "Table 3 Absolute maximum ratings",
+   "note": "Section 5.5 recommends designing for TJ < 140 C below the 150 C shutdown; this record keeps the 125 C rating"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "PowerSO-8 (board not stated)",
+   "src": "ds",
+   "loc": "Table 4 Thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 12,
+   "cond": "PowerSO-8 (DFN8: 4)",
+   "src": "ds",
+   "loc": "Table 4 Thermal data"
+  },
+  "cin_min_uF": {
+   "min": 4.7,
+   "cond": "VIN_SW ceramic, plus 0.1 uF on VIN_A; 10 uF and >= 1 uF for higher source impedance",
+   "src": "ds",
+   "loc": "Section 5.2",
+   "method": "text"
+  },
+  "cout_min_uF": {
+   "min": 22,
+   "cond": "ceramic, VOUT > 2.5 V; loop designed for 3.3 uH with 22 uF",
+   "src": "ds",
+   "loc": "Section 5.3",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "typ": 3.3,
+   "cond": "3.3 uH for VOUT > 2.5 V; 1-2.2 uH (2.2 best) for 0.8 V < VOUT < 2.5 V",
+   "src": "ds",
+   "loc": "Sections 5.3, 5.7; Figure 1",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "min": 20,
+   "max": 40,
+   "cond": "inductor ripple 20-40 % of IOUT_MAX",
+   "src": "ds",
+   "loc": "Section 5.6",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -40.09,
+     797.2
+    ],
+    [
+     -24.97,
+     797.2
+    ],
+    [
+     -13.12,
+     798.1
+    ],
+    [
+     -0.1,
+     799.1
+    ],
+    [
+     11.98,
+     800.1
+    ],
+    [
+     25.0,
+     801.0
+    ],
+    [
+     39.54,
+     801.8
+    ],
+    [
+     55.03,
+     802.0
+    ],
+    [
+     85.05,
+     802.0
+    ],
+    [
+     125.0,
+     802.0
+    ]
+   ],
+   "cond": "VIN = VINH = 12 V, VOUT 0.8 V, IOUT 10 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -25.1,
+     816.4
+    ],
+    [
+     -12.4,
+     835.2
+    ],
+    [
+     0.07,
+     855.0
+    ],
+    [
+     18.43,
+     877.3
+    ],
+    [
+     25.01,
+     883.3
+    ],
+    [
+     39.86,
+     897.1
+    ],
+    [
+     55.16,
+     908.2
+    ],
+    [
+     69.45,
+     918.5
+    ],
+    [
+     84.97,
+     926.3
+    ],
+    [
+     99.37,
+     929.7
+    ],
+    [
+     114.9,
+     937.4
+    ],
+    [
+     125.0,
+     941.7
+    ]
+   ],
+   "cond": "VIN 12 V, VFB = 0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 10, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale",
+   "note": "measured with VFB = 0 V; EC row uses VFB = 0.7 V"
+  },
+  "duty_max_vs_temperature": {
+   "x": "temperature_C",
+   "y": "duty_max_pct",
+   "points": [
+    [
+     -24.96,
+     91.94
+    ],
+    [
+     -12.45,
+     92.08
+    ],
+    [
+     0.06,
+     92.18
+    ],
+    [
+     84.94,
+     92.23
+    ],
+    [
+     104.3,
+     92.31
+    ],
+    [
+     125.0,
+     92.46
+    ]
+   ],
+   "cond": "VIN 12 V, VFB = 0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 11, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "inh_threshold_vs_temperature": {
+   "x": "temperature_C",
+   "y": "inh_threshold_V",
+   "points": [
+    [
+     -24.96,
+     0.7742
+    ],
+    [
+     -0.08,
+     0.7444
+    ],
+    [
+     24.91,
+     0.724
+    ],
+    [
+     47.26,
+     0.6924
+    ],
+    [
+     69.26,
+     0.6663
+    ],
+    [
+     85.04,
+     0.6459
+    ],
+    [
+     104.3,
+     0.6198
+    ],
+    [
+     124.9,
+     0.5938
+    ]
+   ],
+   "cond": "VIN 2.5 V, VOUT 0.8 V, IOUT 10 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -24.97,
+     1.309
+    ],
+    [
+     -0.01,
+     1.354
+    ],
+    [
+     25.05,
+     1.381
+    ],
+    [
+     54.9,
+     1.394
+    ],
+    [
+     85.1,
+     1.394
+    ],
+    [
+     125.0,
+     1.386
+    ]
+   ],
+   "cond": "VIN 12 V, VINH 1.2 V, VOUT 0.8 V (ON mode)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 15, p. 21",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -24.96,
+     1.599
+    ],
+    [
+     -0.11,
+     1.755
+    ],
+    [
+     25.07,
+     1.882
+    ],
+    [
+     54.95,
+     2.008
+    ],
+    [
+     84.95,
+     2.184
+    ],
+    [
+     124.9,
+     2.847
+    ]
+   ],
+   "cond": "VIN 12 V, VINH = GND",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 16, p. 21",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale"
+  },
+  "rds_on_high_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -24.96,
+     153.0
+    ],
+    [
+     -0.07,
+     145.4
+    ],
+    [
+     24.92,
+     147.6
+    ],
+    [
+     55.07,
+     174.8
+    ],
+    [
+     84.88,
+     172.5
+    ],
+    [
+     124.9,
+     159.6
+    ]
+   ],
+   "cond": "VIN 12 V, ISW 750 mA (PMOS)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 17, p. 21",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale; y axis 50 mohm/division so about +/-1.5 mohm",
+   "note": "reads 147.6 mohm at 25 C vs Table 6 typ 120 mohm; non-monotonic (peak 175 mohm at 55 C)"
+  },
+  "rds_on_low_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     -24.85,
+     73.92
+    ],
+    [
+     -0.11,
+     79.98
+    ],
+    [
+     24.96,
+     84.88
+    ],
+    [
+     54.94,
+     93.07
+    ],
+    [
+     84.92,
+     103.0
+    ],
+    [
+     124.9,
+     108.1
+    ]
+   ],
+   "cond": "VIN 12 V, ISW 750 mA (NMOS)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 18, p. 21",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the axis tick marks (tick fit residual < 0.2 % of span); about +/-0.5 % of full scale",
+   "note": "reads 84.9 mohm at 25 C vs Table 6 typ 100 mohm"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 900 kHz with SYNC tied to GND (no resistor setting); or f_SW = f_SYNC for an external clock 400-1200 kHz on SYNC (pulse width >= 250 ns, VIL <= 0.4 V, VIH >= 1.6 V)",
+   "src": "ds",
+   "loc": "Section 5.8.1; Table 6 PWM fs, FSYNC",
+   "check": "SYNC = GND: Table 6 0.7/0.9/1.1 MHz at 25 C; Figure 10 reads 883 kHz at 25 C and 816-942 kHz over -25 to 125 C (VFB = 0 V)"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT - V_FB)/V_FB, V_FB = 0.8 V; R2 about 20 kohm suggested; D = (V_OUT + V_F)/(V_IN - V_SW) < 0.85 (V_F, V_SW: drops across NMOS and PMOS)",
+   "src": "ds",
+   "loc": "Section 5.5 Equations 6-7",
+   "check": "R2 20 kohm, V_OUT 5 V: R1 = 105 kohm; V_OUT 3.3 V: R1 = 62.5 kohm. Eq. 7 at V_IN 12 V, V_OUT 5 V, 3 A with Table 6 RDSon (V_F = 0.30 V, V_SW = 0.36 V): D = 0.455"
+  },
+  "input_rms_current": {
+   "expr": "I_RMS = I_O*sqrt(D - 2*D**2/eta + D**2/eta**2), D = (V_OUT + V_F)/(V_IN - V_SW)",
+   "src": "ds",
+   "loc": "Section 5.2 Equations 1-2",
+   "check": "I_O 3 A, D 0.455, eta 0.9: I_RMS = 1.50 A"
+  },
+  "inductor_selection": {
+   "expr": "L = (V_IN - V_OUT)/dI_SW*T_ON, T_ON = D/F_S; I_PK = I_O + dI_SW/2 <= switch limit, I_SAT >= I_PK",
+   "src": "ds",
+   "loc": "Section 5.6 Equations 9-10",
+   "check": "V_IN 12 V, V_OUT 5 V, 900 kHz, dI 0.9 A (30 % of 3 A), D = 5/12: L = 3.60 uH (data sheet uses 3.3 uH)"
+  },
+  "output_ripple": {
+   "expr": "V_RIPPLE(C) = 0.125*dI_SW/(F_S*C_OUT); dI_SW = (V_IN - V_OUT)/(F_S*L)*D; V_RIPPLE(ESR) = dI_SW*ESR",
+   "src": "ds",
+   "loc": "Section 5.3 Equations 3-5",
+   "check": "12 V to 5 V, 900 kHz, 3.3 uH, D = 5/12: dI_SW = 0.982 A; 22 uF: V_RIPPLE(C) = 6.2 mV"
+  },
+  "junction_temperature": {
+   "expr": "T_J = V_OUT*I_OUT*R_thJA*(1 - eta)/eta + T_AMB",
+   "src": "ds",
+   "loc": "Section 5.5 Equation 8",
+   "check": "5 V, 3 A, 40 C/W, eta 0.9, 25 C ambient: T_J = 91.7 C"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "DocID13844 Rev 7 publishes no minimum on-time (only DMAX 85 % min); low-duty limit at 900 kHz is unknown"
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "not published; DMAX 85/90 % at 900 kHz implies about 110-170 ns of off time but that is not a specification"
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "ISWL is typical only (5.0 A); no min/max, no valley limit"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and the www.st.com product page (CAD resources) refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92)"
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "internally compensated; no error-amplifier, current-sense gain or slope-compensation values published"
+  },
+  {
+   "key": "theta_ja_K_W.board",
+   "reason": "RthJA 40 C/W given without the test board"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_high_side_vs_temperature"
+   ],
+   "says": "rds_on_high_side_vs_temperature: reads 147.6 mohm at 25 C vs Table 6 typ 120 mohm; non-monotonic (peak 175 mohm at 55 C)",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_low_side_vs_temperature"
+   ],
+   "says": "rds_on_low_side_vs_temperature: reads 84.9 mohm at 25 C vs Table 6 typ 100 mohm",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Current limit: Table 6 gives only ISWL 5.0 A typ (switch, peak). OCP is hiccup-like: off 135 us, on 22 us (typ) while the limit is hit; SCP when VFB < 0.3 V: off 288 us, on 130 us.",
+  "Rdson: Table 6 typ HS 120 mohm, LS 100 mohm at 750 mA; Figures 17/18 read 147.6 and 84.9 mohm at 25 C. Use the figures for temperature scaling, and the table for nominal values.",
+  "Quiescent current is 1.5 mA typ (2.5 mA max) not switching; pulse skipping at light load.",
+  "No minimum on-time published: check low duty cases (e.g. 18 V to 0.8 V at 900 kHz is D = 4.4 %, ton about 49 ns) on the bench.",
+  "Frequency tolerance at 25 C is +/-22 % (0.7-1.1 MHz).",
+  "Output capacitor and inductor are tied to the internal compensation: 3.3 uH with 22 uF (VOUT > 2.5 V); 2.2 uH with 2 x 22 uF for VOUT < 2.5 V and VIN < 8 V; add 100 uF electrolytic (ESR < 0.1 ohm) for VIN > 8 V; C4 4.7 nF across R1 for CLOAD > 100 uF.",
+  "Exposed-pad option: Table 7 lists two die-pad sizes (D1 x E2 3.3 x 2.4 or 2.29 x 2.29 mm); the recommended land is 3.50 x 2.60 mm.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C11175",
+   "library": "extended",
+   "count": 2063,
+   "url": "https://jlcpcb.com/partdetail/C11175",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

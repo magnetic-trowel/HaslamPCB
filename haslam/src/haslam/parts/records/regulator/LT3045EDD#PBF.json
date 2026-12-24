@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT3045EDD#PBF",
+ "manufacturer": "Analog Devices",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LT3045EDD: 500 mA low-noise, high-PSRR low-dropout regulator set by one resistor, adjustable output 0-15 V, 2-20 V input, needs a 10 uF ceramic output capacitor, DFN-10 3x3 (DD).",
+ "family": "LT3045",
+ "variants": [
+  {
+   "mpn": "LT3045EDD#PBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9d46bf6db3babcb8c3f12d5d51205ba7.pdf?productCode=C514420",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-22",
+   "sha256": "79a19c48f10093ebc869285b2d3ccd52766d63f4d2861f138b58e728080d2caf",
+   "note": "copy of the maker's sheet kept by LCSC under C514420"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 20.0,
+   "cond": "over the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -22.0,
+   "max": 22.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.0,
+   "max": 15.0,
+   "cond": "VIN above VOUT",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "set_current_uA": {
+   "min": 98.0,
+   "typ": 100.0,
+   "max": 102.0,
+   "cond": "SET pin, VIN 2 to 20 V, 1 to 500 mA, over the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "offset_mV": {
+   "min": -2.0,
+   "max": 2.0,
+   "cond": "VOUT less VSET, over the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.0005,
+   "max": 0.003,
+   "cond": "of the offset; the SET current adds 0.5 typ, 2 max nA/V times the SET resistor",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.2004,
+   "max": 1.002,
+   "cond": "1 to 500 mA, of the offset",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 mV; times 1/.499"
+  },
+  "current_limit_A": {
+   "min": 0.57,
+   "typ": 0.71,
+   "max": 0.85,
+   "cond": "VIN 2 V, output shorted; 330 mA typ at VIN 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "E and I grade",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.0,
+   "cond": "DD package",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "DD package",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "minimum output capacitor, ceramic",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "max": 450.0,
+   "cond": "output 1 % low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 117.0,
+   "cond": "500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 4.7 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     220.0
+    ],
+    [
+     0.3,
+     220.0
+    ],
+    [
+     0.5,
+     260.0
+    ]
+   ],
+   "cond": "output 1 % low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     330.0
+    ],
+    [
+     0.3,
+     350.0
+    ],
+    [
+     0.5,
+     450.0
+    ]
+   ],
+   "cond": "output 1 % low, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     1e-05,
+     2200.0
+    ],
+    [
+     0.001,
+     2400.0
+    ],
+    [
+     0.05,
+     3500.0
+    ],
+    [
+     0.1,
+     4300.0
+    ],
+    [
+     0.5,
+     15000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     4000.0
+    ],
+    [
+     0.05,
+     5500.0
+    ],
+    [
+     0.1,
+     7000.0
+    ],
+    [
+     0.5,
+     25000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     117.0
+    ],
+    [
+     10000.0,
+     90.0
+    ],
+    [
+     100000.0,
+     77.0
+    ],
+    [
+     1000000.0,
+     76.0
+    ],
+    [
+     10000000.0,
+     53.0
+    ]
+   ],
+   "cond": "120: 500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 4.7 uF; 10000: 500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 0.47 uF; 100000: 500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 0.47 uF; 1e+06: 500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 0.47 uF; 1e+07: 500 mA, VIN - VOUT 2 V, output 1.3 V or more, 10 uF, CSET 0.47 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = I_SET*R_SET, I_SET 100 uA, R_SET from SET to ground",
+   "loc": "p. 1",
+   "check": "R_SET 33.2 kohm: 100 uA * 33.2 kohm = 3.32 V (computed)"
+  }
+ },
+ "package": {
+  "name": "DFN-10 3x3 (DD)",
+  "pins": {
+   "1": "IN",
+   "2": "IN",
+   "3": "EN/UV",
+   "4": "PG",
+   "5": "ILIM",
+   "6": "PGFB",
+   "7": "SET",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

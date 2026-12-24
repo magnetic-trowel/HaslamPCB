@@ -1,0 +1,377 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS79912DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS79912DRVR: 200 mA low-noise low-dropout regulator with enable, 1.2 V fixed output, 2.7-6.5 V input, 40 uA quiescent current, WSON-6 (DRV0006A).",
+ "family": "TPS799",
+ "variants": [
+  {
+   "mpn": "TPS79912DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79913DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79915DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79918DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS799185DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79925DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79927DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79928DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS799285DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79930DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS799315DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79933DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79942DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79901DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79912DRVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS79918DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS799195DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79927DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79928DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS799285DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79933DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS79901DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps799.pdf",
+   "revision": "SBVS056L - JANUARY 2005 - REVISED FEBRUARY 2022",
+   "retrieved": "2026-12-23",
+   "sha256": "22dd35660f369a8f2a2042ae51f2889cc94062048529f11cdd7721bfb7668c18"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0005,
+   "max": 0.2,
+   "cond": "recommended operating conditions; 0.5 mA is the least load of the tolerance",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "0.5 to 200 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.15,
+   "max": 1.0,
+   "cond": "EN at or below 0.4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "typ": 0.4,
+   "max": 0.6,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 1.9,
+   "typ": 2.2,
+   "max": 2.65,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "thermal_shutdown_C": {
+   "typ": 165.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "typ": 2.0,
+   "cond": "typical output capacitance for stability (feature list)",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 1000.0,
+   "cond": "maximum for stability",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 74.2,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 58.8,
+   "cond": "DRV, case top; 7.2 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vout_V": {
+   "min": 1.176,
+   "typ": 1.2,
+   "max": 1.224,
+   "cond": "VIN from VOUT + 0.3 V to 6.5 V, 0.5 to 200 mA, TJ -40 to 125 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.24,
+   "cond": "VIN from VOUT + 0.3 V to 6.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 24.0,
+   "cond": "0.5 to 200 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 10000*V"
+  },
+  "psrr_dB": {
+   "typ": 66.0,
+   "cond": "VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     1000.0,
+     66.0
+    ],
+    [
+     10000.0,
+     51.0
+    ],
+    [
+     100000.0,
+     38.0
+    ]
+   ],
+   "cond": "VIN 3.85 V, VOUT 2.85 V, 100 mA, CNR 10 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SBVM321",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "NR",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "IN",
+   "7": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 DRV0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "not measured below 2.8 V out, where the 2.7 V minimum input decides (p. 5, note 1)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "model_values",
+   "reason": "the maker's model is encrypted, so no value could be read from it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

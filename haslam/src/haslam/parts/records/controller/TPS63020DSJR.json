@@ -1,0 +1,779 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63020DSJR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63020: 1.8-5.5 V input, 1.2-5.5 V output 4-switch synchronous buck-boost, 4 A average switch current limit, 2.4 MHz fixed clock with PLL sync, average current mode with VIN/VOUT feed-forward and internal compensation, power-save mode, PG output, load disconnect. VSON-14 DSJ 3 x 4 mm with comb-shaped thermal pad.",
+ "family": "TPS6302x: TPS63020 (adjustable, FB 500 mV), TPS63021 (fixed 3.3 V)",
+ "variants": [
+  {
+   "mpn": "TPS63020DSJR",
+   "note": "3000 reel; JLC C15483"
+  },
+  {
+   "mpn": "TPS63020DSJT",
+   "note": "250 reel; JLC C544952 (660 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "TPS63021DSJR",
+   "note": "fixed 3.3 V (3.267/3.3/3.333 V), FB to VOUT; JLC C202140 (0 in stock); TPS63021DSJT C2070616 (425)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63020.pdf",
+   "revision": "SLVS916I - JULY 2010 - REVISED OCTOBER 2019 (package addendum 11-Apr-2026; DSJ outline 4208212-3/C 06/11, land pattern 4210895-2/E 02/16, thermal pad 4208540-3/G 04/15)",
+   "retrieved": "2026-12-18",
+   "sha256": "d117773bb7370fd79377bc70ce987eec3469ea5979547a09df52fca5f95b2e69"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS63020",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "ea8c12e6c1f4cbee56cdd9e2cef7f0ff4d5e4b8e9b6e889739448b4b93ae70dd"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLIM135",
+   "revision": "TPS63020 Unencrypted PSpice Transient Model Package (Rev. A) per product page; TPS63020_TRANS.lib Final 1.00 dated APR/09/2010 (Analog eLab), cites SLVS916 April 2010 and EVM TPS63020EVM-487 (SLVU365)",
+   "retrieved": "2026-12-18",
+   "sha256": "e12a81ed6c5626f83ab12852baf5735d6f13ff70b3a34f2876ebc947d8a48bc9",
+   "note": "sha256 of the zip; inner TPS63020_TRANS.lib sha256 fa1df36c93b5f77dd7225141d61341b50742b94f492f943defd48b4ffa695bb6; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C15483",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DSJ (R-PVSON-N14), VSON-14 3 x 4 mm, 0.5 mm pitch, 1 mm max, exposed pad = PGND",
+  "body_mm": [
+   4.0,
+   3.0,
+   1.0
+  ],
+  "pins": {
+   "1": "VINA",
+   "2": "GND",
+   "3": "FB",
+   "4": "VOUT",
+   "5": "VOUT",
+   "6": "L2",
+   "7": "L2",
+   "8": "L1",
+   "9": "L1",
+   "10": "VIN",
+   "11": "VIN",
+   "12": "EN",
+   "13": "PS/SYNC",
+   "14": "PG",
+   "15": "exposed thermal pad (PGND)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.5,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    2,
+    -1.0,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    3,
+    -0.5,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    4,
+    0.0,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    5,
+    0.5,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    6,
+    1.0,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    7,
+    1.5,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    8,
+    1.5,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    9,
+    1.0,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    10,
+    0.5,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    11,
+    0.0,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    12,
+    -0.5,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    13,
+    -1.0,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    14,
+    -1.5,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    15,
+    0.0,
+    -0.002,
+    2.86,
+    1.586
+   ],
+   [
+    15,
+    -1.82,
+    0.691,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    -1.82,
+    0.228,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    -1.82,
+    -0.232,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    -1.82,
+    -0.695,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    1.82,
+    0.691,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    1.82,
+    0.228,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    1.82,
+    -0.232,
+    0.78,
+    0.2
+   ],
+   [
+    15,
+    1.82,
+    -0.695,
+    0.78,
+    0.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "DSJ Land Pattern Data, Example Board Layout (4210895-2/E 02/16), p. 33, read from the vector drawing (24.9 pt/mm, from the 12x (0.5) pitch): signal pads 14x 0.24 x 0.6 obround (R0.12), rows (2.8) apart centre to centre, non-solder-mask-defined with 0.07 mask clearance; thermal pad = 2.86 x 1.586 centre plus four 0.2 mm fingers per side reaching x = +/-2.21 ((4.4) overall), fingers flush with the pad top and bottom edges. The drawing shows pin 1 bottom left; lands kept as drawn: top view, x right, y down, pin 1 at y +1.4 is lower left. Pin Functions p. 4. Body 3.85-4.15 x 2.85-3.15, 0.8-1.0 high (p. 31)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "over recommended free-air temperature and input voltage range, typ at 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, DC/DC STAGE (also 6.3)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "VIN, VINA, VOUT, PS/SYNC, EN, FB, PG; L1, L2 DC",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "l_pin_ac_V": {
+   "min": -3,
+   "max": 10,
+   "cond": "L1, L2 during normal switching",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vin_startup_V": {
+   "min": 1.5,
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "minimum input voltage for start-up, 0 to 85 C (full range: 1.5/1.8/2.0)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "TPS63020",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "duty_min_buck_pct": {
+   "min": 20,
+   "cond": "duty cycle in step-down conversion",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "TPS63020 feedback voltage, PS/SYNC = VIN (PWM)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB_PWM"
+  },
+  "reference_ps_pct": {
+   "min": 0.6,
+   "max": 5,
+   "cond": "PS/SYNC = GND, referenced to VFB_PWM (dynamic voltage positioning)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB_PS"
+  },
+  "line_regulation_pct": {
+   "typ": 0.5,
+   "cond": "maximum line regulation",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "load_regulation_pct": {
+   "typ": 0.5,
+   "cond": "maximum load regulation",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 2200,
+   "typ": 2400,
+   "max": 2600,
+   "cond": "over recommended free-air temperature and input voltage range, typ at 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, f"
+  },
+  "sync_kHz": {
+   "min": 2200,
+   "typ": 2400,
+   "max": 2600,
+   "cond": "frequency range for synchronization on PS/SYNC",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.0,
+   "max": 4.5,
+   "cond": "VIN = VINA = 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISW",
+   "type": "average",
+   "note": "Average switch (inductor) current limit; reduced when VIN < 2.3 V, at high die temperature, and during start-up (from 400 mA until VOUT about 1.2 V)."
+  },
+  "switch_high_side_mohm": {
+   "typ": 50,
+   "cond": "VIN = VINA = 3.6 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50,
+   "cond": "VIN = VINA = 3.6 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 25,
+   "max": 50,
+   "cond": "into VIN and VINA; IOUT 0, EN = VIN = VINA = 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, Iq"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 5,
+   "max": 10,
+   "cond": "into VOUT; same conditions",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, Iq"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "EN 0 V, VIN = VINA = 3.6 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IS"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "VINA decreasing",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, CONTROL STAGE"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, PS/SYNC",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIL"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN, PS/SYNC",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VIH"
+  },
+  "pg_low_V": {
+   "typ": 0.04,
+   "max": 0.4,
+   "cond": "VOUT 3.3 V, IPGL 10 uA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ovp_V": {
+   "min": 5.5,
+   "max": 7,
+   "cond": "output overvoltage protection (EA regulates to this value)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 140,
+   "cond": "overtemperature protection",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ps_threshold_mA": {
+   "typ": 100,
+   "cond": "average inductor current below which power-save mode is entered (PS/SYNC low)",
+   "src": "ds",
+   "loc": "7.4.4",
+   "method": "text"
+  },
+  "ps_comparator_low_pct": {
+   "typ": 2.5,
+   "cond": "power-save comp low, above nominal VOUT",
+   "src": "ds",
+   "loc": "7.4.4; Figure 6",
+   "method": "text"
+  },
+  "ps_comparator_high_pct": {
+   "typ": 3.5,
+   "cond": "power-save comp high, above nominal VOUT",
+   "src": "ds",
+   "loc": "7.4.4; Figure 6",
+   "method": "text"
+  },
+  "soft_start_current_A": {
+   "typ": 0.4,
+   "cond": "initial average current limit at start-up; reaches nominal at VOUT about 1.2 V; no timer",
+   "src": "ds",
+   "loc": "7.4.1",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 83,
+   "cond": "minimum step-down duty 20 % x typical period 1/2.4 MHz (computed: 0.2 x 416.7 ns = 83 ns)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics (duty cycle in step down conversion, oscillator)",
+   "method": "computed",
+   "note": "not a published minimum on-time"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature (-40 to 125 C); TA -40 to 85 C",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.8,
+   "cond": "DSJ 14 pins, JEDEC",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 47,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 17,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 3.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "inductor_uH": {
+   "min": 1,
+   "cond": "minimum to avoid subharmonic oscillation with the internal compensation; 1 or 1.5 uH recommended for 1.5-2 A, 2.2 uH possible at lower load",
+   "src": "ds",
+   "loc": "8.2.2",
+   "method": "text"
+  },
+  "vina_bypass_max_uF": {
+   "max": 0.22,
+   "cond": "VINA to GND bypass, 0.1 uF recommended",
+   "src": "ds",
+   "loc": "8.2.2.5",
+   "method": "text"
+  },
+  "switch_high_side_model_mohm": {
+   "typ": 45,
+   "cond": "VIN-L1 and L2-VOUT switches (VSWITCH Ron)",
+   "src": "model",
+   "loc": "SLIM135 TPS63020_TRANS.lib, _U3_S2, _U3_S4",
+   "method": "model"
+  },
+  "switch_low_side_model_mohm": {
+   "typ": 70,
+   "cond": "L1-PGND and L2-PGND switches (VSWITCH Ron)",
+   "src": "model",
+   "loc": "SLIM135 TPS63020_TRANS.lib, _U3_S3, _U3_S5",
+   "method": "model"
+  },
+  "ea_gm_model_uS_V": {
+   "typ": 10,
+   "cond": "voltage EA output current = LIMIT(V(VOUT) x 10 uS x (0.5 V - FB), +/-2 uA): gm per volt of VOUT",
+   "src": "model",
+   "loc": "SLIM135 TPS63020_TRANS.lib, G_U4_ABM3I1",
+   "method": "model"
+  },
+  "current_sense_model_V_A": {
+   "typ": 0.225,
+   "cond": "average-current signal 0.5 V + 0.225 V/A (5 A/A into 0.045 ohm)",
+   "src": "model",
+   "loc": "SLIM135 TPS63020_TRANS.lib, G_U4_G8, R_U4_R2",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "max_output_current_vs_vin_vout2p5": {
+   "x": "vin_V",
+   "y": "output_current_max_A",
+   "points": [
+    [
+     1.81,
+     0.728
+    ],
+    [
+     2.0,
+     1.006
+    ],
+    [
+     2.2,
+     1.386
+    ],
+    [
+     2.4,
+     1.66
+    ],
+    [
+     2.6,
+     2.359
+    ],
+    [
+     3.0,
+     3.129
+    ],
+    [
+     3.4,
+     3.662
+    ],
+    [
+     3.8,
+     3.818
+    ],
+    [
+     4.2,
+     3.89
+    ],
+    [
+     4.6,
+     3.91
+    ],
+    [
+     5.0,
+     3.718
+    ],
+    [
+     5.4,
+     3.809
+    ],
+    [
+     5.49,
+     3.828
+    ]
+   ],
+   "cond": "TPS63020, VOUT 2.5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (+/-0.02 A)"
+  },
+  "max_output_current_vs_vin_vout4p5": {
+   "x": "vin_V",
+   "y": "output_current_max_A",
+   "points": [
+    [
+     1.81,
+     0.548
+    ],
+    [
+     2.0,
+     0.754
+    ],
+    [
+     2.2,
+     1.243
+    ],
+    [
+     2.4,
+     1.546
+    ],
+    [
+     2.6,
+     1.657
+    ],
+    [
+     3.0,
+     1.938
+    ],
+    [
+     3.4,
+     2.178
+    ],
+    [
+     3.8,
+     2.399
+    ],
+    [
+     4.2,
+     2.325
+    ],
+    [
+     4.6,
+     3.157
+    ],
+    [
+     5.0,
+     3.654
+    ],
+    [
+     5.4,
+     4.015
+    ],
+    [
+     5.49,
+     4.015
+    ]
+   ],
+   "cond": "TPS63020, VOUT 4.5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 7",
+   "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the plot grid; about +/-0.5 % of full scale (+/-0.02 A)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal clock 2.4 MHz (2.2-2.6 MHz); a clock on PS/SYNC (2.2-2.6 MHz) synchronizes it through a PLL",
+   "src": "ds",
+   "loc": "6.5 f; 7.4.4",
+   "check": "Model oscillator: 2.53 mA into 1 nF to a 1 V threshold (395 ns) plus a 20 ns reset pulse: 1/415 ns = 2.41 MHz (computed)."
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT/V_FB - 1), V_FB = 500 mV, R2 about 200 kohm (180 kohm in Table 3)",
+   "src": "ds",
+   "loc": "8.2.3 Equation 3; Table 3",
+   "check": "R2 180 kohm, R1 1 Mohm: 0.5*(1 + 1000/180) = 3.28 V (Table 3: 3.3 V); R1 1.6 Mohm: 4.94 V (Table 3: 5 V)."
+  },
+  "inductor_peak_current": {
+   "expr": "D = (V_OUT - V_IN)/V_OUT; I_PEAK = I_OUT/(eta*(1 - D)) + V_IN*D/(2*f*L) (boost mode, minimum VIN; eta about 0.9); choose saturation current 20 % above; L >= 1 uH (1-1.5 uH recommended, internal compensation)",
+   "src": "ds",
+   "loc": "8.2.2 and 8.2.2.2 Equations 1-2",
+   "check": "VIN 2.5 V, VOUT 3.3 V, IOUT 1.5 A, eta 0.9, f 2.4 MHz, L 1.5 uH: D 0.242, I_PEAK 2.20 + 0.08 = 2.28 A (computed)."
+  },
+  "soft_start": {
+   "expr": "No timer: average current limit starts at 400 mA and rises with VOUT to nominal at VOUT about 1.2 V; below 1.2 V the device treats the output as shorted and keeps the limit low",
+   "src": "ds",
+   "loc": "7.4.1",
+   "check": "Model: limit = min(4, 3*VOUT + 0.4) A and min(4, 7*VIN - 12.1) A, floor 0.4 A: full 4 A at VOUT >= 1.2 V and VIN >= 2.3 V, matching 7.3.2 and 7.4.1."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLIM135",
+   "note": "Unencrypted PSpice transient model Final 1.00 (2010), TI as-is disclaimer, not committed. Average current mode: voltage EA LIMIT(VOUT x 10 uS x (0.5 - FB), +/-2 uA) into 250 kohm + 40 pF (plus 10 fF); current EA 20 uS with 400 kohm + 20 pF; current signal 0.5 V + 0.225 V/A; switches 45 mohm (VIN-L1, L2-VOUT) and 70 mohm (L1-GND, L2-GND); buck ramp 0.84 mS x VIN into 1 nF, boost ramp from VOUT, offset 30 mV; clock about 2.41 MHz; current limit min(4, 3 VOUT + 0.4, 7 VIN - 12.1) A, floor 0.4 A; EN and PS/SYNC thresholds 1.19 V; VINA UVLO 1.5 V; power-save VVA clamp 0.55625 V; no temperature model."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SLIM155",
+   "note": "TPS63020 TINA-TI Transient Spice Model; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns.datasheet",
+   "reason": "No minimum on-time is published; on_time_min_ns is computed from the 20 % minimum step-down duty and the typical clock."
+  },
+  {
+   "key": "current_limit_vs_vin",
+   "reason": "Dynamic current limit below VIN 2.3 V and with temperature is described but not tabulated."
+  },
+  {
+   "key": "rdson.max",
+   "reason": "Switch on-resistance typical only (50 mohm)."
+  },
+  {
+   "key": "error_amp",
+   "reason": "Compensation is internal; gm and output resistance are not published (model values only)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "switch_high_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 50 (VIN = VINA = 3.6 V; 6.5 Electrical Characteristics), the maker's model typ 45 (VIN-L1 and L2-VOUT switches (VSWITCH Ron))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "switch_low_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 50 (VIN = VINA = 3.6 V; 6.5 Electrical Characteristics), the maker's model typ 70 (L1-PGND and L2-PGND switches (VSWITCH Ron))."
+  }
+ ],
+ "notes": [
+  "Current limit is an AVERAGE inductor-current limit (3.5/4.0/4.5 A), not a peak limit; Figure 1 shows about 3.8-4.0 A output at VIN >= 3.8 V for VOUT 2.5 V.",
+  "Inductor section says typical 2.5 MHz while the EC gives 2.4 MHz typical.",
+  "Power-save mode raises VOUT 2.5-3.5 % above nominal (dynamic voltage positioning); PS/SYNC high forces PWM.",
+  "Thermal pad has fingers to the package short edges; theta_ja 41.8 K/W needs the pad soldered with vias (via example: 15 x 0.2 mm on 0.5 mm grid).",
+  "PG goes low when the average current limit is reached (monitors the current loop, not VOUT)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C15483",
+   "library": "extended",
+   "count": 12097,
+   "url": "https://jlcpcb.com/partdetail/C15483",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOTA-B201610S3R3-101-T",
+ "manufacturer": "Abracon LLC",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "3.3 µH ±20 % moulded power inductor, 2.0 x 1.6 x 1.0 mm, DCR 115 mΩ typ / 140 mΩ max, rated 2.4 A at 30 % inductance drop and 2.1 A at 40 °C rise; L and temperature rise against current digitized.",
+ "family": "AOTA-B201610S",
+ "variants": [
+  "-T: tape and reel"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ca6a1bbc70fd13a89f7695ff7dd8558.pdf?productCode=C42411119",
+   "revision": "Abracon AOTA-B201610S3R3-101-T data sheet, Revision A, 9/13/2024, LCSC mirror",
+   "retrieved": "2026-12-22",
+   "sha256": "b15dcb32224c50ddf5c7643358bdef49177b451d72933d7fbb02f3756aca7827"
+  }
+ ],
+ "package": {
+  "name": "AOTA-B201610S (2016 metric / 0806 inch)",
+  "body_mm": [
+   2.0,
+   1.6,
+   1.0
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.6
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 mechanical drawing and Recommended Land Pattern: lands 1.00 x 1.60 mm, gap 1.00 mm; height is the maximum"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 3.3,
+   "cond": "1 MHz, 1.0 V; tolerance ±20 % (code M)",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "1 MHz, 1.0 V",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000,
+   "cond": "1.0 V",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "dcr_mohm": {
+   "typ": 115,
+   "max": 140,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "srf_MHz": {
+   "min": 21,
+   "cond": "self-resonant frequency, minimum",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "isat_A": {
+   "typ": 2.8,
+   "cond": "30 % inductance drop, column Typ",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "isat_rated_A": {
+   "max": 2.4,
+   "cond": "30 % inductance drop, column Max (the rating)",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "irms_A": {
+   "typ": 2.3,
+   "cond": "40 °C temperature rise, column Typ",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "irms_rated_A": {
+   "max": 2.1,
+   "cond": "40 °C temperature rise, column Max (the rating)",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  },
+  "voltage_max_V": {
+   "max": 20,
+   "cond": "maximum voltage",
+   "src": "ds",
+   "loc": "p. 1 Standard Specifications table"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     3.3
+    ],
+    [
+     0.241,
+     3.27
+    ],
+    [
+     0.482,
+     3.22
+    ],
+    [
+     0.723,
+     3.17
+    ],
+    [
+     0.964,
+     3.12
+    ],
+    [
+     1.2,
+     3.04
+    ],
+    [
+     1.45,
+     2.96
+    ],
+    [
+     1.69,
+     2.86
+    ],
+    [
+     1.93,
+     2.75
+    ],
+    [
+     2.17,
+     2.61
+    ],
+    [
+     2.41,
+     2.47
+    ],
+    [
+     2.65,
+     2.33
+    ]
+   ],
+   "cond": "typical; conditions not stated on the graph",
+   "src": "ds",
+   "loc": "p. 2 graph",
+   "method": "digitized",
+   "uncertainty": "about 0.02 µH (small picture)",
+   "note": "29 % below the zero-current value at the last point (2.65 A); the table gives 30 % at 2.8 A typical."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.348
+    ],
+    [
+     0.219,
+     1.82
+    ],
+    [
+     0.438,
+     3.44
+    ],
+    [
+     0.657,
+     4.96
+    ],
+    [
+     0.876,
+     6.52
+    ],
+    [
+     1.1,
+     8.41
+    ],
+    [
+     1.31,
+     10.8
+    ],
+    [
+     1.53,
+     14.0
+    ],
+    [
+     1.75,
+     19.1
+    ],
+    [
+     1.97,
+     24.9
+    ],
+    [
+     2.19,
+     32.2
+    ],
+    [
+     2.41,
+     39.7
+    ]
+   ],
+   "cond": "typical; conditions not stated on the graph",
+   "src": "ds",
+   "loc": "p. 2 graph",
+   "method": "digitized",
+   "uncertainty": "about 0.7 K (small picture)",
+   "note": "36 K at the 2.3 A the table gives as typical for 40 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet publishes no AC resistance or core loss; copper loss from dcr_mohm is a lower bound."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "notes": [
+  "The rated current of a design is the smaller of the two ratings, 2.1 A."
+ ]
+}

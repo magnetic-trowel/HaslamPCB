@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61252DSG",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS61252",
+ "library": "tps61252dsg.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61252.pdf",
+   "revision": "SLVSAG3A, revised December 2014",
+   "retrieved": "2026-11-17",
+   "sha256": "af3bc4842b61ef45ffdbadd2dd4eed9bc28e27f859d7814d44c043dc921df78d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature absolute max (recommended -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.2,
+   "cond": "DSG 8 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 20,
+   "cond": "RthetaJC(bot) 20 recorded; RthetaJC(top) 93.5",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 54.2,
+   "cond": "RthetaJB (psiJB 59.3)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 2.3,
+   "max": 6.0,
+   "cond": "supply voltage at VIN 2.3 to 6.0 V; abs max 7 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "programmable valley switch current limit with ILIM tied to VIN (programmable 100-1500 mA by RILIM, page 4); no output current rating, max output vs VIN graphed in Figure 4",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "IOUT = 0 mA, device not switching",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 3250.0,
+   "cond": "oscillator frequency, VIN = 3.6 V, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "high side (rectifier) switch on resistance",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 130.0,
+   "cond": "low side (boost) switch on resistance",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7,
+   "cond": "VIN, VOUT, SW, EN, PG, FB, ILIM",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Synchronous boost, adjustable output up to 6.5 V, FB 1.2 V (1.182-1.218, page 5). Efficiency up to 92% (headline, page 1); curves Figures 1-3 page 6. Application: inductor 1.0-2.2 uH, 1.5 uH recommended (page 14); minimum effective output capacitance 8 uF, i.e. 22 uF 0805 10 V (page 14); 10 uF input sufficient for most applications (page 14); design example (Table 3, page 13): L1 1.0 uH 2.1 A, C1 4.7 uF, COUT 2 x 22 uF; typical schematic (page 1): 1 uH, C1 10 uF, COUT 22 uF, RILIM 20 kOhm (500 mA)."
+ ]
+}

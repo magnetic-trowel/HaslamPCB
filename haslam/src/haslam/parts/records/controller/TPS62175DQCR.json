@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62175DQCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62175DQCR: 4.75-28 V input, 500 mA synchronous step-down converter with integrated 850/320 mohm switches, 1 MHz on time that follows VOUT/VIN (DCS-Control), power save and 4.8 uA sleep mode, 0.8 V reference, internal compensation, WSON-10 (DQC), 2 x 3 mm, exposed pad.",
+ "family": "TPS62175 (adjustable) and TPS62177 (fixed 3.3 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS62175DQCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62175.pdf",
+   "revision": "SLVSB35C - OCTOBER 2012 - REVISED JULY 2015",
+   "retrieved": "2026-12-22",
+   "sha256": "09da51708220cc3fa1f8b586ce096f2049812688d8b83e212f17580c5269e62e"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM636",
+   "revision": "SLVM636 \"TPS62175 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "d672fe9bfa99f664b2b4ba31c84526030a710688d836924712c9da6dc6baff07",
+   "note": "TPS62175_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.75,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 6.0,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 65.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 5.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "max": 36.0,
+   "cond": "EN and SLEEP high, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_sleep_uA": {
+   "typ": 4.8,
+   "max": 10.0,
+   "cond": "SLEEP low, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.5,
+   "typ": 4.6,
+   "max": 4.7,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.9,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "minimum high-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "maximum low-level input",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 850.0,
+   "max": 1430.0,
+   "cond": "VIN 6 V or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 320.0,
+   "max": 530.0,
+   "cond": "VIN 6 V or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "normal operation",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_startup_A": {
+   "min": 0.45,
+   "typ": 0.525,
+   "max": 0.6,
+   "cond": "start-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "internal reference; output accuracy +/-1.8 % in PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 1.0,
+   "max": 100.0,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 10.0,
+   "cond": "condition of the output accuracy and the typical application",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "cout_uF": {
+   "typ": 22.0,
+   "cond": "VOUT 2.5 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1000,
+   "cond": "nominal: the on time is V_OUT/V_IN x 1 us in PWM; lower in power save mode",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "computed",
+   "note": "no tolerance in the data sheet; the electrical table has no switching frequency"
+  },
+  "on_time_min_ns": {
+   "typ": 90.6,
+   "cond": "one-shot of 638.3 pF charged to 667 mV by 4.7 mA",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: I_U2_U2_I1 U2_U2_N19572 U2_U2_N19824 DC 4.7m",
+   "method": "computed"
+  },
+  "model_off_time_min_ns": {
+   "typ": 50.0,
+   "cond": "one-shot of 480 fF charged to 667 mV by 6.4 uA",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: I_U2_U30_I1 U2_U30_N11301 U2_U30_N10915 DC 6.4u",
+   "method": "computed"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 700.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: .MODEL _U2_U7_S3 Ron=700m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: .MODEL _U2_U7_S4 Ron=300m",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 4.6,
+   "cond": "1.7 V hysteresis",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: (V(U2_U5_N06443) + 4.6)",
+   "method": "model"
+  },
+  "model_en_threshold_V": {
+   "typ": 0.895,
+   "cond": "EN and SLEEP",
+   "src": "model",
+   "loc": "TPS62175_TRANS.LIB: IF((V(EN)-V(PGND)) > 0.895,1,0)",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_on = V_OUT/V_IN x 1 us, so 1 MHz in PWM; no setting pin",
+   "src": "ds",
+   "loc": "p. 10",
+   "method": "text",
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_on 275 ns. Model: 630 kohm x 5.77 pF x V_OUT/4 / V_IN = 909 ns x V_OUT/V_IN, 250 ns (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 setting the output voltage",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 312.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM636",
+   "kind": "spice",
+   "note": "TPS62175 PSpice transient model, TPS62175_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet has no land drawing of the DQC package"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DQC), 2 x 3 mm, exposed pad",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "EN",
+   "4": "NC",
+   "5": "FB",
+   "6": "AGND",
+   "7": "PG",
+   "8": "SLEEP",
+   "9": "SW",
+   "10": "VOS",
+   "11": "EP"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 850/max 1430 (VIN 6 V or more; p. 5 Specifications), the maker's model typ 700 (high-side switch)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 320/max 530 (VIN 6 V or more; p. 5 Specifications), the maker's model typ 300 (low-side switch)."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2288",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MIC2288",
+ "library": "mic2288.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.farnell.com/datasheets/3999478.pdf",
+   "revision": "DS20006034D (2018-2023)",
+   "retrieved": "2026-11-17",
+   "sha256": "b0b721e9741becfedcf87692fb4722c5c379d0fbfd18395e51971332e71eb8c6"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Junction Operating Temperature -40 to +125 C",
+   "src": "ds",
+   "loc": "p. 8, Temperature Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 256,
+   "cond": "Thermal Resistance, TSOT23-5 (VDFN-8: 93 C/W)",
+   "src": "ds",
+   "loc": "p. 8, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "min": 2.5,
+   "max": 10,
+   "cond": "Supply Voltage +2.5V to +10V; abs max +12V",
+   "src": "ds",
+   "loc": "p. 6, Operating Ratings"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "cond": "Switch Current Limit ISW (switch current limit, not output current); abs max switch current 2A",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2800.0,
+   "max": 5000.0,
+   "cond": "Quiescent Current IVIN, VFB = 2V, not switching",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1050.0,
+   "typ": 1200.0,
+   "max": 1350.0,
+   "cond": "Oscillator Frequency fSW",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 34,
+   "cond": "Switch Voltage (VSW) -0.3V to +34V",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "PDF is Microchip's PCN SYST-10RRGC403 (Aug 2023) with the full datasheet DS20006034D attached from PDF page 4 (datasheet page N = PDF page N+3); Microchip's own direct URL was not reachable. Non-synchronous boost (external diode), adjustable VOUT to 34 V, VFB 1.24 V typ (page 7). Switch saturation voltage 550 mV typ at ISW = 1A (page 7), given as voltage, so no R_on recorded. Application: 10 uH recommended inductor (5.4 Component Selection, page 14); recommended ceramic output capacitor by VOUT: <6V 22 uF, <16V 10 uF, <34V 4.7 uF (page 15); minimum 1 uF ceramic input capacitor (page 15); typical application 10 uH, CIN 2.2 uF, COUT 10 uF for 15 V out (page 5). Efficiency graphed only (Figure 2-1 ff., page 9)."
+ ]
+}

@@ -1,0 +1,679 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5822G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "1N5822G: 40 V 3 A Schottky rectifier, axial DO-201AD; VF 0.525 V max (IF 3.0 A), IR 2000 uA max at 25 C, CJ 278 pF, no SPICE model.",
+ "family": "onsemi 1N5820G, 1N5821G, 1N5822G",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/1n5820-d.pdf",
+   "revision": "1N5820/D, November 2023, Rev. 11",
+   "retrieved": "2026-12-22",
+   "sha256": "7d407eb5229f105a0c5a3e7dc755003846d309809b8ae02c5f0926537aa76495"
+  }
+ ],
+ "package": {
+  "name": "DO-201AD axial (onsemi CASE 267-05)",
+  "body_mm": [
+   9.5,
+   5.3,
+   5.3
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "case outline 267-05",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 1.20-1.30 mm. body_mm is length x diameter x diameter, maxima.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "repetitive and working peak, DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vrsm_V": {
+   "max": 48.0,
+   "cond": "non-repetitive peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average rectified, VR(equiv) at most 0.2 VR, lead 95 C, 28 C/W on a board",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 80.0,
+   "cond": "one 60 Hz half cycle at rated load, lead 75 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 125.0,
+   "cond": "with reverse voltage applied",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 10.0,
+   "max": 16.0,
+   "cond": "junction to case RthJ (p. 5, note 4); the leads add 42 C/W per inch typical, 48 maximum",
+   "src": "ds",
+   "loc": "p. 5 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 28.0,
+   "cond": "junction to ambient, 2.5 x 2.5 inch copper (note 5, method 3)",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 0.525,
+   "cond": "IF 3.0 A, lead 25 C, pulse 300 us, 2 % duty",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_1A_V": {
+   "max": 0.39,
+   "cond": "IF 1.0 A, lead 25 C, pulse 300 us, 2 % duty",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_9A4_V": {
+   "max": 0.95,
+   "cond": "IF 9.4 A, lead 25 C, pulse 300 us, 2 % duty",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2000.0,
+   "cond": "rated VR, lead 25 C (printed in mA)",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_100C_uA": {
+   "max": 20000.0,
+   "cond": "rated VR, lead 100 C (printed in mA)",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 278.0,
+   "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 6 Figure 10",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 5.87,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 39.4 V, held constant below 0.4062 V",
+   "src": "ds",
+   "loc": "p. 6 Figure 10",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.2678,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.06884,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.1684,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 18.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.1018,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 18.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.3-3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.05027,
+     0.1043
+    ],
+    [
+     0.05452,
+     0.1071
+    ],
+    [
+     0.07018,
+     0.1144
+    ],
+    [
+     0.119,
+     0.1333
+    ],
+    [
+     0.1432,
+     0.1415
+    ],
+    [
+     0.1955,
+     0.1565
+    ],
+    [
+     0.2438,
+     0.1689
+    ],
+    [
+     0.298,
+     0.1805
+    ],
+    [
+     0.4191,
+     0.2025
+    ],
+    [
+     0.5952,
+     0.2269
+    ],
+    [
+     0.8605,
+     0.2586
+    ],
+    [
+     1.429,
+     0.3196
+    ],
+    [
+     1.726,
+     0.3486
+    ],
+    [
+     3.175,
+     0.472
+    ],
+    [
+     4.48,
+     0.5605
+    ],
+    [
+     5.809,
+     0.6289
+    ],
+    [
+     7.669,
+     0.7039
+    ],
+    [
+     9.903,
+     0.7762
+    ],
+    [
+     12.18,
+     0.8353
+    ],
+    [
+     14.93,
+     0.8933
+    ],
+    [
+     17.5,
+     0.9323
+    ],
+    [
+     24.0,
+     1.004
+    ],
+    [
+     31.71,
+     1.07
+    ],
+    [
+     38.07,
+     1.108
+    ],
+    [
+     49.01,
+     1.161
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.05027,
+     0.223
+    ],
+    [
+     0.06003,
+     0.2261
+    ],
+    [
+     0.07621,
+     0.23
+    ],
+    [
+     0.09024,
+     0.2327
+    ],
+    [
+     0.1272,
+     0.2412
+    ],
+    [
+     0.1717,
+     0.2493
+    ],
+    [
+     0.2633,
+     0.2679
+    ],
+    [
+     0.334,
+     0.2791
+    ],
+    [
+     0.4143,
+     0.2903
+    ],
+    [
+     0.5592,
+     0.3065
+    ],
+    [
+     0.7375,
+     0.3228
+    ],
+    [
+     1.042,
+     0.3459
+    ],
+    [
+     1.402,
+     0.3695
+    ],
+    [
+     2.092,
+     0.4078
+    ],
+    [
+     3.532,
+     0.4998
+    ],
+    [
+     4.963,
+     0.5705
+    ],
+    [
+     7.305,
+     0.6656
+    ],
+    [
+     10.92,
+     0.8252
+    ],
+    [
+     13.45,
+     0.9049
+    ],
+    [
+     15.17,
+     0.9509
+    ],
+    [
+     18.35,
+     1.019
+    ],
+    [
+     21.84,
+     1.074
+    ],
+    [
+     28.72,
+     1.16
+    ],
+    [
+     37.2,
+     1.24
+    ],
+    [
+     49.16,
+     1.324
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.319,
+     21.95
+    ],
+    [
+     5.687,
+     30.11
+    ],
+    [
+     9.718,
+     41.3
+    ],
+    [
+     11.7,
+     47.83
+    ],
+    [
+     17.67,
+     70.24
+    ],
+    [
+     19.56,
+     76.35
+    ],
+    [
+     23.8,
+     88.18
+    ],
+    [
+     30.81,
+     110.4
+    ],
+    [
+     35.96,
+     129.2
+    ],
+    [
+     39.94,
+     149.6
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.319,
+     476.1
+    ],
+    [
+     10.23,
+     724.5
+    ],
+    [
+     14.54,
+     880.1
+    ],
+    [
+     18.52,
+     1014.0
+    ],
+    [
+     22.64,
+     1177.0
+    ],
+    [
+     25.84,
+     1283.0
+    ],
+    [
+     28.13,
+     1346.0
+    ],
+    [
+     35.83,
+     1485.0
+    ],
+    [
+     39.94,
+     1508.0
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.319,
+     2781.0
+    ],
+    [
+     4.992,
+     3069.0
+    ],
+    [
+     7.101,
+     3344.0
+    ],
+    [
+     13.16,
+     4063.0
+    ],
+    [
+     16.44,
+     4417.0
+    ],
+    [
+     19.76,
+     4717.0
+    ],
+    [
+     23.24,
+     4874.0
+    ],
+    [
+     27.74,
+     5153.0
+    ],
+    [
+     31.09,
+     5193.0
+    ],
+    [
+     35.83,
+     5325.0
+    ],
+    [
+     39.94,
+     5366.0
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.319,
+     10020.0
+    ],
+    [
+     9.564,
+     14860.0
+    ],
+    [
+     13.64,
+     17170.0
+    ],
+    [
+     16.75,
+     18710.0
+    ],
+    [
+     23.14,
+     21450.0
+    ],
+    [
+     28.23,
+     22840.0
+    ],
+    [
+     39.94,
+     25340.0
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.4062,
+     364.5
+    ],
+    [
+     0.8556,
+     364.5
+    ],
+    [
+     1.185,
+     359.9
+    ],
+    [
+     1.985,
+     339.3
+    ],
+    [
+     3.142,
+     301.6
+    ],
+    [
+     4.072,
+     276.0
+    ],
+    [
+     4.984,
+     255.8
+    ],
+    [
+     6.477,
+     227.1
+    ],
+    [
+     8.236,
+     201.5
+    ],
+    [
+     10.87,
+     172.6
+    ],
+    [
+     13.25,
+     152.7
+    ],
+    [
+     15.55,
+     137.6
+    ],
+    [
+     17.46,
+     127.4
+    ],
+    [
+     19.63,
+     118.0
+    ],
+    [
+     22.12,
+     109.1
+    ],
+    [
+     24.86,
+     100.9
+    ],
+    [
+     30.12,
+     88.26
+    ],
+    [
+     35.23,
+     78.1
+    ],
+    [
+     39.39,
+     71.53
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 10",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returns no file under this part's name."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Axial part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Forward curves: the three parts share one forward figure, while their limits differ; the vf rows are this part's own."
+ ]
+}

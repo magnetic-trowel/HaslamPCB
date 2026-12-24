@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DCTR-72D",
+ "manufacturer": "IQRF Tech",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^(DC)?TR-?72D",
+ "library": "tr-72d.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.acdcshop.gr/content/TR-72D.pdf",
+   "revision": "Datasheet_TR-72D_170823",
+   "retrieved": "2026-11-17",
+   "sha256": "177516b191ae608e55e73809919c90cc031ee943fa4893f85d6c7cf254e5bc7e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Operating temperature -40 to +85 C (ambient)",
+   "src": "ds",
+   "loc": "p. 3, Electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.0121,
+   "cond": "RX mode STD (run mode RF ready 2.8 mA; RF sleep 1.4 mA); VOUT = 3 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.0215,
+   "cond": "TX mode 8.3 mA to 21.5 mA according to RF output power",
+   "src": "ds",
+   "loc": "p. 3, Electrical specifications"
+  },
+  "supply_V": {
+   "min": 3.1,
+   "max": 5.3,
+   "cond": "Supply voltage VCC; absolute maximum 5.5 V (page 4); LDO output +3 V +/-60 mV, 100 mA max",
+   "src": "ds",
+   "loc": "p. 3, Electrical specifications"
+  }
+ },
+ "notes": [
+  "Page numbers are the PDF page where the text search found the table (electrical specifications on p3, absolute maximum ratings on p4). Additional LED supply current about 2 mA per LED."
+ ]
+}
