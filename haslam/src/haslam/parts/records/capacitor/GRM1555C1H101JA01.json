@@ -271,11 +271,11 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.319,
-   "cond": "Im(Z)/(2 pi f) at 3000 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 0.382,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 11 curve points from 1.01e+03 to 1.61e+03 MHz (0.379 to 0.388 nH), C = 0.0001 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 815 MHz against the SRF of 818 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "body_length_mm": {
    "min": 0.95,
@@ -1757,7 +1757,7 @@
  "gaps": [
   {
    "key": "esr_500kHz_mohm",
-   "reason": "No ESR below the microwave range: the Murata netlist holds from 100 MHz (its own Frequency Range) and the measured curves start there. Below it use the nominal capacitance and dissipation_factor/q_factor."
+   "reason": "No ESR at converter frequencies: the Murata netlist holds from 100 MHz (its own Frequency Range) and the measured curves start there. Below it use the nominal capacitance and dissipation_factor/q_factor."
   },
   {
    "key": "capacitance_vs_dc_bias_ac10mV",

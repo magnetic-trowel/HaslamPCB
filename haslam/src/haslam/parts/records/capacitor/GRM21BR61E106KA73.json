@@ -369,18 +369,18 @@
    "method": "vendor-data"
   },
   "esl_nH": {
-   "typ": 0.396,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes from the data, meas p. 4)",
+   "typ": 0.71,
    "src": "net_dc0",
-   "loc": "computed with numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 6 curve points from 3.13 to 4.95 MHz (0.578 to 0.726 nH), C = 5.35 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 2.58 MHz against the SRF of 2.5 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
-   "typ": 0.33,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only",
+   "typ": 0.331,
    "src": "net_dc0",
-   "loc": "computed with numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 5.35 uF"
   },
   "srf_model_MHz": {
    "typ": 2.5,

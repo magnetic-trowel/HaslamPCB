@@ -6,8 +6,8 @@
 
 Per part it reads the SimSurfing product list (mlcc.csv), the reference sheet and the
 technical-data PDF, the characteristics service (C against DC bias and temperature, heating
-against ripple current, |Z| and R) and one SPICE netlist per DC bias. ESR, |Z|, ESL and SRF are
-computed from the netlist elements and compared with the service's measured |Z| and R curves; a
+against ripple current, |Z| and R) and one SPICE netlist per DC bias. ESR, |Z| and SRF are
+computed from the netlist elements (ESL from those curves, capesl.py) and compared with the service's measured |Z| and R curves; a
 part whose netlist misses them is refused. Every download is kept in CACHE_DIR (one connection, a
 pause after each request) and never committed.
 
@@ -33,6 +33,7 @@ from pathlib import Path
 import numpy as np
 
 import _haslam  # noqa: F401
+import capesl
 from haslam.parts import library as partlib
 
 SERVICE = 'https://ds.murata.co.jp/simserve/characteristics?'
@@ -369,12 +370,7 @@ def record(part,cache,use=''):
         for k in (k for k in ((400,500,600,1000,2000) if v==0 else (500,)) if k*1e3>=floor):
             P[f'esr_{k}kHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
         if v==0:
-            srf = fine[i]
-            fl = next((f for f in (1e7,3e7,1e8,3e8,1e9,3e9) if f>=2*srf),top)      # the frequencies the other records use
-            for f,name in ((fl,'esl_nH'),)+(((1e8,'esl_100MHz_nH'),) if fl<1e8 else ()):
-                w = 2*np.pi*f
-                x = float(impedance(net,[f])[0].imag)
-                P[name] = dict(typ=sig(x/w*1e9,3),cond=f'Im(Z)/(2 pi f) at {f/1e6:g} MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)',src=id,loc='computed from all netlist elements',method='model')
+            capesl.put(P,C,id,note=' (Murata removes land pattern and via holes, meas p. 4)')
 
     # body and lands
     L,W = dims(row['L']),dims(row['W'])

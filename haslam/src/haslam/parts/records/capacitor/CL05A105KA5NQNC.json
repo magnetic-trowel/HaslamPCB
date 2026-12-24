@@ -343,18 +343,18 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.183,
-   "cond": "Im(Z)/(2 pi f) at 30 MHz, 0 V, 25 C, component only",
+   "typ": 0.364,
    "src": "spice_dc0V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 5 curve points from 12 to 17.8 MHz (0.289 to 0.369 nH), C = 0.746 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 9.66 MHz against the SRF of 9.16 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
-   "typ": 0.161,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only",
+   "typ": 0.165,
    "src": "spice_dc0V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with C = 0.746 uF"
   },
   "srf_MHz": {
    "typ": 9.16,

@@ -148,18 +148,18 @@
    "loc": "parameters \"ESR at SRF\" 2.49 m"
   },
   "esl_nH": {
-   "typ": 0.8702,
-   "cond": "sqrt(|Z|^2 - ESR^2)/(2 pi f) at 10 MHz, 0 V, 25 C",
+   "typ": 1.16,
    "src": "zesr",
-   "loc": "computed from the CSV |Z| and ESR at 10 MHz (log interpolation between vendor points)",
-   "method": "computed"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 2 curve points from 3.16 to 3.98 MHz (1.15 to 1.17 nH), C = 4.52 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 2.2 MHz against the SRF of 2.26 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
-   "typ": 0.7436,
-   "cond": "sqrt(|Z|^2 - ESR^2)/(2 pi f) at 100 MHz, 0 V, 25 C",
+   "typ": 0.744,
    "src": "zesr",
-   "loc": "computed from the CSV |Z| and ESR at 100 MHz",
-   "method": "computed"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with C = 4.52 uF"
   },
   "esr_100kHz_mohm": {
    "typ": 7.1552,

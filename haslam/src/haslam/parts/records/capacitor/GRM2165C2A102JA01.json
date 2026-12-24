@@ -263,11 +263,11 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.489,
-   "cond": "Im(Z)/(2 pi f) at 1000 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 0.539,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 6 curve points from 276 to 433 MHz (0.537 to 0.542 nH), C = 0.000987 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 218 MHz against the SRF of 219 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "body_length_mm": {
    "min": 1.9,

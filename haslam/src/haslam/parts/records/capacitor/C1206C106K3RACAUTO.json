@@ -311,18 +311,18 @@
    "method": "computed"
   },
   "esl_nH": {
-   "typ": 0.651,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 0 V, 25 C, K-SIM model (component only; K-SIM adds trace R and L only when entered, here 0)",
+   "typ": 0.715,
    "src": "ksim_rlc_dc0V",
-   "loc": "computed with numpy from the K-SIM RLC Cerm element values at 10 MHz",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 4 curve points from 2.4 to 3.63 MHz (0.708 to 0.721 nH), C = 9.13 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 1.97 MHz against the SRF of 1.96 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
    "typ": 0.68,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C",
    "src": "ksim_rlc_dc0V",
-   "loc": "computed with numpy from the K-SIM RLC Cerm element values at 100 MHz",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 9.13 uF"
   },
   "srf_model_MHz": {
    "typ": 1.96,

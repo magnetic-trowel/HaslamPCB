@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json
+import re
 import tempfile
 import unittest
 from copy import deepcopy
+from math import pi
 from pathlib import Path
 from haslam.parts import library as partlib
 
@@ -145,6 +147,26 @@ class PartLib(unittest.TestCase):
             self.assertRaises(ValueError,partlib.load,p)
             p.write_text('{"a": NaN}')
             self.assertRaises(ValueError,partlib.load,p)
+
+    def test_esl_agrees_with_the_self_resonance(self):
+        # Im Z/w just above resonance still holds -1/(w^2 C) and is far below the series inductance. Tantalum and polymer
+        # parts are left out: their C falls with frequency and their |Z| minimum is not the zero of Im Z.
+        def slope(name,rec,f):
+            return partlib.interpolate(rec,name,f,logx=True,logy=True)
+        checked = 0
+        for path in sorted((partlib.ROOT/'capacitor').glob('*.json')):
+            r = partlib.load(path)
+            p = r['params']
+            if 'esl_nH' not in p or re.search('tantalum|polymer|alumin',r['family']+r['summary'],re.I):
+                continue
+            srf = p.get('srf_model_MHz',p.get('srf_MHz'))['typ']*1e6
+            f = max(.3*srf,r['curves']['impedance_vs_frequency']['points'][0][0])
+            x = (slope('impedance_vs_frequency',r,f)**2-slope('esr_vs_frequency',r,f)**2)**.5*1e-3
+            c = (1-(f/srf)**2)/(2*pi*f*x)
+            with self.subTest(path.stem):
+                self.assertLess(abs(1/(2*pi*(p['esl_nH']['typ']*1e-9*c)**.5)/srf-1),.15)
+            checked += 1
+        self.assertGreater(checked,100)
 
     def test_repository_records(self):
         for path,rec in partlib.records().items():

@@ -302,18 +302,18 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.502,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 1.48,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 4 curve points from 0.316 to 0.487 MHz (1.19 to 1.56 nH), C = 214 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 0.283 MHz against the SRF of 0.26 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
    "typ": 0.414,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 214 uF"
   },
   "srf_model_dc3p3V_MHz": {
    "typ": 0.367,
@@ -1969,7 +1969,7 @@
    "src": "net_dc0",
    "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.12 % (at 0.495 MHz), ESR 0.1 % (at 0.518 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.12 % (at 0.495 MHz), ESR 0.1 % (at 0.518 MHz)"
   },
   "impedance_vs_frequency": {
    "x": "frequency_Hz",
@@ -2368,7 +2368,7 @@
    "src": "net_dc0",
    "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.12 % (at 0.495 MHz), ESR 0.1 % (at 0.518 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.12 % (at 0.495 MHz), ESR 0.1 % (at 0.518 MHz)"
   },
   "esr_vs_frequency_dc3p3V": {
    "x": "frequency_Hz",
