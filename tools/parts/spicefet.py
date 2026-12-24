@@ -196,7 +196,16 @@ class Fet:
                 beside = np.array(beside)
                 if np.ptp(np.log(np.maximum(beside,1e-18)),axis=0).max()>.02:
                     rows[k] = tuple(np.median(beside,axis=0))
-        return np.array(rows).T
+        out = np.array(rows).T
+        # Where every point nearby is false the median is false too: Crss jumps up and comes back
+        # below its last value. nan there; a rise that stays (superjunction) is the model's own.
+        crss,last = out[2],1 if len(rows)>1 and rows[0][2]<.5*rows[1][2] else 0
+        for k in range(last+1,len(rows)):
+            if crss[k]>1.05*crss[last] and (crss[k+1:]<=crss[last]).any():
+                out[:,k] = np.nan
+            else:
+                last = k
+        return out
 
     def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9,hold=False):
         """(charge in C, VGS in V): constant gate current, clamped inductive load at vds.
@@ -278,9 +287,9 @@ def measure(record,fet,src,where):
     ciss,coss,crss = fet.capacitances(vds)*1e12
     if crss[0]<.5*crss[1]:                                  # an ideal switch inside the model, off at exactly 0 V
         vds,ciss,coss,crss = vds[1:],ciss[1:],coss[1:],crss[1:]
-    if coss.min()<.01*ciss.min() and coss.max()<.05*ciss.max():
-        notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {coss.max():.2g} pF against Ciss '
-                     f'{ciss.max():.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')
+    if np.nanmin(coss)<.01*np.nanmin(ciss) and np.nanmax(coss)<.05*np.nanmax(ciss):
+        notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {np.nanmax(coss):.2g} pF against Ciss '
+                     f'{np.nanmax(ciss):.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')
         return params,curves,notes
     for name,y in (('ciss',ciss),('coss',coss),('crss',crss)):
         curve(f'{name}_vs_vds_model','vds_V',name+'_pF',vds,y,'VGS 0 V, 100 kHz, 25 C')
@@ -289,6 +298,7 @@ def measure(record,fet,src,where):
         # A superjunction Coss falls a hundredfold within the first tens of volts.
         x = np.linspace(0,v,41) if v<=100 else np.unique(np.concatenate([v*np.linspace(0,1,51)**2,np.linspace(10,60,26)]))
         c = fet.capacitances(x)[1]
+        x,c = x[c==c],c[c==c]
         param('qoss_model_nC',float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
     q = p.get('qg_10V_nC',p['qg_nC'])
     v,i = condition(q,'V_?D[SD]'),condition(q,'I_?DS?') or current
