@@ -73,7 +73,7 @@ def _settable(record):
     """Does a part on the board, a pin or a register choose the clock? A full record says so (set_by); a board record in the text beside its clock."""
     by = record.get('equations',{}).get('clock_setting',{}).get('set_by')
     clock = record.get('params',{}).get('clock_kHz',{}).get('cond','')
-    return by!='fixed' if by else bool(_SET.search(clock)) and 'range' not in clock
+    return by not in ('fixed','none') if by else bool(_SET.search(clock)) and 'range' not in clock
 
 
 def _sources(record):

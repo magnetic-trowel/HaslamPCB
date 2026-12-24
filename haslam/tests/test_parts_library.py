@@ -71,8 +71,8 @@ class PartLib(unittest.TestCase):
 
     def test_what_sets_the_clock(self):
         by = lambda expr: partlib.clock_setter(dict(equations=dict(clock_setting=dict(expr=expr))))
-        self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','sent single pulses')],
-                         ['fixed','resistor','capacitor',None])
+        self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','No clock: hysteretic','sent single pulses')],
+                         ['fixed','resistor','capacitor','none',None])
         r = next(x for x in partlib.records().values() if x['class']=='controller' and x['equations'].get('clock_setting',{}).get('set_by')=='fixed')
         r = deepcopy(r)
         r['params'].pop('clock_range_kHz',None)

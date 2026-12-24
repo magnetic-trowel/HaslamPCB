@@ -290,7 +290,7 @@ def check(record,path=None):
             need(isinstance(e.get('check'),str) and e['check'],f'{w}: check (one worked example, with result)')
             if k=='clock_setting' and record.get('class')=='controller':
                 need(e.get('set_by') in CLOCK_SETTERS,f'{w}: set_by, one of {", ".join(CLOCK_SETTERS)}')
-                need(e.get('set_by')=='fixed' or 'clock_range_kHz' in record.get('params',{}) or 'clock_range_kHz' in gap_keys(record),
+                need(e.get('set_by') in ('fixed','none') or 'clock_range_kHz' in record.get('params',{}) or 'clock_range_kHz' in gap_keys(record),
                      f"{w}: a clock set by a {e.get('set_by')} needs clock_range_kHz, or a gap for it")
             cited(w,e)
     pkg = record.get('package')
@@ -380,14 +380,17 @@ def _published(p):
     return '/'.join(f'{n} {p[n]:g}' for n in ('min','typ','max') if n in p)
 
 
-# What sets a converter's clock (`set_by` of equations.clock_setting). Any but 'fixed' means that the data sheet's clock_kHz holds for its
+# What sets a converter's clock (`set_by` of equations.clock_setting); 'none' is a part without a clock (hysteretic, or a frequency that
+# follows from the inductor and the load). Any but 'fixed' and 'none' means that the data sheet's clock_kHz holds for its
 # test circuit or default only, and that clock_range_kHz (or a gap) must say what a board may choose.
-CLOCK_SETTERS = ('fixed','resistor','capacitor','pin','register')
+CLOCK_SETTERS = ('fixed','resistor','capacitor','pin','register','none')
 
 
 def clock_setter(record):
     """What the text of equations.clock_setting says sets the clock, or None when the text leaves it open."""
     e = record.get('equations',{}).get('clock_setting',{}).get('expr','')
+    if re.match(r'no clock\b',e,re.I):
+        return 'none'
     none = re.search(r'\bno (?:external )?(?:RT|frequency|clock|setting|resistor|pin|sync|adjust|oscillator|programming|f_?SW)|not (?:adjustable|settable|programmable)|\bfixed\b|t_?on = V_?OUT/',e,re.I)
     rest = re.sub(r'\bno (?:external )?(?:\w+[/ -])?(?:RT|resistor)[\w/ -]*','',e,flags=re.I)
     if re.search(r'\bR_?(?:T|RT|OSC|FREQ|FS|FSET|FADJ|FA|F|ON|TON|FSW|fSW|SET|CLK|RON|RC)(?:_k?ohm)?\b|\bRT\b|resistor',rest,re.I):
