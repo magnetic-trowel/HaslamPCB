@@ -190,9 +190,19 @@ def record(mpn,cache):
     else:
         what = f'rated current based on temperature rise: self-heating {rise} °C'
     board = ' on Murata\'s 6-layer test board' if 'our PCB(6 layers)' in '\n'.join(pages) else ' (board not stated)'
-    warm = '; for ambient temperatures up to 85 °C, the sheet derates it above' if re.search(r'85°C\*?2? +125°C','\n'.join(pages)) else ''
+    warm = '; for ambient temperatures up to 85 °C, the sheet derates it above' if re.search(r'85°C(?:\*2)?\s+(?:105|125)°C','\n'.join(pages)) else ''
     P['irms_A'] = dict(max=sig(irms/1e3),cond=what+board+warm,src='ds',loc=f'{row}; list column rated_current_temp')
     P[f'irms_{rise}K_rise_A'] = dict(P['irms_A'])
+    # sheets with two columns "Ambient temperature 85 °C / 105 (or 125) °C": the last number of the row is the hot rating
+    hot = re.search(r'85°C(?:\*2)?\s+(105|125)°C','\n'.join(pages))
+    if hot:
+        v = float(re.findall(r'\d+(?:\.\d+)?',line.split(listed)[1])[-1])
+        v = sig(v/1000 if v>20 else v)
+        if not v<P['irms_A']['max']:
+            raise ValueError(f'{v} A at {hot[1]} °C ambient is not below the 85 °C rating: {line.strip()}')
+        cool = re.search(r'limited to (\d+)°C max\s*\(ambient temperature 85°C to \d+°C\)','\n'.join(pages))
+        P['irms_ambient_max_C'] = dict(max=85,cond='highest ambient temperature at which irms_A holds',src='ds',loc=f'p. {page} ratings table, column heading')
+        P[f'irms_{hot[1]}C_A'] = dict(max=v,cond=('self-heating at most '+cool[1]+f' °C, ambient temperature 85 to {hot[1]} °C' if cool else f'rated current at an ambient temperature of {hot[1]} °C'+('; ambient plus self-heating at most 125 °C' if 'ambient temperature plus self' in '\n'.join(pages) else '')),src='ds',loc=f'{row}, column Ambient temperature {hot[1]} °C')
     if isat:
         P['isat_A'] = dict(max=sig(isat/1e3),cond=f"rated current based on inductance change: L within {drop} % of its {of} value",src='ds',loc=f'{row}; list column rated_current_sat')
         if of=='initial':

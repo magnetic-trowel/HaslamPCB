@@ -174,15 +174,27 @@
   },
   "irms_A": {
    "max": 1.6,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 2 ratings table, row LQH5BPB100MT0L; list column rated_current_temp"
   },
   "irms_40K_rise_A": {
    "max": 1.6,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 2 ratings table, row LQH5BPB100MT0L; list column rated_current_temp"
+  },
+  "irms_ambient_max_C": {
+   "max": 85,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 2 ratings table, column heading"
+  },
+  "irms_105C_A": {
+   "max": 0.87,
+   "cond": "rated current at an ambient temperature of 105 °C; ambient plus self-heating at most 125 °C",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row LQH5BPB100MT0L, column Ambient temperature 105 °C"
   },
   "isat_A": {
    "max": 2.0,
