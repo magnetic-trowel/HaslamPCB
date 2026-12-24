@@ -63,9 +63,9 @@ def two(name,body,pitch,w,h,loc,pins=KA,note=None):
     return dict(name=name,body_mm=body,pins=pins,lands_mm=TWO(pitch,w,h),loc=loc,note=note)
 CATHODE1 = 'Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.'
 def sot23(*pins):
-    return dict(name='SOT-23-3 (TO-236-3, onsemi CASE 318)',body_mm=[2.9,1.3,1.0],pins=dict(zip('123',pins)),
+    return dict(name='SOT-23-3 (TO-236-3, onsemi CASE 318)',body_mm=[2.9,1.3,1.11],pins=dict(zip('123',pins)),
         lands_mm=[[1,-.95,.975,.56,.95],[2,.95,.975,.56,.95],[3,0,-.975,.56,.95]],
-        loc='case outline 318 "Recommended mounting footprint": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 mm over the pad rows. Body nominal',
+        loc='case outline 318 "Recommended mounting footprint": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 mm over the pad rows. Body D x E nominal, height the maximum (nominal 1.00)',
         note='Top view, y down, origin at the pattern centre.'+(' Two diodes: every rating and curve in this record is for one of them.' if None not in pins else ''))
 PULSE = ', pulse 300 us, 2 % duty'
 
@@ -530,7 +530,7 @@ trr_ns|2|//5|1|IF = IR = 10 mA, to 1 mA, 100 ohm''',
 }
 SHEETS.update({
 '1N5819HW-7-F':dict(maker='Diodes Incorporated',file='C82544',revision='DS30217 Rev. 21 - 2, April 2023 (1N5819HW)',ambient='TA',
-  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.900, Y 0.950, X1 4.050 over both; body E x D x A typical',note=CATHODE1),
+  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.35],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.900, Y 0.950, X1 4.050 over both; body E x D typical, height A the maximum (typical 1.05)',note=CATHODE1),
   rows="""vrrm_V|2|//40|1|repetitive and working peak, DC blocking, at IR 1.0 mA
 if_avg_A|2|//1.0|1|average rectified output, 60 Hz half wave, resistive or inductive load
 ifrm_A|2|//1.5|1|tp up to 1 ms, duty 0.5
@@ -554,7 +554,7 @@ cj_pF|2|/50/60|1|VR 4 V, 1 MHz""",at={'Fig. 1 Typical Forward Characteristics':0
   vf=(3,'Fig. 1 Typical Forward Characteristics',[150,125,100,85,75,25,0,-55],1,None),ir=(3,'Fig. 2 Typical Reverse Characteristics',[-55,0,25,75,85,100,125,150],1,None),
   cj=(3,'Fig. 3 Total Capacitance vs. Reverse Voltage',(lin(0,40),log(10,1000))),fit=(.1,1),what='40 V 1 A Schottky diode in SOD-123'),
 '1N5819WS':dict(maker='Hottech',file='C191023',revision='1N5817WS - 1N5819WS, 4 pages, no revision printed',ambient='TA',
-  package=two('SOD-323 (Hottech)',[1.7,1.3,.85],2.15,.7,.7,'p. 3 "SOD-323 Suggested Pad Layout": pads 0.7 x 0.7 mm, centres 2.15 mm apart; body E x D x A2 middles',note=CATHODE1),
+  package=two('SOD-323 (Hottech)',[1.7,1.3,1.0],2.15,.7,.7,'p. 3 "SOD-323 Suggested Pad Layout": pads 0.7 x 0.7 mm, centres 2.15 mm apart; body E x D middles, height A the maximum',note=CATHODE1),
   rows="""vrrm_V|1|//40|1|recurrent peak and DC blocking
 if_avg_A|1|//1.0|1|average forward rectified, 60 Hz half wave, resistive or inductive load
 ifsm_A|1|//25|1|8.3 ms half sine on rated load, TL 70 C
@@ -570,7 +570,7 @@ cj_pF|1|/110/|1|VR 4.0 V, 1 MHz""",at={'Forward Characteristics':0,'Reverse Char
   notes=['The leakage and capacitance figures end at 20 V, half the rating (they are shared by the 20, 30 and 40 V parts): between 20 V and 40 V only the table maxima hold.',
    'The power derating figure gives 250 mW at 25 C, which does not agree with 80 K/W and 125 C (1.25 W); take the lower for a small footprint.'],what='40 V 1 A Schottky diode in SOD-323'),
 **{f'B58{n}WS':dict(maker='Jingdao Microelectronics',file='C123899',revision='SOD323-S-B5817WS~B5819WS-1A40V, 2016.10',
-  package=two('SOD-323 (Jingdao)',[1.6,1.3,.95],2.6,1.2,1.2,'p. 3 "The recommended mounting pad size": pads 1.2 x 1.2 mm, gap 1.4 mm; body E x D x A middles'),
+  package=two('SOD-323 (Jingdao)',[1.6,1.3,1.1],2.6,1.2,1.2,'p. 3 "The recommended mounting pad size": pads 1.2 x 1.2 mm, gap 1.4 mm; body E x D middles, height A the maximum (0.8 to 1.1)'),
   rows=f"""vrrm_V|1|//{v}|1|repetitive peak and DC blocking
 if_avg_A|1|//1|1|average forward rectified
 ifsm_A|1|//9|1|8.3 ms half sine on rated load
@@ -585,7 +585,7 @@ ir_100C_uA|1|//10|1000|VR {v} V, 100 C""",at={'Fig.3 Typical Forward Characteris
   shared='the 20, 30 and 40 V parts share one figure',notes=['The surge figure starts at 25 A for one cycle; the table says 9 A. The table is kept.','The table gives 110 pF typical without a bias; cj_pF is read from the curve.']+([f'The shared forward curve reads 0.60 V at 1 A, above this part\'s own {a} V maximum: it fits the 40 V part, and overstates the loss of this one.'] if n<19 else []),
   what=f'{v} V 1 A Schottky diode in SOD-323') for n,v,a,b in ((17,20,0.45,0.75),(18,30,0.55,0.875),(19,40,0.6,0.9))},
 'BAS316,115':dict(maker='Nexperia',file='C109218',revision='BAS316 v.7, 1 July 2022',ambient='Tamb',
-  package=two('SOD323 (Nexperia)',[1.7,1.25,.95],2.2,.6,.6,'p. 7 "Reflow soldering footprint for SOD323": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 6 body, middles'),
+  package=two('SOD323 (Nexperia)',[1.7,1.25,1.1],2.2,.6,.6,'p. 7 "Reflow soldering footprint for SOD323": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 6 body, middles, height the maximum (0.8 to 1.1)'),
   rows="""vrrm_V|3|//100|1|repetitive peak, Tj 25 C
 if_avg_A|3|//250|0.001|forward current; no average rating is given
 ifrm_A|3|//500|0.001|tp up to 0.5 ms, duty 0.25
@@ -608,7 +608,7 @@ trr_ns|4|//4|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 1. Forward current
   vf=(4,'Fig. 1. Forward current as a function of forward voltage',[150,85,25,-40],1e-3,(lin(0,1.4),powers(.1,1000))),ir=(5,'Fig. 3. Reverse current as a function of reverse voltage',[-40,25,85,150],1,(lin(0,100),powers(1e-5,100))),
   cj=(5,'Fig. 4. Diode capacitance as a function of reverse voltage',None),fit=(.01,.1),what='100 V 250 mA switching diode in SOD-323'),
 'PMEG4005EH,115':dict(maker='Nexperia',file='C133636',revision='PMEG4005EH, 1 October 2022',ambient='Tamb',
-  package=two('SOD123F (Nexperia)',[2.6,1.6,1.1],2.8,1.2,1.2,'p. 5 "Reflow soldering footprint for SOD123F": solder lands 1.2 x 1.2 mm, centres 2.8 mm apart; body as named in table 3'),
+  package=two('SOD123F (Nexperia)',[2.6,1.6,1.2],2.8,1.2,1.2,'p. 5 "Reflow soldering footprint for SOD123F": solder lands 1.2 x 1.2 mm, centres 2.8 mm apart; p. 4 body, middles, height the maximum (1.0 to 1.2)'),
   rows="""vrrm_V|2|//40|1|reverse voltage, Tamb 25 C; the sheet gives no separate repetitive rating
 if_avg_A|2|//0.5|1|forward current, solder point up to 55 C
 ifrm_A|2|//7|1|tp up to 1 ms, duty up to 0.25
@@ -628,7 +628,7 @@ cj_pF|3|/43/50|1|VR 1 V, 1 MHz""",at={'Fig. 1. Forward current as a function of 
   vf=(3,'Fig. 1. Forward current as a function of forward voltage',[150,125,85,25,-40],1e-3,(lin(0,.6),powers(.01,1000))),ir=(3,'Fig. 2. Reverse current as a function of reverse voltage',[-40,25,85,125,150],1,(lin(0,40),powers(1e-3,1e5))),
   cj=(4,'Fig. 3. Diode capacitance as a function of reverse voltage',None),fit=(.05,.5),what='40 V 0.5 A Schottky diode in SOD-123F'),
 'BAT46WJ,115':dict(maker='Nexperia',file='C114696',revision='BAT46WJ, 1 October 2022',ambient='Tamb',
-  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 8 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 7 body, middles'),
+  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.8],2.2,.6,.6,'p. 8 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 7 body, middles, height the maximum (0.65 to 0.80)'),
   rows="""vrrm_V|2|//100|1|reverse voltage; the sheet gives no separate repetitive rating
 if_avg_A|2|//250|0.001|forward current; no average rating is given
 ifsm_A|2|//2.5|1|below 10 ms square wave, Tj 25 C before
@@ -653,7 +653,7 @@ trr_ns|4|/5.9/|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 3. Forward curre
   vf=(5,'Fig. 3. Forward current as a function of forward voltage',[150,125,85,25,-40],1,(lin(0,1.2),powers(1e-4,1))),ir=(5,'Fig. 4. Reverse current as a function of reverse voltage',[25,60,85,125],1e6,(lin(0,100),powers(1e-9,1e-2))),
   cj=(5,'Fig. 5. Diode capacitance as a function of reverse voltage',None),fit=(.02,.2),what='100 V 250 mA Schottky diode in SOD-323F'),
 'BAT60AE6327':dict(maker='Infineon',file='C117485',revision='BAT60A..., 2007-04-19',ambient='TA',
-  package=two('SOD323 (Infineon)',[1.7,1.25,.9],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal',note=CATHODE1),
+  package=two('SOD323 (Infineon)',[1.7,1.25,1.1],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal, height the maximum (0.9 +0.2 -0.1)',note=CATHODE1),
   rows="""vrrm_V|1|//10|1|diode reverse voltage at TA 25 C; derated above it (figure "Permissible reverse voltage", 1.5 V DC at 85 C on 160 K/W)
 if_avg_A|1|//3|1|forward current; no average rating is given
 ifsm_A|1|//5|1|up to 10 ms
@@ -744,7 +744,7 @@ trr_ns|3|//4|1|IF = IR = 10 mA, to 1 mA, 100 ohm""",at={'Fig. 1. Forward current
   vf=(3,'Fig. 1. Forward current as a function of forward voltage',[125,85,25],1e-3,(lin(0,1.2),powers(.1,1e3))),ir=(3,'Fig. 2. Reverse current as a function of reverse voltage',[-40,25,85],1e-3,(lin(0,30),powers(.1,1e5))),
   cj=(4,'Fig. 3. Diode capacitance as a function of reverse voltage',None),fit=(.001,.2),what='30 V 200 mA Schottky diode in DO-34'),
 'BAT165E6327':dict(maker='Infineon',file='C151511',revision='BAT165..., 2007-04-19',ambient='TA',
-  package=two('SOD323 (Infineon)',[1.7,1.25,.9],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal',note=CATHODE1),
+  package=two('SOD323 (Infineon)',[1.7,1.25,1.1],2.5,.8,.6,'p. 5 "Foot Print": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal, height the maximum (0.9 +0.2 -0.1)',note=CATHODE1),
   rows="""vrrm_V|1|//40|1|diode reverse voltage at TA 25 C; derated above it (figure "Permissible reverse voltage")
 if_avg_A|1|//500|0.001|average rectified, 50/60 Hz sine
 if_A|1|//750|0.001|forward current
@@ -763,7 +763,7 @@ cj_pF|2|/8.4/12|1|VR 10 V, 1 MHz""",at={'Forward current IF = f(VF)':3,'Reverse 
   vf=(3,'Forward current IF = f(VF)',[85,65,45,25,0,-20,-40],1,(lin(0,.8),powers(1e-5,1))),ir=(3,'Reverse current IR = f(VR)',[25,85,125],1e6,(lin(0,40),powers(1e-8,1e-2))),
   cj=(3,'Diode capacitance CT = f(VR)',None),fit=(.05,.75),what='40 V 0.75 A Schottky diode in SOD-323'),
 'PMEG4005EJ,115':dict(maker='Nexperia',file='C426868',revision='PMEG4005EJ, 1 October 2022',ambient='Tamb',
-  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 5 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 4 body, middles'),
+  package=two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.8],2.2,.6,.6,'p. 5 "Reflow soldering footprint for SC-90 (SOD323F)": solder lands 0.6 x 0.6 mm, centres 2.2 mm apart; p. 4 body, middles, height the maximum (0.65 to 0.80)'),
   rows="""vrrm_V|2|//40|1|reverse voltage, Tamb 25 C; the sheet gives no separate repetitive rating
 if_avg_A|2|//0.5|1|forward current, solder point up to 55 C
 ifrm_A|2|//7|1|tp up to 1 ms, duty up to 0.25
@@ -802,10 +802,10 @@ ir_5V_uA|4|/15/50|1|VR 5 V, 25 C
 cj_pF|4|/50/60|1|VR 5 V, 1 MHz""",at={'Fig 1. Forward current as a function of forward voltage':0,'Fig 2. Reverse current as a function of reverse voltage':1,'Fig 3. Diode capacitance as a function of reverse voltage':2},
   vf=(5,'Fig 1. Forward current as a function of forward voltage',[125,85,25,-40],1e-3,(lin(0,.5),powers(.1,1e4))),ir=(5,'Fig 2. Reverse current as a function of reverse voltage',[-40,25,85,125],1e3,(lin(0,20),powers(1e-6,1e2))),
   cj=(5,'Fig 3. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what=f'20 V 2 A Schottky diode in {w}') for k,w,p,js,ja,pk in (
-    ('EH','SOD-123F','375','60','330',two('SOD123F (Nexperia)',[2.6,1.6,1.1],2.8,1.2,1.2,'p. 7 "Reflow soldering footprint SOD123F": solder lands 1.2 wide between the 1.6 and 4.0 mm marks; p. 6 body, middles')),
-    ('EJ','SOD-323F','360','55','350',two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.725],2.2,.6,.6,'p. 7 "Reflow soldering footprint SOD323F": solder lands 0.60 wide between the 1.60 and 2.80 mm marks; p. 6 body, middles')))},
+    ('EH','SOD-123F','375','60','330',two('SOD123F (Nexperia)',[2.6,1.6,1.2],2.8,1.2,1.2,'p. 7 "Reflow soldering footprint SOD123F": solder lands 1.2 wide between the 1.6 and 4.0 mm marks; p. 6 body, middles, height the maximum (1.0 to 1.2)')),
+    ('EJ','SOD-323F','360','55','350',two('SC-90 (SOD323F, Nexperia)',[1.7,1.25,.8],2.2,.6,.6,'p. 7 "Reflow soldering footprint SOD323F": solder lands 0.60 wide between the 1.60 and 2.80 mm marks; p. 6 body, middles, height the maximum (0.65 to 0.80)')))},
 'PMEG6020AELRX':dict(maker='Nexperia',file='C552938',revision='PMEG6020AELR, 1 January 2023',ambient='Tamb',
-  package=two('SOD123W (CFP3, Nexperia)',[2.6,1.7,1.0],2.8,1.2,1.2,'p. 9 Fig. 17 "Reflow soldering footprint for CFP3": solder lands 1.2 x 1.2 mm, 2.8 mm between their centres; p. 2 body, nominal'),
+  package=two('SOD123W (CFP3, Nexperia)',[2.6,1.7,1.1],2.8,1.2,1.2,'p. 9 Fig. 17 "Reflow soldering footprint for CFP3": solder lands 1.2 x 1.2 mm, 2.8 mm between their centres; p. 2 body, nominal, height the maximum (p. 8, 0.9 to 1.1)'),
   rows="""vrrm_V|2|//60|1|reverse voltage, 25 C; the sheet gives no separate repetitive rating
 if_avg_A|2|//2|1|20 kHz square wave, duty 0.5, solder point up to 165 C
 if_dc_A|2|//2.83|1|DC, solder point at 160 C
@@ -830,7 +830,7 @@ trr_ns|4|/9/|1|IF 0.5 A, IR 0.5 A, measured at 0.1 A""",at={'Fig. 4. Forward cur
   vf=(5,'Fig. 4. Forward current as a function of forward voltage',[175,150,125,85,25,-40],1,(lin(0,1),powers(1e-4,10))),ir=(5,'Fig. 5. Reverse current as a function of reverse voltage',[-40,25,85,125,150,175],1e6,(lin(0,60),powers(1e-12,1e-2))),
   cj=(5,'Fig. 6. Diode capacitance as a function of reverse voltage',None),fit=(.1,2),what='60 V 2 A low-leakage Schottky diode in SOD-123W'),
 'B0520LW-7-F':dict(maker='Diodes Incorporated',file='C155367',revision='DS30051 Rev. 18 - 2, October 2022',ambient='TA',
-  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.05],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.90, Y 0.95, X1 4.05 over both; body typical'),
+  package=two('SOD123 (Diodes Incorporated)',[2.65,1.55,1.35],3.15,.9,.95,'p. 4 "Suggested Pad Layout": X 0.90, Y 0.95, X1 4.05 over both; body E x D typical, height A the maximum (typical 1.05)'),
   rows="""vrrm_V|2|//20|1|repetitive peak, working peak and DC blocking
 if_avg_A|2|//0.5|1|average rectified
 ifsm_A|2|//5.5|1|8.3 ms half sine on rated load
@@ -882,7 +882,7 @@ cj_pF|1|/{cj}/|1|VR 4.0 V, 1 MHz""",at={'Fig.3 Typical Forward Characteristic':2
   notes=['The forward figure draws 25 C only.'],
   what=f'{v} V 3 A Schottky diode in SMA') for n,v,a,b,c,cj,place in (('2',20,'0.55','0.5','5',250,0),('3',30,'0.55','0.5','5',250,0),('5',50,'0.70','0.5','5',180,0),('6',60,'0.70','0.5','5',180,1),
     ('8',80,'0.85','0.3','3.0',180,2),('10',100,'0.85','0.3','3.0',180,2),('150',150,'0.85','0.3','3.0',180,3),('200',200,'0.95','0.3','3.0',180,3))},
-'1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.145],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles',pins=KA,note='The sheet gives no land pattern. '+CATHODE1),
+'1N4448W':dict(maker='JSCJ',file='C8601',revision='C,Jul,2012',ambient='Ta',package=dict(name='SOD-123 (JSCJ)',body_mm=[2.69,1.6,1.35],loc='the sheet draws the package without dimensions: the body is that of the Star Sea SOD-123 (LCSC C89640, p. 1), middles, height the maximum (0.94 to 1.35)',pins=KA,note='The sheet gives no land pattern. '+CATHODE1),
   rows="""vrrm_V|1|//75|1|repetitive peak and DC blocking
 if_avg_A|1|//250|0.001|average rectified
 ifsm_A|1|//4.0|1|1 us
@@ -901,7 +901,7 @@ cj_pF|1|//4|1|VR 0 V, 1 MHz
 trr_ns|1|//4|1|IF = IR = 10 mA, to 0.1 IR, 100 ohm""",at={'Forward Characteristics':0,'Reverse Characteristics':1,'Capacitance Characteristics':2},
   vf=(2,'Forward Characteristics',[100,25],1e-3,None),ir=(2,'Reverse Characteristics',[25,100],1e-3,None),cj=(2,'Capacitance Characteristics',None),fit=(.02,.2),what='75 V 250 mA switching diode in SOD-123'),
 'SM4007PL':dict(maker='MDD (Microdiode)',file='C64898',revision='SM4001PL THRU SM4007PL, Rev:2025A4',
-  package=two('SOD-123FL (MDD)',[2.75,1.8,1.125],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles',note=CATHODE1),
+  package=two('SOD-123FL (MDD)',[2.75,1.8,1.35],3.2,1.2,1.2,'p. 3 "Suggested Pad Layout": A 1.2, B 1.2, C 3.2 between centres, E 4.4 over both; p. 1 body, middles, height the maximum (0.90 to 1.35)',note=CATHODE1),
   rows="""vrrm_V|1|//1000|1|repetitive peak and DC blocking
 if_avg_A|1|//1.0|1|average forward rectified, 60 Hz half wave, lead temperature as in the derating figure (1 A to 125 C)
 ifsm_A|1|//25|1|8.3 ms half sine on rated load

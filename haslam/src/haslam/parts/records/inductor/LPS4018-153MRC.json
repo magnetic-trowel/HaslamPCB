@@ -43,7 +43,7 @@
   "body_mm": [
    3.9,
    3.9,
-   1.7
+   1.93
   ],
   "pins": {
    "1": "winding terminal, left pad of the land drawing",
@@ -94,7 +94,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 435-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a C-shaped polygon opening towards the centre: 4.40 mm across both pads (outer edges), 3.89 mm tall, inner arm tips 1.50 mm apart, inner spine faces 2.66 mm apart, arm depth 0.775 mm, spine inner face 1.15 mm long, outer straight edge 2.79 mm, outer chamfers ending 3.28 mm apart. lands_mm approximates each pad by three rectangles computed from those dimensions (spine 0.87 × 3.89 mm, two arms 0.58 × 0.775 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 3.90 ±0.076 mm square (case without terminations; add 0.13 mm for the terminations), height 1.70 ±0.10 mm"
+  "loc": "Doc 435-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a C-shaped polygon opening towards the centre: 4.40 mm across both pads (outer edges), 3.89 mm tall, inner arm tips 1.50 mm apart, inner spine faces 2.66 mm apart, arm depth 0.775 mm, spine inner face 1.15 mm long, outer straight edge 2.79 mm, outer chamfers ending 3.28 mm apart. lands_mm approximates each pad by three rectangles computed from those dimensions (spine 0.87 × 3.89 mm, two arms 0.58 × 0.775 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 3.90 ±0.076 mm square (case without terminations; add 0.13 mm for the terminations), height 1.70 ±0.10 mm; body_mm holds the maximum height including the terminations"
  },
  "params": {
   "inductance_uH": {
@@ -237,6 +237,14 @@
    "src": "spice",
    "loc": "Document 267-2 row LPS4018-153: R1 240 ohm, R2 0.260 ohm, C 3.42 pF, k1 1.70E-04, k2 2.31, k3 15, k4 1.70E-01, k5 9.75E-06; model range 0.1-40 MHz; evaluated with numpy",
    "method": "model"
+  },
+  "body_thickness_mm": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 1.93,
+   "cond": "case 1.70 ±0.10 mm; the maximum adds the 0.13 mm the sheet gives for the terminations",
+   "src": "ds",
+   "loc": "p. 2 side view and its footnote"
   }
  },
  "curves": {
