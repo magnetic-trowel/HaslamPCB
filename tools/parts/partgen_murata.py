@@ -370,7 +370,7 @@ def record(part,cache,use=''):
         if i in (0,len(fine)-1):
             raise ValueError(f'{id}: no impedance minimum inside the netlist range')
         for k in (k for k in ((400,500,600,1000,2000) if v==0 else (500,)) if k*1e3>=floor):
-            P[f'esr_{k}kHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
+            P[f'esr_{k}kHz{tag}_mohm' if k<1000 else f'esr_{k//1000}MHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
         if v==0:
             capesl.put(P,C,id,note=' (Murata removes land pattern and via holes, meas p. 4)')
 

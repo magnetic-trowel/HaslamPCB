@@ -257,6 +257,8 @@ def record(mpn,cache):
                       note=f'Below the 0 A value {pts[0][1]:g} µH by: '+(text+'; ' if text else '')+f'{100*end:.1f} % at the last point ({pts[-1][0]:g} A).')
         if t==room:
             P['inductance_zero_current_20C_uH' if t==20 else 'inductance_zero_current_uH'] = dict(typ=pts[0][1],cond=f'first point of the {t:g} °C curve (0 A)',src=sid,loc=f'L-Current {t:g}degC, 0 mA',method='vendor-data')
+            if isat and pts[-1][0]<.999*isat/1e3:
+                notes.append(f'The inductance curves end at {pts[-1][0]:g} A, below the {isat/1e3:g} A inductance rating (isat_A), {100*end:.0f} % below the zero-current value: the drop at the rated current is not on a curve. Do not extrapolate.')
             x = marks[2][1]
             if x:
                 P['isat_30pct_curve_A'] = dict(typ=sig(x,3),cond=f'{t:g} °C, 30 % below the 0 A value',src=sid,loc='interpolated in the L-Current data',method='vendor-data')

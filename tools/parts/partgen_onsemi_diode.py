@@ -1017,6 +1017,7 @@ def record(mpn,cache):
                 pts = [q for q in pts if q[0]<vr]+[(vr,math.exp(y))]
             put('ir_vs_vr'+TAG(t),'vr_V','ir_uA',[[sig(x),sig(y)] for x,y in figcurves.thin(pts,dict(x='linear',y='log',limits=(0,vr,pts[0][1]/2,pts[-1][1]*2)),most=20)[0]],t,cap,page,'about +/- 5 %')
             if above:
+                f = {**f,'notes':[n.replace('the leakage curve is kept to this part\'s rated voltage.',f'the leakage curves start above this part\'s {vr:g} V rating, so only their first two points are kept.') for n in f.get('notes',[])]}
                 C['ir_vs_vr'+TAG(t)]['cond'] += f'; the figure starts at {pts[0][0]:.3g} V, above this part\'s {vr:g} V rating'
             if f.get('percent'):
                 C['ir_vs_vr'+TAG(t)]['cond'] += f'; x converted from percent of rated VRRM, {vr:g} V'
@@ -1135,7 +1136,7 @@ def record(mpn,cache):
     gaps += [dict(key=x,reason=y) for x,y in f.get('why',{}).items()]
     if 'lands_mm' not in col.get('package',f['package']):
         gaps.append(dict(key='lands_mm',reason='Axial part: the data sheet gives no hole pattern.' if 'xial' in col.get('package',f['package'])['name'] else 'The data sheet gives no land pattern.'))
-    if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])<2:
+    if len([k for k in C if re.fullmatch(r'ir_vs_vr(_\w+)?',k)])==1:
         gaps.append(dict(key='ir_vs_vr_hot',reason='Leakage is drawn at 25 C only; the hot limit is a table row.'))
     gaps.append(dict(key='stock',reason='No distributor listing looked up.'))
     row = p['vf_V']

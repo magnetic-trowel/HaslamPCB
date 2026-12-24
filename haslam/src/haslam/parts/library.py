@@ -95,6 +95,9 @@ def filename(mpn):
     return mpn.replace('/','_')+'.json'
 
 
+THOUSANDS = re.compile(r'_\d{4,}kHz')    # one frequency has one spelling in keys: kHz below 1 MHz, MHz from there
+
+
 def unit_ok(name):
     """A quantity name ends in a unit token: 'dcr_mohm', 'theta_ja_K_W', 'inductance_uH'."""
     parts = name.split('_')
@@ -240,6 +243,7 @@ def check(record,path=None):
     for k,p in (params.items() if isinstance(params,dict) else []):
         w = 'params.'+k
         need(unit_ok(k),f'{w}: name must end in a unit token')
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(p,dict),f'{w}: object')
         if not isinstance(p,dict):
             continue
@@ -256,6 +260,7 @@ def check(record,path=None):
     need(isinstance(curves,dict),'curves must be an object')
     for k,c in (curves.items() if isinstance(curves,dict) else []):
         w = 'curves.'+k
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(c,dict),f'{w}: object')
         if not isinstance(c,dict):
             continue
