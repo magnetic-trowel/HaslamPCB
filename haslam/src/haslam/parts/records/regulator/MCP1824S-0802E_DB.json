@@ -74,7 +74,7 @@
    "src": "ds",
    "loc": "p. 7 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.72,
    "cond": "peak",
    "src": "ds",
@@ -103,7 +103,13 @@
    "min": 1.0,
    "cond": "ceramic",
    "src": "ds",
-   "loc": "p. 1 electrical characteristics table"
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1000.0,
+   "cond": "no greater than",
+   "src": "ds",
+   "loc": "p. 19 output capacitor"
   },
   "vout_V": {
    "min": 0.78,
@@ -201,11 +207,7 @@
  "gaps": [
   {
    "key": "current_limit_A",
-   "reason": "the sheet gives only the peak current into a short, short_circuit_A"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet gives only the peak current into a short, current_short_A"
   },
   {
    "key": "dropout_vs_current",

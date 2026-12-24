@@ -32,9 +32,15 @@
    "loc": "p. 6 electrical characteristics table"
   },
   "iout_max_A": {
+   "max": 1.5,
+   "cond": "output current in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
    "min": 1.5,
    "typ": 2.2,
-   "cond": "short-circuit current with up to 15 V across the part; 0.15 A minimum at 40 V",
+   "cond": "up to 15 V across the part; 0.15 A min and 0.4 A typ at 40 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
@@ -65,6 +71,12 @@
    "cond": "TJ 0 to 150 C",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "solid tantalum; or 10 uF of aluminium",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
   },
   "tj_max_C": {
    "min": 0.0,
@@ -148,12 +160,8 @@
    "reason": "70 mV max up to 5 V and 1.5 % above, over temperature (p. 6), from 10 mA to an IO(max) the table does not define"
   },
   {
-   "key": "cout_min_uF",
-   "reason": "not stated in the tables"
-  },
-  {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet asks for solid tantalum or aluminium and states no limit (p. 10)"
   },
   {
    "key": "dropout_vs_current",

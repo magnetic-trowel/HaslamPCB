@@ -80,14 +80,14 @@
    "min": 10.0,
    "cond": "over the whole operating temperature range",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 10.0,
    "max": 3000.0,
    "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
   },
   "vin_V": {
    "max": 26.0,
@@ -121,7 +121,7 @@
    "method": "computed",
    "note": "printed as /5/50 mV; times 1/0.495"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.6,
    "typ": 1.0,
    "cond": "output shorted",
@@ -214,6 +214,29 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     8.3
+    ],
+    [
+     0.05,
+     3.0
+    ],
+    [
+     0.5,
+     3.0
+    ]
+   ],
+   "cond": "COUT 10 uF, VOUT 5 V; the stable region reaches down to the end of the axis, 0.01 ohm",
+   "src": "ds",
+   "loc": "p. 14 Figure 19 ESR limits",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "package": {
@@ -231,6 +254,10 @@
   {
    "key": "quiescent_uA",
    "reason": "the smallest load of the table is 5 mA; the ground current there is in ground_current_vs_current"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
    "key": "psrr_dB",

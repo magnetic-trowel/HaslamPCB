@@ -114,13 +114,14 @@
    "min": 4.7,
    "cond": "needed for stability",
    "src": "ds",
-   "loc": "p. 9 electrical characteristics table"
+   "loc": "p. 9 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 33.0,
-   "cond": "typical lower limit with 10 uF, upper limit 2.2 ohm; figure 12 asks for more capacitance below it",
+   "max": 2200.0,
+   "cond": "the lower limit is printed as typical; figure 12 asks for more capacitance below it",
    "src": "ds",
-   "loc": "p. 9 electrical characteristics table"
+   "loc": "p. 9 output capacitor"
   },
   "vout_V": {
    "min": 2.475,
@@ -257,6 +258,37 @@
    "loc": "p. 5 Fig. 5 dropout voltage vs. output current",
    "method": "digitized",
    "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "cout_min_vs_esr": {
+   "x": "esr_ohm",
+   "y": "cout_uF",
+   "points": [
+    [
+     0.001,
+     48
+    ],
+    [
+     0.01,
+     20.7
+    ],
+    [
+     0.0723,
+     2.1
+    ],
+    [
+     0.2186,
+     0.994
+    ],
+    [
+     5.15,
+     0.994
+    ]
+   ],
+   "cond": "least output capacitance for stability; VIN 3 V, VOUT 1.25 V, 5 mA to 1 A, 10 uF ceramic at the input, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Fig. 12 output capacitance vs. ESR",
+   "method": "digitized",
+   "uncertainty": "corners of a vector figure"
   }
  },
  "notes": [
@@ -275,14 +307,14 @@
   "loc": "p. 18 recommended land pattern",
   "lands_mm": [
    [
-    1,
+    "1",
     -4.39,
     -2.285,
     3.0,
     1.6
    ],
    [
-    3,
+    "3",
     -4.39,
     2.285,
     3.0,

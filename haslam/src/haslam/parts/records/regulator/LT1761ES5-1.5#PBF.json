@@ -84,9 +84,15 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "typ": 0.2,
-   "cond": "VIN 7 V, output at ground; 110 mA min at 5 % drop",
+   "cond": "VIN 7 V, output at ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.11,
+   "cond": "output 5 % low, VIN = VOUT + 1 V, at least 2.3 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
@@ -107,7 +113,13 @@
    "min": 1.0,
    "cond": "3.3 uF with the full 0.01 uF bypass capacitor",
    "src": "ds",
-   "loc": "p. 14 electrical characteristics table"
+   "loc": "p. 14 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "with a bypass capacitor and less than 4 uF there is also a minimum, esr_min_vs_cout",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
   },
   "en_high_V": {
    "typ": 0.8,
@@ -295,6 +307,65 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
    "method": "table"
+  },
+  "esr_min_vs_cout": {
+   "x": "cout_uF",
+   "y": "esr_ohm",
+   "points": [
+    [
+     1,
+     1.002
+    ],
+    [
+     1.11,
+     0.995
+    ],
+    [
+     1.209,
+     0.974
+    ],
+    [
+     1.298,
+     0.939
+    ],
+    [
+     1.457,
+     0.833
+    ],
+    [
+     1.633,
+     0.682
+    ],
+    [
+     1.868,
+     0.514
+    ],
+    [
+     2.253,
+     0.33
+    ],
+    [
+     2.812,
+     0.153
+    ],
+    [
+     3.136,
+     0.085
+    ],
+    [
+     3.465,
+     0.039
+    ],
+    [
+     3.771,
+     0.022
+    ]
+   ],
+   "cond": "bypass capacitor above 3300 pF; at 1 uF 0.52 ohm with 330 pF, 0.23 ohm with 100 pF, none without",
+   "src": "ds",
+   "loc": "p. 16 Figure 2 stability",
+   "method": "digitized",
+   "uncertainty": "vector figure"
   }
  },
  "package": {
@@ -310,10 +381,6 @@
   "loc": "p. 2"
  },
  "gaps": [
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
   {
    "key": "psrr_vs_frequency",
    "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"

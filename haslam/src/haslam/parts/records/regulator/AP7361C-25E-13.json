@@ -86,7 +86,7 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.4,
    "cond": "output below 15 %",
    "src": "ds",
@@ -103,7 +103,7 @@
    "min": 2.2,
    "cond": "ceramic",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 output capacitor"
   },
   "vout_V": {
    "min": 2.475,
@@ -146,6 +146,14 @@
    "cond": "load current of dropout_mV",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 10000.0,
+   "cond": "stable at every point of the figure: -40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "curves": {
@@ -184,6 +192,25 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     10.0
+    ],
+    [
+     1.0,
+     10.0
+    ]
+   ],
+   "cond": "-40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "package": {
@@ -198,10 +225,6 @@
   "loc": "p. 2"
  },
  "gaps": [
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
   {
    "key": "theta_ja_K_W",
    "reason": "not in the data sheet, which gives only a power rating"

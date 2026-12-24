@@ -108,13 +108,13 @@
    "min": 0.22,
    "cond": "effective; 1 uF is recommended",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
   },
   "cout_esr_mohm": {
    "max": 2000.0,
    "cond": "no minimum is required",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -162,6 +162,95 @@
    "cond": "load current of dropout_mV",
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009907,
+     81.32
+    ],
+    [
+     0.00328,
+     60.25
+    ],
+    [
+     0.00547,
+     43.84
+    ],
+    [
+     0.00762,
+     31.67
+    ],
+    [
+     0.009794,
+     22.97
+    ],
+    [
+     0.01205,
+     16.89
+    ],
+    [
+     0.01446,
+     12.74
+    ],
+    [
+     0.01708,
+     9.967
+    ],
+    [
+     0.01996,
+     8.168
+    ],
+    [
+     0.02313,
+     7.046
+    ],
+    [
+     0.02648,
+     6.359
+    ],
+    [
+     0.03,
+     5.943
+    ],
+    [
+     0.0595,
+     4.587
+    ],
+    [
+     0.07528,
+     4.007
+    ],
+    [
+     0.1105,
+     3.122
+    ],
+    [
+     0.1525,
+     2.656
+    ],
+    [
+     0.19,
+     2.39
+    ],
+    [
+     0.26,
+     2.192
+    ],
+    [
+     0.3,
+     1.996
+    ]
+   ],
+   "cond": "VIN 5.5 V, 1 uF ceramic at input and output; no minimum is required",
+   "src": "ds",
+   "loc": "p. 9 Fig. 28 output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   }
  },
  "notes": [

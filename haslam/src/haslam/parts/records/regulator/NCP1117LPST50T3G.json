@@ -106,13 +106,14 @@
    "min": 10.0,
    "cond": "for stability",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 20.0,
-   "cond": "20 mohm to 20 ohm",
+   "max": 20000.0,
+   "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 output capacitor"
   },
   "vout_V": {
    "min": 4.9,
@@ -239,16 +240,40 @@
      1198.0
     ]
    ],
-   "cond": "typical curve, temperature not stated on the figure",
+   "cond": "TJ 25 C, output 100 mV low, 10 uF at input and output",
    "src": "ds",
    "loc": "p. 5 Fig. 11 dropout voltage vs. output current",
    "method": "digitized",
    "uncertainty": "vector figure; within about 0.6 % of the axis range"
+  },
+  "cout_min_vs_esr": {
+   "x": "esr_ohm",
+   "y": "cout_uF",
+   "points": [
+    [
+     0.001,
+     48
+    ],
+    [
+     0.0198,
+     10
+    ],
+    [
+     0.0332,
+     0.97
+    ],
+    [
+     0.2262,
+     0.1014
+    ]
+   ],
+   "cond": "least output capacitance for stability, ceramic; VIN 3 V, VOUT 1.25 V, 5 mA to 1 A, 10 uF ceramic at the input, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Fig. 13 output capacitance vs. ESR",
+   "method": "digitized",
+   "uncertainty": "corners of a vector figure"
   }
  },
- "notes": [
-  "The lands are read from the drawing on p. 13. The sheet asks for a capacitor with 20 mohm to 20 ohm: a ceramic capacitor alone is below that range."
- ],
  "package": {
   "name": "SOT-223",
   "pins": {
@@ -303,5 +328,19 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 1 A and 25 C the table on p. 3 gives 1300 mV typical, figure 11 on p. 5 shows 1198 mV.",
+   "used": "both, as printed: dropout_mV holds the table, the curve the figure"
+  }
+ ],
+ "notes": [
+  "The lands are read from the drawing on p. 13. The sheet asks for a capacitor with 20 mohm to 20 ohm: a ceramic capacitor alone is below that range."
  ]
 }

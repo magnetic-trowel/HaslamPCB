@@ -121,7 +121,14 @@
    "min": 1.0,
    "cond": "for up to 250 mA",
    "src": "ds",
-   "loc": "p. 12 electrical characteristics table"
+   "loc": "p. 12 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 2000.0,
+   "cond": "tantalum, electrolytic or ceramic",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
   },
   "iout_max_A": {
    "min": 0.25,
@@ -187,10 +194,6 @@
   {
    "key": "psrr_dB",
    "reason": "the table has one value, 44 dB at 100 Hz, for the 1.2 V output only"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "p. 12 gives the range as a text for tantalum, electrolytic and ceramic types that was not taken over"
   },
   {
    "key": "dropout_vs_current",
