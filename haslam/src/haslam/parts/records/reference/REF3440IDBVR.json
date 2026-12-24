@@ -1,0 +1,412 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF3440IDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF3440IDBVR: series voltage reference, 4.096 V, 0.05 %, 6 ppm/C, 10 mA, SOT-23-6 (DBV0006A).",
+ "family": "Texas Instruments REF34, low-drift series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF3425IDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3430IDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3433IDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3440IDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "REF3450IDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3425TIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3430TIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3433TIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3440TIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3450TIDBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref34.pdf",
+   "revision": "SBAS804G - SEPTEMBER 2017 - REVISED APRIL 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "0ee8450b65b248e57fff1fbe34b2b228990260b61f52a60f26790982cb9b4091"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND_F",
+   "2": "GND_S",
+   "3": "EN",
+   "4": "IN",
+   "5": "OUT_S",
+   "6": "OUT_F"
+  },
+  "src": "ds",
+  "loc": "p. 27 DBV0006A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 4.096,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.05,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0.1,
+   "max": 10.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 122.6,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 2.5,
+   "max": 6.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 2.0,
+   "max": 15.0,
+   "cond": "input VOUT + dropout to 12 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "sourcing 0 to 10 mA, VIN = VOUT + dropout, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 24.0,
+   "cond": "rms, 10 Hz to 10 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "negative: into the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 18.0,
+   "max": 22.0,
+   "cond": "output at ground, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 72.0,
+   "max": 95.0,
+   "cond": "enabled, maximum over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "maximum over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dropout_full_mV": {
+   "max": 500.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 13.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 80.2,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 42.0,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 60.0,
+   "max": 98.0,
+   "cond": "sinking 0 to 10 mA, VIN = VOUT + dropout, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.196,
+   "max": 12,
+   "cond": "no load; the output voltage and 0.1 V",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions; the dropout is on p. 7",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "reference_error_vs_temperature": {
+   "x": "temperature_C",
+   "y": "error_pct",
+   "points": [
+    [
+     -39.99,
+     -0.005085
+    ],
+    [
+     -34.06,
+     -0.007888
+    ],
+    [
+     -30.72,
+     -0.009136
+    ],
+    [
+     -28.9,
+     -0.009602
+    ],
+    [
+     -26.96,
+     -0.009896
+    ],
+    [
+     -24.98,
+     -0.009973
+    ],
+    [
+     -22.83,
+     -0.009812
+    ],
+    [
+     -17.75,
+     -0.008913
+    ],
+    [
+     -12.19,
+     -0.007532
+    ],
+    [
+     -1.922,
+     -0.004681
+    ],
+    [
+     7.088,
+     -0.002464
+    ],
+    [
+     13.97,
+     -0.001383
+    ],
+    [
+     19.97,
+     -0.0007139
+    ],
+    [
+     26.83,
+     -0.0003449
+    ],
+    [
+     32.89,
+     -0.0003232
+    ],
+    [
+     46.72,
+     -0.0006307
+    ],
+    [
+     64.67,
+     -0.001509
+    ],
+    [
+     68.61,
+     -0.001272
+    ],
+    [
+     73.43,
+     -0.0005258
+    ],
+    [
+     79.68,
+     0.0006319
+    ],
+    [
+     84.05,
+     0.001601
+    ],
+    [
+     88.15,
+     0.002723
+    ],
+    [
+     90.0,
+     0.003338
+    ],
+    [
+     93.24,
+     0.004779
+    ],
+    [
+     101.7,
+     0.01002
+    ],
+    [
+     105.0,
+     0.01151
+    ],
+    [
+     106.9,
+     0.01216
+    ],
+    [
+     111.3,
+     0.0134
+    ],
+    [
+     124.5,
+     0.01637
+    ]
+   ],
+   "cond": "typical, VIN 12 V, no load, 10 uF; the output voltage is not named",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings name an ambient range of -55 to 150 C and no junction temperature."
+  },
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The sheet gives the change in percent: reference_error_vs_temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

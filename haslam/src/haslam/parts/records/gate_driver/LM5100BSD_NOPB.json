@@ -1,0 +1,413 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5100BSD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "LM5100BSD/NOPB: 2 A half-bridge driver with CMOS inputs, 118 V boot, 8 V lockout version, on-chip bootstrap diode, WSON-10 (DPR0010A).",
+ "family": "Texas Instruments LM51xx, half-bridge driver",
+ "variants": [
+  {
+   "mpn": "LM5100AM/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5100AMR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5100ASD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5100BMA/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5100BSD/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5101AM/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5101AMR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5101ASD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5101BMA/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5101BSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5101CMA/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5101a.pdf",
+   "revision": "SNOSAW2Q - SEPTEMBER 2006 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "b3eddeb81b3ef98bb00d21da6b57f77effc6d2d266b9c23b162fcc0c358e90b1"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DPR0010A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "HB",
+   "3": "HO",
+   "4": "HS",
+   "5": "NC",
+   "6": "NC",
+   "7": "HI",
+   "8": "LI",
+   "9": "VSS",
+   "10": "LO",
+   "11": "thermal pad, connected to VSS"
+  },
+  "src": "ds",
+  "loc": "p. 43 DPR0010A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 9.0,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.0,
+   "typ": 6.9,
+   "max": 7.4,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 6.4,
+   "cond": "VDD rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 2.0,
+   "cond": "peak, output at 0 V, 12 V supply",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.0,
+   "cond": "peak, output at 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.8,
+   "max": 6.0,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.6,
+   "max": 4.0,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "no load, to the output rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 8.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 8.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "VDD and HB to HS of the switching times, from the heading of the table",
+   "src": "ds",
+   "loc": "switching characteristics heading",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VDD, inputs low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "DPR, board not stated",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 5.7,
+   "typ": 6.6,
+   "max": 7.1,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 60.0,
+   "max": 200.0,
+   "cond": "HB to HS, inputs low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "HB to VSS, HS and HB at 100 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -5.0,
+   "max": 100.0,
+   "cond": "HS",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 118.0,
+   "cond": "HB to VSS",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_supply_V": {
+   "min": 8.0,
+   "max": 14.0,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "highest slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "on-chip bootstrap diode, 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "typ": 1.0,
+   "max": 1.65,
+   "cond": "on-chip bootstrap diode, dynamic, 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "between LO and HO",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 50.0,
+   "cond": "input pulse that changes the output",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "typ": 6.2,
+   "cond": "HB to HS rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNOM571",
+   "kind": "spice",
+   "note": "LM5100B Unencrypted PSpice Transient Model; plain text netlist; shows no output edge in ngspice"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

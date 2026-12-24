@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22916CLYFPR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22916CLYFPR: 1 to 5.5 V, 2 A, 60 mOhm P-channel load switch with reverse blocking, slow rise, output discharge, enabled by a low level, DSBGA-4 (YFP0004).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22916BYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22916CYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22916CNYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22916BLYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22916CLYFPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS22916CNLYFPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22916.pdf",
+   "revision": "SLVSDO5F - JULY 2017 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "a4d81b70556d5564aaee9baf455b7651375a94c629448f3f7e7ced2f5c41b33f"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-4 (YFP0004)",
+  "body_mm": [
+   0.78,
+   0.78,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.2,
+    -0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.2,
+    0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.2,
+    0.2,
+    0.23,
+    0.23
+   ]
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VIN",
+   "B1": "GND",
+   "B2": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 25 YFP0004 land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VON",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "enabled, output open, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.3,
+   "cond": "output at ground, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 800.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 150.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "max": 0.3,
+   "cond": "input current, output above the input, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 193.0,
+   "cond": "YFP, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.5,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 120.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_A": {
+   "typ": 0.5,
+   "cond": "current from output to input that turns the switch off, enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.3,
+   "cond": "YFP",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.0,
+   "cond": "YFP",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "rise_time_1V8_us": {
+   "typ": 1400.0,
+   "cond": "VIN 1.8 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1400.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.59,
+     45.73
+    ],
+    [
+     24.99,
+     57.47
+    ],
+    [
+     85.01,
+     65.53
+    ],
+    [
+     105.0,
+     71.46
+    ]
+   ],
+   "cond": "typical, VIN 5 V; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.011,
+     175.4
+    ],
+    [
+     1.2,
+     135.9
+    ],
+    [
+     1.8,
+     90.09
+    ],
+    [
+     3.0,
+     70.43
+    ],
+    [
+     3.6,
+     65.27
+    ],
+    [
+     5.0,
+     57.47
+    ],
+    [
+     5.487,
+     55.55
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMC65",
+   "kind": "spice",
+   "note": "TPS22916CL Unencrypted PSpice Transient Model Package (Rev. C); plain text netlist; not simulated"
+  }
+ ],
+ "notes": [
+  "The L version is on while ON is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

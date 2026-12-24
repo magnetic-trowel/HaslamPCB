@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC23513DWYR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC23513DWYR: isolated single 4.5 A source / 5.3 A sink gate driver with an opto-compatible input, 5.7 kV rms, 12 V lockout version, SOIC-6 wide (DWY0006A).",
+ "family": "Texas Instruments UCC235xx, isolated single driver with an opto-compatible input",
+ "variants": [
+  {
+   "mpn": "UCC23513DWYR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC23513BDWYR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc23513.pdf",
+   "revision": "SLUSD31F - OCTOBER 2018 - REVISED JULY 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "83346de6c6e3a0ff9632cae26165b2a25fbd2a8180a1143d1b97df174a1f82ce"
+  }
+ ],
+ "package": {
+  "name": "SOIC-6 wide (DWY0006A)",
+  "body_mm": [
+   4.68,
+   7.5,
+   3.55
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.375,
+    -1.27,
+    1.905,
+    0.76
+   ],
+   [
+    "2",
+    -5.375,
+    0.0,
+    1.905,
+    0.76
+   ],
+   [
+    "3",
+    -5.375,
+    1.27,
+    1.905,
+    0.76
+   ],
+   [
+    "4",
+    5.375,
+    1.27,
+    1.905,
+    0.76
+   ],
+   [
+    "5",
+    5.375,
+    0.0,
+    1.905,
+    0.76
+   ],
+   [
+    "6",
+    5.375,
+    -1.27,
+    1.905,
+    0.76
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "NC",
+   "3": "CATHODE",
+   "4": "VEE",
+   "5": "VOUT",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 40 DWY0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one isolated output",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 14.0,
+   "max": 33.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.0,
+   "typ": 11.5,
+   "max": 12.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "peak, VCC 15 V, 0.18 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 3.5,
+   "typ": 5.3,
+   "cond": "peak, VCC 15 V, 0.18 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 3.5,
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 70.0,
+   "max": 105.0,
+   "cond": "1 nF, VCC 15 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 70.0,
+   "max": 105.0,
+   "cond": "1 nF, VCC 15 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 28.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 25.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC of the delays",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 2200.0,
+   "cond": "output high; 2 mA with it low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 126.0,
+   "cond": "DWY, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "VCC to VEE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "input_current_mA": {
+   "min": 7.0,
+   "max": 16.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "min": 1.5,
+   "typ": 2.8,
+   "max": 4.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.8,
+   "typ": 2.1,
+   "max": 2.4,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 150.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "isolation_kV": {
+   "typ": 5.7,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 1500.0,
+   "cond": "rms, sine wave",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 8.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.5,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 66.1,
+   "cond": "DWY",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 62.8,
+   "cond": "DWY",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM667",
+   "kind": "spice",
+   "note": "UCC23513 Unencrypted PSpice Transient Model; plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The input is a diode: it needs no supply."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The drop at 20 mA, 25 mV, is printed as a limit, not as a typical value."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

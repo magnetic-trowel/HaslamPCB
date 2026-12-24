@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H11L2SR2M",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "H11L2SR2M: optocoupler with Schmitt trigger and open-collector output, 1 MHz, 4.17 kV, on at 10.0 mA, DIP-6 gull wing (CASE 646BY).",
+ "family": "onsemi H11L, Schmitt trigger optocoupler",
+ "variants": [
+  {
+   "mpn": "H11L1SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11L2SR2M",
+   "note": "this record"
+  },
+  {
+   "mpn": "H11L3SR2M",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b1c16adb3facd2da06ca2b6d99625719.pdf?productCode=C899473",
+   "revision": "June, 2020 − Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "689d25811b11ba37db9aa7ab5cdf5c9a8ae4a5f750917e8ed0f84b7b490c6ae3",
+   "note": "copy of the maker's sheet kept by LCSC under C899473"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 gull wing (CASE 646BY)",
+  "body_mm": [
+   8.51,
+   6.35,
+   4.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.51,
+    -2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "2",
+    -4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "3",
+    -4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "4",
+    4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "5",
+    4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "6",
+    4.51,
+    -2.54,
+    1.52,
+    1.78
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "VO",
+   "5": "GND",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 7 CASE 646BY mounting footprint"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 30.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 4.17,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.4,
+   "max": 0.6,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage and clearance",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 16.0,
+   "cond": "allowed range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 100.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_off_mA": {
+   "min": 0.3,
+   "typ": 1.0,
+   "cond": "VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1600.0,
+   "max": 5000.0,
+   "cond": "IF 10 mA, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "VCC 5 V, 270 ohm, IF at the largest turn-on current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 1000.0,
+   "max": 4000.0,
+   "cond": "turn-on time; VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 1200.0,
+   "max": 4000.0,
+   "cond": "turn-off time; VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 270.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 10.0,
+   "cond": "VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

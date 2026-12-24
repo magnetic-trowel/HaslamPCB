@@ -63,6 +63,8 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_protection.py` | ESD and surge protectors of Vishay, ST, TI, onsemi, Nexperia and ProTek from data-sheet tables and vector figures |
 | `partgen_zener.py` | Zener diodes of onsemi and Diodes Incorporated from data-sheet tables and vector figures |
 | `partgen_charger.py` | linear lithium chargers from declared data-sheet rows, each number checked against its page |
+| `partgen_driver.py` | gate drivers from declared data-sheet rows |
+| `partgen_loadswitch.py` | load switches, USB power switches, eFuses, ideal diodes and power multiplexers from declared data-sheet rows |
 | `partgen_switcher.py` | switching regulators of other makers than TI from declared data-sheet rows, each number checked against its page |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
@@ -70,6 +72,8 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
 | `partgen_ihlp.py` | Vishay IHLP inductors |
+
+`rowgen.py` is shared by the generators of the classes added last (gate_driver on): declared rows whose numbers must stand together on the page named, curves chosen by a point they pass through, TI land patterns checked against their drawing. `--show` prints the line each row was found on.
 
 `figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids. A part with no fitting generator: write the JSON by hand in the same format, starting from a record of the same class; `python -m haslam.parts` checks it alike.
 

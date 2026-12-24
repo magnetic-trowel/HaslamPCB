@@ -1,0 +1,274 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27517DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27517DBVR: single 4 A / 4 A low-side gate driver, inverting and non-inverting input, 4.5 to 18 V, SOT-23-5 (DBV0005A).",
+ "family": "Texas Instruments UCC2751x, low-side driver",
+ "variants": [
+  {
+   "mpn": "UCC27517DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+   "revision": "SLUSAY4D - MARCH 2012 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "6b7b8c088746010dfbce36367a03de3e971a91bd6fb705adad0c6258d44bf90c"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "GND",
+   "3": "IN+",
+   "4": "IN-",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 32 DBV0005A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one output",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.2,
+   "max": 4.65,
+   "cond": "-40 to 140 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.45,
+   "typ": 3.9,
+   "max": 4.35,
+   "cond": "minimum operating voltage after start",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, 0.22 uF, 1 kHz; by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, 0.22 uF, 1 kHz; by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "VDD 12 V, 10 mA; P-channel part of the pull-up",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VDD 12 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 4.0,
+   "typ": 13.0,
+   "max": 23.0,
+   "cond": "IN+, VDD 12 V, 1.8 nF, 5 V input, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 4.0,
+   "typ": 13.0,
+   "max": 23.0,
+   "cond": "IN+, VDD 12 V, 1.8 nF, 5 V input, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "VDD 12 V, 1.8 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 7.0,
+   "max": 11.0,
+   "cond": "VDD 12 V, 1.8 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 140.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 217.6,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "IN+, IN-; not limited by VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "startup_uA": {
+   "min": 25.0,
+   "typ": 75.0,
+   "max": 145.0,
+   "cond": "VDD 3.4 V, IN+ and IN- at the same level",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_high_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 1.0,
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_4V5_ns": {
+   "typ": 16.0,
+   "max": 22.0,
+   "cond": "VDD 4.5 V, 1.8 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 85.8,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 44.0,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM491",
+   "kind": "spice",
+   "note": "UCC27517 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 12 V with 1.8 nF the output has moved 10 % after 12.5 ns (rising) and 13.4 ns (falling)"
+  }
+ ],
+ "notes": [
+  "rout_high_ohm is the P-channel transistor of the pull-up alone; an N-channel transistor beside it helps during the edge, which the peak current and the rise time show."
+ ],
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives only the current below the lockout, startup_uA; the operating current is a figure."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22966DC8-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22966DC8-7: two 0.8 to 5.5 V, 6 A, 17 mOhm N-channel load switches with bias pin, adjustable rise and output discharge, DFN-14 (V-DFN3020-14).",
+ "family": "Diodes AP22966, load switch",
+ "variants": [
+  {
+   "mpn": "AP22966DC8-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP22966.pdf",
+   "revision": "DS36217 Rev. 3 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "b11b010aed350def0d1965f8be71523b41fde6b96dd73cb1c990f98eb4b3968e"
+  }
+ ],
+ "package": {
+  "name": "DFN-14 (V-DFN3020-14)",
+  "body_mm": [
+   2,
+   3,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.85,
+    -1.1625,
+    0.5,
+    0.325
+   ],
+   [
+    "2",
+    -0.85,
+    -0.8375,
+    0.5,
+    0.325
+   ],
+   [
+    "3",
+    -0.85,
+    -0.4,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.85,
+    0,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.85,
+    0.4,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -0.85,
+    0.8375,
+    0.5,
+    0.325
+   ],
+   [
+    "7",
+    -0.85,
+    1.1625,
+    0.5,
+    0.325
+   ],
+   [
+    "8",
+    0.85,
+    1.1625,
+    0.5,
+    0.325
+   ],
+   [
+    "9",
+    0.85,
+    0.8375,
+    0.5,
+    0.325
+   ],
+   [
+    "10",
+    0.85,
+    0.4,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0.85,
+    0,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    0.85,
+    -0.4,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    0.85,
+    -0.8375,
+    0.5,
+    0.325
+   ],
+   [
+    "14",
+    0.85,
+    -1.1625,
+    0.5,
+    0.325
+   ],
+   [
+    "15",
+    0,
+    0,
+    0.95,
+    2.55
+   ]
+  ],
+  "pins": {
+   "1": "VIN1",
+   "2": "VIN1",
+   "3": "EN1",
+   "4": "VBIAS",
+   "5": "EN2",
+   "6": "VIN2",
+   "7": "VIN2",
+   "8": "VOUT2",
+   "9": "VOUT2",
+   "10": "SS2",
+   "11": "GND",
+   "12": "SS1",
+   "13": "VOUT1",
+   "14": "VOUT1",
+   "15": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 13 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two switches",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions: at most VBIAS, 5.5 V at its highest",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VBIAS, EN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "absolute maximum continuous current of one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 17.0,
+   "max": 24.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 200 mA, 25 C, one switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 110.0,
+   "cond": "into VBIAS at 5 V, both switches on, no load, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 2.0,
+   "cond": "into VBIAS at 5 V, both switches off, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1720.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 1 nF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 220.0,
+   "max": 300.0,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.0,
+   "cond": "DFN3020, FR-4 board with 2 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 8.0,
+   "cond": "one switch, below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 26.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 200 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.5,
+   "max": 17.0,
+   "cond": "into VIN at 5 V, one switch off, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1270.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 1 nF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "DFN3020",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.8,
+     17.0
+    ],
+    [
+     1.2,
+     17.0
+    ],
+    [
+     1.5,
+     17.0
+    ],
+    [
+     1.8,
+     17.0
+    ],
+    [
+     3.3,
+     17.0
+    ],
+    [
+     5.0,
+     17.0
+    ]
+   ],
+   "cond": "typical, VBIAS 5 V, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "table of rise time against CSS: at VIN 5 V 452 us for 220 pF, 898 for 470, 1609 for 1000, 3453 for 2200, 7202 for 4700, 13673 for 10000; the sheet gives no formula",
+   "src": "ds",
+   "loc": "p. 11 soft-start time",
+   "method": "text",
+   "check": "1000 pF gives 1609 us there and 1720 us in the switching table"
+  }
+ },
+ "notes": [
+  "The land pattern has one land of 0.65 x 0.50 mm for each of the pin pairs 1-2, 6-7, 8-9 and 13-14; it is entered as two lands that touch."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Page 6 draws it as an image."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

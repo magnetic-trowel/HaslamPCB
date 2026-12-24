@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EL817(C)",
+ "manufacturer": "Everlight Electronics",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "EL817(C): optocoupler with phototransistor, 5 kV, 35 V, current transfer ratio 200 to 400 %, DIP-4 (EL817).",
+ "family": "Everlight EL817, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "EL817S1(A)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817S1(B)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817S1(C)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817S1(D)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817S1(X)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817S1(Y)(TU)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817(A)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817(B)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL817(C)",
+   "note": "this record"
+  },
+  {
+   "mpn": "EL817(D)",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000046.pdf",
+   "revision": "DPC-0000046 Rev.20",
+   "retrieved": "2026-12-24",
+   "sha256": "d9b52e28759df28e6ce862ab5ab5f449136e9ef467c90755c8d90f80db279f69",
+   "note": "copy of the maker's sheet kept by LCSC under C106900"
+  }
+ ],
+ "package": {
+  "name": "DIP-4 (EL817)",
+  "body_mm": [
+   4.58,
+   6.5,
+   4.5
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 7 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.62,
+   "cond": "\"> 7.62 mm\"",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "max": 250.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "bandwidth_kHz": {
+   "typ": 80.0,
+   "cond": "VCE 5 V, IC 2 mA, 100 ohm, -3 dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_us": {
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 200.0,
+   "max": 400.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "IF 20 mA, IC 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 20 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "ctr_vs_current",
+   "reason": "Figure 2 (relative, p. 4) is a picture."
+  },
+  {
+   "key": "ctr_vs_temperature",
+   "reason": "Figure 3 (relative, p. 4) is a picture."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

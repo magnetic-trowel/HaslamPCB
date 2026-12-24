@@ -1,0 +1,247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF2033AIDDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF2033AIDDCR: series voltage reference with a second output of half the voltage, 3.3 V, 0.05 %, 8 ppm/C, 20 mA, SOT-23-5 thin (DDC0005A).",
+ "family": "Texas Instruments REF20, dual-output series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF2025AIDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF2030AIDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF2033AIDDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "REF2041AIDDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref20.pdf",
+   "revision": "SBOS600F - JULY 2018 - REVISED JULY 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "2b21e0c5aea93ed74f4a6bd7c4c1f4f3e39ca87c338f699ef51998df424a3dff"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 thin (DDC0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VBIAS",
+   "2": "GND",
+   "3": "EN",
+   "4": "VIN",
+   "5": "VREF"
+  },
+  "src": "ds",
+  "loc": "p. 35 DDC0005A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 3.3,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison",
+   "method": "computed"
+  },
+  "tolerance_pct": {
+   "max": 0.05,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0.0,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 193.6,
+   "cond": "DDC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "either sign, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 3.0,
+   "max": 35.0,
+   "cond": "input VREF + 0.02 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 8.0,
+   "max": 20.0,
+   "cond": "sourcing 0 to 20 mA, input VREF + 0.6 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 360.0,
+   "max": 430.0,
+   "cond": "enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 460.0,
+   "cond": "enabled, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 3.3,
+   "max": 5.0,
+   "cond": "25 C; 9 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dropout_full_mV": {
+   "max": 600.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "max": 20.0,
+   "cond": "current of the load regulation test, either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 40.2,
+   "cond": "DDC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.5,
+   "cond": "DDC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 3.32,
+   "max": 5.5,
+   "cond": "no load; the output voltage and 0.02 V",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "VBIAS gives half the voltage of VREF with the same specifications. The enable pin turns the part on from VIN - 0.7 V."
+ ],
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 6-10 (of the 2.5 V part) gives the change in percent and could not be read from the page."
+  },
+  {
+   "key": "noise_uV",
+   "reason": "The sheet gives 12 ppm peak to peak from 0.1 to 10 Hz and 0.25 ppm/sqrt(Hz) at 100 Hz, no rms value."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

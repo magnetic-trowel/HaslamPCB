@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27321DGNR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27321DGNR: single 9 A inverting low-side gate driver with enable, 4.5 to 15 V, no undervoltage lockout stated, HVSSOP-8 with pad (DGN0008).",
+ "family": "Texas Instruments UCC2732x, low-side driver",
+ "variants": [
+  {
+   "mpn": "UCC27321DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27321DGNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC27322DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27322DGNR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27322.pdf",
+   "revision": "SLUS504I - SEPTEMBER 2002 - REVISED NOVEMBER 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "c8cafac1b18ae2cd17d4f7557f07ad74c4bd2a72753d72ab38487e7d0c2ca079"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "IN",
+   "3": "ENBL",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "OUT",
+   "7": "OUT",
+   "8": "VDD",
+   "9": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 34 DGN0008[DGH] land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one output on two pins",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 9.0,
+   "cond": "peak, VDD 14 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 9.0,
+   "cond": "peak, VDD 14 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.6,
+   "max": 1.5,
+   "cond": "10 mA; the MOS transistor of the pull-up alone",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "10 nF, input falling, to the output rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 25.0,
+   "max": 70.0,
+   "cond": "10 nF, input rising, to the output falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "max": 70.0,
+   "cond": "10 nF, 20 to 80 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "10 nF, 80 to 20 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 370.0,
+   "max": 550.0,
+   "cond": "input low, enabled, VDD 15 V; the same with the input high",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 56.7,
+   "cond": "DGN, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "input_high_V": {
+   "min": 1.6,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.9,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 32.7,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 5.9,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM505",
+   "kind": "spice",
+   "note": "UCC27321 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 14 V with 10 nF the inverting output has moved 10 % after 22.9 ns (falling) and 34.3 ns (rising)"
+  }
+ ],
+ "notes": [
+  "The output is a MOS pair in parallel with a bipolar pair: rout_high_ohm and rout_low_ohm hold near the rails, the bipolar pair gives the peak current."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout threshold."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout threshold."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are stated for the whole range, VDD 4.5 to 15 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of 150 C is given for the junction; the UCC2732x are specified for -40 to 105 C ambient."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

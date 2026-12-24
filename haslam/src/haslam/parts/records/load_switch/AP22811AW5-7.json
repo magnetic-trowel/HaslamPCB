@@ -1,0 +1,297 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22811AW5-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22811AW5-7: 2.7 to 5.5 V, 2 A, 50 mOhm power switch with fixed current limit and output discharge, enabled by a high level, SOT-23-5 (SOT25).",
+ "family": "Diodes AP22811, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP22811AW5-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP22811AM8-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22811BW5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22811BM8-13",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP22811.pdf",
+   "revision": "DS39135 Rev. 6 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "33d9df96433bbb9ebc84c4f47008831fe98ecc06948f308da74ad1089f17cd3c"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT25)",
+  "body_mm": [
+   3,
+   1.6,
+   1.15
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLG",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 16 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "recommended output current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "VIN 5 V, 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.2,
+   "typ": 2.7,
+   "max": 3.2,
+   "cond": "VIN 5 V, VOUT 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 1000.0,
+   "typ": 2100.0,
+   "max": 3500.0,
+   "cond": "VIN 3.3 V, 4.7 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "VIN 5 V, disabled, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "at IN, VOUT 5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 123.0,
+   "cond": "SOT25, four-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 0.3,
+   "cond": "output shorted to ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1700.0,
+   "cond": "delay, VIN 3.3 V, 4.7 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 25.0,
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "output above the input that turns the switch off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 2.0,
+   "typ": 6.0,
+   "max": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 33.0,
+   "cond": "SOT25",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3,
+     60.0
+    ],
+    [
+     5.0,
+     50.0
+    ]
+   ],
+   "cond": "typical, 1 A, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The body height of 1.15 mm is the typical 1.10 mm of the body and 0.05 mm of standoff."
+ ],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Page 10 draws it as one picture with a second figure; the reader takes both for one frame and the numbers are not usable."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

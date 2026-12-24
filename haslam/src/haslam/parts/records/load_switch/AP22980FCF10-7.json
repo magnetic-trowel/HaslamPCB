@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22980FCF10-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22980FCF10-7: 0.285 to 5.5 V, 6 A, 5.1 mOhm N-channel load switch with bias pin, three slew rates and output discharge, QFN-10 (W-QFN1520-10).",
+ "family": "Diodes AP22980, load switch",
+ "variants": [
+  {
+   "mpn": "AP22980FCF10-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP22980.pdf",
+   "revision": "DS45227 Rev. 3 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "3c46eb997326d7a197be8237ed721b89d84acc90e21f9633e14d7dd45b74ace8"
+  }
+ ],
+ "package": {
+  "name": "QFN-10 (W-QFN1520-10)",
+  "body_mm": [
+   1.5,
+   2,
+   0.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.5625,
+    -0.75,
+    0.475,
+    0.35
+   ],
+   [
+    "2",
+    -0.4375,
+    -0.25,
+    0.725,
+    0.35
+   ],
+   [
+    "3",
+    -0.4375,
+    0.25,
+    0.725,
+    0.35
+   ],
+   [
+    "4",
+    -0.5625,
+    0.75,
+    0.475,
+    0.35
+   ],
+   [
+    "5",
+    0,
+    0.8125,
+    0.35,
+    0.475
+   ],
+   [
+    "6",
+    0.5625,
+    0.75,
+    0.475,
+    0.35
+   ],
+   [
+    "7",
+    0.4375,
+    0.25,
+    0.725,
+    0.35
+   ],
+   [
+    "8",
+    0.4375,
+    -0.25,
+    0.725,
+    0.35
+   ],
+   [
+    "9",
+    0.5625,
+    -0.75,
+    0.475,
+    0.35
+   ],
+   [
+    "10",
+    0,
+    -0.8125,
+    0.35,
+    0.475
+   ]
+  ],
+  "pins": {
+   "1": "VBIAS",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "GND",
+   "6": "VOUT",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "SS",
+   "10": "EN"
+  },
+  "src": "ds",
+  "loc": "p. 13 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.285,
+   "max": 5.5,
+   "cond": "recommended operating conditions: at most VBIAS, 5.5 V at its highest",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VBIAS, EN, SS",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "absolute maximum load current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 5.1,
+   "cond": "VIN 5 V, VBIAS 5.5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "cond": "into VBIAS at 5 V, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 3.5,
+   "cond": "into VBIAS, switch off, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 350.0,
+   "cond": "VIN 5 V, VBIAS 5 V, SS open, 0.1 uF, 100 ohm; 2550 with SS high, 5000 with SS low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "min": 40.0,
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "QFN1520, four-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 0.8,
+   "typ": 0.9,
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 0.6,
+   "typ": 0.7,
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 7.5,
+   "cond": "VIN 5 V, VBIAS 5.5 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.03,
+   "max": 2.0,
+   "cond": "into VIN at 5 V, switch off, -40 to 85 C; 6 max to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 370.0,
+   "cond": "VIN 5 V, VBIAS 5 V, SS open, 0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 7.7,
+   "cond": "QFN1520",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.285,
+     5.2
+    ],
+    [
+     1.125,
+     5.2
+    ],
+    [
+     1.8,
+     5.2
+    ],
+    [
+     3.3,
+     5.2
+    ],
+    [
+     5.0,
+     5.1
+    ]
+   ],
+   "cond": "typical, VBIAS 5.5 V, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "SS is a three-state input: high 2 mV/us, low 1 mV/us, open 16.7 mV/us; no capacitor is allowed at the pin",
+   "src": "ds",
+   "loc": "p. 11 tri-state soft-start time",
+   "method": "text",
+   "check": "the switching table on p. 5 has 15 mV/us for the open pin at 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has typical values at 25 C and maxima to 105 C only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

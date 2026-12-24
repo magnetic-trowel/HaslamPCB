@@ -1,0 +1,716 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL431IDR2G",
+ "manufacturer": "onsemi",
+ "class": "reference",
+ "status": "research record",
+ "summary": "TL431IDR2G: 2.495 V adjustable shunt reference to 36 V and 100 mA, 2.2 %, -40 to 85 C, SOIC-8 (CASE 751-07).",
+ "family": "onsemi TL431, adjustable shunt reference",
+ "variants": [
+  {
+   "mpn": "TL431ACDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431BCDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431AIDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431BIDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431IDR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "TL431BVDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431BCLPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431AILPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431BILPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431ILPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL431BVLPRAG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/tl431-d.pdf",
+   "revision": "November, 2025 - Rev. 45",
+   "retrieved": "2026-12-24",
+   "sha256": "8a62fc86f7b125a9254d3b5b5f1fa1c031edc5f8ef2f38dd14858a3323ebf913"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (CASE 751-07)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "2",
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "3",
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "4",
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "5",
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "6",
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "7",
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "8",
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "CATHODE",
+   "2": "ANODE",
+   "3": "ANODE",
+   "4": "NC",
+   "5": "NC",
+   "6": "ANODE",
+   "7": "ANODE",
+   "8": "REF"
+  },
+  "src": "ds",
+  "loc": "p. 20 CASE 751-07 soldering footprint"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.495,
+   "max": 2.55,
+   "cond": "VKA = Vref, 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 2.204,
+   "cond": "of the limits at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "D and LP packages",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "cathode_max_V": {
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cathode_max_mA": {
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cathode_abs_max_V": {
+   "max": 37.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "cathode_abs_max_mA": {
+   "max": 150.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 83.0,
+   "cond": "D and LP packages",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "reference_full_V": {
+   "min": 2.41,
+   "max": 2.58,
+   "cond": "VKA = Vref, 10 mA, over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_deviation_mV": {
+   "typ": 7.0,
+   "max": 30.0,
+   "cond": "largest less smallest value over -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_vs_cathode_mV_V": {
+   "min": -2.7,
+   "typ": -1.4,
+   "cond": "cathode from Vref to 10 V, 10 mA; min is the largest magnitude",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_vs_cathode_high_mV_V": {
+   "min": -2.0,
+   "typ": -1.0,
+   "cond": "cathode from 10 to 36 V, 10 mA; min is the largest magnitude",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_input_uA": {
+   "typ": 1.8,
+   "max": 4.0,
+   "cond": "10 mA, R1 10 kohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_input_deviation_uA": {
+   "typ": 0.8,
+   "max": 2.5,
+   "cond": "over -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cathode_min_mA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VKA = Vref",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_current_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "VKA 36 V, Vref 0",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dynamic_impedance_ohm": {
+   "typ": 0.22,
+   "max": 0.5,
+   "cond": "1 to 100 mA, up to 1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -54.2,
+     2.483
+    ],
+    [
+     -37.82,
+     2.488
+    ],
+    [
+     -19.53,
+     2.492
+    ],
+    [
+     9.752,
+     2.496
+    ],
+    [
+     22.07,
+     2.497
+    ],
+    [
+     41.17,
+     2.497
+    ],
+    [
+     58.77,
+     2.496
+    ],
+    [
+     84.61,
+     2.492
+    ],
+    [
+     107.7,
+     2.486
+    ],
+    [
+     124.8,
+     2.48
+    ]
+   ],
+   "cond": "typical, 10 mA, cathode at Vref",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "gain_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "gain_dB",
+   "points": [
+    [
+     1023.0,
+     54.09
+    ],
+    [
+     1650.0,
+     54.06
+    ],
+    [
+     3826.0,
+     53.24
+    ],
+    [
+     8103.0,
+     52.78
+    ],
+    [
+     10790.0,
+     52.0
+    ],
+    [
+     15170.0,
+     49.98
+    ],
+    [
+     22300.0,
+     45.92
+    ],
+    [
+     29270.0,
+     42.65
+    ],
+    [
+     37930.0,
+     39.27
+    ],
+    [
+     48530.0,
+     35.78
+    ],
+    [
+     162500.0,
+     18.13
+    ],
+    [
+     217300.0,
+     14.36
+    ],
+    [
+     267100.0,
+     11.73
+    ],
+    [
+     330600.0,
+     9.05
+    ],
+    [
+     439100.0,
+     5.541
+    ],
+    [
+     569500.0,
+     2.381
+    ],
+    [
+     733200.0,
+     -0.6357
+    ],
+    [
+     1304000.0,
+     -4.987
+    ],
+    [
+     2326000.0,
+     -9.368
+    ]
+   ],
+   "cond": "typical, 10 mA, 25 C, 15 kohm and 9 uF at the input, 230 ohm load",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 12",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     17390.0,
+     0.2306
+    ],
+    [
+     38080.0,
+     0.2529
+    ],
+    [
+     46060.0,
+     0.2773
+    ],
+    [
+     55650.0,
+     0.322
+    ],
+    [
+     56780.0,
+     0.3288
+    ],
+    [
+     539500.0,
+     7.812
+    ],
+    [
+     631600.0,
+     8.781
+    ],
+    [
+     769200.0,
+     9.365
+    ]
+   ],
+   "cond": "typical, 1 to 100 mA, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 10",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "stable_current_vs_load_vka_vref": {
+   "x": "load_uF",
+   "y": "cathode_mA",
+   "points": [
+    [
+     0.007946,
+     0.3667
+    ],
+    [
+     0.02505,
+     12.74
+    ],
+    [
+     0.03182,
+     17.03
+    ],
+    [
+     0.06314,
+     33.92
+    ],
+    [
+     0.07078,
+     38.9
+    ],
+    [
+     0.07666,
+     43.84
+    ],
+    [
+     0.08075,
+     48.65
+    ],
+    [
+     0.08334,
+     53.23
+    ],
+    [
+     0.08484,
+     57.52
+    ],
+    [
+     0.08581,
+     61.41
+    ],
+    [
+     0.08853,
+     70.75
+    ],
+    [
+     0.09065,
+     79.95
+    ],
+    [
+     0.09302,
+     91.27
+    ],
+    [
+     0.09773,
+     115.7
+    ],
+    [
+     0.09966,
+     126.4
+    ],
+    [
+     0.101,
+     134.7
+    ],
+    [
+     0.1015,
+     139.3
+    ],
+    [
+     6.071,
+     138.7
+    ],
+    [
+     6.077,
+     106.4
+    ],
+    [
+     6.083,
+     78.86
+    ],
+    [
+     6.089,
+     55.75
+    ],
+    [
+     6.131,
+     36.91
+    ],
+    [
+     6.245,
+     22.13
+    ],
+    [
+     6.368,
+     11.19
+    ],
+    [
+     6.483,
+     3.885
+    ],
+    [
+     6.573,
+     0.0
+    ]
+   ],
+   "cond": "typical limit, 25 C, 150 ohm to the supply, cathode at Vref",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 15, curve A",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "stable_current_vs_load_vka15V": {
+   "x": "load_uF",
+   "y": "cathode_mA",
+   "points": [
+    [
+     0.06816,
+     0.425
+    ],
+    [
+     0.1191,
+     7.595
+    ],
+    [
+     0.22,
+     19.54
+    ],
+    [
+     0.2441,
+     23.41
+    ],
+    [
+     0.2698,
+     28.55
+    ],
+    [
+     0.2963,
+     34.47
+    ],
+    [
+     0.3692,
+     51.73
+    ],
+    [
+     0.3965,
+     57.76
+    ],
+    [
+     0.4618,
+     68.98
+    ],
+    [
+     0.4906,
+     73.09
+    ],
+    [
+     0.5232,
+     76.83
+    ],
+    [
+     0.56,
+     79.88
+    ],
+    [
+     0.6012,
+     81.92
+    ],
+    [
+     0.6474,
+     82.61
+    ],
+    [
+     0.6887,
+     81.93
+    ],
+    [
+     0.7274,
+     80.16
+    ],
+    [
+     0.7632,
+     77.53
+    ],
+    [
+     0.7959,
+     74.28
+    ],
+    [
+     0.8254,
+     70.62
+    ],
+    [
+     0.8518,
+     66.79
+    ],
+    [
+     0.8957,
+     59.51
+    ],
+    [
+     0.9222,
+     53.85
+    ],
+    [
+     0.9495,
+     46.09
+    ],
+    [
+     0.976,
+     37.01
+    ],
+    [
+     1.0,
+     27.45
+    ],
+    [
+     1.02,
+     18.2
+    ],
+    [
+     1.034,
+     10.07
+    ],
+    [
+     1.04,
+     3.879
+    ]
+   ],
+   "cond": "typical limit, 25 C, 150 ohm to the supply, cathode at 15 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 15, curve D",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "VKA = Vref*(1 + R1/R2) + Iref*R1, R1 from the cathode to REF, R2 from REF to the anode",
+   "src": "ds",
+   "loc": "p. 5 Figure 2",
+   "method": "text",
+   "check": "R1 = R2 = 10 kohm: 2*2.495 + 1.8 uA * 10 kohm = 5.008 V"
+  }
+ },
+ "notes": [
+  "Figure 15 also draws the limits for a cathode at 5 and 10 V; their right-hand sides could not be read from the page. Both lie inside the region of the cathode at Vref."
+ ],
+ "gaps": [
+  {
+   "key": "load_capacitance_uF",
+   "reason": "The sheet gives curves, not one range: stable_current_vs_load_* (Figure 15)."
+  },
+  {
+   "key": "phase_vs_frequency",
+   "reason": "Figure 12 gives the gain only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

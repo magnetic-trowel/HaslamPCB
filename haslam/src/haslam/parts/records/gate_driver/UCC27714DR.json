@@ -1,0 +1,399 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27714DR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27714DR: 4 A half-bridge driver with enable, 600 V, for an external bootstrap diode, TTL inputs, SOIC-14 (D0014A).",
+ "family": "Texas Instruments UCC2771x, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "UCC27714DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27714.pdf",
+   "revision": "SLUSBY6B - AUGUST 2015 - REVISED MARCH 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "07d4571e781c05a956a8edc380fb1d50fb4a35192db05519a65a3711930a4b44"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14 (D0014A)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    -2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    -2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    -2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "10",
+    2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "11",
+    2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "12",
+    2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "13",
+    2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "14",
+    2.7,
+    -3.81,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "HI",
+   "2": "LI",
+   "3": "VSS",
+   "4": "EN/NC",
+   "5": "COM",
+   "6": "LO",
+   "7": "VDD",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "HS",
+   "12": "HO",
+   "13": "HB",
+   "14": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 44 D0014A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.4,
+   "typ": 9.1,
+   "max": 9.8,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.9,
+   "typ": 8.6,
+   "max": 9.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, output at 0 V, pulse below 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, output at 15 V, pulse below 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 3.75,
+   "max": 5.8,
+   "cond": "20 mA; P-channel part of the pull-up",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "max": 1.45,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 90.0,
+   "max": 125.0,
+   "cond": "HS at 0 or 600 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 90.0,
+   "max": 125.0,
+   "cond": "HS at 0 or 600 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "supply of the output tests",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 1050.0,
+   "cond": "VDD to VSS and COM, inputs static",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.3,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.7,
+   "typ": 8.3,
+   "max": 9.0,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 6.7,
+   "typ": 7.25,
+   "max": 8.05,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 120.0,
+   "max": 300.0,
+   "cond": "HB to HS, inputs static",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 20.0,
+   "cond": "HB and HS at 600 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -8.0,
+   "max": 600.0,
+   "cond": "HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 640.0,
+   "cond": "HB",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": -50.0,
+   "max": 50.0,
+   "cond": "slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.7,
+   "typ": 2.3,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 2.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 20.0,
+   "cond": "turn-on and turn-off, HS at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.8,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 26.5,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM636",
+   "kind": "spice",
+   "note": "UCC27714 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 15 V with 1 nF the falling output has moved 10 % after 87.5 ns"
+  }
+ ],
+ "notes": [
+  "rout_high_ohm is the P-channel transistor of the pull-up alone; an N-channel transistor beside it helps during the edge, which the peak current and the rise time show."
+ ],
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC5320SCDWVR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC5320SCDWVR: isolated single gate driver, 4.3 A source / 4.4 A sink, split outputs, 5 kV rms, 12 V lockout version, SOIC-8 wide (DWV0008A).",
+ "family": "Texas Instruments UCC53x0, isolated single driver",
+ "variants": [
+  {
+   "mpn": "UCC5310MCDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5310MCDWVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5320SCDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5320SCDWVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC5320ECDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5350MCDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5350MCDWVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5350SBDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5390SCDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5390ECDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC5390ECDWVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc5350.pdf",
+   "revision": "SLLSER8J - JUNE 2017 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "eb278e53fd6c50cee816e6683c06f4fd13001b953911f4e36ccf7d2c554de877"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 wide (DWV0008A)",
+  "body_mm": [
+   5.85,
+   7.5,
+   2.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.45,
+    -1.905,
+    1.8,
+    0.6
+   ],
+   [
+    "2",
+    -5.45,
+    -0.635,
+    1.8,
+    0.6
+   ],
+   [
+    "3",
+    -5.45,
+    0.635,
+    1.8,
+    0.6
+   ],
+   [
+    "4",
+    -5.45,
+    1.905,
+    1.8,
+    0.6
+   ],
+   [
+    "5",
+    5.45,
+    1.905,
+    1.8,
+    0.6
+   ],
+   [
+    "6",
+    5.45,
+    0.635,
+    1.8,
+    0.6
+   ],
+   [
+    "7",
+    5.45,
+    -0.635,
+    1.8,
+    0.6
+   ],
+   [
+    "8",
+    5.45,
+    -1.905,
+    1.8,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCC1",
+   "2": "IN+",
+   "3": "IN-",
+   "4": "GND1",
+   "5": "VCC2",
+   "6": "OUTH",
+   "7": "OUTL",
+   "8": "VEE2"
+  },
+  "src": "ds",
+  "loc": "p. 52 DWV0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one isolated output",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 13.2,
+   "max": 33.0,
+   "cond": "VCC2 to VEE2, output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.3,
+   "typ": 11.0,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 2.4,
+   "typ": 4.3,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 2.2,
+   "typ": 4.4,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 5.0,
+   "max": 12.0,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.47,
+   "max": 0.65,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 60.0,
+   "max": 72.0,
+   "cond": "100 pF, to the output rising",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 60.0,
+   "max": 75.0,
+   "cond": "100 pF, to the output falling",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 12.0,
+   "max": 28.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC2 of the switching times",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1100.0,
+   "max": 1800.0,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 119.8,
+   "cond": "DWV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "VCC2 to VEE2, output side",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "VCC1, input side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "typ": 2.6,
+   "max": 2.8,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "typ": 1670.0,
+   "max": 2400.0,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "typ": 120.0,
+   "cond": "common-mode transient immunity",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 1500.0,
+   "cond": "rms, sine wave",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 8.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.5,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 64.1,
+   "cond": "DWV",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 65.4,
+   "cond": "DWV",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLLM350",
+   "kind": "spice",
+   "note": "UCC5320SCD Unencrypted PSpice Transient Model (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "notes": [
+  "rout_high_ohm is the drop at 20 mA over the current: near the rail only the P-channel part of the pull-up conducts, and the peak current shows the whole of it."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range is given for the ambient, -40 to 125 C; the junction has an absolute maximum of 150 C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

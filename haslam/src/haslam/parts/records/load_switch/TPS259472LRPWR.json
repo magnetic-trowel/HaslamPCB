@@ -1,0 +1,407 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS259472LRPWR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS259472LRPWR: 2.7 to 23 V eFuse, 5.5 A, 28 mOhm, reverse current and reverse polarity blocking, output clamp selected by a pin, active current limit, latches off after a fault, VQFN-HR-10 (RPW0010A).",
+ "family": "Texas Instruments TPS25947, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS259470ARPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259470LRPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259472ARPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259472LRPWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS259474ARPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259474LRPWR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+   "revision": "SLVSFC9C - OCTOBER 2020 - REVISED MAY 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-10 (RPW0010A)",
+  "body_mm": [
+   2,
+   2,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "1",
+    -0.725,
+    -0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "4",
+    -0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -0.725,
+    0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "7",
+    0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    0.725,
+    0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "10",
+    0.9,
+    -0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    0.725,
+    -0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "2",
+    -0.9,
+    -0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.9,
+    0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -0.25,
+    0,
+    0.3,
+    2.4
+   ],
+   [
+    "6",
+    0.25,
+    0,
+    0.3,
+    2.4
+   ],
+   [
+    "8",
+    0.9,
+    0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.9,
+    -0.225,
+    0.6,
+    0.25
+   ]
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "OVCSEL",
+   "3": "PG",
+   "4": "PGTH",
+   "5": "IN",
+   "6": "OUT",
+   "7": "DVDT",
+   "8": "GND",
+   "9": "ILM",
+   "10": "ITIMER"
+  },
+  "src": "ds",
+  "loc": "p. 73 RPW0010A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 23.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 28.0,
+   "cond": "IN, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "iout_max_A": {
+   "max": 5.5,
+   "cond": "recommended continuous current, junction to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 28.2,
+   "cond": "VIN 12 V, 3 A, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 426.0,
+   "max": 610.0,
+   "cond": "VIN 12 V, output open, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 4.4,
+   "max": 28.7,
+   "cond": "EN below its shutdown threshold, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 5.4,
+   "typ": 6.068,
+   "max": 6.6,
+   "cond": "RILM 549 ohm, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 350.0,
+   "cond": "VIN 12 V, DVDT open, 1 uF, 100 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 4.86,
+   "cond": "into the output, VOUT 12 V, VIN 0 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.7,
+   "cond": "RPW, four-layer board with 8 vias below the device; 74.5 on the JEDEC board",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 45.0,
+   "cond": "VIN 2.7 to 23 V, 3 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.44,
+   "typ": 2.53,
+   "max": 2.64,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.42,
+   "max": 2.55,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.183,
+   "typ": 1.2,
+   "max": 1.223,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.076,
+   "typ": 1.09,
+   "max": 1.116,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.5,
+   "max": 6.068,
+   "cond": "typical thresholds of the table, RILM 6.65 kohm to 549 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 22.3,
+   "typ": 29.3,
+   "max": 36.45,
+   "cond": "output above the input that turns the switch off",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 1.0,
+   "cond": "output above the input by 1.3 times the threshold",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 450.0,
+   "cond": "VIN 12 V, DVDT open, 1 uF, 100 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0281,
+   "cond": "VIN 12 V, DVDT open, 25 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 154.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "clamp_V": {
+   "min": 13.0,
+   "typ": 13.79,
+   "max": 14.6,
+   "cond": "output while clamping, OVCSEL 390 kohm to ground, 10 mA; 3.82 typical with the pin at ground, 5.68 open",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     30.23
+    ],
+    [
+     3.3,
+     28.65
+    ],
+    [
+     3.999,
+     28.48
+    ],
+    [
+     23.0,
+     27.98
+    ]
+   ],
+   "cond": "typical, 3 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 13 Figure 6-2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RILM (ohm) = 3334/ILIM (A)",
+   "src": "ds",
+   "loc": "p. 30 equation 5",
+   "method": "text",
+   "check": "549 ohm gives 6.07 A; the table has 6.068"
+  },
+  "rise_time_setting": {
+   "expr": "CdVdt (pF) = 2000/SR (V/ms)",
+   "src": "ds",
+   "loc": "p. 30 equation 4",
+   "method": "text",
+   "check": "1800 pF gives 1.11 V/ms; the table has 1.09 at 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet draws the resistance against the supply voltage only; the table has the maximum to 125 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
