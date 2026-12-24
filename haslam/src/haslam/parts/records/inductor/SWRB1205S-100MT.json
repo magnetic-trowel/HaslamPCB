@@ -1,0 +1,126 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SWRB1205S-100MT",
+ "manufacturer": "Sunlord",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % wire-wound SMD power inductor with plastic base (SWRB1205S), 12.5 × 12.5 × 6 mm max, DCR max 25 mΩ, max rated current 4 A (definition not stated); table values only.",
+ "family": "Sunlord SWRB1205S, wire-wound SMD power inductor with plastic base (catalogue: 'close magnetic circuit')",
+ "variants": [
+  "SWRB1205S-100MT: the final T is the packing code (tape carrier package)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.platan.ru/docs/library/SWRB-S.pdf",
+   "revision": "Sunlord \"Wire Wound SMD Power Inductors - SWRB-S Series\", CATALOG 2022 p. 227-229, Revised 2022/05/15 (distributor copy)",
+   "retrieved": "2026-12-24",
+   "sha256": "e8ed899926b369c2e516d523643a3ab54d52e3144450fbdd362b3a7a4da3922d"
+  }
+ ],
+ "package": {
+  "name": "1205 (12.5 x 12.5 mm, SWRB1205S)",
+  "body_mm": [
+   12.5,
+   12.5,
+   6.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -4.95,
+    0,
+    2.9,
+    5.4
+   ],
+   [
+    2,
+    4.95,
+    0,
+    2.9,
+    5.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Shape and Dimensions: A max 12.5, B max 12.5, C max 6 mm; Recommended Land Pattern: I 2.9 (pad width) typ, J 7.0 (gap between the pads) typ, H 5.4 (pad length) typ"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, Inductance",
+   "cond": "1 kHz, 0.3 V, 0 A DC; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, Inductance",
+   "cond": "1 kHz, 0.3 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, L Test Condition",
+   "cond": "0.3 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, L Test Condition",
+   "cond": "test signal at 1 kHz (rms not stated)"
+  },
+  "dcr_mohm": {
+   "max": 25.0,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, Max. DC Resistance",
+   "cond": "maximum; the sheet prints no typical value; temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "src": "ds",
+   "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-100MT, Max. Rated Current Ir",
+   "cond": "maximum rated current; the sheet does not define it (no inductance drop, no temperature rise stated)"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "operating temperature including self-heating",
+   "src": "ds",
+   "loc": "p. 1 heading \"Operating Temperature: -40 ℃ ~ +105 ℃ (Including Self-heating)\""
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet prints one \"Max. Rated Current Ir\" and does not say whether saturation or heating sets it; no saturation current is published."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet prints one \"Max. Rated Current Ir\" and does not say whether saturation or heating sets it; no temperature-rise current is published."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the catalogue pages."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The catalogue pages have no graphs."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The catalogue pages give no core-loss or AC-resistance data and no model."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are not published: the single \"Max. Rated Current\" is stored as rated_current_A and must not be read as a saturation or a heating current.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark."
+ ]
+}

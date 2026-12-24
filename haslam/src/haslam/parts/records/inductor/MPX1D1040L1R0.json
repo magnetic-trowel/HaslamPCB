@@ -1,0 +1,153 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPX1D1040L1R0",
+ "manufacturer": "KEMET",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % shielded molded metal-composite power inductor (MPX1D1040), 10.8 × 10 × 4 mm max, DCR 3.8 mΩ, Isat 19.5/29 A at 20/30 % drop, Irms 21.1 A at 40 °C rise, SRF 35 MHz; one-page sheet values.",
+ "family": "KEMET MPX1D1040, shielded molded metal-composite-core power inductor (sheet: 'SMD Molded', 'Metal Composite')",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.yageogroup.com/component-documentation/download/specsheet/MPX1D1040L1R0",
+   "revision": "KEMET / YAGEO generated specification sheet for MPX1D1040L1R0, 'Generated 12/24/2026' (no revision)",
+   "retrieved": "2026-12-24",
+   "sha256": "a39eb3887e00ec335c7231f4206927268fd738a8652ef015e819a0543b4ced09"
+  }
+ ],
+ "package": {
+  "name": "1040 (10.8 x 10 mm, MPX1D1040)",
+  "body_mm": [
+   10.8,
+   10.0,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: L 10.8 ±0.3, W 10 ±0.2, T 4 max mm; the sheet has no land pattern and its G dimension is not defined in the text"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Inductance",
+   "cond": "100 kHz, 0 A DC; tolerance ±20 %; level not stated"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Inductance Tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 1 Specifications, DC Resistance",
+   "cond": "printed twice with the same value and no typ or max label; temperature not stated"
+  },
+  "srf_MHz": {
+   "typ": 35.0,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Self-Resonant Frequency",
+   "cond": "not marked typ or min"
+  },
+  "isat_A": {
+   "typ": 19.5,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Saturation Current",
+   "cond": "Isat at 20 % drop in inductance; not marked typ or min; temperature not stated"
+  },
+  "isat_20pct_A": {
+   "typ": 19.5,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Saturation Current",
+   "cond": "20 % inductance drop"
+  },
+  "isat_30pct_A": {
+   "typ": 29.0,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Saturation Current",
+   "cond": "30 % inductance drop"
+  },
+  "irms_A": {
+   "typ": 21.1,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Rated Current",
+   "cond": "Irms, 40 °C rise by self heating; not marked typ or max; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 21.1,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Rated Current",
+   "cond": "40 °C rise by self heating; test board not stated"
+  },
+  "temperature_max_C": {
+   "min": -55.0,
+   "max": 155.0,
+   "src": "ds",
+   "loc": "p. 1 Specifications, Temperature Range",
+   "cond": "operating range; whether self-heating is included is not stated"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     19.5,
+     0.2
+    ],
+    [
+     29.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the zero-current inductance; Isat at 20 % and 30 % as printed",
+   "src": "ds",
+   "loc": "p. 1 Specifications, Saturation Current",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The one-page sheet has no graph. Known: nominal at 0 A and the 20 % and 30 % drop points (inductance_drop_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The sheet gives no core-loss or AC-resistance data and no model."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "dcr_mohm"
+   ],
+   "says": "The sheet prints \"DC Resistance\" twice with the same value and no typ or max label.",
+   "used": "the value stored as typ"
+  }
+ ],
+ "notes": [
+  "Isat, Irms and SRF are printed without typ, min or max marking.",
+  "Pin numbers are this record's convention; the sheet has no pin drawing."
+ ]
+}

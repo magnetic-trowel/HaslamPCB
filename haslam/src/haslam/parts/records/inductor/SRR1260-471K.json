@@ -1,0 +1,1002 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRR1260-471K",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "470 µH ±10 % shielded ferrite drum power inductor (SRR1260), 12.5 × 12.5 × 6 mm, DCR max 820 mΩ, Isat 0.9 A at 25 % drop, Irms 0.95 A at 40 °C rise; core loss against ripple from the sheet's figure and K-factor.",
+ "family": "Bourns SRR1260, shielded ferrite drum, power inductor",
+ "variants": [
+  "SRR1260-471K (only orderable form)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srr1260.pdf",
+   "revision": "SRR1260 Series data sheet, REV. 03/26, 4 pages",
+   "retrieved": "2026-12-24",
+   "sha256": "63df6a6f7b86505210bf5ceb5a374ddbccfabf002331b3cc95877dc1b38b1e5f"
+  }
+ ],
+ "package": {
+  "name": "1260 (12.5 x 12.5 mm, SRR1260)",
+  "body_mm": [
+   12.5,
+   12.5,
+   6.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -4.85,
+    0,
+    2.9,
+    5.4
+   ],
+   [
+    2,
+    4.85,
+    0,
+    2.9,
+    5.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: 12.5 ±0.3 × 12.5 ±0.3 mm, height 6.0 ±0.5 mm (body_mm holds nominal values); p. 2 Recommended Layout: two 2.9 × 5.4 mm (ref.) pads, 6.8 mm (ref.) gap (centres 9.7 mm apart)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 470.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, L column",
+   "cond": "1 kHz, 0.1 V, 0 A DC; temperature not stated; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Tol. column",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "cond": "0.1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "test signal at 1 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "q_ratio": {
+   "typ": 18.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Q column",
+   "cond": "typical, at the test frequency of the row; 0.796 MHz"
+  },
+  "dcr_mohm": {
+   "max": 820.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, DCR Max. column",
+   "cond": "temperature not stated; maximum (the sheet prints no typical value)"
+  },
+  "srf_MHz": {
+   "typ": 2.6,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, SRF Typ. column",
+   "cond": "typical"
+  },
+  "irms_A": {
+   "max": 0.95,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Irms column",
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); maximum; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.95,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Irms column",
+   "cond": "maximum, 40 °C rise; test board not stated"
+  },
+  "isat_A": {
+   "typ": 0.9,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Isat column",
+   "cond": "DC current at which inductance drops 25 % (General Specifications); temperature not stated; typical"
+  },
+  "isat_25pct_A": {
+   "typ": 0.9,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Isat column",
+   "cond": "25 % inductance drop; temperature not stated"
+  },
+  "core_flux_k_factor_G_per_uH_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, K-Factor column",
+   "cond": "Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak); used with the sheet's core-loss figure"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9,
+     0.25
+    ]
+   ],
+   "cond": "temperature not stated; drop relative to the zero-current inductance; typical Isat",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-471K, Isat column; General Specifications",
+   "method": "table"
+  },
+  "core_loss_1000kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.003571,
+     0.1044
+    ],
+    [
+     0.003894,
+     0.1328
+    ],
+    [
+     0.004299,
+     0.1747
+    ],
+    [
+     0.004883,
+     0.2485
+    ],
+    [
+     0.005528,
+     0.3501
+    ],
+    [
+     0.005988,
+     0.4364
+    ],
+    [
+     0.006695,
+     0.5933
+    ],
+    [
+     0.007521,
+     0.817
+    ],
+    [
+     0.008724,
+     1.227
+    ],
+    [
+     0.01042,
+     1.995
+    ],
+    [
+     0.0117,
+     2.73
+    ],
+    [
+     0.01379,
+     4.254
+    ],
+    [
+     0.01671,
+     7.112
+    ],
+    [
+     0.01891,
+     9.823
+    ],
+    [
+     0.02193,
+     14.36
+    ],
+    [
+     0.02607,
+     22.3
+    ],
+    [
+     0.02956,
+     30.64
+    ],
+    [
+     0.03368,
+     42.58
+    ],
+    [
+     0.0398,
+     64.84
+    ],
+    [
+     0.04865,
+     107.3
+    ],
+    [
+     0.05542,
+     148.7
+    ],
+    [
+     0.06471,
+     219.2
+    ],
+    [
+     0.07259,
+     292.0
+    ],
+    [
+     0.08065,
+     379.7
+    ],
+    [
+     0.09203,
+     527.8
+    ],
+    [
+     0.1073,
+     774.2
+    ]
+   ],
+   "cond": "1000 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 1000 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_800kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.003571,
+     0.05543
+    ],
+    [
+     0.003906,
+     0.07227
+    ],
+    [
+     0.00425,
+     0.09263
+    ],
+    [
+     0.004687,
+     0.1234
+    ],
+    [
+     0.005412,
+     0.1875
+    ],
+    [
+     0.0064,
+     0.3044
+    ],
+    [
+     0.007137,
+     0.4163
+    ],
+    [
+     0.008318,
+     0.6449
+    ],
+    [
+     0.009104,
+     0.8331
+    ],
+    [
+     0.009981,
+     1.08
+    ],
+    [
+     0.01131,
+     1.534
+    ],
+    [
+     0.01284,
+     2.184
+    ],
+    [
+     0.01413,
+     2.846
+    ],
+    [
+     0.01555,
+     3.705
+    ],
+    [
+     0.01767,
+     5.242
+    ],
+    [
+     0.02005,
+     7.358
+    ],
+    [
+     0.0241,
+     11.95
+    ],
+    [
+     0.02713,
+     16.23
+    ],
+    [
+     0.03097,
+     22.65
+    ],
+    [
+     0.03691,
+     34.67
+    ],
+    [
+     0.04069,
+     43.71
+    ],
+    [
+     0.04594,
+     58.43
+    ],
+    [
+     0.05278,
+     81.55
+    ],
+    [
+     0.06405,
+     130.3
+    ],
+    [
+     0.07028,
+     163.4
+    ],
+    [
+     0.08032,
+     226.9
+    ],
+    [
+     0.09089,
+     308.7
+    ],
+    [
+     0.1073,
+     471.3
+    ]
+   ],
+   "cond": "800 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 800 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_500kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.01057,
+     0.5239
+    ],
+    [
+     0.01139,
+     0.6407
+    ],
+    [
+     0.01272,
+     0.8657
+    ],
+    [
+     0.01405,
+     1.139
+    ],
+    [
+     0.01613,
+     1.678
+    ],
+    [
+     0.01721,
+     2.024
+    ],
+    [
+     0.01873,
+     2.61
+    ],
+    [
+     0.02141,
+     3.934
+    ],
+    [
+     0.02598,
+     6.676
+    ],
+    [
+     0.03081,
+     10.12
+    ],
+    [
+     0.03573,
+     14.74
+    ],
+    [
+     0.04144,
+     21.46
+    ],
+    [
+     0.04987,
+     34.32
+    ],
+    [
+     0.05574,
+     45.49
+    ],
+    [
+     0.06229,
+     60.3
+    ],
+    [
+     0.07509,
+     96.17
+    ],
+    [
+     0.09076,
+     152.7
+    ],
+    [
+     0.1017,
+     201.6
+    ],
+    [
+     0.1183,
+     291.8
+    ],
+    [
+     0.143,
+     463.4
+    ],
+    [
+     0.1603,
+     611.5
+    ],
+    [
+     0.1796,
+     807.1
+    ]
+   ],
+   "cond": "500 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 500 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_400kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.01057,
+     0.3308
+    ],
+    [
+     0.01162,
+     0.438
+    ],
+    [
+     0.01266,
+     0.5649
+    ],
+    [
+     0.01403,
+     0.7667
+    ],
+    [
+     0.01571,
+     1.073
+    ],
+    [
+     0.01834,
+     1.699
+    ],
+    [
+     0.02047,
+     2.357
+    ],
+    [
+     0.02371,
+     3.554
+    ],
+    [
+     0.0269,
+     5.191
+    ],
+    [
+     0.03192,
+     8.631
+    ],
+    [
+     0.03782,
+     13.55
+    ],
+    [
+     0.04529,
+     21.28
+    ],
+    [
+     0.05069,
+     28.16
+    ],
+    [
+     0.05889,
+     40.9
+    ],
+    [
+     0.06842,
+     59.42
+    ],
+    [
+     0.07668,
+     78.28
+    ],
+    [
+     0.08935,
+     112.7
+    ],
+    [
+     0.1041,
+     162.3
+    ],
+    [
+     0.1347,
+     291.7
+    ],
+    [
+     0.1558,
+     402.9
+    ],
+    [
+     0.1801,
+     556.5
+    ],
+    [
+     0.2085,
+     796.2
+    ],
+    [
+     0.2505,
+     1264.0
+    ]
+   ],
+   "cond": "400 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 400 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_300kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.01057,
+     0.2242
+    ],
+    [
+     0.01169,
+     0.2963
+    ],
+    [
+     0.0128,
+     0.3811
+    ],
+    [
+     0.01425,
+     0.5151
+    ],
+    [
+     0.016,
+     0.7165
+    ],
+    [
+     0.01868,
+     1.123
+    ],
+    [
+     0.02076,
+     1.542
+    ],
+    [
+     0.02331,
+     2.229
+    ],
+    [
+     0.02746,
+     3.726
+    ],
+    [
+     0.03035,
+     5.047
+    ],
+    [
+     0.03513,
+     7.75
+    ],
+    [
+     0.04571,
+     15.24
+    ],
+    [
+     0.05167,
+     20.51
+    ],
+    [
+     0.05765,
+     26.73
+    ],
+    [
+     0.07037,
+     43.23
+    ],
+    [
+     0.07919,
+     57.45
+    ],
+    [
+     0.09102,
+     80.21
+    ],
+    [
+     0.1073,
+     118.8
+    ],
+    [
+     0.1295,
+     190.2
+    ],
+    [
+     0.1493,
+     268.6
+    ],
+    [
+     0.1873,
+     452.2
+    ],
+    [
+     0.214,
+     594.5
+    ],
+    [
+     0.2472,
+     803.5
+    ],
+    [
+     0.2961,
+     1171.0
+    ],
+    [
+     0.3546,
+     1707.0
+    ]
+   ],
+   "cond": "300 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 300 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_200kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.01057,
+     0.08848
+    ],
+    [
+     0.01226,
+     0.1425
+    ],
+    [
+     0.0137,
+     0.2036
+    ],
+    [
+     0.01531,
+     0.291
+    ],
+    [
+     0.01776,
+     0.4686
+    ],
+    [
+     0.01912,
+     0.5946
+    ],
+    [
+     0.02153,
+     0.8716
+    ],
+    [
+     0.02486,
+     1.407
+    ],
+    [
+     0.02774,
+     2.013
+    ],
+    [
+     0.03186,
+     3.114
+    ],
+    [
+     0.03915,
+     5.476
+    ],
+    [
+     0.04346,
+     7.211
+    ],
+    [
+     0.0499,
+     10.4
+    ],
+    [
+     0.05941,
+     16.55
+    ],
+    [
+     0.06541,
+     21.39
+    ],
+    [
+     0.0746,
+     30.44
+    ],
+    [
+     0.08857,
+     47.94
+    ],
+    [
+     0.09723,
+     60.97
+    ],
+    [
+     0.1113,
+     85.45
+    ],
+    [
+     0.1423,
+     144.3
+    ],
+    [
+     0.1721,
+     213.9
+    ],
+    [
+     0.2003,
+     292.9
+    ],
+    [
+     0.2331,
+     401.2
+    ],
+    [
+     0.2818,
+     594.4
+    ],
+    [
+     0.3538,
+     952.7
+    ]
+   ],
+   "cond": "200 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 200 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  },
+  "core_loss_100kHz_vs_ripple": {
+   "x": "ripple_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.01057,
+     0.04547
+    ],
+    [
+     0.01168,
+     0.05862
+    ],
+    [
+     0.01278,
+     0.07412
+    ],
+    [
+     0.01427,
+     0.09907
+    ],
+    [
+     0.01659,
+     0.1492
+    ],
+    [
+     0.01952,
+     0.2354
+    ],
+    [
+     0.02179,
+     0.3241
+    ],
+    [
+     0.02427,
+     0.4488
+    ],
+    [
+     0.02623,
+     0.5729
+    ],
+    [
+     0.02931,
+     0.8103
+    ],
+    [
+     0.03274,
+     1.11
+    ],
+    [
+     0.03657,
+     1.521
+    ],
+    [
+     0.03938,
+     1.876
+    ],
+    [
+     0.04399,
+     2.569
+    ],
+    [
+     0.04914,
+     3.52
+    ],
+    [
+     0.0549,
+     4.822
+    ],
+    [
+     0.06364,
+     7.337
+    ],
+    [
+     0.07109,
+     10.05
+    ],
+    [
+     0.07605,
+     12.34
+    ],
+    [
+     0.08719,
+     18.38
+    ],
+    [
+     0.09682,
+     24.54
+    ],
+    [
+     0.1107,
+     34.71
+    ],
+    [
+     0.1423,
+     60.21
+    ],
+    [
+     0.1608,
+     78.58
+    ],
+    [
+     0.2105,
+     138.6
+    ],
+    [
+     0.2574,
+     207.6
+    ],
+    [
+     0.3555,
+     376.1
+    ]
+   ],
+   "cond": "100 kHz; core loss only; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A; waveform, DC bias and temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6, curve 100 kHz; axes log 10-1000 gauss, log 0.01-10000 mW",
+   "method": "digitized",
+   "uncertainty": "±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to one digit (±8.3% in flux density)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the sheet; no vendor model was retrieved (bourns.com product pages refused the fetcher, HTTP 403, 2026-12-18)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The sheet has no L against current figure."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the sheet has no temperature-rise figure."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet has no L against current figure. Known: nominal at 0 A and the drop point of the table (inductance_drop_vs_current); do not extrapolate past it."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the sheet."
+  }
+ ],
+ "loss_model": {
+  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
+  "coefficients": {
+   "k": 131.8,
+   "a": 1.393,
+   "b": 2.394
+  },
+  "valid": "core loss only; 0.1-1 MHz; peak-to-peak ripple dI_A of 0.0355-0.355 A (100-1000 gauss), but curves end earlier: 1000 kHz at 300, 800 kHz at 300, 500 kHz at 510, 400 kHz at 710 gauss, beyond which the fit is an extrapolation; waveform, DC bias and temperature are not stated by the sheet",
+  "method": "fit",
+  "src": "ds",
+  "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 6",
+  "note": "Large-signal core loss: least squares on ln P of P_mW = 0.000722*(f/1 MHz)**1.393*(Bp-p/1 gauss)**2.394 to the seven curves from 100 gauss up; the fit is -21% to +29% from the curves, rms 10%; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2820 gauss per A. Below 100 gauss use the curves (curves.core_loss_*kHz_vs_ripple). Copper loss is not in it: add I_rms**2 times dcr_mohm; the sheet has no AC resistance, so winding loss at the ripple frequency is a gap."
+ },
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "core_loss_200kHz_vs_ripple",
+    "core_loss_300kHz_vs_ripple"
+   ],
+   "says": "The figure draws two dark red curves; its legend gives dark red to 300 kHz and blue to 200 kHz, and no curve is blue.",
+   "used": "the upper red curve as 300 kHz and the lower one as 200 kHz: loss rises with frequency in every other pair"
+  }
+ ],
+ "notes": [
+  "Isat: typical, 25 % inductance drop; Irms: maximum, 40 °C rise. The sheet states no temperature for its electrical specifications.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark.",
+  "The sheet prints a K-factor for core flux density: Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak)."
+ ]
+}
