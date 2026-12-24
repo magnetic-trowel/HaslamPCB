@@ -220,14 +220,14 @@
   "vf_knee_fit_max_V": {
    "cond": "least-squares line VF = V0 + Rd·IF, Tj = 25 °C maximum-values curve, 7 points, max residual 6.5 mV",
    "src": "ds",
-   "loc": "fit to curves.vf_max_vs_if_25C over 0.5–3 A",
+   "loc": "fit to curves.vf_max_vs_if over 0.5–3 A",
    "method": "fit",
    "max": 0.3759
   },
   "rd_fit_max_ohm": {
    "cond": "slope Rd of the same line, Tj = 25 °C maximum-values curve",
    "src": "ds",
-   "loc": "fit to curves.vf_max_vs_if_25C over 0.5–3 A",
+   "loc": "fit to curves.vf_max_vs_if over 0.5–3 A",
    "method": "fit",
    "max": 0.04296
   },
@@ -261,7 +261,7 @@
   }
  },
  "curves": {
-  "vf_vs_if": {
+  "vf_max_vs_if": {
    "x": "if_A",
    "y": "vf_V",
    "points": [
@@ -346,7 +346,7 @@
      0.9653
     ]
    ],
-   "cond": "Tj = 25 °C, MAXIMUM values (no 25 °C typical curve is published)",
+   "cond": "Tj = 25 °C, maximum",
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 9 Forward voltage drop versus forward current (log IFM 0.01–100 A, VFM 0–1.0 V), Tj = 25 °C (maximum values), solid line",
@@ -817,8 +817,8 @@
    "reason": "No reverse-recovery data published."
   },
   {
-   "key": "vf_typ_25C",
-   "reason": "No 25 °C typical forward curve or table value; Figure 9 gives 25 °C maximum values only, so curves.vf_vs_if holds the maximum curve."
+   "key": "vf_vs_if",
+   "reason": "ST publishes no typical forward curve or value at 25 °C: Figure 9 gives the maximum curve at 25 °C (vf_max_vs_if) and typical and maximum ones at 125 °C (vf_vs_if_125C, vf_max_vs_if_125C)."
   },
   {
    "key": "spice_model",
