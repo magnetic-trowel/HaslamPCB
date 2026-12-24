@@ -30,8 +30,8 @@ import numpy as np
 import figvec
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 
-HERE = Path(__file__).parent
 SERIES = {
     '2525CZ': dict(pdf='ds2525cz.pdf',pages=(3,4),sibling='IHLP2525CZER2R2M01',size='6.86 × 6.47 × 3.0 mm',values=(.22,.33,.47,.68,.82,1.,1.5,6.8,8.2),table=4),
     '2020CZ': dict(pdf='ds2020cz.pdf',pages=(2,3),sibling='IHLP2020CZER3R3M01',size='5.49 × 5.18 × 3.0 mm',values=(.22,.33,.47,.68,.82,1.,1.5,2.2),table=2),
@@ -132,7 +132,7 @@ def model_loss(e,f,d,ripple):
 
 def record(series,l,cache):
     f = SERIES[series]
-    sib = json.loads((HERE/'parts/inductor'/f"{f['sibling']}.json").read_text())
+    sib = json.loads((partlib.ROOT/'inductor'/f"{f['sibling']}.json").read_text())
     pdf,tables = cache/f['pdf'],cache/'ihlptables.pdf'
     sub, = (cache/'sp').rglob('IHLP_commercial.sub')
     t,c,e = row(pdf,l),constants(tables,series,l),element(sub,series,l)
@@ -237,6 +237,7 @@ def record(series,l,cache):
         notes.append(differs)
     if abs(e['Rser']*1e3-t['dcr'])>1e-6:
         notes.append(f"The SPICE element has Rser {e['Rser']*1e3:g} mΩ; the data sheet row has {t['dcr']:g} mΩ typ. Use dcr_mohm; ac_resistance_vs_frequency carries the model's value.")
+    define(p,drop=20,rise=40)
     gaps = [copy.deepcopy(x) for x in sib['gaps'] if x['key']!='stock']
     gaps.append(dict(key='stock',reason='No distributor listing looked up.'))
     models = copy.deepcopy(sib['models'])
@@ -252,7 +253,7 @@ def check(cache):
     """Rebuild the hand-made sibling records and print every number that differs by over 1 %."""
     worst = 0
     for s,f in SERIES.items():
-        sib = json.loads((HERE/'parts/inductor'/f"{f['sibling']}.json").read_text())
+        sib = json.loads((partlib.ROOT/'inductor'/f"{f['sibling']}.json").read_text())
         new = record(s,sib['params']['inductance_uH']['typ'],cache)
         for k,v in sib['params'].items():
             for n in ('min','typ','max'):
@@ -274,7 +275,7 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument('cache',type=Path)
     a.add_argument('part',nargs='*')
-    a.add_argument('--out',type=Path,default=HERE/'parts/inductor')
+    a.add_argument('--out',type=Path,default=partlib.ROOT/'inductor')
     a.add_argument('--check',action='store_true')
     a = a.parse_args(argv)
     unknown = set(a.part)-{*PARTS,'all'}

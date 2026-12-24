@@ -35,7 +35,25 @@
    "1": "K (cathode, colour band end)",
    "2": "A (anode)"
   },
-  "note": "MDD p.1 outline (min/max, inch drawing with mm in brackets): body length 3.80–4.50, body width 2.30–2.80, height 1.85–2.45, overall length incl. leads 4.70–5.30, lead width 1.30–1.70, lead foot 0.75–1.55, lead thickness 0.152–0.305 mm; body_mm lists the maxima (same outline as parts/diode/SS34.json). No recommended land pattern is given; pin numbers assigned here (cathode = 1)."
+  "note": "MDD p.1 outline (min/max, inch drawing with mm in brackets): body length 3.80–4.50, body width 2.30–2.80, height 1.85–2.45, overall length incl. leads 4.70–5.30, lead width 1.30–1.70, lead foot 0.75–1.55, lead thickness 0.152–0.305 mm; body_mm lists the maxima (same outline as parts/diode/SS34.json). Pin numbers assigned here (cathode = 1).",
+  "lands_mm": [
+   [
+    1,
+    -1.965,
+    0,
+    1.52,
+    1.68
+   ],
+   [
+    2,
+    1.965,
+    0,
+    1.52,
+    1.68
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 3 \"Suggested Pad Layout\": A 1.68, B 1.52, C 3.93 between centres, D 2.41 gap, E 5.45 mm over both; p. 1 outline for the body"
  },
  "params": {
   "vrrm_V": {
@@ -510,10 +528,6 @@
   {
    "key": "vf_vs_if_hot",
    "reason": "Fig. 3 gives forward curves at TJ = 25 °C only."
-  },
-  {
-   "key": "lands_mm",
-   "reason": "No recommended land pattern in the datasheet."
   },
   {
    "key": "spice_model",

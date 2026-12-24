@@ -48,7 +48,7 @@
   "body_mm": [
    7.0,
    6.6,
-   2.8
+   3.0
   ],
   "pins": {
    "1": "terminal (no polarity mark defined; top marking is the inductance code)",
@@ -71,7 +71,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 2 \"Shape and Dimensions\" row MWSA0603S: A 6.6 ±0.2, B 7.0 ±0.3 (terminal axis), C 2.8 ±0.2, D 1.6 ±0.3, E 3.0 ±0.3; \"Recommend Land Pattern\" (MWSA0412S-MWSA1265S drawing) I 2.35 (pad width), J 3.7 (gap between pads), H 3.5 (pad height), typ.; centres ±(I+J)/2 = ±3.025 mm"
+  "loc": "p. 2 \"Shape and Dimensions\" row MWSA0603S: A 6.6 ±0.2, B 7.0 ±0.3 (terminal axis), C 2.8 ±0.2, D 1.6 ±0.3, E 3.0 ±0.3; \"Recommend Land Pattern\" (MWSA0412S-MWSA1265S drawing) I 2.35 (pad width), J 3.7 (gap between pads), H 3.5 (pad height), typ.; centres ±(I+J)/2 = ±3.025 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -192,6 +192,26 @@
    "loc": "p. 15 MWSA0603S temperature-rise panel, 10 µH trace at ΔT = 20 K",
    "method": "digitized",
    "uncertainty": "±1 px on a 192 dpi raster: ±0.3 K and ±0.07 A (33 px per 10 K, 14 px per A); typical curve"
+  },
+  "body_thickness_mm": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "height C 2.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 2 \"Shape and Dimensions\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-100MT \"Saturation Current\" Typ.; p. 12 notes ※1-※7 under the MWSA2213S table (※3)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-100MT \"Heat Rating Current\" Typ.; p. 12 notes ※1-※7 under the MWSA2213S table (※5)"
   }
  },
  "curves": {

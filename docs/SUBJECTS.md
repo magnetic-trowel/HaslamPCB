@@ -1251,7 +1251,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - current-density hotspot J-MAX: [ideas/physics-first/critics](ideas/physics-first/critics.md)
 - current-sense comparator: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - current-sized net class: [research/routing/power-net-necking-2611](research/routing/power-net-necking-2611.md); [research/routing/power-net-track-width](research/routing/power-net-track-width.md)
-- curve methods: [data/parts-library#ambiguities](topics/data/parts-library.md#ambiguities)
+- curve methods: [data/parts-library#passive-parts-and-diodes](topics/data/parts-library.md#passive-parts-and-diodes)
 - custom rules: [kicad/drc-rule-language-reference#check-every-rules-file-before-use](topics/kicad/drc-rule-language-reference.md#check-every-rules-file-before-use)
 - CustomRule proto: [kicad/ipc-api-10-vs-11](topics/kicad/ipc-api-10-vs-11.md)
 - CustomRule protobuf: [architecture/constraint-ir](topics/architecture/constraint-ir.md)

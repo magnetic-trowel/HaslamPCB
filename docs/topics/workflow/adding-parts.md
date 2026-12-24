@@ -70,6 +70,7 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
 | `partgen_ihlp.py` | Vishay IHLP inductors |
+| `capesl.py`, `ratings.py` | not generators: `capesl.put` writes `esl_nH` of a capacitor from its curves, `ratings.define` the drop and rise criteria of an inductor's current ratings |
 
 `figvec.figures(..., ribbons=True)` reads curves drawn as filled outlines, `dashes=True` joins dashed grids. A part with no fitting generator: write the JSON by hand in the same format, starting from a record of the same class; `python -m haslam.parts` checks it alike.
 

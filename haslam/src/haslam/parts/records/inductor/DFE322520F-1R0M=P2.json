@@ -262,6 +262,18 @@
    "src": "net",
    "loc": "nodal analysis of the netlist",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row DFE322520F-1R0M=P2; list column rated_current_sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row DFE322520F-1R0M=P2; list column rated_current_temp"
   }
  },
  "curves": {
@@ -1170,6 +1182,7 @@
   }
  ],
  "notes": [
+  "The inductance curves end at 6.6 A, below the 6.7 A inductance rating (isat_A), 27 % below the zero-current value: the drop at the rated current is not on a curve. Do not extrapolate.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

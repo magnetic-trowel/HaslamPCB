@@ -32,7 +32,7 @@
   "body_mm": [
    7.1,
    6.6,
-   2.8
+   3.0
   ],
   "pins": {
    "1": "terminal (no polarity defined)",
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 7 \"Mechanical Specifications\": A 7.1 ±0.4 (across the terminals), B 6.6 ±0.25, C 2.8 ±0.2 (height), D 1.6 ±0.4 (terminal length), E 3.00 ±0.3 (terminal width); \"Recommended Land Pattern\": A 8.4 (outside span), B 3.7 (gap between pads), C 3.5 (pad length), mm; pad width (8.4-3.7)/2 = 2.35 mm and centres ±3.025 mm (computed)"
+  "loc": "p. 7 \"Mechanical Specifications\": A 7.1 ±0.4 (across the terminals), B 6.6 ±0.25, C 2.8 ±0.2 (height), D 1.6 ±0.4 (terminal length), E 3.00 ±0.3 (terminal width); \"Recommended Land Pattern\": A 8.4 (outside span), B 3.7 (gap between pads), C 3.5 (pad length), mm; pad width (8.4-3.7)/2 = 2.35 mm and centres ±3.025 mm (computed); body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -149,6 +149,26 @@
    "loc": "p. 3 \"ASPI-0630LR-4R7\" temperature-rise chart where ΔT = 40 K, linear interpolation",
    "method": "digitized",
    "uncertainty": "±0.05 A and ±0.6 K: embedded raster chart rendered at 400 dpi, navy trace centroid per pixel column (legend line masked), x axis from the y-axis line (0 A) to the plot-area right edge (9 A), y from six gridlines (residual 0.4 K)"
+  },
+  "body_thickness_mm": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "height C 2.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 7 \"Mechanical Specifications\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 \"Electrical Specifications\" row ASPI-0630LR-4R7 \"Saturation Current Typ.\"; \"Test Conditions\" Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 \"Electrical Specifications\" row ASPI-0630LR-4R7 \"Temperature Rise Current Typ.\"; \"Test Conditions\" Irms"
   }
  },
  "curves": {

@@ -29,14 +29,14 @@
  ],
  "package": {
   "name": "SMNR4020 (4.0 × 4.0 × 2.0 mm)",
-  "body_mm": [4.0, 4.0, 2.0],
+  "body_mm": [4.0, 4.0, 2.2],
   "pins": {
    "1": "terminal (no polarity or start-of-winding mark defined in the datasheet)",
    "2": "terminal"
   },
   "lands_mm": [[1, -1.525, 0, 0.95, 3.3], [2, 1.525, 0, 0.95, 3.3]],
   "src": "ds",
-  "loc": "PDF p. 2 (printed p. 4) \"Shape and Dimensions\" table row SMNR4020: A 4.0 ±0.3, B 4.0 ±0.3, C 2.0 ±0.2, D 2.1 typ (gap between electrodes), E 3.3 typ (electrode length); \"Recommended Land Pattern\" F 0.95 typ (pad width), G 2.1 typ (gap between pads), H 3.3 typ (pad length). The drawing stacks the pads vertically; here they are placed along x, centres ±(G+F)/2 = ±1.525 mm"
+  "loc": "PDF p. 2 (printed p. 4) \"Shape and Dimensions\" table row SMNR4020: A 4.0 ±0.3, B 4.0 ±0.3, C 2.0 ±0.2, D 2.1 typ (gap between electrodes), E 3.3 typ (electrode length); \"Recommended Land Pattern\" F 0.95 typ (pad width), G 2.1 typ (gap between pads), H 3.3 typ (pad length). The drawing stacks the pads vertically; here they are placed along x, centres ±(G+F)/2 = ±1.525 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -102,6 +102,14 @@
    "cond": "reliability test condition",
    "src": "ds",
    "loc": "PDF p. 7 (printed p. 9) \"Heat endurance of Reflow soldering ... The peak temperature : 260+0/-5℃\", two reflows"
+  },
+  "body_thickness_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "height C 2.0 ±0.2 mm",
+   "src": "ds",
+   "loc": "PDF p. 2 \"Shape and Dimensions\""
   }
  },
  "curves": {},

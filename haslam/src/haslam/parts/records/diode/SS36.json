@@ -20,12 +20,32 @@
  "package": {
   "name": "SMA (DO-214AC, MDD)",
   "body_mm": [
-   4.15,
-   2.55,
-   2.15
+   4.5,
+   2.8,
+   2.45
   ],
-  "loc": "p. 1 outline, middles of the printed limits; the sheet gives no land pattern",
-  "note": "Cathode band at pin 1. The onsemi SMA land in MBRA340T3G (2.0 x 2.0 mm pads at 2.0 mm) fits this outline.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.965,
+    0,
+    1.52,
+    1.68
+   ],
+   [
+    2,
+    1.965,
+    0,
+    1.52,
+    1.68
+   ]
+  ],
+  "loc": "p. 3 \"Suggested Pad Layout\": B 1.52, A 1.68, C 3.93 between centres, E 5.45 over both; p. 1 body 3.80-4.50 x 2.30-2.80 x 1.85-2.45 mm, maxima",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
   "src": "ds"
  },
  "params": {
@@ -434,10 +454,6 @@
   {
    "key": "qrr_nC",
    "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
-  },
-  {
-   "key": "lands_mm",
-   "reason": "Axial part: the data sheet gives no hole pattern."
   },
   {
    "key": "stock",

@@ -123,14 +123,14 @@
  ],
  "package": {
   "name": "LQH44PN (4.0 × 4.0 mm, 1616 inch code)",
-  "body_mm": [4.0, 4.0, 1.65],
+  "body_mm": [4.0, 4.0, 1.8],
   "pins": {
    "1": "winding terminal (no polarity per the equivalent circuit; pin numbering is this record's convention)",
    "2": "winding terminal"
   },
   "lands_mm": [[1, -1.475, 0, 1.45, 3.3], [2, 1.475, 0, 1.45, 3.3]],
   "src": "ds",
-  "loc": "p. 7 section 12.1 Land dimensions: 4.40 mm overall, 1.50 mm gap, lands 1.45 mm long; each land is a trapezoid 3.3 mm tall at the outer edge and 2.7 mm at the inner edge (rectangle here = bounding box); solder resist outside the 4.40 mm span. p. 2 section 5: body 4.0 ±0.2 × 4.0 ±0.2 mm, 1.65 ±0.15 mm high, terminals 1.1 ±0.2 mm"
+  "loc": "p. 7 section 12.1 Land dimensions: 4.40 mm overall, 1.50 mm gap, lands 1.45 mm long; each land is a trapezoid 3.3 mm tall at the inner edge and 2.7 mm at the outer edge (rectangle here = bounding box); solder resist outside the 4.40 mm span. p. 2 section 5: body 4.0 ±0.2 × 4.0 ±0.2 mm, 1.65 ±0.15 mm high, terminals 1.1 ±0.2 mm; body_mm holds the maximum height 1.8 mm"
  },
  "params": {
   "inductance_uH": {
@@ -280,6 +280,26 @@
    "src": "ss_l",
    "loc": "L-f curve first point",
    "method": "vendor-data"
+  },
+  "body_thickness_mm": {
+   "min": 1.5,
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "body height above the board",
+   "src": "ds",
+   "loc": "p. 2 section 5"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 section 3 \"Part Number and Rating\" table, row LQH44PN4R7MPRL Rated current \"Based on inductance change\" column; section 7.4"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 section 3 \"Part Number and Rating\" table, row LQH44PN4R7MPRL Rated current \"Based on temperature rise\" column; section 7.5"
   }
  },
  "curves": {

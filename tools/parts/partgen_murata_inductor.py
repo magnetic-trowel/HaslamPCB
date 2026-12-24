@@ -30,6 +30,7 @@ import numpy as np
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from partgen_murata import SERVICE,Cache,chara_url,compare,curves_of,interp,sig
+from ratings import define
 
 LIST = 'https://ds.murata.co.jp/simsurfing_data/data/powerinductor.zip'
 SHEET_URL = 'https://pim.murata.com/'
@@ -56,7 +57,7 @@ SHEETS = {
     'JELF243A-0108':((1.8,5.5,4.1),8,30,'nominal',40,''),
     'JELF243A-0114':((1.4,3.0,2.7),7,30,'initial',40,''),
     'JELF243A-0116':((1.5,4.5,2.8),8,10,'one',20,'outer corners of each land are chamfered from 2.8 to 2.1 mm over the last 0.3 mm, and a 1.5 mm wide trace leaves it'),
-    'JELF243A-0190':((1.5,4.4,3.3),7,30,'nominal',40,'each land is a trapezoid, 3.3 mm at one edge and 2.7 mm at the other; the rectangle here is its bounding box'),
+    'JELF243A-0190':((1.5,4.4,3.3),7,30,'nominal',40,'each land is a trapezoid, 3.3 mm at the inner edge and 2.7 mm at the outer edge; the rectangle here is its bounding box'),
     'JELF243A-9146':((1.3,3.3,2.0),7,10,'one',20,'the drawn land continues outwards as a 1.0 mm wide neck to 5.5 mm overall; only the 1.0 x 2.0 mm part is recorded'),
     'JELF243B-0013':((2.0,4.2,1.2),6,None,'one',40,'overall length 4.2 to 5.2 mm, the smallest is recorded'),
     'JELF243B-0016':((1.6,3.0,1.5),6,None,'one',40,''),
@@ -190,9 +191,19 @@ def record(mpn,cache):
     else:
         what = f'rated current based on temperature rise: self-heating {rise} °C'
     board = ' on Murata\'s 6-layer test board' if 'our PCB(6 layers)' in '\n'.join(pages) else ' (board not stated)'
-    warm = '; for ambient temperatures up to 85 °C, the sheet derates it above' if re.search(r'85°C\*?2? +125°C','\n'.join(pages)) else ''
+    warm = '; for ambient temperatures up to 85 °C, the sheet derates it above' if re.search(r'85°C(?:\*2)?\s+(?:105|125)°C','\n'.join(pages)) else ''
     P['irms_A'] = dict(max=sig(irms/1e3),cond=what+board+warm,src='ds',loc=f'{row}; list column rated_current_temp')
     P[f'irms_{rise}K_rise_A'] = dict(P['irms_A'])
+    # sheets with two columns "Ambient temperature 85 °C / 105 (or 125) °C": the last number of the row is the hot rating
+    hot = re.search(r'85°C(?:\*2)?\s+(105|125)°C','\n'.join(pages))
+    if hot:
+        v = float(re.findall(r'\d+(?:\.\d+)?',line.split(listed)[1])[-1])
+        v = sig(v/1000 if v>20 else v)
+        if not v<P['irms_A']['max']:
+            raise ValueError(f'{v} A at {hot[1]} °C ambient is not below the 85 °C rating: {line.strip()}')
+        cool = re.search(r'limited to (\d+)°C max\s*\(ambient temperature 85°C to \d+°C\)','\n'.join(pages))
+        P['irms_ambient_max_C'] = dict(max=85,cond='highest ambient temperature at which irms_A holds',src='ds',loc=f'p. {page} ratings table, column heading')
+        P[f'irms_{hot[1]}C_A'] = dict(max=v,cond=('self-heating at most '+cool[1]+f' °C, ambient temperature 85 to {hot[1]} °C' if cool else f'rated current at an ambient temperature of {hot[1]} °C'+('; ambient plus self-heating at most 125 °C' if 'ambient temperature plus self' in '\n'.join(pages) else '')),src='ds',loc=f'{row}, column Ambient temperature {hot[1]} °C')
     if isat:
         P['isat_A'] = dict(max=sig(isat/1e3),cond=f"rated current based on inductance change: L within {drop} % of its {of} value",src='ds',loc=f'{row}; list column rated_current_sat')
         if of=='initial':
@@ -247,6 +258,8 @@ def record(mpn,cache):
                       note=f'Below the 0 A value {pts[0][1]:g} µH by: '+(text+'; ' if text else '')+f'{100*end:.1f} % at the last point ({pts[-1][0]:g} A).')
         if t==room:
             P['inductance_zero_current_20C_uH' if t==20 else 'inductance_zero_current_uH'] = dict(typ=pts[0][1],cond=f'first point of the {t:g} °C curve (0 A)',src=sid,loc=f'L-Current {t:g}degC, 0 mA',method='vendor-data')
+            if isat and pts[-1][0]<.999*isat/1e3:
+                notes.append(f'The inductance curves end at {pts[-1][0]:g} A, below the {isat/1e3:g} A inductance rating (isat_A), {100*end:.0f} % below the zero-current value: the drop at the rated current is not on a curve. Do not extrapolate.')
             x = marks[2][1]
             if x:
                 P['isat_30pct_curve_A'] = dict(typ=sig(x,3),cond=f'{t:g} °C, 30 % below the 0 A value',src=sid,loc='interpolated in the L-Current data',method='vendor-data')
@@ -379,6 +392,7 @@ def record(mpn,cache):
     sat = f"{isat/1e3:g} A at {drop} % inductance change and " if isat else ''
     summary = f"{L:g} µH ±{f('inductance_tol2'):g} % Murata {r['series_number'].replace('_',' ')} inductor, {body[0]:g} x {body[1]:g} x {body[2]:g} mm, DCR {dcr*1e3:g} mΩ typ / {dcrm*1e3:g} mΩ max, rated {sat}{irms/1e3:g} A at {rise} °C rise; SimSurfing curves"+(' and SPICE netlist.' if models else '.')
     names = [f'{listed} is the name on the sheet'] if listed!=mpn else []
+    define(P,drop=drop if isat else 30,rise=rise,of='nominal' if isat and of=='nominal' else 'zero-current')
     return dict(schema=partlib.SCHEMA,mpn=mpn,manufacturer='Murata',**{'class':'inductor'},status='research record',summary=summary,
                 family=r['series_number'],variants=names+[f'SimSurfing lists the part as {part}; the characters after that are the packing code'],
                 sources=src,package=package,params=P,curves=C,**({'loss_model':lm} if lm else {}),models=models,

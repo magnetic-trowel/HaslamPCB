@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json
+import re
 import tempfile
 import unittest
 from copy import deepcopy
+from math import pi
 from pathlib import Path
 from haslam.parts import library as partlib
 
@@ -137,6 +139,23 @@ class PartLib(unittest.TestCase):
             r['gaps'] = [dict(key='theta_jc_K_W',reason=reason)]
             self.assertEqual(partlib.check(r)==[],ok)
 
+    def test_conventions_of_passive_parts(self):
+        r = fix(example())
+        fact = dict(cond='',src='ds',loc='t')
+        r['params']['isat_A'] = dict(fact,typ=4.)
+        self.assertTrue(any('isat_drop_pct' in b for b in partlib.check(r)))      # the current without its criterion
+        r['params']['isat_drop_pct'] = dict(fact,typ=30)
+        self.assertEqual(partlib.check(r),[])
+        r['params']['ac_resistance_1000kHz_mohm'] = dict(fact,typ=9.)
+        self.assertTrue(any('_1MHz' in b for b in partlib.check(r)))
+        r = fix(example())
+        r['class'] = 'capacitor'
+        curve = dict(fact,x='dc_bias_V',y='capacitance_change_pct',points=[[0,0],[5,-40]],method='vendor-data')
+        r['curves'] = dict(capacitance_vs_dc_bias=curve)
+        self.assertTrue(any('capacitance_uF' in b for b in partlib.check(r)))
+        curve['y'] = 'capacitance_uF'
+        self.assertFalse(any('capacitance_uF' in b for b in partlib.check(r)))
+
     def test_stock(self):
         base = fix(example())
         good = dict(distributor='JLCPCB',part='C97253',library='extended',count=39267,
@@ -185,6 +204,26 @@ class PartLib(unittest.TestCase):
             self.assertRaises(ValueError,partlib.load,p)
             p.write_text('{"a": NaN}')
             self.assertRaises(ValueError,partlib.load,p)
+
+    def test_esl_agrees_with_the_self_resonance(self):
+        # Im Z/w just above resonance still holds -1/(w^2 C) and is far below the series inductance. Tantalum and polymer
+        # parts are left out: their C falls with frequency and their |Z| minimum is not the zero of Im Z.
+        def slope(name,rec,f):
+            return partlib.interpolate(rec,name,f,logx=True,logy=True)
+        checked = 0
+        for path in sorted((partlib.ROOT/'capacitor').glob('*.json')):
+            r = partlib.load(path)
+            p = r['params']
+            if 'esl_nH' not in p or re.search('tantalum|polymer|alumin',r['family']+r['summary'],re.I):
+                continue
+            srf = p.get('srf_model_MHz',p.get('srf_MHz'))['typ']*1e6
+            f = max(.3*srf,r['curves']['impedance_vs_frequency']['points'][0][0])
+            x = (slope('impedance_vs_frequency',r,f)**2-slope('esr_vs_frequency',r,f)**2)**.5*1e-3
+            c = (1-(f/srf)**2)/(2*pi*f*x)
+            with self.subTest(path.stem):
+                self.assertLess(abs(1/(2*pi*(p['esl_nH']['typ']*1e-9*c)**.5)/srf-1),.15)
+            checked += 1
+        self.assertGreater(checked,100)
 
     def test_repository_records(self):
         for path,rec in partlib.records().items():

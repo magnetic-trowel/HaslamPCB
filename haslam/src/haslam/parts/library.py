@@ -95,6 +95,11 @@ def filename(mpn):
     return mpn.replace('/','_')+'.json'
 
 
+# Makers rate an inductor at 20, 30 or 50 % inductance drop and 20, 30 or 40 K rise: a record with the current also holds its criterion
+CRITERIA = {'isat_A':'isat_drop_pct','isat_rated_A':'isat_rated_drop_pct','irms_A':'irms_rise_K','irms_rated_A':'irms_rated_rise_K'}
+THOUSANDS = re.compile(r'_\d{4,}kHz')    # one frequency has one spelling in keys: kHz below 1 MHz, MHz from there
+
+
 def unit_ok(name):
     """A quantity name ends in a unit token: 'dcr_mohm', 'theta_ja_K_W', 'inductance_uH'."""
     parts = name.split('_')
@@ -253,9 +258,14 @@ def check(record,path=None):
         need(isinstance(x.get('loc'),str) and x['loc'],f'{where}: loc (table, figure, page or equation)')
     params = record.get('params',{})
     need(isinstance(params,dict),'params must be an object')
+    if kind=='inductor' and not board and isinstance(params,dict):
+        for k,name in CRITERIA.items():
+            p = params.get(name)
+            need(k not in params or isinstance(p,dict) and number(p.get('typ')) and p['typ']>0,f'params.{name}: typ, the criterion {k} is rated at')
     for k,p in (params.items() if isinstance(params,dict) else []):
         w = 'params.'+k
         need(unit_ok(k),f'{w}: name must end in a unit token')
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(p,dict),f'{w}: object')
         if not isinstance(p,dict):
             continue
@@ -272,6 +282,7 @@ def check(record,path=None):
     need(isinstance(curves,dict),'curves must be an object')
     for k,c in (curves.items() if isinstance(curves,dict) else []):
         w = 'curves.'+k
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(c,dict),f'{w}: object')
         if not isinstance(c,dict):
             continue
@@ -288,6 +299,7 @@ def check(record,path=None):
         if c.get('method')=='digitized':
             need(isinstance(c.get('uncertainty'),str) and c['uncertainty'],f'{w}: digitized curves state uncertainty')
         cited(w,c)
+        need(kind!='capacitor' or not k.startswith('capacitance_vs_dc_bias') or c.get('y')=='capacitance_uF',f'{w}: y must be capacitance_uF')
     lm = record.get('loss_model')
     if lm is not None:
         need(isinstance(lm,dict) and isinstance(lm.get('expr'),str) and isinstance(lm.get('coefficients'),dict)
