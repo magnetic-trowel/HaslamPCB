@@ -3428,16 +3428,17 @@ def add_curves(rec,pdf,f):
         if len(cs)!=3:
             raise ValueError(f'capacitance figure: {len(cs)} curves')
         end = min(c[-1][0] for c in cs)
-        v = min(v,end)
-        cs.sort(key=lambda c:-figcurves.value(c,v))
+        at = min(v,end)
+        v = v if end>.995*v else end                 # a drawn line may stop a hair before the grid line
+        cs.sort(key=lambda c:-figcurves.value(c,at))
         coss = cs[1]
         for name,c in zip(('ciss_pF','coss_pF','crss_pF'),cs):
             if name not in P:
-                P[name] = dict(typ=sig(figcurves.value(c,v),3),cond=f'VDS {v:g} V, VGS 0 V, f 1 MHz; not tabulated',method='digitized',src='ds',loc=f"p. {figs['cap'][0]}, \"{figs['cap'][2]}\"")
+                P[name] = dict(typ=sig(figcurves.value(c,at),3),cond=f'VDS {v:g} V, VGS 0 V, f 1 MHz; not tabulated',method='digitized',src='ds',loc=f"p. {figs['cap'][0]}, \"{figs['cap'][2]}\"")
         for key,name,c in zip(('ciss_vs_vds','capacitance_vs_vds','crss_vs_vds'),('ciss_pF','coss_pF','crss_pF'),cs):
             if 'typ' not in P[name]:               # the table gives a maximum only
-                from_figure(P[name],figcurves.value(c,v),'cap')
-            store(key,'vds_V',name,c,f'{name[0].upper()+name[1:4]}, VGS 0 V, f 1 MHz','cap',note=None if P[name].get('method') else f'at {v:g} V '+against(name,figcurves.value(c,v),P[name]['typ']))
+                from_figure(P[name],figcurves.value(c,at),'cap')
+            store(key,'vds_V',name,c,f'{name[0].upper()+name[1:4]}, VGS 0 V, f 1 MHz','cap',note=None if P[name].get('method') else f'at {v:g} V '+against(name,figcurves.value(c,at),P[name]['typ']))
         page = figs['cap'][0]
         p = np.array(coss)
         if p[0,0]>0:
@@ -3448,7 +3449,7 @@ def add_curves(rec,pdf,f):
         x = np.linspace(0,v,4001)
         y = np.interp(x,p[:,0],p[:,1])
         held = f'; the curve starts at {lead:.2g} V and is held constant below' if lead>.005 else ''
-        P['qoss_curve_nC' if 'qoss_nC' in P else 'qoss_nC'] = dict(typ=sig(float(np.sum((y[1:]+y[:-1])*np.diff(x))/2)/1e3,3),cond=f'VDS {v:g} V, VGS 0 V'+('' if 'qoss_nC' in P else '; not tabulated'),method='computed',src='ds',loc=f'integral of the Coss curve (p. {page}) from 0 to {v:g} V'+held)
+        P['qoss_from_coss_nC' if 'qoss_nC' in P else 'qoss_nC'] = dict(typ=sig(float(np.sum((y[1:]+y[:-1])*np.diff(x))/2)/1e3,3),cond=f'VDS {v:g} V, VGS 0 V'+('' if 'qoss_nC' in P else '; not tabulated'),method='computed',src='ds',loc=f'integral of the Coss curve (p. {page}) from 0 to {v:g} V'+held)
         P['eoss_nJ'] = dict(typ=sig(float(np.sum((y[1:]*x[1:]+y[:-1]*x[:-1])*np.diff(x))/2)/1e3,3),cond=f'VDS {v:g} V, VGS 0 V',method='computed',src='ds',loc=f'integral of Coss*V over the same curve'+held)
     # gate charge
     if 'gate' in figs and 'qg_nC' in P:
