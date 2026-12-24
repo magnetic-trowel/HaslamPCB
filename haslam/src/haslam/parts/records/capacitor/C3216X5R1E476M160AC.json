@@ -1,0 +1,149 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "C3216X5R1E476M160AC",
+ "manufacturer": "TDK",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "TDK 47 uF +-20 % 25 V X5R MLCC in 1206 (3216): the only 47 uF part at 25 V or more in 1206/1210 found at TDK, Murata or Samsung. Catalogue facts only; characteristic data were not reachable.",
+ "family": "TDK C3216X5R1E476 (C series, commercial grade)",
+ "sources": [
+  {
+   "id": "ccat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7afe59ef512a15e6ed2849227536902e.pdf?productCode=C69612",
+   "revision": "TDK \"MULTILAYER CERAMIC CHIP CAPACITORS, Commercial grade, general (Up to 75V), C series\", March 2023, footer \"20230302 / mlcc_commercial_general_en.fm\", 57 pages; distributor mirror (LCSC product C69612)",
+   "retrieved": "2026-12-18",
+   "sha256": "7557b2e8964cee061b4f6ad5c1a070f26c4f306264a51190c0054664a33f9836",
+   "note": "Manufacturer catalogue served by a distributor because product.tdk.com refused (403)."
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [3.2, 1.6, 1.6]
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 37.6,
+   "typ": 47.0,
+   "max": 56.4,
+   "cond": "nominal and +-20 % tolerance (M)",
+   "src": "ccat",
+   "loc": "p. 45 capacitance range table X5R, row 47 uF / 3216 / 1.60+-0.20 / +-20 %; limits computed as nominal x (1 +- 0.20)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 45 row \"47 uF 3216 +-20%\"; p. 4 tolerance code M = +-20%"
+  },
+  "rated_V": {
+   "max": 25,
+   "cond": "rated DC voltage",
+   "src": "ccat",
+   "loc": "p. 45 column \"Rated voltage Edc: 25V\"; p. 4 voltage code 1E = 25V"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X5R temperature range",
+   "src": "ccat",
+   "loc": "p. 45 header \"X5R (-55 to +85 C, +-15%)\"; p. 4 temperature characteristics table"
+  },
+  "temperature_max_C": {
+   "max": 85,
+   "cond": "X5R temperature range",
+   "src": "ccat",
+   "loc": "p. 45 header \"X5R (-55 to +85 C, +-15%)\"; p. 4 temperature characteristics table"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to +85 C, X5R",
+   "src": "ccat",
+   "loc": "p. 4 temperature characteristics table, X5R"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216"
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 45 thickness column \"1.60+-0.20\""
+  },
+  "terminal_width_mm": {
+   "min": 0.2,
+   "cond": "B",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216 \"B 0.20 min.\""
+  },
+  "terminal_spacing_mm": {
+   "min": 1.0,
+   "cond": "G (gap between terminations)",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216 \"G 1.00 min.\""
+  }
+ },
+ "curves": {},
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X5R1E476M160AC",
+   "note": "TDK offers SPICE netlists (static and DC-bias dependent) and S-parameters through the product page and its SEAT tool on product.tdk.com, which answered 403 on 2026-12-18; nothing downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18. Only the catalogue band is recorded."
+  },
+  {
+   "key": "temperature_rise_vs_ripple_current",
+   "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  }
+ ],
+ "notes": ["The only 47 uF part rated 25 V or more in 1206 or 1210 found at TDK, Murata or Samsung: the TDK March 2023 C-series catalogue p. 45 lists C3216X5R1E476M160AC (25 V) and C3216X5R1C476M160AB (16 V) for 47 uF in 3216, and nothing for 47 uF in 3225 (1210) at 16 V or more; Murata (mlcc.csv) and Samsung (basic search) stop at 16 V in these sizes.", "Catalogue-only record: no DC-bias, ESR or impedance data could be fetched. Expect a large DC-bias loss (a 47 uF X5R 1206 at 12 V; compare the Murata 16 V part GRM31CR61C476ME44 at 12 V: 9.68 uF small-signal), but do not substitute another part's curve for this one.", "X5R: maximum temperature 85 C.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2167787",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C2167787",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  }
+ ]
+}

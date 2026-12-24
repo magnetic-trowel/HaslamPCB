@@ -1,0 +1,304 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SPX5205M5-L-3-3/TR",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "SPX5205M5-L-3-3: 150 mA bipolar low-dropout regulator with enable and reference bypass, 3.3 V fixed output, 2.5-16 V input, 70 uA ground current, SOT-23-5.",
+ "family": "SPX5205",
+ "variants": [
+  {
+   "mpn": "SPX5205M5-L-1-2/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX5205M5-L-1-8/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX5205M5-L-2-5/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX5205M5-L-3-0/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX5205M5-L-3-3/TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SPX5205M5-L-5-0/TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/12de4da3614163e2446f28db8839298c.pdf?productCode=C6864",
+   "revision": "REV. K",
+   "retrieved": "2026-12-23",
+   "sha256": "421c6d60c0a5736f693ead42c47b6765969c94c8dba0492f800527f9dfc5a32a",
+   "note": "copy of the maker's sheet kept by LCSC under C6864"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TJ -40 to 85 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2%,+2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.99,
+   "max": 6.6,
+   "cond": "VIN from VOUT + 1 V to 16 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/0.2 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 22.15,
+   "max": 110.7,
+   "cond": "1 to 150 mA, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 %; times 10*V/.149"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "the sheet names no frequency",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.36,
+   "max": 0.5,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "on a circuit board (note 1)",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "tantalum; 2.2 uF aluminium works in most circuits; the sheet tells the designer to test on the bench",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 70.0,
+   "max": 150.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 210.0,
+   "max": 350.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     70.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.1,
+     750.0
+    ],
+    [
+     0.15,
+     1300.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     150.0
+    ],
+    [
+     0.05,
+     800.0
+    ],
+    [
+     0.1,
+     1500.0
+    ],
+    [
+     0.15,
+     2500.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     30.0
+    ],
+    [
+     0.05,
+     140.0
+    ],
+    [
+     0.1,
+     180.0
+    ],
+    [
+     0.15,
+     210.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     70.0
+    ],
+    [
+     0.05,
+     230.0
+    ],
+    [
+     0.1,
+     300.0
+    ],
+    [
+     0.15,
+     350.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYP",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 8"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "psrr_at_Hz",
+   "reason": "the sheet gives 70 dB and names no frequency"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

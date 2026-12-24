@@ -1,0 +1,489 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LN2220PAR",
+ "manufacturer": "Shanghai Natlinear Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LN2220: 2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated 80 mohm (150 max) switch, 1.2 MHz current-mode PWM with slope compensation and automatic PWM/PFM, 4 A typical switch current, 85 % minimum maximum-duty, FB 0.588/0.6/0.612 V, output 2.5-28 V, soft start, short-circuit protection on the power path. External Schottky required. SOT23-6L. Electrical numbers and efficiency curves match the Aerosemi MT3608 (pin-compatible).",
+ "family": "LN2220 (LN2220P + A: 0.6 V external feedback + M: SOT23-6L + R/L: tape direction)",
+ "variants": [
+  {
+   "mpn": "LN2220PAR",
+   "note": "JLC/LCSC part number; the datasheet ordering scheme LN2220P(1)(2)(3) would give LN2220PAMR (A = 0.6 V feedback, M = SOT23-6L, R = forward tape), which LCSC lists separately (C22377325, no stock)"
+  },
+  {
+   "mpn": "LN2220PAMR",
+   "note": "name built from the datasheet ordering scheme; not used for stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cffdf19ac2e310121d4e483fb2912699.pdf?productCode=C2833712",
+   "revision": "LN2220 Rev.1.0, Dec. 31, 2014 (Natlinear, Chinese, 6 pages; PDF created 2017-07-28, PDF title metadata \"XT1801\")",
+   "retrieved": "2026-12-18",
+   "sha256": "0a94cbd2c8a08b3fef54ed713bd45ac1e3d35c1fa5aec5d6a3202a62ae9a54ef",
+   "note": "LCSC mirror linked from the C2833712 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2105242005_NATLINEAR-LN2220PAR_C2833712.pdf, sha256 cdedf925adbec5bbfac8a4c5acf4008f6fba2acee06e7bb1212e71d98b1e5e2f). www.natlinear.com was not fetched."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2833712",
+   "revision": "JLCPCB assembly parts library search \"LN2220\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "41e236864b8d9203d1475cf688775c960087a977f407832a57c6dd39ca92b4cb",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6L (D 2.82-3.02 x E 1.50-1.70 mm body, lead span E1 2.65-2.95 mm, A 1.05-1.25 mm height, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.92,
+   1.25
+  ],
+  "pins": {
+   "1": "SW (switch)",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN (active high)",
+   "5": "VIN",
+   "6": "NC"
+  },
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] using mid-tolerance E 1.60 and D 2.92 and maximum A 1.25 (p. 6 package table). Pins from the p. 2 pin configuration and pin description tables. No land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2,
+   "max": 24,
+   "cond": "input voltage; VIN 5 V, Ta 25 C",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 28,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24,
+   "cond": "VIN (Vss-0.3 to Vss+24)",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28,
+   "cond": "VSW and VOUT (Vss-0.3 to Vss+28)",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "sw_current_abs_max_A": {
+   "max": 4,
+   "cond": "SW switch current ISW",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "max": 2,
+   "cond": "input under-voltage protection UVLO_F (falling)",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100,
+   "cond": "UVLO hysteresis",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1,
+   "cond": "IOFF, VEN < VENL",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "quiescent_uA": {
+   "typ": 100,
+   "cond": "no-load current IC (无负载电流), VIN 3.6 V, VOUT 5 V: converter input current at no load, PFM switching included",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "feedback reference VR, VOUT 5 V, Ta 25 C (+/-2 %)",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "clock_kHz": {
+   "typ": 1200,
+   "cond": "switching frequency FS, IOUT 1.2 A; typical only",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "duty_max_pct": {
+   "min": 85,
+   "cond": "DMAX, VFB 0 V",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80,
+   "max": 150,
+   "cond": "switch on-resistance RDSON, VIN 3.6 V, ISW 2 A",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "current_limit_A": {
+   "typ": 4,
+   "cond": "switch current ISW (开关电流), VIN 4.2 V; typical only (also the ISW absolute maximum)",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)",
+   "type": "peak"
+  },
+  "line_regulation_pct": {
+   "typ": 0.4,
+   "cond": "IOUT 1.2 A, VIN 3 V to 4.2 V",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "load_regulation_pct": {
+   "typ": 0.45,
+   "cond": "VIN 3.6 V, IOUT 10 mA to 1.2 A",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VENH, VIN 3.6 V",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VENL, VIN 3.6 V",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "sw_leakage_uA": {
+   "max": 1,
+   "cond": "ISW_L, VSW 20 V",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "thermal shutdown TSHD, VIN 3.6 V, IOUT 10 mA",
+   "src": "ds",
+   "loc": "Electrical characteristics table (电学特性参数) p. 4 (VIN 5 V, Ta 25 C unless noted)"
+  },
+  "power_dissipation_W": {
+   "max": 0.25,
+   "cond": "allowed power dissipation PD (250 mW; no TA or board stated)",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 80,
+   "cond": "operating ambient Topr",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "t_storage_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "storage Tstg",
+   "src": "ds",
+   "loc": "Absolute maximum ratings (绝对最大额定值) p. 3"
+  },
+  "inductor_uH": {
+   "min": 3.3,
+   "max": 22,
+   "cond": "recommended inductance; small DCR for efficiency",
+   "src": "ds",
+   "loc": "Application information, inductor selection (电感选择) p. 5",
+   "method": "text"
+  },
+  "cin_uF": {
+   "min": 22,
+   "cond": "input capacitor, 22 uF or more",
+   "src": "ds",
+   "loc": "Application information, input/output capacitors p. 5",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 22,
+   "cond": "output capacitor, 22 uF or more, ceramic recommended for low ripple",
+   "src": "ds",
+   "loc": "Application information, input/output capacitors p. 5",
+   "method": "text"
+  },
+  "r1_kohm": {
+   "min": 100,
+   "cond": "R1 (VOUT to FB) in the hundreds of kohm (百 K 级)",
+   "src": "ds",
+   "loc": "Output voltage setting p. 5",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_3V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     91.0
+    ],
+    [
+     0.1,
+     90.83
+    ],
+    [
+     0.2,
+     90.44
+    ],
+    [
+     0.3,
+     90.11
+    ],
+    [
+     0.4,
+     89.72
+    ],
+    [
+     0.5,
+     89.11
+    ],
+    [
+     0.6,
+     88.44
+    ],
+    [
+     0.7,
+     87.67
+    ],
+    [
+     0.8,
+     86.67
+    ],
+    [
+     0.9,
+     85.78
+    ],
+    [
+     1.0,
+     84.89
+    ]
+   ],
+   "cond": "VIN 3 V, VOUT 5 V; circuit and temperature not stated (p. 1/p. 5 circuit: 3.3 uH, SK34, 22 uF in and out)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Efficiency vs. Load Current, VOUT = 5 V (blue trace)",
+   "uncertainty": "median row of the coloured trace (4 px thick) in the embedded 410 x 394 px raster (140 ppi), mapped through the printed gridlines (9 px per 1 %, 0.296 px per mA); about +/-0.1 %"
+  },
+  "efficiency_vs_load_3V7_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     91.94
+    ],
+    [
+     0.1,
+     91.89
+    ],
+    [
+     0.2,
+     91.72
+    ],
+    [
+     0.3,
+     91.61
+    ],
+    [
+     0.4,
+     91.5
+    ],
+    [
+     0.5,
+     91.22
+    ],
+    [
+     0.6,
+     90.83
+    ],
+    [
+     0.7,
+     90.44
+    ],
+    [
+     0.8,
+     89.89
+    ],
+    [
+     0.9,
+     89.44
+    ],
+    [
+     1.0,
+     89.0
+    ]
+   ],
+   "cond": "VIN 3.7 V, VOUT 5 V; circuit and temperature not stated (p. 1/p. 5 circuit: 3.3 uH, SK34, 22 uF in and out)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Efficiency vs. Load Current, VOUT = 5 V (red trace)",
+   "uncertainty": "median row of the coloured trace (4 px thick) in the embedded 410 x 394 px raster (140 ppi), mapped through the printed gridlines (9 px per 1 %, 0.296 px per mA); about +/-0.1 %"
+  },
+  "efficiency_vs_load_4V2_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     92.56
+    ],
+    [
+     0.1,
+     92.5
+    ],
+    [
+     0.2,
+     92.39
+    ],
+    [
+     0.3,
+     92.22
+    ],
+    [
+     0.4,
+     92.06
+    ],
+    [
+     0.5,
+     91.83
+    ],
+    [
+     0.6,
+     91.56
+    ],
+    [
+     0.7,
+     91.22
+    ],
+    [
+     0.8,
+     90.89
+    ],
+    [
+     0.9,
+     90.56
+    ],
+    [
+     1.0,
+     90.17
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 5 V; circuit and temperature not stated (p. 1/p. 5 circuit: 3.3 uH, SK34, 22 uF in and out)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Efficiency vs. Load Current, VOUT = 5 V (green trace)",
+   "uncertainty": "median row of the coloured trace (4 px thick) in the embedded 410 x 394 px raster (140 ppi), mapped through the printed gridlines (9 px per 1 %, 0.296 px per mA); about +/-0.1 %"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed internal oscillator (no RT pin); automatic PWM/PFM switching at light load",
+   "src": "ds",
+   "loc": "Features p. 1; block diagram p. 3 (OSC 1.2 MHz); electrical characteristics p. 4",
+   "check": "Typical only (IOUT 1.2 A); no tolerance and no frequency curve."
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB = 0.6 V; R1 from VOUT to FB in the hundreds of kohm",
+   "src": "ds",
+   "loc": "Typical application p. 1; output voltage setting p. 5",
+   "check": "No resistor values are given in either circuit, so no example can be checked. The regulation plot (VOUT 5 V) sits at 4.96-4.98 V, -0.4 to -0.8 % from 5 V, inside the +/-2 % reference band."
+  },
+  "duty_limit": {
+   "expr": "D = 1 - V_IN/V_OUT (CCM, ideal) <= D_MAX (85 % min), i.e. V_OUT <= 6.7*V_IN before losses (standard boost relation applied to the EC limit; not printed)",
+   "src": "ds",
+   "loc": "Electrical characteristics p. 4 (DMAX 85 % min)",
+   "method": "computed",
+   "check": "The printed ranges VIN 2-24 V and VOUT up to 28 V cannot be combined at low VIN: 2 V to 28 V needs D = 0.93; with DMAX 85 % the ideal maximum from 2 V is 13.3 V and from 3.7 V is 24.7 V (computed)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "No junction temperature limit is printed (only Topr -40 to +80 C, Tstg -40 to +125 C and TSHD 160 C typ)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "No thermal resistance is printed; only PD 250 mW without TA or board."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on-time, off-time or blanking time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The datasheet gives the SOT-23-6L outline table only (p. 6), no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model in the datasheet or LCSC listing; www.natlinear.com was not checked."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Switch current 4 A typical only at VIN 4.2 V; no minimum or duty dependence."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "1.2 MHz typical only."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Soft start mentioned in the overview; no time given."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Error amplifier and slope compensation shown in the block diagram; no values."
+  },
+  {
+   "key": "vout_vs_load",
+   "reason": "The p. 4 line/load regulation plot (VOUT 5 V, 4.5-5.5 V axis) has the three VIN traces on top of each other at 4.96-4.98 V; not recorded as curves."
+  }
+ ],
+ "notes": [
+  "Clone status: RDS(ON) 80/150 mohm, 4 A switch current, FB 0.588/0.6/0.612 V, 1.2 MHz, 100 uA typical light-load supply current (defined differently: MT3608 PFM not switching, LN2220 converter no-load input), 0.4 V EN low, 1 uA SW leakage at 20 V, the SW-GND-FB/EN-VIN-NC pinout and the VOUT 5 V efficiency curves (3/3.7/4.2 V in) match the Aerosemi MT3608 Rev1.1 datasheet: the digitized LN2220 curves reproduce the MT3608 vendor points (91.0/89.2/84.9 % etc.) within 0.1 %. Differences: DMAX 85 % min (MT3608 90 %), EN high 1.2 V min (MT3608 1.5 V), UVLO 1.7-2.0 V falling, TSD 160 C, Topr to 80 C, PD 250 mW, SW abs max 28 V (MT3608 30 V).",
+  "Topology: asynchronous boost; integrated low-side switch, external Schottky (typical circuit SK34) with reverse rating above VOUT + 5 V per the datasheet.",
+  "Margin: SW absolute maximum 28 V equals the 28 V maximum output, so at VOUT 28 V the switch node (VOUT + VF) exceeds its rating; VIN absolute maximum 24 V equals the operating maximum.",
+  "Thermal: only PD 250 mW is given; a converter model must borrow a SOT23-6 thetaJA (the MT3608 datasheet states 250 C/W, which with PD 0.25 W implies about 62 K rise) and a TJ limit, and say so.",
+  "Ordering: the JLC/LCSC number LN2220PAR omits the package letter of the datasheet scheme (LN2220P + A + M + R).",
+  "Efficiency vendor curve: 91.0 % (3 V), 91.9 % (3.7 V), 92.6 % (4.2 V) at 50 mA falling to 84.9/89.0/90.2 % at 1 A (VOUT 5 V). The overview claims up to 93 %.",
+  "Typical application: 3.3 uH, SK34 Schottky, 22 uF in and out, R1/R2 without values (the 3.3 uH is below the MT3608 4.7 uH minimum but inside this datasheet's 3.3-22 uH range)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2833712",
+   "library": "extended",
+   "count": 165188,
+   "url": "https://jlcpcb.com/partdetail/C2833712",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

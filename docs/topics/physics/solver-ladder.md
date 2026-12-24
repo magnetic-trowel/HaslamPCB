@@ -27,7 +27,7 @@ FastHenry, the F2 loop reference, is internal calibration only (licence: [open-s
 | S | — | every surrogate (prototype `ex_surrogate.py`) |
 | F2 | `physics.exact` (multi-filament image PEEC, opt-in `--physics-fidelity exact\|multi`, [exact-physics-in-haslam](exact-physics-in-haslam.md)); `em.solve` (raster PEEC of all copper, planes meshed), `em.strips` (strip PEEC cell quote), `em.static` (layered-dielectric electrostatics), `em.thermal` (conduction), `em.reduce` (passive reduced model), `em.skin`; driven by `excite.evaluate`, `excite.wideband`, `excite.cellquote` | 2-D cross-section solver, plane-pair cavity modes, PyPEEC and FasterCap bridges |
 | F3 | — | every full-wave path (no openEMS, Palace or Elmer bridge in the repo) |
-| F4 | — | no coupon or measurement data; vendor numbers enter as intent facts and `excite/parts.json` |
+| F4 | — | no coupon or measurement data; vendor numbers enter as intent facts and `parts/board/` |
 | C1 / C2 | C1 `excite.circuit` (frequency-domain MNA at pad level), `excite.pdn`; C2 `haslam.sim` (ngspice transient on extracted copper) | vendor SPICE models, `.noise` adjoints, C3 channel statistics |
 
 §1's `evaluate(...)` contract (σ, validity, rung="auto"), §3's trust radii as code, §4's VOI escalation and §6's dirty-region cache are not implemented: each engine has its own entry point, intervals come from `excite.beliefs` (parameters, not model error), and rung choice is a CLI flag.

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XIAO ESP32C3 (ESP32-C3 chip)",
+ "manufacturer": "Seeed Studio (chip: Espressif Systems)",
+ "class": "module",
+ "status": "board record",
+ "match": "XIAO\\ ESP32C3\\ \\(ESP32\\-C3\\ chip\\)",
+ "library": "esp32-c3.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://files.seeedstudio.com/wiki/Seeed-Studio-XIAO-ESP32/esp32-c3_datasheet.pdf",
+   "revision": "Version 1.2",
+   "retrieved": "2026-11-17",
+   "sha256": "bdb13a5565b89e4a6d9d1cfa2971a8cb4eb58f5a1e2bccab6598259468c39f44"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDDA / VDD3P3 etc. per power domain",
+   "src": "ds",
+   "loc": "p. 31, Table 12 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.084,
+   "cond": "Wi-Fi RX 802.11b/g/n HT20 active, peak (3.3 V, 25 C ambient)",
+   "src": "ds",
+   "loc": "p. 33, Table 16 Current Consumption Depending on RF Modes"
+  },
+  "supply_max_A": {
+   "typ": 0.335,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @21 dBm, 100% duty, peak",
+   "src": "ds",
+   "loc": "p. 33, Table 16 Current Consumption Depending on RF Modes"
+  }
+ },
+ "notes": [
+  "Chip datasheet; the XIAO board datasheet was not obtained. Modem-sleep at 160 MHz is 23 mA typ (Table 17, p33). Recommended supply must deliver at least 0.5 A (p31)."
+ ]
+}

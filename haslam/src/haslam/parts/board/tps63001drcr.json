@@ -1,0 +1,98 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63001DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS63001",
+ "library": "tps63001drcr.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+   "revision": "SLVS520C Rev. C (October 2015)",
+   "retrieved": "2026-11-17",
+   "sha256": "9cac9b7c360f493fcd5a765c25718ce6df4fc26134e7d7ca39ced0dcfc760b95"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating virtual junction temperature, absolute maximum (recommended 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 62.5,
+   "cond": "R_theta_JC(top); bottom 4.1",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 21.4,
+   "cond": "RthetaJB, DRC VSON-10 (psiJB is 21.5)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 7,
+   "cond": "absolute maximum on VIN etc.; operating range 1.8 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "TPS63001 fixed-output version; 3.3 V per feature list/figures for TPS63001 (VO = 3.3 V)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "iout_max_A": {
+   "typ": 1.2,
+   "cond": "3.3 V output, step-down mode VIN = 3.6 to 5.5 V; 0.8 A in boost mode VIN > 2.4 V",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "VINA pin, IOUT = 0 mA, VEN = VIN = VINA = 3.6 V, VOUT = 3.3 V (VIN pin: typ 1 uA)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "typ": 1500.0,
+   "cond": "oscillator frequency",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN = VINA = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN = VINA = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 7,
+   "cond": "L1, L2 absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Peak efficiency up to 96% (page 1, graph-based); not recorded as a point value."
+ ]
+}

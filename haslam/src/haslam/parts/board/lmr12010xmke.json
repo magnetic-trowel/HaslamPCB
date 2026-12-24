@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR12010XMK",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LMR12010X",
+ "library": "lmr12010xmke.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr12010.pdf",
+   "revision": "SNVS731B, revised June 2019",
+   "retrieved": "2026-11-17",
+   "sha256": "3068c8a516c2257608fed9f0cfa04a741edfa132af50f03255b2b74ffc2356cb"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature absolute max (recommended -40 to +125 C; thermal shutdown 165 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 118,
+   "cond": "3 in x 3 in board, 2 oz copper, 4 layers, still air; 204 C/W on a 2-layer 1 oz board",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Ratings"
+  },
+  "vin_max_V": {
+   "min": 3,
+   "max": 20,
+   "cond": "VIN 3 V to 20 V; abs max 24 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Ratings"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "output current up to 1 A; switch current limit 1.2 min / 1.7 typ / 2.5 max A (VBOOST - VSW = 3 V, page 5)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "quiescent current, switching, VIN = 5 V; shutdown 30 nA typ",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 1900.0,
+   "cond": "LMR12010X switching frequency",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "switch ON resistance (internal NMOS high-side switch, non-synchronous), VBOOST - VSW = 3 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 24,
+   "cond": "SW voltage -0.5 V to 24 V (recommended -0.5 to 20 V)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck: external catch diode D1 and boost diode D2. Feedback 0.800 V (0.784-0.816, page 5); adjustable output 0.8-17 V. Application: input capacitor 10 uF recommended (4.7 uF works for VIN < 6 V) and at least 10 uF output ceramic (page 17); boost cap 0.01 uF ceramic >= 6.3 V (page 18); typical curves use L1 = 4.7 uH for the X version (page 6); inductor sized from r = dIL/IO 0.3-0.4 at 1 A, peak must stay under the 1.2 A minimum current limit (page 16). Efficiency only graphed (Figures 1-6, page 6)."
+ ]
+}

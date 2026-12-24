@@ -1,0 +1,2247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT8609EMSE#TRPBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LT8609: 3.0-42 V input, 3 A synchronous monolithic buck (internal 185 mohm top / 115 mohm bottom NMOS), peak current mode with internal compensation, 200 kHz-2.2 MHz by RT, VFB 0.782 V, 45 ns min on-time, 1.7 uA no-load IQ with Burst Mode; MSE10 exposed-pad MSOP.",
+ "family": "LT8609 (Burst Mode or pulse-skip/spread spectrum, fast edges), LT8609A (slower switch edges, also MS16 and DFN-10 with fixed 3.3 V/5 V), LT8609B (pulse-skipping only); one data sheet. LT8609S is a different data sheet (Silent Switcher 2, LQFN-16).",
+ "variants": [
+  {
+   "mpn": "LT8609EMSE#TRPBF",
+   "note": "MSE10, E grade (-40..125 C TJ), tape and reel; marking LTGRW"
+  },
+  {
+   "mpn": "LT8609EMSE#PBF",
+   "note": "same, tube"
+  },
+  {
+   "mpn": "LT8609IMSE#PBF / LT8609HMSE#PBF",
+   "note": "I grade (-40..125 C) / H grade (-40..150 C)"
+  },
+  {
+   "mpn": "LT8609AEMSE#TRPBF",
+   "note": "LT8609A: same pinout and electrical table, slower switch edges for EMI; marking LTGVR"
+  },
+  {
+   "mpn": "LT8609BEMSE#PBF",
+   "note": "LT8609B: pulse-skipping only, pin 5 NC; reference 0.772-0.792 V at 25 C"
+  },
+  {
+   "mpn": "LT8609AEMSE16#PBF",
+   "note": "MS16 package (theta_JA 40, theta_JC(pad) 10 C/W), different pin numbers"
+  },
+  {
+   "mpn": "LT8609AEDDM-5#TRPBF",
+   "note": "DFN-10 3x3 fixed 5 V (theta_JA 45 C/W)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt8609/lt8609-8609a-8609b.pdf",
+   "revision": "LT8609/LT8609A/LT8609B Rev. J (08/21), 30 pages, Analog Devices",
+   "retrieved": "2026-12-18",
+   "sha256": "bb514bf594e97238a5a249d68605587b154bd04da9ea8da0fdc9355e0dd3f628",
+   "note": "Mirror of the ADI file lt8609-8609a-8609b.pdf (www.analog.com reset the HTTP/2 stream for every fetch on 2026-12-18). Revision J is printed on every page; a later ADI revision was not checked."
+  },
+  {
+   "id": "asc",
+   "kind": "model",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt8609/related_data/LT8609_DC2195A_TA01A.asc",
+   "revision": "LTspice demo schematic LT8609_DC2195A_TA01A.asc (DC2195A, 5 V 2 MHz), mirror of the ADI related-data file",
+   "retrieved": "2026-12-18",
+   "sha256": "4b638238d44f9499ef80d717968f53a105b5eb525e411bf61672216e48855785"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C459916",
+   "revision": "JLCPCB assembly parts search, keyword LT8609, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "bfc1298e0edbb0c0981ef95cdb82a48f40b5b1d8579fdced73f6025d1dd8cf29",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"LT8609\""
+  }
+ ],
+ "package": {
+  "name": "MSE10 (10-lead plastic MSOP with exposed die pad, LTC DWG 05-08-1664 Rev I)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "SW",
+   "3": "INTVCC (3.5 V LDO, 1 uF min)",
+   "4": "RT",
+   "5": "SYNC (low: Burst Mode; float: pulse-skip; high: spread spectrum; clock: sync)",
+   "6": "FB",
+   "7": "TR/SS",
+   "8": "PG (open drain)",
+   "9": "VIN",
+   "10": "EN/UV",
+   "11": "GND exposed pad (must be soldered; only ground connection)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.1055,
+    -1.0,
+    0.889,
+    0.305
+   ],
+   [
+    2,
+    -2.1055,
+    -0.5,
+    0.889,
+    0.305
+   ],
+   [
+    3,
+    -2.1055,
+    0.0,
+    0.889,
+    0.305
+   ],
+   [
+    4,
+    -2.1055,
+    0.5,
+    0.889,
+    0.305
+   ],
+   [
+    5,
+    -2.1055,
+    1.0,
+    0.889,
+    0.305
+   ],
+   [
+    6,
+    2.1055,
+    1.0,
+    0.889,
+    0.305
+   ],
+   [
+    7,
+    2.1055,
+    0.5,
+    0.889,
+    0.305
+   ],
+   [
+    8,
+    2.1055,
+    0.0,
+    0.889,
+    0.305
+   ],
+   [
+    9,
+    2.1055,
+    -0.5,
+    0.889,
+    0.305
+   ],
+   [
+    10,
+    2.1055,
+    -1.0,
+    0.889,
+    0.305
+   ],
+   [
+    11,
+    0.0,
+    0.0,
+    1.68,
+    1.88
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 MSE Package, Recommended Solder Pad Layout: pads 0.305 +/-0.038 x 0.889 +/-0.127 at 0.50 pitch, outer span 5.10 min (inner 3.20-3.45), exposed pad 1.88 x 1.68 (1.88 along the pin rows). Pad centres +/-(5.10-0.889)/2 = +/-2.1055 computed here; drawing rotated so pins 1-5 run down the left side. body_mm = 3.00 x 3.00 body (4.90 over leads), 1.10 max height. Pins from p. 2 Pin Configuration."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 42,
+   "cond": "operating range 3.0-42 V (Features); 3.0 V is the 25 C max of the Minimum Input Voltage row (typ 2.7, max 3.2 V over -40..125 C); 42 V abs max on VIN",
+   "src": "ds",
+   "loc": "p. 1 Features; p. 4 Electrical Characteristics, Minimum Input Voltage; p. 2 Absolute Maximum Ratings"
+  },
+  "vin_min_overtemp_V": {
+   "typ": 2.7,
+   "max": 3.2,
+   "cond": "minimum input voltage over the full operating temperature range (25 C: max 3.0 V)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Minimum Input Voltage"
+  },
+  "vin_abs_max_V": {
+   "max": 42,
+   "cond": "VIN, EN/UV, PG",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "max": 4,
+   "cond": "FB, TR/SS",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "sync_abs_max_V": {
+   "max": 6,
+   "cond": "SYNC, VOUT",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1.7,
+   "max": 12,
+   "cond": "LT8609/LT8609A, VEN/UV = 2 V, not switching, VSYNC = 0 V; max over full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VIN Quiescent Current"
+  },
+  "shutdown_uA": {
+   "typ": 1,
+   "max": 4,
+   "cond": "VEN/UV = 0 V, VSYNC = 0 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VIN Quiescent Current"
+  },
+  "quiescent_lt8609b_uA": {
+   "typ": 350,
+   "cond": "LT8609B, VEN/UV = 2 V, not switching (pulse-skipping only)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "input_current_100uA_load_uA": {
+   "typ": 46,
+   "max": 90,
+   "cond": "VIN 6 V, VOUT 2.7 V, load 100 uA, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VIN Current in Regulation"
+  },
+  "input_current_1mA_load_uA": {
+   "typ": 480,
+   "max": 700,
+   "cond": "VIN 6 V, VOUT 2.7 V, load 1 mA, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VIN Current in Regulation"
+  },
+  "reference_V": {
+   "min": 0.77,
+   "typ": 0.782,
+   "max": 0.794,
+   "cond": "LT8609/LT8609A E-, I-, H-grade, VIN 6 V, ILOAD 100 mA, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Feedback Reference Voltage"
+  },
+  "reference_25C_V": {
+   "min": 0.778,
+   "typ": 0.782,
+   "max": 0.786,
+   "cond": "TA 25 C, VIN 6 V, ILOAD 100 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Feedback Reference Voltage"
+  },
+  "reference_lt8609b_V": {
+   "min": 0.759,
+   "typ": 0.782,
+   "max": 0.805,
+   "cond": "LT8609B, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "fb_line_regulation_pct_V": {
+   "typ": 0.004,
+   "max": 0.02,
+   "cond": "VIN 4.0-40 V, LT8609/LT8609A",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "min": -20,
+   "max": 20,
+   "cond": "VFB 1.0 V, full temperature (+/-20 nA)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Feedback Pin Input Current"
+  },
+  "on_time_min_ns": {
+   "typ": 45,
+   "max": 75,
+   "cond": "ILOAD 1.5 A, SYNC = 0 V (Burst Mode), full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Minimum On-Time"
+  },
+  "on_time_min_sync_ns": {
+   "typ": 45,
+   "max": 60,
+   "cond": "ILOAD 1.5 A, SYNC = 1.9 V (pulse-skip), full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Minimum On-Time"
+  },
+  "off_time_min_ns": {
+   "typ": 90,
+   "max": 130,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Minimum Off Time"
+  },
+  "clock_kHz": {
+   "min": 640,
+   "typ": 700,
+   "max": 760,
+   "cond": "RT 60.4 kohm, ILOAD 0.5 A, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Oscillator Frequency"
+  },
+  "clock_rt221k_kHz": {
+   "min": 155,
+   "typ": 200,
+   "max": 245,
+   "cond": "RT 221 kohm, ILOAD 0.5 A, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Oscillator Frequency"
+  },
+  "clock_rt18k2_kHz": {
+   "min": 1925,
+   "typ": 2000,
+   "max": 2075,
+   "cond": "RT 18.2 kohm, ILOAD 0.5 A, full temperature (LT8609/LT8609A; LT8609B 1875-2125)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Oscillator Frequency"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "programmable by RT and synchronizable over this range",
+   "src": "ds",
+   "loc": "p. 15 Setting the Switching Frequency; p. 19 Synchronization",
+   "method": "text"
+  },
+  "switch_top_mohm": {
+   "typ": 185,
+   "cond": "top power NMOS, ILOAD 1 A",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Top Power NMOS On-Resistance"
+  },
+  "switch_bottom_mohm": {
+   "typ": 115,
+   "cond": "bottom power NMOS",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Bottom Power NMOS On-Resistance"
+  },
+  "current_limit_A": {
+   "min": 3.4,
+   "typ": 4.5,
+   "max": 5.7,
+   "cond": "top power NMOS (peak switch current), full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Top Power NMOS Current Limit",
+   "note": "peak, cycle by cycle on the top switch; p. 16 text: typically 4.75 A at low duty falling linearly to 4.0 A at D = 0.8 (Fig. G14)"
+  },
+  "current_limit_burst_mA": {
+   "typ": 600,
+   "cond": "top switch current limit while in Burst Mode operation (\"approximately\")",
+   "src": "ds",
+   "loc": "p. 14 Achieving Ultralow Quiescent Current",
+   "method": "text"
+  },
+  "sw_leakage_uA": {
+   "max": 15,
+   "cond": "VIN 42 V, VSW 40 V, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "en_rising_V": {
+   "min": 0.99,
+   "typ": 1.05,
+   "max": 1.11,
+   "cond": "EN/UV rising, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "en_hysteresis_mV": {
+   "typ": 50,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "en_current_nA": {
+   "min": -20,
+   "max": 20,
+   "cond": "VEN/UV 2 V (LT8609/LT8609A)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "pg_threshold_offset_pct": {
+   "min": 5,
+   "typ": 8.5,
+   "max": 13,
+   "cond": "VFB rising (upper) and falling (lower) offset from VFB, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "pg_hysteresis_pct": {
+   "typ": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "pg_pulldown_ohm": {
+   "typ": 550,
+   "max": 1200,
+   "cond": "VPG 0.1 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "sync_low_V": {
+   "min": 0.4,
+   "typ": 0.9,
+   "cond": "SYNC low input threshold (LT8609/LT8609A)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Sync Low Input Voltage"
+  },
+  "sync_high_V": {
+   "typ": 2.7,
+   "max": 3.2,
+   "cond": "SYNC high input threshold, INTVCC 3.5 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Sync High Input Voltage"
+  },
+  "soft_start_uA": {
+   "min": 1,
+   "typ": 2,
+   "max": 3,
+   "cond": "TR/SS source current, full temperature",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, TR/SS Source Current"
+  },
+  "ss_pulldown_ohm": {
+   "typ": 300,
+   "max": 900,
+   "cond": "fault condition, TR/SS 0.1 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics"
+  },
+  "spread_spectrum_kHz": {
+   "min": 1,
+   "typ": 3,
+   "max": 6,
+   "cond": "modulation frequency, VSYNC 3.3 V; frequency swept from the RT value up by about 20 %",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics; p. 19 Synchronization"
+  },
+  "intvcc_V": {
+   "min": 2.8,
+   "typ": 3.5,
+   "max": 3.5,
+   "cond": "internal regulator; \"will vary between 2.8 V and 3.5 V\"; 20 mA max output",
+   "src": "ds",
+   "loc": "p. 11 Pin Functions INTVCC",
+   "method": "text"
+  },
+  "intvcc_current_max_mA": {
+   "max": 20,
+   "cond": "INTVCC max output current; do not load externally",
+   "src": "ds",
+   "loc": "p. 11 Pin Functions INTVCC",
+   "method": "text"
+  },
+  "switch_drop_top_V": {
+   "typ": 0.4,
+   "cond": "VSW(TOP) \"~0.4 V at max load\" used in the fSW(MAX) and VIN(MIN) equations",
+   "src": "ds",
+   "loc": "p. 15-16 Operating Frequency Selection",
+   "method": "text"
+  },
+  "switch_drop_bottom_V": {
+   "typ": 0.25,
+   "cond": "VSW(BOT) \"~0.25 V at max load\"",
+   "src": "ds",
+   "loc": "p. 15-16 Operating Frequency Selection",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "maximum continuous output current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "E and I grades operating junction -40..125 C (H and AJ grades 150 C); thermal shutdown active above 150 C (Note 3, no threshold given)",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings, Note 2-3"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "MSE10 (10-lead MSOP), exposed pad soldered",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_ja_dfn_K_W": {
+   "typ": 45,
+   "cond": "DDM 10-lead 3x3 DFN (theta_JC 10 C/W); MS16: theta_JA 40, theta_JC(pad) 10",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "cin_recommended_uF": {
+   "min": 4.7,
+   "max": 10,
+   "cond": "X7R/X5R ceramic input bypass",
+   "src": "ds",
+   "loc": "p. 17 Input Capacitor",
+   "method": "text"
+  },
+  "cintvcc_min_uF": {
+   "min": 1,
+   "cond": "INTVCC bypass, low-ESR ceramic",
+   "src": "ds",
+   "loc": "p. 11 Pin Functions",
+   "method": "text"
+  },
+  "cbst_uF": {
+   "typ": 0.1,
+   "cond": "BST capacitor, no series resistor",
+   "src": "ds",
+   "loc": "p. 11 Pin Functions BST",
+   "method": "text"
+  },
+  "cff_pF": {
+   "typ": 10,
+   "cond": "phase-lead capacitor VOUT to FB when FB resistors are large",
+   "src": "ds",
+   "loc": "p. 15 FB Resistor Network",
+   "method": "text"
+  },
+  "switch_top_digitized_mohm": {
+   "typ": 178.4,
+   "cond": "switch drop at 1 A, 25 C read from Fig. G16 (EC typ 185)",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G16",
+   "method": "digitized"
+  },
+  "switch_bottom_digitized_mohm": {
+   "typ": 113.2,
+   "cond": "switch drop at 1 A, 25 C read from Fig. G16 (EC typ 115)",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G16",
+   "method": "digitized"
+  }
+ },
+ "curves": {
+  "efficiency_3v3_700kHz_vin12V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     90.4943
+    ],
+    [
+     0.2,
+     91.1918
+    ],
+    [
+     0.3,
+     91.3958
+    ],
+    [
+     0.5,
+     92.8906
+    ],
+    [
+     0.75,
+     92.6894
+    ],
+    [
+     1.0,
+     91.8904
+    ],
+    [
+     1.25,
+     90.8665
+    ],
+    [
+     1.5,
+     89.7417
+    ],
+    [
+     1.75,
+     88.6251
+    ],
+    [
+     2.0,
+     87.3807
+    ],
+    [
+     2.25,
+     86.058
+    ],
+    [
+     2.5,
+     84.7757
+    ],
+    [
+     2.75,
+     83.4713
+    ],
+    [
+     3.0,
+     82.0984
+    ]
+   ],
+   "cond": "LT8609, VOUT 3.3 V, VIN 12 V, fSW 700 kHz, L 8.2 uH, Burst Mode, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G01",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_3v3_700kHz_vin24V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     85.7958
+    ],
+    [
+     0.2,
+     86.3959
+    ],
+    [
+     0.3,
+     87.1937
+    ],
+    [
+     0.5,
+     88.5931
+    ],
+    [
+     0.75,
+     89.758
+    ],
+    [
+     1.0,
+     89.6802
+    ],
+    [
+     1.25,
+     89.1658
+    ],
+    [
+     1.5,
+     88.4414
+    ],
+    [
+     1.75,
+     87.5792
+    ],
+    [
+     2.0,
+     86.584
+    ],
+    [
+     2.25,
+     85.475
+    ],
+    [
+     2.5,
+     84.3394
+    ],
+    [
+     2.75,
+     83.2217
+    ],
+    [
+     3.0,
+     81.9972
+    ]
+   ],
+   "cond": "LT8609, VOUT 3.3 V, VIN 24 V, fSW 700 kHz, L 8.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G01",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5v_700kHz_vin12V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     92.6933
+    ],
+    [
+     0.2,
+     93.0943
+    ],
+    [
+     0.3,
+     93.6938
+    ],
+    [
+     0.5,
+     94.6902
+    ],
+    [
+     0.75,
+     94.6397
+    ],
+    [
+     1.0,
+     94.19
+    ],
+    [
+     1.25,
+     93.5067
+    ],
+    [
+     1.5,
+     92.7393
+    ],
+    [
+     1.75,
+     91.9008
+    ],
+    [
+     2.0,
+     91.0046
+    ],
+    [
+     2.25,
+     90.0592
+    ],
+    [
+     2.5,
+     89.0867
+    ],
+    [
+     2.75,
+     88.0945
+    ],
+    [
+     3.0,
+     86.9954
+    ]
+   ],
+   "cond": "LT8609, VOUT 5 V, VIN 12 V, fSW 700 kHz, L 8.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G03",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5v_700kHz_vin24V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     87.8995
+    ],
+    [
+     0.2,
+     89.0871
+    ],
+    [
+     0.3,
+     88.498
+    ],
+    [
+     0.5,
+     90.7941
+    ],
+    [
+     0.75,
+     91.9917
+    ],
+    [
+     1.0,
+     92.1899
+    ],
+    [
+     1.25,
+     91.9154
+    ],
+    [
+     1.5,
+     91.4411
+    ],
+    [
+     1.75,
+     90.8016
+    ],
+    [
+     2.0,
+     90.106
+    ],
+    [
+     2.25,
+     89.351
+    ],
+    [
+     2.5,
+     88.5357
+    ],
+    [
+     2.75,
+     87.6691
+    ],
+    [
+     3.0,
+     86.7945
+    ]
+   ],
+   "cond": "LT8609, VOUT 5 V, VIN 24 V, fSW 700 kHz, L 8.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G03",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_3v3_2MHz_vin12V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     87.4159
+    ],
+    [
+     0.2,
+     88.2173
+    ],
+    [
+     0.3,
+     89.3073
+    ],
+    [
+     0.5,
+     89.2129
+    ],
+    [
+     0.75,
+     90.3603
+    ],
+    [
+     1.0,
+     90.41
+    ],
+    [
+     1.25,
+     89.9843
+    ],
+    [
+     1.5,
+     89.3096
+    ],
+    [
+     1.75,
+     88.4934
+    ],
+    [
+     2.0,
+     87.5942
+    ],
+    [
+     2.25,
+     86.6263
+    ],
+    [
+     2.5,
+     85.5665
+    ],
+    [
+     2.75,
+     84.439
+    ],
+    [
+     3.0,
+     83.2153
+    ]
+   ],
+   "cond": "LT8609, VOUT 3.3 V, VIN 12 V, fSW 2 MHz, L 2.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G05",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_3v3_2MHz_vin24V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     79.3183
+    ],
+    [
+     0.2,
+     80.2136
+    ],
+    [
+     0.3,
+     80.4107
+    ],
+    [
+     0.5,
+     81.3145
+    ],
+    [
+     0.75,
+     83.6134
+    ],
+    [
+     1.0,
+     85.0103
+    ],
+    [
+     1.25,
+     85.4112
+    ],
+    [
+     1.5,
+     85.3256
+    ],
+    [
+     1.75,
+     85.0061
+    ],
+    [
+     2.0,
+     84.4678
+    ],
+    [
+     2.25,
+     83.7784
+    ],
+    [
+     2.5,
+     82.9676
+    ],
+    [
+     2.75,
+     82.0917
+    ],
+    [
+     3.0,
+     81.1147
+    ]
+   ],
+   "cond": "LT8609, VOUT 3.3 V, VIN 24 V, fSW 2 MHz, L 2.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G05",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5v_2MHz_vin12V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     89.8906
+    ],
+    [
+     0.2,
+     90.6778
+    ],
+    [
+     0.3,
+     89.8924
+    ],
+    [
+     0.5,
+     91.987
+    ],
+    [
+     0.75,
+     92.8846
+    ],
+    [
+     1.0,
+     92.8825
+    ],
+    [
+     1.25,
+     92.609
+    ],
+    [
+     1.5,
+     92.1335
+    ],
+    [
+     1.75,
+     91.4944
+    ],
+    [
+     2.0,
+     90.799
+    ],
+    [
+     2.25,
+     90.044
+    ],
+    [
+     2.5,
+     89.2291
+    ],
+    [
+     2.75,
+     88.3618
+    ],
+    [
+     3.0,
+     87.4868
+    ]
+   ],
+   "cond": "LT8609, VOUT 5 V, VIN 12 V, fSW 2 MHz, L 2.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G07",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5v_2MHz_vin24V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     81.5879
+    ],
+    [
+     0.2,
+     81.7845
+    ],
+    [
+     0.3,
+     81.5913
+    ],
+    [
+     0.5,
+     84.5936
+    ],
+    [
+     0.75,
+     87.4886
+    ],
+    [
+     1.0,
+     88.6855
+    ],
+    [
+     1.25,
+     89.0093
+    ],
+    [
+     1.5,
+     89.0343
+    ],
+    [
+     1.75,
+     88.8342
+    ],
+    [
+     2.0,
+     88.3848
+    ],
+    [
+     2.25,
+     87.8853
+    ],
+    [
+     2.5,
+     87.2864
+    ],
+    [
+     2.75,
+     86.5371
+    ],
+    [
+     3.0,
+     85.6877
+    ]
+   ],
+   "cond": "LT8609, VOUT 5 V, VIN 24 V, fSW 2 MHz, L 2.2 uH, Burst Mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G07",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -50.0,
+     780.2913
+    ],
+    [
+     -40.0,
+     780.7184
+    ],
+    [
+     -25.0,
+     781.0715
+    ],
+    [
+     0.0,
+     781.5803
+    ],
+    [
+     25.0,
+     781.7869
+    ],
+    [
+     50.0,
+     781.7329
+    ],
+    [
+     75.0,
+     781.5313
+    ],
+    [
+     100.0,
+     781.0865
+    ],
+    [
+     125.0,
+     780.1995
+    ],
+    [
+     150.0,
+     778.9708
+    ]
+   ],
+   "cond": "FB regulation voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8609 G09",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 10 mV)"
+  },
+  "quiescent_vs_vin": {
+   "x": "input_voltage_V",
+   "y": "input_current_uA",
+   "points": [
+    [
+     4.01,
+     4.5498
+    ],
+    [
+     5.0,
+     3.8169
+    ],
+    [
+     6.0,
+     3.2441
+    ],
+    [
+     8.0,
+     2.8309
+    ],
+    [
+     10.0,
+     2.6508
+    ],
+    [
+     12.0,
+     2.5206
+    ],
+    [
+     15.0,
+     2.3615
+    ],
+    [
+     18.0,
+     2.3203
+    ],
+    [
+     22.0,
+     2.2004
+    ],
+    [
+     26.0,
+     2.1404
+    ],
+    [
+     30.0,
+     2.0904
+    ],
+    [
+     34.0,
+     1.9503
+    ],
+    [
+     38.0,
+     1.9564
+    ],
+    [
+     42.0,
+     1.9304
+    ]
+   ],
+   "cond": "no-load supply current in regulation, LT8609 VOUT 3.3 V, L 2.2 uH (includes feedback divider)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 8609 G12",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -50.0,
+     1.5715
+    ],
+    [
+     -40.0,
+     1.6163
+    ],
+    [
+     -25.0,
+     1.6577
+    ],
+    [
+     0.0,
+     1.7261
+    ],
+    [
+     25.0,
+     1.7958
+    ],
+    [
+     50.0,
+     1.8642
+    ],
+    [
+     75.0,
+     1.9501
+    ],
+    [
+     100.0,
+     2.0899
+    ],
+    [
+     125.0,
+     2.4121
+    ]
+   ],
+   "cond": "no-load supply current, not switching, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 8609 G13",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_limit_A",
+   "points": [
+    [
+     18.5895,
+     4.8399
+    ],
+    [
+     30.0,
+     4.6456
+    ],
+    [
+     40.0,
+     4.4838
+    ],
+    [
+     50.0,
+     4.37
+    ],
+    [
+     60.0,
+     4.272
+    ],
+    [
+     70.0,
+     4.17
+    ],
+    [
+     80.0,
+     4.0704
+    ],
+    [
+     87.4479,
+     4.0001
+    ]
+   ],
+   "cond": "top FET peak current limit vs duty cycle, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 8609 G14",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.0,
+     4.6156
+    ],
+    [
+     -25.0,
+     4.6996
+    ],
+    [
+     0.0,
+     4.7797
+    ],
+    [
+     25.0,
+     4.7998
+    ],
+    [
+     50.0,
+     4.7999
+    ],
+    [
+     75.0,
+     4.7599
+    ],
+    [
+     100.0,
+     4.68
+    ],
+    [
+     125.0,
+     4.59
+    ],
+    [
+     150.0,
+     4.49
+    ]
+   ],
+   "cond": "top FET peak current limit vs temperature (duty not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 8609 G15",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "rds_on_top_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_top_mohm",
+   "points": [
+    [
+     -50.0,
+     126.9464
+    ],
+    [
+     -40.0,
+     132.9406
+    ],
+    [
+     -25.0,
+     142.1415
+    ],
+    [
+     0.0,
+     158.9305
+    ],
+    [
+     25.0,
+     178.4311
+    ],
+    [
+     50.0,
+     199.9037
+    ],
+    [
+     75.0,
+     222.3652
+    ],
+    [
+     100.0,
+     245.8671
+    ],
+    [
+     125.0,
+     270.5158
+    ],
+    [
+     150.0,
+     295.8179
+    ]
+   ],
+   "cond": "top switch drop at 1 A in mV = resistance in mohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G16",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "rds_on_bottom_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_bottom_mohm",
+   "points": [
+    [
+     -50.0,
+     81.4415
+    ],
+    [
+     -40.0,
+     85.2368
+    ],
+    [
+     -25.0,
+     91.0339
+    ],
+    [
+     0.0,
+     101.4272
+    ],
+    [
+     25.0,
+     113.2027
+    ],
+    [
+     50.0,
+     125.9177
+    ],
+    [
+     75.0,
+     139.1374
+    ],
+    [
+     100.0,
+     153.3893
+    ],
+    [
+     125.0,
+     169.1788
+    ],
+    [
+     150.0,
+     185.8628
+    ]
+   ],
+   "cond": "bottom switch drop at 1 A in mV = resistance in mohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G16",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_top_vs_current": {
+   "x": "switch_current_A",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     88.1821
+    ],
+    [
+     1.0,
+     178.6874
+    ],
+    [
+     1.5,
+     276.653
+    ],
+    [
+     2.0,
+     384.6343
+    ],
+    [
+     2.5,
+     489.6643
+    ],
+    [
+     3.0,
+     624.6148
+    ]
+   ],
+   "cond": "top switch drop vs switch current, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G17",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_bottom_vs_current": {
+   "x": "switch_current_A",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     56.9924
+    ],
+    [
+     1.0,
+     115.3153
+    ],
+    [
+     1.5,
+     175.1774
+    ],
+    [
+     2.0,
+     237.4355
+    ],
+    [
+     2.5,
+     301.7284
+    ],
+    [
+     3.0,
+     378.729
+    ]
+   ],
+   "cond": "bottom switch drop vs switch current, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G17",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "on_time_min_vs_temperature_sync0": {
+   "x": "temperature_C",
+   "y": "on_time_min_ns",
+   "points": [
+    [
+     -50.0,
+     43.6867
+    ],
+    [
+     -40.0,
+     44.6101
+    ],
+    [
+     -25.0,
+     46.1321
+    ],
+    [
+     0.0,
+     48.8331
+    ],
+    [
+     25.0,
+     51.5615
+    ],
+    [
+     50.0,
+     54.2176
+    ],
+    [
+     75.0,
+     56.7165
+    ],
+    [
+     100.0,
+     58.8811
+    ],
+    [
+     125.0,
+     60.4885
+    ],
+    [
+     150.0,
+     61.5165
+    ]
+   ],
+   "cond": "SYNC = 0 V (Burst Mode), 1.5 A out",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G18",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "on_time_min_vs_temperature_sync2": {
+   "x": "temperature_C",
+   "y": "on_time_min_ns",
+   "points": [
+    [
+     -50.0,
+     37.8474
+    ],
+    [
+     -40.0,
+     38.1123
+    ],
+    [
+     -25.0,
+     38.8662
+    ],
+    [
+     0.0,
+     40.5584
+    ],
+    [
+     25.0,
+     42.4284
+    ],
+    [
+     50.0,
+     44.35
+    ],
+    [
+     75.0,
+     46.2847
+    ],
+    [
+     100.0,
+     48.1954
+    ],
+    [
+     125.0,
+     50.0503
+    ],
+    [
+     150.0,
+     51.8476
+    ]
+   ],
+   "cond": "SYNC = 2 V (pulse-skip), 1.5 A out",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G18",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "off_time_min_vs_temperature": {
+   "x": "temperature_C",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     -40.0,
+     116.9065
+    ],
+    [
+     -25.0,
+     113.586
+    ],
+    [
+     0.0,
+     111.1523
+    ],
+    [
+     25.0,
+     113.4162
+    ],
+    [
+     50.0,
+     105.7139
+    ],
+    [
+     75.0,
+     97.9902
+    ],
+    [
+     100.0,
+     92.3346
+    ],
+    [
+     125.0,
+     88.0674
+    ],
+    [
+     150.0,
+     85.2928
+    ]
+   ],
+   "cond": "VIN 6 V, ILOAD 1 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G19",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "dropout_vs_load": {
+   "x": "load_current_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0491,
+     58.6056
+    ],
+    [
+     0.5,
+     153.6631
+    ],
+    [
+     1.0,
+     268.6126
+    ],
+    [
+     1.5,
+     394.92
+    ],
+    [
+     2.0,
+     542.0206
+    ],
+    [
+     2.5,
+     731.9478
+    ],
+    [
+     3.0007,
+     950.7895
+    ]
+   ],
+   "cond": "L = XFL4020-222MEC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G20",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature_rt18k2": {
+   "x": "temperature_C",
+   "y": "clock_MHz",
+   "points": [
+    [
+     -50.0,
+     1.9839
+    ],
+    [
+     -40.0,
+     1.9888
+    ],
+    [
+     -25.0,
+     1.9931
+    ],
+    [
+     0.0,
+     1.9982
+    ],
+    [
+     25.0,
+     2.0003
+    ],
+    [
+     50.0,
+     1.9987
+    ],
+    [
+     75.0,
+     1.9972
+    ],
+    [
+     100.0,
+     1.9948
+    ],
+    [
+     125.0,
+     1.9918
+    ]
+   ],
+   "cond": "RT 18.2 kohm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Fig. 8609 G21",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 30 kHz)"
+  },
+  "clock_vs_fb_foldback": {
+   "x": "fb_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.0268,
+     194.4685
+    ],
+    [
+     0.1,
+     267.405
+    ],
+    [
+     0.2,
+     473.5491
+    ],
+    [
+     0.3,
+     688.3211
+    ],
+    [
+     0.4,
+     885.4722
+    ],
+    [
+     0.5,
+     1080.0594
+    ],
+    [
+     0.6,
+     1274.6469
+    ],
+    [
+     0.7,
+     1430.6604
+    ],
+    [
+     0.73,
+     1481.6549
+    ],
+    [
+     0.75,
+     1988.1894
+    ],
+    [
+     0.8,
+     1988.1894
+    ],
+    [
+     0.9,
+     1988.1894
+    ],
+    [
+     1.0,
+     1988.1894
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, RT 18.2 kohm; step to full frequency at FB ~0.74 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8609 G24",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "soft_start_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "soft_start_uA",
+   "points": [
+    [
+     -50.0,
+     1.6824
+    ],
+    [
+     -40.0,
+     1.7446
+    ],
+    [
+     -25.0,
+     1.8211
+    ],
+    [
+     0.0,
+     1.9283
+    ],
+    [
+     25.0,
+     2.0265
+    ],
+    [
+     50.0,
+     2.1206
+    ],
+    [
+     75.0,
+     2.2109
+    ],
+    [
+     100.0,
+     2.2962
+    ],
+    [
+     125.0,
+     2.3741
+    ],
+    [
+     150.0,
+     2.4442
+    ]
+   ],
+   "cond": "VSS 0.1 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8609 G26",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "uvlo_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_V",
+   "points": [
+    [
+     -55.0,
+     2.9735
+    ],
+    [
+     -40.0,
+     2.9463
+    ],
+    [
+     -25.0,
+     2.893
+    ],
+    [
+     0.0,
+     2.8311
+    ],
+    [
+     25.0,
+     2.7643
+    ],
+    [
+     50.0,
+     2.7025
+    ],
+    [
+     75.0,
+     2.6134
+    ],
+    [
+     100.0,
+     2.5296
+    ],
+    [
+     125.0,
+     2.5123
+    ],
+    [
+     150.0,
+     2.4755
+    ]
+   ],
+   "cond": "VIN UVLO (edge not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8609 G30",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "case_temperature_rise_vs_load_vin12V": {
+   "x": "load_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0028
+    ],
+    [
+     0.5,
+     2.9748
+    ],
+    [
+     1.0,
+     5.5985
+    ],
+    [
+     1.5,
+     11.0595
+    ],
+    [
+     2.0,
+     18.3902
+    ],
+    [
+     2.5,
+     28.3057
+    ],
+    [
+     3.0,
+     41.4717
+    ]
+   ],
+   "cond": "VOUT 5 V, fSW 2 MHz, VIN 12 V, demo board",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8609 G31 (= p. 21 Fig. 5)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "case_temperature_rise_vs_load_vin24V": {
+   "x": "load_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0094
+    ],
+    [
+     0.5,
+     6.0573
+    ],
+    [
+     1.0,
+     10.9988
+    ],
+    [
+     1.5,
+     16.5558
+    ],
+    [
+     2.0,
+     23.49
+    ],
+    [
+     2.5,
+     35.5125
+    ],
+    [
+     3.0,
+     50.4674
+    ]
+   ],
+   "cond": "VOUT 5 V, fSW 2 MHz, VIN 24 V, demo board",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8609 G31 (= p. 21 Fig. 5)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "rt_vs_clock": {
+   "x": "clock_MHz",
+   "y": "rt_kohm",
+   "points": [
+    [
+     0.2,
+     221
+    ],
+    [
+     0.3,
+     143
+    ],
+    [
+     0.4,
+     110
+    ],
+    [
+     0.5,
+     86.6
+    ],
+    [
+     0.6,
+     71.5
+    ],
+    [
+     0.7,
+     60.4
+    ],
+    [
+     0.8,
+     52.3
+    ],
+    [
+     0.9,
+     46.4
+    ],
+    [
+     1.0,
+     40.2
+    ],
+    [
+     1.2,
+     33.2
+    ],
+    [
+     1.4,
+     27.4
+    ],
+    [
+     1.6,
+     23.7
+    ],
+    [
+     1.8,
+     20.5
+    ],
+    [
+     2.0,
+     18.2
+    ],
+    [
+     2.2,
+     16.2
+    ]
+   ],
+   "cond": "recommended RT for fSW",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 15 Table 1. SW Frequency vs RT Value"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Table 1 lookup (curves.rt_vs_clock). Fit computed here, not in the data sheet: RT_kohm = 45.21/f_MHz - 4.48, within -1.4..+2.3 % of Table 1 over 0.2-2.2 MHz. Resistor RT to GND; with SYNC, choose RT for a frequency at or below the lowest sync frequency (slope compensation is set by RT).",
+   "src": "ds",
+   "loc": "p. 15 Table 1; p. 19 Synchronization; fit computed here",
+   "check": "EC: RT 221k -> 155/200/245 kHz, 60.4k -> 640/700/760 kHz, 18.2k -> 1.925/2.00/2.075 MHz; the fit gives 200.5 kHz, 696.9 kHz and 1.994 MHz.",
+   "method": "fit"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(VOUT/0.782 V - 1) (R1 VOUT to FB, R2 FB to GND); add 10 pF from VOUT to FB with large resistors",
+   "src": "ds",
+   "loc": "p. 15 FB Resistor Network",
+   "check": "p. 22 5 V application: 1 Mohm over 187 kohm gives 0.782*(1+1000/187) = 4.964 V; 3.3 V application 1 Mohm/309 kohm gives 3.313 V; p. 23 12 V application 1 Mohm/69.8 kohm gives 11.985 V."
+  },
+  "max_switching_frequency": {
+   "expr": "fSW(MAX) = (VOUT + VSW(BOT))/(tON(MIN)*(VIN - VSW(TOP) + VSW(BOT))), VSW(TOP) ~0.4 V, VSW(BOT) ~0.25 V at max load",
+   "src": "ds",
+   "loc": "p. 15 Operating Frequency Selection and Trade-Offs",
+   "check": "12 V to 3.3 V with tON(MIN) 75 ns (max): fSW(MAX) = 3.55/(75e-9*11.85) = 3.99 MHz; 42 V to 3.3 V: 1.11 MHz."
+  },
+  "min_vin_no_skip": {
+   "expr": "VIN(MIN) = (VOUT + VSW(BOT))/(1 - fSW*tOFF(MIN)) - VSW(BOT) + VSW(TOP)",
+   "src": "ds",
+   "loc": "p. 16 Operating Frequency Selection and Trade-Offs",
+   "check": "5 V at 2 MHz, tOFF(MIN) 130 ns (max): 5.25/(1-0.26) - 0.25 + 0.4 = 7.24 V; at 700 kHz: 5.81 V."
+  },
+  "inductor_selection": {
+   "expr": "L_uH = (VOUT + VSW(BOT))/f_MHz; IL(PEAK) = ILOAD(MAX) + dIL/2; dIL = VOUT/(L*fSW)*(1 - VOUT/VIN(MAX)); IOUT(MAX) = ILIM - dIL/2 (ILIM ~4.75 A low duty to 4.0 A at D = 0.8); for D > 0.5 a minimum L avoids subharmonic oscillation (AN19)",
+   "src": "ds",
+   "loc": "p. 16 Inductor Selection and Maximum Output Current",
+   "check": "5 V, 2 MHz: L = 5.25/2 = 2.6 uH (applications use 2.2 uH); with 2.2 uH, VIN(MAX) 40 V: dIL = 5/(2.2e-6*2e6)*(1-5/40) = 0.99 A, IOUT(MAX) at ILIM 3.4 A min = 2.9 A."
+  },
+  "output_capacitor": {
+   "expr": "COUT_uF = 100/(VOUT*f_MHz), X5R/X7R",
+   "src": "ds",
+   "loc": "p. 17 Output Capacitor and Output Ripple",
+   "check": "5 V at 2 MHz: 10 uF (applications use 22 uF 1206)."
+  },
+  "uvlo_setting": {
+   "expr": "VIN(EN) = (R3/R4 + 1)*1 V (R3 VIN to EN/UV, R4 EN/UV to GND); EN rising 1.05 V typ, 50 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 18 Enable Pin",
+   "check": "R3 = 1 Mohm, R4 = 200 kohm: VIN(EN) = 6 V nominal by the printed formula (1.05 V threshold gives 6.3 V rising)."
+  },
+  "soft_start": {
+   "expr": "tSS_s ~= CSS_F*0.782 V/2 uA (TR/SS pulled up by 2 uA; FB follows TR/SS until 0.782 V)",
+   "src": "ds",
+   "loc": "p. 18 Output Voltage Tracking and Soft-Start (no explicit time equation; derived here)",
+   "check": "CSS 10 nF (p. 22 applications): 3.9 ms.",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.analog.com/en/products/lt8609.html",
+   "note": "LTspice macromodel (symbol LT8609, also LT8609A/LT8609B) ships in the LTspice component library; Linear Technology LTspice models are encrypted and run only in LTspice, so no element values were extracted. analog.com was unreachable from this host on 2026-12-18 (HTTP/2 stream reset)."
+  },
+  {
+   "kind": "reference-design",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt8609/related_data/LT8609_DC2195A_TA01A.asc",
+   "note": "LTspice demo schematic (plain text): DC2195A 5 V 2 MHz, RT 18.2k, L 2.2 uH, R2/R3 1 Mohm/187 kohm, CFF 10 pF, COUT 47 uF + 4.7 uF, CBST 0.22 uF (as drawn), CIN 4.7 uF, Rload 2.5 ohm; uses the encrypted library model U1 LT8609. Mirror of an ADI file; not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Internal compensation; error-amplifier transconductance, output resistance and compensation network are not published."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "Slope compensation is internal and set by RT; magnitude not published (only the requirement that L avoid subharmonic oscillation for D > 0.5)."
+  },
+  {
+   "key": "current_sense_gain_A_V",
+   "reason": "Peak current-mode sense gain (VC to switch current) not published."
+  },
+  {
+   "key": "thermal_shutdown_C",
+   "reason": "Overtemperature protection exists (Note 3: junction exceeds 150 C when active) but no threshold or hysteresis is printed."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No theta_JC printed for MSE10 (only for DFN-10 and MS16, 10 C/W)."
+  },
+  {
+   "key": "bottom_switch_current_limit_A",
+   "reason": "Bottom-switch (valley) protection delays the next cycle until the current is \"safe\"; no value printed."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "LTspice model encrypted; analog.com unreachable."
+  }
+ ],
+ "notes": [
+  "Current limit is a peak (top-switch) cycle-by-cycle limit: 3.4 A min / 4.5 A typ / 5.7 A max over temperature; Fig. G14 shows it falling from 4.84 A at D = 0.19 to 4.0 A at D = 0.87; Fig. G15 peaks at 4.8 A near 25-50 C and falls to 4.49 A at 150 C.",
+  "Synchronous: internal top and bottom NMOS, no external diode. Does not operate in forced continuous mode in any SYNC state (p. 19): light load is Burst Mode (SYNC low) or pulse skipping (SYNC float/high/clocked), so CCM solver results hold only above the pulse-skip/burst boundary (Fig. 1b, G23).",
+  "Switch resistances: EC typ 185 mohm top at 1 A and 115 mohm bottom; Fig. G16 reads 178/113 mohm at 25 C and +66 %/+64 % from 25 to 150 C. The drop-vs-current curve (G17) is superlinear for the top switch (208 mohm at 3 A), reflecting self-heating or Vgs sag.",
+  "Minimum on-time: EC 45 ns typ, 75 ns max (SYNC 0 V) / 60 ns max (SYNC 1.9 V); Fig. G18 reads 51.6 ns (SYNC 0) and 42.4 ns (SYNC 2 V) at 25 C. Minimum off-time 90/130 ns; Fig. G19 reads 113 ns at 25 C (VIN 6 V, 1 A).",
+  "Frequency foldback: below about FB 0.74 V the clock folds back roughly linearly to about 0.2 MHz at FB 0 (Fig. G24, RT 18.2k); disabled when SYNC is clocked.",
+  "Clock equation is a fit to Table 1 made here; the data sheet gives only the table.",
+  "Efficiency curves are for the LT8609 (fast edges); the LT8609A has slower edges and somewhat higher switching loss at 2 MHz (not quantified in this data sheet).",
+  "The LT8609A MSE10 shares this pinout; MS16 and DDM packages have different pin numbers and theta values."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C459916",
+   "library": "extended",
+   "count": 5542,
+   "url": "https://jlcpcb.com/partdetail/C459916",
+   "retrieved": "2026-12-18",
+   "note": "record mpn LT8609EMSE#TRPBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580303",
+   "library": "extended",
+   "count": 65,
+   "url": "https://jlcpcb.com/partdetail/C580303",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609EMSE#PBF (tube)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C674004",
+   "library": "extended",
+   "count": 4,
+   "url": "https://jlcpcb.com/partdetail/C674004",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609HMSE#TRPBF (H grade)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673982",
+   "library": "extended",
+   "count": 1989,
+   "url": "https://jlcpcb.com/partdetail/C673982",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AEMSE#TRPBF (slower edges, same pinout)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580301",
+   "library": "extended",
+   "count": 11,
+   "url": "https://jlcpcb.com/partdetail/C580301",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AEMSE#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580302",
+   "library": "extended",
+   "count": 12,
+   "url": "https://jlcpcb.com/partdetail/C580302",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AIMSE#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673988",
+   "library": "extended",
+   "count": 59,
+   "url": "https://jlcpcb.com/partdetail/C673988",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AHMSE#TRPBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C3188133",
+   "library": "extended",
+   "count": 7,
+   "url": "https://jlcpcb.com/partdetail/C3188133",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AEMSE16#PBF (MS16, different pinout)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C673981",
+   "library": "extended",
+   "count": 3,
+   "url": "https://jlcpcb.com/partdetail/C673981",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8609AEDDM-5#TRPBF (DFN-10 fixed 5 V)"
+  }
+ ]
+}

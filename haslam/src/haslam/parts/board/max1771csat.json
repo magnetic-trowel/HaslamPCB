@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX1771CSA",
+ "manufacturer": "Maxim Integrated (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MAX1771C",
+ "library": "max1771csat.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.futurlec.com/Datasheet/Maxim/MAX1771.pdf",
+   "revision": "19-0263; Rev 2; 3/02",
+   "retrieved": "2026-11-17",
+   "sha256": "119a214aff816aa8242d2973192f40b0e11943b9b3ceac5f1acbce0f95ff552e"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature MAX1771C_A/E_A; operating range MAX1771C_A 0 C to +70 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 3.0,
+   "max": 16.5,
+   "cond": "input voltage range MAX1771C/E with external feedback resistors 3.0 to 16.5 V; with internal feedback resistors (preset 12 V) 2.0 to 12.5 V; abs max V+ to GND 17 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 11.52,
+   "typ": 12.0,
+   "max": 12.48,
+   "cond": "preset output (FB to GND), V+ = 2 V to 12 V over full load range, circuit of Figure 2a; adjustable mode uses VFB trip point 1.47/1.5/1.53 V (MAX1771C)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 85.0,
+   "max": 110.0,
+   "cond": "supply current, V+ = 16.5 V, SHDN = 0 V (normal operation); shutdown 2/5 uA typ/max at V+ = 10 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "max": 300.0,
+   "cond": "PFM controller: maximum allowed switching frequency in normal operation 300 kHz (up to 500 kHz at start-up); frequency varies with load. Max on-time 12/16/20 us, min off-time 1.8/2.3/2.8 us (page 2)",
+   "src": "ds",
+   "loc": "p. 11, Design Procedure (MOSFET gate drive)"
+  }
+ },
+ "notes": [
+  "Controller with external N-channel MOSFET, so no integrated R_on and no single switch-node rating (switch rating is the external FET's). No output-current rating in the sheet: the peak switch current is set by RSENSE with a current-limit trip level VCS = 85/100/115 mV (MAX1771C/E, page 3), i.e. I_peak = VCS/RSENSE; select RSENSE from Figures 4a-4d (page 10); up to 24 W output (page 1). SO package power dissipation 471 mW at TA = +70 C, derate 5.88 mW/C above +70 C (page 2; implies about 170 C/W junction-to-ambient, not stated as theta). Application: inductor 10-300 uH practical, 22 uH a good choice for most applications (page 9); output filter two OS-CON 150 uF 16 V in parallel (35 mOhm ESR each) give 75 mV ripple at 5 V->12 V, 500 mA (page 11); input bypass 68 uF adequate up to 1 A output plus 0.1 uF ceramic at V+ (page 11); REF bypass 0.1 uF; Figure 2a circuit uses 22 uH, Si9410DY, 1N5817, RSENSE 40 mOhm, 300 uF output (page 8). Total gate charge of the FET should be 50 nC or less (page 11). PDF fetched from a futurlec.com copy of Maxim's document (analog.com not reachable from this host); the same PDF is stored under both max1771 slugs."
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS613221ADBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS613221ADBVR: 0.9-5.5 V input, 3.3 V fixed output synchronous step-up (boost) converter with integrated 200/1000 mohm switches, hysteretic current mode, no enable pin, 6.5 uA quiescent current from the output, SOT-23-5 (DBV0005A).",
+ "family": "TPS61322 (2.2 V), TPS613221A (3.3 V), TPS613222A (5 V), TPS613223A (2 V), TPS613226A (3.6 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS613222ADBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS613221ADBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61322.pdf",
+   "revision": "SLVSDY5E - JANUARY 2018 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-22",
+   "sha256": "543673b37be8da999e42760dc9faae3e143b5b2057a6b5d011fdca0f2436b381"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMCM8",
+   "revision": "SLVMCM8 \"TPS613221A PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "12531c32ad1ed1c9c7f8a1fdb1a17bf6a8478945bd75aa27f22400454238aa18",
+   "note": "tps613221A_trans.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "recommended operating conditions; the input is the inductor side of SW",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "SW, VOUT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "output range of the family",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.7,
+   "typ": 2.2,
+   "max": 13.0,
+   "cond": "effective",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 4.7,
+   "typ": 16.0,
+   "max": 100.0,
+   "cond": "effective",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 189.7,
+   "cond": "JEDEC board, DBV",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 109.4,
+   "cond": "JEDEC board, DBV",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 56.5,
+   "cond": "JEDEC board, DBV",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "vin_startup_V": {
+   "typ": 0.83,
+   "max": 0.87,
+   "cond": "load 250 ohm or more, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 6.5,
+   "max": 10.0,
+   "cond": "into VOUT, VOUT 1.2 x its target",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "VIN below VOUT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "main switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "rectifier",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.75,
+   "typ": 1.2,
+   "max": 1.6,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "model_current_limit_A": {
+   "typ": 0.9,
+   "cond": "0.85 of this until the output is up",
+   "src": "model",
+   "loc": "tps613221A_trans.lib: ILIMIT=0.9",
+   "method": "model"
+  },
+  "model_current_hysteresis_A": {
+   "typ": 0.17,
+   "cond": "ripple of the inductor current the comparator allows",
+   "src": "model",
+   "loc": "tps613221A_trans.lib: COMP_CURR_HYSTER=170m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "main switch",
+   "src": "model",
+   "loc": "tps613221A_trans.lib: RDSON_LOW=200",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "rectifier",
+   "src": "model",
+   "loc": "tps613221A_trans.lib: RDSON_HI=1000",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic. The inductor current swings by a fixed ripple dI (200 mA typ in the text), f = V_IN*(V_OUT - V_IN)/(V_OUT*L*dI); bursts at light load",
+   "src": "ds",
+   "loc": "functional description, boost controller operation",
+   "method": "text",
+   "check": "V_IN 2.4 V, V_OUT 5 V, L 2.2 uH, dI 0.2 A: 2.84 MHz before the switch and comparator delays (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed by the version: 5 V (222A), 3.3 V (221A), 3.6 V (226A), 2.2 V, 2 V (223A)",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "method": "table",
+   "check": "The model sets its divider for the output: 2.48 Mohm x (5/1.24 - 1) = 7.52 Mohm over 2.48 Mohm at 1.24 V gives 5.00 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCM8",
+   "kind": "spice",
+   "note": "TPS613221A PSpice transient model, tps613221A_trans.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "hysteretic control has no clock; see clock_setting"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output; the internal reference is not in the data sheet (the vendor model uses 1.24 V)"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "NC",
+   "4": "VOUT",
+   "5": "NC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DBV0005A land pattern"
+ }
+}

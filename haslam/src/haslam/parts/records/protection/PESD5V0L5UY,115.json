@@ -1,0 +1,273 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD5V0L5UY,115",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD5V0L5UY,115: 5.0 V five-line common-anode ESD protection array in SOT363; stand-off 5 V, clamps at 12 V max at 2.5 A (8/20 us pulse), 16 pF.",
+ "family": "Nexperia PESDxL5UF/V/Y",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d04d6bd058d4c87eed6f712a5e53d05d.pdf?productCode=C477992",
+   "revision": "PESDxL5UF/V/Y, Rev. 02, 8 January 2008",
+   "retrieved": "2026-12-23",
+   "sha256": "f065dbbcbf9898702107f1eeed3be27c9ed3b6f2e100ae2d23e81980fde51c9c"
+  }
+ ],
+ "package": {
+  "name": "SOT363 (SC-88, Nexperia)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "loc": "package outline; the reflow footprint was not taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode of diode 1)",
+   "2": "GND",
+   "3": "K (cathode of diode 2)",
+   "4": "K (cathode of diode 3)",
+   "5": "K (cathode of diode 4)",
+   "6": "K (cathode of diode 5)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ],
+   [
+    "avalanche",
+    "6",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.4,
+   "typ": 6.8,
+   "max": 7.2,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.025,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 16.0,
+   "max": 19.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 25.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     10.0
+    ],
+    [
+     2.5,
+     12.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     16.25
+    ],
+    [
+     0.2079,
+     14.98
+    ],
+    [
+     0.3118,
+     14.56
+    ],
+    [
+     0.4158,
+     14.03
+    ],
+    [
+     0.6029,
+     13.28
+    ],
+    [
+     0.7069,
+     13.07
+    ],
+    [
+     0.9979,
+     12.23
+    ],
+    [
+     1.601,
+     11.06
+    ],
+    [
+     1.809,
+     10.85
+    ],
+    [
+     1.996,
+     10.53
+    ],
+    [
+     2.994,
+     9.471
+    ],
+    [
+     3.098,
+     9.471
+    ],
+    [
+     3.701,
+     8.942
+    ],
+    [
+     3.992,
+     8.836
+    ],
+    [
+     4.2,
+     8.624
+    ],
+    [
+     4.906,
+     8.306
+    ],
+    [
+     4.99,
+     8.201
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Package outline; the reflow footprint was not taken over."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSM3J358R,LF",
+ "manufacturer": "Toshiba",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "20 V P-channel MOSFET in SOT-23F; 19.3 / 25.3 mohm typ/max at VGS 4.5 V, Qg 38.5 nC at 8 V, VGS max 10 V, 6 A continuous.",
+ "family": "SSM3J358R,LF",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e2f19f9262f44c1c94ae8af633c9c77d.pdf?productCode=C146322",
+   "revision": "2017-01-24, Rev. 2.0",
+   "retrieved": "2026-12-23",
+   "sha256": "4ef598d9e2a937fcb74e614a75ca082958230111a68a970b83b510ea8bb33990"
+  }
+ ],
+ "package": {
+  "name": "SOT-23F (Toshiba 2-3Z1S)",
+  "body_mm": [
+   2.9,
+   1.8,
+   0.8
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "loc": "p. 1 Outline drawing: flat leads, 2.4 mm over the leads, pin pitch 0.95; body nominal. The sheet has no land pattern",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 10.0,
+   "min": -10.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 6.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 20.0,
+   "cond": "pulse up to 10 ms, duty up to 1 %",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_10s_W": {
+   "max": 2.0,
+   "cond": "the same board, t up to 10 s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "channel temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1000.0,
+   "cond": "VGS ±8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.3,
+   "max": 1.0,
+   "cond": "VDS 3 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 12.3,
+   "typ": 24.6,
+   "cond": "VDS 3 V, ID 2.0 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_8V_mohm": {
+   "typ": 17.5,
+   "max": 22.1,
+   "cond": "VGS 8 V, ID 6.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 19.3,
+   "max": 25.3,
+   "cond": "VGS 4.5 V, ID 4.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_3V6_mohm": {
+   "typ": 20.5,
+   "max": 27.7,
+   "cond": "VGS 3.6 V, ID 4.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 23.8,
+   "max": 32.8,
+   "cond": "VGS 2.5 V, ID 4.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 28.8,
+   "max": 49.3,
+   "cond": "VGS 1.8 V, ID 4.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.1,
+   "cond": "VGS 0 V, IS 6.0 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1331.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 135.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 118.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 38.5,
+   "cond": "VDS 10 V, ID 6.0 A, VGS 8.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 4.1,
+   "cond": "VDS 10 V, ID 6.0 A, VGS 8.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 3.6,
+   "cond": "VDS 10 V, ID 6.0 A, VGS 8.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 35.0,
+   "cond": "VDD 10 V, ID 1.0 A, VGS 0 to 4.5 V, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 393.0,
+   "cond": "as t_on_ns",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  }
+ ],
+ "notes": [
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude (the sheet prints them negative); polarity carries the sign."
+ ]
+}

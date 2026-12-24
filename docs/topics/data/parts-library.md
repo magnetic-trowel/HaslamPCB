@@ -1,0 +1,115 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Parts library: sourced records of electronic parts
+
+Scope: `haslam/src/haslam/parts/` (package `haslam.parts`): the two kinds of record, their fields, the facts each class needs, and the code that reads them. Not here: how to add a part -> [adding-parts](../workflow/adding-parts.md); every full record with its ratings -> [parts-index](parts-index.md); caveats and cross-checks of single records, sources not reached -> [converter-parts-library](../../research/physics/converter-parts-library.md); the local datasheet library -> [datasheet_prompt](../../../tools/research/physics/datasheet_prompt.md).
+Keys: parts library, part library, haslam.parts, part record, board record, part table, parts.json, haslam.part/1, partlib, component data, datasheet facts, required facts, REQUIRED, gaps, record layout, curve methods, polarity, topology, package lands, part lookup, match regex, clock_kHz, tj_limit_C
+
+## Layout
+
+| Path | Content | Read by |
+|---|---|---|
+| `haslam/src/haslam/parts/records/<class>/<MPN>.json` | full records: one orderable part, every required fact given or declared a gap | converter solvers, `regulator`, `charger`, `zener`, `protection`, `switches` |
+| `haslam/src/haslam/parts/board/<name>.json` | [board records](#board-records): a part family named by a regular expression, nothing required | the board physics (`haslam.excite.beliefs.parts_table`) |
+| `haslam/src/haslam/parts/library.py` | the format: `check`, `missing`, `load`, `records`, `interpolate` | everything |
+| `tools/parts/` | generators, datasheet figure readers, SPICE model readers, corpus coverage | people and agents adding parts |
+
+No reader uses the full records for board physics: `python -m haslam.parts compare` lists where the two kinds disagree.
+
+## Record layout
+
+One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`, `protection` (ESD and surge protectors), `zener`, `charger` (linear, one lithium cell).
+
+| Field | Content |
+|---|---|
+| `schema`, `status` | `haslam.part/1`; `research record` for a full record, `board record` for a [board record](#board-records) |
+| `mpn`, `manufacturer`, `class`, `summary`, `family`, `variants` | identity; `variants` lists ordering codes the facts also cover |
+| `polarity` | `N` on a linear regulator that works below ground (absent on the others; its values are magnitudes too, and `regulator.operating_point` then takes and returns negative voltages). MOSFETs and bipolar transistors, required: `N` or `P` (NPN or PNP). It alone carries the sign: every other number of such a record is a magnitude, also where a P-channel or PNP data sheet prints negatives; `library.check` refuses a negative one |
+| `topology` | protectors only, required: `elements` rows [kind, pin, pin], `lines`, `reference` and, with steering diodes, `supply`. Kinds: `avalanche` [cathode, anode], `bidirectional` [pin, pin], `steering` [anode, cathode]. Pins with the same function name are one node |
+| `sources[]` | `id`, `kind` (datasheet, model, web, characterization, application-note, errata, other), `url` (https), `revision` as printed, `retrieved` date, `sha256` of the fetched bytes |
+| `params{name_unit}` | `{min, typ, max}` as published, `cond` (test conditions), `src`, `loc`; optional `type` (peak, valley, ...), `method`, `note`, `uncertainty` |
+| `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
+| `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
+| `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
+| `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
+| `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
+| `gaps[]` | `{key, reason}` for every required fact that could not be sourced |
+| `notes` | modelling caveats |
+
+Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
+
+Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`).
+
+Curve methods:
+
+| `method` | Meaning |
+|---|---|
+| `table`, `text` | numbers printed in the document |
+| `vendor-data` | numbers from vendor downloadable or interactive data |
+| `model` | computed from vendor model element values with our own code |
+| `digitized` | read off a datasheet figure; `uncertainty` states the reading error |
+| `computed`, `fit` | derived from sourced numbers; `loc` or `note` says how |
+
+## Required facts per class
+
+`library.REQUIRED` (`haslam/src/haslam/parts/library.py`): a record passes only when each fact is present or listed in `gaps` with a reason.
+
+| Class | Required facts |
+|---|---|
+| controller | `vin_V`, `clock_kHz`, `reference_V`, `current_limit_A`, `on_time_min_ns`, `quiescent_uA`, `tj_max_C`, `theta_ja_K_W`, `equations.clock_setting`, `equations.output_setting` |
+| regulator | `vin_V`, `vout_V`, `iout_max_A`, `dropout_mV` (with `dropout_at_A`), `quiescent_uA`, `current_limit_A`, `line_regulation_mV_V`, `load_regulation_mV_A`, `psrr_dB` (with `psrr_at_Hz`), `cout_min_uF`, `cout_esr_mohm`, `tj_max_C`, `theta_ja_K_W`, `dropout_vs_current`, `ground_current_vs_current`, `psrr_vs_frequency`; `equations.output_setting` when the record has a `reference_V` or `set_current_uA` |
+| inductor | `inductance_uH`, `dcr_mohm`, `isat_A`, `irms_A`, `srf_MHz`, `temperature_max_C`, `inductance_vs_current`, `loss_model` |
+| capacitor | `capacitance_uF`, `rated_V`, `temperature_max_C`, `esl_nH`, `capacitance_vs_dc_bias`, `esr_vs_frequency`, `impedance_vs_frequency`, `capacitance_vs_temperature` |
+| mosfet | `vds_max_V`, `vgs_max_V`, `vgs_th_V`, `rds_on_mohm`, `qg_nC`, `qgs_nC`, `qgd_nC`, `qoss_nC`, `qrr_nC`, `rg_ohm`, `body_diode_vf_V`, `tj_max_C`, `theta_jc_K_W`, `rds_on_vs_temperature`, `capacitance_vs_vds` |
+| bjt | `vceo_max_V`, `vebo_max_V`, `ic_max_A`, `pd_W`, `hfe_ratio` (with `hfe_at_A`), `vce_sat_V` (with `vce_sat_at_A`, `vce_sat_beta_ratio`), `vbe_on_V`, `ft_MHz`, `cob_pF`, `cib_pF`, `storage_time_ns`, `fall_time_ns`, `tj_max_C`, `theta_ja_K_W`, `hfe_vs_ic`, `vce_sat_vs_ic`, `vbe_on_vs_ic`, `cob_vs_vcb` |
+| diode | `vrrm_V`, `if_avg_A`, `ifsm_A`, `vf_V`, `ir_uA`, `cj_pF`, `tj_max_C`, `theta_K_W`, `vf_vs_if`, `ir_vs_vr`, `cj_vs_vr` |
+| protection | `vrwm_V`, `vbr_V` (with `vbr_at_mA`), `ir_uA`, `vclamp_V` (with `vclamp_at_A`), `ipp_A`, `ppk_W`, `rdyn_ohm`, `cj_pF`, `esd_contact_kV`, `tj_max_C`, `vclamp_vs_ipp`, `cj_vs_vr` |
+| zener | `vz_V`, `vz_at_mA`, `zz_ohm`, `zzk_ohm`, `zzk_at_mA`, `ir_uA`, `ir_at_V`, `tempco_mV_K`, `vf_V`, `vf_at_mA`, `cj_pF`, `pd_W`, `theta_ja_K_W`, `tj_max_C`, `zz_vs_iz`, `vz_vs_iz`, `cj_vs_vr` |
+| charger | `vin_V`, `uvlo_rising_V`, `vreg_V`, `icharge_max_A`, `prog_gain_V`, `iprecharge_ratio`, `vprecharge_V`, `iterm_ratio`, `recharge_drop_V`, `rds_on_mohm`, `quiescent_uA`, `battery_leakage_uA`, `tj_reg_C`, `tj_max_C`, `theta_ja_K_W`, `icharge_vs_tj`, `equations.charge_current` |
+
+Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
+
+## Board records
+
+A board record is a `haslam.part/1` record with `status` `board record`, without required facts, `gaps` or `package`. Two more fields:
+
+| Field | Content |
+|---|---|
+| `match` | regular expression tested against a part's value, footprint and part-number fields; limits in `library.match_problem` (at most 48 characters, no repetition, at least 5 letters or digits every match contains) |
+| `library` | file name of the datasheet copy in the local datasheet library; absent on a record written by hand, which `build_part_table.py` never changes |
+
+Classes: those of the full records and `driver`, `load_switch`, `mcu`, `module`. Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
+
+`board.facts(record)` gives the evaluator's numbers:
+
+| Evaluator fact | From | Rule |
+|---|---|---|
+| `f_sw_Hz` | `clock_kHz` | the value, or [least, largest] |
+| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `rds_on_mohm` | same |
+| `v_sw_max_V` | `sw_abs_max_V` | same |
+| `c_sw_F` | `coss_pF` | same |
+| `I_out_max_A`, `I_d_max_A`, `I_f_max_A` | `iout_max_A`, `id_A`, `if_avg_A` | typ, else max, else min |
+| `I_supply_A` | `supply_A`, `supply_max_A` | [typ/3, typ, max]; 3 typ where max is absent or above 10 typ |
+
+`tj_limit_C` (board records) is the junction limit as the datasheet library holds it, absolute or operating by its `cond`; full records separate `tj_max_C` (operating) and `tj_abs_max_C`.
+
+Origin: the 175 entries of the former `haslam/src/haslam/excite/parts.json`, rebuilt from the datasheet library with their pages, conditions and document hashes. All 175 evaluator entries are equal to the old ones, and so is the lookup of each of the 73,473 distinct (value, footprint) pairs of the board corpus (2026-12-23).
+
+## Commands
+
+From `haslam/src`:
+
+| Command | Result |
+|---|---|
+| `python -m haslam.parts` | checks every record; exit 1 on a schema problem or a required fact neither given nor declared a gap |
+| `python -m haslam.parts find NAME` | the records of a part, and the board record the physics would use |
+| `python -m haslam.parts compare` | facts where a board record and a full record of the same part do not overlap within 1 % |
+| `python -m haslam.parts index` | the [index page](parts-index.md) |
+| `python -m haslam.parts.regulator MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` | operating point: output limits, dropout, ground current, loss, junction temperature |
+| `python -m haslam.parts.charger MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` | charge current, phase, what limits it, loss, junction temperature; no input-current limit or system load |
+| `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS fitted to the typical curve, else to the table maxima |
+| `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit, each assumption a comment |
+
+From Python: `library.load(path)`, `library.records()`, `library.interpolate(record, curve, x, logx=False, logy=False)` (never extrapolates), `regulator.psrr_dB(record, f)`, `charger.charge(record, cell, mah, rprog)`.
+
+Tests: `pytest haslam/tests/test_parts_library.py haslam/tests/test_excite_part_table.py` (format, every record); `python -m unittest discover -p 'test_*.py'` in `tools/parts` (evaluators and model readers against the records, and against ngspice when `NGSPICE` names it).

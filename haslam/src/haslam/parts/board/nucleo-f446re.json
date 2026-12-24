@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUCLEO-F446RE",
+ "manufacturer": "STMicroelectronics",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^NUCLEO-F446RE",
+ "library": "nucleo-f446re.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pdf.direnc.net/upload/stm32f446ret6-datasheet.pdf",
+   "revision": "DocID027107 Rev 6 (September 2016)",
+   "retrieved": "2026-11-17",
+   "sha256": "cdb7c352f656b84b7c158cfa38bbf2596e5125275de9dbd417ac7ca73e73e792"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 75, Table 15 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 46,
+   "cond": "LQFP64 10 x 10 mm, JESD51-2 natural convection",
+   "src": "ds",
+   "loc": "p. 195, Table 117 Package thermal characteristics"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD standard operating voltage (MCU only; the Nucleo board is supplied at 3.3 V by its on-board regulator)",
+   "src": "ds",
+   "loc": "p. 77, Table 16 General operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.029,
+   "cond": "MCU Run mode, external clock, PLL on, 168 MHz, all peripherals disabled, from Flash/RAM (read from table; typ column)",
+   "src": "ds",
+   "loc": "p. 83, Table 23 Typical and maximum current consumption in Run mode"
+  },
+  "supply_max_A": {
+   "max": 0.11,
+   "cond": "MCU Run mode, 180 MHz, external clock, PLL on, all peripherals enabled, TA = 105 C",
+   "src": "ds",
+   "loc": "p. 83, Table 23 Typical and maximum current consumption in Run mode"
+  }
+ },
+ "notes": [
+  "Second pass: the NUCLEO-F446RE board has no electrical datasheet of its own (UM1724 was not downloadable; st.com did not connect). This PDF is STMicroelectronics' MCU datasheet for the STM32F446RE fitted on the board (Rev 6, 2016, 202 pages), hosted by a distributor (direnc.net); a newer DS10693 Rev 10/11 exists. Values are the MCU's only, not the board's (ST-LINK, USB, LDO losses not included). Page numbers equal the PDF page. body size not stated in the datasheet"
+ ]
+}

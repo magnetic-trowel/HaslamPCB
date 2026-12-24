@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT3754",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LT3754",
+ "library": "lt3754.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/224/DOC043224457.pdf",
+   "revision": "3754fc (Rev C)",
+   "retrieved": "2026-11-17",
+   "sha256": "68434d8817a67c7803f09673f35935bfbd26c02950b52de7b83ed7c2b3941472"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature range -40 C to 125 C; TJMAX = 125 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "theta_ja_K_W": {
+   "typ": 34,
+   "cond": "UH package (32-lead 5x5 QFN)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "cond": "UH package (32-lead 5x5 QFN)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "vin_max_V": {
+   "min": 6,
+   "max": 40,
+   "cond": "operational VIN with VIN != INTVCC 6 V to 40 V (4.5 V to 13 V with VIN shorted to INTVCC); abs max VIN 40 V (page 2)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 9500.0,
+   "max": 12000.0,
+   "cond": "VIN quiescent current, LEDx = 1.2 V, CTRL = 0.1 V, PWM = 1.5 V, not switching; 4.2/5.7 mA with PWM = 0 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "programmable with RT, 100 kHz to 1 MHz (page 1); min/max here are that range, no default. RT = 523k: 92/101/112 kHz; RT = 39.2k: 0.90/1/1.10 MHz; sync range up to 1.5 MHz",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Boost (or SEPIC) controller with external N-channel MOSFET (GATE pin) plus 16 LED current sinks: no integrated power switch, so no R_on and no V_sw_max (external FET's rating); VOUT and LED1-16 abs max 60 V, up to 45 V of LEDs (page 1-2). No single output-current rating: 16 channels x 50 mA max each (LEDx current 47.85/50.1/52.35 mA at RISET = 5.76k, page 4; channels can be paralleled); switch current limit set by RSENSE with SENSE current-limit threshold 46/52/60 mV, over-current 90/100/110 mV (page 4). Typical application on page 1: '92% efficient, 36W backlight LED driver' (24 V in, 1 MHz, 16 x 50 mA); efficiency not in a table. LED sinks dissipate in the IC (junction temperature example, page 22). Application: inductor 2.2 uH to 33 uH suffices for most applications, example 16.5 uH (page 11); INTVCC bypass 4.7 uF 10 V X7R/X5R (pages 8, 11); input capacitor 2.2 uF to 10 uF X5R/X7R (page 12); page-1/23 typical circuits use 10 uH, 4.7 uF input, 2.2 uF output, 4.7 uF INTVCC. PDF from a chipdip.ru copy of Linear's Rev C document with a one-page Mouser appendix (page 31); analog.com not reachable from this host."
+ ]
+}

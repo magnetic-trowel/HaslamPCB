@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AAT1217ICA-3.3",
+ "manufacturer": "Advanced Analogic Technologies (AnalogicTech, now Skyworks Solutions)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AAT1217(ICA|IGU)?-3\\.3",
+ "library": "aat1217-3-3.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://basicaodaeletronica.com.br/smd/pdfs/aat1217_analogic.pdf",
+   "revision": "1217.2007.07.1.0",
+   "retrieved": "2026-11-17",
+   "sha256": "9e06dae239fec8c17fa96ba0d416dddec27de12d94f6af932ac9ce411be5f37d"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature range -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 190,
+   "cond": "maximum thermal resistance, mounted on an FR4 board",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 6,
+   "cond": "input supply voltage abs max -0.3 to 6 V; operating range 0.5 V to VOUT (features, page 1)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "fixed 3.3 V version (ordering page 12); output voltage accuracy -4 % to +4 %, IOUT = 10 mA, TA = -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.75,
+   "typ": 1.2,
+   "cond": "NMOS switch current limit ICL (not output current; 100 mA from one AA, 400 mA from two AA, page 1)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 115.0,
+   "cond": "quiescent current (active), VIN = 1.8 V, current from input source, VSHDN = VIN (300 uA typ / 500 uA max measured on VOUT)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1200.0,
+   "max": 1500.0,
+   "cond": "switching frequency FOSC, TA = -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "PMOS (synchronous) switch on resistance RDS(ON)H, VOUT = 3.3 V (0.55 at VOUT = 5 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "cond": "NMOS switch on resistance RDS(ON)L, VOUT = 3.3 V (0.30 at VOUT = 5 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "SW voltage -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "AnalogicTech-era manufacturer datasheet from a third-party mirror (PDF metadata from s-manuals.com); the Skyworks/Mouser copy could not be downloaded here. Boost; efficiency is graphed only (page 5, up to 93 % per features). Typical application (page 1): L1 4.7 uH, CIN 4.7 uF, COUT 4.7 uF, SHDN pull-up 1 Mohm. Inductor 2.2-10 uH (page 8); input >= 4.7 uF X5R/X7R ceramic (pages 2, 9); output 4.7-10 uF X5R/X7R ceramic (page 10). NMOS current limit 1.2 A typ / 0.75 A min (page 4)."
+ ]
+}

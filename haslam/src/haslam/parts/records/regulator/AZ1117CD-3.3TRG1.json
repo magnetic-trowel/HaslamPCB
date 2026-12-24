@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AZ1117CD-3.3TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AZ1117CD-3.3TRG1: 800 mA bipolar low-dropout regulator, 3.3 V fixed output, 15 V input, stable with ceramic capacitors, TO-252-2.",
+ "family": "AZ1117C",
+ "variants": [
+  {
+   "mpn": "AZ1117CH-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-3.3TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-1.2TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-1.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-1.8TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-2.5TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-3.3TRG1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AZ1117CD-5.0TRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CH-ADJTRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CR-ADJTRG1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AZ1117CD-ADJTRG1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73ec83269ecc00393489beefcda77d62.pdf?productCode=C92102",
+   "revision": "DS36676 Rev. 5 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "8333717aa7b5f90f696796c152f79322bba53f188b6eda6d87c73121f7b1e558",
+   "note": "copy of the maker's sheet kept by LCSC under C92102"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "current of the dropout test; the sheet names no rated current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.35,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 20000.0,
+   "cond": "the output capacitor must stay below this",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "TO-252-2, 10 x 10 mm of 2 oz copper with vias",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "TO-252-2",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vout_V": {
+   "min": 3.235,
+   "typ": 3.3,
+   "max": 3.365,
+   "cond": "10 mA, 1.5 to 10 V across the part, TJ -20 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.05882,
+   "max": 1.176,
+   "cond": "1.5 to 10 V across the part; typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/10 mV; times 1/8.5"
+  },
+  "load_regulation_mV_A": {
+   "typ": 2.532,
+   "max": 18.99,
+   "cond": "the table prints no current range; 10 to 800 mA is the range of the figure on p. 8",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/15 mV; times 1/.79"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 6000.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "300 mA, 3 V across the part, 22 uF output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1300.0,
+   "max": 1400.0,
+   "cond": "TO-252-2, output 1 % low, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "TO-252-2",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the application circuit uses 22 uF; the sheet gives a limit for the series resistance and none for the capacitance"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

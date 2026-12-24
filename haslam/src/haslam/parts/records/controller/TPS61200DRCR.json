@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61200DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61200DRCR: 0.3-5.5 V input, 1.8-5.5 V output synchronous step-up (boost) converter with integrated 150/180 mohm switches, average current mode, down mode when VIN is above VOUT, starts from 0.5 V, 0.5 V feedback, VSON-10 (DRC0010J).",
+ "family": "TPS61200 (adjustable), TPS61201 (3.3 V), TPS61202 (5 V), one data sheet",
+ "variants": [
+  {
+   "mpn": "TPS61200DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61200.pdf",
+   "revision": "SLVS577E - MARCH 2007 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-22",
+   "sha256": "92eacd5f57fe309608243fa6748145080002592771edec46ca47f2eea2a51514"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.3,
+   "max": 5.5,
+   "cond": "recommended operating conditions; 0.5 V to start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_startup_V": {
+   "max": 0.5,
+   "cond": "minimum input voltage at start-up",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.2,
+   "cond": "JEDEC board, DRC",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 62.8,
+   "cond": "JEDEC board, DRC",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.6,
+   "cond": "JEDEC board, DRC",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 4.1,
+   "cond": "JEDEC board, DRC",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "max": 1650.0,
+   "cond": "oscillator; no typical value printed",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.35,
+   "max": 1.5,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "average (inductor)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "cond": "rectifying switch L to VOUT, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "main switch L to PGND, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "into VOUT, IO 0, VEN = VIN 1.2 V, VOUT = VAUX 3.3 V, PS low",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "note": "VIN takes 1 uA typ (2 max) and VAUX 4 uA typ (6 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.5,
+   "cond": "into VIN, EN 0 V, VIN 1.2 V; VAUX takes 1 uA typ (2 max) more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 0.235,
+   "typ": 0.25,
+   "max": 0.265,
+   "cond": "at the UVLO pin",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 0.33,
+   "typ": 0.35,
+   "max": 0.37,
+   "cond": "at the UVLO pin",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN above 1.5 V; 0.8 x VIN from 0.8 to 1.5 V, 0.9 x VIN below",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN above 1.5 V; 0.2 x VIN from 0.8 to 1.5 V, 0.1 x VIN below",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ovp_V": {
+   "min": 5.5,
+   "max": 7.0,
+   "cond": "output overvoltage protection",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "inductor_uH": {
+   "min": 1.5,
+   "max": 4.7,
+   "cond": "recommended range; 2.2 uH in the typical application",
+   "src": "ds",
+   "loc": "p. 15 text",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 4.7,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 16 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1250 to 1650 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "check": "1450 kHz (middle of the range), V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 188 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 programming the output voltage",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"
+  },
+  "inductor_min": {
+   "expr": "L_min = V_IN x 0.5 us/A (H, V)",
+   "src": "ds",
+   "loc": "p. 16 inductor selection",
+   "check": "V_IN 2.4 V: 1.2 uH; 2.2 uH in the typical application (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the product page lists no simulation model"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "VAUX",
+   "2": "VOUT",
+   "3": "L",
+   "4": "PGND",
+   "5": "VIN",
+   "6": "EN",
+   "7": "UVLO",
+   "8": "PS",
+   "9": "GND",
+   "10": "FB",
+   "11": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DRC0010J land pattern"
+ }
+}

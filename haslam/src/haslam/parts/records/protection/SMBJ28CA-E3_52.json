@@ -1,0 +1,213 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMBJ28CA-E3/52",
+ "manufacturer": "Vishay",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMBJ28CA-E3/52: 28 V 600 W bidirectional TVS diode in SMB; stand-off 28 V, clamps at 45.4 V max at 13.2 A (10/1000 us pulse), 417 pF.",
+ "family": "Vishay SMBJ",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/docs/88392/smbj.pdf",
+   "revision": "SMBJ5.0A thru SMBJ188A, Document Number 88392, 09-Jan-2024",
+   "retrieved": "2026-12-23",
+   "sha256": "1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), Vishay outline",
+  "body_mm": [
+   4.57,
+   3.94,
+   2.44
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.935,
+    0,
+    1.72,
+    2.18
+   ],
+   [
+    2,
+    1.935,
+    0,
+    1.72,
+    2.18
+   ]
+  ],
+  "loc": "p. 5 Mounting pad layout: pad length 1.52 mm MIN, height 2.18 mm MIN, gap 2.159 mm MAX, 5.59 mm REF over both; body maxima",
+  "note": "The layout gives only limits: gap 2.159 mm and 5.59 mm over both give 1.72 mm long pads. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 28.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 31.1,
+   "max": 34.4,
+   "cond": "1 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "28 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 45.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 13.2,
+   "cond": "rated peak pulse current",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 13.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_tempco_pct_C": {
+   "max": 0.098,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "infinite heat sink, 50 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "cj_pF": {
+   "typ": 417.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Fig. 4",
+   "method": "digitized",
+   "uncertainty": "vector path read from the PDF, straight in log-log between the vertices, about 3 %"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     34.4
+    ],
+    [
+     13.2,
+     45.4
+    ]
+   ],
+   "cond": "maxima: VBR at its test current, VC at the rated peak pulse current (10/1000 us pulse)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     417.0
+    ],
+    [
+     28.0,
+     273.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Fig. 4",
+   "uncertainty": "vector path read from the PDF, straight in log-log between the vertices, about 3 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

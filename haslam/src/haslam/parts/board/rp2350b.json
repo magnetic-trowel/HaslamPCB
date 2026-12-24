@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RP2350B",
+ "manufacturer": "Raspberry Pi Ltd",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^RP2350",
+ "library": "rp2350b.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+   "revision": "not stated in extracted text",
+   "retrieved": "2026-11-17",
+   "sha256": "a638d6780da919162660691bfa02c6dcf7c2a0b6e9f18e2d7519c80b664a2e39"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "absolute maximum junction temperature (min -40)",
+   "src": "ds",
+   "loc": "p. 1336, Absolute maximum ratings"
+  },
+  "vin_max_V": {
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VREG_VIN (on-chip core regulator input) 2.7 / 3.3 / 5.5 V min/typ/max",
+   "src": "ds",
+   "loc": "p. 1342, Recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.05,
+   "typ": 1.1,
+   "max": 1.16,
+   "cond": "DVDD digital core, supplied by the on-chip regulator",
+   "src": "ds",
+   "loc": "p. 1342, Recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "on-chip regulator IMAX normal mode (1 mA in low power mode)",
+   "src": "ds",
+   "loc": "p. 1342, Voltage regulator characteristics"
+  },
+  "supply_A": {
+   "typ": 0.01469,
+   "cond": "hello_serial use case, all supplies 3.3 V, room temperature; VREG_VIN current 14690 uA (plus VREG_AVDD 216 uA, IOVDD 506 uA); total 51.1 mW; includes flash and a connected USB host",
+   "src": "ds",
+   "loc": "p. 1345, Table 1693 Power Consumption"
+  },
+  "supply_V": {
+   "min": 3.135,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "IOVDD range is separate (see table); VREG_AVDD / USB_OTP_VDD 3.135-3.63 V; VREG_VIN 2.7-5.5 V",
+   "src": "ds",
+   "loc": "p. 1342, Recommended operating conditions"
+  }
+ },
+ "notes": [
+  "No maximum active current is stated in the datasheet; Table 1693 gives typical use cases only. The on-chip regulator is a switching converter (needs an external inductor); its efficiency is only given as a graph. Entries set to null are not in the datasheet. Page numbers are PDF page numbers (printed numbers are one lower)."
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8871DDA",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)^DRV8871",
+ "library": "drv8871.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+   "revision": "SLVSCY9B Rev. B (July 2016)",
+   "retrieved": "2026-11-17",
+   "sha256": "09de551aa0c6d090fd14b000634cfd894d782a050eed13110fe2eb10f1b548bf"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.1,
+   "cond": "DDA package",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 53.1,
+   "cond": "RthetaJC(top); RthetaJC(bot) = 2.7",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.1,
+   "cond": "RthetaJB, DDA (HSOP) 8 pin, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "supply_V": {
+   "min": 6.5,
+   "max": 45,
+   "cond": "VM operating voltage (abs max 50 V)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "VM operating supply current, VM = 12 V (excludes motor current)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 3.5,
+   "cond": "Output current (100% duty cycle) absolute max; peak up to 3.6 A in features; OCP trip 3.7/4.5/6.4 A min/typ/max",
+   "src": "ds",
+   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 307.0,
+   "max": 360.0,
+   "cond": "VM = 24 V, I = 1 A, fPWM = 25 kHz (first RDS(ON) row, high-side)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 258.0,
+   "max": 320.0,
+   "cond": "VM = 24 V, I = 1 A, fPWM = 25 kHz (second RDS(ON) row, low-side)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 3.5,
+   "cond": "Output current (100% duty cycle)",
+   "src": "ds",
+   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "I_supply_max_A is the output current rating, since motor current is load-defined; the driver's own supply current is the 3 mA typ / 10 mA max row. The row labels high/low for the two RDS(ON) lines were inferred from their order (text extraction dropped the labels)."
+ ]
+}

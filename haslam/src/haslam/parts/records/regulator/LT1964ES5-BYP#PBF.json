@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1964ES5-BYP#PBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "LT1964ES5-BYP: 200 mA micropower low-noise negative low-dropout regulator, adjustable output, input to -20 V, 30 uA quiescent current, SOT-23-5 (S5).",
+ "family": "LT1964",
+ "variants": [
+  {
+   "mpn": "LT1964ES5-SD#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT1964ES5-BYP#PBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "LT1964ES5-5#PBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73aa36aedc0b435f8b3cf382bbbb2435.pdf?productCode=C461512",
+   "revision": "1964fb",
+   "retrieved": "2026-12-23",
+   "sha256": "59b030ab3c07c90ba76efdbbe1b5121a694dd89308ca7d2f55837cfb5784b773",
+   "note": "copy of the maker's sheet kept by LCSC under C461512"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "magnitude, IN pin",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.35,
+   "cond": "VIN -6 V, output at ground; 220 mA min at 1.5 V across it",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, E and I grade",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "min": 125.0,
+   "max": 250.0,
+   "cond": "depending on the board",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "at the 1 uF minimum",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 2.8,
+   "max": 20.0,
+   "cond": "magnitude, range of the output tests",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.22,
+   "max": 20.0,
+   "cond": "magnitude, adjustable range",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.184,
+   "typ": 1.22,
+   "max": 1.256,
+   "cond": "ADJ pin, magnitude, over temperature, 1 to 200 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.05814,
+   "max": 0.6977,
+   "cond": "at an output of -1.22 V, VIN -2.8 to -20 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/12 mV; times 1/17.2"
+  },
+  "load_regulation_mV_A": {
+   "typ": 10.05,
+   "max": 75.38,
+   "cond": "at an output of -1.22 V, 1 to 200 mA; max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/15 mV; times 1/.199"
+  },
+  "adjust_current_uA": {
+   "typ": 0.03,
+   "max": 0.1,
+   "cond": "ADJ",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 340.0,
+   "max": 490.0,
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 70.0,
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 46.0,
+   "typ": 54.0,
+   "cond": "200 mA, 1.5 V across the regulator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     100.0
+    ],
+    [
+     0.01,
+     150.0
+    ],
+    [
+     0.1,
+     260.0
+    ],
+    [
+     0.2,
+     340.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     190.0
+    ],
+    [
+     0.01,
+     250.0
+    ],
+    [
+     0.1,
+     390.0
+    ],
+    [
+     0.2,
+     490.0
+    ]
+   ],
+   "cond": "typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.001,
+     85.0
+    ],
+    [
+     0.01,
+     300.0
+    ],
+    [
+     0.1,
+     1300.0
+    ],
+    [
+     0.2,
+     2500.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     70.0
+    ],
+    [
+     0.001,
+     180.0
+    ],
+    [
+     0.01,
+     600.0
+    ],
+    [
+     0.1,
+     3000.0
+    ],
+    [
+     0.2,
+     6000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = -1.22 V*(1 + R2/R1) - 30 nA*R2, R1 from ADJ to ground, R2 from OUT to ADJ, R1 at most 250 kohm",
+   "loc": "adjustable operation",
+   "check": "R1 100 kohm, R2 170 kohm: -3.3 V (computed)"
+  }
+ },
+ "notes": [
+  "SHDN of the -SD and -5 versions works with either sign: on above 2.1 V or below -2.8 V, off within 0.25 V of ground. The -BYP version is always on."
+ ],
+ "package": {
+  "name": "SOT-23-5 (S5)",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "BYP",
+   "4": "ADJ",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L78L05ABUTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "L78L05ABUTR: 100 mA bipolar regulator, 5 V fixed output, 30 V input, 2 V dropout, SOT-89.",
+ "family": "L78L",
+ "variants": [
+  {
+   "mpn": "L78L05ABUTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L78L05ACUTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/542403d38de8bfa25e6ac056e234ab43.pdf?productCode=C915681",
+   "revision": "DocID2145 Rev 26",
+   "retrieved": "2026-12-23",
+   "sha256": "43922ae159face7e5a032482656a8a0a7c9730e8cba9db4bc2262ac7e632b0b1",
+   "note": "copy of the maker's sheet kept by LCSC under C915681"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 30.0,
+   "cond": "absolute maximum; the sheet recommends no range and tests the 5 V part from 7 to 20 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "output current in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "TJ 25 C; 4.75 to 5.25 V over temperature",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 11.81,
+   "cond": "VIN 7.3 to 20 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //150 mV; times 1/12.7"
+  },
+  "load_regulation_mV_A": {
+   "max": 606.1,
+   "cond": "1 to 100 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //60 mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "max": 6000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "max": 55.0,
+   "cond": "SOT-89 with 6 cm2 of copper",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "max": 15.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 0.1,
+   "cond": "test circuit value; the sheet states no lower limit",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 41.0,
+   "typ": 49.0,
+   "cond": "VIN 8 to 18 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "the current is the general test current of the table",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.04,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

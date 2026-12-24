@@ -1,0 +1,206 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1824S-1802E/DB",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MCP1824S-1802E: 300 mA CMOS low-dropout regulator, 200 mV dropout, 1.8 V fixed output, 2.1-6 V input, 120 uA quiescent current, SOT-223-3.",
+ "family": "MCP1824",
+ "variants": [
+  {
+   "mpn": "MCP1824S-0802E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1824S-1202E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1824S-1802E/DB",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP1824S-2502E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1824S-3002E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1824S-3302E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1824S-5002E/DB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a33f846f858c4aa2a767ba102daa1eeb.pdf?productCode=C83261",
+   "revision": "DS22070A",
+   "retrieved": "2026-12-23",
+   "sha256": "dda3986a6bed8be8a52725c72ff9e4076190d030413bf140775dba784b22a9f1",
+   "note": "copy of the maker's sheet kept by LCSC under C83261"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.1,
+   "max": 6.0,
+   "cond": "input operating voltage; at least the output maximum plus the dropout maximum",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "VIN 2.1 to 6 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 220.0,
+   "cond": "no load, max over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.72,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.0,
+   "cond": "SOT-223-3, 4-layer board",
+   "src": "ds",
+   "loc": "p. 10 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223-3",
+   "src": "ds",
+   "loc": "p. 10 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.755,
+   "typ": 1.8,
+   "max": 1.845,
+   "cond": "TJ -40 to 125 C; 0.5 % typical",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2.5%,+2.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.9,
+   "max": 3.06,
+   "cond": "VIN from its minimum to 6 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.17 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 30.1,
+   "max": 60.2,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/1.0 %; times 10*V/.299"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 320.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "10 mA, no input capacitor",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "Package suffix: DB SOT-223-3."
+ ],
+ "package": {
+  "name": "SOT-223-3",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the peak current into a short, short_circuit_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

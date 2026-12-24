@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP73871",
+ "manufacturer": "Microchip Technology",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)^MCP73871",
+ "library": "mcp73871.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73871-Data-Sheet-20002090E.pdf",
+   "revision": "DS20002090E (2019)",
+   "retrieved": "2026-11-17",
+   "sha256": "888392c26ec69f05fba65fd9456d2bb4ffff3bfe144f9ccab99b78fb6e9ddc40"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating temperature range TJ -40 to +125 C (absolute max junction 'Internally Limited')",
+   "src": "ds",
+   "loc": "p. 9, Temperature Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "20LD-QFN 4x4, 4-layer JC51-7 standard board",
+   "src": "ds",
+   "loc": "p. 9, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "max": 6,
+   "cond": "Supply voltage operating max (absolute max VIN 7.0 V)",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  },
+  "vout_V": {
+   "min": 4.08,
+   "typ": 4.1,
+   "max": 4.121,
+   "cond": "Regulated charge voltage, VDD = VREG(typ)+1 V, IOUT = 10 mA (version-dependent; other versions regulate to higher voltages)",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "AC-adapter fast charge current IREG with PROG1 = 1 kohm",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3750.0,
+   "cond": "Supply current ISS while charging (charge complete: 260 uA typ, 350 uA max)",
+   "src": "ds",
+   "loc": "p. 5, DC Characteristics"
+  }
+ },
+ "notes": [
+  "Input current limit with AC adapter (SEL high): 1500/1650/1800 mA min/typ/max (page 6). A linear charger with load-sharing, so power dissipation is (VIN-VBAT)*I; no switching frequency."
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TP4056-42-ESOP8",
+ "manufacturer": "NanJing Top Power ASIC Corp.",
+ "class": "charger",
+ "status": "board record",
+ "match": "(?i)^TP4056",
+ "library": "tp4056.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211231001_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-EMSOP8_C21417.pdf",
+   "revision": "not stated on the pages read (a web-search listing of another copy gives REV_2.4)",
+   "retrieved": "2026-11-17",
+   "sha256": "cdafa22618e7221fa93b8d432237cafb246a515606eef2672f50230d5ae205ce"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 145,
+   "cond": "Maximum junction temperature (absolute maximum); thermal regulation limits die to TLIM = 145 C typ",
+   "src": "ds",
+   "loc": "p. 1, Absolute Maximum Ratings"
+  },
+  "vin_max_V": {
+   "min": 4.0,
+   "typ": 5,
+   "max": 8.0,
+   "cond": "Input supply voltage VCC, full operating temperature range; absolute maximum -0.3 to 8 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 4.137,
+   "typ": 4.2,
+   "max": 4.263,
+   "cond": "Regulated output (float) voltage, 0 C <= TA <= 85 C, IBAT=40 mA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "BAT pin current, constant-current mode, RPROG=1.2 kohm, VBAT=4.0 V (programmable up to 1000 mA)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 150.0,
+   "max": 500.0,
+   "cond": "Input supply current, charge mode, RPROG=1.2 kohm (standby/charge terminated: typ 55 uA, max 100 uA)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Linear charger, so dissipation is (VCC - VBAT) x IBAT; no thermal resistance stated in the pages read (3-page document). Dropout not specified."
+ ]
+}

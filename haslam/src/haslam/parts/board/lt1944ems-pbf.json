@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1944EMS",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LT1944(EMS|#|$)",
+ "library": "lt1944ems-pbf.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://nonprod.docs.rs-online.com/0cbb/0900766b810ed99e.pdf",
+   "revision": "1944f",
+   "retrieved": "2026-11-17",
+   "sha256": "cc2c35454810034744c003ef599a1be61167cb3391efbbf0f868b004ae3af0dc"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "junction temperature; TJMAX = 125 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  },
+  "theta_ja_K_W": {
+   "typ": 160,
+   "cond": "MS10 package",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  },
+  "vin_max_V": {
+   "max": 15,
+   "cond": "VIN abs max 15 V; input voltage range 1.2 V to 15 V (page 1)",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  },
+  "vout_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "adjustable output: FB comparator trip point, full operating temperature range",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.25,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "this is the SWITCH CURRENT LIMIT per converter, not output current (two converters in the package)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "quiescent current, each switcher, not switching; < 1 uA with VSHDN = 0 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 36,
+   "cond": "SW1, SW2 voltage",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Package"
+  }
+ },
+ "notes": [
+  "Dual boost with internal NPN switches, current-limited constant off-time control (off-time 400 ns with VFB > 1 V, 1.5 us with VFB < 0.6 V, page 2): no fixed switching frequency, so f_sw_Hz is omitted. Switch saturation is given as VCESAT 250/350 mV typ/max at ISW = 300 mA (page 2), not as a resistance, so R_on is omitted. No high-side switch (external Schottky). Output up to 34 V (page 1). Efficiency graphed only (page 1 '5V Output Efficiency'; Typical Performance Characteristics). Application: inductor 4.7 uH best for output voltages below 7 V; 10 uH acceptable for 2 V -> 20 V LCD bias (page 5, Table 1 recommended inductors 4.7-10 uH); input capacitor 4.7 uF ceramic sufficient for most applications (page 6); Schottky MBR0520 (MBR0530/MBR0540 for higher Vout) rated >= 0.35 A (page 6). Page-1 typical application: 4.7 uH + 10 uF for 5 V/80 mA, 10 uH + 1 uF for 30 V/8 mA, 4.7 uF input. PDF from an RS Components copy of Linear's document (analog.com not reachable from this host)."
+ ]
+}

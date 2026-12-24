@@ -1,0 +1,758 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ETA1611S2G",
+ "manufacturer": "ETA Solutions",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ETA1611: 2.7-6 V input asynchronous (external Schottky) current-mode boost with an integrated 22 V (25 V abs max) 0.1 ohm N-FET, 0.8/1/1.2 MHz fixed, 0.194/0.200/0.206 V feedback (LED-current or divider regulation), 2.8 A typ switch current limit, 90 % maximum duty, PWM dimming through EN, 25 V SW over-voltage shutdown. SOT23-6 (SW, GND, FB, EN, IN, NC).",
+ "family": "ETA1611 (ETA Solutions; one ordering code)",
+ "variants": [
+  {
+   "mpn": "ETA1611S2G",
+   "note": "SOT23-6, 3000 per reel, top mark GVYW"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e0ec50609e0868ddd2ed6723265c0ef5.pdf?productCode=C22362740",
+   "revision": "ETA1611 data sheet, no revision or date printed (7 pages; PDF created 2020-11-16)",
+   "retrieved": "2026-12-18",
+   "sha256": "252a771deeba938c0cd5d971a2932013b49350babbdb53c121073e985e727456",
+   "note": "LCSC mirror linked from the C22362740 listing via https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2403151643_etasolution-ETA1611S2G_C22362740.pdf (HTML redirect, sha256 ac1c6f9e926520867b96ec217681f8f74a412cc3e02f730d1a3e7ad9322897ac). etasolution.com was not tried."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C22362740",
+   "revision": "JLCPCB assembly parts library search \"ETA1\" page 1 (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "494ccc3634583f4d99134da6f3346f0becbc8f21811ef8377e941058415ab6be",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 (D 2.82-3.02 x body 1.50-1.70 mm, lead span 2.65-2.95 mm, A 1.05-1.25 mm, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.92,
+   1.25
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "NC (leave floating)"
+  },
+  "src": "ds",
+  "loc": "body_mm = [body width mid, D mid, A max] from the p. 7 table (which labels the body width E and the lead span E1); pins from the p. 2 pin configuration and p. 3 pin description. No recommended land pattern is published (lands_mm omitted)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 6,
+   "cond": "input voltage range; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 25,
+   "cond": "SW voltage",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "pin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "all other pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "switch_rating_V": {
+   "typ": 22,
+   "cond": "integrated power MOSFET rating (\"22V power MOSFET\", \"22V/2.8A switch FET\")",
+   "src": "ds",
+   "loc": "Description p. 1; Functional Descriptions p. 4",
+   "method": "text"
+  },
+  "ovp_sw_V": {
+   "typ": 25,
+   "cond": "open-circuit protection: SW above VOVP (25 V) with FB below half regulation for 8 cycles latches off until EN is toggled; title and features say \"22V OVP\"",
+   "src": "ds",
+   "loc": "Output Open Circuit Protection p. 4",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.32,
+   "max": 2.6,
+   "cond": "input UVLO rising; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 140,
+   "cond": "VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "reference_V": {
+   "min": 0.194,
+   "typ": 0.2,
+   "max": 0.206,
+   "cond": "FB feedback voltage, VIN = VEN = 3.6 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "fb_input_nA": {
+   "max": 50,
+   "cond": "FB input current; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 250,
+   "cond": "quiescent current at IN, not switching; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "quiescent_switching_uA": {
+   "typ": 1800,
+   "cond": "quiescent current at IN, switching at IOUT 0; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "shutdown_uA": {
+   "typ": 0,
+   "max": 5,
+   "cond": "at IN, VEN = GND; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "clock_kHz": {
+   "min": 800,
+   "typ": 1000,
+   "max": 1200,
+   "cond": "switching frequency, VIN < 4.3 V; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "duty_max_pct": {
+   "typ": 90,
+   "cond": "maximum duty cycle; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100,
+   "cond": "NMOS switch on resistance, ISW 100 mA; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "current_limit_A": {
+   "typ": 2.8,
+   "cond": "NMOS switch current limit; VIN 3.6 V; typ at TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2",
+   "type": "peak",
+   "note": "switch (peak) current limit; typical only"
+  },
+  "sw_leakage_uA": {
+   "max": 10,
+   "cond": "VSW 0 or 20 V, VEN = GND",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "EN input low",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN input high",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "en_shutdown_delay_ms": {
+   "typ": 2.5,
+   "cond": "EN low for more than 2.5 ms enters shutdown (shorter lows are PWM dimming)",
+   "src": "ds",
+   "loc": "Shutdown p. 4",
+   "method": "text"
+  },
+  "pwm_dimming_kHz": {
+   "min": 25,
+   "max": 100,
+   "cond": "recommended PWM dimming frequency on EN",
+   "src": "ds",
+   "loc": "PWM Dimming Control p. 5",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "thermal shutdown, rising, hysteresis 10 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10,
+   "cond": "thermal shutdown hysteresis",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "junction temperature range, recommended operating conditions",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "ambient temperature range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 134,
+   "cond": "SOT23-6; board not stated",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "theta_jc_K_W": {
+   "typ": 50,
+   "cond": "SOT23-6; board not stated",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "inductor_uH": {
+   "min": 4.7,
+   "typ": 10,
+   "max": 10,
+   "cond": "4.7 uH to 10 uH recommended; 10 uH optimizes efficiency; Sunlord SWRH3D16S 4.7-10 uH, Isat > 2.5 A",
+   "src": "ds",
+   "loc": "Inductor Selection p. 6; Typical Application p. 1",
+   "method": "text"
+  },
+  "cin_uF": {
+   "min": 4.7,
+   "cond": "bypass IN with 4.7 uF or larger ceramic (typical application 10 uF)",
+   "src": "ds",
+   "loc": "Pin Description IN p. 3",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 10,
+   "max": 22,
+   "cond": "output capacitor range",
+   "src": "ds",
+   "loc": "Input and Output Capacitor Selection p. 6",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_3V6_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.005,
+     70.7
+    ],
+    [
+     0.01,
+     80.17
+    ],
+    [
+     0.05,
+     90.18
+    ],
+    [
+     0.06,
+     90.75
+    ],
+    [
+     0.08,
+     91.56
+    ],
+    [
+     0.09,
+     91.71
+    ],
+    [
+     0.1,
+     91.88
+    ],
+    [
+     0.2,
+     92.18
+    ],
+    [
+     0.3,
+     91.89
+    ],
+    [
+     0.4,
+     91.5
+    ],
+    [
+     0.5,
+     91.06
+    ],
+    [
+     0.6,
+     90.58
+    ],
+    [
+     0.7,
+     90.05
+    ],
+    [
+     0.8,
+     89.56
+    ],
+    [
+     1.0,
+     88.41
+    ],
+    [
+     1.2,
+     87.16
+    ],
+    [
+     1.4,
+     85.73
+    ],
+    [
+     1.5,
+     84.89
+    ],
+    [
+     1.6,
+     84.0
+    ],
+    [
+     1.8,
+     83.2
+    ],
+    [
+     2.0,
+     82.84
+    ]
+   ],
+   "cond": "VIN 3.6 V, VOUT 5 V, TA 25 C; inductor, diode and capacitors not stated (application section recommends 10 uH, Sunlord SWRH3D16S)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 ETA1611 5V output efficiency (purple trace, legend Vin=3.6V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x 0.001-10 A, linear y 0-1 as 0-100 %); the plotted curve has only these vertices (x rounded to the evident load steps); about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_3V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.005,
+     71.76
+    ],
+    [
+     0.01,
+     80.76
+    ],
+    [
+     0.05,
+     90.31
+    ],
+    [
+     0.06,
+     90.72
+    ],
+    [
+     0.08,
+     90.84
+    ],
+    [
+     0.09,
+     91.37
+    ],
+    [
+     0.1,
+     91.55
+    ],
+    [
+     0.2,
+     91.45
+    ],
+    [
+     0.3,
+     90.78
+    ],
+    [
+     0.4,
+     90.07
+    ],
+    [
+     0.5,
+     89.28
+    ],
+    [
+     0.6,
+     88.42
+    ],
+    [
+     0.7,
+     87.43
+    ],
+    [
+     0.8,
+     86.46
+    ],
+    [
+     1.0,
+     84.08
+    ],
+    [
+     1.1,
+     82.57
+    ],
+    [
+     1.2,
+     81.36
+    ],
+    [
+     1.4,
+     80.67
+    ],
+    [
+     1.6,
+     80.25
+    ],
+    [
+     1.8,
+     79.85
+    ],
+    [
+     2.0,
+     79.5
+    ]
+   ],
+   "cond": "VIN 3.0 V, VOUT 5 V, TA 25 C; inductor, diode and capacitors not stated (application section recommends 10 uH, Sunlord SWRH3D16S)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 ETA1611 5V output efficiency (teal trace, legend Vin=3.0V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x 0.001-10 A, linear y 0-1 as 0-100 %); the plotted curve has only these vertices (x rounded to the evident load steps); about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_4V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.005,
+     72.8
+    ],
+    [
+     0.01,
+     80.71
+    ],
+    [
+     0.05,
+     89.84
+    ],
+    [
+     0.06,
+     90.53
+    ],
+    [
+     0.08,
+     91.33
+    ],
+    [
+     0.09,
+     91.02
+    ],
+    [
+     0.1,
+     91.75
+    ],
+    [
+     0.2,
+     92.33
+    ],
+    [
+     0.3,
+     92.1
+    ],
+    [
+     0.4,
+     91.91
+    ],
+    [
+     0.5,
+     91.6
+    ],
+    [
+     0.6,
+     91.29
+    ],
+    [
+     0.7,
+     90.9
+    ],
+    [
+     0.8,
+     90.56
+    ],
+    [
+     1.0,
+     89.76
+    ],
+    [
+     1.1,
+     89.37
+    ],
+    [
+     1.2,
+     88.95
+    ],
+    [
+     1.4,
+     88.04
+    ],
+    [
+     1.6,
+     87.07
+    ],
+    [
+     1.8,
+     86.02
+    ],
+    [
+     2.0,
+     84.79
+    ]
+   ],
+   "cond": "VIN 4.0 V, VOUT 5 V, TA 25 C; inductor, diode and capacitors not stated (application section recommends 10 uH, Sunlord SWRH3D16S)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 ETA1611 5V output efficiency (orange trace, legend Vin=4.0V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x 0.001-10 A, linear y 0-1 as 0-100 %); the plotted curve has only these vertices (x rounded to the evident load steps); about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_4V2_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.005,
+     77.36
+    ],
+    [
+     0.01,
+     79.13
+    ],
+    [
+     0.05,
+     89.75
+    ],
+    [
+     0.06,
+     90.38
+    ],
+    [
+     0.08,
+     91.3
+    ],
+    [
+     0.09,
+     91.55
+    ],
+    [
+     0.1,
+     91.71
+    ],
+    [
+     0.2,
+     92.38
+    ],
+    [
+     0.3,
+     92.22
+    ],
+    [
+     0.4,
+     92.04
+    ],
+    [
+     0.5,
+     91.8
+    ],
+    [
+     0.6,
+     91.48
+    ],
+    [
+     0.7,
+     91.19
+    ],
+    [
+     0.8,
+     90.87
+    ],
+    [
+     1.0,
+     90.21
+    ],
+    [
+     1.1,
+     89.85
+    ],
+    [
+     1.2,
+     89.49
+    ],
+    [
+     1.4,
+     88.73
+    ],
+    [
+     1.6,
+     87.9
+    ],
+    [
+     1.8,
+     87.02
+    ],
+    [
+     2.0,
+     86.11
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 5 V, TA 25 C; inductor, diode and capacitors not stated (application section recommends 10 uH, Sunlord SWRH3D16S)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 ETA1611 5V output efficiency (light blue trace, legend Vin=4.2V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (log x 0.001-10 A, linear y 0-1 as 0-100 %); the plotted curve has only these vertices (x rounded to the evident load steps); about +/-0.1 % of full scale"
+  },
+  "clock_vs_vin": {
+   "x": "input_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     3.2,
+     1043
+    ],
+    [
+     3.4,
+     1039
+    ],
+    [
+     3.6,
+     1042
+    ],
+    [
+     3.8,
+     1040
+    ],
+    [
+     4.0,
+     1040
+    ],
+    [
+     4.2,
+     1080
+    ],
+    [
+     4.5,
+     1110
+    ],
+    [
+     5.0,
+     1170
+    ],
+    [
+     5.5,
+     1300
+    ]
+   ],
+   "cond": "TA 25 C; load and output not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Switch Frequency VS. Supply Voltage (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve mapped through the vector grid lines (linear x, 3.2 V at the first tick and 0.5 V per tick; linear y 0-1600 kHz); about +/-3 kHz; x rounded to the evident 0.1-0.5 V steps"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed (0.8-1.2 MHz for VIN < 4.3 V); rises above 4.3 V input to about 1.3 MHz at 5.5 V (curve); no RT pin",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 2; Functional Descriptions p. 4; curves.clock_vs_vin",
+   "check": "Curve: 1043 kHz at 3.2 V, inside 0.8-1.2 MHz; 1300 kHz at 5.5 V is outside the VIN < 4.3 V table range. Maximum duty 90 % limits VOUT <= VIN/(1 - 0.9) = 27 V at 2.7 V ideal, so the 22 V switch rating binds first (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(R1 + R2)/R2, V_FB 0.2 V (Eq. 1.1); LED mode I_LED = V_FB/R_SET (Eq. 1.2); PWM on EN scales V_FB = Duty*200 mV (Eq. 1.3); V_OUT + 0.2 V <= V_OVP,min",
+   "src": "ds",
+   "loc": "Output Voltage Setting, LED Driving Current Setting, PWM Dimming Control p. 5",
+   "check": "5 V output with R2 = 10 kohm needs R1 = 240 kohm (computed: 0.2*(250/10) = 5.0 V); 20 mA LED string needs R_SET = 10 ohm. The p. 3 FB-vs-duty curve reaches 200 mV at 100 % duty (consistent with Eq. 1.3)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not published."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE or other model in the datasheet or on the LCSC listing; etasolution.com not checked."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "No recommended land pattern (package outline only, p. 7)."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Switch current limit 2.8 A typical only."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Not described."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no error-amplifier or slope-compensation values."
+  },
+  {
+   "key": "efficiency_vs_load_12V",
+   "reason": "The p. 3 \"12V output efficiency\" chart (VIN 3.6/4/5 V, 5-500 mA) is a raster image; not digitized."
+  }
+ ],
+ "notes": [
+  "Topology: asynchronous boost (external Schottky), peak current mode with slope compensation; FB regulates 0.2 V, so a divider R1/R2 = VOUT/0.2 - 1 is large (24 for 5 V) and the FB node is high impedance.",
+  "Pinout SW, GND, FB, EN, IN, NC matches MT3608 and SX1308 in this library (same SOT23-6 pins) but the part is not data-identical: VFB 0.2 V (MT3608/SX1308 0.6 V, so the divider must change), 22 V switch, 2.8 A typ limit, 1 MHz.",
+  "The title says \"22V OVP protection\" while the text gives a 25 V SW threshold (VOVP) and the abs max SW is 25 V; the OVP only latches off when FB is also below half regulation for 8 cycles (open LED string), so it does not clamp a divider-regulated output.",
+  "Efficiency, 5 V out: peak 92.2-92.4 % near 0.2 A; at 2 A 79.5 % (3 V in) to 86.1 % (4.2 V in). The 2 A points need an average inductor (switch peak or more) current of 4.19 A at 3 V, 3.35 A at 3.6 V and 2.77 A at 4.2 V in (computed: IOUT*VOUT/(eta*VIN)), at or above the 2.8 A typical switch limit before ripple: the efficiency curve and the current-limit row disagree; not resolved from the data sheet.",
+  "Conduction loss in the switch: I_L^2*D*0.1 ohm typ (no max). Quiescent current switching at no load is 1.8 mA."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C22362740",
+   "library": "extended",
+   "count": 6875,
+   "url": "https://jlcpcb.com/partdetail/C22362740",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

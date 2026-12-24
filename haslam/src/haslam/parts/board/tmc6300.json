@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC6300-LA",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)^TMC6300",
+ "library": "tmc6300.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://shop.mev-elektronik.com/wp-content/uploads/TMC6300_datasheet.pdf",
+   "revision": "Rev. 1.01 / 2019-NOV-06 (distributor copy; ADI hosts Rev 1.08)",
+   "retrieved": "2026-11-17",
+   "sha256": "1ed2e10b12131a311a023b118bdbf159bc2840d9f5a4560db9d8a9e6baa7c793"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction temperature absolute max (operating -40..125 C)",
+   "src": "ds",
+   "loc": "p. 12, 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "Dual signal and two internal power layer board",
+   "src": "ds",
+   "loc": "p. 15, Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7,
+   "cond": "Junction to heat slug of package",
+   "src": "ds",
+   "loc": "p. 15, Thermal characteristics"
+  },
+  "supply_V": {
+   "min": 2,
+   "max": 11,
+   "cond": "VS operating range (abs max 13.2 V bridge supply)",
+   "src": "ds",
+   "loc": "p. 12, Operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "IVS total supply current, operating, 35 kHz chopper, no load, VVS = 8 V, VVIO = 3.3 V",
+   "src": "ds",
+   "loc": "p. 13, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.4,
+   "cond": "Sum of output current (VS supply pin current) operating limit; abs max 2.8 A",
+   "src": "ds",
+   "loc": "p. 12, Operating conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 170.0,
+   "max": 250.0,
+   "cond": "RONH, measured at 100 mA, 25 C, VVS >= 3.2 V",
+   "src": "ds",
+   "loc": "p. 13, DC characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 250.0,
+   "cond": "RONL, measured at 100 mA, 25 C, VVS >= 3.2 V",
+   "src": "ds",
+   "loc": "p. 13, DC characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 13.2,
+   "cond": "Supply and bridge voltage max",
+   "src": "ds",
+   "loc": "p. 12, 6 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Three-phase half-bridge driver with integrated MOSFETs. Rev 1.01 copy used; later revisions may differ."
+ ]
+}

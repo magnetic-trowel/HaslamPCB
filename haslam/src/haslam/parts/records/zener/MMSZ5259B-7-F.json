@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5259B-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5259B-7-F: 39 V 5 % 500 mW Zener diode, SOD123, at most 80 ohm at 3.2 mA.",
+ "family": "MMSZ52xx series of Diodes Incorporated",
+ "variants": [
+  {
+   "mpn": "MMSZ5259B-7-F",
+   "note": "this record; the series is one record per voltage"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9fcdbb98526725f0b0a14ceb5eec7814.pdf?productCode=C85181",
+   "revision": "DS18010 Rev. 28 - 2, October 2017",
+   "retrieved": "2026-12-23",
+   "sha256": "7c7ac7a58521db27991b0d8dbd84d04d00fc84bc85af85bed1c8d31b20ebd200",
+   "note": "copy of the maker's sheet kept by LCSC under C85181"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 37.05,
+   "typ": 39.0,
+   "max": 40.95,
+   "cond": "3.2 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 3.2,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 80.0,
+   "cond": "3.2 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 800.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 30.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "lead at 75 C; 0.37 W at 25 C ambient",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 338.0,
+   "cond": "sheet note 5 board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  }
+ },
+ "package": {
+  "name": "SOD123 (Diodes Incorporated)",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.575,
+    0,
+    0.9,
+    0.95
+   ],
+   [
+    2,
+    1.575,
+    0,
+    0.9,
+    0.95
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 suggested pad layout: X 0.900, X1 4.050, Y 0.950 mm; body maxima"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "no value for this voltage in the sheet"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the capacitance figure does not reach or cannot be read at this voltage"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents only for this part; its impedance figure does not reach or cannot be read at this voltage"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "needs the typical impedance over current"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the capacitance figure does not reach or cannot be read at this voltage"
+  },
+  {
+   "key": "spice_model",
+   "reason": "none was looked for: the maker closes its document folder to scripts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

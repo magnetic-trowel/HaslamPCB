@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP0502BAHTG",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SP0502BAHTG: two-line 30 pF common-anode TVS diode array; stand-off 5.5 V, clamps at 12 V typical at 5.33 A (MIL-STD-883 method 3015 human body model), 30 pF.",
+ "family": "Littelfuse SP05 series",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8ee1ef8f0a14440f880ad03ad394bc8e.pdf?productCode=C7074",
+   "revision": "SP05 series, revised 08/12/15",
+   "retrieved": "2026-12-23",
+   "sha256": "88bbb54aed8efd5d82b2a7dbc11a610ebaa413bcb775a6dc9a36f3735858c589"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (Littelfuse)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.145,
+    -0.95,
+    0.78,
+    0.78
+   ],
+   [
+    2,
+    -1.145,
+    0.95,
+    0.78,
+    0.78
+   ],
+   [
+    3,
+    1.145,
+    0,
+    0.78,
+    0.78
+   ]
+  ],
+  "loc": "p. 5 \"Recommended pad layout\": pads 0.78 x 0.78 mm, 0.95 mm to the centre line, rows 2.29 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "at 1 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 8.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.4,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "10 mA; the sheet prints it negative",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 30.0,
+   "cond": "2.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.4,
+   "cond": "reverse conduction",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 1.0,
+   "cond": "forward conduction",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "package dissipation",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 12.0,
+   "cond": "MIL-STD-883 method 3015 human body model, 8 kV: 5.33 A peak through its 1.5 kohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.33,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.25
+    ],
+    [
+     5.33,
+     12.0
+    ]
+   ],
+   "cond": "MIL-STD-883 method 3015 human body model, 8 kV: 5.33 A peak through its 1.5 kohm, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     0.8
+    ],
+    [
+     5.33,
+     8.0
+    ]
+   ],
+   "cond": "MIL-STD-883 method 3015 human body model, 8 kV: 5.33 A peak through its 1.5 kohm, typical; the first point is the forward voltage at 10 mA, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     49.8
+    ],
+    [
+     0.25,
+     45.5
+    ],
+    [
+     0.5,
+     42.5
+    ],
+    [
+     1.0,
+     38.1
+    ],
+    [
+     1.5,
+     35.0
+    ],
+    [
+     2.0,
+     32.6
+    ],
+    [
+     3.0,
+     29.6
+    ],
+    [
+     4.0,
+     27.2
+    ],
+    [
+     5.0,
+     25.1
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The clamping voltages are given for 8 kV of the MIL-STD-883 method 3015 human body model without a current. The 5.33 A here is 8 kV over the 1.5 kohm of that model."
+ ]
+}

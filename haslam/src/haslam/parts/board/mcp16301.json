@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP16301",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MCP16301(?![0-9H])",
+ "library": "mcp16301.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005004D.pdf",
+   "revision": "DS20005004D (2011-2015)",
+   "retrieved": "2026-11-17",
+   "sha256": "47e492312d19381e8729a4c39c4ad9e981fd7b60c3ef32c22afc5803a1cf0cc8"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating Junction Temperature Range -40 to +125 C steady state; maximum junction temperature +150 C transient; abs max lists operating junction -40 to +150 C (page 3)",
+   "src": "ds",
+   "loc": "p. 4, Temperature Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.5,
+   "cond": "Thermal Resistance, 6L-SOT-23, EIA/JESD51-3 Standard",
+   "src": "ds",
+   "loc": "p. 4, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "min": 4,
+   "max": 30,
+   "cond": "Input Voltage MCP16301 4 to 30 V (Note 1); MCP16301H 4.7 to 36 V; abs max VIN, SW -0.5 to 40 V",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.6,
+   "cond": "Maximum Output Current (Note 1); NMOS switch current limit 1.3 A typ",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 7500.0,
+   "cond": "Quiescent Current, VBOOST = 3.3V, Note 3",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "clock_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "Switching Frequency fSW, IOUT = 200 mA",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 460.0,
+   "cond": "NMOS (high-side) Switch On Resistance RDS(ON), VBOOST - VSW = 3.3V",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "VIN, SW -0.5V to 40V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Non-synchronous buck: integrated high-side NMOS only, external freewheeling Schottky (0.5-1 A, Table 5-4, page 19) and boost diode (1N4148). Adjustable VOUT 2.0-15 V, VFB 0.800 V typ (0.784-0.816, page 3). NMOS switch current limit IN(MAX) 1.3 A typ (page 3). Application: Table 5-1 recommended inductor by VOUT: 2.0V 10 uH, 3.3V 15 uH, 5.0V 22 uH, 12V 56 uH, 15V 68 uH (page 17); Table 5-2 CIN min 2.2 uF, COUT min 20 uF (page 18); EC test circuit L = 15 uH, COUT = CIN = 2 x 10 uF X7R. Efficiency graphed only (Figures 2-1 to 2-5)."
+ ]
+}

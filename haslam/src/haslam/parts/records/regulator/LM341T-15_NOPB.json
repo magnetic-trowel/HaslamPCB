@@ -1,0 +1,171 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM341T-15/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM341T-15: 500 mA bipolar regulator, 15 V fixed output, 35 V input, TO-220-3 (NDE).",
+ "family": "LM341, LM78M05",
+ "variants": [
+  {
+   "mpn": "LM78M05CDTX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM78M05CT/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM341T-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM341T-15/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm78m.pdf",
+   "revision": "SNVS090G - MAY 2004 - REVISED JUNE 2020",
+   "retrieved": "2026-12-23",
+   "sha256": "168b4c283d057e835daa1e220aef985ea84c536821b403f7459625d6f40a11df"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 35.0,
+   "cond": "recommended operating conditions; at least VOUT + 1.8 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 22.6,
+   "cond": "NDE",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 17.8,
+   "cond": "NDE, case top; 1.3 at the tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vout_V": {
+   "min": 14.25,
+   "typ": 15.0,
+   "max": 15.75,
+   "cond": "5 to 500 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 24.19,
+   "cond": "500 mA, over the input span of the table, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //300 mV; times 1/12.4"
+  },
+  "load_regulation_mV_A": {
+   "max": 606.1,
+   "cond": "5 to 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //300 mV; times 1/.495"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 10000.0,
+   "cond": "500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 69.0,
+   "cond": "500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "The sheet asks for 17.6 V at the input to keep the line regulation at 500 mA (p. 6), that is 2.6 V above the output."
+ ],
+ "package": {
+  "name": "TO-220-3 (NDE)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives only the input voltage that keeps the line regulation at 500 mA (see the notes); figure 4 shows about 1.9 V at 500 mA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the table gives none; the figure of the peak output current shows about 1 A at 25 C and 5 to 15 V across the part"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "stable without an output capacitor (p. 12)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "stable without an output capacitor (p. 12)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figure gives the dropout over temperature at 0, 250 and 500 mA; it is a bitmap and was not read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives the quiescent current at one load, and at most 0.5 mA of change from 5 to 500 mA"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

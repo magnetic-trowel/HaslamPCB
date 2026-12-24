@@ -1,0 +1,543 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MBR540-XC-AR",
+ "manufacturer": "Jilin Sino-Microelectronics",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MBR540-XC-AR: 40 V 5 A Schottky rectifier in SMB; VF 0.51 V typ (IF 5 A), IR 50 uA max at 25 C, CJ 402 pF, no SPICE model.",
+ "family": "Jilin Sino-Microelectronics MBR540-D-AR, MBR540-XC-AR, MBR540-XE-AR",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/306d8d6db6e38b68e6798b7b332206a9.pdf?productCode=C272410",
+   "revision": "201806D",
+   "retrieved": "2026-12-23",
+   "sha256": "dd5d7783f12ed3484c0588a6aae2bf5bb9ac6abfb7d1321431330d0dc154e322"
+  }
+ ],
+ "package": {
+  "name": "SMB (Jilin Sino)",
+  "body_mm": [
+   4.5,
+   3.6,
+   2.6
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 5 drawing: D 4.3 to 4.7, E 3.4 to 3.8 (middles), A2 2.60 maximum. The sheet has no land pattern",
+  "note": "Pin numbers assigned here (cathode = 1).",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 5.0,
+   "cond": "average, case at 100 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 120.0,
+   "cond": "8.3 ms half sine",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 40.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 140.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "typ": 0.51,
+   "max": 0.58,
+   "cond": "IF 5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_125C_V": {
+   "typ": 0.46,
+   "max": 0.5,
+   "cond": "IF 5 A, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 50.0,
+   "cond": "VR 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 30000.0,
+   "cond": "VR 40 V, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 402.0,
+   "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 3 CJ vs VR",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 8.46,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 34.6 V, held constant below 1.67 V",
+   "src": "ds",
+   "loc": "p. 3 CJ vs VR",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3796,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 7.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1-5.5 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.02962,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 7.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1-5.5 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2664,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1-5.5 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.04303,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1-5.5 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000127,
+     0.0095
+    ],
+    [
+     0.000427,
+     0.0262
+    ],
+    [
+     0.00113,
+     0.0453
+    ],
+    [
+     0.00286,
+     0.0691
+    ],
+    [
+     0.00756,
+     0.1001
+    ],
+    [
+     0.0163,
+     0.1263
+    ],
+    [
+     0.0338,
+     0.1502
+    ],
+    [
+     0.07,
+     0.1764
+    ],
+    [
+     0.185,
+     0.2145
+    ],
+    [
+     0.469,
+     0.2551
+    ],
+    [
+     0.934,
+     0.292
+    ],
+    [
+     1.65,
+     0.3361
+    ],
+    [
+     2.67,
+     0.3838
+    ],
+    [
+     5.54,
+     0.493
+    ]
+   ],
+   "cond": "Tj 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IF vs VF",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000127,
+     0.0548
+    ],
+    [
+     0.000427,
+     0.0882
+    ],
+    [
+     0.00113,
+     0.1144
+    ],
+    [
+     0.00286,
+     0.143
+    ],
+    [
+     0.00756,
+     0.174
+    ],
+    [
+     0.0163,
+     0.1979
+    ],
+    [
+     0.0338,
+     0.2193
+    ],
+    [
+     0.07,
+     0.2431
+    ],
+    [
+     0.185,
+     0.2765
+    ],
+    [
+     0.469,
+     0.3099
+    ],
+    [
+     0.934,
+     0.3445
+    ],
+    [
+     1.65,
+     0.3814
+    ],
+    [
+     2.67,
+     0.4195
+    ],
+    [
+     5.54,
+     0.514
+    ]
+   ],
+   "cond": "Tj 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IF vs VF",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.000127,
+     0.1406
+    ],
+    [
+     0.000427,
+     0.1716
+    ],
+    [
+     0.00113,
+     0.199
+    ],
+    [
+     0.00286,
+     0.2241
+    ],
+    [
+     0.00756,
+     0.2503
+    ],
+    [
+     0.0163,
+     0.2694
+    ],
+    [
+     0.0338,
+     0.2884
+    ],
+    [
+     0.07,
+     0.3099
+    ],
+    [
+     0.185,
+     0.3385
+    ],
+    [
+     0.469,
+     0.3695
+    ],
+    [
+     0.934,
+     0.3993
+    ],
+    [
+     1.65,
+     0.4267
+    ],
+    [
+     2.67,
+     0.4601
+    ],
+    [
+     5.54,
+     0.536
+    ]
+   ],
+   "cond": "Tj 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IF vs VF",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.03,
+     1.32
+    ],
+    [
+     8.77,
+     1.36
+    ],
+    [
+     13.78,
+     1.73
+    ],
+    [
+     18.79,
+     2.3
+    ],
+    [
+     23.93,
+     2.54
+    ],
+    [
+     28.82,
+     3.28
+    ],
+    [
+     33.83,
+     4.44
+    ],
+    [
+     40.0,
+     6.269
+    ]
+   ],
+   "cond": "Tj 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IR vs VR",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.03,
+     47.8
+    ],
+    [
+     8.77,
+     53.8
+    ],
+    [
+     23.93,
+     93.8
+    ],
+    [
+     28.82,
+     109.0
+    ],
+    [
+     33.83,
+     134.0
+    ],
+    [
+     38.84,
+     164.0
+    ],
+    [
+     40.0,
+     174.3
+    ]
+   ],
+   "cond": "Tj 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IR vs VR",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     6.03,
+     811.0
+    ],
+    [
+     13.78,
+     1040.0
+    ],
+    [
+     18.79,
+     1260.0
+    ],
+    [
+     28.82,
+     1650.0
+    ],
+    [
+     38.84,
+     2270.0
+    ],
+    [
+     40.0,
+     2378.0
+    ]
+   ],
+   "cond": "Tj 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 IR vs VR",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.67,
+     607.0
+    ],
+    [
+     2.19,
+     535.0
+    ],
+    [
+     3.32,
+     436.0
+    ],
+    [
+     4.37,
+     383.0
+    ],
+    [
+     5.38,
+     346.0
+    ],
+    [
+     6.61,
+     312.0
+    ],
+    [
+     8.36,
+     279.0
+    ],
+    [
+     13.18,
+     223.0
+    ],
+    [
+     17.36,
+     194.0
+    ],
+    [
+     22.87,
+     170.0
+    ],
+    [
+     26.25,
+     159.0
+    ],
+    [
+     34.59,
+     139.0
+    ]
+   ],
+   "cond": "Tj 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 CJ vs VR",
+   "uncertainty": "traced from the pixels of a picture, axes from its grid lines; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The figures are pictures: the curves were traced pixel by pixel between the grid lines. The sheet labels all three reverse curves \"Tj=25 C\"; they are taken as 125, 75 and 25 C from the top, the temperatures of the forward figure, and the table limits agree with that order."
+ ]
+}

@@ -10,7 +10,7 @@ only its controller's 3 A capped it). Without a stated load the evaluator now as
     I_out = f(role) x R,   R = min(ratings of the stage's current-carrying parts, as output current)
 
 The ratings (each converted to the output current it allows, haslam.physics.converter, at the typical duty):
-1. the controller's I_out max: the part table (parts.json, the datasheet library), else the switcher table
+1. the controller's I_out max: the part table (haslam.parts.board, the datasheet library), else the switcher table
    (haslam.circuit.structures.SWITCHER_TABLE), else the library's class prior (CLASS_A, an interval);
 2. the inductor's current rating: an "<x> A" in its value, else estimated from its self-heating (inductor_rating);
 3. its external switches' I_D max and its rectifier's I_F max (part table), the rectifier carrying I_L (1 - D);

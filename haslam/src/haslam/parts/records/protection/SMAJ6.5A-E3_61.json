@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMAJ6.5A-E3/61",
+ "manufacturer": "Vishay",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMAJ6.5A-E3/61: 6.5 V 400 W unidirectional TVS diode in SMA; stand-off 6.5 V, clamps at 11.2 V max at 35.7 A (10/1000 us pulse), 1270 pF.",
+ "family": "Vishay SMAJ",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/docs/88390/smaj50a.pdf",
+   "revision": "SMAJ5.0A thru SMAJ188CA, Document Number 88390, 09-Jan-2024",
+   "retrieved": "2026-12-23",
+   "sha256": "b8617e715805bb3293892c4636279eac57c1ef18e8c87a481cec1b802731b72d"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC), Vishay outline",
+  "body_mm": [
+   4.5,
+   2.79,
+   2.29
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.74,
+    0,
+    1.8,
+    1.68
+   ],
+   [
+    2,
+    1.74,
+    0,
+    1.8,
+    1.68
+   ]
+  ],
+  "loc": "p. 5 Mounting pad layout: pad length 1.52 mm MIN, height 1.68 mm MIN, gap 1.88 mm MAX, 5.28 mm REF over both; body maxima",
+  "note": "The layout gives only limits: gap 1.88 mm and 5.28 mm over both give 1.70 mm long pads, centres 3.58 mm apart. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.22,
+   "max": 7.98,
+   "cond": "10 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 500.0,
+   "cond": "6.5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 11.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 35.7,
+   "cond": "rated peak pulse current",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 35.7,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbr_tempco_pct_C": {
+   "max": 0.061,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.3,
+   "cond": "infinite heat sink, 50 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 30.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "ifsm_A": {
+   "max": 40.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 3.5,
+   "cond": "25 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1270.0,
+   "cond": "6.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Fig. 4",
+   "method": "digitized",
+   "uncertainty": "vector path read from the PDF, straight in log-log between the vertices, about 3 %"
+  },
+  "cj_at_V": {
+   "typ": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Fig. 4"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     7.98
+    ],
+    [
+     35.7,
+     11.2
+    ]
+   ],
+   "cond": "maxima: VBR at its test current, VC at the rated peak pulse current (10/1000 us pulse)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Fig. 4 gives each type at its stand-off voltage only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

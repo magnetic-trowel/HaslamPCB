@@ -1,0 +1,208 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UA78M33CKVURG3",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "UA78M33CKVURG3: 500 mA fixed bipolar regulator, 3.3 V fixed output, TO-252-3 (KVU).",
+ "family": "uA78M",
+ "variants": [
+  {
+   "mpn": "UA78M33CDCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M33CKVURG3",
+   "note": "this record"
+  },
+  {
+   "mpn": "UA78M33IKVURG3",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M05CDCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M05IDCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M05CKVURG3",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M05IKVURG3",
+   "note": "own record"
+  },
+  {
+   "mpn": "UA78M12CKVURG3",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ua78m.pdf",
+   "revision": "SLVS059V - JUNE 1976 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-23",
+   "sha256": "d9ce43d89d19ae442abc0664679e495b03dcc96df985163468ac40b741a0e6a9"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "new chip",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "new chip",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 5.3,
+   "max": 30.0,
+   "cond": "recommended operating conditions, new chip",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "5 to 350 mA, VIN 8 to 20 V, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5294,
+   "max": 1.176,
+   "cond": "200 mA, VIN 8 to 25 V, TJ 25 C, new chip; 28 typ, 50 max from 5.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /9/20 mV; times 1/17"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.4,
+   "max": 80.81,
+   "cond": "5 to 500 mA, TJ 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/40 mV; times 1/.495"
+  },
+  "quiescent_uA": {
+   "min": 3500.0,
+   "typ": 4500.0,
+   "max": 6000.0,
+   "cond": "TJ 25 C, 350 mA, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.735,
+   "cond": "peak output current, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "short_circuit_A": {
+   "typ": 0.4,
+   "cond": "VIN 30 V, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.1,
+   "cond": "KVU, new chip",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 40.0,
+   "cond": "KVU, new chip, case top; 3.3 at the tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "psrr_dB": {
+   "min": 56.0,
+   "typ": 62.0,
+   "cond": "VIN 8 to 18 V, 300 mA, TJ 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "TJ 25 C; the load is the 350 mA of the table heading",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.35,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number; the record holds the new-chip rows."
+ ],
+ "package": {
+  "name": "TO-252-3 (KVU)",
+  "pins": {
+   "1": "INPUT",
+   "2": "COMMON",
+   "3": "OUTPUT",
+   "TAB": "COMMON"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "0.1 uF is recommended, 470 uF is the maximum; the part does not need a capacitor for stability (p. 4 note)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

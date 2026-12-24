@@ -1,0 +1,672 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP3170BDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP3170BDR2G: 4.5 to 18 V input, 3 A synchronous buck, 90/25 mohm P-channel and N-channel switches, 1 MHz, peak-current control with external compensation (OTA), diode emulation at light load, power good, SOIC-8.",
+ "family": "NCP3170",
+ "variants": [
+  {
+   "mpn": "NCP3170BDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/39c33b8d7194473e8603f01b4fce1f03.pdf?productCode=C145192",
+   "revision": "NCP3170/D",
+   "retrieved": "2026-12-23",
+   "sha256": "2f9cf78938a6bd7d8a213084991b3e05448caf62ac32afbdc96613c3d4ec7a10",
+   "note": "copy of the maker's sheet kept by LCSC under C145192"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "loc": "p. 26 \"Soldering footprint\": pads 1.52 x 0.6 mm, 1.27 pitch, 4.0 inside and 7.0 outside. Pins from p. 2",
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "AGND",
+   "4": "FB",
+   "5": "COMP",
+   "6": "EN",
+   "7": "PG",
+   "8": "VSW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_V": {
+   "typ": 4.41,
+   "cond": "VIN rising; 4.13 V falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1700.0,
+   "max": 2000.0,
+   "cond": "VFB 0.8 V (not switching)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 13.0,
+   "max": 17.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "VIN 12 V; 100 typ, 150 max at 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "VIN 12 V; 29 typ, 39 max at 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "max": 6.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "type": "peak"
+  },
+  "ea_gm_uS": {
+   "typ": 201.0,
+   "cond": "transconductance of the error amplifier",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_source_uA": {
+   "typ": 20.1,
+   "cond": "FB at 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_sink_uA": {
+   "typ": 21.3,
+   "cond": "FB at 2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_dc_gain_dB": {
+   "min": 40.0,
+   "typ": 55.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "slope_V_A": {
+   "typ": 0.03,
+   "cond": "block diagram, sum of the current sense and the slope compensation",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 3.5,
+   "typ": 4.6,
+   "max": 6.0,
+   "cond": "ramp of the reference",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "typ": 1.41,
+   "cond": "enable threshold, single value",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 164.0,
+   "cond": "thermal shutdown, by design",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 87.0,
+   "cond": "2 x 2 inch FR-4, 2 oz copper (note 2)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 37.8,
+   "cond": "note 2",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "B version",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "max": 96.0,
+   "cond": "B version",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_min_pct": {
+   "min": 4.0,
+   "max": 11.5,
+   "cond": "B version, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "efficiency_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3099,
+     90.7
+    ],
+    [
+     0.392,
+     89.91
+    ],
+    [
+     0.6798,
+     93.4
+    ],
+    [
+     0.9657,
+     95.02
+    ],
+    [
+     1.167,
+     95.46
+    ],
+    [
+     1.527,
+     95.81
+    ],
+    [
+     1.914,
+     95.76
+    ],
+    [
+     2.512,
+     95.3
+    ],
+    [
+     3.0,
+     94.47
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 24 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_12V_3p3V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3007,
+     83.67
+    ],
+    [
+     0.325,
+     84.31
+    ],
+    [
+     0.3848,
+     83.75
+    ],
+    [
+     0.4041,
+     83.85
+    ],
+    [
+     0.5525,
+     87.17
+    ],
+    [
+     0.7576,
+     90.03
+    ],
+    [
+     0.9781,
+     91.63
+    ],
+    [
+     1.169,
+     92.54
+    ],
+    [
+     1.842,
+     93.41
+    ],
+    [
+     2.656,
+     92.79
+    ],
+    [
+     3.0,
+     92.16
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 24 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_12V_1p8V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3036,
+     67.57
+    ],
+    [
+     0.3474,
+     70.08
+    ],
+    [
+     0.4135,
+     73.03
+    ],
+    [
+     0.4919,
+     75.74
+    ],
+    [
+     0.5625,
+     77.53
+    ],
+    [
+     0.6568,
+     78.13
+    ],
+    [
+     0.767,
+     79.7
+    ],
+    [
+     0.8849,
+     80.93
+    ],
+    [
+     1.078,
+     82.33
+    ],
+    [
+     1.407,
+     83.57
+    ],
+    [
+     1.93,
+     84.02
+    ],
+    [
+     2.529,
+     83.42
+    ],
+    [
+     3.0,
+     82.33
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.8 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 24 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_12V_1p2V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3027,
+     59.45
+    ],
+    [
+     0.3667,
+     62.66
+    ],
+    [
+     0.4473,
+     65.31
+    ],
+    [
+     0.5351,
+     68.77
+    ],
+    [
+     0.5753,
+     69.82
+    ],
+    [
+     0.6923,
+     71.71
+    ],
+    [
+     0.861,
+     73.95
+    ],
+    [
+     1.129,
+     76.07
+    ],
+    [
+     1.49,
+     77.46
+    ],
+    [
+     1.923,
+     77.77
+    ],
+    [
+     2.55,
+     76.88
+    ],
+    [
+     3.0,
+     75.45
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.2 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 24 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_5V_3p3V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3151,
+     94.13
+    ],
+    [
+     0.42,
+     95.41
+    ],
+    [
+     0.6293,
+     96.62
+    ],
+    [
+     0.8528,
+     97.24
+    ],
+    [
+     1.094,
+     97.22
+    ],
+    [
+     1.6,
+     96.39
+    ],
+    [
+     2.099,
+     95.02
+    ],
+    [
+     2.674,
+     93.06
+    ],
+    [
+     3.0,
+     91.56
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 25 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_5V_1p8V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.3077,
+     84.95
+    ],
+    [
+     0.3666,
+     85.39
+    ],
+    [
+     0.4886,
+     87.45
+    ],
+    [
+     0.677,
+     88.67
+    ],
+    [
+     0.881,
+     89.21
+    ],
+    [
+     1.245,
+     89.09
+    ],
+    [
+     1.959,
+     87.04
+    ],
+    [
+     2.996,
+     82.6
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 1.8 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 25 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "efficiency_5V_1p2V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.302,
+     77.1
+    ],
+    [
+     0.3761,
+     79.52
+    ],
+    [
+     0.4652,
+     81.5
+    ],
+    [
+     0.6628,
+     83.62
+    ],
+    [
+     0.7758,
+     84.25
+    ],
+    [
+     0.9542,
+     84.7
+    ],
+    [
+     1.238,
+     84.61
+    ],
+    [
+     1.375,
+     84.93
+    ],
+    [
+     2.291,
+     81.19
+    ],
+    [
+     3.0,
+     77.65
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 1.2 V, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 25 efficiency",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "check": "A: 450 to 550 kHz; B: 900 to 1100 kHz."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to AGND",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "R1 24.9 kohm, R2 8.06 kohm: 0.8*(1 + 3.089) = 3.27 V; table 7 lists the pair for 3.3 V"
+  }
+ },
+ "notes": [
+  "The efficiency curves are read from 0.3 A up; below that the lines of the figure cross.",
+  "The part turns the lower switch off at zero inductor current, so the light-load behaviour is that of a diode rectifier."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives a minimum duty ratio, duty_min_pct, and no time."
+  },
+  {
+   "key": "en_low_V",
+   "reason": "One threshold only, en_high_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3440EMS",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LTC3440",
+ "library": "ltc3440ems.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://store.comet.bg/download-file.php?id=14446",
+   "revision": "3440fc",
+   "retrieved": "2026-11-17",
+   "sha256": "3770553eb07e114633d7109e986444c571ce3a0b039a5694761eefd78d590500"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "MS package TJMAX = 125 C; operating temperature range -40 C to 85 C",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "MS package (10-lead MSOP), 4-layer board; 130 C/W on 1-layer board",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "theta_jc_K_W": {
+   "typ": 45,
+   "cond": "MS package (10-lead MSOP); DD (DFN) package 3 C/W",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  },
+  "vin_max_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "input operating range 2.5 V to 5.5 V; abs max VIN, VOUT -0.3 V to 6 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vout_V": {
+   "min": 1.196,
+   "typ": 1.22,
+   "max": 1.244,
+   "cond": "adjustable output 2.5 V to 5.5 V; feedback voltage over full temperature range",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "up to 600 mA continuous output current; input current limit 1 A (page 3), peak switch current limit 2.7 A (page 14)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "quiescent current, Burst Mode operation, VC = 0 V, MODE/SYNC = 3 V, not switching; active (fixed frequency) 600/1000 uA; shutdown 0.1/1 uA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "programmable with RT, 300 kHz to 2 MHz (page 1); min/max here are that range, no default. Frequency accuracy at RT = 60k (table test condition): 0.8/1/1.2 MHz",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 220.0,
+   "cond": "PMOS switch on-resistance, switches A (VIN to SW1) and D (SW2 to VOUT)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 190.0,
+   "cond": "NMOS switch on-resistance, switches B (SW1 to GND) and C (SW2 to GND)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6,
+   "cond": "SW1, SW2 voltage -0.3 V to 6 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings / Pin Configuration"
+  }
+ },
+ "notes": [
+  "Four-switch H-bridge buck-boost (one inductor between SW1 and SW2). Efficiency graphed only (Typical Performance Characteristics, page 3: Li-Ion to 3.3 V at 300 kHz/1 MHz/2 MHz). Max boost duty cycle 55/75 % (page 3). Application: inductor sized for 20-40 % ripple with L > VIN(MIN)*(VOUT-VIN(MIN))/(f*IOUT(MAX)*Ripple*VOUT) uH (page 11); typical circuits use 10 uH with 10 uF input and 22 uF output (page 1), 4.7 uH variants (pages 15-16); input bypass at least 4.7 uF low ESR (page 12); optional Schottkys across switches B and D give 1-2 % efficiency (page 12). Peak current limit 2.7 A (page 14); input current limit 1 A (page 3). PDF from a store.comet.bg copy of Linear's document (analog.com not reachable from this host)."
+ ]
+}

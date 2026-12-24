@@ -1,0 +1,371 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61030RSAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61030RSAR: 1.8-5.5 V input synchronous step-up (boost) converter with integrated 55/55 mohm switches, 4 A peak switch current, 600 kHz fixed frequency with optional power save mode, internal compensation, adjustable output, VQFN-16 (RSA0016B).",
+ "family": "TPS61030",
+ "variants": [
+  {
+   "mpn": "TPS61030PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61031PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61032PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61030RSAR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61031RSAR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61030.pdf",
+   "revision": "SLUS534G - SEPTEMBER 2002 - REVISED MARCH 2015",
+   "retrieved": "2026-12-23",
+   "sha256": "09d8799e40eac5425ba6ca4125af7606c1b6456ab1daec7d67c2893089384ff2"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLIM126",
+   "revision": "SLIM126 \"TPS61030 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "903329937479c23cfcfd7b5426f34af3d34404807c01d67e4aef7c263549210f",
+   "note": "tps61030.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions, VBAT",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW, VOUT, VBAT, EN, FB, SYNC",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "oscillator; synchronization 500 to 700",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.0,
+   "max": 4.5,
+   "cond": "VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (low-side switch); 0.4 times this at start-up"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "rectifier switch, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "into VBAT, no load, 1.8 V to 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "VOUT takes 10 uA typ (20 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0 V, VBAT 2.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.5,
+   "cond": "at LBI's supply, voltage falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.5,
+   "cond": "RSA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.7,
+   "cond": "RSA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.9,
+   "cond": "RSA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 3.8,
+   "cond": "RSA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.49,
+   "typ": 0.5,
+   "max": 0.51,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "adjustable range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_current_limit_A": {
+   "typ": 4.0,
+   "cond": "peak switch current",
+   "src": "model",
+   "loc": "tps61030.lib: PARAMS: Isw=4000m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "sense and switch resistance",
+   "src": "model",
+   "loc": "tps61030.lib: .Param RswN = 55m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ, 500 to 700 kHz; a clock of 500 to 700 kHz at SYNC takes over",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "check": "600 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 455 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS61030: V_OUT = 0.5 V*(1 + R3/R4), R3 from V_OUT to FB, R4 from FB to ground, 180 kohm (below 500 kohm); TPS61031 3.3 V and TPS61032 5 V: FB to V_OUT",
+   "src": "ds",
+   "loc": "eq. 1 of the application section",
+   "check": "V_OUT 3.3 V with R4 180 kohm: R3 = 1008 kohm (computed); the sheet takes 1 Mohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLIM126",
+   "kind": "spice",
+   "note": "TPS61030 PSpice transient model, tps61030.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RSA0016B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "NC",
+   "3": "SW",
+   "4": "SW",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "VBAT",
+   "9": "LBI",
+   "10": "SYNC",
+   "11": "EN",
+   "12": "LBO",
+   "13": "GND",
+   "14": "FB",
+   "15": "VOUT",
+   "16": "VOUT",
+   "17": "PGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    -0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "6",
+    -0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "7",
+    0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "8",
+    0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "9",
+    1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "10",
+    1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "11",
+    1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "12",
+    1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "13",
+    0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "14",
+    0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "15",
+    -0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "16",
+    -0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 RSA0016B land pattern"
+ }
+}

@@ -1,0 +1,975 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B340A-13-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "research record",
+ "summary": "40 V 3 A Schottky barrier rectifier in SMA (DO-214AC), Diodes Inc; JLC Extended C85098. VF 0.50 V max at 3 A (0.46 V typ curve), IR 0.5 mA max at 40 V, RθJT 25 °C/W, TJ to 150 °C, AEC-Q101.",
+ "family": "B320A / B330A / B340A / B350A / B360A (20–60 V, 3 A, SMA); -13-F = 5000 per 13-inch reel; marking B340A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/ds30891.pdf",
+   "revision": "B320A - B360A, Document number: DS30891 Rev. 17 - 2, September 2015",
+   "retrieved": "2026-12-18",
+   "sha256": "4eec579d89a9abbe71ac6bec7f94f6e9c19f86a9c033eef78952acbdf96cf66e"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C85098",
+   "revision": "JLCPCB assembly parts search API response for keyword B340A, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "c479e0ab8c71793214232acff91ebe202face7865b54b98e349ef15067d7439a"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC)",
+  "body_mm": [
+   4.3,
+   2.605,
+   2.18
+  ],
+  "pins": {
+   "1": "K (cathode, cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    0.0,
+    2.5,
+    1.7
+   ],
+   [
+    2,
+    2.0,
+    0.0,
+    2.5,
+    1.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.5 Suggested Pad Layout SMA: C 4.00 (pad centre spacing), G 1.50, X 2.50, X1 6.50, Y 1.70 mm; Package Outline SMA: A 2.29–2.92, B 4.00–4.60, C 1.27–1.63, E 4.80–5.59, H 0.76–1.52, J 1.96–2.40 mm",
+  "note": "Pad centres ±C/2 = ±2.00 mm; pad X = 2.50 mm along the body axis, Y = 1.70 mm across. body_mm is the mid-range of B (length), A (width) and J (height). Pin numbers assigned here (cathode = 1). The page refers to AP02001/AP02002 for the latest pad and outline versions; those were not fetched."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40,
+   "cond": "peak repetitive reverse voltage, working peak reverse voltage and DC blocking voltage",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, VRRM/VRWM/VR, B340A column"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average rectified output current at TT = +100 °C (terminal), single phase half wave 60 Hz",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IO \"@ TT = +100°C\""
+  },
+  "ifsm_A": {
+   "max": 80,
+   "cond": "non-repetitive peak forward surge current, 8.3 ms single half sine-wave superimposed on rated load",
+   "src": "ds",
+   "loc": "p.2 Maximum Ratings, IFSM"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, TJ"
+  },
+  "theta_K_W": {
+   "typ": 25,
+   "cond": "junction to terminal, device on glass epoxy substrate with 2 × 3 mm copper pad (Note 8)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJT"
+  },
+  "theta_ja_K_W": {
+   "typ": 140,
+   "cond": "junction to ambient, FR-4 PCB with minimum recommended pad layout (Note 7)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJA (Note 7)"
+  },
+  "theta_ja_2x3mm_K_W": {
+   "typ": 100,
+   "cond": "junction to ambient, glass epoxy substrate with 2 × 3 mm copper pad (Note 8)",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RθJA (Note 8)"
+  },
+  "pd_W": {
+   "max": 0.85,
+   "cond": "steady state, TA = +25 °C, FR-4 minimum pad (Note 7); printed 850 mW",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, PD"
+  },
+  "vf_V": {
+   "max": 0.5,
+   "cond": "IF = 3.0 A, TA = +25 °C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF, B320A/B330A/B340A row"
+  },
+  "vf_1A_V": {
+   "typ": 0.3748,
+   "cond": "IF = 1.0 A, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A, TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1 mV"
+  },
+  "vf_3A_typ_V": {
+   "typ": 0.4596,
+   "cond": "IF = 3.0 A, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1 mV"
+  },
+  "vf_3A_100C_V": {
+   "typ": 0.4104,
+   "cond": "IF = 3.0 A, TA = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, TA = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±1 mV"
+  },
+  "vf_3A_125C_V": {
+   "typ": 0.3923,
+   "cond": "IF = 3.0 A, TA = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, TA = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1 mV"
+  },
+  "vf_3A_150C_V": {
+   "typ": 0.3793,
+   "cond": "IF = 3.0 A, TA = 150 °C, typical curve",
+   "src": "ds",
+   "loc": "p.2 Fig. 1, TA = 150 °C",
+   "method": "digitized",
+   "uncertainty": "±1 mV"
+  },
+  "ir_uA": {
+   "max": 500,
+   "cond": "rated VR (40 V), TA = +25 °C, short pulse test (printed 0.5 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR (Note 9)"
+  },
+  "ir_100C_uA": {
+   "max": 20000,
+   "cond": "rated VR (40 V), TA = +100 °C (printed 20 mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR (Note 9)"
+  },
+  "ir_typ_40V_uA": {
+   "typ": 22.4,
+   "cond": "VR = 99.8 % of 40 V, TA = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A, TA = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_100C_typ_40V_uA": {
+   "typ": 3260.0,
+   "cond": "VR = 99.8 % of 40 V, TA = 100 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 3, TA = 100 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_125C_typ_40V_uA": {
+   "typ": 13180.0,
+   "cond": "VR = 99.8 % of 40 V, TA = 125 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 3, TA = 125 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "ir_150C_typ_40V_uA": {
+   "typ": 57520.0,
+   "cond": "VR = 99.8 % of 40 V, TA = 150 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 3, TA = 150 °C",
+   "method": "digitized",
+   "uncertainty": "±1 %"
+  },
+  "cj_pF": {
+   "typ": 200,
+   "cond": "VR = 4 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, CT"
+  },
+  "cj_4V_curve_pF": {
+   "typ": 141.8,
+   "cond": "VR = 4 V, f = 1 MHz, TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 5 Total Capacitance vs. Reverse Voltage",
+   "method": "digitized",
+   "uncertainty": "±2 pF"
+  },
+  "cj_0V1_pF": {
+   "typ": 482.9,
+   "cond": "VR = 0.1 V (left edge of the log axis), f = 1 MHz, TJ = 25 °C, typical curve",
+   "src": "ds",
+   "loc": "p.3 Fig. 5",
+   "method": "digitized",
+   "uncertainty": "±2 pF"
+  },
+  "mass_g": {
+   "typ": 0.064,
+   "cond": "weight (approximate)",
+   "src": "ds",
+   "loc": "p.1 Mechanical Data"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3248,
+   "cond": "least-squares line VF = V0 + Rd·IF, TA = 25 °C typical, 7 points, max residual 5.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.04562,
+   "cond": "slope Rd of the same line, TA = 25 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.2218,
+   "cond": "least-squares line VF = V0 + Rd·IF, TA = 100 °C typical, 7 points, max residual 8.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.06422,
+   "cond": "slope Rd of the same line, TA = 100 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.5–3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1901,
+   "cond": "least-squares line VF = V0 + Rd·IF, TA = 125 °C typical, 7 points, max residual 8.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.0693,
+   "cond": "slope Rd of the same line, TA = 125 °C typical",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5–3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.2234
+    ],
+    [
+     0.02,
+     0.2415
+    ],
+    [
+     0.05,
+     0.2682
+    ],
+    [
+     0.1,
+     0.2865
+    ],
+    [
+     0.2,
+     0.3079
+    ],
+    [
+     0.3,
+     0.3211
+    ],
+    [
+     0.5,
+     0.343
+    ],
+    [
+     0.7,
+     0.3541
+    ],
+    [
+     1.0,
+     0.3748
+    ],
+    [
+     1.5,
+     0.3986
+    ],
+    [
+     2.0,
+     0.4176
+    ],
+    [
+     2.5,
+     0.4366
+    ],
+    [
+     3.0,
+     0.4596
+    ],
+    [
+     4.0,
+     0.4901
+    ],
+    [
+     5.0,
+     0.5282
+    ],
+    [
+     6.0,
+     0.563
+    ],
+    [
+     7.0,
+     0.5965
+    ],
+    [
+     8.0,
+     0.6255
+    ],
+    [
+     9.0,
+     0.6539
+    ]
+   ],
+   "cond": "TA = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A (log IF 0.01–100 A, VF 0.2–1.0 V), TA = 25 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.2149
+    ],
+    [
+     0.2,
+     0.2394
+    ],
+    [
+     0.3,
+     0.2546
+    ],
+    [
+     0.5,
+     0.2768
+    ],
+    [
+     0.7,
+     0.2983
+    ],
+    [
+     1.0,
+     0.3184
+    ],
+    [
+     1.5,
+     0.351
+    ],
+    [
+     2.0,
+     0.3764
+    ],
+    [
+     2.5,
+     0.3976
+    ],
+    [
+     3.0,
+     0.4235
+    ],
+    [
+     4.0,
+     0.468
+    ],
+    [
+     5.0,
+     0.5155
+    ],
+    [
+     6.0,
+     0.5525
+    ],
+    [
+     7.0,
+     0.5955
+    ],
+    [
+     8.0,
+     0.6358
+    ],
+    [
+     9.0,
+     0.6608
+    ]
+   ],
+   "cond": "TA = 75 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A (log IF 0.01–100 A, VF 0.2–1.0 V), TA = 75 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.2,
+     0.2042
+    ],
+    [
+     0.3,
+     0.2198
+    ],
+    [
+     0.5,
+     0.2455
+    ],
+    [
+     0.7,
+     0.2654
+    ],
+    [
+     1.0,
+     0.2913
+    ],
+    [
+     1.5,
+     0.3263
+    ],
+    [
+     2.0,
+     0.3528
+    ],
+    [
+     2.5,
+     0.3803
+    ],
+    [
+     3.0,
+     0.4104
+    ],
+    [
+     4.0,
+     0.4591
+    ],
+    [
+     5.0,
+     0.5038
+    ],
+    [
+     6.0,
+     0.5479
+    ],
+    [
+     7.0,
+     0.5902
+    ],
+    [
+     8.0,
+     0.6274
+    ],
+    [
+     9.0,
+     0.6516
+    ]
+   ],
+   "cond": "TA = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A (log IF 0.01–100 A, VF 0.2–1.0 V), TA = 100 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.5,
+     0.2168
+    ],
+    [
+     0.7,
+     0.2365
+    ],
+    [
+     1.0,
+     0.2635
+    ],
+    [
+     1.5,
+     0.3019
+    ],
+    [
+     2.0,
+     0.3346
+    ],
+    [
+     2.5,
+     0.3614
+    ],
+    [
+     3.0,
+     0.3923
+    ],
+    [
+     4.0,
+     0.4451
+    ],
+    [
+     5.0,
+     0.4952
+    ],
+    [
+     6.0,
+     0.5423
+    ],
+    [
+     7.0,
+     0.5783
+    ],
+    [
+     8.0,
+     0.6093
+    ],
+    [
+     9.0,
+     0.6344
+    ]
+   ],
+   "cond": "TA = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A (log IF 0.01–100 A, VF 0.2–1.0 V), TA = 125 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.7,
+     0.2085
+    ],
+    [
+     1.0,
+     0.2366
+    ],
+    [
+     1.5,
+     0.2779
+    ],
+    [
+     2.0,
+     0.3142
+    ],
+    [
+     2.5,
+     0.3429
+    ],
+    [
+     3.0,
+     0.3793
+    ],
+    [
+     4.0,
+     0.4321
+    ],
+    [
+     5.0,
+     0.4862
+    ],
+    [
+     6.0,
+     0.5252
+    ],
+    [
+     7.0,
+     0.5544
+    ],
+    [
+     8.0,
+     0.5812
+    ],
+    [
+     9.0,
+     0.6032
+    ]
+   ],
+   "cond": "TA = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.2 Fig. 1 Typical Forward Characteristics - B320A thru B340A (log IF 0.01–100 A, VF 0.2–1.0 V), TA = 150 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     8.0,
+     4.81
+    ],
+    [
+     12.0,
+     5.83
+    ],
+    [
+     16.0,
+     6.893
+    ],
+    [
+     20.0,
+     8.157
+    ],
+    [
+     24.0,
+     9.662
+    ],
+    [
+     28.0,
+     11.62
+    ],
+    [
+     32.0,
+     14.21
+    ],
+    [
+     36.0,
+     17.58
+    ],
+    [
+     39.92,
+     22.37
+    ]
+   ],
+   "cond": "TA = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A (x: VR in percent of rated voltage 20–100 %, converted to volts with 40 V; log IR 0.001–100 mA, converted to uA), TA = 25 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     8.0,
+     213.1
+    ],
+    [
+     12.0,
+     248.5
+    ],
+    [
+     16.0,
+     289.3
+    ],
+    [
+     20.0,
+     332.1
+    ],
+    [
+     24.0,
+     375.6
+    ],
+    [
+     28.0,
+     438.1
+    ],
+    [
+     32.0,
+     511.0
+    ],
+    [
+     36.0,
+     604.8
+    ],
+    [
+     39.92,
+     735.7
+    ]
+   ],
+   "cond": "TA = 75 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A (x: VR in percent of rated voltage 20–100 %, converted to volts with 40 V; log IR 0.001–100 mA, converted to uA), TA = 75 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     8.0,
+     1035.0
+    ],
+    [
+     12.0,
+     1208.0
+    ],
+    [
+     16.0,
+     1384.0
+    ],
+    [
+     20.0,
+     1566.0
+    ],
+    [
+     24.0,
+     1769.0
+    ],
+    [
+     28.0,
+     2002.0
+    ],
+    [
+     32.0,
+     2337.0
+    ],
+    [
+     36.0,
+     2721.0
+    ],
+    [
+     39.92,
+     3260.0
+    ]
+   ],
+   "cond": "TA = 100 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A (x: VR in percent of rated voltage 20–100 %, converted to volts with 40 V; log IR 0.001–100 mA, converted to uA), TA = 100 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     8.0,
+     4315.0
+    ],
+    [
+     12.0,
+     4955.0
+    ],
+    [
+     16.0,
+     5596.0
+    ],
+    [
+     20.0,
+     6327.0
+    ],
+    [
+     24.0,
+     7152.0
+    ],
+    [
+     28.0,
+     8088.0
+    ],
+    [
+     32.0,
+     9301.0
+    ],
+    [
+     36.0,
+     11000.0
+    ],
+    [
+     39.92,
+     13180.0
+    ]
+   ],
+   "cond": "TA = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A (x: VR in percent of rated voltage 20–100 %, converted to volts with 40 V; log IR 0.001–100 mA, converted to uA), TA = 125 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     8.0,
+     14960.0
+    ],
+    [
+     12.0,
+     17470.0
+    ],
+    [
+     16.0,
+     20010.0
+    ],
+    [
+     20.0,
+     22630.0
+    ],
+    [
+     24.0,
+     25980.0
+    ],
+    [
+     28.0,
+     30300.0
+    ],
+    [
+     32.0,
+     35930.0
+    ],
+    [
+     36.0,
+     43830.0
+    ],
+    [
+     39.92,
+     57520.0
+    ]
+   ],
+   "cond": "TA = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Reverse Characteristics, B320A thru B340A (x: VR in percent of rated voltage 20–100 %, converted to volts with 40 V; log IR 0.001–100 mA, converted to uA), TA = 150 °C",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     482.9
+    ],
+    [
+     0.2,
+     418.1
+    ],
+    [
+     0.3,
+     380.2
+    ],
+    [
+     0.5,
+     332.5
+    ],
+    [
+     0.7,
+     301.1
+    ],
+    [
+     1.0,
+     267.7
+    ],
+    [
+     2.0,
+     203.0
+    ],
+    [
+     3.0,
+     165.1
+    ],
+    [
+     4.0,
+     141.8
+    ],
+    [
+     5.0,
+     125.6
+    ],
+    [
+     7.0,
+     110.1
+    ],
+    [
+     10.0,
+     95.05
+    ],
+    [
+     15.0,
+     79.77
+    ],
+    [
+     20.0,
+     70.74
+    ],
+    [
+     30.0,
+     59.66
+    ],
+    [
+     40.0,
+     53.26
+    ]
+   ],
+   "cond": "f = 1 MHz, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 5 Total Capacitance vs. Reverse Voltage (log VR 0.1–100 V, linear 0–500 pF)",
+   "uncertainty": "curve drawn as chained thick-line polygons in the PDF (pdftocairo -svg), centre line taken from the segment end midpoints, axes calibrated on the grid lines: about ±1 mV in VF, ±1 % in log-axis values, ±2 pF in C"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/part/view/B340A",
+   "note": "Diodes lists a model file \"B340A.spice.txt\" (family \"Schottky (.5A and Above)\") on its SPICE models page, but the listing page answered 403 to the cache fetcher and the file URL was not found (two guessed asset paths returned 404). No parameters extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Model file listed by Diodes but not retrievable (listing page 403, file URL unknown)."
+  },
+  {
+   "key": "vf_max_vs_if",
+   "reason": "Only typical forward curves are published; the only maximum is 0.50 V at 3 A."
+  }
+ ],
+ "notes": [
+  "Fig. 5 reads 142 pF at 4 V, well below the 200 pF typical printed in the Electrical Characteristics table for VR = 4 V, f = 1 MHz; the curve reaches 200 pF near 2 V. cj_pF keeps the table value.",
+  "Fig. 5 x axis is logarithmic with its left edge labelled \"0\"; the grid spacing makes that edge 0.1 V (decade lines at 0.1, 1, 10, 100 V).",
+  "Fig. 3 x axis is percent of rated reverse voltage; it is shared by B320A–B340A and was converted with 40 V. Last point is 99.8 % (39.92 V) where the drawn curve ends. Typical IR at 40 V: 22 uA (25 °C), 0.74 mA (75 °C), 3.3 mA (100 °C), 13 mA (125 °C), 58 mA (150 °C).",
+  "Fig. 1 curves are for TA (ambient) as labelled; the forward curves converge near 9–10 A (25 °C and 75 °C cross near 9 A). Points above 9 A were not sampled because the curves pass under each other there.",
+  "Fig. 6 derating (read from the drawing, not digitized): IF(AV) 3.0 A flat to TT = 100 °C, linear to 0 A at 150 °C. Fig. 7 gives IFSM against number of 60 Hz cycles (80 A at 1 cycle falling to about 25 A at 100), Fig. 8 IFSM against ambient temperature.",
+  "Fig. 1 to 3 label temperature as TA; Electrical Characteristics are at TA = +25 °C with a short pulse test (Note 9)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C85098",
+   "library": "extended",
+   "count": 46848,
+   "url": "https://jlcpcb.com/partdetail/C85098",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "78L05G-AB3-R",
+ "manufacturer": "Unisonic Technologies",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "78L05G-AB3-R: 100 mA bipolar regulator with 1.7 V dropout, 5 V fixed output, 7-20 V input, SOT-89.",
+ "family": "78LXX",
+ "variants": [
+  {
+   "mpn": "78L05G-AB3-R",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/72d69b5153774747bd539241086237bc.pdf?productCode=C71136",
+   "revision": "QW-R101-001.R",
+   "retrieved": "2026-12-22",
+   "sha256": "019cf0ff8e450efc25edbd6d61351d3ef60c9523ce87721723c821615eab2f70",
+   "note": "copy of the maker's sheet kept by LCSC under C71136"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 20.0,
+   "cond": "range of the output voltage test",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "outputs of 5 to 9 V",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "1 to 40 mA, VIN 7 to 20 V, TJ 0 to 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "absolute maximum output current; load regulation is tested up to it",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.6154,
+   "max": 11.54,
+   "cond": "VIN 7 to 20 V, 40 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /8/150 mV; times 1/13"
+  },
+  "load_regulation_mV_A": {
+   "typ": 151.5,
+   "max": 606.1,
+   "cond": "1 to 100 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /15/60 mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 5500.0,
+   "cond": "VIN 10 V, no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 41.0,
+   "typ": 80.0,
+   "cond": "VIN 8 to 20 V, 40 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1700.0,
+   "cond": "TJ 25 C; the load is the 40 mA of the table heading",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.04,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "Order code from the ordering information on p. 1: G for halogen free, AB3 for SOT-89, R for tape and reel."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no current limit"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables are specified with 0.1 uF at the output (0.33 uF at the input); the sheet states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet, which gives only a power rating"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

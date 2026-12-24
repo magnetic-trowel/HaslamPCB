@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFM95W-915S2",
+ "manufacturer": "HOPERF",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^RFM95W?",
+ "library": "rfm95w.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/8/0/4/RFM95_96_97_98W.pdf",
+   "revision": "V1.0 (HopeRF datasheet, SparkFun-hosted copy; hoperf.com copy blocked)",
+   "retrieved": "2026-11-17",
+   "sha256": "2ba407b8df482ddd7ded2a4cfc1709f83f3bcb678ed609b025ecbb3e2a1a3e89"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Junction temperature absolute maximum",
+   "src": "ds",
+   "loc": "p. 12, Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.0108,
+   "cond": "Receive mode, LnaBoost off, higher bands, VDD=3.3 V, 25C (11.5 mA with LnaBoost on)",
+   "src": "ds",
+   "loc": "p. 13, Power Consumption Specification"
+  },
+  "supply_max_A": {
+   "typ": 0.12,
+   "cond": "Transmit RFOP=+20 dBm on PA_BOOST, VDD=3.3 V; this is the typ column (no max stated); +17 dBm: 87 mA",
+   "src": "ds",
+   "loc": "p. 13, Power Consumption Specification"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.7,
+   "cond": "operating supply voltage (absolute max 3.9 V); +20 dBm operation has its own supply range (see datasheet section 5.4.3)",
+   "src": "ds",
+   "loc": "p. 12, Operating Range"
+  }
+ },
+ "notes": [
+  "Module based on one datasheet for RFM95/96/97/98(W). Operating temperature range -20 to +70 C (page 12). Sleep 0.2 uA typ, standby 1.6 mA typ (page 13)."
+ ]
+}

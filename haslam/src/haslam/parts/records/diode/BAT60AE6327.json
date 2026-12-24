@@ -1,0 +1,833 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAT60AE6327",
+ "manufacturer": "Infineon",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAT60AE6327: 10 V 3 A Schottky diode in SOD-323 with very low forward voltage and high leakage; VF 0.3 V typ (IF 1000 mA), IR 1000 uA max at 25 C, CJ 20 pF, no SPICE model.",
+ "family": "Infineon BAT60AE6327",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/05a34bf1d8f2592dfb638d5f3a42662f.pdf?productCode=C117485",
+   "revision": "BAT60A..., 2007-04-19",
+   "retrieved": "2026-12-22",
+   "sha256": "86aba710f6c93de0927f27879d199188f6227d87f497f179ebf7b9d43be654a0"
+  }
+ ],
+ "package": {
+  "name": "SOD323 (Infineon)",
+  "body_mm": [
+   1.7,
+   1.25,
+   0.9
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.25,
+    0,
+    0.8,
+    0.6
+   ],
+   [
+    2,
+    1.25,
+    0,
+    0.8,
+    0.6
+   ]
+  ],
+  "loc": "p. 5 \"Foot Print\": pads 0.8 x 0.6 mm, gap 1.7 mm; body nominal",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 10.0,
+   "cond": "diode reverse voltage at TA 25 C; derated above it (figure \"Permissible reverse voltage\", 1.5 V DC at 85 C on 160 K/W)",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "forward current; no average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 5.0,
+   "cond": "up to 10 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.35,
+   "cond": "solder point up to 28 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction; operating range only to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 90.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "min": 0.22,
+   "typ": 0.3,
+   "max": 0.37,
+   "cond": "IF 1000 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_10mA_V": {
+   "min": 0.1,
+   "typ": 0.12,
+   "max": 0.15,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_100mA_V": {
+   "min": 0.15,
+   "typ": 0.2,
+   "max": 0.23,
+   "cond": "IF 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "VR 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_8V_uA": {
+   "typ": 600.0,
+   "max": 2600.0,
+   "cond": "VR 8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_80C_uA": {
+   "typ": 18000.0,
+   "cond": "VR 5 V, 80 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "VR 5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.1834,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 10.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.79 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1437,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 10.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.79 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.06835,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 12.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-0.79 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.1826,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 12.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-0.79 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.0
+    ],
+    [
+     0.0006387,
+     0.001566
+    ],
+    [
+     0.002523,
+     0.003659
+    ],
+    [
+     0.003219,
+     0.005225
+    ],
+    [
+     0.004012,
+     0.006264
+    ],
+    [
+     0.005028,
+     0.007319
+    ],
+    [
+     0.006379,
+     0.009923
+    ],
+    [
+     0.01002,
+     0.01515
+    ],
+    [
+     0.01594,
+     0.02248
+    ],
+    [
+     0.03215,
+     0.03712
+    ],
+    [
+     0.0403,
+     0.04339
+    ],
+    [
+     0.06372,
+     0.05699
+    ],
+    [
+     0.07987,
+     0.06536
+    ],
+    [
+     0.1013,
+     0.07425
+    ],
+    [
+     0.2019,
+     0.1051
+    ],
+    [
+     0.4026,
+     0.1459
+    ],
+    [
+     0.7978,
+     0.205
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward current IF = f(VF)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.0
+    ],
+    [
+     0.0001588,
+     0.001566
+    ],
+    [
+     0.0003166,
+     0.002604
+    ],
+    [
+     0.0005035,
+     0.003659
+    ],
+    [
+     0.0006387,
+     0.005225
+    ],
+    [
+     0.001004,
+     0.007319
+    ],
+    [
+     0.001273,
+     0.009923
+    ],
+    [
+     0.001596,
+     0.01098
+    ],
+    [
+     0.002523,
+     0.01724
+    ],
+    [
+     0.003219,
+     0.0209
+    ],
+    [
+     0.005028,
+     0.02875
+    ],
+    [
+     0.006379,
+     0.03346
+    ],
+    [
+     0.01002,
+     0.04444
+    ],
+    [
+     0.02022,
+     0.06327
+    ],
+    [
+     0.03215,
+     0.07685
+    ],
+    [
+     0.05023,
+     0.09254
+    ],
+    [
+     0.07987,
+     0.1087
+    ],
+    [
+     0.127,
+     0.1271
+    ],
+    [
+     0.2019,
+     0.1485
+    ],
+    [
+     0.2532,
+     0.1595
+    ],
+    [
+     0.3174,
+     0.1731
+    ],
+    [
+     0.5017,
+     0.2023
+    ],
+    [
+     0.7978,
+     0.2421
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward current IF = f(VF)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.001566
+    ],
+    [
+     1.269e-05,
+     0.002604
+    ],
+    [
+     2.017e-05,
+     0.003659
+    ],
+    [
+     2.529e-05,
+     0.005225
+    ],
+    [
+     3.17e-05,
+     0.006264
+    ],
+    [
+     4.021e-05,
+     0.007319
+    ],
+    [
+     8.015e-05,
+     0.01358
+    ],
+    [
+     0.0001275,
+     0.01986
+    ],
+    [
+     0.0002526,
+     0.03084
+    ],
+    [
+     0.0004016,
+     0.03973
+    ],
+    [
+     0.0006387,
+     0.04967
+    ],
+    [
+     0.001004,
+     0.06065
+    ],
+    [
+     0.001596,
+     0.07162
+    ],
+    [
+     0.002523,
+     0.0826
+    ],
+    [
+     0.003219,
+     0.08888
+    ],
+    [
+     0.004012,
+     0.09516
+    ],
+    [
+     0.005028,
+     0.1014
+    ],
+    [
+     0.006379,
+     0.1077
+    ],
+    [
+     0.007997,
+     0.1135
+    ],
+    [
+     0.01002,
+     0.1197
+    ],
+    [
+     0.01272,
+     0.126
+    ],
+    [
+     0.01594,
+     0.1323
+    ],
+    [
+     0.02022,
+     0.1386
+    ],
+    [
+     0.03215,
+     0.1521
+    ],
+    [
+     0.05023,
+     0.1657
+    ],
+    [
+     0.07987,
+     0.1793
+    ],
+    [
+     0.127,
+     0.195
+    ],
+    [
+     0.1592,
+     0.2039
+    ],
+    [
+     0.2532,
+     0.2222
+    ],
+    [
+     0.3174,
+     0.2332
+    ],
+    [
+     0.5017,
+     0.2583
+    ],
+    [
+     0.7978,
+     0.2912
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward current IF = f(VF)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     1e-05,
+     0.06431
+    ],
+    [
+     1.59e-05,
+     0.07425
+    ],
+    [
+     3.17e-05,
+     0.08784
+    ],
+    [
+     5.041e-05,
+     0.09777
+    ],
+    [
+     8.015e-05,
+     0.1077
+    ],
+    [
+     0.0001588,
+     0.1213
+    ],
+    [
+     0.0002526,
+     0.1307
+    ],
+    [
+     0.0003166,
+     0.1359
+    ],
+    [
+     0.0005035,
+     0.1459
+    ],
+    [
+     0.001004,
+     0.1595
+    ],
+    [
+     0.001596,
+     0.1694
+    ],
+    [
+     0.002523,
+     0.1793
+    ],
+    [
+     0.003219,
+     0.184
+    ],
+    [
+     0.005028,
+     0.194
+    ],
+    [
+     0.007997,
+     0.2039
+    ],
+    [
+     0.01272,
+     0.2139
+    ],
+    [
+     0.02022,
+     0.2238
+    ],
+    [
+     0.03215,
+     0.2348
+    ],
+    [
+     0.05023,
+     0.2457
+    ],
+    [
+     0.07987,
+     0.2567
+    ],
+    [
+     0.1013,
+     0.263
+    ],
+    [
+     0.1592,
+     0.2766
+    ],
+    [
+     0.2532,
+     0.2928
+    ],
+    [
+     0.4026,
+     0.3127
+    ],
+    [
+     0.7978,
+     0.3535
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward current IF = f(VF)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr_m40C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.4952,
+     0.6134
+    ],
+    [
+     1.493,
+     0.9365
+    ],
+    [
+     2.002,
+     1.128
+    ],
+    [
+     2.49,
+     1.359
+    ],
+    [
+     3.495,
+     1.932
+    ],
+    [
+     4.492,
+     2.765
+    ],
+    [
+     5.001,
+     3.331
+    ],
+    [
+     5.489,
+     4.014
+    ],
+    [
+     5.999,
+     4.836
+    ],
+    [
+     6.494,
+     5.911
+    ],
+    [
+     6.996,
+     7.278
+    ],
+    [
+     7.491,
+     9.023
+    ],
+    [
+     8.001,
+     11.43
+    ],
+    [
+     8.489,
+     14.8
+    ],
+    [
+     8.998,
+     19.02
+    ],
+    [
+     9.486,
+     24.98
+    ],
+    [
+     9.995,
+     33.27
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Reverse current IR = f(VR)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5094,
+     105.5
+    ],
+    [
+     1.019,
+     124.4
+    ],
+    [
+     1.528,
+     147.8
+    ],
+    [
+     2.016,
+     165.8
+    ],
+    [
+     4.018,
+     279.8
+    ],
+    [
+     4.506,
+     316.1
+    ],
+    [
+     5.525,
+     400.4
+    ],
+    [
+     6.013,
+     458.8
+    ],
+    [
+     7.018,
+     602.5
+    ],
+    [
+     7.527,
+     710.5
+    ],
+    [
+     8.015,
+     832.0
+    ],
+    [
+     8.51,
+     981.0
+    ],
+    [
+     9.012,
+     1208.0
+    ],
+    [
+     9.522,
+     1476.0
+    ],
+    [
+     10.02,
+     1804.0
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Reverse current IR = f(VR)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.4735,
+     4995.0
+    ],
+    [
+     1.493,
+     6558.0
+    ],
+    [
+     2.475,
+     8428.0
+    ],
+    [
+     2.985,
+     9522.0
+    ],
+    [
+     3.495,
+     11230.0
+    ],
+    [
+     3.982,
+     12680.0
+    ],
+    [
+     4.477,
+     14740.0
+    ],
+    [
+     5.489,
+     20360.0
+    ],
+    [
+     5.984,
+     26160.0
+    ],
+    [
+     6.472,
+     36120.0
+    ],
+    [
+     6.982,
+     60970.0
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Reverse current IR = f(VR)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure; CT is tabulated at 5 V only."
+  },
+  {
+   "key": "qc_nC",
+   "reason": "No capacitance curve to integrate."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "ir_8V_uA: the typical curve reads 828, the table 600 typical (+38%). Both are kept."
+ ]
+}

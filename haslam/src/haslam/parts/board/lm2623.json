@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2623",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LM2623(?!A)",
+ "library": "lm2623.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2623.pdf",
+   "revision": "SNVS188I, revised October 2017",
+   "retrieved": "2026-11-17",
+   "sha256": "2be194644bb431a96b64f2f597f512a5998c5c9a37283b71cc236a898ac207bf"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "TJmax absolute max",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 152.5,
+   "cond": "DGK (VSSOP) 8 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 53.9,
+   "cond": "DGK RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 73.2,
+   "cond": "DGK RthetaJB (psiJB 72.0)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 0.8,
+   "max": 14,
+   "cond": "0.8-V to 14-V operating voltage (input); VDD pin recommended 3-5 V (page 4)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "iout_max_A": {
+   "min": 1.2,
+   "cond": "switch peak current limit, LM2623 (not LM2623A: 2.2 / 2.85 A); column read as MIN; no output-current rating in the tables ('up to 2-A load current at low output voltages', page 1)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "operating quiescent current into VDD, FB > 1.3 V, EN at VDD; 110 uA max over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "adjustable 300 kHz to 2 MHz with the FREQ pin network; no default stated (gated oscillator, PFM regulation)",
+   "src": "ds",
+   "loc": "p. 1, Description"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 260.0,
+   "cond": "MOSFET switch on resistance (low-side boost switch); 0.26 max over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 14.5,
+   "cond": "SW pin voltage -0.5 to 14.5 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost (gated oscillator / PFM). FB 1.24 V (page 5); output 1.24-14 V. Typical application (page 1 and page 10): L1 4.7 uH, C1 22 uF input, C2 100 uF tantalum output, C3 4.7 pF on FREQ with R3 150k, 2 cells to 5 V (text extraction renders the micro sign as 'P'). Duty-cycle capacitor C3 chosen by trial (page 10). Recommended switching frequency 300 kHz to 2 MHz (page 11). VSSOP thermal values used (board footprint VSSOP-8)."
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4E001DCKR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4E001DCKR: four-line 1.5 pF ESD protector with supply clamp; stand-off 5.5 V, clamps at 17 V typical at 5 A (8/20 us pulse), 1.5 pF.",
+ "family": "TI SLLS682P",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4e001.pdf",
+   "revision": "SLLS682P, July 2006, revised January 2025",
+   "retrieved": "2026-12-23",
+   "sha256": "e10f97586a1aa314c9e379a2afa0e8ce2c00e3428f53497b81164d52e121b677"
+  }
+ ],
+ "package": {
+  "name": "SC-70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    2,
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    3,
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    4,
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    5,
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    6,
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "loc": "example board layout DCK0006A: pads 0.9 x 0.4 mm, pitch 0.65, rows 2.2 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "highest supply voltage; a line must stay between GND and VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.65,
+   "max": 0.95,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 11.0,
+   "cond": "10 mA, VCC to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.001,
+   "cond": "line at GND or VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.5,
+   "cond": "VCC 5 V, line at VCC/2, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "half of VCC 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 251.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.5,
+   "cond": "8/20 us, I/O pins",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 100.0,
+   "cond": "8/20 us, I/O pins",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 17.0,
+   "cond": "8/20 us pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     11.65
+    ],
+    [
+     5.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to GND, typical; the first point is the minimum VBR at 10 mA plus a diode drop",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has a figure of capacitance against voltage that was not taken over."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The maker specifies the clamp as VCC + 25 V at 10 A (HBM), VCC + 60 V at 24 A and VCC + 100 V at 45 A: steering diodes into an external supply, not a clamp between line and ground."
+ ]
+}

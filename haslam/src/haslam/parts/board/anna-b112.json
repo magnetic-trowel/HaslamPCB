@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ANNA-B112",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^ANNA-B112",
+ "library": "anna-b112.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/9/4/4/8/9/ANNA-B112_DataSheet.pdf",
+   "revision": "UBX-18011707 - R04, 24-Dec-2018 (u-blox's own URL returned 404; SparkFun-hosted copy of the u-blox document)",
+   "retrieved": "2026-11-17",
+   "sha256": "5033b7f0a85053960c862cd8b7d17100848d45d579515a0c0501db6938d70f72"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "Operating temperature max (module, no junction value)",
+   "src": "ds",
+   "loc": "p. 24, Table 11: Temperature range"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "VCC input supply voltage; absolute maximum 3.9 V",
+   "src": "ds",
+   "loc": "p. 25, Table 12: Input characteristics of voltage supply pins"
+  },
+  "supply_A": {
+   "typ": 0.0054,
+   "cond": "Active, radio RX only, typical (TX only at 0 dBm: 5.3 mA; CPU running at 64 MHz, interfaces idle: 3.7 mA); 3.3 V supply, 25 C",
+   "src": "ds",
+   "loc": "p. 25, Table 13: Module VCC current consumption"
+  },
+  "supply_max_A": {
+   "max": 0.021,
+   "cond": "Peak current, connected as peripheral, 30 ms connection events, +4 dBm, 1.8 V VCC (3.3 V VCC: 12 mA peak)",
+   "src": "ds",
+   "loc": "p. 25, Table 14: Current consumption during typical use cases"
+  }
+ },
+ "notes": [
+  "Integrated step-down converter inside the module, so the current at the VCC pin falls as VCC rises (3.3 V vs 1.8 V figures differ). Average advertising current 1.8 mA at 3.3 V. No thermal resistance given."
+ ]
+}

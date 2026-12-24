@@ -1,0 +1,374 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5017MRX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5017MRX: 7.5-100 V input, 600 mA synchronous step-down (buck or fly-buck) converter with integrated 0.8/0.45 ohm switches, constant on-time control with the frequency set by a resistor, always in continuous conduction, needs feedback ripple, adjustable output, HSOIC-8 with pad (DDA0008B).",
+ "family": "LM5017",
+ "variants": [
+  {
+   "mpn": "LM5017MRX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5017SD/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5017.pdf",
+   "revision": "SNVS783K - JANUARY 2012 - REVISED AUGUST 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "96c85987a80fe6bcc15f6a55ccb6be3e7f9f2cf2f4180f0079bf70ee2d61f9bf"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAM1",
+   "revision": "SNVMAM1 \"LM5017 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "146ccdf68375d05cacbad0e1ba31e2a437b39160a611d5848d2c9abf9deb94d6",
+   "note": "LM5017_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 7.5,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VIN, UVLO, RON",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.225,
+   "max": 1.25,
+   "cond": "FB, on trip point",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_ns": {
+   "min": 188.0,
+   "typ": 250.0,
+   "max": 336.0,
+   "cond": "VIN 48 V, 100 kohm at RON",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 100.0,
+   "cond": "recommended smallest programmed on time, at the highest input",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 144.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 1.02,
+   "max": 1.3,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch), then an off time that depends on FB and VIN"
+  },
+  "current_limit_delay_ns": {
+   "typ": 150.0,
+   "cond": "time to switch off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_off_time_us": {
+   "typ": 2.5,
+   "cond": "FB 1 V, VIN 48 V; 12 at FB 0.1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 800.0,
+   "max": 1800.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 1000.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1750.0,
+   "cond": "not switching, FB 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 225.0,
+   "cond": "UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.25,
+   "typ": 7.6,
+   "max": 8.55,
+   "cond": "VIN 48 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.15,
+   "typ": 4.5,
+   "max": 4.9,
+   "cond": "VCC rising, 0.3 V hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.19,
+   "typ": 1.225,
+   "max": 1.26,
+   "cond": "UVLO pin rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 29.0,
+   "cond": "into the divider at UVLO, magnitude",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_ovp_V": {
+   "typ": 1.62,
+   "cond": "FB, switch off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.1,
+   "cond": "DDA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.3,
+   "cond": "DDA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.6,
+   "cond": "DDA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 2.4,
+   "cond": "DDA, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "model_reference_V": {
+   "typ": 1.225,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM5017_TRANS.lib: .PARAM  vref=1.225",
+   "method": "model"
+  },
+  "model_on_time_factor_s_V_ohm": {
+   "typ": 1e-10,
+   "cond": "t_ON = this x R_ON/V_IN: 10 pF charged to VREF by 0.1 x VREF x the current of R_ON",
+   "src": "model",
+   "loc": "LM5017_TRANS.lib: 0.1*VREF*I(V_U5_VF1)",
+   "method": "computed"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 1000.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "LM5017_TRANS.lib: .MODEL _U1_S5 Ron=1.0",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "LM5017_TRANS.lib: .MODEL _U1_S9 Ron=0.6",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 1.0,
+   "cond": "high side",
+   "src": "model",
+   "loc": "LM5017_TRANS.lib: IF(V(U1_N211031, 0)>1.00,5,0)",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = V_OUT/(9e-11*R_ON); t_ON = 1e-10*R_ON/V_IN, at least 100 ns at the highest input",
+   "src": "ds",
+   "loc": "eq. 1, 3 and 12",
+   "check": "V_OUT 10 V, f 225 kHz: R_ON = 10/(9e-11*225e3) = 494 kohm (computed); the sheet has 493 kohm and takes 499 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.225 V*(1 + R_FB2/R_FB1), R_FB2 from V_OUT to FB, R_FB1 from FB to ground; the valley of the ripple at FB is regulated",
+   "src": "ds",
+   "loc": "eq. 2",
+   "check": "R_FB2 6.98 kohm, R_FB1 1 kohm: 1.225*7.98 = 9.78 V (computed); the sheet uses them for 10 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAM1",
+   "kind": "spice",
+   "note": "LM5017 PSpice transient model, LM5017_TRANS.lib; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM020",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "set by the resistor at RON; see clock_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "RTN",
+   "2": "VIN",
+   "3": "UVLO",
+   "4": "RON",
+   "5": "FB",
+   "6": "VCC",
+   "7": "BST",
+   "8": "SW",
+   "9": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DDA0008B land pattern"
+ }
+}

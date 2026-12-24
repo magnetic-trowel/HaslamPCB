@@ -1,0 +1,644 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1584EN-LF-Z",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP1584: 4.5-28 V input, 3 A, non-synchronous (external Schottky) peak-current-mode buck with a 150 mohm high-side switch, 100 kHz-1.5 MHz set by RFREQ, external COMP compensation, pulse skipping at light load, SOIC8E. Datasheet copy watermarked NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2338.",
+ "family": "MP1584 (MP1584EN SOIC8E only); suffix -LF RoHS, -Z tape and reel",
+ "variants": [
+  {
+   "mpn": "MP1584EN-LF-Z",
+   "note": "SOIC8E, RoHS, tape and reel; JLC C15051"
+  },
+  {
+   "mpn": "MP1584EN-LF-P",
+   "note": "same die and package, other packing; JLC C7304223 (0 stock)"
+  },
+  {
+   "mpn": "MP1584EN-Z",
+   "note": "JLC C55109561 (0 stock)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8579708548218994688-C15051.pdf",
+   "revision": "MP1584 Rev. 1.0, 8/8/2011 (pages watermarked NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2338)",
+   "retrieved": "2026-12-18",
+   "sha256": "b5daa5997679ab59d45115dd44f70ac26d095e59867a560261482d42b350cda4",
+   "note": "JLCPCB-hosted copy linked from the C15051 listing (the link is signed and expires; the object path is given without the signature). The LCSC product page and www.lcsc.com/datasheet/C15051.pdf returned Page Not Found / a redirect to the home page; www.monolithicpower.com serves a JavaScript challenge, so newer MPS revisions were not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C15051",
+   "revision": "JLCPCB assembly parts library search \"MP1584\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "736347c26123f62359a52a012fe1a1b5f13e9368713cbadde6080b684295ea9c",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOIC8E (SOIC-8 with exposed pad, JEDEC MS-012 variation BA)",
+  "body_mm": [
+   3.9,
+   4.9,
+   1.7
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "EN",
+   "3": "COMP",
+   "4": "FB",
+   "5": "GND",
+   "6": "FREQ",
+   "7": "VIN",
+   "8": "BST",
+   "9": "exposed pad (GND)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.6,
+    0.61
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.6,
+    0.61
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.6,
+    0.61
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.6,
+    0.61
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.6,
+    0.61
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.6,
+    0.61
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.6,
+    0.61
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.6,
+    0.61
+   ],
+   [
+    9,
+    0,
+    0,
+    2.62,
+    3.51
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 17 Package Information: body 4.80-5.00 x 3.80-4.00 mm (body_mm = [width across leads, length, max height 1.70]), lead span 5.80-6.20, exposed pad 3.15-3.45 x 2.26-2.56; Recommended Land Pattern: pads 0.024 in (0.61) x 0.063 in (1.60), 1.27 pitch, rows 0.213 in (5.40) centre to centre, thermal land 0.138 in (3.51) x 0.103 in (2.62). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 2 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "VSW, -0.3 V to VIN + 0.3 V (value here for VIN 28 V is not stated; max is relative to VIN)",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings",
+   "note": "upper limit VIN + 0.3 V"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "BST to SW",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "other_pins_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "all other pins",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 25,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 2 Recommended Operating Conditions"
+  },
+  "output_current_A": {
+   "typ": 3,
+   "cond": "rated output current (title and Description)",
+   "src": "ds",
+   "loc": "p. 1 Description",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "4.5 V < VIN < 28 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), VFB",
+   "note": "+/-3 % at 25 C; no over-temperature limits published"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150,
+   "cond": "VBST - VSW = 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), RDS(ON) upper switch"
+  },
+  "switch_leakage_uA": {
+   "typ": 1,
+   "cond": "VEN 0 V, VSW 0 V, VIN 28 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Upper Switch Leakage"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.7,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Current Limit",
+   "type": "peak",
+   "note": "cycle-by-cycle peak limit of the internal power MOSFET current (p. 9 Current Comparator and Current Limit); no max published"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 9,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), GCS COMP to Current Sense Transconductance"
+  },
+  "ea_gain_V_V": {
+   "typ": 200,
+   "cond": "guaranteed by design (Note 5)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Error Amp Voltage Gain"
+  },
+  "ea_gm_uS": {
+   "min": 40,
+   "typ": 60,
+   "max": 80,
+   "cond": "ICOMP = +/-3 uA",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Error Amp Transconductance (uA/V)"
+  },
+  "ea_source_min_uA": {
+   "typ": 5,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Error Amp Min Source current"
+  },
+  "ea_sink_min_uA": {
+   "typ": 5,
+   "cond": "VFB 0.9 V (printed -5 uA)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Error Amp Min Sink current",
+   "note": "sign: sink"
+  },
+  "comp_clamp_low_V": {
+   "typ": 0.9,
+   "cond": "during operation",
+   "src": "ds",
+   "loc": "p. 8 Error Amplifier",
+   "method": "text"
+  },
+  "comp_clamp_high_V": {
+   "typ": 2.0,
+   "cond": "during operation; COMP must not be pulled above 2.6 V",
+   "src": "ds",
+   "loc": "p. 8 Error Amplifier",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 2.7,
+   "typ": 3.0,
+   "max": 3.3,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), VIN UVLO Threshold",
+   "note": "p. 8 text: rising about 3.0 V, falling a consistent 2.6 V"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.35,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), VIN UVLO Hysteresis"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.6,
+   "cond": "text value",
+   "src": "ds",
+   "loc": "p. 8 Under-Voltage Lockout",
+   "method": "text"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "0 V < VFB < 0.8 V, guaranteed by design (Note 5)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Soft-Start Time",
+   "note": "internal SS ramps 0-2.6 V (p. 8); no SS pin"
+  },
+  "clock_kHz": {
+   "typ": 900,
+   "cond": "RFREQ 100 kohm, VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Oscillator Frequency",
+   "note": "only a typical is published; no tolerance"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1500,
+   "cond": "programmable range",
+   "src": "ds",
+   "loc": "p. 1 Features; p. 14 High Frequency Operation",
+   "method": "text"
+  },
+  "shutdown_uA": {
+   "typ": 12,
+   "max": 20,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Shutdown Supply Current"
+  },
+  "quiescent_uA": {
+   "typ": 100,
+   "max": 125,
+   "cond": "no load, VFB 0.9 V (not switching)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Quiescent Supply Current"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Thermal Shutdown"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Thermal Shutdown Hysteresis"
+  },
+  "off_time_min_ns": {
+   "typ": 100,
+   "cond": "guaranteed by design (Note 5)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Minimum Off Time",
+   "note": "p. 7: switch stays off at least 100 ns before the next cycle; if the COMP current is not reached in a period the switch stays on (no turn-off), so the duty can approach 100 %"
+  },
+  "on_time_min_ns": {
+   "typ": 100,
+   "cond": "guaranteed by design (Note 5)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), Minimum On Time"
+  },
+  "en_rising_V": {
+   "min": 1.35,
+   "typ": 1.5,
+   "max": 1.65,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), EN Up Threshold"
+  },
+  "en_hysteresis_mV": {
+   "typ": 300,
+   "cond": "VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN 12 V, VEN 2.5 V, VCOMP 1.4 V, TA 25 C), EN Hysteresis",
+   "note": "p. 8: falling threshold a precision 1.2 V"
+  },
+  "en_pullup_uA": {
+   "typ": 1,
+   "cond": "EN floating: internal 1 uA source pulls EN to about 3.0 V (enabled)",
+   "src": "ds",
+   "loc": "p. 8 Enable Control",
+   "method": "text"
+  },
+  "internal_regulator_V": {
+   "typ": 2.6,
+   "cond": "internal supply; full regulation for VIN > 3.0 V",
+   "src": "ds",
+   "loc": "p. 8 Internal Regulator",
+   "method": "text"
+  },
+  "bst_regulation_V": {
+   "typ": 5,
+   "cond": "bootstrap capacitor charged and regulated to about 5 V by an internal regulator",
+   "src": "ds",
+   "loc": "p. 8 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_uvlo_rising_V": {
+   "typ": 2.2,
+   "cond": "floating-driver UVLO rising threshold",
+   "src": "ds",
+   "loc": "p. 8 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_uvlo_hysteresis_mV": {
+   "typ": 150,
+   "cond": "floating-driver UVLO (text: \"a threshold of 150mV\")",
+   "src": "ds",
+   "loc": "p. 8 Floating Driver and Bootstrap Charging",
+   "method": "text"
+  },
+  "bst_driver_quiescent_uA": {
+   "typ": 20,
+   "cond": "floating driver DC current, flows from SW into the output at no load; keep R2 <= 40 kohm",
+   "src": "ds",
+   "loc": "p. 9 and p. 10 Setting the Output Voltage",
+   "method": "text"
+  },
+  "startup_blanking_us": {
+   "typ": 50,
+   "cond": "power MOSFET held off after the internal rail comes up",
+   "src": "ds",
+   "loc": "p. 9 Startup and Shutdown",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "operating junction temperature -20 to +125 C (absolute maximum 150 C)",
+   "src": "ds",
+   "loc": "p. 2 Operating Junct. Temp"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "ta_operating_C": {
+   "min": -20,
+   "max": 85,
+   "cond": "free-air temperature, ordering information",
+   "src": "ds",
+   "loc": "p. 2 Ordering Information"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "SOIC8E, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 10,
+   "cond": "SOIC8E, JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "p. 2 Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 2.5,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "typical application C4",
+   "src": "ds",
+   "loc": "p. 15 Figures 3 and 4",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "clock_vs_rfreq": {
+   "x": "rfreq_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     55.68,
+     1555.2
+    ],
+    [
+     60.31,
+     1437.1
+    ],
+    [
+     67.08,
+     1314.1
+    ],
+    [
+     75.63,
+     1171.5
+    ],
+    [
+     86.4,
+     1028.7
+    ],
+    [
+     100.0,
+     900.9
+    ],
+    [
+     118.89,
+     772.9
+    ],
+    [
+     137.65,
+     679.5
+    ],
+    [
+     161.48,
+     590.9
+    ],
+    [
+     199.79,
+     482.7
+    ],
+    [
+     250.53,
+     394.1
+    ],
+    [
+     301.87,
+     335.0
+    ],
+    [
+     399.15,
+     256.3
+    ],
+    [
+     527.94,
+     197.3
+    ],
+    [
+     698.07,
+     153.0
+    ],
+    [
+     899.12,
+     123.5
+    ],
+    [
+     1000.0,
+     113.7
+    ],
+    [
+     1188.88,
+     94.0
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C (log x axis 10-10000 kohm)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Typical Performance Characteristics, Oscillating Frequency vs. RFREQ",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the grid lines (decade 40.34 pt, 0.0754 pt/kHz); about +/-0.5 % of full scale (+/-8 kHz)",
+   "note": "Agrees with the p. 9 equation f = (180000/R)^(1/1.1) within 1.2 % at every vertex (100 kohm: curve 901, equation 911, EC typ 900 kHz)."
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Rfreq_kohm = 180000/fs_kHz**1.1, resistor FREQ to GND; inverse fs_kHz = (180000/Rfreq_kohm)**(1/1.1)",
+   "src": "ds",
+   "loc": "p. 9 Programmable Oscillator",
+   "check": "Rfreq 100 kohm: fs = 911 kHz vs EC typ 900 kHz and curve 901 kHz; Rfreq 200 kohm (Figure 3 R4): fs = 485 kHz (curve 483 kHz)"
+  },
+  "output_setting": {
+   "expr": "VOUT_V = VFB*(R1 + R2)/R2, VFB 0.8 V, R1 VOUT to FB, R2 FB to GND; with R2 = 40.2 kohm, R1_kohm = 50.25*(VOUT_V - 0.8). Keep R2 <= 40 kohm so the 20 uA BST current is absorbed",
+   "src": "ds",
+   "loc": "p. 10 Setting the Output Voltage",
+   "check": "R2 40.2 kohm: 3.3 V gives R1 = 125.6 kohm (text uses 127 kohm, giving 3.33 V); Figure 4 R1 210 kohm gives 4.98 V; Figure 3 R1 49.9 kohm gives 1.79 V"
+  },
+  "inductor": {
+   "expr": "L1 = VOUT/(fS*dIL)*(1 - VOUT/VIN), dIL about 30 % of the maximum switch current limit; ILP = ILOAD + VOUT/(2*fS*L1)*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 10 Inductor",
+   "check": "VIN 12 V, VOUT 5 V, fS 485 kHz, dIL 0.3*4.0 A = 1.2 A: L1 = 5.0 uH (computed; Figure 4 uses 15 uH, Table 3 lists 15-22 uH for 5 V)",
+   "method": "computed"
+  },
+  "loop_gain": {
+   "expr": "AVDC = RLOAD*GCS*AVEA*VFB/VOUT; fP1 = GEA/(2*pi*C3*AVEA); fP2 = 1/(2*pi*C2*RLOAD); fZ1 = 1/(2*pi*C3*R3); fESR = 1/(2*pi*C2*RESR); fP3 = 1/(2*pi*C6*R3); GCS 9 A/V, AVEA 200 V/V, GEA 60 uA/V",
+   "src": "ds",
+   "loc": "p. 12-13 Compensation Components",
+   "check": "VOUT 5 V, 3 A (RLOAD 1.667 ohm): AVDC = 1.667*9*200*0.8/5 = 480 (53.6 dB); C3 150 pF: fP1 = 60e-6/(2*pi*150e-12*200) = 318 Hz"
+  },
+  "compensation": {
+   "expr": "R3 = 2*pi*C2*fC*VOUT/(GEA*GCS*VFB); C3 = 4/(2*pi*R3*fC) (fZ1 below fC/4); C6 = C2*RESR/R3 when 1/(2*pi*C2*RESR) < fS/2; fC about fS/10",
+   "src": "ds",
+   "loc": "p. 13 compensation procedure; Table 3",
+   "check": "C2 22 uF, fC 48.5 kHz (fS/10 at 485 kHz), VOUT 5 V: R3 = 2*pi*22e-6*48.5e3*5/(60e-6*9*0.8) = 77.6 kohm and C3 = 169 pF (computed); Table 3 lists R3 100 kohm, C3 150 pF for 5 V / 22 uF"
+  },
+  "input_ripple": {
+   "expr": "dVIN = ILOAD/(fS*C1)*VOUT/VIN*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 11 Input Capacitor",
+   "check": "ILOAD 3 A, fS 485 kHz, C1 10 uF, VIN 12 V, VOUT 5 V: dVIN = 0.150 V (computed, ignoring DC-bias derating)"
+  },
+  "output_ripple": {
+   "expr": "dVOUT = VOUT/(fS*L)*(1 - VOUT/VIN)*(RESR + 1/(8*fS*C2)); ceramic: dVOUT = VOUT/(8*fS**2*L*C2)*(1 - VOUT/VIN)",
+   "src": "ds",
+   "loc": "p. 12 Output Capacitor",
+   "check": "VOUT 5 V, VIN 12 V, fS 485 kHz, L 15 uH, C2 22 uF ceramic: dVOUT = 4.7 mV (computed)"
+  },
+  "en_uvlo_divider": {
+   "expr": "VIN_on = VEN_rise*(1 + R5/R6), R5 VIN to EN, R6 EN to GND (divider shown in Figures 3-4; the formula is our reading of the EN threshold, not printed)",
+   "src": "ds",
+   "loc": "p. 14 External Bootstrap Diode (program the input UVLO to VOUT + 3 V); Figures 3-4",
+   "check": "Figure 4: R5 100 kohm, R6 24.9 kohm, 1.5 V: VIN_on = 7.52 V; Figure 3: R6 59 kohm: 4.04 V",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.monolithicpower.com/en/mp1584.html",
+   "note": "MPS product page, where MPS lists SIMPLIS/PSpice models when they exist. Not retrieved: www.monolithicpower.com returned a JavaScript client-challenge page on 2026-12-18 (one test fetch, mp2315.html). The datasheet names no model; whether one exists for MP1584 was not confirmed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Only a typical 100 ns (guaranteed by design) is published."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Oscillator frequency has a typical (900 kHz at 100 kohm) only; no tolerance is published."
+  },
+  {
+   "key": "reference_V_over_temperature",
+   "reason": "VFB 0.776-0.824 V is specified at TA 25 C only."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "Current limit has min 4.0 A and typ 4.7 A only; no max and no temperature data."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No switch resistance or current-limit curves in Rev. 1.0; only the room-temperature typical 150 mohm."
+  },
+  {
+   "key": "efficiency_curves",
+   "reason": "Rev. 1.0 prints no efficiency or load-regulation curves (p. 5-6 show only waveforms)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  }
+ ],
+ "notes": [
+  "Status: the JLC datasheet copy is MP1584 Rev. 1.0 (2011) with every page watermarked \"NOT RECOMMENDED FOR NEW DESIGNS, REFER TO MP2338\". JLC still stocks it (3976 on 2026-12-18).",
+  "Asynchronous: the low-side device is an external Schottky (Table 2 suggests B340A-13-F or CMSH3-40MA, 40 V 3 A); diode conduction and Cj loss belong to the diode record.",
+  "Current limit 4.0 A min is a cycle-by-cycle PEAK limit on the high-side switch at 25 C; with 30 % ripple the datasheet design rule leaves about 3.4 A average.",
+  "Control: fixed-frequency peak current mode at moderate/high load; at light load the frequency is scaled down (pulse skipping). If the switch current never reaches the COMP level in a cycle it stays on (no forced off), so maximum duty is limited only by the 100 ns minimum off time.",
+  "Bootstrap: an internal PMOS charges BST from VIN; at light load VIN - VOUT must exceed 3 V to keep the BST voltage (program the EN UVLO to VOUT + 3 V); add an external BST diode from 5 V when VIN <= 5 V or VOUT/VIN > 65 % (p. 14).",
+  "Only typicals are published for clock frequency, minimum on/off time, RDS(on) and soft start; the only guaranteed limits are VFB (+/-3 %), current limit min, EA gm, UVLO, EN and supply currents, all at TA 25 C.",
+  "Thermal: thermal vias under the exposed pad, 15 mil barrel, 40 mil pitch (p. 14). theta_ja 50 C/W is the JESD51-7 4-layer value.",
+  "Compensation Table 3: 1.8 V: L 4.7 uH, C2 47 uF, R3 105 kohm, C3 100 pF; 2.5 V: 4.7-6.8 uH, 22 uF, 54.9 kohm, 220 pF; 3.3 V: 6.8-10 uH, 22 uF, 68.1 kohm, 220 pF; 5 V: 15-22 uH, 22 uF, 100 kohm, 150 pF; 12 V: 22-33 uH, 22 uF, 147 kohm, 150 pF; C6 none in all rows.",
+  "Typical applications: Figure 3 (VIN 4.5-28 V, VOUT 1.8 V): RFREQ 200 kohm, L 4.7 uH, C1 10 uF 50 V, C2 47 uF 6.3 V; Figure 4 (VIN 8-28 V, VOUT 5 V): RFREQ 100 kohm (about 900 kHz), L 15 uH, C2 22 uF 6.3 V."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C15051",
+   "library": "extended",
+   "count": 3976,
+   "url": "https://jlcpcb.com/partdetail/C15051",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

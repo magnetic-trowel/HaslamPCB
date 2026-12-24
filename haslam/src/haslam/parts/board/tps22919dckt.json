@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22919DCKT",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^TPS22919",
+ "library": "tps22919dckt.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22919.pdf",
+   "revision": "Rev. B (SBVS...)",
+   "retrieved": "2026-11-17",
+   "sha256": "743c59b01fb0891d2d0f1faba779161cd2d2b6c18edf68e6d5b3279016240c84"
+  }
+ ],
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 210.7,
+   "cond": "DCK (SC-70)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 142.0,
+   "cond": "RthetaJC(top)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 69.0,
+   "cond": "RthetaJB, DCK (SC-70) (psiJB is 68.8)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 6,
+   "cond": "maximum input voltage range",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 1.5,
+   "cond": "maximum continuous current IMAX (2.5 A pulsed, 2 ms, 2% duty)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "VIN quiescent current, VON >= VIH, VOUT open, VIN = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 90.0,
+   "max": 150.0,
+   "cond": "RON, IOUT = -200 mA, VIN = 3.6 V, 25 C (89 mohm typ at 5 V, 105 mohm typ at 1.8 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Load switch; junction temperature listed as 'Internally Limited', so T_j_max_C omitted."
+ ]
+}

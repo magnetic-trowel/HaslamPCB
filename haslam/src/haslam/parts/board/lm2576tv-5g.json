@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2576TV-5G (LM2576 5.0 V fixed, TO-220 5-lead)",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^LM2576",
+ "library": "lm2576.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2576.pdf",
+   "revision": "SNVS107G, June 1999 - revised March 2023",
+   "retrieved": "2026-11-17",
+   "sha256": "466f1d30cf36ea1ebf6a5ae25d2e2e061f840c84c65485d120354d3f91b38a8f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 150,
+   "cond": "maximum junction temperature (operating -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.4,
+   "cond": "KC (TO-220) 5 pins (KTT TO-263: 42.6)",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 41.2,
+   "cond": "junction-to-case (top), KC TO-220; 0.4 C/W bottom",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.6,
+   "cond": "RthetaJB, KC (TO-220) 5 pins, JEDEC board (KTT TO-263: 22.4)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 45,
+   "cond": "maximum supply voltage, LM2576 (LM2576HV 63 V); recommended operating max 40 V",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "5 V version, 25 C (4.8-5.2 V over load and line, 8 V <= VIN <= 40 V, 0.5 A <= ILOAD <= 3 A)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics: 5-V"
+  },
+  "iout_max_A": {
+   "typ": 3.0,
+   "cond": "rated load current (title: 3-A); switch current limit 4.2/5.8/6.9 A",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 10000.0,
+   "cond": "quiescent current IQ (switch off, feedback tied for nominal output)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics: All Output Voltage Versions"
+  },
+  "clock_kHz": {
+   "min": 47.0,
+   "typ": 52.0,
+   "max": 58.0,
+   "cond": "oscillator frequency fO, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics: All Output Voltage Versions"
+  }
+ },
+ "notes": [
+  "Values come from the TI edition of the LM2576 datasheet, the same device family as the onsemi LM2576TV-5G on the board; onsemi's own PDF could not be downloaded. Package parameters are for TI's TO-220; the onsemi 5-lead 'TV' package theta values are not recorded."
+ ]
+}

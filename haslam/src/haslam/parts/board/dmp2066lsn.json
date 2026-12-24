@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DMP2066LSN",
+ "manufacturer": "Diodes Incorporated",
+ "class": "mosfet",
+ "status": "board record",
+ "match": "(?i)^DMP2066LSN",
+ "library": "dmp2066lsn.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/320/DOC012320307.pdf",
+   "revision": "DS31467 Rev. 4 - 2",
+   "retrieved": "2026-11-17",
+   "sha256": "b235c43403f9891b2777521c74ee5bdff6578f21e660ae040d4db2971142c48f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating and storage temperature range -55 to +150",
+   "src": "ds",
+   "loc": "p. 1, Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "Junction to ambient, steady state, 1x1 inch FR-4, 2 oz Cu (Note 1)",
+   "src": "ds",
+   "loc": "p. 1, Thermal Characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 29.0,
+   "max": 40.0,
+   "cond": "VGS = -4.5 V (typ 29 mohm, max 40 mohm); at VGS = -2.5 V typ 55 mohm, max 70 mohm",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vds_max_V": {
+   "max": 20,
+   "cond": "VDSS = -20 V (P-channel, magnitude)",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "id_A": {
+   "max": 4.6,
+   "cond": "continuous, TA = 25 C, magnitude (P-channel -4.6 A)",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "qg_nC": {
+   "typ": 10.1,
+   "cond": "VDS = -10 V, VGS = -4.5 V, ID = -4.5 A",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "coss_pF": {
+   "typ": 200.0,
+   "cond": "VDS = -15 V, VGS = 0, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: Diodes document DS31467 Rev. 4 (2011) from a distributor mirror (chipdip.ru); diodes.com copy not fetched. theta_jc not stated in this revision. Older Rev 3 (2008) copy from kontest.ru was also seen but not kept."
+ ]
+}

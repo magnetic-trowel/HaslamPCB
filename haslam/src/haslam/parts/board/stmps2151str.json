@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STMPS2151STR",
+ "manufacturer": "STMicroelectronics",
+ "class": "load_switch",
+ "status": "board record",
+ "match": "(?i)^STMPS2151",
+ "library": "stmps2151str.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.components.ru/media/PDF/1663638.pdf",
+   "revision": "DocID013793 Rev 7, February 2022",
+   "retrieved": "2026-11-17",
+   "sha256": "eceb620116d7010bb7b8a923d0f6f118b2346c405d56c83777724850d77d3a6b"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "min": -40,
+   "typ": 125,
+   "max": 125,
+   "cond": "TJ junction operating temperature -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12, Table 7. Absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 191,
+   "cond": "'thermal resistance (SOT23-5L)' as listed in the table",
+   "src": "ds",
+   "loc": "p. 12, Table 7. Absolute maximum ratings"
+  },
+  "vin_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum VIN (recommended operating 2.7 to 5.5 V, 5.0 V typ)",
+   "src": "ds",
+   "loc": "p. 12, Table 7. Absolute maximum ratings / Table 8"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "continuous output current STMPS2141/STMPS2151",
+   "src": "ds",
+   "loc": "p. 12, Table 8. Recommended operating conditions"
+  },
+  "rds_on_mohm": {
+   "typ": 120.0,
+   "max": 160.0,
+   "cond": "SOT23-5L, VIN = 2.7 V, TJ = 25 C, load 500 mA (STMPS2141/2151); max 0.200 over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 13, Table 9. SOT-23-5L electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "switch turned on, no load, VIN = 5.5 V, TJ = 25 C (6 uA typ when off)",
+   "src": "ds",
+   "loc": "p. 14, Table 12. Supply current characteristics"
+  }
+ },
+ "notes": [
+  "Second pass: ST's own document (DocID013793 Rev 7) from a distributor mirror. The 5.0 V / 1000 mA RON row of Table 9 belongs to STMPS2161/2171 and is not recorded. The LCSC-hosted 'STMPS2151STR' PDF found in the same search is a Tokmas part, not this ST document, and was discarded."
+ ]
+}

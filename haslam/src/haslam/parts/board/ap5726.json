@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP5726",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP5726",
+ "library": "ap5726.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP5726.pdf",
+   "revision": "DS31845 Rev. 3 - 2, July 2010",
+   "retrieved": "2026-11-17",
+   "sha256": "2458515ffe3261d31fb16644e9f2677b1645a194ed14cd793dd9c21d4452127a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature; operating TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 200,
+   "cond": "DFN2020C-6, device on FR-4 single-layer PC board, 2 oz copper, minimum recommended pad layout (SOT26 162, TSOT23-6 152)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30,
+   "cond": "DFN2020C-6 (SOT26 36, TSOT23-6 32)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "recommended input voltage 2.7 to 5.5 V; VIN pin abs max -0.3 to 7 V",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.279,
+   "typ": 0.31,
+   "max": 0.341,
+   "cond": "constant-current WLED boost; this is the feedback voltage VFB across RSET (ILED = 0.31 V / RSET); output limited by OVP 26/30/34 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "typ": 0.75,
+   "cond": "switching current limit IOCP, normal operation (switch current limit, not LED current)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "cond": "quiescent current, FB = 0.41 V, no switching, VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "operation frequency FOSC, VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 950.0,
+   "max": 1200.0,
+   "cond": "Rds(on) of the internal MOSFET; for this boost it is the low-side (SW to GND) switch, there is no synchronous switch (external Schottky diode)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 34,
+   "cond": "SW voltage absolute max (-0.3 to 34 V)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Boost WLED driver, 2-6 LEDs in series. R_on_high_ohm here holds the single low-side boost switch Rds(on), since the format has no low-side-only boost slot. Application (page 9): inductor 10-22 uH (22 uH in Figure 1, page 1), low DCR, saturation above peak input current; CIN 1 uF and COUT 1 uF X5R/X7R ceramic (2.2-4.7 uF output for high-current arrays); VIN bypass 1 or 2.2 uF (page 2); Schottky diode rated 100-200 mA. Switch current limit 750 mA typ."
+ ]
+}

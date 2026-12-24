@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS631000DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS631000DRLR: 1.6-5.5 V input synchronous buck-boost converter with four integrated 45/50/50/85 mohm switches, 3 A peak switch current, peak-current control at 2 MHz, power save mode, adjustable output 1.2-5.3 V, internal compensation, SOT-5X3-8 (DRL0008A).",
+ "family": "TPS631000",
+ "variants": [
+  {
+   "mpn": "TPS631000DRLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps631000.pdf",
+   "revision": "SLVSFH3C - OCTOBER 2021 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-23",
+   "sha256": "b52a4064a8c2cbb4c9dd97f366b398dedcb490ffc9d564245f297536a19b426b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, LX1, LX2, VOUT, EN, FB, MODE",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 132.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 27.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "feedback pin",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "switching frequency",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.6,
+   "typ": 3.0,
+   "max": 3.35,
+   "cond": "Q1, VO 3.3 V, output sourcing current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "cond": "Q1, VIN to LX1, VIN 3.8 V, VO 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "Q2, LX1 to ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_boost_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "Q3, LX2 to ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_boost_high_side_mohm": {
+   "typ": 85.0,
+   "cond": "Q4, LX2 to VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "cond": "into VOUT, VIN 2.2 V, VO 3.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "VIN takes 0.15 uA typ (6.1 max) more"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "EN 0 V, VIN 3.8 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.5,
+   "typ": 1.55,
+   "max": 1.599,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.45,
+   "max": 1.499,
+   "cond": "VIN falling, during start-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 0.77,
+   "typ": 0.98,
+   "max": 1.2,
+   "cond": "rising threshold of EN and MODE",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.5,
+   "typ": 0.66,
+   "max": 0.76,
+   "cond": "falling threshold of EN and MODE",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "pfm_entry_mA": {
+   "typ": 145.0,
+   "cond": "load current at which the power save mode starts, load falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 6.42,
+   "typ": 7.55,
+   "max": 8.68,
+   "cond": "ramp of the output voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_ovp_V": {
+   "min": 5.55,
+   "typ": 5.75,
+   "max": 5.95,
+   "cond": "rising threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_min_uF": {
+   "min": 10.4,
+   "typ": 16.9,
+   "max": 330.0,
+   "cond": "effective, VO 1.2 to 3.6 V; 7.95 uF min from 3.6 to 5.3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.8 to 2.2 MHz, 2 typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "check": "2000 kHz: period 500 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground",
+   "src": "ds",
+   "loc": "eq. 1, eq. 4 and table 7-5",
+   "check": "V_OUT 3.3 V with R2 91 kohm: R1 = 509.6 kohm (computed); the table of the sheet has 511 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMDV2",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-5X3-8 (DRL0008A)",
+  "body_mm": [
+   2.1,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "LX2",
+   "3": "LX1",
+   "4": "VIN",
+   "5": "EN",
+   "6": "MODE",
+   "7": "GND",
+   "8": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    -0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "7",
+    0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "8",
+    0.74,
+    -0.75,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DRL0008A land pattern"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B0530WS-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "board record",
+ "match": "(?i)^B0530WS",
+ "library": "b0530ws.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/B0530WS.pdf",
+   "revision": "DS30249 Rev. 18-2",
+   "retrieved": "2026-11-17",
+   "sha256": "7cabd3564cc937f895f69935887f1347b8246d40ec9f24e5268e480472a1322f"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Operating and storage temperature range TJ,TSTG -40 to +125",
+   "src": "ds",
+   "loc": "p. 2, Thermal Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 426,
+   "cond": "mounted on FR-4 PCB with recommended pad layout (Note 5)",
+   "src": "ds",
+   "loc": "p. 2, Thermal Characteristics"
+  },
+  "vf_V": {
+   "typ": 0.4,
+   "max": 0.45,
+   "cond": "IF = 0.5 A, TA=25C (0.36 V max at 0.1 A)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vrrm_V": {
+   "max": 30,
+   "cond": "reverse breakdown V(BR)R min 30 V at IR=500 uA; VRWM 30 V",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings / Electrical Characteristics"
+  },
+  "if_avg_A": {
+   "max": 0.5,
+   "cond": "average rectified output current IO",
+   "src": "ds",
+   "loc": "p. 2, Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Leakage 500 uA max at VR=30 V."
+ ]
+}

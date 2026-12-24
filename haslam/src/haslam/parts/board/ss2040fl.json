@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS2040FL",
+ "manufacturer": "PANJIT International",
+ "class": "diode",
+ "status": "board record",
+ "match": "(?i)^SS2040FL",
+ "library": "ss2040fl.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://akizukidenshi.com/goodsaffix/SS2040FL.pdf",
+   "revision": "dated 8/31/2005",
+   "retrieved": "2026-11-17",
+   "sha256": "f68d7be76336b15cd38fa1633a88b34a2273785e4ce1c1406c678de1e494c83b"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature range -55 to +125 C",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 181,
+   "cond": "junction to ambient; FR-5 board 1.0 x 0.75 x 0.062 in",
+   "src": "ds",
+   "loc": "p. 1, Thermal Characteristics"
+  },
+  "vf_V": {
+   "typ": 0.45,
+   "max": 0.5,
+   "cond": "IF = 2.0 A, Tj = 25 C (0.40/0.45 V typ/max at 1.0 A; 0.5/0.65 V at 3.0 A)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "vrrm_V": {
+   "max": 40,
+   "cond": "repetitive peak reverse voltage",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  },
+  "if_avg_A": {
+   "max": 2.0,
+   "cond": "continuous forward current IF(AV); IFSM 50 A for 1 s square wave",
+   "src": "ds",
+   "loc": "p. 1, Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Second pass: PDF is PANJIT's own 2005 datasheet for SS2040FL, hosted by a distributor (akizukidenshi.com). A later PANJIT family datasheet (SS2020FL-SS20100FL, Rev. 02, 2012) exists but was not fetched. Page numbers equal the PDF page."
+ ]
+}

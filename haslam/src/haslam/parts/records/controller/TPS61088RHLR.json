@@ -1,0 +1,998 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61088RHLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61088: 2.7-12 V input, 4.5-12.6 V output fully integrated synchronous boost with 10-A class low-side switch, adaptive constant off-time peak current mode, 200 kHz-2.2 MHz (RFREQ from FSW to SW), resistor-set cycle-by-cycle peak switch current limit, VQFN-20 RHL0020A 3.5 x 4.5 mm. Electrical facts come from the automotive TPS61088-Q1 data sheet (SLVSE52A) and the TI non-Q1 PSpice model; the non-Q1 data sheet SLVSCM8D could not be retrieved (see notes).",
+ "family": "TPS61088 / TPS61088-Q1 synchronous boost converter",
+ "variants": [
+  {
+   "mpn": "TPS61088RHLR",
+   "note": "Commercial part, 3000-unit reel. Product page www.ti.com/product/TPS61088 returned 404 on 2026-12-18; the TPS61088-Q1 data sheet addendum lists \"Catalog: TPS61088\" as the other qualified version."
+  },
+  {
+   "mpn": "TPS61088QRHLRQ1",
+   "note": "Automotive TPS61088-Q1 (SLVSE52A, status ACTIVE on its product page). Same pinout and package; differs from the catalog part at least in the ILIM pin scaling (550000/RILIM vs 1.19e6/RILIM in the non-Q1 model) and in the published switch resistances."
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61088-q1.pdf",
+   "revision": "SLVSE52A - SEPTEMBER 2018 - REVISED NOVEMBER 2018 (TPS61088-Q1)",
+   "retrieved": "2026-12-18",
+   "sha256": "bc73acc0edc8bf7f34befadd101c748f2cb2689437356443cea1b1f66187890e"
+  },
+  {
+   "id": "html",
+   "kind": "web",
+   "url": "https://www.ti.com/document-viewer/TPS61088-Q1/datasheet",
+   "revision": "SLVSE52A HTML data sheet (document viewer); equation images e.g. /ods/images/SLVSE52A/eq_01_Rfreq_LVSCW6.gif",
+   "retrieved": "2026-12-18",
+   "sha256": "12dc5cca4ea8688e62308d26524cf1a491b2ab86068240d02a36571113e65bad"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS61088-Q1",
+   "revision": "product page, status ACTIVE, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "2b4c36b71c9050d3c41b1c3df3fdb2ee94c045fa746f8d070454331ed4743363"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMAU6",
+   "revision": "TPS61088 Unencrypted PSpice Transient Model Package (Rev. A); TPS61088_TRANS.LIB Final 1.00 dated 11MAY2015, references data sheet SLVSCM8 (March 2015)",
+   "retrieved": "2026-12-18",
+   "sha256": "39f724accc32b8930e06c9f7a979fef5e3163ccd1e2ac027e10f546e7d624ce1",
+   "note": "sha256 is of the zip as downloaded; model file not committed"
+  }
+ ],
+ "package": {
+  "name": "RHL0020A (VQFN-20, 3.5 x 4.5 mm, 1 mm max)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1.0
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "EN",
+   "3": "FSW",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "SW",
+   "8": "BOOT",
+   "9": "VIN",
+   "10": "SS",
+   "11": "NC",
+   "12": "NC",
+   "13": "MODE",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "VOUT",
+   "17": "FB",
+   "18": "COMP",
+   "19": "ILIM",
+   "20": "AGND",
+   "21": "PGND (thermal pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    -2.15,
+    0.24,
+    0.6
+   ],
+   [
+    2,
+    -1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    3,
+    -1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    4,
+    -1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    5,
+    -1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    6,
+    -1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    7,
+    -1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    8,
+    -1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    9,
+    -1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    10,
+    -0.75,
+    2.15,
+    0.24,
+    0.6
+   ],
+   [
+    11,
+    0.75,
+    2.15,
+    0.24,
+    0.6
+   ],
+   [
+    12,
+    1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    13,
+    1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    14,
+    1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    15,
+    1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    16,
+    1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    17,
+    1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    18,
+    1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    19,
+    1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    20,
+    0.75,
+    -2.15,
+    0.24,
+    0.6
+   ],
+   [
+    21,
+    -0.275,
+    -2.1875,
+    0.2,
+    0.525
+   ],
+   [
+    21,
+    0.275,
+    -2.1875,
+    0.2,
+    0.525
+   ],
+   [
+    21,
+    0,
+    -1.725,
+    0.75,
+    0.4
+   ],
+   [
+    21,
+    0,
+    0,
+    2.05,
+    3.05
+   ],
+   [
+    21,
+    0,
+    1.725,
+    0.75,
+    0.4
+   ],
+   [
+    21,
+    -0.275,
+    2.1875,
+    0.2,
+    0.525
+   ],
+   [
+    21,
+    0.275,
+    2.1875,
+    0.2,
+    0.525
+   ]
+  ],
+  "src": "ds",
+  "loc": "RHL0020A Example Board Layout (4219071/A 05/2017), SLVSE52A p. 33; pins from Section 6 Pin Functions. Pad 21 is drawn as one copper shape: 2.05 x 3.05 body + 0.75 x 0.4 neck + two 0.2-wide fingers at x +/-0.275 per end; finger outer ends (y +/-2.45) read from the drawing as level with the outer ends of pins 1/20/10/11 (not dimensioned)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 12,
+   "cond": "min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, POWER SUPPLY (also 7.3 ROC)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 14.5,
+   "cond": "VIN, SW, FSW, VOUT pins",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 4.5,
+   "max": 12.6,
+   "cond": "min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, OUTPUT"
+  },
+  "uvlo_rising_V": {
+   "max": 2.7,
+   "cond": "VIN rising; min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "VIN falling; min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200,
+   "cond": "min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "vcc_uvlo_falling_V": {
+   "typ": 2.1,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1,
+   "max": 3,
+   "cond": "into VIN pin; IC enabled, VEN 2 V, no load, RILIM 100 kohm, VFB 1.3 V, VOUT 12 V, TJ up to 125 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "quiescent_vout_pin_uA": {
+   "typ": 110,
+   "max": 250,
+   "cond": "into VOUT pin; same conditions as quiescent_uA",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 1,
+   "max": 3.5,
+   "cond": "into VIN; VEN 0 V, no load, no divider on VOUT, TJ up to 125 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISD"
+  },
+  "vcc_V": {
+   "typ": 5.8,
+   "cond": "IVCC 5 mA, VIN 8 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VCC regulation"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "en_pulldown_kohm": {
+   "typ": 800,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "mode_high_V": {
+   "max": 4.0,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "mode_low_V": {
+   "min": 1.5,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "mode_pullup_kohm": {
+   "typ": 800,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 1.186,
+   "typ": 1.204,
+   "max": 1.222,
+   "cond": "PWM mode; min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VREF"
+  },
+  "reference_pfm_V": {
+   "typ": 1.212,
+   "cond": "PFM mode",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VREF"
+  },
+  "fb_leakage_nA": {
+   "max": 100,
+   "cond": "VFB 1.2 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "soft_start_uA": {
+   "typ": 5,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISS"
+  },
+  "comp_sink_uA": {
+   "typ": 20,
+   "cond": "VFB = VREF + 200 mV, VCOMP 1.5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "comp_source_uA": {
+   "typ": 20,
+   "cond": "VFB = VREF - 200 mV, VCOMP 1.5 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "comp_clamp_high_V": {
+   "typ": 2.3,
+   "cond": "VFB 1 V, RILIM 49.9 kohm",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "comp_clamp_low_V": {
+   "typ": 1.4,
+   "cond": "VFB 1.5 V, RILIM 49.9 kohm, MODE floating",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 190,
+   "cond": "VCOMP 1.5 V (190 uA/V)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, GEA"
+  },
+  "current_sense_equivalent_mohm": {
+   "typ": 80,
+   "cond": "equivalent internal current-sense resistor used in the loop equations",
+   "src": "ds",
+   "loc": "9.2.2.8 Loop Stability, Equation 13",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 19.5,
+   "max": 29.7,
+   "cond": "VCC 6 V; high side = synchronous rectifier SW to VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, POWER SWITCH"
+  },
+  "switch_low_side_mohm": {
+   "typ": 18.0,
+   "max": 27.5,
+   "cond": "VCC 6 V; low side = main switch SW to PGND",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, POWER SWITCH"
+  },
+  "current_limit_A": {
+   "min": 10.0,
+   "typ": 11.4,
+   "max": 13.0,
+   "cond": "PFM (MODE floating), RILIM 49.9 kohm, VCC 6 V; min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, CURRENT LIMIT",
+   "note": "Peak switch current, cycle by cycle, sensed in the low-side switch (8.3.4). TPS61088-Q1 scaling; see equations.current_limit_model_nonq1 for the catalog part."
+  },
+  "current_limit_fpwm_A": {
+   "min": 7.2,
+   "typ": 8.7,
+   "max": 10.5,
+   "cond": "FPWM (MODE to GND), RILIM 49.9 kohm, VCC 6 V; min/max: VIN 2.7-12 V, TJ -40 to 125 C; typ: VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, CURRENT LIMIT",
+   "note": "peak switch current, TPS61088-Q1 scaling"
+  },
+  "ilim_pin_V": {
+   "typ": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VILIM"
+  },
+  "current_limit_worst_case_below_equation_A": {
+   "max": 1.5,
+   "cond": "device variation and temperature, relative to Equations 3/4",
+   "src": "ds",
+   "loc": "8.3.4 (9.2.2.3 says 1.3 A for Equation 6)",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "typ": 500,
+   "cond": "RFREQ 301 kohm, VIN 5 V, VOUT 9 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, SWITCHING FREQUENCY",
+   "note": "typical only; no min/max published"
+  },
+  "clock_rfreq53k6_kHz": {
+   "typ": 2000,
+   "cond": "RFREQ 53.6 kohm, VIN 5 V, VOUT 9 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, SWITCHING FREQUENCY"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "adjustable range",
+   "src": "ds",
+   "loc": "8.3.3 Adjustable Switching Frequency",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 90,
+   "max": 160,
+   "cond": "RFREQ 301 kohm, VIN 5 V, VOUT 9 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, tON_min"
+  },
+  "freq_cap_pF": {
+   "typ": 23,
+   "cond": "internal CFREQ in Equation 2",
+   "src": "ds",
+   "loc": "8.3.3, Equation 2",
+   "method": "text"
+  },
+  "freq_delay_ns": {
+   "typ": 89,
+   "cond": "tDELAY in Equation 2",
+   "src": "ds",
+   "loc": "8.3.3, Equation 2",
+   "method": "text"
+  },
+  "ovp_V": {
+   "min": 12.7,
+   "typ": 13.2,
+   "max": 13.6,
+   "cond": "VOUT rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, PROTECTION"
+  },
+  "ovp_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VOUT falling below VOVP",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, THERMAL SHUTDOWN"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "TJ falling",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "recommended operating junction temperature (-40 to 125 C)",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.4,
+   "cond": "standard JEDEC board",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 25.8,
+   "cond": "TI EVM",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "standard board (EVM 0.3)",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.2,
+   "cond": "standard board (EVM 8.8)",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "inductor_effective_uH": {
+   "min": 0.47,
+   "typ": 2.2,
+   "max": 10,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "input_cap_effective_uF": {
+   "min": 10,
+   "cond": "effective input capacitance",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "output_cap_effective_uF": {
+   "min": 6.8,
+   "typ": 47,
+   "max": 1000,
+   "cond": "effective output capacitance",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "switch_high_side_model_mohm": {
+   "typ": 13,
+   "cond": "model element Driver_U1_S2 Ron (rectifier switch), non-Q1 model",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  },
+  "switch_low_side_model_mohm": {
+   "typ": 11,
+   "cond": "model element Driver_U1_S1 Ron (main switch), non-Q1 model",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  },
+  "ea_gm_model_uS": {
+   "typ": 190,
+   "cond": "model EA: 190 uA/V, +/-20 uA, 80 Mohm output resistance",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  },
+  "ea_output_resistance_model_Mohm": {
+   "typ": 80,
+   "cond": "non-Q1 model",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  },
+  "vin_uvlo_model_V": {
+   "typ": 2.6,
+   "cond": "rising threshold, 0.2 V hysteresis in model",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  },
+  "mode_pullup_model_kohm": {
+   "typ": 100,
+   "cond": "non-Q1 model (Q1 EC: 800 kohm)",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "current_limit_vs_rilim_pfm": {
+   "x": "rilim_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     43.19,
+     12.8
+    ],
+    [
+     44.99,
+     12.0
+    ],
+    [
+     49.89,
+     11.0
+    ],
+    [
+     59.99,
+     9.3
+    ],
+    [
+     68.09,
+     8.3
+    ],
+    [
+     90.01,
+     6.5
+    ],
+    [
+     100.0,
+     5.8
+    ]
+   ],
+   "cond": "MODE floating (PFM); TPS61088-Q1; other conditions not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_rilim_fpwm": {
+   "x": "rilim_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     43.19,
+     11.5
+    ],
+    [
+     44.99,
+     11.0
+    ],
+    [
+     49.89,
+     9.6
+    ],
+    [
+     59.99,
+     7.8
+    ],
+    [
+     68.09,
+     6.8
+    ],
+    [
+     90.01,
+     5.0
+    ],
+    [
+     100.0,
+     4.3
+    ]
+   ],
+   "cond": "MODE to GND (FPWM); TPS61088-Q1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "clock_vs_rfreq": {
+   "x": "rfreq_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     53.64,
+     2080.0
+    ],
+    [
+     71.5,
+     1710.0
+    ],
+    [
+     100.0,
+     1320.0
+    ],
+    [
+     121.0,
+     1010.0
+    ],
+    [
+     255.0,
+     550.5
+    ],
+    [
+     301.1,
+     499.9
+    ],
+    [
+     499.2,
+     322.2
+    ],
+    [
+     997.7,
+     169.3
+    ]
+   ],
+   "cond": "TPS61088-Q1; VIN/VOUT not stated on the figure",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "quiescent_vout_pin_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -40.0,
+     95.38
+    ],
+    [
+     0.0,
+     107.2
+    ],
+    [
+     25.0,
+     114.7
+    ],
+    [
+     85.0,
+     132.3
+    ],
+    [
+     125.0,
+     147.3
+    ]
+   ],
+   "cond": "TPS61088-Q1 quiescent current (VOUT pin, per EC typ 110 uA at 25 C)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     1.2046
+    ],
+    [
+     -30.0,
+     1.2047
+    ],
+    [
+     2.0,
+     1.205
+    ],
+    [
+     29.0,
+     1.205
+    ],
+    [
+     50.0,
+     1.2049
+    ],
+    [
+     71.0,
+     1.2047
+    ],
+    [
+     93.0,
+     1.2043
+    ],
+    [
+     103.0,
+     1.204
+    ],
+    [
+     111.0,
+     1.2037
+    ],
+    [
+     124.0,
+     1.2034
+    ],
+    [
+     135.0,
+     1.2033
+    ]
+   ],
+   "cond": "TPS61088-Q1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 11, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale (full scale 10 mV)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FREQ_ohm = 4*(1/f_SW_Hz - t_DELAY_s*V_OUT_V/V_IN_V)/C_FREQ_F, C_FREQ = 23 pF, t_DELAY = 89 ns; resistor from FSW to SW; f_SW = 1/(R_FREQ*C_FREQ/4 + t_DELAY*V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "8.3.3 Equation 2 (also 9.2.2.2 Equation 5)",
+   "check": "RFREQ 301 kohm, VIN 5 V, VOUT 9 V: formula 529 kHz vs EC typ 500 kHz; RFREQ 53.6 kohm: formula 2135 kHz vs EC typ 2000 kHz (formula reads 6-7 % high against the EC)",
+   "note": "Model SLVMAU6 implements the same relation (TSW = 23p*R_FREQ/4)."
+  },
+  "output_setting": {
+   "expr": "R1_ohm = (V_OUT_V - V_REF_V)*R2_ohm/V_REF_V, V_REF = 1.204 V (R1 from VOUT to FB, R2 FB to GND)",
+   "src": "ds",
+   "loc": "9.2.2.4 Equation 7",
+   "check": "R1 360 kohm, R2 56 kohm: VOUT = 1.204*(1+360/56) = 8.944 V (9-V design example)"
+  },
+  "current_limit_setting": {
+   "expr": "I_LIM_A = 550000/R_ILIM_ohm (MODE floating, PFM); I_LIM_A = 550000/R_ILIM_ohm - 1.6 (MODE to GND, FPWM); worst-case minimum can be 1.5 A below the equation",
+   "src": "ds",
+   "loc": "8.3.4 Equations 3 and 4",
+   "check": "RILIM 49.9 kohm: 11.02 A PFM (text: 11 A; EC typ 11.4, min 10.0) and 9.42 A FPWM (text: 9.4 A; EC typ 8.7, min 7.2)",
+   "note": "TPS61088-Q1 scaling."
+  },
+  "current_limit_model_nonq1": {
+   "expr": "I_LIM_A = 1.19e6/R_ILIM_ohm (PFM); 1.19e6/R_ILIM_ohm - 1.6 (FPWM)",
+   "src": "model",
+   "loc": "SLVMAU6 TPS61088_TRANS.LIB, current-limit expression",
+   "check": "RILIM 100 kohm: 11.9 A PFM, 10.3 A FPWM; RILIM 49.9 kohm would give 23.8 A, far above the Q1 EC (11.4 A typ)",
+   "method": "model",
+   "note": "Non-Q1 model; the non-Q1 data sheet could not be checked."
+  },
+  "soft_start": {
+   "expr": "t_SS_s = V_REF_V*C_SS_F/I_SS_A, V_REF 1.204 V, I_SS 5 uA",
+   "src": "ds",
+   "loc": "8.3.1 Equation 1",
+   "check": "C_SS 47 nF: t_SS = 11.3 ms"
+  },
+  "loop_power_stage_poles": {
+   "expr": "f_P = 2/(2*pi*R_O*C_O); f_ESRZ = 1/(2*pi*R_ESR*C_O); f_RHPZ = R_O*(1-D)**2/(2*pi*L); power-stage gain uses R_sense = 0.08 ohm: G_PS(s) = R_O*(1-D)/(2*R_sense)*(...)",
+   "src": "ds",
+   "loc": "9.2.2.8 Equations 13-16",
+   "check": "R_O 4.5 ohm (9 V, 2 A), D 0.6, L 2.2 uH: f_RHPZ = 52.1 kHz; C_O 47 uF: f_P = 1.51 kHz (worked example, not tabulated)",
+   "method": "computed"
+  },
+  "compensation_r5": {
+   "expr": "R5_ohm = 2*pi*V_OUT*R_sense*f_C*C_O/((1-D)*V_REF*G_EA), R_sense 0.08 ohm, G_EA 190 uA/V",
+   "src": "ds",
+   "loc": "9.2.2.8 Equation 18",
+   "check": "V_OUT 9 V, f_C 5 kHz, C_O 47 uF, D 0.6: R5 = 11.6 kohm (worked example, not tabulated)",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMAU6",
+   "kind": "spice",
+   "note": "TPS61088 unencrypted PSpice transient model (non-Q1), TPS61088_TRANS.LIB Final 1.00, 11MAY2015, refs SLVSCM8. TI model disclaimer (as-is aid). Extracted: switch Ron 13/11 mohm, EA 190 uA/V +/-20 uA 80 Mohm, ISS 5 uA, VREF 1.204, ILIM 1.19e6/R (-1.6 A FPWM), UVLO 2.6 V/0.2 V, EN 0.8 V/0.2 V, VCC UVLO 2.3 V/0.2 V, VCC clamp 5.8 V, OVP 13.2 V/0.25 V, EN pulldown 800 k, MODE pullup 100 k, COMP clamps ~2.35/1.48 V; the current-sense gain is a 5th-order polynomial of V(COMP), internal one-shots 50/70/90 ns. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "SLVSE52A publishes only typical switching frequency (500 kHz at 301 kohm, 2000 kHz at 53.6 kohm); no oscillator tolerance. Not a REQUIRED key; recorded for the modeller."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "Adaptive constant off-time control; neither minimum off-time nor maximum duty cycle is published in SLVSE52A."
+  },
+  {
+   "key": "slope_compensation",
+   "reason": "Not published (adaptive constant off-time control; no slope-compensation term)."
+  },
+  {
+   "key": "datasheet_nonq1",
+   "reason": "Non-Q1 data sheet SLVSCM8D not obtainable: www.ti.com/lit/gpn/tps61088 404, /lit/pdf/slvscm8 404, document-viewer SLVSCM8D 404, document-viewer TPS61088 sections empty shells, product page 404; mirror attempts (mouser: access denied page, digikey html datasheet: 403)."
+  }
+ ],
+ "notes": [
+  "The commercial TPS61088RHLR appears to have been removed from ti.com (product page 404; an E2E thread linked from the -Q1 page says it is no longer listed). Electrical numbers here are TPS61088-Q1 (SLVSE52A) unless the param name says model.",
+  "Current limit: peak low-side switch current, cycle by cycle (8.3.4). PFM-mode limit = 550000/RILIM, FPWM = 550000/RILIM - 1.6 A (Q1). The non-Q1 SPICE model uses 1.19e6/RILIM, about 2.16x the Q1 constant. catalog13 (TPS61088, SLVSCM8D) records limit_min_A 9.0 at ILIM 100 kohm in FPWM, consistent with the non-Q1 model (10.3 A typ) but not checkable here. package15b sets R7 (ILIM) = 100 kohm: with the Q1 scaling that gives only ~5.5 A (equation) / 5.8 A PFM and 4.3 A FPWM (Figure 7). If a -Q1 part is substituted, R7 must be about halved.",
+  "Switch resistance disagreement: Q1 EC typ 19.5 mohm (high side) / 18.0 mohm (low side) at VCC 6 V, max 29.7/27.5; 8.1 Overview text says 21.3 mohm switch and 24.4 mohm rectifier; the non-Q1 model and catalog13 use 13 mohm high side / 11 mohm low side. Use EC max for worst-case loss.",
+  "Minimum on time: Q1 EC 90 ns typ, 160 ns max at RFREQ 301 kohm, VIN 5 V, VOUT 9 V; catalog13 records \"up to 180 ns at RFREQ 301 kohm, 3.6 to 12 V\" from SLVSCM8D (not checkable).",
+  "Thermal: SLVSE52A recommends restricting TJ to 125 C; thermal shutdown 150 C typ.",
+  "PFM: at light load the low-side peak current is clamped near ILIM/12 and VOUT regulates about 0.7 % high (VREF 1.212 V in PFM).",
+  "Land pattern: package15b approximates pad 21 with necks 0.75 x 0.35 at y +/-1.68 and fingers 0.2 x 0.70 at y +/-2.1; the data sheet drawing has the notch between fingers at y +/-1.925 (0.4 above the paddle edge). Side pads, end pins and paddle body agree with package15b.",
+  "Package15b MAX_TJ sync = 125 C matches the ROC; GAINS sync = (190e-6, 1/0.08) matches GEA 190 uA/V and R_sense 0.08 ohm."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C87357",
+   "library": "extended",
+   "count": 1794,
+   "url": "https://jlcpcb.com/partdetail/C87357",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C1850341",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C1850341",
+   "retrieved": "2026-12-18",
+   "note": "variant TPS61088QRHLRQ1 (-Q1): different ILIM scaling and switch resistances"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP730BMT330TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP730BMT330TBG: 150 mA low-dropout regulator with enable, 3.3 V fixed output, 2.7-38 V input, ground current about 1 uA at no load, WDFN-6 2x2 (511BR).",
+ "family": "NCP730",
+ "variants": [
+  {
+   "mpn": "NCP730ASN330T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP730ASN500T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP730BMT330TBG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP730BMT500TBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c56ae26cc1affe954ebb5ea2e1f39d81.pdf?productCode=C892821",
+   "revision": "NCP730; undated",
+   "retrieved": "2026-12-22",
+   "sha256": "f88777ddff06c885dd7d1b680cdf4a26aa1f1271a22e002097eff266b016ace8",
+   "note": "copy of the maker's sheet kept by LCSC under C892821"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 38.0,
+   "cond": "recommended input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -1%,+2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "load regulation and dropout test range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.1958,
+   "cond": "VIN from VOUT + 1 V to 38 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/(38-V-1)"
+  },
+  "load_regulation_mV_A": {
+   "max": 88.06,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.4 %; times 10*V/.1499"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "typ": 0.28,
+   "max": 0.45,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 100.0,
+   "cond": "effective capacitance",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.05,
+   "cond": "EN threshold, rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.0,
+   "cond": "WDFN6 2x2, JESD51-7 board with 650 mm2 copper",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 290.0,
+   "max": 480.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "10 mA, VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 10000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1.8,
+   "max": 3.0,
+   "cond": "VIN up to 38 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     80.0
+    ],
+    [
+     10000.0,
+     70.0
+    ],
+    [
+     100000.0,
+     42.0
+    ],
+    [
+     1000000.0,
+     48.0
+    ]
+   ],
+   "cond": "10 mA, VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table; p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.8
+    ],
+    [
+     0.15,
+     325.0
+    ]
+   ],
+   "cond": "0: VIN up to 38 V; 0.15: TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.15,
+     450.0
+    ]
+   ],
+   "cond": "0: VIN up to 38 V; 0.15: TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "The sheet prints a micro sign as m in places (mA, mF, mW for uA, uF, mohm); the units here follow the context and the feature list.",
+  "The lands are read from the drawing on p. 31."
+ ],
+ "package": {
+  "name": "WDFN-6 2x2 (511BR)",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "GND",
+   "4": "EN",
+   "5": "PG",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 31 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "2",
+    -0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "3",
+    -0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "4",
+    0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "5",
+    0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "6",
+    0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.12,
+    1.72
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

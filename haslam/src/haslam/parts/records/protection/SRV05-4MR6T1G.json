@@ -1,0 +1,510 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRV05-4MR6T1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SRV05-4MR6T1G: four-line 3 pF ESD and surge protector with supply clamp; stand-off 5 V, clamps at 17.5 V max at 5 A (8/20 us pulse), 3 pF.",
+ "family": "onsemi SRV05-4/D",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/srv05-4-d.pdf",
+   "revision": "SRV05-4/D, October 2024, Rev. 4",
+   "retrieved": "2026-12-23",
+   "sha256": "1f29b8673774166ae401a5aa82f6edaefb1a96db336765007a03b85e0c91c916"
+  }
+ ],
+ "package": {
+  "name": "TSOP-6 (onsemi CASE 318G)",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.125,
+    -0.95,
+    0.95,
+    0.6
+   ],
+   [
+    2,
+    -1.125,
+    0.0,
+    0.95,
+    0.6
+   ],
+   [
+    3,
+    -1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    4,
+    1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    5,
+    1.125,
+    0.0,
+    0.95,
+    0.6
+   ],
+   [
+    6,
+    1.125,
+    -0.95,
+    0.95,
+    0.6
+   ]
+  ],
+  "loc": "case outline 318G \"Recommended mounting footprint\": pads 0.95 x 0.60 mm, pitch 0.95, 3.20 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 1.5,
+   "max": 3.0,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 12.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 300.0,
+   "cond": "8/20 us, pin 5 to pin 2",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 12.5,
+   "cond": "1 A, 8/20 us pulse, any I/O pin to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.5,
+   "cond": "8/20 us pulse, any I/O pin to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.9849,
+     10.61
+    ],
+    [
+     2.582,
+     11.86
+    ],
+    [
+     3.821,
+     12.8
+    ],
+    [
+     4.751,
+     13.6
+    ],
+    [
+     6.084,
+     14.75
+    ],
+    [
+     7.553,
+     15.89
+    ],
+    [
+     8.777,
+     16.71
+    ],
+    [
+     10.32,
+     17.91
+    ],
+    [
+     12.01,
+     19.26
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     3.323
+    ],
+    [
+     0.02919,
+     3.261
+    ],
+    [
+     0.07358,
+     3.201
+    ],
+    [
+     0.129,
+     3.144
+    ],
+    [
+     0.1947,
+     3.089
+    ],
+    [
+     0.2699,
+     3.036
+    ],
+    [
+     0.3538,
+     2.982
+    ],
+    [
+     0.4458,
+     2.928
+    ],
+    [
+     0.5449,
+     2.873
+    ],
+    [
+     0.7792,
+     2.795
+    ],
+    [
+     1.154,
+     2.724
+    ],
+    [
+     1.624,
+     2.661
+    ],
+    [
+     2.145,
+     2.607
+    ],
+    [
+     2.672,
+     2.563
+    ],
+    [
+     3.16,
+     2.529
+    ],
+    [
+     3.565,
+     2.507
+    ],
+    [
+     3.842,
+     2.498
+    ],
+    [
+     4.041,
+     2.494
+    ],
+    [
+     4.203,
+     2.49
+    ],
+    [
+     4.338,
+     2.484
+    ],
+    [
+     4.457,
+     2.474
+    ],
+    [
+     4.571,
+     2.459
+    ],
+    [
+     4.692,
+     2.437
+    ],
+    [
+     4.83,
+     2.406
+    ],
+    [
+     4.996,
+     2.366
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  },
+  "cj_line_line_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_line_line_pF",
+   "points": [
+    [
+     0.0,
+     1.505
+    ],
+    [
+     0.05652,
+     1.491
+    ],
+    [
+     0.1237,
+     1.478
+    ],
+    [
+     0.1987,
+     1.466
+    ],
+    [
+     0.2806,
+     1.454
+    ],
+    [
+     0.3686,
+     1.442
+    ],
+    [
+     0.4617,
+     1.43
+    ],
+    [
+     0.559,
+     1.417
+    ],
+    [
+     0.6596,
+     1.403
+    ],
+    [
+     0.8092,
+     1.39
+    ],
+    [
+     1.093,
+     1.373
+    ],
+    [
+     1.472,
+     1.353
+    ],
+    [
+     1.905,
+     1.332
+    ],
+    [
+     2.353,
+     1.311
+    ],
+    [
+     2.774,
+     1.292
+    ],
+    [
+     3.13,
+     1.275
+    ],
+    [
+     3.38,
+     1.263
+    ],
+    [
+     3.563,
+     1.252
+    ],
+    [
+     3.745,
+     1.239
+    ],
+    [
+     3.93,
+     1.225
+    ],
+    [
+     4.119,
+     1.211
+    ],
+    [
+     4.316,
+     1.197
+    ],
+    [
+     4.524,
+     1.185
+    ],
+    [
+     4.746,
+     1.175
+    ],
+    [
+     4.985,
+     1.169
+    ]
+   ],
+   "cond": "I/O to I/O, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

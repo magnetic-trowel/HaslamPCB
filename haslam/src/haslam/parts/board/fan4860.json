@@ -1,0 +1,80 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN4860UMP5X",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^FAN4860",
+ "library": "fan4860.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/fan4860-d.pdf",
+   "revision": "Rev. 4, August 2020",
+   "retrieved": "2026-11-17",
+   "sha256": "f74702c34a8fbe8c342ef46b037ab0ca6a5c6c4354bc292b8b15bdae4a995708"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Junction Temperature abs max +150 C; recommended operating TJ -40 to +125 C (Table 4)",
+   "src": "ds",
+   "loc": "p. 3, Table 3. Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 57,
+   "cond": "Junction-to-Ambient Thermal Resistance, UMLP, four-layer 2s2p JESD51 (WLCSP 130)",
+   "src": "ds",
+   "loc": "p. 4, Table 5. Thermal Properties"
+  },
+  "vin_max_V": {
+   "min": 2.3,
+   "max": 4.5,
+   "cond": "Supply Voltage 2.3 to 4.5 V for 5.0/5.4 VOUT (2.5 to 3.2 V for 3.3 VOUT); abs max VIN pin 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, Table 4. Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "Output Current max 200 mA; Table 6 maximum output current 200 mA at VIN = 2.3 V, 300 mA at VIN = 3.3 V (5.0/5.4 VOUT) (page 5)",
+   "src": "ds",
+   "loc": "p. 3, Table 4. Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 37.0,
+   "max": 45.0,
+   "cond": "VIN Input Current, quiescent, VIN = 3.6 V, IOUT = 0, EN = VIN, 5.0/5.4 VOUT options (3.3 VOUT option: 50 typ, 65 max uA at VIN = 2.7 V)",
+   "src": "ds",
+   "loc": "p. 4, Table 6. Electrical Specifications"
+  },
+  "clock_kHz": {
+   "typ": 3000.0,
+   "cond": "'typically operating at 3 MHz in Continuous Conduction Mode'; variable-frequency PFM at light load",
+   "src": "ds",
+   "loc": "p. 13, Functional Description - Circuit Description"
+  },
+  "switch_high_side_mohm": {
+   "typ": 400.0,
+   "cond": "P-Channel Sync Rectifier RDS(ON), VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Table 6. Electrical Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "N-Channel Boost Switch RDS(ON), VIN = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Table 6. Electrical Specifications"
+  },
+  "sw_abs_max_V": {
+   "max": 5.5,
+   "cond": "SW Node DC -0.3 to 5.5 V; transient (10 ns, 3 MHz) -1.0 to 6.5 V",
+   "src": "ds",
+   "loc": "p. 3, Table 3. Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Fixed output options 3.3 V, 5.0 V, 5.4 V (page 1); the value has no suffix and the ordering table does not state UMP5X's voltage, so V_out_V is not recorded (5.0 V option: VOUT 4.80-5.15 V, 5.05 typ, page 4). SW peak current limit 1100 mA typ (930-1320) for 5.0 VOUT, 1400 for 5.4 VOUT, 800 for 3.3 VOUT (page 5). Application: L 1 uH, CIN 2.2 uF, COUT 4.7 uF (typical application page 1; BOM page 15: L1 1.0 uH 0.8 A 190 mohm 0805, CIN 2.2 uF 6.3 V X5R 0402, COUT 4.7 uF 10 V X5R 0603); effective COUT must stay > 1.5 uF under bias (page 5 Note 2, page 15). Efficiency graphed only ('up to 92%' in Features)."
+ ]
+}

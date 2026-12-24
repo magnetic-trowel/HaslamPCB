@@ -1,0 +1,784 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3478MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3478: 2.97-40 V low-side N-MOSFET controller for boost, flyback and SEPIC; fixed-frequency peak current mode with 156 mV current-sense threshold on a ground-referenced shunt, internal slope ramp (92 mV, extendable with a resistor in the ISEN path), 343 mV short-circuit threshold with 1/5 frequency foldback, RFA-set clock 100 kHz-1 MHz with shutdown on the same pin, 1.26 V reference, gm error amplifier, internal 4 ms soft start, FB-referred OVP, 7.2 V gate drive. VSSOP-8 (DGK) and SOIC-8 (D).",
+ "family": "LM3478 (DGK VSSOP-8, D SOIC-8), LM3478Q (AEC-Q100); LM3481 is the 48 V successor",
+ "variants": [
+  {
+   "mpn": "LM3478MMX/NOPB",
+   "note": "VSSOP-8, 3500 reel; JLC C404045"
+  },
+  {
+   "mpn": "LM3478MM/NOPB",
+   "note": "VSSOP-8, 1000 reel; JLC C9404 (1604 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "LM3478MAX/NOPB",
+   "note": "SOIC-8 (D, theta_JA 105.3 K/W, different land pattern); JLC C115907 (5317)"
+  },
+  {
+   "mpn": "LM3478QMM/NOPB",
+   "note": "automotive VSSOP-8; JLC C209841 (176)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3478.pdf",
+   "revision": "SNVS085Y - JULY 2000 - REVISED JANUARY 2026 (DGK0008A drawings 4214862/A 04/2023)",
+   "retrieved": "2026-12-18",
+   "sha256": "ae620153b963900561f07c703bd94264cddee132e7fff9ea59aac262c811dae3"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/LM3478",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "941bd98b424e14d8c84292705ca8ab24046b40aa77ea0a60e12b04cbb5375f23"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAW9",
+   "revision": "LM3478 Unencrypted PSpice Transient Model (Rev. B) per product page; LM3478_TRANS.lib Final 1.20 dated 01APR2019, cites SNVS085W (Dec 2014)",
+   "retrieved": "2026-12-18",
+   "sha256": "59249c6e5ea478737e269148f1a6f7e903c8744b327135b0cbadd16701ef542e",
+   "note": "sha256 of the zip; inner LM3478_TRANS.lib sha256 4071ab9c75ff6a4702d2219f996d929683fde2d5d0c077105f10189707605b27; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C404045",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "DGK0008A (VSSOP-8, 3 x 3 mm, 0.65 mm pitch, 1.1 mm max)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "ISEN",
+   "2": "COMP",
+   "3": "FB",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "DR",
+   "7": "FA/SD",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    2,
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    3,
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    4,
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    5,
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    6,
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    7,
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    8,
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "DGK0008A Example Board Layout (4214862/A 04/2023), p. 38: 8X (1.4) x 8X (0.45), 6X (0.65) pitch, (4.4) between pad centres; same drawing revision as the TPS61085DGKR record (vector-checked there). Top view, x right, y down, pin 1 upper left. Pins Table 4-1 p. 3. Body 2.9-3.1 x 2.9-3.1, leads 4.75-5.05 tip to tip, 1.1 max (p. 37)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.97,
+   "max": 40,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 45,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.4,
+   "max": 7,
+   "cond": "FB and FA/SD pins",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "dr_abs_max_V": {
+   "min": -0.4,
+   "max": 8,
+   "cond": "DR pin",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "isen_abs_max_mV": {
+   "max": 500,
+   "cond": "ISEN pin",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "driver_peak_abs_max_A": {
+   "max": 1,
+   "cond": "peak driver output current, < 10 us",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.228,
+   "typ": 1.26,
+   "max": 1.292,
+   "cond": "VCOMP 1.4 V, 2.97 V <= VIN <= 40 V, Tj -40 to 125 C (25 C: 1.2416/1.26/1.2843 V)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VFB"
+  },
+  "line_regulation_pct_V": {
+   "typ": 0.001,
+   "cond": "2.97 V <= VIN <= 40 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics"
+  },
+  "uvlo_V": {
+   "typ": 2.85,
+   "max": 2.97,
+   "cond": "input undervoltage lockout (25 C typ; max over Tj -40 to 125 C)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VUVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 130,
+   "typ": 170,
+   "max": 210,
+   "cond": "25 C typ; min/max over Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VUV(HYS)"
+  },
+  "clock_kHz": {
+   "min": 350,
+   "typ": 400,
+   "max": 440,
+   "cond": "RFA 40 kohm; typ at 25 C, min/max over Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, Fnom"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1000,
+   "cond": "switching frequency",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions"
+  },
+  "driver_pullup_ohm": {
+   "typ": 16,
+   "cond": "driver switch on resistance (top), IDR 0.2 A, VIN 5 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, RDS1(ON)"
+  },
+  "driver_pulldown_ohm": {
+   "typ": 4.5,
+   "cond": "driver switch on resistance (bottom), IDR 0.2 A",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, RDS2(ON)"
+  },
+  "drive_voltage_V": {
+   "typ": 7.2,
+   "cond": "maximum drive swing: VIN when VIN < 7.2 V, 7.2 V when VIN >= 7.2 V",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VDR(max)"
+  },
+  "duty_max_pct": {
+   "typ": 100,
+   "cond": "maximum duty cycle (cannot be specified below 100 %)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, Dmax"
+  },
+  "on_time_min_ns": {
+   "min": 210,
+   "typ": 325,
+   "max": 600,
+   "cond": "minimum on-time = blanking interval; typ 25 C, min/max over Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, Tmin(on)"
+  },
+  "quiescent_uA": {
+   "typ": 2700,
+   "max": 3300,
+   "cond": "supply current non-switching, FA/SD to ground through 40 kohm; typ 25 C, max over Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, ISUPPLY"
+  },
+  "shutdown_uA": {
+   "typ": 5,
+   "max": 10,
+   "cond": "VFA/SD 5 V through 40 kohm, VIN 5 V; max over Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IQ"
+  },
+  "current_sense_threshold_mV": {
+   "min": 125,
+   "typ": 156,
+   "max": 190,
+   "cond": "VIN 5 V; 25 C 135/156/180 mV, Tj -40 to 125 C 125/190 mV (listed: full-range min/max with 25 C typ)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSENSE"
+  },
+  "short_circuit_sense_mV": {
+   "min": 250,
+   "typ": 343,
+   "max": 415,
+   "cond": "VIN 5 V; Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSC"
+  },
+  "slope_ramp_mV": {
+   "min": 52,
+   "typ": 92,
+   "max": 132,
+   "cond": "internal compensation ramp voltage, VIN 5 V; Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSL"
+  },
+  "slope_ratio": {
+   "min": 0.3,
+   "typ": 0.49,
+   "max": 0.7,
+   "cond": "VSL/VSENSE",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSL ratio"
+  },
+  "ovp_offset_mV": {
+   "min": 25,
+   "typ": 50,
+   "max": 85,
+   "cond": "above VFB, VCOMP 1.4 V; min 32 (25 C) / 25 (full range); max 78 (25 C) / 85 (full range) for VSSOP (SOIC: 78 / 100)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VOVP"
+  },
+  "ovp_hysteresis_mV": {
+   "min": 20,
+   "typ": 60,
+   "max": 110,
+   "cond": "VCOMP 1.4 V; Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VOVP(HYS)"
+  },
+  "ea_gm_uS": {
+   "min": 365,
+   "typ": 800,
+   "max": 1265,
+   "cond": "VCOMP 1.4 V, IEAO 100 uA source/sink; 25 C 600/800/1000, Tj -40 to 125 C 365/1265",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, Gm"
+  },
+  "ea_gain_V_V": {
+   "min": 26,
+   "typ": 38,
+   "max": 44,
+   "cond": "VCOMP 1.4 V, IEAO 100 uA; 25 C typ, Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, AVOL"
+  },
+  "ea_source_uA": {
+   "min": 50,
+   "typ": 110,
+   "max": 220,
+   "cond": "VCOMP 1.4 V, VFB 0 V; 25 C 80/110/170, Tj -40 to 125 C 50/220",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IEAO"
+  },
+  "ea_sink_uA": {
+   "min": 60,
+   "typ": 140,
+   "max": 185,
+   "cond": "VCOMP 1.4 V, VFB 1.4 V (published negative); 25 C 70/140/180, Tj -40 to 125 C 60/185",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IEAO"
+  },
+  "comp_high_V": {
+   "min": 1.8,
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "upper limit, VFB 0 V, COMP floating; 25 C typ, Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VEAO"
+  },
+  "comp_low_V": {
+   "min": 0.2,
+   "typ": 0.56,
+   "max": 1.0,
+   "cond": "lower limit, VFB 1.4 V; 25 C typ, Tj -40 to 125 C min/max",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VEAO"
+  },
+  "soft_start_ms": {
+   "typ": 4,
+   "cond": "internal soft-start delay, VFB 1.2 V, VCOMP floating",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, TSS"
+  },
+  "driver_rise_ns": {
+   "typ": 25,
+   "cond": "Cgs 3000 pF, VDR 0 to 3 V (fall 25 ns)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, Tr"
+  },
+  "shutdown_high_V": {
+   "typ": 1.27,
+   "max": 1.4,
+   "cond": "FA/SD level that turns the output off: 1.27 typ (25 C), 1.4 max (Tj -40 to 125 C); high > 30 us",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSD"
+  },
+  "shutdown_low_V": {
+   "min": 0.3,
+   "typ": 0.65,
+   "cond": "FA/SD level that keeps the output on: 0.65 typ, 0.3 min",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, VSD"
+  },
+  "fb_bias_nA": {
+   "typ": 15,
+   "cond": "",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, IFB"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "(hysteresis 10 C)",
+   "src": "ds",
+   "loc": "5.5 Electrical Characteristics, TSD"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "junction temperature range -40 to 125 C",
+   "src": "ds",
+   "loc": "5.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "5.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 151.2,
+   "cond": "DGK 8 pins (D SOIC: 105.3)",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.3,
+   "cond": "DGK (D: 50.3)",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 85.6,
+   "cond": "DGK (D: 55.8)",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.5,
+   "cond": "DGK (D: 6.8)",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 84.2,
+   "cond": "DGK (D: 54.7)",
+   "src": "ds",
+   "loc": "5.4 Thermal Information"
+  },
+  "external_slope_K_uA": {
+   "typ": 40,
+   "cond": "slope added per ohm of RSL in the ISEN path, K = delta VSL/RSL (typical 40 uA, changes with frequency, Figure 6-5)",
+   "src": "ds",
+   "loc": "6.3.2 Equations 5-6",
+   "method": "text"
+  },
+  "on_time_min_model_ns": {
+   "typ": 317,
+   "cond": "model: 12.6 uA into 4 pF to 1 V (317 ns)",
+   "src": "model",
+   "loc": "SNVMAW9 LM3478_TRANS.lib, TON325N",
+   "method": "model"
+  },
+  "ea_output_model_kohm": {
+   "typ": 48,
+   "cond": "model error-amplifier output resistance (with gm 800 uS gives the 38 V/V gain)",
+   "src": "model",
+   "loc": "SNVMAW9 LM3478_TRANS.lib, LMERR_AMP R10",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "current_sense_threshold_vs_vin": {
+   "x": "vin_V",
+   "y": "current_sense_threshold_mV",
+   "points": [
+    [
+     2.8,
+     151.75
+    ],
+    [
+     3.0,
+     152.28
+    ],
+    [
+     3.5,
+     154.59
+    ],
+    [
+     4.0,
+     156.08
+    ],
+    [
+     4.5,
+     157.03
+    ],
+    [
+     5.0,
+     157.8
+    ],
+    [
+     5.5,
+     158.5
+    ],
+    [
+     6.0,
+     159.31
+    ],
+    [
+     7.0,
+     160.7
+    ],
+    [
+     8.0,
+     162.07
+    ],
+    [
+     12.0,
+     162.13
+    ],
+    [
+     20.0,
+     162.13
+    ],
+    [
+     38.5,
+     162.13
+    ]
+   ],
+   "cond": "VSENSE vs input voltage, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-7, p. 8",
+   "uncertainty": "raster figure (1-bit image) rendered at 300 dpi; centre of the curve stroke per column, axes from the gridlines; about +/-0.2 mV"
+  },
+  "clock_vs_temperature_1MHz": {
+   "x": "tj_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -30,
+     1042
+    ],
+    [
+     -10,
+     1037
+    ],
+    [
+     10,
+     1030
+    ],
+    [
+     25,
+     1025
+    ],
+    [
+     30,
+     1024
+    ],
+    [
+     50,
+     1006
+    ],
+    [
+     70,
+     985
+    ],
+    [
+     85,
+     971
+    ],
+    [
+     90,
+     967
+    ],
+    [
+     110,
+     956
+    ],
+    [
+     118,
+     954
+    ]
+   ],
+   "cond": "nominal 1 MHz setting",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-5, p. 7",
+   "uncertainty": "raster figure (1-bit image) rendered at 300 dpi; centre of the curve stroke per column, axes from the gridlines; about +/-5 kHz"
+  },
+  "clock_vs_temperature_500kHz": {
+   "x": "tj_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -30,
+     519
+    ],
+    [
+     -10,
+     517
+    ],
+    [
+     10,
+     516
+    ],
+    [
+     25,
+     514.5
+    ],
+    [
+     30,
+     511
+    ],
+    [
+     50,
+     503
+    ],
+    [
+     70,
+     498
+    ],
+    [
+     85,
+     498
+    ],
+    [
+     90,
+     497
+    ],
+    [
+     110,
+     495
+    ],
+    [
+     118,
+     495
+    ]
+   ],
+   "cond": "nominal 500 kHz setting",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-5, p. 7",
+   "uncertainty": "raster figure (1-bit image) rendered at 300 dpi; centre of the curve stroke per column, axes from the gridlines; about +/-5 kHz"
+  },
+  "clock_vs_temperature_100kHz": {
+   "x": "tj_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -30,
+     103
+    ],
+    [
+     -10,
+     103
+    ],
+    [
+     10,
+     103
+    ],
+    [
+     25,
+     101
+    ],
+    [
+     30,
+     99
+    ],
+    [
+     50,
+     99
+    ],
+    [
+     70,
+     99
+    ],
+    [
+     85,
+     99
+    ],
+    [
+     90,
+     96
+    ],
+    [
+     110,
+     96
+    ],
+    [
+     118,
+     96
+    ]
+   ],
+   "cond": "nominal 100 kHz setting",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5-5, p. 7",
+   "uncertainty": "raster figure (1-bit image) rendered at 300 dpi; centre of the curve stroke per column, axes from the gridlines; about +/-5 kHz"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FA = 4.503e11*f_S^(-1.26) [ohm, Hz], 100 kHz-1 MHz; FA/SD > 1.35 V for > 30 us shuts down",
+   "src": "ds",
+   "loc": "6.3.3 Equation 7",
+   "check": "400 kHz: RFA = 39.3 kohm; RFA 40 kohm gives 395 kHz (EC 400 kHz typ) (computed)."
+  },
+  "output_setting": {
+   "expr": "R_F2 = 1.26 V*R_F1/(V_OUT - 1.26 V), R_F1 from VOUT to FB, R_F2 from FB to ground; optional 100 pF FB to ground",
+   "src": "ds",
+   "loc": "7.2.1.2.3 Equation 15",
+   "check": "RF1 100 kohm, VOUT 12 V: RF2 = 11.73 kohm (computed)."
+  },
+  "current_limit_setting": {
+   "expr": "R_SEN*I_SWLIMIT = V_CS(MAX) = V_SENSE - D*V_SL, so R_SEN = (V_SENSE - D*V_SL)/I_SWLIMIT; short-circuit protection at V_ISEN > 343 mV (frequency / 5)",
+   "src": "ds",
+   "loc": "7.2.1.2.4 Equations 16-17; 6.3.4",
+   "check": "VSENSE 156 mV, VSL 92 mV, D 0.5, ISWLIMIT 5 A: RSEN = 22 mohm (computed)."
+  },
+  "slope_compensation": {
+   "expr": "Stable when (S_f - S_e)/(S_n + S_e) < 1 with S_e = V_SL*f_s (internal) or (V_SL + K*R_SL)*f_s with external R_SL (K about 40 uA); boost: S_f = R_sen*(V_OUT - V_IN)/L, S_n = V_IN*R_sen/L",
+   "src": "ds",
+   "loc": "6.3.2 Equations 1-6",
+   "check": "VIN 5 V, VOUT 12 V, L 10 uH, Rsen 22 mohm, 400 kHz: Sn 11 mV/us, Sf 15.4 mV/us, Se 36.8 mV/us; ratio -0.45 (stable) (computed)."
+  },
+  "inductor_peak_current": {
+   "expr": "D = 1 - V_IN/V_OUT; I_LPEAK = I_OUT/(1 - D) + D*V_IN/(2*f_s*L)",
+   "src": "ds",
+   "loc": "7.2.1.2.2 Equations 8, 12-14",
+   "check": "VIN 5 V, VOUT 12 V, IOUT 1 A, 400 kHz, 10 uH: D 0.583, 2.4 + 0.36 = 2.76 A (computed)."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVMAW9",
+   "note": "Unencrypted PSpice transient model Final 1.20 (01APR2019), TI as-is disclaimer, not committed. Reference 1.26 V via 1 uF soft-start node; VSENSE 156 mV and short-circuit 343 mV comparators; min on-time 317 ns (12.6 uA into 4 pF to 1 V); fSW = (4.503e11 x I_FA/(1 - 1k x I_FA))^0.79365; frequency / 5 on short circuit; OVP at VREF + 50 mV with 60 mV hysteresis; UVLO 2.85 V with 170 mV hysteresis; slope current into ISEN (VRAMP - 0.1) x 38.5 uA/V; 7.2 V internal bias; error amplifier output resistance 48 kohm."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVMAW8",
+   "note": "LM3478 PSpice Transient Model (Rev. C), listed on the product page; not downloaded."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVMBL8",
+   "note": "LM3478 Unencrypted PSpice Average Model, listed on the product page; not downloaded."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVMB84",
+   "note": "LM3478 TINA-TI boost and SEPIC average model (Rev. A), listed on the product page; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is VSENSE - D x VSL across the user shunt RSEN (Eq 16-17); see params current_sense_threshold_mV, slope_ramp_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "driver_resistance.max",
+   "reason": "Driver on-resistances are typical only (16 / 4.5 ohm)."
+  },
+  {
+   "key": "theta_ja.board",
+   "reason": "Thermal metrics are the standard JEDEC numbers; no layout guidance for the VSSOP."
+  }
+ ],
+ "notes": [
+  "EC table: typicals at 25 C; the second row of each parameter gives the -40 to 125 C limits; the record pairs the 25 C typical with the full-range limits where both are printed.",
+  "Current-sense threshold rises with VIN: about 152 mV at 3 V, 158 at 5 V, 162 mV above 8 V (Figure 5-7), while the EC typical is 156 mV at VIN 5 V.",
+  "Crossing VIN = 7.2 V (internal bias switch-over) can trip OVP and give hysteretic operation; a series resistor or RC filter on VIN moves or smooths the threshold.",
+  "Section 6.4 says the LM3481 enters shutdown (text carried from the LM3481 datasheet).",
+  "Typical Characteristics figures are raster images; curves were read from 300 dpi renders."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C404045",
+   "library": "extended",
+   "count": 10330,
+   "url": "https://jlcpcb.com/partdetail/C404045",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

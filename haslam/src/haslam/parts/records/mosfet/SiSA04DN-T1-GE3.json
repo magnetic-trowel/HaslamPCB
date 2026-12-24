@@ -1,0 +1,1413 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiSA04DN-T1-GE3",
+ "manufacturer": "Vishay Siliconix",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V TrenchFET Gen IV N-MOSFET in PowerPAK 1212-8 (3.3 × 3.3 mm), 2.5/3.1 mΩ typ/max at VGS = 4.5 V with Qg 22.5 nC and Qoss 30.5 nC; a low-Rds (low-side leaning) alternative to CSD17577Q3A for the LM27402.",
+ "family": "SiSA04DN (orderable SiSA04DN-T1-GE3, lead-free and halogen-free)",
+ "sources": [
+  {
+   "id": "ds",
+   "url": "https://www.vishay.com/docs/63709/sisa04dn.pdf",
+   "kind": "datasheet",
+   "revision": "Document Number 63709, S12-0309-Rev. A, 13-Feb-12 (bundled package information 71656 ECN S16-2667-Rev. M, 09-Jan-17)",
+   "retrieved": "2026-12-18",
+   "sha256": "cfc154c7da9b698ab2bf0221f722e8bbca9198350b9f0abff86f505e105809e5"
+  },
+  {
+   "id": "an826",
+   "url": "https://www.vishay.com/docs/72597/72597.pdf",
+   "kind": "application-note",
+   "revision": "Application Note 826, Document Number 72597, Revision 21-Jan-08",
+   "retrieved": "2026-12-18",
+   "sha256": "74539ce35da2c0ae4b8c9b98071220588bfdd961ba6832da763a057f22848f71"
+  },
+  {
+   "id": "web",
+   "url": "https://www.vishay.com/en/product/63709/",
+   "kind": "web",
+   "revision": "product page as retrieved 2026-12-18 (orderable SiSA04DN-T1-GE3)",
+   "retrieved": "2026-12-18",
+   "sha256": "f642270d6076b02a7dae18e479dc409f1183b8075a8e051eb793ff4dded7aa2d"
+  }
+ ],
+ "package": {
+  "name": "PowerPAK 1212-8 Single",
+  "body_mm": [
+   3.3,
+   3.3,
+   1.04
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (exposed drain pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.435,
+    -0.99,
+    0.99,
+    0.405
+   ],
+   [
+    2,
+    -1.435,
+    -0.33,
+    0.99,
+    0.405
+   ],
+   [
+    3,
+    -1.435,
+    0.33,
+    0.99,
+    0.405
+   ],
+   [
+    4,
+    -1.435,
+    0.99,
+    0.99,
+    0.405
+   ],
+   [
+    8,
+    1.55,
+    -0.99,
+    0.76,
+    0.405
+   ],
+   [
+    7,
+    1.55,
+    -0.33,
+    0.76,
+    0.405
+   ],
+   [
+    6,
+    1.55,
+    0.33,
+    0.76,
+    0.405
+   ],
+   [
+    5,
+    1.55,
+    0.99,
+    0.76,
+    0.405
+   ],
+   [
+    9,
+    0.5575,
+    0.0,
+    1.725,
+    2.235
+   ]
+  ],
+  "src": "an826",
+  "loc": "AN826 Recommended Minimum Pads for PowerPAK 1212-8 Single: 3.860 overall, source/gate pads 0.990 × 0.405, gap 0.635 to the drain pad, drain pad 1.725 × 2.235, drain pads 0.760 long, pad pitch 0.660 (0.026 in), 2.390 pad-row height, 0.255 gap between pads. Package (ds p.7, 71656): D = E 3.30 nom, A 1.04 nom, e 0.65 BSC (0.026 in; inches govern)",
+  "note": "Origin at the midpoint of the 3.860 mm extent; source/gate pads at −x as in library13.json. Drain pads 5–8 overlap the drain pad by 0.25 mm (3.860 − 0.990 − 0.635 − 1.725 = 0.510 mm overhang), so in copper they are one shape. Pin numbers follow the datasheet pinout (S 1–3, G 4, D 5–8)."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "TA = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VDS"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "VGS = 0 V, ID = 250 uA",
+   "src": "ds",
+   "loc": "p.2 Specifications, VDS"
+  },
+  "vgs_max_V": {
+   "min": -16,
+   "max": 20,
+   "cond": "asymmetric rating: +20 V, -16 V",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VGS"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "max": 2.2,
+   "cond": "VDS = VGS, ID = 250 uA",
+   "src": "ds",
+   "loc": "p.2 Specifications, VGS(th)"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VDS = 30 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2 Specifications, IDSS"
+  },
+  "idss_55C_uA": {
+   "max": 10,
+   "cond": "VDS = 30 V, VGS = 0 V, TJ = 55 °C",
+   "src": "ds",
+   "loc": "p.2 Specifications, IDSS"
+  },
+  "igss_nA": {
+   "max": 100,
+   "cond": "VDS = 0 V, VGS = +20 V, -16 V",
+   "src": "ds",
+   "loc": "p.2 Specifications, IGSS"
+  },
+  "id_on_A": {
+   "min": 40,
+   "cond": "VDS ≥ 5 V, VGS = 10 V",
+   "src": "ds",
+   "loc": "p.2 Specifications, ID(on) (note a, pulse test)"
+  },
+  "rds_on_mohm": {
+   "typ": 2.5,
+   "max": 3.1,
+   "cond": "VGS = 4.5 V, ID = 10 A, TJ = 25 °C (printed 0.00250 / 0.00310 Ω)",
+   "src": "ds",
+   "loc": "p.2 Specifications, RDS(on) (note a, pulse ≤ 300 us, duty ≤ 2 %)"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 1.8,
+   "max": 2.15,
+   "cond": "VGS = 10 V, ID = 15 A, TJ = 25 °C (printed 0.00180 / 0.00215 Ω)",
+   "src": "ds",
+   "loc": "p.2 Specifications, RDS(on) (note a)"
+  },
+  "gfs_S": {
+   "typ": 105,
+   "cond": "VDS = 15 V, ID = 15 A",
+   "src": "ds",
+   "loc": "p.2 Specifications, gfs (note a)"
+  },
+  "ciss_pF": {
+   "typ": 3595,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Specifications, Ciss (note b, by design)"
+  },
+  "coss_pF": {
+   "typ": 1040,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Specifications, Coss (note b)"
+  },
+  "crss_pF": {
+   "typ": 79,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Specifications, Crss (note b)"
+  },
+  "crss_ciss_ratio": {
+   "typ": 0.022,
+   "max": 0.044,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Specifications, Crss/Ciss ratio"
+  },
+  "qg_nC": {
+   "typ": 22.5,
+   "max": 34,
+   "cond": "VDS = 15 V, VGS = 4.5 V, ID = 10 A",
+   "src": "ds",
+   "loc": "p.2 Specifications, Qg (note b)"
+  },
+  "qg_10V_nC": {
+   "typ": 51,
+   "max": 77,
+   "cond": "VDS = 15 V, VGS = 10 V, ID = 10 A",
+   "src": "ds",
+   "loc": "p.2 Specifications, Qg (note b)"
+  },
+  "qgs_nC": {
+   "typ": 8.6,
+   "cond": "VDS = 15 V, VGS = 4.5 V, ID = 10 A",
+   "src": "ds",
+   "loc": "p.2 Specifications, Qgs (note b)"
+  },
+  "qgd_nC": {
+   "typ": 4,
+   "cond": "VDS = 15 V, VGS = 4.5 V, ID = 10 A",
+   "src": "ds",
+   "loc": "p.2 Specifications, Qgd (note b)"
+  },
+  "qoss_nC": {
+   "typ": 30.5,
+   "cond": "VDS = 15 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2 Specifications, Qoss (note b)"
+  },
+  "qoss_from_coss_nC": {
+   "typ": 30.4,
+   "cond": "computed: ∫Coss dV over 0–15 V, segment 0–0.1 V taken at Coss(0.1 V)",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds from 0 to 15 V"
+  },
+  "v_plateau_V": {
+   "typ": 2.6,
+   "cond": "ID = 10 A, VDS = 10/15/20 V curves overlap on the plateau, TJ = 25 °C",
+   "method": "digitized",
+   "uncertainty": "±0.02 V",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, Gate Charge figure (ID = 10 A), flat segment from about 9 to 13 nC"
+  },
+  "rg_ohm": {
+   "min": 0.3,
+   "typ": 1.25,
+   "max": 2.5,
+   "cond": "f = 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Specifications, Rg"
+  },
+  "td_on_ns": {
+   "typ": 24,
+   "max": 48,
+   "cond": "VDD = 15 V, RL = 1.5 Ω, ID ≅ 10 A, VGEN = 4.5 V, Rg = 1 Ω",
+   "src": "ds",
+   "loc": "p.2 Specifications, td(on)"
+  },
+  "tr_ns": {
+   "typ": 17,
+   "max": 34,
+   "cond": "VDD = 15 V, RL = 1.5 Ω, ID ≅ 10 A, VGEN = 4.5 V, Rg = 1 Ω",
+   "src": "ds",
+   "loc": "p.2 Specifications, tr"
+  },
+  "td_off_ns": {
+   "typ": 25,
+   "max": 50,
+   "cond": "VDD = 15 V, RL = 1.5 Ω, ID ≅ 10 A, VGEN = 4.5 V, Rg = 1 Ω",
+   "src": "ds",
+   "loc": "p.2 Specifications, td(off)"
+  },
+  "tf_ns": {
+   "typ": 10,
+   "max": 20,
+   "cond": "VDD = 15 V, RL = 1.5 Ω, ID ≅ 10 A, VGEN = 4.5 V, Rg = 1 Ω",
+   "src": "ds",
+   "loc": "p.2 Specifications, tf"
+  },
+  "td_on_10V_ns": {
+   "typ": 12,
+   "max": 24,
+   "cond": "VDD = 15 V, RL = 1.5 Ω, ID ≅ 10 A, VGEN = 10 V, Rg = 1 Ω",
+   "src": "ds",
+   "loc": "p.2 Specifications, td(on)"
+  },
+  "tr_10V_ns": {
+   "typ": 10,
+   "max": 20,
+   "cond": "VGEN = 10 V, same circuit",
+   "src": "ds",
+   "loc": "p.2 Specifications, tr"
+  },
+  "td_off_10V_ns": {
+   "typ": 30,
+   "max": 60,
+   "cond": "VGEN = 10 V, same circuit",
+   "src": "ds",
+   "loc": "p.2 Specifications, td(off)"
+  },
+  "tf_10V_ns": {
+   "typ": 8,
+   "max": 16,
+   "cond": "VGEN = 10 V, same circuit",
+   "src": "ds",
+   "loc": "p.2 Specifications, tf"
+  },
+  "is_A": {
+   "max": 40,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, IS"
+  },
+  "ism_A": {
+   "max": 80,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, ISM"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.73,
+   "max": 1.1,
+   "cond": "IS = 5 A, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, VSD"
+  },
+  "trr_ns": {
+   "typ": 36,
+   "max": 70,
+   "cond": "IF = 10 A, di/dt = 100 A/us, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, trr"
+  },
+  "qrr_nC": {
+   "typ": 24,
+   "max": 48,
+   "cond": "IF = 10 A, di/dt = 100 A/us, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, Qrr"
+  },
+  "ta_ns": {
+   "typ": 16,
+   "cond": "IF = 10 A, di/dt = 100 A/us, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, ta"
+  },
+  "tb_ns": {
+   "typ": 20,
+   "cond": "IF = 10 A, di/dt = 100 A/us, TJ = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Body diode characteristics, tb"
+  },
+  "id_A": {
+   "max": 40,
+   "cond": "TC = 25 °C, TJ = 150 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, ID (notes f, g: package limited)"
+  },
+  "id_ta25_A": {
+   "max": 30.9,
+   "cond": "TA = 25 °C, 1 in × 1 in FR4, t = 10 s",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, ID (notes a, b)"
+  },
+  "id_pulse_A": {
+   "max": 80,
+   "cond": "t = 300 us",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, IDM"
+  },
+  "ias_A": {
+   "max": 20,
+   "cond": "single pulse, L = 0.1 mH",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, IAS"
+  },
+  "eas_J": {
+   "max": 0.02,
+   "cond": "single pulse, L = 0.1 mH (printed 20 mJ)",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, EAS"
+  },
+  "pd_W": {
+   "max": 52,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, PD"
+  },
+  "pd_ta25_W": {
+   "max": 3.7,
+   "cond": "TA = 25 °C, 1 in × 1 in FR4, t = 10 s",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, PD (notes a, b)"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating junction and storage",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, TJ, Tstg"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "max": 2.4,
+   "cond": "junction to case (drain), steady state",
+   "src": "ds",
+   "loc": "p.1 Thermal Resistance Ratings, RthJC"
+  },
+  "theta_ja_K_W": {
+   "typ": 24,
+   "max": 33,
+   "cond": "surface mounted on 1 in × 1 in FR4, t ≤ 10 s",
+   "src": "ds",
+   "loc": "p.1 Thermal Resistance Ratings, RthJA (notes a, e)"
+  },
+  "theta_ja_steady_K_W": {
+   "max": 81,
+   "cond": "maximum under steady-state conditions, 1 in × 1 in FR4",
+   "src": "ds",
+   "loc": "p.1 Thermal Resistance Ratings, note e"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -40.0,
+     0.8355
+    ],
+    [
+     -25.0,
+     0.867
+    ],
+    [
+     -10.0,
+     0.903
+    ],
+    [
+     0.0,
+     0.9273
+    ],
+    [
+     10.0,
+     0.9561
+    ],
+    [
+     25.0,
+     1.0006
+    ],
+    [
+     40.0,
+     1.0483
+    ],
+    [
+     50.0,
+     1.0798
+    ],
+    [
+     60.0,
+     1.1158
+    ],
+    [
+     75.0,
+     1.169
+    ],
+    [
+     90.0,
+     1.223
+    ],
+    [
+     100.0,
+     1.259
+    ],
+    [
+     110.0,
+     1.2972
+    ],
+    [
+     125.0,
+     1.3544
+    ],
+    [
+     140.0,
+     1.4187
+    ]
+   ],
+   "cond": "ID = 15 A, VGS = 4.5 V, normalized to 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, On-Resistance vs. Junction Temperature, green VGS = 4.5 V curve",
+   "uncertainty": "±1 px at 600 dpi on a coloured vector curve (line width about 12 px, centre taken); ±0.003 in ratio"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -40.0,
+     0.7932
+    ],
+    [
+     -25.0,
+     0.8328
+    ],
+    [
+     -10.0,
+     0.8769
+    ],
+    [
+     0.0,
+     0.9061
+    ],
+    [
+     10.0,
+     0.9435
+    ],
+    [
+     40.0,
+     1.0582
+    ],
+    [
+     50.0,
+     1.092
+    ],
+    [
+     60.0,
+     1.1334
+    ],
+    [
+     75.0,
+     1.1964
+    ],
+    [
+     90.0,
+     1.2612
+    ],
+    [
+     100.0,
+     1.3053
+    ],
+    [
+     110.0,
+     1.3535
+    ],
+    [
+     125.0,
+     1.425
+    ],
+    [
+     140.0,
+     1.4952
+    ]
+   ],
+   "cond": "ID = 15 A, VGS = 10 V, normalized to 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, On-Resistance vs. Junction Temperature, blue VGS = 10 V curve",
+   "uncertainty": "±1 px at 600 dpi on a coloured vector curve (line width about 12 px, centre taken); ±0.003 in ratio"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.1,
+     3577.0
+    ],
+    [
+     0.25,
+     3512.2
+    ],
+    [
+     0.5,
+     3393.3
+    ],
+    [
+     1.0,
+     3173.7
+    ],
+    [
+     1.5,
+     3006.3
+    ],
+    [
+     2.0,
+     2858.7
+    ],
+    [
+     3.0,
+     2622.9
+    ],
+    [
+     4.0,
+     2426.6
+    ],
+    [
+     5.0,
+     2266.4
+    ],
+    [
+     6.0,
+     2117.0
+    ],
+    [
+     7.0,
+     1987.4
+    ],
+    [
+     8.0,
+     1859.6
+    ],
+    [
+     9.0,
+     1740.8
+    ],
+    [
+     10.0,
+     1618.4
+    ],
+    [
+     11.0,
+     1506.8
+    ],
+    [
+     12.0,
+     1387.9
+    ],
+    [
+     13.0,
+     1285.3
+    ],
+    [
+     14.0,
+     1184.5
+    ],
+    [
+     15.0,
+     1096.3
+    ],
+    [
+     16.0,
+     1017.1
+    ],
+    [
+     18.0,
+     903.7
+    ],
+    [
+     20.0,
+     824.5
+    ],
+    [
+     22.0,
+     768.7
+    ],
+    [
+     24.0,
+     727.3
+    ],
+    [
+     26.0,
+     696.7
+    ],
+    [
+     28.0,
+     669.7
+    ],
+    [
+     29.8,
+     649.9
+    ]
+   ],
+   "cond": "Coss, VGS = 0 V, 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, Capacitance (linear 0–4000 pF), orange Coss curve",
+   "uncertainty": "±1 px at 600 dpi on a coloured vector curve (line width about 12 px, centre taken); ±4 pF (1 px = 3.6 pF); below 1 V the curve is steep (±30 pF)"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.1,
+     3922.6
+    ],
+    [
+     0.25,
+     3904.6
+    ],
+    [
+     0.5,
+     3872.2
+    ],
+    [
+     1.0,
+     3814.6
+    ],
+    [
+     1.5,
+     3780.4
+    ],
+    [
+     2.0,
+     3749.8
+    ],
+    [
+     3.0,
+     3704.8
+    ],
+    [
+     4.0,
+     3672.4
+    ],
+    [
+     5.0,
+     3645.4
+    ],
+    [
+     6.0,
+     3622.0
+    ],
+    [
+     7.0,
+     3604.0
+    ],
+    [
+     8.0,
+     3589.6
+    ],
+    [
+     9.0,
+     3578.8
+    ],
+    [
+     10.0,
+     3568.0
+    ],
+    [
+     11.0,
+     3560.8
+    ],
+    [
+     12.0,
+     3555.4
+    ],
+    [
+     13.0,
+     3550.0
+    ],
+    [
+     14.0,
+     3546.4
+    ],
+    [
+     15.0,
+     3542.8
+    ],
+    [
+     16.0,
+     3539.2
+    ],
+    [
+     18.0,
+     3533.8
+    ],
+    [
+     20.0,
+     3530.2
+    ],
+    [
+     22.0,
+     3526.6
+    ],
+    [
+     24.0,
+     3524.8
+    ],
+    [
+     26.0,
+     3521.2
+    ],
+    [
+     28.0,
+     3517.6
+    ],
+    [
+     29.8,
+     3517.6
+    ]
+   ],
+   "cond": "Ciss, VGS = 0 V, 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, Capacitance, blue Ciss curve",
+   "uncertainty": "±4 pF"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.1,
+     567.1
+    ],
+    [
+     0.25,
+     545.5
+    ],
+    [
+     0.5,
+     507.7
+    ],
+    [
+     1.0,
+     435.6
+    ],
+    [
+     1.5,
+     394.2
+    ],
+    [
+     2.0,
+     360.0
+    ],
+    [
+     3.0,
+     313.2
+    ],
+    [
+     4.0,
+     277.2
+    ],
+    [
+     5.0,
+     244.8
+    ],
+    [
+     6.0,
+     216.0
+    ],
+    [
+     7.0,
+     192.6
+    ],
+    [
+     8.0,
+     171.0
+    ],
+    [
+     9.0,
+     153.0
+    ],
+    [
+     10.0,
+     136.8
+    ],
+    [
+     11.0,
+     122.4
+    ],
+    [
+     12.0,
+     108.0
+    ],
+    [
+     13.0,
+     99.0
+    ],
+    [
+     14.0,
+     88.2
+    ],
+    [
+     15.0,
+     82.8
+    ],
+    [
+     16.0,
+     75.6
+    ],
+    [
+     18.0,
+     66.6
+    ],
+    [
+     20.0,
+     61.2
+    ],
+    [
+     22.0,
+     57.6
+    ],
+    [
+     24.0,
+     55.8
+    ],
+    [
+     26.0,
+     54.0
+    ],
+    [
+     28.0,
+     54.0
+    ],
+    [
+     29.8,
+     50.4
+    ]
+   ],
+   "cond": "Crss, VGS = 0 V, 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, Capacitance, green Crss curve",
+   "uncertainty": "±4 pF"
+  },
+  "rds_on_vs_vgs": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.4,
+     4.21
+    ],
+    [
+     3.6,
+     3.67
+    ],
+    [
+     3.8,
+     3.31
+    ],
+    [
+     4.0,
+     2.96
+    ],
+    [
+     4.5,
+     2.57
+    ],
+    [
+     5.0,
+     2.35
+    ],
+    [
+     5.5,
+     2.22
+    ],
+    [
+     6.0,
+     2.13
+    ],
+    [
+     7.0,
+     2.0
+    ],
+    [
+     8.0,
+     1.92
+    ],
+    [
+     9.0,
+     1.86
+    ]
+   ],
+   "cond": "ID = 15 A, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 On-Resistance vs. Gate-to-Source Voltage, blue 25 °C curve",
+   "uncertainty": "±0.02 mΩ above 4 V; ±0.1 mΩ at 3.4–3.8 V (steep)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.4,
+     4.66
+    ],
+    [
+     3.6,
+     4.29
+    ],
+    [
+     3.8,
+     4.0
+    ],
+    [
+     4.0,
+     3.71
+    ],
+    [
+     4.5,
+     3.34
+    ],
+    [
+     5.0,
+     3.14
+    ],
+    [
+     5.5,
+     2.99
+    ],
+    [
+     6.0,
+     2.88
+    ],
+    [
+     7.0,
+     2.72
+    ],
+    [
+     8.0,
+     2.63
+    ],
+    [
+     9.0,
+     2.55
+    ]
+   ],
+   "cond": "ID = 15 A, TJ = 125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 On-Resistance vs. Gate-to-Source Voltage, orange 125 °C curve",
+   "uncertainty": "±0.02 mΩ above 4 V; ±0.1 mΩ at 3.4–3.8 V"
+  },
+  "rds_on_vs_id_4V5": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.0,
+     2.45
+    ],
+    [
+     5.0,
+     2.47
+    ],
+    [
+     10.0,
+     2.5
+    ],
+    [
+     15.0,
+     2.52
+    ],
+    [
+     20.0,
+     2.54
+    ],
+    [
+     25.0,
+     2.57
+    ],
+    [
+     30.0,
+     2.59
+    ],
+    [
+     35.0,
+     2.61
+    ],
+    [
+     40.0,
+     2.64
+    ],
+    [
+     45.0,
+     2.66
+    ],
+    [
+     49.5,
+     2.68
+    ]
+   ],
+   "cond": "VGS = 4.5 V, 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, On-Resistance vs. Drain Current and Gate Voltage, blue 4.5 V curve",
+   "uncertainty": "±0.01 mΩ"
+  },
+  "rds_on_vs_id_10V": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.0,
+     1.77
+    ],
+    [
+     5.0,
+     1.78
+    ],
+    [
+     10.0,
+     1.79
+    ],
+    [
+     15.0,
+     1.8
+    ],
+    [
+     20.0,
+     1.8
+    ],
+    [
+     25.0,
+     1.81
+    ],
+    [
+     30.0,
+     1.82
+    ],
+    [
+     35.0,
+     1.83
+    ],
+    [
+     40.0,
+     1.84
+    ],
+    [
+     45.0,
+     1.85
+    ],
+    [
+     49.5,
+     1.86
+    ]
+   ],
+   "cond": "VGS = 10 V, 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, On-Resistance vs. Drain Current and Gate Voltage, orange 10 V curve",
+   "uncertainty": "±0.01 mΩ"
+  },
+  "gate_charge_vgs": {
+   "x": "qg_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     1.0,
+     0.3
+    ],
+    [
+     3.0,
+     0.91
+    ],
+    [
+     5.0,
+     1.5
+    ],
+    [
+     7.0,
+     2.11
+    ],
+    [
+     8.0,
+     2.4
+    ],
+    [
+     9.0,
+     2.6
+    ],
+    [
+     13.0,
+     2.6
+    ],
+    [
+     14.0,
+     2.77
+    ],
+    [
+     15.0,
+     2.96
+    ],
+    [
+     16.0,
+     3.15
+    ],
+    [
+     20.0,
+     3.92
+    ],
+    [
+     30.0,
+     5.84
+    ],
+    [
+     40.0,
+     7.78
+    ],
+    [
+     50.0,
+     9.71
+    ]
+   ],
+   "cond": "ID = 10 A, TJ = 25 °C, VDS = 20 V curve (green; the 10/15/20 V curves coincide below the plateau end)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Typical Characteristics, Gate Charge",
+   "uncertainty": "±0.02 V, ±0.1 nC"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "is_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.0015,
+     0.5029
+    ],
+    [
+     0.003,
+     0.5215
+    ],
+    [
+     0.01,
+     0.5517
+    ],
+    [
+     0.03,
+     0.5805
+    ],
+    [
+     0.1,
+     0.6112
+    ],
+    [
+     0.3,
+     0.641
+    ],
+    [
+     1.0,
+     0.6746
+    ],
+    [
+     2.0,
+     0.6961
+    ],
+    [
+     3.0,
+     0.7098
+    ],
+    [
+     5.0,
+     0.7283
+    ],
+    [
+     7.0,
+     0.7424
+    ],
+    [
+     10.0,
+     0.7605
+    ],
+    [
+     15.0,
+     0.7893
+    ],
+    [
+     20.0,
+     0.8161
+    ],
+    [
+     30.0,
+     0.8702
+    ],
+    [
+     50.0,
+     0.9737
+    ],
+    [
+     70.0,
+     1.0473
+    ]
+   ],
+   "cond": "VGS = 0 V, TJ = 25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Source-Drain Diode Forward Voltage (log IS 0.001–100 A), blue 25 °C curve",
+   "uncertainty": "±1 px at 600 dpi on a coloured vector curve (line width about 12 px, centre taken); ±1 mV"
+  },
+  "body_diode_vf_vs_if_150C": {
+   "x": "is_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.0015,
+     0.2341
+    ],
+    [
+     0.003,
+     0.2595
+    ],
+    [
+     0.01,
+     0.3029
+    ],
+    [
+     0.03,
+     0.3415
+    ],
+    [
+     0.1,
+     0.3844
+    ],
+    [
+     0.3,
+     0.4254
+    ],
+    [
+     1.0,
+     0.4712
+    ],
+    [
+     2.0,
+     0.4985
+    ],
+    [
+     3.0,
+     0.5161
+    ],
+    [
+     5.0,
+     0.5405
+    ],
+    [
+     7.0,
+     0.5566
+    ],
+    [
+     10.0,
+     0.5756
+    ],
+    [
+     15.0,
+     0.6039
+    ],
+    [
+     20.0,
+     0.6268
+    ],
+    [
+     30.0,
+     0.6634
+    ],
+    [
+     50.0,
+     0.7244
+    ],
+    [
+     70.0,
+     0.7717
+    ]
+   ],
+   "cond": "VGS = 0 V, TJ = 150 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Source-Drain Diode Forward Voltage, orange 150 °C curve",
+   "uncertainty": "±1 px at 600 dpi on a coloured vector curve (line width about 12 px, centre taken); ±1 mV"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The product page (www.vishay.com/en/product/63709/) lists datasheet, package, application-note and reliability documents but no SPICE model link; none was retrieved."
+  }
+ ],
+ "notes": [
+  "Gate drive context: the LM27402 drives the gates from its 4.5 V VDD sub-regulator, so rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; rds_on_vs_temperature is the 4.5 V curve and the 10 V curve is *_10V.",
+  "Compared with the CSD17577Q3AT assumptions in tools/research/buck/real8c.py (rds 5.3 mΩ, Qg 13 nC, Qgd 2.8 nC, plateau 2.5 V, Rg 1.4 Ω, Coss 208 pF and Qoss 6 nC at 15 V, Qrr 8.2 nC scaled by IO/16): this part halves Rds (2.5 mΩ typ at 4.5 V) but has Qg 22.5 nC, Qgd 4 nC, plateau 2.6 V, Rg 1.25 Ω, Coss 1040 pF and Qoss 30.5 nC at 15 V, Qrr 24 nC typ. Better as the low-side switch than the high side.",
+  "Qoss check: integrating the Capacitance figure Coss curve from 0 to 15 V gives 30.4 nC vs 30.5 nC typ in the table; the curve reads 1096 pF at 15 V vs 1040 pF in the table.",
+  "Temperature coefficients (table, not schema units): V(BR)DSS +14 mV/°C; VGS(th) -5.5 mV/°C.",
+  "VGS rating is asymmetric (+20 V / -16 V).",
+  "The datasheet is S12-0309 Rev. A of 13-Feb-2012 as served on 2026-12-18; the bundled package drawing is 71656 Rev. M (09-Jan-17). AN826 gives pitch 0.660 mm (0.026 in) where the package drawing gives e = 0.65 mm BSC (0.026 in); inches govern.",
+  "Figures not digitized: output and transfer characteristics, threshold-voltage variance vs TJ, single-pulse power, SOA, normalized transient thermal impedance."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C142571",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C142571",
+   "retrieved": "2026-12-18",
+   "note": "record mpn (JLC writes it SISA04DN-T1-GE3)"
+  }
+ ]
+}

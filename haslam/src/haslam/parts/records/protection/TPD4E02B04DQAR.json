@@ -1,0 +1,447 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4E02B04DQAR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4E02B04DQAR: four-line 0.25 pF bidirectional ESD protector for 10 Gb/s lines; stand-off 3.6 V, clamps at 8.8 V typical at 5 A (100 ns transmission line pulse), 0.25 pF.",
+ "family": "TI SLVSD85B",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf",
+   "revision": "SLVSD85B, November 2015, revised July 2016",
+   "retrieved": "2026-12-23",
+   "sha256": "73d849fe5d7c9a57bebdb08f4a70f09f818edb5f14b9f56241bf87aea6b56ef0"
+  }
+ ],
+ "package": {
+  "name": "USON-10 (DQA0010A)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ],
+   [
+    2,
+    -0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    3,
+    -0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    4,
+    -0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    5,
+    -0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    6,
+    0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    7,
+    0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    8,
+    0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    9,
+    0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    10,
+    0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ]
+  ],
+  "loc": "example board layout DQA0010A: pads 0.565 x 0.2 mm (3 and 8: 0.4 mm), pitch 0.5, rows 0.835 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "GND",
+   "9": "not connected",
+   "10": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "4",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.6,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "typ": 6.4,
+   "max": 7.5,
+   "cond": "1 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 5.8,
+   "cond": "1 mA, after the snapback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.01,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.47,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.25,
+   "max": 0.33,
+   "cond": "0 V, 1 MHz, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.13,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 348.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "ipp_A": {
+   "max": 2.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 17.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 6.6,
+   "cond": "1 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 8.8,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     6.37
+    ],
+    [
+     1,
+     6.652
+    ],
+    [
+     2,
+     7.242
+    ],
+    [
+     3,
+     7.697
+    ],
+    [
+     4,
+     8.301
+    ],
+    [
+     5,
+     8.814
+    ],
+    [
+     6,
+     9.311
+    ],
+    [
+     8,
+     10.26
+    ],
+    [
+     10,
+     11.18
+    ],
+    [
+     12,
+     12.17
+    ],
+    [
+     14,
+     13.19
+    ],
+    [
+     16,
+     14.24
+    ],
+    [
+     18,
+     15.32
+    ],
+    [
+     20,
+     16.4
+    ],
+    [
+     24,
+     18.72
+    ],
+    [
+     28,
+     21.14
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     -3.582,
+     0.2982
+    ],
+    [
+     -3.3,
+     0.2938
+    ],
+    [
+     -3.0,
+     0.2897
+    ],
+    [
+     -2.701,
+     0.2861
+    ],
+    [
+     -2.4,
+     0.2836
+    ],
+    [
+     -2.1,
+     0.281
+    ],
+    [
+     -1.8,
+     0.2787
+    ],
+    [
+     -1.5,
+     0.2771
+    ],
+    [
+     -1.2,
+     0.2754
+    ],
+    [
+     -0.9004,
+     0.2739
+    ],
+    [
+     -0.5994,
+     0.2737
+    ],
+    [
+     -0.3001,
+     0.2751
+    ],
+    [
+     0.0,
+     0.2807
+    ],
+    [
+     0.2995,
+     0.2791
+    ],
+    [
+     0.5989,
+     0.2796
+    ],
+    [
+     0.8999,
+     0.2807
+    ],
+    [
+     1.199,
+     0.2827
+    ],
+    [
+     1.5,
+     0.2874
+    ],
+    [
+     1.8,
+     0.2941
+    ],
+    [
+     2.1,
+     0.2986
+    ],
+    [
+     2.4,
+     0.3037
+    ],
+    [
+     2.7,
+     0.3082
+    ],
+    [
+     3.0,
+     0.3131
+    ],
+    [
+     3.3,
+     0.3175
+    ],
+    [
+     3.58,
+     0.3224
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The line snaps back from VBR to about VHOLD once it triggers: do not put it on a line held above 5.8 V."
+ ]
+}

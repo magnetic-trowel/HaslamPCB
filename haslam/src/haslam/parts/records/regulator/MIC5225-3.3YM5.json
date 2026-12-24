@@ -1,0 +1,480 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5225-3.3YM5",
+ "manufacturer": "Microchip Technology (Micrel)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5225-3.3YM5: 150 mA low-dropout regulator with enable, 3.3 V fixed output, 2.3-16 V input, 29 uA ground current, SOT-23-5 (M5).",
+ "family": "MIC5225",
+ "variants": [
+  {
+   "mpn": "MIC5225-1.8YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5225-2.5YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5225-2.7YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5225-3.0YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5225-3.3YM5",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC5225-5.0YM5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd4b3304609a04577a44c3f4871aa1cc.pdf?productCode=C512101",
+   "revision": "M9999-072908-A",
+   "retrieved": "2026-12-23",
+   "sha256": "48a368a3257d72a5f9eab03239ec07e42a426a6b202419dae59ac8a5557ca65b",
+   "note": "copy of the maker's sheet kept by LCSC under C512101"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 16.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TJ -40 to 125 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1128,
+   "cond": "VIN from VOUT + 1 V to 16 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.04/ %; times 10*V/(16-V-1)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 55.04,
+   "max": 220.1,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.25/1 %; times 10*V/.1499"
+  },
+  "short_circuit_A": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.0,
+   "cond": "SOT-23-5, minimum footprint",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "or greater",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 300.0,
+   "cond": "recommended maximum",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 310.0,
+   "max": 450.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 29.0,
+   "max": 50.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     300.0
+    ],
+    [
+     0.15,
+     450.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.05,
+     900.0
+    ],
+    [
+     0.15,
+     5000.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.05,
+     230.0
+    ],
+    [
+     0.15,
+     310.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     4.54e-06,
+     6.099
+    ],
+    [
+     0.01002,
+     177.4
+    ],
+    [
+     0.02499,
+     216.8
+    ],
+    [
+     0.04988,
+     252.4
+    ],
+    [
+     0.07504,
+     279.2
+    ],
+    [
+     0.15,
+     328.8
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 typical characteristics, dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     29.0
+    ],
+    [
+     0.05,
+     500.0
+    ],
+    [
+     0.15,
+     3000.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     4.54e-06,
+     18.27
+    ],
+    [
+     0.01002,
+     74.72
+    ],
+    [
+     0.02499,
+     201.0
+    ],
+    [
+     0.07504,
+     750.9
+    ],
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.125,
+     1701.0
+    ],
+    [
+     0.15,
+     2900.0
+    ]
+   ],
+   "cond": "VIN 4 V",
+   "src": "ds",
+   "loc": "p. 4 typical characteristics, ground pin current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.01,
+     52.77
+    ],
+    [
+     30.93,
+     57.88
+    ],
+    [
+     46.8,
+     58.85
+    ],
+    [
+     60.79,
+     58.85
+    ],
+    [
+     91.41,
+     57.49
+    ],
+    [
+     145.5,
+     55.94
+    ],
+    [
+     385.9,
+     51.91
+    ],
+    [
+     1030.0,
+     44.86
+    ],
+    [
+     2855.0,
+     39.2
+    ],
+    [
+     5199.0,
+     36.99
+    ],
+    [
+     8995.0,
+     35.13
+    ],
+    [
+     19570.0,
+     32.19
+    ],
+    [
+     42060.0,
+     29.16
+    ],
+    [
+     106700.0,
+     25.52
+    ],
+    [
+     183300.0,
+     23.81
+    ],
+    [
+     207000.0,
+     24.24
+    ],
+    [
+     275700.0,
+     28.93
+    ],
+    [
+     299500.0,
+     28.97
+    ],
+    [
+     338100.0,
+     31.45
+    ],
+    [
+     376800.0,
+     40.4
+    ],
+    [
+     401700.0,
+     46.99
+    ],
+    [
+     422500.0,
+     46.6
+    ],
+    [
+     459100.0,
+     43.89
+    ],
+    [
+     505000.0,
+     45.6
+    ],
+    [
+     563000.0,
+     49.39
+    ],
+    [
+     635300.0,
+     48.0
+    ],
+    [
+     668600.0,
+     48.89
+    ],
+    [
+     799200.0,
+     54.63
+    ],
+    [
+     999100.0,
+     59.9
+    ]
+   ],
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 4 typical characteristics, power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.0001: table 50, figure 7.732; 0.05: table 230, figure 252.5; 0.15: table 310, figure 328.8. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.0001: table 29, figure 18.81; 0.05: table 500, figure 475.8; 0.15: table 3000, figure 2900. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (M5)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 2"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "given only as a figure: psrr_vs_frequency"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

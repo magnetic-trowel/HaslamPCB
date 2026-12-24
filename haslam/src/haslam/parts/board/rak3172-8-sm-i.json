@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAK3172-8-SM-I",
+ "manufacturer": "RAKwireless",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^RAK3172",
+ "library": "rak3172-8-sm-i.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/",
+   "revision": "printed copy of the docs-center page (szlcsc.com hosted PDF), undated",
+   "retrieved": "2026-11-17",
+   "sha256": "3cea71df4ab960d24bbefd063bfbfff52deb8d6907baec5e668af8b260275eaa"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "maximum operating temperature (not junction); RAK3172 -20 to 85 C, RAK3172-T -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, Operating Temperature"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, Operating Voltage"
+  },
+  "supply_A": {
+   "typ": 0.00522,
+   "cond": "RX mode (sleep: 1.69 uA typ at 3.3 V, EU868)",
+   "src": "ds",
+   "loc": "p. 5, Operating Current"
+  },
+  "supply_max_A": {
+   "typ": 0.087,
+   "cond": "TX mode at 20 dBm, 868 MHz; single figure listed without min/typ/max column assignment",
+   "src": "ds",
+   "loc": "p. 5, Operating Current"
+  }
+ },
+ "notes": [
+  "-8 suffix = 868 MHz (EU868) variant; the datasheet covers the whole RAK3172 family built on STM32WLE5CC. body size not stated in the datasheet"
+ ]
+}

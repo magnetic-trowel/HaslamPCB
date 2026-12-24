@@ -1,0 +1,1186 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VSSA310S-E3/61T",
+ "manufacturer": "Vishay General Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "VSSA310S-E3/61T: 100 V 3 A trench MOS barrier Schottky rectifier in SMA (DO-214AC); VF 0.71 V typ at 3 A, IR 150 uA max at 25 C, CJ 175 pF, vendor SPICE model evaluated.",
+ "family": "Vishay VSSA310S (SMA, TMBS); marking V3B",
+ "variants": [
+  "VSSA310S-E3/5AT: same part on a 7500-piece 13\" reel"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/docs/89138/vssa310s.pdf",
+   "revision": "VSSA310S, Document Number 89138, Revision 02-Nov-2020",
+   "retrieved": "2026-12-22",
+   "sha256": "c4a9221a09785ed0cc1dd01075ac99d6df223ba7c8b73736892c2aa25ee9ce59"
+  },
+  {
+   "id": "tools",
+   "kind": "web",
+   "url": "https://www.vishay.com/en/product/89138/tab/designtools-ppg/",
+   "revision": "product page, Design Tools tab, read for the model list",
+   "retrieved": "2026-12-22",
+   "sha256": "72473ea2d4341ebf78a63865687f2895956f9560384e91318f1b1ef23bda7a5d"
+  },
+  {
+   "id": "pspice",
+   "kind": "model",
+   "url": "https://www.vishay.com/docs/98633/p_vssa310s.txt",
+   "revision": "PSPICE .MODEL VSSA310S, Vishay General Semiconductor Taiwan, 2023/7/3",
+   "retrieved": "2026-12-22",
+   "sha256": "50d64eff10c7432f1c692b5d367e2fa57df71364bc264a8bd07955f51a6fe14e"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC), Vishay outline",
+  "body_mm": [
+   4.5,
+   2.79,
+   2.29
+  ],
+  "pins": {
+   "1": "K (cathode, colour band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.79,
+    0,
+    1.7,
+    1.68
+   ],
+   [
+    2,
+    1.79,
+    0,
+    1.7,
+    1.68
+   ]
+  ],
+  "src": "ds",
+  "loc": "p.4 Mounting Pad Layout: pad width 1.52 mm MIN, height 1.68 mm MIN, gap 1.88 mm MAX, outer extent 5.28 mm REF; outline 3.99-4.50 x 2.54-2.79 x 1.98-2.29 mm",
+  "note": "The pad layout gives only limits: gap 1.88 mm and outer extent 5.28 mm give a pad width of 1.70 mm. body_mm lists outline maxima. Pin numbers assigned here (cathode = 1)."
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100.0,
+   "cond": "repetitive peak reverse voltage",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, VRRM"
+  },
+  "v_br_V": {
+   "min": 100.0,
+   "cond": "IR 1 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VBR"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "DC forward current, 10 x 10 mm pad areas, 1 oz FR4; Fig. 1: 3 A to a mount temperature of 100 C, then linear to 0 at 150 C",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IF (1); p.3 Fig. 1"
+  },
+  "if_free_air_A": {
+   "max": 1.7,
+   "cond": "DC forward current, free air, recommended copper pad area",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IF (2)"
+  },
+  "ifsm_A": {
+   "max": 60.0,
+   "cond": "10 ms single half sine-wave superimposed on rated load",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IFSM"
+  },
+  "eas_J": {
+   "max": 0.024,
+   "cond": "non-repetitive avalanche energy, TJ 25 C, L 60 mH (printed in mJ)",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, EAS"
+  },
+  "irrm_A": {
+   "max": 1.0,
+   "cond": "peak repetitive reverse current, tp 2 us, 1 kHz, TJ 38 C",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, IRRM"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p.1 Maximum Ratings, TJ, TSTG"
+  },
+  "vf_V": {
+   "typ": 0.71,
+   "max": 0.8,
+   "cond": "IF 3 A, TA 25 C, pulse test 300 us, 1 % duty cycle",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "vf_125C_V": {
+   "typ": 0.62,
+   "max": 0.7,
+   "cond": "IF 3 A, TA 125 C, pulse test 300 us, 1 % duty cycle",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, VF"
+  },
+  "ir_uA": {
+   "typ": 3.5,
+   "max": 150.0,
+   "cond": "VR 100 V, TA 25 C, pulse <= 40 ms",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_125C_uA": {
+   "typ": 2200.0,
+   "max": 15000.0,
+   "cond": "VR 100 V, TA 125 C, pulse <= 40 ms (printed in mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_70V_uA": {
+   "typ": 1.0,
+   "cond": "VR 70 V, TA 25 C",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "ir_70V_125C_uA": {
+   "typ": 950.0,
+   "cond": "VR 70 V, TA 125 C (printed in mA)",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, IR"
+  },
+  "cj_pF": {
+   "typ": 175.0,
+   "cond": "VR 4 V, 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, CJ"
+  },
+  "theta_K_W": {
+   "typ": 25.0,
+   "cond": "junction to mount, PCB with 10 x 10 mm copper pad areas",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RthJM"
+  },
+  "theta_ja_K_W": {
+   "typ": 135.0,
+   "cond": "junction to ambient, free air, recommended PCB, 1 oz pad area",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, RthJA"
+  },
+  "mass_g": {
+   "typ": 0.064,
+   "cond": "unit weight",
+   "src": "ds",
+   "loc": "p.2 Ordering Information"
+  },
+  "qc_nC": {
+   "typ": 4.19,
+   "cond": "junction charge, integral of the typical CJ curve from 0 to 99 V",
+   "src": "ds",
+   "loc": "p.3 Fig. 5 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.4138,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 2.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.09893,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 2.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.3458,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 23.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.09593,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 23.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-3 A",
+   "method": "fit"
+  },
+  "pspice_is_A": {
+   "typ": 1.85538e-05,
+   "cond": ".model VSSA310S: IS (EG 0.71, XTI 0, IKF 0, ISR 0, BV 110, IBV 1e-06, TNOM 27)",
+   "src": "pspice",
+   "loc": ".model VSSA310S",
+   "method": "model"
+  },
+  "pspice_n_ratio": {
+   "typ": 1.48548,
+   "cond": ".model VSSA310S: N",
+   "src": "pspice",
+   "loc": ".model VSSA310S",
+   "method": "model"
+  },
+  "pspice_rs_ohm": {
+   "typ": 0.0825258,
+   "cond": ".model VSSA310S: RS (TRS1 -0.000265831)",
+   "src": "pspice",
+   "loc": ".model VSSA310S",
+   "method": "model"
+  },
+  "pspice_cjo_pF": {
+   "typ": 338.5,
+   "cond": ".model VSSA310S: CJO (VJ 8.10271, M 1.6)",
+   "src": "pspice",
+   "loc": ".model VSSA310S",
+   "method": "model"
+  },
+  "pspice_tt_ns": {
+   "typ": 0.773585,
+   "cond": ".model VSSA310S: TT",
+   "src": "pspice",
+   "loc": ".model VSSA310S",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.4435
+    ],
+    [
+     0.2,
+     0.4641
+    ],
+    [
+     0.3,
+     0.48
+    ],
+    [
+     0.5,
+     0.5025
+    ],
+    [
+     0.8,
+     0.5311
+    ],
+    [
+     1.0,
+     0.5482
+    ],
+    [
+     1.5,
+     0.5919
+    ],
+    [
+     2.0,
+     0.6402
+    ],
+    [
+     3.0,
+     0.738
+    ],
+    [
+     4.0,
+     0.8273
+    ],
+    [
+     5.0,
+     0.9114
+    ],
+    [
+     8.0,
+     1.162
+    ],
+    [
+     10.0,
+     1.386
+    ]
+   ],
+   "cond": "TJ -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.3649
+    ],
+    [
+     0.2,
+     0.3999
+    ],
+    [
+     0.3,
+     0.426
+    ],
+    [
+     0.5,
+     0.4609
+    ],
+    [
+     0.8,
+     0.4949
+    ],
+    [
+     1.0,
+     0.5119
+    ],
+    [
+     1.5,
+     0.5629
+    ],
+    [
+     2.0,
+     0.6119
+    ],
+    [
+     3.0,
+     0.71
+    ],
+    [
+     4.0,
+     0.8006
+    ],
+    [
+     5.0,
+     0.8861
+    ],
+    [
+     8.0,
+     1.14
+    ],
+    [
+     10.0,
+     1.34
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.2599
+    ],
+    [
+     0.2,
+     0.3148
+    ],
+    [
+     0.3,
+     0.3472
+    ],
+    [
+     0.5,
+     0.3899
+    ],
+    [
+     0.8,
+     0.4419
+    ],
+    [
+     1.0,
+     0.4679
+    ],
+    [
+     1.5,
+     0.5149
+    ],
+    [
+     2.0,
+     0.5799
+    ],
+    [
+     3.0,
+     0.655
+    ],
+    [
+     4.0,
+     0.7043
+    ],
+    [
+     5.0,
+     0.745
+    ],
+    [
+     8.0,
+     0.8501
+    ],
+    [
+     10.0,
+     0.9101
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.2299
+    ],
+    [
+     0.2,
+     0.2848
+    ],
+    [
+     0.3,
+     0.3215
+    ],
+    [
+     0.5,
+     0.3699
+    ],
+    [
+     0.8,
+     0.4199
+    ],
+    [
+     1.0,
+     0.4449
+    ],
+    [
+     1.5,
+     0.4999
+    ],
+    [
+     2.0,
+     0.5499
+    ],
+    [
+     3.0,
+     0.6149
+    ],
+    [
+     4.0,
+     0.6619
+    ],
+    [
+     5.0,
+     0.7
+    ],
+    [
+     8.0,
+     0.7901
+    ],
+    [
+     10.0,
+     0.845
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.1899
+    ],
+    [
+     0.2,
+     0.2511
+    ],
+    [
+     0.3,
+     0.2904
+    ],
+    [
+     0.5,
+     0.3399
+    ],
+    [
+     0.8,
+     0.3901
+    ],
+    [
+     1.0,
+     0.4151
+    ],
+    [
+     1.5,
+     0.4753
+    ],
+    [
+     2.0,
+     0.5233
+    ],
+    [
+     3.0,
+     0.5756
+    ],
+    [
+     4.0,
+     0.6289
+    ],
+    [
+     5.0,
+     0.6702
+    ],
+    [
+     8.0,
+     0.7559
+    ],
+    [
+     10.0,
+     0.8033
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 3 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr_m40C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     0.01294
+    ],
+    [
+     20.0,
+     0.01429
+    ],
+    [
+     30.0,
+     0.01639
+    ],
+    [
+     40.0,
+     0.01855
+    ],
+    [
+     50.0,
+     0.02128
+    ],
+    [
+     60.0,
+     0.02499
+    ],
+    [
+     70.0,
+     0.03328
+    ],
+    [
+     80.0,
+     0.04547
+    ],
+    [
+     90.0,
+     0.06591
+    ],
+    [
+     100.0,
+     0.1183
+    ]
+   ],
+   "cond": "TJ -40 C, typical; x converted from percent of rated VRRM, 100 % = 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     0.3714
+    ],
+    [
+     20.0,
+     0.41
+    ],
+    [
+     30.0,
+     0.4704
+    ],
+    [
+     40.0,
+     0.5324
+    ],
+    [
+     50.0,
+     0.6106
+    ],
+    [
+     60.0,
+     0.7172
+    ],
+    [
+     70.0,
+     0.9551
+    ],
+    [
+     80.0,
+     1.305
+    ],
+    [
+     90.0,
+     1.891
+    ],
+    [
+     100.0,
+     3.395
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 100 % = 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     136.3
+    ],
+    [
+     20.0,
+     154.3
+    ],
+    [
+     30.0,
+     170.5
+    ],
+    [
+     40.0,
+     185.9
+    ],
+    [
+     50.0,
+     205.4
+    ],
+    [
+     60.0,
+     218.5
+    ],
+    [
+     70.0,
+     260.1
+    ],
+    [
+     80.0,
+     298.4
+    ],
+    [
+     90.0,
+     396.8
+    ],
+    [
+     100.0,
+     605.8
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 100 % = 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     576.6
+    ],
+    [
+     20.0,
+     677.3
+    ],
+    [
+     30.0,
+     767.3
+    ],
+    [
+     40.0,
+     847.1
+    ],
+    [
+     50.0,
+     947.9
+    ],
+    [
+     60.0,
+     995.8
+    ],
+    [
+     70.0,
+     1142.0
+    ],
+    [
+     80.0,
+     1395.0
+    ],
+    [
+     90.0,
+     1948.0
+    ],
+    [
+     100.0,
+     2500.0
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 100 % = 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     2208.0
+    ],
+    [
+     20.0,
+     2408.0
+    ],
+    [
+     30.0,
+     2627.0
+    ],
+    [
+     40.0,
+     2936.0
+    ],
+    [
+     50.0,
+     3127.0
+    ],
+    [
+     60.0,
+     3451.0
+    ],
+    [
+     70.0,
+     4009.0
+    ],
+    [
+     80.0,
+     5080.0
+    ],
+    [
+     90.0,
+     6754.0
+    ],
+    [
+     100.0,
+     10310.0
+    ]
+   ],
+   "cond": "TJ 150 C, typical; x converted from percent of rated VRRM, 100 % = 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 4 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     324.0
+    ],
+    [
+     0.2,
+     304.8
+    ],
+    [
+     0.5,
+     276.3
+    ],
+    [
+     1,
+     251.2
+    ],
+    [
+     2,
+     213.3
+    ],
+    [
+     4,
+     159.2
+    ],
+    [
+     5,
+     139.8
+    ],
+    [
+     10,
+     69.34
+    ],
+    [
+     20,
+     43.82
+    ],
+    [
+     30,
+     35.14
+    ],
+    [
+     40,
+     30.39
+    ],
+    [
+     50,
+     27.36
+    ],
+    [
+     60,
+     25.22
+    ],
+    [
+     80,
+     22.61
+    ],
+    [
+     100,
+     21.25
+    ]
+   ],
+   "cond": "TJ 25 C, 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 5 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 2 %"
+  },
+  "zth_vs_time": {
+   "x": "time_s",
+   "y": "zth_K_W",
+   "points": [
+    [
+     0.01,
+     5.063
+    ],
+    [
+     0.02,
+     6.792
+    ],
+    [
+     0.05,
+     10.43
+    ],
+    [
+     0.1,
+     14.0
+    ],
+    [
+     0.2,
+     18.61
+    ],
+    [
+     0.5,
+     26.93
+    ],
+    [
+     1,
+     35.63
+    ],
+    [
+     2,
+     48.79
+    ],
+    [
+     5,
+     71.98
+    ],
+    [
+     10,
+     90.17
+    ],
+    [
+     20,
+     107.4
+    ],
+    [
+     50,
+     125.9
+    ],
+    [
+     100,
+     133.3
+    ]
+   ],
+   "cond": "typical transient thermal impedance, junction to ambient",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Fig. 6 Typical Transient Thermal Impedance",
+   "uncertainty": "line vertices read from the PDF vectors, axes calibrated on the grid; about +/- 3 %"
+  },
+  "vf_vs_if_pspice": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.3409
+    ],
+    [
+     0.2,
+     0.3756
+    ],
+    [
+     0.3,
+     0.3994
+    ],
+    [
+     0.5,
+     0.4354
+    ],
+    [
+     0.8,
+     0.4781
+    ],
+    [
+     1.0,
+     0.5031
+    ],
+    [
+     1.5,
+     0.5599
+    ],
+    [
+     2.0,
+     0.6121
+    ],
+    [
+     3.0,
+     0.7102
+    ],
+    [
+     4.0,
+     0.8037
+    ],
+    [
+     5.0,
+     0.8948
+    ],
+    [
+     8.0,
+     1.16
+    ],
+    [
+     10.0,
+     1.334
+    ]
+   ],
+   "cond": "TJ 25 C, vendor model evaluated with PSpice diode equations",
+   "method": "model",
+   "src": "pspice",
+   "loc": ".model VSSA310S"
+  },
+  "vf_vs_if_pspice_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.215
+    ],
+    [
+     0.2,
+     0.2579
+    ],
+    [
+     0.3,
+     0.2865
+    ],
+    [
+     0.5,
+     0.3285
+    ],
+    [
+     0.8,
+     0.3765
+    ],
+    [
+     1.0,
+     0.4039
+    ],
+    [
+     1.5,
+     0.4647
+    ],
+    [
+     2.0,
+     0.5196
+    ],
+    [
+     3.0,
+     0.6206
+    ],
+    [
+     4.0,
+     0.7156
+    ],
+    [
+     5.0,
+     0.8074
+    ],
+    [
+     8.0,
+     1.072
+    ],
+    [
+     10.0,
+     1.245
+    ]
+   ],
+   "cond": "TJ 125 C, vendor model evaluated with PSpice diode equations",
+   "method": "model",
+   "src": "pspice",
+   "loc": ".model VSSA310S"
+  },
+  "cj_vs_vr_pspice": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     331.9
+    ],
+    [
+     0.2,
+     325.5
+    ],
+    [
+     0.5,
+     307.6
+    ],
+    [
+     1,
+     281.0
+    ],
+    [
+     2,
+     237.8
+    ],
+    [
+     4,
+     178.1
+    ],
+    [
+     5,
+     156.9
+    ],
+    [
+     10,
+     93.54
+    ],
+    [
+     20,
+     46.28
+    ],
+    [
+     30,
+     28.43
+    ],
+    [
+     40,
+     19.58
+    ],
+    [
+     50,
+     14.48
+    ],
+    [
+     60,
+     11.23
+    ],
+    [
+     80,
+     7.437
+    ],
+    [
+     100,
+     5.361
+    ]
+   ],
+   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the vendor model, nominal temperature",
+   "method": "model",
+   "src": "pspice",
+   "loc": ".model VSSA310S"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.vishay.com/docs/98633/p_vssa310s.txt",
+   "note": "PSPICE .MODEL VSSA310S, Vishay General Semiconductor Taiwan, 2023/7/3. Card values in params pspice_*, evaluated curves *_pspice. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the CJ curve."
+  },
+  {
+   "key": "ifsm_vs_cycles",
+   "reason": "No surge curve digitized; the single-pulse rating is ifsm_A."
+  },
+  {
+   "key": "vf_max_vs_if",
+   "reason": "Only typical forward curves are published; the maxima are the table rows."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "IR at 125 C, uA: the typical curve reads 2500 at 100 V, the table gives 2200 typ (+14%). Both are kept.",
+  "IR at 125 C, uA: the typical curve reads 1140 at 70 V, the table gives 950 typ (+20%). Both are kept.",
+  "Vendor model (pspice) against the data sheet curves. VF at 25 C, 3 A: model 710 mV, curve 710 mV; largest gap from 2 % to 200 % of rated current -27 mV at 0.3 A. VF at 125 C, 3 A: model 621 mV, curve 615 mV; largest gap from 2 % to 200 % of rated current +107 mV at 5 A. CJ up to -75% off the curve (at 100 V); junction charge to 99 V 3.6 nC against 4.19 nC.",
+  "The pspice model leaks 16 uA at 100 V, 25 C against 3.395 uA on the curve: take leakage from ir_vs_vr, not from the model.",
+  "Do not run the pspice card unchanged in ngspice 41: it limits VJ 8.10271 V to 2 V, limits M 1.6 to 0.9. The *_pspice curves here use the PSpice equations."
+ ]
+}

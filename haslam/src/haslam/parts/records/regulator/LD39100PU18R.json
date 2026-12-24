@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD39100PU18R",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LD39100PU18R: 1 A CMOS low-dropout regulator with enable and power-good, 200 mV dropout, 1.8 V fixed output, 1.5-5.5 V input, 20 uA quiescent current, DFN6 (3 x 3 mm); pin 7 is the exposed pad.",
+ "family": "LD39100",
+ "variants": [
+  {
+   "mpn": "LD39100PU12R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39100PU18R",
+   "note": "this record"
+  },
+  {
+   "mpn": "LD39100PU25R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39100PU30R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39100PU33R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39100PUR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.st.com/resource/en/datasheet/ld39100.pdf",
+   "revision": "DS6257 - Rev 9",
+   "retrieved": "2026-12-23",
+   "sha256": "d834588f71610c893e2966ed1429b79ace5ab0c122b87390c8a379ca59e7f231"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.18,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 36.0,
+   "cond": "10 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 1e4*V"
+  },
+  "short_circuit_A": {
+   "typ": 2.5,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "DFN6, 3 x 3 mm",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "DFN6, 3 x 3 mm",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic, series resistance 0 to 150 mohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.746,
+   "typ": 1.8,
+   "max": 1.854,
+   "cond": "-40 to 125 C, 10 mA; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -3.0%,+3.0% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "output 100 mV low, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VOUT 1.5 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     65.0
+    ],
+    [
+     10000.0,
+     62.0
+    ]
+   ],
+   "cond": "1000: VOUT 1.5 V, 10 mA; 10000: VOUT 1.5 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "DFN6 (3 x 3 mm); pin 7 is the exposed pad",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "PG",
+   "4": "VOUT",
+   "5": "NC",
+   "6": "VIN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the short-circuit current, short_circuit_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP16251",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MCP16251",
+ "library": "mcp16251.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005173B.pdf",
+   "revision": "DS20005173B (2013-2016)",
+   "retrieved": "2026-11-17",
+   "sha256": "2acfd0ecdde0cb6d06b62f0c3201ce92bdae31bb20d7ebe6b12c6946ee09cd5c"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "abs max operating junction temperature -40 to +125 C; Temperature Specifications list operating TJ -40 to +85 C steady state and maximum junction +150 C transient (page 4)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.5,
+   "cond": "Thermal Resistance, SOT-23, 6-LD, EIA/JESD51-3 Standard",
+   "src": "ds",
+   "loc": "p. 4, Temperature Specifications"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "Maximum Input Voltage <= VOUT < 5.5V (boost); abs max EN, VFB, VIN, VSW, VOUT - GND +6.5V (page 3)",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "iout_max_A": {
+   "typ": 0.65,
+   "cond": "NMOS Peak Switch Current Limit IN(MAX), Note 5 (switch current limit, not output current). Maximum output current 125 mA typ (100 min) at 1.5V VIN/3.3V VOUT, 225 mA at 3.3V VIN/5.0V VOUT (page 3)",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "No Load Input Current IIN0, IOUT = 0 mA, device is switching (VOUT quiescent current IQOUT 4.0 uA typ, not switching)",
+   "src": "ds",
+   "loc": "p. 3, DC Characteristics"
+  },
+  "clock_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "Switching Frequency fSW",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "PMOS (synchronous rectifier) Switch ON Resistance RDS(ON)P, VIN = 3.3V, ISW = 100 mA",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "cond": "NMOS (boost switch) Switch ON Resistance RDS(ON)N, VIN = 3.3V, ISW = 100 mA",
+   "src": "ds",
+   "loc": "p. 4, DC Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 6.5,
+   "cond": "EN, VFB, VIN, VSW, VOUT - GND +6.5V",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Synchronous boost, adjustable VOUT 1.8-5.5 V, VFB 1.23 V typ (1.1931-1.2669, page 3). Application: inductor 2.2-6.8 uH, 4.7 uH recommended (page 15); Table 5-1 CIN min 4.7 uF, COUT min 10 uF, max 47 uF (page 15); 4.7 uF input sufficient for most applications, 10 uF for high-source-impedance/long leads (page 14). Efficiency graphed only ('up to 96%' in Features)."
+ ]
+}

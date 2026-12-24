@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC34063AP",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^MC34063AP",
+ "library": "mc34063ap.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mc34063a.pdf",
+   "revision": "SLLS636N, revised January 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "bad86a3b68c35766653cd35c746d440ec4b723d6a585ba1c97d3147d5f7a0639"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating virtual junction temperature (MC34063A ambient 0 to 70 C)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 85,
+   "cond": "P (PDIP) 8 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 3,
+   "max": 40,
+   "cond": "VCC supply 3 to 40 V; abs max 40 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "switch current (peak) 1.5 A abs max; output current set by RSC (current-limit sense 300 mV typ, page 4)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "max": 4000.0,
+   "cond": "supply current, VCC = 5 to 40 V, CT = 1 nF, VPIN5 > Vth",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics - Total Device"
+  },
+  "clock_kHz": {
+   "min": 24.0,
+   "typ": 33.0,
+   "max": 42.0,
+   "cond": "oscillator frequency at CT = 1 nF, VPIN5 = 0 V, 25 C; set by CT, up to 100 kHz (page 1)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics - Oscillator"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "switch collector voltage (also collector-emitter 40 V)",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Bipolar Darlington switch, no RDS(on): VCE(sat) 1.0 typ / 1.3 max V Darlington at 1 A, 0.45/0.7 V non-Darlington (page 5). Comparator threshold 1.25 V (page 5). Application circuits (text extraction renders micro as 'm'): step-up 12 V to 28 V/175 mA: L 170 uH, CT 1500 pF, RSC 0.22 ohm, CO 330 uF, 1N5819 (page 13); step-down 25 V to 5 V/500 mA: L 220 uH, CT 470 pF, RSC 0.33 ohm (page 15); inverting: L 88 uH, CT 1500 pF, RSC 0.24 ohm, CO 1000 uF (page 9); input: 1000 uF decoupling recommended (page 17); 100 uF input in the example circuits. Only theta_ja is given for the package."
+ ]
+}

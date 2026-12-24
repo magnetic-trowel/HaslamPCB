@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24074RGTR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24074RGTR: 1.5 A linear charger for one lithium cell, 4.2 V, power path with a 4.4 V system output, thermal regulation, 26 V input rating, VQFN-16 (RGT0016B).",
+ "family": "bq24072 to bq24079",
+ "variants": [
+  {
+   "mpn": "BQ24073RGTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24074RGTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ24075RGTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+   "revision": "SLUS810N – SEPTEMBER 2008 – REVISED OCTOBER 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.35,
+   "max": 10.5,
+   "cond": "input operating range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.16,
+   "typ": 4.2,
+   "max": 4.23,
+   "cond": "battery charge voltage",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 1.5,
+   "cond": "fast charge current range",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "min": 797.0,
+   "typ": 890.0,
+   "max": 975.0,
+   "cond": "charge current times RISET",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.0989,
+   "cond": "precharge factor 88 over the fast charge factor 890; prog_gain_pre_V has the limits",
+   "src": "ds",
+   "loc": "p. 13 battery charger",
+   "method": "computed"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "battery rising",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "of the fast charge current, internally set, input not in USB100 mode",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.06,
+   "typ": 0.1,
+   "max": 0.14,
+   "cond": "regulated voltage less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 350.0,
+   "max": 575.0,
+   "cond": "IN to OUT 300 mV typ, 475 max at 1 A plus the battery switch 50 mV typ, 100 max at 1 A",
+   "src": "ds",
+   "loc": "p. 12 power path",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 1100.0,
+   "max": 1500.0,
+   "cond": "VIN 6 V, no load",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 4.3,
+   "max": 6.5,
+   "cond": "no input, no load, TJ 85 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating range of the table heading",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 10.2,
+   "typ": 10.5,
+   "max": 10.8,
+   "cond": "input overvoltage protection",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "vin_dpm_V": {
+   "min": 4.35,
+   "typ": 4.5,
+   "max": 4.63,
+   "cond": "USB modes: the input current falls to hold the input here",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "iin_max_usb500_A": {
+   "min": 0.45,
+   "typ": 0.475,
+   "max": 0.5,
+   "cond": "EN1 high, EN2 low",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "iin_max_usb100_A": {
+   "min": 0.09,
+   "typ": 0.095,
+   "max": 0.1,
+   "cond": "EN1 and EN2 low",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "ilim_gain_V": {
+   "min": 1500.0,
+   "typ": 1610.0,
+   "max": 1720.0,
+   "cond": "input current limit times RILIM, 0.5 to 1.5 A",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "vsys_V": {
+   "min": 4.3,
+   "typ": 4.4,
+   "max": 4.5,
+   "cond": "system output regulation",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rds_on_in_mohm": {
+   "typ": 300.0,
+   "max": 475.0,
+   "cond": "IN to OUT, dropout at 1 A",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "BAT to OUT, dropout at 1 A",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "prog_gain_pre_V": {
+   "min": 70.0,
+   "typ": 88.0,
+   "max": 106.0,
+   "cond": "precharge current times RISET",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = K_ISET/R_ISET, K_ISET = 890 A*ohm",
+   "src": "ds",
+   "loc": "p. 13 battery charger",
+   "method": "text",
+   "check": "R_ISET 0.89 kohm: 1 A"
+  }
+ },
+ "notes": [
+  "The system output has its own switch: a load there takes input current first, and the charge current falls when the input limit or the output voltage is reached. The charge current is programmed with 0.59 to 8.9 kohm."
+ ],
+ "package": {
+  "name": "VQFN-16 (RGT0016B)",
+  "loc": "p. 7 pin configuration",
+  "pins": {
+   "1": "TS",
+   "2": "BAT",
+   "3": "BAT",
+   "4": "CE",
+   "5": "EN2",
+   "6": "EN1",
+   "7": "PGOOD",
+   "8": "VSS",
+   "9": "CHG",
+   "10": "OUT",
+   "11": "OUT",
+   "12": "ILIM",
+   "13": "IN",
+   "14": "TMR",
+   "15": "ITERM",
+   "16": "ISET",
+   "17": "PAD"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

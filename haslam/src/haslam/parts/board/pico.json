@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Raspberry Pi Pico",
+ "manufacturer": "Raspberry Pi Ltd",
+ "class": "module",
+ "status": "board record",
+ "match": "Raspberry\\ Pi\\ Pico",
+ "library": "pico.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "revision": "not stated in extracted text",
+   "retrieved": "2026-11-17",
+   "sha256": "757ff485227493b9fcc0c2c96c4dea9de020e1d8b2b11e2aa4f9ee8b25aa89eb"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "'Operating Temp Max 85C (including self-heating)'; recommended max ambient 70C",
+   "src": "ds",
+   "loc": "p. 11, 2.3 Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0865,
+   "cond": "VBUS current at 5 V, Popcorn demo (VGA board, SD card, I2S audio; includes the VGA board), mean of 3 boards, average, 25C, power saving on",
+   "src": "ds",
+   "loc": "p. 13, Table 1"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "VSYS range 1.8-5.5 V; VBUS 5 V +/-10%; on-board SMPS makes 3.3 V, keep 3V3 pin load under 300 mA",
+   "src": "ds",
+   "loc": "p. 12, 2.3 Recommended operating conditions"
+  }
+ },
+ "notes": [
+  "Board-level datasheet (RP2040 chip current data is in the separate RP2040 datasheet, not fetched). The datasheet says the quoted currents are not guaranteed maxima. BOOTSEL mode with USB active: 9.9 mA mean at 25C (page 16, Table 3)."
+ ]
+}

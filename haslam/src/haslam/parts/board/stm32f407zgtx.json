@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F407ZGT6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)^STM32F407ZG",
+ "library": "stm32f407zg.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://store.comet.bg/download-file.php?id=26391",
+   "revision": "DS8626 Rev 9 (August 2020)",
+   "retrieved": "2026-11-17",
+   "sha256": "1356a8eec66c7d484090f6f3548f29bb32805165ed645386aa0a32f8fec84646"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 79, Table 13 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "LQFP144 - 20 x 20 mm / 0.5 mm pitch",
+   "src": "ds",
+   "loc": "p. 184, Table 98 Package thermal characteristics"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 79, General operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.087,
+   "cond": "Run mode, 168 MHz, external clock, all peripherals enabled, TA=25C",
+   "src": "ds",
+   "loc": "p. 85, Table 20"
+  },
+  "supply_max_A": {
+   "max": 0.109,
+   "cond": "same, max at TA=105C",
+   "src": "ds",
+   "loc": "p. 85, Table 20"
+  }
+ },
+ "notes": [
+  "theta_jc not given. Mirror copy of ST DS8626 Rev 9; st.com unreachable from this host."
+ ]
+}

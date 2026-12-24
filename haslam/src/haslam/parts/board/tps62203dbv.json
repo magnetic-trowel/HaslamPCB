@@ -1,0 +1,97 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62203",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^TPS62203(?!\\d)",
+ "library": "tps62203dbv.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62203.pdf",
+   "revision": "SLVS417F, Rev. F, June 2015",
+   "retrieved": "2026-11-17",
+   "sha256": "f6ac7e529beda007e5942adf96a4a8332c6b764acec6423002565fb49fbd3e94"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute max; recommended TJ max 125 C (page 4)",
+   "src": "ds",
+   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "RthetaJA, DBV (SOT-23) 5 pins",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 125,
+   "cond": "RthetaJC(top), DBV",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 36,
+   "cond": "RthetaJB, DBV (psiJB 35)",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "max": 6.0,
+   "cond": "recommended supply voltage 2.5 to 6.0 V; abs max 7.0 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "TPS62203 fixed 3.3 V, VI = 3.6 V to 6 V, 0 mA <= IO <= 300 mA, -3%/+3% (min/max computed from the stated %)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "output current, recommended max 300 mA; P-channel switch current limit 380/480/670 mA min/typ/max (page 5)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "operating quiescent current, IO = 0 mA, device not switching",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 650.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "switching frequency, VI = 3.6 V, VO = 1.8 V, IO = 200 mA (PFM at light load)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 530.0,
+   "max": 690.0,
+   "cond": "P-channel MOSFET on-resistance, VIN = VGS = 3.6 V (670 mOhm typ at 2.5 V)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 430.0,
+   "max": 540.0,
+   "cond": "N-channel MOSFET on-resistance, VIN = VGS = 3.6 V (530 mOhm typ at 2.5 V)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Recommended operating conditions (page 4): inductor 4.7 to 10 uH (typical 10 uH, page 12; 6.8 uH for smallest solution), input capacitor 4.7 uF, output capacitor 10 uF (22 uF for outputs <= 1.2 V). Input: 4.7 uF usually sufficient (page 13). Switch current limit: P-channel 380/480/670 mA (page 5). SW pin abs max is VCC + 0.3 V, not a single number, so V_sw_max_V is omitted (page 3)."
+ ]
+}

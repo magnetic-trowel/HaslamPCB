@@ -1,0 +1,102 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS563201DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TPS563201",
+ "library": "tps563201.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+   "revision": "SLVSD90B (December 2015, revised September 2024)",
+   "retrieved": "2026-11-17",
+   "sha256": "ebfb00f6a345d53b85fdc0ecc16c8df1bdbd05ea1bdb3eb74b7b9236b8fb4b62"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "typ": 150,
+   "max": 150,
+   "cond": "Operating junction temperature abs max; recommended -40 to 125",
+   "src": "ds",
+   "loc": "p. 4, 5.1/5.3"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.6,
+   "cond": "DDC (SOT) 6 pins",
+   "src": "ds",
+   "loc": "p. 5, 5.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 48.5,
+   "cond": "Junction-to-case (top)",
+   "src": "ds",
+   "loc": "p. 5, 5.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.5,
+   "cond": "RthetaJB, DDC (SOT) 6 pins (psiJB is 15.5)",
+   "src": "ds",
+   "loc": "p. 5, 5.4 Thermal Information"
+  },
+  "vin_max_V": {
+   "min": 4.5,
+   "typ": 17,
+   "max": 17,
+   "cond": "Supply input range 4.5 to 17 V; VIN abs max 19 V",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 7,
+   "cond": "Output voltage range",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "iout_max_A": {
+   "typ": 3.0,
+   "cond": "3 A converter",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "VIN current non-switching, EN=5 V, VFB=0.9 V, TPS563201, VIN=12 V",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 580.0,
+   "cond": "VIN=12 V, VO=3.3 V, IO=1 A",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "TA=25 C, VBST-SW=5 V",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 57.0,
+   "cond": "TA=25 C",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "typ": 19,
+   "max": 19,
+   "cond": "SW pin absolute max (-2 V min); 21 V for 10 ns transient",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  }
+ },
+ "notes": [
+  "Efficiency only given in graphs (not read). TPS563201 is pulse-skip (ECO) mode variant."
+ ]
+}

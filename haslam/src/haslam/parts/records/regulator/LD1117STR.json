@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD1117STR",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LD1117STR: 800 mA bipolar low-dropout regulator, 1.1 V dropout, adjustable output, 15 V input, SOT-223.",
+ "family": "LD1117",
+ "variants": [
+  {
+   "mpn": "LD1117S12TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S18TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S25TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S33TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117S50TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117STR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/76faa2a1b148e4aa080513a637715798.pdf?productCode=C86781",
+   "revision": "DocID2572 Rev 33",
+   "retrieved": "2026-12-22",
+   "sha256": "1b80923ec6ca916186d83a3b0e31170311fec263b9330c51c67f8b9fae89f8f4",
+   "note": "copy of the maker's sheet kept by LCSC under C86781"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 15.0,
+   "cond": "absolute maximum and operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "standard version; the C version starts at -40 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "a common 10 uF minimum capacitor is needed for stability",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.8,
+   "cond": "guaranteed output current",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 0.95,
+   "max": 1.3,
+   "cond": "VIN - VOUT 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "max": 1.275,
+   "cond": "between OUT and ADJ, 10 to 800 mA, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "cond": "the reference; the upper end is the input less the dropout",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "VIN 15 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "VIN up to 15 V",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1200.0,
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "40 mA, 1 Vpp ripple, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.5,
+     1050.0
+    ],
+    [
+     0.8,
+     1100.0
+    ]
+   ],
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1150.0
+    ],
+    [
+     0.8,
+     1200.0
+    ]
+   ],
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + R2*I_ADJ, R1 from OUT to ADJ (normally 120 ohm), R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 60 uA typ",
+   "loc": "application text, adjustable output",
+   "check": "R1 120 ohm, R2 200 ohm: 1.25*(1 + 1.667) + 0.012 = 3.35 V (computed)"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 7"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.2 % max over VIN - VOUT 1.5 to 13.75 V (p. 14): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.4 % max from 10 to 800 mA (p. 14): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3402",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)^AP3402",
+ "library": "ap3402.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP3402.pdf",
+   "revision": "DS36623 Rev. 5-3 (January 2021); marked Not Recommended for New Design",
+   "retrieved": "2026-11-17",
+   "sha256": "20a1a6461b052a4540a136ecc0b25cae71bd3b52f325df673aca330269ee04f2"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Absolute maximum operating junction temperature (recommended range -40 to +125 C)",
+   "src": "ds",
+   "loc": "p. 3, Absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "TSOT26",
+   "src": "ds",
+   "loc": "p. 3, Absolute maximum ratings"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "Recommended input 2.7 to 5.5 V (absolute maximum 6 V)",
+   "src": "ds",
+   "loc": "p. 3, Recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "Adjustable, 0.6 V to VIN (feedback 0.6 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "Maximum output current",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "cond": "VFB = 0.65 V, VIN = 5 V, no load",
+   "src": "ds",
+   "loc": "p. 4, Electrical characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "Oscillator frequency",
+   "src": "ds",
+   "loc": "p. 4, Electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 110.0,
+   "cond": "ILX = 100 mA, high side, VIN = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "cond": "ILX = 100 mA, low side, VIN = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical characteristics"
+  }
+ },
+ "notes": [
+  "Peak inductor current limit 3 A min (page 4). 100% duty cycle operation. No theta_jc given."
+ ]
+}

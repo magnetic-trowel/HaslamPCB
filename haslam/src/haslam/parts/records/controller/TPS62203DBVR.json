@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62203DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62203DBVR: 2.5-6 V input, 300 mA synchronous step-down converter with integrated switches, 1 MHz voltage-mode clock, power save mode at light load, 100 % duty cycle, 3.3 V fixed output, SOT-23-5 (DBV0005A).",
+ "family": "TPS62200 (adjustable) and the fixed TPS62201 to TPS62208",
+ "variants": [
+  {
+   "mpn": "TPS62200DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62201DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62202DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62203DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62204DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62205DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62207DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62208DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62203.pdf",
+   "revision": "SLVS417F - MARCH 2002 - REVISED JUNE 2015",
+   "retrieved": "2026-12-23",
+   "sha256": "f6ac7e529beda007e5942adf96a4a8332c6b764acec6423002565fb49fbd3e94"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM371",
+   "revision": "SLVM371 \"TPS62203 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "baf2b584087cbf9246677cd0e66e188f5030d4958f26ae1acf96c40dced95be3",
+   "note": "TPS62203.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 125.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "internal reference; output within 3 % over line and load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_accuracy_pct": {
+   "min": -3.0,
+   "max": 3.0,
+   "cond": "0 to 300 mA, over the input range of the version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 650.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_V": {
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "undervoltage lockout threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 530.0,
+   "max": 690.0,
+   "cond": "VIN 3.6 V; 670 typ, 850 max at 2.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 430.0,
+   "max": 540.0,
+   "cond": "VIN 3.6 V; 530 typ, 660 max at 2.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.38,
+   "typ": 0.48,
+   "max": 0.67,
+   "cond": "2.5 to 6 V input",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "model_reference_V": {
+   "typ": 0.5,
+   "cond": "reference",
+   "src": "model",
+   "loc": "TPS62203.lib: vref=0.5 rlower=150k rupper=840k",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 0.48,
+   "cond": "after soft start, which steps through 61, 120 and 240 mA",
+   "src": "model",
+   "loc": "TPS62203.lib: V(U4_FULL_CL) > 0.5, 480m",
+   "method": "model"
+  },
+  "model_divider_top_kohm": {
+   "typ": 840.0,
+   "cond": "the divider in the 3.3 V TPS62203",
+   "src": "model",
+   "loc": "TPS62203.lib: rupper=840k",
+   "method": "model"
+  },
+  "model_divider_bottom_kohm": {
+   "typ": 150.0,
+   "cond": "the divider in the 3.3 V TPS62203",
+   "src": "model",
+   "loc": "TPS62203.lib: rlower=150k",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 1 MHz clock in PWM; pulses are skipped in power save mode",
+   "src": "ds",
+   "loc": "p. 5 oscillator",
+   "check": "1000 kHz, V_IN 5 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 660 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS62200: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); the fixed versions connect FB to the output",
+   "src": "ds",
+   "loc": "reference voltage, p. 5",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 260 kohm (computed); the TPS62203 model has 840k over 150k: 3.30 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM371",
+   "kind": "spice",
+   "note": "TPS62203 PSpice transient model, TPS62203.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The switch resistances of the vendor model are not one VSWITCH value, so no model_switch_ value is recorded."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "VI",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DBV0005A land pattern"
+ }
+}

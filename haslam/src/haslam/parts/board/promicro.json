@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Pro Micro",
+ "manufacturer": "not stated",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^Pro_?Micro",
+ "library": "promicro.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+   "revision": "Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016",
+   "retrieved": "2026-11-17",
+   "sha256": "8e8c81dd4119062397bc08d677e7033d7abb4292628414c4e6e0a234cc53203a"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 85,
+   "cond": "operating temperature -40 to +85 C (no junction maximum stated)",
+   "src": "ds",
+   "loc": "p. 383, 29.1 Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "Active 8 MHz, VCC = 5 V (typ 10 mA, max 15 mA)",
+   "src": "ds",
+   "loc": "p. 384, Table 29-1 DC Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "Active 16 MHz, VCC = 5 V (value 27 mA appears under Max in the table; the 5 V / 16 MHz Pro Micro runs this)",
+   "src": "ds",
+   "loc": "p. 384, Table 29-1 DC Characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC range for table; absolute maximum operating voltage 6.0 V",
+   "src": "ds",
+   "loc": "p. 383, Table 29-1 / 29.1"
+  }
+ },
+ "notes": [
+  "Second pass: a Pro Micro is a SparkFun-designed board (many clones) with no board datasheet; values are those of its MCU, the ATmega32U4 (sibling die ATmega16U4 is in the same Microchip document), from Microchip's own server. They exclude the on-board 3.3 V or 5 V regulator, LEDs and USB. The same PDF is also stored as pdf/atmega32u4.pdf under another facts entry. body size not stated in the datasheet"
+ ]
+}

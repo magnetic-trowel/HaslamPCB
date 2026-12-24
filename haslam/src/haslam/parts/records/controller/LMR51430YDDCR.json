@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR51430YDDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR51430YDDCR: 4.5-36 V input, 3 A synchronous step-down converter with integrated 120/70 mohm switches, 1.1 MHz fixed-frequency peak current mode, PFM at light load, 0.6 V reference, internal compensation and 4 ms soft start, hiccup, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LMR51430 (X 500 kHz, Y 1.1 MHz; F forced PWM), one data sheet",
+ "variants": [
+  {
+   "mpn": "LMR51430XDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR51430YDDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR51430YFDDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr51430.pdf",
+   "revision": "SLUSEF4A - JUNE 2022 - REVISED NOVEMBER 2022",
+   "retrieved": "2026-12-22",
+   "sha256": "f7d8053844fb07ae773844f023373c0c570507ca61603fe28dda15364987296c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "SW; -3 V for 20 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 107.8,
+   "cond": "JEDEC board; 80 K/W with a 2-layer board per the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "EN 3 V, PFM versions, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 15.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.89,
+   "max": 4.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.35,
+   "typ": 3.58,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.227,
+   "max": 1.36,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 0.95,
+   "typ": 1.08,
+   "max": 1.22,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 0.8,
+   "max": 50.0,
+   "cond": "VFB 1.2 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 3.2,
+   "typ": 4.0,
+   "max": 5.4,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "VIN 12 V, IOUT 3 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_max_us": {
+   "typ": 6.76,
+   "cond": "VIN 12 V, IOUT 3 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 150.0,
+   "cond": "VIN 4.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.67,
+   "typ": 4.76,
+   "max": 6.68,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.75,
+   "typ": 3.5,
+   "max": 4.2,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "hiccup_fb_V": {
+   "typ": 0.24,
+   "cond": "short-circuit trip at FB",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 6.5,
+   "cond": "switch voltage dead time",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 163.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 22.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 950.0,
+   "typ": 1100.0,
+   "max": 1250.0,
+   "cond": "CCM, 1.1 MHz version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_5V_uH": {
+   "typ": 3.3,
+   "cond": "5 V output at 1.1 MHz",
+   "src": "ds",
+   "loc": "p. 16 text",
+   "method": "text"
+  },
+  "bst_cap_nF": {
+   "typ": 100.0,
+   "cond": "CB to SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 500 kHz (450 to 560), Y 1.1 MHz (0.95 to 1.25); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 setting the output voltage; p. 16 table",
+   "check": "R_FBT 100 kohm, R_FBB 13.7 kohm (5 V row): V_OUT = 4.980 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "the product page lists no simulation model"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "CB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DDC0006A land pattern"
+ }
+}

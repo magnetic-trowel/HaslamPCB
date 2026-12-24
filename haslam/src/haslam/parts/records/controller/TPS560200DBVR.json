@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS560200DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS560200DBVR: 4.5-17 V input, 500 mA synchronous step-down converter with integrated 950/330 mohm switches, 600 kHz adaptive on time (D-CAP2), pulse skipping at light load, 0.8 V reference, 2 ms internal soft start, hiccup, SOT-23-5 (DBV0005A).",
+ "family": "TPS560200",
+ "variants": [
+  {
+   "mpn": "TPS560200DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps560200.pdf",
+   "revision": "SLVSC81C - SEPTEMBER 2013 - REVISED FEBRUARY 2016",
+   "retrieved": "2026-12-23",
+   "sha256": "89fa68e36f425800ecf23ece9af70e586e6c7649da9a064cf215ec45eb6d2495"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMBA4",
+   "revision": "SLVMBA4 \"TPS560200 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "3a4a976f0138aa4ad11317ae8e8e8b26a5662c2f4251d3750d819b677be55540",
+   "note": "TPS560200_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 20.0,
+   "cond": "PH; -2 to 20 V for 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 166.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 100.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 75.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.35,
+   "max": 4.5,
+   "cond": "VIN rising; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "min": 2.0,
+   "typ": 3.7,
+   "max": 9.0,
+   "cond": "EN 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 35.0,
+   "typ": 60.0,
+   "max": 95.0,
+   "cond": "VSENSE 850 mV, VIN 12 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "typ": 1.16,
+   "max": 1.29,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 1.05,
+   "typ": 1.13,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 2.0,
+   "cond": "VSENSE from 0 to 0.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.789,
+   "typ": 0.8,
+   "max": 0.811,
+   "cond": "VIN 12 V, continuous mode; 0.804 V typ when skipping pulses",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "min": 500.0,
+   "typ": 950.0,
+   "max": 1500.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "min": 200.0,
+   "typ": 330.0,
+   "max": 550.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.55,
+   "typ": 0.65,
+   "max": 0.775,
+   "cond": "10 uH, VOUT 1.05 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "on_time_ns": {
+   "min": 130.0,
+   "typ": 165.0,
+   "max": 200.0,
+   "cond": "VIN 12 V, VOUT 1.05 V test",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "25 C, VSENSE 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "hiccup_fb_pct": {
+   "min": 56.0,
+   "typ": 63.0,
+   "max": 69.0,
+   "cond": "output undervoltage, falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "hiccup_off_ms": {
+   "typ": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "shutdown temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "the value the design equations use",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "title",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "inductor_3V3_uH": {
+   "typ": 10.0,
+   "cond": "3.3 V output",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "cout_uF": {
+   "typ": 20.0,
+   "cond": "two 10 uF parts",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.795,
+   "cond": "reference after soft start",
+   "src": "model",
+   "loc": "TPS560200_TRANS.LIB: if(V(U1_SS)>0.795, 0.795, V(U1_SS))",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 0.65,
+   "cond": "0.2145 V across the 330 mohm low-side switch",
+   "src": "model",
+   "loc": "TPS560200_TRANS.LIB: V_U5_U28_V87 U5_U28_OCLTHR GND -0.2145",
+   "method": "computed"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 4.35,
+   "cond": "input",
+   "src": "model",
+   "loc": "TPS560200_TRANS.LIB: V_u6_V3 u6_N15420180 0 4.35",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 600 kHz for design, from an on time that follows V_O/V_IN",
+   "src": "ds",
+   "loc": "p. 11 inductor ripple current",
+   "method": "table",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "on_time": {
+   "expr": "t_on = 9 pF x 0.25 x V_OUT/(1.208 uS x V_IN) = 1863 ns x V_OUT/V_IN",
+   "src": "model",
+   "loc": "TPS560200_TRANS.LIB C_U5_U27_C5, G_U5_U27_ABM2I3, 0.25 from the filtered PH divider R_U5_U18_R40/R39 and E_U5_U18_E11",
+   "method": "model",
+   "check": "V_IN 12 V, V_OUT 1.05 V: t_on 163 ns; the data sheet has 165 ns typ at 12 V (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to VSENSE, R2 from VSENSE to ground)",
+   "src": "ds",
+   "loc": "table 2, p. 11",
+   "check": "R1 61.9 kohm, R2 20 kohm (3.3 V row): V_OUT = 3.276 V (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBA4",
+   "kind": "spice",
+   "note": "TPS560200 PSpice transient model, TPS560200_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet, which gives the on time at 12 V input"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "PH",
+   "4": "VIN",
+   "5": "VSENSE"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DBV0005A land pattern"
+ }
+}

@@ -1,0 +1,1925 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AONR66406",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "40 V N-channel shielded-gate trench MOSFET (AlphaSGT), logic-level, DFN 3x3 EP (DFN3x3A-8L); 7.4/9.4 mΩ typ/max at VGS 4.5 V, 5.0/6.1 mΩ at 10 V; Qg 8.5 nC (4.5 V) / 20 nC (10 V), Qgs 5.5 nC, Qgd 3 nC, Coss 245 pF and Qoss 10 nC at 20 V, Qrr 21 nC, Rg 0.9/1.8/2.7 Ω; RθJC 3.8/4.6 °C/W. AOS lists high-frequency switching, synchronous rectification and DC motor drive. JLCPCB extended part C541716.",
+ "family": "AONR66406 (AOS medium-voltage MOSFETs 40–400 V, AlphaSGT); product page status Full Production",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AONR66406.pdf",
+   "revision": "Rev.1.1: November 2023 (the product page dates its datasheet entry 2017-11-28)",
+   "retrieved": "2026-12-18",
+   "sha256": "38408fdbba99767b9646053b2427ef8ad9223f2abf0610bd4992eb6eac9ecba8"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.aosmd.com/products/mosfets/medium-voltage-mosfets-40v-400v/aonr66406",
+   "revision": "product page as retrieved 2026-12-18 (status Full Production; documents: datasheet, marking, reliability report, DFN3x3A_8L_EP1_P package and tape & reel; no SPICE model listed)",
+   "retrieved": "2026-12-18",
+   "sha256": "26acfd44428b3dc46d324fc5e3831c272467d3e3825f825be16e745e6597ed09"
+  },
+  {
+   "id": "pkg",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/sites/default/files/res/packaging_information/DFN3x3A_8L_EP1_P.pdf",
+   "revision": "DFN3x3A_8L_EP1_P PACKAGE OUTLINE, Document No. PO-00047, Version I",
+   "retrieved": "2026-12-18",
+   "sha256": "221c5d11af8ebfacef185ef2c498a3d2681cab856afbff2dd144fa5ccb41fde2"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C541716",
+   "revision": "JLCPCB assembly parts search API response for keyword AONR (page 1), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "3de0fcc8185bf8ca4552780973792c92dcf9b0d78d4162eb354dfb267290d0bd"
+  }
+ ],
+ "package": {
+  "name": "DFN3x3A-8L EP (AOS DFN3x3A_8L_EP1_P, PO-00047)",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.8
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (exposed drain pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.975,
+    0.5,
+    0.35
+   ],
+   [
+    2,
+    -1.4,
+    -0.325,
+    0.5,
+    0.35
+   ],
+   [
+    3,
+    -1.4,
+    0.325,
+    0.5,
+    0.35
+   ],
+   [
+    4,
+    -1.4,
+    0.975,
+    0.5,
+    0.35
+   ],
+   [
+    8,
+    1.5,
+    -0.975,
+    0.3,
+    0.4
+   ],
+   [
+    7,
+    1.5,
+    -0.325,
+    0.3,
+    0.4
+   ],
+   [
+    6,
+    1.5,
+    0.325,
+    0.3,
+    0.4
+   ],
+   [
+    5,
+    1.5,
+    0.975,
+    0.3,
+    0.4
+   ],
+   [
+    9,
+    0.36,
+    0.0,
+    1.98,
+    2.45
+   ],
+   [
+    9,
+    0.0,
+    -1.415,
+    0.43,
+    0.38
+   ],
+   [
+    9,
+    0.0,
+    1.415,
+    0.43,
+    0.38
+   ]
+  ],
+  "src": "pkg",
+  "loc": "PO-00047 RECOMMENDED LAND PATTERN: S/G pads 0.350 × 0.500 at pitch 0.650, centres 1.400 from the package centre line; drain land 2.450 wide, 2.28 from its finger tips (1.650 from the centre line) to its far edge, with 0.300-deep notches 0.250 wide leaving 0.400-wide fingers on the drain-pin pitch; side tabs 0.430 × 0.380 on the centre line; 3.300 overall. Body D = E 2.90/3.00/3.10, A 0.70/0.80/0.90",
+  "note": "Drawing rotated 90° (no mirror) so that pins 1–4 sit at −x with pin 1 at −y, as in the other mosfet records; y down. The drain land is one copper shape, written as the body rectangle (pin 9), four 0.30 × 0.40 finger rectangles (pins 5–8) and two side tabs (pin 9). Checked against the vector outline of the drawing: tab 0.380 × 0.430 centred within 0.004 mm of the centre line, body 2.453 wide ending 0.624 mm past the centre line. Pin functions from the datasheet p.1 top view (S 1–3, G 4, D 5–8)."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 40,
+   "cond": "TA 25 °C",
+   "src": "ds",
+   "loc": "p.1 Absolute Maximum Ratings, VDS"
+  },
+  "bvdss_V": {
+   "min": 40,
+   "cond": "ID 250 µA, VGS 0 V",
+   "src": "ds",
+   "loc": "p.2 Electrical Characteristics, BVDSS"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "TA 25 °C",
+   "src": "ds",
+   "loc": "p.1, VGS"
+  },
+  "vgs_th_V": {
+   "min": 1.5,
+   "typ": 2.0,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 µA, TJ 25 °C",
+   "src": "ds",
+   "loc": "p.2, VGS(th)"
+  },
+  "idss_uA": {
+   "max": 1,
+   "cond": "VDS 40 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "idss_55C_uA": {
+   "max": 5,
+   "cond": "VDS 40 V, VGS 0 V, TJ 55 °C",
+   "src": "ds",
+   "loc": "p.2, IDSS"
+  },
+  "igss_nA": {
+   "max": 100,
+   "cond": "VDS 0 V, VGS ±20 V",
+   "src": "ds",
+   "loc": "p.2, IGSS (printed ±100)"
+  },
+  "rds_on_mohm": {
+   "typ": 7.4,
+   "max": 9.4,
+   "cond": "VGS 4.5 V, ID 18 A, TJ 25 °C",
+   "src": "ds",
+   "loc": "p.2, RDS(ON)"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 5.0,
+   "max": 6.1,
+   "cond": "VGS 10 V, ID 20 A, TJ 25 °C",
+   "src": "ds",
+   "loc": "p.2, RDS(ON)"
+  },
+  "rds_on_10V_125C_mohm": {
+   "typ": 7.5,
+   "max": 9.1,
+   "cond": "VGS 10 V, ID 20 A, TJ 125 °C",
+   "src": "ds",
+   "loc": "p.2, RDS(ON)"
+  },
+  "gfs_S": {
+   "typ": 70,
+   "cond": "VDS 5 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.2, gFS"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.7,
+   "max": 1,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 °C",
+   "src": "ds",
+   "loc": "p.2, VSD"
+  },
+  "is_A": {
+   "max": 30,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, IS maximum body-diode continuous current (note G: package limited)"
+  },
+  "ciss_pF": {
+   "typ": 1480,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Dynamic parameters, Ciss"
+  },
+  "coss_pF": {
+   "typ": 245,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Dynamic parameters, Coss"
+  },
+  "crss_pF": {
+   "typ": 13,
+   "cond": "VGS 0 V, VDS 20 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p.2 Dynamic parameters, Crss"
+  },
+  "rg_ohm": {
+   "min": 0.9,
+   "typ": 1.8,
+   "max": 2.7,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p.2, Rg (100 % Rg tested, p.1)"
+  },
+  "qg_nC": {
+   "typ": 8.5,
+   "max": 14,
+   "cond": "VGS 0 to 4.5 V in the VGS 10 V, VDS 20 V, ID 20 A test",
+   "src": "ds",
+   "loc": "p.2 Switching parameters, Qg(4.5V)"
+  },
+  "qg_10V_nC": {
+   "typ": 20,
+   "max": 30,
+   "cond": "VGS 10 V, VDS 20 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.2, Qg(10V)"
+  },
+  "qgs_nC": {
+   "typ": 5.5,
+   "cond": "VGS 10 V, VDS 20 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.2, Qgs"
+  },
+  "qgd_nC": {
+   "typ": 3,
+   "cond": "VGS 10 V, VDS 20 V, ID 20 A",
+   "src": "ds",
+   "loc": "p.2, Qgd"
+  },
+  "qoss_table_nC": {
+   "typ": 10,
+   "cond": "VGS 0 V, VDS 20 V",
+   "src": "ds",
+   "loc": "p.2, Qoss"
+  },
+  "td_on_ns": {
+   "typ": 7.5,
+   "cond": "VGS 10 V, VDS 20 V, RL 1.0 Ω, RGEN 3 Ω",
+   "src": "ds",
+   "loc": "p.2, tD(on)"
+  },
+  "tr_ns": {
+   "typ": 2,
+   "cond": "VGS 10 V, VDS 20 V, RL 1.0 Ω, RGEN 3 Ω",
+   "src": "ds",
+   "loc": "p.2, tr"
+  },
+  "td_off_ns": {
+   "typ": 23,
+   "cond": "VGS 10 V, VDS 20 V, RL 1.0 Ω, RGEN 3 Ω",
+   "src": "ds",
+   "loc": "p.2, tD(off)"
+  },
+  "tf_ns": {
+   "typ": 3,
+   "cond": "VGS 10 V, VDS 20 V, RL 1.0 Ω, RGEN 3 Ω",
+   "src": "ds",
+   "loc": "p.2, tf"
+  },
+  "trr_ns": {
+   "typ": 11,
+   "cond": "IF 20 A, di/dt 500 A/µs",
+   "src": "ds",
+   "loc": "p.2, trr"
+  },
+  "qrr_nC": {
+   "typ": 21,
+   "cond": "IF 20 A, di/dt 500 A/µs",
+   "src": "ds",
+   "loc": "p.2, Qrr"
+  },
+  "id_A": {
+   "max": 30,
+   "cond": "continuous, TC 25 °C",
+   "src": "ds",
+   "loc": "p.1, ID (note G: package limited)"
+  },
+  "id_tc100_A": {
+   "max": 30,
+   "cond": "continuous, TC 100 °C",
+   "src": "ds",
+   "loc": "p.1, ID"
+  },
+  "idm_A": {
+   "max": 105,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p.1, IDM (note C)"
+  },
+  "idsm_A": {
+   "max": 22,
+   "cond": "continuous, TA 25 °C, 1 in² 2 oz board, t ≤ 10 s RθJA",
+   "src": "ds",
+   "loc": "p.1, IDSM (note A)"
+  },
+  "idsm_70C_A": {
+   "max": 17.5,
+   "cond": "continuous, TA 70 °C",
+   "src": "ds",
+   "loc": "p.1, IDSM"
+  },
+  "ias_A": {
+   "max": 20,
+   "cond": "L 0.3 mH",
+   "src": "ds",
+   "loc": "p.1, IAS (note C)"
+  },
+  "eas_J": {
+   "max": 0.06,
+   "cond": "L 0.3 mH",
+   "src": "ds",
+   "loc": "p.1, EAS (printed 60 mJ)"
+  },
+  "pd_tc25_W": {
+   "max": 27,
+   "cond": "TC 25 °C",
+   "src": "ds",
+   "loc": "p.1, PD (note B)"
+  },
+  "pd_tc100_W": {
+   "max": 10.5,
+   "cond": "TC 100 °C",
+   "src": "ds",
+   "loc": "p.1, PD"
+  },
+  "pdsm_W": {
+   "max": 5.0,
+   "cond": "TA 25 °C",
+   "src": "ds",
+   "loc": "p.1, PDSM (note A)"
+  },
+  "pdsm_70C_W": {
+   "max": 3.2,
+   "cond": "TA 70 °C",
+   "src": "ds",
+   "loc": "p.1, PDSM"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "junction and storage temperature range",
+   "src": "ds",
+   "loc": "p.1, TJ, TSTG"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.8,
+   "max": 4.6,
+   "cond": "junction to case, steady state",
+   "src": "ds",
+   "loc": "p.1 Thermal Characteristics, RθJC"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "max": 55,
+   "cond": "steady state, 1 in² FR-4 with 2 oz copper, still air",
+   "src": "ds",
+   "loc": "p.1, RθJA steady state (notes A, D)"
+  },
+  "theta_ja_10s_K_W": {
+   "typ": 20,
+   "max": 25,
+   "cond": "t ≤ 10 s, 1 in² FR-4 with 2 oz copper",
+   "src": "ds",
+   "loc": "p.1, RθJA t ≤ 10 s"
+  },
+  "qg_fig7_4V5_nC": {
+   "typ": 8.66,
+   "cond": "gate-charge figure conditions",
+   "src": "ds",
+   "loc": "p.4 Figure 7 read at VGS 4.5 V",
+   "method": "digitized"
+  },
+  "qg_fig7_10V_nC": {
+   "typ": 19.7,
+   "cond": "gate-charge figure conditions",
+   "src": "ds",
+   "loc": "p.4 Figure 7 read at VGS 9.9 V",
+   "method": "digitized"
+  },
+  "vgs_plateau_V": {
+   "typ": 3.96,
+   "cond": "gate-charge figure conditions",
+   "src": "ds",
+   "loc": "p.4 Figure 7, VGS at Qg = Qgs + Qgd/2 = 7.00 nC",
+   "method": "digitized"
+  },
+  "qoss_nC": {
+   "typ": 8.51,
+   "cond": "VGS 0 V, 0 to 15 V",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (Figure 8 Coss trace, p.4) from 0 to 15 V, trapezoidal over all trace vertices",
+   "method": "computed"
+  },
+  "qoss_12V_nC": {
+   "typ": 7.6,
+   "cond": "VGS 0 V",
+   "src": "ds",
+   "loc": "integral of Figure 8 Coss from 0 to 12 V",
+   "method": "computed"
+  },
+  "qoss_24V_nC": {
+   "typ": 10.76,
+   "cond": "VGS 0 V",
+   "src": "ds",
+   "loc": "integral of Figure 8 Coss from 0 to 24 V",
+   "method": "computed"
+  },
+  "eoss_nJ": {
+   "typ": 47.5,
+   "cond": "VGS 0 V, 0 to 15 V",
+   "src": "ds",
+   "loc": "integral of Coss·V over Figure 8 from 0 to 15 V",
+   "method": "computed"
+  },
+  "qoss_20V_nC": {
+   "typ": 9.82,
+   "cond": "VGS 0 V",
+   "src": "ds",
+   "loc": "integral of Figure 8 Coss from 0 to 20 V (the EC Qoss condition)",
+   "method": "computed"
+  },
+  "qoss_32V_nC": {
+   "typ": 12.47,
+   "cond": "VGS 0 V",
+   "src": "ds",
+   "loc": "integral of Figure 8 Coss from 0 to 32 V",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     50.0,
+     1.098
+    ],
+    [
+     75.0,
+     1.209
+    ],
+    [
+     100.0,
+     1.3277
+    ],
+    [
+     125.0,
+     1.4525
+    ],
+    [
+     150.0,
+     1.5785
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 18 A; normalized to 25 °C; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "note": "lower trace (the 4.5 V label arrow comes from below)"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     50.0,
+     1.105
+    ],
+    [
+     75.0,
+     1.2257
+    ],
+    [
+     100.0,
+     1.356
+    ],
+    [
+     125.0,
+     1.4935
+    ],
+    [
+     150.0,
+     1.6419
+    ]
+   ],
+   "cond": "VGS 10 V, ID 20 A; normalized to 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "note": "upper trace (the 10 V label arrow comes from above); EC 10 V: 7.5/5.0 = 1.50 at 125 °C (typ), 9.1/6.1 = 1.49 (max)"
+  },
+  "rds_on_vs_id_4V5": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.5007,
+     7.1904
+    ],
+    [
+     1.0007,
+     7.1703
+    ],
+    [
+     2.0,
+     7.1703
+    ],
+    [
+     3.0015,
+     7.1703
+    ],
+    [
+     4.0007,
+     7.1961
+    ],
+    [
+     5.0,
+     7.2106
+    ],
+    [
+     6.0007,
+     7.2207
+    ],
+    [
+     7.0,
+     7.2421
+    ],
+    [
+     8.0007,
+     7.2575
+    ],
+    [
+     9.0,
+     7.2811
+    ],
+    [
+     9.9993,
+     7.2711
+    ],
+    [
+     11.0,
+     7.307
+    ],
+    [
+     11.9993,
+     7.2531
+    ],
+    [
+     13.0007,
+     7.2855
+    ],
+    [
+     14.0,
+     7.3127
+    ],
+    [
+     16.0,
+     7.3574
+    ],
+    [
+     16.9993,
+     7.3753
+    ],
+    [
+     18.0,
+     7.392
+    ],
+    [
+     18.9993,
+     7.4065
+    ],
+    [
+     20.0007,
+     7.42
+    ],
+    [
+     20.9993,
+     7.4314
+    ],
+    [
+     21.9985,
+     7.4884
+    ],
+    [
+     23.0,
+     7.5401
+    ],
+    [
+     23.9993,
+     7.5287
+    ],
+    [
+     25.0,
+     7.541
+    ],
+    [
+     25.9993,
+     7.5545
+    ],
+    [
+     27.0,
+     7.5957
+    ],
+    [
+     27.9993,
+     7.5984
+    ],
+    [
+     28.9985,
+     7.6014
+    ],
+    [
+     30.0,
+     7.6365
+    ]
+   ],
+   "cond": "VGS 4.5 V, 25 °C, pulsed (note E)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3: On-Resistance vs. Drain Current and Gate Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  },
+  "rds_on_vs_id_10V": {
+   "x": "id_A",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.5007,
+     5.0006
+    ],
+    [
+     1.0007,
+     4.9704
+    ],
+    [
+     2.0,
+     5.0006
+    ],
+    [
+     3.0015,
+     5.0006
+    ],
+    [
+     4.0007,
+     5.0006
+    ],
+    [
+     5.0,
+     4.9401
+    ],
+    [
+     6.0007,
+     5.0006
+    ],
+    [
+     7.0,
+     5.0006
+    ],
+    [
+     8.0007,
+     5.0006
+    ],
+    [
+     9.0,
+     5.0115
+    ],
+    [
+     9.9993,
+     5.0006
+    ],
+    [
+     11.0,
+     5.0453
+    ],
+    [
+     11.9993,
+     5.0006
+    ],
+    [
+     13.0007,
+     5.0387
+    ],
+    [
+     14.0,
+     5.0006
+    ],
+    [
+     16.0,
+     5.0624
+    ],
+    [
+     16.9993,
+     5.0295
+    ],
+    [
+     18.0,
+     5.0006
+    ],
+    [
+     18.9993,
+     5.0264
+    ],
+    [
+     20.0007,
+     5.0006
+    ],
+    [
+     20.9993,
+     5.0242
+    ],
+    [
+     21.9985,
+     5.0453
+    ],
+    [
+     23.0,
+     5.0216
+    ],
+    [
+     23.9993,
+     5.0422
+    ],
+    [
+     25.0,
+     5.061
+    ],
+    [
+     25.9993,
+     5.0387
+    ],
+    [
+     27.0,
+     5.0554
+    ],
+    [
+     27.9993,
+     5.0352
+    ],
+    [
+     28.9985,
+     5.0523
+    ],
+    [
+     30.0,
+     5.0667
+    ]
+   ],
+   "cond": "VGS 10 V, 25 °C, pulsed (note E)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 3: On-Resistance vs. Drain Current and Gate Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3996,
+     14.9997
+    ],
+    [
+     3.4996,
+     12.7304
+    ],
+    [
+     3.5998,
+     11.2596
+    ],
+    [
+     3.6998,
+     10.1988
+    ],
+    [
+     3.8,
+     9.4652
+    ],
+    [
+     3.9,
+     8.7997
+    ],
+    [
+     4.0,
+     8.3992
+    ],
+    [
+     4.5,
+     7.132
+    ],
+    [
+     5.0,
+     6.4655
+    ],
+    [
+     5.4998,
+     6.1325
+    ],
+    [
+     5.9998,
+     5.8654
+    ],
+    [
+     6.4996,
+     5.6654
+    ],
+    [
+     7.0,
+     5.5319
+    ],
+    [
+     7.5,
+     5.3999
+    ],
+    [
+     8.0,
+     5.3324
+    ],
+    [
+     8.4998,
+     5.1999
+    ],
+    [
+     8.9998,
+     5.1329
+    ],
+    [
+     9.5002,
+     5.0654
+    ],
+    [
+     10.0,
+     4.9989
+    ]
+   ],
+   "cond": "ID 20 A, 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "note": "trace points outside the frame omitted"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3996,
+     16.2991
+    ],
+    [
+     3.4996,
+     14.9591
+    ],
+    [
+     3.5998,
+     13.8999
+    ],
+    [
+     3.6998,
+     13.1595
+    ],
+    [
+     3.8,
+     12.4993
+    ],
+    [
+     3.9,
+     12.0301
+    ],
+    [
+     4.0,
+     11.629
+    ],
+    [
+     4.5,
+     10.3001
+    ],
+    [
+     5.0,
+     9.5597
+    ],
+    [
+     5.4998,
+     9.0995
+    ],
+    [
+     5.9998,
+     8.7
+    ],
+    [
+     6.4996,
+     8.4329
+    ],
+    [
+     7.0,
+     8.2334
+    ],
+    [
+     7.5,
+     7.9996
+    ],
+    [
+     8.0,
+     7.8999
+    ],
+    [
+     8.4998,
+     7.7648
+    ],
+    [
+     8.9998,
+     7.6329
+    ],
+    [
+     9.5002,
+     7.5653
+    ],
+    [
+     10.0,
+     7.4993
+    ]
+   ],
+   "cond": "ID 20 A, 125 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "note": "trace points outside the frame omitted"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.404988,
+     1e-05
+    ],
+    [
+     0.434951,
+     3e-05
+    ],
+    [
+     0.466987,
+     0.0001
+    ],
+    [
+     0.496951,
+     0.0003
+    ],
+    [
+     0.527939,
+     0.000999
+    ],
+    [
+     0.556998,
+     0.002999
+    ],
+    [
+     0.587986,
+     0.010002
+    ],
+    [
+     0.616973,
+     0.02998
+    ],
+    [
+     0.648938,
+     0.09996
+    ],
+    [
+     0.667945,
+     0.19986
+    ],
+    [
+     0.678949,
+     0.299743
+    ],
+    [
+     0.713962,
+     0.999395
+    ],
+    [
+     0.736924,
+     1.998201
+    ],
+    [
+     0.750929,
+     2.999245
+    ],
+    [
+     0.761957,
+     4.000062
+    ],
+    [
+     0.77096,
+     4.997441
+    ],
+    [
+     0.77894,
+     5.996723
+    ],
+    [
+     0.784966,
+     6.9927
+    ],
+    [
+     0.790944,
+     7.997767
+    ],
+    [
+     0.79697,
+     8.993659
+    ],
+    [
+     0.800924,
+     9.991937
+    ]
+   ],
+   "cond": "25 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
+   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+  },
+  "body_diode_125C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.150938,
+     1e-05
+    ],
+    [
+     0.187976,
+     3e-05
+    ],
+    [
+     0.228944,
+     0.0001
+    ],
+    [
+     0.266959,
+     0.0003
+    ],
+    [
+     0.308975,
+     0.000999
+    ],
+    [
+     0.345989,
+     0.002999
+    ],
+    [
+     0.387957,
+     0.010002
+    ],
+    [
+     0.425948,
+     0.02998
+    ],
+    [
+     0.467964,
+     0.09996
+    ],
+    [
+     0.491949,
+     0.19986
+    ],
+    [
+     0.507003,
+     0.299743
+    ],
+    [
+     0.553949,
+     0.999395
+    ],
+    [
+     0.583961,
+     1.998201
+    ],
+    [
+     0.603944,
+     2.999245
+    ],
+    [
+     0.618974,
+     4.000062
+    ],
+    [
+     0.62993,
+     4.997441
+    ],
+    [
+     0.640958,
+     5.996723
+    ],
+    [
+     0.649962,
+     6.9927
+    ],
+    [
+     0.657941,
+     7.997767
+    ],
+    [
+     0.665992,
+     8.993659
+    ],
+    [
+     0.672923,
+     9.991937
+    ]
+   ],
+   "cond": "125 °C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
+   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0024
+    ],
+    [
+     0.5,
+     0.3334
+    ],
+    [
+     1.0,
+     0.6547
+    ],
+    [
+     1.5,
+     0.9747
+    ],
+    [
+     2.0,
+     1.3192
+    ],
+    [
+     2.5,
+     1.6603
+    ],
+    [
+     3.0,
+     2.021
+    ],
+    [
+     3.5,
+     2.3445
+    ],
+    [
+     4.0,
+     2.6796
+    ],
+    [
+     4.5,
+     3.0415
+    ],
+    [
+     5.0,
+     3.3595
+    ],
+    [
+     5.5,
+     3.5832
+    ],
+    [
+     6.0,
+     3.705
+    ],
+    [
+     6.5,
+     3.8222
+    ],
+    [
+     7.0,
+     3.964
+    ],
+    [
+     7.5,
+     4.1212
+    ],
+    [
+     8.0,
+     4.3065
+    ],
+    [
+     8.5,
+     4.4348
+    ],
+    [
+     9.0,
+     4.6166
+    ],
+    [
+     9.5,
+     4.7984
+    ],
+    [
+     10.0,
+     5.0241
+    ],
+    [
+     10.5,
+     5.2978
+    ],
+    [
+     11.0,
+     5.5646
+    ],
+    [
+     11.5,
+     5.8817
+    ],
+    [
+     12.0,
+     6.2014
+    ],
+    [
+     12.5,
+     6.5269
+    ],
+    [
+     13.0,
+     6.8205
+    ],
+    [
+     13.5,
+     7.1335
+    ],
+    [
+     14.0,
+     7.4078
+    ],
+    [
+     14.5,
+     7.646
+    ],
+    [
+     15.0,
+     7.8884
+    ],
+    [
+     15.5,
+     8.11
+    ],
+    [
+     16.0,
+     8.2799
+    ],
+    [
+     16.5,
+     8.469
+    ],
+    [
+     17.0,
+     8.6643
+    ],
+    [
+     17.5,
+     8.857
+    ],
+    [
+     18.0,
+     9.0205
+    ],
+    [
+     18.5,
+     9.274
+    ],
+    [
+     19.0,
+     9.4953
+    ],
+    [
+     19.5,
+     9.7722
+    ]
+   ],
+   "cond": "VDS 20 V, ID 20 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 7: Gate-Charge Characteristics; sampled from the trace at fixed charge steps",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     1305.774
+    ],
+    [
+     0.4,
+     1234.172
+    ],
+    [
+     0.602,
+     1172.698
+    ],
+    [
+     0.999,
+     1081.966
+    ],
+    [
+     1.199,
+     1043.352
+    ],
+    [
+     1.6,
+     975.244
+    ],
+    [
+     1.8,
+     943.915
+    ],
+    [
+     2.201,
+     887.889
+    ],
+    [
+     2.402,
+     861.534
+    ],
+    [
+     2.802,
+     814.155
+    ],
+    [
+     2.999,
+     792.775
+    ],
+    [
+     3.401,
+     752.088
+    ],
+    [
+     3.601,
+     732.248
+    ],
+    [
+     4.001,
+     698.194
+    ],
+    [
+     4.402,
+     665.62
+    ],
+    [
+     4.602,
+     650.044
+    ],
+    [
+     5.001,
+     622.031
+    ],
+    [
+     6.002,
+     558.543
+    ],
+    [
+     8.002,
+     455.434
+    ],
+    [
+     9.001,
+     414.569
+    ],
+    [
+     11.001,
+     351.91
+    ],
+    [
+     12.003,
+     328.872
+    ],
+    [
+     14.004,
+     296.18
+    ],
+    [
+     15.003,
+     284.335
+    ],
+    [
+     17.003,
+     265.443
+    ],
+    [
+     18.005,
+     258.04
+    ],
+    [
+     20.005,
+     245.01
+    ],
+    [
+     22.006,
+     234.528
+    ],
+    [
+     23.005,
+     230.441
+    ],
+    [
+     25.005,
+     222.564
+    ],
+    [
+     26.007,
+     219.544
+    ],
+    [
+     28.007,
+     212.733
+    ],
+    [
+     29.007,
+     210.483
+    ],
+    [
+     31.007,
+     205.33
+    ],
+    [
+     32.008,
+     203.494
+    ],
+    [
+     34.009,
+     199.585
+    ],
+    [
+     35.008,
+     197.927
+    ],
+    [
+     37.009,
+     193.959
+    ],
+    [
+     38.01,
+     192.597
+    ],
+    [
+     40.01,
+     190.05
+    ]
+   ],
+   "cond": "Coss; the figure gives no bias or frequency (EC rows: VGS 0 V, f 1 MHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–2000 pF, 0–40 V), Coss trace",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     1544.389
+    ],
+    [
+     0.4,
+     1535.327
+    ],
+    [
+     0.602,
+     1528.22
+    ],
+    [
+     0.999,
+     1520.936
+    ],
+    [
+     1.199,
+     1516.672
+    ],
+    [
+     1.6,
+     1510.927
+    ],
+    [
+     1.8,
+     1510.039
+    ],
+    [
+     2.201,
+     1507.61
+    ],
+    [
+     2.402,
+     1505.952
+    ],
+    [
+     2.802,
+     1503.05
+    ],
+    [
+     2.999,
+     1503.642
+    ],
+    [
+     3.401,
+     1500.918
+    ],
+    [
+     3.601,
+     1499.733
+    ],
+    [
+     4.001,
+     1499.437
+    ],
+    [
+     4.402,
+     1497.601
+    ],
+    [
+     4.602,
+     1497.009
+    ],
+    [
+     5.001,
+     1496.713
+    ],
+    [
+     6.002,
+     1492.449
+    ],
+    [
+     8.002,
+     1489.606
+    ],
+    [
+     9.001,
+     1489.31
+    ],
+    [
+     11.001,
+     1487.0
+    ],
+    [
+     12.003,
+     1485.342
+    ],
+    [
+     14.004,
+     1483.861
+    ],
+    [
+     15.003,
+     1483.388
+    ],
+    [
+     17.003,
+     1482.322
+    ],
+    [
+     18.005,
+     1482.322
+    ],
+    [
+     20.005,
+     1479.893
+    ],
+    [
+     22.006,
+     1480.782
+    ],
+    [
+     23.005,
+     1480.782
+    ],
+    [
+     25.005,
+     1479.893
+    ],
+    [
+     26.007,
+     1478.235
+    ],
+    [
+     28.007,
+     1478.057
+    ],
+    [
+     29.007,
+     1477.347
+    ],
+    [
+     31.007,
+     1477.939
+    ],
+    [
+     32.008,
+     1477.169
+    ],
+    [
+     34.009,
+     1476.399
+    ],
+    [
+     35.008,
+     1475.215
+    ],
+    [
+     37.009,
+     1474.919
+    ],
+    [
+     38.01,
+     1474.622
+    ],
+    [
+     40.01,
+     1474.741
+    ]
+   ],
+   "cond": "Ciss; the figure gives no bias or frequency (EC rows: VGS 0 V, f 1 MHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–2000 pF, 0–40 V), Ciss trace",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     155.819
+    ],
+    [
+     0.4,
+     135.801
+    ],
+    [
+     0.602,
+     122.061
+    ],
+    [
+     0.999,
+     102.695
+    ],
+    [
+     1.199,
+     96.476
+    ],
+    [
+     1.6,
+     83.743
+    ],
+    [
+     1.8,
+     79.834
+    ],
+    [
+     2.201,
+     71.78
+    ],
+    [
+     2.402,
+     68.285
+    ],
+    [
+     2.802,
+     62.245
+    ],
+    [
+     2.999,
+     60.882
+    ],
+    [
+     3.401,
+     56.322
+    ],
+    [
+     3.601,
+     54.545
+    ],
+    [
+     4.001,
+     51.051
+    ],
+    [
+     4.402,
+     47.557
+    ],
+    [
+     4.602,
+     45.899
+    ],
+    [
+     5.001,
+     43.293
+    ],
+    [
+     6.002,
+     36.778
+    ],
+    [
+     8.002,
+     27.243
+    ],
+    [
+     9.001,
+     24.519
+    ],
+    [
+     11.001,
+     19.248
+    ],
+    [
+     12.003,
+     17.886
+    ],
+    [
+     14.004,
+     16.227
+    ],
+    [
+     15.003,
+     15.161
+    ],
+    [
+     17.003,
+     14.569
+    ],
+    [
+     18.005,
+     13.918
+    ],
+    [
+     20.005,
+     13.029
+    ],
+    [
+     22.006,
+     12.733
+    ],
+    [
+     23.005,
+     12.437
+    ],
+    [
+     25.005,
+     12.259
+    ],
+    [
+     26.007,
+     12.911
+    ],
+    [
+     28.007,
+     11.963
+    ],
+    [
+     29.007,
+     11.667
+    ],
+    [
+     31.007,
+     11.845
+    ],
+    [
+     32.008,
+     11.193
+    ],
+    [
+     34.009,
+     11.549
+    ],
+    [
+     35.008,
+     10.897
+    ],
+    [
+     37.009,
+     10.779
+    ],
+    [
+     38.01,
+     11.075
+    ],
+    [
+     40.01,
+     11.667
+    ]
+   ],
+   "cond": "Crss; the figure gives no bias or frequency (EC rows: VGS 0 V, f 1 MHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–2000 pF, 0–40 V), Crss trace",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+  }
+ },
+ "loss_model": {
+  "expr": "P_cond_W = I_rms_A^2 * 1e-3*r25_mohm*(1 + a1*(Tj_C - 25) + a2*(Tj_C - 25)^2)",
+  "coefficients": {
+   "r25_mohm": 7.4,
+   "a1": 0.0039077,
+   "a2": 5.889e-06
+  },
+  "valid": "VGS 4.5 V, Tj 25–150 °C; r25 is the EC typ at ID 18 A (max 9.4 mΩ); a1, a2 least-squares fit to the Figure 4 4.5 V trace up to 150 °C, max residual 0.0034",
+  "method": "fit",
+  "src": "ds",
+  "loc": "p.2 RDS(ON) row and p.3 Figure 4"
+ },
+ "models": [
+  {
+   "kind": "other",
+   "url": "https://www.aosmd.com/products/mosfets/medium-voltage-mosfets-40v-400v/aonr66406",
+   "note": "The AOS product page lists datasheet, marking, reliability report, package and tape & reel documents only; AOS design tools are Power eSim and the EZBuck spreadsheets. No SPICE model for AONR66406 (checked 2026-12-18)."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No AOS SPICE model on the product page."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "Figures 9–11 (SOA, single-pulse power, Zth junction-to-case) and the p.5 figures not digitized."
+  },
+  {
+   "key": "transfer_and_output_characteristics",
+   "reason": "Figures 1–2 not recorded."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr and trr only at the single tabulated condition."
+  }
+ ],
+ "notes": [
+  "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values; Qgs and Qgd are tabulated once, from the 10 V gate-charge test at VDS 20 V. 10 V values carry _10V_.",
+  "Qoss: the EC table gives 10 nC typ at VDS 20 V; integrating the Figure 8 Coss trace gives 9.82 nC at 20 V, 8.51 nC at 15 V, 7.60 nC at 12 V, 10.76 nC at 24 V and 12.47 nC at 32 V; Eoss 47.5 nJ at 15 V. The integral differs from the table value by -2 %. Coss starts near 1306 pF at 0 V.",
+  "Figure 8 at 20 V reads Ciss 1480, Coss 245, Crss 13.0 pF (EC typ 1480, 245, 13 pF); at 15 V: 1483, 284, 15.2 pF. Figure 7 reads 8.66 nC at 4.5 V and 19.7 nC at 9.9 V (EC 8.5 and 20 at 10 V).",
+  "Compared with buck/real8c.py CSD17577Q3AT constants (rds 5.3 mΩ, Qg 13 nC, Qgd 2.8 nC, plateau 2.5 V, Rg 1.4 Ω, Coss 208 pF, Qoss 6 nC at 15 V, Rds ratio 1.43 at 125 °C): AONR66406 (40 V) has Rds 7.4 mΩ typ at 4.5 V, Qg 8.5 nC, Qgd 3 nC, plateau about 4.0 V, Rg 1.8 Ω, Coss 245 pF at 20 V, Qoss 8.5 nC at 15 V, Qrr 21 nC at 500 A/µs, Rds ratio 1.45 at 125 °C (Figure 4, 4.5 V).",
+  "Figure 4 10 V trace reads 1.494 at 125 °C vs the EC ratio 7.5/5.0 = 1.50 (typ). Unlike most AOS records here, the 4.5 V and 10 V traces separate visibly (4.5 V lower).",
+  "Figure 7 has no flat Miller plateau: the slope falls from about 0.68 V/nC below 5 nC to about 0.24 V/nC between 5.5 and 7 nC (3.6–4.0 V), then rises again; vgs_plateau_V is the trace value at Qgs + Qgd/2 = 7 nC, so it overstates the flat-plateau voltage a driver model expects (the trace reads 3.58–3.82 V between 5.5 and 6.5 nC).",
+  "Static curves (Figures 1–6) use < 300 µs pulses, duty 0.5 % max (note E). No VSPIKE rating."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C541716",
+   "library": "extended",
+   "count": 4964,
+   "url": "https://jlcpcb.com/partdetail/C541716",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

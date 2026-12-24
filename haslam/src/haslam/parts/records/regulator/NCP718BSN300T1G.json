@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP718BSN300T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP718BSN300T1G: 300 mA CMOS low-dropout regulator with enable, 3 V fixed output, 2.5-24 V input, 4 uA quiescent current, TSOT-23-5 (419AE).",
+ "family": "NCP718",
+ "variants": [
+  {
+   "mpn": "NCP718ASN250T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718BSN250T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718ASN300T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718BSN300T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP718ASN330T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718BSN330T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718ASN500T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP718BSN500T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp718-d.pdf",
+   "revision": "September, 2023 - Rev. 11",
+   "retrieved": "2026-12-23",
+   "sha256": "3c67114dedfa797a10ce0bc4db42ddfeb2e85abfe07370de723a5c94853a971b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 24.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "0.1 to 300 mA, VIN from VOUT + 1 V to 16 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.8333,
+   "cond": "1 mA, VIN from VOUT + 1 V to 16 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1/(16-V-1)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 33.34,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1/.2999"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.8,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.0,
+   "cond": "TSOT-23-5",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "the design value; no minimum resistance is needed",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "VIN 3.5 V, VOUT 2.5 V, 1 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 295.0,
+   "max": 465.0,
+   "cond": "TSOT-23-5, output 3 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     4.0
+    ],
+    [
+     0.01,
+     50.0
+    ],
+    [
+     0.3,
+     300.0
+    ]
+   ],
+   "cond": "0: TJ -40 to 125 C; 0.01: typical; 0.3: typical",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "Without output discharge."
+ ],
+ "package": {
+  "name": "TSOT-23-5 (419AE)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 8"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern was not taken from the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

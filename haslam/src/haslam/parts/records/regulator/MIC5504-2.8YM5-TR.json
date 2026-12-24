@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5504-2.8YM5-TR",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5504-2.8YM5-TR: 300 mA CMOS low-dropout regulator with enable and output discharge, 2.8 V fixed output, 2.5-5.5 V input, 38 uA ground current, SOT-23-5.",
+ "family": "MIC5501/2/3/4",
+ "variants": [
+  {
+   "mpn": "MIC5504-1.2YM5-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5504-1.8YM5-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5504-2.5YM5-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5504-2.8YM5-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC5504-3.3YM5-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a75e96f89cc9802e8aabe39e6b0c5c85.pdf?productCode=C622474",
+   "revision": "DS20006006B",
+   "retrieved": "2026-12-22",
+   "sha256": "ccd7fb69d16512749dfc3ddae750c3e763932df514742ec780bc87accc03a1f7",
+   "note": "copy of the maker's sheet kept by LCSC under C622474"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.716,
+   "typ": 2.8,
+   "max": 2.884,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "load regulation and dropout test range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.56,
+   "max": 8.4,
+   "cond": "100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.3 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 26.68,
+   "max": 133.4,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /8/40 mV; times 1/.2999"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.63,
+   "max": 0.9,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 253.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "typ": 1.0,
+   "cond": "the value the table is specified with; the sheet states no lower limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "logic high",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "logic low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 160.0,
+   "max": 380.0,
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 38.0,
+   "max": 55.0,
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "1 uF output; the header current 100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     80.0
+    ],
+    [
+     0.3,
+     160.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     190.0
+    ],
+    [
+     0.3,
+     380.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     38.0
+    ],
+    [
+     0.3,
+     42.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.3,
+     65.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "Order code from the identification scheme: MIC5504, voltage, Y for the junction range, M5 for SOT-23-5, TR for 3000 on a reel.",
+  "The lands are read from the drawing on p. 16, which is a picture: 0.66 x 1.00 mm pads, pitch 0.95 mm, rows 2.60 mm apart. Below 2.5 V output the 2.5 V minimum input sets the headroom."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.0,
+    0.66
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.0,
+    0.66
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.0,
+    0.66
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.0,
+    0.66
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.0,
+    0.66
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

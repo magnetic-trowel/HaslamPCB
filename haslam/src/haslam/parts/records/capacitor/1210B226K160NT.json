@@ -1,0 +1,196 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1210B226K160NT",
+ "manufacturer": "Guangdong Fenghua Advanced Technology (FH)",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Fenghua 22 uF +-10 % 16 V X7R MLCC in 1210 (3225), general series; JLC extended part C20616236. Catalogue facts only: FH publishes no characteristic curves or models for this series.",
+ "family": "Fenghua general series 1210 B 226 K 160 N T (size 1210, dielectric B = X7R, Ni-barrier termination N, 7-inch reel T)",
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C29823",
+   "revision": "Fenghua (Guangdong Fenghua Advanced Technology) \"GENERAL TYPE MLCC\" PRODUCT SPECIFICATION, General Series Multi-layer Ceramic Capacitors, 1005~1812 TYPE; cover VERSION/DATE fields blank; revision history last entry A0005 dated 2025-4-13 (listed after A0004 2025-10-31); 30 PDF pages, footer \"第 n 页 共 27 页\"; distributor mirror (LCSC product C29823)",
+   "retrieved": "2026-12-19",
+   "sha256": "705023d3be0454148a96fc2715d249a32d8ff442e70b64d1116d3490ed1d8136",
+   "note": "Covers the whole FH general series (all sizes 1005-1812, all dielectrics); the fenghua host was not tried. Page locators give the PDF page and the printed page number."
+  },
+  {
+   "id": "jlc_C20616236",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C20616236",
+   "revision": "JLCPCB assembly parts search API response for keyword 1210B226",
+   "retrieved": "2026-12-18",
+   "sha256": "06ec06f967dec5f3630c61be25b729249e564b8d71a0f36d38db385fa0dad117"
+  }
+ ],
+ "package": {
+  "name": "1210 (3225 metric)",
+  "body_mm": [
+   3.2,
+   2.5,
+   2.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    1.15,
+    2.65
+   ],
+   [
+    2,
+    1.675,
+    0,
+    1.15,
+    2.65
+   ]
+  ],
+  "src": "spec",
+  "loc": "PDF p. 28 (printed p. 26) Recommended reflow pad size, row 1210: A 2.00~2.40 (gap between lands), B 1.00~1.30 (land length), C 2.50~2.80 (land width) per the figure; mid values used, centre x = (A + B)/2"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 19.8,
+   "typ": 22,
+   "max": 24.2,
+   "cond": "25 +-3 C, 120 +-24 Hz, 0.5 +-0.1 Vrms (class II, C > 10 uF), measured after de-ageing (150 C for 1 h, then 24 h)",
+   "src": "spec",
+   "loc": "PDF p. 16 (printed p. 14) Reliability Test Methods, Capacitance row; nominal and tolerance from the part number (PDF p. 4 How To Order: 1210 B 226 K 160 N T); limits computed as nominal x (1 +- tolerance)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "",
+   "src": "spec",
+   "loc": "PDF p. 4 How To Order, Capacitance Tolerance code K = +-10 %"
+  },
+  "rated_V": {
+   "max": 16,
+   "cond": "rated DC voltage",
+   "src": "spec",
+   "loc": "PDF p. 4 How To Order, Rated Voltage code 160"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X7R operating temperature range",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Temperature Coefficient/Characteristics table, row X7R"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "X7R operating temperature range",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Temperature Coefficient/Characteristics table, row X7R"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to +125 C, reference 25 C, 0 V (X7R)",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Temperature Coefficient/Characteristics table, row X7R"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "25 C, 120 +-24 Hz, 0.5 +-0.1 Vrms (class II, C > 10 uF)",
+   "src": "spec",
+   "loc": "PDF p. 17 (printed p. 15) Dissipation Factor class II table, 16 V, column \"1206 and above\": DF <= 1000e-4 for C <= 47 uF (<= 750e-4 only up to 10 uF)"
+  },
+  "insulation_resistance_Mohm": {
+   "min": 4.545,
+   "cond": "25 C, rated voltage, 60 +-5 s, charge current <= 50 mA; class II C > 25 nF: Ri*CR > 100 s -> Ri > 100 s / 22 uF",
+   "src": "spec",
+   "loc": "PDF p. 16 (printed p. 14) Insulation Resistance row; value computed from the stated rule",
+   "method": "computed"
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250,
+   "cond": "withstanding voltage test, class II, % of rated voltage",
+   "src": "spec",
+   "loc": "PDF p. 17 (printed p. 15) Withstanding voltage row \"ClassII: 250% Rated Voltage\""
+  },
+  "endurance_test_voltage_pct": {
+   "typ": 100,
+   "cond": "life test 1000 h at 125 C (X7R); table 1 \"1210>=22uF\" 1.0 Ur (otherwise 2 Ur for < 100 V parts)",
+   "src": "spec",
+   "loc": "PDF p. 19 (printed p. 17) Life Test row and its voltage table"
+  },
+  "body_length_mm": {
+   "min": 2.9,
+   "typ": 3.2,
+   "max": 3.5,
+   "cond": "",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Product Dimensions, 1210 (3225) L 3.20+-0.30"
+  },
+  "body_width_mm": {
+   "min": 2.2,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Product Dimensions, 1210 (3225) W 2.50+-0.30"
+  },
+  "body_thickness_mm": {
+   "min": 2.2,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "thickness code GD",
+   "src": "spec",
+   "loc": "PDF p. 13 (printed p. 11) Capacitance Range and Voltage, 1210 table, cell X7R 16 V 22 uF = GD; PDF p. 5 size code GD"
+  },
+  "band_width_mm": {
+   "min": 0.3,
+   "typ": 0.6,
+   "max": 0.9,
+   "cond": "termination band width WB",
+   "src": "spec",
+   "loc": "PDF p. 5 (printed p. 3) Product Dimensions, 1210 WB 0.60+-0.30"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The Fenghua general-series specification (source spec) publishes no characteristic curves (no DC-bias, ESR, impedance or temperature curve) and no ESL; no Fenghua SPICE or S-parameter model was found: only the specification was searched in this session."
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "The Fenghua general-series specification (source spec) publishes no characteristic curves (no DC-bias, ESR, impedance or temperature curve) and no ESL; no Fenghua SPICE or S-parameter model was found: only the specification was searched in this session."
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "The Fenghua general-series specification (source spec) publishes no characteristic curves (no DC-bias, ESR, impedance or temperature curve) and no ESL; no Fenghua SPICE or S-parameter model was found: only the specification was searched in this session."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "The Fenghua general-series specification (source spec) publishes no characteristic curves (no DC-bias, ESR, impedance or temperature curve) and no ESL; no Fenghua SPICE or S-parameter model was found: only the specification was searched in this session."
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "The Fenghua general-series specification (source spec) publishes no characteristic curves (no DC-bias, ESR, impedance or temperature curve) and no ESL; no Fenghua SPICE or S-parameter model was found: only the specification was searched in this session. Only the +-15 % band is recorded (capacitance_change_temp_pct)."
+  }
+ ],
+ "notes": [
+  "Catalogue-only record. A 16 V X7R 22 uF 1210 loses a large part of its capacitance under DC bias, but FH publishes no DC-bias curve; do not substitute another maker's curve for this part.",
+  "Capacitance is specified at 120 +-24 Hz, 0.5 +-0.1 Vrms (class II, C > 10 uF) after de-ageing (150 C, 1 h, then 24 h); Murata, TDK and Samsung class II parts in other records are specified at 120 Hz / 1 kHz, 0.5-1.0 Vrms with their own conditions.",
+  "FH states (PDF p. 30, revision-history note 2) that an X7R part of the same size, capacitance and voltage covers its X7S, X7T, X6S and X5R variants, and a higher-voltage part covers the lower-voltage part; it also states the specification is \"for design and selection reference only and shall not serve as a basis for delivery\" (PDF p. 29).",
+  "Ripple current: FH gives no ripple-current or self-heating rating.",
+  "lands_mm uses the mid values of the FH recommended reflow pad ranges (A gap, B land length, C land width)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C20616236",
+   "library": "extended",
+   "count": 2050,
+   "url": "https://jlcpcb.com/partdetail/C20616236",
+   "retrieved": "2026-12-18",
+   "note": "record mpn; 1210B226K250NT (C5204920, 25 V) stock 0 and 1210B226K500NT (C56439535) stock 0 in the same search"
+  }
+ ]
+}

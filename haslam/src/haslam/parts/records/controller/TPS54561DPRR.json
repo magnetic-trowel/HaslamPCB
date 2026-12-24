@@ -1,0 +1,452 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54561DPRR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54561DPRR: 4.5-60 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 87 mohm high-side switch, 100 kHz to 2.5 MHz peak current mode set by a resistor or a clock, external compensation, 0.8 V reference, WSON-10 (DPR0010A).",
+ "family": "TPS54561",
+ "variants": [
+  {
+   "mpn": "TPS54561DPRR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54561.pdf",
+   "revision": "SLVSBO1G - JULY 2013 - REVISED JUNE 2021",
+   "retrieved": "2026-12-22",
+   "sha256": "8fba93bc894ae156cc14ab7ecb73570671daa84b69c716f9c0cf81aea64b9c09"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMCU3",
+   "revision": "SLVMCU3 \"TPS54561 PSpice transient model\"",
+   "retrieved": "2026-12-22",
+   "sha256": "8f4567858dccc3f890189ab749fa74331a8df79d7cc9283f07567d9a94140212",
+   "note": "TPS54561_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 65.0,
+   "cond": "SW; -7 to 67 V for 5 ns",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 58.8,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 2.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.48,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 325.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.25,
+   "max": 4.5,
+   "cond": "EN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 152.0,
+   "max": 200.0,
+   "cond": "FB 0.9 V, TA 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "rising and falling; the hysteresis is a current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_pullup_uA": {
+   "min": 0.58,
+   "typ": 1.2,
+   "max": 1.8,
+   "cond": "50 mV below the threshold",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_hysteresis_current_uA": {
+   "min": 2.2,
+   "typ": 3.4,
+   "max": 4.5,
+   "cond": "added above the threshold",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 87.0,
+   "max": 185.0,
+   "cond": "VIN 12 V, BOOT-SW 6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 50.0,
+   "cond": "error amplifier input current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 350.0,
+   "cond": "ICOMP within +/-2 uA, COMP 1 V; 77 uS in soft start",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gain_V_V": {
+   "typ": 10000.0,
+   "cond": "FB 0.8 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_source_uA": {
+   "typ": 30.0,
+   "cond": "source and sink, COMP 1 V, 100 mV overdrive",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 17.0,
+   "cond": "COMP to switch current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.3,
+   "typ": 7.5,
+   "max": 8.8,
+   "cond": "all VIN and temperatures, open loop",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high side)",
+   "note": "measured open loop; the comparator delay is 60 ns"
+  },
+  "current_limit_delay_ns": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 1.7,
+   "cond": "SS/TR 0.4 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 176.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 12.0,
+   "cond": "junction temperature falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 135.0,
+   "cond": "minimum controllable on time",
+   "src": "ds",
+   "loc": "p. 21 text",
+   "method": "text"
+  },
+  "model_ea_gm_uS": {
+   "typ": 350.0,
+   "cond": "output limited to +/-30 uA; 77 uS in soft start",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: 350u, 350u,V(U5_N16512904))",
+   "method": "model"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 8.572,
+   "cond": "COMP to ground",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: R_U5_R4 0 COMP 8.572Meg",
+   "method": "model"
+  },
+  "model_current_sense_gain_A_V": {
+   "typ": 14.95,
+   "cond": "COMP to peak switch current: 3 x 5 x 122.549k/123k",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: {((V(COMP) /123k) - 4u)*3}",
+   "method": "computed"
+  },
+  "model_current_limit_A": {
+   "typ": 7.5,
+   "cond": "61.2 uA x 122.549 kohm",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: * 5) -14.4u,-1.22u,61.2u)",
+   "method": "computed"
+  },
+  "model_pulse_skip_comp_V": {
+   "typ": 0.65,
+   "cond": "below this COMP voltage the part skips pulses",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: IF(V(COMP)<(0.65 ),1,0)",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 1.2,
+   "cond": "1.2 uA pull-up, 3.4 uA more when enabled",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: IF(V(EN) < 1.2,0,1)",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 4.3,
+   "cond": "VIN",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: V_U11_V64 U11_N6045018 0 4.3",
+   "method": "model"
+  },
+  "model_boot_uvlo_V": {
+   "typ": 2.1,
+   "cond": "BOOT to SW",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: IF((V(BOOT) - V(PH)) < 2.1,0,1)",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 1.7,
+   "cond": "SS/TR charge current",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: 1.7u+49.3u*MODE",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 87.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS54561_TRANS.LIB: .MODEL _U8_S30 Ron=87m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = 101756/f_SW(kHz)^1.008; f_SW (kHz) = 92417/R_RT(kohm)^0.991",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "R_RT 200 kohm: f = 485 kHz; the electrical table gives 500 kHz (computed). The model uses the same constants."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_top/R_bottom) (R_top from V_OUT to FB)",
+   "src": "ds",
+   "loc": "adjusting the output voltage; p. 7 voltage reference",
+   "check": "V_OUT 5 V with R_bottom 10 kohm: R_top = 52.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCU3",
+   "kind": "spice",
+   "note": "TPS54561 PSpice transient model, TPS54561_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM982",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DPR0010A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "SS/TR",
+   "5": "RT/CLK",
+   "6": "FB",
+   "7": "COMP",
+   "8": "GND",
+   "9": "SW",
+   "10": "PWRGD",
+   "11": "EP"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 DPR0010A land pattern"
+ }
+}

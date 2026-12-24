@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIF-MD6000-6JMG80I",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)LIF-?MD6000",
+ "library": "crosslink.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.latticesemi.com/api/document/download?id=51662",
+   "revision": "FPGA-DS-02007-2.2",
+   "retrieved": "2026-11-17",
+   "sha256": "e2430b5a502fe6014d5d01146f30e5c3d5bcd2076681ac15d4fc8f7767fdc1d7"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "Absolute maximum junction temperature; industrial operation TJ -40 to 100 C",
+   "src": "ds",
+   "loc": "p. 28, Table 4.1 Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "ICC core supply (1.2 V) normal operation, typical; plus ICCAUX 3 mA, ICCA_DPHYx 8.5 mA, ICCPLL_DPHYx 1.5 mA each, ICCIOx 60 uA per bank, ICCPLL 50 uA. Standby ICC 4 mA, sleep 0.2 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6 CrossLink Supply Current"
+  },
+  "supply_V": {
+   "min": 1.14,
+   "max": 1.26,
+   "cond": "VCC core supply; VCCAUX 2.5 V or 3.3 V (2.375-2.625 / 3.135-3.465), VCCIO 1.14-3.465 V",
+   "src": "ds",
+   "loc": "p. 28, Table 4.2 Recommended Operating Conditions"
+  }
+ },
+ "notes": [
+  "Supply current figures are typical-only and design-dependent. No thermal resistance tabulated in this data sheet. I_supply_max_A not stated."
+ ]
+}

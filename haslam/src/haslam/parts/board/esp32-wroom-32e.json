@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-WROOM-32E",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP32\\-WROOM\\-32E",
+ "library": "esp32-wroom-32e.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+   "revision": "Version 2.1",
+   "retrieved": "2026-11-17",
+   "sha256": "4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.112,
+   "cond": "Active RX, 802.11b/g/n 20 MHz, average, 3.3 V, 25C, peripherals disabled and CPU idle",
+   "src": "ds",
+   "loc": "p. 29, Table 16: Current Consumption Depending on RF Modes"
+  },
+  "supply_max_A": {
+   "typ": 0.239,
+   "max": 0.379,
+   "cond": "Active TX 802.11b 1 Mbps @19.5 dBm, 100% duty cycle: average 239 mA (typ), peak 379 mA (max)",
+   "src": "ds",
+   "loc": "p. 29, Table 16: Current Consumption Depending on RF Modes"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33; external supply must deliver at least 0.5 A; absolute max 3.6 V",
+   "src": "ds",
+   "loc": "p. 28, Table 14: Recommended Operating Conditions"
+  }
+ },
+ "notes": [
+  "Operating ambient -40 to 85C (85C version) or 105C (105C version). No junction temperature or thermal resistance in the module datasheet."
+ ]
+}

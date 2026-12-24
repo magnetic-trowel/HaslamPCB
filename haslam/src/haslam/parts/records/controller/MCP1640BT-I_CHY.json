@@ -1,0 +1,787 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1640BT-I/CHY",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MCP1640B: 0.65 V start-up synchronous boost regulator, 2.0-5.5 V adjustable output, integrated NMOS switch (0.6 ohm) and PMOS synchronous rectifier (0.9 ohm), 850 mA typ (600 mA min) peak switch current limit, fixed 500 kHz PWM-only (pulse skipping at light load), true output disconnect in shutdown, internal compensation and soft start, AEC-Q100, SOT-23-6.",
+ "family": "MCP1640/B/C/D (one data sheet DS20002234E): MCP1640 = PFM/PWM + output disconnect, MCP1640B = PWM only + output disconnect, MCP1640C = PFM/PWM + input-to-output bypass, MCP1640D = PWM only + bypass; SOT-23-6 (CHY) or 2x3 DFN-8 (MC)",
+ "variants": [
+  {
+   "mpn": "MCP1640BT-I/CHY",
+   "note": "PWM only, true output disconnect, SOT-23-6 (this record); JLC C478087 extended, 5240 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "MCP1640T-I/CHY",
+   "note": "PFM/PWM (IQ 19 uA PFM), output disconnect, SOT-23-6; JLC C44365 extended, 203 in stock"
+  },
+  {
+   "mpn": "MCP1640CT-I/CHY",
+   "note": "PFM/PWM, input-to-output bypass in shutdown, SOT-23-6; JLC C511326 extended, 738 in stock"
+  },
+  {
+   "mpn": "MCP1640DT-I/CHY",
+   "note": "PWM only, input-to-output bypass in shutdown, SOT-23-6; JLC C625336 extended, 406 in stock"
+  },
+  {
+   "mpn": "MCP1640B-I/MC",
+   "note": "2x3 DFN-8 with exposed pad (separate VOUTS/VOUTP, SGND/PGND pins); thetaJA 75 C/W; JLC C634982, 4 in stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5f5e4cfc23d82f787d446e864464ce0e.pdf?productCode=C478087",
+   "revision": "Microchip DS20002234E (Revision E, November 2021), 32 pp., LCSC distributor mirror",
+   "retrieved": "2026-12-18",
+   "sha256": "15fab187ccc7397e99e0568ae5c0d11ce3a896504c03b89a8220dcc33e624a65",
+   "note": "LCSC mirror of the Microchip data sheet (linked from the JLC part page); Microchip hosts returned HTTP 403 to this client on 2026-12-18. Two page footers still read DS20002234D."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C478087",
+   "revision": "JLCPCB assembly parts library search \"MCP1640\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "53292b6ba1d4f58d3778291d9fb31e1a741292bf59478de2e4ce60537a634df0",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (Microchip CH/CHY), 0.95 mm pitch",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW (inductor from VIN; NMOS drain / PMOS source)",
+   "2": "GND",
+   "3": "EN (high > 90 % of VIN, low < 20 % of VIN)",
+   "4": "VFB",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    2,
+    -1.4,
+    0,
+    1.1,
+    0.6
+   ],
+   [
+    3,
+    -1.4,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    4,
+    1.4,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    5,
+    1.4,
+    0,
+    1.1,
+    0.6
+   ],
+   [
+    6,
+    1.4,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "Recommended land pattern, drawing C04-2028D (CH), p. 24 (text in a shifted font encoding, decoded): contact pitch E 0.95, contact pad spacing C 2.80 (row centres +/-1.40), pads X 0.60 x Y 1.10 max, G 1.70, GX 0.35, Z 3.90. Rows drawn vertical here (pins 1-3 at x = -1.40, pin 1 at y = -0.95, pin 6 opposite pin 1). body_mm = [D 2.90, E1 1.60, A max 1.45] from drawing C04-028D sheet 2, p. 23. Pins from the Package Types drawing p. 1 and Table 3-1 p. 9."
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "guaranteed start-up at VIN <= 0.8 V (start-up voltage max, 3.3 V out, 1 mA); VIN must stay below VOUT (max 5.5 V)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4; Section 5.2.1",
+   "method": "text",
+   "note": "after start-up it runs down to 0.35 V typ (1 mA load); for VIN > VOUT the output leaves regulation"
+  },
+  "vin_startup_V": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "minimum start-up voltage, 3.3 k load, VOUT 3.3 V (1 mA); boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "vin_after_startup_V": {
+   "typ": 0.35,
+   "cond": "minimum input voltage after start-up, 1 mA load",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "EN, VFB, VIN, VSW, VOUT to GND",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "vout_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "output voltage adjust range, VOUT >= VIN; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "iout_typ_mA": {
+   "typ": 150,
+   "cond": "maximum output current: 1.5 V in, 3.3 V out (150 mA also at 1.2 V in, 2.0 V out; 350 mA at 3.3 V in, 5.0 V out)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "reference_V": {
+   "min": 1.175,
+   "typ": 1.21,
+   "max": 1.245,
+   "cond": "VFB; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "fb_bias_nA": {
+   "typ": 0.01,
+   "cond": "IVFB (10 pA)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "vout_accuracy_pct": {
+   "min": -3,
+   "max": 3,
+   "cond": "VOUT accuracy incl. line and load regulation, VIN 1.5 V; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "line_regulation_pct_V": {
+   "min": -1,
+   "typ": 0.01,
+   "max": 1,
+   "cond": "(dVOUT/VOUT)/dVIN, VIN 1.5-3 V, IOUT 25 mA; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "load_regulation_pct": {
+   "min": -1,
+   "typ": 0.01,
+   "max": 1,
+   "cond": "dVOUT/VOUT, IOUT 25-100 mA, VIN 1.5 V; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "quiescent_uA": {
+   "typ": 220,
+   "cond": "IQPWM, measured at VOUT forced to 4.0 V (not switching), EN = VIN, no load (note 3); VIN current about IQ*VOUT/VIN",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4",
+   "note": "MCP1640B is PWM only, so this is its no-load quiescent current; the 19 uA PFM figure applies to MCP1640/C only"
+  },
+  "quiescent_pfm_uA": {
+   "typ": 19,
+   "max": 30,
+   "cond": "IQPFM, MCP1640/C only, measured at VOUT 4.0 V (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.3,
+   "cond": "IQSHDN, VOUT = EN = GND, incl. NMOS and PMOS leakage",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "clock_kHz": {
+   "min": 425,
+   "typ": 500,
+   "max": 575,
+   "cond": "fSW; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "duty_max_pct": {
+   "min": 88,
+   "typ": 90,
+   "cond": "DCMAX",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600,
+   "cond": "RDS(ON)N, NMOS boost switch, VIN 3.3 V, ISW 100 mA",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900,
+   "cond": "RDS(ON)P, PMOS synchronous rectifier, VIN 3.3 V, ISW 100 mA",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "current_limit_A": {
+   "min": 0.6,
+   "typ": 0.85,
+   "cond": "IN(MAX) NMOS peak switch current limit (note 4: by characterization, not production tested)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4",
+   "type": "peak (low-side NMOS switch = peak inductor/input current), cycle by cycle",
+   "note": "front page and Section 4.2.2 give 800 mA typical"
+  },
+  "startup_rectifier_limit_mA": {
+   "typ": 100,
+   "cond": "PMOS precharge current limit while COUT charges to VIN at start-up",
+   "src": "ds",
+   "loc": "Section 4.2.1",
+   "method": "text",
+   "note": "\"approximately 100 mA\""
+  },
+  "startup_duty_pct": {
+   "typ": 70,
+   "cond": "open-loop fixed duty cycle while VOUT < 1.6 V (boost switch current limit 50 % of nominal)",
+   "src": "ds",
+   "loc": "Section 4.2.1",
+   "method": "text"
+  },
+  "startup_closed_loop_V": {
+   "typ": 1.6,
+   "cond": "VOUT at which closed-loop PWM starts",
+   "src": "ds",
+   "loc": "Section 4.2.1",
+   "method": "text"
+  },
+  "en_high_pct": {
+   "min": 90,
+   "cond": "VIH, % of VIN, IOUT 1 mA; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "en_low_pct": {
+   "max": 20,
+   "cond": "VIL, % of VIN, IOUT 1 mA; boldface in the table, so min/max apply over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "en_leakage_uA": {
+   "typ": 0.005,
+   "cond": "IENLK, VEN 5 V",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "soft_start_us": {
+   "typ": 750,
+   "cond": "tSS, EN low to high, to 90 % of VOUT, 220 ohm load (note 5)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TSD",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10,
+   "cond": "TSDHYS",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature, steady state (150 C transient max); ambient with power applied -40 to 85 C",
+   "src": "ds",
+   "loc": "Temperature Specifications p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.5,
+   "cond": "6LD-SOT-23 (board not stated)",
+   "src": "ds",
+   "loc": "Temperature Specifications p. 4",
+   "note": "2x3 DFN-8: 75 C/W"
+  },
+  "bypass_current_max_mA": {
+   "max": 400,
+   "cond": "output current in input-to-output bypass mode (MCP1640C/D only)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "inductor_uH": {
+   "min": 2.2,
+   "typ": 4.7,
+   "max": 10,
+   "cond": "inductance range; 4.7 uH recommended",
+   "src": "ds",
+   "loc": "Section 5.5",
+   "method": "text"
+  },
+  "cin_min_uF": {
+   "min": 4.7,
+   "cond": "CIN",
+   "src": "ds",
+   "loc": "Table 5-1"
+  },
+  "cout_uF": {
+   "min": 10,
+   "max": 100,
+   "cond": "COUT (range limited by internal compensation)",
+   "src": "ds",
+   "loc": "Table 5-1"
+  },
+  "esd_hbm_V": {
+   "max": 3000,
+   "cond": "HBM, all pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  }
+ },
+ "curves": {
+  "max_iout_vs_vin_2v0": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     0.8007,
+     74.0
+    ],
+    [
+     1.001,
+     112.4
+    ],
+    [
+     1.2,
+     156.39
+    ],
+    [
+     1.4,
+     207.71
+    ],
+    [
+     1.6,
+     267.41
+    ],
+    [
+     1.8,
+     334.42
+    ]
+   ],
+   "cond": "VOUT 2.0 V, output 10 % below regulation; VIN = EN = 1.2 V, CIN = COUT = 10 uF, L 4.7 uH, VOUT 3.3 V, ILOAD 15 mA, TA 25 C unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-3, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "max_iout_vs_vin_3v3": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     0.8007,
+     69.928
+    ],
+    [
+     1.001,
+     116.59
+    ],
+    [
+     1.2,
+     149.2
+    ],
+    [
+     1.4,
+     188.04
+    ],
+    [
+     1.6,
+     223.04
+    ],
+    [
+     1.8,
+     254.55
+    ],
+    [
+     2.0,
+     289.87
+    ],
+    [
+     2.2,
+     327.29
+    ],
+    [
+     2.4,
+     370.7
+    ],
+    [
+     2.6,
+     408.83
+    ],
+    [
+     2.8,
+     452.74
+    ],
+    [
+     3.0,
+     492.95
+    ]
+   ],
+   "cond": "VOUT 3.3 V, output 10 % below regulation; VIN = EN = 1.2 V, CIN = COUT = 10 uF, L 4.7 uH, VOUT 3.3 V, ILOAD 15 mA, TA 25 C unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-3, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale",
+   "note": "grey line in the figure"
+  },
+  "max_iout_vs_vin_5v0": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     0.8007,
+     57.692
+    ],
+    [
+     1.001,
+     83.537
+    ],
+    [
+     1.201,
+     103.16
+    ],
+    [
+     1.401,
+     139.25
+    ],
+    [
+     1.6,
+     160.37
+    ],
+    [
+     1.8,
+     179.17
+    ],
+    [
+     2.0,
+     197.28
+    ],
+    [
+     2.2,
+     216.59
+    ],
+    [
+     2.4,
+     236.19
+    ],
+    [
+     2.6,
+     258.99
+    ],
+    [
+     2.8,
+     284.4
+    ],
+    [
+     3.0,
+     308.39
+    ],
+    [
+     3.2,
+     338.22
+    ],
+    [
+     3.4,
+     367.13
+    ],
+    [
+     3.6,
+     398.72
+    ],
+    [
+     3.8,
+     427.15
+    ],
+    [
+     4.0,
+     464.54
+    ],
+    [
+     4.2,
+     500.45
+    ],
+    [
+     4.4,
+     536.06
+    ],
+    [
+     4.6,
+     564.27
+    ]
+   ],
+   "cond": "VOUT 5.0 V, output 10 % below regulation; VIN = EN = 1.2 V, CIN = COUT = 10 uF, L 4.7 uH, VOUT 3.3 V, ILOAD 15 mA, TA 25 C unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-3, p. 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "quiescent_pwm_vs_temperature_3v3": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -44.98,
+     202.57
+    ],
+    [
+     0.02,
+     222.44
+    ],
+    [
+     25.01,
+     230.37
+    ],
+    [
+     90.01,
+     247.51
+    ]
+   ],
+   "cond": "IQ PWM mode at VOUT 3.3 V, VIN 1.2 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-2, p. 5",
+   "uncertainty": "anchor points of the smoothed (cubic Bezier) line in the PDF figure, mapped through the figure gridlines; about +/-0.5 % of full scale; points outside the plotted axis range are anchors beyond the clipped frame"
+  },
+  "quiescent_pwm_vs_temperature_5v0": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -44.98,
+     231.24
+    ],
+    [
+     0.02,
+     250.46
+    ],
+    [
+     25.01,
+     256.7
+    ],
+    [
+     90.01,
+     279.05
+    ]
+   ],
+   "cond": "IQ PWM mode at VOUT 5.0 V, VIN 1.2 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-2, p. 5",
+   "uncertainty": "anchor points of the smoothed (cubic Bezier) line in the PDF figure, mapped through the figure gridlines; about +/-0.5 % of full scale; points outside the plotted axis range are anchors beyond the clipped frame"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -44.99,
+     522.81
+    ],
+    [
+     0.0,
+     505.65
+    ],
+    [
+     24.99,
+     500.11
+    ],
+    [
+     89.97,
+     484.5
+    ]
+   ],
+   "cond": "VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-11, p. 6",
+   "uncertainty": "anchor points of the smoothed (cubic Bezier) line in the PDF figure, mapped through the figure gridlines; about +/-0.5 % of full scale; points outside the plotted axis range are anchors beyond the clipped frame"
+  },
+  "rds_on_low_side_vs_supply": {
+   "x": "supply_V",
+   "y": "switch_low_side_ohm",
+   "points": [
+    [
+     0.899,
+     1.244
+    ],
+    [
+     1.199,
+     0.9
+    ],
+    [
+     1.5,
+     0.69
+    ],
+    [
+     1.8,
+     0.675
+    ],
+    [
+     2.5,
+     0.641
+    ],
+    [
+     3.301,
+     0.559
+    ],
+    [
+     4.201,
+     0.622
+    ],
+    [
+     5.002,
+     0.602
+    ]
+   ],
+   "cond": "N-channel switch resistance vs the greater of VIN or VOUT",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-14, p. 7",
+   "uncertainty": "anchor points of the smoothed (cubic Bezier) line in the PDF figure, mapped through the figure gridlines; about +/-0.5 % of full scale; points outside the plotted axis range are anchors beyond the clipped frame"
+  },
+  "rds_on_high_side_vs_supply": {
+   "x": "supply_V",
+   "y": "switch_high_side_ohm",
+   "points": [
+    [
+     1.099,
+     5.007
+    ],
+    [
+     1.199,
+     2.948
+    ],
+    [
+     1.499,
+     1.784
+    ],
+    [
+     1.799,
+     1.41
+    ],
+    [
+     2.5,
+     1.024
+    ],
+    [
+     3.3,
+     0.862
+    ],
+    [
+     4.201,
+     0.764
+    ],
+    [
+     5.002,
+     0.702
+    ]
+   ],
+   "cond": "P-channel switch resistance vs the greater of VIN or VOUT",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-14, p. 7",
+   "uncertainty": "anchor points of the smoothed (cubic Bezier) line in the PDF figure, mapped through the figure gridlines; about +/-0.5 % of full scale; points outside the plotted axis range are anchors beyond the clipped frame"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz internally fixed (no RT pin, no sync input); MCP1640B runs PWM only and skips pulses at light load (Figure 2-12)",
+   "src": "ds",
+   "loc": "Sections 4.1.2, 4.2.2; DC Characteristics fSW",
+   "check": "DC table 425/500/575 kHz; Figure 2-11 anchors 505.6 kHz at 0 C, 500.1 kHz at 25 C, 484.5 kHz at 90 C"
+  },
+  "output_setting": {
+   "expr": "R_TOP = R_BOT*(V_OUT/V_FB - 1), V_FB = 1.21 V (R_TOP from VOUT to VFB, R_BOT from VFB to GND); a ~100 pF capacitor across R_TOP adds a zero that reduces spikes",
+   "src": "ds",
+   "loc": "Section 5.2 Equation 5-1, Examples 1 and 2; Section 5.4",
+   "check": "R_BOT 309 kohm: V_OUT 3.3 V gives R_TOP 533.7 kohm (536k standard); 5.0 V gives 967.9 kohm (976k standard)"
+  },
+  "output_ripple": {
+   "expr": "I_OUT = C_OUT*dV/dt with dt = D/f_SW (on time of the NMOS switch)",
+   "src": "ds",
+   "loc": "Section 5.4 Equation 5-2",
+   "check": "3.3 V from 1.2 V (ideal D = 1 - 1.2/3.3 = 0.636, computed), 50 mA, 10 uF: dV = 50 mA*1.27 us/10 uF = 6.4 mV (computed)",
+   "method": "text"
+  },
+  "losses": {
+   "expr": "P_DIS = V_OUT*I_OUT/Efficiency - V_OUT*I_OUT; subtract I_IN_RMS**2*L_ESR for the inductor; T_J = T_A + thetaJA*P_DIS",
+   "src": "ds",
+   "loc": "Section 5.6 Equation 5-3",
+   "check": "3.3 V, 100 mA, 85 % efficiency (example values, computed): P_DIS = 58 mW, 190.5 C/W gives +11 C"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "no minimum on-time or minimum duty cycle published (boost; light-load pulse skipping shown only as a threshold curve, Figure 2-12)"
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "only DCMAX 88 % min / 90 % typ; no minimum off-time"
+  },
+  {
+   "key": "current_limit_max",
+   "reason": "peak switch current limit 600 mA min, 850 mA typ by characterization; no max"
+  },
+  {
+   "key": "uvlo_V",
+   "reason": "no undervoltage lockout (Section 4.2.1): the device starts and runs at the lowest possible input voltage"
+  },
+  {
+   "key": "ea_gm",
+   "reason": "transconductance error amplifier and compensation are internal; no values published"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor model checked: www.microchip.com and ww1.microchip.com returned HTTP 403 to this client on 2026-12-18; the data sheet names no model"
+  }
+ ],
+ "notes": [
+  "Synchronous boost: NMOS switch SW to GND, PMOS rectifier SW to VOUT. The PMOS turns off at zero inductor current, so light load is discontinuous; an anti-ringing switch damps SW-node ringing in DCM (Section 4.2.9).",
+  "MCP1640B was chosen over the PFM/PWM MCP1640 because JLC stocks 5240 of it versus 203; the B version runs PWM only (IQ 220 uA typ at VOUT 4 V, no 19 uA PFM sleep) and skips pulses at light load.",
+  "Start-up: PMOS precharges COUT to about VIN at ~100 mA, then open-loop 70 % duty with half the switch current limit until VOUT reaches 1.6 V, then closed loop. Heavy loads during start-up can stop the output reaching its set point (Section 4.2.1). Bias comes from VOUT once VOUT > VIN.",
+  "No UVLO: deeply discharged batteries can cause low-frequency \"motor-boating\" (Section 4.2.1).",
+  "Output short circuit is allowed (continuous rating): current limit and thermal shutdown protect the part; in shutdown the output is truly disconnected from the input (B version), < 1 uA from the input.",
+  "Ambient rating with power applied is -40 to 85 C (Absolute Maximum Ratings), narrower than the 125 C junction rating; the boldface limits apply over -40 to 85 C.",
+  "Switch resistances depend on the greater of VIN or VOUT (Figure 2-14): at 3.3 V NMOS 0.56 ohm, PMOS 0.86 ohm; at 1.2 V NMOS 0.9 ohm, PMOS 2.9 ohm.",
+  "Rule of thumb from Section 5.1: 100 mA at 3.3 V out needs at least 1.0-1.1 V in; a Li-Ion cell (3.0-4.2 V) gives about 300-500 mA at 5.0 V out.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C478087",
+   "library": "extended",
+   "count": 5240,
+   "url": "https://jlcpcb.com/partdetail/C478087",
+   "retrieved": "2026-12-18",
+   "note": "MCP1640BT-I/CHY SOT-23-6"
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A3001DRBR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TPS7A3001DRBR: 200 mA low-noise negative bipolar regulator with enable and soft start, adjustable output 1.2-33 V, 3-35 V input, all negative, VSON-8 (DRB).",
+ "family": "TPS7A30",
+ "variants": [
+  {
+   "mpn": "TPS7A3001DRBR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a30.pdf",
+   "revision": "SBVS125D - AUGUST 2010 - REVISED JUNE 2015",
+   "retrieved": "2026-12-23",
+   "sha256": "b60d6fd8d7220e9f8a4dcfeaa7438a5e5e419ef589e1ea85e9d04781f2203ae5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 35.0,
+   "cond": "magnitude, input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "magnitude, IN to GND",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 1.166,
+   "typ": 1.179,
+   "max": 1.202,
+   "cond": "magnitude, TJ 25 C, at the NR/SS pin; 1.176 V typ at FB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.176,
+   "max": 33.0,
+   "cond": "magnitude, from the feedback voltage to the end of the range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "typ": 0.33,
+   "max": 0.5,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "EN +0.4 V or -0.4 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "max": 15.0,
+   "cond": "positive enable; a negative one of -2 V down to the input works too",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "positive side; disabled down to -0.4 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.7,
+   "cond": "DRB",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.3,
+   "cond": "DRB, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 10.0,
+   "cond": "recommended operating conditions; ceramic",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 325.0,
+   "max": 600.0,
+   "cond": "input at 95 % of the output, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 100.0,
+   "cond": "max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 72.0,
+   "cond": "VIN -6.2 V, VOUT -5 V, 10 uF, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     216.0
+    ],
+    [
+     0.2,
+     325.0
+    ]
+   ],
+   "cond": "0.1: input at 95 % of the output; 0.2: input at 95 % of the output, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     2.057e-05,
+     5.385
+    ],
+    [
+     0.001015,
+     20.86
+    ],
+    [
+     0.002009,
+     32.96
+    ],
+    [
+     0.003003,
+     41.7
+    ],
+    [
+     0.004991,
+     53.82
+    ],
+    [
+     0.005985,
+     58.52
+    ],
+    [
+     0.01016,
+     74.0
+    ],
+    [
+     0.02506,
+     109.6
+    ],
+    [
+     0.0501,
+     151.3
+    ],
+    [
+     0.07515,
+     187.0
+    ],
+    [
+     0.09999,
+     220.6
+    ],
+    [
+     0.1501,
+     284.5
+    ],
+    [
+     0.2,
+     350.5
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 9 Figure 9 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.1,
+     950.0
+    ]
+   ],
+   "cond": "0: max -40 to 125 C; 0.1: typ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     2.15e-05,
+     67.16
+    ],
+    [
+     0.01007,
+     216.4
+    ],
+    [
+     0.05005,
+     597.0
+    ],
+    [
+     0.1001,
+     1015.0
+    ],
+    [
+     0.2,
+     1989.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 5 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground and at most 237 kohm",
+   "loc": "application section, setting the output voltage",
+   "check": "R1 77.6 kohm, R2 23.9 kohm: 1.176*(1 + 3.247) = 4.99 V (computed)"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 216, figure 220.6; 0.2: table 325, figure 350.5. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.1: table 950, figure 1014. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "VSON-8 (DRB)",
+  "pins": {
+   "1": "OUT",
+   "2": "FB",
+   "3": "NC",
+   "4": "GND",
+   "5": "EN",
+   "6": "NR/SS",
+   "7": "DNC",
+   "8": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 4"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.14 % typ from VOUT + 1 V to 35 V: in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.04 % typ over the load range: in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing was not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

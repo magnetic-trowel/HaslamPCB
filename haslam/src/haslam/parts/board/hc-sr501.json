@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HC-SR501",
+ "manufacturer": "generic module maker (no single manufacturer)",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)^HC-?SR501",
+ "library": "hc-sr501.pdf",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://handsontec.com/dataspecs/sensor/PIR%20SR501%20Motion%20Sensor.pdf",
+   "revision": "not stated",
+   "retrieved": "2026-11-17",
+   "sha256": "87a5fefcb2aca4bbaae9a4379457afd4806d1f8d309fa575d24ed0f4b3672326"
+  }
+ ],
+ "params": {
+  "tj_limit_C": {
+   "max": 70,
+   "cond": "Temperature: -15 C to +70 C (module operating range)",
+   "src": "ds",
+   "loc": "p. 1, Specifications"
+  },
+  "supply_A": {
+   "typ": 0.065,
+   "cond": "as printed: 'Power Consumption: 65mA' (the document gives no test condition; other module documents may differ)",
+   "src": "ds",
+   "loc": "p. 1, Specifications"
+  },
+  "supply_V": {
+   "min": 5,
+   "max": 20,
+   "cond": "Operating Voltage 5~20 Vdc",
+   "src": "ds",
+   "loc": "p. 1, Specifications"
+  }
+ },
+ "notes": [
+  "Generic PIR module sold by many vendors; this reseller guide is the only document that was downloadable. The printed 65 mA figure is suspicious for a PIR module but is recorded as stated. Treat with low confidence."
+ ]
+}
