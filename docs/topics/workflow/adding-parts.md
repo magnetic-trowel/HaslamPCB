@@ -34,7 +34,7 @@ A new or changed board record, and a new full record of a controller, MOSFET or 
 3. **Read** the tables with `pdftotext -layout`, and look at the pages for pin-out, land pattern and figures (`pdftoppm`). `python tools/parts/figvec.py FILE.pdf PAGE` lists the curves of vector figures with calibrated axes.
 4. **Describe** the part in the generator of its class ([table](#generators)): one line per fact, `name|page|min/typ/max|factor|condition`. The generator looks up each number on the page named and refuses the part if it is not printed there. Copy the entry of a similar part of the same maker.
 5. **Generate**: `python partgen_X.py CACHE MPN` in `tools/parts`. It writes the record and compares figures with table values; read what it prints. A refusal names the fact to correct. Do not edit generated records by hand: change the entry and run again.
-6. **Check** by eye: pins against the drawing, land pattern orientation, the ends of each curve against the figure, the order of magnitude of each value.
+6. **Check** by eye: pins against the drawing, land pattern orientation, the ends of each curve against the figure, the order of magnitude of each value. `python tools/parts/check_columns.py <cache> <MPN>...` lists values that seem to be printed under another of MIN, TYP and MAX than the one stored; look at each in the page image.
 7. **Finish**:
 
 ```bash
@@ -85,6 +85,6 @@ In `tools/parts`; each reads cached downloads only.
 |---|---|
 | milliamperes read as amperes on a figure axis | `library.check` refuses a regulator curve past 5 times the rated current |
 | land pattern mirrored or written y up | pin numbers run counterclockwise in the top view (y down); where they do not, look at the top view of the pin-out and at the board layout and follow the drawing |
-| maximum stored as `typ` | the simulation is pessimistic without saying so |
+| maximum stored as `typ`, or any value under the wrong limit | the simulation is pessimistic without saying so; `check_columns.py` finds most of them |
 | two parts of one family with different data (clock, pin order, package) sharing a record | one record per orderable part; `variants` only for codes with the same facts |
 | dual parts: rating of the package taken for one transistor | say `per transistor` or `package` in `cond` |
