@@ -616,7 +616,8 @@
    "expr": "fSW fixed 480 kHz (380-580 kHz at VFB 0.6 V); folds back to 150 kHz at VFB 0 V (comparator below VFB 250 mV); no RT or SYNC pin",
    "src": "ds",
    "loc": "p. 3 EC fSW, fSW_F; p. 8 Pin Functions FB",
-   "check": "curve clock_vs_temperature reads 463 kHz at -40 C, 483 kHz at 25 C, 491 kHz at 105 C (junction), inside 380-580 kHz. Minimum on time 100 ns at 480 kHz limits duty to 4.8 %: from 55 V about 2.6 V minimum output at full frequency (computed)"
+   "check": "curve clock_vs_temperature reads 463 kHz at -40 C, 483 kHz at 25 C, 491 kHz at 105 C (junction), inside 380-580 kHz. Minimum on time 100 ns at 480 kHz limits duty to 4.8 %: from 55 V about 2.6 V minimum output at full frequency (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.812 V*(1 + R2/R1), R2 = upper resistor (VOUT to FB, also sets loop bandwidth with the internal compensation), R1 = R2/(VOUT/0.812 V - 1)",

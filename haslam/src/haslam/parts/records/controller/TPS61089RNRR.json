@@ -1142,7 +1142,8 @@
    "expr": "R_FREQ_ohm = 4*(1/f_SW - t_DELAY*V_OUT/V_IN)/C_FREQ, C_FREQ = 24 pF, t_DELAY = 86 ns; resistor from FSW to SW (do not leave FSW open). Equivalent: 1/f_SW = R_FREQ*C_FREQ/4 + t_DELAY*V_OUT/V_IN",
    "src": "ds",
    "loc": "8.3.4 Equation 1 (= 9.2.2.2 Equation 3)",
-   "check": "VIN 3.6 V, VOUT 9 V: RFSW 301 kohm gives 494.8 kHz (EC 500, Figure 7-4 494.7); 46.4 kohm gives 2027 kHz (EC 2000) (computed). Model SLVMBK5 uses T = 23p*RFSW/4 + 89n*VOUT/VIN, 512.0 kHz at 301 kohm."
+   "check": "VIN 3.6 V, VOUT 9 V: RFSW 301 kohm gives 494.8 kHz (EC 500, Figure 7-4 494.7); 46.4 kohm gives 2027 kHz (EC 2000) (computed). Model SLVMBK5 uses T = 23p*RFSW/4 + 89n*VOUT/VIN, 512.0 kHz at 301 kohm.",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R1 = (V_OUT - V_REF)*R2/V_REF, V_REF 1.212 V (PWM); R2 < 120 kohm typical, divider current >= 10 uA",

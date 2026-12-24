@@ -1518,7 +1518,8 @@
    "expr": "fSW fixed 1.2 MHz (0.95-1.45 MHz at VFB 0.6 V); folds back to 200 kHz at VFB 0 V (comparator below VFB 250 mV); no RT or SYNC pin",
    "src": "ds",
    "loc": "p. 3 EC fSW, fSW_F; p. 8 Pin Functions FB",
-   "check": "curve clock_vs_temperature reads 1195 kHz at 25 C, 1169 kHz at -40 C and 1206 kHz peak near 0 C, inside 950-1450 kHz"
+   "check": "curve clock_vs_temperature reads 1195 kHz at 25 C, 1169 kHz at -40 C and 1206 kHz peak near 0 C, inside 950-1450 kHz",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.812 V*(1 + R2/R1), R2 = upper resistor (VOUT to FB, sets loop bandwidth with the internal compensation), R1 = R2/(VOUT/0.812 - 1)",

@@ -82,6 +82,9 @@ Curve methods:
 | zener | `vz_V`, `vz_at_mA`, `zz_ohm`, `zzk_ohm`, `zzk_at_mA`, `ir_uA`, `ir_at_V`, `tempco_mV_K`, `vf_V`, `vf_at_mA`, `cj_pF`, `pd_W`, `theta_ja_K_W`, `tj_max_C`, `zz_vs_iz`, `vz_vs_iz`, `cj_vs_vr` |
 | charger | `vin_V`, `uvlo_rising_V`, `vreg_V`, `icharge_max_A`, `prog_gain_V`, `iprecharge_ratio`, `vprecharge_V`, `iterm_ratio`, `recharge_drop_V`, `rds_on_mohm`, `quiescent_uA`, `battery_leakage_uA`, `tj_reg_C`, `tj_max_C`, `theta_ja_K_W`, `icharge_vs_tj`, `equations.charge_current` |
 
+`equations.clock_setting.set_by` of a controller: `fixed`, `resistor`, `capacitor`, `pin` or `register`. Any but `fixed` needs `clock_range_kHz` or a
+gap for it: `clock_kHz` then holds for the data sheet's test circuit only. `library.annotate` fills it where the text is plain.
+
 Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
 
 ## Board records
@@ -99,8 +102,8 @@ Classes: those of the full records and `driver`, `load_switch`, `mcu`, `module`.
 
 | Evaluator fact | From | Rule |
 |---|---|---|
-| `f_sw_Hz` | `clock_range_kHz` when a part on the board sets the clock, else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when only the clock at the data sheet's test resistor is known |
-| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm`; MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
+| `f_sw_Hz` | `clock_range_kHz` when a part on the board, a pin or a register sets the clock (`set_by`), else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when the clock is settable and no range is published |
+| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm` (a boost: low side first, its high side is the rectifier); MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
 | `c_sw_F` | `coss_pF` | same |
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
 | `v_sw_max_V` | `sw_abs_max_V` | the upper limit |

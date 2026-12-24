@@ -12,9 +12,11 @@ Two sources, both haslam.part/1 records:
 facts(record) turns a record into the evaluator's own numbers (SI units). A span is one number, [lo, hi], or [lo, typ, hi]
 when the record gives a typical value and a limit:
 
-    f_sw_Hz      clock_kHz with the clocks of the other modes; clock_range_kHz instead when a part on the board sets the clock
-    r_on_ohm     switch_mohm (a converter with one switch), else switch_high_side_mohm, else switch_low_side_mohm (a
-                 non-synchronous boost); a MOSFET: rds_on_mohm and rds_on_10V_mohm, as the gate drive is not known here
+    f_sw_Hz      clock_kHz with the clocks of the other modes; when a part on the board, a pin or a register sets the clock
+                 (set_by of equations.clock_setting) clock_range_kHz instead, or nothing without it
+    r_on_ohm     switch_mohm (a converter with one switch), else switch_high_side_mohm, else switch_low_side_mohm; a boost
+                 the other way round, its high side being the rectifier; a MOSFET: rds_on_mohm and rds_on_10V_mohm, as the
+                 gate drive is not known here
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
     cj_F         cj_pF of a diode and its cj_vs_vr curve from 1 V up
@@ -67,13 +69,21 @@ def _span(params,typical=True):
     return lo if lo==hi else [lo,hi] if typ is None else [lo,typ,hi]
 
 
+def _settable(record):
+    """Does a part on the board, a pin or a register choose the clock? A full record says so (set_by); a board record in the text beside its clock."""
+    by = record.get('equations',{}).get('clock_setting',{}).get('set_by')
+    clock = record.get('params',{}).get('clock_kHz',{}).get('cond','')
+    return by!='fixed' if by else bool(_SET.search(clock)) and 'range' not in clock
+
+
 def _sources(record):
     """{fact: the record names it comes from}."""
     params,kind,out = record.get('params',{}),record.get('class'),{}
     for name,groups,_,kinds in SPANS:
-        clock = params.get('clock_kHz',{}).get('cond','')
-        if name=='f_sw_Hz' and 'clock_range_kHz' not in params and _SET.search(clock) and 'range' not in clock:
-            continue                                    # known at the data sheet's test resistor only: no clock of a board
+        if name=='f_sw_Hz' and 'clock_range_kHz' not in params and _settable(record):
+            continue                                    # known for the data sheet's test circuit only: no clock of a board
+        if name=='r_on_ohm' and re.search(r'^\w* ?boost$',library.topology(record.get('summary',''))):
+            groups = (groups[0],groups[2],groups[1],*groups[3:])      # a boost switches its low side; its high side is the rectifier
         if kind in kinds:
             hit = next(([k for k in g if k in params] for g in groups if g[0] in params),None)
             if hit:

@@ -251,6 +251,7 @@
  },
  "equations": {
   "clock_setting": {
+   "set_by": "resistor",
    "expr": "f_SW = V_OUT/(9e-11*R_ON); t_ON = 1e-10*R_ON/V_IN, at least 100 ns at the highest input",
    "src": "ds",
    "loc": "eq. 1, 3 and 12",
@@ -279,6 +280,10 @@
   {
    "key": "clock_kHz",
    "reason": "set by the resistor at RON; see clock_setting"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the data sheet prints only the upper end, 1 MHz (p. 1)"
   },
   {
    "key": "stock",

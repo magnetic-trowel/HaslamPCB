@@ -1599,7 +1599,8 @@
    "expr": "RT_kohm = 100000/fSW_kHz (Eq. 8), RT from RT/CLK to GND, 100 kHz-2.2 MHz; or sync to an external clock on RT/CLK (100 kHz-2.2 MHz, PLL, FSS off)",
    "src": "ds",
    "loc": "p. 14 section 12, Eq. 8",
-   "check": "RT 200 kohm gives 500 kHz, the EC test condition (450/500/550 kHz); Figure 13 reads 496-506 kHz above 0.2 A"
+   "check": "RT 200 kohm gives 500 kHz, the EC test condition (450/500/550 kHz); Figure 13 reads 496-506 kHz above 0.2 A",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/0.8 V - 1) (Eq. 6); R1 VOUT-FB, R2 FB-GND",

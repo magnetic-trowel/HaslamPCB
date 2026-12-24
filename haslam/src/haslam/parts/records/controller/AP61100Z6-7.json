@@ -1396,7 +1396,8 @@
    "expr": "Constant on-time: tON = VOUT/(VIN*fSW) (Eq. 1) with fSW = 2.2 MHz typ (1.7-2.7 MHz at VOUT 1.8 V, CCM); no frequency pin; tOFF >= tOFF_MIN 70 ns",
    "src": "ds",
    "loc": "p. 14 section 1, Eq. 1; p. 6 EC fSW",
-   "check": "VIN 5 V, VOUT 1.8 V: tON = 163.6 ns (computed); Figure 26 reads 2.284 MHz at 25 C, Figure 27 2.27-2.29 MHz over load in PWM"
+   "check": "VIN 5 V, VOUT 1.8 V: tON = 163.6 ns (computed); Figure 26 reads 2.284 MHz at 25 C, Figure 27 2.27-2.29 MHz over load in PWM",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = 0.6 V*R1/(VOUT - 0.6 V) (Eq. 5); R1 VOUT-FB, R2 FB-GND",

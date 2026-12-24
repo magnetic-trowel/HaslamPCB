@@ -590,7 +590,8 @@
    "expr": "fSW fixed 340 kHz (300-380 kHz); no RT or SYNC pin; 110 kHz when VFB = 0 V (short-circuit fold-back)",
    "src": "ds",
    "loc": "p. 2 EC Fosc1, Fosc2; p. 6 Figure 1 (oscillator 110/340KHz)",
-   "check": "Default 340 kHz typ; L 10 uH at 12 V to 3.3 V gives a ripple of 0.70 A (computed)"
+   "check": "Default 340 kHz typ; L 10 uH at 12 V to 3.3 V gives a ripple of 0.70 A (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.925*(R1 + R2)/R2, R1 VOUT to FB, R2 FB to GND (R2 up to 100 kohm, typical 10 kohm); with R2 = 10 kohm, R1_kohm = 10.81*(VOUT - 0.925)",

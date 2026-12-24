@@ -628,6 +628,7 @@ current_limit_valley_A|6|2.8/3.5/4.2|1|low side, DC value|type:valley (low side)
 current_limit_negative_A|6|/1.5/|1|forced PWM
 reference_V|6|/0.7/|1|+/-1 % in PWM with VIN at least VOUT + 1 V
 fb_leakage_nA|6|/1/70|1|VFB 0.7 V
+clock_range_kHz|3|1.25//2.5|1000|the two settings of the FSEL pin|text
 on_time_min_ns|12|/50/|1|minimum on time|text
 off_time_min_ns|13|/80/|1|minimum off time|text''',
  clock=dict(typ=2500,cond='FSEL high; 1250 kHz with FSEL low; PWM operation',src='ds',loc='p. 3 FSEL pin; p. 12 text',method='text',note='nominal: the on time is V_OUT/V_IN x 400 ns (800 ns); no tolerance in the data sheet'),
@@ -637,7 +638,7 @@ model_ss_current_uA|2.5|SS/TR source current|G_U11_ABMII1
 model_en_rising_V|0.8|0.1 V hysteresis|V_U4_V4 U4_N99602 0 0.8
 model_uvlo_rising_V|2.9|2.6 V falling|V_U4_V8 U4_N100537 0 2.9''',
  partly_closed=True,
- equations=dict(clock_setting=dict(expr='t_on = V_OUT/V_IN x 400 ns with FSEL high (2.5 MHz), x 800 ns with FSEL low (1.25 MHz)',src='ds',loc='p. 12',method='text',check=f'V_IN 12 V, V_OUT 3.3 V, FSEL high: t_on = {3.3/12*400:.0f} ns. Model: 4 pF x 800 kohm x V_OUT/8/V_IN = 400 ns x V_OUT/V_IN, 8 pF for FSEL low (computed).'),
+ equations=dict(clock_setting=dict(set_by='pin',expr='t_on = V_OUT/V_IN x 400 ns with FSEL high (2.5 MHz), x 800 ns with FSEL low (1.25 MHz)',src='ds',loc='p. 12',method='text',check=f'V_IN 12 V, V_OUT 3.3 V, FSEL high: t_on = {3.3/12*400:.0f} ns. Model: 4 pF x 800 kohm x V_OUT/8/V_IN = 400 ns x V_OUT/V_IN, 8 pF for FSEL low (computed).'),
   output_setting=dict(expr='V_OUT = 0.7 V*(1 + R1/R2); R2 at most 400 kohm (R1 from V_OUT to FB, R2 from FB to ground)',src='ds',loc='p. 15 setting the output voltage',check=check_top(.7,3.3,100))),
  ext='')
 F['lmr62014'] = fam(
@@ -659,7 +660,6 @@ fb_bias_nA|4|/60/500|1|VFB 1.23 V
 quiescent_uA|4|/400/500|1|not switching, SHDN 5 V; 2 mA typ (3 max) switching
 shutdown_uA|4|/0.024/1|1|SHDN 0 V
 clock_kHz|4|1/1.6/1.85|1000|limits over temperature
-clock_range_kHz|3|1.25//2.5|1000|the two settings of the FSEL pin
 duty_max_pct|4|86/93/|1|limits over temperature''',
  model='''model_switch_low_side_mohm|260|power switch; 33 mohm sense in series|S_VSWITCH_1 VSWITCH (RON=260m
 model_current_limit_A|2|switch current|IF(I(VRSENSE) > 2 , 5 , 0)
@@ -1429,7 +1429,7 @@ tsd_C|8|/160/|1|hysteresis 5''',
  model='''model_switch_high_side_mohm|452|VIN 3.6 V, from the table 961 at 1.8 V to 367 at 5 V|(3.6, 452m)(5, 367m)
 model_switch_low_side_mohm|181|VIN 3.6 V, from the table 534 at 1.8 V to 149 at 5 V|(3.6, 181m)(5, 149m)
 model_current_limit_negative_A|0.68|the sheet says 0.533|V_U21_V5 U21_LS_NEG_CURR_LIM 0 -680m''',
- equations=dict(clock_setting=dict(expr='About 1.8 MHz in PWM, set inside; at light load with MODE low the part sends single pulses',src='ds',loc='p. 8 switching frequency'),
+ equations=dict(clock_setting=dict(set_by='fixed',expr='About 1.8 MHz in PWM, set inside; at light load with MODE low the part sends single pulses',src='ds',loc='p. 8 switching frequency'),
   output_setting=dict(expr='A resistor from VSET to ground, read once at start: V_OUT = 1.8 V + 0.1 V*n with n = 0 to 15 for 0, 0.909, 1.74, 2.87, 4.32, 6.04, 8.45, 11.5, 15.8, 21.5, 28.7, 38.3, 52.3, 71.5, 102, 267 kohm (1 %)',src='ds',loc='p. 13 Table 1',check='2.5 V is n = 7: 11.5 kohm')),
  gaps=[('reference_V','the output is set by a resistor code read at start; there is no feedback pin'),('on_time_min_ns','not in the data sheet')])
 
@@ -1558,6 +1558,7 @@ on_time_min_ns|5|/35/|1|VIN 17 V, VOUT 0.6 V, 39 kohm at RF, by design
 switch_high_side_mohm|6|/5.5/|1|TA 25 C
 switch_low_side_mohm|6|/2.2/|1|TA 25 C; also the current sense
 clock_kHz|6|450/500/550|1|RF open; 250 (0 ohm to GND) to 970 kHz (0 ohm to VREG), see clock_setting
+clock_range_kHz|6|250//970|1|the settings of RF, typical values
 trip_current_uA|6|9.4/10/10.6|1|out of TRIP, 25 C; +4700 ppm/C
 trip_range_V|6|0.4//1.2|1|voltage at TRIP
 ocl_threshold_mV|6|32/37.5/43|1|valley, across the low-side switch, TRIP 1.2 V; 12.5 typ at 0.4 V
@@ -1570,7 +1571,7 @@ model_switch_low_side_mohm|1.5|low-side switch|ron:_U8_S2=1.5m
 model_ramp_top_mV|3.5|internal ramp at the comparator, upper end|LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)
 model_ramp_bottom_mV|-7|internal ramp at the comparator, lower end|LIMIT((V(U3_RMPIN)-0.007),-7m,3.5m)
 model_en_threshold_V|1.8|EN|if(V(EN)>1.8,1,0)''',
- equations=dict(clock_setting=dict(expr='RF to GND: 0 ohm 250 kHz, 187 kohm 300 kHz, 619 kohm 400 kHz; open 500 kHz; RF to VREG: 866 kohm 650 kHz, 309 kohm 750 kHz, 124 kohm 850 kHz, 0 ohm 970 kHz (typical)',src='ds',loc='p. 6 switching frequency',method='table'),
+ equations=dict(clock_setting=dict(set_by='resistor',expr='RF to GND: 0 ohm 250 kHz, 187 kohm 300 kHz, 619 kohm 400 kHz; open 500 kHz; RF to VREG: 866 kohm 650 kHz, 309 kohm 750 kHz, 124 kohm 850 kHz, 0 ohm 970 kHz (typical)',src='ds',loc='p. 6 switching frequency',method='table'),
   output_setting=dict(expr='R1 = (V_OUT - I_ripple*ESR/2 - 0.6 V)/0.6 V*R2, R1 from V_OUT to VFB, R2 from VFB to ground, 1 to 20 kohm; the valley of the ripple is regulated',src='ds',loc='eq. 11',check='V_OUT 1.2 V, no ripple, R2 10 kohm: R1 = 10 kohm (computed)'),
   current_limit_setting=dict(expr='I_OCP = V_TRIP/(32*R_DS(on),low) + I_ripple/2, V_TRIP = R_TRIP*10 uA, at most 1.2 V',src='ds',loc='p. 16 eq. 1 and 2',check='V_TRIP 1.2 V, 2.2 mohm: 1.2/(32*0.0022) = 17.0 A in the valley (computed); the low-side resistance rises with temperature like the TRIP current')),
  gaps=[('current_limit_A','set by the resistor at TRIP; see current_limit_setting')])
@@ -1687,9 +1688,9 @@ model_on_time_factor_s_V_ohm|1e-10|t_ON = this x R_ON/V_IN: 10 pF charged to VRE
 model_switch_high_side_mohm|1000|high-side switch|ron:_U1_S5=1.0
 model_switch_low_side_mohm|600|low-side switch|ron:_U1_S9=0.6
 model_current_limit_A|1|high side|IF(V(U1_N211031, 0)>1.00,5,0)''',
- equations=dict(clock_setting=dict(expr='f_SW = V_OUT/(9e-11*R_ON); t_ON = 1e-10*R_ON/V_IN, at least 100 ns at the highest input',src='ds',loc='eq. 1, 3 and 12',check='V_OUT 10 V, f 225 kHz: R_ON = 10/(9e-11*225e3) = 494 kohm (computed); the sheet has 493 kohm and takes 499 kohm'),
+ equations=dict(clock_setting=dict(set_by='resistor',expr='f_SW = V_OUT/(9e-11*R_ON); t_ON = 1e-10*R_ON/V_IN, at least 100 ns at the highest input',src='ds',loc='eq. 1, 3 and 12',check='V_OUT 10 V, f 225 kHz: R_ON = 10/(9e-11*225e3) = 494 kohm (computed); the sheet has 493 kohm and takes 499 kohm'),
   output_setting=dict(expr='V_OUT = 1.225 V*(1 + R_FB2/R_FB1), R_FB2 from V_OUT to FB, R_FB1 from FB to ground; the valley of the ripple at FB is regulated',src='ds',loc='eq. 2',check='R_FB2 6.98 kohm, R_FB1 1 kohm: 1.225*7.98 = 9.78 V (computed); the sheet uses them for 10 V')),
- gaps=[('clock_kHz','set by the resistor at RON; see clock_setting')])
+ gaps=[('clock_kHz','set by the resistor at RON; see clock_setting'),('clock_range_kHz','the data sheet prints only the upper end, 1 MHz (p. 1)')])
 F['tps61030'] = fam(
  family='TPS61030',lib='SLIM126',lib_title='TPS61030 PSpice transient model',
  parts={**{f'TPS6103{d}PWPR':dict(pkg='PWP16',pins='SW SW PGND PGND PGND VBAT LBI SYNC EN LBO GND FB VOUT VOUT VOUT NC PGND',**x) for d,x in TPS6103},

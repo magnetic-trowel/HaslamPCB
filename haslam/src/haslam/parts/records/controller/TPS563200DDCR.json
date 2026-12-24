@@ -1335,7 +1335,8 @@
    "src": "ds",
    "loc": "7.3.1, 7.3.2 Equation 1, 7.4.1",
    "check": "tON 150 ns at VIN 12 V, VO 1.05 V (6.6) gives V_OUT/(V_IN*t_ON) = 583 kHz with ideal duty; Fig. 6-17 reads 645 kHz at 12 V, 1 A (losses raise the duty). Eq. 1 at VIN 12 V, VO 1.05 V, L 1.5 uH, 650 kHz: I_OUT(LL) = 0.49 A; Fig. 6-18 leaves Eco-mode at about 0.46 A.",
-   "method": "text"
+   "method": "text",
+   "set_by": "fixed"
   },
   "on_time_model": {
    "expr": "t_ON = 5.9 pF*(0.30769*V_SW,avg + V_off)/(1.36 uA/V*V_IN), V_off = 30 mV/A*I_L (limited 1-90 mV); V_SW,avg ~= V_OUT; in CCM f_SW = D/t_ON ~= 749 kHz*V_OUT/(V_OUT + 3.25*V_off)",

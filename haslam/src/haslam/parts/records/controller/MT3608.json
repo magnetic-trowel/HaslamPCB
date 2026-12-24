@@ -414,7 +414,8 @@
    "expr": "f_SW = 1.2 MHz fixed (internal oscillator, no RT pin); automatic PFM at light load. The p. 4 curves show the PWM frequency rising with VIN: 0.996 MHz at 3 V to 1.101 MHz at 4.2 V (VOUT 5 V), 1.06-1.22 MHz for 5-16 V in (VOUT 18 V).",
    "src": "ds",
    "loc": "Features p. 1; Electrical Characteristics p. 3; p. 4 Operation Frequency vs. Input Voltage",
-   "check": "EC 1.2 MHz typ at VIN 5 V (no tolerance); the VOUT 18 V curve reads 1.06 MHz at 5 V and 1.19-1.22 MHz above 7 V, the VOUT 5 V curve 1.10 MHz at 4.2 V."
+   "check": "EC 1.2 MHz typ at VIN 5 V (no tolerance); the VOUT 18 V curve reads 1.06 MHz at 5 V and 1.19-1.22 MHz above 7 V, the VOUT 5 V curve 1.10 MHz at 4.2 V.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + R1/R2), V_REF = 0.6 V, R1 from VOUT to FB, R2 from FB to GND",

@@ -839,7 +839,8 @@
    "expr": "1/f_SW_s = k*C_FREQ*R_FREQ + T_DELAY, k = 3, C_FREQ = 1.8 pF, T_DELAY = 50 ns; R_FREQ_ohm = (1/f_SW - 50e-9)/(3*1.8e-12); resistor FREQ/SYNC to AGND",
    "src": "ds",
    "loc": "8.3.7 Equations 2-3",
-   "check": "RFREQ 342 kohm: 527 kHz (EC 400/500/600, text says 500); 842 kohm: 217.5 kHz (EC 160/200/240); 75 kohm: 2198 kHz (EC 1900/2200/2500). Figure 13 reads about 465 kHz at 342 kohm and 150 kHz at 1 Mohm against 527/184 kHz from the equation (computed). Model SLVMC02 uses the same expression (U1_FREQ = 1/(3*1.8p/I_RT + 50n))."
+   "check": "RFREQ 342 kohm: 527 kHz (EC 400/500/600, text says 500); 842 kohm: 217.5 kHz (EC 160/200/240); 75 kohm: 2198 kHz (EC 1900/2200/2500). Figure 13 reads about 465 kHz at 342 kohm and 150 kHz at 1 Mohm against 527/184 kHz from the equation (computed). Model SLVMC02 uses the same expression (U1_FREQ = 1/(3*1.8p/I_RT + 50n)).",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT_V = V_FB_V*(1 + R_UP_ohm/R_DOWN_ohm), V_FB = VREF 1.198 V; R_DOWN about 80.6 kohm (< 100 kohm recommended, ROC max 200 kohm)",

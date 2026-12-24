@@ -674,7 +674,8 @@
    "expr": "f_SW_kHz = 500 (fixed, internal; no RT pin). Instant PWM runs at a pseudo-constant frequency in CCM; light-load behaviour (frequency reduction) is not specified.",
    "src": "ds",
    "loc": "General Description p. 1; Electrical Characteristics p. 3",
-   "check": "EC fSW 500 kHz typ at VIN 12 V, VOUT 3.3 V in CCM; no tolerance and no VIN/VOUT dependence published."
+   "check": "EC fSW 500 kHz typ at VIN 12 V, VOUT 3.3 V in CCM; no tolerance and no VIN/VOUT dependence published.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R_H/R_L); R_L = 0.6 V/(V_OUT - 0.6 V)*R_H, R_H and R_L 10 kohm-1 Mohm",

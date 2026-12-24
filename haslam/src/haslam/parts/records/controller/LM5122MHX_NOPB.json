@@ -992,7 +992,8 @@
    "expr": "R_T = 9e9/f_SW [ohm, Hz]; sync on SYNCIN/RT at +40 %/-20 % of the RT frequency in master1 mode (oscillator runs at 2 x f_SW in master2/slave with OPT/FB; see Table 1)",
    "src": "ds",
    "loc": "7.3.3 Equation 4; 7.3.11",
-   "check": "RT 20 kohm: 450 kHz (EC 400/450/500); RT 10 kohm: 900 kHz vs EC 775/875/975 kHz (computed)."
+   "check": "RT 20 kohm: 450 kHz (EC 400/450/500); RT 10 kohm: 900 kHz vs EC 775/875/975 kHz (computed).",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT = 1.2 V*(1 + R_FB2/R_FB1), R_FB2 from VOUT to FB, R_FB1 from FB to AGND",
@@ -1070,6 +1071,10 @@
   {
    "key": "lands_mm.24pin",
    "reason": "Only the 20-pin PWP0020A land pattern is recorded; LM5122Z (PWP0024J, 24 pins) uses a different pinout and pattern (p. 55-57)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the data sheet characterises 450 and 875 kHz (RT 20 and 10 kohm) and prints no range"
   }
  ],
  "notes": [

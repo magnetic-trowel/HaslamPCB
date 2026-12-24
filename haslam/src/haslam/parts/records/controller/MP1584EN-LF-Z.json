@@ -536,7 +536,8 @@
    "expr": "Rfreq_kohm = 180000/fs_kHz**1.1, resistor FREQ to GND; inverse fs_kHz = (180000/Rfreq_kohm)**(1/1.1)",
    "src": "ds",
    "loc": "p. 9 Programmable Oscillator",
-   "check": "Rfreq 100 kohm: fs = 911 kHz vs EC typ 900 kHz and curve 901 kHz; Rfreq 200 kohm (Figure 3 R4): fs = 485 kHz (curve 483 kHz)"
+   "check": "Rfreq 100 kohm: fs = 911 kHz vs EC typ 900 kHz and curve 901 kHz; Rfreq 200 kohm (Figure 3 R4): fs = 485 kHz (curve 483 kHz)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "VOUT_V = VFB*(R1 + R2)/R2, VFB 0.8 V, R1 VOUT to FB, R2 FB to GND; with R2 = 40.2 kohm, R1_kohm = 50.25*(VOUT_V - 0.8). Keep R2 <= 40 kohm so the 20 uA BST current is absorbed",

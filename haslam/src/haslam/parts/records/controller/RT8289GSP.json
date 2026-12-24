@@ -1508,7 +1508,8 @@
    "expr": "fSW fixed 500 kHz typ (no min/max published); folds back to 120 kHz typ at VFB 0 V; no RT or SYNC pin",
    "src": "ds",
    "loc": "p. 3 EC fSW and Short Circuit Oscillation Frequency",
-   "check": "curve clock_vs_temperature reads 501.3 kHz at 25 C, 472 kHz at -40 C; clock_vs_vin 500-501.3 kHz over 5.5-32 V"
+   "check": "curve clock_vs_temperature reads 501.3 kHz at 25 C, 472 kHz at -40 C; clock_vs_vin 500-501.3 kHz over 5.5-32 V",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VFB*(1 + R1/R2), VFB 1.222 V typ, R1 = 10 kohm",

@@ -61,6 +61,13 @@ def test_facts_of_a_record():
     at = dict(ds, min=450, typ=500, max=550, cond="RT 200 kohm")
     assert board.facts({"class": "controller", "params": {"clock_kHz": at}}) == {}
     assert board.facts({"class": "controller", "params": {"clock_kHz": at, "clock_range_kHz": dict(ds, min=100, max=2500)}}) == {"f_sw_Hz": [1e5, 2.5e6]}
+    clock = lambda by, **p: board.facts({"class": "controller", "params": {"clock_kHz": dict(ds, typ=500), **p}, "equations": {"clock_setting": {"set_by": by}}})
+    assert clock("fixed") == {"f_sw_Hz": 5e5} and clock("resistor") == {} == clock("pin")
+    assert clock("pin", clock_range_kHz=dict(ds, min=400, max=1200)) == {"f_sw_Hz": [4e5, 1.2e6]}
+    # a boost switches its low side; a buck its high side
+    both = {"switch_high_side_mohm": dict(ds, typ=68), "switch_low_side_mohm": dict(ds, typ=47)}
+    on = lambda s: board.facts({"class": "controller", "params": both, "summary": s})["r_on_ohm"]
+    assert on("5 V synchronous step-up (boost) converter") == 0.047 and on("5 V synchronous step-down converter") == 0.068
 
 
 def test_a_full_part_number_gets_its_own_record_and_a_family_its_range():

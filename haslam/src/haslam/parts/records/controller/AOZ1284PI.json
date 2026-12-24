@@ -851,7 +851,8 @@
    "expr": "RF_kohm = 50000/f_O_kHz - 5 (RF from FSW to GND); inverse f_O_kHz = 50000/(RF_kohm + 5)",
    "src": "ds",
    "loc": "p. 8 Switching Frequency formula and Table 1",
-   "check": "Table 1 / EC: RF 270 k gives 181.8 kHz by the formula vs 200 kHz table (formula gives 245 k for 200 kHz); RF 100 k gives 476 kHz vs 500 kHz (formula 95 k); RF 46.6 k gives 969 kHz vs 1 MHz (formula 45 k). The formula reads 3-9 % low against Table 1; EC window +/-20 %. fs 600 kHz (efficiency curves) needs 78.3 kohm by the formula."
+   "check": "Table 1 / EC: RF 270 k gives 181.8 kHz by the formula vs 200 kHz table (formula gives 245 k for 200 kHz); RF 100 k gives 476 kHz vs 500 kHz (formula 95 k); RF 46.6 k gives 969 kHz vs 1 MHz (formula 45 k). The formula reads 3-9 % low against Table 1; EC window +/-20 %. fs 600 kHz (efficiency curves) needs 78.3 kohm by the formula.",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_O = 0.8*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",

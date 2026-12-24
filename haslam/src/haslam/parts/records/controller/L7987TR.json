@@ -555,7 +555,8 @@
    "expr": "F_SW_kHz = 250 + 12500/R_FSW_kohm (R_FSW from FSW to GND; FSW open = 250 kHz); range 250-1500 kHz; external SYNCH clock 250-1500 kHz (set the free-running frequency slightly below it to limit the PWM-gain change)",
    "src": "ds",
    "loc": "Section 4.1 Equation 1, Figure 5",
-   "check": "R_FSW 10 kohm: 1500 kHz (Table 5: 1350/1500/1650 kHz); R_FSW 25 kohm: 750 kHz; 50 kohm: 500 kHz"
+   "check": "R_FSW 10 kohm: 1500 kHz (Table 5: 1350/1500/1650 kHz); R_FSW 25 kohm: 750 kHz; 50 kohm: 500 kHz",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT = V_FB*(1 + R_U/R_D), V_FB = 0.8 V (R_U from VOUT to FB, R_D from FB to GND, Figure 10)",

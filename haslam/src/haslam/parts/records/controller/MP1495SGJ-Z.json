@@ -3983,7 +3983,8 @@
    "expr": "fSW fixed 500 kHz (410-580 kHz at VFB 0.75 V); synchronizes to an external 300 kHz-2 MHz clock on EN/SYNC (pulse width < 1.7 us); folds back to 0.5 x fSW at VFB 200 mV",
    "src": "ds",
    "loc": "p. 3 EC fSW, fFB, fSYNC; p. 10 Enable/SYNC control",
-   "check": "no RT pin; the 500 kHz typ sits inside 410-580 kHz (asymmetric limits as printed)"
+   "check": "no RT pin; the 500 kHz typ sits inside 410-580 kHz (asymmetric limits as printed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.807 V*(1 + R1/R2); R1 about 40 kohm (with the internal compensation it also sets loop bandwidth), R2 = R1/(VOUT/0.807 - 1); low VOUT uses a T-network with Rt in series to FB and Cf across R1",

@@ -668,7 +668,8 @@
    "expr": "fSW fixed 340 kHz (305-375 kHz); no RT or SYNC pin; 100 kHz when VFB = 0 V (short-circuit fold-back)",
    "src": "ds",
    "loc": "p. 3 EC Fosc1, Fosc2; p. 6 Figure 1 (oscillator 340KHz)",
-   "check": "Minimum on time 220 ns typ at 340 kHz limits duty to 7.5 %: lowest VOUT at full frequency from 18 V is about 1.35 V (computed)"
+   "check": "Minimum on time 220 ns typ at 340 kHz limits duty to 7.5 %: lowest VOUT at full frequency from 18 V is about 1.35 V (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.923*(R1 + R2)/R2, R1 VOUT to FB, R2 FB to GND (R2 up to 100 kohm, typical 10 kohm); with R2 = 10 kohm, R1_kohm = 10.83*(VOUT - 0.923)",

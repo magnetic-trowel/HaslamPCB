@@ -1385,7 +1385,8 @@
    "expr": "Constant on-time with VIN feed-forward: tON = VOUT/VIN x 0.833 us, so fs = D/tON = 1/0.833 us = 1.2 MHz nominal (ignoring losses); no RT pin",
    "src": "ds",
    "loc": "p. 11 Constant On-Time Control; p. 3 EC tON, fs",
-   "check": "VIN 5 V, VOUT 1.2 V: tON = 200 ns (EC typ 200); VIN 3.6 V: 277.7 ns (EC typ 277); 1/0.833 us = 1.20 MHz (EC typ 1200 kHz)"
+   "check": "VIN 5 V, VOUT 1.2 V: tON = 200 ns (EC typ 200); VIN 3.6 V: 277.7 ns (EC typ 277); 1/0.833 us = 1.20 MHz (EC typ 1200 kHz)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = R1/(VOUT/0.6 V - 1), R1 120-200 kohm",

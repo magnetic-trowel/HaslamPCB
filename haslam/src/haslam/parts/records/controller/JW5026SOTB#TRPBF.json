@@ -443,7 +443,8 @@
    "expr": "f_SW = 1.1 MHz fixed (0.75-1.25 MHz); no RT/FREQ pin; forced CCM at all loads",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Continuous Conduction Mode p. 7",
-   "check": "Minimum on-time 96 ns max at 1.25 MHz gives D_min = 0.12, i.e. VOUT >= 4.8 V at VIN 40 V; at 1.1 MHz typ and 80 ns, D_min = 0.088 (VOUT >= 3.5 V at 40 V). The 24 V to 3.3 V reference design (D = 0.1375) stays above D_min even at 1.25 MHz and 96 ns (0.12). Computed."
+   "check": "Minimum on-time 96 ns max at 1.25 MHz gives D_min = 0.12, i.e. VOUT >= 4.8 V at VIN 40 V; at 1.1 MHz typ and 80 ns, D_min = 0.088 (VOUT >= 3.5 V at 40 V). The 24 V to 3.3 V reference design (D = 0.1375) stays above D_min even at 1.25 MHz and 96 ns (0.12). Computed.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V*(R2 + R3)/R3; R2 = R3*(V_OUT/0.8 V - 1); R2 from VOUT to FB, R3 from FB to GND",

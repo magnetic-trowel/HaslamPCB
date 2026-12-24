@@ -1144,7 +1144,8 @@
    "expr": "R_FADJ_kohm = 100/(f_SW_kHz/100 - 1) - 5; inverse f_SW_kHz = 100*(1 + 100/(R_FADJ_kohm + 5)); RFADJ from FADJ to GND; SYNC may only raise the frequency (by at most 400 kHz)",
    "src": "ds",
    "loc": "8.1.8 Equation 11",
-   "check": "500 kHz: R_FADJ = 20.0 kohm, matching the EC 20 kohm row (500 kHz typ); 300 kHz: 45.0 kohm (design example uses 45.3 kohm); inverse at 4.12 kohm: 1196 kHz vs EC typ 1150; at 95.3 kohm: 200 kHz vs EC typ 214"
+   "check": "500 kHz: R_FADJ = 20.0 kohm, matching the EC 20 kohm row (500 kHz typ); 300 kHz: 45.0 kohm (design example uses 45.3 kohm); inverse at 4.12 kohm: 1196 kHz vs EC typ 1150; at 95.3 kohm: 200 kHz vs EC typ 214",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT_V = 0.6*(R_FB1 + R_FB2)/R_FB2 (R_FB1 VOUT to FB, about 20 kohm suggested)",

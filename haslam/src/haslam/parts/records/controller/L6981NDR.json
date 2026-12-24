@@ -535,7 +535,8 @@
    "expr": "f_SW = 400 kHz internally fixed (no RT pin); LNM parts synchronize to a 200-500 kHz clock on EN/CLKIN (direct drive: the averaged clock must exceed the 1.2 V EN threshold, duty >= 1.2/V_PP; or AC coupled per Table 7)",
    "src": "ds",
    "loc": "Table 6 FSW, fCLKIN; Section 8.2 Equations 27-28, Table 7",
-   "check": "direct 5 V clock: duty >= 0.24 to stay on, <= 0.2 to turn off (Equations 27-28); Table 7: V_PP 2.3 V needs TON >= 70 ns, D <= 45 %"
+   "check": "direct 5 V clock: duty >= 0.24 to stay on, <= 0.2 to turn off (Equations 27-28); Table 7: V_PP 2.3 V needs TON >= 70 ns, D <= 45 %",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.85*(1 + R1/R2) (R1 from VOUT to FB, R2 from FB to GND); optional C_R1 across R1: f_Z = 1/(2*pi*R1*C_R1), f_P = 1/(2*pi*(R1*R2/(R1 + R2))*C_R1)",

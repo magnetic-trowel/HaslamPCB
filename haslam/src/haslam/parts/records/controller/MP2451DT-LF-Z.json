@@ -1387,7 +1387,8 @@
    "expr": "fSW fixed 2 MHz (1.6-2.4 MHz); no RT or SYNC pin; pulse skipping at light load; frequency fold-back at start-up",
    "src": "ds",
    "loc": "p. 4 EC Oscillator Frequency; p. 1 Description; p. 7 Pulse Skipping Mode",
-   "check": "fixed; at 2 MHz the 100 ns minimum on time gives D_min = 0.20, e.g. VOUT >= 0.2 x VIN (36 V to 7.2 V) before pulse skipping (computed, typical values)"
+   "check": "fixed; at 2 MHz the 100 ns minimum on time gives D_min = 0.20, e.g. VOUT >= 0.2 x VIN (36 V to 7.2 V) before pulse skipping (computed, typical values)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VFB*(R1 + R2)/R2; R2 = R1/(VOUT/0.8 V - 1); R1 about 124 kohm (R1 also sets loop bandwidth with the internal compensation)",

@@ -941,7 +941,8 @@
    "expr": "f_SW_kHz = 500 (fixed, internal; no RT pin); pseudo-constant frequency in CCM (\"500kHz at heavy loads\"), lower at light load",
    "src": "ds",
    "loc": "Features p. 1; General Description p. 1; Electrical Characteristics p. 5",
-   "check": "EC fOSC 500 kHz typ at IOUT 200 mA, VIN 12 V, VOUT 5 V; no tolerance."
+   "check": "EC fOSC 500 kHz typ at IOUT 200 mA, VIN 12 V, VOUT 5 V; no tolerance.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 = 0.6 V/(V_OUT - 0.6 V)*R1, R1 (VOUT to FB) and R2 (FB to GND) 10 kohm-1 Mohm",

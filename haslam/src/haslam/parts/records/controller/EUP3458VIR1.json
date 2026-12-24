@@ -503,7 +503,8 @@
    "expr": "f_SW = 1.2 MHz fixed (1.0-1.4 MHz); 450 kHz when VFB = 0 V (short circuit); no RT pin",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4",
-   "check": "Minimum on-time 100 ns at 1.4 MHz gives D_min = 0.14, i.e. VOUT >= 4.2 V at VIN 30 V, and 1.2 V needs VIN <= 8.6 V (computed); Table 1 lists 1.2 V only from 5 V input. Max duty 90 % typ: 5 V out needs VIN >= 5.6 V plus drops."
+   "check": "Minimum on-time 100 ns at 1.4 MHz gives D_min = 0.14, i.e. VOUT >= 4.2 V at VIN 30 V, and 1.2 V needs VIN <= 8.6 V (computed); Table 1 lists 1.2 V only from 5 V input. Max duty 90 % typ: 5 V out needs VIN >= 5.6 V plus drops.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V*(R1 + R2)/R2; R2 = R1/(V_OUT/0.8 - 1) (printed as R2 = R1(VOUT/0.8 - 1), which is inverted); R1 from VOUT to FB (also sets loop bandwidth with the internal compensation), R2 from FB to GND",

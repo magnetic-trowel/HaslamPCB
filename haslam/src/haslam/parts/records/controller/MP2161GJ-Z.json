@@ -1672,7 +1672,8 @@
    "expr": "Constant on-time with input feed-forward: TON = VOUT/VIN*0.667 us, so fSW ~= 1/0.667 us = 1.5 MHz (computed) nearly independent of VIN and VOUT; no RT or SYNC pin; minimum off time 60 ns; 100 % duty in dropout; DCM (ZCD) at light load",
    "src": "ds",
    "loc": "p. 9 Constant On-time Control; p. 3 EC TON, Fs",
-   "check": "VIN 5 V, VOUT 1.2 V: formula gives TON 160 ns vs EC 185 ns typ (245 ns at VIN 3.6 V vs 222 ns formula); 1.2 V/(5 V*185 ns) = 1.30 MHz before losses (computed)"
+   "check": "VIN 5 V, VOUT 1.2 V: formula gives TON 160 ns vs EC 185 ns typ (245 ns at VIN 3.6 V vs 222 ns formula); 1.2 V/(5 V*185 ns) = 1.30 MHz before losses (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.6 V*(1 + R1/R2), R1 = upper resistor (VOUT to FB) 120-200 kohm; R2 = R1/(VOUT/0.6 - 1)",

@@ -810,7 +810,8 @@
    "expr": "f_SW = 340 kHz fixed (300-380 kHz); 110 kHz when VFB = 0 V (short circuit); no RT pin",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Features p. 1",
-   "check": "Minimum on-time 220 ns at 380 kHz gives D_min = 0.0836, i.e. VOUT >= 2.51 V at VIN 30 V; 1.2 V output needs VIN <= 14.4 V (16.0 V at 340 kHz); Table 1 lists 1.2 V only from 5 and 12 V input. Maximum duty 90 % typ: 5 V output needs VIN >= 5.56 V plus switch and inductor drops. Computed."
+   "check": "Minimum on-time 220 ns at 380 kHz gives D_min = 0.0836, i.e. VOUT >= 2.51 V at VIN 30 V; 1.2 V output needs VIN <= 14.4 V (16.0 V at 340 kHz); Table 1 lists 1.2 V only from 5 and 12 V input. Maximum duty 90 % typ: 5 V output needs VIN >= 5.56 V plus switch and inductor drops. Computed.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.925 V*(R1 + R2)/R2; with R2 = 10 kohm, R1 = 10.81*(V_OUT - 0.925) kohm; R1 from VOUT to FB, R2 from FB to GND",

@@ -1069,7 +1069,8 @@
    "expr": "Constant on-time: tON = VOUT/(VIN*fSW) (Eq. 1) with fSW = 750 kHz typ at VOUT 5 V in CCM; no RT pin; Q1 turns on again when FB falls below the reference after tOFF >= tOFF_MIN 220 ns. The AP62201 stays in PWM (CCM) at all loads",
    "src": "ds",
    "loc": "p. 13 section 1, Eq. 1; p. 5 EC fSW",
-   "check": "VIN 12 V, VOUT 5 V: tON = 555.6 ns (computed); Figure 31 reads 750.4-750.9 kHz from 0.1 mA to 1 A and 744.8 kHz at 2 A; Figure 30 750.4 kHz at 25 C (IOUT 0 A)"
+   "check": "VIN 12 V, VOUT 5 V: tON = 555.6 ns (computed); Figure 31 reads 750.4-750.9 kHz from 0.1 mA to 1 A and 744.8 kHz at 2 A; Figure 30 750.4 kHz at 25 C (IOUT 0 A)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/VFB - 1) (Eq. 8), VFB = 0.8 V for AP62200/AP62201; R1 VOUT-FB, R2 FB-GND",

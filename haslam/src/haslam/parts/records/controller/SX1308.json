@@ -615,7 +615,8 @@
    "expr": "f_SW = 1.2 MHz fixed (internal oscillator, no RT pin); automatic PFM at light load.",
    "src": "ds",
    "loc": "Features p. 1; Electrical Characteristics p. 3; p. 5 Freq VS Vin",
-   "check": "EC gives 1.2 MHz typ at VIN 5 V (no tolerance) but the p. 5 curve reads 1.008 MHz at 5 V and never exceeds 1.125 MHz (16 V): the curve is 16 % below the table value at the table condition. Inconsistent."
+   "check": "EC gives 1.2 MHz typ at VIN 5 V (no tolerance) but the p. 5 curve reads 1.008 MHz at 5 V and never exceeds 1.125 MHz (16 V): the curve is 16 % below the table value at the table condition. Inconsistent.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + R1/R2), V_REF = 0.6 V, R1 from VOUT to FB, R2 from FB to GND",

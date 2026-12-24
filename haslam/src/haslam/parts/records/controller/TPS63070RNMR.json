@@ -758,7 +758,8 @@
    "expr": "Fixed 2.4 MHz (2.1-2.7 MHz), synchronizable 2.1-2.8 MHz on PS/SYNC; halved for VIN > 9 V with VOUT < 2.2 V",
    "src": "ds",
    "loc": "7.5 fSW; 8.4.1; 8.4.6",
-   "check": "Model clock PULSE period 416 ns (2.40 MHz) and a second source at 832 ns for the halved frequency."
+   "check": "Model clock PULSE period 416 ns (2.40 MHz) and a second source at 832 ns for the halved frequency.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(V_OUT/0.8 V - 1); R2 <= 400 kohm (at least 2 uA divider current); with VSEL: R3 = V_o1*R1*R2^2/((V_o2 - V_o1)*(R1*R2 + R2^2)) for V_o2 > V_o1, resistors 50-500 kohm",

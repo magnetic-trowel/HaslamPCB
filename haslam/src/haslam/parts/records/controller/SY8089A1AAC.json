@@ -772,7 +772,8 @@
    "expr": "f_SW = 1.5 MHz fixed (no RT/FREQ pin); IOUT 0.5 A, CCM",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Features p. 1",
-   "check": "Typical only, no tolerance. The 1.0 uH table choice agrees with the 40 % ripple rule at 1.5 MHz (see inductor_ripple). Light-load efficiency (82-85 % at 1 mA) implies pulse skipping, but no light-load mode is described."
+   "check": "Typical only, no tolerance. The 1.0 uH table choice agrees with the 40 % ripple rule at 1.5 MHz (see inductor_ripple). Light-load efficiency (82-85 % at 1 mA) implies pulse skipping, but no light-load mode is described.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + RH/RL); RH = (V_OUT - 0.6 V)*RL/0.6 V; RH from VOUT to FB, RL from FB to GND (RL 10-200 k)",

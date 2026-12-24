@@ -288,6 +288,10 @@ def check(record,path=None):
         need(isinstance(e,dict) and isinstance(e.get('expr'),str) and e['expr'],f'{w}: expr')
         if isinstance(e,dict):
             need(isinstance(e.get('check'),str) and e['check'],f'{w}: check (one worked example, with result)')
+            if k=='clock_setting' and record.get('class')=='controller':
+                need(e.get('set_by') in CLOCK_SETTERS,f'{w}: set_by, one of {", ".join(CLOCK_SETTERS)}')
+                need(e.get('set_by')=='fixed' or 'clock_range_kHz' in record.get('params',{}) or 'clock_range_kHz' in gap_keys(record),
+                     f"{w}: a clock set by a {e.get('set_by')} needs clock_range_kHz, or a gap for it")
             cited(w,e)
     pkg = record.get('package')
     need(board and pkg is None or isinstance(pkg,dict) and isinstance(pkg.get('name'),str) and pkg['name'],'package.name')
@@ -376,11 +380,32 @@ def _published(p):
     return '/'.join(f'{n} {p[n]:g}' for n in ('min','typ','max') if n in p)
 
 
+# What sets a converter's clock (`set_by` of equations.clock_setting). Any but 'fixed' means that the data sheet's clock_kHz holds for its
+# test circuit or default only, and that clock_range_kHz (or a gap) must say what a board may choose.
+CLOCK_SETTERS = ('fixed','resistor','capacitor','pin','register')
+
+
+def clock_setter(record):
+    """What the text of equations.clock_setting says sets the clock, or None when the text leaves it open."""
+    e = record.get('equations',{}).get('clock_setting',{}).get('expr','')
+    none = re.search(r'\bno (?:external )?(?:RT|frequency|clock|setting|resistor|pin|sync|adjust|oscillator|programming|f_?SW)|not (?:adjustable|settable|programmable)|\bfixed\b|t_?on = V_?OUT/',e,re.I)
+    rest = re.sub(r'\bno (?:external )?(?:\w+[/ -])?(?:RT|resistor)[\w/ -]*','',e,flags=re.I)
+    if re.search(r'\bR_?(?:T|RT|OSC|FREQ|FS|FSET|FADJ|FA|F|ON|TON|FSW|fSW|SET|CLK|RON|RC)(?:_k?ohm)?\b|\bRT\b|resistor',rest,re.I):
+        return None if none else 'resistor'
+    if re.search(r'\bC_?(?:T|OSC)\b|timing cap',rest,re.I):
+        return None if none else 'capacitor'
+    return 'fixed' if none else None
+
+
 def annotate(record):
     """Write the `ambiguities` a record's own content shows: a model value outside the data sheet's range, and every note that
     reports a disagreement (a note of the record moves there; one on a param or curve is copied). Entries of the kinds
-    variant and condition, and any other written by hand, stay. Running it again changes nothing. Returns the record."""
+    variant and condition, and any other written by hand, stay. Also names
+    what sets a converter's clock where its text is plain. Running it again changes nothing. Returns the record."""
     params,curves = record.get('params',{}),record.get('curves',{})
+    clock = record.get('equations',{}).get('clock_setting')
+    if record.get('class')=='controller' and clock and 'set_by' not in clock and clock_setter(record):
+        clock['set_by'] = clock_setter(record)
     new = []
     for k,m in model_pairs(record):
         if differs(params[k],params[m]):
@@ -487,6 +512,12 @@ INDEX_COLUMNS = {
     'zener': [('VZ V','vz_V'),('at mA','vz_at_mA'),('ZZ Ω','zz_ohm'),('ZZK Ω','zzk_ohm'),('IR µA','ir_uA'),('TC mV/K','tempco_mV_K'),('C pF','cj_pF'),('PD W','pd_W')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
+
+
+def gap_keys(record):
+    """Names of the facts a record lists as not published."""
+    gaps = record.get('gaps',[])
+    return {g.get('key') for g in gaps if isinstance(g,dict)} if isinstance(gaps,list) else set(gaps)
 
 
 def topology(summary):

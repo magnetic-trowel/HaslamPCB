@@ -747,7 +747,8 @@
    "expr": "Fixed by the device (no RT pin): quasi-constant 1.15 MHz on-time control, 805-1495 kHz over temperature at VIN 3.6 V, VOUT 5 V; rises with VIN and load (Figure 5). Model on-time generator: a 1.75 nF ramp charged by I_CHG(VIN) (linear table 12.5 mA at 2.5 V to 18 mA at 4.8 V) with a 1 V minimum-on threshold, i.e. t_ON_min(model) = 1.75e-9*1/I_CHG.",
    "src": "ds",
    "loc": "6.5 fsw; 7.4.1 PWM Mode; model SLVMBR0 TPS61230A_TRANS.LIB subckt U1 (Ton_Timer)",
-   "check": "EC 1150 kHz typ at VIN 3.6 V; Figure 5 reads 1.15-1.23 MHz over 0.3-2 A at 3.6 V. Model t_ON_min = 140 ns at VIN 2.5 V, 116 ns at 3.6 V (I_CHG 15.13 mA), within the EC max 180 ns (computed)."
+   "check": "EC 1150 kHz typ at VIN 3.6 V; Figure 5 reads 1.15-1.23 MHz over 0.3-2 A at 3.6 V. Model t_ON_min = 140 ns at VIN 2.5 V, 116 ns at 3.6 V (I_CHG 15.13 mA), within the EC max 180 ns (computed).",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT_V = V_FB_V*(1 + R1_ohm/R2_ohm), V_FB 1.195 V, R1 VOUT to FB, R2 FB to GND (about 100 kohm)",

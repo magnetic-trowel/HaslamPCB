@@ -389,6 +389,13 @@
    "src": "model",
    "loc": "SLIM133 tps61085.lib, G_U1_G3",
    "method": "model"
+  },
+  "clock_range_kHz": {
+   "min": 650,
+   "max": 1200,
+   "cond": "the two settings of FREQ, typical: 650 GND, 1200 VIN",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, fS"
   }
  },
  "curves": {
@@ -508,7 +515,8 @@
    "expr": "Fixed by FREQ: f_S = 1.2 MHz with FREQ = IN (> 2 V), 650 kHz with FREQ = GND (< 0.5 V). Adaptive constant off-time: t_OFF is fixed for a given VIN/VS so f_S = (1 - D)/t_OFF stays quasi-constant; it drops at low VIN (Figure 7). Model: t_OFF = 4.6 us * ln(V_SW/(V_SW - k*V_IN)), k = 4.26/14.26 (FREQ low) or 2.0/12.0 (FREQ high), so f_S ~ 1/(4.6 us * k)",
    "src": "ds",
    "loc": "8.1; 8.3.2; 7.5 fS; model U1_U1 (800 kohm, 5.75 pF, 10k/4.26k/3.77k divider)",
-   "check": "EC 0.9/1.2/1.5 MHz and 480/650/820 kHz. Figure 7 at VIN 3.3 V: 1117 and 621 kHz. Model first-order 1/(4.6 us x 0.1667) = 1.30 MHz and 1/(4.6 us x 0.2987) = 728 kHz; with the log term at VIN 3.3 V, VSW 12.4 V: 1.27 MHz (computed), about 8-14 % above Figure 7."
+   "check": "EC 0.9/1.2/1.5 MHz and 480/650/820 kHz. Figure 7 at VIN 3.3 V: 1117 and 621 kHz. Model first-order 1/(4.6 us x 0.1667) = 1.30 MHz and 1/(4.6 us x 0.2987) = 728 kHz; with the log term at VIN 3.3 V, VSW 12.4 V: 1.27 MHz (computed), about 8-14 % above Figure 7.",
+   "set_by": "pin"
   },
   "output_setting": {
    "expr": "R1 = R2*(V_S/V_FB - 1), V_FB = 1.238 V, R2 = V_FB/70 uA ~ 18 kohm (text: at least 50 uA in the divider)",

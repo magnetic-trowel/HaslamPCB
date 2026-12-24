@@ -875,7 +875,8 @@
    "expr": "f_SW_kHz = 17293*R_T_kohm**-0.942 (R_T from RT to GND, 8.9-111 kohm for 200-2200 kHz); RT floating = 500 kHz, RT to GND (< 1 kohm) = 1200 kHz; RT is sampled only at enable",
    "src": "ds",
    "loc": "9.3.5 Equation 2, Table 9-1",
-   "check": "RT 71.5 kohm: 309.8 kHz vs EC typ 310 kHz; RT 9.09 kohm: 2162 kHz vs EC typ 2100 kHz"
+   "check": "RT 71.5 kohm: 309.8 kHz vs EC typ 310 kHz; RT 9.09 kohm: 2162 kHz vs EC typ 2100 kHz",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R_FBT = (V_OUT - V_REF)/V_REF*R_FBB, V_REF = 0.8 V (R_FBB 10 kohm suggested)",

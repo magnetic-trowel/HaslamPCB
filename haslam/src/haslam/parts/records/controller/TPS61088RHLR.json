@@ -896,7 +896,8 @@
    "src": "ds",
    "loc": "8.3.3 Equation 2 (also 9.2.2.2 Equation 5)",
    "check": "RFREQ 301 kohm, VIN 5 V, VOUT 9 V: formula 529 kHz vs EC typ 500 kHz; RFREQ 53.6 kohm: formula 2135 kHz vs EC typ 2000 kHz (formula reads 6-7 % high against the EC)",
-   "note": "Model SLVMAU6 implements the same relation (TSW = 23p*R_FREQ/4)."
+   "note": "Model SLVMAU6 implements the same relation (TSW = 23p*R_FREQ/4).",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R1_ohm = (V_OUT_V - V_REF_V)*R2_ohm/V_REF_V, V_REF = 1.204 V (R1 from VOUT to FB, R2 FB to GND)",

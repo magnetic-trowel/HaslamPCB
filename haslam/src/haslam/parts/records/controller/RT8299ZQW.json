@@ -3855,7 +3855,8 @@
    "expr": "fOSC fixed 500 kHz typ (425-575 kHz at VFB 0.75 V); folds back to 150 kHz typ at VFB 0 V; no frequency-setting or SYNC pin (the RT of Table 1 is a series resistor between the divider tap and FB, not a timing resistor)",
    "src": "ds",
    "loc": "p. 4 EC Oscillator Frequency, Short Circuit Frequency; p. 2 Typical Application Circuit",
-   "check": "curve clock_vs_vin reads 519-520 kHz over VIN 3-23 V; clock_vs_temperature_12V reads 519.0 kHz at 25 C and 489.5 kHz at -40 C, inside 425-575 kHz"
+   "check": "curve clock_vs_vin reads 519-520 kHz over VIN 3-23 V; clock_vs_temperature_12V reads 519.0 kHz at 25 C and 489.5 kHz at -40 C, inside 425-575 kHz",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VFB*(1 + R1/R2), VFB 0.8 V typ; Table 1 adds RT in series from the R1/R2 tap to FB",

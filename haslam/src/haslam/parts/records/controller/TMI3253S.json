@@ -1487,7 +1487,8 @@
    "expr": "COT: t_ON set internally so that f_SW = V_OUT/(V_IN*t_ON) ~= 600 kHz (no RT pin); power-save mode at light load",
    "src": "ds",
    "loc": "Description p. 1; Electrical Characteristics p. 4 (On Time, Oscillation Frequency)",
-   "check": "EC on time 166 ns typ at 12 V to 1.2 V gives 1.2/(12 x 166 ns) = 602 kHz (computed, lossless), matching the 600 kHz typical; the 132-200 ns on-time range maps to 500-758 kHz, close to the 450-750 kHz frequency limits."
+   "check": "EC on time 166 ns typ at 12 V to 1.2 V gives 1.2/(12 x 166 ns) = 602 kHz (computed, lossless), matching the 600 kHz typical; the 132-200 ns on-time range maps to 500-758 kHz, close to the 450-750 kHz frequency limits.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_FB*(1 + R1/R2); R2 = R1/(V_OUT/V_FB - 1), R1 ~= 39 k; V_FB = 0.6 V for TMI3253S (0.8 V TMI3253, 0.765 V TMI3253T)",

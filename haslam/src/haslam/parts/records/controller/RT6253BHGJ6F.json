@@ -1030,7 +1030,8 @@
    "expr": "ACOT pseudo-fixed frequency, fSW 580 kHz typ (no RT pin): tON = VOUT/(VIN*fSW); DMAX = tON/(tON + tOFF_MIN); the minimum off-time one-shot is 200 ns typ / 260 ns max",
    "src": "ds",
    "loc": "p. 22 Output Transient Undershoot and Overshoot; p. 4 Operation; p. 8 EC fSW, tOFF_MIN",
-   "check": "12 V to 5 V: tON = 718 ns, DMAX = 73 % with 260 ns; 60 ns min on time allows 0.59 V at 17 V input (computed). p. 17 curve: 551 kHz at -40 C, 583 kHz at 25 C, 563 kHz at 125 C"
+   "check": "12 V to 5 V: tON = 718 ns, DMAX = 73 % with 260 ns; 60 ns min on time allows 0.59 V at 17 V input (computed). p. 17 curve: 551 kHz at -40 C, 583 kHz at 25 C, 563 kHz at 125 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VREF*(1 + RFB1/RFB2), VREF 0.765 V, RFB1 upper (VOUT to FB); RFB2 10-100 kohm; RFB1 = RFB2*(VOUT - VREF)/VREF; FB resistors within 5 mm of FB, 1 % or better",

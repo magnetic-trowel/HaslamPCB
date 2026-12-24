@@ -561,6 +561,13 @@
    "src": "ds",
    "loc": "p. 22 section 14; p. 20 Table 1",
    "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 400,
+   "max": 1200,
+   "cond": "the three settings of FSEL: 400 GND, 800 floating, 1200 VCC",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics, fSW"
   }
  },
  "curves": {
@@ -1680,7 +1687,8 @@
    "expr": "Pin-selected: FSEL = GND 400 kHz, floating 800 kHz, VCC 1.2 MHz (typ, VOUT 5 V CCM). Constant on-time: tON = VOUT/(VIN*fSW) (Eq. 1); Q1 turns on again when FB falls below 0.6 V after tOFF >= tOFF_MIN 255 ns",
    "src": "ds",
    "loc": "p. 3 pin FSEL; p. 15 section 1, Eq. 1; p. 6 EC fSW",
-   "check": "VIN 12 V, VOUT 5 V, 800 kHz: tON = 520.8 ns (computed); Figure 38 reads 420/790/1149 kHz at 25 C, 0 A; Figure 39 holds 781-790 kHz from 1.5 mA to 6 A in PWM"
+   "check": "VIN 12 V, VOUT 5 V, 800 kHz: tON = 520.8 ns (computed); Figure 38 reads 420/790/1149 kHz at 25 C, 0 A; Figure 39 holds 781-790 kHz from 1.5 mA to 6 A in PWM",
+   "set_by": "pin"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/0.6 V - 1) (Eq. 8); R1 VOUT-FB, R2 FB-GND",

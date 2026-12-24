@@ -3525,7 +3525,8 @@
    "expr": "FSW fixed 500 kHz (380-580 kHz at VFB 0.48 V over TJ -40 to 125 C); synchronizes to an external 200 kHz-2 MHz clock on EN/SYNC; folds back to 0.56 x FSW at VFB < 300 mV",
    "src": "ds",
    "loc": "p. 4 EC FSW, FFB, FSYNC; p. 13",
-   "check": "no RT pin; curve clock_vs_temperature reads 498.6 kHz at 25 C and 481.2 kHz at -40 C, inside 380-580 kHz"
+   "check": "no RT pin; curve clock_vs_temperature reads 498.6 kHz at 25 C and 481.2 kHz at -40 C, inside 380-580 kHz",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.6 V*(1 + R1/R2); choose R1 (it sets the loop bandwidth with the internal compensation), R2 = R1/(VOUT/0.6 - 1); feed-forward C3 across R1 (Figure 5)",

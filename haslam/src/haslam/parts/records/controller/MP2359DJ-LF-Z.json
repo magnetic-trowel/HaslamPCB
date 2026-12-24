@@ -798,7 +798,8 @@
    "expr": "fSW fixed 1.4 MHz (1.2-1.7 MHz); no RT or SYNC pin. Fold-back to 460 kHz typ when VFB < 250 mV (short circuit)",
    "src": "ds",
    "loc": "p. 3 EC fSW and Fold-back Frequency; p. 3 FB pin; p. 6 Figure 1 (oscillator 1.4MHz/460KHz)",
-   "check": "Default 1.4 MHz typ at VFB 0.6 V; curve clock_vs_temperature reads 1.44 MHz at 25 C die and 1.407-1.450 MHz over -41..125 C."
+   "check": "Default 1.4 MHz typ at VFB 0.6 V; curve clock_vs_temperature reads 1.44 MHz at 25 C die and 1.407-1.450 MHz over -41..125 C.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = R1/(VOUT/0.81 V - 1), R1 VOUT to FB, R2 FB to GND; VOUT = 0.81*(1 + R1/R2). R1 also sets loop bandwidth with the internal compensation",

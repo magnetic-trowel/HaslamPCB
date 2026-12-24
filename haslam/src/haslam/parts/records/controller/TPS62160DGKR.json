@@ -1340,7 +1340,8 @@
    "expr": "t_ON = V_OUT/V_IN x 420 ns (Eq. 3; about 2.25 MHz nominal in PWM); minimum on time about 80 ns; in power-save mode frequency falls with load",
    "src": "ds",
    "loc": "8.4.2; 8.4.3 Equation 3",
-   "check": "V_IN 12 V, V_OUT 3.3 V: t_ON 115.5 ns, f = D/t_ON = 2.38 MHz (computed); Figure 21 reads about 2.33-2.42 MHz at 12 V"
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_ON 115.5 ns, f = D/t_ON = 2.38 MHz (computed); Figure 21 reads about 2.33-2.42 MHz at 12 V",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2 * (V_OUT/0.8 V - 1) (Eq. 6), R2 <= 400 kohm (>= 2 uA divider current); fixed versions: FB to AGND",

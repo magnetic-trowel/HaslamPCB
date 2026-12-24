@@ -739,7 +739,8 @@
    "expr": "Fixed 500 kHz internal oscillator (400-600 kHz); no frequency-setting pin or sync input",
    "src": "ds",
    "loc": "p. 4 EC fSW; p. 8 Theory of Operation",
-   "check": "Not adjustable; at 500 kHz the 90 ns minimum on-time corresponds to VOUT 0.81 V from VIN 18 V and 0.54 V from VIN 12 V (computed)"
+   "check": "Not adjustable; at 500 kHz the 90 ns minimum on-time corresponds to VOUT 0.81 V from VIN 18 V and 0.54 V from VIN 12 V (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/0.8 V - 1); R1 VOUT-to-divider tap, R2 tap-to-GND, optional series RT tap-to-FB",

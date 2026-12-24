@@ -69,6 +69,19 @@ class PartLib(unittest.TestCase):
         r['ambiguities'][0]['keys'] = ['nothing_V']
         self.assertTrue(partlib.check(r))
 
+    def test_what_sets_the_clock(self):
+        by = lambda expr: partlib.clock_setter(dict(equations=dict(clock_setting=dict(expr=expr))))
+        self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','sent single pulses')],
+                         ['fixed','resistor','capacitor',None])
+        r = next(x for x in partlib.records().values() if x['class']=='controller' and x['equations'].get('clock_setting',{}).get('set_by')=='fixed')
+        r = deepcopy(r)
+        r['params'].pop('clock_range_kHz',None)
+        self.assertEqual(partlib.check(r),[])
+        r['equations']['clock_setting']['set_by'] = 'resistor'                 # then the clock of the test circuit is no clock of a board
+        self.assertTrue(any('clock_range_kHz' in b for b in partlib.check(r)))
+        del r['equations']['clock_setting']['set_by']
+        self.assertTrue(any('set_by' in b for b in partlib.check(r)))
+
     def test_records_have_their_ambiguities_written_out(self):
         for path,rec in partlib.records().items():
             with self.subTest(path.name):

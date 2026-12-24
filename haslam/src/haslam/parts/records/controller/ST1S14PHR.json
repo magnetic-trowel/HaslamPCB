@@ -635,7 +635,8 @@
    "expr": "f_SW = 850 kHz internally fixed (no setting, no sync input); folds back to f_SW/5 = 170 kHz when the current limit trips with VFB < 300 mV",
    "src": "ds",
    "loc": "Features; Table 6 fSW; Section 7.4",
-   "check": "Table 6: 600/850/1000 kHz; Figure 32 reads 818 kHz at 25 C, 764-818 kHz over -40 to 125 C (VIN 12 V)"
+   "check": "Table 6: 600/850/1000 kHz; Figure 32 reads 818 kHz at 25 C, 764-818 kHz over -40 to 125 C (VIN 12 V)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 1.22*(1 + R1/R2) (R1 from VOUT to FB, R2 from FB to GND); optional C_R1 across R1 adds a lead zero f_Z = 1/(2*pi*R1*C_R1), pole f_P = 1/(2*pi*(R1||R2)*C_R1)",
