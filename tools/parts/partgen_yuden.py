@@ -21,6 +21,7 @@ from pathlib import Path
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from partgen_murata import sig
+from ratings import define
 
 URL = 'https://datasheet.lcsc.com/datasheet/pdf/af24f6a47538a3f1f3d04cda44f31232.pdf?productCode=C222882'
 # size code: body side, land length A, pitch B, land width C (mm), page of the drawing
@@ -90,6 +91,7 @@ def record(mpn,r,source):
     gaps += [dict(key='inductance_vs_current',reason='The catalogue has no graphs, and the graph pages of the maker\'s site are closed to automated access. Known: nominal at 0 A and 30 % down at the saturation current (inductance_drop_vs_current).'),
              dict(key='loss_model',reason='No AC resistance or core loss is published in the catalogue; copper loss from dcr_mohm is a lower bound.'),
              dict(key='stock',reason='Distributor stock was not looked up')]
+    define(P,drop=30,rise=40)
     x = sig(pitch/2)
     sat,heat = r['sat'][0]/1e3,r['heat'][0]/1e3
     return dict(schema=partlib.SCHEMA,mpn=mpn,manufacturer='Taiyo Yuden',**{'class':'inductor'},status='research record',

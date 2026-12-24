@@ -53,7 +53,17 @@ Read `ambiguities` before using a value it names. `keys` are the params, curves 
 
 Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
 
-Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`).
+Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`). A frequency inside a name is in kHz below 1 MHz and in MHz from there: `esr_500kHz_mohm`, `esr_1MHz_mohm`, never `_1000kHz`; the checker refuses the other spelling.
+
+### Passive parts and diodes
+
+| Fact | Convention |
+|---|---|
+| `isat_A`, `irms_A`, `isat_rated_A`, `irms_rated_A` | makers rate at different inductance drops and temperature rises. The criterion stands beside each: `isat_drop_pct`, `irms_rise_K`, `isat_rated_drop_pct`, `irms_rated_rise_K` (`typ`). The checker demands it; compare ratings only at equal criteria |
+| `irms_ambient_max_C`, `irms_105C_A`, `irms_125C_A` | where the sheet derates by ambient temperature: up to where `irms_A` holds, and the rating above it |
+| `capacitance_vs_dc_bias` and its variants | always `capacitance_uF`, checked; `note` says when the maker prints percent or a fraction. `capacitance_vs_temperature` still has three units: read its `y` |
+| `esl_nH`, `esl_100MHz_nH` | series inductance with the reactance of the capacitance taken out: from 1.2 to 2 times the self-resonant frequency, and at 100 MHz (smaller in large ceramic parts). `tools/parts/capesl.py` computes both; the tests compare every record with it |
+| `body_mm` | the height is the maximum for inductors and diodes, also where length and width are nominal; `loc` or `note` says which. `body_thickness_mm` holds minimum, nominal and maximum where the sheet gives a tolerance. Capacitors still hold the nominal height in `body_mm`: take the maximum from `body_thickness_mm` |
 
 Curve methods:
 

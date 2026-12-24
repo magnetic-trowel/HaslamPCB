@@ -532,12 +532,23 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
-   "points": [[0.0, 0.0], [0.1, 0.04624], [0.2, 0.1074], [0.3, 0.1612], [0.4, 0.185], [0.5, 0.1564], [0.592, 0.1404], [0.676, 0.1519], [0.764, 0.09349], [0.868, -0.1322], [1.0, -0.6225], [1.168, -1.404], [1.364, -2.413], [1.576, -3.607], [1.792, -4.948], [2.0, -6.395], [2.2, -7.991], [2.4, -9.762], [2.6, -11.64], [2.8, -13.57], [3.0, -15.49], [3.2, -17.4], [3.4, -19.36], [3.6, -21.34], [4.0, -25.22], [4.195, -27.08], [4.386, -28.89], [4.578, -30.69], [4.781, -32.52], [5.0, -34.43], [5.234, -36.43], [5.479, -38.49], [5.737, -40.6], [6.01, -42.72], [6.3, -44.85], [6.61, -47.01], [6.937, -49.22], [7.279, -51.43], [7.634, -53.6], [8.0, -55.67], [8.317, -57.53], [8.586, -59.22], [8.898, -60.91], [9.339, -62.76], [10.0, -64.97], [10.9, -67.71], [11.97, -70.89], [13.19, -74.19], [14.54, -77.33], [16.0, -80.01], [17.59, -82.19], [19.34, -84.08], [21.18, -85.72], [23.09, -87.16], [25.0, -88.44], [27.02, -89.53], [29.17, -90.39], [31.31, -91.09], [33.3, -91.66], [35.0, -92.16], [36.24, -92.55], [37.12, -92.79], [37.88, -92.94], [38.76, -93.07], [40.0, -93.23], [41.68, -93.43], [43.64, -93.63], [45.76, -93.82], [47.92, -94.01], [50.0, -94.2]],
+   "y": "capacitance_uF",
+   "points": [
+    [0.0, 1.0], [0.1, 1.0005], [0.2, 1.0011], [0.3, 1.0016], [0.4, 1.0018], [0.5, 1.0016], [0.592, 1.0014], [0.676, 1.0015],
+    [0.764, 1.0009], [0.868, 0.99868], [1.0, 0.99377], [1.168, 0.98596], [1.364, 0.97587], [1.576, 0.96393], [1.792, 0.95052], [2.0, 0.93605],
+    [2.2, 0.92009], [2.4, 0.90238], [2.6, 0.8836], [2.8, 0.8643], [3.0, 0.8451], [3.2, 0.826], [3.4, 0.8064], [3.6, 0.7866],
+    [4.0, 0.7478], [4.195, 0.7292], [4.386, 0.7111], [4.578, 0.6931], [4.781, 0.6748], [5.0, 0.6557], [5.234, 0.6357], [5.479, 0.6151],
+    [5.737, 0.594], [6.01, 0.5728], [6.3, 0.5515], [6.61, 0.5299], [6.937, 0.5078], [7.279, 0.4857], [7.634, 0.464], [8.0, 0.4433],
+    [8.317, 0.4247], [8.586, 0.4078], [8.898, 0.3909], [9.339, 0.3724], [10.0, 0.3503], [10.9, 0.3229], [11.97, 0.2911], [13.19, 0.2581],
+    [14.54, 0.2267], [16.0, 0.1999], [17.59, 0.1781], [19.34, 0.1592], [21.18, 0.1428], [23.09, 0.1284], [25.0, 0.1156], [27.02, 0.1047],
+    [29.17, 0.0961], [31.31, 0.0891], [33.3, 0.0834], [35.0, 0.0784], [36.24, 0.0745], [37.12, 0.0721], [37.88, 0.0706], [38.76, 0.0693],
+    [40.0, 0.0677], [41.68, 0.0657], [43.64, 0.0637], [45.76, 0.0618], [47.92, 0.0599], [50.0, 0.058]
+   ],
    "cond": "25 C, LCR meter 1 kHz, 1 Vrms (chart attributes dsDcFre 1000, dsDcSign 1); change relative to 0 V",
    "src": "page",
    "loc": "DC Bias chart data, every 2nd vendor point",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_uF = 1 uF at 0 V."
   },
   "capacitance_vs_dc_bias_smallsignal_model": {
    "x": "dc_bias_V",
@@ -796,7 +807,7 @@
  "notes": [
   "Class II AC-level dependence: the AC Voltage chart gives -20.6 % at 0.01 Vrms relative to the catalogue level (1 kHz +-10 %, 1.0 +-0.2 Vrms). The static 0 V netlist gives C_eff 0.8337 uF at 1 kHz, against 1 uF x (1 -20.6 %) = 0.7941 uF (ratio 1.050) and the nominal 1 uF (ratio 0.834); the netlist value is nearer the 0.01 Vrms value than the catalogue value, so the netlists describe the small-signal (ripple) case. That holds at 0 V only: under DC bias the netlists give more than the DC Bias chart of this part (ambiguities), so take capacitance_bias_*_uF and capacitance_vs_dc_bias.",
   "Catalogue condition is 1 kHz +-10 %, 1.0 +-0.2 Vrms (MLCC Product Manual 2-1-1, p. 12: Class II up to 10 uF at 1 kHz, 1.0 Vrms; above 10 uF at 120 Hz, 0.5 Vrms); the DC Bias, TCC and AC Voltage charts use the same 1 kHz and 1 Vrms. capacitance_smallsignal_model_uF is at 120 Hz like the other Samsung records; capacitance_smallsignal_model_1kHz_uF gives the 0 V value at 1 kHz.",
-  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc25V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
+  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias is converted to uF with the nominal capacitance, capacitance_vs_temperature stays in capacitance_change_pct. capacitance_vs_temperature_dc25V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
   "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.",
   "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating.",
   "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).",

@@ -414,12 +414,20 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
-   "points": [[0.0, 0.0], [0.1, 0.2215], [0.2, 0.4954], [0.3, 0.743], [0.4, 0.8861], [0.5, 0.8462], [0.592, 0.7506], [0.676, 0.6517], [0.764, 0.3584], [0.868, -0.3205], [1.0, -1.576], [1.168, -3.553], [1.364, -6.126], [1.576, -9.075], [1.792, -12.18], [2.0, -15.23], [2.2, -18.29], [2.4, -21.51], [2.6, -24.77], [2.8, -27.97], [3.0, -31.0], [3.2, -33.86], [3.4, -36.62], [3.6, -39.28], [3.8, -41.82], [4.0, -44.22], [4.195, -46.45], [4.386, -48.52], [4.578, -50.49], [4.781, -52.41], [5.0, -54.35], [5.234, -56.31], [5.479, -58.26], [5.737, -60.18], [6.01, -62.06], [6.3, -63.89], [6.61, -65.69], [6.937, -67.45], [7.279, -69.17], [7.634, -70.82], [8.0, -72.37], [8.317, -73.75], [8.586, -74.98], [8.898, -76.17], [9.339, -77.44], [10.0, -78.89]],
+   "y": "capacitance_uF",
+   "points": [
+    [0.0, 22.0], [0.1, 22.049], [0.2, 22.109], [0.3, 22.163], [0.4, 22.195], [0.5, 22.186], [0.592, 22.165], [0.676, 22.143],
+    [0.764, 22.079], [0.868, 21.929], [1.0, 21.653], [1.168, 21.218], [1.364, 20.652], [1.576, 20.003], [1.792, 19.32], [2.0, 18.649],
+    [2.2, 17.976], [2.4, 17.268], [2.6, 16.551], [2.8, 15.847], [3.0, 15.18], [3.2, 14.551], [3.4, 13.944], [3.6, 13.358],
+    [3.8, 12.8], [4.0, 12.272], [4.195, 11.781], [4.386, 11.326], [4.578, 10.892], [4.781, 10.47], [5.0, 10.043], [5.234, 9.6118],
+    [5.479, 9.1828], [5.737, 8.7604], [6.01, 8.3468], [6.3, 7.9442], [6.61, 7.5482], [6.937, 7.161], [7.279, 6.7826], [7.634, 6.4196],
+    [8.0, 6.0786], [8.317, 5.775], [8.586, 5.5044], [8.898, 5.2426], [9.339, 4.9632], [10.0, 4.6442]
+   ],
    "cond": "25 C, LCR meter 120 Hz, 0.5 Vrms (chart attributes dsDcFre 120, dsDcSign 0.5); change relative to 0 V",
    "src": "page",
    "loc": "DC Bias chart data, every 2nd vendor point",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_uF = 22 uF at 0 V."
   },
   "capacitance_vs_dc_bias_smallsignal_model": {
    "x": "dc_bias_V",
@@ -617,7 +625,7 @@
  ],
  "notes": [
   "Class II AC-level dependence: the AC Voltage chart gives -22.6 % at 0.01 Vrms relative to the catalogue level (120 Hz +-20 %, 0.5 +-0.1 Vrms). The static 0 V netlist gives C_eff 17.65 uF at 120 Hz, against 22 uF x (1 -22.6 %) = 17.04 uF (ratio 1.036) and the nominal 22 uF (ratio 0.802); the netlist value is nearer the 0.01 Vrms value than the catalogue value, so the netlists describe the small-signal (ripple) case. That holds at 0 V only: under DC bias the netlists give more than the DC Bias chart of this part (ambiguities), so take capacitance_bias_*_uF and capacitance_vs_dc_bias.",
-  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc5V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
+  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias is converted to uF with the nominal capacitance, capacitance_vs_temperature stays in capacitance_change_pct. capacitance_vs_temperature_dc5V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
   "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.",
   "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating.",
   "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).",

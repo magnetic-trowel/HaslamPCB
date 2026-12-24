@@ -99,6 +99,23 @@ class PartLib(unittest.TestCase):
         r['gaps'] = []
         self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
 
+    def test_conventions_of_passive_parts(self):
+        r = fix(example())
+        fact = dict(cond='',src='ds',loc='t')
+        r['params']['isat_A'] = dict(fact,typ=4.)
+        self.assertTrue(any('isat_drop_pct' in b for b in partlib.check(r)))      # the current without its criterion
+        r['params']['isat_drop_pct'] = dict(fact,typ=30)
+        self.assertEqual(partlib.check(r),[])
+        r['params']['ac_resistance_1000kHz_mohm'] = dict(fact,typ=9.)
+        self.assertTrue(any('_1MHz' in b for b in partlib.check(r)))
+        r = fix(example())
+        r['class'] = 'capacitor'
+        curve = dict(fact,x='dc_bias_V',y='capacitance_change_pct',points=[[0,0],[5,-40]],method='vendor-data')
+        r['curves'] = dict(capacitance_vs_dc_bias=curve)
+        self.assertTrue(any('capacitance_uF' in b for b in partlib.check(r)))
+        curve['y'] = 'capacitance_uF'
+        self.assertFalse(any('capacitance_uF' in b for b in partlib.check(r)))
+
     def test_stock(self):
         base = fix(example())
         good = dict(distributor='JLCPCB',part='C97253',library='extended',count=39267,

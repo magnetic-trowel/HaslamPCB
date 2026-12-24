@@ -398,12 +398,23 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
-   "points": [[0.0, 0.0], [0.05, -0.2549], [0.1, -0.4687], [0.15, -0.6589], [0.2, -0.8434], [0.25, -1.04], [0.3, -1.265], [0.35, -1.538], [0.4, -1.875], [0.45, -2.294], [0.5, -2.813], [0.5478, -3.372], [0.592, -3.919], [0.6343, -4.484], [0.676, -5.097], [0.7188, -5.79], [0.764, -6.592], [0.8133, -7.533], [0.868, -8.645], [0.9297, -9.957], [1.0, -11.5], [1.079, -13.34], [1.166, -15.47], [1.259, -17.85], [1.357, -20.4], [1.459, -23.08], [1.565, -25.81], [1.673, -28.55], [1.782, -31.23], [1.892, -33.79], [2.0, -36.18], [2.11, -38.48], [2.225, -40.78], [2.343, -43.09], [2.464, -45.36], [2.584, -47.58], [2.704, -49.72], [2.822, -51.77], [2.937, -53.69], [3.046, -55.48], [3.15, -57.1], [3.246, -58.53], [3.337, -59.79], [3.422, -60.89], [3.504, -61.88], [3.584, -62.77], [3.664, -63.6], [3.743, -64.39], [3.825, -65.16], [3.91, -65.95], [4.0, -66.78], [4.093, -67.63], [4.186, -68.45], [4.28, -69.24], [4.375, -70.01], [4.472, -70.76], [4.571, -71.5], [4.673, -72.22], [4.778, -72.93], [4.887, -73.63], [5.0, -74.32], [5.118, -75.0], [5.241, -75.66], [5.368, -76.3], [5.498, -76.93], [5.631, -77.54], [5.766, -78.15], [5.901, -78.76], [6.035, -79.37], [6.169, -79.98], [6.3, -80.61]],
+   "y": "capacitance_uF",
+   "points": [
+    [0.0, 2.2], [0.05, 2.1944], [0.1, 2.1897], [0.15, 2.1855], [0.2, 2.1814], [0.25, 2.1771], [0.3, 2.1722], [0.35, 2.1662],
+    [0.4, 2.1587], [0.45, 2.1495], [0.5, 2.1381], [0.5478, 2.1258], [0.592, 2.1138], [0.6343, 2.1014], [0.676, 2.0879], [0.7188, 2.0726],
+    [0.764, 2.055], [0.8133, 2.0343], [0.868, 2.0098], [0.9297, 1.9809], [1.0, 1.947], [1.079, 1.9065], [1.166, 1.8597], [1.259, 1.8073],
+    [1.357, 1.7512], [1.459, 1.6922], [1.565, 1.6322], [1.673, 1.5719], [1.782, 1.5129], [1.892, 1.4566], [2.0, 1.404], [2.11, 1.3534],
+    [2.225, 1.3028], [2.343, 1.252], [2.464, 1.2021], [2.584, 1.1532], [2.704, 1.1062], [2.822, 1.0611], [2.937, 1.0188], [3.046, 0.97944],
+    [3.15, 0.9438], [3.246, 0.91234], [3.337, 0.88462], [3.422, 0.86042], [3.504, 0.83864], [3.584, 0.81906], [3.664, 0.8008], [3.743, 0.78342],
+    [3.825, 0.76648], [3.91, 0.7491], [4.0, 0.73084], [4.093, 0.71214], [4.186, 0.6941], [4.28, 0.67672], [4.375, 0.65978], [4.472, 0.64328],
+    [4.571, 0.627], [4.673, 0.61116], [4.778, 0.59554], [4.887, 0.58014], [5.0, 0.56496], [5.118, 0.55], [5.241, 0.53548], [5.368, 0.5214],
+    [5.498, 0.50754], [5.631, 0.49412], [5.766, 0.4807], [5.901, 0.46728], [6.035, 0.45386], [6.169, 0.44044], [6.3, 0.42658]
+   ],
    "cond": "25 C, LCR meter 1 kHz, 1 Vrms (chart attributes dsDcFre 1000, dsDcSign 1); change relative to 0 V",
    "src": "page",
    "loc": "DC Bias chart data, all vendor points",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_uF = 2.2 uF at 0 V."
   },
   "capacitance_vs_dc_bias_smallsignal_model": {
    "x": "dc_bias_V",
@@ -566,7 +577,7 @@
   "Class II AC-level dependence: the AC Voltage chart gives -30.9 % at 0.01 Vrms relative to the catalogue level (1 kHz +-10 %, 1.0 +-0.2 Vrms). The static 0 V netlist gives C_eff 1.395 uF at 1 kHz, against 2.2 uF x (1 -30.9 %) = 1.521 uF (ratio 0.917) and the nominal 2.2 uF (ratio 0.634); the netlist value is nearer the 0.01 Vrms value than the catalogue value, so the netlists describe the small-signal (ripple) case. Converter ripple of tens of mV is nearer this small-signal condition (engineering judgement, not a vendor statement). Use the *_smallsignal_uF params, the capacitance_vs_dc_bias_smallsignal_model curve and the netlist ESR/|Z| curves for ripple; the catalogue-condition values (capacitance_bias_*_uF, computed from the DC Bias chart assuming the 0 V value equals the nominal) for comparison with other vendors' catalogue curves.",
   "Catalogue condition is 1 kHz +-10 %, 1.0 +-0.2 Vrms (MLCC Product Manual 2-1-1, p. 12: Class II up to 10 uF at 1 kHz, 1.0 Vrms; above 10 uF at 120 Hz, 0.5 Vrms). The DC Bias chart uses 1 kHz, 1 Vrms (dsDcFre 1000, dsDcSign 1); the TCC chart 1 kHz, 0.3 Vrms (dsTccFre 1000, dsTccSign 0.3); the AC Voltage chart 1 kHz. The *_smallsignal_uF params are at 120 Hz like the other Samsung records; capacitance_smallsignal_model_1kHz_uF gives the 0 V value at 1 kHz.",
   "Netlist DC-bias tracking: small-signal C_eff(V)/C_eff(0 V) - 1 from the netlists against the DC Bias chart change at the catalogue level: 3.3 V -48.6 % / -59.3 %; 5 V -66.3 % / -74.3 %; 6.3 V -73.9 % / -80.6 %.",
-  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc3p15V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
+  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias is converted to uF with the nominal capacitance, capacitance_vs_temperature stays in capacitance_change_pct. capacitance_vs_temperature_dc3p15V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
   "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.",
   "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating. Where the chart stops below 20 K the last vendor point is given as ripple_current_chart_end_*.",
   "Voltage limit on the ripple chart: MLCC Product Manual 3-1-1 (p. 18) says the peak-to-peak value of an AC voltage, and the maximum of DC + AC, should not exceed the rated voltage. With the 0 V netlist |Z| the chart currents imply 100 kHz: 2.12 A x 1.22 ohm = 2.59 Vrms (7.34 V p-p; the p-p limit allows 1.82 A rms) against the rated 6.3 V. At these frequencies the voltage rule, not the 20 K self-heating, limits the current (computed; DC bias would lower the allowed AC further).",

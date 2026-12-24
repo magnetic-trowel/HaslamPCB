@@ -30,6 +30,7 @@ import numpy as np
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from partgen_murata import SERVICE,Cache,chara_url,compare,curves_of,interp,sig
+from ratings import define
 
 LIST = 'https://ds.murata.co.jp/simsurfing_data/data/powerinductor.zip'
 SHEET_URL = 'https://pim.murata.com/'
@@ -391,6 +392,7 @@ def record(mpn,cache):
     sat = f"{isat/1e3:g} A at {drop} % inductance change and " if isat else ''
     summary = f"{L:g} µH ±{f('inductance_tol2'):g} % Murata {r['series_number'].replace('_',' ')} inductor, {body[0]:g} x {body[1]:g} x {body[2]:g} mm, DCR {dcr*1e3:g} mΩ typ / {dcrm*1e3:g} mΩ max, rated {sat}{irms/1e3:g} A at {rise} °C rise; SimSurfing curves"+(' and SPICE netlist.' if models else '.')
     names = [f'{listed} is the name on the sheet'] if listed!=mpn else []
+    define(P,drop=drop if isat else 30,rise=rise,of='nominal' if isat and of=='nominal' else 'zero-current')
     return dict(schema=partlib.SCHEMA,mpn=mpn,manufacturer='Murata',**{'class':'inductor'},status='research record',summary=summary,
                 family=r['series_number'],variants=names+[f'SimSurfing lists the part as {part}; the characters after that are the packing code'],
                 sources=src,package=package,params=P,curves=C,**({'loss_model':lm} if lm else {}),models=models,

@@ -574,12 +574,23 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
-   "points": [[0.0, 0.0], [0.1, 0.1042], [0.2, 0.2128], [0.3, 0.3191], [0.4, 0.4168], [0.5, 0.4991], [0.592, 0.5744], [0.676, 0.6471], [0.764, 0.7047], [0.868, 0.7347], [1.0, 0.7246], [1.166, 0.6883], [1.357, 0.634], [1.565, 0.5411], [1.782, 0.389], [2.0, 0.1569], [2.225, -0.1794], [2.464, -0.6061], [2.704, -1.087], [2.937, -1.585], [3.15, -2.064], [3.337, -2.513], [3.504, -2.955], [3.664, -3.409], [3.825, -3.891], [4.0, -4.419], [4.186, -4.984], [4.375, -5.575], [4.571, -6.205], [4.778, -6.886], [5.0, -7.632], [5.234, -8.436], [5.479, -9.289], [5.737, -10.2], [6.01, -11.19], [6.3, -12.25], [6.61, -13.4], [6.937, -14.64], [7.279, -15.95], [7.634, -17.31], [8.0, -18.7], [8.317, -19.96], [8.586, -21.08], [8.898, -22.34], [9.339, -24.0], [10.0, -26.32], [10.9, -29.5], [11.97, -33.38], [13.19, -37.64], [14.54, -41.98], [16.0, -46.1], [17.59, -50.11], [19.34, -54.21], [21.18, -58.24], [23.09, -62.02], [25.0, -65.38], [27.02, -68.33], [29.17, -70.99], [31.31, -73.34], [33.3, -75.36], [35.0, -77.06], [36.24, -78.28], [37.12, -79.03], [37.88, -79.53], [38.76, -80.01], [40.0, -80.69], [41.68, -81.6], [43.64, -82.6], [45.76, -83.63], [47.92, -84.68], [50.0, -85.7]],
+   "y": "capacitance_uF",
+   "points": [
+    [0.0, 0.1], [0.1, 0.1001], [0.2, 0.10021], [0.3, 0.10032], [0.4, 0.10042], [0.5, 0.1005], [0.592, 0.10057], [0.676, 0.10065],
+    [0.764, 0.1007], [0.868, 0.10073], [1.0, 0.10072], [1.166, 0.10069], [1.357, 0.10063], [1.565, 0.10054], [1.782, 0.10039], [2.0, 0.10016],
+    [2.225, 0.099821], [2.464, 0.099394], [2.704, 0.098913], [2.937, 0.098415], [3.15, 0.097936], [3.337, 0.097487], [3.504, 0.097045], [3.664, 0.096591],
+    [3.825, 0.096109], [4.0, 0.095581], [4.186, 0.095016], [4.375, 0.094425], [4.571, 0.093795], [4.778, 0.093114], [5.0, 0.092368], [5.234, 0.091564],
+    [5.479, 0.090711], [5.737, 0.0898], [6.01, 0.08881], [6.3, 0.08775], [6.61, 0.0866], [6.937, 0.08536], [7.279, 0.08405], [7.634, 0.08269],
+    [8.0, 0.0813], [8.317, 0.08004], [8.586, 0.07892], [8.898, 0.07766], [9.339, 0.076], [10.0, 0.07368], [10.9, 0.0705], [11.97, 0.06662],
+    [13.19, 0.06236], [14.54, 0.05802], [16.0, 0.0539], [17.59, 0.04989], [19.34, 0.04579], [21.18, 0.04176], [23.09, 0.03798], [25.0, 0.03462],
+    [27.02, 0.03167], [29.17, 0.02901], [31.31, 0.02666], [33.3, 0.02464], [35.0, 0.02294], [36.24, 0.02172], [37.12, 0.02097], [37.88, 0.02047],
+    [38.76, 0.01999], [40.0, 0.01931], [41.68, 0.0184], [43.64, 0.0174], [45.76, 0.01637], [47.92, 0.01532], [50.0, 0.0143]
+   ],
    "cond": "25 C, LCR meter 1 kHz, 1 Vrms (chart attributes dsDcFre 1000, dsDcSign 1); change relative to 0 V",
    "src": "page",
    "loc": "DC Bias chart data, every 2nd vendor point",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_uF = 0.1 uF at 0 V."
   },
   "capacitance_vs_dc_bias_smallsignal_model": {
    "x": "dc_bias_V",
@@ -830,7 +841,7 @@
   "Class II AC-level dependence: the AC Voltage chart gives -7.83 % at 0.01 Vrms relative to the catalogue level (1 kHz +-10 %, 1.0 +-0.2 Vrms). The static 0 V netlist gives C_eff 0.09718 uF at 1 kHz, against 0.1 uF x (1 -7.83 %) = 0.09217 uF (ratio 1.054) and the nominal 0.1 uF (ratio 0.972); the netlist value is nearer the catalogue value than the 0.01 Vrms value; Samsung does not state the netlist AC level. Converter ripple of tens of mV is nearer this small-signal condition (engineering judgement, not a vendor statement). Use the *_smallsignal_uF params, the capacitance_vs_dc_bias_smallsignal_model curve and the netlist ESR/|Z| curves for ripple; the catalogue-condition values (capacitance_bias_*_uF, computed from the DC Bias chart assuming the 0 V value equals the nominal) for comparison with other vendors' catalogue curves.",
   "Catalogue condition is 1 kHz +-10 %, 1.0 +-0.2 Vrms (MLCC Product Manual 2-1-1, p. 12: Class II up to 10 uF at 1 kHz, 1.0 Vrms; above 10 uF at 120 Hz, 0.5 Vrms). The DC Bias chart uses 1 kHz, 1 Vrms (dsDcFre 1000, dsDcSign 1); the TCC chart 1 kHz, 0.2 Vrms (dsTccFre 1000, dsTccSign 0.2); the AC Voltage chart 1 kHz. The *_smallsignal_uF params are at 120 Hz like the other Samsung records; capacitance_smallsignal_model_1kHz_uF gives the 0 V value at 1 kHz.",
   "Netlist DC-bias tracking: small-signal C_eff(V)/C_eff(0 V) - 1 from the netlists against the DC Bias chart change at the catalogue level: 3.3 V -2.9 % / -2.42 %; 5 V -6.41 % / -7.63 %; 9 V -17.6 % / -22.7 %; 12 V -27.1 % / -33.5 %; 16 V -39.2 % / -46.1 %; 24 V -58.1 % / -63.7 %; 36 V -74 % / -78 %.",
-  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc25V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
+  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias is converted to uF with the nominal capacitance, capacitance_vs_temperature stays in capacitance_change_pct. capacitance_vs_temperature_dc25V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
   "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.",
   "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating. Where the chart stops below 20 K the last vendor point is given as ripple_current_chart_end_*.",
   "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).",
