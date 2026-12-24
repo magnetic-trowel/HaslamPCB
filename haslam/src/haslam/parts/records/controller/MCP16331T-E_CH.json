@@ -1203,6 +1203,19 @@
    "reason": "no vendor model checked: www.microchip.com and ww1.microchip.com returned HTTP 403 to this client on 2026-12-18; the data sheet names no model"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "current_limit_A",
+    "current_limit_vs_temperature_3v3",
+    "current_limit_vs_temperature_5v",
+    "current_limit_vs_temperature_12v"
+   ],
+   "says": "current_limit_A: the table gives 1.3 A typ; figure 2-11 reads 1.32 A at 25 C for 3.3 V out and up to 1.54 A for higher outputs.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Non-synchronous buck: external freewheeling Schottky (Table 5-5 examples: DFLS120L-7 20 V 1 A for 12 V in, B1100 100 V 1 A for 48 V in) and an external boost diode (1N4148) from a 3.0-5.5 V source, normally VOUT for 3-5 V outputs; other outputs need a Zener or series regulator for the boost supply (Section 4.2.5).",
   "An internal regulator precharges the boost capacitor before start; above about 5.5 V VIN it regulates with no load, and once started it regulates until VIN falls below about 4 V (Section 4.2.4, Figure 2-23).",

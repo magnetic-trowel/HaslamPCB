@@ -35,8 +35,8 @@
  "package": {
   "name": "SOT23-6 (body D 2.72/2.92/3.12 x E1 1.40/1.60/1.80 mm, lead span E 2.60/2.80/3.00 mm, A 1.05/1.15/1.25 mm, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.92,
+   1.6,
    1.25
   ],
   "pins": {
@@ -48,7 +48,7 @@
    "6": "SW"
   },
   "src": "ds",
-  "loc": "body_mm = [E1 nom, D nom, A max] from the p. 11 package outline table; pins from the p. 2 pin configuration and p. 5 pin description. No recommended land pattern is published (lands_mm omitted)."
+  "loc": "body_mm = [D nom, E1 nom, A max] from the p. 11 package outline table; pins from the p. 2 pin configuration and p. 5 pin description. No recommended land pattern is published (lands_mm omitted)."
  },
  "params": {
   "vin_V": {
@@ -146,8 +146,8 @@
    "loc": "Electrical Characteristics p. 4"
   },
   "current_limit_A": {
-   "min": 1.7,
-   "typ": 2.04,
+   "typ": 1.7,
+   "max": 2.04,
    "cond": "top switch current limit at minimum duty cycle; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Output Short Protection p. 7",
@@ -500,7 +500,7 @@
  ],
  "notes": [
   "Forced CCM at all loads (p. 7): the inductor current goes negative at light load, down to the -0.38 A negative limit; light-load efficiency is therefore low (31.7-61.6 % at 10 mA, VOUT 5 V).",
-  "Current limit: cycle-by-cycle peak on the top FET (1.7 A min, 2.04 A typ, at minimum duty; no maximum). In short circuit the bottom FET stays on until the inductor current falls below an unpublished valley limit, then the top FET is retried (p. 7).",
+  "Current limit: cycle-by-cycle peak on the top FET (1.7 A typ, 2.04 A max, at minimum duty; no minimum). In short circuit the bottom FET stays on until the inductor current falls below an unpublished valley limit, then the top FET is retried (p. 7).",
   "Conduction loss at 25 C: I^2*(D*500 + (1 - D)*220) mohm typ, 600/264 mohm max (guaranteed by design).",
   "Thermal: thetaJA 220 C/W, thetaJC 130 C/W (JESD51-7 4-layer). At 1 A, 24 V to 5 V and 86.2 % efficiency (24 V curve) the whole converter loses 0.80 W (computed); at 220 C/W the IC can dissipate only (125 - 25)/220 = 0.45 W at TA 25 C, so its share of that loss matters. The IC/inductor loss split is not published.",
   "Pinout BST/GND/FB/EN/VIN/SW matches MP2451DT-LF-Z and MP2359DJ-LF-Z (both in this library) on the same SOT23-6 pins, but JW5026 is synchronous (no external diode), 40 V, 1.1 MHz: not a drop-in where the MPS layout has a catch diode, and not data-identical.",

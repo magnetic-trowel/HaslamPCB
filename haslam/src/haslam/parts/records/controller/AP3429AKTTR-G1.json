@@ -35,8 +35,8 @@
  "package": {
   "name": "TSOT25 (KT), 5 leads, 0.95 mm pitch, 1.0 mm max height",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 10 Package Outline Dimensions TSOT25 (D 2.90 typ, E 2.80 typ, E1 1.60 typ, A 1.00 max, A1 0.01-0.10, A2 0.84-0.90, b 0.30-0.45, e 0.95 BSC, e1 1.90 BSC, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-(Y1 - Y)/2 = +/-1.10 mm). body_mm = [E1, D, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pin 4 opposite pin 3, pin 5 opposite pin 1. Pin map p. 1-2."
+  "loc": "p. 10 Package Outline Dimensions TSOT25 (D 2.90 typ, E 2.80 typ, E1 1.60 typ, A 1.00 max, A1 0.01-0.10, A2 0.84-0.90, b 0.30-0.45, e 0.95 BSC, e1 1.90 BSC, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-(Y1 - Y)/2 = +/-1.10 mm). body_mm = [D, E1, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pin 4 opposite pin 3, pin 5 opposite pin 1. Pin map p. 1-2."
  },
  "params": {
   "vin_V": {
@@ -789,6 +789,17 @@
   {
    "key": "dead_time_ns",
    "reason": "Not published."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "switch_high_side_mohm",
+    "rds_on_high_side_vs_temperature"
+   ],
+   "says": "switch_high_side_mohm: the table gives 110 mohm typ (ILX 100 mA), the figure reads 134 mohm at 25 C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

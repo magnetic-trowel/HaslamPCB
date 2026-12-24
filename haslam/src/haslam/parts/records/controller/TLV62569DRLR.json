@@ -150,12 +150,12 @@
    "note": "typical only; set by the adaptive off time, not by an oscillator"
   },
   "current_limit_A": {
-   "typ": 2.5,
+   "min": 2.5,
    "cond": "high side, VIN 5 V, TJ 25 C",
    "src": "ds",
    "loc": "p. 5 Specifications",
    "type": "peak (high side)",
-   "note": "typical only; the SOT-23 versions have 3 A"
+   "note": "minimum only; the SOT-23 versions have 3 A"
   },
   "soft_start_ms": {
    "typ": 0.9,
@@ -332,6 +332,9 @@
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
+ "notes": [
+  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
+ ],
  "package": {
   "name": "SOT-563-6 (DRL0006A)",
   "body_mm": [
@@ -393,19 +396,5 @@
   ],
   "src": "ds",
   "loc": "p. 29 DRL0006A land pattern"
- },
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [
-    "current_limit_A",
-    "model_current_limit_A"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "current_limit_A: the data sheet gives typ 2.5 (high side, VIN 5 V, TJ 25 C; p. 5 Specifications), the maker's model typ 3.5 (COMP clamp 1.2225 V on the peak-current command, which is itself limited to 3.5 A)."
-  }
- ],
- "notes": [
-  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
- ]
+ }
 }
