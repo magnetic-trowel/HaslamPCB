@@ -1354,10 +1354,17 @@
    "reason": "The package page gives the outline only."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Internal consistency: Figure 7 at 15 V reads Ciss 1552, Coss 330, Crss 143 pF vs table 1550, 300, 180 pF (Coss +10 %, Crss -21 %). Figure 5 reads 12.6 nC at 5 V (table 13), plateau from about 5.4 nC (Qgs 5.5) to 9.2 nC (Qgd about 3.8 vs 3.5). Figure 3 reads 10.8 mΩ at 5 A (4.5 V; table typ 11) and 8.1 mΩ at 10 A (10 V; table 8).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values (qg_nC from Figure 5). The table gate charges are measured at VGS 5 V (Qg 13 nC); qg_10V_nC is read from Figure 5.",
   "Qoss is not tabulated; integrating the Figure 7 Coss trace gives 7.23 nC at 15 V (6.20 at 12 V, 9.97 at 24 V), Eoss 44.7 nJ at 15 V.",
-  "Internal consistency: Figure 7 at 15 V reads Ciss 1552, Coss 330, Crss 143 pF vs table 1550, 300, 180 pF (Coss +10 %, Crss -21 %). Figure 5 reads 12.6 nC at 5 V (table 13), plateau from about 5.4 nC (Qgs 5.5) to 9.2 nC (Qgd about 3.8 vs 3.5). Figure 3 reads 10.8 mΩ at 5 A (4.5 V; table typ 11) and 8.1 mΩ at 10 A (10 V; table 8).",
   "Thermal: the only thermal resistance printed is \"RθJC 50 °C/W\" with the FR4 / t ≤ 10 s footnote; Figure 11 normalises to RthJA = 50 °C/W. Treat 50 °C/W as junction to ambient on the vendor test board; no true junction-to-case value is published.",
   "Figure 4 ratio (10 V): 0.736 at -48 °C, 1.474 at 130 °C, 1.562 at 148 °C. Figure 10 runs past 150 °C to the frame edge; points recorded to 148 °C.",
   "Switching times are at ID 1 A, VDD 25 V, RGEN 6 Ω, i.e. a low-current resistive test, not a converter operating point.",

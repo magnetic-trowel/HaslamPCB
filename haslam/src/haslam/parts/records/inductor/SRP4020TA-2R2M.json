@@ -6,7 +6,10 @@
  "status": "research record",
  "summary": "2.2 µH ±20 % shielded carbonyl-powder molded power inductor (SRP4020TA), 4.45 × 4.06 × 1.8 mm, DCR 51/61 mOhm typ/max at 25 °C, Isat 6.0 A at 20 % drop, Irms 4.0 A at 40 °C rise, SRF 45 MHz typ; AEC-Q200.",
  "family": "SRP4020TA",
- "variants": ["SRP4020TA-2R2M (only orderable form; 3000 pcs per 13-inch reel)", "SRP4020-2R2M is the older series, not recommended for new designs (per Bourns)"],
+ "variants": [
+  "SRP4020TA-2R2M (only orderable form; 3000 pcs per 13-inch reel)",
+  "SRP4020-2R2M is the older series, not recommended for new designs (per Bourns)"
+ ],
  "sources": [
   {
    "id": "ds",
@@ -27,12 +30,31 @@
  ],
  "package": {
   "name": "SRP4020TA (4.45 × 4.06 mm molded, lead-frame terminals)",
-  "body_mm": [4.45, 4.06, 1.8],
+  "body_mm": [
+   4.45,
+   4.06,
+   1.8
+  ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
    "2": "winding terminal"
   },
-  "lands_mm": [[1, -1.85, 0, 1.5, 2.4], [2, 1.85, 0, 1.5, 2.4]],
+  "lands_mm": [
+   [
+    1,
+    -1.85,
+    0,
+    1.5,
+    2.4
+   ],
+   [
+    2,
+    1.85,
+    0,
+    1.5,
+    2.4
+   ]
+  ],
   "src": "ds",
   "loc": "p. 1 Recommended Layout: two 1.5 × 2.4 mm pads, 5.2 mm overall, 2.2 mm gap between inner edges (centres 3.7 mm apart; the 2.2 dimension's extension lines sit on the pads' inner edges); Product Dimensions (Lead Frame Terminal): 4.45 ±0.25 mm along the terminal axis × 4.06 ±0.25 mm, height 1.8 ±0.2 mm, terminals 2.0 ±0.2 mm wide, 0.76 ±0.3 mm on the bottom"
  },
@@ -140,7 +162,60 @@
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.0, 2.209], [0.5, 2.191], [1.0, 2.17], [1.5, 2.145], [2.0, 2.119], [2.5, 2.089], [3.0, 2.057], [3.5, 2.022], [4.0, 1.985], [4.5, 1.942], [5.0, 1.899], [5.5, 1.847], [5.994, 1.797]],
+   "points": [
+    [
+     0.0,
+     2.209
+    ],
+    [
+     0.5,
+     2.191
+    ],
+    [
+     1.0,
+     2.17
+    ],
+    [
+     1.5,
+     2.145
+    ],
+    [
+     2.0,
+     2.119
+    ],
+    [
+     2.5,
+     2.089
+    ],
+    [
+     3.0,
+     2.057
+    ],
+    [
+     3.5,
+     2.022
+    ],
+    [
+     4.0,
+     1.985
+    ],
+    [
+     4.5,
+     1.942
+    ],
+    [
+     5.0,
+     1.899
+    ],
+    [
+     5.5,
+     1.847
+    ],
+    [
+     5.994,
+     1.797
+    ]
+   ],
    "cond": "25 °C (electrical specifications at 25 °C), DC bias, typical vendor curve",
    "src": "ds",
    "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, blue curve (left axis)",
@@ -151,7 +226,16 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0.0, 0.0], [6.0, 0.2]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.2
+    ]
+   ],
    "cond": "25 °C; drop relative to the zero-current inductance",
    "src": "ds",
    "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-2R2M, Isat column; General Specifications",
@@ -160,7 +244,60 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0.0, 0.0], [0.5, 0.12], [1.0, 0.53], [1.5, 1.8], [2.0, 3.98], [2.5, 7.12], [3.0, 11.44], [3.5, 17.76], [4.0, 25.73], [4.5, 35.57], [5.0, 46.94], [5.5, 59.68], [5.994, 74.78]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.12
+    ],
+    [
+     1.0,
+     0.53
+    ],
+    [
+     1.5,
+     1.8
+    ],
+    [
+     2.0,
+     3.98
+    ],
+    [
+     2.5,
+     7.12
+    ],
+    [
+     3.0,
+     11.44
+    ],
+    [
+     3.5,
+     17.76
+    ],
+    [
+     4.0,
+     25.73
+    ],
+    [
+     4.5,
+     35.57
+    ],
+    [
+     5.0,
+     46.94
+    ],
+    [
+     5.5,
+     59.68
+    ],
+    [
+     5.994,
+     74.78
+    ]
+   ],
    "cond": "typical, DC, ambient and test board not stated; the 0 A point is definitional",
    "src": "ds",
    "loc": "p. 2 \"L vs. I Charts\", panel SRP4020TA-2R2M, red curve (right axis \"Temperature Rise (°C)\")",
@@ -200,7 +337,22 @@
    "reason": "Only the 40 °C-rise Irms is tabulated; curves.temperature_rise_vs_current gives other rises."
   }
  ],
- "notes": ["Isat and Irms columns are not marked \"Typ.\" or \"Max.\"; they are recorded as typ. DCR has typ and max columns. Electrical specifications at 25 °C.", "Construction: shielded, carbonyl powder core, enameled copper wire, Sn lead-frame terminals (Materials). Soft saturation: 20 % drop at 6.0 A, and the plotted L only falls about 19 % at 6 A.", "The temperature-rise curve and the 40 °C Irms rating disagree (see curves.temperature_rise_vs_current.note); the datasheet does not state the test board for either.", "MSL 1. Reflow peak 260 °C for 10 s max, 3 reflows max (p. 1 Soldering Profile). Packaging 3000 pcs per 13-inch reel.", "Pin numbers are this record's convention; the part has no start-of-winding mark in the drawing."],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "temperature_rise_vs_current"
+   ],
+   "says": "The temperature-rise curve and the 40 °C Irms rating disagree (see curves.temperature_rise_vs_current.note); the datasheet does not state the test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms columns are not marked \"Typ.\" or \"Max.\"; they are recorded as typ. DCR has typ and max columns. Electrical specifications at 25 °C.",
+  "Construction: shielded, carbonyl powder core, enameled copper wire, Sn lead-frame terminals (Materials). Soft saturation: 20 % drop at 6.0 A, and the plotted L only falls about 19 % at 6 A.",
+  "MSL 1. Reflow peak 260 °C for 10 s max, 3 reflows max (p. 1 Soldering Profile). Packaging 3000 pcs per 13-inch reel.",
+  "Pin numbers are this record's convention; the part has no start-of-winding mark in the drawing."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",

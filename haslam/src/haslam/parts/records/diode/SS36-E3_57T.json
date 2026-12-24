@@ -1212,10 +1212,22 @@
    "reason": "Only typical forward curves are published; the only maximum is 0.75 V at 3 A."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "PSPICE _p_ss36 vs datasheet at 25 °C: VF(1 A) 0.471 vs 0.445 V, VF(3 A) 0.545 vs 0.539 V; at 150 °C VF(3 A) 0.304 vs 0.422 V; Cj 560 pF at 4 V vs the 274 pF curve (about 2×): use the Thomatronik model for switching capacitance.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE (Thomatronik ss36) vs datasheet at 25 °C: VF(1 A) model 0.428 V vs curve 0.445 V; VF(3 A) 0.540 vs 0.539 V; VF(10 A) 0.792 vs 0.733 V. At 150 °C: VF(1 A) 0.274 vs 0.300 V, VF(3 A) 0.380 vs 0.422 V. Cj model 273.6 vs 273.6 pF at 4 V, 177.7 vs 180.3 pF at 10 V, 86.5 vs 86.2 pF at 40 V.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "Fig. 3/4/5 show SS32–SS34 as solid and SS35/SS36 as dashed curves; this record uses only the dashed curves. SS35 and SS36 share them, so the Fig. 4 percent axis was converted with the SS36 rating (60 V).",
-  "SPICE (Thomatronik ss36) vs datasheet at 25 °C: VF(1 A) model 0.428 V vs curve 0.445 V; VF(3 A) 0.540 vs 0.539 V; VF(10 A) 0.792 vs 0.733 V. At 150 °C: VF(1 A) 0.274 vs 0.300 V, VF(3 A) 0.380 vs 0.422 V. Cj model 273.6 vs 273.6 pF at 4 V, 177.7 vs 180.3 pF at 10 V, 86.5 vs 86.2 pF at 40 V.",
-  "PSPICE _p_ss36 vs datasheet at 25 °C: VF(1 A) 0.471 vs 0.445 V, VF(3 A) 0.545 vs 0.539 V; at 150 °C VF(3 A) 0.304 vs 0.422 V; Cj 560 pF at 4 V vs the 274 pF curve (about 2×): use the Thomatronik model for switching capacitance.",
   "Neither SPICE model has a leakage path beyond the diode saturation current; Fig. 4 typical leakage at 57 V: 4.0 uA (25 °C), 200 uA (75 °C), 4.4 mA (125 °C), 18.0 mA (150 °C). The guaranteed hot limit is 10 mA at 60 V, 100 °C.",
   "The SS35/SS36 dashed IR curves sit far below the SS32–SS34 solid curves (25 °C: about 4 uA at 95 % of 60 V vs 37 uA at 100 % of 40 V for SS34).",
   "Fig. 1 derating (shared): 3.0 A flat to TL ≈ 119 °C, linear to 0 A at 150 °C (from the SS34-E3_57T record reading of the same figure).",

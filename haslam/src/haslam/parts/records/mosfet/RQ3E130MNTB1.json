@@ -743,13 +743,20 @@
    "reason": "p.4 Fig. 2 SOA (DC and PW = 100 µs–10 ms lines) not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Gate charge (Fig. 18): plateau 3.14 V from 2.73 to 5.24 nC (Qgs 2.73, Qgd 2.51 vs table 2.8/2.4); the last segment reaches 4.5 V at about 6.85 nC (table Qg 6.6 nC at 4.5 V) and ends at 13.4 nC, 10 V (table 14 nC).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Lifecycle: every data-sheet page carries a \"Not Recommended for New Designs\" watermark (Rev.A, 2013.02). JLC still stocks it (2991 pcs, 2026-12-18). Prefer a current part for new designs.",
   "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values carry *_10V_* names. Qgs/Qgd are listed under the 4.5 V condition row.",
   "Temperature coefficients (p.2 table, ID = 1 mA, referenced to 25 °C): V(BR)DSS +35.6 mV/°C typ; VGS(th) -4.3 mV/°C typ.",
   "Capacitance check: Fig. 16 at 15 V reads Ciss 807, Coss 274, Crss 76.6 pF against the table 840/360/90 pF (Coss 24 % low, Crss 15 % low, Ciss 4 % low). JLC lists the table values. Qoss from the figure is therefore a lower estimate; scaling by 360/274 gives about 8.8 nC at 15 V.",
   "Rds(on) vs Tj (Fig. 14, 10 V): 6.20 mΩ at 25 °C (table 5.8 typ), ratio to 25 °C 1.375 at 100 °C and 1.499 at 125 °C (8.53 and 9.30 mΩ).",
-  "Gate charge (Fig. 18): plateau 3.14 V from 2.73 to 5.24 nC (Qgs 2.73, Qgd 2.51 vs table 2.8/2.4); the last segment reaches 4.5 V at about 6.85 nC (table Qg 6.6 nC at 4.5 V) and ends at 13.4 nC, 10 V (table 14 nC).",
   "Body diode (Fig. 19): Ta = 25 °C 0.692 V at 1 A and 0.801 V at 13 A; Ta = 125 °C 0.516 V at 1 A and 0.718 V at 13 A. Points below 0.1 A are omitted because the extraction axis clamped there.",
   "The text layer of the PDF loses the µ glyph (IDSS/IGSS read \"mA\", Qrr \"mC\", di/dt \"A/ms\"); the rendered page shows µA, µA, µC and A/µs. Values above use the rendered units, with the Qrr unit taken as nC (see params.qrr_nC.note).",
   "Diagrams not digitized: PD and ID derating (Figs 1, 11), SOA (Fig. 2), r(t) (Fig. 3), single-pulse power (Fig. 4), output/transfer characteristics (Figs 5, 6, 8), breakdown voltage and threshold vs Tj (Figs 7, 9), gfs (Fig. 10), Rds vs VGS/ID (Figs 12, 13, 15), switching times (Fig. 17)."

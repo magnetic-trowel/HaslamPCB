@@ -630,11 +630,18 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 412 mV, curve 415 mV; largest gap from 2 % to 200 % of that current -31 mV at 1.894 A. VF at 100 C, 1 A: model 475 mV, curve 372 mV; largest gap from 2 % to 200 % of that current +145 mV at 0.0201 A. CJ up to -10% off the curve (at 1.725 V); junction charge 2.16 nC against 2.16 nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "The forward figure draws the 25 C and 100 C curves on top of each other between about 1.5 and 5 A; both are recorded to 5 A.",
   "Forward curves: the three parts share one forward figure, while their limits differ; the vf rows are this part's own.",
   "The model misses the forward curve by +145 mV at 100 C: use vf_vs_if_100C at that temperature, not the model.",
-  "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 412 mV, curve 415 mV; largest gap from 2 % to 200 % of that current -31 mV at 1.894 A. VF at 100 C, 1 A: model 475 mV, curve 372 mV; largest gap from 2 % to 200 % of that current +145 mV at 0.0201 A. CJ up to -10% off the curve (at 1.725 V); junction charge 2.16 nC against 2.16 nC.",
   "The model leaks 29 uA at 19.98 V, 25 C against 301.4 uA on the curve: take leakage from ir_vs_vr, not from the model.",
   "Do not run the card unchanged in ngspice 41: it limits VJ 8.0542 V to 2 V. The *_model curves here use the PSpice equations."
  ]

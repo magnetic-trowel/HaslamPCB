@@ -392,7 +392,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 5. On−Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -455,7 +455,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 25 V reads 678 against 675 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -539,7 +539,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 25 V reads 70.2 against 68 typ in the table"
   },
   "crss_vs_vds": {
@@ -607,7 +607,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 25 V reads 44.9 against 47 typ in the table"
   },
   "gate_charge": {
@@ -635,7 +635,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8. Gate−To−Source Voltage vs. Total Charge\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 4.5 V reads 7.93 against 7.6 typ in the table"
   },
   "rds_on_vs_vgs_model_25C": {
@@ -1576,6 +1576,26 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 2.71 (VDS 25 V, VGS 0 V; not tabulated; integral of the Coss curve (p. 4) from 0 to 25 V; the curve starts at 0.17 V and is held constant below), the maker's model typ 2.52 (VDS 0 to 25 V, VGS 0 V, integral of the simulated Coss)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rds_on_mohm: the data sheet gives typ 33/max 50 (VGS 4.5 V, ID 10 A, TJ 25 C; p. 2 electrical characteristics), the maker's model typ 32.3 (VGS 4.5 V, ID 10 A, 25 C)."
   }
  ],
  "notes": [

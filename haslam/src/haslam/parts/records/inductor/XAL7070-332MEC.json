@@ -893,8 +893,15 @@
    "reason": "Not published in Doc 856."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 31.10 MHz (table 32 MHz); model R2 8.56 mOhm equals the table typical DCR; model inductance at 1 MHz 3.093 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 31.10 MHz (table 32 MHz); model R2 8.56 mOhm equals the table typical DCR; model inductance at 1 MHz 3.093 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The \"Typical L vs Frequency\" figure (Doc 856-1) has no 3.3 or 5.6 µH curve (12 of the 20 XAL7070 values are drawn).",
   "JLC stock 2439 on 2026-12-18, the largest of the XAL7070 values listed.",
   "XAL7070-153MEC.json (an earlier record of this series) fits its loss_model with the current-driven harmonic method; these records fit the voltage-driven sum and give the current-driven result in their loss_model note and curves for comparison.",

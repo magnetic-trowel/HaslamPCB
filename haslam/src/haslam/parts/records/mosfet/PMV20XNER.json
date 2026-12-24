@@ -930,10 +930,24 @@
    "reason": "p.3 Fig. 3 SOA not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Checks: Fig. 11 a(150 °C) = 1.643, × 19 mΩ = 31.2 mΩ vs Table 7 31 mΩ typ at 150 °C; Fig. 14 vertices give Qgs 1.22, Qgd 2.06 and QG 12.36 nC at 4.5 V (table 1.2/2.1/12.4); Fig. 16 reads 0.720 V at 1.2 A (table 0.7 typ).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "qoss_nC"
+   ],
+   "says": "Table/figure disagreement: Fig. 13 at 15 V reads Ciss 1145, Coss 93.4, Crss 74.9 pF against Table 7 1150/110/85 pF; Coss and Crss in the figure are 12–15 % below the table. qoss_nC (2.21 nC) integrates the figure and may be low by the same factor (about 2.6 nC if scaled to the table Coss).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive: rated at 4.5, 2.5 and 1.8 V; VGS max is only ±12 V, so it cannot be driven from a 12 V rail. Primary values are at 4.5 V.",
-  "Table/figure disagreement: Fig. 13 at 15 V reads Ciss 1145, Coss 93.4, Crss 74.9 pF against Table 7 1150/110/85 pF; Coss and Crss in the figure are 12–15 % below the table. qoss_nC (2.21 nC) integrates the figure and may be low by the same factor (about 2.6 nC if scaled to the table Coss).",
-  "Checks: Fig. 11 a(150 °C) = 1.643, × 19 mΩ = 31.2 mΩ vs Table 7 31 mΩ typ at 150 °C; Fig. 14 vertices give Qgs 1.22, Qgd 2.06 and QG 12.36 nC at 4.5 V (table 1.2/2.1/12.4); Fig. 16 reads 0.720 V at 1.2 A (table 0.7 typ).",
   "Rds(on) ratio to 25 °C (Fig. 11): 0.698 at -55 °C, 1.382 at 100 °C, 1.514 at 125 °C, 1.643 at 150 °C.",
   "The gate plateau (1.11 V) is very low: at turn-off the gate must be pulled well below 1 V to hold the switch off against dv/dt (threshold 0.4 V min at 25 °C, about 0.11 V min at 125 °C by Fig. 12).",
   "Thermal: 1.2 W / 88 K/W apply to a 6 cm² drain pad; on the standard footprint Rth(j-a) is 208 K/W (0.51 W). theta_jc_K_W holds Rth(j-sp).",

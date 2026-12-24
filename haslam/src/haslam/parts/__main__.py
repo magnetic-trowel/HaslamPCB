@@ -19,8 +19,19 @@ def find(name):
     return full,hit and hit[0]
 
 
+def describe(name):
+    """What the board physics takes for a board text `name`, one line a fact, and every ambiguity of the records behind it."""
+    from haslam.excite.beliefs import lookup
+    out = [f'  {k} = {typ:g}'+(f' ({lo:g} to {hi:g})' if lo<hi else '')+f'   {src}' for k,(typ,lo,hi,src) in lookup(name).items()]
+    full,one = find(name)
+    for p in [*full,*([one] if one else [])]:
+        out += [f"  {p.stem} AMBIGUOUS ({a['kind']}): {a['says']} Used: {a['used']}" for a in library.load(p).get('ambiguities',[])]
+    return out
+
+
 def compare():
-    """Rows (board record, full record, fact, board value, full value) where the ranges of the two do not touch within 1 %."""
+    """Rows (board record, full record, fact, board value, full value) where the ranges of the two do not touch within 1 % and no
+    ambiguity of the board record says why."""
     recs = board.records()
     rows = []
     for path in sorted(library.ROOT.glob('*/*.json')):
@@ -31,7 +42,10 @@ def compare():
             other = library.load(path)
             if other['class']!=b['class']:
                 continue
+            said = {k for a in b.get('ambiguities',[]) for k in a['keys']}
             for k,p in b['params'].items():
+                if k in said:
+                    continue
                 q = other['params'].get(k)
                 if q is None:
                     continue
@@ -49,12 +63,15 @@ def main(argv):
         full,one = find(argv[1])
         for p in full:
             print('full ',p)
-        print('board',one or 'none: the board physics uses its priors for this part')
+        print('board',one or 'none')
+        rows = describe(argv[1])
+        print('the board physics uses:' if rows else 'the board physics uses its priors for this part',*rows,sep='\n')
         return 0 if full or one else 1
     if what=='compare':
-        for r in compare():
+        rows = compare()
+        for r in rows:
             print(*r)
-        return 0
+        return 1 if rows else 0
     if what!='check':
         print(__doc__)
         return 2

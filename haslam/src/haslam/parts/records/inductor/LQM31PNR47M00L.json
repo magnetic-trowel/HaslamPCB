@@ -1264,6 +1264,17 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives min 110 (lower bound: |Z| still rises at the last point of the served data, no DC bias; |Z| curve, last point), the maker's model typ 32.06 (|Z| maximum of the netlist)."
+  }
+ ],
  "notes": [
   "The netlist misses the measured |Z| by +6020 % below half the resonance; prefer the measured curves.",
   "SimSurfing curves are typical vendor measurements, not limits."

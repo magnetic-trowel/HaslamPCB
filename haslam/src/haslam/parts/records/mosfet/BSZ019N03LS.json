@@ -1357,6 +1357,26 @@
    "reason": "p.6 Diagram 3 (SOA) and p.9 Diagram 13 (avalanche) not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "body_diode_vf_V",
+    "body_diode_vf_model_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "body_diode_vf_V: the data sheet gives typ 0.8/max 1 (VGS = 0 V, IF = 20 A, Tj = 25 °C; p.5 Table 7, VSD), the maker's model typ 0.789 (IF = 20 A, 25 °C (table VSD 0.8 typ))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 25/max 33 (VDD = 15 V, VGS = 0 V; p.4 Table 6, Qoss (defined by design)), the maker's model typ 24.36 (computed from the PSpice core S5_30_g_var element values (act = 3.612), VGS = 0 V, 25 °C)."
+  }
+ ],
  "notes": [
   "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values have *_10V_* names.",
   "Qoss check: Table 6 25 nC typ (33 max); integrating Diagram 11 Coss from 0 to 15 V gives 25.1 nC; the PSpice core gives 24.4 nC.",

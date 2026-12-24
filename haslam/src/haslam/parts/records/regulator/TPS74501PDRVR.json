@@ -396,10 +396,6 @@
    "note": "TPS74501P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 0.5 A: data sheet 95.0 typ / 130.0 max mV, maker's model 350 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 50.0 dB, maker's model 60.1 dB."
- ],
  "package": {
   "name": "WSON-6 (DRV0006A)",
   "body_mm": [
@@ -483,5 +479,20 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "model_dropout_mV"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dropout_mV: the data sheet gives typ 95/max 130 (VOUT 3.3 V and above, output 5 % low; 102 typ, 140 max from 2.5 V; 140, 185 from 1.8 V; 180, 235 from 1.5 V; 285, 400 from 1.2 V; p. 5 electrical characteristics table), the maker's model typ 350 (constant, at any load current)."
+  }
+ ],
+ "notes": [
+  "Dropout at 0.5 A: data sheet 95.0 typ / 130.0 max mV, maker's model 350 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 50.0 dB, maker's model 60.1 dB."
  ]
 }

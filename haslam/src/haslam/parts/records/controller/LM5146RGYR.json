@@ -6759,23 +6759,6 @@
    "reason": "Controller: external MOSFETs."
   }
  ],
- "notes": [
-  "Control: voltage mode with line feedforward (ramp = VIN/15), external type III compensation COMP-FB; valley current limit by ILIM comparator, hiccup after 128 cycles of limiting (8192 off cycles); duty-cycle clamp tied to COMP; diode emulation (SYNCIN low) or FPWM.",
-  "current_limit_A is the 19 A design-example setpoint (externally programmed), not a device limit.",
-  "Model vs data sheet: model cites the LM5146-Q1 data sheet SNVSAI4; gate driver Ron 1.42/0.85 ohm (DS 1.5/0.9); PGOOD comparators 0.852 and 0.748 V (DS 108 % = 0.864 V and 92 % = 0.736 V); EN 1.2 V and 0.4 V match.",
-  "Two land-pattern drawings (RGY0020B, RGY0020G) with identical pad dimensions; the orderable addendum names only package RGY.",
-  "Layout (11.1): minimise the high-frequency power loop (CIN, Q1, Q2) and both gate-drive loops (HO/SW with CBST, LO/PGND with CVCC)."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C3188679",
-   "library": "extended",
-   "count": 1302,
-   "url": "https://jlcpcb.com/partdetail/C3188679",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "RGY0020B / RGY0020G (VQFN-20, 3.5 x 4.5 mm, 0.5 mm pitch, 1 mm max, wettable flanks)",
   "body_mm": [
@@ -6957,5 +6940,47 @@
   ],
   "src": "ds",
   "loc": "RGY0020B outline p. 55: body 3.4-3.6 x 4.4-4.6, 1.0 max, pitch 0.5, exposed pad 1.7 +/-0.1 x 2.7 +/-0.1, end pins 1/10/11/20 1.5 apart. Example Board Layout p. 56 (RGY0020G p. 59 identical): 20X (0.6) x 20X (0.25), 14X (0.5), side columns (3.3) apart and end pins (4.3) apart centre to centre, thermal pad (1.7) x (2.7) with optional vias; pin coordinates derived from these dimensions (end-pin x = +/-0.75 from the 1.5 outline spacing). Top view, x right, y down: pin 1 on the top edge left, pins 2-9 down the left side, 10-11 bottom, 12-19 up the right side; pins from Table 6-1 (pin 15 named EP there)."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: model cites the LM5146-Q1 data sheet SNVSAI4; gate driver Ron 1.42/0.85 ohm (DS 1.5/0.9); PGOOD comparators 0.852 and 0.748 V (DS 108 % = 0.864 V and 92 % = 0.736 V); EN 1.2 V and 0.4 V match.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "gate_pulldown_ohm",
+    "model_gate_pulldown_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_pulldown_ohm: the data sheet gives typ 0.9 (HO and LO low-state resistance, 100 mA; 7.5 Electrical Characteristics, RHO-DOWN, RLO-DOWN), the maker's model typ 0.85 (HO/LO pull-down switch Ron)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "gate_pullup_ohm",
+    "model_gate_pullup_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_pullup_ohm: the data sheet gives typ 1.5 (HO and LO high-state resistance, 100 mA; 7.5 Electrical Characteristics, RHO-UP, RLO-UP), the maker's model typ 1.42 (HO/LO pull-up switch Ron)."
+  }
+ ],
+ "notes": [
+  "Control: voltage mode with line feedforward (ramp = VIN/15), external type III compensation COMP-FB; valley current limit by ILIM comparator, hiccup after 128 cycles of limiting (8192 off cycles); duty-cycle clamp tied to COMP; diode emulation (SYNCIN low) or FPWM.",
+  "current_limit_A is the 19 A design-example setpoint (externally programmed), not a device limit.",
+  "Two land-pattern drawings (RGY0020B, RGY0020G) with identical pad dimensions; the orderable addendum names only package RGY.",
+  "Layout (11.1): minimise the high-frequency power loop (CIN, Q1, Q2) and both gate-drive loops (HO/SW with CBST, LO/PGND with CVCC)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C3188679",
+   "library": "extended",
+   "count": 1302,
+   "url": "https://jlcpcb.com/partdetail/C3188679",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

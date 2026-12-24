@@ -79,6 +79,32 @@
    "loc": "p. 5, Electrical Characteristics"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "quiescent_uA: this record holds typ 275 (AP62301 (PFM-less variant), VFB=0.85 V, VIN=12 V, TJ=25 C (AP62300/AP62300T: 155 uA)); the full record of AP62300TWU-7, AP62300Z6-7 holds typ 155 (AP62300/AP62300T, VFB = 0.85 V (non-switching)).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 70 (TSOT26 (Standard), FR-4 two-layer PCB, 2 oz Cu, minimum recommended pad layout (SOT563: 110)); the full record of AP62300Z6-7 holds typ 110 (SOT563 (Standard) on FR-4, two-layer board, 2 oz copper, minimum recommended pad layout (Note 6); TSOT26: 70 C/W).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jc_K_W"
+   ],
+   "says": "theta_jc_K_W: this record holds typ 12 (TSOT26 (Standard) (SOT563: 8)); the full record of AP62300Z6-7 holds typ 8 (SOT563 (Standard), same board; TSOT26: 12 C/W).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  }
+ ],
  "notes": [
   "AP62301 operates in PWM regardless of output load (AP62300 uses PFM at light load), hence its higher IQ. Efficiency only in graphs (Figure 3 for AP62301, page 2) and not read. The library PDF slug is ap62301-tsot (same file, sha256 identical to the older ap62301.pdf copy)."
  ]

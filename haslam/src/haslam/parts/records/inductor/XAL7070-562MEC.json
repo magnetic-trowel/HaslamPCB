@@ -837,8 +837,24 @@
    "reason": "Not published in Doc 856."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 23.48 MHz (table 21 MHz); model R2 13.7 mOhm is the table typical DCR 13.67 mOhm rounded to three significant figures (table max 15.03); model inductance at 1 MHz 5.299 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 21 (typical; Agilent/HP 4395A or equivalent; Doc 856-2 (p. 2) electrical table, row XAL7070-562ME_; note 4), the maker's model typ 23.48 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 23.48 MHz (table 21 MHz); model R2 13.7 mOhm is the table typical DCR 13.67 mOhm rounded to three significant figures (table max 15.03); model inductance at 1 MHz 5.299 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The \"Typical L vs Frequency\" figure (Doc 856-1) has no 3.3 or 5.6 µH curve (12 of the 20 XAL7070 values are drawn).",
   "JLC also lists C22379534 \"XAL7070-562MEB\" (packaging code B, less than full reel; stock 0 on 2026-12-18).",
   "XAL7070-153MEC.json (an earlier record of this series) fits its loss_model with the current-driven harmonic method; these records fit the voltage-driven sum and give the current-driven result in their loss_model note and curves for comparison.",

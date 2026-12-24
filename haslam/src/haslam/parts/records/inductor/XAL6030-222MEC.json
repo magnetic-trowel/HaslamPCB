@@ -973,8 +973,24 @@
    "reason": "Not published in Doc 887."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 31.99 MHz (table 30 MHz); model R2 12.7 mOhm equals the table typical DCR; model inductance at 1 MHz 2.181 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 30 (typical; Agilent/HP 4395A or equivalent; Doc 887-1 (p. 1) electrical table, row XAL6030-222ME_; note 4), the maker's model typ 31.99 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 31.99 MHz (table 30 MHz); model R2 12.7 mOhm equals the table typical DCR; model inductance at 1 MHz 2.181 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The vector curve begins at 0.001 A; the 0 A point is that start value.",
   "Package: bottom terminations 1.25 ±0.05 mm wide, 2.79 ±0.25 mm apart (inner edges), 5.0 mm long typ; recommended lands 1.43 × 5.50 mm on 4.04 mm centres (the XAL6060/XGL6060 land). Body max 6.56 (terminal axis) × 6.76 × 3.1 mm; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 grade 1 (+125 °C) icon; halogen free; \"High temperature\" banner; PCB washing tested to MIL-STD-202 Method 215. Packaging XAL6030: 400/7-inch reel, 1500/13-inch reel; 16 mm tape, 12 mm pocket pitch, 3.12 mm pocket depth. Core material composite. Only the 30 % drop Isat is tabulated (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only."

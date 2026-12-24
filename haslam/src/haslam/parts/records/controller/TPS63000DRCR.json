@@ -287,9 +287,6 @@
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
- "notes": [
-  "Model values are from the vendor model of the TPS63001 (3.3 V version), which shares the control circuit; the TPS63000 has no internal divider."
- ],
  "package": {
   "name": "VSON-10 (DRC0010J)",
   "body_mm": [
@@ -391,5 +388,28 @@
   ],
   "src": "ds",
   "loc": "p. 24 DRC0010J land pattern"
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (input and output high-side switches)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (both low-side switches)."
+  }
+ ],
+ "notes": [
+  "Model values are from the vendor model of the TPS63001 (3.3 V version), which shares the control circuit; the TPS63000 has no internal divider."
+ ]
 }

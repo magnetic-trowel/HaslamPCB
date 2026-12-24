@@ -410,7 +410,7 @@ def main(argv=None):
     folder = partlib.ROOT/'charger'
     folder.mkdir(exist_ok=True)
     for mpn in [m for f in F.values() for m in f['parts']] if a.mpn==['all'] else a.mpn:
-        (folder/partlib.filename(mpn)).write_text(json.dumps(record(mpn,a.cache),indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(folder/partlib.filename(mpn),record(mpn,a.cache))
 
 
 if __name__=='__main__':

@@ -295,9 +295,6 @@
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
- "notes": [
-  "The vendor model of the Y version enables at SHDN 2.5 V; the data sheet gives 1.25 V for both versions."
- ],
  "package": {
   "name": "SOT-23-THIN-6 (DDC0006A)",
   "body_mm": [
@@ -359,5 +356,19 @@
   ],
   "src": "ds",
   "loc": "p. 24 DDC0006A land pattern"
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "en_rising_V",
+    "model_en_rising_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "en_rising_V: the data sheet gives min 1.05/typ 1.25/max 1.38 (SHDN rising; p. 5 Specifications), the maker's model typ 2.5 (SHDN)."
+  }
+ ],
+ "notes": [
+  "The vendor model of the Y version enables at SHDN 2.5 V; the data sheet gives 1.25 V for both versions."
+ ]
 }

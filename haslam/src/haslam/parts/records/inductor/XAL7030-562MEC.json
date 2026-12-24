@@ -969,9 +969,30 @@
    "reason": "Not published in Doc 863."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 18.20 MHz (table 17 MHz); model R2 30.25 mOhm differs from the table DCR 28.1/32.32 mOhm; model inductance at 1 MHz 5.552 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 17 (typical; Agilent/HP 4395A or equivalent; Doc 863-1 (p. 1) electrical table, row XAL7030-562ME_; note 4), the maker's model typ 18.2 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 5.292 µH, -4.0 % from the L vs Frequency curve at 1 MHz (5.51 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 18.20 MHz (table 17 MHz); model R2 30.25 mOhm differs from the table DCR 28.1/32.32 mOhm; model inductance at 1 MHz 5.552 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts at 5.292 µH, -4.0 % from the L vs Frequency curve at 1 MHz (5.51 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 14.87 MHz, 12.69 µH, still rising, below the table SRF 17 MHz.",
   "Package: bottom terminations 1.60 ±0.10 mm wide (dashes -161 to -332) or 1.40 ±0.10 mm (-472 to -103), 3.12 ±0.25 mm apart (inner edges), 6.0 mm long typ; recommended lands 6.50 mm long, 1.78 mm (-161 to -332) or 1.58 mm (-472 to -103) wide, 2.94 mm gap between inner edges. Body 7.5 ±0.5 × 7.5 ±0.5 × 3.1 mm max. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 (+125 °C) icon; halogen free; \"High temperature\" banner; PCB washing tested to MIL-STD-202 Method 215. Packaging: 400/7-inch reel, 1500/13-inch reel (D, factory order only); 16 mm tape, 0.3 mm thick, 12 mm pocket spacing, 3.3 mm pocket depth; code B = less than full reel (being replaced by C). Designer's Kit C441. Core material composite. Only the 30 % drop Isat is tabulated (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only."

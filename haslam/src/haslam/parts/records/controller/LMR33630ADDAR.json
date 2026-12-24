@@ -2149,26 +2149,6 @@
    "note": "LMR33630A PSpice transient model (SNVMBF9A, LIB Final 1.10, 12MAR2018; TI as-is licence). Plain-text behavioural netlist: subckt LMR33630A_TRANS AGND BOOT EN FB PG PGND SW VCC VIN, PARAMS MODE FASTSS; supports buck and inverting buck-boost. Element values are in params model_*. Also listed: SNVMBF6 (encrypted), SNVMBH1/SNVMBH2 (B version), SNVMBG5 (C version). Not committed."
   }
  ],
- "notes": [
-  "Topology: synchronous; auto PFM/PWM. PFM bursts until the inductor reaches IPEAK-MIN with diode emulation (zero-current detector IZC); PWM at the fixed frequency at higher load (Figure 9-21 threshold).",
-  "Current limits: valley limit ILIMIT on the low side skips cycles (frequency drops); peak limit ISC on the high side reduces duty; both open-loop production tested and may differ in closed loop (EC note 4).",
-  "Package-dependent numbers (DDA here): RDS(on) 95/66 mohm typ (160/110 max), tON-MIN 75/108 ns, tOFF-MIN 50/85 ns; RNX VQFN differs (75/50 mohm, 68/80 ns, 52/70 ns).",
-  "Model vs data sheet: Ron 85/55 mohm (DS DDA 95/66, RNX 75/50), IPEAK-MIN 0.72 A (DS 0.69), ZCD 0 A (DS -0.106 A), EN 1.28 V/20 mV (DS 1.231 V/100 mV), VCC UVLO 2.8/2.6 V (DS text about 3.7/3 V), PG 93 %/107 % with 2 % hysteresis (DS 92-94 % and 105-107 %).",
-  "Power-good figures disagree with EC: Figure 8-1 labels VPG-LOW-UP 95 % and VPG-LOW-DN 93 %; EC typ 94 % and 92 %.",
-  "Table 9-2 typical components (fSW kHz / VOUT V / L uH / COUT / RFBT / RFBB): 400 / 3.3 / 6.8 / 4x22 uF / 100 k / 43.2 k; 400 / 5 / 8 / 4x22 uF / 100 k / 24.9 k; 400 / 12 / 15 / 4x22 uF / 100 k / 9.09 k; all with CIN 10 uF + 220 nF, CBOOT 100 nF, CVCC 1 uF, CFF open.",
-  "Thermal: RthetaJA 42.9 C/W is a JEDEC simulation for comparison only; Figure 9-3 gives 41.7 C/W at 6.5 cm2 falling to 24.5 C/W at 58 cm2 of copper per layer (4-layer). Thermal pad is AGND and must be soldered to the ground plane.",
-  "EN must not float; it can tie to VIN. PG needs a pull-up (VCC or VOUT via 100 kohm), keep its current below 5 mA; valid with EN low while VIN >= 2 V."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C841384",
-   "library": "extended",
-   "count": 7950,
-   "url": "https://jlcpcb.com/partdetail/C841384",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDA0008B / DDA0008J (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
@@ -2254,5 +2234,73 @@
   ],
   "src": "ds",
   "loc": "Both DDA drawings are in the data sheet without saying which orderable uses which: DDA0008J p. 54-55 (4221637/B 03/2016; exposed pad 2.0-2.6 x 2.5-3.1, mask opening (2.6) x (3.1)) and DDA0008B p. 57-58 (4214849/B 09/2025; exposed pad 2.11-2.71 x 2.8-3.4, opening (2.71) x (3.4)). Common: body 3.8-4.0 x 4.8-5.0, lead span 5.8-6.2, 1.7 max, 8X (1.55) x 8X (0.6) lands, 6X (1.27) pitch, rows (5.4) apart centre to centre, metal pad up to (2.95) x (4.9) (note 9), 0.2 mm vias on (1.3) pitch. Pad 9 above uses the larger DDA0008B opening. Pin 1 top left, y down; pins from Table 6-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: Ron 85/55 mohm (DS DDA 95/66, RNX 75/50), IPEAK-MIN 0.72 A (DS 0.69), ZCD 0 A (DS -0.106 A), EN 1.28 V/20 mV (DS 1.231 V/100 mV), VCC UVLO 2.8/2.6 V (DS text about 3.7/3 V), PG 93 %/107 % with 2 % hysteresis (DS 92-94 % and 105-107 %).",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "en_rising_V",
+    "model_en_rising_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "en_rising_V: the data sheet gives min 1.2/typ 1.231/max 1.26 (EN level that starts switching (rising); 7.5 Electrical Characteristics, VEN-H), the maker's model typ 1.28 (EN comparator 1.28 V with 20 mV hysteresis)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 95/max 160 (DDA package (RNX: 75 typ, 145 max); 7.5 Electrical Characteristics, RDS-ON-HS), the maker's model typ 85 (.PARAM rdshs (high-side VSWITCH Ron))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 66/max 110 (DDA package (RNX: 50 typ, 95 max); 7.5 Electrical Characteristics, RDS-ON-LS), the maker's model typ 55 (.PARAM rdsls (low-side VSWITCH Ron))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "zero_cross_A",
+    "model_zero_cross_A"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "zero_cross_A: the data sheet gives typ -0.106 (zero current detector threshold (diode emulation); 7.5 Electrical Characteristics, IZC), the maker's model typ 0 (.PARAM imaxneg = 0 (ZCD threshold imaxneg*rdsls))."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Power-good figures disagree with EC: Figure 8-1 labels VPG-LOW-UP 95 % and VPG-LOW-DN 93 %; EC typ 94 % and 92 %.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Topology: synchronous; auto PFM/PWM. PFM bursts until the inductor reaches IPEAK-MIN with diode emulation (zero-current detector IZC); PWM at the fixed frequency at higher load (Figure 9-21 threshold).",
+  "Current limits: valley limit ILIMIT on the low side skips cycles (frequency drops); peak limit ISC on the high side reduces duty; both open-loop production tested and may differ in closed loop (EC note 4).",
+  "Package-dependent numbers (DDA here): RDS(on) 95/66 mohm typ (160/110 max), tON-MIN 75/108 ns, tOFF-MIN 50/85 ns; RNX VQFN differs (75/50 mohm, 68/80 ns, 52/70 ns).",
+  "Table 9-2 typical components (fSW kHz / VOUT V / L uH / COUT / RFBT / RFBB): 400 / 3.3 / 6.8 / 4x22 uF / 100 k / 43.2 k; 400 / 5 / 8 / 4x22 uF / 100 k / 24.9 k; 400 / 12 / 15 / 4x22 uF / 100 k / 9.09 k; all with CIN 10 uF + 220 nF, CBOOT 100 nF, CVCC 1 uF, CFF open.",
+  "Thermal: RthetaJA 42.9 C/W is a JEDEC simulation for comparison only; Figure 9-3 gives 41.7 C/W at 6.5 cm2 falling to 24.5 C/W at 58 cm2 of copper per layer (4-layer). Thermal pad is AGND and must be soldered to the ground plane.",
+  "EN must not float; it can tie to VIN. PG needs a pull-up (VCC or VOUT via 100 kohm), keep its current below 5 mA; valid with EN low while VIN >= 2 V."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C841384",
+   "library": "extended",
+   "count": 7950,
+   "url": "https://jlcpcb.com/partdetail/C841384",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

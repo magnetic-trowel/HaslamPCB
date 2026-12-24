@@ -1363,8 +1363,15 @@
    "reason": "No reverse-recovery data published; the SPICE model gives TT = 1.44 ns only."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs datasheet at 25 °C: VF(1 A) model 0.346 V vs curve 0.364 V; VF(3 A) 0.428 vs 0.423 V; VF(10 A) 0.652 vs 0.556 V (model too high above 5 A). At 150 °C: VF(1 A) 0.183 vs 0.199 V, VF(3 A) 0.267 vs 0.298 V. Cj model 509 pF vs 522 pF at 4 V, 327 vs 330 pF at 10 V, 151 vs 154 pF at 40 V.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs datasheet at 25 °C: VF(1 A) model 0.346 V vs curve 0.364 V; VF(3 A) 0.428 vs 0.423 V; VF(10 A) 0.652 vs 0.556 V (model too high above 5 A). At 150 °C: VF(1 A) 0.183 vs 0.199 V, VF(3 A) 0.267 vs 0.298 V. Cj model 509 pF vs 522 pF at 4 V, 327 vs 330 pF at 10 V, 151 vs 154 pF at 40 V.",
   "The SPICE model has no leakage path except the diode reverse saturation current and no temperature coefficient on RS; it will understate hot leakage (Fig. 4 typical: 37 uA at 40 V, 25 °C; 20.7 mA at 125 °C; 70 mA at 150 °C).",
   "Fig. 1 derating knee: the 3.0 A line ends at TL ≈ 119 °C (read on the vector outline) and falls to 0 at 150 °C.",
   "IR at 100 °C max 20 mA (SS32–SS34) is the guaranteed hot leakage; Fig. 4 typical at 125 °C and 40 V is 20.7 mA, at 75 °C 1.15 mA.",

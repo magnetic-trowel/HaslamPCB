@@ -408,7 +408,7 @@ def main(argv=None):
             if not a.check and path.exists():
                 raise ValueError('record exists')
             rec = json.loads(json.dumps(record(mpn,cache)))    # tuples become lists, as in the file
-            bad = partlib.check(rec)+partlib.missing(rec)
+            bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)
             if bad:
                 raise ValueError('; '.join(map(str,bad)))
         except (ValueError,KeyError,urllib.error.URLError) as e:
@@ -421,7 +421,7 @@ def main(argv=None):
                 print(f'  {d:8.2%} {k}: record {o:g}, regenerated {n:g}')
             print('  loss model',old['loss_model']['coefficients'],rec['loss_model']['coefficients'])
         else:
-            path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+            partlib.write(path,rec)
             m = re.search(r'maximum error [\d.]+ %',rec.get('loss_model',{}).get('note',''))
             w = re.search(r'largest difference is \S+ %',str(rec['models']))
             print(f"{mpn}: {len(rec['params'])} params, {len(rec['curves'])} curves; loss fit {m and m[0]}; netlist {w and w[0]}; gaps {[g['key'] for g in rec['gaps'] if g['key'] not in ('stock','core_loss_large_signal')]}")

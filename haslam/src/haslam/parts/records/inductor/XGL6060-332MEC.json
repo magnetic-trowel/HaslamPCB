@@ -885,8 +885,15 @@
    "reason": "Not published in Doc 1621."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 23.76 MHz (table 24 MHz); model R2 6.5 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 3.302 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 23.76 MHz (table 24 MHz); model R2 6.5 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 3.302 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The vector curve begins at 0.011 A (inside the x uncertainty); the 0 A point is that start value.",
   "The \"Typical L vs Frequency\" figure (Doc 1621-1) has no 3.3 µH curve (12 of the 20 values are drawn).",
   "The PDF text layer splits this table row and the 4.7 µH row into separate lines; values read from the rendered table (page image) and consistent with the SPICE row (R2 6.50E-03 ohm = max DCR, k3 3.3).",

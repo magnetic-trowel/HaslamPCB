@@ -849,8 +849,24 @@
    "reason": "Not published in Doc 804."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 13.04 MHz (table 12 MHz); model R2 11.7 mOhm equals the table typical DCR; model inductance at 1 MHz 8.233 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 12 (typical; Agilent/HP 4395A or equivalent; Doc 804-1 (p. 1) electrical table, row XAL1010-822ME_; note 4), the maker's model typ 13.04 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 13.04 MHz (table 12 MHz); model R2 11.7 mOhm equals the table typical DCR; model inductance at 1 MHz 8.233 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The \"Typical L vs Frequency\" figure (Doc 804-4) has no 3.3, 5.6 or 8.2 µH curve (10 of the 13 XAL1010 values are drawn).",
   "Package: bottom terminations 2.20 ±0.10 mm wide, 4.45 ±0.25 mm apart (inner edges), 8.0 mm long typ; recommended lands 2.38 × 9.0 mm on 6.65 mm centres. Body 10.0 ±0.50 (terminal axis) × 11.3 ±0.50 × 10.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. Parts made before March 2014 may have a raised circular portion on top (8.74 mm typ across); the maximum height is the same. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 (+125 °C) icon; halogen free; \"High temperature\" banner; PCB washing tested to MIL-STD-202 Method 215. Packaging: 13-inch reel only (code D, 300 parts); 24 mm tape, 0.4 mm thick, 16 mm pocket spacing, 10.21 mm pocket depth; code B = less than full reel (being replaced by D). Core material composite. Only the 30 % drop Isat is tabulated (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only."

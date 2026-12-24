@@ -961,10 +961,22 @@
    "reason": "Not published in Doc 804."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 18.89 MHz (table 19 MHz); model R2 5.2 mOhm equals the table typical DCR; model inductance at 1 MHz 4.699 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 4.643 µH, +1.7 % from the L vs Frequency curve at 1 MHz (4.567 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 18.89 MHz (table 19 MHz); model R2 5.2 mOhm equals the table typical DCR; model inductance at 1 MHz 4.699 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The L vs Current vector curve begins at 0.004 A (inside the x uncertainty); the 0 A point is that start value.",
-  "Figure vs figure: the L vs Current curve starts at 4.643 µH, +1.7 % from the L vs Frequency curve at 1 MHz (4.567 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 15.68 MHz, 9.9 µH, still rising, below the table SRF 19 MHz.",
   "JLC also lists C7020196 \"XAL1010-472MEB\" (packaging code B; stock 0 on 2026-12-18).",
   "Package: bottom terminations 2.20 ±0.10 mm wide, 4.45 ±0.25 mm apart (inner edges), 8.0 mm long typ; recommended lands 2.38 × 9.0 mm on 6.65 mm centres. Body 10.0 ±0.50 (terminal axis) × 11.3 ±0.50 × 10.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. Parts made before March 2014 may have a raised circular portion on top (8.74 mm typ across); the maximum height is the same. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^XC9141",
- "library": "xc9141.pdf",
  "sources": [
   {
    "id": "ds",
@@ -36,10 +35,10 @@
    "loc": "p. 7, Electrical Characteristics"
   },
   "iout_max_A": {
-   "max": 0.8,
-   "cond": "input current 0.8 A; output current 500 mA at VOUT = 5.0 V, VBAT = 3.3 V and 350 mA at VOUT = 3.3 V, VBAT = 1.8 V (typ); current limit ILIM 1.30 A typ, 2.30 A max for VOUT(T) >= 3.0 V (Table 2, page 9)",
+   "cond": "VOUT = 5.0 V, VBAT = 3.3 V; 350 mA at VOUT = 3.3 V, VBAT = 1.8 V. The 0.8 A of the title is the input current",
    "src": "ds",
-   "loc": "p. 1, Features"
+   "loc": "p. 1, Features",
+   "typ": 0.5
   },
   "clock_kHz": {
    "min": 1020.0,

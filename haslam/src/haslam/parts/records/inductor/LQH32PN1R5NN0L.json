@@ -1353,9 +1353,27 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 132 (|Z| maximum, no DC bias; list column SRF(MHz) 132.1; |Z| curve maximum), the maker's model typ 141.6 (|Z| maximum of the netlist)."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The service's curves disagree on the zero-current inductance: 1.5849 µH in L against current, 1.397 µH at 1 MHz in L against frequency (nominal 1.5 µH). Scale inductance_vs_current to the value you simulate with.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "The inductance-change rating is against the nominal value (within ±30 % of 1.5 µH), not against the zero-current value of the part: a part at the low end of its tolerance has less room.",
-  "The service's curves disagree on the zero-current inductance: 1.5849 µH in L against current, 1.397 µH at 1 MHz in L against frequency (nominal 1.5 µH). Scale inductance_vs_current to the value you simulate with.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

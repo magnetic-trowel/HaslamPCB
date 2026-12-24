@@ -957,11 +957,28 @@
    "reason": "Not published in Doc 863."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 28.21 MHz (table 29 MHz); model R2 13.7 mOhm equals the table typical DCR; model inductance at 1 MHz 2.175 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 2.345 µH, +6.0 % from the L vs Frequency curve at 1 MHz (2.212 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs table: the L vs Current curve falls 30 % below its own 0 A value at 13.3 A, not at the tabulated Isat 18.0 A, where it is 40.1 % down (1.405 µH, 36.1 % below the 2.2 µH nominal); even relative to the nominal the 30 % point is at 15.2 A. The table and the figure disagree by more than the drawing uncertainty; the figure value is the conservative one.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 28.21 MHz (table 29 MHz); model R2 13.7 mOhm equals the table typical DCR; model inductance at 1 MHz 2.175 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs table: the L vs Current curve falls 30 % below its own 0 A value at 13.3 A, not at the tabulated Isat 18.0 A, where it is 40.1 % down (1.405 µH, 36.1 % below the 2.2 µH nominal); even relative to the nominal the 30 % point is at 15.2 A. The table and the figure disagree by more than the drawing uncertainty; the figure value is the conservative one.",
   "The L vs Current vector curve begins at 0.024 A (inside the x uncertainty); the 0 A point is that start value.",
-  "Figure vs figure: the L vs Current curve starts at 2.345 µH, +6.0 % from the L vs Frequency curve at 1 MHz (2.212 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 23.84 MHz, 5.01 µH, still rising, below the table SRF 29 MHz.",
   "JLC also lists C5350402 \"XAL7030-222ME\" (no packaging letter; stock 0 on 2026-12-18).",
   "Package: bottom terminations 1.60 ±0.10 mm wide (dashes -161 to -332) or 1.40 ±0.10 mm (-472 to -103), 3.12 ±0.25 mm apart (inner edges), 6.0 mm long typ; recommended lands 6.50 mm long, 1.78 mm (-161 to -332) or 1.58 mm (-472 to -103) wide, 2.94 mm gap between inner edges. Body 7.5 ±0.5 × 7.5 ±0.5 × 3.1 mm max. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

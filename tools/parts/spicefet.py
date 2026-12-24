@@ -264,7 +264,7 @@ def store(path,lib,name,pins='DGS'):
     record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
     if check(record,path):
         raise ValueError(check(record,path))
-    path.write_text(json.dumps(record,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+    partlib.write(path,record)
     print(record['mpn'],{k:v['typ'] for k,v in params.items()},notes)
 
 

@@ -1411,26 +1411,6 @@
    "reason": "No high-side (peak) limit: only the valley-detect low-side limit exists."
   }
  ],
- "notes": [
-  "Control: D-CAP2 adaptive on-time with Advanced Eco-mode (pulse skipping, diode emulation) at light load; frequency is pseudo-fixed at 650 kHz in CCM and varies with VIN, VOUT and load (Fig. 6-17, 6-18).",
-  "Current limit: valley detect on the low-side FET VDS, temperature compensated. Iocl 3.5/4.2/5.3 A is the DC output current at the limit (VOUT 1.05 V, 1.5 uH), not production tested. After consecutive OC cycles the threshold drops to a lower level (model 3.9 A valley with a fixed on-time). UVP at 65 % VFB after 14 us shuts down; restart after about 12 ms (EC lists tHiccupOff 7 ms relative to soft-start time).",
-  "RDS(on): typical only at 25 C (68/39 mohm); no temperature curve is published.",
-  "Reference: 0.758/0.765/0.772 V at 25 C only (1 % accuracy claim is at 25 C); Eco-mode threshold 772 mV typ (light-load output sits about 0.9 % high).",
-  "Maximum recommended duty 65 %, so VIN,min = VOUT/0.65 (8.3); VOUT max 7 V.",
-  "Table 8-4 (VOUT V / R2 kohm / R3 kohm / L min-typ-max uH / C5+C6+C7 uF): 1 / 3.09 / 10 / 1.0-1.5-4.7 / 20-68; 1.05 / 3.74; 1.2 / 5.76; 1.5 / 9.53 (all 1.0-1.5-4.7); 1.8 / 13.7; 2.5 / 22.6; 3.3 / 33.2 (1.5-2.2-4.7); 5 / 54.9; 6.5 / 75 (2.2-3.3-4.7). Reference design (Fig. 8-16): 2x10 uF + 0.1 uF in, 1.5 uH TDK CLF7045T-1R5N, 3x22 uF C3216X5R0J226M out.",
-  "Thermal: RthetaJA 87.9 C/W JEDEC; Fig. 6-16 derates 3 A above about 65 C ambient (VO <= 3.3 V), 61 C (5 V), 57 C (7 V).",
-  "Model: the unencrypted SLVMAE9 netlist reproduces EC RDS(on), tOFF(MIN), UVLO and soft start; its lossless frequency is 6.5 % above Fig. 6-18 at 1 A and 2.2 % below at 3 A (VO 1.05 V)."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C97253",
-   "library": "extended",
-   "count": 39267,
-   "url": "https://jlcpcb.com/partdetail/C97253",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDC0006A (SOT-23-THIN 6 pins, 1.1 mm max)",
   "body_mm": [
@@ -1492,5 +1472,36 @@
   ],
   "src": "ds",
   "loc": "body_mm = [x across rows, y along rows, height] nominal of the DDC0006A outline p. 33 (body 1.45-1.75 x 2.75-3.05, lead span 2.55-3.05, 1.1 max; drawing 4214841/E 08/2024). Lands from DDC0006A Example Board Layout p. 34: 6X (1.1) x 6X (0.6), 4X (0.95) pitch, rows (2.7) apart centre to centre; pin 1 top left, y down. Pins from Table 5-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "hiccup_off_ms",
+    "hiccup_off_model_ms"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "hiccup_off_ms: the data sheet gives typ 7 (relative to soft-start time; 6.5 Electrical Characteristics, tHiccupOff), the maker's model typ 11.95 (40 uA into 0.956 uF to 0.5 V)."
+  }
+ ],
+ "notes": [
+  "Control: D-CAP2 adaptive on-time with Advanced Eco-mode (pulse skipping, diode emulation) at light load; frequency is pseudo-fixed at 650 kHz in CCM and varies with VIN, VOUT and load (Fig. 6-17, 6-18).",
+  "Current limit: valley detect on the low-side FET VDS, temperature compensated. Iocl 3.5/4.2/5.3 A is the DC output current at the limit (VOUT 1.05 V, 1.5 uH), not production tested. After consecutive OC cycles the threshold drops to a lower level (model 3.9 A valley with a fixed on-time). UVP at 65 % VFB after 14 us shuts down; restart after about 12 ms (EC lists tHiccupOff 7 ms relative to soft-start time).",
+  "RDS(on): typical only at 25 C (68/39 mohm); no temperature curve is published.",
+  "Reference: 0.758/0.765/0.772 V at 25 C only (1 % accuracy claim is at 25 C); Eco-mode threshold 772 mV typ (light-load output sits about 0.9 % high).",
+  "Maximum recommended duty 65 %, so VIN,min = VOUT/0.65 (8.3); VOUT max 7 V.",
+  "Table 8-4 (VOUT V / R2 kohm / R3 kohm / L min-typ-max uH / C5+C6+C7 uF): 1 / 3.09 / 10 / 1.0-1.5-4.7 / 20-68; 1.05 / 3.74; 1.2 / 5.76; 1.5 / 9.53 (all 1.0-1.5-4.7); 1.8 / 13.7; 2.5 / 22.6; 3.3 / 33.2 (1.5-2.2-4.7); 5 / 54.9; 6.5 / 75 (2.2-3.3-4.7). Reference design (Fig. 8-16): 2x10 uF + 0.1 uF in, 1.5 uH TDK CLF7045T-1R5N, 3x22 uF C3216X5R0J226M out.",
+  "Thermal: RthetaJA 87.9 C/W JEDEC; Fig. 6-16 derates 3 A above about 65 C ambient (VO <= 3.3 V), 61 C (5 V), 57 C (7 V).",
+  "Model: the unencrypted SLVMAE9 netlist reproduces EC RDS(on), tOFF(MIN), UVLO and soft start; its lossless frequency is 6.5 % above Fig. 6-18 at 1 A and 2.2 % below at 3 A (VO 1.05 V)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C97253",
+   "library": "extended",
+   "count": 39267,
+   "url": "https://jlcpcb.com/partdetail/C97253",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

@@ -945,8 +945,15 @@
    "reason": "Not published in Doc 1621."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 9.07 MHz (table 9 MHz); model R2 46.9 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 22.257 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 9.07 MHz (table 9 MHz); model R2 46.9 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 22.257 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "Series pattern, XGL6060 panels recorded in this library (2.2, 3.3, 4.7, 6.8, 10, 15, 22 µH): the L vs Current curves start 4.1-9.5 % below the nominal (which the table states at 1 MHz) and cross the 10/20/30 % drop levels within -3.2 to +4.9 % of the table Isat currents. The table is the specification; the figures are typical curves. XGL6060-103MEC and -153MEC are the stage15.py magnets (catalog13.json); this value is not in catalog13.json.",
   "Package: bottom terminations 1.25 ±0.05 mm wide, 2.79 ±0.25 mm apart (inner edges), 5.0 mm long typ; recommended lands 1.43 × 5.50 mm on 4.04 mm centres (copper 5.47 × 5.50 mm). Body max 6.71 (terminal axis) × 6.91 × 6.1 mm; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 grade 1 (+125 °C) icon; halogen free; PCB washing tested to MIL-STD-202 Method 215. Packaging 250/7-inch reel, 750/13-inch reel; 16 mm tape, 12 mm pocket pitch, 6.23 mm pocket depth. Core material composite. Electrical specifications at 25 °C (note 8); Isat and Irms are 25 °C ratings, Irms reference only."

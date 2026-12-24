@@ -881,8 +881,15 @@
    "reason": "Not published in Doc 804."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 16.41 MHz (table 16 MHz); model R2 6.3 mOhm equals the table typical DCR; model inductance at 1 MHz 5.48 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 16.41 MHz (table 16 MHz); model R2 6.3 mOhm equals the table typical DCR; model inductance at 1 MHz 5.48 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The L vs Current vector curve begins at 0.002 A (inside the x uncertainty); the 0 A point is that start value.",
   "The \"Typical L vs Frequency\" figure (Doc 804-4) has no 3.3, 5.6 or 8.2 µH curve (10 of the 13 XAL1010 values are drawn).",
   "The SPICE row has k3 = 6.5 (not the 5.6 nominal); with k4 = 8.88E-02 and k5 = 1.00E-01 the model LVAR is 5.48 µH at 1 MHz, so the model inductance is near nominal; the row is used as printed.",

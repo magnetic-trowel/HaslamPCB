@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^SY8089",
- "library": "sy8089.pdf",
  "sources": [
   {
    "id": "ds",
@@ -14,6 +13,24 @@
    "revision": "not stated on the pages read; distributor (HQEW) copy of the datasheet, header does not name Silergy (SY8089 is Silergy's part number)",
    "retrieved": "2026-11-17",
    "sha256": "dd4e2ee7498f1ecdf24644f7b73cb54a4ad8516dacbf9f9b0a6aab4431484b3f"
+  },
+  {
+   "id": "a1",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ca32da5d5c125881791fee9f2de17c1.pdf?productCode=C479074",
+   "revision": "AN_SY8089A1 Rev. 0.0 \"Advanced Design Specification\" (Silergy, 10 pages, copyright 2018; PDF created 2018-08-27)",
+   "retrieved": "2026-12-18",
+   "sha256": "8587214d50cc945ae8bfa57439a47c50f9fb38f83f52eb1b8088e94c84e6d171",
+   "note": "LCSC mirror linked from the C479074 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2001171834_Silergy-Corp-SY8089A1AAC_C479074.pdf, sha256 a27d48e16f1040c71830779ceb5b567a60d0a65fe586fbef4e886e2100501855). Not fetched from www.silergy.com, whose product pages for the other SY8xxx parts in this batch returned \"Can not show this product info.\""
+  },
+  {
+   "id": "aa",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/400ca014d7a690f5be0127468f87fcc6.pdf?productCode=C78988",
+   "revision": "AN_SY8089/A Rev. 0.9A",
+   "retrieved": "2026-12-23",
+   "sha256": "be137413d9493bb799c498ccd012cea440803d5302202cebe6d7cdcc0f7b7c5d",
+   "note": "copy of the maker's sheet kept by LCSC under C78988"
   }
  ],
  "params": {
@@ -24,14 +41,16 @@
    "loc": "p. 2, Absolute Maximum Rating"
   },
   "theta_ja_K_W": {
-   "typ": 220,
-   "cond": "SOT23-5, as printed in the thermal performance row",
+   "min": 120.0,
+   "max": 220.0,
+   "cond": "SOT23-5: SY8089A1AAC 120 and SY8089AAAC 170, each on the maker's 2 oz board; plain SY8089 sheet 220",
    "src": "ds",
    "loc": "p. 2, Thermal Performance"
   },
   "theta_jc_K_W": {
-   "typ": 130,
-   "cond": "SOT23-5, as printed in the thermal performance row",
+   "min": 20.0,
+   "max": 130.0,
+   "cond": "SOT23-5: SY8089A1AAC 20 with pin 3 as the case; plain SY8089 sheet 130",
    "src": "ds",
    "loc": "p. 2, Thermal Performance"
   },
@@ -62,22 +81,23 @@
    "loc": "p. 4, Electrical Characteristics"
   },
   "clock_kHz": {
-   "min": 1200.0,
-   "typ": 1500.0,
+   "min": 1000.0,
    "max": 1800.0,
-   "cond": "IOUT = 2 A, VIN=5 V",
+   "cond": "SY8089AAAC 1.0 MHz typical at 0.5 A; SY8089A1AAC 1.5 MHz typical at 0.5 A; plain SY8089 sheet 1.2 / 1.5 / 1.8 MHz at 2 A",
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   },
   "switch_high_side_mohm": {
-   "typ": 150.0,
-   "cond": "PFET on-resistance, VIN=3.6 V (design/characterization value, note 5)",
+   "min": 110.0,
+   "max": 150.0,
+   "cond": "typical values: SY8089AAAC 110 (VIN 5 V), SY8089A1AAC 130 (VIN 5 V), plain SY8089 sheet 150 (VIN 3.6 V)",
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   },
   "switch_low_side_mohm": {
-   "typ": 130.0,
-   "cond": "NFET on-resistance, VIN=3.6 V (design/characterization value, note 5)",
+   "min": 80.0,
+   "max": 130.0,
+   "cond": "typical values: SY8089AAAC 80 (VIN 5 V), SY8089A1AAC 85 (VIN 5 V), plain SY8089 sheet 130 (VIN 3.6 V)",
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   },
@@ -88,7 +108,21 @@
    "loc": "p. 2, Absolute Maximum Rating"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "clock_kHz",
+    "switch_high_side_mohm",
+    "switch_low_side_mohm",
+    "theta_ja_K_W",
+    "theta_jc_K_W"
+   ],
+   "says": "SY8089, SY8089A1AAC and SY8089AAAC are three parts with different clock (1.5, 1.5 and 1.0 MHz), switch resistance and thermal data; boards mostly name only SY8089.",
+   "used": "the range over the three data sheets."
+  }
+ ],
  "notes": [
-  "Two SY8089 variants exist (e.g. SY8089A at other frequency/ratings per search listings); the file read here is the plain SY8089 document with 1.5 MHz, 2.5-6 V. Library copy is a distributor mirror, revision not stated."
+  "Three documents carry the name SY8089: a distributor copy of a plain SY8089 sheet (header without the maker), AN_SY8089A1 and AN_SY8089A. SY8089A1AAC and SY8089AAAC have full records."
  ]
 }

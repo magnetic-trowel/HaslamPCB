@@ -246,14 +246,14 @@ def main(argv=None):
             if path.exists():
                 raise ValueError('record exists')
             rec = json.loads(json.dumps((aota if mpn.startswith('AOTA') else fxl)(mpn,a.cache)))
-            bad = partlib.check(rec)+partlib.missing(rec)
+            bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)
             if bad:
                 raise ValueError('; '.join(bad))
         except (ValueError,KeyError,StopIteration) as e:
             failed += 1
             print(f'{mpn}: FAILED {type(e).__name__} {e}')
             continue
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
     return 1 if failed else 0
 
 

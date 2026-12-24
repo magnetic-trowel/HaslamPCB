@@ -123,12 +123,12 @@ def main(argv=None):
             failed += 1
             continue
         rec = json.loads(json.dumps(record(mpn,table[mpn],source)))
-        bad = partlib.check(rec)+partlib.missing(rec)
+        bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)
         if bad:
             print(mpn,'FAILED:','; '.join(bad))
             failed += 1
             continue
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(mpn,rec['summary'])
     return 1 if failed else 0
 

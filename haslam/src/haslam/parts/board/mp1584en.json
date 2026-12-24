@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^MP1584",
- "library": "mp1584en.pdf",
  "sources": [
   {
    "id": "ds",
@@ -60,19 +59,18 @@
    "src": "ds",
    "loc": "p. 3, Electrical Characteristics"
   },
-  "clock_kHz": {
-   "min": 100.0,
-   "typ": 900.0,
-   "max": 1500.0,
-   "cond": "typ at RFREQ = 100 kohm; programmable range 100 kHz to 1.5 MHz",
-   "src": "ds",
-   "loc": "p. 3, Electrical Characteristics / Features"
-  },
   "switch_high_side_mohm": {
    "typ": 150.0,
    "cond": "VBST - VSW = 5 V",
    "src": "ds",
    "loc": "p. 3, Electrical Characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1500,
+   "cond": "set by RFREQ",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics / Features"
   }
  },
  "notes": [

@@ -923,11 +923,18 @@
    "reason": "Not published in Doc 1621."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 11.06 MHz (table 11 MHz); model R2 31.1 mOhm equals the table maximum DCR, not the typical 28.2 mOhm (stage15.py uses the typical). Model sheet dated 01/13/21, datasheet 02/19/26. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "Reference-stage magnet of tools/research/converter/stage15.py (catalog13.json components XGL6060-153MEC). Table values (nominal_uH 15, dcr_mohm [28.2, 31.1], drop knots, land_mm [2.02, 1.43, 5.5], body_max_mm [6.71, 6.91], tolerance 0.2) agree with catalog13 and Doc 1621.",
   "catalog13 drop knots [[0,0],[2.9,0.1],[4.4,0.2],[5.8,0.3]] are the table Isat columns. Against the digitized curve (drop relative to its own 14.38 µH at 0 A) the knots overstate the drop below 2.5 A (1 A: 3.45 % vs 1.66 %; 2 A: 6.90 % vs 5.53 %) and agree within 0.9 points from 3 to 5.8 A. Because switch15.py applies the drop to nominal_uH 15, its L(I) is 2.4-4.4 % above the figure over 0-5.8 A (1 A: 14.48 vs 14.14 µH; 5 A: 11.36 vs 11.01 µH).",
   "Inductance level: both typical figures sit below the 15 µH nominal that the table states at 1 MHz: L vs Current starts at 14.38 µH and L vs Frequency reads 14.117 µH at 1 MHz; the SPICE model holds LVAR = 15 µH (k4 = 1E-06, no frequency dependence) and gives 15.115 µH at 1 MHz. All are inside the ±20 % tolerance; a model that needs the typical part should start from the figure value.",
-  "SPICE model vs table: model SRF 11.06 MHz (table 11 MHz); model R2 31.1 mOhm equals the table maximum DCR, not the typical 28.2 mOhm (stage15.py uses the typical). Model sheet dated 01/13/21, datasheet 02/19/26. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "stage15.py and spice15.py model this inductor as nominal L with the drop knots and the typical DCR only (spice15.py \"Rcoil ... dcr*t*factors\"): no AC-resistance or core loss term. At 400-600 kHz and 1 A pp ripple the vendor model adds 51-94 mW (loss_model), and ripple loss scales with dI^2.",
   "stage15.py limit = 30 % drop current (5.8 A, table) at 25 °C; Doc 1621 gives no temperature derating (gaps). Irms 5.7/7.8 A (20/40 °C rise) are reference only and depend on board copper, airflow and neighbours.",
   "Package: bottom terminations 1.25 ±0.05 mm wide, 2.79 ±0.25 mm apart (inner edges), 5.0 mm long typ; recommended lands 1.43 × 5.50 mm on 4.04 mm centres (copper 5.47 × 5.50 mm). Body max 6.71 (terminal axis) × 6.91 × 6.1 mm; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

@@ -329,10 +329,6 @@
    "note": "tps7a02_03.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 0.2 A: data sheet - typ / 310.0 max mV, maker's model 535 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 55.0 dB, maker's model 36.0 dB."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -404,5 +400,20 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "model_dropout_mV"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dropout_mV: the data sheet gives max 310 (output 5 % low, TJ -40 to 125 C; p. 6 electrical characteristics table), the maker's model typ 535 (constant, at any load current)."
+  }
+ ],
+ "notes": [
+  "Dropout at 0.2 A: data sheet - typ / 310.0 max mV, maker's model 535 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 55.0 dB, maker's model 36.0 dB."
  ]
 }

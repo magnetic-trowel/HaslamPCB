@@ -881,9 +881,30 @@
    "reason": "Not published in Doc 804."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 22.21 MHz (table 21 MHz); model R2 3.7 mOhm equals the table typical DCR; model inductance at 1 MHz 3.07 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 21 (typical; Agilent/HP 4395A or equivalent; Doc 804-1 (p. 1) electrical table, row XAL1010-332ME_; note 4), the maker's model typ 22.21 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs table: the L vs Current curve falls 30 % below its 0 A value at 23.1 A, not at the tabulated Isat 27.4 A, where it is 36.3 % down; the figure value is the conservative one.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 22.21 MHz (table 21 MHz); model R2 3.7 mOhm equals the table typical DCR; model inductance at 1 MHz 3.07 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs table: the L vs Current curve falls 30 % below its 0 A value at 23.1 A, not at the tabulated Isat 27.4 A, where it is 36.3 % down; the figure value is the conservative one.",
   "The L vs Current vector curve begins at 0.002 A (inside the x uncertainty); the 0 A point is that start value.",
   "The \"Typical L vs Frequency\" figure (Doc 804-4) has no 3.3, 5.6 or 8.2 µH curve (10 of the 13 XAL1010 values are drawn).",
   "JLC also lists C2940331 \"XAL1010-332ME\", C43239891 \"XAL1010-332MEB\" and C47148138 \"XAL1010-332MEC\" (stock 0 on 2026-12-18; Doc 804 lists no C packaging code for XAL1010).",

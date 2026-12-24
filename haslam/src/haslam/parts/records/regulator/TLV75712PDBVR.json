@@ -375,10 +375,6 @@
    "note": "TLV75712P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 1 A: data sheet 1000.0 typ / 1100.0 max mV, maker's model 460 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 50.9 dB."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -446,5 +442,20 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dropout_mV",
+    "model_dropout_mV"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dropout_mV: the data sheet gives typ 1000/max 1100 (typ 25 C, max -40 to 125 C, output voltage band of the table; p. 6 electrical characteristics table), the maker's model typ 460 (at every load current; the table has the one point 0.3 A)."
+  }
+ ],
+ "notes": [
+  "Dropout at 1 A: data sheet 1000.0 typ / 1100.0 max mV, maker's model 460 mV. The data sheet is used.",
+  "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 50.9 dB."
  ]
 }

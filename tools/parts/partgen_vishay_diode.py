@@ -428,10 +428,10 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         rec = record(mpn,a.cache)
         path = a.out/partlib.filename(mpn)
-        problems = partlib.check(rec,path)
+        problems = partlib.check(partlib.annotate(rec),path)
         if problems:
             raise SystemExit(f'{mpn}: {problems}')
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(rec['summary'])
         for n in rec['notes']:
             print('   -',n)

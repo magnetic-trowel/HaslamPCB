@@ -1233,10 +1233,17 @@
    "reason": "No onsemi SPICE model link retrieved (onsemi model search page is rendered dynamically)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure 3 (RDS(on) vs VGS at 30 A) reads 5.23 mΩ at 4.5 V and 3.76 mΩ at 9.9 V, about 7–10 % above the table typicals (4.9 and 3.4 mΩ) and Figure 4 (4.9 and 3.4 mΩ at 30 A); the figures disagree with each other, not a digitizing error (the 4.0 mΩ gridline sits just above the 10 V end of the Figure 3 curve).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive context: the LM27402 drives the gates from its 4.5 V VDD sub-regulator, so rds_on_mohm and the qg/qgs/qgd values are at VGS = 4.5 V; 10 V values have *_10V_* names.",
   "Compared with the CSD17577Q3AT assumptions in tools/research/buck/real8c.py (rds 5.3 mΩ, Qg 13 nC, Qgd 2.8 nC, plateau 2.5 V, Rg 1.4 Ω, Coss 208 pF and Qoss 6 nC at 15 V, Rds tempco 1.19/1.43/1.55 at 75/125/150 °C): this part has Rds 4.9 mΩ typ at 4.5 V, Qg 11.6 nC, Qgd 4.0 nC, plateau 3.1 V, Rg 1.0 Ω, Coss 841 pF (table) / 829 pF (Figure 7) at 15 V, Qoss about 18 nC from the Coss curve, Qrr 22 nC typ (at 100 A/us), and Rds ratios 1.235/1.495/1.620 at 75/125/148 °C (Figure 5).",
-  "Figure 3 (RDS(on) vs VGS at 30 A) reads 5.23 mΩ at 4.5 V and 3.76 mΩ at 9.9 V, about 7–10 % above the table typicals (4.9 and 3.4 mΩ) and Figure 4 (4.9 and 3.4 mΩ at 30 A); the figures disagree with each other, not a digitizing error (the 4.0 mΩ gridline sits just above the 10 V end of the Figure 3 curve).",
   "Figure 10 reads 0.657 V at 10 A, 125 °C vs the 0.63 V typical in the diode table.",
   "Temperature coefficients printed in the table: V(BR)DSS +14.4 mV/°C; VGS(TH) -3.8 mV/°C (row \"Negative Threshold Temperature Coefficient\", value printed as 3.8). The schema has no mV-per-°C unit token, so they are kept here.",
   "Ciss max 3366 pF and Coss max 1682 pF are printed as exactly twice the typical values.",

@@ -478,10 +478,17 @@
    "reason": "The VOUT 18 V efficiency and regulation plots (p. 4) are raster/partial vectors and were not digitized; they show about 90.5 % (5 V in), 93-95 % (12 V) and 96 % (16 V) over 50-500 mA (visual reading)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Thermal: thetaJA 250 C/W and thetaJC 130 C/W (board not stated). PD 0.6 W is inconsistent with (160 - 25)/250 = 0.54 W. At 250 C/W, 0.3 W of IC loss already gives a 75 K rise; the IC loss at 2 A switch current RMS is about 0.32 W at 80 mohm, 0.6 W at 150 mohm.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Topology: asynchronous boost; the internal switch is the low-side N-MOSFET (SW = drain), the rectifier is an external Schottky (VR > VOUT, RMS current sqrt(IOUT*IPEAK)). Conduction loss: switch I^2 x RDS(ON) (80 typ, 150 max mohm at 25 C) plus diode VF x IOUT.",
   "Current limit: a single typical 4 A (VIN 5 V, 50 % duty), peak switch current; no minimum. The title \"2A\" is not defined in the datasheet (it is neither the switch limit nor an output rating).",
-  "Thermal: thetaJA 250 C/W and thetaJC 130 C/W (board not stated). PD 0.6 W is inconsistent with (160 - 25)/250 = 0.54 W. At 250 C/W, 0.3 W of IC loss already gives a 75 K rise; the IC loss at 2 A switch current RMS is about 0.32 W at 80 mohm, 0.6 W at 150 mohm.",
   "Frequency: the only frequency number is 1.2 MHz typ, but the vendor curves show 1.0 MHz at 3 V in and about 1.2 MHz above 7 V in; use the curves for ripple and loss calculations.",
   "Efficiency: vendor curves have three data points each (50, 500, 1000 mA) at VOUT 5 V; the 18 V plots show 90-96 % at 50-500 mA.",
   "Consistency: Figure 1 divider (110 k/15 k) gives exactly 5.000 V with VREF 0.6 V. Features say output \"up to 28 V\" while SW abs max is 30 V and VIN/EN abs max 26 V.",

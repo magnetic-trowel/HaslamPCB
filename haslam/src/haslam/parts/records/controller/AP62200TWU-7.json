@@ -1243,11 +1243,18 @@
    "reason": "Not published."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "EN absolute maximum is 8 V: do not tie EN to an input above 8 V; leave it floating (1.5 uA pull-up) or use a divider. The enable-delay Eq. 3 (0.278 nF/ms) disagrees with the 1.5 uA pull-up and 1.2 V threshold.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current limit is a valley limit on the LS switch (2.0/2.4/2.8 A); peak inductor current = valley + dIL. VLIMIT tempco +0.4 %/C tracks RDS(ON). Hiccup after 2.5 ms at the limit or VFB < 495 mV; restart after 20 ms.",
   "COT control: frequency is pseudo-fixed near 750 kHz (VOUT 5 V CCM); tON = VOUT/(VIN*fSW). At 18 V input the 90 ns tON_MIN corresponds to VOUT 1.215 V at 750 kHz (computed), so 1.2 V from 18 V is at the limit; tOFF_MIN 220 ns limits D_max to about 83.5 % (computed).",
   "Reference: AP62200T 0.763 V (+/-1 % at 25 C; 0.747-0.778 V over TJ -40 to 125 C); AP62200/AP62201 0.8 V.",
-  "EN absolute maximum is 8 V: do not tie EN to an input above 8 V; leave it floating (1.5 uA pull-up) or use a divider. The enable-delay Eq. 3 (0.278 nF/ms) disagrees with the 1.5 uA pull-up and 1.2 V threshold.",
   "RDS(ON): EC 90/65 mohm; Figure 5 reads 93.6/65.8 mohm at 25 C and x1.34 (both switches) from 25 to 125 C.",
   "Thermal: theta_JA 70 C/W (TSOT26) and 110 C/W (SOT563) on a two-layer 2 oz board with minimum pads. Thermal shutdown 160 C, restart 140 C. Figure 41 (TSOT26) derates 2 A from about 86 C to 0 A at 123 C.",
   "Same family, pages and equations as the 3 A AP62300T (DS41958); the AP62200T has higher RDS(ON) (90/65 vs 75/45 mohm), a 2.0-2.8 A valley limit and 135 uA IQ.",

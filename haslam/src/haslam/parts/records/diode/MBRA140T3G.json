@@ -982,8 +982,15 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 470 mV, curve 449 mV; largest gap from 2 % to 200 % of that current +46 mV at 1.655 A. VF at 125 C, 1 A: model 370 mV, curve 376 mV; largest gap from 2 % to 200 % of that current -47 mV at 1.956 A. CJ up to +12% off the curve (at 0.1793 V); junction charge 1.49 nC against 1.49 nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 470 mV, curve 449 mV; largest gap from 2 % to 200 % of that current +46 mV at 1.655 A. VF at 125 C, 1 A: model 370 mV, curve 376 mV; largest gap from 2 % to 200 % of that current -47 mV at 1.956 A. CJ up to +12% off the curve (at 0.1793 V); junction charge 1.49 nC against 1.49 nC.",
   "The model leaks 0.35 uA at 39.93 V, 25 C against 42.21 uA on the curve: take leakage from ir_vs_vr, not from the model."
  ]
 }

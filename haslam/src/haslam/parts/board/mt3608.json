@@ -4,14 +4,13 @@
  "manufacturer": "Aerosemi Technology",
  "class": "controller",
  "status": "board record",
- "match": "(?i)^MT3608\\b",
- "library": "mt3608.pdf",
+ "match": "(?i)MT3608(?!L)",
  "sources": [
   {
    "id": "ds",
    "kind": "datasheet",
    "url": "https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf",
-   "revision": "not stated",
+   "revision": "MT3608/V1.0",
    "retrieved": "2026-11-17",
    "sha256": "fe848b6e4af5cf5a8245b98a14d677f923e47799b47fb83e0d1d02dc817ddede"
   }
@@ -49,21 +48,27 @@
    "src": "ds",
    "loc": "p. 3, Electrical Characteristics"
   },
-  "switch_low_side_mohm": {
-   "typ": 80.0,
-   "max": 150.0,
-   "cond": "SW On Resistance (single integrated power MOSFET, 'integrated 80 mOhm power MOSFET'); guaranteed by design",
-   "src": "ds",
-   "loc": "p. 3, Electrical Characteristics"
-  },
   "sw_abs_max_V": {
    "max": 30,
    "cond": "SW voltage absolute maximum",
    "src": "ds",
    "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "switch_mohm": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "the one power MOSFET, SW to GND, VIN = VEN = 5 V; the maximum is guaranteed by design",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "typ": 4.0,
+   "cond": "SW current limit, VIN = 5 V, duty 50 %, guaranteed by design; a switch current, not an output current",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
   }
  },
  "notes": [
-  "Boost converter: SW current limit 4 A typ (VIN = 5 V, duty 50%, guaranteed by design). Thermal resistances are not stated. The datasheet gives no 'output current' rating beyond the name; I_out_max_A left out. R_on_high_ohm: no high-side switch (asynchronous boost, external diode); not in the datasheet."
+  "Boost converter with an external diode. Switch current limit 4 A typical (p. 3, VIN = 5 V, duty 50 %). No output current is rated."
  ]
 }

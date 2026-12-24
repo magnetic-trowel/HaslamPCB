@@ -933,8 +933,24 @@
    "reason": "Not published in Doc 887."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 42.54 MHz (table 21 MHz); model R2 17.9 mOhm differs from the table DCR 13.1/14.4 mOhm; model inductance at 1 MHz 4.688 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 21 (typical; Agilent/HP 4395A or equivalent; Doc 887-1 (p. 1) electrical table, row XAL6060-472ME_; note 4), the maker's model typ 42.54 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 42.54 MHz (table 21 MHz); model R2 17.9 mOhm differs from the table DCR 13.1/14.4 mOhm; model inductance at 1 MHz 4.688 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The L vs Frequency curve is drawn to its peak (19.48 MHz, 11.17 µH) and ends there. Table SRF 21 MHz.",
   "XAL6060-103MEC.json (an earlier record of this series) fits its loss_model with the current-driven harmonic method; these records fit the voltage-driven sum and give the current-driven result in their loss_model note and curves for comparison.",
   "Package: bottom terminations 1.25 ±0.05 mm wide, 2.79 ±0.25 mm apart (inner edges), 5.0 mm long typ; recommended lands 1.43 × 5.50 mm on 4.04 mm centres (the XAL6060/XGL6060 land). Body max 6.56 (terminal axis) × 6.76 × 6.1 mm; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

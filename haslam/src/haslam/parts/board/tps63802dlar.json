@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^TPS63802",
- "library": "tps63802dlar.pdf",
  "sources": [
   {
    "id": "ds",
@@ -67,8 +66,9 @@
    "loc": "p. 6, Electrical Characteristics"
   },
   "clock_kHz": {
-   "typ": 1400.0,
-   "cond": "buck-boost mode, VIN = 3.3 V, VOUT = 3.3 V, no load, MODE = HIGH, TJ = 25 C; boost mode 2.1 MHz (VIN 2.3 V), buck mode 1.6 MHz (VIN 4.3 V)",
+   "min": 1400.0,
+   "max": 2100.0,
+   "cond": "no fixed clock: 2.1 MHz in boost mode (VIN 2.3 V), 1.4 MHz in buck-boost mode (VIN 3.3 V), 1.6 MHz in buck mode (VIN 4.3 V); VOUT 3.3 V, no load, MODE high, 25 C, typical values",
    "src": "ds",
    "loc": "p. 7, Electrical Characteristics"
   },
@@ -91,6 +91,16 @@
    "loc": "p. 5, Absolute Maximum Ratings"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "The converter has no fixed clock: 2.1 MHz boosting, 1.4 MHz near VIN = VOUT, 1.6 MHz bucking, all at VOUT 3.3 V and no load.",
+   "used": "the range over the three modes."
+  }
+ ],
  "notes": [
   "Application: 0.47 uH inductor (recommended effective L 0.37-0.57 uH, page 5; Table 10-2 page 19: XFL4015-471ME 5.4 A sat, DFE201612E 5.5 A sat; choose Isat 20 % above calculated peak, page 18). Output: single 22 uF for VOUT <= 3.6 V, 2x 22 uF above (page 19); min effective 7-10 uF (page 5). Input: 10 uF ceramic close to VIN/PGND, 47 uF bulk if supply is far (page 19). Peak switch current limit 5 A boost / buck-boost, 3.8 A buck (page 6). Efficiency graphed only (page 1 figure)."
  ]

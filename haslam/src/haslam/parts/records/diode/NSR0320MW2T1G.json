@@ -1424,12 +1424,19 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves. VF at 25 C, 0.9 A: model 495 mV, curve 449 mV; largest gap from 2 % to 200 % of that current +48 mV at 0.9892 A. VF at 85 C, 0.9 A: model 435 mV, curve 410 mV; largest gap from 2 % to 200 % of that current +27 mV at 0.9892 A. CJ up to +11% off the curve (at 1.337 V); junction charge 0.564 nC against 0.565 nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "Figure 2 also draws 150 C, but it leaves the figure at 4 V and is not recorded.",
   "cj_pF: the typical curve reads 30.3, the table 25 typical (+21%). Both are kept.",
   "cj_pF: the typical curve reads 30.3, above the table maximum of 29.",
   "ir_85C_uA: the typical curve reads 667, the table 450 typical (+48%). Both are kept.",
-  "Maker's model against the data sheet curves. VF at 25 C, 0.9 A: model 495 mV, curve 449 mV; largest gap from 2 % to 200 % of that current +48 mV at 0.9892 A. VF at 85 C, 0.9 A: model 435 mV, curve 410 mV; largest gap from 2 % to 200 % of that current +27 mV at 0.9892 A. CJ up to +11% off the curve (at 1.337 V); junction charge 0.564 nC against 0.565 nC.",
   "The model leaks 1.6 uA at 23 V, 25 C against 20.62 uA on the curve: take leakage from ir_vs_vr, not from the model.",
   "The model breaks down at BV 20 V, below the 23 V rating: do not simulate it above 20 V."
  ]

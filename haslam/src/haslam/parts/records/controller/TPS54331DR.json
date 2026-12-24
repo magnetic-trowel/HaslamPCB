@@ -2324,25 +2324,6 @@
    "reason": "Not specified (restart when the die falls below 165 C)."
   }
  ],
- "notes": [
-  "Topology: non-synchronous buck with an external catch diode (design example Diodes Inc. B340A, 40 V 3 A 0.5 V); diode conduction time exceeds the high-side on time, so its forward drop dominates efficiency (8.2.2.9).",
-  "No internal slow start: an SS capacitor is highly recommended (7.3.5).",
-  "Front page recommends TPS62933 for 30 V input with higher frequency, lower IQ and improved EMI.",
-  "Data-sheet internal inconsistencies: 8.2.2.3 text names the 10.2 k resistor R4 (R4 is the 0-ohm loop-break resistor; R5 = 10.2 k); Equations 30-31 print 6010 Hz and 103900 Hz but the results 928 pF and 51 pF follow from the listed 5883 Hz and 106200 Hz; Equation 32 uses 91 % maximum duty while 6.6 gives 90 % min / 93 % typ; Figure 6-2 and 6-7 axis units print as mA (uA intended).",
-  "Model vs data sheet: current command gain 14.4 A/V (DS 12 A/V), limit 5.80 A (DS typ 5.8), Ron 80 mohm, 571 kHz, EN 1.25 V + 1/3 uA; the model also discharges SS whenever switch current exceeds 5.8 A (not described in the data sheet). Thermal shutdown and OVTP are not modelled.",
-  "Table 7-1 typical designs at VIN 12 V, 570 kHz (VOUT V / L uH / COUT / RO1 k / RO2 k / C2 pF / C1 pF / R3 k): 5 / 6.8 / 2x33 uF ceramic / 10 / 1.91 / 39 / 4700 / 49.9; 3.3 / 6.8 / 2x47 uF / 10 / 3.24 / 47 / 1000 / 29.4; 1.8 / 4.7 / 100 uF / 10 / 8.06 / 68 / 5600 / 29.4; 0.9 / 3.3 / 2x100 uF / 10 / 80.6 / 56 / 5600 / 29.4; aluminium 330 uF 160 mohm at 5 V: 68 pF / 120 pF / 29.4 k; 470 uF at 3.3 V: 82 / 220 / 10 k; SP 100 uF 15 mohm at 1.8 V: 68 / 5600 / 29.4; SP 330 uF 12 mohm at 0.9 V: 100 / 1200 / 49.9.",
-  "Layout (8.4.1, Figure 8-16): VIN bypass (10 uF X5R/X7R) closest to VIN and the catch-diode anode with minimum loop; GND pin to the plane at the pin; PH to the diode cathode and inductor with minimal copper; the fused lead frame makes GND the heat path, so give top-side ground area and vias under or next to the device; route the BOOT capacitor trace on another layer to keep the top-side ground wide."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C9865",
-   "library": "preferred",
-   "count": 430930,
-   "url": "https://jlcpcb.com/partdetail/C9865",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "D0008A (SOIC-8, 1.75 mm max)",
   "body_mm": [
@@ -2420,5 +2401,45 @@
   ],
   "src": "ds",
   "loc": "D0008A outline p. 38 (4214825/C 02/2019, JEDEC MS-012 AA): body 3.81-3.98 x 4.81-5.00, lead span 5.80-6.19, 1.75 max, pitch 1.27, lead 0.31-0.51 wide; body_mm uses rounded nominal width/length and the maximum height. Lands from Example Board Layout p. 39: 8X (1.55) x 8X (0.6), 6X (1.27), rows (5.4) apart centre to centre, mask expansion 0.07 (NSMD); stencil p. 40 same openings at 0.125 mm. Pin 1 top left, y down; pins from Table 5-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: current command gain 14.4 A/V (DS 12 A/V), limit 5.80 A (DS typ 5.8), Ron 80 mohm, 571 kHz, EN 1.25 V + 1/3 uA; the model also discharges SS whenever switch current exceeds 5.8 A (not described in the data sheet). Thermal shutdown and OVTP are not modelled.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "current_sense_gain_A_V",
+    "model_current_sense_gain_A_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_sense_gain_A_V: the data sheet gives typ 12 (switch current to COMP transconductance, VIN 12 V (Eq. 20 uses R_SENSE = 1 ohm/12); 6.5 Electrical Characteristics, Switch current to COMP transconductance), the maker's model typ 14.4 (peak-current command 42e3 x 12 x (V(COMP) - 0.5)/35 kohm = 14.4 A/V x (V(COMP) - 0.5 V), less slope ramp)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Data-sheet internal inconsistencies: 8.2.2.3 text names the 10.2 k resistor R4 (R4 is the 0-ohm loop-break resistor; R5 = 10.2 k); Equations 30-31 print 6010 Hz and 103900 Hz but the results 928 pF and 51 pF follow from the listed 5883 Hz and 106200 Hz; Equation 32 uses 91 % maximum duty while 6.6 gives 90 % min / 93 % typ; Figure 6-2 and 6-7 axis units print as mA (uA intended).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Topology: non-synchronous buck with an external catch diode (design example Diodes Inc. B340A, 40 V 3 A 0.5 V); diode conduction time exceeds the high-side on time, so its forward drop dominates efficiency (8.2.2.9).",
+  "No internal slow start: an SS capacitor is highly recommended (7.3.5).",
+  "Front page recommends TPS62933 for 30 V input with higher frequency, lower IQ and improved EMI.",
+  "Table 7-1 typical designs at VIN 12 V, 570 kHz (VOUT V / L uH / COUT / RO1 k / RO2 k / C2 pF / C1 pF / R3 k): 5 / 6.8 / 2x33 uF ceramic / 10 / 1.91 / 39 / 4700 / 49.9; 3.3 / 6.8 / 2x47 uF / 10 / 3.24 / 47 / 1000 / 29.4; 1.8 / 4.7 / 100 uF / 10 / 8.06 / 68 / 5600 / 29.4; 0.9 / 3.3 / 2x100 uF / 10 / 80.6 / 56 / 5600 / 29.4; aluminium 330 uF 160 mohm at 5 V: 68 pF / 120 pF / 29.4 k; 470 uF at 3.3 V: 82 / 220 / 10 k; SP 100 uF 15 mohm at 1.8 V: 68 / 5600 / 29.4; SP 330 uF 12 mohm at 0.9 V: 100 / 1200 / 49.9.",
+  "Layout (8.4.1, Figure 8-16): VIN bypass (10 uF X5R/X7R) closest to VIN and the catch-diode anode with minimum loop; GND pin to the plane at the pin; PH to the diode cathode and inductor with minimal copper; the fused lead frame makes GND the heat path, so give top-side ground area and vias under or next to the device; route the BOOT capacitor trace on another layer to keep the top-side ground wide."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C9865",
+   "library": "preferred",
+   "count": 430930,
+   "url": "https://jlcpcb.com/partdetail/C9865",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

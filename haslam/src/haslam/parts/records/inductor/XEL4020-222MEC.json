@@ -808,10 +808,31 @@
    "reason": "Not published in Doc 1302."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 44.37 MHz (table 41 MHz); model R2 35.2 mOhm equals the table typical DCR; model inductance at 1 MHz 2.201 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 41 (typical; Agilent/HP 4395A or equivalent; Doc 1302-1 (p. 1) electrical table, row XEL4020-222ME_; note 4), the maker's model typ 44.37 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs table: relative to its own 0 A value the L vs Current curve is 26.2 % down at the 5.9 A table Isat and reaches 30 % at 6.7 A.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 44.37 MHz (table 41 MHz); model R2 35.2 mOhm equals the table typical DCR; model inductance at 1 MHz 2.201 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The SPICE model is stated for 1-80 MHz only: loss_model, its curves and the ac_excess parameters are given at 1-5 MHz (the 2-5 MHz range Coilcraft names for XEL). Below 1 MHz the vendor model is outside its range; extrapolating the power law there is not supported by the source.",
-  "Figure vs table: relative to its own 0 A value the L vs Current curve is 26.2 % down at the 5.9 A table Isat and reaches 30 % at 6.7 A.",
   "The L vs Frequency curve is recorded to its peak (33.71 MHz, 6.18 µH); past it the drawn curve falls to 5.46 µH at 36.9 MHz. Table SRF 41 MHz.",
   "JLC stock 31 on 2026-12-18. XEL4030-222MEC.json is the taller (3.1 mm) 2.2 µH XEL part with lower DCR (20.1 vs 35.2 mOhm typ) and higher Isat (6.1 vs 5.9 A); no SPICE model was obtained for it.",
   "Package: bottom terminations 0.82 ±0.05 mm wide, 1.57 ±0.25 mm apart (inner edges), 3.25 mm long typ; recommended lands 0.98 × 3.4 mm on 2.37 mm centres (the XEL4030/XGL4020/XFL4020 land). Tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

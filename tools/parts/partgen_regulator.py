@@ -2626,14 +2626,14 @@ def main(argv=None):
         path = partlib.ROOT/'regulator'/partlib.filename(mpn)
         try:
             rec = record(*every[mpn],a.cache)
-            problems = partlib.check(rec,path)
+            problems = partlib.check(partlib.annotate(rec),path)
         except (ValueError,StopIteration,KeyError) as e:
             problems = [f'{type(e).__name__} {e}']
         if problems:
             print(mpn,*problems,sep='\n  '); bad = 1
             continue
         path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n')
+        partlib.write(path,rec)
     return bad
 
 

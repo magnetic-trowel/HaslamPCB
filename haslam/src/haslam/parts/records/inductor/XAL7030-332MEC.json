@@ -977,11 +977,37 @@
    "reason": "Not published in Doc 863."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 21.55 MHz (table 25 MHz); model R2 19.5 mOhm equals the table typical DCR; model inductance at 1 MHz 3.259 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 25 (typical; Agilent/HP 4395A or equivalent; Doc 863-1 (p. 1) electrical table, row XAL7030-332ME_; note 4), the maker's model typ 21.55 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 3.744 µH, +11.7 % from the L vs Frequency curve at 1 MHz (3.351 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs table: the L vs Current curve starts 13.4 % above the 3.3 µH nominal (3.744 µH) and falls 30 % below that value at 10.1 A; at the tabulated Isat 12.3 A it is 35.9 % down from its own start but 27.3 % below the nominal. The table Isat matches a 30 % drop from about the nominal, not from the figure's 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 21.55 MHz (table 25 MHz); model R2 19.5 mOhm equals the table typical DCR; model inductance at 1 MHz 3.259 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs table: the L vs Current curve starts 13.4 % above the 3.3 µH nominal (3.744 µH) and falls 30 % below that value at 10.1 A; at the tabulated Isat 12.3 A it is 35.9 % down from its own start but 27.3 % below the nominal. The table Isat matches a 30 % drop from about the nominal, not from the figure's 0 A value.",
   "The L vs Current vector curve begins at 0.008 A (inside the x uncertainty); the 0 A point is that start value.",
-  "Figure vs figure: the L vs Current curve starts at 3.744 µH, +11.7 % from the L vs Frequency curve at 1 MHz (3.351 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 18.27 MHz, 8.18 µH, still rising, below the table SRF 25 MHz.",
   "JLC also lists C9900004822 \"XAL7030332MEC\" (manufacturer field \"JLCPCB Assembly\", stock 0 on 2026-12-18).",
   "Package: bottom terminations 1.60 ±0.10 mm wide (dashes -161 to -332) or 1.40 ±0.10 mm (-472 to -103), 3.12 ±0.25 mm apart (inner edges), 6.0 mm long typ; recommended lands 6.50 mm long, 1.78 mm (-161 to -332) or 1.58 mm (-472 to -103) wide, 2.94 mm gap between inner edges. Body 7.5 ±0.5 × 7.5 ±0.5 × 3.1 mm max. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

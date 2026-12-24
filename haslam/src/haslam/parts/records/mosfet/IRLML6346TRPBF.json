@@ -333,7 +333,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Fig 4. Normalized On-Resistance Vs. Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -376,7 +376,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 24 V reads 268 against 270 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -448,7 +448,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 24 V reads 32.3 against 32 typ in the table"
   },
   "crss_vs_vds": {
@@ -512,7 +512,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 24 V reads 17.2 against 21 typ in the table (-18%: the figure and the table disagree)"
   },
   "rds_on_vs_vgs_25C": {
@@ -576,7 +576,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 6, \"Fig 13. Typical On-Resistance Vs. Gate Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 4.5 V reads 46.5 against 46 typ in the table (table at ID 3.4 A)"
   },
   "rds_on_vs_vgs_125C": {
@@ -660,7 +660,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 6, \"Fig 13. Typical On-Resistance Vs. Gate Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "body_diode_150C": {
    "x": "vsd_V",
@@ -755,7 +755,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode Forward Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -854,7 +854,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode Forward Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   }
  },
  "models": [],
@@ -874,6 +874,16 @@
   {
    "key": "spice_model",
    "reason": "The sheet names no SPICE model and none was fetched (robots.txt closes *.spi and *.zip)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "crss_vs_vds"
+   ],
+   "says": "crss_vs_vds: at 24 V reads 17.2 against 21 typ in the table (-18%: the figure and the table disagree)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": []

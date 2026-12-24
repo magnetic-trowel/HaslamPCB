@@ -959,25 +959,6 @@
    "reason": "COMP-to-current gain and slope-compensation ramp not published; the model is encrypted."
   }
  ],
- "notes": [
-  "Current limits: peak limit on the high-side switch via the COMP clamp (I(LIM_HS) 2.5/3.2/3.9 A) and valley (sourcing) limit on the low-side switch (I(LIM_LS) 2/3/4.3 A): if the inductor current at the end of a cycle exceeds I(LIM_LS), the next high-side pulse is skipped (Figure 6-2). Overload longer than 512 cycles -> hiccup off for 16384 cycles.",
-  "Typicals only for IQ (45 uA), IOFF (3 uA), RDS(on) (148/78 mohm at 25 C), tMIN_ON (110 ns, not production tested) and soft start (5 ms).",
-  "Thermal shutdown disagrees within the data sheet: EC 160 C rising, 10 C hysteresis (not production tested); 6.3.14 text 155 C trip and 145 C restart threshold.",
-  "Reference: 0.581/0.596/0.611 V over TJ -40 to 125 C (+/-2.5 %); Fig. 5-5 reads 0.5943-0.5964 V.",
-  "Thermal: RthetaJA 118.6 C/W JEDEC, 57.2 C/W on the EVM.",
-  "Table 7-2 (VOUT V / L uH at VIN 28 V / COUT uF / R2 k / R3 k / C6 pF): 1.8 / 5.6 / 66 / 100 / 49.9 / 47; 2.5 / 8.2 / 44 / 100 / 31.6 / 33; 3.3 / 10 / 44 / 100 / 22.1 / 56; 5 / 15 / 44 / 100 / 13.3 / 75; 12 / 22 / 44 / 100 / 5.23 / 100.",
-  "EN has an internal pull-up (Ip 0.7 uA, plus Ih 1.55 uA above the threshold): float to enable, drive with open drain."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C191884",
-   "library": "extended",
-   "count": 110610,
-   "url": "https://jlcpcb.com/partdetail/C191884",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDC0006A (SOT-23-THIN 6 pins, 1.1 mm max)",
   "body_mm": [
@@ -1039,5 +1020,31 @@
   ],
   "src": "ds",
   "loc": "body_mm = [x across rows, y along rows, height] nominal of the DDC0006A outline p. 28 (body 1.45-1.75 x 2.75-3.05, 1.1 max; 4214841/E 08/2024). Lands from DDC0006A Example Board Layout p. 29: 6X (1.1) x 6X (0.6), 4X (0.95) pitch, rows (2.7) apart centre to centre; pin 1 top left, y down. Pins from Table 4-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Thermal shutdown disagrees within the data sheet: EC 160 C rising, 10 C hysteresis (not production tested); 6.3.14 text 155 C trip and 145 C restart threshold.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Current limits: peak limit on the high-side switch via the COMP clamp (I(LIM_HS) 2.5/3.2/3.9 A) and valley (sourcing) limit on the low-side switch (I(LIM_LS) 2/3/4.3 A): if the inductor current at the end of a cycle exceeds I(LIM_LS), the next high-side pulse is skipped (Figure 6-2). Overload longer than 512 cycles -> hiccup off for 16384 cycles.",
+  "Typicals only for IQ (45 uA), IOFF (3 uA), RDS(on) (148/78 mohm at 25 C), tMIN_ON (110 ns, not production tested) and soft start (5 ms).",
+  "Reference: 0.581/0.596/0.611 V over TJ -40 to 125 C (+/-2.5 %); Fig. 5-5 reads 0.5943-0.5964 V.",
+  "Thermal: RthetaJA 118.6 C/W JEDEC, 57.2 C/W on the EVM.",
+  "Table 7-2 (VOUT V / L uH at VIN 28 V / COUT uF / R2 k / R3 k / C6 pF): 1.8 / 5.6 / 66 / 100 / 49.9 / 47; 2.5 / 8.2 / 44 / 100 / 31.6 / 33; 3.3 / 10 / 44 / 100 / 22.1 / 56; 5 / 15 / 44 / 100 / 13.3 / 75; 12 / 22 / 44 / 100 / 5.23 / 100.",
+  "EN has an internal pull-up (Ip 0.7 uA, plus Ih 1.55 uA above the threshold): float to enable, drive with open drain."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C191884",
+   "library": "extended",
+   "count": 110610,
+   "url": "https://jlcpcb.com/partdetail/C191884",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

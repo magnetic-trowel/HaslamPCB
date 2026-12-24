@@ -1405,24 +1405,6 @@
    "reason": "Soft start is internal (no SS pin); only the 25 mV/us slope is given."
   }
  ],
- "notes": [
-  "Control: DCS-Control (fixed on time with direct VOS sensing); internally compensated with a 25 pF feed-forward capacitor; seamless PWM/power-save transition at the DCM boundary; 100 % duty when VIN approaches VOUT (low side off).",
-  "EC lists VEN_H 0.9 V in the MIN column and 0.6 V typical, recorded as en_high_V min 0.9 and en_threshold_rising_V typ 0.6; VEN_L 0.56 V typ and 0.3 V max.",
-  "reference_V min/max are computed from the +/-3 % initial output-voltage accuracy (the EC gives VREF 0.8 V typical only).",
-  "Model vs data sheet: Ron 370/145 mohm (DS 300/120), HS limit 1.6 A (DS 1.95 typ), LS limit 1.2 A (DS text 1.2 A), UVLO 2.9/2.7 V (DS falling 2.7 V, 180 mV hysteresis), logic threshold 0.895 V.",
-  "DGK has no exposed pad, hence RthetaJA 184.3 C/W; the DSG (WSON) version is 61.8 C/W.",
-  "Layout (11.1): CIN as close as possible to VIN and PGND with short wide traces; COUT ground close to PGND; inductor close to SW; R1/R2 close to FB and AGND; VOS straight to VOUT at COUT away from the inductor; AGND, PGND (and thermal pad on DSG) joined at one point."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C60726",
-   "library": "extended",
-   "count": 469,
-   "url": "https://jlcpcb.com/partdetail/C60726",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DGK0008A (VSSOP-8, 3 x 3 mm body, 0.65 mm pitch, 1.1 mm max, no exposed pad)",
   "body_mm": [
@@ -1500,5 +1482,39 @@
   ],
   "src": "ds",
   "loc": "DGK0008A outline p. 35 (4214862/A 04/2023): body 2.9-3.1 x 2.9-3.1, lead span 4.75-5.05, pitch 0.65, leads 0.25-0.38 wide, 1.1 max high. Example Board Layout p. 36: 8X (1.4) x 8X (0.45), 6X (0.65) pitch, rows (4.4) apart centre to centre, NSMD 0.05 mask (preferred). Pin 1 at top of the left row, counter-clockwise; y down; pins from 6 Pin Configuration and Functions."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: Ron 370/145 mohm (DS 300/120), HS limit 1.6 A (DS 1.95 typ), LS limit 1.2 A (DS text 1.2 A), UVLO 2.9/2.7 V (DS falling 2.7 V, 180 mV hysteresis), logic threshold 0.895 V.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "on_time_min_ns",
+    "model_on_time_min_ns"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "on_time_min_ns: the data sheet gives typ 80 (absolute minimum on time (frequency drops below nominal for very small VOUT); 8.4.3 Power Save Mode), the maker's model typ 68 (absolute minimum on time: 4.7 mA into 480 pF to 0.667 V)."
+  }
+ ],
+ "notes": [
+  "Control: DCS-Control (fixed on time with direct VOS sensing); internally compensated with a 25 pF feed-forward capacitor; seamless PWM/power-save transition at the DCM boundary; 100 % duty when VIN approaches VOUT (low side off).",
+  "EC lists VEN_H 0.9 V in the MIN column and 0.6 V typical, recorded as en_high_V min 0.9 and en_threshold_rising_V typ 0.6; VEN_L 0.56 V typ and 0.3 V max.",
+  "reference_V min/max are computed from the +/-3 % initial output-voltage accuracy (the EC gives VREF 0.8 V typical only).",
+  "DGK has no exposed pad, hence RthetaJA 184.3 C/W; the DSG (WSON) version is 61.8 C/W.",
+  "Layout (11.1): CIN as close as possible to VIN and PGND with short wide traces; COUT ground close to PGND; inductor close to SW; R1/R2 close to FB and AGND; VOS straight to VOUT at COUT away from the inductor; AGND, PGND (and thermal pad on DSG) joined at one point."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C60726",
+   "library": "extended",
+   "count": 469,
+   "url": "https://jlcpcb.com/partdetail/C60726",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

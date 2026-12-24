@@ -37,7 +37,10 @@ SOURCE_KINDS = {'datasheet','model','web','characterization','application-note',
 DISTRIBUTORS = {'JLCPCB','LCSC','other'}
 STOCK_LIBRARIES = {'basic','preferred','extended','none'}
 TOP = {'schema','mpn','manufacturer','class','polarity','status','summary','family','variants','sources','package',
-       'params','curves','loss_model','equations','models','gaps','notes','stock','topology','match','library'}
+       'params','curves','loss_model','equations','models','gaps','ambiguities','notes','stock','topology','match','library'}
+# What an entry of `ambiguities` is about: the maker's model against its data sheet, a figure against a table, two places of the
+# documents, versions of the part that share a name, or a value that holds at another condition than the reader may expect
+AMBIGUITIES = ('model','figure','document','variant','condition')
 # MOSFET channel type, or N for an NPN and P for a PNP transistor. Every other number of these classes is a
 # magnitude: a P-channel record stores VDS, VGS, ID, threshold and charge as positive values, a PNP record its
 # VCE, VBE and IC, and `polarity` alone carries the sign.
@@ -324,8 +327,98 @@ def check(record,path=None):
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
+    doubts = record.get('ambiguities',[])
+    need(isinstance(doubts,list) and doubts!=[] or 'ambiguities' not in record,'ambiguities: a list, absent when empty')
+    for a in doubts if isinstance(doubts,list) else []:
+        ok = isinstance(a,dict) and set(a)=={'kind','keys','says','used'}
+        need(ok,'ambiguities: {kind, keys, says, used}')
+        if ok:
+            need(a['kind'] in AMBIGUITIES,'ambiguities: kind one of '+', '.join(AMBIGUITIES))
+            need(all(isinstance(a[k],str) and a[k] for k in ('says','used')),'ambiguities: says (what each source gives) and used (what this record holds)')
+            need(isinstance(a['keys'],list) and all(k in (params if isinstance(params,dict) else {}) or k in (curves if isinstance(curves,dict) else {})
+                 or str(k).startswith('equations.') and k[10:] in eqs for k in a['keys']),f"ambiguities: keys {a['keys']} name params, curves or equations")
+    said = {(k,m) for a in doubts if isinstance(a,dict) and a.get('kind')=='model' for k in a.get('keys',[]) for m in a['keys']}
+    for k,m in ([] if bad else model_pairs(record)):
+        need((k,m) in said or not differs(params[k],params[m]),f'params.{m} lies outside params.{k}: say so in ambiguities (library.annotate writes the entry)')
     need(set(record)<=TOP,'unknown top-level fields '+str(sorted(set(record)-TOP)))
     return bad
+
+
+def model_pairs(record):
+    """[(data-sheet param, model param)]: model_X or X with _model_ inside it, beside the X of the data sheet."""
+    params = record.get('params',{})
+    out = []
+    for m in params:
+        k = m[6:] if m.startswith('model_') else m.replace('_model_','_',1) if '_model_' in m else None
+        if k in params:
+            out.append((k,m))
+    return out
+
+
+def differs(sheet,model):
+    """True when the model's value lies outside what the data sheet allows: 1 % beyond its limits, or 5 % from a lone value.
+    A lone maximum or minimum bounds one side only."""
+    v = [sheet[n] for n in ('min','typ','max') if n in sheet]
+    w = [model[n] for n in ('min','typ','max') if n in model]
+    lo,hi = min(v),max(v)
+    tol = (.01 if len(v)>1 else .05)*max(abs(lo),abs(hi))
+    return ('min' in sheet or 'typ' in sheet) and max(w)<lo-tol or ('max' in sheet or 'typ' in sheet) and min(w)>hi+tol
+
+
+_DOUBT = re.compile(r'disagree|conflict|contradict|inconsisten|table vs|figure vs|vs\.? (?:the )?(?:table|datasheet|data sheet)|model against|differs? from the (?:SPICE )?(?:model|table)',re.I)
+_NO_DOUBT = re.compile(r'^no disagreement|^compared with',re.I)
+_USED = dict(model='the data sheet value, under its own name; the value of the maker\'s model is kept beside it. Check both when a simulation with the model differs.',
+             figure='both, as printed: params hold the table, curves the figure. Neither is corrected.',
+             document='as printed at the place each value names; nothing is corrected.')
+
+
+def _published(p):
+    return '/'.join(f'{n} {p[n]:g}' for n in ('min','typ','max') if n in p)
+
+
+def annotate(record):
+    """Write the `ambiguities` a record's own content shows: a model value outside the data sheet's range, and every note that
+    reports a disagreement (a note of the record moves there; one on a param or curve is copied). Entries of the kinds
+    variant and condition, and any other written by hand, stay. Running it again changes nothing. Returns the record."""
+    params,curves = record.get('params',{}),record.get('curves',{})
+    new = []
+    for k,m in model_pairs(record):
+        if differs(params[k],params[m]):
+            new.append(dict(kind='model',keys=[k,m],used=_USED['model'],
+                            says=f"{k}: the data sheet gives {_published(params[k])} ({params[k]['cond'] or 'no condition stated'}; {params[k]['loc']}), "
+                                 f"the maker's model {_published(params[m])} ({params[m]['cond'] or params[m]['loc']})."))
+    def kind(text):
+        return 'model' if re.search(r'\bmodel|spice|netlist',text,re.I) else 'figure' if re.search(r'figure|curve|graph|chart|\bfig',text,re.I) else 'document'
+    def doubt(text):
+        return bool(_DOUBT.search(text)) and not _NO_DOUBT.search(text)
+    names = [*params,*curves]
+    notes = record.get('notes',[])
+    for text in notes:
+        if doubt(text):
+            new.append(dict(kind=kind(text),keys=[k for k in names if re.search(rf'\b{re.escape(k)}\b',text)],says=text,used=_USED[kind(text)]))
+    for k,p in [*params.items(),*curves.items()]:
+        if doubt(p.get('note','')):
+            new.append(dict(kind=kind(p['note']),keys=[k],says=f"{k}: {p['note']}",used=_USED[kind(p['note'])]))
+    auto = {(m,) for _,m in model_pairs(record)}
+    kept = [a for a in record.get('ambiguities',[]) if not (a['kind']=='model' and len(a['keys'])==2 and (a['keys'][1],) in auto) and a not in new and
+            not any(a['says']==n['says'] for n in new)]
+    if notes:
+        record['notes'] = [n for n in notes if not doubt(n)]
+        if not record['notes']:
+            del record['notes']
+    record.pop('ambiguities',None)
+    if kept+new:
+        put,rest = dict(record),{}
+        for late in ('notes','stock'):
+            if late in put:
+                rest[late] = put.pop(late)
+        record.clear(); record.update(put,ambiguities=sorted(kept+new,key=lambda a:(AMBIGUITIES.index(a['kind']),a['says'])),**rest)
+    return record
+
+
+def write(path,record):
+    """Store a record with its ambiguities written out (annotate)."""
+    Path(path).write_text(json.dumps(annotate(record),indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
 
 
 def missing(record):

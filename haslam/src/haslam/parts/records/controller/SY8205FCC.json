@@ -1020,12 +1020,19 @@
    "reason": "The EC table gives a falling threshold 1.1/1.2/1.3 V and 0.1 V hysteresis, while the pin table calls 1.2 V the rising threshold; the rising value is therefore ambiguous (1.2 or 1.3 V)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Inconsistencies in AN_SY8205 Rev. 0.4: Note 2 names a \"DFN3x3-12\" package (the part is DFN4x3-12, also written DFN3x4-12 in Features); EN 1.2 V is the falling threshold in the EC table but the rising threshold in the pin table; the p. 6 efficiency plots have their lower y labels displaced (grid taken as uniform 100-60 %, confirmed against Figure 3).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Datasheet status: AN_SY8205 Rev. 0.4 \"Preliminary Specification\" is the only document distributors carry. Typicals only for RDS(ON), fOSC, tON,MIN, tOFF,MIN, IQ; limits for VREF, VCC, EN and shutdown current.",
   "Current limit: the only specified limit is the bottom-FET valley limit, 5 A min. With 40 % ripple (2 A at 5 A out) the peak inductor current at the valley limit is about 7 A; size the inductor for that. Short circuit: current fold back (no numbers).",
   "Thermal: thetaJA 30 C/W (SO8E) is stated for a JEDEC 51-3 single-layer low-K board, which is implausibly low for that board; PD 3.3 W = (125 - 25)/30 uses the 125 C limit. The exposed paddle is GND and the only ground pin of the SO8E, so it must be soldered.",
   "Cross-check (computed): 12 V to 5 V at 4.95 A reads 90.75 % (2.52 W loss); switch conduction with the 70/40 mohm typicals at D 0.417 is 1.29 W, leaving 1.23 W for switching, gate drive, inductor and IQ. At 30 V to 1.2 V, D = 4 % equals tON,MIN x fSW (80 ns x 500 kHz), consistent with the low 70-76 % curve.",
-  "Inconsistencies in AN_SY8205 Rev. 0.4: Note 2 names a \"DFN3x3-12\" package (the part is DFN4x3-12, also written DFN3x4-12 in Features); EN 1.2 V is the falling threshold in the EC table but the rising threshold in the pin table; the p. 6 efficiency plots have their lower y labels displaced (grid taken as uniform 100-60 %, confirmed against Figure 3).",
   "Divider naming is R1 top (VOUT to FB) and R2 bottom, the reverse of the SY8113I/SY8120I RH/RL wording but the same equation form."
  ],
  "stock": [

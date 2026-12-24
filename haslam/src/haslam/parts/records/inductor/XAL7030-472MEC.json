@@ -969,9 +969,21 @@
    "reason": "Not published in Doc 863."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 20.34 MHz (table 21 MHz); model R2 25.2 mOhm differs from the table DCR 26.1/30 mOhm; model inductance at 1 MHz 4.652 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 4.749 µH, -4.1 % from the L vs Frequency curve at 1 MHz (4.952 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 20.34 MHz (table 21 MHz); model R2 25.2 mOhm differs from the table DCR 26.1/30 mOhm; model inductance at 1 MHz 4.652 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts at 4.749 µH, -4.1 % from the L vs Frequency curve at 1 MHz (4.952 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 14.75 MHz, 10.54 µH, still rising, below the table SRF 21 MHz.",
   "JLC stock 1693 on 2026-12-18, the largest of the XAL7030 values listed; JLC also lists C19276059 \"XAL7030-472MEB\" (packaging code B; stock 0).",
   "Package: bottom terminations 1.60 ±0.10 mm wide (dashes -161 to -332) or 1.40 ±0.10 mm (-472 to -103), 3.12 ±0.25 mm apart (inner edges), 6.0 mm long typ; recommended lands 6.50 mm long, 1.78 mm (-161 to -332) or 1.58 mm (-472 to -103) wide, 2.94 mm gap between inner edges. Body 7.5 ±0.5 × 7.5 ±0.5 × 3.1 mm max. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

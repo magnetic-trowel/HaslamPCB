@@ -997,8 +997,24 @@
    "reason": "Not published in Doc 745."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 49.80 MHz (table 38 MHz); model R2 21.35 mOhm equals the table typical DCR; model inductance at 1 MHz 2.112 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 38 (typical; Agilent/HP 4395A or equivalent; Doc 745-1 (p. 1) electrical table, row XFL4020-222ME_; note 4), the maker's model typ 49.8 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 49.80 MHz (table 38 MHz); model R2 21.35 mOhm equals the table typical DCR; model inductance at 1 MHz 2.112 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "Hard knee: the figure falls from 2.07 µH at 3.0 A to 0.57 µH at 5.0 A (75 % below its 0 A value); the table 30 % current 3.7 A sits on the steep part (figure: 24.4 % down there, 30 % at 3.85 A). Keep the peak current below the 10 % point (3.0-3.1 A) when L matters.",
   "Operating voltage is 20 V for the series (note 7: may be higher for some values): not for the 24-36 V input end of the 3-36 V range without checking with Coilcraft.",
   "Package: bottom terminations 0.82 ±0.05 mm wide, 1.57 ±0.25 mm apart (inner edges), 3.25 mm long typ; recommended lands 0.98 × 3.4 mm on 2.37 mm centres, the same land as XGL4030 (Doc 1575-4). Tin-lead and Sn-Ag-Cu options may be 0.13 mm taller before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

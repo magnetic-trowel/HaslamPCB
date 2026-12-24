@@ -2345,9 +2345,52 @@
    "reason": "p.4 Fig 8 not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs datasheet: the model gives 19.8 mΩ at 4.5 V/5 A (table 22 typ), 31.7 at 2.5 V/4 A (27 typ) and 15.4 at 10 V (Fig 12: 19.9); RG 3.53 Ω vs table 1.7 Ω typ; the level-1 VTO 1.276 V sits above the table VGS(th) max 1.1 V (10 uA), and the square-law model conducts almost nothing below VTO, so it turns on later than the part.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qg_nC",
+    "qg_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qg_nC: the data sheet gives typ 6.8 (ID = 5.0 A, VDS = 15 V, VGS = 4.5 V; p.2, Qg), the maker's model typ 7.16 (VDS 15 V, ID 5 A, VGS 0 to 4.5 V)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rds_on_mohm: the data sheet gives typ 22/max 29 (VGS = 4.5 V, ID = 5.0 A; p.2, RDS(on) (pulse width ≤ 400 us, duty ≤ 2 %)), the maker's model typ 19.74 (VGS 4.5 V, ID 5 A, 25 C)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rg_ohm",
+    "rg_model_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rg_ohm: the data sheet gives typ 1.7 (no condition stated; p.2, RG Internal Gate Resistance), the maker's model typ 3.534 (series gate resistance)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "vgs_th_V",
+    "vgs_th_model_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "vgs_th_V: the data sheet gives min 0.5/typ 0.8/max 1.1 (VDS = VGS, ID = 10 uA; p.2, VGS(th)), the maker's model typ 1.278 (VGS = VDS, ID 10 uA, 25 C)."
+  }
+ ],
  "notes": [
   "Gate drive: RDS(on) is specified at 4.5 V and 2.5 V only (no 10 V row); Fig 12 reads 19.9 mΩ at 10 V. VGS max is ±12 V, so a 12 V gate rail leaves no margin.",
-  "Model vs datasheet: the model gives 19.8 mΩ at 4.5 V/5 A (table 22 typ), 31.7 at 2.5 V/4 A (27 typ) and 15.4 at 10 V (Fig 12: 19.9); RG 3.53 Ω vs table 1.7 Ω typ; the level-1 VTO 1.276 V sits above the table VGS(th) max 1.1 V (10 uA), and the square-law model conducts almost nothing below VTO, so it turns on later than the part.",
   "Qoss check: Fig 5 Coss 1–15 V integrates to 1.735 nC; the model gives 1.729 nC over 1–15 V and 0.392 nC over 0–1 V.",
   "Rds(on) tempco from Fig 4 (4.5 V, 5 A): ratio 0.685 at -55 °C, 1.261 at 75 °C, 1.409 at 100 °C, 1.570 at 125 °C, 1.737 at 150 °C.",
   "ΔV(BR)DSS/ΔTJ 0.02 V/°C typ (reference 25 °C, ID = 1 mA); linear derating 0.01 W/°C (p.1, p.2).",

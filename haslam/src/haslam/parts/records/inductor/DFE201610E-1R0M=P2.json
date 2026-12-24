@@ -1008,6 +1008,17 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 81.7 (|Z| maximum, no DC bias; list column SRF(MHz) 81.7; |Z| curve maximum), the maker's model typ 73.11 (|Z| maximum of the netlist)."
+  }
+ ],
  "notes": [
   "SimSurfing curves are typical vendor measurements, not limits."
  ]

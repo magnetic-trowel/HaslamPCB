@@ -739,6 +739,26 @@
    "reason": "Compensation is internal; gm and output resistance are not published (model values only)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "switch_high_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 50 (VIN = VINA = 3.6 V; 6.5 Electrical Characteristics), the maker's model typ 45 (VIN-L1 and L2-VOUT switches (VSWITCH Ron))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "switch_low_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 50 (VIN = VINA = 3.6 V; 6.5 Electrical Characteristics), the maker's model typ 70 (L1-PGND and L2-PGND switches (VSWITCH Ron))."
+  }
+ ],
  "notes": [
   "Current limit is an AVERAGE inductor-current limit (3.5/4.0/4.5 A), not a peak limit; Figure 1 shows about 3.8-4.0 A output at VIN >= 3.8 V for VOUT 2.5 V.",
   "Inductor section says typical 2.5 MHz while the EC gives 2.4 MHz typical.",

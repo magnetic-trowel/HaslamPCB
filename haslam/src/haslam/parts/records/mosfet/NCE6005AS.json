@@ -1195,11 +1195,20 @@
    "reason": "The package page gives the outline only."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "qg_nC"
+   ],
+   "says": "Internal consistency: Figure 5 reaches 10 V at about 29.5 nC while the table gives Qg 22 nC (1.33×); its plateau runs from about 3.4 nC (table Qgs 3.3) to about 9.3 nC (Qgd about 5.9 vs table 5.2). Figure 7 at 30 V reads Ciss 976, Coss 133, Crss 62 pF vs table 979, 120, 100 pF: Ciss agrees, Coss is 11 % higher and Crss 38 % lower in the figure. Figure 3 reads 25.9 mΩ at 5 A (10 V) vs table typ 26. qg_nC (4.5 V) comes from the figure and so may be high by the same factor as its 10 V end.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Dual part: every electrical value is per channel; the datasheet does not say whether PD 2 W and RθJA 62.5 °C/W are for one or both channels heated.",
   "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values (qg_nC from Figure 5); Qgs and Qgd are tabulated once, from the 10 V test. 10 V values carry _10V_.",
   "Qoss is not tabulated; integrating the Figure 7 Coss trace gives 4.15 nC at 15 V (3.61 at 12 V, 5.56 at 24 V, 6.39 at 30 V, 8.59 at 48 V), Eoss 24.0 nJ at 15 V.",
-  "Internal consistency: Figure 5 reaches 10 V at about 29.5 nC while the table gives Qg 22 nC (1.33×); its plateau runs from about 3.4 nC (table Qgs 3.3) to about 9.3 nC (Qgd about 5.9 vs table 5.2). Figure 7 at 30 V reads Ciss 976, Coss 133, Crss 62 pF vs table 979, 120, 100 pF: Ciss agrees, Coss is 11 % higher and Crss 38 % lower in the figure. Figure 3 reads 25.9 mΩ at 5 A (10 V) vs table typ 26. qg_nC (4.5 V) comes from the figure and so may be high by the same factor as its 10 V end.",
   "ID 5 A is rated at TA 25 °C (table header) while the 100 °C row is labelled TC; no TC 25 °C rating is given.",
   "Figure 4 is steep for a 60 V trench part: ratio 1.87 at 125 °C and 2.10 at 148 °C (10 V).",
   "Body diode: VSD max 1.2 V at IS 5 A; Figure 6 25 °C trace reads 0.849 V at 5 A.",

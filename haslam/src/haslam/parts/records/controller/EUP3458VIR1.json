@@ -551,6 +551,16 @@
    "reason": "Only the 150 C absolute maximum and a -40 to 85 C operating (ambient) range are published; tj_max_C holds the absolute maximum."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "current_limit_A"
+   ],
+   "says": "current_limit_A: p. 8 text says the peak inductor current must stay below \"the 2A minimum peak current limit\", which contradicts the 1.6 A minimum in the table",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Topology: asynchronous buck, peak current mode with internal slope compensation; the external Schottky carries the off-time current. Internal conduction loss: I^2*D*0.3 ohm typ (no max published).",
   "Electrically and pin-for-pin the same class as MP2359DJ-LF-Z in this library (BS, GND, FB, EN, IN, SW on the same SOT23-6 pins, 1.2 A, internal compensation, 100 ns ton,min) but not data-identical: EUP3458 is 30 V (MP2359 24 V), 1.2 MHz (MP2359 1.4 MHz), VFB 0.800 V (MP2359 0.810 V, so the dividers differ), 0.3 ohm switch (0.35 ohm), peak limit 1.6 min/2.1 A typ (1.8 A typ), UVLO 3.6 V (2.8 V), TSD 165 C (150 C), 0.55 mA operating current (0.8 mA).",

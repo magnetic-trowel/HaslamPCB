@@ -1016,8 +1016,35 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "ac_resistance_500kHz_mohm",
+    "ac_resistance_500kHz_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 33.5 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 28.52 (real part of the netlist impedance at 500 kHz)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 155 (|Z| maximum, no DC bias; list column SRF(MHz) 155.1; |Z| curve maximum), the maker's model typ 137.4 (|Z| maximum of the netlist)."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The service's curves disagree on the zero-current inductance: 0.3571 µH in L against current, 0.323 µH at 1 MHz in L against frequency (nominal 0.33 µH). Scale inductance_vs_current to the value you simulate with.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "The service's curves disagree on the zero-current inductance: 0.3571 µH in L against current, 0.323 µH at 1 MHz in L against frequency (nominal 0.33 µH). Scale inductance_vs_current to the value you simulate with.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

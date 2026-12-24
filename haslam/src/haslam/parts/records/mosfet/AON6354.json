@@ -2046,11 +2046,18 @@
    "reason": "Qrr and trr only at IF 20 A, 500 A/µs."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Rds(on) temperature: Figure 4 gives 1.393 (4.5 V) and 1.426 (10 V) at 125 °C, but the EC rows at 10 V give 3.6/2.75 = 1.309 (typ) and 4.4/3.3 = 1.333 (max). The datasheet is internally inconsistent; the loss_model follows Figure 4 (conservative).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values; Qgs and Qgd are tabulated once, from the 10 V gate-charge test. 10 V values carry _10V_.",
   "Qoss is not tabulated; integrating the Figure 8 Coss trace gives 9.48 nC at 15 V (8.34 nC at 12 V, 12.45 nC at 24 V), Eoss 55.4 nJ at 15 V. Coss starts near 1430 pF at 0 V.",
   "Figure 8 at 15 V reads Ciss 1330, Coss 361, Crss 54 pF vs EC typ 1330, 360, 55 pF. Figure 7 reads 9.6 nC at 4.5 V vs EC 10 nC.",
-  "Rds(on) temperature: Figure 4 gives 1.393 (4.5 V) and 1.426 (10 V) at 125 °C, but the EC rows at 10 V give 3.6/2.75 = 1.309 (typ) and 4.4/3.3 = 1.333 (max). The datasheet is internally inconsistent; the loss_model follows Figure 4 (conservative).",
   "Compared with buck/real8c.py CSD17577Q3AT constants (rds 5.3 mΩ, Qg 13 nC, Qgd 2.8 nC, plateau 2.5 V, Rg 1.4 Ω, Coss 208 pF, Qoss 6 nC at 15 V, Rds ratio 1.43 at 125 °C): AON6354 has Rds 4.0 mΩ, Qg 10 nC, Qgd 3.5 nC, plateau about 3.0 V, Rg 1.5 Ω, Coss 360 pF and Qoss 9.5 nC at 15 V (1.6×), Qrr 17 nC at 500 A/µs, Rds ratio 1.39 at 125 °C (Figure 4, 4.5 V).",
   "Static curves (Figures 1–6) use < 300 µs pulses, duty 0.5 % max (note E). Note I: for slow (> 1 ms) turn-on/turn-off applications consult AOS."
  ],

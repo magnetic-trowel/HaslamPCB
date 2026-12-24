@@ -1255,17 +1255,48 @@
    "reason": "No tempco is given for VOFFSET; ICS- vs temperature is Figure 9 (10.09 uA at 0 C to 9.97 uA at 125 C)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "dead_time_ns",
+    "dead_time_model_ns"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "dead_time_ns: the data sheet gives typ 40 (FSW 500 kHz; adaptive dead time on both edges; 6.7 Switching Characteristics, TDT), the maker's model typ 30 (UTD_0 delay in NEWDT_0 (data sheet TDT 40 ns))."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "Frequency table label conflict (6.5, p. 6): the 400/600 kHz and 175/265 kHz limit rows are printed with \"RFADJ = 4.12 kohm\" and the 400/600 row has a stray \"0\" TYP; Equation 11 gives exactly 20 kohm for 500 kHz, so catalog13 clock_kHz [400, 500, 600] at R5 = 20 kohm is the consistent reading. Figure 7 shows -7 % drift (517 to 477 kHz) from -40 to 125 C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "catalog13 networks.discrete vs the data sheet: R6 1 ohm + C11 1 uF VIN filter where 8.1.1 recommends 2.2 ohm + 1 uF (both keep the VIN pin well within 150 mV at about 17 mA bias plus gate charge, computed); R5 20 kohm gives 500 kHz by Eq. 11; C14 10 nF gives t_SS = 2.0 ms by Eq. 10 (above the 1.28-ms floor); R1/R2 13.6k/3k give 3.32 V by Eq. 14; CSBY is not in the network (8.1.9 uses 47-100 pF across CS+/CS-).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: label conflict in the data sheet; catalog13 notes the same",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current-limit comparator: CS+ connects to the RS-CS node (optionally through R_CS = R_SET), CS- connects to VOUT through R_SET; ICS- (10 uA from VIN) flows out of CS- so the threshold is V_Cs = ICS-*R_SET (offset +/-5 mV). Trip is cycle by cycle at the peak; HG turns off for the rest of the cycle; 5 events within 32 cycles start a 1.28-ms hiccup with SS discharge.",
   "Worst-case threshold from the EC: ICS- 9.5-10.5 uA (+/-5 %) and offset +/-5 mV. With catalog13 networks.discrete R11 = 12 kohm the threshold is 120 mV typ, 109-131 mV over limits (computed).",
   "DCR sensing audit (computed): catalog13 R10 806 ohm and C15 220 nF give tau_C = 177.3 us; the catalog13 choke XGL4030-562MEC (5.6 uH, DCR 31.5 typ / 34.7 max mohm) gives L/DCR = 177.8 us at typical DCR, so the network is matched at zero current; the choke card lists inductance falling 20 % at 3.1 A, which scales the sensed ripple by about 0.8 near the trip point. If L/DCR differs from tau_C the dc trip current moves by (dI/2)*(L/(DCR*tau_C) - 1) relative to the matched case (equations.dcr_trip_mismatched). With R11 12 kohm the threshold is 109-131 mV (ICS- 9.5-10.5 uA, VOFFSET +/-5 mV, resistor tolerance ignored), i.e. a 3.1-4.2 A peak trip over DCR 31.5-34.7 mohm at 25 C (3.8 A typ); copper tempco (about 3900 ppm/C, 8.1.12.6) lowers it when hot.",
   "ICS- headroom: needs VIN - VCS- >= about 1 V (Figure 11 shows the source collapsing below ~1 V); otherwise premature hiccup. Not an issue at 11-15 V in, 3.3 V out.",
-  "Frequency table label conflict (6.5, p. 6): the 400/600 kHz and 175/265 kHz limit rows are printed with \"RFADJ = 4.12 kohm\" and the 400/600 row has a stray \"0\" TYP; Equation 11 gives exactly 20 kohm for 500 kHz, so catalog13 clock_kHz [400, 500, 600] at R5 = 20 kohm is the consistent reading. Figure 7 shows -7 % drift (517 to 477 kHz) from -40 to 125 C.",
   "Voltage mode with feedforward: no current-sense gain, slope compensation or gm; the EA is a voltage amplifier (50 dB, 2 MHz). package15b/catalog13 averaged-loop models should use G_PWM = 7.",
   "VDD: 4.5 V typ LDO (4-5 V at 25 mA) drives both gates; with VIN < 5.5 V tie VDD to VIN through 1 ohm (8.1.11). The high-side gate sees close to VDD (8.1.11), so CSD17577Q3A runs at about 4.5 V gate drive: use its 4.5-V RDS(on) and Qg. Model: VDD = min(VIN, 6 V) with a 4.7 V comparator, not an LDO.",
   "Dead time: adaptive, 40 ns typ at 500 kHz, rising from 36 ns at -40 C to 50 ns at 125 C (Figure 10).",
   "catalog13 discrete card (3-20 V, abs 22 V, clock 400/500/600, VFB 0.594/0.6/0.606, EN 1.24 max, UVLO 2.99 max, VDD 4/4.5/5, EN pullup 2 uA) and its lands agree with SNVS615K.",
-  "catalog13 networks.discrete vs the data sheet: R6 1 ohm + C11 1 uF VIN filter where 8.1.1 recommends 2.2 ohm + 1 uF (both keep the VIN pin well within 150 mV at about 17 mA bias plus gate charge, computed); R5 20 kohm gives 500 kHz by Eq. 11; C14 10 nF gives t_SS = 2.0 ms by Eq. 10 (above the 1.28-ms floor); R1/R2 13.6k/3k give 3.32 V by Eq. 14; CSBY is not in the network (8.1.9 uses 47-100 pF across CS+/CS-).",
   "Example Circuit 1 (8.2.1) is 4.5-20 V in, 1.5 V at 20 A, 300 kHz; all 6.8 curves were recorded on it at VIN 12 V."
  ],
  "stock": [

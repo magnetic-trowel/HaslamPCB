@@ -38,9 +38,7 @@ PARAMS = {"f_sw_Hz": ("clock_kHz", 1e-3), "R_on_high_ohm": ("switch_high_side_mo
 KINDS = {"switching_regulator": "controller", "charger": "charger", "mosfet": "mosfet", "driver": "driver",
          "load_switch": "load_switch", "diode": "diode", "mcu": "mcu", "module": "module"}
 # evaluator fact -> the record names it comes from (--add-only)
-FROM = {"I_supply_A": ("supply_A", "supply_max_A"), "r_on_ohm": ("switch_mohm", "switch_high_side_mohm", "rds_on_mohm")}
-for _name, _key, *_ in board.SPANS + board.RATINGS:
-    FROM.setdefault(_name, (_key,))
+FROM = {"I_supply_A": ("supply_A", "supply_max_A"), **{n: sum(g, ()) for n, g, *_ in board.SPANS}, **{n: (k,) for n, k, *_ in board.RATINGS}}
 
 
 def pattern(f):
@@ -53,6 +51,24 @@ def pattern(f):
         pat = re.escape(f.get("part") or q)     # no regex, a refused one or one that misses its own query
     pat = re.sub(r"\$$", r"\\b", pat)       # haslam matches "value lib_id": the value is not the whole text
     return None if not pat or match_problem(pat) else pat
+
+
+_SWITCH_LIMIT = re.compile(r"not (?:the )?(?:output|load|LED)|no output[- ]current rating|^switch current \(peak\)|\bswitch current limit rating"
+                           r"|this is the switch|main FET current limit", re.I)
+_REFERENCE = re.compile(r"feedback|reference|\bV?FB\b|trip point|threshold", re.I)
+
+
+def tidy(params):
+    """The params with two readings of the datasheet library put right: a switch current limit filed as an output current
+    becomes current_limit_A, and the feedback reference of an adjustable part filed as its output voltage reference_V."""
+    out = {}
+    for k, p in params.items():
+        if k == "iout_max_A" and _SWITCH_LIMIT.search(p["cond"]):
+            k = "current_limit_A"
+        elif k == "vout_V" and p.get("typ", 9) < 1.4 and _REFERENCE.search(p["cond"]) and not re.search(r"\bfixed\b", p["cond"], re.I):
+            k = "reference_V"
+        out[k] = p
+    return out
 
 
 def record(f, retrieved):
@@ -75,6 +91,7 @@ def record(f, retrieved):
             put.update(zip(nums, sorted(nums.values())))
             put["note"] = "limits put in rising order"
         params[name] = put
+    params = tidy(params)
     rec = dict(schema=library.SCHEMA, mpn=f.get("part") or f.get("query"), manufacturer=f.get("manufacturer") or "not stated",
                **{"class": kind}, status="board record", match=pat,
                library=os.path.basename(ds.get("pdf") or "") or "no copy kept",
@@ -117,6 +134,9 @@ def main(argv=None):
                 rec = dict(have, params={**rec["params"], **have["params"]})
         elif path is not None and "library" not in old[path]:
             continue
+        elif path is not None:          # what was found out about the values since: kept while the values are still there
+            kept = [x for x in old[path].get("ambiguities", []) if x["keys"] and set(x["keys"]) <= set(rec["params"])]
+            rec.update({"ambiguities": kept} if kept else {})
         taken.add(rec["match"].lower())
         path = path or a.out / os.path.basename(p)
         bad = library.check(rec, path if path.parent.name == "board" else None)
@@ -130,7 +150,7 @@ def main(argv=None):
                 p.unlink()
     a.out.mkdir(parents=True, exist_ok=True)
     for p, r in write.items():
-        p.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
+        library.write(p, r)
     print(f"board records: {len(write)} written from the datasheet library, {len(board.records(a.out))} in all -> {a.out}")
 
 

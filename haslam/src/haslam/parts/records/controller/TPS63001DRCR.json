@@ -395,5 +395,25 @@
   ],
   "src": "ds",
   "loc": "p. 24 DRC0010J land pattern"
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (input and output high-side switches)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 100 (VIN 3.6 V; p. 5 Specifications), the maker's model typ 60 (both low-side switches)."
+  }
+ ]
 }

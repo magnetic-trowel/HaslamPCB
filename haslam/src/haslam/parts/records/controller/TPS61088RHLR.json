@@ -965,10 +965,44 @@
    "reason": "Non-Q1 data sheet SLVSCM8D not obtainable: www.ti.com/lit/gpn/tps61088 404, /lit/pdf/slvscm8 404, document-viewer SLVSCM8D 404, document-viewer TPS61088 sections empty shells, product page 404; mirror attempts (mouser: access denied page, digikey html datasheet: 403)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Switch resistance disagreement: Q1 EC typ 19.5 mohm (high side) / 18.0 mohm (low side) at VCC 6 V, max 29.7/27.5; 8.1 Overview text says 21.3 mohm switch and 24.4 mohm rectifier; the non-Q1 model and catalog13 use 13 mohm high side / 11 mohm low side. Use EC max for worst-case loss.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "mode_pullup_kohm",
+    "mode_pullup_model_kohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "mode_pullup_kohm: the data sheet gives typ 800 (VCC 6 V; 7.5 Electrical Characteristics), the maker's model typ 100 (non-Q1 model (Q1 EC: 800 kohm))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "switch_high_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 19.5/max 29.7 (VCC 6 V; high side = synchronous rectifier SW to VOUT; 7.5 Electrical Characteristics, POWER SWITCH), the maker's model typ 13 (model element Driver_U1_S2 Ron (rectifier switch), non-Q1 model)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "switch_low_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 18/max 27.5 (VCC 6 V; low side = main switch SW to PGND; 7.5 Electrical Characteristics, POWER SWITCH), the maker's model typ 11 (model element Driver_U1_S1 Ron (main switch), non-Q1 model)."
+  }
+ ],
  "notes": [
   "The commercial TPS61088RHLR appears to have been removed from ti.com (product page 404; an E2E thread linked from the -Q1 page says it is no longer listed). Electrical numbers here are TPS61088-Q1 (SLVSE52A) unless the param name says model.",
   "Current limit: peak low-side switch current, cycle by cycle (8.3.4). PFM-mode limit = 550000/RILIM, FPWM = 550000/RILIM - 1.6 A (Q1). The non-Q1 SPICE model uses 1.19e6/RILIM, about 2.16x the Q1 constant. catalog13 (TPS61088, SLVSCM8D) records limit_min_A 9.0 at ILIM 100 kohm in FPWM, consistent with the non-Q1 model (10.3 A typ) but not checkable here. package15b sets R7 (ILIM) = 100 kohm: with the Q1 scaling that gives only ~5.5 A (equation) / 5.8 A PFM and 4.3 A FPWM (Figure 7). If a -Q1 part is substituted, R7 must be about halved.",
-  "Switch resistance disagreement: Q1 EC typ 19.5 mohm (high side) / 18.0 mohm (low side) at VCC 6 V, max 29.7/27.5; 8.1 Overview text says 21.3 mohm switch and 24.4 mohm rectifier; the non-Q1 model and catalog13 use 13 mohm high side / 11 mohm low side. Use EC max for worst-case loss.",
   "Minimum on time: Q1 EC 90 ns typ, 160 ns max at RFREQ 301 kohm, VIN 5 V, VOUT 9 V; catalog13 records \"up to 180 ns at RFREQ 301 kohm, 3.6 to 12 V\" from SLVSCM8D (not checkable).",
   "Thermal: SLVSE52A recommends restricting TJ to 125 C; thermal shutdown 150 C typ.",
   "PFM: at light load the low-side peak current is clamped near ILIM/12 and VOUT regulates about 0.7 % high (VREF 1.212 V in PFM).",

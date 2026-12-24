@@ -1099,13 +1099,20 @@
    "reason": "Output voltage vs. temperature and quiescent current vs. temperature (pp. 5-6): label-to-colour mapping unclear or labels cut off; not recorded. VOUT vs. load at VIN 24 V (maroon) not recorded."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Thermal data conflict: abs-max 250 C/W and PD 0.4 W vs p. 10 text \"120 C/W on JEDEC 51-7 four-layer\"; derating Figure 3 is labelled single-layer PCB.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Asynchronous: external Schottky D1 rated above VIN(MAX) and IOUT(MAX); Table 4 suggests B230A, B330A, SK23, SK33 (30 V, 2-3 A). Typical application: C1 10 uF, CB 10 nF, L1 4.7 uH, C2 22 uF, R1 62k, R2 19.6k for 3.3 V.",
   "Table 1 (C2 22 uF; VOUT: L1 uH, R1/R2 kohm): 1.2: 2, 62/124; 1.8: 2, 62/49.9; 2.5: 3.6, 62/29.4; 3.3: 4.7, 62/19.6; 5: 6.8, 62/12; 8: 10, 68/7.5; 10: 10, 68/5.9; 15: 15, 68/3.9.",
   "External bootstrap diode (1N4148 or BAT54) from a 5 V rail recommended when VIN < 5.5 V or duty > 65 % (p. 8).",
   "EN floats high (1 uA pull-up): open = automatic start-up.",
-  "Layout (p. 10): input capacitor at VIN/GND, small LX (PHASE) area, feedback parts at FB, GND to a ground plane; keep GND pin outside the D1-to-C1 ground path (p. 1 pin description).",
-  "Thermal data conflict: abs-max 250 C/W and PD 0.4 W vs p. 10 text \"120 C/W on JEDEC 51-7 four-layer\"; derating Figure 3 is labelled single-layer PCB."
+  "Layout (p. 10): input capacitor at VIN/GND, small LX (PHASE) area, feedback parts at FB, GND to a ground plane; keep GND pin outside the D1-to-C1 ground path (p. 1 pin description)."
  ],
  "stock": [
   {

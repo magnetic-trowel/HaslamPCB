@@ -737,11 +737,18 @@
    "reason": "The p. 3 \"12V output efficiency\" chart (VIN 3.6/4/5 V, 5-500 mA) is a raster image; not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Efficiency, 5 V out: peak 92.2-92.4 % near 0.2 A; at 2 A 79.5 % (3 V in) to 86.1 % (4.2 V in). The 2 A points need an average inductor (switch peak or more) current of 4.19 A at 3 V, 3.35 A at 3.6 V and 2.77 A at 4.2 V in (computed: IOUT*VOUT/(eta*VIN)), at or above the 2.8 A typical switch limit before ripple: the efficiency curve and the current-limit row disagree; not resolved from the data sheet.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Topology: asynchronous boost (external Schottky), peak current mode with slope compensation; FB regulates 0.2 V, so a divider R1/R2 = VOUT/0.2 - 1 is large (24 for 5 V) and the FB node is high impedance.",
   "Pinout SW, GND, FB, EN, IN, NC matches MT3608 and SX1308 in this library (same SOT23-6 pins) but the part is not data-identical: VFB 0.2 V (MT3608/SX1308 0.6 V, so the divider must change), 22 V switch, 2.8 A typ limit, 1 MHz.",
   "The title says \"22V OVP protection\" while the text gives a 25 V SW threshold (VOVP) and the abs max SW is 25 V; the OVP only latches off when FB is also below half regulation for 8 cycles (open LED string), so it does not clamp a divider-regulated output.",
-  "Efficiency, 5 V out: peak 92.2-92.4 % near 0.2 A; at 2 A 79.5 % (3 V in) to 86.1 % (4.2 V in). The 2 A points need an average inductor (switch peak or more) current of 4.19 A at 3 V, 3.35 A at 3.6 V and 2.77 A at 4.2 V in (computed: IOUT*VOUT/(eta*VIN)), at or above the 2.8 A typical switch limit before ripple: the efficiency curve and the current-limit row disagree; not resolved from the data sheet.",
   "Conduction loss in the switch: I_L^2*D*0.1 ohm typ (no max). Quiescent current switching at no load is 1.8 mA."
  ],
  "stock": [

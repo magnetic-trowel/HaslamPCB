@@ -975,10 +975,17 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves. VF at 25 C, 0.1 A: model 928 mV, curve 914 mV; largest gap from 2 % to 200 % of that current +20 mV at 0.04981 A. VF at 65 C, 0.0200242 A: model 761 mV, curve 740 mV; largest gap from 2 % to 200 % of that current +21 mV at 0.02002 A. CJ up to -0% off the curve (at 10.42 V); junction charge 0.0124 nC against 0.0124 nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "The sheet covers 1N914 and 1N4148 with the same limits and one set of curves; they differ in name only here.",
   "The figures give leakage at 25 C only; the sheet's rule is that it doubles every 10 C.",
-  "Maker's model against the data sheet curves. VF at 25 C, 0.1 A: model 928 mV, curve 914 mV; largest gap from 2 % to 200 % of that current +20 mV at 0.04981 A. VF at 65 C, 0.0200242 A: model 761 mV, curve 740 mV; largest gap from 2 % to 200 % of that current +21 mV at 0.02002 A. CJ up to -0% off the curve (at 10.42 V); junction charge 0.0124 nC against 0.0124 nC.",
   "The model leaks 0.004 uA at 99.98 V, 25 C against 0.113 uA on the curve: take leakage from ir_vs_vr, not from the model.",
   "Do not run the card unchanged in ngspice 41: it applies IKF by a different high-injection law. The *_model curves here use the PSpice equations."
  ]

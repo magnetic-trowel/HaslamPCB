@@ -2464,6 +2464,26 @@
    "reason": "p.4 SOA not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 30.5 (VDS = 15 V, VGS = 0 V; p.2, Qoss (guaranteed by design)), the maker's model typ 36.71 (VDS 0 to 15 V, VGS 0 V, integral of the simulated Coss)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_10V_mohm",
+    "rds_on_10V_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rds_on_10V_mohm: the data sheet gives typ 1.8/max 2.15 (VGS = 10 V, ID = 15 A; p.2, RDS(on) (printed 0.00180 / 0.00215 Ω)), the maker's model typ 1.692 (VGS 10 V, ID 15 A, 25 C)."
+  }
+ ],
  "notes": [
   "Coefficients (p.2): VDS +14 mV/°C typ; VGS(th) −5.5 mV/°C typ (ID = 250 uA).",
   "Qoss check: table 30.5 nC at 15 V; the Capacitance figure integrates to 30.4 nC over 0–15 V. The figure reads Ciss 3543 / Coss 1096 / Crss 82.9 pF at 15 V against the table 3595 / 1040 / 79.",

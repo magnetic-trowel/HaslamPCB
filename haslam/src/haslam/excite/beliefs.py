@@ -8,8 +8,8 @@ came from, in order of trust:
     intent      the commanding program's intent file (a datasheet it read, a design target, a
                 measurement); points or intervals as it states them
     board       the board's own fields (part values, net names)
-    part_table  the board records of the parts library (haslam.parts.board), each fact citing its
-                document
+    part_table  the parts library (haslam.parts.board): full records by part number, board records by
+                pattern, each fact citing its document and saying where records disagree
     physics     derived from other parameters by a stated law (e.g. a voltage edge from the switch
                 node's capacitance and the current that charges it)
     prior       a class default, always as a wide interval, flagged
@@ -130,16 +130,13 @@ def best_match(entries, pattern_of, text, value=None, name_of=None):
 
 
 def lookup(text):
-    """{name: (typ, lo, hi, source text)} for the table entry whose regex names the part text best
-    (match_rank: from a word boundary, the most specific)."""
-    e = best_match(parts_table(), lambda e: e["match"], text)
-    if e is None:
-        return {}
-    out = {}
+    """{name: (typ, lo, hi, source text)} for the part a board's text names: the full record with that part number, else the
+    range over the family it starts, with the board record that names it best (match_rank: from a word boundary, the most
+    specific) for what those leave out (haslam.parts.board.lookup). The source text starts with the document and says
+    AMBIGUOUS where the records disagree."""
     from haslam.intent.facts import interval
-    for k, v in e.get("data", {}).items():
-        out[k] = (*interval(v, f"parts library {e.get('match')}: {k}"), e.get("source", ""))
-    return out
+    best = best_match(parts_table(), lambda e: e["match"], text)
+    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(text, best).items()}
 
 
 def intent_value(intent, section, key, name):

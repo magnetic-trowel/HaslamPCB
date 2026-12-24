@@ -196,6 +196,11 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     if "I_out_max_A" in tab:
         v = tab["I_out_max_A"][0]
         add(v, v, f"controller {c} {v:g} A", f"datasheet I_out max ({str(tab['I_out_max_A'][3])[:120]})")
+    elif "I_sw_max_A" in tab:
+        # no output current rated: the switch current limit bounds the inductor current, as a rating of the inductor does
+        v = tab["I_sw_max_A"][0]
+        add(v, CV.output_from_inductor(top, v, D), f"controller {c} switch limit {v:g} A",
+            f"datasheet switch current limit, no output current rated ({str(tab['I_sw_max_A'][3])[:120]})")
     else:
         from haslam.circuit.structures import SWITCHER_TABLE, _table
         pat, vals = _table(text, SWITCHER_TABLE)

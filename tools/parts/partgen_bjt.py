@@ -817,14 +817,14 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         try:
             rec = json.loads(json.dumps(record(mpn,a.cache)))
-            problems = partlib.check(rec,a.out/partlib.filename(mpn))+[f'missing {k}' for k in partlib.missing(rec)]
+            problems = partlib.check(partlib.annotate(rec),a.out/partlib.filename(mpn))+[f'missing {k}' for k in partlib.missing(rec)]
         except ValueError as e:
             problems = [str(e)]
         if problems:
             print(f'FAILED {mpn}: {problems}')
             bad += 1
             continue
-        (a.out/partlib.filename(mpn)).write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(a.out/partlib.filename(mpn),rec)
         print(rec['summary'])
         for n in rec['notes']:
             print('   -',n)

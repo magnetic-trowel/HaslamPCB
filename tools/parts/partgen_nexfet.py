@@ -166,7 +166,7 @@ PARTS = {
  'CSD25402Q3A':dict(polarity='P',package=q3a(8,9,'P'),zip='SLPM096',tina=None,vgs=(-12,12),id=(35,76,15),idm=148,pd=(2.8,69),eas=None,ja=45,
     notes=['Pinout differs from the N-channel Q3A parts in the same package (e.g. CSD18543Q3A): pins 1-3 drain, pad and pins 5-8 source.']),
 }
-EXACT = 'vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; '
+EXACT = 'vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; '
 LIN,LOG = EXACT+'about +/-0.3 % of full scale',EXACT+'about +/-1 % of value on the log axis'
 GRID = [0,.25,.5,.75,1,1.5,2,2.5,3,3.5,4,5,6,7,7.5,8,8.5,9,9.5,10,10.5,11,12,13.5,14,15,16,18,20,22,24,25,26,28,30,33,36,40,45,48,50,55,60,65,70,75,80,85,90,95,100]
 
@@ -543,10 +543,10 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         rec,lib,subckt = record(mpn,a.cache)
         path = a.out/f'{mpn}.json'
-        problems = partlib.check(rec,path)
+        problems = partlib.check(partlib.annotate(rec),path)
         if problems:
             raise SystemExit(f'{mpn}: {problems}')
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(rec['summary'])
         for k,c in rec['curves'].items():
             if 'note' in c:

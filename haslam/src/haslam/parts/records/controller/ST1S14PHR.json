@@ -701,6 +701,16 @@
    "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92)"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_vs_temperature"
+   ],
+   "says": "clock_vs_temperature: reads 818 kHz at 25 C vs Table 6 typ 850 kHz",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Non-synchronous: external Schottky (STPS3L60U 60 V 3 A on the demo board).",
   "Current limit: peak, pulse by pulse (on time down to the 90 ns minimum). With VFB < 300 mV outside soft start the limit folds back to 1.45 A typ and the frequency to fSW/5; a second threshold (6.2 A typ) triggers hiccup (16 ms off, then soft start). At high VIN and low VOUT the pulse-by-pulse limit may not hold (Equation 37, Figures 16 and 19).",

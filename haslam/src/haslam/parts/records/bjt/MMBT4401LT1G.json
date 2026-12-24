@@ -2424,7 +2424,12 @@
    "reason": "No distributor listing looked up."
   }
  ],
- "notes": [
-  "Maker's model against the data sheet curves, 25 C. hFE: largest gap from 0.1 % to 100 % of rated IC at 0.5965 A, model 122, curve 53.6. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.57 A, model 0.86, curve 0.925. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.3422 A, model 0.38, curve 0.181. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.5701 A, model 0.941, curve 1.01. Cob: up to +357% (at 5.934 V), so take it from the curve, not from the model. Cib: up to -58% (at 4.628 V), so take it from the curve, not from the model. hFE at the table's 0.15 A, 1 V: model 159, inside the limits."
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves, 25 C. hFE: largest gap from 0.1 % to 100 % of rated IC at 0.5965 A, model 122, curve 53.6. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.57 A, model 0.86, curve 0.925. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.3422 A, model 0.38, curve 0.181. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.5701 A, model 0.941, curve 1.01. Cob: up to +357% (at 5.934 V), so take it from the curve, not from the model. Cib: up to -58% (at 4.628 V), so take it from the curve, not from the model. hFE at the table's 0.15 A, 1 V: model 159, inside the limits.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
  ]
 }

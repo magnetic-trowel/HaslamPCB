@@ -1149,12 +1149,24 @@
    "reason": "Only theta_JA 220 C/W is published."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Design tool vs data sheet: the tool uses 500 kHz and theta_JA 55 C/W, the data sheet 450 kHz and 220 C/W. The tool values are recorded as tool_* params only.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Soft start disagreement: EC tSS 1.5 ms typ and product page 1.5 ms vs p. 7 text \"typically 400 us\".",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current limit is a peak (cycle-by-cycle) limit on the sensed high-side switch current: 1.5 A min, 1.9 A typ at 25 C. Figure p. 6 shows 1.6-1.75 A with VOUT 3.3 V, falling to 1.42 A at VIN 36 V.",
   "Asynchronous: needs an external Schottky from LX to GND rated above VIN max and the load current (p. 9).",
-  "Soft start disagreement: EC tSS 1.5 ms typ and product page 1.5 ms vs p. 7 text \"typically 400 us\".",
   "Figure 1 (p. 1) labels VIN as pin 6, but the pin table (p. 2) and pin-out give VIN = pin 5 and LX = pin 6; the record follows the pin table.",
-  "Design tool vs data sheet: the tool uses 500 kHz and theta_JA 55 C/W, the data sheet 450 kHz and 220 C/W. The tool values are recorded as tool_* params only.",
   "Product page parametrics: Light Load Mode Yes, max VOUT 30 V, Iq 1000 uA, max duty 87 %; the data sheet does not describe a light-load mode (p. 7 says CCM at fixed frequency in steady state). Efficiency curves below about 0.1 A show the light-load behaviour.",
   "Short-circuit protection: FB < 0.2 V shuts the converter down and it hiccups with soft-start restarts (p. 8).",
   "Thermal shutdown at 150 C, restart at 110 C (p. 3, p. 8). Junction temperature limit 150 C is the absolute maximum rating."

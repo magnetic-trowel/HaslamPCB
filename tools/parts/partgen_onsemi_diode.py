@@ -1179,12 +1179,12 @@ def main(argv=None):
             bad += 1
             continue
         path = a.out/partlib.filename(mpn)
-        problems = partlib.check(rec,path)
+        problems = partlib.check(partlib.annotate(rec),path)
         if problems:
             print(f'FAILED {mpn}: {problems}')
             bad += 1
             continue
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(rec['summary'])
         for n in rec['notes']:
             print('   -',n)

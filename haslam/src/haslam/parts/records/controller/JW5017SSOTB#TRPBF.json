@@ -651,11 +651,18 @@
    "reason": "Internally compensated; no error-amplifier, current-sense or slope values."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Datasheet inconsistencies: p. 5 pin table numbers VIN 7 and SW 8 (SOT23-6 has 6 pins; p. 2 shows 5 and 6); the text recommends R3 about 10 k and 22 uF CIN/COUT, the table and reference designs use 16 k, 4.7 uF and 10 uF; the layout note on p. 11 names JW5033 and the p. 9 note refers to an exposed pad the SOT23-6 does not have (copied text).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Topology: synchronous buck, peak current mode; PFM at light load; any current-limit hit enters hiccup (p. 8), so the 2 A typ limit is a hard ceiling for transients.",
   "Pinout BST/GND/FB/EN/VIN/SW matches JW5026SOTB#TRPBF, MP2451DT-LF-Z and MP2359DJ-LF-Z in this library on the same SOT23-6 pins; JW5017S is 26 V, 1.2 A, 1.2 MHz, PFM (JW5026: 40 V, 1 A, 1.1 MHz, forced CCM).",
   "Conduction loss at 25 C: I^2*(D*300 + (1 - D)*150) mohm, typical only.",
-  "Datasheet inconsistencies: p. 5 pin table numbers VIN 7 and SW 8 (SOT23-6 has 6 pins; p. 2 shows 5 and 6); the text recommends R3 about 10 k and 22 uF CIN/COUT, the table and reference designs use 16 k, 4.7 uF and 10 uF; the layout note on p. 11 names JW5033 and the p. 9 note refers to an exposed pad the SOT23-6 does not have (copied text).",
   "Efficiency at 1.18 A: 87.7 % (4.7 V to 3.3 V), 87.0 % (12 V to 3.3 V), 79.6 % (24 V to 3.3 V), 90.2 % (12 V to 5 V), 85.0 % (24 V to 5 V), from the raster figures."
  ],
  "stock": [

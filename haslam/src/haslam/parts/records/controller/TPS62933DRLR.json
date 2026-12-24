@@ -944,6 +944,17 @@
    "reason": "Anti-shoot-through dead time not specified."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "switch_low_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 32 (TJ 25 C; 8.5 Electrical Characteristics, RDSON_LS), the maker's model typ 28.1 (TPS62933P model switch _U7_S4 Ron)."
+  }
+ ],
  "notes": [
   "Current limits: peak limit on the high-side switch (IHS_LIMIT) and valley limit on the low-side switch (ILS_LIMIT). Peak is sensed after the tON_MIN blanking. Maximum output current is about the average of the two (Eq. 11) or set by the peak limit when ripple is large (Eq. 12). Hiccup when FB < 65 % of VREF for 256 us after soft start.",
   "Minimum on/off times (70/140 ns) and tON_MAX 7 us are specified by design only (typical). D_MAX = 1 - 140 ns*fSW; in dropout the frequency folds back down to about 140 kHz.",

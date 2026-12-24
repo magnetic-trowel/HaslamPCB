@@ -803,11 +803,18 @@
    "reason": "RDS(ON) 200/120 mohm typ only."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Data sheet internal conflicts: OVP is 115 % of 0.8 V (0.92 V) in the text but 1.1 V in the block diagram; thermal hysteresis is 20 C in the EC but the text restarts at about 120 C (40 C below 160 C); UVLO is 4.05 V rising with 250 mV hysteresis in the EC, but the text says it disables below 4.05 V.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Obsolete: every page is marked \"OBSOLETE - PART DISCONTINUED\", with AP62200WU-7 named as the replacement. JLC listed 0 in stock on 2026-12-18.",
   "Pinout differs from the AP63xxx/AP62xxx TSOT26 parts: 1 IN, 2 GND, 3 SW, 4 BST, 5 EN, 6 FB.",
   "Peak current mode at fixed 500 kHz with internal compensation: CSA 0.22 V/A, slope compensation 0.9 V per period. Peak limit is cycle-by-cycle; hiccup only when FB falls below 0.4 V.",
-  "Data sheet internal conflicts: OVP is 115 % of 0.8 V (0.92 V) in the text but 1.1 V in the block diagram; thermal hysteresis is 20 C in the EC but the text restarts at about 120 C (40 C below 160 C); UVLO is 4.05 V rising with 250 mV hysteresis in the EC, but the text says it disables below 4.05 V.",
   "EN is rated -0.3 to +6.0 V absolute maximum, yet the pin table suggests a 100 kohm pull-up to IN (up to 18 V) for automatic start-up; no EN clamp is specified. The internal pull-down draws 2.85 uA at 2 V (about 700 kohm, computed).",
   "An external bootstrap diode (B130 or SK13) from a 5 V rail to BST is recommended when VIN is no greater than 5 V or D > 65 %.",
   "Typical application (Figure 1): 12 V to 3.3 V, L1 6.5 uH, C1 22 uF, C2 22 uF, R1 40.2 kohm, R2 13 kohm, series R3 59 kohm, BST capacitor C5 printed as 1 uF.",

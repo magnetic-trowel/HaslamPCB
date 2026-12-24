@@ -228,6 +228,14 @@
    "src": "ds",
    "loc": "5.6 Switching Characteristics, fSW"
   },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2500,
+   "cond": "set by RT",
+   "src": "ds",
+   "loc": "summary and 6.3.8",
+   "method": "text"
+  },
   "clock_range_rt_kHz": {
    "min": 200,
    "max": 2500,
@@ -1642,25 +1650,6 @@
    "reason": "Not specified; maximum duty 97 % at 200 kHz."
   }
  ],
- "notes": [
-  "Topology: non-synchronous buck. Catch diode: reverse rating about 25 % above VIN max, current rating equal to the maximum load (average about (1-D) x IOUT; peak above the maximum load); a 4-5 A diode suggested (7.2.2.5).",
-  "Sleep mode: below a 300 mA peak switch current (internal COMP 400 mV) the high side stops; 40 uA IQ while asleep. Modes: CCM, DCM at fixed frequency, then sleep (6.4).",
-  "Model vs data sheet: Ron 76 mohm (DS 90 typ), EN 1.25 V with a 15 uA/100 kohm pull-up and no hysteresis current (DS 1.20 V, 1 uA + 3.6 uA), VIN UVLO 3.8 V/0.28 V (DS 3.7 V/285 mV), OVP one threshold at 107 % (DS 109 % rising, 107 % falling), BOOT refresh 3.0 V (DS 3.2 V). Thermal shutdown not modelled.",
-  "UVLO falling threshold: 6.3.6 text 3.52 V typ; EC 3.7 V rising - 285 mV hysteresis = 3.415 V; Fig. 5-12 UVLO_L reads 3.43-3.45 V.",
-  "Table 6-1 RT values (fSW kHz / RT kohm): 200/127, 350/71.5, 500/49.9, 750/32.4, 1000/23.7, 1500/15.8, 2000/11.5, 2200/10.5.",
-  "Layout (7.4.1): FB divider close to FB with VOUT sense away from noise; CIN close to VIN and GND with local top-side ground tied to GND and PAD; inductor close to SW; COUT close to the L-diode junction with short L, D, COUT loop; diode, CIN and COUT grounds small and tied to the system plane at one point (COUT ground).",
-  "Thermal: RthetaJA 43.2 C/W, RthetaJC(bot) 7.8 C/W; pad must be soldered to a ground plane."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C182078",
-   "library": "extended",
-   "count": 48409,
-   "url": "https://jlcpcb.com/partdetail/C182078",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
@@ -1746,5 +1735,49 @@
   ],
   "src": "ds",
   "loc": "DDA0008B outline p. 31 (4214849/B 09/2025): body 3.8-4.0 x 4.8-5.0, lead span 5.8-6.2, 1.7 max, pitch 1.27, exposed pad 2.11-2.71 x 2.8-3.4; body_mm height is the maximum. Lands from Example Board Layout p. 32: 8X (1.55) x 8X (0.6), 6X (1.27), rows (5.4) apart centre to centre, thermal pad opening (2.71) x (3.4) (metal may extend to (2.95) x (4.9), note 9), optional 0.2 mm vias on (1.3) pitch; stencil p. 33: 2.71 x 3.40 at 0.125 mm. Pin 1 top left, y down; pins from Table 4-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: Ron 76 mohm (DS 90 typ), EN 1.25 V with a 15 uA/100 kohm pull-up and no hysteresis current (DS 1.20 V, 1 uA + 3.6 uA), VIN UVLO 3.8 V/0.28 V (DS 3.7 V/285 mV), OVP one threshold at 107 % (DS 109 % rising, 107 % falling), BOOT refresh 3.0 V (DS 3.2 V). Thermal shutdown not modelled.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "boot_uvlo_V",
+    "model_boot_uvlo_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "boot_uvlo_V: the data sheet gives typ 3.2 (BOOT-SW refresh threshold: after 5-6 (or 10-11 above 1 MHz) cycles fully on and BOOT-SW < 3.2 V an integrated low-side MOSFET pulls SW low; 6.3.4), the maker's model typ 3 (BOOT-SW comparator)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives typ 90/max 180 (VIN 12 V; 5.5 Electrical Characteristics, RDS_ON), the maker's model typ 76 (VSWITCH Ron of the high-side switch (_U8_S30), gate Von 1.2 V)."
+  }
+ ],
+ "notes": [
+  "Topology: non-synchronous buck. Catch diode: reverse rating about 25 % above VIN max, current rating equal to the maximum load (average about (1-D) x IOUT; peak above the maximum load); a 4-5 A diode suggested (7.2.2.5).",
+  "Sleep mode: below a 300 mA peak switch current (internal COMP 400 mV) the high side stops; 40 uA IQ while asleep. Modes: CCM, DCM at fixed frequency, then sleep (6.4).",
+  "UVLO falling threshold: 6.3.6 text 3.52 V typ; EC 3.7 V rising - 285 mV hysteresis = 3.415 V; Fig. 5-12 UVLO_L reads 3.43-3.45 V.",
+  "Table 6-1 RT values (fSW kHz / RT kohm): 200/127, 350/71.5, 500/49.9, 750/32.4, 1000/23.7, 1500/15.8, 2000/11.5, 2200/10.5.",
+  "Layout (7.4.1): FB divider close to FB with VOUT sense away from noise; CIN close to VIN and GND with local top-side ground tied to GND and PAD; inductor close to SW; COUT close to the L-diode junction with short L, D, COUT loop; diode, CIN and COUT grounds small and tied to the system plane at one point (COUT ground).",
+  "Thermal: RthetaJA 43.2 C/W, RthetaJC(bot) 7.8 C/W; pad must be soldered to a ground plane."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C182078",
+   "library": "extended",
+   "count": 48409,
+   "url": "https://jlcpcb.com/partdetail/C182078",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

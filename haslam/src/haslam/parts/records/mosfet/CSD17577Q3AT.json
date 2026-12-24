@@ -2552,6 +2552,35 @@
    "reason": "Qrr and trr only at IF 16 A, 300 A/us, VDS 15 V; no curve versus current, di/dt or temperature."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "qg_nC",
+    "qg_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qg_nC: the data sheet gives typ 13/max 17 (VDS 15 V, ID 16 A, VGS 0 to 4.5 V; 5.1 Electrical Characteristics, p. 3), the maker's model typ 9.277 (VDS 15 V, ID 16 A, VGS 0 to 4.5 V)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 6 (VDS 15 V, VGS 0 V; 5.1 Electrical Characteristics, p. 3), the maker's model typ 4.742 (VDS 0 to 15 V, VGS 0 V, integral of the simulated Coss)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_vgs10V_mohm",
+    "rds_on_vgs10V_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "rds_on_vgs10V_mohm: the data sheet gives typ 4/max 4.8 (VGS 10 V, ID 16 A, TA 25 C; 5.1 Electrical Characteristics, p. 3), the maker's model typ 5.173 (VGS 10 V, ID 16 A, 25 C)."
+  }
+ ],
  "notes": [
   "Product summary table (p. 1) lists Qg(4.5 V) 12 nC and Qgd 2.5 nC, but the 5.1 EC table gives 13 nC typ (17 max) and 2.8 nC; params use the EC table.",
   "RG: EC 1.4 typ / 2.8 max ohm; the PSpice model uses 1.8 ohm in parallel with 100 pF.",

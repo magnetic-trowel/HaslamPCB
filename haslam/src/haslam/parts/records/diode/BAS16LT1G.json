@@ -1513,10 +1513,17 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves. VF at 25 C, 0.0999382 A: model 847 mV, curve 920 mV; largest gap from 2 % to 200 % of that current -74 mV at 0.08259 A. VF at 125 C, 0.0999382 A: model 707 mV, curve 764 mV; largest gap from 2 % to 200 % of that current -63 mV at 0.049 A. CJ up to +117% off the curve (at 7.977 V); junction charge 0.00882 nC against 0.00426 nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "The model misses the forward curve by -74 mV at 25 C: use vf_vs_if at that temperature, not the model.",
   "The model misses the forward curve by -63 mV at 125 C: use vf_vs_if_125C at that temperature, not the model.",
-  "Maker's model against the data sheet curves. VF at 25 C, 0.0999382 A: model 847 mV, curve 920 mV; largest gap from 2 % to 200 % of that current -74 mV at 0.08259 A. VF at 125 C, 0.0999382 A: model 707 mV, curve 764 mV; largest gap from 2 % to 200 % of that current -63 mV at 0.049 A. CJ up to +117% off the curve (at 7.977 V); junction charge 0.00882 nC against 0.00426 nC.",
   "The model leaks 0.015 uA at 69.92 V, 25 C against 0.003657 uA on the curve: take leakage from ir_vs_vr, not from the model.",
   "The model breaks down at BV 85 V, below the 100 V rating: do not simulate it above 85 V."
  ]

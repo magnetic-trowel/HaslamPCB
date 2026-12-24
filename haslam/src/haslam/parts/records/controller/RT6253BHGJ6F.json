@@ -1104,8 +1104,15 @@
    "reason": "Richtek product page not fetched in this session (other Richtek product URLs returned 404); the datasheet names no model."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Datasheet example inconsistencies (p. 26): PD computed as 1.15 W but the TJ line multiplies 1.08 W by 67 C/W and prints 102 C (1.15 W gives 102 C). Figure 13 digitized values agree with the worked RDS(ON) numbers (124 vs 125 mohm at 102 C, 130.0 vs 130.4 mohm at 117 C).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "Datasheet example inconsistencies (p. 26): PD computed as 1.15 W but the TJ line multiplies 1.08 W by 67 C/W and prints 102 C (1.15 W gives 102 C). Figure 13 digitized values agree with the worked RDS(ON) numbers (124 vs 125 mohm at 102 C, 130.0 vs 130.4 mohm at 117 C).",
   "Typical application (p. 12): CIN 2 x 10 uF + 0.1 uF, CBOOT 0.1 uF, optional RBOOT; Table 1 L 1.5-4.7 uH and COUT 20-68 uF effective (after DC-bias derating) depending on VOUT; CFF 10-100 pF for VOUT >= 1.8 V.",
   "Current limits: HS peak 5.6 A typ (checked after a blanking delay); LS valley 3.2/4.2/5.2 A; output current available is clamped by the valley limit; RT6253B (forced PWM) also limits negative LS current (NOC). OCP and UVP (65 % of VREF) lead to hiccup 1.8 ms on / 15 ms off.",
   "Bootstrap: optional external diode (1N4148 or BAT54) from a 5 V rail to BOOT recommended when VIN < 5.5 V; VBOOT must stay below 5.5 V (p. 24). If VIN can fall faster than VOUT with VOUT > 3.7 V, use an EN divider so EN shuts down first (reverse boost risk, p. 24).",

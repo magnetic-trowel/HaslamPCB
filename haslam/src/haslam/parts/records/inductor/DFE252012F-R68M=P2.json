@@ -1008,8 +1008,26 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "ac_resistance_500kHz_mohm",
+    "ac_resistance_500kHz_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 47.36 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 60.2 (real part of the netlist impedance at 500 kHz)."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The service's curves disagree on the zero-current inductance: 0.58762 µH in L against current, 0.6583 µH at 1 MHz in L against frequency (nominal 0.68 µH). Scale inductance_vs_current to the value you simulate with.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "The service's curves disagree on the zero-current inductance: 0.58762 µH in L against current, 0.6583 µH at 1 MHz in L against frequency (nominal 0.68 µH). Scale inductance_vs_current to the value you simulate with.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

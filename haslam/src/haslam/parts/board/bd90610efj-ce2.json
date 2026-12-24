@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^BD90610U?EFJ",
- "library": "bd90610efj-ce2.pdf",
  "sources": [
   {
    "id": "ds",
@@ -41,7 +40,7 @@
    "src": "ds",
    "loc": "p. 5, Recommended Operating Conditions"
   },
-  "vout_V": {
+  "reference_V": {
    "min": 0.792,
    "typ": 0.8,
    "max": 0.808,
@@ -49,7 +48,7 @@
    "src": "ds",
    "loc": "p. 6, Electrical Characteristics"
   },
-  "iout_max_A": {
+  "current_limit_A": {
    "max": 1.25,
    "cond": "output switch current ISW10 for BD90610EFJ-C (includes DC output current and ripple current), a switch current limit rating; OCP limit ISWLIMIT10 min 1.25 A, typ 2.20 A (page 6)",
    "src": "ds",
@@ -62,18 +61,17 @@
    "src": "ds",
    "loc": "p. 6, Electrical Characteristics"
   },
-  "clock_kHz": {
-   "min": 450.0,
-   "typ": 500.0,
-   "max": 550.0,
-   "cond": "RRT = 27 kOhm; adjustable 50 kHz to 600 kHz with RRT 22 to 330 kOhm (page 5); external sync within +/-20 %",
-   "src": "ds",
-   "loc": "p. 6, Electrical Characteristics"
-  },
   "switch_high_side_mohm": {
    "typ": 160.0,
    "max": 320.0,
    "cond": "Pch POWER MOSFET ON resistance, ISW = 30 mA (non-synchronous; external catch diode D1)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 600,
+   "cond": "set by RRT, 330 to 22 kohm (500 kHz at 27 kohm is the test point)",
    "src": "ds",
    "loc": "p. 6, Electrical Characteristics"
   }

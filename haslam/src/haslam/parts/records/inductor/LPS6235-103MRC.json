@@ -973,9 +973,30 @@
    "reason": "Not published in Doc 587."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 30.86 MHz (table 37 MHz); model R2 100 mOhm equals the table maximum DCR; LVAR 10.001 µH at 100 kHz (the table test frequency) and 9.748 µH at 1 MHz (k4 term), model inductance at 1 MHz 9.755 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 37 (typical; Agilent/HP 8753ES or equivalent; Doc 587-1 (p. 1) electrical table, row LPS6235-103MR_; note 4), the maker's model typ 30.86 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts 7.1 % below the L vs Frequency curve at 0.01 MHz (9.474 vs 10.194 µH at their left axis edges); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 30.86 MHz (table 37 MHz); model R2 100 mOhm equals the table maximum DCR; LVAR 10.001 µH at 100 kHz (the table test frequency) and 9.748 µH at 1 MHz (k4 term), model inductance at 1 MHz 9.755 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts 7.1 % below the L vs Frequency curve at 0.01 MHz (9.474 vs 10.194 µH at their left axis edges); both are typical curves.",
   "Land polygon of the right pad (pad 2), from the Recommended Land Pattern dimensions, mm, clockwise: (1.00, 3.30) (2.10, 3.30) (3.30, 2.125) (3.30, -2.125) (2.10, -3.30) (1.00, -3.30) (1.00, -2.10) (2.125, -0.90) (2.125, 0.90) (1.00, 2.10); pad 1 is its mirror image in x. The vector drawing (filled path, scaled by the 6.60 mm overall size) agrees within 0.1 mm (arm-tip gap drawn 2.09 mm, labelled 2.00). Pin numbers are this record's convention; the top-face dot and the \"Winding direction\" view show the winding sense, and the text names no start terminal.",
   "Test conditions: inductance at 100 kHz, 0.1 Vrms, 0 Adc (Agilent/HP 4192A, note 2); DCR maximum only (micro-ohmmeter, note 3), no typical DCR; SRF on Agilent/HP 8753ES (note 4); Isat at 25 °C for 10/20/30 % drop (note 5); Irms for 20/40 °C rise from 25 °C, reference only (note 6); specifications at 25 °C (note 7). Operating voltage 400 V max.",
   "Soldering and handling: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 icon (+85 °C); ambient -40 to +85 °C with Irms (40 °C rise); halogen free; core material ferrite; terminations matte tin over nickel over silver. Packaging 350/7-inch reel, 1500/13-inch reel; 16 mm tape, 0.3 mm thick, 12 mm pocket spacing, 3.68 mm pocket depth; parts are rotated 90 degrees in the tape compared to earlier versions. Recommended nozzle OD 6.2 mm, ID <= 3.1 mm. Designer's Kit C345.",

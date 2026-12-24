@@ -1903,9 +1903,16 @@
    "reason": "Qrr and trr only at the single tabulated condition."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Qoss: the EC table gives 10 nC typ at VDS 20 V; integrating the Figure 8 Coss trace gives 9.82 nC at 20 V, 8.51 nC at 15 V, 7.60 nC at 12 V, 10.76 nC at 24 V and 12.47 nC at 32 V; Eoss 47.5 nJ at 15 V. The integral differs from the table value by -2 %. Coss starts near 1306 pF at 0 V.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values; Qgs and Qgd are tabulated once, from the 10 V gate-charge test at VDS 20 V. 10 V values carry _10V_.",
-  "Qoss: the EC table gives 10 nC typ at VDS 20 V; integrating the Figure 8 Coss trace gives 9.82 nC at 20 V, 8.51 nC at 15 V, 7.60 nC at 12 V, 10.76 nC at 24 V and 12.47 nC at 32 V; Eoss 47.5 nJ at 15 V. The integral differs from the table value by -2 %. Coss starts near 1306 pF at 0 V.",
   "Figure 8 at 20 V reads Ciss 1480, Coss 245, Crss 13.0 pF (EC typ 1480, 245, 13 pF); at 15 V: 1483, 284, 15.2 pF. Figure 7 reads 8.66 nC at 4.5 V and 19.7 nC at 9.9 V (EC 8.5 and 20 at 10 V).",
   "Compared with buck/real8c.py CSD17577Q3AT constants (rds 5.3 mΩ, Qg 13 nC, Qgd 2.8 nC, plateau 2.5 V, Rg 1.4 Ω, Coss 208 pF, Qoss 6 nC at 15 V, Rds ratio 1.43 at 125 °C): AONR66406 (40 V) has Rds 7.4 mΩ typ at 4.5 V, Qg 8.5 nC, Qgd 3 nC, plateau about 4.0 V, Rg 1.8 Ω, Coss 245 pF at 20 V, Qoss 8.5 nC at 15 V, Qrr 21 nC at 500 A/µs, Rds ratio 1.45 at 125 °C (Figure 4, 4.5 V).",
   "Figure 4 10 V trace reads 1.494 at 125 °C vs the EC ratio 7.5/5.0 = 1.50 (typ). Unlike most AOS records here, the 4.5 V and 10 V traces separate visibly (4.5 V lower).",

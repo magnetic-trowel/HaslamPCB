@@ -322,6 +322,17 @@
    "reason": "Package drawing; the footprint was not taken over."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "cj_pF",
+    "model_cj_pF"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "cj_pF: the data sheet gives typ 3.5/max 5 (I/O to GND, 0 V, 1 MHz; p. 2 electrical characteristics), the maker's model typ 5.96 (line to GND, 0 V, supply pin open; from the printed CJ0 values)."
+  }
+ ],
  "notes": [
   "The sheet prints a SPICE model (network and parameters). It clamps at 8.83 V at 5 A."
  ]

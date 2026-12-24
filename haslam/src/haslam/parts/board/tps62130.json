@@ -5,7 +5,6 @@
  "class": "controller",
  "status": "board record",
  "match": "(?i)^TPS62130",
- "library": "tps62130.pdf",
  "sources": [
   {
    "id": "ds",
@@ -60,24 +59,26 @@
    "src": "ds",
    "loc": "p. 5, 7.5 Electrical Characteristics"
   },
-  "clock_kHz": {
-   "typ": 2500.0,
-   "cond": "FSW low = 2.5 MHz, FSW high = 1.25 MHz typical",
-   "src": "ds",
-   "loc": "p. 3, Pin functions"
-  },
   "switch_high_side_mohm": {
-   "typ": 40.0,
-   "max": 70.0,
-   "cond": "VIN>=6 V (0.120 ohm typ at VIN=3 V)",
+   "typ": 90.0,
+   "max": 170.0,
+   "cond": "VIN >= 6 V (120 typ at VIN = 3 V)",
    "src": "ds",
    "loc": "p. 5, 7.5 Electrical Characteristics"
   },
   "switch_low_side_mohm": {
-   "typ": 50.0,
-   "cond": "VIN=3 V; VIN>=6 V row not recoverable from the text",
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VIN >= 6 V (50 typ at VIN = 3 V)",
    "src": "ds",
    "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 1250.0,
+   "max": 2500.0,
+   "cond": "the two settings of the FSW pin: low 2.5 MHz, high 1.25 MHz, typical values",
+   "src": "ds",
+   "loc": "p. 3, Pin functions"
   }
  },
  "notes": [

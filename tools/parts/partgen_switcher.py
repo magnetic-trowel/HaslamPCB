@@ -283,7 +283,7 @@ def main(argv=None):
     ap.add_argument('mpn',nargs='+')
     a = ap.parse_args(argv)
     for mpn in F if a.mpn==['all'] else a.mpn:
-        (partlib.ROOT/'controller'/partlib.filename(mpn)).write_text(json.dumps(record(mpn,a.cache),indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(partlib.ROOT/'controller'/partlib.filename(mpn),record(mpn,a.cache))
 
 
 if __name__=='__main__':

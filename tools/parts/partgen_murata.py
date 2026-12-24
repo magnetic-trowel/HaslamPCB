@@ -484,7 +484,7 @@ def main(argv=None):
             if not a.check and path.exists():
                 raise ValueError('record exists')
             rec = record(part,cache,use)
-            bad = partlib.check(rec)+partlib.missing(rec)
+            bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)
             if bad:
                 raise ValueError('; '.join(bad))
         except (ValueError,urllib.error.URLError) as e:
@@ -497,7 +497,7 @@ def main(argv=None):
             for d,k,o,n in diff[:12]:
                 print(f'  {d:8.2%} {k}: record {o:g}, regenerated {n:g}')
         else:
-            path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+            partlib.write(path,rec)
             print(f"{part}: {len(rec['params'])} params, {len(rec['curves'])} curves, gaps {[g['key'] for g in rec['gaps']]}")
     return 1 if failed else 0
 

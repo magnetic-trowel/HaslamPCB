@@ -1073,9 +1073,21 @@
    "reason": "Not published in Doc 806."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 50.74 MHz (table 52 MHz); model R2 35.2 mOhm equals the table typical DCR; model inductance at 1 MHz 2.177 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs table: relative to its own 0 A value (2.29 µH) the L vs Current curve is 28.9 % down at the 5.6 A table Isat and reaches 30 % at 5.81 A; the drop is nearly linear (10 % at 2.19 A, 20 % at 4.01 A), so a single 30 % knot interpolated linearly from 0 A overstates the curve drop by at most 1.8 points (at 3 A).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 50.74 MHz (table 52 MHz); model R2 35.2 mOhm equals the table typical DCR; model inductance at 1 MHz 2.177 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs table: relative to its own 0 A value (2.29 µH) the L vs Current curve is 28.9 % down at the 5.6 A table Isat and reaches 30 % at 5.81 A; the drop is nearly linear (10 % at 2.19 A, 20 % at 4.01 A), so a single 30 % knot interpolated linearly from 0 A overstates the curve drop by at most 1.8 points (at 3 A).",
   "Package: bottom terminations 0.82 ±0.05 mm wide, 1.57 ±0.25 mm apart (inner edges), 3.25 mm long typ; recommended lands 0.98 × 3.4 mm on 2.37 mm centres (the XGL4030/XFL4020 land). Tin-lead and Sn-Ag-Cu options may be 0.13 mm taller before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 grade 1 (+125 °C) icon; halogen free. Packaging XAL4020: 1000/7-inch reel, 3500/13-inch reel; 12 mm tape, 8 mm pocket pitch, 2.3 mm pocket depth. Core material composite. Only the 30 % drop Isat is tabulated for XAL40xx (note 5). Electrical specifications at 25 °C (note 8); Irms is reference only.",
   "An older copy of the same document (source ds-2014, Document 806-1, Revised 10/16/14) lists the same XAL4020-222 row but states inductance at 100 kHz instead of 1 MHz; this record uses the 02/25/26 Coilcraft copy."

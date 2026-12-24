@@ -867,11 +867,18 @@
    "reason": "p.4 Fig. 3 SOA not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Gate charge (Fig. 13, 15 V trace): plateau 2.62 V from 4.79 to 9.04 nC (QGS 4.8, QGD 4.25 vs table 4.8/4.3); 10 V at 31.34 nC (table 31.3). The trace reaches 4.5 V at about 14.7 nC, below the 16.2 nC table value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values carry *_10V_* names.",
   "Qoss check: Table 7 24.8 nC at 15 V; integrating the Fig. 14 Coss trace 0–15 V gives 24.7 nC. Fig. 14 at 15 V reads Ciss 2255, Coss 1175, Crss 154.6 pF (table 2256/1175/155).",
   "qrr_nC is the Nexperia Qr, which includes capacitive recovery (Table 7 note [1]); with Qoss 24.8 nC at 15 V the reverse-recovery part is small. Use it as the total charge drawn from the switch node at diode turn-off under the stated di/dt.",
-  "Gate charge (Fig. 13, 15 V trace): plateau 2.62 V from 4.79 to 9.04 nC (QGS 4.8, QGD 4.25 vs table 4.8/4.3); 10 V at 31.34 nC (table 31.3). The trace reaches 4.5 V at about 14.7 nC, below the 16.2 nC table value.",
   "Rds(on) ratio (Fig. 11): 0.747 at -55 °C, 1.346 at 100 °C, 1.479 at 125 °C, 1.627 at 150 °C, 1.787 at 175 °C (normalised to the figure value 1.012 at 25 °C these are 1.33, 1.46, 1.61, 1.77). Table maxima give 5.1/3.1 = 1.65 (4.5 V) and 4.0/2.4 = 1.67 (10 V) at 150 °C.",
   "Body diode (Fig. 15): 25 °C 0.684 V at 1 A, 0.806 V at 25 A (table 0.81 typ); 150 °C 0.459 V at 1 A, 0.634 V at 25 A.",
   "Oversized for a 6 A converter in conduction (2.7 mΩ) but its Qoss (24.8 nC) and Qg are moderate; ID is package-limited to 100 A.",

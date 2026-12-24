@@ -47,7 +47,7 @@
    "src": "ds",
    "loc": "p. 4, 6.3 Recommended Operating Conditions"
   },
-  "vout_V": {
+  "reference_V": {
    "min": 0.588,
    "typ": 0.6,
    "max": 0.612,
@@ -86,6 +86,24 @@
    "loc": "p. 5, 6.5 Electrical Characteristics"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 191.6 (RthetaJA, DBV (5 pins)); the full record of TLV62568DRLR holds typ 149.8 (JEDEC board).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jb_K_W"
+   ],
+   "says": "theta_jb_K_W: this record holds typ 44.5 (RthetaJB, DBV (psiJB 43.9)); the full record of TLV62568DRLR holds typ 31.1 (JEDEC board).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  }
+ ],
  "notes": [
   "Match excludes TLV62568P (power-good variant, same die family; only the DBV non-P value is on the board). Typical application (Table 3, page 9): 4.7 uF input, 10 uF output, 2.2 uH. Output filter matrix (Table 4, page 10): 1 or 2.2 uH with 10 to 100 uF; 2.2 uH + 10 uF marked typical. Input 4.7 uF sufficient for most applications; output 10 to 47 uF (page 11). High-side current limit 1.5 A typ (page 5). SW abs max is VIN + 0.3 V DC (9 V AC < 10 ns), not a single number, so V_sw_max_V is omitted (page 4). Efficiency graphed only (page 12)."
  ]

@@ -3,7 +3,7 @@
 # Parts library: sourced records of electronic parts
 
 Scope: `haslam/src/haslam/parts/` (package `haslam.parts`): the two kinds of record, their fields, the facts each class needs, and the code that reads them. Not here: how to add a part -> [adding-parts](../workflow/adding-parts.md); every full record with its ratings -> [parts-index](parts-index.md); caveats and cross-checks of single records, sources not reached -> [converter-parts-library](../../research/physics/converter-parts-library.md); the local datasheet library -> [datasheet_prompt](../../../tools/research/physics/datasheet_prompt.md).
-Keys: parts library, part library, haslam.parts, part record, board record, part table, parts.json, haslam.part/1, partlib, component data, datasheet facts, required facts, REQUIRED, gaps, record layout, curve methods, polarity, topology, package lands, part lookup, match regex, clock_kHz, tj_limit_C
+Keys: parts library, part library, haslam.parts, part record, board record, part table, parts.json, haslam.part/1, partlib, component data, datasheet facts, required facts, REQUIRED, gaps, record layout, curve methods, polarity, topology, package lands, part lookup, match regex, ambiguity, ambiguities, data sheet against SPICE model, conflicting data, part variants, clock_kHz, tj_limit_C
 
 ## Layout
 
@@ -14,7 +14,7 @@ Keys: parts library, part library, haslam.parts, part record, board record, part
 | `haslam/src/haslam/parts/library.py` | the format: `check`, `missing`, `load`, `records`, `interpolate` | everything |
 | `tools/parts/` | generators, datasheet figure readers, SPICE model readers, corpus coverage | people and agents adding parts |
 
-No reader uses the full records for board physics: `python -m haslam.parts compare` lists where the two kinds disagree.
+The board physics reads both kinds ([part lookup](#part-lookup)); `python -m haslam.parts compare` lists where they disagree without saying why (none: tested).
 
 ## Record layout
 
@@ -34,7 +34,22 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
 | `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
 | `gaps[]` | `{key, reason}` for every required fact that could not be sourced |
+| `ambiguities[]` | `{kind, keys, says, used}`: where the sources do not agree or a value can be misread ([ambiguities](#ambiguities)) |
 | `notes` | modelling caveats |
+
+### Ambiguities
+
+Read `ambiguities` before using a value it names. `keys` are the params, curves or `equations.<name>` concerned (empty: the record as a whole), `says` states what each source gives, `used` what the record holds.
+
+| `kind` | Disagreement | What the record holds |
+|---|---|---|
+| `model` | the maker's SPICE or netlist model lies outside the data sheet: 1 % beyond its limits, or 5 % from a lone value | data-sheet value under the plain name, model value under the `model_` name |
+| `figure` | a figure against a table or another figure | both: table in `params`, figure in `curves` |
+| `document` | two places of the documents | each value as printed at its `loc` |
+| `variant` | parts that share a name (LMR51430X at 500 kHz, Y at 1.1 MHz) | the range over the versions, or the version `cond` names |
+| `condition` | a value that holds at another condition than a reader may expect (Qg at 10 V or 4.5 V) | the value at its `cond` |
+
+`library.annotate(record)` writes the first three from the record's own params and notes; `library.write` (used by every generator) calls it. `library.check` refuses a `model_` value outside the data sheet without an entry.
 
 Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
 
@@ -76,7 +91,7 @@ A board record is a `haslam.part/1` record with `status` `board record`, without
 | Field | Content |
 |---|---|
 | `match` | regular expression tested against a part's value, footprint and part-number fields; limits in `library.match_problem` (at most 48 characters, no repetition, at least 5 letters or digits every match contains) |
-| `library` | file name of the datasheet copy in the local datasheet library; absent on a record written by hand, which `build_part_table.py` never changes |
+| `library` | file name of the datasheet copy in the local datasheet library; absent on a record written or corrected by hand, which `build_part_table.py` never changes |
 
 Classes: those of the full records and `driver`, `load_switch`, `mcu`, `module`. Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
 
@@ -84,16 +99,29 @@ Classes: those of the full records and `driver`, `load_switch`, `mcu`, `module`.
 
 | Evaluator fact | From | Rule |
 |---|---|---|
-| `f_sw_Hz` | `clock_kHz` | the value, or [least, largest] |
-| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `rds_on_mohm` | same |
-| `v_sw_max_V` | `sw_abs_max_V` | same |
+| `f_sw_Hz` | `clock_range_kHz` when a part on the board sets the clock, else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when only the clock at the data sheet's test resistor is known |
+| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm`; MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
 | `c_sw_F` | `coss_pF` | same |
+| `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
+| `v_sw_max_V` | `sw_abs_max_V` | the upper limit |
 | `I_out_max_A`, `I_d_max_A`, `I_f_max_A` | `iout_max_A`, `id_A`, `if_avg_A` | typ, else max, else min |
+| `I_sw_max_A` | `current_limit_A` of a converter with its switch inside; only where no output current is rated | min, else typ, else max. It bounds the inductor current; the output current follows by the topology's duty |
 | `I_supply_A` | `supply_A`, `supply_max_A` | [typ/3, typ, max]; 3 typ where max is absent or above 10 typ |
 
 `tj_limit_C` (board records) is the junction limit as the datasheet library holds it, absolute or operating by its `cond`; full records separate `tj_max_C` (operating) and `tj_abs_max_C`.
 
-Origin: the 175 entries of the former `haslam/src/haslam/excite/parts.json`, rebuilt from the datasheet library with their pages, conditions and document hashes. All 175 evaluator entries are equal to the old ones, and so is the lookup of each of the 73,473 distinct (value, footprint) pairs of the board corpus (2026-12-23).
+Origin: the 175 entries of the former `haslam/src/haslam/excite/parts.json`, rebuilt from the datasheet library with their pages, conditions and document hashes, then corrected on 2026-12-24 (part lookup effect: [neutrality-ab](../verification/neutrality-ab.md#2026-12-24-parts-library)).
+
+## Part lookup
+
+`haslam.excite.beliefs.lookup(text)` (`board.lookup`) answers for a board's value, footprint and part-number text:
+
+1. The text holds the whole part number of a full record (controller, MOSFET, diode): that record. TI's small-reel code ending in T finds the R record.
+2. Else the text is a board record's own part number: that record, then the family of step 3 for facts it lacks.
+3. Else the text starts part numbers of full records (at least 5 characters, not stopping inside a number): the range over those records, and over the board record whose pattern covers the whole text. The source text begins `AMBIGUOUS (variant)` and lists each part's value.
+4. The board record that matches best fills in what is left; with no match, the evaluator uses its priors.
+
+The source text of a fact carries the record's ambiguities about it. A board that names the full part number gets the exact values.
 
 ## Commands
 
@@ -102,8 +130,8 @@ From `haslam/src`:
 | Command | Result |
 |---|---|
 | `python -m haslam.parts` | checks every record; exit 1 on a schema problem or a required fact neither given nor declared a gap |
-| `python -m haslam.parts find NAME` | the records of a part, and the board record the physics would use |
-| `python -m haslam.parts compare` | facts where a board record and a full record of the same part do not overlap within 1 % |
+| `python -m haslam.parts find NAME` | the records of a part, the facts the board physics takes for that text with their sources, and every ambiguity |
+| `python -m haslam.parts compare` | facts where a board record and a full record of the same part do not overlap within 1 % and no ambiguity says why; exit 1 if any |
 | `python -m haslam.parts index` | the [index page](parts-index.md) |
 | `python -m haslam.parts.regulator MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` | operating point: output limits, dropout, ground current, loss, junction temperature |
 | `python -m haslam.parts.charger MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` | charge current, phase, what limits it, loss, junction temperature; no input-current limit or system load |

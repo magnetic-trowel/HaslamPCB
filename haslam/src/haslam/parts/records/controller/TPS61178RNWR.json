@@ -444,6 +444,14 @@
    "src": "ds",
    "loc": "7.7 Switching Characteristics, fSW"
   },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "set by RFREQ",
+   "src": "ds",
+   "loc": "8.3.7",
+   "method": "text"
+  },
   "clock_rfreq842k_kHz": {
    "min": 160,
    "typ": 200,
@@ -894,13 +902,20 @@
    "reason": "Figure 19 (limit vs duty at RLIMIT 80.6 kohm) not digitized here; the limit varies roughly 7.4-9.9 A over D 0.4-0.9 per its axis range."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Data sheet REA 20 Mohm (loop model) differs from the SPICE model 80 Mohm.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "Current limit is PEAK low-side switch current, cycle by cycle; RLIMIT 80.6 kohm gives 6.4/8/9.4 A (EC) while Equation 1 gives 9.24 A and Figure 10 9.4 A: the EC typical is about 15 % below the equation. The data sheet says the minimum is about 1.6 A below typical.",
   "Clock: EC 400/500/600 kHz at 342 kohm (+/-20 %); the equation reads 5 % high at 342 kohm against the EC typ and 18 % high against Figure 13 at 1 Mohm.",
   "IQ: with VIN < VOUT the device draws 250 uA typ from VOUT and 1.5 uA from VIN (VIN 6 V, VOUT 20 V); at VIN = VOUT = 20 V the VIN pin takes 270 uA.",
   "Rds(on) tempco from Figures 11/12: LS 15.7 mohm (25 C) to 22.6 (125 C), x1.44; HS 15.8 to 23.1, x1.46.",
-  "Pins 6-8 (PGND, SW, VOUT) are 3.4 mm long solder-mask-defined bars; theta_jc_bot 0.9 K/W.",
-  "Data sheet REA 20 Mohm (loop model) differs from the SPICE model 80 Mohm."
+  "Pins 6-8 (PGND, SW, VOUT) are 3.4 mm long solder-mask-defined bars; theta_jc_bot 0.9 K/W."
  ],
  "stock": [
   {

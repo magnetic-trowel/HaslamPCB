@@ -985,10 +985,22 @@
    "reason": "Not published in Doc 804."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 22.77 MHz (table 22 MHz); model R2 2.55 mOhm equals the table typical DCR; model inductance at 1 MHz 2.048 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 2.525 µH, +1.2 % from the L vs Frequency curve at 1 MHz (2.495 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 22.77 MHz (table 22 MHz); model R2 2.55 mOhm equals the table typical DCR; model inductance at 1 MHz 2.048 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "Both figures put the typical inductance 13-15 % above the 2.2 µH nominal (L vs Current 2.525 µH at 0 A, L vs Frequency 2.495 µH at 1 MHz), inside the ±20 % tolerance; the SPICE model gives 2.05 µH at 1 MHz (LVAR = 2.2 - 0.0114 ln(0.5 f)), 18 % below the figures.",
-  "Figure vs figure: the L vs Current curve starts at 2.525 µH, +1.2 % from the L vs Frequency curve at 1 MHz (2.495 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 19.42 MHz, 4.55 µH, still rising, below the table SRF 22 MHz.",
   "JLC also lists C40684934 \"XAL1010-222MEB\" (packaging code B; stock 0 on 2026-12-18).",
   "Package: bottom terminations 2.20 ±0.10 mm wide, 4.45 ±0.25 mm apart (inner edges), 8.0 mm long typ; recommended lands 2.38 × 9.0 mm on 6.65 mm centres. Body 10.0 ±0.50 (terminal axis) × 11.3 ±0.50 × 10.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. Parts made before March 2014 may have a raised circular portion on top (8.74 mm typ across); the maximum height is the same. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

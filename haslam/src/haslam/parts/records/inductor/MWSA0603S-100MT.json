@@ -45,12 +45,31 @@
  ],
  "package": {
   "name": "MWSA0603S (7.0 × 6.6 × 2.8 mm molded)",
-  "body_mm": [7.0, 6.6, 2.8],
+  "body_mm": [
+   7.0,
+   6.6,
+   2.8
+  ],
   "pins": {
    "1": "terminal (no polarity mark defined; top marking is the inductance code)",
    "2": "terminal"
   },
-  "lands_mm": [[1, -3.025, 0, 2.35, 3.5], [2, 3.025, 0, 2.35, 3.5]],
+  "lands_mm": [
+   [
+    1,
+    -3.025,
+    0,
+    2.35,
+    3.5
+   ],
+   [
+    2,
+    3.025,
+    0,
+    2.35,
+    3.5
+   ]
+  ],
   "src": "ds",
   "loc": "p. 2 \"Shape and Dimensions\" row MWSA0603S: A 6.6 ±0.2, B 7.0 ±0.3 (terminal axis), C 2.8 ±0.2, D 1.6 ±0.3, E 3.0 ±0.3; \"Recommend Land Pattern\" (MWSA0412S-MWSA1265S drawing) I 2.35 (pad width), J 3.7 (gap between pads), H 3.5 (pad height), typ.; centres ±(I+J)/2 = ±3.025 mm"
  },
@@ -179,7 +198,56 @@
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.11, 10.0], [0.2, 10.0], [0.5, 9.847], [1.0, 9.696], [2.0, 9.114], [3.0, 8.483], [4.0, 7.809], [5.0, 7.233], [6.0, 6.754], [7.0, 6.223], [8.0, 5.712], [9.0, 5.225]],
+   "points": [
+    [
+     0.11,
+     10.0
+    ],
+    [
+     0.2,
+     10.0
+    ],
+    [
+     0.5,
+     9.847
+    ],
+    [
+     1.0,
+     9.696
+    ],
+    [
+     2.0,
+     9.114
+    ],
+    [
+     3.0,
+     8.483
+    ],
+    [
+     4.0,
+     7.809
+    ],
+    [
+     5.0,
+     7.233
+    ],
+    [
+     6.0,
+     6.754
+    ],
+    [
+     7.0,
+     6.223
+    ],
+    [
+     8.0,
+     5.712
+    ],
+    [
+     9.0,
+     5.225
+    ]
+   ],
    "cond": "typical, DC bias; 25 °C reference (note ※1); 10 µH trace of the MWSA0603S panel (0.33/1.0/10 µH)",
    "src": "ds",
    "loc": "p. 15 \"MWSA0603S Series - Inductance vs. DC Current Characteristics\", 10 µH (yellow dashed) trace; log-log axes 0.1-100 A, 0.1-100 µH",
@@ -190,7 +258,16 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0, 0], [5.5, 0.3]],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     5.5,
+     0.3
+    ]
+   ],
    "cond": "approximately 30 % drop at the typical Isat (note ※3)",
    "src": "ds",
    "loc": "p. 6 row MWSA0603S-100MT Isat Typ.; p. 12 note ※3",
@@ -199,7 +276,48 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0.5, 1.142], [1.0, 3.359], [1.5, 6.445], [2.0, 9.903], [2.5, 13.829], [3.0, 18.375], [3.5, 24.054], [4.0, 30.64], [4.5, 36.282], [4.9, 41.603]],
+   "points": [
+    [
+     0.5,
+     1.142
+    ],
+    [
+     1.0,
+     3.359
+    ],
+    [
+     1.5,
+     6.445
+    ],
+    [
+     2.0,
+     9.903
+    ],
+    [
+     2.5,
+     13.829
+    ],
+    [
+     3.0,
+     18.375
+    ],
+    [
+     3.5,
+     24.054
+    ],
+    [
+     4.0,
+     30.64
+    ],
+    [
+     4.5,
+     36.282
+    ],
+    [
+     4.9,
+     41.603
+    ]
+   ],
    "cond": "DC current, 20 °C ambient (notes ※5, ※6), vendor test board not described; typical",
    "src": "ds",
    "loc": "p. 15 \"MWSA0603S Series - Temperature vs. DC Current Characteristics\", 10 µH (yellow dashed) trace; axes 0-30 A, 0-70 °C rise",
@@ -230,8 +348,16 @@
    "reason": "Not stated in the catalogue."
   }
  ],
- "notes": ["Column meanings differ from the SWPA catalogue: here \"Isat Max.\" (4.4 A) is the current at which L has dropped LESS than 30 % (a guaranteed value, note ※4) and \"Irms Max.\" (3.8 A) is the 20 °C-rise current (note ※6); \"Typ.\" columns are the 30 % drop (5.5 A) and 40 °C-rise (4.5 A) currents. Rated current (note ※2) = 3.8 A.",
-  "The typical temperature curve on p. 15 reaches 20 K at about 3.1 A, not 3.8 A: the Irms(Max) = 20 K definition and the drawn curve disagree by about 20 %. Treat 3.1-3.8 A as the 20 K range and keep the 40 K point (table 4.5 A typ, curve 4.78 A) for thermal limits.",
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "The typical temperature curve on p. 15 reaches 20 K at about 3.1 A, not 3.8 A: the Irms(Max) = 20 K definition and the drawn curve disagree by about 20 %. Treat 3.1-3.8 A as the 20 K range and keep the 40 K point (table 4.5 A typ, curve 4.78 A) for thermal limits.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Column meanings differ from the SWPA catalogue: here \"Isat Max.\" (4.4 A) is the current at which L has dropped LESS than 30 % (a guaranteed value, note ※4) and \"Irms Max.\" (3.8 A) is the 20 °C-rise current (note ※6); \"Typ.\" columns are the 30 % drop (5.5 A) and 40 °C-rise (4.5 A) currents. Rated current (note ※2) = 3.8 A.",
   "The 2023/09/13 catalogue copy hosted by LCSC prints the same row (10 ±20 %, 68 mOhm, 4.40/5.50 A, 3.80/4.50 A; p. 6). The Sunlord online catalogue row matches (dc_resistance_max 0.068, saturation_current_max 4.4, heat_rating_current_max 3.8, SRF \"/\").",
   "The JLC listing text for C132141 reads \"10uH 4.5A 5.5A 67mΩ\": 4.5 A is the 40 K Irms and 67 mOhm matches no Sunlord document seen (the catalogues print 68 mOhm max).",
   "Metal-powder molded construction (p. 1 \"Metal material for large current and low DCR\"): L falls gradually from low current, so L at the operating DC current matters more than the Isat figure; at 3 A the typical curve is 15 % below nominal.",

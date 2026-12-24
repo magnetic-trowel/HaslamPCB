@@ -237,6 +237,13 @@
    "src": "ds",
    "loc": "p. 8 Specifications"
   },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2500.0,
+   "cond": "set by the RT resistor or a clock",
+   "src": "ds",
+   "loc": "p. 21 Specifications"
+  },
   "on_time_min_ns": {
    "typ": 135.0,
    "cond": "minimum controllable on time",
@@ -448,5 +455,16 @@
   ],
   "src": "ds",
   "loc": "p. 54 DPR0010A land pattern"
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "current_sense_gain_A_V",
+    "model_current_sense_gain_A_V"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_sense_gain_A_V: the data sheet gives typ 17 (COMP to switch current; p. 7 Specifications), the maker's model typ 14.95 (COMP to peak switch current: 3 x 5 x 122.549k/123k)."
+  }
+ ]
 }

@@ -969,9 +969,30 @@
    "reason": "Not published in Doc 745."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 39.01 MHz (table 33 MHz); model R2 34.8 mOhm equals the table typical DCR; model inductance at 1 MHz 3.2 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Table vs figure disagree: the table puts the 10/20/30 % drops at 2.7/2.8/2.9 A, the figure (relative to its own 3.223 µH at 0 A) at 2.13/2.76/3.12 A, so the 10 % point is 0.57 A lower in the figure. The L vs Frequency figure reads 2.956 µH at 1 MHz, 8 % below the L vs Current 0 A value and 10 % below the 3.3 µH nominal; the two figures are not mutually consistent at the few-percent level. A conservative model uses the figure knee.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 33 (typical; Agilent/HP 4395A or equivalent; Doc 745-1 (p. 1) electrical table, row XFL4020-332ME_; note 4), the maker's model typ 39.01 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 39.01 MHz (table 33 MHz); model R2 34.8 mOhm equals the table typical DCR; model inductance at 1 MHz 3.2 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Table vs figure disagree: the table puts the 10/20/30 % drops at 2.7/2.8/2.9 A, the figure (relative to its own 3.223 µH at 0 A) at 2.13/2.76/3.12 A, so the 10 % point is 0.57 A lower in the figure. The L vs Frequency figure reads 2.956 µH at 1 MHz, 8 % below the L vs Current 0 A value and 10 % below the 3.3 µH nominal; the two figures are not mutually consistent at the few-percent level. A conservative model uses the figure knee.",
   "Operating voltage is 20 V for the series (note 7: may be higher for some values): not for the 24-36 V input end of the 3-36 V range without checking with Coilcraft.",
   "Package: bottom terminations 0.82 ±0.05 mm wide, 1.57 ±0.25 mm apart (inner edges), 3.25 mm long typ; recommended lands 0.98 × 3.4 mm on 2.37 mm centres, the same land as XGL4030 (Doc 1575-4). Tin-lead and Sn-Ag-Cu options may be 0.13 mm taller before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",
   "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 grade 1 (+125 °C) icon; halogen free; \"High temperature\" banner. Packaging 1000/7-inch reel, 3500/13-inch reel; 12 mm tape, 8 mm pocket pitch, 2.3 mm pocket depth. Core material composite. Electrical specifications at 25 °C (note 8). Isat and Irms are 25 °C ratings; Irms is reference only."

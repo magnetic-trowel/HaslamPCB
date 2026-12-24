@@ -3017,7 +3017,7 @@ CAPTION = dict(rds_t=r'(On.Resistance|RDS).*(Temperature|Junction)',rds_v=r'On.?
                gate=r'(Gate.?Charge|Total Charge)',diode=r'(Body.Diode|Diode Forward)',transfer=r'Transfer Char')
 AOS_CAPTION = dict(rds_t='Figure 4: On-Resistance vs. Junction Temperature',rds_v='Figure 5: On-Resistance vs. Gate-Source Voltage',
                    diode='Figure 6: Body-Diode Characteristics',gate='Figure 7: Gate-Charge Characteristics',cap='Figure 8: Capacitance Characteristics')
-EXACT = 'vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; '
+EXACT = 'vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; '
 sig = lambda x,n=4:float(f'{x:.{n}g}')
 
 
@@ -3501,14 +3501,14 @@ def main(argv=None):
         try:
             rec,lib,f = record(name,a.cache)
             path = a.out/partlib.filename(rec['mpn'])
-            problems = partlib.check(rec,path)+partlib.missing(rec)
+            problems = partlib.check(partlib.annotate(rec),path)+partlib.missing(rec)
             if problems:
                 raise ValueError(problems)
         except (ValueError,StopIteration,KeyError,TypeError,IndexError) as e:
             bad += 1
             print(f'{name}: FAILED {type(e).__name__} {e}')
             continue
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(rec['mpn'],rec['summary'],'| gaps',[g['key'] for g in rec['gaps']])
         for k,c in rec['curves'].items():
             print('   ',k,len(c['points']),c.get('note',''))
@@ -3518,8 +3518,8 @@ def main(argv=None):
             if 'hot_model' in f:                   # the maker's model fails above 25 C: keep nothing it gives there
                 rec = json.loads(path.read_text())
                 rec['curves'] = {k:c for k,c in rec['curves'].items() if not (k.endswith('model_125C') or k=='rds_on_vs_temperature_model')}
-                rec['notes'].append(f['hot_model'])
-                path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+                rec.setdefault('notes',[]).append(f['hot_model'])
+                partlib.write(path,rec)
     return 1 if bad else 0
 
 

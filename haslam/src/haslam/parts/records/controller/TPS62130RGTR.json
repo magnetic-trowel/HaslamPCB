@@ -351,6 +351,14 @@
    "loc": "Table 6-1; 8.3.5; 8.4.1",
    "method": "text"
   },
+  "clock_range_kHz": {
+   "min": 1250,
+   "max": 2500,
+   "cond": "the two settings of the FSW pin: 2500 low, 1250 high",
+   "src": "ds",
+   "loc": "8.3.5",
+   "method": "text"
+  },
   "on_time_min_ns": {
    "typ": 80,
    "cond": "absolute minimum on time (frequency drops below nominal for very small VOUT)",
@@ -1421,23 +1429,6 @@
    "reason": "Not specified."
   }
  ],
- "notes": [
-  "Control: DCS-Control (fixed on time with direct VOS sensing); no external compensation; seamless PWM/power-save transition at the DCM boundary; 100 % duty when VIN approaches VOUT (low side off).",
-  "FSW must be low at start-up (tie FSW to VOUT or PG to get 1.25 MHz after start) to limit inrush; FSW may change during operation.",
-  "EN, DEF and FSW have internal pull-downs (about 400 kohm); the EC lists VH 0.9 V in the MIN column and 0.65 V typical, recorded as en_high_V min 0.9 and en_threshold_rising_V typ 0.65.",
-  "Model vs data sheet: Ron 115/52 mohm (DS 90/40), HS limit 4 A (DS 4.2 typ), LS limit 3.2 A (DS text 3.5 A), short-circuit HS limit 1.8 A (DS 1.6 A), UVLO 2.9/2.7 V (DS falling 2.7 V, 200 mV hysteresis), logic threshold 0.895 V.",
-  "Layout (11.1): CIN as close as possible to PVIN/PGND, short wide SW-inductor and COUT loop; VOS and FB routed away from SW; AGND, PGND and the exposed pad joined at the pad and to the ground plane with vias; thermal vias under the pad (RthetaJA 45 C/W)."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C43590",
-   "library": "extended",
-   "count": 10976,
-   "url": "https://jlcpcb.com/partdetail/C43590",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "RGT0016C (VQFN-16, 3 x 3 mm, 0.5 mm pitch, 1 mm max)",
   "body_mm": [
@@ -1587,5 +1578,47 @@
   ],
   "src": "ds",
   "loc": "RGT0016C outline p. 40 (4222419/E 07/2025): body 2.9-3.1 square, 0.8-1.0 high, pitch 0.5, leads 0.18-0.30 x 0.3-0.5, exposed pad 1.68 +/-0.07 square. Example Board Layout p. 41: 16X (0.6) x (0.24), 12X (0.5) pitch, opposite pad rows (2.8) apart centre to centre, thermal pad (1.68) square with optional 0.2 mm vias at (0.58) pitch, NSMD 0.07 mask (preferred); stencil p. 42: 85 % coverage on the pad. Pin 1 at top of the left row, counter-clockwise; y down; pins from Table 6-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: Ron 115/52 mohm (DS 90/40), HS limit 4 A (DS 4.2 typ), LS limit 3.2 A (DS text 3.5 A), short-circuit HS limit 1.8 A (DS 1.6 A), UVLO 2.9/2.7 V (DS falling 2.7 V, 200 mV hysteresis), logic threshold 0.895 V.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "current_limit_valley_A",
+    "model_current_limit_valley_A"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_limit_valley_A: the data sheet gives typ 3.5 (low-side current limit: high side turns on again only below it; 8.4.4), the maker's model typ 3.2 (low-side limit 3.2 A (1.2 A when VOS < 0.5 V))."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "on_time_min_ns",
+    "model_on_time_min_ns"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "on_time_min_ns: the data sheet gives typ 80 (absolute minimum on time (frequency drops below nominal for very small VOUT); 8.4.2), the maker's model typ 68 (absolute minimum on time: 4.7 mA into 480 pF to 0.667 V)."
+  }
+ ],
+ "notes": [
+  "Control: DCS-Control (fixed on time with direct VOS sensing); no external compensation; seamless PWM/power-save transition at the DCM boundary; 100 % duty when VIN approaches VOUT (low side off).",
+  "FSW must be low at start-up (tie FSW to VOUT or PG to get 1.25 MHz after start) to limit inrush; FSW may change during operation.",
+  "EN, DEF and FSW have internal pull-downs (about 400 kohm); the EC lists VH 0.9 V in the MIN column and 0.65 V typical, recorded as en_high_V min 0.9 and en_threshold_rising_V typ 0.65.",
+  "Layout (11.1): CIN as close as possible to PVIN/PGND, short wide SW-inductor and COUT loop; VOS and FB routed away from SW; AGND, PGND and the exposed pad joined at the pad and to the ground plane with vias; thermal vias under the pad (RthetaJA 45 C/W)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C43590",
+   "library": "extended",
+   "count": 10976,
+   "url": "https://jlcpcb.com/partdetail/C43590",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

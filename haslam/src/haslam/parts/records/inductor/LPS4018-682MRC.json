@@ -850,8 +850,15 @@
    "reason": "Doc 435-2 draws L vs Frequency only for 1, 4.7, 22 and 680 µH; curves.inductance_vs_frequency_model gives the SPICE-model curve."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 50.77 MHz (table 50 MHz); model R2 150 mOhm equals the table maximum DCR; LVAR 6.802 µH at 100 kHz (the table test frequency) and 6.433 µH at 1 MHz (k4 term), model inductance at 1 MHz 6.431 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 50.77 MHz (table 50 MHz); model R2 150 mOhm equals the table maximum DCR; LVAR 6.802 µH at 100 kHz (the table test frequency) and 6.433 µH at 1 MHz (k4 term), model inductance at 1 MHz 6.431 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "Land polygon of the right pad (pad 2), computed from the Recommended Land Pattern dimensions, mm, clockwise: (0.75, 1.945) (1.64, 1.945) (2.20, 1.395) (2.20, -1.395) (1.64, -1.945) (0.75, -1.945) (0.75, -1.17) (1.33, -0.575) (1.33, 0.575) (0.75, 1.17); pad 1 is its mirror image in x. Pin numbers are this record's convention; the top-face dot and the \"Winding direction\" view show the winding sense, and the text names no start terminal.",
   "Test conditions: inductance at 100 kHz, 0.1 Vrms (Agilent/HP 4192A; note 2: \"Inductance at 1 MHz is the same for parts with SRF >= 10 MHz\"); DCR maximum only (micro-ohmmeter, note 3), no typical DCR; SRF on Agilent/HP 8753ES (note 4); Isat at 25 °C for 10/20/30 % drop (note 5); Irms for 20/40 °C rise from 25 °C, reference only (note 6); specifications at 25 °C (note 7). No operating voltage is stated.",
   "Soldering and handling: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200 grade 1 (-40 to +125 °C); halogen free; core material ferrite; terminations matte tin over nickel over silver. Packaging 1000/7-inch reel, 3500/13-inch reel; 12 mm tape, 8 mm pocket spacing, 1.9 mm pocket depth; parts are rotated 90 degrees in the tape compared to earlier versions. Recommended nozzle OD 4 mm, ID <= 2 mm.",

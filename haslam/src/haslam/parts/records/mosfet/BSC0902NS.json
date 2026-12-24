@@ -1452,6 +1452,17 @@
    "reason": "p.6 Diagram 3 (SOA) and p.9 Diagram 13 (avalanche) not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "qoss_nC",
+    "qoss_model_nC"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "qoss_nC: the data sheet gives typ 16/max 21 (VDD = 15 V, VGS = 0 V; p.4 Table 6, Qoss (defined by design)), the maker's model typ 15.28 (computed from the PSpice core S5_30_g_var element values (act = 2.15), VGS = 0 V, 25 °C)."
+  }
+ ],
  "notes": [
   "Gate-drive context: rds_on_mohm, qg_nC, qgs_nC and qgd_nC are the VGS = 4.5 V values; 10 V values have *_10V_* names.",
   "Qoss check: Table 6 16 nC typ (21 max); integrating Diagram 11 Coss from 0 to 15 V gives 15.7 nC; the PSpice core gives 15.3 nC.",

@@ -45,12 +45,31 @@
  ],
  "package": {
   "name": "SWPA6045S (6.0 × 6.0 × 4.5 mm, Sunlord Fig. 2)",
-  "body_mm": [6.0, 6.0, 4.5],
+  "body_mm": [
+   6.0,
+   6.0,
+   4.5
+  ],
   "pins": {
    "1": "terminal (no polarity or start-of-winding mark defined in the datasheet)",
    "2": "terminal"
   },
-  "lands_mm": [[1, -2.25, 0, 1.7, 5.7], [2, 2.25, 0, 1.7, 5.7]],
+  "lands_mm": [
+   [
+    1,
+    -2.25,
+    0,
+    1.7,
+    5.7
+   ],
+   [
+    2,
+    2.25,
+    0,
+    1.7,
+    5.7
+   ]
+  ],
   "src": "ds",
   "loc": "p. 2 \"Shape and Dimensions\" table row SWPA6045S (Fig. 2): A 6.0 ±0.3, B 6.0 ±0.3, C 4.5 max, D 4.9 ±0.3 (electrode length), E 1.55 ±0.3 (electrode width); \"Recommended Land Pattern\" a 2.8 (gap between pads), b 1.7 (pad width), c 5.7 (pad length), typ.; centres ±(a+b)/2 = ±2.25 mm"
  },
@@ -166,7 +185,16 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0, 0], [3.5, 0.3]],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     3.5,
+     0.3
+    ]
+   ],
    "cond": "about 30 % drop at the typical Isat (note ※3: \"approximate 30%\"); 20 °C",
    "src": "ds",
    "loc": "p. 13 \"Specifications SWPA6045S Series\" row SWPA6045S100MT Isat Typ.; p. 16 note ※3",
@@ -175,7 +203,64 @@
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.02, 9.949], [0.1, 10.026], [0.5, 9.949], [1.0, 9.949], [1.5, 9.739], [2.0, 9.552], [2.5, 9.351], [2.8, 8.804], [3.0, 8.346], [3.2, 7.944], [3.4, 7.765], [3.6, 7.008], [3.8, 5.258], [4.0, 4.804]],
+   "points": [
+    [
+     0.02,
+     9.949
+    ],
+    [
+     0.1,
+     10.026
+    ],
+    [
+     0.5,
+     9.949
+    ],
+    [
+     1.0,
+     9.949
+    ],
+    [
+     1.5,
+     9.739
+    ],
+    [
+     2.0,
+     9.552
+    ],
+    [
+     2.5,
+     9.351
+    ],
+    [
+     2.8,
+     8.804
+    ],
+    [
+     3.0,
+     8.346
+    ],
+    [
+     3.2,
+     7.944
+    ],
+    [
+     3.4,
+     7.765
+    ],
+    [
+     3.6,
+     7.008
+    ],
+    [
+     3.8,
+     5.258
+    ],
+    [
+     4.0,
+     4.804
+    ]
+   ],
    "cond": "typical, DC bias; 20 °C ambient reference (note ※1); 10 µH trace of the 2026 SWPA6045S panel (1.0/3.3/10 µH)",
    "src": "ds",
    "loc": "p. 20 \"SWPA6045S Series - Inductance vs. DC Current Characteristics\", 10 µH (yellow dashed) trace; log-log axes 0.01-100 A, 0.1-100 µH",
@@ -186,7 +271,72 @@
   "inductance_vs_current_rev2023": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.02, 10.407], [0.1, 10.616], [0.5, 10.407], [1.0, 9.868], [1.5, 10.0], [2.0, 10.0], [3.3, 7.815], [3.5, 7.717], [3.8, 6.335], [4.0, 5.434], [5.0, 2.167], [5.5, 1.727], [6.0, 1.386], [6.5, 1.191], [7.0, 0.895], [7.5, 0.736]],
+   "points": [
+    [
+     0.02,
+     10.407
+    ],
+    [
+     0.1,
+     10.616
+    ],
+    [
+     0.5,
+     10.407
+    ],
+    [
+     1.0,
+     9.868
+    ],
+    [
+     1.5,
+     10.0
+    ],
+    [
+     2.0,
+     10.0
+    ],
+    [
+     3.3,
+     7.815
+    ],
+    [
+     3.5,
+     7.717
+    ],
+    [
+     3.8,
+     6.335
+    ],
+    [
+     4.0,
+     5.434
+    ],
+    [
+     5.0,
+     2.167
+    ],
+    [
+     5.5,
+     1.727
+    ],
+    [
+     6.0,
+     1.386
+    ],
+    [
+     6.5,
+     1.191
+    ],
+    [
+     7.0,
+     0.895
+    ],
+    [
+     7.5,
+     0.736
+    ]
+   ],
    "cond": "typical, DC bias; 20 °C ambient reference; 10 µH trace of the 2023 SWPA6045S panel (3.6/10/47 µH)",
    "src": "ds2023",
    "loc": "p. 20 \"SWPA6045S Series - Inductance vs. DC Current Characteristics\" (Revised 2023/06/01), 10 µH (dotted) trace; log-log axes 0.01-100 A, 0.1-~800 µH",
@@ -197,7 +347,56 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0.0, 0.0], [0.5, 1.022], [1.0, 4.877], [1.5, 10.044], [2.0, 17.943], [2.2, 21.458], [2.4, 25.115], [2.6, 30.36], [2.8, 35.586], [3.0, 40.985], [3.2, 46.973], [3.3, 49.844]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     1.022
+    ],
+    [
+     1.0,
+     4.877
+    ],
+    [
+     1.5,
+     10.044
+    ],
+    [
+     2.0,
+     17.943
+    ],
+    [
+     2.2,
+     21.458
+    ],
+    [
+     2.4,
+     25.115
+    ],
+    [
+     2.6,
+     30.36
+    ],
+    [
+     2.8,
+     35.586
+    ],
+    [
+     3.0,
+     40.985
+    ],
+    [
+     3.2,
+     46.973
+    ],
+    [
+     3.3,
+     49.844
+    ]
+   ],
    "cond": "DC current, 20 °C ambient, vendor test conditions (board not stated); typical",
    "src": "ds",
    "loc": "p. 20 \"SWPA6045S Series - Temperature vs. DC Current Characteristics\", 10 µH (yellow dashed) trace; axes 0-7 A, -10..70 °C rise",
@@ -208,7 +407,44 @@
   "temperature_rise_vs_current_rev2023": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[1.2, 5.809], [1.5, 13.072], [1.8, 19.088], [2.0, 24.263], [2.2, 29.472], [2.4, 36.23], [2.6, 41.612], [2.8, 50.462], [2.9, 54.299]],
+   "points": [
+    [
+     1.2,
+     5.809
+    ],
+    [
+     1.5,
+     13.072
+    ],
+    [
+     1.8,
+     19.088
+    ],
+    [
+     2.0,
+     24.263
+    ],
+    [
+     2.2,
+     29.472
+    ],
+    [
+     2.4,
+     36.23
+    ],
+    [
+     2.6,
+     41.612
+    ],
+    [
+     2.8,
+     50.462
+    ],
+    [
+     2.9,
+     54.299
+    ]
+   ],
    "cond": "DC current, 20 °C ambient; typical; 2023 drawing",
    "src": "ds2023",
    "loc": "p. 20 \"SWPA6045S Series - Temperature vs. DC Current Characteristics\" (2023), 10 µH (dashes with open circles) trace; axes 0-4.5 A, 0-60 °C",
@@ -239,9 +475,17 @@
    "reason": "Not stated in the SWPA catalogue."
   }
  ],
- "notes": ["Sunlord prints two columns for each current, \"Max.\" and \"Typ.\"; the \"Max.\" value is below the \"Typ.\" value, so it is the rated current the part is specified to. Design limits should use isat_rated_A / irms_rated_A; isat_A and irms_A hold the typical values. Note ※2: rated current = the smaller of Isat and Irms. Here: Isat 3.20 A rated / 3.50 A typ, Irms 2.45 A rated / 2.70 A typ, rated current 2.45 A.",
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Irms is the DC current for a 40 °C rise from 20 °C ambient (note ※4); the test board is not described. The operating range -40 to +125 °C includes self-heating, so at Irms the ambient must stay at or below 85 °C. The two drawn temperature curves disagree: 40 K at 2.96 A (2026) and 2.55 A (2023), around the 2.70 A typical.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Sunlord prints two columns for each current, \"Max.\" and \"Typ.\"; the \"Max.\" value is below the \"Typ.\" value, so it is the rated current the part is specified to. Design limits should use isat_rated_A / irms_rated_A; isat_A and irms_A hold the typical values. Note ※2: rated current = the smaller of Isat and Irms. Here: Isat 3.20 A rated / 3.50 A typ, Irms 2.45 A rated / 2.70 A typ, rated current 2.45 A.",
   "L falls gradually (wire-wound ferrite drum, magnetic-resin shield): on the 2026 trace 4 % down at 2 A, 16 % down at 3 A, 22 % down at 3.4 A; the 30 % point is at 3.60 A and the trace ends near 4.1 A.",
-  "Irms is the DC current for a 40 °C rise from 20 °C ambient (note ※4); the test board is not described. The operating range -40 to +125 °C includes self-heating, so at Irms the ambient must stay at or below 85 °C. The two drawn temperature curves disagree: 40 K at 2.96 A (2026) and 2.55 A (2023), around the 2.70 A typical.",
   "Both catalogue revisions print the same row for SWPA6045S100MT (0.062/0.048 Ω, 15 MHz, 3.20/3.50 A, 2.45/2.70 A); the online catalogue row matches (0.062, 3.2, 2.45, 15 MHz). The 2026 revision redrew the curves (1.0/3.3/10 µH instead of 3.6/10/47 µH).",
   "JLC listing text \"10uH 2.45A 3.5A 48mΩ\" mixes the rated Irms with the typical Isat."
  ],

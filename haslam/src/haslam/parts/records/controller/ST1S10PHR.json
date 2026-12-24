@@ -822,6 +822,24 @@
    "reason": "RthJA 40 C/W given without the test board"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_high_side_vs_temperature"
+   ],
+   "says": "rds_on_high_side_vs_temperature: reads 147.6 mohm at 25 C vs Table 6 typ 120 mohm; non-monotonic (peak 175 mohm at 55 C)",
+   "used": "as printed at the place each value names; nothing is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_low_side_vs_temperature"
+   ],
+   "says": "rds_on_low_side_vs_temperature: reads 84.9 mohm at 25 C vs Table 6 typ 100 mohm",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current limit: Table 6 gives only ISWL 5.0 A typ (switch, peak). OCP is hiccup-like: off 135 us, on 22 us (typ) while the limit is hit; SCP when VFB < 0.3 V: off 288 us, on 130 us.",
   "Rdson: Table 6 typ HS 120 mohm, LS 100 mohm at 750 mA; Figures 17/18 read 147.6 and 84.9 mohm at 25 C. Use the figures for temperature scaling, and the table for nominal values.",

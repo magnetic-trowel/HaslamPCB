@@ -923,12 +923,19 @@
    "reason": "Not given; implied by GVEA/GEA = 500/170 uA/V = 2.9 Mohm (computed, not published)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "Clock: the RF formula and Table 1 disagree by 3-9 %; Table 1 matches the EC test points (270 k for 200 kHz, 46.6 k for 1 MHz).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current limit is a peak (cycle-by-cycle) limit on the sensed high-side switch current: 5 A min, 6 A typ.",
   "The exposed pad is VIN, not ground: do not tie it to the ground plane (p. 2 pin description; p. 12 layout pours copper on VIN).",
   "Asynchronous: external Schottky from LX to GND rated above VIN max and the load current (p. 11).",
   "EA transconductance: EC GEA 170 uA/V, the compensation text uses 200 uA/V; the record keeps both (ea_gm_uS 170, equations.compensation with 200).",
-  "Clock: the RF formula and Table 1 disagree by 3-9 %; Table 1 matches the EC test points (270 k for 200 kHz, 46.6 k for 1 MHz).",
   "Soft start: 2.5 uA into C_SS; minimum 850 pF gives \"about 200 us\" (text) vs 272 us from C*0.8 V/I.",
   "Thermal shutdown 145 C with 45 C hysteresis (restart 100 C); the text calls 145 C the maximum junction temperature, the absolute maximum rating is 150 C.",
   "Product page parametrics: Light Load Mode Yes, max VOUT 30 V, Iq 1000 uA; the data sheet describes CCM fixed-frequency operation only."

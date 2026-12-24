@@ -1629,12 +1629,19 @@
    "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Mode boundaries as printed (p. 19): buck-boost to buck when VIN > 130 % of VOUT, buck-boost to boost when VIN < 20 % of VOUT. The 20 % figure looks inconsistent with the 15 % DMIN boost row and may be a typo for a ratio near unity; recorded verbatim, not corrected.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Kind: four-switch buck-boost with integrated switches (M15/M16 \"four\"), controlled over I2C (address 0x60) with OTP defaults; the FB divider sets VOUT with the default 1.000 V reference, so the part works without I2C (SCL/SDA pulled up to VCC).",
   "Card for stage15/package15b: vin_V [2.8, 22], vout_V [1, 20.47], clock options 500 kHz (measured 520 typ, +/-20 %) or 750 kHz only (stage15 tries 400/600 kHz; neither is selectable), feedback_typ_V 1.000, ron_typ_ohm [A, B, C, D] = [0.025, 0.021, 0.021, 0.025] (max [0.040, 0.035, 0.035, 0.040]), limit_min_A 6.0 (switch-B valley, buck leg), on_min_max_ns: no max published (160 typ).",
   "Current limits differ in kind from the LTC3119 card: switch B has a VALLEY limit (6 A min) in buck mode, switch C a PEAK limit (10 A typ) in boost mode, and above both sits an output AVERAGE constant-current loop (default 3.5 A +/-5 %, I2C 0-6.35 A). With the default register, load current above about 3.3 A folds VOUT back regardless of the switch limits. stage15 compares mean + half ripple with limit_min_A as a peak; for a valley limit the conservative check is mean - half ripple < 6 A, so treating 6 A as a peak is doubly conservative.",
   "M15/M16 fit: io_max_vs_vin_12V gives about 2.47 A at 8 V input (interpolated between 6.99 V/2.14 A and 8.98 V/2.79 A) and the 3 A plateau from about 9.6 V, so 12 V at >= 2 A from 8-16 V is inside the recommended range. Thermal rise at 12 V in/12 V out, 3 A is about 31 C on the evaluation board (p. 9).",
-  "Mode boundaries as printed (p. 19): buck-boost to buck when VIN > 130 % of VOUT, buck-boost to boost when VIN < 20 % of VOUT. The 20 % figure looks inconsistent with the 15 % DMIN boost row and may be a typo for a ratio near unity; recorded verbatim, not corrected.",
   "Note 8: all min/max limits are tested at TJ = 25 C only; over-temperature limits are by design/characterization. Rows marked Note 9 (tON_MIN, DMIN, IOUT_LIM1, TSD) are engineering-sample characterization only.",
   "Land pattern has no exposed pad; heat leaves through the IN, GND, OUT and the long SW1/SW2 leads, so copper on those pins sets theta_ja (26 C/W on the 4-layer 64 x 64 mm EV board vs 50 C/W JESD51-7). Layout guidance (p. 29): CIN/COUT next to IN-GND and OUT-GND, large PGND and SW copper, vias under the IC, route OUT on both layers, keep FB away from SWx/BSTx.",
   "Typical application (p. 30): VIN 2.8-22 V, VOUT 5 V, L 4.7 uH, COUT 5 x 22 uF + 0.1 uF, CIN 100 uF electrolytic + 22 uF + 0.1 uF, BST caps 100 nF with 0 ohm series, VCC 1 uF, OC 21.5 kohm + 22 nF, EN pull-up 499 kohm with 22 nF, R1 430 kohm, R2 107 kohm, RT 806 kohm. Inductor recommendation: MPS MPL-AL6050-4R7 (500 kHz) or -3R3 (750 kHz).",

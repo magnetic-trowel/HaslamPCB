@@ -285,10 +285,10 @@ def main(argv=None):
     for name in PARTS if 'all' in a.part else a.part:
         rec = record(*PARTS[name],a.cache)
         path = a.out/partlib.filename(name)
-        problems = partlib.check(rec,path)
+        problems = partlib.check(partlib.annotate(rec),path)
         if problems:
             raise SystemExit(f'{name}: {problems}')
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+        partlib.write(path,rec)
         print(rec['summary'])
         print('   ',rec['curves']['inductance_vs_current']['note'],rec['curves']['inductance_vs_current']['uncertainty'][:40])
         for n in rec['notes'][5:]:

@@ -6,7 +6,9 @@
  "status": "research record",
  "summary": "22 µH ±20 % semi-shielded ferrite drum power inductor (SRN6045TA, magnetic-epoxy coating), 6.0 × 6.0 × 4.2 mm, DCR 96 mOhm ±20 % at 25 °C, Isat 3.3 A typ at 30 % drop, Irms 2.3 A typ at 40 °C rise, SRF 17 MHz typ; AEC-Q200.",
  "family": "SRN6045TA",
- "variants": ["SRN6045TA-220M (only orderable form; 1000 pcs per 13-inch reel)"],
+ "variants": [
+  "SRN6045TA-220M (only orderable form; 1000 pcs per 13-inch reel)"
+ ],
  "sources": [
   {
    "id": "ds",
@@ -27,12 +29,31 @@
  ],
  "package": {
   "name": "SRN6045TA (6.0 × 6.0 mm semi-shielded drum)",
-  "body_mm": [6.0, 6.0, 4.2],
+  "body_mm": [
+   6.0,
+   6.0,
+   4.2
+  ],
   "pins": {
    "1": "winding terminal (the part is not polarity marked; pin numbering is this record's convention)",
    "2": "winding terminal"
   },
-  "lands_mm": [[1, -2.35, 0, 1.8, 5.1], [2, 2.35, 0, 1.8, 5.1]],
+  "lands_mm": [
+   [
+    1,
+    -2.35,
+    0,
+    1.8,
+    5.1
+   ],
+   [
+    2,
+    2.35,
+    0,
+    1.8,
+    5.1
+   ]
+  ],
   "src": "ds",
   "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep"
  },
@@ -142,7 +163,68 @@
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.0, 22.011], [0.25, 22.056], [0.5, 22.016], [0.75, 21.928], [1.0, 21.759], [1.25, 21.547], [1.5, 21.248], [1.75, 20.924], [2.0, 20.45], [2.25, 19.975], [2.5, 19.325], [2.75, 18.644], [3.0, 17.842], [3.25, 16.895], [3.49, 15.987]],
+   "points": [
+    [
+     0.0,
+     22.011
+    ],
+    [
+     0.25,
+     22.056
+    ],
+    [
+     0.5,
+     22.016
+    ],
+    [
+     0.75,
+     21.928
+    ],
+    [
+     1.0,
+     21.759
+    ],
+    [
+     1.25,
+     21.547
+    ],
+    [
+     1.5,
+     21.248
+    ],
+    [
+     1.75,
+     20.924
+    ],
+    [
+     2.0,
+     20.45
+    ],
+    [
+     2.25,
+     19.975
+    ],
+    [
+     2.5,
+     19.325
+    ],
+    [
+     2.75,
+     18.644
+    ],
+    [
+     3.0,
+     17.842
+    ],
+    [
+     3.25,
+     16.895
+    ],
+    [
+     3.49,
+     15.987
+    ]
+   ],
    "cond": "25 °C (electrical specifications at 25 °C), DC bias, typical vendor curve",
    "src": "ds",
    "loc": "p. 2 \"Inductance vs. Current\", panel SRN6045TA-4R7M ~ SRN6045TA-220M, curve 220M",
@@ -153,7 +235,16 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0.0, 0.0], [3.3, 0.3]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.3,
+     0.3
+    ]
+   ],
    "cond": "typical, 25 °C; drop relative to the zero-current inductance",
    "src": "ds",
    "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-220M, Isat column; General Specifications",
@@ -162,7 +253,36 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0.0, 0.0], [0.5, 1.25], [1.0, 3.37], [1.5, 7.94], [2.0, 14.81], [2.5, 22.6], [2.989, 34.94]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     1.25
+    ],
+    [
+     1.0,
+     3.37
+    ],
+    [
+     1.5,
+     7.94
+    ],
+    [
+     2.0,
+     14.81
+    ],
+    [
+     2.5,
+     22.6
+    ],
+    [
+     2.989,
+     34.94
+    ]
+   ],
    "cond": "typical, DC, ambient and test board not stated",
    "src": "ds",
    "loc": "p. 2 \"Temperature Rise vs. Current\", curve 220M (identified by the label at its end point)",
@@ -202,7 +322,23 @@
    "reason": "Only the 40 °C-rise Irms is tabulated; curves.temperature_rise_vs_current gives other rises."
   }
  ],
- "notes": ["Isat and Irms are typical values (column headers \"Typ.\"), not guaranteed limits; Q is a minimum. Electrical specifications at 25 °C.", "Semi-shielded construction: ferrite drum core with magnetic epoxy resin coating (General Specifications, Materials: Core Ferrite; Coating Magnetic epoxy resin); stray field is higher than in fully shielded or molded parts.", "The table Isat (30 % drop) and the plotted L vs I curve disagree: see curves.inductance_vs_current.note. The curve is a single smoothed Bezier per value.", "Inductance is specified at 1 MHz / 1 V, not the 100 kHz common for power inductors; the 0 A curve value is the figure's own level.", "Packaging 1000 pcs per 13-inch reel; tape pitch 12 mm, 16 mm tape (p. 3). MSL 1. Reflow peak 260 °C for 10 s max (p. 3 profile).", "Pin numbers are this record's convention; SRN6045TA has no start-of-winding mark in the datasheet drawing."],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The table Isat (30 % drop) and the plotted L vs I curve disagree: see curves.inductance_vs_current.note. The curve is a single smoothed Bezier per value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical values (column headers \"Typ.\"), not guaranteed limits; Q is a minimum. Electrical specifications at 25 °C.",
+  "Semi-shielded construction: ferrite drum core with magnetic epoxy resin coating (General Specifications, Materials: Core Ferrite; Coating Magnetic epoxy resin); stray field is higher than in fully shielded or molded parts.",
+  "Inductance is specified at 1 MHz / 1 V, not the 100 kHz common for power inductors; the 0 A curve value is the figure's own level.",
+  "Packaging 1000 pcs per 13-inch reel; tape pitch 12 mm, 16 mm tape (p. 3). MSL 1. Reflow peak 260 °C for 10 s max (p. 3 profile).",
+  "Pin numbers are this record's convention; SRN6045TA has no start-of-winding mark in the datasheet drawing."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",

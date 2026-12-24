@@ -687,6 +687,17 @@
    "reason": "Internal compensation; no gm or COMP pin in the data sheet (model values only)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "switch_low_side_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 12 (VOUT 5.0 V; low side = NMOS main switch SW to GND; 6.5 Electrical Characteristics, RDS(on)), the maker's model typ 13 (model element S1 VSWITCH Ron (NMOS main switch))."
+  }
+ ],
  "notes": [
   "Current limit is a VALLEY limit (6.5 min / 8 typ / 10 max A): peak inductor current = valley + full ripple; size the inductor for ILIM max 10 A + ripple.",
   "The RWU package has no exposed pad; GND (pin 1) and VOUT (pin 3) are 1.15 x 0.35 mm pads, SW (pin 2) a 1.45 x 0.2 mm strip; heat leaves mainly through them (theta_ja 108.2 K/W JEDEC, 50.9 K/W on the EVM).",

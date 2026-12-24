@@ -941,9 +941,30 @@
    "reason": "Not published in Doc 856."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 24.41 MHz (table 26 MHz); model R2 13 mOhm is the table typical DCR 12.96 mOhm rounded to three significant figures (table max 14.26); model inductance at 1 MHz 4.354 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 26 (typical; Agilent/HP 4395A or equivalent; Doc 856-2 (p. 2) electrical table, row XAL7070-472ME_; note 4), the maker's model typ 24.41 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 4.726 µH, 8.9 % above the L vs Frequency curve at 1 MHz (4.34 µH, the inductance test frequency) and 7.8 % above its 0.1 MHz start (4.384 µH); the gap is larger than the digitizing uncertainty, so the two Doc 856 figures were not drawn from the same measurement conditions. Use the L vs Current shape relative to its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 24.41 MHz (table 26 MHz); model R2 13 mOhm is the table typical DCR 12.96 mOhm rounded to three significant figures (table max 14.26); model inductance at 1 MHz 4.354 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts at 4.726 µH, 8.9 % above the L vs Frequency curve at 1 MHz (4.34 µH, the inductance test frequency) and 7.8 % above its 0.1 MHz start (4.384 µH); the gap is larger than the digitizing uncertainty, so the two Doc 856 figures were not drawn from the same measurement conditions. Use the L vs Current shape relative to its own 0 A value.",
   "The L vs Frequency curve ends at 20.18 MHz, 7.07 µH, still rising, below the table SRF 26 MHz.",
   "JLC also lists C9900005847 \"XAL7070-472MEC\" (manufacturer field \"JLCPCB Assembly\", stock 0 on 2026-12-18).",
   "XAL7070-153MEC.json (an earlier record of this series) fits its loss_model with the current-driven harmonic method; these records fit the voltage-driven sum and give the current-driven result in their loss_model note and curves for comparison.",

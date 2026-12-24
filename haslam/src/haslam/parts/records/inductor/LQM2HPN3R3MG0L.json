@@ -1386,6 +1386,26 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "ac_resistance_500kHz_mohm",
+    "ac_resistance_500kHz_model_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 188.1 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 170.4 (real part of the netlist impedance at 500 kHz)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 41.3 (|Z| maximum, no DC bias; list column SRF(MHz) 41.3; |Z| curve maximum), the maker's model typ 35.32 (|Z| maximum of the netlist)."
+  }
+ ],
  "notes": [
   "SimSurfing curves are typical vendor measurements, not limits."
  ]

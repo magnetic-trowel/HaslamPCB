@@ -1087,12 +1087,19 @@
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.09681 A, model 0.907, curve 0.936. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.08455 A, model 0.406, curve 0.335. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.05421 A, model 0.902, curve 0.949. Cob: up to +3% (at 0.3971 V). Cib: up to +4% (at 3.886 V). hFE at the table's 0.002 A, 5 V: model 285, inside the limits.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "onsemi marks this data sheet obsolete. Another maker's part of the same type number has its own limits.",
   "The gain figure is normalized: multiply hfe_normalized_vs_ic by the gain at its reference current.",
   "vce_sat_V: the typical curve (IC/IB 10, 25 C, typical) reads 0.0708, the table 0.09 typical (IC 10 mA, IB 0.5 mA). Both are kept.",
   "ft_MHz: the typical curve (VCE 10 V, 25 C, typical) reads 230, the table 300 typical (IC 10 mA, VCE 5.0 V, f 100 MHz). Both are kept.",
-  "cib_pF: the typical curve (25 C, typical) reads 5.82, the table 10 typical (VEB 0.5 V, 1 MHz). Both are kept.",
-  "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.09681 A, model 0.907, curve 0.936. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.08455 A, model 0.406, curve 0.335. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.05421 A, model 0.902, curve 0.949. Cob: up to +3% (at 0.3971 V). Cib: up to +4% (at 3.886 V). hFE at the table's 0.002 A, 5 V: model 285, inside the limits."
+  "cib_pF: the typical curve (25 C, typical) reads 5.82, the table 10 typical (VEB 0.5 V, 1 MHz). Both are kept."
  ]
 }

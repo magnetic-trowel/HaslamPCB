@@ -1,11 +1,10 @@
 {
  "schema": "haslam.part/1",
- "mpn": "LMR51430YFDDCR",
+ "mpn": "LMR51430",
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "board record",
  "match": "(?i)^LMR51430",
- "library": "lmr51430yf.pdf",
  "sources": [
   {
    "id": "ds",
@@ -67,10 +66,9 @@
    "loc": "p. 5, Electrical Characteristics"
   },
   "clock_kHz": {
-   "min": 950.0,
-   "typ": 1100.0,
+   "min": 450.0,
    "max": 1250.0,
-   "cond": "Switching frequency, CCM, 1.1-MHz trim option",
+   "cond": "CCM: 450 / 500 / 560 kHz of the X and XF versions, 950 / 1100 / 1250 kHz of the Y and YF versions",
    "src": "ds",
    "loc": "p. 5, Electrical Characteristics"
   },
@@ -93,6 +91,16 @@
    "loc": "p. 4, Absolute Maximum Ratings"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "LMR51430X and XF switch at 500 kHz, LMR51430Y and YF at 1.1 MHz (p. 3 and p. 5); the family name alone does not say which.",
+   "used": "the range over both versions; a board text with the full part number gets that part's own record."
+  }
+ ],
  "notes": [
   "Orderable table decodes LMR51430YF as 1.1 MHz, forced PWM, adjustable output (page 3). Efficiency is only given as graphs (Figures 7-1 to 7-4) and is not recorded. V_dropout not applicable (buck, max duty 98 percent)."
  ]

@@ -12,18 +12,20 @@ Keys: add a part, adding parts, new part record, part generator, partgen, datash
 | simulate a converter, regulator, charger, clamp or passive | full record | steps 1 to 7 |
 | the board physics should know a chip's clock, on-resistance, ratings or supply current | [board record](../data/parts-library.md#board-records) | facts file in the datasheet library ([datasheet_prompt](../../../tools/research/physics/datasheet_prompt.md)), then `python tools/research/physics/build_part_table.py`; or a hand-written file without `library` |
 
-A new or changed board record changes board results: A/B it as any evaluator change. A full record changes none.
+A new or changed board record, and a new full record of a controller, MOSFET or diode, changes the results of boards that name the part ([part lookup](../data/parts-library.md#part-lookup)): say in the pull request which facts change; A/B a change of the lookup itself as any evaluator change.
 
 ## Rules
 
 1. Every number comes from a document that was opened: datasheet, maker's characteristic data or maker's model. Never from memory, a distributor's table or a similar part.
 2. A fact that is not published goes into `gaps` with the reason. A gap is a valid result; a guess is not.
 3. `min`, `typ` and `max` stay as printed. `cond` states the test conditions, `loc` the page and table or figure.
-4. The maker's SPICE model is used wherever it can be read. Values from it have `method` `model` and a `model_` name; where sheet and model disagree the sheet wins and a note gives both.
+4. The maker's SPICE model is used wherever it can be read. Values from it have `method` `model` and a `model_` name; where sheet and model disagree the sheet value stays under the plain name and an [ambiguity](../data/parts-library.md#ambiguities) gives both (written by `library.write`).
 5. Model files, datasheets and page images are never committed: only values, curves, links and the SHA-256 of the file.
 6. A P-channel or PNP part stores magnitudes; `polarity` carries the sign.
 7. Values computed from a curve (Qoss from Coss) have `method` `computed` and say how in `loc`.
-8. Hosts: one connection, 2 to 3 s between requests, `robots.txt` respected, every download cached, at most 2 retries, none against a host that refuses.
+8. Never settle a doubt silently. Two sheets, a figure and a table, or two versions of a part that disagree: put both in `ambiguities` with what was used and why. A family name whose versions differ gets the range.
+9. A switch current limit is `current_limit_A`, never `iout_max_A`; the feedback reference is `reference_V`, never `vout_V`; a clock set by a resistor needs `clock_range_kHz` beside the test point.
+10. Hosts: one connection, 2 to 3 s between requests, `robots.txt` respected, every download cached, at most 2 retries, none against a host that refuses.
 
 ## Steps
 

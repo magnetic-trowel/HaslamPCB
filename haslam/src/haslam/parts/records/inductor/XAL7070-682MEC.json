@@ -913,9 +913,21 @@
    "reason": "Not published in Doc 856."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 19.84 MHz (table 20 MHz); model R2 17.8 mOhm is the table typical DCR 17.84 mOhm rounded to three significant figures (table max 19.62); model inductance at 1 MHz 6.508 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 6.981 µH, 9.2 % above the L vs Frequency curve at 1 MHz (6.393 µH, the inductance test frequency) and 8.8 % above its 0.1 MHz start (6.419 µH); the gap is larger than the digitizing uncertainty, so the two Doc 856 figures were not drawn from the same measurement conditions. Use the L vs Current shape relative to its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 19.84 MHz (table 20 MHz); model R2 17.8 mOhm is the table typical DCR 17.84 mOhm rounded to three significant figures (table max 19.62); model inductance at 1 MHz 6.508 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts at 6.981 µH, 9.2 % above the L vs Frequency curve at 1 MHz (6.393 µH, the inductance test frequency) and 8.8 % above its 0.1 MHz start (6.419 µH); the gap is larger than the digitizing uncertainty, so the two Doc 856 figures were not drawn from the same measurement conditions. Use the L vs Current shape relative to its own 0 A value.",
   "The L vs Frequency curve ends at 14.56 MHz, 9.47 µH, still rising, below the table SRF 20 MHz.",
   "XAL7070-153MEC.json (an earlier record of this series) fits its loss_model with the current-driven harmonic method; these records fit the voltage-driven sum and give the current-driven result in their loss_model note and curves for comparison.",
   "Package: bottom terminations 1.45 ±0.10 mm wide, 3.37 ±0.25 mm apart (inner edges), 6.0 mm long typ; recommended lands 1.92 × 6.50 mm on 4.82 mm centres. Body 7.2 ±0.5 (terminal axis) × 7.5 ±0.5 × 7.0 mm max; tin-lead and Sn-Ag-Cu options may be 0.13 mm larger before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

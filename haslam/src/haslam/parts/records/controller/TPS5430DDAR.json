@@ -1748,24 +1748,6 @@
    "reason": "No SS pin; slow start is internal and fixed (5.4-10 ms)."
   }
  ],
- "notes": [
-  "Topology: non-synchronous voltage-mode buck with input-voltage feed-forward and on-chip type III compensation; supports a limited range of output filters (crossover 3-30 kHz, ESR zero above crossover). All-ceramic outputs need the external R3/C6/C7/C4 network of Figure 7-11.",
-  "IQ is 2 mA typical (4.4 mA max) when not switching; not a low-IQ part. Shutdown 15 uA.",
-  "Model reflects data sheet revision E (2013): Ron 110 mohm, 5 uA ENA pull-up current, ENA 1.15 V / 450 mV hysteresis, UVLO 5.3 V / 330 mV. Revision K/L changed Ron to 100 mohm, ENA hysteresis 450 to 325 mV, UVLO hysteresis 330 to 350 mV, IQ 3 to 2 mA, shutdown 18 to 15 uA, and replaced the 5 uA ENA source with a 1.5 Mohm pull-up. Thermal shutdown is not modelled.",
-  "Figures 5-2 and 5-5 still show the pre-revision-K typicals (about 2.9 mA IQ and 110 mohm at 25 C).",
-  "Designs in the data sheet (all 500 kHz, VOUT 5 V unless noted): 10.8-19.8 V in, 15 uH, 220 uF POSCAP (Figure 7-1); 10-35 V in, 22 uH, 2 x 4.7 uF in, 220 uF POSCAP 10TP220M (Figure 7-9); TPS5431 9-21 V in, 18 uH (Figure 7-10); 10-24 V in to 3.3 V, 15 uH, 100 uF ceramic with R3 549 ohm, C6 1500 pF, C7 0.1 uF, C4 150 pF (Figure 7-11).",
-  "Layout (7.4.1, Figure 7-12): VIN bypass (>= 4.7 uF X5R/X7R) as close as possible to VIN with top-side ground extended from under the device beside the VIN trace; ground area under the IC with exposed DAP connection and vias to inner planes; PH to inductor, catch diode and boot capacitor with minimal copper, diode close to the device; keep PH-L-COUT-GND loop small; route the VSENSE divider trace away from PH (under the output capacitor or on another layer); ENA reached through a via in the shown grounding scheme."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C9864",
-   "library": "basic",
-   "count": 306722,
-   "url": "https://jlcpcb.com/partdetail/C9864",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
@@ -1851,5 +1833,34 @@
   ],
   "src": "ds",
   "loc": "DDA0008B outline p. 38 (4214849/B 09/2025): body 3.8-4.0 x 4.8-5.0, lead span 5.8-6.2, 1.7 max, pitch 1.27, exposed pad 2.11-2.71 x 2.8-3.4. Lands from Example Board Layout p. 39: 8X (1.55) x 8X (0.6), 6X (1.27), rows (5.4) apart, thermal mask opening (2.71) x (3.4) (metal up to (2.95) x (4.9), note 9), optional 0.2 mm vias on (1.3) pitch. The data sheet also carries DDA0008J (pp. 35-37, 4221637/B 03/2016: pad 2.0-2.6 x 2.5-3.1, land opening (2.6) x (3.1)); which outline a given lot uses is not stated, the DDA0008B land covers both. Pin 1 top left, y down; pins from Table 4-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "feedforward_gain_ratio",
+    "model_feedforward_gain_ratio"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "feedforward_gain_ratio: the data sheet gives typ 25 (VIN / ramp peak-to-peak (Equation 1); 6.3.7 Equation 1), the maker's model typ 26.7 (PWM ramp = 0.3 V + 0.9375 V x VIN/25 (peak-to-peak VIN/26.7))."
+  }
+ ],
+ "notes": [
+  "Topology: non-synchronous voltage-mode buck with input-voltage feed-forward and on-chip type III compensation; supports a limited range of output filters (crossover 3-30 kHz, ESR zero above crossover). All-ceramic outputs need the external R3/C6/C7/C4 network of Figure 7-11.",
+  "IQ is 2 mA typical (4.4 mA max) when not switching; not a low-IQ part. Shutdown 15 uA.",
+  "Model reflects data sheet revision E (2013): Ron 110 mohm, 5 uA ENA pull-up current, ENA 1.15 V / 450 mV hysteresis, UVLO 5.3 V / 330 mV. Revision K/L changed Ron to 100 mohm, ENA hysteresis 450 to 325 mV, UVLO hysteresis 330 to 350 mV, IQ 3 to 2 mA, shutdown 18 to 15 uA, and replaced the 5 uA ENA source with a 1.5 Mohm pull-up. Thermal shutdown is not modelled.",
+  "Figures 5-2 and 5-5 still show the pre-revision-K typicals (about 2.9 mA IQ and 110 mohm at 25 C).",
+  "Designs in the data sheet (all 500 kHz, VOUT 5 V unless noted): 10.8-19.8 V in, 15 uH, 220 uF POSCAP (Figure 7-1); 10-35 V in, 22 uH, 2 x 4.7 uF in, 220 uF POSCAP 10TP220M (Figure 7-9); TPS5431 9-21 V in, 18 uH (Figure 7-10); 10-24 V in to 3.3 V, 15 uH, 100 uF ceramic with R3 549 ohm, C6 1500 pF, C7 0.1 uF, C4 150 pF (Figure 7-11).",
+  "Layout (7.4.1, Figure 7-12): VIN bypass (>= 4.7 uF X5R/X7R) as close as possible to VIN with top-side ground extended from under the device beside the VIN trace; ground area under the IC with exposed DAP connection and vias to inner planes; PH to inductor, catch diode and boot capacitor with minimal copper, diode close to the device; keep PH-L-COUT-GND loop small; route the VSENSE divider trace away from PH (under the output capacitor or on another layer); ENA reached through a via in the shown grounding scheme."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C9864",
+   "library": "basic",
+   "count": 306722,
+   "url": "https://jlcpcb.com/partdetail/C9864",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

@@ -1215,10 +1215,17 @@
    "reason": "Figures 8-11 (SOA, power and current derating, Zth) not digitized."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Internal consistency: Figure 7 at 15 V reads Ciss 820, Coss 339, Crss 39 pF vs EC typ 822, 344, 15.3 pF; the Crss row disagrees with its own figure by a factor of 2.6 (the figure is smooth and continuous with Crss 25 pF at 30 V, so the table value looks like a different test or a typo; neither is marked as a correction). Figure 3 reads 9.55 mΩ (4.5 V) and 6.81 mΩ (10 V) at 20 A vs EC typ 9.5 and 6.8. Figure 5 ends at 15 nC at 10 V (EC Qg 15 nC); its plateau runs from about 2.6 to 5.0 nC at about 2.94 V (EC Qgs 2.9, Qgs+Qgd 5.0 nC).",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Gate drive: rds_on_mohm and qg_nC are the VGS 4.5 V values; Qgs and Qgd are tabulated once, from the 10 V gate-charge test. 10 V values carry _10V_.",
   "Qoss is not tabulated; integrating the Figure 7 Coss trace gives 8.23 nC at 15 V (7.13 nC at 12 V, 10.75 nC at 24 V), Eoss 51.7 nJ at 15 V. Coss starts near 960 pF at 0.1 V.",
-  "Internal consistency: Figure 7 at 15 V reads Ciss 820, Coss 339, Crss 39 pF vs EC typ 822, 344, 15.3 pF; the Crss row disagrees with its own figure by a factor of 2.6 (the figure is smooth and continuous with Crss 25 pF at 30 V, so the table value looks like a different test or a typo; neither is marked as a correction). Figure 3 reads 9.55 mΩ (4.5 V) and 6.81 mΩ (10 V) at 20 A vs EC typ 9.5 and 6.8. Figure 5 ends at 15 nC at 10 V (EC Qg 15 nC); its plateau runs from about 2.6 to 5.0 nC at about 2.94 V (EC Qgs 2.9, Qgs+Qgd 5.0 nC).",
   "RDS(on) max at 10 V (7.1 mΩ) is only 4 % above typ (6.8 mΩ) while the 4.5 V max is 16 % above typ; printed as such.",
   "Figure 4 ratio at 125 °C: 1.445 (4.5 V) and 1.477 (10 V); at 150 °C (trace end, read at 148 °C) 1.561 and 1.600.",
   "Capacitances, switching times and gate charges are guaranteed by design, not production tested (note 4). Static values are pulse tested, ≤ 300 µs, duty ≤ 2 % (note 3).",

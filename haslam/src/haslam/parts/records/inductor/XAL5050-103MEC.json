@@ -945,9 +945,30 @@
    "reason": "Not published in Doc 908."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 16.91 MHz (table 15 MHz); model R2 40.9 mOhm equals the table typical DCR; model inductance at 1 MHz 9.99 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 15 (typical; Agilent/HP 4395A or equivalent; Doc 908-1 (p. 1) electrical table, row XAL5050-103ME_; note 4), the maker's model typ 16.91 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Figure vs figure: the L vs Current curve starts at 10.336 µH, -6.0 % from the L vs Frequency curve at 1 MHz (10.996 µH, the inductance test frequency); both are typical curves.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 16.91 MHz (table 15 MHz); model R2 40.9 mOhm equals the table typical DCR; model inductance at 1 MHz 9.99 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
-  "Figure vs figure: the L vs Current curve starts at 10.336 µH, -6.0 % from the L vs Frequency curve at 1 MHz (10.996 µH, the inductance test frequency); both are typical curves.",
   "The L vs Frequency curve ends at 12.5 MHz, 21.2 µH, still rising, below the table SRF 15 MHz.",
   "JLC stock 544 on 2026-12-18, the largest of the XAL5050 values listed; JLC also lists C7221719 \"XAL5050-103MEB\" and C9900006619 \"XAL5050-103MEC\" (manufacturer field \"JLCPCB Assembly\"), both stock 0.",
   "Package: bottom terminations 1.0 ±0.05 mm wide, 2.31 ±0.25 mm apart (inner edges), 4.2 mm long typ; recommended lands 1.18 × 4.70 mm on 3.31 mm centres (the XAL5030 land). Body max 5.48 (terminal axis) × 5.68 × 5.1 mm; tin-lead and Sn-Ag-Cu options may be 0.13 mm taller before mounting. A bar on the top marks the terminal direction and start (short) lead; Coilcraft: connect high dv/dt there for lowest EMI. Pin numbers are this record's convention.",

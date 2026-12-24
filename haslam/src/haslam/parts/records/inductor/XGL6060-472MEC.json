@@ -1001,8 +1001,15 @@
    "reason": "Not published in Doc 1621."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "SPICE model vs table: model SRF 19.62 MHz (table 19 MHz); model R2 10.1 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 4.707 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
-  "SPICE model vs table: model SRF 19.62 MHz (table 19 MHz); model R2 10.1 mOhm equals the table maximum DCR, not the typical; model inductance at 1 MHz 4.707 µH. Model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f); no DC bias applied; elements fitted to an average of de-embedded 50-ohm impedance-analyser measurements and not individually physical.",
   "The vector curve begins at 0.004 A; the 0 A point is that start value.",
   "The PDF text layer splits this table row and the 3.3 µH row into separate lines; values read from the rendered table (page image) and consistent with the SPICE row (R2 1.01E-02 ohm = max DCR, k3 4.7).",
   "Series pattern, XGL6060 panels recorded in this library (2.2, 3.3, 4.7, 6.8, 10, 15, 22 µH): the L vs Current curves start 4.1-9.5 % below the nominal (which the table states at 1 MHz) and cross the 10/20/30 % drop levels within -3.2 to +4.9 % of the table Isat currents. The table is the specification; the figures are typical curves. XGL6060-103MEC and -153MEC are the stage15.py magnets (catalog13.json); this value is not in catalog13.json.",

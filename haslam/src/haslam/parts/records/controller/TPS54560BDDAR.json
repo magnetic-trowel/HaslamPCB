@@ -1828,23 +1828,6 @@
    "reason": "Not specified; BOOT refresh handled by the BOOT recharge FET (100 % duty while BOOT-SW > 2.1 V)."
   }
  ],
- "notes": [
-  "Control: fixed-frequency peak-current-mode with slope compensation (limit independent of duty), transconductance error amplifier on COMP, pulse-skipping Eco-mode via a 600 mV COMP clamp, frequency foldback /1 /2 /4 /8 as FB falls from 0.8 V to 0 V, OVP 109 %/106 %.",
-  "Figure 6 caption prints f_SW(kHz) = 92471 x RT^-0.991, Eq. 8 prints 92417; both give about 485 kHz at 200 kohm, slightly below the 500 kHz EC typical.",
-  "Timing table prints gm units as \"us\" (350, 77); recorded as uS. Section 7.3.5 text gives 78 uA/V during soft start, the table 77.",
-  "Model vs data sheet: model is for TPS54560 (SLVSBN0A). Ron 92 mohm matches; current limit clamp 7.50 A (DS 7.9 typ); UVLO 4.3 V without the 325 mV hysteresis; EA output resistance 8.572 Mohm gives 3000 V/V (DS 10000 V/V); OVP 0.872/0.848 V = 109/106 % (matches 7.3.12).",
-  "Layout (10.1): low-ESR X5R/X7R VIN bypass close to VIN; minimise the loop VIN bypass - VIN pin - catch-diode anode; GND pin tied to the PowerPAD with multiple vias to inner ground planes; SW to diode cathode and inductor with minimal copper; RT resistor close to the IC; top-side ground area sized for heat at full load."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C1850354",
-   "library": "extended",
-   "count": 11455,
-   "url": "https://jlcpcb.com/partdetail/C1850354",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
@@ -1930,5 +1913,29 @@
   ],
   "src": "ds",
   "loc": "DDA0008B outline p. 51 (4214849/B 09/2025): body 3.8-4.0 x 4.8-5.0, lead span 5.8-6.2, 1.7 max, pitch 1.27, exposed pad 2.11-2.71 x 2.8-3.4. Example Board Layout p. 52: 8X (1.55) x 8X (0.6), 6X (1.27), rows (5.4) apart, thermal mask opening (2.71) x (3.4) (metal up to (2.95) x (4.9), note 9), optional vias on (1.3) pitch. Pin 1 top left, y down; pins from 5 Pin Functions."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "Model vs data sheet: model is for TPS54560 (SLVSBN0A). Ron 92 mohm matches; current limit clamp 7.50 A (DS 7.9 typ); UVLO 4.3 V without the 325 mV hysteresis; EA output resistance 8.572 Mohm gives 3000 V/V (DS 10000 V/V); OVP 0.872/0.848 V = 109/106 % (matches 7.3.12).",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
+ "notes": [
+  "Control: fixed-frequency peak-current-mode with slope compensation (limit independent of duty), transconductance error amplifier on COMP, pulse-skipping Eco-mode via a 600 mV COMP clamp, frequency foldback /1 /2 /4 /8 as FB falls from 0.8 V to 0 V, OVP 109 %/106 %.",
+  "Figure 6 caption prints f_SW(kHz) = 92471 x RT^-0.991, Eq. 8 prints 92417; both give about 485 kHz at 200 kohm, slightly below the 500 kHz EC typical.",
+  "Timing table prints gm units as \"us\" (350, 77); recorded as uS. Section 7.3.5 text gives 78 uA/V during soft start, the table 77.",
+  "Layout (10.1): low-ESR X5R/X7R VIN bypass close to VIN; minimise the loop VIN bypass - VIN pin - catch-diode anode; GND pin tied to the PowerPAD with multiple vias to inner ground planes; SW to diode cathode and inductor with minimal copper; RT resistor close to the IC; top-side ground area sized for heat at full load."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C1850354",
+   "library": "extended",
+   "count": 11455,
+   "url": "https://jlcpcb.com/partdetail/C1850354",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

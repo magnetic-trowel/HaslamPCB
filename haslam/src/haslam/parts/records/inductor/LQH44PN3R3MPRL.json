@@ -1442,9 +1442,18 @@
    "reason": "Distributor stock was not looked up"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_current"
+   ],
+   "says": "The service's curves disagree on the zero-current inductance: 3.0667 µH in L against current, 2.786 µH at 1 MHz in L against frequency (nominal 3.3 µH). Scale inductance_vs_current to the value you simulate with.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "The inductance-change rating is against the nominal value (within ±30 % of 3.3 µH), not against the zero-current value of the part: a part at the low end of its tolerance has less room.",
-  "The service's curves disagree on the zero-current inductance: 3.0667 µH in L against current, 2.786 µH at 1 MHz in L against frequency (nominal 3.3 µH). Scale inductance_vs_current to the value you simulate with.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

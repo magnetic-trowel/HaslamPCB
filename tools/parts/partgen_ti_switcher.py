@@ -659,6 +659,7 @@ fb_bias_nA|4|/60/500|1|VFB 1.23 V
 quiescent_uA|4|/400/500|1|not switching, SHDN 5 V; 2 mA typ (3 max) switching
 shutdown_uA|4|/0.024/1|1|SHDN 0 V
 clock_kHz|4|1/1.6/1.85|1000|limits over temperature
+clock_range_kHz|3|1.25//2.5|1000|the two settings of the FSEL pin
 duty_max_pct|4|86/93/|1|limits over temperature''',
  model='''model_switch_low_side_mohm|260|power switch; 33 mohm sense in series|S_VSWITCH_1 VSWITCH (RON=260m
 model_current_limit_A|2|switch current|IF(I(VRSENSE) > 2 , 5 , 0)
@@ -883,6 +884,7 @@ soft_start_uA|7|/1.7/|1|SS/TR 0.4 V
 tsd_C|7|/176/|1|junction temperature rising
 tsd_hysteresis_C|7|/12/|1|junction temperature falling
 clock_kHz|8|450/500/550|1|RT 200 kohm
+clock_range_kHz|21|100//2500|1|set by the RT resistor or a clock
 on_time_min_ns|21|/135/|1|minimum controllable on time|text''',
  model='''model_ea_gm_uS|350|output limited to +/-30 uA; 77 uS in soft start|350u, 350u,V(U5_N16512904))
 model_ea_ro_Mohm|8.572|COMP to ground|R_U5_R4 0 COMP 8.572Meg
@@ -1866,7 +1868,7 @@ def main(argv=None):
             print(f'{mpn}: {type(e).__name__} {e}'); bad = 1
             continue
         path = partlib.ROOT/'controller'/partlib.filename(mpn)
-        path.write_text(json.dumps(rec,indent=1,ensure_ascii=False)+'\n')
+        partlib.write(path,rec)
     return bad
 
 

@@ -8840,10 +8840,17 @@
   }
  ],
  "gaps": [],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [],
+   "says": "K-SIM scales ESR with the bias capacitance: ESR(500 kHz, bias)/ESR(500 kHz, 0 V) equals C(bias)/C(0 V) at every bias fetched (C ratio/ESR ratio 3.3 V: 0.905/0.905, 5 V: 0.768/0.768, 9 V: 0.427/0.427, 12 V: 0.320/0.320, 16 V: 0.240/0.240). The Murata netlists of GRM31CR61E106KA12 (1206 10 uF 25 V X5R, record in this library) give ESR(500 kHz) 3.64 mohm at 0 V and 4.003 mohm at 12 V, so the two vendors' models disagree on ESR under bias; K-SIM's 0 V ESR is the conservative figure for a biased part (engineering reading).",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  }
+ ],
  "notes": [
   "AC level: K-SIM does not state the AC level of its impedance curves. Its 0 V, 1 kHz capacitance (9.935 uF) matches the nominal value the datasheet measures at 1 kHz/1.0 Vrms, and its VCAC curve is 0.024 % at 1.0 Vrms and -17.4 % at 0.01 Vrms; so the K-SIM capacitances read as 1 Vrms values (engineering reading), and converter ripple of tens of mV sees about 0.826 x as much (capacitance_bias_0V_smallsignal_uF).",
   "K-SIM DC-bias rule (observed in its outputs, not stated by KEMET): the Vbias chart falls as -3.4722 % x (V/2 V)^2 up to 4.5 V and from 5.5 V on follows (1 + change/100) x V = 3.84 V (C x V constant, e.g. 0.64 x 6 V = 0.32 x 12 V = 0.16 x 24 V); the 1 kHz capacitance from the Imp,ESR charts gives the same ratios (12 V: 0.32).",
-  "K-SIM scales ESR with the bias capacitance: ESR(500 kHz, bias)/ESR(500 kHz, 0 V) equals C(bias)/C(0 V) at every bias fetched (C ratio/ESR ratio 3.3 V: 0.905/0.905, 5 V: 0.768/0.768, 9 V: 0.427/0.427, 12 V: 0.320/0.320, 16 V: 0.240/0.240). The Murata netlists of GRM31CR61E106KA12 (1206 10 uF 25 V X5R, record in this library) give ESR(500 kHz) 3.64 mohm at 0 V and 4.003 mohm at 12 V, so the two vendors' models disagree on ESR under bias; K-SIM's 0 V ESR is the conservative figure for a biased part (engineering reading).",
   "Temperature: at 12 V K-SIM gives ESR(500 kHz) 1.03 mohm at 85 C vs 2.59 mohm at 25 C and capacitance 3.12 vs 3.18 uF.",
   "Ripple: the K-SIM curves follow rise = I^2 x ESR x R_theta with R_theta = 18 C/W (check at the first 500 kHz point: 0.828 A, ESR 8.1 mohm gives 0.100 C, chart 0.1 C; spec p. 4: ESR adjusted to each temperature step; \"Ripple capability ... will be factored by thermal resistance (Rth) created by circuit traces\"). At 20 C rise it allows 11.7 A at 500 kHz. Murata's board measurement for GRM31CR61E106KA12 (same size and rating, X5R; record in this library) allows 4.14 A at 400 kHz, so the K-SIM figure (500 kHz; 10.0 A at 100 kHz) is 2.8 x higher in current: it is a thermal-model result with a low R_theta, not a board measurement (engineering reading).",
   "stage15 ASSUMPTIONS (22 uF input with 3 mohm ESR, 22 or 47 uF output with 4 mohm ESR) compared with this part at 0 V: K-SIM ESR 8.28 / 8.1 / 8.24 mohm at 400 / 500 / 600 kHz (higher than both); at 12 V 2.59 mohm at 500 kHz with 3.18 uF.",

@@ -1235,11 +1235,18 @@
    "reason": "Not published."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "EN absolute maximum is 8 V (unlike AP63xxx, 35 V): do not tie EN to an input above 8 V; leave it floating or use a divider. The enable-delay Eq. 3 (0.278 nF/ms) disagrees with the 1.5 uA pull-up and 1.2 V threshold.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
  "notes": [
   "Current limit is a valley limit on the LS switch (3.2/3.7/4.2 A); the converter waits for the LS current to fall below it before the next on-time. Peak inductor current = valley + dIL. VLIMIT tempco +0.4 %/C tracks RDS(ON). Hiccup after 2.5 ms at the limit or VFB < 495 mV; restart after 20 ms.",
   "COT control: frequency is pseudo-fixed near 750 kHz (VOUT 5 V CCM); tON = VOUT/(VIN*fSW). At 18 V input a 1.2 V output needs tON 88.9 ns, below the 90 ns typ minimum (computed); tOFF_MIN 220 ns limits D_max to 1 - 0.22 us * 750 kHz = 83.5 % (computed).",
   "Reference: AP62300/AP62301 0.8 V (+/-1 % at 25 C; 0.784-0.816 V over TJ -40 to 125 C); AP62300T 0.763 V.",
-  "EN absolute maximum is 8 V (unlike AP63xxx, 35 V): do not tie EN to an input above 8 V; leave it floating or use a divider. The enable-delay Eq. 3 (0.278 nF/ms) disagrees with the 1.5 uA pull-up and 1.2 V threshold.",
   "RDS(ON): EC 75/45 mohm; Figure 5 reads 74.8/49.2 mohm at 25 C and x1.19 (HS), x1.20 (LS) from 25 to 125 C.",
   "Thermal: theta_JA 110 C/W (SOT563) and 70 C/W (TSOT26) on a two-layer 2 oz board with minimum pads. Thermal shutdown 160 C, restart 140 C. Figure 40 (SOT563) holds 3 A only to about 31 C (5 V) or 35 C (3.3 V), then derates to 0 A at about 121 C: in SOT563 the full 3 A is a room-temperature rating.",
   "Typical-performance curves: Figures 5-9 cover all three parts; Figures 14-18 are AP62300/AP62300T; Figure 30 is AP62301 (forced PWM)."

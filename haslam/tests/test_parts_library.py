@@ -52,6 +52,28 @@ class PartLib(unittest.TestCase):
             bad.write_text(json.dumps(r))
             self.assertEqual(partlib.main(['partlib',d]),1)
 
+    def test_a_model_outside_the_data_sheet_must_be_explained(self):
+        r = fix(example())
+        r['params']['model_dcr_mohm'] = dict(typ=33.,cond='R2 of the netlist',src='ds',loc='lib')
+        self.assertEqual(partlib.check(partlib.annotate(deepcopy(r))),[])
+        self.assertNotIn('ambiguities',partlib.annotate(deepcopy(r)))          # inside 31.5 to 34.7
+        r['params']['model_dcr_mohm']['typ'] = 20.
+        r['notes'] = ['Table and graph disagree on dcr_mohm.','A plain remark.']
+        self.assertTrue(any('ambiguities' in b for b in partlib.check(r)))
+        partlib.annotate(r)
+        self.assertEqual(partlib.check(r),[])
+        self.assertEqual([(a['kind'],a['keys']) for a in r['ambiguities']],[('model',['dcr_mohm','model_dcr_mohm']),('figure',['dcr_mohm'])])
+        self.assertIn('typ 31.5/max 34.7',r['ambiguities'][0]['says'])
+        self.assertEqual(r['notes'],['A plain remark.'])
+        self.assertEqual(partlib.annotate(deepcopy(r)),r)                      # nothing changes the second time
+        r['ambiguities'][0]['keys'] = ['nothing_V']
+        self.assertTrue(partlib.check(r))
+
+    def test_records_have_their_ambiguities_written_out(self):
+        for path,rec in partlib.records().items():
+            with self.subTest(path.name):
+                self.assertEqual(partlib.annotate(deepcopy(rec)),rec)
+
     def test_rejections(self):
         base = fix(example())
         cases = [

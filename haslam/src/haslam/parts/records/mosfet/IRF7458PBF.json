@@ -371,7 +371,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Fig 4\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -398,7 +398,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 15 V reads 2.39e+03 against 2410 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -454,7 +454,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 15 V reads 1e+03 against 1100 typ in the table"
   },
   "crss_vs_vds": {
@@ -510,7 +510,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 15 V reads 104 against 110 typ in the table"
   },
   "gate_charge": {
@@ -538,7 +538,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 6\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 10 V reads 39.3 against 39 typ in the table"
   },
   "rds_on_vs_vgs_25C": {
@@ -678,7 +678,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 6, \"Fig 13\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 16 V reads 7.33 against 6.3 typ in the table (+16%: the figure and the table disagree) (table at ID 14 A)"
   },
   "body_diode_150C": {
@@ -750,7 +750,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -845,7 +845,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/research/converter/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
    "note": "at 11 A reads 0.899 against 0.82 typ in the table"
   }
  },
@@ -866,6 +866,16 @@
   {
    "key": "spice_model",
    "reason": "The sheet names no SPICE model and none was fetched (robots.txt closes *.spi and *.zip)."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_vs_vgs_25C: at 16 V reads 7.33 against 6.3 typ in the table (+16%: the figure and the table disagree) (table at ID 14 A)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": []

@@ -1547,25 +1547,6 @@
    "reason": "No high-side (peak) limit: only the valley-detect low-side limit exists."
   }
  ],
- "notes": [
-  "Control: D-CAP2 adaptive on-time. TPS562201 enters pulse-skip Eco-mode at light load (Fig. 5-8); TPS562208 stays in forced CCM. CCM frequency about 580 kHz (EC, VO 3.3 V, 1 A); Fig. 5-7/5-8 read 600-660 kHz depending on VOUT. Below VIN about 7.5 V the on-time extends and the frequency drops toward 200 kHz (Fig. 5-7).",
-  "Current limit: valley detect on the low-side FET, temperature compensated; Iocl 2.4/3.2/4.0 A is the DC output current at the limit (VOUT 1.05 V, 2.2 uH). Hiccup: UVP at 65 % after 256 us (text; EC THICCUP_WAIT 1.2 ms), restart after 10 ms.",
-  "RDS(on) temperature: Fig. 5-5/5-6 give HS 105.7/140.2/179.5/209.5 mohm and LS 66.1/84.2/104.3/119.5 mohm at -40/25/85/125 C.",
-  "Reference: 749/768/787 mV (+/-2.5 %) is the only tolerance; Fig. 5-2 reads 764.5-766.9 mV, i.e. 1-3.5 mV below the typ. Eco-mode threshold 774 mV.",
-  "Maximum recommended duty 75 % (VIN,min = VOUT/0.75).",
-  "Table 7-2 (VOUT V / R1 kohm / R2 kohm / L min-typ-max uH / C8+C9 uF): 1 / 3.09 / 10 / 2.2-2.2-4.7 / 20-68; 1.05 / 3.74; 1.2 / 5.76; 1.5 / 9.53; 1.8 / 13.7 (2.2-2.2-4.7); 2.5 / 22.6; 3.3 / 33.2 (3.3-3.3-4.7); 5 / 54.9; 6.5 / 75 (3.3-4.7-4.7). Reference design Fig. 7-1: 2x10 uF + 0.1 uF in, 2.2 uH, 2x22 uF C3216X5R0J226M out; the text names WE 744311330 (3.3 uH, 11 A peak).",
-  "Model: the unencrypted SLVMBE2 netlist matches EC RDS(on) and Iocl typ; its UVLO (4.0 V rising) and hiccup restart (15 ms) differ from the EC (3.8 V, 10 ms), and its lossless CCM frequency is 650 kHz at zero load offset."
- ],
- "stock": [
-  {
-   "distributor": "JLCPCB",
-   "part": "C90061",
-   "library": "extended",
-   "count": 708998,
-   "url": "https://jlcpcb.com/partdetail/C90061",
-   "retrieved": "2026-12-18"
-  }
- ],
  "package": {
   "name": "DDC0006A (SOT-23-THIN 6 pins, 1.1 mm max)",
   "body_mm": [
@@ -1627,5 +1608,44 @@
   ],
   "src": "ds",
   "loc": "body_mm = [x across rows, y along rows, height] nominal of the DDC0006A outline p. 23 (body 1.45-1.75 x 2.75-3.05, lead span 2.55-3.05, 1.1 max; 4214841/E 08/2024). Lands from DDC0006A Example Board Layout p. 24: 6X (1.1) x 6X (0.6), 4X (0.95) pitch, rows (2.7) apart centre to centre; pin 1 top left, y down. Pins from Table 4-1."
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "hiccup_restart_ms",
+    "hiccup_restart_model_ms"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "hiccup_restart_ms: the data sheet gives typ 10 (hiccup time before restart; 5.5 Electrical Characteristics, THICCUP_RE), the maker's model typ 15.03 (31.8 uA into 0.956 uF to 0.5 V)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "soft_start_ms",
+    "soft_start_model_ms"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "soft_start_ms: the data sheet gives typ 1 (internal soft-start time; 5.5 Electrical Characteristics, tss), the maker's model typ 1.069 (0.7125 mA into 1 uF to the 0.762 V clamp)."
+  }
+ ],
+ "notes": [
+  "Control: D-CAP2 adaptive on-time. TPS562201 enters pulse-skip Eco-mode at light load (Fig. 5-8); TPS562208 stays in forced CCM. CCM frequency about 580 kHz (EC, VO 3.3 V, 1 A); Fig. 5-7/5-8 read 600-660 kHz depending on VOUT. Below VIN about 7.5 V the on-time extends and the frequency drops toward 200 kHz (Fig. 5-7).",
+  "Current limit: valley detect on the low-side FET, temperature compensated; Iocl 2.4/3.2/4.0 A is the DC output current at the limit (VOUT 1.05 V, 2.2 uH). Hiccup: UVP at 65 % after 256 us (text; EC THICCUP_WAIT 1.2 ms), restart after 10 ms.",
+  "RDS(on) temperature: Fig. 5-5/5-6 give HS 105.7/140.2/179.5/209.5 mohm and LS 66.1/84.2/104.3/119.5 mohm at -40/25/85/125 C.",
+  "Reference: 749/768/787 mV (+/-2.5 %) is the only tolerance; Fig. 5-2 reads 764.5-766.9 mV, i.e. 1-3.5 mV below the typ. Eco-mode threshold 774 mV.",
+  "Maximum recommended duty 75 % (VIN,min = VOUT/0.75).",
+  "Table 7-2 (VOUT V / R1 kohm / R2 kohm / L min-typ-max uH / C8+C9 uF): 1 / 3.09 / 10 / 2.2-2.2-4.7 / 20-68; 1.05 / 3.74; 1.2 / 5.76; 1.5 / 9.53; 1.8 / 13.7 (2.2-2.2-4.7); 2.5 / 22.6; 3.3 / 33.2 (3.3-3.3-4.7); 5 / 54.9; 6.5 / 75 (3.3-4.7-4.7). Reference design Fig. 7-1: 2x10 uF + 0.1 uF in, 2.2 uH, 2x22 uF C3216X5R0J226M out; the text names WE 744311330 (3.3 uH, 11 A peak).",
+  "Model: the unencrypted SLVMBE2 netlist matches EC RDS(on) and Iocl typ; its UVLO (4.0 V rising) and hiccup restart (15 ms) differ from the EC (3.8 V, 10 ms), and its lossless CCM frequency is 650 kHz at zero load offset."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C90061",
+   "library": "extended",
+   "count": 708998,
+   "url": "https://jlcpcb.com/partdetail/C90061",
+   "retrieved": "2026-12-18"
+  }
+ ]
 }

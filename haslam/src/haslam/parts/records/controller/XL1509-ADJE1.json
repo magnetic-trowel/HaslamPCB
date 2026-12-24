@@ -370,13 +370,20 @@
    "reason": "No input UVLO threshold is published (only the 4.5 V minimum operating input)."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "Inconsistencies: (1) the CFF formula 1/(31*1000*R2) gives 3-4x the CFF values in the p. 10 table and Figure 9 (see equations.cff); it appears copied from LM2576/LM2596 datasheets. (2) The ADJ efficiency row is specified at VIN 12 V, VOUT 3 V, but Figure 9 is a 24 V to 5 V circuit. (3) A DigiKey-hosted copy rates the part 3 A with the same 4 A typical limit; the LCSC Rev 2.0 copies say 2 A.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
   "Topology: asynchronous (non-synchronous) buck with an NPN Darlington switch in the VIN-OUTPUT path and an external Schottky (1N5820 in the 12 V to 5 V circuits, 1N5821 for 24 V input; selection table p. 10: 3 A class, VR = maximum input voltage). This is an LM2576/LM2596-style regulator: switch conduction loss is VCE(sat) x I x D (1.2 V typ, 1.4 V max at 2 A), not I^2 R.",
   "Current limit: a typical 4 A only (VFB 0 V). The block diagram shows a 44 mohm sense resistor with two comparators at 200 mV and 220 mV (4.5 A and 5.0 A by division); \"when second current limit function happens, the operation frequency will be reduced from 150KHz to 50KHz\". No minimum, so the 2 A rating cannot be checked against a guaranteed limit.",
   "Thermal (computed): at 12 V to 5 V, 2 A the switch alone dissipates about VCE(sat) 1.2 V x 2 A x D 0.49 = 1.2 W (D from (5 + 0.5)/(12 - 1.2 + 0.5) with an assumed 0.5 V Schottky drop); with thetaJA 100 C/W (free air, no heatsink) that is about 120 K rise, so 2 A continuous at TA 25 C exceeds TJ 125 C before diode and drive losses. The EC efficiency 82 % at 12 V to 5 V, 2 A implies 2.2 W total loss. Treat 2 A as a short-term rating unless the board spreads heat well; the datasheet gives no board condition for thetaJA.",
   "Efficiency (EC typicals, 2 A): 75 % 12 V to 3.3 V; 82 % 12 V to 5 V; 90 % 25 V to 12 V; 74 % 12 V to 3 V (ADJ). No efficiency curves are printed.",
   "Fixed-output design table p. 9 (VOUT, load 2 A, max VIN: L): 3.3 V: 6 V 22 uH, 10 V 33 uH, 40 V 47 uH; 5 V: 9 V 22 uH, 20 V 68 uH, 40 V 68 uH; 12 V: 15 V 33 uH, 20 V 68 uH, 40 V 150 uH; output capacitors are electrolytic or tantalum (e.g. 470 uF/25 V HFQ, 220 uF/10 V TPS). The typical circuits use 470 uF/35-50 V electrolytic input plus a 1 uF ceramic.",
-  "Inconsistencies: (1) the CFF formula 1/(31*1000*R2) gives 3-4x the CFF values in the p. 10 table and Figure 9 (see equations.cff); it appears copied from LM2576/LM2596 datasheets. (2) The ADJ efficiency row is specified at VIN 12 V, VOUT 3 V, but Figure 9 is a 24 V to 5 V circuit. (3) A DigiKey-hosted copy rates the part 3 A with the same 4 A typical limit; the LCSC Rev 2.0 copies say 2 A.",
   "ON/OFF is active low (low or floating = ON, high = OFF; TTL thresholds 0.8 V ON, 1.4 V OFF typical, with hysteresis).",
   "Pins 5-8 are all GND and carry the heat; pin 2 OUTPUT is the switch node."
  ],
