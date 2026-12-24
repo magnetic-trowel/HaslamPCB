@@ -3341,6 +3341,8 @@ def add_curves(rec,pdf,f):
                 kx,ky = -1 if x1<0 and x0<=abs(x1)*.01 else 1,-1 if y1<0 and y0<=abs(y1)*.01 else 1
                 if kx<0 or ky<0:
                     g = {**g,'limits':(kx*x0,kx*x1,ky*y0,ky*y1),'traces':[{**t,'points':[(kx*x,ky*y) for x,y in t['points']]} for t in g['traces']]}
+            if role=='cap' and 'cap_scale' in f and 'limits' in g:      # an axis in nF
+                g = {**g,'limits':(*g['limits'][:2],*(v*f['cap_scale'] for v in g['limits'][2:])),'traces':[{**t,'points':[(x,y*f['cap_scale']) for x,y in t['points']]} for t in g['traces']]}
             if role and 'limits' in g and role not in f.get('skip',()):
                 figs[role] = (page,g,title)
     def store(key,x,y,points,cond,role,scale=1.,note=None):
@@ -3420,7 +3422,7 @@ def add_curves(rec,pdf,f):
     # capacitance
     if 'cap' not in figs:
         for key in ('capacitance_vs_vds','qoss_nC'):
-            missing(key,f['skip']['cap'])
+            missing(key,f.get('skip',{}).get('cap') or 'No capacitance figure could be read.')
     else:
         x0,x1 = figs['cap'][1]['limits'][:2]
         cs = [c for c in joined(figcurves.curves(figs['cap'][1]),figs['cap'][1]) if len(c)>5 and (c[-1][0]>x0+.6*(x1-x0) or figs['cap'][1]['x']=='log' and np.log(c[-1][0]/x0)>.5*np.log(x1/x0))]
@@ -3438,7 +3440,7 @@ def add_curves(rec,pdf,f):
         for key,name,c in zip(('ciss_vs_vds','capacitance_vs_vds','crss_vs_vds'),('ciss_pF','coss_pF','crss_pF'),cs):
             if 'typ' not in P[name]:               # the table gives a maximum only
                 from_figure(P[name],figcurves.value(c,at),'cap')
-            store(key,'vds_V',name,c,f'{name[0].upper()+name[1:4]}, VGS 0 V, f 1 MHz','cap',note=None if P[name].get('method') else f'at {v:g} V '+against(name,figcurves.value(c,at),P[name]['typ']))
+            store(key,'vds_V',name,c,f'{name[0].upper()+name[1:4]}, VGS 0 V, f 1 MHz','cap',note=None if P[name].get('method') else f'at {v:g} V '+against(name,figcurves.value(c,at),P[name]['typ'],f.get('cap_limit',.4)))
         page = figs['cap'][0]
         p = np.array(coss)
         if p[0,0]>0:

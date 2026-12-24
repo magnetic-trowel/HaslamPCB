@@ -175,12 +175,20 @@ class Fet:
                         r = small_signal(v+(nudge or 0),ac_d,ac_g)
                         break
                     except RuntimeError:
-                        if nudge is None:
+                        if nudge==nudges[-1]:
                             raise
                 got.append((abs(r[2][-1])/w,abs(r[4][-1])/w))       # imaginary parts of the two currents
             (coss,crss),(_,ciss) = got
             return ciss,coss,crss
-        rows = [at(v) for v in vds]
+        lost = 0
+        for v in vds:
+            try:
+                rows.append(at(v))
+            except RuntimeError:                            # no operating point at or next to this bias: the point is left out
+                lost += 1
+                if lost>3:
+                    raise
+                rows.append((float('nan'),)*3)
         # A few biases settle at a false point: a value off the line through its neighbours is
         # measured again beside it, and the median counts. A real step in the curve stays.
         for k in range(1,len(rows)-1):
@@ -205,6 +213,10 @@ class Fet:
                 out[:,k] = np.nan
             else:
                 last = k
+        # Coss only falls with the drain voltage: a value under half of the next one is false.
+        for k in range(1,len(rows)-1):
+            if out[1][k]<.5*out[1][k+1]:
+                out[:,k] = np.nan
         return out
 
     def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9,hold=False):
@@ -265,7 +277,11 @@ def measure(record,fet,src,where):
     curve('rds_on_vs_temperature_model','tj_C','rds_on_ratio',temps,r/r[3],f'VGS {v:g} V, ID {rated[v][1]:g} A, relative to 25 C')
     m = re.search(r'I_?DS?\s*=?\s*([\d.]+)\s*[uµμ]A',p['vgs_th_V']['cond'])
     i = float(m[1]) if m else 250.
-    param('vgs_th_model_V',fet.threshold(i*1e-6),f'VGS = VDS, ID {i:g} uA, 25 C')
+    turn_on = fet.threshold(i*1e-6)
+    if turn_on<.3*p['vgs_th_V'].get('typ',vth):
+        notes.append(f'{where}: the model carries {i:g} uA already at {turn_on:.2g} V with the gate tied to the drain, far below its turn-on, so no threshold is recorded; it leaks when it should be off.')
+    else:
+        param('vgs_th_model_V',turn_on,f'VGS = VDS, ID {i:g} uA, 25 C')
     diode = np.geomspace(.01,1,9)*current
     for t in (25,125):
         vsd = fet.body_diode(diode,t)
@@ -291,6 +307,10 @@ def measure(record,fet,src,where):
         notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {np.nanmax(coss):.2g} pF against Ciss '
                      f'{np.nanmax(ciss):.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')
         return params,curves,notes
+    over = [v for v,a,b in zip(vds,coss,crss) if v>=1 and b>1.1*a]
+    if over:
+        notes.append(f'{where}: the reverse capacitance of the model is larger than its output capacitance from {over[0]:.4g} V on, which no real transistor '
+                     'shows (Coss contains Crss). Use the data sheet capacitances for switching loss.')
     for name,y in (('ciss',ciss),('coss',coss),('crss',crss)):
         curve(f'{name}_vs_vds_model','vds_V',name+'_pF',vds,y,'VGS 0 V, 100 kHz, 25 C')
     v = condition(p.get('qoss_nC',{}),'V_?D[SD]')
@@ -300,7 +320,7 @@ def measure(record,fet,src,where):
         c = fet.capacitances(x)[1]
         x,c = x[c==c],c[c==c]
         param('qoss_model_nC',float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
-    q = p.get('qg_10V_nC',p['qg_nC'])
+    q = p.get('qg_10V_nC',p.get('qg_nC',{}))
     v,i = condition(q,'V_?D[SD]'),condition(q,'I_?DS?') or current
     if v:
         full = min(top,max(10.,max(rated)))
@@ -308,7 +328,10 @@ def measure(record,fet,src,where):
         try:
             Q,V = fet.gate_charge(v,i,full,charge=charge)
         except RuntimeError:
-            Q,V = fet.gate_charge(v,i,full,ig=.1,charge=charge)
+            try:
+                Q,V = fet.gate_charge(v,i,full,ig=.1,charge=charge)
+            except RuntimeError as e:
+                return params,curves,notes+[f'{where}: ngspice gives no credible gate charge with this model ({e}), so none is recorded.']+disagreements(p,params,where)
             at = ', gate current 100 mA'
             notes.append(f'{where}: a 1 mA gate current does not reach {full:g} V within four times the rated charge (the model leaks or stores '
                          'charge slowly beside the gate), so the simulated gate charge was taken at 100 mA.')
@@ -330,10 +353,13 @@ def disagreements(rated,params,where,limit=.25):
     """A note naming each typical value the model misses by more than `limit`."""
     out = []
     for k,v in params.items():
-        r = rated.get(k.replace('_model',''),{}).get('typ')
+        limits = rated.get(k.replace('_model',''),{})
+        r = limits.get('typ')
+        if r is None and not limits.get('min',v['typ'])<=v['typ']<=limits.get('max',v['typ']):
+            out.append(f"{k.replace('_model','')} {v['typ']:g} against limits of "+' and '.join(f'{limits[n]:g} {n}' for n in ('min','max') if n in limits))
         if r and abs(v['typ']/r-1)>limit:
             out.append(f"{k.replace('_model','')} {v['typ']:g} against {r:g} ({v['typ']/r-1:+.0%})")
-    return [f'{where}: the simulated model misses the data sheet typical values: '+', '.join(out)+'. Both are kept; the solver uses the data sheet.'] if out else []
+    return [f'{where}: the simulated model misses the data sheet '+('' if any('limits' in o for o in out) else 'typical ')+'values: '+', '.join(out)+'. Both are kept; the solver uses the data sheet.'] if out else []
 
 
 def store(path,lib,name,pins='DGS'):

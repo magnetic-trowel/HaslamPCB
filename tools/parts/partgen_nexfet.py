@@ -266,6 +266,27 @@ PARTS.update({
  'CSD19535KTT':dict(_T,package=ktt(13,14),zip='SLPM156',tina='SLPM232',vgs=(-20,20),id=(200,197,139),idm=400,pd=(None,300),eas=(.451,95)),
  'CSD19536KTT':dict(_T,package=ktt(13,14),zip='SLPM159',tina='SLPM233',vgs=(-20,20),id=(200,272,192),idm=400,pd=(None,375),eas=(.806,127)),
 })
+# Two equal transistors: every value is for one of them. `one` names the FETs. No case current or power is printed for the 2 x 2 mm package.
+def nd(outline,pattern,given):
+    return dict(name='SO-8 (SOIC D, 5 x 6 mm, 8 pins), dual',body_mm=[3.9,4.9,1.75],pins={'1':'S1','2':'G1','3':'S2','4':'G2','5':'D2','6':'D2','7':'D1','8':'D1'},
+        lands_mm=[[n,x*2.7,y*1.27,1.55,.6] for n,x,y in ((1,-1,-1.5),(2,-1,-.5),(3,-1,.5),(4,-1,1.5),(5,1,1.5),(6,1,.5),(7,1,-.5),(8,1,-1.5))],src='ds',
+        loc=f'body_mm = [x, y, height] in land coordinates: 3.80-4.00, 4.80-5.00, 1.75 max (package drawing, p. {outline}). Lands from {given}, p. {pattern}: 0.60 x 1.55 at pitch 1.27, rows 5.40 between centres. '
+            'Pin 1 at top left, y down. Pin functions from the Top View on p. 1.')
+
+
+def q2d(outline,pattern):
+    return dict(name='SON 2 x 2 mm (Q2, WSON, 6 pins + two exposed drain pads), dual',body_mm=[2.0,2.0,.8],pins={'1':'S1','2':'G1','3':'D2','4':'S2','5':'G2','6':'D1','7':'D1 (exposed pad beside pins 1 and 6)','8':'D2 (exposed pad beside pins 3 and 4)'},
+        lands_mm=[[n,x*.975,y*.65,.45,.3] for n,x,y in ((1,-1,-1),(2,-1,0),(3,-1,1),(4,1,1),(5,1,0),(6,1,-1))]+[[7,0,-.488,.9,.625],[8,0,.488,.9,.625]],src='ds',
+        loc=f'body_mm = [x, y, height] in land coordinates: 1.9-2.1, 1.9-2.1, 0.8 max (7.1 Package Dimensions, p. {outline}). Lands from 7.2 PCB Land Pattern, p. {pattern}: six 0.45 x 0.30 lands, pitch 0.65, columns 1.95 '
+            'between centres; two 0.90 x 0.625 drain pads, centres 0.488 above and below the middle. Pin 1 at top left, y down. Pin functions from the Top View on p. 1. The numbers 7 and 8 of the pads are ours.')
+
+
+PARTS.update({
+ 'CSD88537ND':dict(dual=True,package=nd(8,9,'7.2 Recommended PCB Pattern'),zip=None,vgs=(-20,20),id=(15,16,8),idm=108,pd=(2.1,None),eas=(.051,32),ja=60),
+ 'CSD88539ND':dict(dual=True,package=nd(12,13,'the D0008A example board layout'),zip=None,vgs=(-20,20),id=(15,11.7,6.3),idm=46,pd=(2.1,None),eas=(.024,22),ja=60),
+ 'CSD87502Q2':dict(dual=True,package=q2d(8,9),zip='SLPM164',vgs=(-20,20),id=(5,None,None),idm=23,pd=(2.3,None),eas=(.0031,7.9),ja=55),
+ 'CSD85301Q2':dict(dual=True,package=q2d(9,10),zip='SLPM147',vgs=(-10,10),id=(5,None,None),idm=26,pd=(2.3,None),eas=(.0038,8.7),ja=55),
+})
 LATER = [k for k,f in PARTS.items() if 'polarity' not in f]
 for _k in LATER:
     PARTS[_k] = {'polarity':'N','tina':None,**PARTS[_k]}
@@ -497,8 +518,11 @@ def record(mpn,cache):
     if case:
         family = f"Texas Instruments NexFET {{vds:g}} V {f['polarity']}-channel power MOSFETs"
     elif mpn in LATER:                               # grouped by size and maker's series
-        a,b,c,*d = re.fullmatch(r'(\w+) \(([^,]+), ([^,]+), (.*)\)',package['name']).groups()
-        package['name'],family = f'{c} ({a}, {b}), {d[0]}',f"Texas Instruments NexFET {{vds:g}} V {f['polarity']}-channel power MOSFETs"
+        if f.get('dual'):
+            family = f"Texas Instruments NexFET {{vds:g}} V {f['polarity']}-channel dual power MOSFETs"
+        else:
+            a,b,c,*d = re.fullmatch(r'(\w+) \(([^,]+), ([^,]+), (.*)\)',package['name']).groups()
+            package['name'],family = f'{c} ({a}, {b}), {d[0]}',f"Texas Instruments NexFET {{vds:g}} V {f['polarity']}-channel power MOSFETs"
     if mpn in LATER and not re.search(r'\b7\.1\s',whole):
         package['loc'] = re.sub(r'\b7\.\d(?:\.\d)? (?=Q\d|Recommended)','',package['loc'])
     shift = f.get('shift',0)                         # sheets that number the thermal impedance as Figure 2
@@ -536,7 +560,7 @@ def record(mpn,cache):
     rds = sorted(rds,key=lambda r:(r[0]!=primary,r[0]))
     v0,current,t0,m0 = rds[0]
     qv,qi = cond['q']
-    C,notes = {},[]
+    C,notes,gaps_dual,vth_id = {},[],[],'ID 250 uA'
     def curve(key,x,y,points,condition,k,uncertainty,**more):
         pts = [[sig(max(a,0) if abs(a)<2e-3 else a),sig(max(b,0) if abs(b)<3e-3 else b)] for a,b in points]
         pts = [q for k,q in enumerate(pts) if not k or q[0]>pts[k-1][0]]   # vertices closer than the rounding
@@ -558,7 +582,13 @@ def record(mpn,cache):
             raise ValueError(f'{mpn}: the diode or switching rows are not at {current:g} A')
         for k,pattern in ((6,r'I D S? ?= ?250 ?[uµμ]'),):
             if inside[k].count('=') and re.search(r'I ?[Dd] ?=',inside[k]) and not re.search(pattern,inside[k].replace('250 m A','250 u A')):
-                raise ValueError(f'{mpn}: figure {k} says {inside[k]!r}')
+                if not f.get('dual'):
+                    raise ValueError(f'{mpn}: figure {k} says {inside[k]!r}')
+                misprint = re.search(r'I ?[Dd] ?= ?([\d.]+ ?A)',inside[k])[1]
+                at25 = at(trace(fig(6)),25)
+                if abs(at25/ec['vth'][1]-1)>.05:
+                    raise ValueError(f'{mpn}: figure 6 reads {at25} V at 25 C')
+                vth_id = f'the figure prints ID {misprint}, but reads {at25:.3g} V at 25 C, the typical threshold of the table at 250 uA'
     drives = [vt] if vt!=v0 or mpn in LATER and len(said)==1 else [v0]+[r[0] for r in rds[1:] if any(re.sub(r'[\s]','',l.replace('−','-')).startswith(label(r[0])) for _,l in fig(8)['legend'])]
     drawn = drawn if mpn in LATER else {4:qi,7:current,8:current}
     warm = {}
@@ -604,7 +634,7 @@ def record(mpn,cache):
     vth = trace(fig(6))
     if abs(at(vth,25)/ec['vth'][1]-1)>.1:
         notes.append(f"{name(6)} reads VGS(th) {at(vth,25):.2f} V at 25 C; the EC table gives {ec['vth'][1]:g} V typ.")
-    curve('threshold_vs_temperature','temperature_C','vgs_th_V',vth,'ID 250 uA; x = case temperature TC',6,LIN)
+    curve('threshold_vs_temperature','temperature_C','vgs_th_V',vth,vth_id+'; x = case temperature TC',6,LIN)
     d25 = trace(fig(9),'TC=25')
     vsd = inverse(d25,current)
     curve('body_diode_25C','vsd_V','source_current_A',d25,'TC 25 C (typical)',9,EXACT+'about +/-0.003 V',note=f"at {current:g} A the curve reads {vsd:.2f} V vs EC typ {ec['vsd'][0]:g}")
@@ -632,7 +662,7 @@ def record(mpn,cache):
         put('rds_on_mohm' if k==0 else f'rds_on_{volts(v)}_mohm',f'VGS {v:g} V, ID {i:g} A, TA 25 C'+('; the lowest rated gate drive, there is no 4.5 V row' if v==lowest>4.5 else ''),typ=t,max=m)
     put('gfs_S',f"VDS {cond['gfs'][0]:g} V, ID {cond['gfs'][1]:g} A",typ=ec['gfs'][0])
     put('idss_uA',f"VGS 0 V, VDS {cond['idss']:g} V",max=ec['idss'][0])
-    put('igss_nA',f"VDS 0 V, VGS {cond['igss']:g} V",max=ec['igss'][0])
+    put('igss_nA',f"VDS 0 V, VGS {cond['igss']:g} V",max=ec['igss'][0]*(1000 if re.search(r'(?m)^ *I ?GSS .*[μµu]A *$',p3) else 1))
     for k in ('ciss','coss','crss'):
         put(k+'_pF',f"VGS 0 V, VDS {cond['cap']:g} V, f 1 MHz",**span(ec[k]))
     put('rg_ohm','series gate resistance',**span(ec['rg']))
@@ -657,14 +687,15 @@ def record(mpn,cache):
     copper = '1 in2 2-oz Cu, 0.06 in FR4' if mpn not in LATER or re.search(r'2[- ]?oz',front) and re.search(r'0\.060?\b',front) else '1 in2 Cu on FR4'
     limit,silicon,board = f['id']
     ja = f['ja']
-    jc = float(re.search(r'RθJC .*?(\d+(?:\.\d+)?)\s*(?:°C/W)?\s*$',p4 if 'RθJC ' in p4 and 'Thermal Resistance Junction' in p4 else p3,re.M)[1])
-    jamax = float(re.search(r'RθJA .*?(\d+(?:\.\d+)?)\s*(?:°C/W)?\s*$',p4 if 'Thermal Resistance Junction' in p4 else p3,re.M)[1])
+    lead = 'L' if 'RθJL ' in p3+p4 else 'C'
+    jc = float('nan') if f.get('dual') and not re.search(r'RθJ[CL] ',p3+p4) else float(re.search(rf'RθJ{lead} .*?(\d+(?:\.\d+)?)\s*(?:°C/W)?\s*$',p4 if f'RθJ{lead} ' in p4 and 'Thermal Resistance Junction' in p4 else p3,re.M)[1])
+    jamax = float(re.search(r'(?i)Junction-to-ambient thermal resistance ?\(1\) +(\d+)',p3)[1]) if f.get('dual') and jc!=jc else float(re.search(r'RθJA .*?(\d+(?:\.\d+)?)\s*(?:°C/W)?\s*$',p4 if 'Thermal Resistance Junction' in p4 else p3,re.M)[1])
     small = sorted(float(v) for v in re.findall(('Max ' if mpn in LATER else '')+r'RθJA = (\d+)',p3+p4 if mpn in LATER else p4))
     if case and small:
         raise ValueError(f'{mpn}: thermal pictures {small}')
-    if not case and (len(small)!=2 or not (abs(small[0]-jamax)<=1 if mpn in LATER else small[0]==jamax)):
+    if not case and not (f.get('dual') and not small) and (len(small)!=2 or not (abs(small[0]-jamax)<=1 if mpn in LATER else small[0]==jamax)):
         raise ValueError(f'{mpn}: thermal pictures {small}, table {jamax}')
-    if not case and abs(small[0]-jamax)==1:
+    if not case and small and abs(small[0]-jamax)==1:
         notes.append(f'The maximum junction-to-ambient resistance on 1 in2 of copper is {jamax:g} K/W in the thermal table and {small[0]:g} K/W beside the board picture.')
     if f.get('held'):
         put('id_A','continuous, '+f['held'],ratings,max=limit)
@@ -674,7 +705,7 @@ def record(mpn,cache):
         put('id_silicon_A','continuous, silicon limited'+('' if f.get('held')==_TC else ', TC 25 C'),ratings,max=silicon)
     if case:
         put('id_tc100_A','continuous, silicon limited, TC 100 C',ratings,max=board)
-    else:
+    elif board:
         put('id_board_A',f'continuous, {typical}RθJA {ja} C/W on {copper} (note 1)',ratings,max=board)
     put('idm_A','pulsed (note 1)' if case else 'pulsed (note 2)',ratings,max=f['idm'])
     if not case:
@@ -688,9 +719,11 @@ def record(mpn,cache):
         put('theta_jc_K_W','junction to case; the table names no conditions',thermal,max=jc)
         put('theta_ja_K_W','junction to ambient; the table names no conditions',thermal,max=jamax)
     else:
-        put('theta_jc_K_W','device on a 1 in2 2-oz Cu pad on a 1.5 x 1.5 in, 0.06 in FR4 board; specified by design',thermal,max=jc)
+        if jc==jc:
+            put(f'theta_j{lead.lower()}_K_W','device on a 1 in2 2-oz Cu pad on a 1.5 x 1.5 in, 0.06 in FR4 board; specified by design',thermal,max=jc)
         put('theta_ja_K_W',f'1 in2 (6.45 cm2) 2-oz Cu pad on 0.06 in FR4; typ from Absolute Maximum Ratings note 1'+('' if typical else ', which does not call it typical')+', max from '+(section+'.2' if numbered else 'the thermal table'),thermal+'; Absolute Maximum Ratings note 1, p. 1',typ=ja,max=jamax)
-        put('theta_ja_min_pad_K_W','minimum pad area of 2-oz Cu','package thermal graphic '+(f'above {section}.3' if numbered else 'below the thermal table')+f', p. {tp+1}',max=small[1])
+        if small:
+            put('theta_ja_min_pad_K_W','minimum pad area of 2-oz Cu','package thermal graphic '+(f'above {section}.3' if numbered else 'below the thermal table')+f', p. {tp+1}',max=small[1])
     put('vgs_plateau_V',f'{q}; {name(4)} VGS at Qg = Qgs + Qgd/2 = {qgs+qgd/2:.3g} nC',where(4),method='digitized',typ=round(plateau,2))
     q5 = charge(cap['Coss'],vo)/1e3
     put('qoss_fig5_nC',f'integral of the {name(5)} Coss curve from 0 to {vo:g} V (EC: {qoss:g} nC)',where(5),method='computed',typ=sig(q5,3))
@@ -700,11 +733,11 @@ def record(mpn,cache):
     if f['zip']:
         folder = cache/'models'/f['zip'].lower()
         lib, = [x for x in folder.iterdir() if x.suffix.lower()=='.lib']
-        subckt = re.search(rf'^\.SUBCKT\s+({mpn})\s+1\s+2\s+3',lib.read_text(errors='replace'),re.M|re.I)[1]
+        subckt = re.search(rf'^\.SUBCKT\s+({"N"+mpn[3:8] if f.get("dual") else mpn})\s+1\s+2\s+3',lib.read_text(errors='replace'),re.M|re.I)[1]
         m = model_facts(lib)
         ml = f"{f['zip']} {lib.name}"
-        listed = [('rg_model_ohm',m['rg'],'RGG gate resistor (data sheet RG {} ohm typ)'.format(f"{ec['rg'][0]:g}")),('lg_model_nH',m['lg']*1e9,'LGG gate lead inductance'),
-                  ('ls_model_nH',m['ls']*1e9,'source inductance'),('ld_model_nH',m['ld']*1e9,'LDD drain inductance'),
+        listed = [('rg_model_ohm',m['rg'],'RGG gate resistor (data sheet RG {} ohm typ)'.format(f"{ec['rg'][0]:g}")),*([('lg_model_nH',m['lg']*1e9,'LGG gate lead inductance')] if m['lg'] is not None else []),
+                  *([('ls_model_nH',m['ls']*1e9,'source inductance')] if m['ls'] is not None else []),*([('ld_model_nH',m['ld']*1e9,'LDD drain inductance')] if m['ld'] is not None else []),
                   ('rdd_model_mohm',m['rdd']*1e3,'RDD, temperature-dependent (RTEMP), in series with the BSIM3 channel'),
                   ('rtemp_tc1_ppm_C',m['tc'][0]*1e6,f"RTEMP TC1; TC2 {m['tc'][1]:g} /C^2")]
     if m and m['bv']:
@@ -746,6 +779,10 @@ def record(mpn,cache):
             notes.append(f'At VGS {v:g} V the maximum RDS(on) is {mx:g} mohm, {mx/t:.2g} times typical: that drive is not a design point.')
     if f['eas']:
         notes.append('Avalanche energy recorded as eas_J because mJ is not a schema unit token.')
+    if f.get('dual'):
+        notes.append('Two equal transistors in one package: every value is for one of them. The sheet does not say how the thermal values change when both are heated.')
+        if lead=='L' or jc!=jc:
+            gaps_dual.append(dict(key='theta_jc_K_W',reason='The sheet gives the resistance to the lead instead, see theta_jl_K_W.' if lead=='L' else 'The sheet gives no resistance to the case.'))
     notes += f.get('notes',[])
     url = f"https://www.ti.com/lit/zip/{f['zip']}"
     served = m and re.search(rf"{f['zip']}[A-Z]?\.ZIP",html.read_text(errors='replace'),re.I)[0].upper()
@@ -766,13 +803,14 @@ def record(mpn,cache):
             dict(key='safe_operating_area',reason=f'{name(10)} (SOA) not digitized.'),
             dict(key='qrr_vs_di_dt',reason=f'Qrr and trr only at {rr}; no curve versus current, di/dt or temperature.'),
             dict(key='stock',reason='No distributor listing looked up.')]
+    gaps += gaps_dual
     if not m:
-        gaps.append(dict(key='spice_model',reason='The zip TI lists for this part holds the model of another part.'))
+        gaps.append(dict(key='spice_model',reason='The zip TI lists for this part holds the model of another part.' if not f.get('dual') else 'No PSpice file for this part was found on its product page.'))
     if not f['eas']:
         gaps.insert(3,dict(key='avalanche_energy_J',reason='No avalanche rating is published.'))
     if not silicon and not f.get('held'):
         gaps.insert(3,dict(key='id_silicon_A',reason='No case-temperature-limited current or power is published.'))
-    summary = (f"{mpn}: {vds:g} V {f['polarity']}-channel NexFET, "+' / '.join(f'{r[2]:g} mohm ({r[0]:g} V)' for r in sorted(rds))+f", in {'' if case else 'SON '}{f['package']['name'].split(' (')[0]}; Qg "+
+    summary = (f"{mpn}: {vds:g} V {f['polarity']}-channel {'dual ' if f.get('dual') else ''}NexFET, "+' / '.join(f'{r[2]:g} mohm ({r[0]:g} V)' for r in sorted(rds))+f", in {'' if case or f.get('dual') else 'SON '}{f['package']['name'].split(' (')[0]}; Qg "+
         ' / '.join(f'{x[1]:g} nC ({x[0]:g} V)' for x in ec['qg'])+f", Qgd {qgd:g} nC, Qrr {ec['qrr'][0]:g} nC, RG {rg:g} ohm typ.")
     return dict(schema='haslam.part/1',mpn=mpn,manufacturer='Texas Instruments',**{'class':'mosfet'},polarity=f['polarity'],status='research record',summary=summary,family=family,
         variants=variants,sources=sources,package=package,params=p,curves=C,loss_model=loss,equations=equations,models=models,gaps=gaps,notes=notes),lib,subckt
