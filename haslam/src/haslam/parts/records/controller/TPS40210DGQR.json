@@ -838,7 +838,8 @@
    "expr": "R_T [kohm] = 1/(5.8e-8*f_SW*C_T + 8e-10*f_SW^2 + 1.4e-7*f_SW - 1.5e-4 + 1.7e-6*C_T - 4e-9*C_T^2), f_SW in kHz, C_T in pF; R_T from RC to VDD, C_T from RC to GND; C_T 68-120 pF and R_T 100 kohm-1 Mohm preferred; sync by pulling RC below 150 mV for >= 20 ns at a frequency above free running",
    "src": "ds",
    "loc": "7.3.5 Equation 14; 7.3.6",
-   "check": "CT 100 pF, 524 kHz: RT 301.9 kohm, Figure 6-1 reads 523.6 kHz at 300 kohm. EC point 300 kHz with 330 pF: Eq 14 gives 171.5 kohm vs the 182 kohm test value (computed)."
+   "check": "CT 100 pF, 524 kHz: RT 301.9 kohm, Figure 6-1 reads 523.6 kHz at 300 kohm. EC point 300 kHz with 330 pF: Eq 14 gives 171.5 kohm vs the 182 kohm test value (computed).",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R_BIAS = V_FB*R_FB/(V_OUT - V_FB), R_FB (VOUT to FB) 10-100 kohm, V_FB 0.700 V",

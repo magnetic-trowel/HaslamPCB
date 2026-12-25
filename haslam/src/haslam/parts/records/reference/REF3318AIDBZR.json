@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF3318AIDBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF3318AIDBZR: series voltage reference, 1.8 V, 0.15 %, 30 ppm/C, 5 mA, 5 uA supply, SOT-23-3 (DBZ0003A).",
+ "family": "Texas Instruments REF33, micropower series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF3312AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3318AIDBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "REF3320AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3325AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3330AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3333AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3312AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3318AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3320AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3325AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3330AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3333AIDCKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref33.pdf",
+   "revision": "SBOS392I - AUGUST 2007 - REVISED APRIL 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "39839abc9bf09417d0a4b446c6e922679f6dc63b19072e284169dd23007e65fe"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "OUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 34 DBZ0003A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 1.8,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.15,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0.1,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 313.1,
+   "cond": "DBZ, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 8.0,
+   "max": 30.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "min": -50.0,
+   "typ": 6.0,
+   "max": 50.0,
+   "cond": "input VOUT + 200 mV to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "min": -50.0,
+   "typ": 6.0,
+   "max": 50.0,
+   "cond": "5 mA either way, VIN = VOUT + 200 mV, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 110.0,
+   "max": 160.0,
+   "cond": "5 mA either way, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "min": -5.0,
+   "max": 5.0,
+   "cond": "recommended operating conditions; negative: into the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 35.0,
+   "cond": "either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3.9,
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "typ": 4.8,
+   "max": 8.5,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "noise_pp_uV": {
+   "typ": 50.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 144.0,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 109.3,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "no load; the output voltage and 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "noise_uV",
+   "reason": "The sheet gives the noise of 0.1 to 10 Hz only (noise_pp_uV)."
+  },
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 6-3 (of the 2.5 V part) gives the change in percent."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

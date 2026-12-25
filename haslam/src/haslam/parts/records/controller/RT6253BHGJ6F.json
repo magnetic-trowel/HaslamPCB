@@ -39,8 +39,8 @@
  "package": {
   "name": "TSOT-23-6 (FC) (flip chip lead frame)",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -96,7 +96,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 28 Outline Dimension TSOT-23-6 (FC): body B 1.397-1.803 x D 2.692-3.099, lead span C 2.591-3.000, lead width b 0.300-0.559, pitch e 0.950, height A 0.700-1.000 (body_mm = [width nominal, length nominal, height max]). p. 30 Footprint Information TSOT-26 (FC): P1 0.95, A 3.60, B 1.60, C 1.00 (pad length), D 0.70 (pad width), M 2.60, tolerance +/-0.10; pad centres at +/-(B + C)/2 = +/-1.30 (computed). Pin map p. 2 (pin 1 GND bottom left in the Richtek top view). Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+  "loc": "p. 28 Outline Dimension TSOT-23-6 (FC): body B 1.397-1.803 x D 2.692-3.099, lead span C 2.591-3.000, lead width b 0.300-0.559, pitch e 0.950, height A 0.700-1.000 (body_mm = [length nominal, width nominal, height max]). p. 30 Footprint Information TSOT-26 (FC): P1 0.95, A 3.60, B 1.60, C 1.00 (pad length), D 0.70 (pad width), M 2.60, tolerance +/-0.10; pad centres at +/-(B + C)/2 = +/-1.30 (computed). Pin map p. 2 (pin 1 GND bottom left in the Richtek top view). Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
  },
  "params": {
   "vin_V": {
@@ -1030,7 +1030,8 @@
    "expr": "ACOT pseudo-fixed frequency, fSW 580 kHz typ (no RT pin): tON = VOUT/(VIN*fSW); DMAX = tON/(tON + tOFF_MIN); the minimum off-time one-shot is 200 ns typ / 260 ns max",
    "src": "ds",
    "loc": "p. 22 Output Transient Undershoot and Overshoot; p. 4 Operation; p. 8 EC fSW, tOFF_MIN",
-   "check": "12 V to 5 V: tON = 718 ns, DMAX = 73 % with 260 ns; 60 ns min on time allows 0.59 V at 17 V input (computed). p. 17 curve: 551 kHz at -40 C, 583 kHz at 25 C, 563 kHz at 125 C"
+   "check": "12 V to 5 V: tON = 718 ns, DMAX = 73 % with 260 ns; 60 ns min on time allows 0.59 V at 17 V input (computed). p. 17 curve: 551 kHz at -40 C, 583 kHz at 25 C, 563 kHz at 125 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VREF*(1 + RFB1/RFB2), VREF 0.765 V, RFB1 upper (VOUT to FB); RFB2 10-100 kohm; RFB1 = RFB2*(VOUT - VREF)/VREF; FB resistors within 5 mm of FB, 1 % or better",

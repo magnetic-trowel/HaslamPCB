@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EL2601S1(TA)",
+ "manufacturer": "Everlight Electronics",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "EL2601S1(TA): optocoupler with enable and open-collector logic output, 10 MBd, 5 kV, 5 kV/us, DIP-8 gull wing (option S1).",
+ "family": "Everlight 6N137 / EL26xx, logic gate optocoupler",
+ "variants": [
+  {
+   "mpn": "6N137S1(TA)",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL2601S1(TA)",
+   "note": "this record"
+  },
+  {
+   "mpn": "EL2611S1(TA)",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/996781811174fb2b655c26210d3c1279.pdf?productCode=C110020",
+   "revision": "DPC-0000120 Rev.8",
+   "retrieved": "2026-12-24",
+   "sha256": "6d69793e8b0c854b31f14299ba70ed97b118468d831870ebf21987ffa853096a",
+   "note": "copy of the maker's sheet kept by LCSC under C110020"
+  }
+ ],
+ "package": {
+  "name": "DIP-8 gull wing (option S1)",
+  "body_mm": [
+   9.76,
+   6.6,
+   3.6
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.62,
+    -3.81,
+    1.83,
+    1.71
+   ],
+   [
+    "2",
+    -4.62,
+    -1.27,
+    1.83,
+    1.71
+   ],
+   [
+    "3",
+    -4.62,
+    1.27,
+    1.83,
+    1.71
+   ],
+   [
+    "4",
+    -4.62,
+    3.81,
+    1.83,
+    1.71
+   ],
+   [
+    "5",
+    4.62,
+    3.81,
+    1.83,
+    1.71
+   ],
+   [
+    "6",
+    4.62,
+    1.27,
+    1.83,
+    1.71
+   ],
+   [
+    "7",
+    4.62,
+    -1.27,
+    1.83,
+    1.71
+   ],
+   [
+    "8",
+    4.62,
+    -3.81,
+    1.83,
+    1.71
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "ANODE",
+   "3": "CATHODE",
+   "4": "NC",
+   "5": "GND",
+   "6": "VOUT",
+   "7": "VE",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 12 pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.4,
+   "max": 1.8,
+   "cond": "IF 10 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 60.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 2.5,
+   "max": 5.0,
+   "cond": "VCC 5.5 V, output 0.6 V at 13 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.35,
+   "max": 0.6,
+   "cond": "IF 5 mA, 13 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 9000.0,
+   "max": 13000.0,
+   "cond": "output low, VCC 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 40.0,
+   "max": 75.0,
+   "cond": "to the output low: IF 7.5 mA, VCC 5 V, 350 ohm, 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "max": 75.0,
+   "cond": "to the output high: IF 7.5 mA, VCC 5 V, 350 ohm, 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 40.0,
+   "cond": "350 ohm, 15 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "cond": "350 ohm, 15 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 350.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 5.0,
+   "cond": "output high or low, 350 ohm, 25 C, common mode of 50 V peak to peak; printed as 5,000 V/us",
+   "src": "ds",
+   "loc": "p. 4 switching characteristics",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "supply_V",
+   "reason": "The sheet gives no operating range; the tables hold at 5 and 5.5 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "propagation_delay_on_ns",
+    "propagation_delay_off_ns"
+   ],
+   "says": "The table on page 4 gives 35 ns typ in the row \"to output High level\", under the symbol TPHL, and 40 ns in the row \"to output Low level\", under TPLH. By the words of the rows and their notes 5 and 6 the output falls after 40 ns and rises after 35 ns; by the symbols it falls after 35 ns and rises after 40 ns. The maximum is 75 ns either way.",
+   "used": "the words and the notes: 40 ns to the output low, 35 ns to the output high"
+  }
+ ]
+}

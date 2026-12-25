@@ -54,8 +54,8 @@
  "package": {
   "name": "RNX0012 (VQFN-HR-12 HotRod, 2 x 3 mm, 1 mm max)",
   "body_mm": [
-   2.0,
    3.0,
+   2.0,
    1.0
   ],
   "pins": {
@@ -2105,7 +2105,8 @@
    "src": "ds",
    "loc": "8.5 fOSC; 9.4.3; 9.4.4 Equation 2",
    "check": "V_OUT 3.3 V, t_ON 55 ns, 400 kHz: foldback above 150 V, none within 60 V; at the 83 ns maximum: 99 V (computed)",
-   "method": "text"
+   "method": "text",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "RFBB = RFBT/(V_OUT/V_REF - 1), V_REF 1.0 V (Eq. 3)",

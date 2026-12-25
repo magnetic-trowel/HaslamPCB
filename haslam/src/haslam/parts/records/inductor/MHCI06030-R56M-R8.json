@@ -1,0 +1,194 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MHCI06030-R56M-R8",
+ "manufacturer": "Chilisin",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "0.56 µH ±20 % molded magnetically shielded power choke (MHCI06030), 7.3 × 6.6 × 3 mm, DCR max 5.5 mΩ, Isat 27 A typ at 30 % drop, Irms 16.5 A typ at 40 °C rise; table values only.",
+ "family": "Chilisin MHCI06030, molded magnetically shielded power choke ('Molding Power Choke')",
+ "variants": [
+  "MHCI06030-R56M-R8 (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a8c88491c6eccf1203c96061e881ed6.pdf?productCode=C285744",
+   "revision": "Chilisin \"Molding Power Choke - MHCC/MHCI Series\" catalogue, 23 pages, LCSC copy; no revision printed (PDF created 2012-11-07, modified 2017-03-22)",
+   "retrieved": "2026-12-24",
+   "sha256": "b5e20874ad2aff2f728300822c16d5a60974fea2a54ca6e6ced8e874fee8fdef"
+  }
+ ],
+ "package": {
+  "name": "06030 (7.3 x 6.6 mm, MHCI06030)",
+  "body_mm": [
+   7.3,
+   6.6,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.025,
+    0,
+    2.35,
+    3.5
+   ],
+   [
+    2,
+    3.025,
+    0,
+    2.35,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Shape and Dimensions, type 06030: B 7.3 max (length along the terminals) × A 6.6 ±0.2 mm, C 3 max (height); body_mm holds A nominal, B maximum and the maximum height; Recommended Pattern: A 3.5 (pad length across the terminal axis) × C 2.35 (pad width) mm, B 6.05 mm read as the pad centre distance from the drawing"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.56,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Inductance column",
+   "cond": "100 kHz, 0.5 V (Measure Equipment note), 0 A DC; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Tolerance column",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Test Frequency column",
+   "cond": "0.5 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.5,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "table notes, \"L: WK 3260B or WK 6500P, 100kHz 0.5V\""
+  },
+  "dcr_mohm": {
+   "max": 5.5,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, RDC (mΩ) Max column",
+   "cond": "maximum; the catalogue prints no typical value; temperature not stated"
+  },
+  "isat_A": {
+   "typ": 27.0,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Isat (A) Typ. column",
+   "cond": "typical DC current at which inductance drops 30 % from its value without current (table note); temperature not stated"
+  },
+  "isat_30pct_A": {
+   "typ": 27.0,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Isat (A) Typ. column",
+   "cond": "typical, 30 % inductance drop"
+  },
+  "irms_A": {
+   "typ": 16.5,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Irms (A) Typ. column",
+   "cond": "typical DC current for a 40 °C temperature rise from 25 °C ambient (table note); test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 16.5,
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Irms (A) Typ. column",
+   "cond": "typical, 40 °C rise from 25 °C ambient; test board not stated"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating temperature including self-temperature rise",
+   "src": "ds",
+   "loc": "table notes, Operating temperature range"
+  },
+  "voltage_max_V": {
+   "max": 30,
+   "cond": "absolute maximum voltage, DC",
+   "src": "ds",
+   "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Irms (A) Typ. column"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     27.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the zero-current inductance; typical Isat",
+   "src": "ds",
+   "loc": "p. 16 electrical table of MHCI06030, row MHCI06030-R56M-R8, Isat column; table notes",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The catalogue gives no core-loss, AC-resistance or impedance data and no model."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the catalogue."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The catalogue's chart of this size does not draw or label this value, or draws it too close to another to tell them apart. Known: nominal at 0 A and the 30 % point of the table (inductance_drop_vs_current)."
+  },
+  {
+   "key": "dcr_typ",
+   "reason": "Only the maximum RDC is printed."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Not published."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C rise is tabulated; the curve of this value could not be told apart in the temperature-rise chart, or is not drawn."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical values (column headers \"Typ.\"); RDC is a maximum. Test conditions are one note block per size table: the notes are the same on every size.",
+  "Pin numbers are this record's convention; the catalogue drawing shows no start-of-winding mark.",
+  "Table values only."
+ ]
+}

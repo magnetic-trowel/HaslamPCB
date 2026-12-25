@@ -40,8 +40,8 @@
  "package": {
   "name": "XGL6060",
   "body_mm": [
-   6.51,
    6.71,
+   6.51,
    6.1
   ],
   "pins": {
@@ -65,7 +65,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 1621-1 (p. 1) mechanical drawing and Recommended Land Pattern (1.43 × 5.50 mm pads, 4.04 mm centre to centre); body 6.51 ±0.2 mm along the terminal axis × 6.71 ±0.2 mm, height 6.1 mm max"
+  "loc": "Doc 1621-1 (p. 1) mechanical drawing and Recommended Land Pattern (1.43 × 5.50 mm pads, 4.04 mm centre to centre); body 6.51 ±0.2 mm along the terminal axis × 6.71 ±0.2 mm, height 6.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -223,6 +223,18 @@
    "src": "spice",
    "loc": "Document 267-2 row XGL6060-332: R1 4 ohm, R2 6.50E-03 ohm, C 13.6 pF, k1 1.0E-06, k2 0.630, k3 3.3, k4 1.0E-06, k5 1.0E-06; model range 0.1-100 MHz; evaluated with numpy",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 1621-2 (p. 2) electrical table, row XGL6060-332ME_, Isat 30% drop column; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 1621-2 (p. 2) electrical table, row XGL6060-332ME_, Irms 40°C rise column; note 6"
   }
  },
  "curves": {

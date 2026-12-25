@@ -302,14 +302,14 @@
    "loc": "Re Z of netlist",
    "method": "model"
   },
-  "esr_1000kHz_mohm": {
+  "esr_1MHz_mohm": {
    "typ": 90.56,
    "cond": "1000 kHz, 0 V DC, 25 C",
    "src": "net_dc0",
    "loc": "Re Z of netlist",
    "method": "model"
   },
-  "esr_2000kHz_mohm": {
+  "esr_2MHz_mohm": {
    "typ": 61.53,
    "cond": "2000 kHz, 0 V DC, 25 C",
    "src": "net_dc0",
@@ -317,11 +317,18 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.2,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 0.255,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 4 curve points from 48.7 to 75 MHz (0.249 to 0.258 nH), C = 0.0648 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 39.2 MHz against the SRF of 38 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
+  },
+  "esl_100MHz_nH": {
+   "typ": 0.239,
+   "src": "net_dc0",
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 0.0648 uF"
   },
   "srf_model_dc3p3V_MHz": {
    "typ": 42.0,

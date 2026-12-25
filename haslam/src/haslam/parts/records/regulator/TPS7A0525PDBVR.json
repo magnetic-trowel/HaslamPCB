@@ -32,10 +32,6 @@
    "note": "this record"
   },
   {
-   "mpn": "TPS7A0528PDBVR",
-   "note": "own record"
-  },
-  {
    "mpn": "TPS7A0530PDBVR",
    "note": "own record"
   },
@@ -118,7 +114,7 @@
    "src": "ds",
    "loc": "p. 7 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "min": 0.065,
    "typ": 0.15,
    "cond": "output at ground",
@@ -150,7 +146,7 @@
    "max": 22.0,
    "cond": "recommended operating conditions",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics table"
+   "loc": "p. 6 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -404,10 +400,6 @@
    "note": "TPS7A0525P_TRANS.lib, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 0.2 A: data sheet - typ / 308.0 max mV, maker's model 299 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 40.0 dB, maker's model 30.4 dB."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -465,7 +457,7 @@
  "gaps": [
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it asks for a low-ESR ceramic capacitor"
   },
   {
    "key": "dropout_vs_current",
@@ -475,5 +467,19 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency_model"
+   ],
+   "says": "Ripple rejection at 1000 Hz: data sheet 40.0 dB, maker's model 30.4 dB.",
+   "used": "the data sheet value; the curve of the model is kept beside it"
+  }
+ ],
+ "notes": [
+  "Dropout at 0.2 A: data sheet - typ / 308.0 max mV, maker's model 299 mV. The data sheet is used."
  ]
 }

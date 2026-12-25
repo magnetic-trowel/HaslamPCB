@@ -56,7 +56,7 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 1.6,
    "typ": 1.9,
    "cond": "output shorted, 25 C",
@@ -79,13 +79,14 @@
    "min": 22.0,
    "cond": "over the whole operating range",
    "src": "ds",
-   "loc": "p. 15 electrical characteristics table"
+   "loc": "p. 15 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 100.0,
-   "cond": "range for stability, 1 ohm at most",
+   "max": 1000.0,
+   "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 15 electrical characteristics table"
+   "loc": "p. 15 output capacitor"
   },
   "vin_V": {
    "min": 11.5,
@@ -262,6 +263,60 @@
    "loc": "p. 5 electrical characteristics table",
    "method": "table"
   },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.12,
+     1.0
+    ],
+    [
+     0.2,
+     3.0
+    ],
+    [
+     1,
+     3.0
+    ]
+   ],
+   "cond": "COUT 22 uF, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 16 Figure 27 output capacitor ESR limits",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     0.1
+    ],
+    [
+     0.12,
+     0.1
+    ],
+    [
+     0.2,
+     0.024
+    ],
+    [
+     1,
+     0.024
+    ]
+   ],
+   "cond": "COUT 22 uF, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 16 Figure 27 output capacitor ESR limits",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
    "y": "psrr_dB",
@@ -371,6 +426,10 @@
   {
    "key": "quiescent_uA",
    "reason": "the smallest load of the table is 5 mA; the ground current there is in ground_current_vs_current"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
    "key": "tj_max_C",

@@ -609,7 +609,8 @@
    "expr": "f_SW = 1.2 MHz fixed (typical only); no RT pin; PFM (frequency proportional to load) at light load",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; PFM Mode p. 8",
-   "check": "Minimum on-time 80 ns at 1.2 MHz gives D_min = 0.096: VOUT >= 2.5 V at VIN 26 V, and 3.3 V out needs VIN <= 34 V (not limiting below 26 V). Computed."
+   "check": "Minimum on-time 80 ns at 1.2 MHz gives D_min = 0.096: VOUT >= 2.5 V at VIN 26 V, and 3.3 V out needs VIN <= 34 V (not limiting below 26 V). Computed.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V*(R2 + R3)/R2; R3 from VOUT to FB, R2 from FB to GND; R2 = R3/(V_OUT/0.8 V - 1)",

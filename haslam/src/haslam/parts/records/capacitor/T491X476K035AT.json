@@ -406,18 +406,18 @@
    "method": "vendor-data"
   },
   "esl_nH": {
-   "typ": 1.764,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 25 C, component only (K-SIM trace R and L inputs 0)",
+   "typ": 1.82,
    "src": "ksim_spice",
-   "loc": "numpy nodal analysis of all \"Spice\" chart elements at the 10 MHz grid point; equals sqrt(|Z|^2-ESR^2)/(2 pi f) of the Imp,ESR curve",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): L and C fitted together to Im Z = 2 pi f L - 1/(2 pi f C) at the 9 curve points from 3.63 to 15.8 MHz: C there 3.58 uF; 1/(2 pi sqrt(L C)) = 1.97 MHz against the zero of Im Z at 1.74 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
-   "typ": 1.748,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 25 C, component only",
+   "typ": 1.75,
    "src": "ksim_spice",
-   "loc": "numpy nodal analysis of the \"Spice\" chart elements at the 100 MHz grid point",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 3.58 uF"
   },
   "srf_model_MHz": {
    "typ": 2.19,

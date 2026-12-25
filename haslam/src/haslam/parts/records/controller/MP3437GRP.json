@@ -25,8 +25,8 @@
  "package": {
   "name": "QFN-10 (2.0 mm x 2.5 mm), MPS 10L FCQFN, JEDEC MO-220 reference, no exposed pad; SW and VOUT leads elongated",
   "body_mm": [
-   2.0,
    2.5,
+   2.0,
    1.0
   ],
   "pins": {
@@ -883,7 +883,8 @@
    "expr": "fSW_kHz = 600 (fixed, internal; no RT pin). Light load: MODE high (QFN) = FCCM at 600 kHz; MODE floating = PSM (frequency stretches, pass-through when VIN > VOUT_SET); MODE < 0.6 V = USM (>= 23 kHz, 33 typ). TSOT23-8 has no MODE pin and runs PSM.",
    "src": "ds",
    "loc": "p. 16 Operation Mode; p. 5 Electrical Characteristics; p. 3 Pin Functions",
-   "check": "EC fSW 500/600/700 kHz at VIN = 3.3 V, VOUT = 8 V; the p. 8 Switching Frequency vs. TJ curve stays within 598-604 kHz over -40..125 C."
+   "check": "EC fSW 500/600/700 kHz at VIN = 3.3 V, VOUT = 8 V; the p. 8 Switching Frequency vs. TJ curve stays within 598-604 kHz over -40..125 C.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT_V = VREF_V*(1 + R1_ohm/R2_ohm), VREF = 1 V; datasheet form R2 = VREF/(VOUT - VREF)*R1 with R1 100-800 kohm",

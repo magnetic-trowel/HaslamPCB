@@ -94,13 +94,15 @@
    "min": 1.0,
    "cond": "ceramic",
    "src": "ds",
-   "loc": "p. 8 electrical characteristics table"
+   "loc": "p. 8 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 5.0,
-   "cond": "the text gives the minimum; the maximum is a figure over load current",
+   "max": 15600.0,
+   "cond": "more than, ceramic",
    "src": "ds",
-   "loc": "p. 8 electrical characteristics table"
+   "loc": "p. 8 output capacitor",
+   "note": "max read from the figure: p. 8 Figure 1 region of stable COUT ESR vs. load current, COUT 1 uF; the axis prints 0 where 10 belongs"
   },
   "en_high_V": {
    "min": 1.6,
@@ -130,7 +132,7 @@
    "method": "computed",
    "note": "printed as //0.6 %; times 10*V/.399"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.4,
    "typ": 0.5,
    "max": 0.85,
@@ -165,6 +167,70 @@
    "loc": "p. 3 electrical characteristics table"
   }
  },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     100
+    ],
+    [
+     0.037,
+     23.4
+    ],
+    [
+     0.05,
+     17.3
+    ],
+    [
+     0.062,
+     15.6
+    ],
+    [
+     0.075,
+     15.6
+    ],
+    [
+     0.1,
+     17.3
+    ],
+    [
+     0.25,
+     17.3
+    ],
+    [
+     0.3,
+     16.4
+    ]
+   ],
+   "cond": "COUT 1 uF; the axis prints 0 where 10 belongs",
+   "src": "ds",
+   "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     0.005
+    ],
+    [
+     0.3,
+     0.005
+    ]
+   ],
+   "cond": "COUT 1 uF",
+   "src": "ds",
+   "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
  "notes": [
   "Order code from the ordering information: two digits for the output voltage, G for the finish, B for SOT-23-5."
  ],
@@ -181,6 +247,10 @@
   "loc": "p. 1"
  },
  "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
   {
    "key": "dropout_vs_current",
    "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"

@@ -35,8 +35,8 @@
  "package": {
   "name": "SOP-8 (EP) (D 4.90 x E1 3.90 mm body, lead span E 6.00 mm, A 1.75 mm max, 1.27 mm pitch, exposed pad D1 2.97 x E2 2.18 mm nominal)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.75
   ],
   "pins": {
@@ -51,7 +51,7 @@
    "9": "exposed pad (GND; connect to pin 4 and the ground plane with multiple vias)"
   },
   "src": "ds",
-  "loc": "body_mm = [E1, D, A max] from the p. 11 SOP-8 (EP) table (exposed pad D1 2.67/2.97/3.50 mm, E2 1.78/2.18/2.60 mm, \"for reference only\"); pins from the p. 2 pin description. No recommended land pattern is published (lands_mm omitted)."
+  "loc": "body_mm = [D, E1, A max] from the p. 11 SOP-8 (EP) table (exposed pad D1 2.67/2.97/3.50 mm, E2 1.78/2.18/2.60 mm, \"for reference only\"); pins from the p. 2 pin description. No recommended land pattern is published (lands_mm omitted)."
  },
  "params": {
   "vin_V": {
@@ -810,7 +810,8 @@
    "expr": "f_SW = 340 kHz fixed (300-380 kHz); 110 kHz when VFB = 0 V (short circuit); no RT pin",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Features p. 1",
-   "check": "Minimum on-time 220 ns at 380 kHz gives D_min = 0.0836, i.e. VOUT >= 2.51 V at VIN 30 V; 1.2 V output needs VIN <= 14.4 V (16.0 V at 340 kHz); Table 1 lists 1.2 V only from 5 and 12 V input. Maximum duty 90 % typ: 5 V output needs VIN >= 5.56 V plus switch and inductor drops. Computed."
+   "check": "Minimum on-time 220 ns at 380 kHz gives D_min = 0.0836, i.e. VOUT >= 2.51 V at VIN 30 V; 1.2 V output needs VIN <= 14.4 V (16.0 V at 340 kHz); Table 1 lists 1.2 V only from 5 and 12 V input. Maximum duty 90 % typ: 5 V output needs VIN >= 5.56 V plus switch and inductor drops. Computed.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.925 V*(R1 + R2)/R2; with R2 = 10 kohm, R1 = 10.81*(V_OUT - 0.925) kohm; R1 from VOUT to FB, R2 from FB to GND",

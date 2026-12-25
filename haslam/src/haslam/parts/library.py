@@ -12,6 +12,7 @@ references to vendor models. They never hold approval, pricing decisions or vend
 
 `python -m haslam.parts` checks every record; docs/topics/workflow/adding-parts.md says how to add one.
 """
+from functools import lru_cache
 from math import isfinite, log, exp
 from pathlib import Path
 import json
@@ -22,11 +23,17 @@ SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'records'
 STATUS = ('research record','board record')
 CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','protection','diode','zener','charger')
-BOARD_CLASSES = CLASSES+('driver','load_switch','mcu','module')    # classes a board record may have
+CLASSES += ('gate_driver',)
+CLASSES += ('load_switch',)
+CLASSES += ('reference',)
+CLASSES += ('optocoupler',)
+BOARD_CLASSES = CLASSES+('driver','mcu','module')    # classes a board record may have
 UNITS = {'V','kV','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
          'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A','mV_K'}
+UNITS |= {'V_ns'}            # slew rate and common-mode transient immunity; 1 V/ns = 1 kV/us
+UNITS |= {'ppm_V','ppm_mA','deg'}  # line and load regulation of a reference, phase
 STRINGS = {'cond','src','loc','note','type','method','uncertainty'}
 NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
@@ -89,10 +96,45 @@ REQUIRED = {
     'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
               'vf_vs_if','ir_vs_vr','cj_vs_vr'],
 }
+# A gate driver without power switches (a board record of one has the wider class `driver`). supply_V feeds the output stage;
+# rise_time_ns, fall_time_ns and the delays hold at switching_load_nF and switching_supply_V. More facts are due by what the
+# record has: DRIVER_ALSO.
+REQUIRED['gate_driver'] = ['channels_count','supply_V','uvlo_rising_V','uvlo_falling_V','source_current_A','sink_current_A',
+                           'rout_high_ohm','rout_low_ohm','propagation_delay_on_ns','propagation_delay_off_ns','rise_time_ns','fall_time_ns',
+                           'switching_load_nF','switching_supply_V','quiescent_uA','tj_max_C','theta_ja_K_W']
+DRIVER_ALSO = {'hs_max_V': ['boot_supply_V','boot_quiescent_uA','boot_leakage_uA','dead_time_ns','dvdt_immunity_V_ns'],   # a floating high side
+               'isolation_kV': ['input_supply_V','dvdt_immunity_V_ns']}                                                  # an isolation barrier
+# A switch between a supply and its load: load switches, USB power switches, eFuses, ideal diodes and power multiplexers, with the
+# switch inside or as a controller. rds_on_mohm holds at vin_at_V; the resistance of a multiplexer is of one path. The pins say what
+# else is due: SWITCH_SETTINGS.
+REQUIRED['load_switch'] = ['channels_count','vin_V','vin_abs_max_V','iout_max_A','rds_on_mohm','quiescent_uA','shutdown_uA','current_limit_A',
+                           'rise_time_us','discharge_ohm','reverse_leakage_uA','tj_max_C','theta_ja_K_W','rds_on_vs_vin','rds_on_vs_temperature']
+SWITCH_SETTINGS = {'equations.current_limit_setting': r'I_?(LIM|LM|SET|LIMIT|REF)\d?|R_?(ILIM|SET)',      # a pin of this name sets it with a resistor
+                   'equations.rise_time_setting': r'CT\d?|C?SS|SR|D[Vv]/?D[Tt]|CSLEW|CDLY'}               # and this one with a capacitor
+# A voltage reference. reference_V and tolerance_pct (largest deviation from the nominal value) hold at 25 C; the spread over
+# temperature is tempco_ppm_C or, as the sheet has it, reference_deviation_mV. The pins say which facts are due besides: REFERENCE_ALSO.
+REQUIRED['reference'] = ['reference_V','tolerance_pct','load_capacitance_uF','tj_max_C','theta_ja_K_W','reference_vs_temperature']
+REFERENCE_ALSO = {'shunt': ['cathode_min_mA','cathode_max_mA','dynamic_impedance_ohm','impedance_vs_frequency'],                              # a pin CATHODE, no supply pin
+                  'adjustable': ['cathode_max_V','reference_input_uA','reference_vs_cathode_mV_V','gain_vs_frequency','phase_vs_frequency',
+                                 'equations.output_setting'],                                                                                 # a shunt with a pin REF or FB
+                  'series': ['vin_V','dropout_mV','quiescent_uA','iout_max_mA','line_regulation_ppm_V','load_regulation_ppm_mA','noise_uV']}
+# An optocoupler of one or more equal channels. The input is a light-emitting diode; isolation_kV is the rms test voltage of one minute. What
+# else is due depends on the output, by the pins: OPTO_ALSO. ctr_pct holds at ctr_at_mA and 25 C; ctr_vs_current and ctr_vs_temperature have
+# an axis ctr_pct or, relative to the value at ctr_at_mA and 25 C, ctr_ratio.
+REQUIRED['optocoupler'] = ['channels_count','input_vf_V','input_abs_max_mA','isolation_kV','isolation_capacitance_pF','creepage_mm','ambient_max_C']
+OPTO_ALSO = {'transistor': ['ctr_pct','ctr_at_mA','vce_sat_V','vceo_V','collector_max_mA','dark_current_nA','rise_time_us','fall_time_us',
+                            'switching_load_ohm','bandwidth_kHz','ctr_vs_current','ctr_vs_temperature'],                       # a pin COLLECTOR
+             'logic': ['supply_V','input_threshold_mA','quiescent_uA','output_low_V','output_max_mA','propagation_delay_on_ns',
+                       'propagation_delay_off_ns','switching_load_ohm','dvdt_immunity_V_ns']}                                  # a pin VCC
 
 
 def filename(mpn):
     return mpn.replace('/','_')+'.json'
+
+
+# Makers rate an inductor at 20, 30 or 50 % inductance drop and 20, 30 or 40 K rise: a record with the current also holds its criterion
+CRITERIA = {'isat_A':'isat_drop_pct','isat_rated_A':'isat_rated_drop_pct','irms_A':'irms_rise_K','irms_rated_A':'irms_rated_rise_K'}
+THOUSANDS = re.compile(r'_\d{4,}kHz')    # one frequency has one spelling in keys: kHz below 1 MHz, MHz from there
 
 
 def unit_ok(name):
@@ -143,6 +185,20 @@ def match_problem(pattern):
     return None
 
 
+GATE_DRIVE = re.compile(r'VGS\s*=?\s*\d|states no VGS|VGS not printed',re.I)
+# A required fact and the keys that hold the same thing in another form: a gap has to name what the record does hold.
+RELATED = {'theta_jc_K_W':('theta_jl_','theta_jf_','theta_js_','theta_jsp_'),'storage_time_ns':('t_off_ns',),'fall_time_ns':('t_off_ns',),
+           'vbe_on_V':('vbe_on_',),'cob_pF':('cob_',),'cib_pF':('cib_',),'qoss_nC':('qoss_',),'qrr_nC':('qrr_',)}
+
+
+def gap_problem(gap,held):
+    """Why a gap says less than the record knows, or None: it must name a related key the record holds."""
+    near = [k for k in held if k.startswith(RELATED.get(gap.get('key'),())) and k!=gap['key'] and 'model' not in k]
+    if near and not any(k in str(gap.get('reason')) for k in near):
+        return f"gap {gap['key']}: the record holds {near[0]}; name it in the reason"
+    return None
+
+
 def check(record,path=None):
     """Return a list of schema problems. Missing facts belong in record['gaps']."""
     bad = []
@@ -169,6 +225,8 @@ def check(record,path=None):
                  all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
                  f'params.{k}: MOSFET values are magnitudes; polarity carries the sign')
         for k,c in (record.get('curves') or {}).items():
+            need(not k.startswith('rds_on_vs_temperature') or not isinstance(c,dict) or GATE_DRIVE.search(str(c.get('cond'))),
+                 f'curves.{k}: cond must state VGS (and ID), or that the figure states no VGS')
             if isinstance(c,dict) and isinstance(c.get('points'),list):
                 for axis,name in enumerate((c.get('x'),c.get('y'))):
                     need(name not in ('vds_V','vgs_V','id_A','vsd_V','coss_pF','ciss_pF','crss_pF','gate_charge_nC')
@@ -221,6 +279,8 @@ def check(record,path=None):
     need(isinstance(sources,list) and sources,'at least one source')
     ids = set()
     for s in sources if isinstance(sources,list) else []:
+        need(not isinstance(s,dict) or s.get('sha256') not in marked_models(),
+             f"source {s.get('id') if isinstance(s,dict) else s}: a model file with a proprietary licence notice; link it in models, take no value from it")
         sid = s.get('id') if isinstance(s,dict) else None
         need(isinstance(sid,str) and sid and sid not in ids,'source id missing or repeated')
         ids.add(sid)
@@ -237,9 +297,14 @@ def check(record,path=None):
         need(isinstance(x.get('loc'),str) and x['loc'],f'{where}: loc (table, figure, page or equation)')
     params = record.get('params',{})
     need(isinstance(params,dict),'params must be an object')
+    if kind=='inductor' and not board and isinstance(params,dict):
+        for k,name in CRITERIA.items():
+            p = params.get(name)
+            need(k not in params or isinstance(p,dict) and number(p.get('typ')) and p['typ']>0,f'params.{name}: typ, the criterion {k} is rated at')
     for k,p in (params.items() if isinstance(params,dict) else []):
         w = 'params.'+k
         need(unit_ok(k),f'{w}: name must end in a unit token')
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(p,dict),f'{w}: object')
         if not isinstance(p,dict):
             continue
@@ -256,6 +321,7 @@ def check(record,path=None):
     need(isinstance(curves,dict),'curves must be an object')
     for k,c in (curves.items() if isinstance(curves,dict) else []):
         w = 'curves.'+k
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(c,dict),f'{w}: object')
         if not isinstance(c,dict):
             continue
@@ -272,6 +338,7 @@ def check(record,path=None):
         if c.get('method')=='digitized':
             need(isinstance(c.get('uncertainty'),str) and c['uncertainty'],f'{w}: digitized curves state uncertainty')
         cited(w,c)
+        need(kind!='capacitor' or not k.startswith('capacitance_vs_dc_bias') or c.get('y')=='capacitance_uF',f'{w}: y must be capacitance_uF')
     lm = record.get('loss_model')
     if lm is not None:
         need(isinstance(lm,dict) and isinstance(lm.get('expr'),str) and isinstance(lm.get('coefficients'),dict)
@@ -288,6 +355,10 @@ def check(record,path=None):
         need(isinstance(e,dict) and isinstance(e.get('expr'),str) and e['expr'],f'{w}: expr')
         if isinstance(e,dict):
             need(isinstance(e.get('check'),str) and e['check'],f'{w}: check (one worked example, with result)')
+            if k=='clock_setting' and record.get('class')=='controller':
+                need(e.get('set_by') in CLOCK_SETTERS,f'{w}: set_by, one of {", ".join(CLOCK_SETTERS)}')
+                need(e.get('set_by') in ('fixed','none') or 'clock_range_kHz' in record.get('params',{}) or 'clock_range_kHz' in gap_keys(record),
+                     f"{w}: a clock set by a {e.get('set_by')} needs clock_range_kHz, or a gap for it")
             cited(w,e)
     pkg = record.get('package')
     need(board and pkg is None or isinstance(pkg,dict) and isinstance(pkg.get('name'),str) and pkg['name'],'package.name')
@@ -300,6 +371,8 @@ def check(record,path=None):
                  all(isinstance(r,list) and len(r)==5 and isinstance(r[0],(int,str)) and
                      all(number(x) for x in r[1:]) and r[3]>0 and r[4]>0 for r in pkg['lands_mm']),
                  'package.lands_mm rows [pin, x, y, w, h]')
+            unnamed = [i for i in {str(r[0]) for r in pkg['lands_mm'] if isinstance(r,list) and r} if not _named(i,pkg.get('pins'))]
+            need(not unnamed,f"package.pins: no net for land {', '.join(sorted(unnamed))}")
             need(pkg.get('src') in ids and isinstance(pkg.get('loc'),str),'package: src and loc for lands')
         if 'pins' in pkg:
             need(isinstance(pkg['pins'],dict) and all(isinstance(v,str) for v in pkg['pins'].values()),
@@ -327,6 +400,10 @@ def check(record,path=None):
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
+    held = {**(params if isinstance(params,dict) else {}),**(curves if isinstance(curves,dict) else {})}
+    for g in gaps if isinstance(gaps,list) else []:
+        why = gap_problem(g,held) if isinstance(g,dict) and isinstance(g.get('key'),str) else None
+        need(why is None,why)
     doubts = record.get('ambiguities',[])
     need(isinstance(doubts,list) and doubts!=[] or 'ambiguities' not in record,'ambiguities: a list, absent when empty')
     for a in doubts if isinstance(doubts,list) else []:
@@ -376,11 +453,72 @@ def _published(p):
     return '/'.join(f'{n} {p[n]:g}' for n in ('min','typ','max') if n in p)
 
 
+# What sets a converter's clock (`set_by` of equations.clock_setting); 'none' is a part without a clock (hysteretic, or a frequency that
+# follows from the inductor and the load). Any but 'fixed' and 'none' means that the data sheet's clock_kHz holds for its
+# test circuit or default only, and that clock_range_kHz (or a gap) must say what a board may choose.
+CLOCK_SETTERS = ('fixed','resistor','capacitor','pin','register','none')
+
+
+def clock_setter(record):
+    """What the text of equations.clock_setting says sets the clock, or None when the text leaves it open."""
+    e = record.get('equations',{}).get('clock_setting',{}).get('expr','')
+    if re.match(r'no clock\b',e,re.I):
+        return 'none'
+    none = re.search(r'\bno (?:external )?(?:RT|frequency|clock|setting|resistor|pin|sync|adjust|oscillator|programming|f_?SW)|not (?:adjustable|settable|programmable)|\bfixed\b|t_?on = V_?OUT/',e,re.I)
+    rest = re.sub(r'\bno (?:external )?(?:\w+[/ -])?(?:RT|resistor)[\w/ -]*','',e,flags=re.I)
+    if re.search(r'\bR_?(?:T|RT|OSC|FREQ|FS|FSET|FADJ|FA|F|ON|TON|FSW|fSW|SET|CLK|RON|RC)(?:_k?ohm)?\b|\bRT\b|resistor',rest,re.I):
+        return None if none else 'resistor'
+    if re.search(r'\bC_?(?:T|OSC)\b|timing cap',rest,re.I):
+        return None if none else 'capacitor'
+    return 'fixed' if none else None
+
+
+@lru_cache(maxsize=1)
+def marked_models():
+    """SHA-256 of model files that carry a proprietary licence notice (tools/parts/modelterms.py finds them)."""
+    return frozenset(json.loads((ROOT.parent/'marked_models.json').read_text())['sha256'])
+
+
+MARKED = 'The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker.'
+_OF_MODEL = re.compile(r"\bmodel|\bspice\b|\.lib\b|\bBV [\d.]+ V, below|\*_model|Do not run the card",re.I)
+
+
+def without_marked(record):
+    """Take out what comes from a model file with a proprietary notice (marked_models): its params, curves and source, and the texts
+    that quote its numbers. The link in `models` stays. Returns the record."""
+    ids = {s['id'] for s in record.get('sources',[]) if s.get('sha256') in marked_models()}
+    if not ids:
+        return record
+    urls = {s['url'] for s in record['sources'] if s['id'] in ids}
+    record['sources'] = [s for s in record['sources'] if s['id'] not in ids]
+    gone = [k for part in ('params','curves') for k,v in record.get(part,{}).items() if v.get('src') in ids]
+    for part in ('params','curves'):
+        if part in record:
+            record[part] = {k:v for k,v in record[part].items() if v.get('src') not in ids}
+    for m in record.get('models',[]):
+        if m['url'] in urls:
+            m['note'] = MARKED
+    of_file = lambda text: bool(_OF_MODEL.search(text)) or any(k in text for k in gone)
+    for part,text in (('ambiguities',lambda a:a['says']),('notes',lambda n:n)):
+        if part in record:
+            record[part] = [x for x in record[part] if not of_file(text(x)) and not (part=='ambiguities' and x['kind']=='model')]
+            if not record[part]:
+                del record[part]
+    if 'summary' in record:
+        record['summary'] = re.sub(r",? *(?:and )?maker(?:'s)? SPICE model evaluated",'',record['summary'])
+    return record
+
+
 def annotate(record):
     """Write the `ambiguities` a record's own content shows: a model value outside the data sheet's range, and every note that
     reports a disagreement (a note of the record moves there; one on a param or curve is copied). Entries of the kinds
-    variant and condition, and any other written by hand, stay. Running it again changes nothing. Returns the record."""
+    variant and condition, and any other written by hand, stay. Also names
+    what sets a converter's clock where its text is plain. Running it again changes nothing. Returns the record."""
+    without_marked(record)
     params,curves = record.get('params',{}),record.get('curves',{})
+    clock = record.get('equations',{}).get('clock_setting')
+    if record.get('class')=='controller' and clock and 'set_by' not in clock and clock_setter(record):
+        clock['set_by'] = clock_setter(record)
     new = []
     for k,m in model_pairs(record):
         if differs(params[k],params[m]):
@@ -434,6 +572,21 @@ def missing(record):
     if record.get('class')=='regulator':
         need += ['equations.output_setting']*bool({'reference_V','set_current_uA'} & have)
         need += [at for k,at in (('dropout_mV','dropout_at_A'),('psrr_dB','psrr_at_Hz')) if k in record.get('params',{})]
+    if record.get('class')=='gate_driver':
+        need += [k for has,also in DRIVER_ALSO.items() if has in have for k in also]
+        need += ['delay_matching_ns']*(record.get('params',{}).get('channels_count',{}).get('typ',1)>1)
+    if record.get('class')=='load_switch':
+        need += ['vin_at_V']*('rds_on_mohm' in record.get('params',{}))
+        pins = record.get('package',{}).get('pins',{}).values()
+        need += [k for k,name in SWITCH_SETTINGS.items() if any(re.fullmatch(name,p) for p in pins)]
+    if record.get('class')=='reference':
+        pins = set(record.get('package',{}).get('pins',{}).values())
+        need += [] if 'reference_deviation_mV' in have else ['tempco_ppm_C']
+        need += REFERENCE_ALSO['shunt' if 'CATHODE' in pins else 'series']
+        need += REFERENCE_ALSO['adjustable']*('CATHODE' in pins and bool(pins & {'REF','FB'}))
+    if record.get('class')=='optocoupler':
+        pins = set(record.get('package',{}).get('pins',{}).values())
+        need += OPTO_ALSO['logic' if 'VCC' in pins else 'transistor']
     return [k for k in need if k not in have]
 
 
@@ -487,6 +640,28 @@ INDEX_COLUMNS = {
     'zener': [('VZ V','vz_V'),('at mA','vz_at_mA'),('ZZ Ω','zz_ohm'),('ZZK Ω','zzk_ohm'),('IR µA','ir_uA'),('TC mV/K','tempco_mV_K'),('C pF','cj_pF'),('PD W','pd_W')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
+INDEX_COLUMNS['gate_driver'] = [('ch','channels_count'),('VDD V','supply_V'),('UVLO V','uvlo_rising_V'),('source A','source_current_A'),('sink A','sink_current_A'),
+                                ('tPLH ns','propagation_delay_on_ns'),('tr ns','rise_time_ns'),('at nF','switching_load_nF'),('HS V','hs_max_V'),('isolation kV','isolation_kV')]
+INDEX_COLUMNS['load_switch'] = [('ch','channels_count'),('VIN V','vin_V'),('IOUT A','iout_max_A'),('Rds mΩ','rds_on_mohm'),('at V','vin_at_V'),('limit A','current_limit_A'),
+                                ('IQ µA','quiescent_uA'),('ISD µA','shutdown_uA'),('tr µs','rise_time_us'),('Rdis Ω','discharge_ohm'),('θJA K/W','theta_ja_K_W')]
+INDEX_COLUMNS['reference'] = [('VREF V','reference_V'),('tol %','tolerance_pct'),('TC ppm/K','tempco_ppm_C'),('dev mV','reference_deviation_mV'),('IK min mA','cathode_min_mA'),
+                              ('IK max mA','cathode_max_mA'),('Z Ω','dynamic_impedance_ohm'),('VK max V','cathode_max_V'),('VIN V','vin_V'),('IQ µA','quiescent_uA'),('IOUT mA','iout_max_mA')]
+INDEX_COLUMNS['optocoupler'] = [('CTR %','ctr_pct'),('at mA','ctr_at_mA'),('VCEO V','vceo_V'),('IF on mA','input_threshold_mA'),('VCC V','supply_V'),('fc kHz','bandwidth_kHz'),('Viso kV','isolation_kV')]
+
+
+def _named(land,pins):
+    """Does the pin map name the net of a land? Its id is a pin, or '1-3' for pins 1 to 3 that share one land and one net."""
+    if not isinstance(pins,dict) or land in pins:
+        return True
+    first,_,last = land.partition('-')
+    span = [pins.get(str(i)) for i in range(int(first),int(last)+1)] if first.isdigit() and last.isdigit() else []
+    return bool(span) and None not in span and len(set(span))==1
+
+
+def gap_keys(record):
+    """Names of the facts a record lists as not published."""
+    gaps = record.get('gaps',[])
+    return {g.get('key') for g in gaps if isinstance(g,dict)} if isinstance(gaps,list) else set(gaps)
 
 
 def topology(summary):
@@ -544,7 +719,7 @@ def index(recs):
         if not rows:
             continue
         cols = INDEX_COLUMNS[kind]
-        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor',protection='ESD and surge protector').get(kind,kind.capitalize())}s ({len(rows)})",'',
+        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor',protection='ESD and surge protector').get(kind,kind.capitalize().replace('_',' '))}s ({len(rows)})",'',
                 '| MPN | Maker | Package | '+('type | ' if kind=='controller' else '')+' | '.join(c for c,_ in cols)+
                 ' | JLC | req | models |',
                 '|'+'---|'*(len(cols)+6+(kind=='controller'))]

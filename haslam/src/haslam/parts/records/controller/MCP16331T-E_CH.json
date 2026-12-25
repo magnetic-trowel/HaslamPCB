@@ -1146,7 +1146,8 @@
    "expr": "f_SW = 500 kHz internally fixed (no RT pin, no sync input); pulse skipping at light load (Figure 2-21)",
    "src": "ds",
    "loc": "Section 4.1, 4.2.3; DC Characteristics fSW",
-   "check": "DC table 425/500/550 kHz; Figure 2-22 reads 501 kHz at 25 C, 471-504 kHz over -40 to 125 C"
+   "check": "DC table 425/500/550 kHz; Figure 2-22 reads 501 kHz at 25 C, 471-504 kHz over -40 to 125 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R_TOP = R_BOT*(V_OUT/V_FB - 1), V_FB = 0.8 V (R_TOP from VOUT to VFB, R_BOT from VFB to GND); R_BOT 10 kohm recommended",
@@ -1200,6 +1201,19 @@
   {
    "key": "model",
    "reason": "no vendor model checked: www.microchip.com and ww1.microchip.com returned HTTP 403 to this client on 2026-12-18; the data sheet names no model"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "current_limit_A",
+    "current_limit_vs_temperature_3v3",
+    "current_limit_vs_temperature_5v",
+    "current_limit_vs_temperature_12v"
+   ],
+   "says": "current_limit_A: the table gives 1.3 A typ; figure 2-11 reads 1.32 A at 25 C for 3.3 V out and up to 1.54 A for higher outputs.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

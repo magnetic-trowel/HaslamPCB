@@ -4176,7 +4176,8 @@
    "expr": "Fixed 1.5 MHz (1.2-1.8 MHz) PWM, no RT or SYNC pin; when PWM cannot regulate, the P-MOSFET stays on (low-dropout mode, 100 % duty)",
    "src": "ds",
    "loc": "p. 1 General Description; p. 6 EC fOSC, Max. Duty Cycle",
-   "check": "p. 8 curves read 1462 kHz at VIN 3.6 V and 25 C, 1352 kHz at -40 C, 1421 kHz at 125 C, inside 1200-1800 kHz"
+   "check": "p. 8 curves read 1462 kHz at VIN 3.6 V and 25 C, 1352 kHz at -40 C, 1421 kHz at 125 C, inside 1200-1800 kHz",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VREF*(1 + R1/R2), VREF 0.6 V, R1 upper (VOUT to FB), R2 = 300 kohm to 60 kohm (IR2 2-10 uA); feed-forward C1 across R1 with R1*C1 between 3e-6 and 6e-6 s",

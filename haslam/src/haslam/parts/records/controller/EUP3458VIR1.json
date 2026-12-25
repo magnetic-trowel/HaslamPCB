@@ -39,8 +39,8 @@
  "package": {
   "name": "SOT23-6 (D 2.90 x E1 1.60 mm, lead span E 2.60-3.00 mm, A 1.45 mm max, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.45
   ],
   "pins": {
@@ -52,7 +52,7 @@
    "6": "SW"
   },
   "src": "ds",
-  "loc": "body_mm = [E1, D, A max] from the p. 10 SOT23-6 table; pins from the p. 2 pin description. No recommended land pattern is published (lands_mm omitted)."
+  "loc": "body_mm = [D, E1, A max] from the p. 10 SOT23-6 table; pins from the p. 2 pin description. No recommended land pattern is published (lands_mm omitted)."
  },
  "params": {
   "vin_V": {
@@ -503,7 +503,8 @@
    "expr": "f_SW = 1.2 MHz fixed (1.0-1.4 MHz); 450 kHz when VFB = 0 V (short circuit); no RT pin",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4",
-   "check": "Minimum on-time 100 ns at 1.4 MHz gives D_min = 0.14, i.e. VOUT >= 4.2 V at VIN 30 V, and 1.2 V needs VIN <= 8.6 V (computed); Table 1 lists 1.2 V only from 5 V input. Max duty 90 % typ: 5 V out needs VIN >= 5.6 V plus drops."
+   "check": "Minimum on-time 100 ns at 1.4 MHz gives D_min = 0.14, i.e. VOUT >= 4.2 V at VIN 30 V, and 1.2 V needs VIN <= 8.6 V (computed); Table 1 lists 1.2 V only from 5 V input. Max duty 90 % typ: 5 V out needs VIN >= 5.6 V plus drops.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V*(R1 + R2)/R2; R2 = R1/(V_OUT/0.8 - 1) (printed as R2 = R1(VOUT/0.8 - 1), which is inverted); R1 from VOUT to FB (also sets loop bandwidth with the internal compensation), R2 from FB to GND",

@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRP7028A-3R3M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "3.3 µH ±20 % shielded carbonyl-powder molded lead-frame power inductor (SRP7028A), 7.3 × 6.6 × 3 mm, DCR 28/30 mΩ typ/max at 25 °C, Isat 12 A at 20 % drop, Irms 6 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "family": "Bourns SRP7028A, shielded carbonyl-powder molded lead-frame, power inductor",
+ "variants": [
+  "SRP7028A-3R3M (only orderable form)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srp7028a.pdf",
+   "revision": "SRP7028A Series data sheet, REV. 11/26 (PDF created 2026-11-12), 5 pages",
+   "retrieved": "2026-12-24",
+   "sha256": "64bc2dfa9faf2adec7f733efd1447dc2fd364ec4562af3f4da925ce954f9226f"
+  }
+ ],
+ "package": {
+  "name": "7028 (7.3 x 6.6 mm, SRP7028A)",
+  "body_mm": [
+   7.3,
+   6.6,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.725,
+    0,
+    2.95,
+    3.5
+   ],
+   [
+    2,
+    2.725,
+    0,
+    2.95,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 2 Product Dimensions (Lead Frame Terminal): 7.3 ±0.3 × 6.6 ±0.3 mm, height 2.8 ±0.2 mm, terminals 3.0 ±0.3 mm wide × 1.8 ±0.3 mm on the bottom; Recommended Layout: pads 3.5 mm wide, 8.4 mm overall, 2.5 mm gap, so 2.95 mm long each (centres 5.45 mm apart); body_mm holds the maximum height, length and width nominal"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, L column",
+   "cond": "100 kHz, 1 V, 0 A DC, 25 °C; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Tol. column",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "q_ratio": {
+   "min": 20.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Q column",
+   "cond": "minimum quality factor at 100 kHz / 1 V"
+  },
+  "dcr_mohm": {
+   "typ": 28.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, DCR Typ. and Max. column",
+   "cond": "25 °C"
+  },
+  "srf_MHz": {
+   "typ": 25.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, SRF Typ. column",
+   "cond": "typical"
+  },
+  "irms_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Irms column",
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); column not marked typ or max; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Irms column",
+   "cond": "column not marked typ or max, 40 °C rise; test board not stated"
+  },
+  "isat_A": {
+   "typ": 12.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Isat column",
+   "cond": "DC current at which inductance drops 20 % (General Specifications); 25 °C; column not marked typ or max"
+  },
+  "isat_20pct_A": {
+   "typ": 12.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Isat column",
+   "cond": "20 % inductance drop, 25 °C"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "voltage_max_V": {
+   "max": 50,
+   "cond": "rated voltage",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Rated Voltage"
+  },
+  "body_thickness_mm": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "height 2.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 2 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Irms column"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.2
+    ]
+   ],
+   "cond": "25 °C; drop relative to the zero-current inductance; column not marked typ or max Isat",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-3R3M, Isat column; General Specifications",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     3.407
+    ],
+    [
+     4.218,
+     3.223
+    ],
+    [
+     8.524,
+     2.995
+    ],
+    [
+     10.62,
+     2.864
+    ],
+    [
+     12.27,
+     2.748
+    ],
+    [
+     14.98,
+     2.524
+    ]
+   ],
+   "cond": "DC bias, typical curve; temperature of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRP7028A-3R3M, blue curve (left axis)",
+   "method": "digitized",
+   "uncertainty": "±0.048 µH and ±0.06 A: vector path, axis running evenly between the frame edges; the grid lines between are drawn up to 1.1% of the axis off, which is the accuracy taken",
+   "note": "Curve ends at 14.98 A, 2.524 µH (25.9% below its own 0 A value of 3.407 µH, which is +3.2% from nominal). 10 % below at 7.27 A. 20 % below at 12.6 A. At the table's Isat (12 A for 20 %) the curve is 18.7% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1841,
+     1.21
+    ],
+    [
+     0.9005,
+     2.4
+    ],
+    [
+     1.605,
+     4.74
+    ],
+    [
+     2.915,
+     11.3
+    ],
+    [
+     4.594,
+     23.1
+    ],
+    [
+     6.319,
+     38.5
+    ],
+    [
+     7.278,
+     48.3
+    ],
+    [
+     8.301,
+     59.7
+    ],
+    [
+     10.17,
+     82.3
+    ],
+    [
+     12.3,
+     108.0
+    ],
+    [
+     14.05,
+     130.0
+    ],
+    [
+     14.55,
+     137.0
+    ],
+    [
+     15.01,
+     145.0
+    ]
+   ],
+   "cond": "DC; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRP7028A-3R3M, red curve (right axis)",
+   "method": "digitized",
+   "uncertainty": "±1.9 °C and ±0.06 A: vector path, right axis taken evenly between the frame edges",
+   "note": "Curve ends at 15.01 A, 145 °C. The 0 A point is definitional. At the table's Irms (6 A for 40 °C) the curve shows 35.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet prints no core-loss, AC-resistance or impedance data; the bourns.com product pages refused the fetcher (HTTP 403, 2026-12-18), so no vendor model was retrieved."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the sheet; no vendor model was retrieved (bourns.com product pages refused the fetcher, HTTP 403, 2026-12-18)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The sheet prints one L against current curve per value, without a temperature."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current."
+  }
+ ],
+ "notes": [
+  "Isat: column not marked typ or max, 20 % inductance drop; Irms: column not marked typ or max, 40 °C rise. Electrical specifications at 25 °C.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark.",
+  "Rated voltage 50 V (General Specifications).",
+  "The plotted curves are smoothed typical curves (one to three Bezier pieces each): do not extrapolate past their ends."
+ ]
+}

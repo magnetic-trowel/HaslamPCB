@@ -89,7 +89,7 @@
    "method": "computed",
    "note": "printed as /0.01/ %/mA; times 10000*V"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "min": 0.15,
    "typ": 0.4,
    "cond": "VIN = VOUT + 1 V",
@@ -121,14 +121,14 @@
    "max": 47.0,
    "cond": "real minimum, with tolerance, temperature and bias",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics table"
+   "loc": "p. 6 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 3.0,
    "max": 300.0,
    "cond": "range for stability",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics table"
+   "loc": "p. 6 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -292,7 +292,7 @@
  "gaps": [
   {
    "key": "current_limit_A",
-   "reason": "the sheet gives only the current into a short, short_circuit_A"
+   "reason": "the sheet gives only the current into a short, current_short_A"
   },
   {
    "key": "dropout_vs_current",
@@ -301,6 +301,16 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "cout_esr_mohm"
+   ],
+   "says": "The capacitor table on p. 6 allows 3 to 300 mohm, the text on p. 11 allows 3 to 500 mohm.",
+   "used": "the narrower range of the table"
   }
  ]
 }

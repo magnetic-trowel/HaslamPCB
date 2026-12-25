@@ -15,14 +15,6 @@
    "revision": "ESD9X3.3ST5G/D, February 2024, Rev. 10",
    "retrieved": "2026-12-24",
    "sha256": "58447997d2e5b526093465542d9214bf705d424282ac32c69983d99e1e042755"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/esd9x12st5g.lib",
-   "revision": "onsemi PSpice library, .SUBCKT esd9x12st5g, May  6, 06",
-   "retrieved": "2026-12-24",
-   "sha256": "d7c6f4b46b684e6bd8ea007b4b9078557c2358196c1e2be823458fa9b33c29e9"
   }
  ],
  "package": {
@@ -174,55 +166,13 @@
    "method": "table",
    "src": "ds",
    "loc": "p. 2 electrical characteristics"
-  },
-  "vclamp_vs_ipp_model": {
-   "x": "ipp_A",
-   "y": "vclamp_V",
-   "points": [
-    [
-     0.001,
-     15.0
-    ],
-    [
-     0.01,
-     15.04
-    ],
-    [
-     0.1,
-     15.2
-    ],
-    [
-     0.5,
-     15.81
-    ],
-    [
-     1,
-     16.54
-    ],
-    [
-     2,
-     18.01
-    ],
-    [
-     5,
-     22.39
-    ],
-    [
-     5.9,
-     23.7
-    ]
-   ],
-   "cond": "cathode to anode, 25 C",
-   "method": "model",
-   "src": "model",
-   "loc": ".SUBCKT esd9x12st5g"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/esd9x12st5g.lib",
-   "note": ".SUBCKT esd9x12st5g (one line: node 7 anode, node 1 cathode); clamping voltage evaluated in vclamp_vs_ipp_model; get the file from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -238,8 +188,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "notes": [
-  "The maker's model clamps at 23.7 V at 5.9 A, the sheet gives 23.7 V at most (8/20 us pulse). The model has no heating."
  ]
 }

@@ -5,7 +5,7 @@
  "class": "mosfet",
  "polarity": "N",
  "status": "research record",
- "summary": "40 V N-channel MOSFET in SO-8; 10 / 12.5 mohm typ/max at VGS 4.5 V, Qg 13.6 nC at 4.5 V, VGS max 20 V, 13.5 A continuous.",
+ "summary": "40 V N-channel MOSFET in SO-8; 10 / 12.5 mohm typ/max at VGS 4.5 V, Qg 13.6 nC at 4.5 V, VGS max 20 V, 10 A continuous.",
  "family": "AO4484 (AOS trench MOSFETs)",
  "sources": [
   {
@@ -117,15 +117,39 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "id_A": {
+  "id_10s_A": {
    "max": 13.5,
-   "cond": "continuous, TA 25 C, RthJA for t <= 10 s",
+   "cond": "TA 25 C, t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "id_70C_10s_A": {
+   "max": 10.8,
+   "cond": "TA 70 C, t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pd_10s_W": {
+   "max": 3.1,
+   "cond": "TA 25 C, t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "pd_70C_10s_W": {
+   "max": 2.0,
+   "cond": "TA 70 C, t <= 10 s",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "id_A": {
+   "max": 10.0,
+   "cond": "continuous, TA 25 C, steady state",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
   "id_70C_A": {
-   "max": 10.8,
-   "cond": "continuous, TA 70 C",
+   "max": 8.0,
+   "cond": "continuous, TA 70 C, steady state",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -136,14 +160,26 @@
    "loc": "p. 1 Absolute Maximum Ratings"
   },
   "pd_W": {
-   "max": 3.1,
-   "cond": "TA 25 C, RthJA for t <= 10 s",
+   "max": 1.7,
+   "cond": "TA 25 C, steady state",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
   "pd_70C_W": {
-   "max": 2.0,
-   "cond": "TA 70 C",
+   "max": 1.1,
+   "cond": "TA 70 C, steady state",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "iar_A": {
+   "max": 23.0,
+   "cond": "repetitive, L 0.3 mH, TJ 25 C before the pulse",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
+  "ear_J": {
+   "max": 0.079,
+   "cond": "repetitive, L 0.3 mH, TJ 25 C before the pulse",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -370,6 +406,33 @@
     ],
     [
      50.01,
+     1.113
+    ],
+    [
+     75.0,
+     1.235
+    ],
+    [
+     150.0,
+     1.638
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 8 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     50.01,
      1.127
     ],
     [
@@ -385,34 +448,7 @@
      1.714
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     25.0,
-     1.0
-    ],
-    [
-     50.01,
-     1.113
-    ],
-    [
-     75.0,
-     1.235
-    ],
-    [
-     150.0,
-     1.638
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 10 V, ID 10 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -625,6 +661,10 @@
     [
      14.24,
      153.8
+    ],
+    [
+     19.0,
+     135.9
     ],
     [
      28.0,

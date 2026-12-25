@@ -147,14 +147,14 @@
    "type": "valley (rectifier)"
   },
   "en_high_V": {
-   "min": 1.2,
-   "cond": "VIN above 1.5 V; 0.8 x VIN below",
+   "max": 1.2,
+   "cond": "threshold, at most; VIN above 1.5 V; 0.8 x VIN below",
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
   "en_low_V": {
-   "max": 0.4,
-   "cond": "VIN above 1.5 V; 0.2 x VIN below",
+   "min": 0.4,
+   "cond": "threshold, at least; VIN above 1.5 V; 0.2 x VIN below",
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
@@ -235,7 +235,8 @@
    "expr": "No clock: hysteretic current control. The inductor current swings by the ripple set inside (0.35 A at 5 V out, 0.3 A at 3.3 V, 0.25 A at 1.8 V), so f = V_IN*(1 - V_IN/V_OUT)/(L*dI)",
    "src": "ds",
    "loc": "p. 5 inductor current ripple",
-   "check": "V_IN 3.7 V, V_OUT 5 V, L 2.2 uH, 0.35 A: 1.25 MHz (computed)"
+   "check": "V_IN 3.7 V, V_OUT 5 V, L 2.2 uH, 0.35 A: 1.25 MHz (computed)",
+   "set_by": "none"
   },
   "output_setting": {
    "expr": "TPS61099: V_OUT = 1.0 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",

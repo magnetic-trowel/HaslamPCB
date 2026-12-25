@@ -311,18 +311,18 @@
    "method": "computed"
   },
   "esl_nH": {
-   "typ": 0.651,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 0 V, 25 C, K-SIM model (component only; K-SIM adds trace R and L only when entered, here 0)",
+   "typ": 0.715,
    "src": "ksim_rlc_dc0V",
-   "loc": "computed with numpy from the K-SIM RLC Cerm element values at 10 MHz",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 4 curve points from 2.4 to 3.63 MHz (0.708 to 0.721 nH), C = 9.13 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 1.97 MHz against the SRF of 1.96 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
    "typ": 0.68,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C",
    "src": "ksim_rlc_dc0V",
-   "loc": "computed with numpy from the K-SIM RLC Cerm element values at 100 MHz",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (K-SIM trace R and L inputs 0): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 9.13 uF"
   },
   "srf_model_MHz": {
    "typ": 1.96,
@@ -366,14 +366,14 @@
    "loc": "K-SIM ESR curve, log-log interpolation between its points",
    "method": "vendor-data"
   },
-  "esr_1000kHz_mohm": {
+  "esr_1MHz_mohm": {
    "typ": 8.823,
    "cond": "1000 kHz, 0 V, 25 C",
    "src": "ksim_z_dc0V",
    "loc": "K-SIM ESR curve, log-log interpolation between its points",
    "method": "vendor-data"
   },
-  "esr_2000kHz_mohm": {
+  "esr_2MHz_mohm": {
    "typ": 8.984,
    "cond": "2000 kHz, 0 V, 25 C",
    "src": "ksim_z_dc0V",
@@ -613,149 +613,150 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
+   "y": "capacitance_uF",
    "points": [
     [
      0.0,
-     0.0
+     9.935
     ],
     [
      0.75,
-     -0.4883
+     9.8865
     ],
     [
      1.5,
-     -1.953
+     9.741
     ],
     [
      2.25,
-     -4.394
+     9.4985
     ],
     [
      3.0,
-     -7.812
+     9.1589
     ],
     [
      3.75,
-     -12.21
+     8.7219
     ],
     [
      4.5,
-     -17.58
+     8.1884
     ],
     [
      5.25,
-     -26.86
+     7.2665
     ],
     [
      6.0,
-     -36.0
+     6.3584
     ],
     [
      6.75,
-     -43.11
+     5.652
     ],
     [
      7.5,
-     -48.8
+     5.0867
     ],
     [
      8.25,
-     -53.45
+     4.6247
     ],
     [
      9.0,
-     -57.33
+     4.2393
     ],
     [
      9.75,
-     -60.62
+     3.9124
     ],
     [
      10.5,
-     -63.43
+     3.6332
     ],
     [
      11.25,
-     -65.87
+     3.3908
     ],
     [
      12.0,
-     -68.0
+     3.1792
     ],
     [
      12.75,
-     -69.88
+     2.9924
     ],
     [
      13.5,
-     -71.56
+     2.8255
     ],
     [
      14.25,
-     -73.05
+     2.6775
     ],
     [
      15.0,
-     -74.4
+     2.5434
     ],
     [
      15.75,
-     -75.62
+     2.4222
     ],
     [
      16.5,
-     -76.73
+     2.3119
     ],
     [
      17.25,
-     -77.74
+     2.2115
     ],
     [
      18.0,
-     -78.67
+     2.1191
     ],
     [
      18.75,
-     -79.52
+     2.0347
     ],
     [
      19.5,
-     -80.31
+     1.9562
     ],
     [
      20.25,
-     -81.04
+     1.8837
     ],
     [
      21.0,
-     -81.71
+     1.8171
     ],
     [
      21.75,
-     -82.34
+     1.7545
     ],
     [
      22.5,
-     -82.93
+     1.6959
     ],
     [
      23.25,
-     -83.48
+     1.6413
     ],
     [
      24.0,
-     -84.0
+     1.5896
     ],
     [
      24.75,
-     -84.48
+     1.5419
     ]
    ],
    "cond": "25 C; change relative to the 0 V value; K-SIM gives no AC level or frequency for this chart",
    "src": "ksim_vbias",
    "loc": "K-SIM Vbias chart, every 3rd point",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_bias_0V_uF = 9.935 uF at 0 V."
   },
   "capacitance_vs_temperature": {
    "x": "temperature_C",

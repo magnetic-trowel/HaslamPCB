@@ -1,0 +1,374 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRN5040TA-101K",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "100 µH ±10 % semi-shielded ferrite drum power inductor (SRN5040TA), 4.95 × 4.95 × 4 mm, DCR 560 mΩ ±20 % at 25 °C, Isat 0.75 A at 30 % drop, Irms 0.72 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "family": "Bourns SRN5040TA, semi-shielded ferrite drum, power inductor",
+ "variants": [
+  "SRN5040TA-101K (only orderable form)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srn5040ta.pdf",
+   "revision": "SRN5040TA Series data sheet, REV. 06/24, 5 pages",
+   "retrieved": "2026-12-24",
+   "sha256": "cac61fedd09c62c749f69df447921e9419e26cb3daf446d559d570604f54b3e3"
+  }
+ ],
+ "package": {
+  "name": "5040 (4.95 x 4.95 mm, SRN5040TA)",
+  "body_mm": [
+   4.95,
+   4.95,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.5,
+    4.2
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.5,
+    4.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: 4.95 ±0.2 × 4.95 ±0.2 mm, height 3.9 ±0.2 mm for R60M to 100M and 3.8 ±0.2 mm for 150M to 101K (body_mm: length and width nominal, height maximum); Recommended Layout: two 1.5 × 4.2 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, L column",
+   "cond": "100 kHz, 1 V, 0 A DC, 25 °C; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Tol. column",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "q_ratio": {
+   "min": 15.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Q column",
+   "cond": "minimum quality factor at 100 kHz / 1 V"
+  },
+  "dcr_mohm": {
+   "min": 448.0,
+   "typ": 560.0,
+   "max": 672.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, DCR column",
+   "cond": "25 °C; table value is nominal with ±20 % tolerance (column header \"DCR ±20 %\"); min and max computed from that tolerance",
+   "method": "computed"
+  },
+  "srf_MHz": {
+   "typ": 7.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, SRF Typ. column",
+   "cond": "typical"
+  },
+  "irms_A": {
+   "typ": 0.72,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Irms column",
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); typical; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.72,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Irms column",
+   "cond": "typical, 40 °C rise; test board not stated"
+  },
+  "isat_A": {
+   "typ": 0.75,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Isat column",
+   "cond": "DC current at which inductance drops 30 % (General Specifications); 25 °C; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 0.75,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Isat column",
+   "cond": "30 % inductance drop, 25 °C"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 3.6,
+   "typ": 3.8,
+   "max": 4.0,
+   "cond": "height 3.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Irms column"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.75,
+     0.3
+    ]
+   ],
+   "cond": "25 °C; drop relative to the zero-current inductance; typical Isat",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-101K, Isat column; General Specifications",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     100.9
+    ],
+    [
+     0.01334,
+     99.85
+    ],
+    [
+     0.1733,
+     98.3
+    ],
+    [
+     0.3154,
+     96.46
+    ],
+    [
+     0.4396,
+     94.28
+    ],
+    [
+     0.5458,
+     91.83
+    ],
+    [
+     0.634,
+     89.32
+    ],
+    [
+     0.7219,
+     86.35
+    ],
+    [
+     0.8445,
+     81.45
+    ],
+    [
+     0.9837,
+     74.88
+    ],
+    [
+     0.9977,
+     75.17
+    ]
+   ],
+   "cond": "DC bias, typical curve; temperature of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRN5040TA-101K, blue curve (left axis)",
+   "method": "digitized",
+   "uncertainty": "±0.72 µH and ±0.0043 A: vector path, axis running evenly between the frame edges; the grid lines between are drawn up to 0.5% of the axis off, which is the accuracy taken",
+   "note": "Curve ends at 0.9977 A, 75.17 µH (25.5% below its own 0 A value of 100.9 µH, which is +0.9% from nominal). 10 % below at 0.582 A. 20 % below at 0.86 A. At the table's Isat (0.75 A for 30 %) the curve is 15.5% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.08396,
+     0.316
+    ],
+    [
+     0.1544,
+     0.862
+    ],
+    [
+     0.2416,
+     1.95
+    ],
+    [
+     0.3104,
+     3.18
+    ],
+    [
+     0.3946,
+     5.2
+    ],
+    [
+     0.4598,
+     7.22
+    ],
+    [
+     0.5229,
+     9.58
+    ],
+    [
+     0.5832,
+     12.3
+    ],
+    [
+     0.6407,
+     15.3
+    ],
+    [
+     0.695,
+     18.7
+    ],
+    [
+     0.7462,
+     22.3
+    ],
+    [
+     0.7942,
+     26.1
+    ],
+    [
+     0.8393,
+     30.1
+    ],
+    [
+     0.8917,
+     35.3
+    ],
+    [
+     0.9401,
+     40.8
+    ],
+    [
+     0.9936,
+     47.5
+    ],
+    [
+     1.004,
+     48.2
+    ]
+   ],
+   "cond": "DC; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRN5040TA-101K, red curve (right axis)",
+   "method": "digitized",
+   "uncertainty": "±0.68 °C and ±0.0043 A: vector path, right axis taken evenly between the frame edges",
+   "note": "Curve ends at 1.004 A, 48.2 °C. The 0 A point is definitional. At the table's Irms (0.72 A for 40 °C) the curve shows 20.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet prints no core-loss, AC-resistance or impedance data; the bourns.com product pages refused the fetcher (HTTP 403, 2026-12-18), so no vendor model was retrieved."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the sheet; no vendor model was retrieved (bourns.com product pages refused the fetcher, HTTP 403, 2026-12-18)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The sheet prints one L against current curve per value, without a temperature."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the sheet."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's Irms (0.72 A, defined at 40 °C rise) the plotted temperature rise is 20.4 °C; the sheet states no test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's Isat (0.75 A, defined at 30 % drop) the plotted curve is only 15.5% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat: typical, 30 % inductance drop; Irms: typical, 40 °C rise. Electrical specifications at 25 °C.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark.",
+  "The plotted curves are smoothed typical curves (one to three Bezier pieces each): do not extrapolate past their ends."
+ ]
+}

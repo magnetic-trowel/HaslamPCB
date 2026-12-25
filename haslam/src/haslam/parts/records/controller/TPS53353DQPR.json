@@ -154,6 +154,13 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "clock_range_kHz": {
+   "min": 250.0,
+   "max": 970.0,
+   "cond": "the settings of RF, typical values",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
   "trip_current_uA": {
    "min": 9.4,
    "typ": 10.0,
@@ -241,6 +248,7 @@
  },
  "equations": {
   "clock_setting": {
+   "set_by": "resistor",
    "expr": "RF to GND: 0 ohm 250 kHz, 187 kohm 300 kHz, 619 kohm 400 kHz; open 500 kHz; RF to VREG: 866 kohm 650 kHz, 309 kohm 750 kHz, 124 kohm 850 kHz, 0 ohm 970 kHz (typical)",
    "src": "ds",
    "loc": "p. 6 switching frequency",

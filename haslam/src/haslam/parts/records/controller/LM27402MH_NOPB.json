@@ -50,8 +50,8 @@
  "package": {
   "name": "PWP0016A (HTSSOP-16 PowerPAD, 1.2 mm max)",
   "body_mm": [
-   4.4,
    5.0,
+   4.4,
    1.2
   ],
   "pins": {
@@ -195,7 +195,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "body_mm = [x, y, height] (body 4.3-4.5 x 4.9-5.1, lead span 6.2-6.6, thermal pad 2.7-3.3 x 2.7-3.3; outline p. 51, 4214868/A 02/2017). Lands from PWP0016A Example Board Layout p. 52: 16X (1.5) x (0.45), 14X 0.65 pitch, rows (5.8) apart; pad 17 = solder-mask-defined (3.3) x (3.3) opening on (3.4) x (5) metal (note 9). Pins from 5 Pin Configuration."
+  "loc": "body_mm = [length, width, height] (body 4.3-4.5 x 4.9-5.1, lead span 6.2-6.6, thermal pad 2.7-3.3 x 2.7-3.3; outline p. 51, 4214868/A 02/2017). Lands from PWP0016A Example Board Layout p. 52: 16X (1.5) x (0.45), 14X 0.65 pitch, rows (5.8) apart; pad 17 = solder-mask-defined (3.3) x (3.3) opening on (3.4) x (5) metal (note 9). Pins from 5 Pin Configuration."
  },
  "params": {
   "vin_V": {
@@ -1144,7 +1144,8 @@
    "expr": "R_FADJ_kohm = 100/(f_SW_kHz/100 - 1) - 5; inverse f_SW_kHz = 100*(1 + 100/(R_FADJ_kohm + 5)); RFADJ from FADJ to GND; SYNC may only raise the frequency (by at most 400 kHz)",
    "src": "ds",
    "loc": "8.1.8 Equation 11",
-   "check": "500 kHz: R_FADJ = 20.0 kohm, matching the EC 20 kohm row (500 kHz typ); 300 kHz: 45.0 kohm (design example uses 45.3 kohm); inverse at 4.12 kohm: 1196 kHz vs EC typ 1150; at 95.3 kohm: 200 kHz vs EC typ 214"
+   "check": "500 kHz: R_FADJ = 20.0 kohm, matching the EC 20 kohm row (500 kHz typ); 300 kHz: 45.0 kohm (design example uses 45.3 kohm); inverse at 4.12 kohm: 1196 kHz vs EC typ 1150; at 95.3 kohm: 200 kHz vs EC typ 214",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT_V = 0.6*(R_FB1 + R_FB2)/R_FB2 (R_FB1 VOUT to FB, about 20 kohm suggested)",

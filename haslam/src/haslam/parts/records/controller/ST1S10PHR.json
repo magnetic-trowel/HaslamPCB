@@ -762,7 +762,8 @@
    "expr": "f_SW = 900 kHz with SYNC tied to GND (no resistor setting); or f_SW = f_SYNC for an external clock 400-1200 kHz on SYNC (pulse width >= 250 ns, VIL <= 0.4 V, VIH >= 1.6 V)",
    "src": "ds",
    "loc": "Section 5.8.1; Table 6 PWM fs, FSYNC",
-   "check": "SYNC = GND: Table 6 0.7/0.9/1.1 MHz at 25 C; Figure 10 reads 883 kHz at 25 C and 816-942 kHz over -25 to 125 C (VFB = 0 V)"
+   "check": "SYNC = GND: Table 6 0.7/0.9/1.1 MHz at 25 C; Figure 10 reads 883 kHz at 25 C and 816-942 kHz over -25 to 125 C (VFB = 0 V)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(V_OUT - V_FB)/V_FB, V_FB = 0.8 V; R2 about 20 kohm suggested; D = (V_OUT + V_F)/(V_IN - V_SW) < 0.85 (V_F, V_SW: drops across NMOS and PMOS)",

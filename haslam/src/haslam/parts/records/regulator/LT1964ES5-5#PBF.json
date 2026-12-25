@@ -45,9 +45,15 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "typ": 0.35,
-   "cond": "VIN -6 V, output at ground; 220 mA min at 1.5 V across it",
+   "cond": "VIN -6 V, output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "cond": "output 0.1 V low, 1.5 V across the regulator",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
   },
@@ -69,13 +75,13 @@
    "min": 1.0,
    "cond": "",
    "src": "ds",
-   "loc": "p. 12 electrical characteristics table"
+   "loc": "p. 12 output capacitor"
   },
   "cout_esr_mohm": {
    "max": 3000.0,
    "cond": "at the 1 uF minimum",
    "src": "ds",
-   "loc": "p. 12 electrical characteristics table"
+   "loc": "p. 12 output capacitor"
   },
   "vin_V": {
    "min": 6.0,

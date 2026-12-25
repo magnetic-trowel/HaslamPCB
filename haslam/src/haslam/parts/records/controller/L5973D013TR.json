@@ -546,7 +546,8 @@
    "expr": "f_SW = 250 kHz internally fixed (no setting); SYNC pin synchronizes devices (master output 2.75-3 V pulses, slave thresholds 2.5 V / 0.74 V)",
    "src": "ds",
    "loc": "Features; Table 4 fs and sync function",
-   "check": "Table 4: 225/250/275 kHz at 25 C, 212/250/280 kHz over TJ; Figure 6 reads 250.3 kHz at 25 C and 233 kHz at 125 C"
+   "check": "Table 4: 225/250/275 kHz at 25 C, 212/250/280 kHz over TJ; Figure 6 reads 250.3 kHz at 25 C and 233 kHz at 125 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB = 1.235 V (R1 from OUT to FB, R2 from FB to GND); below 1.235 V (Figure 19): V_OUT = V_FB - (V_REF - V_FB)*R2/R1, minimum 0.6 V, with a load resistor when no load is present",

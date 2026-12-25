@@ -15,14 +15,6 @@
    "revision": "SMF05C/D, February 2012, Rev. 4",
    "retrieved": "2026-12-23",
    "sha256": "ac5bab09e1958a1d72e22ac33bf79cc47f801e4d1d73c4e63b307bba9f0bb941"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/smf05ct1g.lib",
-   "revision": "onsemi PSpice library, .SUBCKT smf05ct1g, May 11, 09",
-   "retrieved": "2026-12-24",
-   "sha256": "396f9cda964c3ea5622fd6b49590bd5684fe20c2928f251569ef07c6300e610b"
   }
  ],
  "package": {
@@ -332,55 +324,13 @@
    "src": "ds",
    "loc": "p. 3 figure",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
-  },
-  "vclamp_vs_ipp_model": {
-   "x": "ipp_A",
-   "y": "vclamp_V",
-   "points": [
-    [
-     0.001,
-     6.7
-    ],
-    [
-     0.01,
-     6.734
-    ],
-    [
-     0.1,
-     6.799
-    ],
-    [
-     0.5,
-     6.979
-    ],
-    [
-     1,
-     7.187
-    ],
-    [
-     2,
-     7.594
-    ],
-    [
-     5,
-     8.799
-    ],
-    [
-     8.0,
-     9.999
-    ]
-   ],
-   "cond": "cathode to anode, 25 C",
-   "method": "model",
-   "src": "model",
-   "loc": ".SUBCKT smf05ct1g"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/smf05ct1g.lib",
-   "note": ".SUBCKT smf05ct1g (one line: node 7 anode, node 1 cathode); clamping voltage evaluated in vclamp_vs_ipp_model; get the file from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -392,8 +342,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "notes": [
-  "The maker's model clamps at 10 V at 8 A, the sheet gives 12.5 V at most (8/20 us pulse). The model has no heating."
  ]
 }

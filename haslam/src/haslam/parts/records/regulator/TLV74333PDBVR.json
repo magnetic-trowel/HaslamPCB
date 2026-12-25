@@ -126,11 +126,18 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
+  "current_limit_A": {
+   "min": 0.36,
+   "max": 0.7,
+   "cond": "output current limit; folds back as the output falls",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
   "cout_min_uF": {
    "typ": 1.0,
-   "cond": "the value the table is specified with",
+   "cond": "the value of the table and of the feature list; the sheet states no lower limit",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics table"
+   "loc": "p. 6 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -143,6 +150,12 @@
    "cond": "disabled",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.17,
+   "cond": "output shorted, 3.3 V part",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
   },
   "psrr_dB": {
    "typ": 68.0,
@@ -434,12 +447,8 @@
  },
  "gaps": [
   {
-   "key": "current_limit_A",
-   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
-  },
-  {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it calls the part stable with a 1 uF ceramic capacitor (p. 1)"
   },
   {
    "key": "stock",

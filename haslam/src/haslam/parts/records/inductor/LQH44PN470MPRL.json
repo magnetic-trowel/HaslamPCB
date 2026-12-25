@@ -119,7 +119,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 7 land drawing: gap 1.5 mm, 4.4 mm overall, 3.3 mm across (each land is a trapezoid, 3.3 mm at one edge and 2.7 mm at the other; the rectangle here is its bounding box); body from the list, height is the maximum"
+  "loc": "p. 7 land drawing: gap 1.5 mm, 4.4 mm overall, 3.3 mm across (each land is a trapezoid, 3.3 mm at the inner edge and 2.7 mm at the outer edge; the rectangle here is its bounding box); body from the list, height is the maximum"
  },
  "params": {
   "inductance_uH": {
@@ -234,6 +234,18 @@
    "src": "ss_acrf",
    "loc": "ACR-f curve, log interpolation at 0.5 MHz",
    "method": "vendor-data"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH44PN470MPRL; list column rated_current_sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH44PN470MPRL; list column rated_current_temp"
   }
  },
  "curves": {

@@ -119,7 +119,7 @@
   },
   "id_A": {
    "max": 6.2,
-   "cond": "continuous, TA 25 C, RthJA for t <= 10 s",
+   "cond": "continuous, TA 25 C",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -137,7 +137,7 @@
   },
   "pd_W": {
    "max": 3.1,
-   "cond": "TA 25 C, RthJA for t <= 10 s",
+   "cond": "TA 25 C",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -368,37 +368,6 @@
     ],
     [
      99.98,
-     1.472
-    ],
-    [
-     111.9,
-     1.554
-    ],
-    [
-     125.0,
-     1.652
-    ],
-    [
-     150.0,
-     1.824
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     24.99,
-     1.0
-    ],
-    [
-     99.98,
      1.438
     ],
     [
@@ -414,7 +383,38 @@
      1.755
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 5 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.99,
+     1.0
+    ],
+    [
+     99.98,
+     1.472
+    ],
+    [
+     111.9,
+     1.554
+    ],
+    [
+     125.0,
+     1.652
+    ],
+    [
+     150.0,
+     1.824
+    ]
+   ],
+   "cond": "VGS 10 V, ID 6.2 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -623,6 +623,10 @@
     [
      24.62,
      132.6
+    ],
+    [
+     40.99,
+     109.1
     ],
     [
      59.99,

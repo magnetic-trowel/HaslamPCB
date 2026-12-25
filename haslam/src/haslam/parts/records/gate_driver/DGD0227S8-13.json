@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DGD0227S8-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "DGD0227S8-13: dual 4 A non-inverting low-side gate driver, 4.5 to 18 V, no undervoltage lockout stated, SOIC-8 (SO-8 Type TH).",
+ "family": "Diodes DGD0227, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "DGD0227S8-13",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/DGD0227.pdf",
+   "revision": "DS40227 Rev. 2 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "c9958c8058158f9a6214ea9501575098f02948c7bc5a4b62953d848d7ddce72f"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (SO-8 Type TH)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "INA",
+   "3": "COM",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "VCC",
+   "7": "OUTA",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 9 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs OUTA and OUTB, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.5,
+   "cond": "10 mA, VCC 14 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "cond": "10 mA, VCC 14 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "1 nF, VCC 14 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "max": 50.0,
+   "cond": "1 nF, VCC 14 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 14.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "VCC, input at 0 V or high",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SO-8, two-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum among the ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "The same table prints drops of 30 mV and 16 mV typ at 10 mA, twice what the output resistances give; the resistances are recorded."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet calls the delays well matched and gives no value."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

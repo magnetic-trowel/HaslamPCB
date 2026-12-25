@@ -6712,7 +6712,8 @@
    "expr": "R_RT(kohm) = 10^4 / F_SW(kHz) (Eq. 3)",
    "src": "ds",
    "loc": "8.3.6.1 Equation 3",
-   "check": "F_SW 400 kHz: 25 kohm (EC FSW2 at 25 kohm 380/400/420 kHz); 250 kHz: 40 kohm (Figure 9-5 uses 40.2 k)"
+   "check": "F_SW 400 kHz: 25 kohm (EC FSW2 at 25 kohm 380/400/420 kHz); 250 kHz: 40 kohm (Figure 9-5 uses 40.2 k)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V x (1 + R_FB1/R_FB2), R_FB1 from VOUT to FB, R_FB2 from FB to AGND (divider relation; no numbered equation in SNVSBV0A)",
@@ -6762,8 +6763,8 @@
  "package": {
   "name": "RGY0020B / RGY0020G (VQFN-20, 3.5 x 4.5 mm, 0.5 mm pitch, 1 mm max, wettable flanks)",
   "body_mm": [
-   3.5,
    4.5,
+   3.5,
    1.0
   ],
   "pins": {

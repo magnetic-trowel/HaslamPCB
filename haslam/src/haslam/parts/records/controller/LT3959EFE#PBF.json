@@ -1218,7 +1218,8 @@
    "expr": "Table 2 lookup: 100 kHz 86.6k, 200 kHz 41.2k, 300 kHz 27.4k, 400 kHz 21.0k, 500 kHz 16.5k, 600 kHz 13.7k, 700 kHz 11.5k, 800 kHz 9.76k, 900 kHz 8.45k, 1000 kHz 6.81k; interpolate log(RT) vs log(f). Derived fit (not in the data sheet): RT_kohm = 12070*f_kHz^-1.067, within +/-4.4 % of Table 2 for 100-900 kHz and +11.6 % at 1000 kHz",
    "src": "ds",
    "loc": "p. 10 Table 2 Timing Resistor (RT) Value; fit computed here",
-   "check": "Electrical Characteristics: RT = 27.4k gives 250/300/340 kHz (Table 2: 300 kHz); the fit gives 27.4k*1.0017 = 27.45k at 300 kHz. Fig. G05 reads 13.9k at 600 kHz vs Table 2 13.7k."
+   "check": "Electrical Characteristics: RT = 27.4k gives 250/300/340 kHz (Table 2: 300 kHz); the fit gives 27.4k*1.0017 = 27.45k at 300 kHz. Fig. G05 reads 13.9k at 600 kHz vs Table 2 13.7k.",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "VOUT_V = 1.6*(1 + R2_ohm/R1_ohm) (R1 FBX-SGND <= 121k); inverting: VOUT = -0.8*(1 + R2/R1)",
@@ -1280,6 +1281,17 @@
   {
    "key": "current_sense_resistance_mohm",
    "reason": "RSENSE value not published; only VSENSE(MAX) = 45 mV typ."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "off_time_min_ns",
+    "off_time_min_vs_temperature"
+   ],
+   "says": "off_time_min_ns: the table gives 150 ns typ, 200 max at 25 C; the figure reads 170 ns at 25 C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

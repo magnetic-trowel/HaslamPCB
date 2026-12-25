@@ -40,8 +40,8 @@
  "package": {
   "name": "XAL1010",
   "body_mm": [
-   10.0,
    11.3,
+   10.0,
    10.0
   ],
   "pins": {
@@ -65,7 +65,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 804-4 (p. 4) mechanical drawing and Recommended Land Pattern (2.38 × 9.0 mm pads, 6.65 mm centre to centre, dimension drawn between pad centre lines); body 10.0 ±0.50 mm along the terminal axis × 11.3 ±0.50 mm, height 10.0 mm max"
+  "loc": "Doc 804-4 (p. 4) mechanical drawing and Recommended Land Pattern (2.38 × 9.0 mm pads, 6.65 mm centre to centre, dimension drawn between pad centre lines); body 10.0 ±0.50 mm along the terminal axis × 11.3 ±0.50 mm, height 10.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -219,6 +219,18 @@
    "src": "spice",
    "loc": "Document 267-2 row XAL1010-472: R1 11 ohm, R2 5.20E-03 ohm, C 16 pF, k1 1.00E-06, k2 0.531, k3 4.7, k4 8.88E-02, k5 1.00E-06; model range 0.1-45 MHz; evaluated with numpy",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 804-1 (p. 1) electrical table, row XAL1010-472ME_, Irms 40°C rise column; note 6"
   }
  },
  "curves": {

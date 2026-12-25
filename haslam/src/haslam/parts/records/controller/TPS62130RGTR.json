@@ -1376,7 +1376,8 @@
    "expr": "t_ON = V_OUT/V_IN x 400 ns with FSW low (2.5 MHz nominal; FSW high doubles t_ON for 1.25 MHz); minimum on time about 80 ns; in power-save mode frequency falls linearly with load",
    "src": "ds",
    "loc": "8.4.2 Equation 1; 8.3.5",
-   "check": "V_IN 12 V, V_OUT 3.3 V: t_ON 110 ns, f = D/t_ON = 2.5 MHz (computed)"
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_ON 110 ns, f = D/t_ON = 2.5 MHz (computed)",
+   "set_by": "pin"
   },
   "output_setting": {
    "expr": "R1 = R2 * (V_OUT/0.8 V - 1) (Eq. 6), R2 <= 400 kohm (>= 2 uA divider current); fixed versions: FB to AGND",

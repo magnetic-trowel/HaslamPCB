@@ -1,0 +1,166 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH104RNP-100N",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±30 % magnetically shielded drum-core power inductor (CDRH104RNP), 10.2 × 10 × 4 mm (height max), DCR 26/35 mΩ typ/max at 20 °C, Isat 4.4 A at 35 % drop, Irms 3.8 A at 30 °C rise; table values only.",
+ "family": "Sumida CDRH104RNP, magnetically shielded drum-core, power inductor (CDRH104R data sheet)",
+ "variants": [
+  "CDRH104RNP-100NB (box)",
+  "CDRH104RNP-100NC (carrier tape)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.rcscomponents.kiev.ua/datasheets/CDRH104R.pdf",
+   "revision": "Sumida CDRH104R type data sheet (3 pages), distributor copy; no revision printed",
+   "retrieved": "2026-12-24",
+   "sha256": "aa41a7859958cb156c58db9d070a513ef4a741ceb4e9b5332ed94bc11ebc0366"
+  }
+ ],
+ "package": {
+  "name": "104R (10.2 x 10 mm, CDRH104R)",
+  "body_mm": [
+   10.2,
+   10.0,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions (CDRH104R): 10.2 ±0.3 mm along the terminal axis × 10.0 ±0.3 mm (the text says 10.5 × 10.3 mm max), height 4.0 mm max in the text, 3.8 ±0.2 mm in the drawing (body_mm: length and width nominal, height maximum); p. 2 Land Pattern (CDRH104R): two pads 3.2 mm across × 1.6 mm along the terminal axis, 7.3 mm between their inner edges (centres 8.9 mm apart; drawn one above the other, this record puts the terminal axis on x)",
+  "lands_mm": [
+   [
+    1,
+    -4.45,
+    0,
+    1.6,
+    3.2
+   ],
+   [
+    2,
+    4.45,
+    0,
+    1.6,
+    3.2
+   ]
+  ]
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Inductance",
+   "cond": "100 kHz, 1 V, 0 A DC; tolerance ±30 % (printed as [Within])"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Inductance [Within]",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, column header",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, column header",
+   "cond": "test signal at 100 kHz (rms not stated)"
+  },
+  "dcr_mohm": {
+   "typ": 26.0,
+   "max": 35.0,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, D.C.R. Max.(Typ.)",
+   "cond": "at 20 °C; maximum and typical both printed"
+  },
+  "isat_A": {
+   "typ": 4.4,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Saturation Current",
+   "cond": "DC current at which the inductance decreases to 65 % of its nominal value (note 1); temperature not stated; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Temperature Rise current",
+   "cond": "DC current for a temperature rise of 30 °C at Ta = 20 °C (note 2); column not marked typ or max; test board not stated"
+  },
+  "isat_35pct_A": {
+   "typ": 4.4,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Saturation Current",
+   "cond": "35 % inductance drop; temperature not stated"
+  },
+  "irms_30K_rise_A": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Temperature Rise current",
+   "cond": "30 °C rise at Ta = 20 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 35,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Saturation Current"
+  },
+  "irms_rise_K": {
+   "typ": 30,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Temperature Rise current"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.4,
+     0.35
+    ]
+   ],
+   "cond": "drop relative to the nominal (0 A) inductance",
+   "src": "ds",
+   "loc": "p. 3 Specification(CDRH104R) table, row CDRH104RNP-100N, Saturation Current; note 1",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current graph. Known: nominal at 0 A and the 35 % drop point of the table (inductance_drop_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss, AC-resistance or impedance data and no model."
+  }
+ ],
+ "notes": [
+  "Saturation current: the DC current at which the inductance decreases to 65% of its nominal value (the data sheet's note 1); temperature rise current: the DC current at which the temperature rise is 30 °C at Ta = 20 °C (note 2). Neither column is marked typical or maximum.",
+  "The part name prints a slashed zero (Ø) for 0 in the data sheet; the ordering suffix B (box) or C (carrier tape) is not part of the electrical data."
+ ]
+}

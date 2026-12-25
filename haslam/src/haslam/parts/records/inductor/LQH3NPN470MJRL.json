@@ -158,15 +158,27 @@
   },
   "irms_A": {
    "max": 0.57,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 2 ratings table, row LQH3NPN470MJRL; list column rated_current_temp"
   },
   "irms_40K_rise_A": {
    "max": 0.57,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 2 ratings table, row LQH3NPN470MJRL; list column rated_current_temp"
+  },
+  "irms_ambient_max_C": {
+   "max": 85,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 2 ratings table, column heading"
+  },
+  "irms_105C_A": {
+   "max": 0.24,
+   "cond": "self-heating at most 20 °C, ambient temperature 85 to 105 °C",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row LQH3NPN470MJRL, column Ambient temperature 105 °C"
   },
   "isat_A": {
    "max": 0.36,
@@ -262,6 +274,18 @@
    "src": "net",
    "loc": "nodal analysis of the netlist",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row LQH3NPN470MJRL; list column rated_current_sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2 ratings table, row LQH3NPN470MJRL; list column rated_current_temp"
   }
  },
  "curves": {

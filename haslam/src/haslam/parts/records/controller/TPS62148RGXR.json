@@ -236,6 +236,14 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "clock_range_kHz": {
+   "min": 1250.0,
+   "max": 2500.0,
+   "cond": "the two settings of the FSEL pin",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
   "on_time_min_ns": {
    "typ": 50.0,
    "cond": "minimum on time",
@@ -296,6 +304,7 @@
  },
  "equations": {
   "clock_setting": {
+   "set_by": "pin",
    "expr": "t_on = V_OUT/V_IN x 400 ns with FSEL high (2.5 MHz), x 800 ns with FSEL low (1.25 MHz)",
    "src": "ds",
    "loc": "p. 12",

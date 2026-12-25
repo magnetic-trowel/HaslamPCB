@@ -21,13 +21,15 @@ RIBBON = 1.7                  # widest stroke, in points, that a filled outline 
 NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
 
 
-def _paths(svg,rules=False,ribbons=False):
+def _paths(svg,rules=False,ribbons=False,steps=8):
     """Stroked paths in page points: (group, colour, width, [polyline]).
 
     rules adds the filled paths that are nothing but thin boxes: grid lines drawn as filled rectangles.
 
     ribbons adds the filled paths that are long and thin, as centre lines (_ribbon): curves drawn as
     the filled outline of their stroke.
+
+    steps is the number of chords a Bezier piece is drawn out in.
 
     The group is the origin of the path's transform: one figure keeps its origin,
     while grid and traces may be drawn under different scales."""
@@ -66,8 +68,8 @@ def _paths(svg,rules=False,ribbons=False):
             elif op=='C':
                 p0 = cur[-1]
                 x1,y1,x2,y2,x3,y3 = num(6)
-                for k in range(1,9):
-                    t = k/8
+                for k in range(1,steps+1):
+                    t = k/steps
                     u = 1-t
                     cur.append((u**3*p0[0]+3*u*u*t*x1+3*u*t*t*x2+t**3*x3,u**3*p0[1]+3*u*u*t*y1+3*u*t*t*y2+t**3*y3))
             else:
@@ -78,10 +80,11 @@ def _paths(svg,rules=False,ribbons=False):
         if filled and ribbons:
             if style['fill'].strip() in ('white','#fff','#ffffff') or style['fill'].count('100%')==3:
                 continue
-            pts = [q for q in map(_ribbon,pts) if q]
+            thin = lambda l:_thin(l if l[0]==l[-1] else [*l,l[0]]) if rules else l      # a grid line keeps its direction; a fill closes every outline
+            pts = [q for l in pts if (q := thin(l) if len(thin(l))==2 else _ribbon(l))]
             style['stroke'],style['stroke-width'] = style['fill'],str(RIBBON)
         elif filled:
-            pts = [_thin(l) for l in pts]
+            pts = [_thin(l if l[0]==l[-1] else [*l,l[0]]) for l in pts]      # a fill closes every outline
             if any(len(l)!=2 for l in pts):
                 continue
             style['stroke'] = style['fill']
@@ -250,11 +253,12 @@ def _axis(labels,grid,lo,hi):
     return best
 
 
-def _by_crossing(items):
+def _by_crossing(items,vertices=False):
     """Group lines by the grid they belong to, for a sheet that gives every line its own transform.
 
     Straight lines that cross or touch form one grid; every other path joins the grid it overlaps most
-    (a curve may run on past the frame, where the sheet clips it)."""
+    (a curve may run on past the frame, where the sheet clips it). vertices = True counts the path's points inside
+    each grid instead, for curves that run on across the figure above."""
     box = lambda l:(min(p[0] for p in l),min(p[1] for p in l),max(p[0] for p in l),max(p[1] for p in l))
     grids,rest = [],[]              # grids: [boxes, items]
     for it in items:
@@ -270,6 +274,11 @@ def _by_crossing(items):
         grids.append(new)
     grids = [(own,[f(b[k] for b in boxes) for k,f in enumerate((min,min,max,max))]) for boxes,own in grids if _has_grid(own)]
     for b,it in rest:
+        if vertices:
+            held = [(sum(e[0]-1<x<e[2]+1 and e[1]-1<y<e[3]+1 for x,y in it[2]),-(e[2]-e[0])*(e[3]-e[1]),k) for k,(_,e) in enumerate(grids)]
+            if held and max(held)[0]:
+                grids[max(held)[2]][0].append(it)
+            continue
         share = [(min(b[2],e[2])-max(b[0],e[0])+1,min(b[3],e[3])-max(b[1],e[1])+1,own,(e[2]-e[0])*(e[3]-e[1])) for own,e in grids]
         share = [(w*h,own,area) for w,h,own,area in share if w>0 and h>0]
         if share:                       # a table border around the figure holds the curve as well: the smaller grid is the figure
@@ -331,7 +340,8 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     """The page's figures in reading order: title (the caption below), frame in page points, limits
     (axis values at the frame's left, right, bottom and top), traces and legend. tol accepts a sheet
     whose grid is drawn less exactly; the residual found is returned with each figure. crossing groups
-    lines by the grid they touch from the start, for a sheet that draws a whole page under one transform.
+    lines by the grid they touch from the start, for a sheet that draws a whole page under one transform; crossing = 'vertices'
+    gives a curve to the grid that holds most of its points, for curves that run on across the figure above.
     ends = {caption regex or (page, x, y) inside the frame, in points: ((kind, left, right), (kind, bottom, top))} declares the axis ends of a figure
     whose labels sit too far off their grid lines to be fitted; labels and grid still have to agree.
     strokes = width returns every other stroke at least that wide as it is, however short, for a sheet
@@ -349,7 +359,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
         groups = {0:_undash([it for i in groups.values() for it in i])}
         crossing = True
     if crossing or not any(_has_grid(i) for i in groups.values()):
-        groups = _by_crossing([it for i in groups.values() for it in i])
+        groups = _by_crossing([it for i in groups.values() for it in i],crossing=='vertices')
     out = []
     for g,items in groups.items():
         hs = [l for _,_,l in items if _straight(l)=='h']

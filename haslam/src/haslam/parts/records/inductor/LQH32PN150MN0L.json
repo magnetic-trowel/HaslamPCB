@@ -218,6 +218,18 @@
    "src": "net",
    "loc": "nodal analysis of the netlist",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH32PN150MN0L; list column rated_current_sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH32PN150MN0L; list column rated_current_temp"
   }
  },
  "curves": {
@@ -877,7 +889,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH32PN150MN0",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 1.53154e-05; L2 1-2 4.571e-07; L3 2-3 5.064e-07; R1 port1-1 16902.7; R2 1-2 2.432; R3 2-3 0.4891; R4 3-port2 0.57; CP port1-2 2.0446e-12. Evaluated: L(100 kHz) 16.12 µH, |Z| peak 16810 ohm at 28.44 MHz, Re Z(500 kHz) 1783 mΩ (measured 2314). Against the measured |Z| up to half the resonance the largest difference is +41 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 1.53154e-05; L2 1-2 4.571e-07; L3 2-3 5.064e-07; R1 port1-1 16902.7; R2 1-2 2.432; R3 2-3 0.4891; R4 3-port2 0.57; CP port1-2 2.0446e-12. Evaluated: L(100 kHz) 16.12 µH, |Z| peak 16810 ohm at 28.44 MHz, Re Z(500 kHz) 1783 mΩ (measured 2314). Against the measured |Z| up to half the resonance the largest difference is +41 %. It leaves the measured curve by more than 10 % from 7.16555 MHz: use the impedance curve, not the netlist, from there up."
   }
  ],
  "gaps": [

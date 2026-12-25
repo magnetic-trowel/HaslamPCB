@@ -1,0 +1,194 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NRH2410T1R0NN4",
+ "manufacturer": "Taiyo Yuden",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±30 % power inductor, 2.4 x 2.4 x 1 mm, DCR 70 mΩ ±20 %, rated 1.8 A at 30 % inductance drop and 1.41 A at 40 °C rise. Table values only.",
+ "family": "Taiyo Yuden NRH2410, shielded (catalogue heading 'Shielded type')",
+ "variants": [
+  "The catalogue prints the name with spaces (NRH 2410T ...)",
+  "T: taping"
+ ],
+ "sources": [
+  {
+   "id": "cat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/af24f6a47538a3f1f3d04cda44f31232.pdf?productCode=C222882",
+   "retrieved": "2026-12-22",
+   "sha256": "433026db37d85d5d3f6c38f53e0cc769b1bbb988060f12d4432f720e6cb69761",
+   "revision": "Taiyo Yuden 2021 catalogue, SMD power inductors NR series / H / S / V type, i_smd_NR_e-E08R01 (24 pages), LCSC mirror"
+  }
+ ],
+ "package": {
+  "name": "2410 (2.4 x 2.4 mm, NRH2410)",
+  "body_mm": [
+   2.4,
+   2.4,
+   1.0
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.725,
+    0,
+    0.7,
+    2.0
+   ],
+   [
+    2,
+    0.725,
+    0,
+    0.7,
+    2.0
+   ]
+  ],
+  "src": "cat",
+  "loc": "p. 3 Recommended Land Patterns A 0.7, B 1.45 (pitch), C 2 mm; body_mm: L and W nominal, H maximum, from the table on the same page"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "100 kHz; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": ""
+  },
+  "dcr_mohm": {
+   "typ": 70.0,
+   "max": 84.0,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "DC; nominal ±20 %, the maximum is computed from that"
+  },
+  "isat_30pct_A": {
+   "max": 1.8,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "rated current Idc1 (column Max.): 30 % inductance drop, 20 °C"
+  },
+  "irms_40K_rise_A": {
+   "max": 1.41,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "rated current Idc2 (column Max.): 40 °C temperature rise, 20 °C, board not stated"
+  },
+  "isat_A": {
+   "typ": 1.95,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "typical Idc1 (column Typ.): 30 % inductance drop, 20 °C"
+  },
+  "irms_A": {
+   "typ": 1.64,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "typical Idc2 (column Typ.): 40 °C temperature rise, 20 °C, board not stated"
+  },
+  "isat_rated_A": {
+   "max": 1.8,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "rated current Idc1 (column Max.): 30 % inductance drop, 20 °C"
+  },
+  "irms_rated_A": {
+   "max": 1.41,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "rated current Idc2 (column Max.): 40 °C temperature rise, 20 °C, board not stated"
+  },
+  "srf_MHz": {
+   "min": 106.0,
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "cond": "minimum self-resonant frequency"
+  },
+  "temperature_max_C": {
+   "min": -25,
+   "max": 120,
+   "cond": "operating temperature including self-heating",
+   "src": "cat",
+   "loc": "p. 2, heading of PARTS NUMBER"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_rated_A, from the zero-current value",
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4"
+  },
+  "irms_rated_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_rated_A",
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1.95,
+     0.3
+    ]
+   ],
+   "src": "cat",
+   "loc": "p. 5 table NRH 2410, row NRH2410T1R0NN4",
+   "method": "table",
+   "cond": "20 °C; typical 30 % point",
+   "note": "Two table points only: the shape between them is not known."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The catalogue has no graphs, and the graph pages of the maker's site are closed to automated access. Known: nominal at 0 A and 30 % down at the saturation current (inductance_drop_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "No AC resistance or core loss is published in the catalogue; copper loss from dcr_mohm is a lower bound."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "notes": [
+  "The catalogue warns that it holds typical specifications only and refers to the product specification sheet.",
+  "Nothing is published beyond the 30 % saturation point: do not extrapolate past it."
+ ]
+}

@@ -527,7 +527,8 @@
    "expr": "f_SW = 2 MHz internally fixed (no RT pin, no sync input); pulse skipping at light load; bypass (PMOS fully on, NMOS off) when VIN >= target VOUT",
    "src": "ds",
    "loc": "Sections 5.1, 5.4; Table 1-1 FOSC",
-   "check": "Table 1-1: 1.6/2.0/2.4 MHz; Figure 2-4 reads 2.0007 MHz at 10 C and 1.994 MHz at 115 C"
+   "check": "Table 1-1: 1.6/2.0/2.4 MHz; Figure 2-4 reads 2.0007 MHz at 10 C and 1.994 MHz at 115 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = R3*(V_OUT/0.9 - 1) (R2 from OUT to FB, R3 from FB to AGND); R2 + R3 about 1 Mohm, 0.1 % resistors",

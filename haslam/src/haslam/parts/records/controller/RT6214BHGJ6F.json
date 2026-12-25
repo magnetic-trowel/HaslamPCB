@@ -55,8 +55,8 @@
  "package": {
   "name": "TSOT-23-6 (FC) flip-chip, no exposed pad",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -68,7 +68,7 @@
    "6": "BOOT"
   },
   "src": "ds",
-  "loc": "p. 22 Outline Dimension TSOT-23-6 (FC): A 0.700-1.000, A1 0.000-0.100, B (body width) 1.397-1.803, b (lead width) 0.300-0.559, C (lead span) 2.591-3.000, D (body length) 2.692-3.099, e 0.950, H 0.080-0.254, L 0.300-0.610 mm. body_mm = [B mid, D mid, A max] (rounded). Pin map p. 2 (top view: 1 GND, 2 LX, 3 VIN on one side; 4 FB, 5 EN, 6 BOOT opposite). No recommended land pattern is printed."
+  "loc": "p. 22 Outline Dimension TSOT-23-6 (FC): A 0.700-1.000, A1 0.000-0.100, B (body width) 1.397-1.803, b (lead width) 0.300-0.559, C (lead span) 2.591-3.000, D (body length) 2.692-3.099, e 0.950, H 0.080-0.254, L 0.300-0.610 mm. body_mm = [D mid, B mid, A max] (rounded). Pin map p. 2 (top view: 1 GND, 2 LX, 3 VIN on one side; 4 FB, 5 EN, 6 BOOT opposite). No recommended land pattern is printed."
  },
  "params": {
   "vin_V": {
@@ -2181,7 +2181,8 @@
    "expr": "ACOT (advanced constant on-time): no RT or SYNC pin; on-time set internally for a nearly constant 500 kHz (TSOT-23-6) or 650 kHz (TSOT-23-8) over line, load and VOUT; fSW 420 kHz min, no max published",
    "src": "ds",
    "loc": "p. 1 General Description, Features; p. 8 EC fSW",
-   "check": "tON(nominal) = VOUT/(VIN*fSW) = 200 ns at 12 V to 1.2 V, 500 kHz (computed), above tON_MIN 60 ns; at 18 V to 0.8 V it is 89 ns (computed)"
+   "check": "tON(nominal) = VOUT/(VIN*fSW) = 200 ns at 12 V to 1.2 V, 500 kHz (computed), above tON_MIN 60 ns; at 18 V to 0.8 V it is 89 ns (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.8 V*(1 + R1/R2) (RT6214A/BHGJ6F); VOUT = 0.765 V*(1 + R1/R2) (A/BHRGJ6/8F); R2 10-100 kohm, R1 = R2*(VOUT - VREF)/VREF; place divider within 5 mm of FB; with CFF across R1 add RT = 10 kohm in series to FB",

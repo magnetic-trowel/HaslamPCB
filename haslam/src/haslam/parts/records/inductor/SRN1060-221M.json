@@ -1,0 +1,207 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRN1060-221M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±20 % semi-shielded ferrite drum power inductor (SRN1060), 10 × 9.8 × 6 mm, DCR max 460 mΩ at 25 °C, Isat 1.2 A at 30 % drop, Irms 1 A at 40 °C rise; table values only.",
+ "family": "Bourns SRN1060, semi-shielded ferrite drum, power inductor",
+ "variants": [
+  "SRN1060-221M (only orderable form)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srn1060.pdf",
+   "revision": "SRN1060 Series data sheet, REV. 05/25, 3 pages",
+   "retrieved": "2026-12-24",
+   "sha256": "9409b0c29e37d3fd12f815f99298794fed9e095518c1798898e0e2e286dae998"
+  }
+ ],
+ "package": {
+  "name": "1060 (10 x 9.8 mm, SRN1060)",
+  "body_mm": [
+   10.0,
+   9.8,
+   6.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.55,
+    0,
+    3.0,
+    10.2
+   ],
+   [
+    2,
+    3.55,
+    0,
+    3.0,
+    10.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: 9.8 ±0.3 × 10.0 ±0.3 mm, height 6.0 mm max (body_mm: length and width nominal, longer side first, height maximum); Recommended Layout: two 3.0 × 10.2 mm (ref.) pads, 4.1 mm (ref.) gap (centres 7.1 mm apart)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, L column",
+   "cond": "100 kHz, 1 V, 0 A DC, 25 °C; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Tol. column",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "q_ratio": {
+   "typ": 13.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Q column",
+   "cond": "reference value, at the test frequency of the row; 2.52 MHz"
+  },
+  "dcr_mohm": {
+   "max": 460.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, DCR Max. column",
+   "cond": "25 °C; maximum (the sheet prints no typical value)"
+  },
+  "srf_MHz": {
+   "typ": 3.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, SRF Typ. column",
+   "cond": "typical"
+  },
+  "irms_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Irms column",
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); column not marked typ or max; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Irms column",
+   "cond": "column not marked typ or max, 40 °C rise; test board not stated"
+  },
+  "isat_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Isat column",
+   "cond": "DC current at which inductance drops 30 % (General Specifications); 25 °C; column not marked typ or max"
+  },
+  "isat_30pct_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Isat column",
+   "cond": "30 % inductance drop, 25 °C"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Irms column"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.2,
+     0.3
+    ]
+   ],
+   "cond": "25 °C; drop relative to the zero-current inductance; column not marked typ or max Isat",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-221M, Isat column; General Specifications",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet prints no core-loss, AC-resistance or impedance data; the bourns.com product pages refused the fetcher (HTTP 403, 2026-12-18), so no vendor model was retrieved."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the sheet; no vendor model was retrieved (bourns.com product pages refused the fetcher, HTTP 403, 2026-12-18)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The sheet has no L against current figure."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the sheet has no temperature-rise figure."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet has no L against current figure. Known: nominal at 0 A and the drop point of the table (inductance_drop_vs_current); do not extrapolate past it."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the sheet."
+  }
+ ],
+ "notes": [
+  "Isat: column not marked typ or max, 30 % inductance drop; Irms: column not marked typ or max, 40 °C rise. Electrical specifications at 25 °C.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark.",
+  "Table values only."
+ ]
+}

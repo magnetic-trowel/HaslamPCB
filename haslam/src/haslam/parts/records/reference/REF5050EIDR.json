@@ -1,0 +1,344 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF5050EIDR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF5050EIDR: series voltage reference, 5 V, 0.025 %, 2.5 ppm/C, 10 mA, input to 42 V, SOIC-8 (D0008A).",
+ "family": "Texas Instruments REF50, low-noise series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF5025AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5025IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5030AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5030IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5040AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5040IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5045AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5045IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5050AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5050IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5020AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5020IDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5010AIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5020AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5025AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5030AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5040AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5045AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5050AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5010AIDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5025EIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5030EIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5040EIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5045EIDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF5050EIDR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+   "revision": "SBOS410O - JUNE 2007 - REVISED OCTOBER 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "33b13191ad54693f9a4f52e226b354757ad092d2cec6b2c31dba2fecb710d0c6"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "TEMP",
+   "4": "GND",
+   "5": "NR",
+   "6": "VOUT",
+   "7": "NC",
+   "8": "DNC"
+  },
+  "src": "ds",
+  "loc": "p. 47 D0008A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 5.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.025,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 1.0,
+   "max": 100.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "iout_max_mA": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "recommended operating conditions; negative: into the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 2.5,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 4.0,
+   "cond": "rms, 10 Hz to 1 kHz; printed as 0.8 uV/V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "input VOUT + 0.2 V to 42 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 5.0,
+   "max": 25.0,
+   "cond": "10 mA either way, VIN = VOUT + 0.75 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "load_regulation_hot_ppm_mA": {
+   "max": 35.0,
+   "cond": "10 mA, VIN = VOUT + 0.75 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 21.0,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 340.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 480.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 10.0,
+   "cond": "enable pin at 0 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 48.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.0,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 66.0,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "dropout_mV": {
+   "max": 200,
+   "cond": "headroom named for operation without load; Figure 6-6 shows more with load",
+   "src": "ds",
+   "loc": "p. 26 low dropout voltage",
+   "method": "computed"
+  },
+  "vin_V": {
+   "min": 5.2,
+   "max": 42,
+   "cond": "no load; the output voltage and 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 6-4 gives the change in percent and could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

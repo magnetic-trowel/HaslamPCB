@@ -146,7 +146,7 @@
    "loc": "p. 5 Specifications"
   },
   "uvlo_V": {
-   "typ": 1.5,
+   "min": 1.5,
    "max": 2.0,
    "cond": "undervoltage lockout threshold",
    "src": "ds",
@@ -221,7 +221,8 @@
    "expr": "Fixed 1 MHz clock in PWM; pulses are skipped in power save mode",
    "src": "ds",
    "loc": "p. 5 oscillator",
-   "check": "1000 kHz, V_IN 5 V, V_OUT 2.5 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)"
+   "check": "1000 kHz, V_IN 5 V, V_OUT 2.5 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "TPS62200: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); the fixed versions connect FB to the output",

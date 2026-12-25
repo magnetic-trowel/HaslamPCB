@@ -350,13 +350,13 @@
      1.725
     ]
    ],
-   "cond": "VGS 10 V, ID 3.1 A, and VGS 4.5 V, ID 2.6 A; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 10 V, ID 3.1 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"On-Resistance vs. Junction Temperature\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
   },
-  "rds_on_vs_temperature_2": {
+  "rds_on_vs_temperature_4V5": {
    "x": "temperature_C",
    "y": "rds_on_normalized_ratio",
    "points": [
@@ -385,7 +385,7 @@
      1.625
     ]
    ],
-   "cond": "VGS 10 V, ID 3.1 A, and VGS 4.5 V, ID 2.6 A; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 2.6 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"On-Resistance vs. Junction Temperature\"",
@@ -775,7 +775,7 @@
   },
   {
    "key": "theta_jc_K_W",
-   "reason": "No junction-to-case value; only junction to ambient."
+   "reason": "No junction-to-case value (junction to foot is theta_jf_K_W)."
   },
   {
    "key": "stock",

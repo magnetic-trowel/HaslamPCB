@@ -668,7 +668,8 @@
    "src": "ds",
    "loc": "7.3.3 Switching Frequency; 6.5 fSW; model SLVMD68 subckt ON_TIME_VALUE",
    "check": "VOUT 5 V with ideal D = 1 - VIN/VOUT: model f_SW = 531/630/981/1012/1006/1000/986/953 kHz at VIN 1.0/1.2/1.5/1.8/2.5/3.0/3.6/4.2 V against Figure 6-9 516/612/902/1002/1013/1016/1008/970 kHz (within 9 %, worst on the 1-1.5 V transition); EC 1.0 MHz at 3.6 V, 0.5 MHz at 1.0 V.",
-   "method": "model"
+   "method": "model",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1_ohm = (V_OUT_V/V_REF_V - 1)*R2_ohm, V_REF 0.595 V (PWM), R1 from VOUT to FB, R2 FB to GND; keep R2 < 300 kohm",

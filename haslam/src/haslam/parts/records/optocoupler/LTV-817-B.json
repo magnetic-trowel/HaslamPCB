@@ -1,0 +1,214 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTV-817-B",
+ "manufacturer": "Lite-On Technology",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "LTV-817-B: optocoupler with phototransistor, 5 kV, 35 V, current transfer ratio 130 to 260 %, DIP-4 (LTV-817).",
+ "family": "Lite-On LTV-817, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "LTV-817S-TA1-A",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817S-TA1-B",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817S-TA1-C",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817S-TA1-D",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817-A",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817-B",
+   "note": "this record"
+  },
+  {
+   "mpn": "LTV-817-C",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-817-D",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ee634772e765f142c2d3c612c5a386f.pdf?productCode=C109227",
+   "revision": "Rev.-, September 25, 2013",
+   "retrieved": "2026-12-24",
+   "sha256": "816d4de27ef5c3ba5bc3f65b140c135ce01702ff48f72e1eb66f99fcff88511c",
+   "note": "copy of the maker's sheet kept by LCSC under C109227"
+  }
+ ],
+ "package": {
+  "name": "DIP-4 (LTV-817)",
+  "body_mm": [
+   4.6,
+   6.5,
+   4
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -30.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "max": 250.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 4.0,
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 3.0,
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "bandwidth_kHz": {
+   "typ": 80.0,
+   "cond": "VCE 5 V, IC 2 mA, 100 ohm, -3 dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 130.0,
+   "max": 260.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "IF 20 mA, IC 1 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 20 V, no input current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "ctr_vs_current",
+   "reason": "Figure 5 (p. 11) could not be read from the page."
+  },
+  {
+   "key": "ctr_vs_temperature",
+   "reason": "Figure 7 (relative, p. 12) could not be read from the page."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

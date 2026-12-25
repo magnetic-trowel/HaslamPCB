@@ -95,7 +95,7 @@
    "method": "computed",
    "note": "printed as /0.05/0.7 %; times 10*V/.4999"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "typ": 0.7,
    "max": 1.0,
    "cond": "output shorted",
@@ -118,7 +118,7 @@
    "max": 1000.0,
    "cond": "about 1 ohm or less; the sheet warns that ultra-low-ESR capacitors can oscillate",
    "src": "ds",
-   "loc": "p. 9 electrical characteristics table"
+   "loc": "p. 9 output capacitor"
   },
   "en_high_V": {
    "min": 2.0,
@@ -136,7 +136,7 @@
    "min": 1.0,
    "cond": "without the bypass capacitor; 2.2 uF with 470 pF at BYP",
    "src": "ds",
-   "loc": "p. 9 electrical characteristics table"
+   "loc": "p. 9 output capacitor"
   },
   "dropout_mV": {
    "typ": 350.0,
@@ -290,6 +290,10 @@
   "loc": "p. 2"
  },
  "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
   {
    "key": "psrr_vs_frequency",
    "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"

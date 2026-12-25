@@ -1,0 +1,409 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XEL4012-920NEC",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "0.092 µH ±30 % shielded composite-core power inductor (XEL4012), 4 × 4 × 1.2 mm, DCR 5.2/5.7 mOhm typ/max at 25 °C, Isat 24 A at 30 % drop, Irms 11.5/16.5 A at 20/40 °C rise, SRF 279 MHz; 80 V; AEC-Q200.",
+ "family": "Coilcraft XEL4012, shielded, composite core, power inductor",
+ "variants": [
+  "XEL4012-920NEC (7-inch reel)",
+  "XEL4012-920NED (13-inch reel)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/845ad7e3-b22e-4077-876e-c962bb717f5d/xel4012.pdf",
+   "revision": "Document 1105-1 to 1105-2 (Shielded Power Inductors - XEL4012, XEL4014), Revised 05/04/26",
+   "retrieved": "2026-12-24",
+   "sha256": "fcddbe33b4ca428975e92477d5a108257295f3a908f56a2fdf95f7c4bf1f7153"
+  }
+ ],
+ "package": {
+  "name": "4012 (4 x 4 mm, XEL4012)",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.2
+  ],
+  "pins": {
+   "1": "winding start (short lead, marked by the top bar; connect the high dv/dt node here)",
+   "2": "winding end"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.185,
+    0,
+    0.98,
+    3.4
+   ],
+   [
+    2,
+    1.185,
+    0,
+    0.98,
+    3.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 0.98 × 3.4 mm, 2.37 mm centre to centre; body 4.0 mm along the terminal axis × 4.0 mm (nominal), height 1.2 mm max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.092,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc, 25 °C; tolerance ±30 %",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000.0,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1105-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1105-1 note 2"
+  },
+  "dcr_mohm": {
+   "typ": 5.2,
+   "max": 5.7,
+   "cond": "25 °C, micro-ohmmeter",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_; note 3"
+  },
+  "srf_MHz": {
+   "typ": 279.0,
+   "cond": "typical; Agilent/HP 4395A or equivalent",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_; note 4"
+  },
+  "isat_A": {
+   "typ": 24.0,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Isat 30 % drop; note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 24.0,
+   "cond": "DC, 25 °C, 30 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Isat 30 % drop; note 5"
+  },
+  "irms_A": {
+   "typ": 16.5,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient; reference only (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Irms 40 °C rise; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 11.5,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Irms 20 °C rise; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 16.5,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Irms 40 °C rise; note 6"
+  },
+  "temperature_max_C": {
+   "max": 165.0,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with (40°C) Irms current",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 165.0,
+   "cond": "component; tape and reel -55 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 80.0,
+   "cond": "series operating voltage; may be higher for some part numbers (note 7)",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) \"Operating voltage\""
+  },
+  "mass_g": {
+   "typ": 0.11,
+   "cond": "XEL401x series range",
+   "src": "ds",
+   "loc": "Doc 1105 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Irms 40 °C rise; note 6"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 0.08179,
+   "cond": "25 °C, typical curve at 0 A",
+   "src": "ds",
+   "loc": "Doc 1105, p. 2, \"L vs Current\", panel labelled 92 nH; axes linear 0-40 A, 0-120 nH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: the drawn vector path, axes fitted to the grid lines of the labels (largest grid residual 0.00% of an axis); the vendor curve is a smoothed typical curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 0.08281,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1105, p. 2, \"L vs Frequency\", curve labelled 92 nH; axes log 1-1000 MHz, log 10-1e+04 nH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.08179
+    ],
+    [
+     3.463,
+     0.08016
+    ],
+    [
+     5.379,
+     0.07888
+    ],
+    [
+     7.657,
+     0.0771
+    ],
+    [
+     11.94,
+     0.07315
+    ],
+    [
+     16.01,
+     0.06904
+    ],
+    [
+     21.9,
+     0.06317
+    ],
+    [
+     27.85,
+     0.05792
+    ],
+    [
+     33.4,
+     0.05402
+    ],
+    [
+     38.41,
+     0.05146
+    ]
+   ],
+   "cond": "25 °C, DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 1105, p. 2, \"L vs Current\", panel labelled 92 nH; axes linear 0-40 A, 0-120 nH",
+   "method": "digitized",
+   "uncertainty": "±0.3 % of full scale in x and y: the drawn vector path, axes fitted to the grid lines of the labels (largest grid residual 0.00% of an axis); the vendor curve is a smoothed typical curve",
+   "note": "Curve ends at 38.41 A, 0.05146 µH. From its own 0 A value (0.08179 µH, -11.1% from nominal) it drops 30 % at 28.71 A (table 24 A)."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     24.0,
+     0.3
+    ]
+   ],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Isat columns; note 5",
+   "method": "table",
+   "note": "Table knots. The 0 A point is definitional."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.5,
+     20
+    ],
+    [
+     16.5,
+     40
+    ]
+   ],
+   "cond": "25 °C ambient, DC; reference only, the maker's test board is not described (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 1105-1 (p. 1) electrical table, row XEL4012-920NE_, Irms columns; note 6",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.9954,
+     0.08277
+    ],
+    [
+     1.414,
+     0.08531
+    ],
+    [
+     1.912,
+     0.08724
+    ],
+    [
+     3.342,
+     0.09006
+    ],
+    [
+     5.459,
+     0.09162
+    ],
+    [
+     9.301,
+     0.09236
+    ],
+    [
+     76.3,
+     0.09261
+    ],
+    [
+     168.1,
+     0.09433
+    ],
+    [
+     219.9,
+     0.09581
+    ],
+    [
+     278.0,
+     0.0999
+    ],
+    [
+     302.3,
+     0.09993
+    ],
+    [
+     314.6,
+     0.09865
+    ],
+    [
+     323.1,
+     0.09693
+    ],
+    [
+     333.3,
+     0.09348
+    ],
+    [
+     340.3,
+     0.08999
+    ],
+    [
+     348.7,
+     0.08416
+    ],
+    [
+     354.5,
+     0.07896
+    ],
+    [
+     359.8,
+     0.07314
+    ],
+    [
+     364.8,
+     0.06683
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 1105, p. 2, \"L vs Frequency\", curve labelled 92 nH; axes log 1-1000 MHz, log 10-1e+04 nH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 364.8 MHz, 0.06683 µH (table SRF 279 MHz)."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Core and winding loss calculator named by Coilcraft; answers automated requests with HTTP 403, nothing extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "No SPICE model: Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests."
+  },
+  {
+   "key": "loss_model",
+   "reason": "Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests; the sheet has no core-loss data."
+  },
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests with HTTP 403; no large-signal loss numbers."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Doc 1105 gives the saturation data at 25 °C only; its temperature derating is on a web page that answers automated requests with HTTP 403."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 1105."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_30pct_A",
+    "inductance_vs_current"
+   ],
+   "says": "inductance_vs_current, figure vs table: at the table saturation currents 24 A (30 %) the curve is down 25.2 % from its 0 A value. The table (isat_30pct_A) is the typical rating.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical 25 °C values; Irms depends on the board. Pin numbers are this record's convention."
+ ]
+}

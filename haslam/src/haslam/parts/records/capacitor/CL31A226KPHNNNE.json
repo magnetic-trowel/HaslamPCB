@@ -238,47 +238,19 @@
    "loc": "numpy nodal analysis of all netlist elements",
    "method": "model"
   },
-  "capacitance_bias_3p3V_smallsignal_uF": {
-   "typ": 14.82,
-   "cond": "3.3 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
-   "src": "spice_dc3p3V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
-  },
-  "capacitance_bias_5V_smallsignal_uF": {
-   "typ": 12.28,
-   "cond": "5 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
-   "src": "spice_dc5V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
-  },
-  "capacitance_bias_9V_smallsignal_uF": {
-   "typ": 7.469,
-   "cond": "9 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
-   "src": "spice_dc9V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
-  },
-  "capacitance_bias_10V_smallsignal_uF": {
-   "typ": 6.642,
-   "cond": "10 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
-   "src": "spice_dc10V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
-  },
   "esl_nH": {
-   "typ": 0.438,
-   "cond": "Im(Z)/(2 pi f) at 10 MHz, 0 V, 25 C, component only",
+   "typ": 1.11,
    "src": "spice_dc0V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 10 curve points from 1.43 to 2.3 MHz (0.84 to 1.13 nH), C = 15.4 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 1.22 MHz against the SRF of 1.16 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
    "typ": 0.332,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only",
    "src": "spice_dc0V",
-   "loc": "numpy nodal analysis of all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with C = 15.4 uF"
   },
   "srf_MHz": {
    "typ": 1.16,
@@ -336,14 +308,14 @@
    "loc": "Re Z of the netlist, numpy nodal analysis",
    "method": "model"
   },
-  "esr_1000kHz_mohm": {
+  "esr_1MHz_mohm": {
    "typ": 3.496,
    "cond": "1000 kHz, 0 V, 25 C",
    "src": "spice_dc0V",
    "loc": "Re Z of the netlist, numpy nodal analysis",
    "method": "model"
   },
-  "esr_2000kHz_mohm": {
+  "esr_2MHz_mohm": {
    "typ": 8.97,
    "cond": "2000 kHz, 0 V, 25 C",
    "src": "spice_dc0V",
@@ -399,7 +371,7 @@
    "loc": "Temperature Rise by Ripple Current chart, 500 kHz data, linear interpolation at 20 K",
    "method": "computed"
   },
-  "ripple_current_20K_1000kHz_A": {
+  "ripple_current_20K_1MHz_A": {
    "typ": 3.42,
    "cond": "1000 kHz ripple, 25 C; DC bias and board not stated by Samsung",
    "src": "page",
@@ -442,12 +414,20 @@
  "curves": {
   "capacitance_vs_dc_bias": {
    "x": "dc_bias_V",
-   "y": "capacitance_change_pct",
-   "points": [[0.0, 0.0], [0.1, 0.2215], [0.2, 0.4954], [0.3, 0.743], [0.4, 0.8861], [0.5, 0.8462], [0.592, 0.7506], [0.676, 0.6517], [0.764, 0.3584], [0.868, -0.3205], [1.0, -1.576], [1.168, -3.553], [1.364, -6.126], [1.576, -9.075], [1.792, -12.18], [2.0, -15.23], [2.2, -18.29], [2.4, -21.51], [2.6, -24.77], [2.8, -27.97], [3.0, -31.0], [3.2, -33.86], [3.4, -36.62], [3.6, -39.28], [3.8, -41.82], [4.0, -44.22], [4.195, -46.45], [4.386, -48.52], [4.578, -50.49], [4.781, -52.41], [5.0, -54.35], [5.234, -56.31], [5.479, -58.26], [5.737, -60.18], [6.01, -62.06], [6.3, -63.89], [6.61, -65.69], [6.937, -67.45], [7.279, -69.17], [7.634, -70.82], [8.0, -72.37], [8.317, -73.75], [8.586, -74.98], [8.898, -76.17], [9.339, -77.44], [10.0, -78.89]],
+   "y": "capacitance_uF",
+   "points": [
+    [0.0, 22.0], [0.1, 22.049], [0.2, 22.109], [0.3, 22.163], [0.4, 22.195], [0.5, 22.186], [0.592, 22.165], [0.676, 22.143],
+    [0.764, 22.079], [0.868, 21.929], [1.0, 21.653], [1.168, 21.218], [1.364, 20.652], [1.576, 20.003], [1.792, 19.32], [2.0, 18.649],
+    [2.2, 17.976], [2.4, 17.268], [2.6, 16.551], [2.8, 15.847], [3.0, 15.18], [3.2, 14.551], [3.4, 13.944], [3.6, 13.358],
+    [3.8, 12.8], [4.0, 12.272], [4.195, 11.781], [4.386, 11.326], [4.578, 10.892], [4.781, 10.47], [5.0, 10.043], [5.234, 9.6118],
+    [5.479, 9.1828], [5.737, 8.7604], [6.01, 8.3468], [6.3, 7.9442], [6.61, 7.5482], [6.937, 7.161], [7.279, 6.7826], [7.634, 6.4196],
+    [8.0, 6.0786], [8.317, 5.775], [8.586, 5.5044], [8.898, 5.2426], [9.339, 4.9632], [10.0, 4.6442]
+   ],
    "cond": "25 C, LCR meter 120 Hz, 0.5 Vrms (chart attributes dsDcFre 120, dsDcSign 0.5); change relative to 0 V",
    "src": "page",
    "loc": "DC Bias chart data, every 2nd vendor point",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "The source gives the change from the 0 V value in percent; converted to uF with capacitance_uF = 22 uF at 0 V."
   },
   "capacitance_vs_dc_bias_smallsignal_model": {
    "x": "dc_bias_V",
@@ -512,7 +492,7 @@
    "loc": "Temperature Rise by Ripple Current chart, 500 kHz, every 3rd vendor point",
    "method": "vendor-data"
   },
-  "temperature_rise_vs_ripple_current_1000kHz": {
+  "temperature_rise_vs_ripple_current_1MHz": {
    "x": "ripple_current_A",
    "y": "temperature_rise_K",
    "points": [[1.02, 0.95], [1.17, 1.26], [1.32, 1.69], [1.47, 2.27], [1.62, 3.02], [1.77, 3.97], [1.92, 5.08], [2.07, 6.3], [2.22, 7.58], [2.38, 8.9], [2.53, 10.3], [2.69, 11.7], [2.84, 13.1], [2.99, 14.8], [3.15, 16.6], [3.3, 18.5], [3.45, 20.3], [3.6, 22.2], [3.74, 24.3], [3.89, 26.5], [4.04, 29.1]],
@@ -635,7 +615,25 @@
   }
  ],
  "gaps": [],
- "notes": ["Class II AC-level dependence: the AC Voltage chart gives -22.6 % at 0.01 Vrms relative to the catalogue level (120 Hz +-20 %, 0.5 +-0.1 Vrms). The static 0 V netlist gives C_eff 17.65 uF at 120 Hz, against 22 uF x (1 -22.6 %) = 17.04 uF (ratio 1.036) and the nominal 22 uF (ratio 0.802); the netlist value is nearer the 0.01 Vrms value than the catalogue value, so the netlists describe the small-signal (ripple) case. Converter ripple of tens of mV is nearer this small-signal condition (engineering judgement, not a vendor statement). Use the *_smallsignal_uF params, the capacitance_vs_dc_bias_smallsignal_model curve and the netlist ESR/|Z| curves for ripple; the catalogue-condition values (capacitance_bias_*_uF, computed from the DC Bias chart assuming the 0 V value equals the nominal) for comparison with other vendors' catalogue curves.", "Netlist DC-bias tracking: small-signal C_eff(V)/C_eff(0 V) - 1 from the netlists against the DC Bias chart change at the catalogue level: 3.3 V -16 % / -35.2 %; 5 V -30.4 % / -54.4 %; 9 V -57.7 % / -76.5 %; 10 V -62.4 % / -78.9 %.", "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc5V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.", "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.", "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating.", "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).", "ESR at 0 V, 25 C (netlist): 2.89 / 2.86 / 2.93 / 3.5 / 8.97 mohm at 0.4 / 0.5 / 0.6 / 1 / 2 MHz; at 500 kHz under bias: 3.3 V 2.99 mohm, 5 V 3.05 mohm, 9 V 3.29 mohm, 10 V 3.36 mohm.", "The netlist ESR curves have local peaks between 1 and 30 MHz (largest local maximum per condition: 0 V: 10.2 mohm at 2.3 MHz; dc3p3V: 11.6 mohm at 2.4 MHz; dc5V: 14.2 mohm at 3.96 MHz; dc9V: 19.6 mohm at 5.01 MHz; dc10V: 21.1 mohm at 5.37 MHz). A switching-edge spectrum there sees more than the 500 kHz ESR.", "Effective small-signal capacitance (25 C, netlist C_eff at 120 Hz): 0 V 17.6 uF, 3.3 V 14.8 uF, 5 V 12.3 uF, 9 V 7.47 uF, 10 V 6.64 uF; catalogue condition (from the chart, nominal at 0 V): 3.3 V 14.2 uF, 5 V 10 uF, 9 V 5.17 uF, 10 V 4.64 uF.", "X5R: maximum operating temperature 85 C. High-temperature resistance test at 150 % of rated voltage.", "Rating survey (source search, status Mass Production, 1206): 92 Samsung 22 uF parts; the highest rating is 25 V (CL31A226KAH1IN X5R, CL31A226KAHNNN X5R, CL31A226KAHNNW X5R, CL31A226KAK6NN X5R, CL31A226MAH1IN X5R, CL31A226MAHNNN X5R ...).", "Against CL31A226KAHNNNE (Samsung 22 uF 25 V X5R 1206, record in this library): small-signal C at 3.3 / 5 / 9 V 14.8 / 12.3 / 7.47 uF here, 14.9 / 11.9 / 6.81 uF there; ESR at 500 kHz, 0 V 2.86 mohm here, 3.14 mohm there."],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": ["capacitance_vs_dc_bias", "capacitance_vs_dc_bias_smallsignal_model"],
+   "says": "Capacitance under DC bias, 25 C: the SPICE netlists served for this number against the DC Bias chart of this part (catalogue AC level): 3.3 V 14.82 uF netlist, 14.24 uF chart; 5 V 12.28 uF netlist, 10.04 uF chart; 9 V 7.469 uF netlist, 5.172 uF chart; 10 V 6.642 uF netlist, 4.644 uF chart.",
+   "used": "the DC Bias chart, which is this part's own: capacitance_vs_dc_bias and capacitance_bias_*_uF are the values to use. The netlist values are only in capacitance_vs_dc_bias_smallsignal_model; the ESR and |Z| curves under bias come from the same netlists."
+  }
+ ],
+ "notes": [
+  "Class II AC-level dependence: the AC Voltage chart gives -22.6 % at 0.01 Vrms relative to the catalogue level (120 Hz +-20 %, 0.5 +-0.1 Vrms). The static 0 V netlist gives C_eff 17.65 uF at 120 Hz, against 22 uF x (1 -22.6 %) = 17.04 uF (ratio 1.036) and the nominal 22 uF (ratio 0.802); the netlist value is nearer the 0.01 Vrms value than the catalogue value, so the netlists describe the small-signal (ripple) case. That holds at 0 V only: under DC bias the netlists give more than the DC Bias chart of this part (ambiguities), so take capacitance_bias_*_uF and capacitance_vs_dc_bias.",
+  "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias is converted to uF with the nominal capacitance, capacitance_vs_temperature stays in capacitance_change_pct. capacitance_vs_temperature_dc5V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.",
+  "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.",
+  "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating.",
+  "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).",
+  "ESR at 0 V, 25 C (netlist): 2.89 / 2.86 / 2.93 / 3.5 / 8.97 mohm at 0.4 / 0.5 / 0.6 / 1 / 2 MHz; at 500 kHz under bias: 3.3 V 2.99 mohm, 5 V 3.05 mohm, 9 V 3.29 mohm, 10 V 3.36 mohm.",
+  "The netlist ESR curves have local peaks between 1 and 30 MHz (largest local maximum per condition: 0 V: 10.2 mohm at 2.3 MHz; dc3p3V: 11.6 mohm at 2.4 MHz; dc5V: 14.2 mohm at 3.96 MHz; dc9V: 19.6 mohm at 5.01 MHz; dc10V: 21.1 mohm at 5.37 MHz). A switching-edge spectrum there sees more than the 500 kHz ESR.",
+  "X5R: maximum operating temperature 85 C. High-temperature resistance test at 150 % of rated voltage.",
+  "Rating survey (source search, status Mass Production, 1206): 92 Samsung 22 uF parts; the highest rating is 25 V (CL31A226KAH1IN X5R, CL31A226KAHNNN X5R, CL31A226KAHNNW X5R, CL31A226KAK6NN X5R, CL31A226MAH1IN X5R, CL31A226MAHNNN X5R ...)."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",

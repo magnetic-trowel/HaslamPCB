@@ -176,6 +176,18 @@
    "src": "ds",
    "loc": "p. 1 ratings table, row LQM21PN2R2NGCD; list column rated_current_temp"
   },
+  "irms_ambient_max_C": {
+   "max": 85,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 1 ratings table, column heading"
+  },
+  "irms_125C_A": {
+   "max": 0.6,
+   "cond": "rated current at an ambient temperature of 125 °C",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM21PN2R2NGCD, column Ambient temperature 125 °C"
+  },
   "temperature_max_C": {
    "min": -55.0,
    "max": 125.0,
@@ -260,6 +272,18 @@
    "src": "net",
    "loc": "nodal analysis of the netlist",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ss_lc20",
+   "loc": "interpolated in the L-Current data"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM21PN2R2NGCD; list column rated_current_temp"
   }
  },
  "curves": {

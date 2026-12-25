@@ -39,8 +39,8 @@
  "package": {
   "name": "ESOP8 (body 5.0+/-0.5 x 3.9+/-0.4 mm, lead span 6.0+/-0.5 mm, 1.75 mm max height, 1.27 mm pitch, exposed pad GND)",
   "body_mm": [
-   3.9,
    5.0,
+   3.9,
    1.75
   ],
   "pins": {
@@ -113,7 +113,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 16 ESOP8 Recommended Land Pattern: 0.51 x 2.03 mm pads at 1.27 mm pitch, 7.62 mm outer extent, so pad centres at x = +/-(7.62 - 2.03)/2 = +/-2.795 mm (computed); thermal pad 3.56 mm tall (y) with 0.38 mm vias at 0.76 mm pitch, its width is not dimensioned (omitted). body_mm = [E1, D, A max]. Pins from the p. 2 pin configuration and p. 5 pin description; pins 1-4 at x < 0 from top to bottom."
+  "loc": "p. 16 ESOP8 Recommended Land Pattern: 0.51 x 2.03 mm pads at 1.27 mm pitch, 7.62 mm outer extent, so pad centres at x = +/-(7.62 - 2.03)/2 = +/-2.795 mm (computed); thermal pad 3.56 mm tall (y) with 0.38 mm vias at 0.76 mm pitch, its width is not dimensioned (omitted). body_mm = [D, E1, A max]. Pins from the p. 2 pin configuration and p. 5 pin description; pins 1-4 at x < 0 from top to bottom."
  },
  "params": {
   "vin_V": {
@@ -518,7 +518,8 @@
    "expr": "f_s_Hz = 1/(22.77e-12*R4_ohm + 0.315e-6); R4 = RT resistor from RT to GND; range 100-700 kHz",
    "src": "ds",
    "loc": "Operating Frequency p. 10 (equation printed as an image)",
-   "check": "R4 260 kohm: 1/(5.920e-6 + 0.315e-6) = 160.4 kHz vs EC 100/160/220 kHz; reference designs R4 73.2 kohm: 504.6 kHz, matching the 500 kHz of the typical curves. Computed."
+   "check": "R4 260 kohm: 1/(5.920e-6 + 0.315e-6) = 160.4 kHz vs EC 100/160/220 kHz; reference designs R4 73.2 kohm: 504.6 kHz, matching the 500 kHz of the typical curves. Computed.",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT = V_FB*(R2 + R5)/R2, V_FB 0.8 V; with R2 = 22 kohm: R5_kohm = 27.5*(V_OUT - 0.8); R5 from VOUT to FB, R2 from FB to GND",

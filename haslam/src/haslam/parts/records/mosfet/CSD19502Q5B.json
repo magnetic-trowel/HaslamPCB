@@ -2250,10 +2250,6 @@
    "y": "rds_on_mohm",
    "points": [
     [
-     4.0,
-     842.1
-    ],
-    [
      4.5,
      6.825
     ],
@@ -3275,6 +3271,7 @@
   "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
   "The PSpice Cgs is a table capacitor (subcircuit cgs) whose sensing capacitor sits on the drain node, so its current follows dVDS/dt instead of dVGS/dt and acts as gate-drain capacitance. The same file structure in TI's CSD19533Q5A, CSD18504Q5A and others uses a plain Cgs capacitor. Do not use the model for gate charge or switching; its on-resistance and threshold are sound.",
   "The EC Coss and Crss (925 and 17 pF, stated at VDS 40 V) match Figure 5 at 80 V, not at 40 V, where it reads 1580 and 28.9 pF. The curve is the one closer to the rated Qoss.",
+  "CSD19502Q5B.lib: the reverse capacitance of the model is larger than its output capacitance from 16 V on, which no real transistor shows (Coss contains Crss). Use the data sheet capacitances for switching loss.",
   "CSD19502Q5B.lib: the simulated model misses the data sheet typical values: qoss_nC 81.7 against 130 (-37%), qg_nC 92.97 against 48 (+94%), qg_6V_nC 84.12 against 30.61 (+175%). Both are kept; the solver uses the data sheet."
  ]
 }

@@ -89,7 +89,7 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.69,
    "cond": "output at ground",
    "src": "ds",
@@ -119,13 +119,13 @@
    "min": 0.7,
    "cond": "effective; 1 uF is recommended",
    "src": "ds",
-   "loc": "p. 14 electrical characteristics table"
+   "loc": "p. 14 output capacitor"
   },
   "cout_esr_mohm": {
    "max": 2000.0,
    "cond": "no minimum is required",
    "src": "ds",
-   "loc": "p. 14 electrical characteristics table"
+   "loc": "p. 14 output capacitor"
   },
   "en_high_V": {
    "min": 1.2,
@@ -191,6 +191,89 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.000966,
+     22.0
+    ],
+    [
+     0.003396,
+     17.87
+    ],
+    [
+     0.005919,
+     14.32
+    ],
+    [
+     0.008481,
+     11.42
+    ],
+    [
+     0.01103,
+     9.133
+    ],
+    [
+     0.0135,
+     7.381
+    ],
+    [
+     0.01585,
+     6.078
+    ],
+    [
+     0.01802,
+     5.14
+    ],
+    [
+     0.01996,
+     4.499
+    ],
+    [
+     0.02108,
+     4.242
+    ],
+    [
+     0.02361,
+     3.916
+    ],
+    [
+     0.03187,
+     3.522
+    ],
+    [
+     0.0381,
+     3.331
+    ],
+    [
+     0.06393,
+     2.896
+    ],
+    [
+     0.1001,
+     2.509
+    ],
+    [
+     0.1269,
+     2.374
+    ],
+    [
+     0.19,
+     2.202
+    ],
+    [
+     0.25,
+     2.102
+    ]
+   ],
+   "cond": "COUT 1 uF; no minimum is required",
+   "src": "ds",
+   "loc": "p. 8 Fig. 26 maximum COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
   },
   "ground_current_vs_current": {
    "x": "iout_A",

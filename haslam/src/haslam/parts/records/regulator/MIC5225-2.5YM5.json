@@ -91,7 +91,7 @@
    "method": "computed",
    "note": "printed as /0.25/1 %; times 10*V/.1499"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.3,
    "max": 0.5,
    "cond": "output at ground",
@@ -115,13 +115,13 @@
    "min": 1.0,
    "cond": "or greater",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics table"
+   "loc": "p. 7 output capacitor"
   },
   "cout_esr_mohm": {
    "max": 300.0,
    "cond": "recommended maximum",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics table"
+   "loc": "p. 7 output capacitor"
   },
   "en_high_V": {
    "min": 2.0,
@@ -443,10 +443,6 @@
    "uncertainty": "vector figure; within about 0.2 % of the axis range"
   }
  },
- "notes": [
-  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.0001: table 50, figure 7.732; 0.05: table 230, figure 252.5; 0.15: table 310, figure 328.8. The figure curve is used between them.",
-  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.0001: table 29, figure 18.81; 0.05: table 500, figure 475.8; 0.15: table 3000, figure 2900. The figure curve is used between them."
- ],
  "package": {
   "name": "SOT-23-5 (M5)",
   "pins": {
@@ -476,5 +472,27 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_vs_frequency"
+   ],
+   "says": "The frequency axis on p. 4 is printed in Hz with ticks from 0.01 to 1000; a rejection that falls from below 1 Hz is not plausible.",
+   "used": "the ticks taken as kHz"
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "cout_min_uF"
+   ],
+   "says": "The application text on p. 7 asks for 1.0 uF or more, the general description on p. 1 for 2.2 uF.",
+   "used": "the 1.0 uF of the application text; 2.2 uF satisfies both"
+  }
+ ],
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.0001: table 50, figure 7.732; 0.05: table 230, figure 252.5; 0.15: table 310, figure 328.8. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.0001: table 29, figure 18.81; 0.05: table 500, figure 475.8; 0.15: table 3000, figure 2900. The figure curve is used between them."
  ]
 }

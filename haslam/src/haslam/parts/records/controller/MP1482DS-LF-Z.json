@@ -43,8 +43,8 @@
  "package": {
   "name": "SOIC8 (JEDEC MS-012 variation AA), no exposed pad",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.75
   ],
   "pins": {
@@ -116,7 +116,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 12 Package Information: body 4.80-5.00 x 3.80-4.00 mm (body_mm = [width 3.9 nominal, length 4.9 nominal, max height 1.75]), lead span 5.80-6.20, lead width 0.33-0.51, pitch 1.27 BSC; Recommended Land Pattern: pads 0.024 in (0.61) x 0.063 in (1.60), 1.27 pitch, rows 0.213 in (5.40) centre to centre (read from the drawing). Pin map p. 2. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+  "loc": "p. 12 Package Information: body 4.80-5.00 x 3.80-4.00 mm (body_mm = [length 4.9 nominal, width 3.9 nominal, max height 1.75]), lead span 5.80-6.20, lead width 0.33-0.51, pitch 1.27 BSC; Recommended Land Pattern: pads 0.024 in (0.61) x 0.063 in (1.60), 1.27 pitch, rows 0.213 in (5.40) centre to centre (read from the drawing). Pin map p. 2. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
  },
  "params": {
   "vin_V": {
@@ -668,7 +668,8 @@
    "expr": "fSW fixed 340 kHz (305-375 kHz); no RT or SYNC pin; 100 kHz when VFB = 0 V (short-circuit fold-back)",
    "src": "ds",
    "loc": "p. 3 EC Fosc1, Fosc2; p. 6 Figure 1 (oscillator 340KHz)",
-   "check": "Minimum on time 220 ns typ at 340 kHz limits duty to 7.5 %: lowest VOUT at full frequency from 18 V is about 1.35 V (computed)"
+   "check": "Minimum on time 220 ns typ at 340 kHz limits duty to 7.5 %: lowest VOUT at full frequency from 18 V is about 1.35 V (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.923*(R1 + R2)/R2, R1 VOUT to FB, R2 FB to GND (R2 up to 100 kohm, typical 10 kohm); with R2 = 10 kohm, R1_kohm = 10.83*(VOUT - 0.923)",

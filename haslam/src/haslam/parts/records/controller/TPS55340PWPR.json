@@ -58,8 +58,8 @@
  "package": {
   "name": "PWP0014K (HTSSOP-14 PowerPAD, 1.2 mm max)",
   "body_mm": [
-   4.4,
    5.0,
+   4.4,
    1.2
   ],
   "pins": {
@@ -187,7 +187,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "body_mm = [x, y, height] (body 4.3-4.5 x 4.9-5.1, lead span 6.2-6.6; outline p. 37). Lands from PWP0014K Example Board Layout p. 38: 14X 1.5 x 0.45, 12X 0.65 pitch, rows (5.8) apart; pad 15 = solder-mask-defined opening 2.6 x 2.59 over (3.4) x (5) metal (note 9: metal may vary). Pins from Table 5-1."
+  "loc": "body_mm = [length, width, height] (body 4.3-4.5 x 4.9-5.1, lead span 6.2-6.6; outline p. 37). Lands from PWP0014K Example Board Layout p. 38: 14X 1.5 x 0.45, 12X 0.65 pitch, rows (5.8) apart; pad 15 = solder-mask-defined opening 2.6 x 2.59 over (3.4) x (5) metal (note 9: metal may vary). Pins from Table 5-1."
  },
  "params": {
   "vin_V": {
@@ -1202,7 +1202,8 @@
    "expr": "R_FREQ_kohm = 57500*f_SW_kHz**-1.03 (Eq. 1); inverse f_SW_kHz = 41600*R_FREQ_kohm**-0.97 (Eq. 2); resistor FREQ to AGND, required even when synchronized",
    "src": "ds",
    "loc": "7.3.2 Equations 1 and 2",
-   "check": "RFREQ 80 kohm: Eq. 2 gives 593 kHz vs EC 460/577/740 kHz; 600 kHz: Eq. 1 gives 79.1 kohm (8.2.1.2.2 quotes 78.4 kohm, 78.7 kohm used); RFREQ 40 kohm: Eq. 2 gives 1162 kHz vs EC typ 1140"
+   "check": "RFREQ 80 kohm: Eq. 2 gives 593 kHz vs EC 460/577/740 kHz; 600 kHz: Eq. 1 gives 79.1 kohm (8.2.1.2.2 quotes 78.4 kohm, 78.7 kohm used); RFREQ 40 kohm: Eq. 2 gives 1162 kHz vs EC typ 1140",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT_V = 1.229*(R_SH/R_SL + 1)",

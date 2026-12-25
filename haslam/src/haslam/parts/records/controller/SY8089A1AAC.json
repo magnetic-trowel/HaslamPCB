@@ -35,8 +35,8 @@
  "package": {
   "name": "SOT23-5 (body 2.80-3.10 x 1.50-1.70 mm, lead span 2.70-3.00 mm, 1.10-1.30 mm height, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.95,
+   1.6,
    1.3
   ],
   "pins": {
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.95 and 1.30 max height (p. 9 package outline). Lands from p. 9 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch, 1.90 mm between the two pads of the pin 4/5 row, rows 2.40 mm apart centre to centre. Pins from the p. 2 pinout (EN 1, GND 2, LX 3 on one side; IN 4 opposite LX, FB 5 opposite EN)."
+  "loc": "body_mm = [length, width, height] with mid-tolerance body 1.60 x 2.95 and 1.30 max height (p. 9 package outline). Lands from p. 9 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch, 1.90 mm between the two pads of the pin 4/5 row, rows 2.40 mm apart centre to centre. Pins from the p. 2 pinout (EN 1, GND 2, LX 3 on one side; IN 4 opposite LX, FB 5 opposite EN)."
  },
  "params": {
   "vin_V": {
@@ -772,7 +772,8 @@
    "expr": "f_SW = 1.5 MHz fixed (no RT/FREQ pin); IOUT 0.5 A, CCM",
    "src": "ds",
    "loc": "Electrical Characteristics p. 4; Features p. 1",
-   "check": "Typical only, no tolerance. The 1.0 uH table choice agrees with the 40 % ripple rule at 1.5 MHz (see inductor_ripple). Light-load efficiency (82-85 % at 1 mA) implies pulse skipping, but no light-load mode is described."
+   "check": "Typical only, no tolerance. The 1.0 uH table choice agrees with the 40 % ripple rule at 1.5 MHz (see inductor_ripple). Light-load efficiency (82-85 % at 1 mA) implies pulse skipping, but no light-load mode is described.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + RH/RL); RH = (V_OUT - 0.6 V)*RL/0.6 V; RH from VOUT to FB, RL from FB to GND (RL 10-200 k)",

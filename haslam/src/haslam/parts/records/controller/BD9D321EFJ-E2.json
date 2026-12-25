@@ -35,7 +35,7 @@
   "name": "HTSOP-J8 (exposed FIN pad to ground plane)",
   "body_mm": [
    4.9,
-   6.0,
+   3.9,
    1.0
   ],
   "pins": {
@@ -50,7 +50,7 @@
    "9": "FIN exposed pad (connect to the internal ground plane with multiple vias)"
   },
   "src": "ds",
-  "loc": "p. 1 Package W x D x H(max) 4.90 x 6.00 x 1.00 mm (6.00 includes leads); p. 2 Pin Descriptions"
+  "loc": "p. 1 Package W x D x H(max) 4.90 x 6.00 x 1.00 mm (6.00 includes leads); p. 2 Pin Descriptions. Body 4.9 x 3.9 mm, 1.0 max height, 6.0 over the leads: p. 24 drawing."
  },
  "params": {
   "vin_V": {
@@ -791,7 +791,8 @@
    "expr": "No setting: t_ON = V_OUT/(V_IN*700 kHz) is derived internally from VOUT/VIN, giving about 700 kHz in PWM mode",
    "src": "ds",
    "loc": "p. 11 1-1 Constant On Time Control",
-   "check": "VIN 12 V, VOUT 1.8 V: t_ON = 214.3 ns vs EC Ton 215 ns typ (computed)"
+   "check": "VIN 12 V, VOUT 1.8 V: t_ON = 214.3 ns vs EC Ton 215 ns typ (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = (R1 + R2)/R2*V_REF; r = V_OUT_T/V_IN: 0.07 <= r <= 0.5: V_REF = -0.02*r + 0.765 V; 0.5 < r <= 0.65: V_REF = -0.22*r**2 + 0.2*r + 0.7105 V (R1 VOUT-FB, R2 FB-GND)",

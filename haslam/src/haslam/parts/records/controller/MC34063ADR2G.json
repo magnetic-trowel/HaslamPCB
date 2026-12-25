@@ -768,7 +768,8 @@
    "expr": "C_T = 4.0e-5 * t_on (C_T in uF, t_on in us; the table prints no units); t_on/t_off follows the topology rows below; t_on + t_off = 1/f_min; t_off = (t_on + t_off)/(t_on/t_off + 1); t_on = (t_on + t_off) - t_off. Oscillator period is set by C_T alone (charge 35 uA, discharge 220 uA typ); f up to 100 kHz",
    "src": "ds",
    "loc": "Figure 17 Design Formula Table p. 11; Figure 3 p. 4",
-   "check": "units inferred from Figure 3: C_T 1.0 nF reads t_on 25.9 us, and 4.0e-5 x 25.9 = 1.04e-3 uF (1.04 nF). Example circuits: step-up 1500 pF, step-down 470 pF, inverting 1500 pF"
+   "check": "units inferred from Figure 3: C_T 1.0 nF reads t_on 25.9 us, and 4.0e-5 x 25.9 = 1.04e-3 uF (1.04 nF). Example circuits: step-up 1500 pF, step-down 470 pF, inverting 1500 pF",
+   "set_by": "capacitor"
   },
   "output_setting": {
    "expr": "|V_out| = 1.25*(1 + R2/R1) (R2 from output to pin 5, R1 from pin 5 to GND; for the inverting circuit the divider references the negative output, Figure 13)",
@@ -840,6 +841,10 @@
   {
    "key": "model",
    "reason": "not found: the data sheet names no model, and the one product-page URL tried on www.onsemi.com (dc-dc-converters/mc34063a) returned a generic products page; not searched further"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the data sheet prints only the upper end, 100 kHz (p. 1)"
   }
  ],
  "notes": [

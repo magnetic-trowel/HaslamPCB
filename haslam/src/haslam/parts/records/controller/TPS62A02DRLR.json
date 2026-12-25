@@ -106,13 +106,13 @@
    "loc": "p. 5 Specifications"
   },
   "en_high_V": {
-   "max": 1.2,
+   "min": 1.2,
    "cond": "EN rising",
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
   "en_low_V": {
-   "min": 0.4,
+   "max": 0.4,
    "cond": "EN falling",
    "src": "ds",
    "loc": "p. 5 Specifications"
@@ -139,7 +139,7 @@
    "note": "typical only; set by the adaptive off time, not by an oscillator"
   },
   "soft_start_ms": {
-   "typ": 1.0,
+   "max": 1.0,
    "cond": "EN high to VFB 0.56 V",
    "src": "ds",
    "loc": "p. 5 Specifications"
@@ -323,7 +323,8 @@
    "src": "ds",
    "loc": "p. 5 fSW; p. 8 overview",
    "method": "text",
-   "check": "2400 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 150 ns without the switch and diode drops (computed)"
+   "check": "2400 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 150 ns without the switch and diode drops (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 100 kohm (R1 from V_OUT to FB, R2 from FB to ground)",

@@ -65,8 +65,8 @@
  "package": {
   "name": "SOP8 / SOIC-8 150 mil (body 4.70-5.10 x 3.80-4.00 mm, 1.35-1.75 mm high, lead span 5.80-6.20 mm, 1.27 mm pitch)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.75
   ],
   "pins": {
@@ -80,7 +80,7 @@
    "8": "GND"
   },
   "src": "ds",
-  "loc": "body_mm = [x, y, height] using mid-tolerance body 3.90 x 4.90 and 1.75 max height (p. 13 SOP8 Package Mechanical Dimensions). Pins from Table 1 p. 2 and the ds5 pin-out text. No land pattern is published."
+  "loc": "body_mm = [length, width, height] using mid-tolerance body 3.90 x 4.90 and 1.75 max height (p. 13 SOP8 Package Mechanical Dimensions). Pins from Table 1 p. 2 and the ds5 pin-out text. No land pattern is published."
  },
  "params": {
   "vin_V": {
@@ -308,7 +308,8 @@
    "expr": "f_SW_kHz = 150 fixed (127-173 kHz); no RT pin. When the second current limit trips the frequency drops from 150 kHz to 50 kHz.",
    "src": "ds",
    "loc": "General Description p. 1; Electrical Characteristics (DC Parameters) p. 7",
-   "check": "EC Fosc 127/150/173 kHz (+/-15 %) at VIN 12 V, IOUT 0.5 A; foldback 50 kHz is a text value only."
+   "check": "EC Fosc 127/150/173 kHz (+/-15 %) at VIN 12 V, IOUT 0.5 A; foldback 50 kHz is a text value only.",
+   "set_by": "fixed"
   },
   "duty_limits": {
    "expr": "D_MAX = 100 % (VFB 0 V); VIN,min ~= VOUT + 1.5 V (minimum drop out, Features); no minimum on-time published",

@@ -6,8 +6,8 @@
 
 Per part it reads the SimSurfing product list (mlcc.csv), the reference sheet and the
 technical-data PDF, the characteristics service (C against DC bias and temperature, heating
-against ripple current, |Z| and R) and one SPICE netlist per DC bias. ESR, |Z|, ESL and SRF are
-computed from the netlist elements and compared with the service's measured |Z| and R curves; a
+against ripple current, |Z| and R) and one SPICE netlist per DC bias. ESR, |Z| and SRF are
+computed from the netlist elements (ESL from those curves, capesl.py) and compared with the service's measured |Z| and R curves; a
 part whose netlist misses them is refused. Every download is kept in CACHE_DIR (one connection, a
 pause after each request) and never committed.
 
@@ -33,6 +33,7 @@ from pathlib import Path
 import numpy as np
 
 import _haslam  # noqa: F401
+import capesl
 from haslam.parts import library as partlib
 
 SERVICE = 'https://ds.murata.co.jp/simserve/characteristics?'
@@ -40,6 +41,8 @@ LIST = 'https://ds.murata.co.jp/simsurfing_data/data/mlcc.zip'
 MEAS = 'https://ds.murata.co.jp/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf'
 SPEC = 'https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/{}-01A-EN_PDF_CERAMICCAPACITORSMD'
 BIASES = (3.3,5,9,12,16,24,36,48,80)          # V; those within the rating are used
+DERATING = ('Murata marks this part "Volt. & temp. derating recommended product" (tech p. 1, below the rating row). The sheet gives no derating figures: '
+            'run it below its rated voltage and its maximum temperature.')
 NETLIST_BIASES = (0,3.3,5,12,24,48)
 SERIES_SHEET = 'GRM32EC72A106KE05'            # its Table 2 states the GRM reflow lands by chip size, not by part
 PAUSE_S = 1.0
@@ -367,14 +370,9 @@ def record(part,cache,use=''):
         if i in (0,len(fine)-1):
             raise ValueError(f'{id}: no impedance minimum inside the netlist range')
         for k in (k for k in ((400,500,600,1000,2000) if v==0 else (500,)) if k*1e3>=floor):
-            P[f'esr_{k}kHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
+            P[f'esr_{k}kHz{tag}_mohm' if k<1000 else f'esr_{k//1000}MHz{tag}_mohm'] = dict(typ=sig(float(impedance(net,[k*1e3])[0].real)*1e3),cond=f'{k} kHz, {v:g} V DC, 25 C',src=id,loc='Re Z of netlist',method='model')
         if v==0:
-            srf = fine[i]
-            fl = next((f for f in (1e7,3e7,1e8,3e8,1e9,3e9) if f>=2*srf),top)      # the frequencies the other records use
-            for f,name in ((fl,'esl_nH'),)+(((1e8,'esl_100MHz_nH'),) if fl<1e8 else ()):
-                w = 2*np.pi*f
-                x = float(impedance(net,[f])[0].imag)
-                P[name] = dict(typ=sig(x/w*1e9,3),cond=f'Im(Z)/(2 pi f) at {f/1e6:g} MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)',src=id,loc='computed from all netlist elements',method='model')
+            capesl.put(P,C,id,note=' (Murata removes land pattern and via holes, meas p. 4)')
 
     # body and lands
     L,W = dims(row['L']),dims(row['W'])
@@ -410,6 +408,15 @@ def record(part,cache,use=''):
         ss = P['capacitance_bias_0V_smallsignal_uF']['typ']
         notes.append(f'Class II AC-level dependence: at 0 V and 25 C the catalogue condition ({cat}) curve gives {C["capacitance_vs_dc_bias"]["points"][0][1]:g} uF, the 0.01 Vrms curve {ss:g} uF. Converter ripple of tens of mV is nearer the small-signal condition (engineering judgement, not a vendor statement): use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple.')
         notes.append('Small-signal capacitance at DC bias (25 C, 0.01 Vrms): '+', '.join(f"{v:g} V {P[f'capacitance_bias_{key(v)}V_smallsignal_uF']['typ']:g} uF" for v in used)+'.')
+    ambiguities = []
+    pairs = [(v,P[f'capacitance_bias_{key(v)}V_smallsignal_uF']['typ'],P[f'capacitance_bias_{key(v)}V_uF']['typ']) for v in used
+             if {f'capacitance_bias_{key(v)}V_smallsignal_uF',f'capacitance_bias_{key(v)}V_uF'}<=set(P)]
+    if any(s>1.1*c for _,s,c in pairs):               # on nearly every part the two meet within 9 % at high bias
+        ambiguities.append(dict(kind='condition',keys=['capacitance_vs_dc_bias','capacitance_vs_dc_bias_ac10mV'],
+                                says=f'The two DC-bias curves Murata serves for this part separate at high bias (25 C, 0.01 Vrms against {cat}): '+'; '.join(f'{v:g} V {s:g} against {c:g} uF' for v,s,c in pairs if s>1.05*c)+'.',
+                                used=f"both. For a design value take the lower, capacitance_vs_dc_bias (capacitance_bias_*V_uF); the small-signal values stand under capacitance_vs_dc_bias_ac10mV and capacitance_bias_*V_smallsignal_uF."))
+    if 'temp. derating recommended' in tech:
+        notes.append(DERATING)
     if row['production_status_en-us']!='B':
         notes.append(f"mlcc.csv production_status_en-us is {row['production_status_en-us']} (most parts carry B; the list does not explain its codes). Check availability before designing it in.")
     split = []
@@ -431,7 +438,7 @@ def record(part,cache,use=''):
     model = dict(kind='spice',url=SERVICE+f'ReqType=GetNetList&partnumbers={part}&dc=0&tc=25',
                  note='Murata SPICE netlist (.mod, series R-L-C ladder, "Copyright(C) Murata Manufacturing Co., Ltd."); static small-signal, one per dc=<V> and tc=<degC>. First series capacitor per bias at 25 C: '+', '.join(f'{v:g} V {sig(x*1e6,3):g} uF' for v,x in mains.items())+'. Files not committed.')
     return dict(schema=partlib.SCHEMA,mpn=part,manufacturer='Murata',**{'class':'capacitor'},status='research record',summary=summary,
-                family=f'Murata {part[:3]} ({metric}M) {tc} {rated:g} V',sources=src,package=package,params=P,curves=C,models=[model],gaps=gaps,notes=notes)
+                family=f'Murata {part[:3]} ({metric}M) {tc} {rated:g} V',sources=src,package=package,params=P,curves=C,models=[model],gaps=gaps,**({'ambiguities':ambiguities} if ambiguities else {}),notes=notes)
 
 
 def _meta(cache,part,id):
