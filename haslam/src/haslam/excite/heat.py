@@ -85,6 +85,8 @@ def feed_eta(f):
     parameter), else its class prior (a cell's: haslam.physics.converter.ETA through its source; a switching
     regulator's: haslam.excite.dc.ETA). rail_demand used 0.88 and 0.85 whatever the facts stated."""
     from . import dc as DC
+    if f.get("parallel"):               # parallel cells: P_in is the sum of their P_out / eta
+        return 1.0 / sum(f2["share"] / feed_eta(dict(f2, parallel=None)) for f2 in DC.cell_feeds(f))
     if f.get("eta") is not None:
         return float(f["eta"].typ)
     if f["kind"] == "cell":
@@ -188,6 +190,7 @@ def junction_param(bd, intent, ref):
 def params(bd, dcp, P, intent=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
     dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient."""
+    from . import dc as DC
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -222,7 +225,7 @@ def params(bd, dcp, P, intent=None):
                              f"extra surface cooling over a region of the {hs.get('side', 'top')} face ({why})"))
     hot = {ld["ref"] for ld in dcp.loads if bd.part_kind.get(ld["ref"], ("",))[0] != "connector"}
     hot |= {sl["ref"] for sl in getattr(dcp, "self_loads", [])}
-    for f in dcp.feeds.values():
+    for _, f in DC.each_feed(dcp):
         # a cell's inductor heats by its winding's DC loss (lumped_heat): its R_jp is a prior like any part's (it
         # took the 2-pin class value at its typical point only, never sampled and never asked for)
         # (and the cell's external switch FETs, which take its switch losses: switch_parts)
@@ -231,7 +234,7 @@ def params(bd, dcp, P, intent=None):
             ({f["ref"]} if f["kind"] in ("linear", "switching") else set())
     for ref in sorted(r for r in hot if r):
         out.append(junction_param(bd, intent, ref))
-    for f in dcp.feeds.values():
+    for _, f in DC.each_feed(dcp):
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
             iv = intent_value(intent, "parts", f["ref"], "R_on_ohm")
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
@@ -244,9 +247,11 @@ def params(bd, dcp, P, intent=None):
             out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
                              "rectifier forward drop (small Schottky class range)"))
         ron = (P.get(c["src"]) or {}).get("R_on")
-        out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
-                   Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
-                         "switch on-resistance (integrated switch class range); no datasheet value"))
+        # (the phases of one controller, parallel cells, have one switch technology: its parameter once)
+        if not (f.get("share") is not None and any((p.subject, p.name) == (f"heat:{c['ctrl']}", "R_on_ohm") for p in out)):
+            out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
+                       Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
+                             "switch on-resistance (integrated switch class range); no datasheet value"))
         iv = intent_value(intent, "parts", c["ctrl"], "R_on_tc_per_K")
         if (f"heat:{c['ctrl']}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
             out.append(Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
@@ -306,7 +311,7 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat
         add(sl["ref"], cv.get(sl["key"], 0.0) * DC.rail_mag(dcp, sl["rail"]), loss=False)
-    for r, f in dcp.feeds.items():
+    for r, f in DC.each_feed(dcp):
         if f["kind"] == "cell":
             c = f["cell"]
             v = cv.get(c["src"]) or {}
@@ -331,7 +336,7 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 # the class priors (R_on, C_sw up to 1.3 nF) read a 1 W loss in a 1.4 W converter of 80-93 %
                 eta = cv.get((f["eta"].subject, "eta"), f["eta"].typ)
                 if c["cls"] == "buckboost":
-                    I_out = IL / max(1.0, DC._ratio(dcp, r, cv))
+                    I_out = IL / max(1.0, DC._ratio(dcp, r, cv, f))
                 loss = max(1 / eta - 1, 0.0) * vo * I_out
                 rw = 0.0
                 if c["rect"]:
@@ -354,7 +359,7 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 if vo and vi and vi < vo and c.get("src2"):
                     v = dict(cv.get(c["src2"]) or {}, I_A=IL)
                     V = v.get("V_V", vo)
-                I_out = IL / max(1.0, DC._ratio(dcp, r, cv))
+                I_out = IL / max(1.0, DC._ratio(dcp, r, cv, f))
             w_c = cond + switching_loss(V, IL, v)
             w_r = val.get((f"heat:{c['rect']}", "V_f_V"), V_F[1]) * CV.rectifier_current(top, IL, D) if c["rect"] else 0.0
             # a working converter: no more loss than the efficiency prior of a switching regulator without a cell
@@ -604,6 +609,7 @@ def cell_points(dcp, srcs, cps, own, cell_out, nlc, idle=(), P=None):
     from . import dc as DC
     ncp = len(own)
     cvs, ac_scale = [], {}
+    top = {f["cell"]["src"]: f.get("I_hi") for _, f in DC.each_feed(dcp) if f["kind"] == "cell"}
     for c in range(ncp):
         cv = dict(own[c])
         for s in srcs:
@@ -620,7 +626,7 @@ def cell_points(dcp, srcs, cps, own, cell_out, nlc, idle=(), P=None):
                     else:
                         il = CV.inductor_from_output(cell.get("top") or cell["cls"], demand, D)
                     # no more than its operating range's top (the DC flow current-limits its loads there too)
-                    il = min(il, (dcp.feeds.get(cell["vout"]) or {}).get("I_hi") or il)
+                    il = min(il, top.get(cell["src"]) or il)
                 elif any(cell is x for x in idle):
                     il = 0.0
                     if s.name == cell["src"] and (f"heat:{cell['ctrl']}", "I_q_A") in nlc[c]:
@@ -720,9 +726,13 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             return iv
         return ld.get("prior", 0.0)          # a connector's prior is already its unstated export (EXPORT_SHARE)
     cell_out = {}
-    for f in dcp.feeds.values():
-        if f["kind"] == "cell":
-            cell_out[f["cell"]["src"]] = (f["cell"], rail_demand(dcp, f["cell"]["vout"], load_amps))
+    typ = {s.name: {getattr(p, "name", k): getattr(p, "typ", p) for k, p in (P.get(s.name) or {}).items()} for s in srcs}
+    for r, f0 in dcp.feeds.items():
+        if f0["kind"] != "cell":
+            continue
+        # each of a rail's parallel cells sustains its own share of the demand (all of it at each doubled their heat)
+        for f, amps in DC.cell_split(dcp, r, rail_demand(dcp, r, load_amps), typ):
+            cell_out[f["cell"]["src"]] = (f["cell"], amps)
             if f["cell"].get("src2"):          # a buck-boost's output leg carries the same inductor current
                 cell_out[f["cell"]["src2"]] = cell_out[f["cell"]["src"]]
     idle = idle_cells(bd, cell_out)

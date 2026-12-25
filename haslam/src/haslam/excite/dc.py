@@ -281,6 +281,32 @@ def merge_buckboost(cells):
     return cells
 
 
+def parallel_cells(c, cells):
+    """The other cells that work in parallel with cell c (dicts with cls or class, vin, vout, sw: the plan's cells or the
+    brief's structures): the same class between the same input and output rail, each with its own switch node (the phases
+    of a multiphase converter, two regulators paralleled for current). Cells that make one rail from different inputs are
+    alternatives (USB or battery), not parallel."""
+    key = lambda x: (x.get("cls") or x.get("class"), x.get("vin"), x.get("vout"))
+    if not (c.get("vin") and c.get("vout") and c.get("sw")):
+        return []
+    out, seen = [], {c["sw"]}
+    for x in cells:
+        if x.get("id") != c.get("id") and key(x) == key(c) and x.get("sw") and x["sw"] not in seen:
+            seen.add(x["sw"])
+            out.append(x)
+    return out
+
+
+def cell_feeds(f):
+    """A cell feed's converters: the feed itself and those in parallel with it (f["parallel"], feeds of their own)."""
+    return [f] + list(f.get("parallel") or [])
+
+
+def each_feed(pl):
+    """(rail, feed) of every feed of the plan, each of a rail's parallel cells on its own."""
+    return [(r, x) for r, f in pl.feeds.items() for x in (cell_feeds(f) if f["kind"] == "cell" else [f])]
+
+
 def plan(board, brief, bd, P, srcs, intent=None):
     """The DC plan from the brief (rails, sources, cells), the circuit model's ground set and the AC
     ledger P ({source name: {param: Param}}) for the cells' operating points."""
@@ -420,6 +446,53 @@ def plan(board, brief, bd, P, srcs, intent=None):
             return None
         (r2,) = ns - {r}
         return r2 if r2 in rails and r2 not in grounds and fed_on_board(r2) else None
+
+    def cell_feed(r, cell):
+        """The feed of rail r through one commutation cell."""
+        f = dict(kind="cell", cell=cell, ref=cell["ctrl"])
+        # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
+        # what its loads can draw through it), not a current its loads must take
+        # (a 4-switch cell's range is its switching leg's: the buck leg's ledger current is 0 in the boost region)
+        pi = max((p for s2 in (cell["src"], cell.get("src2")) for p in (P.get(s2) or {}).values()
+                  if getattr(p, "name", "") == "I_A"), key=lambda p: p.hi, default=None)
+        if pi is not None and pi.hi > 0:
+            f["I_hi"] = float(pi.hi)
+        # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
+        # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
+        # current held it at every corner and its heat ignored it (class R_on and C_sw priors instead)
+        fe = _eta((facts.get(r) or {}).get("eta"), f"facts.nets.{r}.eta") or \
+            _eta((((intent or {}).get("cells") or {}).get(cell["id"]) or {}).get("eta"), f"facts.cells.{cell['id']}.eta")
+        if fe:
+            # the input takes P_out / eta (without it the cell's duty, lossless)
+            f["eta"] = Param(f"dc:{cell['ctrl']}", "eta", *fe, "", "intent", "the intent file")
+        return f
+
+    def cell_output(c, r):
+        """(typ, lo, hi, source, basis) of the current cell c is stated or ledgered to deliver into rail r, None without
+        one: its operating current (the facts' cells.<id>.I_out_A, else its ledger I_A, the commutated current, through
+        its topology at its typical duty)."""
+        sid = c["id"]
+        io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
+        if io is not None:
+            return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
+        # a 4-switch cell's current is its switching leg's (as its cap above): the buck leg's ledger I_A is 0 in
+        # the boost region, where it alone gave the feed no output
+        src = max((s2 for s2 in (c["src"], c.get("src2")) if s2),
+                  key=lambda s2: max((p.hi for p in (P.get(s2) or {}).values() if getattr(p, "name", "") == "I_A"),
+                                     default=-1.0))
+        ps = {getattr(p, "name", ""): p for p in (P.get(src) or {}).values()}
+        pi = ps.get("I_A")
+        if pi is None or pi.hi <= 0:
+            return None
+        D = min(max(ps["D"].typ if "D" in ps else 0.5, 0.02), 0.98)
+        if c["cls"] == "buckboost":
+            # I_L is the output current bucking, the input current boosting (as _cell_cap)
+            vo, vi = abs(volts(r) or 0.0), abs(volts(c["vin"]) or 0.0)
+            k = max(1.0, vo / (c.get("eta", 1.0) * vi)) if vo and vi else 1.0
+            vals = [x / k for x in (pi.typ, pi.lo, pi.hi)]
+        else:
+            vals = [CV.output_from_inductor(_top(c), x, D) for x in (pi.typ, pi.lo, pi.hi)]
+        return (*vals, pi.source, f"{sid}'s operating current ({pi.source}: {pi.basis})")
     # feeds: what delivers each rail's current
     over = {n: (d or {}).get("source") for n, d in ((intent or {}).get("nets") or {}).items() if (d or {}).get("source")}
     for r in sorted(rails):
@@ -427,31 +500,26 @@ def plan(board, brief, bd, P, srcs, intent=None):
         cell = next((c for c in cells.values() if c["vout"] == r), None)
         src_ref = over.get(r) or ref_of.get((d.get("source") or {}).get("part"))
         if cell is not None:
-            pl.feeds[r] = dict(kind="cell", cell=cell, ref=cell["ctrl"])
-            # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
-            # what its loads can draw through it), not a current its loads must take
-            # (a 4-switch cell's range is its switching leg's: the buck leg's ledger current is 0 in the boost region)
-            pi = max((p for s2 in (cell["src"], cell.get("src2")) for p in (P.get(s2) or {}).values()
-                      if getattr(p, "name", "") == "I_A"), key=lambda p: p.hi, default=None)
-            # a rail several cells feed (phases, ORed converters): its cap is the cells' ranges together (the
-            # first cell's alone delivered 2 A of a stated 3 A from two 2 A phases); the flow itself is still
-            # taken through the first cell
+            # a rail several cells feed: those between the same rails work in parallel and share its current
+            # (cell_split) by what each delivers at its own operating point; a cell from another input is an
+            # alternative source, and one supplies at a time
             others = [c2 for c2 in cells.values() if c2["vout"] == r and c2 is not cell]
-            tops = [p.hi for c2 in others for p in (P.get(c2["src"]) or {}).values()
-                    if getattr(p, "name", "") == "I_A" and p.hi > 0]
-            if pi is not None and pi.hi > 0:
-                pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
-            if others:
-                pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
-            # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
-            # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
-            # current held it at every corner and its heat ignored it (class R_on and C_sw priors instead)
-            fe = _eta((facts.get(r) or {}).get("eta"), f"facts.nets.{r}.eta") or \
-                _eta((((intent or {}).get("cells") or {}).get(cell["id"]) or {}).get("eta"), f"facts.cells.{cell['id']}.eta")
-            if fe:
-                # the input takes P_out / eta (without it the cell's duty, lossless)
-                pl.feeds[r]["eta"] = Param(f"dc:{cell['ctrl']}", "eta", *fe, "", "intent", "the intent file")
-                pl.params.append(pl.feeds[r]["eta"])
+            par = parallel_cells(cell, others)
+            fs = [cell_feed(r, c2) for c2 in [cell] + par]
+            pl.feeds[r] = fs[0]
+            pl.params += {f2["eta"].subject: f2["eta"] for f2 in fs if f2.get("eta")}.values()      # one per controller
+            if len(fs) > 1:
+                outs = [cell_output(f2["cell"], r) for f2 in fs]
+                ok = all(o is not None and o[0] > 0 for o in outs)
+                for f2, o in zip(fs, outs):
+                    f2["share"] = o[0] / sum(q[0] for q in outs) if ok else 1.0 / len(fs)
+                fs[0]["parallel"] = fs[1:]
+                pl.notes.append(f"{r}: fed by {len(fs)} parallel cells; they share its current by their own operating "
+                                f"currents: " + ", ".join(f"{f2['cell']['id']} {f2['share']:.0%}" for f2 in fs))
+            alt = [c2 for c2 in others if not any(c2 is x for x in par)]
+            if alt:
+                pl.notes.append(f"{r}: also fed by {', '.join(c2['id'] + ' from ' + str(c2['vin']) for c2 in alt)}; one source "
+                                f"supplies at a time: its DC flow is taken through {cell['id']} from {cell['vin']}")
             continue
         if src_ref is None or src_ref not in pads:
             fed = input_connector(r)
@@ -598,7 +666,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return f["cell"]["vin"] if f["kind"] == "cell" else f.get("rin")
 
     def mark_unfed():
-        for r, f in pl.feeds.items():
+        for r, f in each_feed(pl):
             if f["kind"] in ("linear", "switching", "cell") and not f.get("flow_external") and rin_of(f) not in pl.feeds:
                 f["flow_external"] = True
                 if f["kind"] == "cell":
@@ -855,29 +923,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if up is not None:
                 return (*up[:4], f"{up[4]}, through {f['ref']}")
         if f.get("kind") == "cell":
-            c = f["cell"]
-            sid = c["id"]
-            io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
-            if io is not None:
-                return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
-            # a 4-switch cell's current is its switching leg's (as its cap above): the buck leg's ledger I_A is 0 in
-            # the boost region, where it alone gave the feed no output
-            src = max((s2 for s2 in (c["src"], c.get("src2")) if s2),
-                      key=lambda s2: max((p.hi for p in (P.get(s2) or {}).values() if getattr(p, "name", "") == "I_A"),
-                                         default=-1.0))
-            ps = {getattr(p, "name", ""): p for p in (P.get(src) or {}).values()}
-            pi = ps.get("I_A")
-            if pi is None or pi.hi <= 0:
+            outs = [cell_output(f2["cell"], r) for f2 in cell_feeds(f)]
+            if None in outs or not outs:
                 return None
-            D = min(max(ps["D"].typ if "D" in ps else 0.5, 0.02), 0.98)
-            if c["cls"] == "buckboost":
-                # I_L is the output current bucking, the input current boosting (as _cell_cap)
-                vo, vi = abs(volts(r) or 0.0), abs(volts(c["vin"]) or 0.0)
-                k = max(1.0, vo / (c.get("eta", 1.0) * vi)) if vo and vi else 1.0
-                vals = [x / k for x in (pi.typ, pi.lo, pi.hi)]
-            else:
-                vals = [CV.output_from_inductor(_top(c), x, D) for x in (pi.typ, pi.lo, pi.hi)]
-            return (*vals, pi.source, f"{sid}'s operating current ({pi.source}: {pi.basis})")
+            if len(outs) == 1:
+                return outs[0]
+            return (*(sum(o[i] for o in outs) for i in range(3)), outs[0][3] if len({o[3] for o in outs}) == 1 else "prior",
+                    " + ".join(o[4] for o in outs))
         ref = f.get("ref")
         if f.get("kind") in ("linear", "switching") and (parts.get(uuid_of.get(ref)) or {}).get("subtype") == "charger":
             iv = (((intent or {}).get("parts") or {}).get(ref) or {}).get("I_A")
@@ -962,7 +1014,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
             fo = feed_output(r)
             if fo is None:
                 continue
-            own_parts = (f["cell"]["parts"] if f["kind"] == "cell" else {f["ref"]})
+            own_parts = (set().union(*(f2["cell"]["parts"] for f2 in cell_feeds(f))) if f["kind"] == "cell" else {f["ref"]})
             # a charge path into a battery runs through a blocking part (obd-solar's Q203, a Schottky); a resistor,
             # jumper, bead or fuse between a converter and a connector's rail joins one rail (antmicro sdi-mipi's
             # U7 -> R40 -> +3V3, whose J7 the brief reads as its source: read as a charge, 1.6 A into J7). A charger
@@ -1023,7 +1075,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
                             f"regulator fed from it); the cell's DC flow is not modelled")
     pl.dc_pads = {t for ld in pl.loads for t in ld["sup"] + ld["gnd"] + [x for xs in ld.get("through") or () for x in xs]} \
         | {t for sl in pl.self_loads for t in sl["pads"]}
-    for r, f in pl.feeds.items():
+    for r, f in each_feed(pl):
         # a cell carries current only when something draws from its rail; the pads only its current uses (an
         # external FET's, an unfed input's entry and return) join the DC terminals only then: a terminal no current
         # uses still changes the copper model (its pad made one equipotential)
@@ -1085,15 +1137,25 @@ def default_loads(pl, srcs, P, export_load):
     of an export it now sets."""
     pl.assumed_loads = []
     by = {s_.name: s_ for s_ in srcs}
-    cells = [(r, f) for r, f in pl.feeds.items() if f["kind"] == "cell" and
-             (by.get(f["cell"]["src"]) is not None and (by[f["cell"]["src"]].meta or {}).get("default_load"))]
+    def default_of(f):
+        return ((by[f["cell"]["src"]].meta or {}).get("default_load") if f["cell"]["src"] in by else None)
+
+    cells = [(r, f) for r, f in pl.feeds.items() if f["kind"] == "cell" and default_of(f)]
     if not cells:
         return
     cv = _typical(pl, srcs, P)
     params = {(p.subject, p.name): p for p in pl.params}
     done = set()                       # load keys a stage's default set (downstream first)
     for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
-        d = by[f["cell"]["src"]].meta["default_load"]
+        d = default_of(f)
+        if f.get("parallel"):
+            # parallel cells: the rail draws what they deliver together, each at its own default (its share of a stated
+            # rail current: haslam.excite.loads); one the facts give a current of its own is not assumed here
+            ds = [default_of(f2) for f2 in cell_feeds(f)]
+            if None in ds:
+                pl.notes.append(f"{r}: the facts state the current of one of its parallel cells; no default load assumed")
+                continue
+            d = dict(d, I_out=tuple(sum(x["I_out"][i] for x in ds) for i in range(3)), basis=" + ".join(x["basis"] for x in ds))
         typ, lo, hi = d["I_out"]
         sub = [ld for ld in pl.loads if ld.get("key") and _up_to(pl, ld["rail"], r, cv) is not None]
         stated = sorted({ld["ref"] for ld in sub if params[ld["key"]].source == "intent"})
@@ -1267,18 +1329,45 @@ def _chain(pl, r):
     return out
 
 
-def _cell_cap(pl, r, cv):
+def _cell_cap(pl, r, cv, f=None, one=False):
     """The most output current rail r's cell delivers at corner cv: its inductor current range's top (the
-    ledger's I_A interval) through its topology; None without one."""
-    f = pl.feeds[r]
+    ledger's I_A interval) through its topology; None without one. With parallel cells, theirs together (one: that of
+    the converter f alone)."""
+    f = pl.feeds[r] if f is None else f
+    if f.get("parallel") and not one:           # parallel cells: their ranges together
+        caps = [_cell_cap(pl, r, cv, f2, True) for f2 in cell_feeds(f)]
+        return None if None in caps else sum(caps)
     IL = f.get("I_hi")
     if f["kind"] != "cell" or not IL:
         return None
     c = f["cell"]
     if c["cls"] == "buckboost":       # I_L is the output current bucking, the input current boosting
-        return IL / max(1.0, _ratio(pl, r, cv))
+        return IL / max(1.0, _ratio(pl, r, cv, f))
     _, D = _cell_vals(c, cv)
     return CV.output_from_inductor(_top(c), IL, D)
+
+
+def cell_split(pl, r, x, cv):
+    """[(feed, A)]: the current x (magnitude) of a cell-fed rail over its parallel cells (cell_feeds). Each carries its
+    share: its own operating current over the sum of theirs, so identical phases carry equal currents. None carries more
+    than its range's top (it current-limits): what it cannot take goes to the others by their shares."""
+    fs = cell_feeds(pl.feeds[r])
+    if len(fs) == 1:
+        return [(fs[0], x)]
+    caps = [_cell_cap(pl, r, cv, f, True) for f in fs]
+    out, free, rest = [0.0] * len(fs), list(range(len(fs))), x
+    while free:
+        w = sum(fs[i]["share"] for i in free)
+        full = [i for i in free if caps[i] is not None and rest * fs[i]["share"] / w > caps[i]]
+        if not full or len(full) == len(free):      # (all at their tops: load_currents cut the loads to that sum)
+            for i in free:
+                out[i] = rest * fs[i]["share"] / w
+            break
+        for i in full:
+            out[i] = caps[i]
+            rest -= caps[i]
+            free.remove(i)
+    return list(zip(fs, out))
 
 
 def cell_topology(st, nets):
@@ -1351,9 +1440,11 @@ def _vratio(pl, r, rin):
     return vo / vi if vo and vi else 1.0
 
 
-def _ratio(pl, r, cv):
-    """Input current per output current of rail r's feed (magnitudes)."""
-    f = pl.feeds[r]
+def _ratio(pl, r, cv, one=None):
+    """Input current per output current of rail r's feed (magnitudes); one: of that one of its parallel cells."""
+    f = pl.feeds[r] if one is None else one
+    if one is None and f.get("parallel"):
+        return sum(f2["share"] * _ratio(pl, r, cv, f2) for f2 in cell_feeds(f))
     if f["kind"] == "switching":
         return _vratio(pl, r, f["rin"]) / cv.get((f["eta"].subject, "eta"), ETA[1])
     if f["kind"] == "cell":
@@ -1419,10 +1510,16 @@ def injections(pl, cv, lost=None):
         else:
             deliver(c["vin"], s_in, depth + 1)
 
-    def deliver(r, s, depth=0):
+    def deliver(r, s, depth=0, one=None):
         """s amperes (signed: the rail's own sign for current it delivers) into rail r from its feed, walked back
-        to the board's input."""
+        to the board's input (one: from that one of its parallel cells)."""
         f = pl.feeds.get(r)
+        if one is not None:
+            f = one
+        elif f is not None and f.get("parallel"):
+            for f2, x in cell_split(pl, r, abs(s), cv):
+                deliver(r, math.copysign(x, s), depth, f2)
+            return
         if f is None or depth > 8 or s == 0:
             if s and lost is not None:
                 lost.append((f"{r}: no feed" if f is None else f"{r}: feed chain deeper than 8", s))
@@ -1452,7 +1549,7 @@ def injections(pl, cv, lost=None):
             _, D = _cell_vals(c, cv)
             ctrl, rin = c["ctrl"], c["vin"]
             x, top = abs(s), _top(c)
-            xin = x * _ratio(pl, r, cv)                         # the input current (the cell's duty, or P_out / eta)
+            xin = x * _ratio(pl, r, cv, f)                      # the input current (the cell's duty, or P_out / eta)
             sw, ins, gs = on(ctrl, c["sw"]), on(ctrl, rin), gnd(ctrl)
             boost = top in ("boost", "boost_led")
             if top == "inverting_buck_boost":

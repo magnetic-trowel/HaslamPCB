@@ -744,9 +744,8 @@ class PhysRouter:
             return set()
         if f["kind"] != "cell":
             return set(f.get("out") or [])
-        c = f["cell"]
-        ref = c["rect"] or c["ctrl"]
-        return {q for q in self.bd.pads_of.get(n, []) if q.rsplit(".", 1)[0] == ref}
+        refs = {f2["cell"]["rect"] or f2["cell"]["ctrl"] for f2 in DC.cell_feeds(f)}
+        return {q for q in self.bd.pads_of.get(n, []) if q.rsplit(".", 1)[0] in refs}
 
     def _dc_per_ohm(self, n, b_pads):
         """(dH/dR, I_max) of a hop joining the islands b_pads (the hop's whole far side) to the rest of net n: the robust objective's

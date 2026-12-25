@@ -1068,7 +1068,7 @@ def _source_pads(dcp, net_of):
     """{pad: net} of the feeds' pads where current enters or leaves a rail from its source: outputs, entries and
     grounds."""
     out = {}
-    for r, f in dcp.feeds.items():
+    for r, f in DC.each_feed(dcp):
         for t in (f.get("out") or []) + (f.get("entry") or []) + (f.get("gnd") or []):
             if net_of.get(t):
                 out[t] = net_of[t]
@@ -1136,7 +1136,7 @@ def open_loads(dcp, info, net_of):
     open pieces' rails (on them, fed from them or returning into them) is left out. ([], []) when none: the band
     is then not computed."""
     src = {}                                    # pad -> rails it sources (feed outputs; feed grounds for grounds)
-    for r, f in dcp.feeds.items():
+    for r, f in DC.each_feed(dcp):
         for t in (f.get("out") or []) + (f.get("entry") or []):
             src.setdefault(t, set()).add(r)
         for t in f.get("gnd") or []:

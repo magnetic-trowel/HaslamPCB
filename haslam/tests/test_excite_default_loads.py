@@ -193,3 +193,26 @@ def test_a_cell_around_a_load_switch_is_no_stage():
     st, brief, bd = _stage()
     brief["parts"]["uU1"]["subtype"] = "load_switch"
     assert LD.stage_default("c1", st, brief, bd, {}, "TPS22918", "buck", 5.0, 5.0) is None
+
+
+def test_parallel_stages_divide_the_rails_stated_current_and_its_connector():
+    """nets.<rail>.I_A is the rail's whole current: each of two phases was given all of it. They divide it by their own
+    parts' ratings (here the inductors': 2 A and 1 A), and a connector's rating with it; a cell from another input does not."""
+    parts = {"uJ2": dict(ref="J2", kind="connector", subtype="power", value="Conn", lib_id="Connector:BarrelJack")}
+    net_of, sts = {"J2.1": "VOUT", "J2.2": "GND"}, []
+    for i, A in ((1, 2), (2, 1)):
+        parts[f"uU{i}"] = dict(ref=f"U{i}", kind="ic", subtype="regulator_switching", value="TPS5430DDA", lib_id="")
+        parts[f"uL{i}"] = dict(ref=f"L{i}", kind="inductor", value=f"100uH {A}A", lib_id="")
+        sts.append(dict(id=f"c{i}", kind="commutation_cell", **{"class": "buck"}, controller=f"uU{i}", inductor=f"uL{i}",
+                        vin="VIN", vout="VOUT", sw=f"SW{i}", switches={}))
+    brief, bd = dict(parts=parts, structures=sts), _bd(net_of=net_of)
+    get = lambda facts: [LD.stage_default(st["id"], st, brief, bd, facts, "TPS5430DDA", "buck", 24.0, 3.3) for st in sts]
+    a, b = get({"nets": {"VOUT": {"I_A": 1.5}}})
+    assert (a["I_out"][0], b["I_out"][0]) == pytest.approx((1.0, 0.5)) and a["source"] == "intent" and "2 parallel" in a["basis"]
+    for i in (1, 2):
+        parts[f"uL{i}"]["value"] = "100uH 20A"
+    a, b = get({})                                          # the 5 A connector carries both phases, 2.5 A each
+    assert [r["A"] for d in (a, b) for r in d["ratings"] if "connector" in r["what"]] == [2.5, 2.5]
+    sts[1]["vin"] = "VBAT"
+    a, b = get({"nets": {"VOUT": {"I_A": 1.5}}})
+    assert a["I_out"][0] == b["I_out"][0] == 1.5

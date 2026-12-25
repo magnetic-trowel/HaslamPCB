@@ -164,10 +164,28 @@ def stated_rail_current(intent, vout):
     return intent_value(intent, "nets", vout, "I_A") if vout else None
 
 
-def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
+def _phase_share(sid, st, brief, bd, top, vi, vo, own):
+    """(share, n) of cell sid in its rail's current: its own parts' rating (own, A out) over the sum of the parallel
+    cells' (haslam.excite.dc.parallel_cells), and how many share the rail; (1, 1) for a cell on its own."""
+    from .dc import parallel_cells
+    parts = brief.get("parts") or {}
+    sib = parallel_cells(st, [x for x in brief.get("structures") or [] if x.get("kind") == "commutation_cell"])
+    Rs = []
+    for x in sib:
+        c = parts.get(x.get("controller")) or {}
+        d = stage_default(x.get("id"), x, brief, bd, None, " ".join(str(c.get(k) or "") for k in ("value", "lib_id")),
+                          top, vi, vo, alone=True)
+        if d is not None:
+            Rs.append(d["R"])
+    return own / (own + sum(Rs)), 1 + len(Rs)
+
+
+def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None, alone=False):
     """The operating load of cell sid without a stated one: dict(role, role_basis, connectors, fraction, R, ratings,
     I_out (typ, lo, hi), source, basis, ask, field), or None (not a DC-DC topology, or the model is missing).
-    nets.<vout>.I_A in the facts is the stage's I_out (source intent)."""
+    nets.<vout>.I_A in the facts is the stage's I_out (source intent). Parallel cells (phases) divide what is the rail's,
+    the stated current and the output connector's rating, by their own parts' ratings: equal for identical phases.
+    alone: this cell's own parts only, without its connector and its parallel cells (what that division reads)."""
     from .beliefs import lookup
     if top not in DCDC or bd is None:
         return None
@@ -237,11 +255,14 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
             per = max(CV.rectifier_current(top, 1.0, D), 1e-3)
             add(v, CV.output_from_inductor(top, v / per, D), f"rectifier {ref(u)} {v:g} A",
                 "datasheet I_F max; it carries I_L (1 - D)")
-    if role == "power":
+    share, n = (1.0, 1) if alone else \
+        _phase_share(sid, st, brief, bd, top, vi, vo, min((x[0] for x in ratings), default=controller_prior(top, "")[1]))
+    if role == "power" and not alone:
         by_ref = {p["ref"]: p for p in parts.values()}
         best = max(((*connector_rating(r, " ".join(str(by_ref[r].get(k) or "") for k in ("value", "lib_id")), bd), r)
                     for r in conns), key=lambda x: (x[0], x[2]))
-        add(best[0], best[0], f"connector {best[2]} {best[0]:g} A", best[1])
+        add(best[0], best[0] * share, f"connector {best[2]} {best[0]:g} A" + (f" x {share:.0%} (its phase)" if n > 1 else ""),
+            best[1])
         conns = [best[2]]
     if not ratings:
         lo_, v, hi_, n_, why = controller_prior(top, "")
@@ -252,9 +273,9 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     R, rb = ratings[0][0], ratings[0][1]
     R_lo, R_hi = min(x[3][0] for x in ratings), min(x[3][1] for x in ratings)
     if stated:
-        typ, lo, hi = stated
+        typ, lo, hi = (x * share for x in stated)
         f = None
-        src, basis = "intent", f"nets.{vout}.I_A (the facts)"
+        src, basis = "intent", f"nets.{vout}.I_A (the facts)" + (f", {share:.0%} of it: one of {n} parallel cells" if n > 1 else "")
     else:
         f = FRACTION[role]
         typ = f * R
