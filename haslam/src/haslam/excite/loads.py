@@ -263,9 +263,14 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         lo, hi = f * R_lo / BAND, min(f * R_hi * BAND, R_hi)
         src = "prior"
         basis = f"{f:g} x min({', '.join(x[1] for x in ratings)}); {rbasis}"
-    ask = (f"The facts state no load for {sid} ({vout}): assumed {typ:.3g} A ({lo:.3g}-{hi:.3g}) = {basis}. "
-           f"State the real one: nets.{vout}.I_A (the rail's whole current, A: a value or [lo, hi]), or each load's "
-           f"parts.<ref>.I_A_by_rail.{vout}" + (f" (the export: parts.{conns[0]}.I_A_by_rail.{vout})" if conns else "")
+    # the facts that replace the assumption; a stage whose output net the brief did not find has no rail to name
+    field = f"nets.{vout}.I_A" if vout else f"cells.{sid}.I_out_A"
+    also = f"parts.<ref>.I_A_by_rail.{vout}" if vout else None
+    ask = (f"The facts state no load for {sid} ({vout or 'output net unknown'}): assumed {typ:.3g} A "
+           f"({lo:.3g}-{hi:.3g}) = {basis}. "
+           f"State the real one: {field} (the {'rail' if vout else 'stage'}'s whole current, A: a value or [lo, hi])"
+           + (f", or each load's {also}" if vout else "")
+           + (f" (the export: parts.{conns[0]}.I_A_by_rail.{vout})" if conns and vout else "")
            + "."
            + (f" {unrated[0]}'s rating is not known: a class prior {unrated[1]:g} A ({unrated[2]:g}-{unrated[3]:g}; "
               f"{unrated[4]}), so the load is uncertain by that much; its datasheet's I_out max, or the load itself, "
@@ -273,4 +278,4 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     return dict(cell=sid, rail=vout, role=role, role_basis=rbasis, connectors=conns, fraction=f, R=R, R_basis=rb,
                 ratings=[dict(A=round(a, 4), lo=round(sp[0], 4), hi=round(sp[1], 4), what=w, basis=b)
                          for a, w, b, sp in ratings], I_out=(typ, lo, hi), source=src, unrated_controller=bool(unrated),
-                basis=basis, field=f"nets.{vout}.I_A", also=f"parts.<ref>.I_A_by_rail.{vout}", ask=ask)
+                basis=basis, field=field, also=also, ask=ask)

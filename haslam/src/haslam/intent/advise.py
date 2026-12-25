@@ -1127,13 +1127,15 @@ def _assumed_load_advice(ev):
     for q in ev.get("questions") or []:
         if q.get("kind") != "assumed_load":
             continue
+        alt = f" (or each load's {q['also']})" if q["also"] else ""
         out.append(dict(kind="facts.question", key=f"facts.load:{q['cell']}", source=q["cell"],
                         mechanism=f"{q['cell']} runs at an assumed {q['assumed_A']:.3g} A ({q['basis']})",
-                        remedy=f"state {q['field']} (or each load's {q['also']}): its loss, temperature and noise "
+                        remedy=f"state {q['field']}{alt}: its loss, temperature and noise "
                                f"terms follow the stated load",
                         confidence=dict(level="unpriced", basis="every term of the stage moves with its load"),
-                        decide=dict(by="llm", question=q["ask"], needs=[_need(q["field"], f"{q['rail']}'s whole current",
-                                                                               "A", known=q["assumed_A"])]),
+                        decide=dict(by="llm", question=q["ask"],
+                                    needs=[_need(q["field"], f"{q['rail'] or q['cell']}'s whole current", "A",
+                                                 known=q["assumed_A"])]),
                         applies="facts (intent)"))
     return out
 
