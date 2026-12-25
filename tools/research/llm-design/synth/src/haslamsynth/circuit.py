@@ -55,6 +55,9 @@ class CircuitChecks:
         self.check_supplies()
         self.check_enables()
         self.check_feedback()
+        self.check_dividers()
+        self.check_amplifiers()
+        self.check_boost_inductor()
         self.check_capacitors()
         self.check_switch_nodes()
         self.check_pullups()
@@ -247,10 +250,13 @@ class CircuitChecks:
         # a generic name ("2N7002", "S8050") is made by several makers in several packages; an ordering code is not
         same = partlib.same_maker(defn.manufacturer, r.manufacturer)
         if fits is False:
-            sure = r.exact and same and r.kind == "library"
-            self.add("part.package_vs_library", "error" if sure else "warning",
-                     f"{who}: footprint {text} ({r.label}{'' if same else ', made by ' + r.manufacturer}): the part does "
-                     f"not fit, or this is another ordering code", [p.ref])
+            sure = r.exact and same and r.kind == "library" and defn.manufacturer
+            other = "the part does not fit, or this is another ordering code" if same and defn.manufacturer else \
+                f"the record is {r.manufacturer or 'another maker'}'s part; " + (
+                    "this maker's is not in the library, so its package is not checked" if not same else
+                    "state the card's manufacturer if yours is another's")
+            self.add("part.package_vs_library", "error" if sure else "info" if not same else "warning",
+                     f"{who}: footprint {text} ({r.label}): {other}", [p.ref])
             return                              # the pin table is that of another package
         if fits is None and not r.exact:
             return
@@ -296,6 +302,8 @@ class CircuitChecks:
         rat = p.defn.ratings
         for key, fa, fb, what in self.LIMITS.get(r.cls, ()):
             most = r.value(key, ("max", "typ"))
+            if not most and key == "vin_abs_max_V" and "absolute max" in (r.params.get("vin_V") or {}).get("cond", ""):
+                most = r.value("vin_V", ("max",))
             if not most:
                 continue
             most = abs(most)
@@ -424,16 +432,19 @@ class CircuitChecks:
                 continue
             clamp = cat == "tvs" or p.defn.ratings.vz
             hard = self.reach(k, ("mosfet", "bjt", "switch", "fuse", "ptc"))
+            low = [q for q, x in self.on_net(k) if self.functions(q, x) & {"drain", "collector"} and self.polarity(q) == "N"
+                   and any(m.kind == "ground" for t in [self.terminals(q, "source" if q.defn.category == "mosfet" else "emitter")]
+                           if t for m in self.reach(t[0], ("mosfet", "bjt", "switch", "fuse", "ptc", "resistor", "other")))]
             if self.is_ground(k) and self.c.vdiff(a, k) and self.c.vdiff(a, k)[1] > 1.0 and \
                     (clamp or a.kind in RAIL_KINDS or self._switch_pins(a)):
                 self.add("circuit.diode_forward", "error",
                          f"{p.ref} ({p.value}) has its anode on {a.full_name} and its cathode on {k.full_name}: it "
                          f"conducts forward and holds {a.full_name} at one diode drop; its cathode belongs on "
                          f"{a.full_name}", [p.ref, a.full_name])
-            elif a.kind in RAIL_KINDS and not clamp and any(n.kind == "ground" for n in hard):
+            elif a.kind in RAIL_KINDS and not clamp and (low or any(n.kind == "ground" for n in hard)):
                 self.add("circuit.diode_forward", "error",
                          f"{p.ref} ({p.value}) conducts from {a.full_name} through its cathode net {k.full_name} and a "
-                         f"switch to ground with nothing to limit the current: it is reversed", [p.ref, k.full_name])
+                         f"switch to ground with no load to limit the current: it is reversed", [p.ref, k.full_name])
             elif a.kind in RAIL_KINDS and self._switch_pins(k) and not any(
                     "boot" in self.functions(q, x) for q, x in self.on_net(k)):
                 self.add("circuit.diode_forward", "error",
@@ -604,6 +615,32 @@ class CircuitChecks:
                          f"{name}: nothing holds its gate ({g.full_name}) while {', '.join(src) or 'nothing'} does not "
                          f"drive it (a pin in reset, an open connector): add a resistor to its source", [p.ref, g.full_name])
         self._gate_drive(p, g, s, pol, name)
+        self._high_side(p, d, g, s, pol, name, bool(active) or any(q.defn.category == "connector" for q, _ in others))
+
+    def _high_side(self, p, d, g, s, pol, name, driven):
+        """A FET between a supply and its load whose gate cannot go far enough: an N-channel gate never above the
+        supply, a P-channel gate never near it."""
+        if self.is_rail(g) or not driven:
+            return
+        supply = d if pol == "N" else s
+        if supply.kind not in RAIL_KINDS or self.is_ref(d) or self.is_ref(s) or self.c.vabs(g) is None:
+            return
+        volts = (self.nominal(supply) or (None,) * 3)[1] or self.top(supply)
+        high = self.top(g)
+        if volts is None or volts <= 0 or high >= volts:
+            return
+        if pol == "N" and self._fed(d, {p.ref}):
+            self.add("circuit.high_side", "warning",
+                     f"{name}: an N-channel FET with its drain on {d.full_name} ({volts:g} V) and a gate ({g.full_name}) "
+                     f"that reaches at most {high:.3g} V: it is a source follower, {s.full_name} stays below the gate and "
+                     f"the FET takes the rest", [p.ref, g.full_name])
+        r = self.lib(p)
+        th = r.value("vgs_th_V", ("max", "typ")) if r else None
+        if pol == "P" and th and volts - high > abs(th):
+            self.add("circuit.high_side", "error",
+                     f"{name}: its source is on {s.full_name} ({volts:g} V) and its gate ({g.full_name}) reaches at most "
+                     f"{high:.3g} V: {volts - high:.3g} V stay on the gate, above its threshold {abs(th):g} V "
+                     f"({r.label}), so it never turns off", [p.ref, g.full_name])
 
     def _gate_drive(self, p, g, s, pol, name):
         r, rng = self.lib(p), self.c.vdiff(g, s)
@@ -640,6 +677,8 @@ class CircuitChecks:
         fixed = self.is_ground(e) if pol == "N" else (e.kind in RAIL_KINDS)
         drive = [q for q, x in self.on_net(b) if q is not p and q.defn.category in ("ic", "module")
                  and x.type in ("output", "bidirectional", "tri_state", "power_out")]
+        if not drive and pol == "N" and (self.top(b) or 0) > 1.0:
+            drive = [q for q, _ in self.on_net(b) if q.defn.category == "connector"]      # over 1 V declared on a junction
         rail = self.is_rail(b) and b is not e and (not self.is_ground(b) if pol == "N" else b is not e)
         if fixed and (drive or rail):
             self.add("circuit.base_no_resistor", "error",
@@ -655,6 +694,14 @@ class CircuitChecks:
                 continue
             sw = [q for q, y in self.on_net(n) if q.defn.category in ("mosfet", "bjt")
                   and self.functions(q, y) & {"drain", "collector"}]
+            for q in {id(q): q for q, _ in self.on_net(n) if q.defn.category == "diode"}.values() if sw else ():
+                ends = self.ak(q)
+                if ends and ends[1] is n and self.is_rail(ends[0]) and not self.is_ground(ends[0]) \
+                        and all(self.polarity(s) == "N" for s in sw) \
+                        and not any(f.check == "circuit.diode_forward" and q.ref in f.objects for f in self.c.findings):
+                    self.add("circuit.diode_forward", "error",
+                             f"{q.ref} ({q.value}) lies across the coil of {p.ref} with its anode on {ends[0].full_name}: it "
+                             f"conducts whenever {sw[0].ref} turns on; the cathode belongs on {ends[0].full_name}", [q.ref])
             if sw and not any(q.defn.category in ("diode", "tvs", "mov") for q, _ in self.on_net(n)):
                 self.add("circuit.coil_no_diode", "error",
                          f"{p.ref} ({p.value}): {sw[0].ref} switches its coil and no diode, zener or varistor is on "
@@ -727,12 +774,16 @@ class CircuitChecks:
             self._check_input(p, r)
             if r.cls == "regulator":
                 self._check_fixed_output(p, r)
+            if r.cls == "charger" and r.exact:
+                self._check_charger(p, r)
 
     def _check_input(self, p, r):
         rng = r.params.get("vin_V") or {}
         lo, hi = rng.get("min"), rng.get("max")
         for x, n in self.supply_pins(p)[:1]:
             nom = self.nominal(n) if n is not None else None
+            if n is not None and nom is None and self.top(n):
+                self._input_top(p, r, n, lo, hi)
             if nom is None:
                 continue
             who = f"{p.ref} ({p.value}): its input {n.full_name}"
@@ -754,6 +805,40 @@ class CircuitChecks:
                 self.add("circuit.dropout", "warning",
                          f"{who} is {nom[1] - vo[1]:.3g} V above {out.full_name}; the part drops {drop / 1e3:g} V"
                          + (f" at {at:g} A" if at else "") + f" ({r.label}): the output is not regulated there", [p.ref])
+
+    def _input_top(self, p, r, n, lo, hi):
+        """The input's highest declared voltage, when no nominal one is stated."""
+        top, who = self._over_ground(p, n), f"{p.ref} ({p.value}): its input {n.full_name}"
+        if not top:
+            return
+        out = next((m for _, m in self.pins(p, "out") if m is not None), None)
+        vo = (self.nominal(out) or (None,) * 3)[1] if out is not None and out is not n else None
+        vo = vo or (r.value("vout_V", ("typ",)) if r.cls == "regulator" and "reference_V" not in r.params else None)
+        if lo is not None and top < lo * 0.999 or r.cls == "regulator" and vo and "dropout_mV" in r.params and top < vo:
+            self.add("circuit.input_range", "error",
+                     f"{who} is declared at most {top:g} V, below the {lo if lo is not None and top < lo else vo:g} V the part "
+                     f"needs ({r.label})", [p.ref])
+        elif hi is not None and top > hi * 1.001:
+            self.add("circuit.input_range", "warning",
+                     f"{who} reaches {top:g} V, above the part's {hi:g} V ({r.label})", [p.ref])
+
+    def _check_charger(self, p, r):
+        v = r.params.get("vreg_V") or {}
+        least = v.get("min", v.get("typ"))
+        for x in p.pins:
+            n = p.conn.get(x.number)
+            top = self._over_ground(p, n) if n is not None else None
+            if top and re.match(r"V?BAT", plain(x.name)) and least and least > top:
+                self.add("circuit.output_voltage", "error",
+                         f"{p.ref} ({p.value}) charges to {v.get('typ', least):g} V ({r.label}); {n.full_name} is declared at "
+                         f"most {top:g} V", [p.ref, n.full_name])
+                return
+
+    def _over_ground(self, p, n):
+        """The highest declared voltage of a net over the part's own ground pin."""
+        gnd = next((m for _, m in self.pins(p, "gnd") if m is not None), None)
+        rng = self.c.vdiff(n, gnd) if gnd is not None else None
+        return rng[1] if rng else None
 
     def _check_fixed_output(self, p, r):
         if "reference_V" in r.params or "set_current_uA" in r.params or not r.exact:
@@ -852,9 +937,12 @@ class CircuitChecks:
         v = _solve(nodes, res, {m: level(m) for m in rails})
         return (v.get(n), "by its resistors") if v and None not in v.values() else (None, "")
 
-    def _cluster(self, n):
+    def _cluster(self, n, chain=False):
         """(inner nets, [(net, net, ohm)], rails) of the resistor network around a net whose inner nets carry only
-        resistors, capacitors and IC inputs; None when something else is on it."""
+        resistors, capacitors and IC inputs; None when something else is on it. `chain`: a net of a rail's kind that
+        only joins resistors (the middle of a high-voltage divider string) is an inner net too."""
+        end = lambda m: self.is_rail(m) and not (chain and not self.is_ref(m) and not m.external and all(
+            q.defn.category == "resistor" or q.defn.category.startswith("capacitor") for q, _ in self.on_net(m)))
         nodes, res, rails, todo, seen = [n], [], set(), [n], set()
         while todo:
             m = todo.pop()
@@ -869,7 +957,7 @@ class CircuitChecks:
                         return None
                     o = next((y for y in q.conn.values() if y is not m), m)
                     res.append((m, o, ohm))
-                    if self.is_rail(o):
+                    if end(o):
                         rails.add(o)
                     elif o not in nodes:
                         nodes.append(o)
@@ -946,6 +1034,12 @@ class CircuitChecks:
         """Compare the output the resistors around `fb` set with `want` (lo, typ, hi) or the rail's top."""
         if fb is out:
             k, ends = 1.0, []
+            fixed = version_volts(next((p.defn.mpn for p in self.d.all_parts() if p.ref == ref), ""))
+            if fixed:                    # a fixed-voltage version senses its output directly
+                if want and not want[0] * (1 - RAIL_TOLERANCE) <= fixed <= want[2] * (1 + RAIL_TOLERANCE):
+                    self.add("circuit.output_voltage", "error", f"{ref}: its part number names a {fixed:g} V version; "
+                             f"{out.full_name} is declared {want[1]:g} V", [ref, out.full_name])
+                return
         else:
             cl = self._cluster(fb)
             if cl is None or out not in cl[2] or any(m is not out and not self.is_ground(m) for m in cl[2]):
@@ -976,6 +1070,108 @@ class CircuitChecks:
         elif self.top(out) is not None and vset > self.top(out) * 1.001:
             self.add("circuit.feedback_divider", "error",
                      f"{text}, above the {self.top(out):g} V the net is declared to reach", [ref, out.full_name])
+
+    def check_dividers(self):
+        """A net that only resistors between rails set, against the range it is declared to stay in."""
+        told = {o for f in self.c.findings if f.check.startswith("circuit.feedback") for o in f.objects}
+        for n in self.d.all_nets():
+            if self.is_rail(n) or n.v is None or n.full_name in told or n.tracks:
+                continue
+            if any(self.functions(p, x) & {"fb"} for p, x in self.on_net(n) if p.defn.category in ("ic", "module")):
+                continue
+            cl = self._cluster(n, chain=True)
+            if cl is None or len(cl[2]) < 2:
+                continue
+            nodes, res, rails = cl
+            top = {m: 0.0 if m.kind == "ground" else self.top(m) for m in rails}
+            v = None if None in top.values() else _solve(nodes, res, top)
+            if not v or v.get(n) is None:
+                continue
+            dom = self.d.domains.get(n.domain)
+            ref = self.d.nets.get(dom.ref) if dom else None
+            if ref is None:
+                continue
+            base = 0.0 if ref.kind == "ground" else top.get(ref)
+            if base is None:
+                continue
+            shift = n.frac * base if n.frac is not None else base        # ir.Net.frac: V = frac x V(ref) + v
+            at, (lo, hi) = v[n] - shift, n.v
+            slack = max(2 * self._r_tol(res), 0.02) * max(abs(at), abs(lo), abs(hi))
+            if at > hi + slack or at < lo - slack:
+                over = self._over_rating(n, v[n], top)
+                self.add("circuit.divider_range", "error" if over else "warning",
+                         f"{n.full_name}: its resistors ({' / '.join(f'{o:g}' for _, _, o in res)} ohm) set {at:.3g} V "
+                         f"against {ref.full_name} with {', '.join(f'{m.full_name} at {t:g} V' for m, t in top.items())}; it is "
+                         f"declared {lo:.3g} to {hi:.3g} V" + (f"; that is {over}" if over else ""), [n.full_name])
+
+    def _over_rating(self, n, volts, at):
+        """'14 V on Q1 G-S, rated 12 V' when a net at `volts` and others at `at` break a card's limit."""
+        for p, x in self.on_net(n):
+            for lim in p.defn.ratings.limits:
+                sides = [{str(k) for k in g} for g in (lim.a, lim.b)]
+                for one, two in (sides, sides[::-1]):
+                    if not {x.number, x.name} & one:
+                        continue
+                    for y in p.pins:
+                        m = p.conn.get(y.number)
+                        if {y.number, y.name} & two and m in at and abs(volts - at[m]) > lim.v_max * 1.001:
+                            return f"{abs(volts - at[m]):.3g} V on {p.ref} {x.name}-{y.name}, rated {lim.v_max:g} V"
+        return ""
+
+    def check_amplifiers(self):
+        """An operational amplifier whose only feedback goes to its non-inverting input."""
+        for p in self.d.all_parts():
+            r = self.ref(p)
+            lib = (p.defn.symbol or (r.name if r and r.kind == "kicad" else "")).split(":")[0]
+            if p.dnp or lib != "Amplifier_Operational":
+                continue
+            amps = {}
+            for x in p.pins:
+                m = re.fullmatch(r"(OUT|IN|V)?(?:PUT)?_?([A-D1-4])?(IN)?_?([+-])?", plain(x.name))
+                if not m or p.conn.get(x.number) is None:
+                    continue
+                out, unit, sign = m.group(1) == "OUT", m.group(2) or "", m.group(4)
+                if out and not sign:
+                    amps.setdefault(unit, {})["out"] = p.conn[x.number]
+                elif sign and (m.group(1) == "IN" or m.group(3)):
+                    amps.setdefault(unit, {})[sign] = p.conn[x.number]
+            for t in amps.values():
+                if len(t) != 3 or t["+"] is t["-"]:
+                    continue
+                pos = t["+"] in self.reach(t["out"], ("resistor",)) and not self.is_rail(t["+"])
+                neg = t["-"] in self.reach(t["out"], ("resistor", "capacitor", "capacitor_pol", "mosfet", "bjt", "diode", "other"))
+                if pos and not neg:
+                    self.add("circuit.positive_feedback", "warning",
+                             f"{p.ref} ({p.value}): its output {t['out'].full_name} is fed back to its + input only "
+                             f"({t['+'].full_name}): the output latches at a rail; swap the inputs unless this is a "
+                             f"comparator with hysteresis", [p.ref])
+
+    def check_boost_inductor(self):
+        """A boost inductor carries at least Iout x Vout / Vin, lossless; the usual slip is to rate it for Iout."""
+        for p in self.d.all_parts():
+            ends = self.two(p) if p.defn.category == "inductor" and not p.dnp else None
+            most = min((x for x in (p.defn.ratings.i_max, getattr(p.defn.ratings, "i_sat", None)) if x), default=None)
+            if not ends or not most:
+                continue
+            for a, sw in (ends, ends[::-1]):
+                if not self.is_rail(a) or self.is_ground(a) or self.is_rail(sw) and sw.kind != "high_current":
+                    continue
+                outs = [t[1] for q, _ in self.on_net(sw) if q.defn.category == "diode" for t in [self.ak(q)]
+                        if t and t[0] is sw and self.is_rail(t[1])]
+                if len(outs) != 1 or not self._switch_pins(sw) and not any(
+                        self.functions(q, x) & {"drain", "collector"} for q, x in self.on_net(sw)):
+                    continue
+                out, vi = outs[0], self.nominal(a) or ((self.top(a),) * 3 if self.top(a) else None)
+                vo = self.nominal(out) or ((self.top(out),) * 3 if self.top(out) else None)
+                cv = next((c for c in self.d.converters if c.vout in (out.name, out.full_name)), None)
+                io = cv.i_out[2] if cv else out.i_max
+                if not vi or not vo or not io or vo[1] <= vi[1] * 1.05:
+                    continue
+                i = io * vo[1] / (cv.v_in[0] if cv else vi[1])
+                if i > most * 1.001:
+                    self.add("circuit.inductor_current", "error" if cv else "warning",
+                             f"{p.ref} ({p.value}): a boost from {vi[1]:g} to {vo[1]:g} V at {io:g} A out draws at least "
+                             f"{i:.3g} A through it on average; it is rated {most:g} A", [p.ref])
 
     def _r_tol(self, rows):
         out = 0.0
@@ -1130,7 +1326,9 @@ class CircuitChecks:
         for p in self.d.all_parts():
             if p.dnp or p.defn.category != "ic" or not p.defn.mpn:
                 continue
-            sda = [p.conn.get(x.number) for x in p.pins if "SDA" in re.split(r"[/ ]+", plain(x.name))]
+            sda = [p.conn.get(x.number) for x in p.pins if "SDA" in re.split(r"[/ ]+", plain(x.name))
+                   or plain(x.name) in ("SDI", "SDIO") and p.conn.get(x.number) is not None
+                   and "SDA" in p.conn[x.number].name.upper()]
             if len(sda) == 1 and sda[0] is not None:
                 key = (p.defn.mpn, tuple(sorted((x.number, id(p.conn.get(x.number))) for x in p.pins
                                                 if x.type not in ("output", "power_out", "open_collector", "no_connect"))))
@@ -1182,6 +1380,13 @@ def rail_name_volts(name):
     else:
         v, at = float(f"{m.group(1)}.{m.group(2) or 0}"), m.start(1)
     return -v if at and name[at - 1] == "-" and at == 1 else v
+
+
+def version_volts(mpn):
+    """The fixed output voltage an ordering code names after a dash: LM2596S-5.0/NOPB 5.0, AMS1117-3.3 3.3; None
+    without a decimal point (a dash and digits may mean anything)."""
+    m = re.search(r"-(\d{1,2}\.\d{1,2})(?!\d)", mpn or "")
+    return float(m.group(1)) if m else None
 
 
 def _rng(lo, hi):
