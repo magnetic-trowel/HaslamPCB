@@ -32,6 +32,27 @@ def test_a_pmic_channel_with_its_own_output_on_the_far_end_is_a_buck(tmp_path, m
     assert cells == [("cell:buck:U1:1", "buck", "VIN", "+1V8")]
 
 
+def test_channels_without_a_number_in_the_pin_name_are_cells_of_their_own(tmp_path, monkeypatch):
+    """Two channels whose switch pins are both called SW (a dual buck; a PMIC drawn without pin names): both cells were
+    cell:buck:U1, so what is keyed by the id (its output capacitors, the DC plan's cell) was the
+    second's only."""
+    from haslam.circuit.roles import cells_inverting
+    parts = [(ref, val, lib, x, y, rot,
+              [(n, *(("Net-(U1-SW2)",) if (ref, n) == ("U1", "6") else (net,)), lx, ly, w, h, kind, drill,
+                *(("SW", "output") if (ref, n) == ("U1", "6") else (fn, pt)))
+               for n, net, lx, ly, w, h, kind, drill, fn, pt in pads], cy)
+             for ref, val, lib, x, y, rot, pads, cy in CF.PARTS]
+    two = {"Net-(U1-SW)": "Net-(U1-SW2)", "+3V3": "+1V8"}
+    more = [(new, val, lib, x, y + 12, rot, [(n, two.get(net, net), *q) for n, net, *q in pads], cy)
+            for ref, val, lib, x, y, rot, pads, cy in CF.PARTS for new in {"L1": ["L2"], "C2": ["C8"], "C3": ["C9"]}.get(ref, [])]
+    monkeypatch.setattr(CF, "PARTS", parts + more)
+    board = load(str(CF.write_board(tmp_path)))
+    br = build(board, inverting=cells_inverting(True))
+    ref = {u: p["ref"] for u, p in br["parts"].items()}
+    cells = {s["id"]: (s["vout"], [ref[u] for u in s["output_caps"]]) for s in br["structures"] if s["kind"] == "commutation_cell"}
+    assert cells == {"cell:buck:U1:L1": ("+3V3", ["C2"]), "cell:buck:U1:L2": ("+1V8", ["C8"])}
+
+
 BOOT = ("C7", "100nF", "Capacitor_SMD:C_0402_1005Metric", 124.0, 106.0, 0.0,
         [("1", "Net-(U1-BST)", -0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive"),
          ("2", "Net-(U1-SW)", 0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive")], (0.95, 0.5))

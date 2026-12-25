@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
@@ -306,6 +306,13 @@ def commutation_cells(b: _B) -> list:
             c = _module_cell(b, ref)
             if c:
                 cells.append(c)
+    # one id per cell: the channels of a converter whose switch pins have no names, or one name without a channel number,
+    # all had the controller's id, and everything keyed by it (the DC plan's cells, the capacitors' owners, the
+    # evaluator's sources) kept the last channel only. The inductor tells them apart.
+    n = Counter(c['id'] for c in cells)
+    for c in cells:
+        if n[c['id']] > 1 and c.get('inductor'):
+            c['id'] += f":{c['inductor']}"
     for c in cells:
         _cell_members(b, c)
     return cells
