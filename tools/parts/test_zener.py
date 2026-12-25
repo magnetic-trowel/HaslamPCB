@@ -130,7 +130,6 @@ class Records(unittest.TestCase):
             zener.impedance({**r,'curves':{}})
 
 
-@unittest.skipUnless(NGSPICE,'ngspice is not installed')
 class Licence(unittest.TestCase):
     """onsemi's models are marked as licensed software: linked, never read."""
     def test_no_record_holds_a_value_of_a_model(self):
@@ -145,6 +144,7 @@ class Licence(unittest.TestCase):
         self.assertNotIn("kind='model'",source)
 
 
+@unittest.skipUnless(NGSPICE,'ngspice is not installed')
 class Spice(unittest.TestCase):
     def test_nominal_voltage_at_the_test_current(self):
         got = volts(RECORDS,lambda r:r['params']['vz_at_mA']['typ'])
