@@ -224,7 +224,7 @@ def _loop_comp(ctx, terms, power, kind, gnd_hop=None):
             if g is None and a.net in ctx.gnd and b.net in ctx.gnd:
                 g = k
     return LoopComp(bv, terms, kinds, widths, zb, gnd_hop=g if gnd_hop is None else gnd_hop,
-                    gnd_nets=ctx.gnd, knobs=ctx.t.knobs, kern=ctx.t.kern, body_min=body_min,
+                    gnd_nets=ctx.gnd, kern=ctx.t.kern, body_min=body_min,
                     detour=ctx.t.knobs.detour(kind))
 
 
