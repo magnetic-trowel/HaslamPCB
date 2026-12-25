@@ -58,9 +58,10 @@ Built since the first list and removed from the rows above: return-path critic a
 | `HASLAM_SHARED_OVERSHOOT` | loops 1.25× larger, 1.39× where the rating is known (14 boards × 2) | worse; stays off, [component-priors](physics/component-priors.md) |
 | `HASLAM_CRYSTAL_CL=board` | 1.070 [0.951, 1.200] and 1.199 [0.982, 1.677], 58 pairs (`components-crystal-ab`) | undecided; stays off |
 | `place_w_cong` 30 | opens −0.139 [−0.285, −0.025] on quality boards, −0.092 undecided on frontier (`evaudit-wc30`: escape-aware against plain congestion term, both at 30) | term stays off |
-| Converter recognition by function (branches `plx/cell-out-function`, `plx/cell-gaps`) | cells 2,940 -> 3,200 on 14,595 boards; routed physics better (`plx-cell-func`, `plx-cell-gaps`) | those commits are not on main; how much later recognition work covers was not checked |
 
 `neck_rewiden` left this table: dead end ([dead-ends-2612 § 3](dead-ends-2612.md)).
+Converter recognition by function (`plx/cell-out-function`, `plx/cell-gaps`) left it too: on by default since `2703247dc` (#200), so nothing was off.
+Checked at `fce4f3725` on the 189 boards of its A/Bs: main finds all 278 cells `plx/cell-gaps` finds (85 before that work), with the same input, output, controller, switches and loop, and 4 more.
 
 ## Tests nobody has run
 
