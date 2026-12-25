@@ -110,6 +110,12 @@ def test_limits_keyed_by_controller_and_generation():
     assert L.for_bus(row, part).keyed and L.for_bus(row, part).skew_mm == 0.3
     part['U1'] = fpd('MT53E256M32D2 LPDDR4', 'dram')
     assert L.for_bus(row, part).keyed and L.for_bus(row, part).skew_mm == 22.0
+    # the AM62x figures hold for the parts their guide covers; another AM6x takes the generation's default, marked assumed
+    for mpn, keyed in (('AM6254ATCGGAALW', True), ('AM62L32', True), ('AM69A98', False), ('AM6548', False), ('AM6442', False),
+                       ('AM62A74', False), ('AM62P54', False)):
+        for dram in ('MT40A512M16LY', 'MT53E1G32D2'):
+            lim = L.for_bus(row, {'U1': fpd(dram, 'dram'), 'U2': fpd(mpn, 'mcu')})
+            assert lim.keyed is keyed, (mpn, dram)
     assert L.for_bus(dict(kind='connector_ribbon'), {}).skew_mm is None
     assert L.dram_generation('MT40A512M16LY') == 'ddr4'
     assert L.for_bus(dict(kind='pair', iface='USB3'), {}).skew_mm == 0.127
