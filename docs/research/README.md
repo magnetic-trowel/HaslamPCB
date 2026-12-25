@@ -50,6 +50,7 @@ Each page gives what was tried, the evidence, why it stopped, what would reopen 
 | [dead-ends-2612-elastic](dead-ends-2612-elastic.md) | December triage around the elastic engine: wide default track rule, warm-start repairs (parked), pause and resume (parked), folding copper graphics into footprints |
 | [dead-ends-2612-local](dead-ends-2612-local.md) | Never-pushed lines of November and December: copper variants of the power pass (undecided or small gain), jostle, samplers for the stage search (undecided), shrinking a routed board |
 | [dead-ends-2612-stages](dead-ends-2612-stages.md) | December triage of the power-stage branches: board-aware stage search (parked, corrected evidence), switch-node coupling price, need-based budget split, rail narrowing before rip-up, precise transient cell (parked) |
+| [dead-ends-2612-evaluator](dead-ends-2612-evaluator.md) | December triage of the evaluator branches: careful and parallel cell placement, bulk-capacitor pricing, bulk pull, accept guard (parked), preconditioner memory budget, control re-score plan |
 | [dead-ends-2612-cells](dead-ends-2612-cells.md) | December triage of the inverting-cells line: restart portfolio (parked) |
 
 ## Areas
