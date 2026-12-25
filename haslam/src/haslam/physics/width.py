@@ -145,6 +145,79 @@ def fin_network(n, elems, sinks=(), links=(), samples=65):
     return T, hot
 
 
+def fin_geometry(net, tracks, vias, pads, fills, g, t_of, board_h):
+    """What a net's copper gives fin_network besides the heat of its track pieces: ([(track, x0, x1, width mm,
+    copper mm, bare line or None)] per piece of g["tracks"], links, sinks(film) -> [(node, W/K)] of the pads and fill
+    pieces). g: the graph haslam.route.power_copper.branch_currents built from the same tracks, vias, pads and fills;
+    film(w mm, copper mm, outer) -> W/(m K): the heat a long track loses per metre and kelvin (film_g)."""
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    keys = g["keys"]
+    t_min = min(t_of.values(), default=0.035)
+    # what of each piece is bare: not inside a same-net pad, nor under a wider same-net track (its end cap or its run:
+    # a 0.4 mm entry from a 2 mm track is 0.4 mm wide only beyond the 2 mm track's round end)
+    padu = defaultdict(list)
+    for _tok, gm, lys in pads:
+        for lay in (lys or []):
+            padu[lay].append(gm)
+    padu = {lay: unary_union(v) for lay, v in padu.items()}
+    wider = {}
+
+    def cover(lay, w):
+        k = (lay, round(w, 4))
+        if k not in wider:
+            wider[k] = unary_union([LineString([u.start, u.end]).buffer(u.width / 2) for u in tracks
+                                    if u.net == net and u.layer == lay and u.width > 1.05 * w
+                                    and math.dist(u.start, u.end) > 0])
+        return wider[k]
+
+    def bare(t, x0, x1):
+        if x1 <= x0:
+            return None
+        seg = LineString([t.start, t.end])
+        out = LineString([seg.interpolate(x0), seg.interpolate(x1)])
+        for c in (padu.get(t.layer), padu.get("*.Cu"), cover(t.layer, t.width)):
+            if c is not None and not c.is_empty and not out.is_empty:
+                out = out.difference(c)
+        return out
+    info = [(t, x0, x1, max(t.width, 1e-3), t_of.get(t.layer, 0.035), bare(t, x0, x1))
+            for _a, _b, t, x0, x1 in g["tracks"]]
+    inv = {i: k for k, i in keys.items()}
+    via_of = {(v.uuid or (v.x, v.y)): v for v in vias if v.net == net}
+    links = []
+    for a, b, _tag in g["links"]:
+        vk = next((k for k in (inv[a], inv[b]) if k[0] == "v"), None)
+        if vk is not None:                          # half a barrel between the via and each layer it joins
+            d = getattr(via_of.get(vk[1]), "drill", 0.3) or 0.3
+            links.append((a, b, K_CU * math.pi * (d + T_PLATE) * T_PLATE * 1e-3 / (board_h / 2)))
+        else:
+            links.append((a, b, G_LINK))
+    pad_geo = {tok: (gm, lys) for tok, gm, lys in pads}
+
+    def sinks(film):
+        out = []
+        for k, i in keys.items():
+            if k[0] == "p" and k[1] in pad_geo:
+                gm, lys = pad_geo[k[1]]
+                xs, ys = gm.minimum_rotated_rectangle.exterior.coords.xy
+                e = sorted(math.dist((xs[j], ys[j]), (xs[j + 1], ys[j + 1])) for j in range(2))
+                wp, lp = max(e[0], 0.05), max(e[1], 0.05)
+                n_l = max(1, sum(1 for lay in (lys or []) if lay.endswith(".Cu")))
+                # the pad's own copper as a lumped film; no credit for the part's leads (the cautious side)
+                out.append((i, n_l * film(wp, t_min, True) * lp * 1e-3))
+            elif k[0] == "f":
+                polys = fills.get(k[1]) or []
+                fg = polys[k[2]] if k[2] < len(polys) else None
+                tm = t_of.get(k[1], 0.035)
+                kt = K_CU * tm * 1e-3
+                lam = math.sqrt(kt / (film(W_SHEET, tm, True) / (W_SHEET * 1e-3))) * 1e3     # mm
+                rad = math.sqrt(fg.area / math.pi) if fg is not None else lam
+                # a sheet fed at radius R0_FILL, losing heat within min(its film length, its own radius)
+                out.append((i, 2 * math.pi * kt / math.log(max(1.123 * min(lam, rad) / R0_FILL, 1.5))))
+        return out
+    return info, links, sinks
+
+
 def fill_drop_floor_mv(net, tracks, vias, pads, fills, inj, amps, t_of):
     """Two-terminal, single-layer lower bound. Each slab of length L and copper
     area A costs at least L²/A squares by Cauchy-Schwarz (uniform current is
@@ -466,8 +539,6 @@ def _graph(
     from haslam.physics import copper_sheet as sheet
 
     sheet_ok = raw or r.get("resistance_model") == "sheet"
-    from shapely.geometry import LineString
-    from shapely.ops import unary_union
     from haslam.route import power_copper as P
     t_of = t_of or {}
     st = {"want_graph": True}
@@ -509,74 +580,17 @@ def _graph(
                 r["drop_mv"] = r["drop_floor_mv"]
     if v_allow is not None:
         r["drop_allow_mv"] = round(v_allow * 1e3, 2)
-    # what of each piece is bare: not inside a same-net pad, nor under a wider same-net track (its end cap or its run:
-    # a 0.4 mm entry from a 2 mm track is 0.4 mm wide only beyond the 2 mm track's round end)
-    padu = defaultdict(list)
-    for _tok, gm, lys in pads:
-        for lay in (lys or []):
-            padu[lay].append(gm)
-    padu = {lay: unary_union(v) for lay, v in padu.items()}
-    wider = {}
-
-    def cover(lay, w):
-        k = (lay, round(w, 4))
-        if k not in wider:
-            wider[k] = unary_union([LineString([u.start, u.end]).buffer(u.width / 2) for u in tracks
-                                    if u.net == net and u.layer == lay and u.width > 1.05 * w
-                                    and math.dist(u.start, u.end) > 0])
-        return wider[k]
-
-    def bare(t, x0, x1):
-        if x1 <= x0:
-            return None
-        seg = LineString([t.start, t.end])
-        out = LineString([seg.interpolate(x0), seg.interpolate(x1)])
-        for c in (padu.get(t.layer), padu.get("*.Cu"), cover(t.layer, t.width)):
-            if c is not None and not c.is_empty and not out.is_empty:
-                out = out.difference(c)
-        return out
     # heat: every track piece a fin over its bare length (the covered rest is the wider copper's); pads, fill pieces
     # and vias at its ends
     ext = (lambda lay: True) if outer is None else (lambda lay: lay in outer)
+    geo, links, sinks = fin_geometry(net, tracks, vias, pads, fills, g, t_of, board_h)
     elems, info = [], []
-    for (a, b, t, x0, x1), i in zip(pieces, amps):
-        tm, w = t_of.get(t.layer, 0.035), max(t.width, 1e-3)
+    for (a, b, *_piece), (t, x0, x1, w, tm, out), i in zip(pieces, geo, amps):
         A = w * 1e-3 * tm * 1e-3
-        out = bare(t, x0, x1)
         lb = out.length if out is not None else 0.0
         elems.append((a, b, lb * 1e-3, K_CU * A, film_g(w, tm, rise, ext(t.layer), law), i * i * RHO_CU * sheet.factor(frequency_hz,tm) / A))
         info.append((t, x0, x1, i, w, tm, out))
-    inv = {i: k for k, i in keys.items()}
-    via_of = {(v.uuid or (v.x, v.y)): v for v in vias if v.net == net}
-    links = []
-    for a, b, _tag in g["links"]:
-        vk = next((k for k in (inv[a], inv[b]) if k[0] == "v"), None)
-        if vk is not None:                          # half a barrel between the via and each layer it joins
-            d = getattr(via_of.get(vk[1]), "drill", 0.3) or 0.3
-            links.append((a, b, K_CU * math.pi * (d + T_PLATE) * T_PLATE * 1e-3 / (board_h / 2)))
-        else:
-            links.append((a, b, G_LINK))
-    pad_geo = {tok: (gm, lys) for tok, gm, lys in pads}
-    sinks = []
-    for k, i in keys.items():
-        if k[0] == "p" and k[1] in pad_geo:
-            gm, lys = pad_geo[k[1]]
-            xs, ys = gm.minimum_rotated_rectangle.exterior.coords.xy
-            e = sorted(math.dist((xs[j], ys[j]), (xs[j + 1], ys[j + 1])) for j in range(2))
-            wp, lp = max(e[0], 0.05), max(e[1], 0.05)
-            n_l = max(1, sum(1 for lay in (lys or []) if lay.endswith(".Cu")))
-            # the pad's own copper as a lumped film; no credit for the part's leads (the cautious side)
-            sinks.append((i, n_l * film_g(wp, t_min, rise, True, law) * lp * 1e-3))
-        elif k[0] == "f":
-            polys = fills.get(k[1]) or []
-            fg = polys[k[2]] if k[2] < len(polys) else None
-            tm = t_of.get(k[1], 0.035)
-            kt = K_CU * tm * 1e-3
-            lam = math.sqrt(kt / (film_g(W_SHEET, tm, rise, True, law) / (W_SHEET * 1e-3))) * 1e3     # mm
-            rad = math.sqrt(fg.area / math.pi) if fg is not None else lam
-            # a sheet fed at radius R0_FILL, losing heat within min(its film length, its own radius)
-            sinks.append((i, 2 * math.pi * kt / math.log(max(1.123 * min(lam, rad) / R0_FILL, 1.5))))
-    _T, hot = fin_network(len(keys), elems, sinks, links)
+    _T, hot = fin_network(len(keys), elems, sinks(lambda w, tm, out_: film_g(w, tm, rise, out_, law)), links)
     r["rise_limit_c"] = rise
     if hot:
         j = max(range(len(hot)), key=lambda e: hot[e][0])
