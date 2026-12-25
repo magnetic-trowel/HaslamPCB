@@ -20,6 +20,7 @@ logged as unknown and ignored.
 import re
 
 from haslam import budget, proc
+import contextlib
 import fcntl
 import json
 import os
@@ -52,11 +53,27 @@ def _as_command(path):
     return ["java", "-jar", path] if str(path).endswith(".jar") else [str(path)]
 
 
+_USING = []         # command prefixes using() put in the pinned build's place, the innermost last
+
+
+@contextlib.contextmanager
+def using(cmd, beside=()):
+    """Within the block, command() is `cmd` (an argv prefix): one routing by another build, the rest by the pinned one.
+    `beside`: more design files given with the DSN (releases from 2.6.0 take the board and project there)."""
+    _USING.append((list(cmd), [str(f) for f in beside]))
+    try:
+        yield
+    finally:
+        _USING.pop()
+
+
 def command():
     """Command prefix for Freerouting: HASLAM_BRIDGE_FREEROUTING, else the build named in
     HASLAM_HOME/haslam-freerouting.pin (a path, absolute or relative to HASLAM_HOME), else HASLAM_FREEROUTING.
     Raises FreeroutingError when none is set or the pinned build is missing: a run never picks a
     build by itself."""
+    if _USING:
+        return list(_USING[-1][0])
     env = os.environ.get("HASLAM_BRIDGE_FREEROUTING")
     if env:
         return _as_command(env)
@@ -643,7 +660,7 @@ def pin_entry_stats(log):
 
 
 def _argv(dsn, ses, user, result, job_s, passes, settings):
-    argv = [*command(), "-de", str(dsn), "-do", str(ses), "-mt", "1", "--gui.enabled=false", "-da",
+    argv = [*command(), "-de", str(dsn), *(_USING[-1][1] if _USING else ()), "-do", str(ses), "-mt", "1", "--gui.enabled=false", "-da",
             f"--user_data_path={user}", f"--router.result_json={result}",
             f"--router.job_timeout={_hms(job_s)}"]
     if passes:

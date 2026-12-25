@@ -35,7 +35,7 @@ from pathlib import Path
 
 from haslam.board import pcbnew_io
 
-from . import constraints, drc, freerouting, specctra, stepcache, tracemaker, translate
+from . import constraints, drc, external, freerouting, specctra, stepcache, tracemaker, translate
 
 def check_import(ses_path, res):
     """Compare what a session holds (specctra.session_counts) with what KiCad's import put
@@ -188,7 +188,14 @@ DEFAULT_OPTS = dict(
     first_router="freerouting",  # the first routing (step 3): "freerouting"; "tracemaker" (haslam.route.tracemaker,
                              # a separate GPL program, routes the escaped input; every later stage runs as after
                              # Freerouting, the repair rounds re-routing with Freerouting); "tracemaker-only"
-                             # (TraceMaker on the input and nothing else: no escapes, no repair, no DRC)
+                             # (TraceMaker on the input and nothing else: no escapes, no repair, no DRC);
+                             # "rubberrouter", "trouting", "freerouting-build" (haslam.route.external: separate
+                             # programs in a sandbox; every later stage runs as after Freerouting)
+    external_build=None,     # with "freerouting-build": the folder of the other Freerouting's jar
+    external_board=True,     # with "freerouting-build": give it the board and project too (zone fill settings)
+    external_threads=4,      # with "rubberrouter" and "trouting": its threads (Trouting: its setups, all at once)
+    external_cpu_s=None,     # with "rubberrouter" and "trouting": CPU seconds (None: the router's share of the budget;
+                             # RubberRouter takes no limit, so past it the run is killed and the input goes on unrouted)
     tracemaker=None,         # with TraceMaker: the build (HASLAM_HOME/tracemaker-<sha8>, e.g. "db5950f4") or a path
     tm_seconds=600.0,        # with TraceMaker: its --time, each variant's limit on the tm_clock (not counted work)
     tm_clock="wall",         # with TraceMaker: "wall" (--time in wall seconds, as first run) or "cpu" (in each
@@ -284,8 +291,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         return time_s - (clock_now() - t0)
 
     first = opts.get("first_router") or "freerouting"
-    if first not in ("freerouting", "tracemaker", "tracemaker-only"):
-        raise ValueError(f"first_router {first!r}: freerouting, tracemaker or tracemaker-only")
+    if first not in ("freerouting", "tracemaker", "tracemaker-only", *external.ROUTERS):
+        raise ValueError(f"first_router {first!r}: freerouting, tracemaker, tracemaker-only or {', '.join(external.ROUTERS)}")
     try:
         keep.__enter__()
         if first == "tracemaker-only":
@@ -331,6 +338,9 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         if any(hotloop.hard_zone(z.get("name")) for z in info.get("zones") or []):
             opts["crit_zones"] = [z for z in pcbnew_io.zone_fills(input_path)["zones"]
                                   if hotloop.hard_zone(z.get("name"))]
+        plain_input, plain_dsn = input_path, wd / "plain.dsn"    # without the escapes below, for a router that lays its own
+        if first in ("rubberrouter", "trouting"):
+            shutil.copy2(kdsn, plain_dsn)
         p = constraints.plan(info, input_path, opts)
         for k in ("ripup_cost_big", "ripup_big_pads"):   # the board's HASLAM_<NAME> text variable, else --set
             opts[k] = constraints.setting(k, input_path, opts)
@@ -433,10 +443,41 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 shutil.copy2(input_path, output_path)
                 report["status"] = "no_session"
             routed = routing(output_path)
+        elif first in ("rubberrouter", "trouting"):
+            # as TraceMaker above: the stages after it get the budget they get after Freerouting
+            run = None
+            tb = clock_now()
+            cpu = float(opts.get("external_cpu_s") or budget)
+            n = int(opts["external_threads"])
+            if first == "trouting":
+                ext = external.trouting(plain_input, wd / "external", cpu_s=cpu, threads=n, log=log)
+            else:
+                ext = external.rubberrouter(plain_input, plain_dsn, wd / "external", cpu_s=cpu, threads=n, seed=seed, log=log)
+            report["router"] = ext
+            t0 += (clock_now() - tb) - budget
+            ext["router_share_s"] = round(budget, 1)
+            report["status"] = "routed" if ext["ok"] else "no_session"
+            if not ext["ok"]:
+                log(f"{first} wrote no board (rc {ext['rc']}): the repair rounds start from the input")
+                shutil.copy2(input_path, output_path)
+            elif first == "trouting":
+                shutil.copy2(ext["board"], output_path)
+            else:
+                imp = import_session(plain_input, ext["ses"], output_path)
+                report["import_check"] = imp["import_check"]
+                report.setdefault("hazards", []).extend(imp["hazards"])
+            from .critical_write import routing
+            routed = routing(output_path)
         else:
-            run = freerouting.route(dsn, wd / "board.ses", wd, passes=opts.get("passes") or 0, settings=settings,
-                                    budget_s=budget, hard_s=max(budget, min(budget + grace, left() - reserve)),
-                                    log_path=wd / "freerouting.log")
+            other = contextlib.nullcontext()
+            if first == "freerouting-build":
+                other = freerouting.using(*external.freerouting_command(
+                    opts.get("external_build") or external.home("freerouting"), wd,
+                    input_path if opts.get("external_board") else None))
+            with other:
+                run = freerouting.route(dsn, wd / "board.ses", wd, passes=opts.get("passes") or 0, settings=settings,
+                                        budget_s=budget, hard_s=max(budget, min(budget + grace, left() - reserve)),
+                                        log_path=wd / "freerouting.log")
             report["router"] = dict(seconds=run.seconds, rc=run.rc, timed_out=run.timed_out, report=run.report,
                                     settings=settings)
             # final_state COMPLETED also ends a run whose work budget ran out inside its first pass, with most
