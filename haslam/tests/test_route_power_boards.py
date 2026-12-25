@@ -53,3 +53,14 @@ def test_a_board_without_a_minimum_width_lists_its_current_nets_too():
     p = _plan(("sig", 0.2, ["a"]), ("pwr", 0.458, ["V"]), need={"V": 0.3}, neck=0.2, min_width=0.0)
     s = B.router_settings(p, dict(B.DEFAULT_OPTS))
     assert s["autorouter.current_net_widths_um"] == "V:300" and s["automatic_neckdown"] == "false"
+
+
+def test_the_routers_item_order_follows_the_seed_and_seed_0_changes_nothing():
+    p = _plan(("sig", 0.25, ["a"]))
+    base = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert "autorouter.item_order_seed" not in base
+    assert B.router_settings(p, dict(B.DEFAULT_OPTS, seed=0)) == base
+    for repair in (False, True):
+        a, b = (B.router_settings(p, dict(B.DEFAULT_OPTS, seed=s), repair=repair) for s in (2, 4))
+        assert a.pop("autorouter.item_order_seed") == "2" and b.pop("autorouter.item_order_seed") == "4"
+        assert a == b == B.router_settings(p, dict(B.DEFAULT_OPTS), repair=repair)

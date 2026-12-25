@@ -906,6 +906,12 @@ def router_settings(p, opts, repair=False):
     cost = ripup_cost(p, opts)
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
+    seed = int(opts.get("seed") or 0)
+    if seed:
+        # the fork orders a DSN's items by name, so translate.permute alone gives every seed the same routing; with a
+        # seed of its own it shuffles the signal items of each pass after the first (and no longer puts the nets that
+        # just failed first). Seed 0 leaves the fork's own order
+        s["autorouter.item_order_seed"] = str(seed % 2_147_483_647)
     return s
 
 
