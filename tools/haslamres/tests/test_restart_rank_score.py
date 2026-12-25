@@ -3,6 +3,9 @@
 """restart.py --rank-score: attempts of equal KiCad rank ranked by a physics score (obd-solar FRICTION #55: restarts
 ranked by KiCad alone; worst_rail_mohm computed and unused)."""
 import argparse
+import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -51,5 +54,68 @@ def test_equal_rank_goes_to_the_score(monkeypatch):
     # KiCad rank still comes first
     assert restart.better(_a(), _info(2, (0, 0, 2, 9, 0)), best, {}, ties)
     assert not restart.better(_a(), _info(1, (0, 0, 4, 0, 0)), best, {}, ties)
-    # off without the option
-    assert not restart.better(_a(rank_score=""), _info(1, (0, 0, 3, 2, 0)), best, {}, [])
+    # off
+    for off in ("", "off"):
+        assert not restart.better(_a(rank_score=off), _info(1, (0, 0, 3, 2, 0)), best, {}, [])
+
+
+def _py(tmp_path, scores):
+    """A stand-in for `python -m haslam.excite.rankpick --out OUT BOARD...`: scores by the board's text; logs its calls."""
+    f = tmp_path / "rankpy"
+    f.write_text(f"""#!{sys.executable}
+import json, sys
+i = sys.argv.index("--out")
+bs = sys.argv[i + 2:]
+open({str(tmp_path / 'calls')!r}, "a").write(json.dumps(len(bs)) + "\\n")
+S = {scores!r}
+json.dump(dict(scores={{b: dict(score=S.get(open(b).read().split("BOARD=")[1][0])) for b in bs}}), open(sys.argv[i + 1], "w"))
+""")
+    f.chmod(0o755)
+    return f
+
+
+def _run(tmp_path, monkeypatch, attempt, extra=(), work=True):
+    from test_restart import FAKE_CLI
+    b = tmp_path / "bin"
+    b.mkdir()
+    (b / "kicad-cli").write_text(FAKE_CLI)
+    (b / "kicad-cli").chmod(0o755)
+    inp = tmp_path / "in" / "board.kicad_pcb"
+    inp.parent.mkdir()
+    inp.write_text("(kicad_pcb OPEN=5)\n")
+    (tmp_path / "work").mkdir()
+    env = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", HASLAM_KICAD_WRAP="", **({"HASLAM_BUDGET": "work"} if work else {}))
+    r = subprocess.run([sys.executable, str(Path(restart.__file__)), "--input", str(inp), "--output", str(tmp_path / "out.kicad_pcb"),
+                        "--time", "200", "--parallel", "3", "--first-s", "25", "--max-attempts", "3", *extra, "--", attempt],
+                       cwd=tmp_path / "work", env=env, capture_output=True, text=True, timeout=300)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return (tmp_path / "out.kicad_pcb").read_text(), json.loads((tmp_path / "work/restarts/summary.json").read_text())
+
+
+ONE_EACH = "echo \"(kicad_pcb OPEN=0 BOARD=@SEED@)\" > @OUT@"
+
+
+def test_a_batch_of_equal_boards_is_scored_once_by_default(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"0": [9.0], "1": [3.0], "2": [5.0]})))
+    out, s = _run(tmp_path, monkeypatch, ONE_EACH)
+    assert "BOARD=1" in out and s["best_attempt"] == 1
+    assert (tmp_path / "calls").read_text().split() == ["3"]              # one process for the three boards
+    assert [t["other"] for t in s["rank_ties"]] == [1, 2] and s["rank_score_cpu_s"] >= 0
+
+
+def test_a_board_that_a_better_rank_replaces_is_not_scored(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {})))
+    out, s = _run(tmp_path, monkeypatch, 'n=@SEED@; echo "(kicad_pcb OPEN=$(( n == 2 ? 0 : 3 )) BOARD=$n)" > @OUT@')
+    assert "BOARD=2" in out and not (tmp_path / "calls").exists() and "rank_ties" not in s
+
+
+def test_without_a_working_haslam_or_switched_off_the_first_board_stays(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_RANK_PY", "/bin/false")
+    out, _ = _run(tmp_path, monkeypatch, ONE_EACH)
+    assert "BOARD=0" in out
+
+
+def test_off_scores_nothing(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"1": [1.0], "0": [2.0]})))
+    out, _ = _run(tmp_path, monkeypatch, ONE_EACH, extra=("--rank-score", "off"))
+    assert "BOARD=0" in out and not (tmp_path / "calls").exists()

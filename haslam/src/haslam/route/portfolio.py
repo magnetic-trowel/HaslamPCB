@@ -31,8 +31,11 @@ report["repair"]["final"] = {errors, unconnected, by_type}. CPU use is up to `pa
 
 Several routers can share one portfolio (`router` a list; attempts cycle through them): the two
 routers fail on different boards (on split C the bridge closes bldcm and aftonsparv, critical
-copper + soft last mile closes libresolar), so a mixed portfolio gets the union. Among equally
-ranked results the router listed first wins, so list the physics-first router first.
+copper + soft last mile closes libresolar), so a mixed portfolio gets the union.
+
+Boards of equal rank go to their routed physics (haslam.excite.rankpick), asked once, when routing has ended, about the boards
+that tie for the best rank; nothing waits for it. Where the scores do not decide, the router listed first wins, then the
+attempt that ended first, so list the physics-first router first.
 
     python -m haslam.route.portfolio route IN OUT [--seed S] [--time T] [--parallel P]
         [--first-s F] [--growth G] [--router haslam.route.cli|haslam.route.critical_cli] [--no-final]
@@ -50,6 +53,7 @@ import time
 from pathlib import Path
 
 from haslam import proc
+from haslam.excite.rankpick import choose
 
 GRACE_S = 30.0       # an attempt is killed this long after its own budget (it writes on its deadline)
 MARGIN_S = 15.0      # left at the end of the run to copy the winner
@@ -109,7 +113,7 @@ def final_reserve(time_s, drc_s):
 def run(inp, out, seed=0, time_s=1800.0, parallel=4, first_s=120.0, growth=2.0,
         router="haslam.route.cli", extra=(), workdir=None, log=print, final="haslam.route.cli", finish="haslam.route.cli"):
     """`router`: a module name, or a list of module names or (module, [args]) pairs; attempts
-    cycle through them and `extra` goes to every one. When a routed-fully result comes from a router
+    cycle through them and `extra` goes to every one. Boards of equal rank are chosen by their physics (module docstring). When a routed-fully result comes from a router
     other than the first, the first router's attempts still running are allowed to finish before
     the run ends, and their board is preferred. `final`: the module whose `lastmile` command gives
     the kept board its final last mile (None: no final pass). `finish`: the module whose `finish`
@@ -219,6 +223,17 @@ def run(inp, out, seed=0, time_s=1800.0, parallel=4, first_s=120.0, growth=2.0,
             break
         while not waiting and len(running) < parallel and launch():
             pass
+    ties = None
+    if best is not None and not failed:
+        # routing has ended: the boards of the best rank, the default's winner first
+        same = sorted((a for a in done if a["has_board"] and a["rank"][:2] == best["rank"][:2]),
+                      key=lambda a: (a is not best, a["router"]))
+        until = end - (final_reserve(time_s, drc_s) if final and best["rank"][:2] != (0, 0) else 0.0)
+        if len(same) > 1:
+            i, recs = choose([a["out"] for a in same], wd, until - time.monotonic(), log)
+            best = same[i]
+            ties = dict(attempts=[a["k"] for a in same], scores=[(r or {}).get("score") for r in recs], kept=best["k"])
+            log(f"[portfolio] {len(same)} boards of rank {best['rank'][:2]}: physics scores {ties['scores']}, kept #{best['k']}")
     fin_rec = None
     if best is not None:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -241,6 +256,7 @@ def run(inp, out, seed=0, time_s=1800.0, parallel=4, first_s=120.0, growth=2.0,
                                                       ("seed", "budget", "rank", "errors", "rc", "seconds", "kept")},
                   finish=None if fz_rec is None else {x: fz_rec.get(x) for x in
                                                       ("budget", "rank", "rc", "seconds", "kept", "skipped", "parts")},
+                  rank_ties=ties,
                   best=None if best is None else dict(k=best["k"], seed=best["seed"], rank=best["rank"][:2],
                                                      router=routers[best["router"]][0],
                                                      final=best.get("final", False)))

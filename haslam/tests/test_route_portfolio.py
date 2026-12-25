@@ -234,3 +234,29 @@ def test_haslam_route_cli_attempts_defer_their_finish(monkeypatch):
     assert cli.finish_default(None) is True and cli.finish_default(False) is False
     monkeypatch.setenv("HASLAM_FINISH_KEPT", "1")
     assert cli.finish_default(None) is False and cli.finish_default(True) is True
+
+
+def test_boards_of_equal_rank_go_to_their_physics(tmp_path, monkeypatch):
+    # three attempts end alike with 2 open; the second one's copper is better: it is kept, and scored once
+    _fake(tmp_path, monkeypatch)
+    (tmp_path / "fake_router.py").write_text(FAKE.replace("if k in (0, 1):", "if False:").replace("0 if k == 2 else 2", "2"))
+    asked = []
+
+    def choose(paths, workdir, timeout, log):
+        asked.append([p.read_text() for p in paths])
+        return next(i for i, p in enumerate(paths) if p.read_text() == "board 1"), [dict(score=[1.0])] * len(paths)
+    monkeypatch.setattr(portfolio, "choose", choose)
+    out = tmp_path / "out.kicad_pcb"
+    rep = portfolio.run("in.kicad_pcb", out, seed=0, time_s=60, parallel=3, first_s=20, router="fake_router",
+                        workdir=tmp_path / "wd", log=lambda m: None, final=None, finish=None)
+    assert out.read_text() == "board 1" and rep["best"]["k"] == 1 and rep["rank_ties"]["kept"] == 1
+    assert len(asked) == 1 and len(asked[0]) >= 3
+
+
+def test_one_best_board_is_not_scored(tmp_path, monkeypatch):
+    _fake(tmp_path, monkeypatch)
+    (tmp_path / "fake_router.py").write_text(FAKE.replace("if k in (0, 1):", "if False:").replace("0 if k == 2 else 2", "k + 1"))
+    monkeypatch.setattr(portfolio, "choose", lambda *a: 1 / 0)
+    rep = portfolio.run("in.kicad_pcb", tmp_path / "o.kicad_pcb", seed=0, time_s=40, parallel=2, first_s=20,
+                        router="fake_router", workdir=tmp_path / "wd", log=lambda m: None, final=None, finish=None)
+    assert rep["best"]["k"] == 0 and rep["rank_ties"] is None

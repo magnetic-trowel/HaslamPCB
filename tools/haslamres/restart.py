@@ -16,6 +16,10 @@ project rules) and ranked by judge in the harness's order: legal first (--check-
 fewer unconnected items, then fewer DRC errors beyond the input's own. The first clean one (none
 open, no error beyond the input's) ends the run; otherwise the best is kept when time runs out. Only stdlib; KiCad comes from HASLAM_KICAD_WRAP.
 
+Attempts of equal KiCad rank go to their routed physics (--rank-score, default auto: this checkout's
+haslam.excite.rankpick, run once per batch on the boards that tie for its best rank; the first one stays when the
+scores do not decide or cannot be had). A clean board still ends the run: nothing waits for a score unless --rank-wait.
+
 With --final COMMAND, the board kept gets one more pass at the end (final_pass), however late its
 attempt ended: COMMAND runs with @IN@ (the input), @BEST@ (a copy of the kept board with the
 input's project files), @OUT@, @SEED@ and @TIME@ replaced, its time reserved from the start
@@ -82,7 +86,7 @@ seconds by kind) and, with --diagnose (off by default: it costs up to DIAGNOSE_S
 connections), `diagnosis` (haslam.route.blocked on its board with the judge's report, DIAGNOSE_S nominal seconds of
 counted work whatever the run's mode, so twins get the same diagnosis; run after the last pass, when the output is
 written, and not charged to the run's budget: summary.json's `diagnose` says what it cost, or {"off": true}). `cpu_total_s` is the run's
-one CPU figure: method, judges, the input's DRC, diagnoses and this wrapper. A completion-first run's summary.json has
+one CPU figure: method, judges, the input's DRC, rank scores, diagnoses and this wrapper. A completion-first run's summary.json has
 `phase_logs` (every phase's attempts) and the --open-alt phase's CPU (null before).
 """
 import argparse
@@ -91,7 +95,6 @@ import importlib.util
 import io
 import resource
 import json
-import math
 import os
 import re
 import shlex
@@ -1212,8 +1215,8 @@ def rank_score(a, info, cache):
     """The --rank-score score of an attempt's board (a list, lower better element by element; cached by path), None
     when the command gives none."""
     key = "rank:" + str(info["out"])
-    if key in cache:
-        return cache[key]
+    if key in cache or a.rank_score == "auto":        # auto: score_batch scored what it could
+        return cache.get(key)
     o = Path(info["out"]).with_name("rankscore.json")
     c = a.rank_score.replace("@BOARD@", shlex.quote(str(info["out"]))).replace("@OUT@", shlex.quote(str(o)))
     t = time.monotonic()
@@ -1235,21 +1238,53 @@ def rank_score(a, info, cache):
     return score
 
 
-def score_decides(sb, sn, margin, logs=None):
-    """(decided, new wins) of two --rank-score lists: the first element both measured that differs by more than
-    `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False).
-    An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
-    a log ratio and decides when it exceeds ln(1 + margin): a relative margin on a log would depend on the units
-    and on how many terms are summed."""
-    for i, (b, n) in enumerate(zip(sb or (), sn or ())):
-        if b is None or n is None:
-            continue
-        if logs and i < len(logs) and logs[i]:
-            if abs(n - b) > math.log1p(margin):
-                return True, n < b
-        elif abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
-            return True, n < b
-    return False, False
+score_decides = RANK.score_decides
+
+
+def by_score(a):
+    """Whether attempts of equal KiCad rank go to a physics score."""
+    return getattr(a, "rank_score", "") not in ("", "off") and not a.alt_env
+
+
+def score_batch(a, infos, cache, seconds):
+    """--rank-score auto: the scores of these attempts' boards into `cache`, from one process of this checkout's
+    haslam.excite.rankpick (one start-up for all). A board without a score is cached as None: it never decides."""
+    todo = [i for i in infos if "rank:" + str(i["out"]) not in cache]
+    if not todo or TERM or seconds <= 0:
+        return
+    d = Path(todo[0]["out"]).parent
+    o = d / "rankpick.json"
+    o.unlink(missing_ok=True)
+    t = time.monotonic()
+    env = _haslam_env()
+    env.update(HASLAM_BUDGET=os.environ.get("HASLAM_BUDGET", ""), **(todo[0].get("env") or {}))
+    with open(d / "rankpick.log", "w") as f:
+        run_group([os.environ.get("HASLAM_RANK_PY") or sys.executable, "-m", "haslam.excite.rankpick", "--out", str(o),
+                   *(str(i["out"]) for i in todo)], seconds, cwd=d, stdout=f, stderr=subprocess.STDOUT, env=env)
+    try:
+        got = json.loads(o.read_text())["scores"]
+    except (OSError, ValueError, KeyError):
+        got = {}
+    for i in todo:
+        rec = got.get(str(i["out"])) or {}
+        cache["rank:" + str(i["out"])], cache[f"rank:{i['out']}:log"] = rec.get("score"), rec.get("log")
+    log(f"rank scores of {', '.join('#%s %s' % (i['k'], cache['rank:' + str(i['out'])]) for i in todo)} "
+        f"({time.monotonic() - t:.0f}s)")
+    if not got:
+        log(f"no rank score: equal ranks keep the first board (see {d / 'rankpick.log'})")
+
+
+def settle(a, best, tied, cache, ties, until=float("inf")):
+    """The one of `best` and the attempts `tied` with it (equal KiCad rank, in the order they were judged) that the
+    physics score keeps; `best` when nothing decides. Asked once per batch, when its best rank is known, so no board
+    that a better rank replaces is scored. `until`: the monotonic time the scoring must end by."""
+    if a.rank_score == "auto":
+        score_batch(a, [best, *tied], cache, min(float(a.rank_score_s) * (1 + len(tied)), until - time.monotonic(),
+                                                 wall_left()))
+    for new in tied:
+        if better(a, new, best, cache, ties):
+            best = new
+    return best
 
 
 def better(a, new, best, cache, ties):
@@ -1261,7 +1296,7 @@ def better(a, new, best, cache, ties):
         return False
     if best is None or best.get("rank") is None:
         return True
-    if getattr(a, "rank_score", "") and not a.alt_env and tuple(new["rank"]) == tuple(best["rank"]):
+    if by_score(a) and tuple(new["rank"]) == tuple(best["rank"]):
         sb, sn = rank_score(a, best, cache), rank_score(a, new, cache)
         logs = cache.get(f"rank:{new['out']}:log") or cache.get(f"rank:{best['out']}:log")
         decided, win = score_decides(sb, sn, a.rank_score_margin, logs)
@@ -1345,10 +1380,11 @@ def main():
     ap.add_argument("--tiebreak-margin", type=float, default=0.1,
                     help="a score must be lower by more than this to win a tie-break")
     ap.add_argument("--tiebreak-s", type=float, default=600.0, help="time limit of one tie-break command")
-    ap.add_argument("--rank-score", default="",
-                    help="COMMAND (@BOARD@, @OUT@: JSON with 'score', a list, lower better element by element): attempts "
-                         "of equal KiCad rank are ranked by it (for haslam `python -m haslam.excite.rankscore @BOARD@ "
-                         "--score-out @OUT@`: worst rail mOhm, then the hot loops' quote); not with --alt-env")
+    ap.add_argument("--rank-score", default="auto",
+                    help="attempts of equal KiCad rank are ranked by their routed physics: auto (default), this "
+                         "checkout's haslam.excite.rankpick on the tied boards (with HASLAM_RANK_PY, else this Python; "
+                         "where haslam cannot run the first board is kept); off; or a COMMAND (@BOARD@, @OUT@: JSON "
+                         "with 'score', a list, lower better element by element); not with --alt-env")
     ap.add_argument("--rank-score-margin", type=float, default=0.05,
                     help="relative difference of a --rank-score element that decides (an element the score file flags "
                          "in 'log' is a sum of logs: it decides at a difference of ln(1 + margin))")
@@ -1418,11 +1454,24 @@ def main():
         log(f"successive halving: rung budgets {[round(b) for b in sh.budgets]} s, {sh.n0} placements")
     log(f"input DRC errors by type: {base}")
     running, done, k = {}, [], 0
-    best = None
+    best, tied, rank_cpu = None, [], 0.0      # tied: judged attempts of best's rank, not yet settled by --rank-score
     alt = parse_env(a.alt_env)
     arm_best, tb_cache, ties, no_new = {}, {}, [], [False]   # per-arm best; tie-break scores; comparisons
     meter, judge_cpu, judge_wall = Meter(), 0.0, 0.0
     fast_fails = 0  # attempts in a row that died within seconds without a board: a broken command
+
+    def settle_ties():
+        nonlocal best, tied, rank_cpu
+        if not tied:
+            return
+        c0 = child_cpu()
+        clean = tuple(best["rank"][:2]) == (0, 0)      # a clean board gets no final pass: its reserve is free
+        until = float("inf") if WORK else end - 10.0 - (0.0 if clean else final_reserve(a, judge_est, inp))
+        kept, tied = settle(a, best, tied, tb_cache, ties, until), []
+        rank_cpu += child_cpu() - c0
+        if kept is not best:
+            best = kept
+            publish(best["out"], out)
 
     def launch():
         nonlocal k
@@ -1568,8 +1617,10 @@ def main():
                 ab = arm_best.get(info["arm"])
                 if ab is None or rank < ab["rank"]:
                     arm_best[info["arm"]] = info
-            if rank is not None and better(a, info, best, tb_cache, ties):
-                best = info
+            if rank is not None and by_score(a) and best is not None and tuple(rank) == tuple(best["rank"]):
+                tied.append(info)          # settled when the batch's best rank is known
+            elif rank is not None and better(a, info, best, tb_cache, ties):
+                best, tied = info, []
                 publish(best["out"], out)  # at once: a kill at the deadline keeps the best so far
         if alt and a.tiebreak and best and best["rank"][:2] == (0, 0) and \
                 any("hold" in i or alive(p.pid) for p, i in running.items() if i.get("arm") != best.get("arm")):
@@ -1577,7 +1628,7 @@ def main():
                 log(f"#{best['k']} (arm {best.get('arm')}) is clean: no new attempts; the other arm's running "
                     f"attempts finish for the tie-break")
             no_new[0] = True
-        elif best and best["rank"][:2] == (0, 0) and a.rank_wait and a.rank_score and \
+        elif best and best["rank"][:2] == (0, 0) and a.rank_wait and by_score(a) and \
                 any("hold" in i or alive(p.pid) for p, i in running.items()):
             if not no_new[0]:
                 log(f"#{best['k']} is clean: no new attempts; running attempts finish for the rank score")
@@ -1603,7 +1654,9 @@ def main():
                     stop(p, info)
             running.clear()
             break
+        settle_ties()
         fill()
+    settle_ties()
     fin = final_pass(a, best, inp, base, wd, end, judge_est, meter, stop, cpu_s,
                      (b0 or {}).get("overlaps", ())) if a.final else None
     if fin is not None:
@@ -1657,9 +1710,9 @@ def main():
         record_attempt(d_)
     diag = (diagnose_attempts(done, inp, diagnose_until(t0, a.time), a.parallel) if a.diagnose
             else dict(off=True, cpu_s=0.0))
-    work.update(input_judge_cpu_s=round(input_cpu, 1), diagnose=diag,
-                cpu_total_s=round(work["method_cpu_s"] + judge_cpu + input_cpu + diag["cpu_s"] + self_cpu(), 1),
-                cpu_total_note="method + judges + input DRC + diagnoses (uncharged records) + this wrapper")
+    work.update(input_judge_cpu_s=round(input_cpu, 1), diagnose=diag, rank_score_cpu_s=round(rank_cpu, 1),
+                cpu_total_s=round(work["method_cpu_s"] + judge_cpu + input_cpu + rank_cpu + diag["cpu_s"] + self_cpu(), 1),
+                cpu_total_note="method + judges + input DRC + rank scores + diagnoses (uncharged records) + this wrapper")
     if SC:   # wall_s and the attempts' times above are charged time; real_wall_s is what passed
         tot = dict(hits=SC.STATS["hits"], misses=SC.STATS["misses"], uncacheable=SC.STATS["uncacheable"],
                    charged_s=SC.STATS["charged_s"], saved_s=SC.STATS["saved_s"])
@@ -1678,6 +1731,8 @@ def main():
     if alt:
         summary["choose_better"] = dict(alt_env=alt, kept_arm=best and best.get("arm"), ties=ties,
                                         arm_best={k_: dict(k=v["k"], rank=list(v["rank"])) for k_, v in arm_best.items()})
+    elif ties:
+        summary["rank_ties"] = ties
     if (fr_raw := keep_fr_raw(wd, summary)):
         summary["fr_raw"] = fr_raw
     (wd / "summary.json").write_text(json.dumps(summary, indent=1))
@@ -1817,8 +1872,24 @@ def run_policy(ap, a):
         p2 = open_phase(2, a.seed + 1, max(30.0, left) * max(1, a.parallel), a.open_alt, p1)
     else:
         p2 = phase(2, a.seed + 1, max(30.0, left), a.alt if alt else cmd)
-    if p2["rank"] is not None and (p1["rank"] is None or (p2["rank"] <= p1["rank"] if (alt or open_alt)
-                                                          else p2["rank"] < p1["rank"])):
+    ties, cache, rank_cpu = [], {}, [0.0]
+
+    def takes(new, old, if_equal):
+        """Whether phase `new` replaces `old`: a better KiCad rank; at an equal one the better --rank-score, and
+        `if_equal` when that does not decide."""
+        if new["rank"] is None:
+            return False
+        if old["rank"] is None or tuple(new["rank"]) != tuple(old["rank"]):
+            return old["rank"] is None or tuple(new["rank"]) < tuple(old["rank"])
+        if not by_score(a):
+            return if_equal
+        first, second = (new, old) if if_equal else (old, new)
+        c0 = child_cpu()
+        kept = settle(a, first, [second], cache, ties)
+        rank_cpu[0] += child_cpu() - c0
+        return kept is new
+
+    if takes(p2, p1, alt or open_alt):
         best = p2
         if best["out"].exists():
             publish(best["out"], out)        # kept as soon as it is better (a later kill keeps it)
@@ -1836,8 +1907,7 @@ def run_policy(ap, a):
             third = "alt" if (clean_b and a.open_rest_alt and a.alt) else "restart"
             p3 = phase(3, a.seed + 2, rest, a.alt if third == "alt" else cmd)
             phases.append(p3)
-            if p3["rank"] is not None and (best["rank"] is None or (p3["rank"] <= best["rank"] if third == "alt"
-                                                                    else p3["rank"] < best["rank"])):
+            if takes(p3, best, third == "alt"):
                 best = p3
                 if best["out"].exists():
                     publish(best["out"], out)        # kept as soon as it is better (a later kill keeps it)
@@ -1860,6 +1930,9 @@ def run_policy(ap, a):
         oa["work"]["diagnosis"] = rec.get("diagnosis")
         oa["work"]["cpu_total_s"] = round(oa["work"]["cpu_total_s"] + oa["work"]["diagnose"]["cpu_s"], 1)
     work.update(policy_cpu_total(phases, input_cpu))
+    work.update(rank_score_cpu_s=round(rank_cpu[0], 1), cpu_total_s=round(work["cpu_total_s"] + rank_cpu[0], 1))
+    if ties:
+        work["rank_ties"] = ties
     for n in ("report.json", "report-origin.json"):
         if (best["dir"] / "restarts" / n).exists():
             shutil.copy2(best["dir"] / "restarts" / n, wd / n)
