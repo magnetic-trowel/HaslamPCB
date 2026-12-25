@@ -6,6 +6,8 @@
 
 IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in it are not read, except locked parts.
 --optimization FILE applies a PowerCopper policy during placement, routing and final copper selection.
+KiCad's errors come back twice: those among placed parts through the placer's repair (`drc_feedback`), those of tracks
+and vias through the finishing bridge.
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
 --metrics adds the ground metrics of the written board (haslam.elastic.grounds.metrics) to the report.
 --stages: converter power stages as rigid modules (haslam.elastic.stages): 'auto' (default) every commutation cell
@@ -223,7 +225,7 @@ def main(argv=None):
         rep.setdefault("fanout_checkpoint", {})["mode"] = a.fanout_checkpoint
     rep["budget_s"] = T
     rep["need_plan"] = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in plan_needs.items()}
-    a._bridge_s = plan_needs["bridge"]
+    a._bridge_s, a._need_draw = plan_needs["bridge"], plan_needs["draw"]
     if outline_rep is not None:                       # outline hook
         rep["outline"] = outline_rep
     rep["fill"] = round(sum(b.outline.area for b in design.bodies if b.outline is not None)
@@ -247,6 +249,9 @@ def main(argv=None):
         for p in (j.get("invalid") or [])[:5]:
             print(f"  invalid: {p['code']}: {p['message']}")
     mark("judge")
+    if j is not None and j["errors"]:
+        plan, drawn, j = drc_feedback(a, design, plan, drawn, rep, j, plan_needs["finish"])
+    mark("drc_feedback")
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
         j = bridge_finish(a, design, plan, drawn, modules, rep, j)
@@ -324,11 +329,62 @@ def _judge_brief(j):
                 invalid_codes=dict(Counter(p["code"] for p in j.get("invalid") or [])))
 
 
+def _wiring_errors(j):
+    """KiCad's errors another routing of the same placement could clear: those that name a track or a via, and thermal
+    spokes that copper around the pad starved."""
+    from haslam.drc_items import item_kind
+    return [e for e in j["errors"]
+            if e["type"] == "starved_thermal" or any(item_kind(d) in ("track", "via") for d in e["items"])]
+
+
+def _placement_errors(j):
+    """KiCad's errors among the placed parts, the ones the placer's repair answers to."""
+    from haslam.drc_items import PLACER_TYPES
+    wiring = [id(e) for e in _wiring_errors(j)]
+    return [e for e in j["errors"] if e["type"] in PLACER_TYPES and id(e) not in wiring]
+
+
+def drc_feedback(a, design, plan, drawn, rep, j, finish_s):
+    """KiCad's errors among the placed parts, answered in the engine: the placer's repair takes them as constraints
+    (haslam.elastic.settle), the plan follows warm, the board is drawn, finished and written again. Repeats while KiCad
+    counts fewer of them each time. Returns (plan, drawn, judge) of the board left at a.out."""
+    from . import settle
+    rounds = []
+    while _placement_errors(j):
+        before = loop.poses(design)
+        r = settle.settle(design, finish_s or a._need_draw, report=j["report"], seed=a.seed, log=print)
+        rounds.append(r)
+        if not r["moved"]:
+            break
+        plan2, drawn2 = loop.redraw(design, plan, a.seed)
+        if a.finish in ("negotiate", "negotiate+bridge"):
+            from . import negotiate
+            drawn2 = negotiate.finish(design, plan2, drawn2, finish_s, log=print)
+        if getattr(design, "ground_finish", None) is not None:
+            design.ground_finish(design, drawn2)
+        write = io.write(design, drawn2, a.out)
+        j2 = io.judge(a.out, design=design)
+        r["kicad"].update(errors_after=len(j2["errors"]), unconnected_after=len(j2["unconnected"]))
+        print(f"KiCad feedback: placement errors {len(_placement_errors(j))} -> {len(_placement_errors(j2))}, errors "
+              f"{len(j['errors'])} -> {len(j2['errors'])}, unconnected {len(j['unconnected'])} -> {len(j2['unconnected'])}")
+        if len(_placement_errors(j2)) >= len(_placement_errors(j)):
+            loop.restore(design, before)
+            io.write(design, drawn, a.out)
+            r["reverted"] = True
+            break
+        plan, drawn, j = plan2, drawn2, j2
+        rep["write"], rep["judge"] = write, _judge_brief(j)
+    if rounds:
+        rep["drc_feedback"] = rounds
+    return plan, drawn, j
+
+
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
     """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out.
 
-    negotiate+bridge: when KiCad still finds opens, first the 'close' bridge (the engine's
-    whole drawing locked: the router only closes what is open, so the plane pays only for the closures), then, if
+    negotiate+bridge: when KiCad still finds opens or errors a router could clear, first the 'close' bridge (the engine's
+    whole drawing locked: the router only closes what is open, so the plane pays only for the closures; only with
+    opens, it cannot clear an error of locked copper), then, if
     that still fails the specification, the full bridge (critical copper locked, the rest routed again, without the
     plane price). The board kept is the best by negotiate.rank_key: opens, errors, then the physics in the plane
     price's currency; the kept board's audit hazards are reported."""
@@ -351,9 +407,9 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
                 rep["metrics"] = m_e
 
     fanout = a.fanout_checkpoint != "off"
-    if a.finish == "negotiate+bridge" and not any(mine[1:3] if fanout else mine[1:2]):
+    if a.finish == "negotiate+bridge" and not mine[1] and not _wiring_errors(j):
         reuse_engine()
-        rep["bridge"] = dict(skipped="no opens")
+        rep["bridge"] = dict(skipped="no opens, no wiring errors")
         return j
     t = time.time()
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
@@ -365,7 +421,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     # of it took), kept from the hard deadline
     from haslam.route import drc as _drc
     judge_need = _drc.wall_need_s(a.out)
-    tries = ["full"] if a.finish == "bridge" else ["close"] + (["lastmile"] if getattr(a, "lastmile", False) else []) + ["full"]
+    tries = ["full"] if a.finish == "bridge" or not mine[1] else ["close"] + (["lastmile"] if getattr(a, "lastmile", False) else []) + ["full"]
     out = dict(tries={})
 
     def accepted(c):
@@ -425,9 +481,9 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
             if rk[0] or rk[2] or au.get("error") or rk[1] >= source["rank"][1] or br["new_return_failures"]:
                 continue
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        # meets the specification (opens, and errors only with fanout): the full re-route is not needed;
-        # sheet solves are delayed until a candidate could win
-        if not any(rk[1:3] if fanout else rk[1:2]) and accepted(cands[-1]):
+        # meets the specification (no opens, no error another routing could clear): the full re-route is not
+        # needed; sheet solves are delayed until a candidate could win
+        if not rk[1] and not _wiring_errors(jb) and accepted(cands[-1]):
             break
     ranked = reversed(cands) if a.finish == "bridge" else sorted(cands, key=lambda c: c["rank"])
     best = next(c for c in ranked if accepted(c))

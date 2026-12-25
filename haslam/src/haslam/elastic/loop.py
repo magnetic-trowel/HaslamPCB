@@ -8,8 +8,8 @@ Plan phase (local, many small rounds). Each round relaxes the bodies by at most 
 the current plan justifies: its bands' tension as routed, the standing gaps, overlap and containment (no global
 re-optimisation, no discrete moves), then re-plans warm (`plan(prev=...)`), which keeps every band whose route
 still threads. The trust radius follows the planner's own report: when more than CHURN_HI of the bands had to be
-searched again (dirty + rerouted) the step was too long for the plan to follow and trust shrinks; when almost none
-were, it grows.
+searched again the step was too long for the plan to follow and trust shrinks; when almost none were, it grows. A band
+that had no route before the step and has none after it is searched every round and says nothing about the step.
 
 Pressure has a memory that rides with the bodies (`relax.Gaps`): every loaded gap of every plan becomes a standing
 minimum separation between the two features around it (need = span - usable width + load), so a gap that had to
@@ -18,6 +18,9 @@ open stays open and tension cannot squeeze it shut again. Pushes (crossings, dra
 Draw phase: once overflow is under DRAW_FLOOR and crossings at most DRAW_CROSSINGS (or the plan phase's share of
 the budget is spent, or it stalls), the drawer runs each round; its failures come back as pushes and the same
 small-step rule moves the bodies before the next warm plan and drawing.
+
+Legality: the relaxation can end with bodies wedged into each other. After the seed, before the draw phase and after
+it, `settle` hands such poses to the placer's own legaliser (haslam.elastic.settle), and the plan follows warm.
 
 Ground: `ground` is a SPEC of haslam.elastic.grounds ('none': no scheme, 'auto': chosen per board), applied to the
 design before the seed; its hooks act inside the planner, relax, drawer and writer, and `ground_finish` runs once on
@@ -33,6 +36,7 @@ always returned.
 from __future__ import annotations
 
 import math
+import os
 import time
 
 from haslam import budget as clock
@@ -65,13 +69,42 @@ def restore(design, snap):
 
 def illegal(design):
     """Placement violations that a move could fix: those involving at least one movable body. A fixed part that
-    overhangs the edge (a connector, a mounting hole on the outline) is the design's choice, not ours."""
-    out = []
-    for item in relax.legal(design):
-        a, b = item[1], item[2]
-        if not design.bodies[a].fixed or (b >= 0 and not design.bodies[b].fixed):
-            out.append(item)
+    overhangs the edge (a connector, a mounting hole on the outline) is the design's choice, not ours. What
+    `relax.legal` suspects is confirmed by the placer's exact check, which knows what KiCad allows (a courtyard past
+    the edge, courtyards on opposite sides); copper of modules and via slots, unknown to it, stands as suspected."""
+    B = design.bodies
+    out = [it for it in relax.legal(design) if not B[it[1]].fixed or (it[2] >= 0 and not B[it[2]].fixed)]
+    if out and _on_file(design) and not any(k == "copper" and (B[a].copper or (b >= 0 and B[b].copper))
+                                            for k, a, b, _ in out):
+        from . import settle
+        if not settle.findings(design):
+            return []
     return out
+
+
+def _on_file(design):
+    """The design came from a board file (io.load), which the placer's check needs."""
+    return bool(design.source and design.uuids and os.path.exists(design.source))
+
+
+def _settle(design, seconds, rep, where, seed, log):
+    """Legalise the poses with the placer's repair when its check finds something. True when bodies moved."""
+    if not _on_file(design):
+        return False
+    from . import settle
+    with clock.span("elastic.settle"):
+        r = settle.settle(design, seconds, seed=seed, log=log)
+    if r["before"]:
+        rep.setdefault("settle", []).append(dict(where=where, **r))
+    return bool(r["moved"])
+
+
+def redraw(design, plan, seed=0):
+    """Plan warm from `plan` at the design's present poses and draw it: (plan, drawn)."""
+    with clock.span("elastic.plan"):
+        plan = planner.plan(design, prev=plan, seed=seed)
+    with clock.span("elastic.draw"):
+        return plan, drawer.realise(design, plan)
 
 
 def _pitch(design):
@@ -131,9 +164,10 @@ def _fits(s, legal):
 
 
 def _churn(s):
-    """Share of bands the planner had to search again (a re-pulled band kept its topology: not churn)."""
-    n = max(1, s.get("bands", 0))
-    return (s.get("dirty", 0) + s.get("rerouted", 0)) / n
+    """Share of bands the planner had to search again (a re-pulled band kept its topology: not churn). `rerouted` holds
+    the dirty bands already; a band without a route before and after (`hopeless`) is no churn either."""
+    n = s.get("bands", 0) - s.get("hopeless", 0)
+    return max(0, s.get("rerouted", 0) - s.get("hopeless", 0)) / max(1, n)
 
 
 def _return_cost(design, plan):
@@ -255,6 +289,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     if getattr(design, "power_policy", None):
         from . import power
         rep["power_plan"] = power.prepare(design)
+    spare = needs["plan"] if needs else max(0.0, end - clock.now())
+    _settle(design, spare, rep, "seed", seed, log)
     rep["stage_s"], rep["stops"] = {}, {}
     rep["stage_s"]["seed"] = clock.now() - c0
     left = max(0.0, end - clock.now())
@@ -361,6 +397,9 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     # the draw phase continues from the best plan, at its poses
     restore(design, best[1])
     plan = best[2]
+    if _settle(design, needs["draw"] if needs else max(0.0, draw_end - clock.now()), rep, "draw", seed, log):
+        with clock.span("elastic.plan"):
+            plan = planner.plan(design, prev=plan, seed=seed)
     bestd = None
     stall = 0
     t_rel = 0.0
@@ -411,6 +450,9 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     if scoring is not None:
         rep["selected_draw_round"] = max(i for i, row in enumerate(rep["draws"]) if row["best"])
     plan, drawn = bestd[2], bestd[3]
+    if _settle(design, needs["draw"] if needs else max(0.0, end - clock.now()), rep, "drawn", seed, log):
+        plan, drawn = redraw(design, plan, seed)
+        log(f"redrawn at the settled poses: failed {len(drawn.failed)}")
     # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
     if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)
         from . import negotiate

@@ -3320,7 +3320,10 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     out = Plan(portals=portals, bands=bands, meshes=pl.meshes)
     out.overfull = lambda _g=gaps["list"]: [dict(x) for x in _g]
     # model.Plan has no diagnostics or memory field yet: carried as attributes, read by summary() and plan()
-    out.diagnostics = dict(pour_served=served, conflicts=int(pl.count_crossings().sum()) // 2,
+    # bands no search has found a way for, neither before this warm start nor now: not the poses' doing
+    before = {(b.net, b.a, b.b) for b in prev.bands if not b.routed} if mem is not None else set()
+    hopeless = sum(1 for i in rerouted if not bands[i].routed and (bands[i].net, bands[i].a, bands[i].b) in before)
+    out.diagnostics = dict(hopeless=hopeless, pour_served=served, conflicts=int(pl.count_crossings().sum()) // 2,
                            kept=len(kept), repulled=len(repulled), rerouted=len(rerouted), dirty=len(dirty),
                            dirty_why=dict(pl.why), stage_crossings=stage_x, path_shortfall=short,
                            unrouted_why=[pl.unrouted_why[i] for i in range(len(bands))

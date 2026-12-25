@@ -1,16 +1,18 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""What elastic's board model holds and what its checks see: rule areas of movable footprints, copper graphics, a pad's
-own clearance, surface copper and holes between bodies. No KiCad."""
+"""What elastic's board model holds and what it returns: rule areas of movable footprints, copper graphics, a pad's own
+clearance, surface copper between bodies, the placer's repair of illegal poses, KiCad's errors fed back. No KiCad."""
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import pytest
 from shapely.geometry import box
 
 from haslam.board import kicad_file
-from haslam.elastic import io
+from haslam.elastic import __main__ as main
+from haslam.elastic import io, loop, settle
 from haslam.elastic import relax as R
 from haslam.elastic.model import Body, Design, Drawn, NetSpec, PadShape, ViaSite
 from haslam.elastic.realise import check
@@ -171,3 +173,112 @@ def test_ground_slot_stays_out_of_its_own_footprints_keepout():
     (x, y), = b.to_board([slot["via"]])
     v = ViaSite("S", x + slot["drill"] / 2 + 0.55, y, 0.5, 0.3)
     assert "hole_to_hole" in [k for k, *_ in check(d, Drawn(vias=[v]))]
+
+
+# ---- the placer's repair ----------------------------------------------------------------------------------------------
+
+def _spread(d):
+    """The file's own poses."""
+    board = kicad_file.load(d.source, rules=True)
+    for fp in board.footprints:
+        b = _body(d, fp.ref)
+        b.x, b.y, b.theta, b.side = fp.x, fp.y, fp.rot, fp.side
+    return board
+
+
+def test_settle_repairs_poses_the_check_rejects():
+    d = io.load(FIXTURE)
+    _spread(d)
+    base = settle.findings(d)
+    a, b = [x for x in d.bodies if not x.fixed and x.pads and x.side == "F"][:2]
+    b.x, b.y = a.x + 0.3, a.y                                                   # one part on the other
+    before = settle.findings(d)
+    assert len(before) > len(base)
+    fixed = {x.name: (x.x, x.y, x.theta) for x in d.bodies if x.fixed}
+    rep = settle.settle(d, 30.0)
+    after = settle.findings(d)
+    assert rep["moved"] and rep["after"] < rep["before"] and len(after) <= len(base)
+    assert fixed == {x.name: (x.x, x.y, x.theta) for x in d.bodies if x.fixed}
+
+
+def test_settle_leaves_a_legal_placement_alone():
+    d = io.load(FIXTURE)
+    _spread(d)
+    settle.settle(d, 30.0)
+    poses = loop.poses(d)
+    assert settle.settle(d, 30.0)["moved"] == [] and loop.poses(d) == poses
+
+
+# ---- the loop's own report and KiCad's --------------------------------------------------------------------------------
+
+def test_churn_counts_a_searched_band_once():
+    # the planner's `rerouted` holds its dirty bands; two bands had no route before and have none now
+    s = dict(bands=12, dirty=4, rerouted=5, hopeless=2)
+    assert loop._churn(s) == pytest.approx(3 / 10)
+    assert loop._churn(dict(bands=3, dirty=3, rerouted=3, hopeless=3)) == 0.0
+
+
+def _err(kind, *items):
+    return dict(type=kind, items=list(items), severity="error")
+
+
+def _judge(errors=(), opens=0):
+    return dict(errors=list(errors), unconnected=[{}] * opens, report={}, invalid=[], counts={})
+
+
+PADS = _err("shorting_items", "Pad 1 [A] of U1 on F.Cu", "Pad 1 [B] of U2 on F.Cu")
+TRACK = _err("clearance", "Track [A] on F.Cu, length 1.0 mm", "Pad 1 [B] of U2 on F.Cu")
+
+
+def test_errors_are_split_by_who_can_clear_them():
+    j = _judge([PADS, TRACK, _err("starved_thermal", "Zone [GND] on F.Cu", "Pad 2 [GND] of C1 on F.Cu")])
+    assert main._placement_errors(j) == [PADS]
+    assert [e["type"] for e in main._wiring_errors(j)] == ["clearance", "starved_thermal"]
+
+
+def _feedback(monkeypatch, judged):
+    """main.drc_feedback on a two-body design; `judged`: what KiCad says after each repair. (result, writes, x of U2)"""
+    d = _design([_part("U1", 5, 5, [(0, 0, 0.6, "A", 0)]), _part("U2", 5.3, 5, [(0, 0, 0.6, "B", 0)])])
+
+    def repair(design, seconds, report=None, **_):
+        design.bodies[1].x += 2.0
+        return dict(before=1, after=0, moved=["U2"], stuck=[], kicad={})
+    writes, left = [], list(judged)
+    monkeypatch.setattr(settle, "settle", repair)
+    monkeypatch.setattr(loop, "redraw", lambda design, plan, seed: ("plan2", Drawn()))
+    monkeypatch.setattr(io, "write", lambda design, drawn, out: writes.append(design.bodies[1].x) or {})
+    monkeypatch.setattr(io, "judge", lambda out, design=None: left.pop(0))
+    a = argparse.Namespace(out="x", seed=0, finish="none", _need_draw=1.0)
+    rep = {}
+    return main.drc_feedback(a, d, "plan", Drawn(), rep, _judge([PADS]), 1.0), writes, d.bodies[1].x, rep
+
+
+def test_kicad_placement_errors_are_fed_back(monkeypatch):
+    clean = _judge()
+    (plan, _, j), writes, x, rep = _feedback(monkeypatch, [clean])
+    assert plan == "plan2" and j is clean and x == pytest.approx(7.3) and len(rep["drc_feedback"]) == 1
+
+
+def test_a_repair_kicad_does_not_confirm_is_undone(monkeypatch):
+    (plan, _, j), writes, x, rep = _feedback(monkeypatch, [_judge([PADS, PADS])])
+    assert plan == "plan" and j["errors"] == [PADS] and x == pytest.approx(5.3)
+    assert writes[-1] == pytest.approx(5.3) and rep["drc_feedback"][0]["reverted"]
+
+
+@pytest.mark.parametrize("errors, tried", [([TRACK], ["bridge"]), ([PADS], []), ([], [])])
+def test_bridge_runs_for_errors_a_router_can_clear(monkeypatch, errors, tried):
+    from haslam.elastic import negotiate
+    from haslam.elastic.grounds import metrics
+    from haslam.route import drc, electrical
+    ran = []
+    monkeypatch.setattr(main, "_audit", lambda *a, **k: {})
+    monkeypatch.setattr(metrics, "measure", lambda *a, **k: {})
+    monkeypatch.setattr(io, "load", lambda *a, **k: None)
+    monkeypatch.setattr(negotiate, "rank_key", lambda j, *a: (0, len(j["unconnected"]), len(j["errors"]), 0, 0))
+    monkeypatch.setattr(negotiate, "bridge", lambda *a, tag, **k: ran.append(tag) or {})
+    monkeypatch.setattr(drc, "wall_need_s", lambda *a: 1.0)
+    monkeypatch.setattr(electrical, "Gate", lambda *a: None)
+    a = argparse.Namespace(finish="negotiate+bridge", fanout_checkpoint="off", board="b", out="o", optimization=None,
+                           bridge_time=1.0, seed=0)
+    j = main.bridge_finish(a, _design([]), None, Drawn(), None, {}, _judge(errors))
+    assert ran == tried and j["errors"] == errors
