@@ -18,7 +18,7 @@ Status (2026-12-25): a dated audit of `b668bdf`. The tables below are left as fo
 | Hot-loop stage | unchanged (`hotloop_*` 0); synthesized power stages exist as an option (`stages.stage_modules`) | #228 |
 | Converter classes; missing prior currents | the brief resolves each circuit value once and stages keep no fallback constants; part records with full datasheet data | #226 `cc0e663da`, #327 `ff3edf1fe` |
 | Exact repair | rigid physics macros in the repair were built (`place_repair_rigid`) and stay off: the replay found no mechanism on three boards | `7fb526055`, `528255280` |
-| board (`sch_to_board.py`) | the layer count comes from `board.json` (default 2); it is still not chosen from physics | `synth/scripts/sch_to_board.py` |
+| board (`sch_to_board.py`) | the layer count comes from `d.board(layers=)` through `board.json` (default 2); it is still not chosen from physics | `synth/scripts/sch_to_board.py` |
 
 Evidence for the feed-loss default (#324), `rail-place-1`, 104 boards × 2 seeds: rail loss −16.9 % [−25.7, −9.5] summed over the 78 boards connected in both arms (one board holds 161 of the 309 mW; −17 % without it). Its gain in clean boards is **undecided**: +6.8 points on seed 0, 0.0 on seed 1 (9 runs gained, 2 lost, sign test p 0.065), and +0.000 [−0.029, +0.032] over three further seeds on 103 boards (`starts-rail-1`, 2026-12-24 audit).
 

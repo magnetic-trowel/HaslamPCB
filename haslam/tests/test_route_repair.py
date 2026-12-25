@@ -299,6 +299,7 @@ def test_no_time_for_a_routed_round_still_draws_the_spokes(tmp_path, monkeypatch
         widen={}, items=set(), nets=set(), spokes=[spoke], connect=set(), open={}, thermal=set(), unattributed=[]))
     monkeypatch.setattr(repair.freerouting, "route", lambda *a, **k: (_ for _ in ()).throw(AssertionError("router")))
     monkeypatch.setattr(repair, "clock_now", lambda: 1000.0)
+    monkeypatch.setattr(repair, "time_left", lambda deadline: deadline - 1000.0)
     inp, out = tmp_path / "in.kicad_pcb", tmp_path / "out.kicad_pcb"
     inp.write_text("board")
     out.write_text("routed")
@@ -351,6 +352,7 @@ def test_spokes_with_no_routed_round_go_into_the_last_miles_first_round(tmp_path
     monkeypatch.setattr(lastmile, "close", close)
     monkeypatch.setattr(lastmile, "open_nets", lambda rep: [])   # a list, as open_nets returns: round_robin sorts it
     monkeypatch.setattr(repair, "clock_now", lambda: 1000.0)
+    monkeypatch.setattr(repair, "time_left", lambda deadline: deadline - 1000.0)
     inp, out = tmp_path / "in.kicad_pcb", tmp_path / "out.kicad_pcb"
     inp.write_text("board")
     out.write_text("routed")
@@ -406,3 +408,45 @@ def test_a_zone_nets_cut_off_fill_without_a_spoke_splits_the_plane():
         dict(description="Pad 1 [N] of U2 on F.Cu", uuid="q1", pos=dict(x=5, y=0))])])
     a = repair.analyse(rep, {}, info, plan, fills=[zone], layer_map={}, copper={})
     assert a["connect"] == {"N"} and a["open"] == {"N": {"F.Cu"}} and not a["spokes"]
+
+
+def test_round_0_has_its_drc_when_routing_spent_the_wall_time_kept_for_finish(tmp_path, monkeypatch):
+    """With the keep spent now() is infinite, so the loop's deadline was inf, left() nan, its time stops never held, and
+    haslam.proc gave the round-0 DRC 0.01 s: no verdict, no repair, and nothing said so. Finish starts from the same
+    DRC, so round 0 may use the time kept for it; the loop's later steps stop."""
+    from haslam import budget
+    from haslam.route import bridge
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    rooms = []
+
+    def run(board, out, timeout=900, cache=True):
+        rooms.append(budget.kept_room())
+        return dict(violations=[], unconnected_items=[{"items": []}])
+    monkeypatch.setattr(repair.drc, "run", run)
+    monkeypatch.setattr(repair.freerouting, "route", lambda *a, **k: (_ for _ in ()).throw(AssertionError("router")))
+    inp, out = tmp_path / "in.kicad_pcb", tmp_path / "out.kicad_pcb"
+    inp.write_text("board")
+    out.write_text("routed")
+    try:
+        budget.set_mode("work")
+        budget.set_ceiling(100.0)
+        with budget.keep_wall(lambda: 1e6):
+            assert budget.now() == float("inf")
+            need = repair.round0_wall_s(out)
+            rep = repair.loop(inp, out, tmp_path / "wd", SimpleNamespace(), {}, {"last_mile": True},
+                              deadline=float("inf"), log=lambda m: None)
+    finally:
+        budget.set_mode("time")
+    assert len(rooms) == 1 and need - 1.0 < rooms[0] <= need
+    assert rep["final"]["unconnected"] == 1 and rep["rounds"][1]["stopped"] == "time"
+    assert not bridge.no_verdict(dict(repair=rep), dict(repair=True), 100.0, 5.0)
+
+
+def test_a_repair_stage_without_a_verdict_is_a_hazard():
+    from haslam.route import bridge
+    assert not bridge.no_verdict({}, dict(repair=False), 1.0, 5.0)
+    skipped, = bridge.no_verdict({}, dict(repair=True), 1.0, 5.0)
+    failed, = bridge.no_verdict(dict(repair=dict(rounds=[dict(round=0, drc_error="timed out")], final=None)),
+                                dict(repair=True), 100.0, 5.0)
+    assert skipped["code"] == failed["code"] == "repair_not_run"
+    assert "5 s needed" in skipped["message"] and "timed out" in failed["message"]

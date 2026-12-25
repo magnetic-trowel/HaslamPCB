@@ -47,7 +47,7 @@ for the router alone and the placer alone.
 
 ## Setup (Ubuntu 22.04/24.04)
 
-`bench/scripts/setup.sh` as above. `--all` adds `haslam/.venv` and the synth venv ([README](../README.md) Part 1); `--dry-run`
+`bench/scripts/setup.sh` as above. `--all` adds `haslam/.venv` and the synth venv ([design-a-board](../docs/agents/design-a-board.md#setup-ubuntu-no-sudo)); `--dry-run`
 prints the installs and writes only `env.sh`. `haslambench doctor --pipeline` also requires the design pipeline's
 pieces. Check the install with `pytest bench/tests`. Everything else: [SETUP](SETUP.md).
 

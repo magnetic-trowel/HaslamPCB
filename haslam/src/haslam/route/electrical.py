@@ -82,7 +82,8 @@ def compare(before, after):
     new = sorted(set(after["fail"]) - set(before["fail"]))
     opened = sorted(set(after.get("opens", ())) - set(before.get("opens", ())))
     return dict(accepted=not (lost or new or opened), missing=lost, new_failures=new, new_opens=opened,
-                before=before["fail"], after=after["fail"])
+                before=before["fail"], after=after["fail"],
+                before_rows=before.get("rows") or {}, after_rows=after.get("rows") or {})
 
 
 class Gate:
@@ -134,7 +135,10 @@ class Gate:
             if data.get("fail") != failed or result.returncode != int(bool(failed)):
                 raise ValueError("inconsistent physics verdict")
             opens = sorted(n for n, v in nets.items() if "open_circuit" in v.get("physics_fail", ()))
-            return dict(nets=set(nets), fail=failed, opens=opens)
+            keep = ("i_max", "min_mm", "physics_fail", "hot_rise_c", "rise_limit_c", "hot_at", "j_a_mm2", "j_limit_a_mm2",
+                    "j_at", "drop_mv", "drop_allow_mv", "drop_load")
+            return dict(nets=set(nets), fail=failed, opens=opens,
+                        rows={n: {k: nets[n][k] for k in keep if k in nets[n]} for n in failed})
 
     def check(self, original, candidate, left=lambda: math.inf):
         """accepted False only on a measured regression (compare). A check that cannot run (no time, a crash, no

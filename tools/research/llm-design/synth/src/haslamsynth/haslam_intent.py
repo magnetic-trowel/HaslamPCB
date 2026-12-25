@@ -192,7 +192,7 @@ class HaslamIntent:
 
     def supply_priors(self, parts):
         """`haslam_intent.supply_prior` (warning), one per part card: ICs and modules on the board whose facts state
-        no supply draw (SUPPLY_KEYS), so haslam.excite gives each a 10 mA class-prior core (FRICTION F36, F48: a
+        no supply draw (SUPPLY_KEYS), so haslam.excite gives each a class-prior core (FRICTION F36, F48: a
         2 uA I2C switch became the board's hottest part). Converter controllers (a d.haslam.cell or a net's
         source=) are left out: their draw is the power they convert. Only for a design that states haslam facts
         (`physics_facts`): one that states none is not taken through haslam's physics, and a warning per IC

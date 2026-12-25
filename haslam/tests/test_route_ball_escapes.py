@@ -4,6 +4,8 @@
 cannot escape get one each, in a diagonal gap, legal exactly; the outer rings are left."""
 import math
 
+import pytest
+
 from haslam.board.kicad_file import load
 from haslam.route import constraints as CN
 from haslam.route import escape
@@ -187,6 +189,24 @@ def test_pad_ring_relaxations_are_labelled_and_never_feasible(tmp_path):
     by = {r["rule"]: r for r in c["relaxations"]}
     assert by["track width"]["fab_class"] is None and by["clearance"]["fab_class"] == "standard"
     assert not c["hazards"] and "no obstruction found with clearance" in c["summary"]
+
+
+def test_a_pads_own_clearance_opens_its_neighbours(tmp_path):
+    """The same 0.4 mm-pitch row with the pads' own clearance at 0.15 mm (a QFN's footprint states it): a pad asks 0.15 mm
+    of the track beside it, not the net class's 0.2, so every pad can be left and nothing is certified."""
+    pads = [(str(k + 1), f"Q{k}", (k - 9.5) * 0.4, 0.0, 0.32, 0.8, "smd", 0.0, "", "passive") for k in range(20)]
+    part = [(str(k + 1), f"Q{k}", (k % 10) * 0.6, (k // 10) * 0.8, 0.3, 0.3, "smd", 0.0, "", "passive")
+            for k in range(20)]
+    p = F.write_board(tmp_path, extra=[("U9", "Row", "x:Row", 130.0, 110.0, 0.0, pads, (8.5, 1.0)),
+                                       ("P9", "Pads", "x:Pads", 104.0, 110.0, 0.0, part, (6.0, 1.0))])
+    info = F.synth_info(load(p))
+    for pad in info["pads"]:
+        if pad.get("ref") == "U9":
+            pad["local_clearance"] = pad["override"] = 0.15      # KiCad's pad clearance override, both ways it exports
+    sp = Space(load(p), info, plan=CN.plan(info, p, {}))
+    (pkg,) = [q for q in escape.find_packages(sp) if q["kind"] == "ring" and q["ref"] == "U9"]
+    assert sp.need(pkg["pads"][0], pkg["pads"][5].net, "track", "F.Cu") == pytest.approx(0.15, abs=2e-3)
+    assert escape.ring_certificate(sp, pkg, log=lambda m: None) is None
 
 
 def test_the_bound_credits_the_smallest_via_the_rules_allow(tmp_path):

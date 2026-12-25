@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Checks of the design pipeline's set-up (README.md Part 1), for `haslambench doctor`.
+"""Checks of the design pipeline's set-up (docs/agents/design-a-board.md), for `haslambench doctor`.
 
 Each check returns (status, name, message) with status "ok", "warn" or "fail". The bench itself needs none of these,
 so without --pipeline a missing piece is a warning; `bench/scripts/setup.sh --all` builds all of them and runs
