@@ -583,10 +583,15 @@ def _gnd_pins(b: _B, ic: str, suffix: str = '', token: str = ''):
 
 
 def integrated_t_sw(V_):
-    """(t_sw ns, basis) of an integrated converter's switch edge by its bus voltage: class defaults, faster switches
-    below 24 V (low-voltage integrated FETs) than above."""
-    t_sw = 2.0 if abs(V_) <= 24 else 5.0
-    return t_sw, f"t_sw = {t_sw:g} ns, class default for an integrated converter at {abs(V_):g} V"
+    """(t_sw ns, basis) of an integrated converter's switch edge that nothing states: one value from the class range
+    (haslam.excite.params.T_I, 1-10 ns), whatever the bus. The hot loop's budget goes with t^2, so its price per nH goes
+    with 1 / t^2, and the edge whose price is the mean over the range (log-uniform) is E[1 / t^2]^-1/2 = 2.2 ns. The old
+    default stepped from 2 to 5 ns past 24 V: the budget grew 6-fold between a 24.0 and a 24.1 V bus."""
+    from haslam.excite.params import T_I
+    lo, hi = (t * 1e9 for t in T_I['integrated'])
+    t_sw = round(((lo ** -2 - hi ** -2) / (2 * math.log(hi / lo))) ** -0.5, 1)
+    return t_sw, (f"t_sw = {t_sw:g} ns, class default for an integrated converter at {abs(V_):g} V "
+                  f"(the mean price over {lo:g}-{hi:g} ns)")
 
 
 def _excite(b: _B, ctrl, L, V_, kind):
