@@ -115,7 +115,10 @@ NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57
 # planes-ab12, plane-choice30, plane-choice30-thermal: 64 boards, 24-3,143 pads, two- and four-layer, route and
 # joint-fixed; 2026-12-05..18), measured the same way (the larger of the part's seconds in the log and its wall
 # seconds from the timestamps): planes 3.6-89.6 s, return_vias 3.2-404 s.
-NEED.update(planes=(0.8457, "pads", 0.421, 1.76), return_vias=(0.2938, "pads", 0.629, 5.09))
+# planes refitted 2026-12-24 on the 207 control runs of rail-place-1 (104 boards, seeds 0 and 1, main 2300457, 36-894
+# pads): since the pours run DRC passes to clear pads whose thermal relief would starve, the fit above (0.8457, 0.421,
+# 1.76) was too small on half of them, and the part after planes, return_vias, was skipped for time on 56 of 208 boards.
+NEED.update(planes=(4.5094, "pads", 0.211, 3.55), return_vias=(0.2938, "pads", 0.629, 5.09))
 
 
 def safety_margin(board_path):

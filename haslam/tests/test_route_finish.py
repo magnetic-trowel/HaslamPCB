@@ -667,3 +667,11 @@ def test_finish_wall_need_scales_its_need_by_the_measured_rates(tmp_path, monkey
     monkeypatch.setattr(drc, "wall_rate", lambda: 10.0)
     f = bridge.finish_wall_need(src, need, budget.mark())
     assert f() == pytest.approx((need - margin) * 3.4 + margin * 10.0)
+
+
+def test_the_planes_need_covers_what_the_pours_take():
+    """(pads, seconds) of planes over the control runs of rail-place-1, by percentile of the ratio to the fit (0, 11, .. 96):
+    a need below them starved the part after planes (return_vias skipped on 56 of 208 boards)."""
+    from haslam.route import finish
+    runs = [(290, 0.4), (71, 4.8), (225, 7.1), (352, 9.3), (402, 12.6), (67, 11.0), (174, 18.9), (141, 22.8), (202, 33.7)]
+    assert all(finish.part_need("planes", p) >= s for p, s in runs)
