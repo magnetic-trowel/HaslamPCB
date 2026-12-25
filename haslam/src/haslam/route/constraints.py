@@ -755,6 +755,34 @@ def current_nets(p, need):
     return {n: up(w) for n, w in need.items() if w and w > 0 and n in routed}
 
 
+def routed_pairs(board_path):
+    """The nets of the differential pairs a rule, a class or a high-speed interface asks for (pairs.detect, the tiers
+    "rule" and "interface"); None when the board cannot be read. A pair by name alone (Vbat+ / Vbat-, IN+ / IN-) is two
+    nets."""
+    if board_path is None:
+        return None
+    from . import pairs
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.circuit.brief import build
+        board = load(board_path, rules=True)
+        return {n for pr in pairs.detect(board, build(board)) if pr.tier in ("rule", "interface") for n in (pr.p, pr.n)}
+    except Exception:           # noqa: BLE001 - no brief: KiCad's width for every pair by name, never a failed route
+        return None
+
+
+def _single_width(probe_w, strict, nc, single):
+    """(probe, strict) for _width_choice of one net on one layer. KiCad's rule engine gives every net with a
+    complement (X+ / X-, XP / XN) its class's diff-pair width as the preferred one, a class default of 0.2 mm on most
+    boards; it is no limit, and a net not laid as a pair (`single`) takes its class's track width like any other. The
+    limits stay, and so does a width a custom rule prefers."""
+    if not single or not nc.get("track_width") or not strict.implicit or not strict.rule.endswith("(diff pair)"):
+        return probe_w, strict
+    one = strict.copy()
+    one.opt = None
+    return ([probe_w[0], None, probe_w[2]] if probe_w else probe_w), one
+
+
 def role_nets(board_path, opts):
     """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
     width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
@@ -822,6 +850,10 @@ def plan(info, board_path, opts=None):
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
+    by_name = {n for n in nets if (c := R.complement_net(n)) and c in info["nets"]
+               and info["netclasses"].get(info["nets"][n]["netclass"], {}).get("dp_width")}
+    pairs_of = routed_pairs(board_path) if by_name else None
+    single = by_name - pairs_of if pairs_of is not None else set()      # pairs by name alone: laid as two nets
     via_checked = {}
     for net in nets:
         pr = info["probes"].get(net, {})
@@ -831,7 +863,8 @@ def plan(info, board_path, opts=None):
         for l in cu:
             ti = net_item(info, net, "track", l, width=None)
             strict = R.strictest(rb, "track_width", ti, None, l)
-            w, mn, mx = _width_choice((pr.get("track") or {}).get(l, {}).get("width"), strict, nc.get("track_width"))
+            w, mn, mx = _width_choice(*_single_width((pr.get("track") or {}).get(l, {}).get("width"), strict, nc,
+                                                     net in single), nc.get("track_width"))
             cw = nc.get("track_width")
             if cw and (cw < mn - 1e-6 or (mx is not None and cw > mx + 1e-6)) and ("trk", nc_name) not in via_checked:
                 via_checked[("trk", nc_name)] = True        # a class width the board's rules refuse: said once
