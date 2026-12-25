@@ -361,7 +361,8 @@ excitation corners); a short input transient above it (a load dump, a surge a TV
 refuses two hard overshoot terms on one cell. `f_sw_Hz` is written on every cell (haslam takes a 1 MHz prior
 without it: `haslam_intent.fsw_prior`). Terms are written only when their inputs are given; the
 docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
-and `d.place`. `fb` and `v_ref` also let `circuit.feedback_divider` compare the divider with `v_out`.
+and `d.place`. `fb` and `v_ref` also let `circuit.feedback_divider` compare the divider with `v_out`; `i_out` and
+`f_sw_Hz` are checked against the part and the inductor in its path (`circuit.converter_*`, `circuit.inductor_current`).
 
 ### Pad connection to pours (`d.zone_connect`)
 
@@ -474,14 +475,15 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `part.pins_vs_library`, `part.package_vs_library`, `part.polarity_vs_library`, `part.value_vs_library`, `part.rating_vs_library`, `rating.library` | error/warn | a part card against the part's record in haslam's parts library, else KiCad's symbol of the same name: pin numbers by function (VIN = IN), pins the card leaves out, footprint, channel polarity, value, voltage limits looser than the part's or left out ([records and lookup](#part-cards-against-their-records)) |
 | `part.unverified`, `part.library_unavailable` | info/warn | parts with neither source, so their pins rest on the card alone; haslam not importable, so no card was compared with the library |
 | `part.generic_rating` | error | a generic resistor claiming more power than its package's common part |
-| `circuit.pin_on_wrong_net`, `circuit.shorted_part`, `circuit.unpowered`, `circuit.crossed_pair` | error | a named ground or supply pin on the other; a part with all terminals on one net; a supply nothing feeds; USB, CAN or I2C lines exchanged |
+| `circuit.pin_on_wrong_net`, `circuit.shorted_part`, `circuit.unpowered`, `circuit.crossed_pair` | error | a named ground or supply pin on the other; a part with all terminals on one net; a supply nothing feeds; CAN or I2C lines exchanged; USB D+ and D- exchanged, by pin names, the alternate functions of KiCad symbols and net names, followed through series resistors and flow-through ESD parts (a common-mode choke is not followed) |
 | `circuit.connector_polarity` | info | a connector with a supply and ground on unnamed contacts: name them (`pin_names`) and a reversed one is an error |
 | `circuit.diode_forward`, `circuit.led_*`, `circuit.fet_reversed`, `circuit.coil_no_diode` | error/warn | diodes, TVS and LEDs the wrong way round; an LED without a resistor or outside its current; a body diode across the supply; a switched coil with no path for its current |
 | `circuit.floating_gate`, `circuit.gate_drive`, `circuit.high_side`, `circuit.base_no_resistor` | error/warn/info | a gate nothing holds; a gate voltage below the threshold, or one that cannot turn a high-side FET on or off; a base driven directly |
 | `circuit.enable_off`, `circuit.held_in_reset` | error | enable or reset pins tied, or divided, to their off level |
 | `circuit.feedback_divider`, `circuit.feedback_open`, `circuit.reference`, `circuit.output_voltage`, `circuit.feedback_unverified` | error/info | the voltage a divider and the reference (`v_ref`, else the record's) set against the rail's; a fixed regulator or charger of another voltage; what could not be checked |
 | `circuit.divider_range` | error/warn | a net only resistors set, outside its declared range at the rails' highest voltage (error when that breaks a card's limit) |
-| `circuit.input_range`, `circuit.dropout`, `circuit.inductor_current`, `circuit.step_down_boost`, `circuit.charge_current` | error/warn | a converter's input, headroom, boost inductor and charge current against the record |
+| `circuit.converter_current`, `circuit.converter_frequency`, `circuit.inductor_current`, `circuit.converter_unverified` | error/warn/info | a `d.converter`'s declared `i_out` against the output current and switch limit in the record; `f_sw_Hz` against the frequencies it can run at; the inductor's rms and peak current from the converter equations (`circuit.inductor_current`) against `i_max` and `i_sat`; ratings nobody states are listed, not assumed |
+| `circuit.input_range`, `circuit.dropout`, `circuit.step_down_boost`, `circuit.charge_current` | error/warn | a converter's input, headroom and charge current against the record; an undeclared boost's inductor against its input current |
 | `circuit.missing_capacitor`, `circuit.no_bypass`, `circuit.switch_node`, `circuit.bootstrap` | error/warn | input, output (error where the record states a minimum), bypass and bootstrap capacitors; a switch node without inductor or, non-synchronous, without diode |
 | `circuit.no_pullup`, `circuit.pullup_strength`, `circuit.i2c_address`, `circuit.usb_cc`, `circuit.positive_feedback` | error/warn | open drains and I2C lines without a pull-up, or one too strong; two devices at one address; USB-C CC resistors; an op amp fed back to its + input only |
 | `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |

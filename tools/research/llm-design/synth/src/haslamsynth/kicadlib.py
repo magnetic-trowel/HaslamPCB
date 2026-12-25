@@ -61,6 +61,16 @@ class LibSymbol:
     def pins_of(self, unit):
         return [p for p in self.pins if p.unit in (0, unit)]
 
+    def alternates(self):
+        """{pin number: [alternate function names]}: 'USB_DM (PA11)', 'USART1_TX'."""
+        out = {}
+        for sub in sexpr.find_all(self.node, "symbol"):
+            for p in sexpr.find_all(sub, "pin"):
+                names = [str(a[1]) for a in sexpr.find_all(p, "alternate")]
+                if names:
+                    out.setdefault(str(sexpr.find(p, "number")[1]), []).extend(names)
+        return out
+
     def bbox(self, unit):
         """(xmin, ymin, xmax, ymax) in library coordinates, body graphics plus pin ends."""
         xs, ys = [], []
