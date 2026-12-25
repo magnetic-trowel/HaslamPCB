@@ -35,6 +35,12 @@ operating facts, counted-work budget 900 s × sqrt(footprints/40)): `--base brid
 weekly control `control-w48` (`288a499c28d9`, `85993b60a886`); experiments made against `control-w48` or `control-w47`
 keep their stored results.
 
+## Holdout of the plane choice
+
+`plane-holdout.txt`: 40 four-layer boards that no plane experiment and none of its development runs used (one per repository, no repository
+shared with those boards, human layout DRC-clean, 5 to 321 footprints, hash order), drawn 2026-12-25 for `ref_planes.ROOM_SIGMA`
+and the default plane choice. Once read out it is spent: draw a new one for a constant fitted later.
+
 ## BGA and fine-pitch baseline: the CPU-limited TraceMaker hybrid
 
 Experiments on ball grids or fine-pitch escape (`mech/bga*.txt`, `mech/fine-pitch.txt`) compare against the
