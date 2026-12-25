@@ -312,13 +312,14 @@ def _way(board, pair, edge):
     the board a track `edge` from its outline can use (None without an outline)."""
     cu, own = list(board.stackup.copper), _pads_of(board, pair)
     pts = [Point(q.x, q.y) for _, q in own]
-    lands = unary_union([p.buffer(max(q.size) / 2) for p, (_, q) in zip(pts, own)])
+    discs = [p.buffer(max(q.size) / 2) for p, (_, q) in zip(pts, own)]
+    lands = unary_union(discs)
     by = {}
     for t in board.tracks:
         if t.net in pair:
             by.setdefault(t.layer, []).append(LineString([t.start, t.mid, t.end] if t.mid else [t.start, t.end]))
     span = sum(max((p.distance(q) for p in ps for q in ps), default=0.0)
-               for ps in ([p for p, (_, q) in zip(pts, own) if q.net == n] for n in pair))
+               for ps in ([p for p, (_, q) in zip(discs, own) if q.net == n] for n in pair))
     if by and sum(l.length for ls in by.values() for l in ls) >= span:
         layer = max(by, key=lambda l: sum(x.length for x in by[l]))
         return layer, unary_union(by[layer]).difference(lands), "tracks"
