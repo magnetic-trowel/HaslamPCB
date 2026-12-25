@@ -95,6 +95,7 @@ class RoutedBoard:
         self._drill = {}
         self.assumed = set()          # values the board does not give, estimated (board_physics: '_assumed')
         self._planes = None
+        self._ret_fill = {}           # {(layer, nets): union of their fill} (fill_gaps)
         self.thickness = self.z[self.cu[-1]] if self.cu else 1.6
         self.er = (self.board.stackup.er or [ER_DEFAULT])[0] if self.board.stackup else ER_DEFAULT
 
@@ -208,6 +209,30 @@ class RoutedBoard:
         hs.sort()
         return hs[len(hs) // 2]
 
+    def fill_gaps(self, layer, a, b, w, nets, n=5):
+        """Median gaps (mm, left and right) from a strip's edges to the fill of `nets` on its own layer (sampled along
+        it); inf on a side without."""
+        ln = math.dist(a, b)
+        key = (layer, frozenset(nets))
+        if key not in self._ret_fill:
+            self._ret_fill[key] = unary_union([g for net in nets
+                                               for g in ((self.fills or {}).get(net) or {}).get(layer) or []])
+        fill = self._ret_fill[key]
+        if ln < 1e-9 or fill.is_empty:
+            return INF, INF
+        far = math.dist(fill.bounds[:2], fill.bounds[2:]) + ln
+        nx, ny = (a[1] - b[1]) / ln, (b[0] - a[0]) / ln
+        out = []
+        for s in (1.0, -1.0):
+            gs = []
+            for k in range(n):
+                t = (k + 0.5) / n
+                p = Point(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+                ray = LineString([p, (p.x + s * nx * far, p.y + s * ny * far)]).intersection(fill)
+                gs.append(INF if ray.is_empty else max(p.distance(ray) - w / 2, 0.0))
+            out.append(sorted(gs)[n // 2])
+        return tuple(out)
+
     # ---- graphs
     def graph(self, net):
         g = self._graphs.get(net)
@@ -223,6 +248,30 @@ class RoutedBoard:
 
 
 # ----------------------------------------------------------------------------- loops on real copper
+def coplanar_h(w, g1, g2, floor=1e-3):
+    """Height (mm) over a plane at which a strip of width w has the inductance per length it has between two
+    half-planes of return copper in its own layer, g1 and g2 mm from its edges: L' = (mu0 / 4) K(k') / K(k), with
+    4 k / (1 + k)^2 the cross-ratio of the four edges (k = w / (w + 2 g) for equal gaps). One gap may be inf (copper
+    on one side); inf without either."""
+    g1, g2 = sorted((max(g1, floor), max(g2, floor)))
+    if g1 == INF:
+        return INF
+    x = w / (w + g1) if g2 == INF else w * (w + g1 + g2) / ((w + g1) * (w + g2))
+    k = (1.0 - math.sqrt(1.0 - x)) / (1.0 + math.sqrt(1.0 - x))
+    lp = 100.0 * math.pi * _agm(1.0, math.sqrt(1.0 - k * k)) / _agm(1.0, k) * 1e-3    # K(k) = pi / (2 agm(1, k'))
+    lo, hi = 1e-6, 1e6
+    for _ in range(80):
+        m = math.sqrt(lo * hi)
+        lo, hi = (m, hi) if lprime_hj(w, m) < lp else (lo, m)
+    return hi
+
+
+def _agm(a, b):
+    while abs(a - b) > 1e-12 * a:
+        a, b = 0.5 * (a + b), math.sqrt(a * b)
+    return a
+
+
 def _orient(piece, frm_xy):
     kind, l, a, c, w = piece
     if math.dist(a, frm_xy) <= math.dist(c, frm_xy):
@@ -280,10 +329,12 @@ def _free_verticals(V):
 
 class LoopBuilder:
     """Builds critical_physics.Loop from terminals and hop paths on a RoutedBoard, with each
-    strip's own plane height (see the module docstring)."""
+    strip's own plane height (see the module docstring). `ret`: the nets whose fill on gnd_layer is that plane
+    (default: the board's grounds)."""
 
-    def __init__(self, rb, ref_layer, gnd_layer=None):
+    def __init__(self, rb, ref_layer, gnd_layer=None, ret=None):
         self.rb = rb
+        self.ret = rb.gnd if ret is None else ret
         self.ref = ref_layer          # the cell's own layer
         self.gl = gnd_layer           # the ground plane's layer (pieces on it are the image)
         self.lp = Loop()
@@ -332,9 +383,12 @@ class LoopBuilder:
                 self.via(x, y, la, lb, ta.get("net"), el)
                 continue
             kind, l, a, c, w = pc
-            if l == self.gl:
-                continue                      # on the ground plane: the image current
+            if l == self.gl and ta.get("net") in self.ret:
+                continue                      # the return in its own plane: the image current
             h = self.h(l, a, c)
+            if l == self.gl:
+                # another net's copper in the plane's layer is no image: it returns in the pour beside it
+                h = min(h, coplanar_h(w, *self.rb.fill_gaps(l, a, c, w, self.ret)))
             self.lp.strip(a, c, w, h, el)
 
     def value(self):
@@ -455,7 +509,7 @@ def _cell_loop(rb, T, nets=None):
     # the ground plane layer: filled under the loop, else the one whose zone should be there
     # (a cut plane is still the loop's reference, and its cover shows the cut)
     gl = _gnd_layer(rb, layer, cx, cy, nets=nets) or _gnd_layer(rb, layer, cx, cy, outlines=True, nets=nets)
-    lb = LoopBuilder(rb, layer, gl)
+    lb = LoopBuilder(rb, layer, gl, nets)
     for k in range(n):
         ta, tb = T[k], T[(k + 1) % n]
         if ta["fp"] == tb["fp"]:
