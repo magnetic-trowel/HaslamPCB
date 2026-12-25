@@ -129,7 +129,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 ## 13. Thermal-relief ring that keeps out other nets' pads (gfix-thermal-ring)
 
-**Did not work**; experiments `gfix-thermal-ring` (w47, pours suite), `gfix-thermal-ring-2` (w47, screened), `gfix-thermal-ring-3` (w48, confirming), 2026-11-21 to 2026-11-26.
+**Undecided, not adopted** (confirming run: opens +0.63 [-0.12, +1.67]); experiments `gfix-thermal-ring` (w47, pours suite), `gfix-thermal-ring-2` (w47, screened), `gfix-thermal-ring-3` (w48, confirming), 2026-11-21 to 2026-11-26.
 
 - **Tried:** `haslam.route.constraints.thermal_corridors`: the relief ring of a zone pad holds corridor only where fill may be (fill, plus the ring less other nets' pads, holes and copper graphics grown by the zone clearance), so a fine-pitch zone pin's ring no longer covers its neighbours' pads (solar-small U302.7 over I2C pins 6, 8). Bridge on the human placement, one attempt per seed, counted work; boards screened by `tools/haslamres/mechscreen.py --screen thermal-ring` (count >= 4; suite `bench/suites/mech/thermal-ring.txt` on the code branch).
 - **Evidence** [C]: pours suite 113 of 116 pairs identical (undecided). Screened, w47: opens -0.68 per run [-1.56, +0.06], clean 30 -> 33, starved_thermal 17 -> 14 (undecided, leaning better; zone-open rise traced to last-mile path dependence). Confirming, w48 (38 boards, 76 pairs against control-w48): opens **+0.63 [-0.12, +1.67]** (12 better, 11 worse), clean 33 -> 34, starved_thermal 7 -> 8 (pre-registered guard fails: one pair, rftool a0), DRC errors +0.01 [-0.04, +0.08], CPU x0.95. The two boards that moved most (rftool, m8sbc-486; screen counts 38, 29) swung -20/-5 in run 2 and +28/+21 here; without them -0.01 [-0.24, +0.22].
