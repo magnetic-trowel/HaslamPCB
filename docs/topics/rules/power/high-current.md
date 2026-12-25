@@ -50,7 +50,7 @@ A width is an answer only with copper weight and rise. For 5 A at 10 K: about **
 
 - Of the two external charts the IPC-2152 fit is safe at every row; IPC-2221's is up to 1.4× too narrow without a plane.
 - Brooks and Adam's own internal fit of the IPC-2152 data asks for 0.08 / 0.25 / 1.66 / 13.3 mm at 0.5 / 1 / 3 / 10 A (1 oz, 10 K) [S], close to the solve.
-- haslam sizes inner tracks with the internal chart under every `HASLAM_TRACK_HEAT` setting: safe, and wider than needed.
+- What haslam does (code read, 2026-12-25): the default plan (`width_drop`) gives every layer the width of the **outer** chart at the outer copper's thickness, so an inner track on thinner copper can come out too narrow: at 5 A it asks for 2.8 mm. The internal chart sizes tracks only in paths that are off by default (`em/pnr.py`, `stage/escape.py` with stated currents, `width_current_margin`) and in the width check. On 60 control boards with four or more layers (estimated currents, 1.56 A at most) the internal chart set no planned width.
 - Check IR drop separately: 5 A in 3.5 mm of 1 oz loses 0.7 mV per mm.
 
 ## Via ampacity
