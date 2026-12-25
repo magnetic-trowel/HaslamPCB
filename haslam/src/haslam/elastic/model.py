@@ -31,6 +31,7 @@ class PadShape:
     drill: float = 0.0       # hole diameter, 0 without a hole (a hole without copper has an empty net and blocks ALL)
     port: str = ""           # a module's port (where an external net leaves its copper): its role, e.g. 'vin'; not a
                              # footprint pad (ref is the module's name), never written; '' for a real pad
+    clearance: float = 0.0   # the pad's own clearance (its override, else its footprint's), mm; 0 = none
 
     @property
     def through(self):
@@ -68,6 +69,8 @@ class Body:
                                                      # frame; a plain part: {ref: (0, 0, 0, 'F')}
     angles: tuple | None = None   # allowed theta values, None = free rotation
     both_sides: bool = False      # True when the body blocks placement on both sides (through-hole parts)
+    keepouts: list = field(default_factory=list)     # [(Polygon, layers, kinds)] rule areas its footprints own, local
+                                                     # frame, layers as PadShape's: they move with the body
 
     def to_board(self, pts):
         """Local (n, 2) points -> board coordinates at the current pose."""
@@ -132,7 +135,12 @@ class Design:
     edge_clearance: float = 0.3  # copper to board edge
     min_clearance: float = 0.15
     min_width: float = 0.15
-    keepouts: list = field(default_factory=list)   # [(Polygon, layers tuple, {'tracks','vias','footprints'})]
+    keepouts: list = field(default_factory=list)   # [(Polygon, layers tuple, kinds)] of the board and of fixed parts;
+                                                   # kinds: 'tracks', 'vias', 'pads', 'footprints', 'pours' (kept out).
+                                                   # Readers take `rule_areas`, which adds the movable bodies' own
+    board_copper: list = field(default_factory=list)   # [(Polygon, net, layer)] copper graphics drawn on the board
+    max_error: float = 0.005     # KiCad's arc approximation error: courtyards are taken in by it, gaps short by less pass
+    courtyard_shrink: float = 0.0   # further take-in per courtyard where the project waives their overlap (haslam.place)
     source: str = ""             # path of the unplaced board it came from
     uuids: dict = field(default_factory=dict)      # ref -> footprint uuid in `source`
 
@@ -150,7 +158,8 @@ class Design:
 
     def copper_on(self, layer):
         """Every fixed piece of copper on `layer` at the bodies' current poses: [(board polygon, net, body index,
-        pad index or -1 for module copper)]. Pads and module copper; no bands, no planned vias."""
+        pad index or -1 for module copper)]. Pads, module copper and the board's copper graphics (body -1, a wall
+        that does not move); no bands, no planned vias."""
         out = []
         for bi, b in enumerate(self.bodies):
             for pi, p in enumerate(b.pads):
@@ -159,6 +168,29 @@ class Design:
             for c in b.copper:
                 if layer in self.pad_layers(b, c):
                     out.append((b.place(c.shape), c.net, bi, -1))
+        out += [(g, net, -1, -1) for g, net, ly in self.board_copper if ly == layer]
+        return out
+
+    def local_clearance(self, body_index, pad_index):
+        """The clearance a piece of `copper_on` asks for itself (a pad's override), 0 when it has none."""
+        if body_index < 0 or pad_index < 0:
+            return 0.0
+        return self.bodies[body_index].pads[pad_index].clearance
+
+    def body_keepouts(self, body_index):
+        """The rule areas body `body_index` carries, at its current pose: [(board polygon, layers, kinds)]."""
+        b = self.bodies[body_index]
+        return [(b.place(g), tuple(self.layers) if ALL in lays else
+                 tuple(self.flip_layer(n) for n in lays) if b.side == "B" else tuple(lays), kinds)
+                for g, lays, kinds in b.keepouts]
+
+    def rule_areas(self):
+        """Every rule area at the current poses: [(board polygon, layers, kinds, owner)], owner the body that
+        carries it, -1 for one that does not move."""
+        out = [(g, lays, kinds, -1) for g, lays, kinds in self.keepouts]
+        for bi, b in enumerate(self.bodies):
+            if b.keepouts:
+                out += [(*k, bi) for k in self.body_keepouts(bi)]
         return out
 
     def pad_point(self, body_index, pad_index):
@@ -229,8 +261,8 @@ class Push:
     """Pressure on bodies: the gap between point pa (on body a) and pb (on body b) should grow by `mm`.
 
     a or b is -1 for a wall that cannot move (board edge, keep-out, fixed copper): then only the other body moves.
-    Produced from overfull portals (plan.pressure), from bands that could not be drawn (realise) and from KiCad
-    errors (io.judge)."""
+    Produced from overfull portals (plan.pressure) and from bands that could not be drawn (realise). io.judge states
+    KiCad's placement errors in the same form; the loop answers those with the placer's repair (haslam.elastic.settle)."""
     a: int
     b: int
     pa: tuple

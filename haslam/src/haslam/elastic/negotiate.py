@@ -1657,7 +1657,7 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     from pathlib import Path
     from . import io as _io
     t0 = time.time()
-    out_path = Path(out_path)
+    out_path = Path(out_path).absolute()         # the router runs in its own folder
     wd = out_path.parent / (out_path.stem + "." + tag)
     wd.mkdir(parents=True, exist_ok=True)
     src = Path(design.source)

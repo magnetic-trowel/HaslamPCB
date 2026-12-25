@@ -185,7 +185,7 @@ def _pour_union(design, net, layers=None):
         return None
     area = shapely.union_all(gs)
     # no-pour rule areas (keep-outs of kind "pours") on those layers: KiCad pours nothing there (realise._pour_fill)
-    nopour = [k[0] for k in getattr(design, "keepouts", None) or [] if len(k) == 3 and "pours" in k[2]
+    nopour = [k[0] for k in design.rule_areas() if "pours" in k[2]
               and (layers is None or "*" in k[1] or any(L in k[1] for L in layers))]
     return shapely.difference(area, shapely.union_all(nopour)) if nopour else area
 
@@ -299,7 +299,7 @@ class _Graph:
         self.keep_mask, self.keep_sites, self.keep_areas = None, None, []
         # via sites inside a no-pour rule area (keep-out of kind "pours", any layer): closed to pour nets' vias,
         # which would join no fill there (realise keeps them out too)
-        nopour = [k[0] for k in getattr(design, "keepouts", None) or [] if len(k) == 3 and "pours" in k[2]]
+        nopour = [k[0] for k in design.rule_areas() if "pours" in k[2]]
         self.pour_nets = {n for n, _L, _g in getattr(design, "pours", None) or []}
         self.nopour_sites = (shapely.intersects_xy(shapely.union_all(nopour), self.vxy[:, 0], self.vxy[:, 1])
                              if nopour and len(self.vxy) else None)
@@ -1533,8 +1533,8 @@ class _Planner:
                     if (ob, opi) == tuple(bp) or (net and net == band.net):
                         continue
                     if meshmod.inflate(d, poly).intersects(ring):
-                        walls.add(d.bodies[ob].name)
-                for poly, klays, kinds in d.keepouts:
+                        walls.add(d.bodies[ob].name if ob >= 0 else "board copper")
+                for poly, klays, kinds, _ob in d.rule_areas():
                     if "tracks" in kinds and (L in klays or "*" in klays) and meshmod.inflate(d, poly).intersects(ring):
                         walls.add("keep-out")
                 if not walls and not self.meshes[L].free.buffer(1e-6).intersects(ring):

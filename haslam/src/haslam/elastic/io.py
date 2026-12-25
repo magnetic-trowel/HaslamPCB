@@ -31,6 +31,10 @@ strap index])}] and on each body (`body.ground_slots`); inside-pad slots require
 The DC plan's per-pad currents are kept as `design.pad_currents` {"REF.NUM": A, positive into the copper} (empty
 when the plan does not build); haslam.elastic.ground solves the ground sheet with them.
 
+Obstacles are the staged flow's own reading of the board: copper drawn on it (haslam.place.problem.drawn_copper,
+fixed_text) is `design.board_copper`, copper graphics of a footprint and its rule areas ride with its body
+(`_part_graphics`, `Body.keepouts`), and a pad keeps its own clearance (`PadShape.clearance`).
+
 Explicit optimization limits override inferred loads. Invalid policies raise ValueError.
 Approximations and skipped input are listed in `design.notes`.
 """
@@ -82,6 +86,12 @@ def _poly(g):
     return u if isinstance(u, Polygon) else u.convex_hull
 
 
+def _pieces(g):
+    """The Polygons of an area geometry."""
+    g = g if g.is_valid else g.buffer(0)
+    return [p for p in getattr(g, "geoms", [g]) if isinstance(p, Polygon) and not p.is_empty]
+
+
 def _copper_layers(names, copper):
     return [n for n in names if n in copper]
 
@@ -96,7 +106,8 @@ def _part_pads(fp, copper, notes):
             h = hole_shape(p) if p.drill else None
             if h is None or h.is_empty:
                 continue
-            out.append(PadShape(fp.ref, p.number, "", h, (ALL,), drill=float(p.drill)))
+            out.append(PadShape(fp.ref, p.number, "", h, (ALL,), drill=float(p.drill),
+                                clearance=float(p.clearance or 0.0)))
             continue
         lays = _copper_layers(p.layers, copper)
         if not lays:
@@ -117,8 +128,50 @@ def _part_pads(fp, copper, notes):
             layers = tuple(l for l in copper if l in lays)
         if p.layer_shapes:
             notes.append(f"{fp.ref}.{p.number}: padstack per-layer shapes; the default shape is used on all layers")
-        out.append(PadShape(fp.ref, p.number, p.net or "", g, layers, drill=float(p.drill or 0.0)))
+        out.append(PadShape(fp.ref, p.number, p.net or "", g, layers, drill=float(p.drill or 0.0),
+                            clearance=float(p.clearance or 0.0)))
+    return out + _part_graphics(fp, out, copper, notes)
+
+
+def _part_graphics(fp, pads, copper, notes):
+    """A footprint's copper graphics (logos, printed antennas, copper shapes) as unnumbered lands. KiCad gives them no
+    net, so they keep every net away; one that touches pads of one net is that net's copper. One that joins pads of
+    several nets (a net tie) would wall the tie's own pads in: left out, with a note."""
+    out = []
+    for ly in ("F.Cu", "B.Cu"):              # the library frame's layers, the body's
+        if ly not in copper:
+            continue
+        for g in (fp.graphics or {}).get(ly, ()):
+            g = _poly(g)
+            if g is None:
+                continue
+            nets = {p.net for p in pads if (p.through or ly in p.layers) and p.shape.intersects(g)}
+            if len(nets) > 1:
+                notes.append(f"{fp.ref}: copper graphic on {ly} joins pads of {len(nets)} nets; left out")
+                continue
+            out.append(PadShape(fp.ref, "", next(iter(nets), ""), g, (ly,)))
     return out
+
+
+def _part_keepouts(fp, areas, copper):
+    """Body.keepouts of a movable footprint from the rule areas it owns (haslam.board Keepout, at the file's pose)."""
+    from haslam.place.problem import geom_to_lib
+    out = []
+    for g, lays, kinds in areas:
+        if fp.side == "B":
+            lays = tuple(transform.flip_layer(ly, len(copper)) for ly in lays)
+        out.append((geom_to_lib(g, fp.x, fp.y, fp.rot, fp.side), lays, kinds))
+    return out
+
+
+def _rule_area(k, copper):
+    """(polygon, copper layers, kinds) of a rule area, None when it keeps nothing out of a copper layer."""
+    what = {w for w, on in (("tracks", k.tracks), ("vias", k.vias), ("footprints", k.footprints),
+                            ("pads", k.pads), ("pours", k.copperpour)) if on}
+    g = _poly(k.outline)
+    if g is None or not what:
+        return None
+    return g, tuple(l for l in (k.layers or []) if l in copper) or tuple(copper), what
 
 
 def _part_outline(fp, pads, notes):
@@ -266,7 +319,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None, limits=None):
     """One Body from a module spec and the plain bodies of its parts (library frame, keyed by ref)."""
     n = len(copper_names)
     name = m.get("name") or "module"
-    pads, outlines, poses, both = [], [], {}, False
+    pads, outlines, areas, poses, both = [], [], [], {}, False
     for ref, pose in (m.get("parts") or {}).items():
         pb = parts.get(ref)
         if pb is None:
@@ -278,7 +331,10 @@ def _module_body(m, parts, copper_names, notes, net_refs=None, limits=None):
         for p in pb.pads:
             lays = p.layers if (ALL in p.layers or lside == "F") else tuple(
                 l for l in copper_names if l in {transform.flip_layer(x, n) for x in p.layers})
-            pads.append(PadShape(p.ref, p.number, p.net, affinity.affine_transform(p.shape, aff), lays, p.drill))
+            pads.append(dataclasses.replace(p, shape=affinity.affine_transform(p.shape, aff), layers=lays))
+        for g, lays, kinds in pb.keepouts:
+            areas.append((affinity.affine_transform(g, aff), lays if lside == "F" else
+                          tuple(transform.flip_layer(x, n) for x in lays), kinds))
         if pb.outline is not None:
             outlines.append(affinity.affine_transform(pb.outline, aff))
         poses[ref] = (lx, ly, lrot, lside)
@@ -299,7 +355,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None, limits=None):
     outline = u if isinstance(u, Polygon) else (u.convex_hull if not u.is_empty else None)
     ang = m.get("angles")
     b = Body(name, tuple(poses), pads, outline, copper=cu, part_poses=poses,
-             angles=tuple(float(a) for a in ang) if ang else None, both_sides=both)
+             angles=tuple(float(a) for a in ang) if ang else None, both_sides=both, keepouts=areas)
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
     if m.get("ports") or m.get("keep") or m.get("cells"):
         from . import stages
@@ -353,6 +409,18 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
     if board.tracks or board.vias:
         notes.append(f"ignored existing routing: {len(board.tracks)} tracks, {len(board.vias)} vias")
 
+    # rule areas: a movable footprint's own move with it (Body.keepouts), the others are walls
+    keepouts, carried = [], {}
+    fp_owner = {fp.uuid: fp for fp in board.footprints}
+    for k in board.keepouts:
+        area = _rule_area(k, copper)
+        if area is None:
+            continue                    # a placement rule area keeps nothing out
+        if k.footprint and k.footprint in fp_owner and not anchored(fp_owner[k.footprint]):
+            carried.setdefault(k.footprint, []).append(area)
+        else:
+            keepouts.append(area)
+
     # plain bodies, keyed by a unique reference
     plain, uuids, locked = {}, {}, set()
     for fp in board.footprints:
@@ -372,7 +440,8 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
             continue
         if not fp.pads:
             notes.append(f"{ref}: footprint without pads (an outline-only obstacle)")
-        b = Body(ref, (ref,), pads, ol, part_poses={ref: (0.0, 0.0, 0.0, "F")}, both_sides=_is_through(fp, pads))
+        b = Body(ref, (ref,), pads, ol, part_poses={ref: (0.0, 0.0, 0.0, "F")}, both_sides=_is_through(fp, pads),
+                 keepouts=_part_keepouts(fp, carried.get(fp.uuid, ()), copper))
         if anchored(fp):
             b.x, b.y, b.theta, b.side, b.fixed = float(fp.x), float(fp.y), float(fp.rot), fp.side, True
             locked.add(ref)
@@ -506,25 +575,17 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
         if share < PLANE_SHARE:
             notes.append(f"{layer}: {net} pour covers {share:.0%} of the board (a partial plane: see design.pours)")
 
-    keepouts = []
-    fp_owner = {fp.uuid: fp for fp in board.footprints}
-    for k in board.keepouts:
-        if k.placement and not (k.tracks or k.vias or k.footprints or k.pads or k.copperpour):
-            continue                    # a placement rule area, no keep-out
-        if k.footprint and not (fp_owner.get(k.footprint) and anchored(fp_owner[k.footprint])):
-            notes.append(f"keep-out {k.name or k.uuid} belongs to a movable footprint; ignored")
-            continue
-        what = {w for w, on in (("tracks", k.tracks), ("vias", k.vias), ("footprints", k.footprints),
-                                ("pads", k.pads), ("pours", k.copperpour)) if on}
-        lays = tuple(l for l in (k.layers or []) if l in copper) or tuple(copper)
-        g = _poly(k.outline)
-        if g is not None and what:
-            keepouts.append((g, lays, what))
-
+    from haslam.place.problem import COURTYARD_LEVEL_C_SHRINK, drawn_copper, fixed_text
+    drawn = [(g, net, ly) for ly, g, net in drawn_copper(board)] + \
+        [(g, net, ("F.Cu", "B.Cu")[side]) for side, g, net in fixed_text(board)]
     d = Design(bodies=bodies, nets=nets, outline=outline, layers=copper, plane_layers=plane_layers,
                edge_clearance=float(rules.edge_clearance) if rules and rules.edge_clearance else 0.3,
                min_clearance=float(rules.clearance) if rules and rules.clearance else 0.15,
                min_width=track_min, keepouts=keepouts, source=path,
+               board_copper=[(q, net, ly) for g, net, ly in drawn if ly in copper for q in _pieces(g)],
+               max_error=float(getattr(rules, "max_error", 0.0) or 0.005),
+               # as the placer's default profile (Problem._severities): a waived check keeps IPC Level C courtyards
+               courtyard_shrink=COURTYARD_LEVEL_C_SHRINK if rules and rules.severity("courtyards_overlap") != "error" else 0.0,
                uuids={r: uuids[r] for b in bodies for r in b.refs if r in uuids})
     d.notes = notes
     d.brief = brief
@@ -830,10 +891,20 @@ def _brief_parts(design):
     return ics, caps
 
 
+def _slot_in_keepout(body, layers, disc=None, strap=None):
+    """Whether a slot's via (`disc`) or strap (on `layers`, local) enters a rule area its own footprint carries."""
+    for g, lays, kinds in body.keepouts:
+        if disc is not None and "vias" in kinds and g.intersects(disc):
+            return True
+        if strap is not None and "tracks" in kinds and (ALL in lays or set(lays) & set(layers)) and g.intersects(strap):
+            return True
+    return False
+
+
 def _slot_place(design, body, pi, ns, taken):
     """(via centre local, size, drill, strap width) of a legal via slot beside pad `pi`, None when no candidate is
-    legal against the part's own pads (other nets: copper clearance and the via hole's clearance) and the slots
-    already on the part (hole to hole)."""
+    legal against the part's own pads (other nets: copper clearance and the via hole's clearance), the slots
+    already on the part (hole to hole) and the part's own rule areas."""
     hr = getattr(design, "hole_rules", None) or {}
     # the board's smallest class via: a ground net's class may ask for a power via (obd-solar: 1.94 mm) that fits
     # beside no fine-pitch pin, and one pin's return current is far below a small via's rating
@@ -870,6 +941,7 @@ def _slot_place(design, body, pi, ns, taken):
     # (filled via-in-pad on small lands stays opt-in in the router's policy).
     allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", True))
                     and not policy.get("price_per_via_in_pad"))
+    allow_inside = allow_inside and not _slot_in_keepout(body, pad.layers, disc=pc.buffer(r))
     if allow_inside and pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
             float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
         return (float(c[0]), float(c[1])), size, drill, 0.0
@@ -880,6 +952,8 @@ def _slot_place(design, body, pi, ns, taken):
         v = c + u * (ext + SLOT_GAP + r + step)
         vp = Point(*v)
         strap = LineString([tuple(c), tuple(v)]).buffer(sw / 2, cap_style="flat").difference(pad.shape)
+        if _slot_in_keepout(body, pad.layers, vp.buffer(r), strap):
+            continue
         margin = math.inf
         for q in others:
             if q.net == ns.name:
@@ -995,7 +1069,7 @@ def _share_strap(design, body, pi, near, notes):
         narrow = float(min(np.hypot(*(rr[1] - rr[0])), np.hypot(*(rr[2] - rr[1]))))
         sw = max(design.min_width, min(ns.width, s["size"], narrow))
         strap = LineString([(c.x, c.y), s["via"]]).buffer(sw / 2, cap_style="flat")
-        ok = True
+        ok = not _slot_in_keepout(body, pad.layers, strap=strap.difference(pad.shape))
         for k, q in enumerate(body.pads):
             if q.net == pad.net:
                 continue
@@ -1056,6 +1130,13 @@ def _module_vias(design, body):
         (x, y), = body.to_board([(v.x, v.y)])
         out.append(ViaSite(v.net, float(x), float(y), v.size, v.drill))
     return out
+
+
+def body_vias(design, body):
+    """[ViaSite] of every via a body carries (module copper, ground-via slots), in board coordinates."""
+    if not body.copper:
+        return []
+    return _module_vias(design, body) + slot_items(design, body)[0]
 
 
 def _copy_project(src, dst):
@@ -1320,7 +1401,7 @@ def _plane_nets(design=None, path=None):
 
 
 def parse_report(rep, design=None, plane_nets=None):
-    """A KiCad DRC JSON report -> {'unconnected', 'errors', 'counts', 'pushes', 'summary', 'starved'} (see judge)."""
+    """A KiCad DRC JSON report -> {'report' (itself), 'unconnected', 'errors', 'counts', 'pushes', 'summary', 'starved'} (see judge)."""
     from haslam.drc_items import PLACER_TYPES, board_nets, errors, item_kind, item_nets, item_ref
     planes = set(plane_nets) if plane_nets is not None else _plane_nets(design)
     known = set(design.nets) if design is not None else planes
@@ -1381,7 +1462,7 @@ def parse_report(rep, design=None, plane_nets=None):
     n_clear = sum(n for t, n in counts.items() if t in CLEARANCE_KINDS)
     summary = dict(signal_unconnected=len(unconnected) - n_plane, plane_unconnected=n_plane, clearance=n_clear,
                    other=sum(counts.values()) - n_clear)
-    return dict(unconnected=unconnected, errors=errs, counts=dict(counts), pushes=pushes, summary=summary,
+    return dict(report=rep, unconnected=unconnected, errors=errs, counts=dict(counts), pushes=pushes, summary=summary,
                 starved=starved, unconnected_count=rep.get("unconnected_count", len(unconnected)))
 
 
@@ -1444,7 +1525,7 @@ def summary(design) -> str:
         "tension  " + ", ".join(f"{t:g} x{c}" for t, c in sorted(tens.items())),
         f"layers   {', '.join(design.layers)}; planes {design.plane_layers or '-'}",
         f"board    {maxx - minx:.1f} x {maxy - miny:.1f} mm, area {area:.0f} mm2, "
-        f"{len(design.outline.interiors)} cut-outs, {len(design.keepouts)} keep-outs; fill {fill:.0%}",
+        f"{len(design.outline.interiors)} cut-outs, {len(design.rule_areas())} keep-outs; fill {fill:.0%}",
         f"rules    clearance {design.min_clearance:g}, width {design.min_width:g}, edge {design.edge_clearance:g} mm",
     ]
     pours = getattr(design, "pours", [])

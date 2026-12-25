@@ -14,7 +14,10 @@ Terms
                  the pads, so the force at a pad is the tangent towards the path's next point.
     pressure     K_PUSH x max(0, wanted - current)^2 per Push, current measured along the original pa->pb direction.
     overlap      weight x depth^2 per touching pair of convex pieces (separating-axis depth, `margin` included);
-                 outlines of bodies sharing a side, and through copper against every other body's copper.
+                 outlines of bodies sharing a side; copper of different nets on a shared layer, kept the wider of the
+                 margin and its clearance apart (only pieces that can come that close while the outlines are apart:
+                 through copper, and lands less than half a clearance inside their outline); rule areas a body
+                 carries against the other bodies' outlines or pads.
     containment  weight x distance^2 of outline corners outside the outline (shrunk by edge_clearance); cut-outs and
                  footprint keep-outs are fixed convex pieces in the overlap term.
     physics      only with `design.physics` (haslam.elastic.physics.attach): place_terms structures as
@@ -122,6 +125,7 @@ UNTANGLE = True       # seed phase: the untangle pass after the legal relaxation
 UNTANGLE_MM = 2.0     # tension-weighted ratsnest mm one removed crossing may cost (haslam.place.crossings' x_mm)
 UNTANGLE_S = 15.0     # seconds
 UNTANGLE_SWEEPS = 6
+_ALL_LAYERS = (1 << 62) - 1    # piece mask: every copper layer
 RELOCATE_LOCAL = True          # _relocate tries spots near the stuck body (else anywhere on the board)
 RELOCATE_MM = (1.0, 2.0, 4.0, 8.0, 16.0, 32.0)
 
@@ -261,6 +265,12 @@ class _Pieces:
         self.body = np.array([b for _, b, *_ in items], int)
         self.mask = np.array([m for _, _, m, _ in items], int)
         self.through = np.array([t for *_, t in items], bool)
+        self.area = np.zeros(self.n, bool)      # a rule area: keeps other bodies out, not other rule areas
+        self.net = np.zeros(self.n, int)        # copper: net number, 0 = none
+        self.clr = np.zeros(self.n)             # copper: clearance it asks for
+        self.hole = np.zeros(self.n, bool)      # copper on every layer (it may not meet its own net's either)
+        self.hgap = np.full(self.n, -np.inf)    # copper with a hole: _hole_gaps
+        self.reach = 0.0                        # copper: the largest gap any pair keeps
         for i, (v, *_) in enumerate(items):
             k = len(v)
             self.V[i, :k] = v
@@ -322,6 +332,50 @@ def _keepout_mask(design, layers):
     return m or 3
 
 
+def _layer_mask(design, layers):
+    """Bits of the copper layers (bit k: the k-th from the top; the outlines' two bits are the outer layers')."""
+    if ALL in layers:
+        return _ALL_LAYERS
+    n = len(design.layers)
+    bit = {ly: 1 if k == 0 else 2 if k == n - 1 else 2 << k for k, ly in enumerate(design.layers)}
+    return sum(bit.get(ly, 0) for ly in set(layers))
+
+
+def _body_mask(design, body, layers):
+    """_layer_mask of layers named with the body on the front, at the side it is on."""
+    if body.side == "B" and ALL not in layers:
+        layers = [design.flip_layer(ly) for ly in layers if ly in design.layers]
+    return _layer_mask(design, layers)
+
+
+def _net_clearance(design, net):
+    ns = design.nets.get(net)
+    return max(ns.clearance if ns is not None else 0.0, design.min_clearance)
+
+
+def _piece_clearance(design, p):
+    """What a pad or a piece of module copper asks of other nets' copper: its own clearance or its net's."""
+    return max(_net_clearance(design, p.net), getattr(p, "clearance", 0.0))
+
+
+def _hole_gaps(design, body):
+    """Per piece of the body's pads + copper: its half of the hole-to-hole distance less the ring around its hole, -inf
+    without a hole. Two such pieces keep the sum of theirs apart, whatever their nets."""
+    hr = getattr(design, "hole_rules", None) or {}
+    half = max(hr.get("hole_to_hole_via") or 0.0, hr.get("hole_to_hole_pad") or 0.0) / 2
+    drill = {s["copper"][0]: s["drill"] for s in getattr(body, "ground_slots", None) or []}
+    for v in getattr(body, "module_vias", None) or []:
+        k = next((k for k, c in enumerate(body.copper) if ALL in c.layers and k not in drill
+                  and c.shape.centroid.distance(shapely.Point(v.x, v.y)) < v.drill / 2), None)
+        if k is not None:
+            drill[k] = v.drill
+    out = []
+    for p, d in [(p, p.drill) for p in body.pads] + [(c, drill.get(k, 0.0)) for k, c in enumerate(body.copper)]:
+        s = _solid(p.shape) if d and half else None
+        out.append(-math.inf if s is None else half - max(0.0, s.boundary.distance(s.centroid) - d / 2))
+    return out
+
+
 def _region(design, extra=0.0):
     o = design.outline
     if o is None or o.is_empty or o.area <= 0:
@@ -354,7 +408,7 @@ class _Model:
             pts = [(p.shape.centroid.x, p.shape.centroid.y) if not p.shape.is_empty else (0.0, 0.0) for p in b.pads]
             self.pad_loc.append(_eff_pts(pts, b.side) if pts else np.zeros((0, 2)))
         # outline pieces of bodies + walls
-        items, self.radius = [], np.ones(N + 1)
+        items, areas, self.radius = [], [], np.ones(N + 1)
         outl = []
         for i, b in enumerate(B):
             g = _solid(b.outline)
@@ -367,6 +421,10 @@ class _Model:
             m = _side_mask(b)
             for v in _convex_pieces(g):
                 items.append((v, i, m, False))
+            for kp, kl, kinds in b.keepouts:
+                if "footprints" in kinds:         # other bodies stay out of the rule area this one carries
+                    for v in _convex_pieces(_eff(kp, b.side)):
+                        areas.append((v, i, _body_mask(design, b, kl), False))
             env = np.asarray(g.envelope.exterior.coords) if g.envelope.geom_type == "Polygon" else np.zeros((1, 2))
             self.radius[i] = max(0.5, float(np.hypot(env[:, 0], env[:, 1]).max()))
         self.region = _region(design, SLACK)
@@ -379,20 +437,51 @@ class _Model:
             if "footprints" in set(kinds or ()):
                 for v in _convex_pieces(_solid(kp).buffer(SLACK) if _solid(kp) is not None else None):
                     items.append((v, self.W, _keepout_mask(design, kl), False))
-        self.O = _Pieces(items)
-        # copper pieces, only when some through copper exists
-        cu, has_t = [], False
+        self.O = _Pieces(items + areas)
+        self.O.area[len(items):] = True
+        # copper pieces, only when some can meet another body's copper before the outlines meet. `through` marks those
+        # (one of them is in every pair tested): through copper, lands near or past their outline, walls
+        cu, nets, clrs, area, hole, hgap = [], [], [], [], [], []
+
+        def add(g, i, mask, near, net, clr, is_area=False, is_hole=False, gap=-math.inf):
+            for v in _convex_pieces(g):
+                hgap.append(gap)
+                hole.append(is_hole)
+                cu.append((v, i, mask, near))
+                nets.append(net)
+                clrs.append(clr)
+                area.append(is_area)
         for i, b in enumerate(B):
-            for p in list(b.pads) + list(b.copper):
+            g = _solid(b.outline)
+            for p, hg in zip(list(b.pads) + list(b.copper), _hole_gaps(design, b)):
+                s = _solid(p.shape)
+                if s is None:
+                    continue
                 t = ALL in p.layers
-                has_t |= t
-                for v in _convex_pieces(_eff(p.shape, b.side) if _solid(p.shape) is not None else None):
-                    cu.append((v, i, 3, t))
-        self.C = _Pieces(cu) if has_t else None
+                c = _piece_clearance(design, p)
+                near = t or g is None or not g.buffer(-c / 2, join_style="mitre").contains(s)
+                add(_eff(s, b.side), i, 3 if t else _body_mask(design, b, p.layers), near, p.net, c, is_hole=t,
+                    gap=hg)
+            for kp, kl, kinds in b.keepouts:
+                if "pads" in kinds:
+                    add(_eff(kp, b.side), i, _body_mask(design, b, kl), True, "", 0.0, True)
+        for g, net, ly in design.board_copper:
+            add(g, self.W, _layer_mask(design, (ly,)), True, net, _net_clearance(design, net))
+        for kp, kl, kinds in design.keepouts:
+            if "pads" in kinds:
+                add(kp, self.W, _layer_mask(design, kl), True, "", 0.0, True)
+        self.C = None
+        if any(near for *_, near in cu):
+            self.C = _Pieces(cu)
+            ids = {n: k for k, n in enumerate(sorted(set(nets)), 1)}
+            self.C.net = np.array([ids[n] if n else 0 for n in nets], int)
+            self.C.clr = np.array(clrs, float)
+            self.C.area[:], self.C.hole[:], self.C.hgap[:] = area, hole, hgap
+            self.C.reach = SLACK + max(float(self.C.clr.max()), 2 * float(self.C.hgap.max()))
         # containment points: outline piece corners and edge midpoints, plus copper corners outside the outline
         self.reg_ext = self.reg_bnd = None
         if self.region is not None:
-            ob = self.O.body < N
+            ob = (self.O.body < N) & ~self.O.area
             V, M = self.O.V[ob], self.O.valid[ob]
             mid = 0.5 * (V + np.roll(V, -1, axis=1))
             mm = M & np.roll(M, -1, axis=1)
@@ -800,7 +889,7 @@ class _Model:
             if not len(local) or tree is None:
                 return 0.0, 0.0
             cm = _tf(X, Pc.body[local], Pc.c[local])
-            seen = tree.query_ball_point(cm, Pc.r[local] + radius + self.margin + 1e-6)
+            seen = tree.query_ball_point(cm, Pc.r[local] + radius + max(self.margin, Pc.reach) + 1e-6)
             lengths = [len(row) for row in seen]
             if not any(lengths):
                 return 0.0, 0.0
@@ -816,14 +905,14 @@ class _Model:
         elif outline:
             C = _tf(X, Pc.body, Pc.c)
             tree = cKDTree(C)
-            pr = tree.query_pairs(2 * Pc.r.max() + self.margin + 1e-6, output_type="ndarray")
+            pr = tree.query_pairs(2 * Pc.r.max() + max(self.margin, Pc.reach) + 1e-6, output_type="ndarray")
         else:
             ti = np.nonzero(Pc.through)[0]
             if not len(ti):
                 return 0.0, 0.0
             C = _tf(X, Pc.body, Pc.c)
             tree = cKDTree(C)
-            lst = tree.query_ball_point(C[ti], Pc.r[ti] + Pc.r.max() + self.margin + 1e-6)
+            lst = tree.query_ball_point(C[ti], Pc.r[ti] + Pc.r.max() + max(self.margin, Pc.reach) + 1e-6)
             pr = np.array([(t, j) for t, js in zip(ti, lst) for j in js], int).reshape(-1, 2)
         if moving is None:
             if not len(pr):
@@ -831,20 +920,28 @@ class _Model:
             i, j = pr[:, 0], pr[:, 1]
             sep = C[i] - C[j]
         bi, bj = Pc.body[i], Pc.body[j]
-        keep = (bi != bj) & ~(self.fixed[bi] & self.fixed[bj])
+        keep = (bi != bj) & ~(self.fixed[bi] & self.fixed[bj]) & ~(Pc.area[i] & Pc.area[j])
+        keep &= (Pc.mask[i] & Pc.mask[j]) != 0
+        if not outline:
+            keep &= Pc.hole[i] | Pc.hole[j] | (Pc.net[i] != Pc.net[j]) | (Pc.net[i] == 0)
         if outline:
-            keep &= (Pc.mask[i] & Pc.mask[j]) != 0
+            pass
         elif moving is None:
             # a through pair is seen from both ends: keep one
             keep &= ~(Pc.through[j] & (j < i))
         else:
             keep &= Pc.through[i] | Pc.through[j]
-        keep &= np.linalg.norm(sep, axis=1) <= Pc.r[i] + Pc.r[j] + self.margin + 1e-6
+        keep &= np.linalg.norm(sep, axis=1) <= Pc.r[i] + Pc.r[j] + max(self.margin, Pc.reach) + 1e-6
         i, j = i[keep], j[keep]
         if not len(i):
             return 0.0, 0.0
         wall = (Pc.body[i] == self.W) | (Pc.body[j] == self.W)
-        marg = np.where(wall, 0.0, self.margin)
+        area = Pc.area[i] | Pc.area[j]
+        marg = np.where(wall | area, 0.0, self.margin)
+        if not outline:
+            other = ~area & ((Pc.net[i] != Pc.net[j]) | (Pc.net[i] == 0))
+            marg = np.where(other, np.maximum(marg, np.maximum(Pc.clr[i], Pc.clr[j]) + SLACK), marg)
+            marg = np.maximum(marg, Pc.hgap[i] + Pc.hgap[j] + SLACK)
         VA, VB = _tf(X, Pc.body[i], Pc.V[i]), _tf(X, Pc.body[j], Pc.V[j])
         hit, dep, dirv, cp = _sat(VA, Pc.valid[i], VB, Pc.valid[j], marg, contacts=moving is None)
         if not len(hit):
@@ -2008,15 +2105,20 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
 
 def legal(design: Design, margin: float = 0.0) -> list:
     """Exact check at the current poses: [(kind, body a, body b or -1, depth mm)]; kinds overlap, copper, outside,
-    keepout. Overlap/copper pairs closer than `margin` count (touching counts only when margin > 0)."""
+    keepout. Overlap/copper pairs closer than `margin` count (touching counts only when margin > 0). Copper: a hole
+    against any copper of another body or nearer to another hole than the board's hole-to-hole distance, and copper of different nets sharing a layer closer than its clearance
+    (`design.pair_clearance`, a pad's own), the board's copper graphics included. Courtyards may overlap by what
+    KiCad takes them in (`max_error` each, `courtyard_shrink`). haslam.elastic.settle holds the staged flow's full
+    check; this one is fast enough to run every round."""
     B = design.bodies
     out = []
     outs, cop = [], []
     for b in B:
         g = _solid(b.outline)
         outs.append(b.place(g) if g is not None else None)
-        cop.append([(b.place(s), ALL in p.layers) for p in list(b.pads) + list(b.copper)
-                    if (s := _solid(p.shape)) is not None])
+        cop.append([(b.place(s), ALL in p.layers, p.net, getattr(p, "clearance", 0.0), _body_mask(design, b, p.layers), hg)
+                    for p, hg in zip(list(b.pads) + list(b.copper), _hole_gaps(design, b)) if (s := _solid(p.shape)) is not None])
+    lap = 2 * (design.max_error + design.courtyard_shrink)
 
     def depth(a, c):
         dist = a.distance(c)
@@ -2043,32 +2145,44 @@ def legal(design: Design, margin: float = 0.0) -> list:
             if not (bi.both_sides or bj.both_sides or bi.side == bj.side):
                 continue
             dp = depth(outs[i], outs[j])
-            if dp > 1e-9:
+            if dp > margin + lap:
                 out.append(("overlap", i, j, dp))
-    # through copper against every other body's copper, any side
-    flat = [(i, g, t) for i, lst in enumerate(cop) for g, t in lst]
-    if any(t for *_, t in flat):
-        tree = shapely.STRtree([g for _, g, _ in flat])
-        seen = set()
-        for k, (i, g, t) in enumerate(flat):
-            if not t:
+    flat = [(i, *c) for i, lst in enumerate(cop) for c in lst]
+    flat += [(-1, g, False, net, 0.0, _layer_mask(design, (ly,)), -math.inf)
+             for g, net, ly in design.board_copper]
+    if flat:
+        geoms = [c[1] for c in flat]
+        tree = shapely.STRtree(geoms)
+        pair = getattr(design, "pair_clearance", None)
+        clr = [max(_net_clearance(design, c[3]), c[4]) for c in flat]
+        qa, qb = tree.query(geoms, predicate="dwithin", distance=max(margin, _reach(design, clr), 2 * max(c[6] for c in flat)))
+        for a, b in zip(qa, qb):
+            i, ga, ta, na, _, ma, ha = flat[a]
+            j, gb, tb, nb, _, mb, hb = flat[b]
+            if a >= b or i == j or not (ma & mb) or all(k < 0 or B[k].fixed for k in (i, j)):
                 continue
-            for h in tree.query(g, predicate="dwithin", distance=margin) if margin > 0 else \
-                    tree.query(g, predicate="intersects"):
-                j, gj, tj = flat[h]
-                if j == i:
-                    continue
-                key = (min(k, h), max(k, h))
-                if tj and key in seen:
-                    continue
-                seen.add(key)
-                dp = depth(g, gj)
+            if i < 0:
+                i, j = j, i
+            if ta or tb:
+                dp = depth(ga, gb)
                 if dp > 1e-9:
                     out.append(("copper", i, j, dp))
+                    continue
+            if ha + hb - ga.distance(gb) > design.max_error:       # their holes
+                out.append(("copper", i, j, ha + hb - ga.distance(gb)))
+                continue
+            if na == nb and na:
+                continue
+            need = max(clr[a], clr[b], margin)
+            if callable(pair) and na and nb:
+                need = max(need, float(pair(na, nb)))
+            short = need - ga.distance(gb)
+            if short > design.max_error:
+                out.append(("copper", i, j, max(short, depth(ga, gb) + need - margin)))
     region = _region(design)
     if design.outline is not None and not design.outline.is_empty:
         for i, b in enumerate(B):
-            parts = ([outs[i]] if outs[i] is not None else []) + [g for g, _ in cop[i]]
+            parts = ([outs[i]] if outs[i] is not None else []) + [c[0] for c in cop[i]]
             if not parts:
                 continue
             if region is None:
@@ -2084,14 +2198,29 @@ def legal(design: Design, margin: float = 0.0) -> list:
                 pts = shapely.points(shapely.get_coordinates(g))
                 dmax = float(shapely.distance(region, pts).max()) if len(pts) else 0.0
                 out.append(("outside", i, -1, max(dmax, math.sqrt(diff.area))))
-    for kp, kl, kinds in design.keepouts:
-        if "footprints" not in set(kinds or ()):
+    for kp, kl, kinds, owner in design.rule_areas():
+        kinds = set(kinds or ())
+        if not kinds & {"footprints", "pads"}:
             continue
         km = _keepout_mask(design, kl)
+        lm = _layer_mask(design, kl)
         for i, b in enumerate(B):
-            if outs[i] is None or not (_side_mask(b) & km):
+            if i == owner or (b.fixed and (owner < 0 or B[owner].fixed)):
                 continue
-            inter = outs[i].intersection(kp)
-            if inter.area > 1e-9:
-                out.append(("keepout", i, -1, depth(outs[i], kp)))
+            hit = []
+            if "footprints" in kinds and outs[i] is not None and _side_mask(b) & km:
+                hit = [outs[i]]
+            if "pads" in kinds:
+                hit += [c[0] for c in cop[i] if c[4] & lm]
+            for g in hit:
+                if g.intersects(kp) and g.intersection(kp).area > 1e-9:
+                    out.append(("keepout", i, owner, depth(g, kp)))
+                    break
     return out
+
+
+def _reach(design, clr):
+    """The largest clearance any pair of copper can ask for: the pieces' own and every custom clearance rule's."""
+    rb = getattr(design, "rule_board", None)
+    return max(list(clr) + [float(c.min) for r in getattr(rb, "rules", None) or [] for c in r.constraints
+                            if c.type == "clearance" and (c.min or 0) > 0] + [0.0])

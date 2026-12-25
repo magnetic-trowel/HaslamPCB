@@ -194,6 +194,7 @@ class _Fixed:
         self.net = [it[1] for it in items]
         self.body = [it[2] for it in items]
         self.pad = [it[3] for it in items]
+        self.clr = [design.local_clearance(it[2], it[3]) for it in items]    # each pad's own clearance
         self.tree = shapely.STRtree(self.raw)
         self.cache = {}
 
@@ -252,9 +253,11 @@ class _Dyn:
 
 
 class _Holes:
-    """Drilled holes of the bodies' pads: (x, y, radius, net). A hole without a net (NPTH) keeps every net away."""
+    """Drilled holes of the bodies: pads, module vias and ground-via slots (x, y, radius, net). A hole without a net
+    (NPTH) keeps every net away."""
 
     def __init__(self, design):
+        from .io import body_vias
         pts = []
         for b in design.bodies:
             for p in b.pads:
@@ -264,6 +267,7 @@ class _Holes:
                     except Exception:
                         continue
                     pts.append((c.x, c.y, p.drill / 2, p.net))
+            pts += [(v.x, v.y, v.drill / 2, v.net) for v in body_vias(design, b)]
         self.xy = np.array([(x, y) for x, y, _, _ in pts]).reshape(-1, 2)
         self.r = np.array([r for _, _, r, _ in pts])
         self.net = [n for _, _, _, n in pts]
@@ -514,8 +518,7 @@ def _spokes(design):
     if not served:
         return out
     for ly in design.layers:
-        nopour = [k[0] for k in getattr(design, "keepouts", None) or []
-                  if len(k) == 3 and "pours" in k[2] and (ly in k[1] or "*" in k[1])]
+        nopour = [k[0] for k in design.rule_areas() if "pours" in k[2] and (ly in k[1] or "*" in k[1])]
         for g, net, bi, pi in design.copper_on(ly):
             if pi < 0 or (net, ly) not in served or g.is_empty or getattr(design.bodies[bi], "ghost", False):
                 continue
@@ -553,8 +556,9 @@ def _fixed_spoke_blocks(design, spokes, rules):
         for e in entries:
             for k, rect in enumerate(e["rects"]):
                 for j in tree.query(rect, predicate="dwithin", distance=rules.maxclr + e["clr"]):
-                    g, n, _, _ = items[int(j)]
-                    if n != e["net"] and g.distance(rect) < max(e["clr"], rules.pair(e["net"], n)):
+                    g, n, bi, pi = items[int(j)]
+                    if n != e["net"] and g.distance(rect) < max(e["clr"], rules.pair(e["net"], n),
+                                                                design.local_clearance(bi, pi)):
                         e["blocked"].add(k)
                         break
 
@@ -572,6 +576,8 @@ class _Rules:
             for c in getattr(r, "constraints", None) or []:
                 if getattr(c, "type", "") == "clearance" and (getattr(c, "min", None) or 0) > 0:
                     self.maxclr = max(self.maxclr, float(c.min))
+        # ... and a pad's own clearance
+        self.maxclr = max([self.maxclr] + [p.clearance for b in design.bodies for p in b.pads])
         self._pair = {}
         if rb is None and callable(getattr(design, "pair_clearance", None)):
             # a rule function without its rule set: learn its largest value over the nets once
@@ -612,6 +618,7 @@ class _Ctx(_Rules):
         if not out.is_valid:
             out = out.buffer(0)
         self.outline = out
+        self.areas = design.rule_areas()      # the poses do not change while a context lives
         self.maxhw = 0.0   # widest drawn copper so far (half width or via radius)
         self.reserve = {}      # (body, pad) -> ring width kept free for its undrawn bands
         self.reserving = False
@@ -786,11 +793,7 @@ class _Ctx(_Rules):
         return {n for n, _ly, _g in getattr(self.d, "pours", None) or []}
 
     def keepouts(self, layer, what):
-        for k in self.d.keepouts:
-            try:
-                poly, lays, kinds = k
-            except Exception:
-                continue
+        for poly, lays, kinds, _owner in self.areas:
             if what in kinds and (layer is None or layer in lays or "*" in lays):
                 yield poly
 
@@ -801,7 +804,7 @@ class _Ctx(_Rules):
         fx = self.fixed[layer]
         for i in fx.near(area, reach):
             if fx.net[i] != net or not net:
-                parts.append(fx.grown(int(i), self.pair(net, fx.net[i]) + hw + MARGIN + self.extra(fx, i)))
+                parts.append(fx.grown(int(i), max(self.pair(net, fx.net[i]), fx.clr[i]) + hw + MARGIN + self.extra(fx, i)))
         bounds = area.bounds
         reach += self.maxhw
         tr = self.tracks[layer]
@@ -1224,7 +1227,7 @@ def _cast(ctx, layers, net, c, need_w, p, n, L, use_drawn=True):
             if fx.net[i] == net and net:
                 continue
             for a, b in _intervals(seg, p, n, fx.raw[i]):
-                blocked.append((a, b, fx.body[i], ctx.pair(net, fx.net[i])))
+                blocked.append((a, b, fx.body[i], max(ctx.pair(net, fx.net[i]), fx.clr[i])))
         for poly in ctx.keepouts(ly, "tracks" if len(layers) == 1 else "vias"):
             for a, b in _intervals(seg, p, n, poly):
                 blocked.append((a, b, -1, 0.0))
@@ -1318,7 +1321,7 @@ def _via_region(ctx, net, c, r, area, drill=0.0):
         fx = ctx.fixed[ly]
         for i in fx.near(reg, reach):
             if fx.net[i] != net or not net:
-                parts.append(fx.grown(int(i), ctx.pair(net, fx.net[i]) + r + MARGIN + ctx.extra(fx, i)))
+                parts.append(fx.grown(int(i), max(ctx.pair(net, fx.net[i]), fx.clr[i]) + r + MARGIN + ctx.extra(fx, i)))
             elif fx.pad[i] >= 0 and not ctx.d.bodies[fx.body[i]].pads[fx.pad[i]].through:
                 # Only the explicitly authorized pad array pass may drill a same-net SMD land.
                 parts.append(fx.grown(int(i), r + MARGIN))
@@ -2535,10 +2538,12 @@ def check(design, drawn):
     via_geoms = [(Point(v.x, v.y), v.size / 2, v.net) for v in drawn.vias]
     outline = design.outline if design.outline.is_valid else design.outline.buffer(0)
     bnd = outline.boundary
+    areas = design.rule_areas()
     for li, layer in enumerate(design.layers):
-        geoms, hw, net, kind = [], [], [], []
-        for g, n, _, _ in design.copper_on(layer):
+        geoms, hw, net, kind, own = [], [], [], [], []
+        for g, n, bi, pi in design.copper_on(layer):
             geoms.append(g)
+            own.append(design.local_clearance(bi, pi))
             hw.append(0.0)
             net.append(n)
             kind.append("pad")
@@ -2566,7 +2571,7 @@ def check(design, drawn):
                 continue
             if kind[i] == "via" and kind[j] == "via" and li > 0:
                 continue
-            need = rules.pair(net[i], net[j])
+            need = max([rules.pair(net[i], net[j])] + own[i:i + 1] + own[j:j + 1])
             d = geoms[i].distance(geoms[j]) - hw[i] - hw[j]
             if d < need + CHECK_SLACK - 1e-9:
                 sl = shapely.shortest_line(geoms[i], geoms[j])
@@ -2581,11 +2586,7 @@ def check(design, drawn):
                 emit("edge", net[i], "", np.asarray(g.centroid.coords)[0], hr["edge"] + max(d, 0) + hw[i])
             elif d < hr["edge"] + CHECK_SLACK - 1e-9:
                 emit("edge", net[i], "", np.asarray(g.centroid.coords)[0], hr["edge"] + CHECK_SLACK - d)
-            for k in design.keepouts:
-                try:
-                    poly, lays, kinds = k
-                except Exception:
-                    continue
+            for poly, lays, kinds, _owner in areas:
                 if layer not in lays and "*" not in lays:
                     continue
                 if ("tracks" if kind[i] == "track" else "vias") not in kinds:
@@ -2702,10 +2703,10 @@ def _pour_fill(design, rules, net, layer, poly, tracks, vias, holes, hr):
     if area.is_empty:
         return []
     parts = []
-    for g, n, _, _ in design.copper_on(layer):
+    for g, n, bi, pi in design.copper_on(layer):
         if n != net or not n:
             if g.distance(area) < pc + rules.maxclr + 1.0:
-                parts.append(_grow(g, max(pc, rules.pair(net, n))))
+                parts.append(_grow(g, max(pc, rules.pair(net, n), design.local_clearance(bi, pi))))
     for t in tracks:
         if t["layer"] == layer and t["net"] != net:
             a, b = tuple(t["a"]), tuple(t["b"])
@@ -2717,11 +2718,7 @@ def _pour_fill(design, rules, net, layer, poly, tracks, vias, holes, hr):
         if holes.net[k] != net or not holes.net[k]:
             x, y = holes.xy[k]
             parts.append(_disc(x, y, holes.r[k] + max(pc, hr["pth"] if holes.net[k] else hr["npth"])))
-    for k in getattr(design, "keepouts", None) or []:
-        try:
-            kp, klays, kinds = k
-        except (TypeError, ValueError):
-            continue
+    for kp, klays, kinds, _owner in design.rule_areas():
         if "pours" in kinds and (layer in klays or "*" in klays):
             parts.append(kp)               # a no-pour rule area: KiCad pours nothing there
     fill = area.difference(shapely.union_all(parts)) if parts else area

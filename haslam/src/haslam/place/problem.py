@@ -452,6 +452,12 @@ def inner_copper(board):
 
 
 def _fixed_copper_shapes(board, inner=False):
+    side = {"F.Cu": 0, "B.Cu": 1}
+    return [(side.get(ly, 2), gm, net) for ly, gm, net in drawn_copper(board) if (ly not in side) == inner]
+
+
+def drawn_copper(board):
+    """Copper shapes drawn at board level (text aside), on any copper layer: [(layer, shapely geometry, net)]."""
     from pathlib import Path
 
     from haslam.board import sexpr
@@ -468,9 +474,7 @@ def _fixed_copper_shapes(board, inner=False):
         if type(node) is not list or not node or node[0] not in GR_SHAPES:
             continue
         layer = sexpr.value(node, "layer")
-        if inner != bool(isinstance(layer, str) and re.fullmatch(r"In\d+\.Cu", layer)):
-            continue
-        if not inner and layer not in ("F.Cu", "B.Cu"):
+        if not (isinstance(layer, str) and re.fullmatch(r"(F|B|In\d+)\.Cu", layer)):
             continue
         st = sexpr.first(node, "stroke")
         w = sexpr.value(st, "width") if st is not None else sexpr.value(node, "width")
@@ -498,7 +502,7 @@ def _fixed_copper_shapes(board, inner=False):
             net = nn[-1] if len(nn) > 2 else nn[1]
         for gm in geoms:
             if not gm.is_empty:
-                out.append((2 if inner else 0 if layer == "F.Cu" else 1, gm, net))
+                out.append((layer, gm, net))
     return out
 
 

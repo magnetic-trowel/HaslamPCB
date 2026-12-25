@@ -68,7 +68,7 @@ def free_space(design, layer, vias=()):
     for poly, net, bi, key in _copper_keyed(design, layer):
         geoms.append(poly)
         owners.append(bi)
-        pads.append((bi, key))
+        pads.append((bi, key) if bi >= 0 else None)
         nets.append(net or "")
     for v in vias:
         geoms.append(Point(v.x, v.y).buffer(v.size / 2.0, quad_segs=_QUAD))
@@ -80,10 +80,10 @@ def free_space(design, layer, vias=()):
         owners.append(bi)
         pads.append(None)
         nets.append(net)
-    for poly, lays, kinds in design.keepouts:
+    for poly, lays, kinds, bi in design.rule_areas():
         if "tracks" in kinds and (layer in lays or "*" in lays):
             geoms.append(poly)
-            owners.append(EDGE)
+            owners.append(bi if bi >= 0 else EDGE)
             pads.append(None)
             nets.append("")
     if geoms:
@@ -122,8 +122,7 @@ def spokes(design, layer):
     items = design.copper_on(layer)
     tree = shapely.STRtree([g for g, _n, _b, _p in items]) if items else None
     out = []
-    nopour = [k[0] for k in getattr(design, "keepouts", None) or []
-              if len(k) == 3 and "pours" in k[2] and (layer in k[1] or "*" in k[1])]
+    nopour = [k[0] for k in design.rule_areas() if "pours" in k[2] and (layer in k[1] or "*" in k[1])]
     for g, net, bi, pi in items:
         if pi < 0 or (net, layer) not in served or g.is_empty or getattr(design.bodies[bi], "ghost", False):
             continue
@@ -150,7 +149,8 @@ def spokes(design, layer):
                 og, on, _ob, _op = items[int(j)]
                 if on == net:
                     continue
-                need = max(clr, float(pair(net, on)) if pair is not None and on else design.min_clearance)
+                need = max(clr, float(pair(net, on)) if pair is not None and on else design.min_clearance,
+                           design.local_clearance(_ob, _op))
                 dd = og.distance(rect)
                 room = min(room, dd)
                 if dd < need:
@@ -165,15 +165,24 @@ def spokes(design, layer):
 
 def _copper_keyed(design, layer):
     """Design.copper_on with a key per piece: a pad's index, or -(k + 1) for the body's module copper k (so a
-    module's copper can be an end of its own net's bands, see LayerMesh.entries)."""
+    module's copper can be an end of its own net's bands, see LayerMesh.entries). The board's copper graphics have
+    body EDGE. A pad with a clearance of its own is grown by what that asks beyond its net's class, which the
+    planner's pair clearances (_Planner._gap) already keep."""
     out = []
     for bi, b in enumerate(design.bodies):
         for pi, p in enumerate(b.pads):
             if layer in design.pad_layers(b, p):
-                out.append((b.place(p.shape), p.net, bi, pi))
+                g = b.place(p.shape)
+                if p.clearance > 0:
+                    ns = design.nets.get(p.net)
+                    more = p.clearance - max(ns.clearance if ns is not None else 0.0, design.min_clearance)
+                    if more > 0:
+                        g = shapely.buffer(g, more, quad_segs=_QUAD, join_style="mitre", mitre_limit=1.5)
+                out.append((g, p.net, bi, pi))
         for k, c in enumerate(b.copper):
             if layer in design.pad_layers(b, c):
                 out.append((b.place(c.shape), c.net, bi, -(k + 1)))
+    out += [(g, net, EDGE, -1) for g, net, ly in design.board_copper if ly == layer]
     return out
 
 

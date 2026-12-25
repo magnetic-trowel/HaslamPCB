@@ -181,12 +181,12 @@ def _fill(design, pair, net, layer, area, tracks, vias, holes):
         return Polygon(), Polygon()
     parts, own = [], []
     reach = area.buffer(clr + 2.0)
-    for g, n, _bi, pi in design.copper_on(layer):
+    for g, n, bi, pi in design.copper_on(layer):
         if n == net and n:
             if pi >= 0:
                 own.append(g)       # pads take a thermal relief; module copper and slot vias join solid
         elif g.intersects(reach):
-            parts.append(shapely.buffer(g, max(clr, pair(net, n)), quad_segs=4))
+            parts.append(shapely.buffer(g, max(clr, pair(net, n), design.local_clearance(bi, pi)), quad_segs=4))
     for t in tracks:
         if t["layer"] == layer and t["net"] != net:
             seg = LineString([tuple(t["a"]), tuple(t["b"])])
