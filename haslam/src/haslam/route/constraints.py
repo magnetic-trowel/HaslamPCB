@@ -820,6 +820,9 @@ def plan(info, board_path, opts=None):
     drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
     for n, ws in drop_w.items():
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
+    feeds = feed_widths(board_path)
+    if feeds:
+        p.notes["feed_widths"] = feeds
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
     via_checked = {}
@@ -845,6 +848,8 @@ def plan(info, board_path, opts=None):
                     p.current_widths.setdefault(net, {})[l] = (w, w2)
                     _width_notice(net, l, nc_name, w, w2, board_path, opts)
                 w = w2
+            if l in feeds.get(net, {}):
+                w = max(w, _current_width(w, mn, mx, feeds[net][l]))
             widths[l], wmin[l], wmax[l] = w, mn, mx
         D, d, ring = _via_choice(info, rb, net)
         if nc_name not in via_checked:      # a class via the board's rules refuse: said once per class
@@ -976,6 +981,7 @@ def plan(info, board_path, opts=None):
 
     # ---- obstacles
     _obstacles(info, rb, p, sev, opts)
+    _antenna_sections(p, board_path)
     p.obstacles.extend(mask_obs)
 
     # ---- the board outline (Freerouting applies one value to every class)
@@ -1389,6 +1395,35 @@ def _obstacles(info, rb, p, sev, opts):
         for geo, layer, pad in thermal_corridors(info, p, None if pads == "all" else set(pads), sev):
             p.obstacles.append(Obstacle("keepout", layer, geo, _zero_class(p),
                                         f"thermal spokes {pad['ref']}.{pad['number']}"))
+
+
+def feed_widths(board_path):
+    """{net: {outer layer: mm}}: an antenna feed's 50 ohm width over the board's own reference copper, at most its
+    narrowest land (haslam.physics.rfline.feed_widths). Freerouting retries a connection that does not fit at the neck
+    width, so the width costs no connection."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.physics import rfline
+    try:
+        board = load(board_path)
+        return rfline.feed_widths(board, build(board))
+    except Exception:       # noqa: BLE001 - no circuit facts: the class widths
+        return {}
+
+
+def _antenna_sections(p, board_path):
+    """Keepouts for the antenna section of each radio module whose footprint draws no rule area for it
+    (haslam.circuit.radio_module.routing_keepouts)."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.radio_module import routing_keepouts
+    try:
+        areas = routing_keepouts(load(board_path))
+    except Exception as e:      # noqa: BLE001 - a board the reader refuses still routes
+        areas = []
+        p.notes["antenna_sections"] = f"not read ({type(e).__name__}: {e})"
+    for k in areas:
+        for l in p.copper:
+            p.obstacles.append(Obstacle("keepout", l, k.outline, _zero_class(p), k.name))
 
 
 def _mask_openings(info, p, sev, pad_vec, outside=False):

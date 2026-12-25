@@ -259,6 +259,8 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         for p in nl.parts.values():
             p.sheet = None
     roles = infer_roles(nl, inverting=inverting)
+    from .radio_module import integrated
+    nl.antenna_modules = integrated(board, nl)
     st = find_structures(nl, roles)
     ids = _Ids(nl)        # part key -> footprint uuid, for every part reference the brief emits
     sroles = _structure_roles(st)

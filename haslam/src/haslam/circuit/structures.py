@@ -35,9 +35,10 @@ from collections import defaultdict
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
+from haslam.physics.rfline import F_BAND
 from .roles import cells_flag, inverting_ic, inverting_output, inverting_rectifier
-from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
-                    cap_class)
+from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, RF_PIN, SW_PIN, SWITCHER_SUBS,
+                    Roles, belief, cap_class, radio_kind)
 
 CTRL_PIN = re.compile(r'^(N?PG|PGOOD|POK|MODE\w*|SYNC\w*|SS\w*|TR|TRK|RT\w*|ILIM\w*|COMP|SEL\w*|CFG\w*|PS|FSW|FREQ|CTRL|'
                       r'DIS|N?SLEEP|N?FAULT|STAT\w*)$', re.I)
@@ -2354,8 +2355,9 @@ def antennas(b: _B) -> list:
         part = b.nl.parts[ref]
         is_ant = pr.kind == 'antenna'
         is_rfc = pr.kind == 'connector' and pr.subtype == 'rf'
-        is_mod = pr.kind in ('module', 'ic') and re.search(r'WROOM|WROVER|MINI-1|C3-MINI|SUPERMINI|NORA-B1|BL54L|XBEE|XB24|ESP-\d\d|'
-                                                            r'SC14CVMDECT|Pico\s*W|PicoW|XIAO.*(ESP32|nRF)|nRF52\d+-\w*module', part.text(), re.I)
+        own = b.nl.antenna_modules.get(part.uuid)
+        is_mod = own is not None and not is_rfc
+        is_ant = is_ant and not is_mod
         if not (is_ant or is_rfc or is_mod):
             continue
         evs = []
@@ -2363,22 +2365,21 @@ def antennas(b: _B) -> list:
         match = []
         f = None
         if is_mod and not is_ant and not is_rfc:
-            ant_pins = [p for p in part.active_pins() if re.search(r'(^|[^A-Z])(ANT|RF)', p.fn)]
-            if ant_pins:
-                continue     # module with an antenna pin: its antenna part or connector carries the structure
-            evs.append(ev('table', f"module '{part.value}' with an integrated antenna", MODERATE))
-            f = 2.45e9
-            out.append(_struct('antenna', f"ant:{ref}", evs, conf_cap=pr.kind_confidence, part=ref, feed=[], f_Hz=f, integrated=True,
-                               external=None))
+            evs.append(ev('table', f"module '{part.value}' with an integrated antenna ({own['why']})", MODERATE))
+            shape = own['section']
+            out.append(_struct('antenna', f"ant:{ref}", evs, conf_cap=pr.kind_confidence, part=ref, feed=[], f_Hz=own['f_Hz'],
+                               integrated=True, external=None, section_basis=own['basis'],
+                               section=[[round(x, 4), round(y, 4)] for x, y in shape.convex_hull.exterior.coords] if shape is not None else None))
             continue
         sig = [p for p in part.active_pins() if p.net not in b.g]
         if not sig:
             continue
-        start = sig[0]
+        # the feed joins a few parts; another signal pad on a big net is a misnamed return (a battery's minus)
+        start = min(sig, key=lambda p: (len(b.nl.pins(p.net)) < 2, len(b.nl.pins(p.net))))
         feed = [[ref, start.number]]
         cur = start.net
         seen = {cur}
-        ic_pin = None
+        ic_pin = radio = None
         for depth in range(6):
             nxt = None
             for p in b.nl.pins(cur):
@@ -2421,13 +2422,10 @@ def antennas(b: _B) -> list:
         if ic_pin:
             feed.append([ic_pin.ref, ic_pin.number])
             evs.append(ev('topology', f"feed reaches {ic_pin.label}", STRONG))
-            t = b.nl.parts[ic_pin.ref].text()
-            if re.search(r'LORA|RFM9|SX127|SX126|868|915', t, re.I):
-                f = 868e6 if '868' in t else 915e6
-            elif re.search(r'GPS|GNSS|L1', t):
-                f = 1.575e9
-            elif re.search(r'ESP|nRF|BLE|WiFi|2\.4|BL54|NORA|CC25|CC26', t, re.I):
-                f = 2.45e9
+            t, ipr = b.nl.parts[ic_pin.ref].text(), b.r.parts[ic_pin.ref]
+            radio = radio_kind(t, ipr.kind, ipr.subtype)
+            if radio:
+                f = 868e6 if '868' in t else F_BAND.get(radio)
         else:
             evs.append(ev('topology', 'feed does not reach an IC', -1.0))
         if re.search(r'2450|2\.4', part.text()):
@@ -2436,7 +2434,10 @@ def antennas(b: _B) -> list:
         if match:
             evs.append(ev('topology', f"matching parts {', '.join(match[:5])}", WEAK))
         out.append(_struct('antenna', f"ant:{ref}", evs, conf_cap=pr.kind_confidence, part=ref, feed=feed, f_Hz=f, match=match,
-                           integrated=False, external='antenna' if is_rfc else None))
+                           integrated=False, external='antenna' if is_rfc else None, 
+                           # a radio (or an RF pin) at the far end of a 50 ohm line; a coax jack on an amplifier or a
+                           # clock output is not claimed to be one
+                           reaches=ic_pin is not None and bool(radio or is_ant or RF_PIN.search(ic_pin.fn))))
     return out
 
 

@@ -658,6 +658,11 @@ class Problem:
             for ko in board.keepouts:
                 if ko.footprint and (ko.pads or ko.footprints):
                     P._owned_keepouts.setdefault(ko.footprint, []).append(ko)
+        # a radio module's own antenna: its section, where no rule area of the footprint states it, takes no other part
+        from haslam.circuit import radio_module
+        radios = radio_module.integrated(board)
+        for ko in radio_module.drawn_keepouts(board, radios):
+            P._owned_keepouts.setdefault(ko.footprint, []).append(ko)
         P._domain(board, grid)
         name_to_net = P._nets(board, net_kinds)
         own_rots = part_rotations or {}
@@ -669,6 +674,8 @@ class Problem:
         P._inner_copper(board)
         P.mov = [p.i for p in P.parts if p.movable]
         P._straddle_check()
+        # the antenna end hangs over the edge as vendors ask; the pads stay on the board
+        P.allow_overhang([p.i for p in P.parts if p.uuid in radios and radios[p.uuid]["section"] is not None])
         return P
 
     def _severities(self, board, mode=None):

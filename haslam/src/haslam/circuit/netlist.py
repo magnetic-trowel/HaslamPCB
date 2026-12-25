@@ -200,6 +200,7 @@ class Netlist:
         self.path = path
         self.extent_mm = extent_mm      # (w, h) of the board outline's bounding box, or None
         self.stackup = stackup          # haslam.board.model.Stackup, or None
+        self.antenna_modules = {}       # haslam.circuit.radio_module.integrated (haslam.circuit.brief sets it)
 
     # ------------------------------------------------------------ construction
     @classmethod

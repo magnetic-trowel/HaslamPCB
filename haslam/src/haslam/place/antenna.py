@@ -22,10 +22,12 @@ from __future__ import annotations
 
 import re
 
+import numpy as np
 import shapely
 
 from haslam.circuit import roles
 
+CODES = ("antenna_space_changed", "antenna_section_unknown", "antenna_over_board")     # the hazards of this module
 # a footprint name (after the library) that starts with an antenna word: ANT-SMD_L3.2-W1.6, ANT_2450, Antenna_Chip
 _NAME = re.compile(r'^(ANT|Antenna|ANTENNA)([-_ .]|\d|$)')
 # KiCad's generated name of a net named after one pin: Net-(<ref>-Pad<n>), Net-(<ref>-<pin name>)
@@ -128,7 +130,6 @@ def antenna_parts(board):
 
 def _to_board(g, fp, pose):
     """Library-frame geometry of `fp` at `pose` (x, y, rot, side; None: the footprint's own) in board coordinates."""
-    import numpy as np
     from haslam.board import transform
     x, y, rot, side = pose if pose is not None else (fp.x, fp.y, fp.rot, fp.side)
 
@@ -190,7 +191,7 @@ def hazards(board, poses):
     `board`, the input) that was not in it in the input, or holds more of one: the antenna must be re-simulated."""
     ants = antenna_parts(board)
     if not ants:
-        return []
+        return module_hazards(board, poses)
     by = {fp.uuid: fp for fp in board.footprints}
     out = []
     for u, why in sorted(ants.items(), key=lambda kv: by[kv[0]].ref):
@@ -214,4 +215,46 @@ def hazards(board, poses):
                           source="haslam.place.antenna: the boxes of the antenna part's courtyard and copper"),
             fix=(f"re-simulate {ant.ref}'s match and pattern in openEMS with the placed board; if it detunes, hold "
                  f"those parts out of its space (fix their poses, or draw a keepout rule area round the antenna)")))
+    return out + module_hazards(board, poses)
+
+
+def module_hazards(board, poses):
+    """Radio modules with their own antenna (haslam.circuit.radio_module) at the placed `poses`: antenna_section_unknown
+    where the footprint does not show the antenna's section, so nothing kept copper out of it; antenna_over_board where
+    the estimated loss of the antenna to the board around it exceeds the budget of an antenna's feed
+    (haslam.physics.rfline)."""
+    from haslam.circuit import radio_module as RM
+    from haslam.physics import priors, rfline
+    outline = shapely.union_all([p for p in board.outline or [] if p is not None and not p.is_empty])
+    by = {fp.uuid: fp for fp in board.footprints}
+    budget = priors.feed_budget().value
+    out = []
+    for u, m in RM.integrated(board).items():
+        fp, ref = by[u], m["ref"]
+        if u not in poses and not getattr(fp, "on_board", True):
+            continue
+        if m["section"] is None:
+            out.append(dict(
+                code="antenna_section_unknown", severity="warn", category="electrical",
+                message=(f"{ref} ({fp.value}) is sold with an antenna on the module, but its footprint has no rule area "
+                         f"or pad-free end that shows where: placement and pours do not keep clear of it"),
+                objects=[ref], evidence=dict(module=ref, footprint=fp.lib_id, reason=m["why"]),
+                fix=(f"draw the datasheet's keep-out as a rule area in {ref}'s footprint; ignore this if the variant "
+                     f"has an antenna connector instead")))
+            continue
+        if outline.is_empty:
+            continue
+        x, y, rot, side = poses.get(u) or (fp.x, fp.y, fp.rot, fp.side)
+        a = np.radians(rot)
+        sp = rfline.AntennaSpace(m["section"], outline, m["f_Hz"])
+        loss = sp.loss_db(x, y, float(np.cos(a)), float(np.sin(a)), 1.0 if side == "F" else -1.0)
+        if loss <= budget:
+            continue
+        out.append(dict(
+            code="antenna_over_board", severity="warn", category="electrical",
+            message=(f"{ref}'s antenna has board copper around it (about {loss:.1f} dB of its power by an estimate of "
+                     f"its near field; budget {budget:g} dB)"),
+            objects=[ref], evidence=dict(module=ref, loss_dB=round(loss, 2), budget_dB=budget, f_GHz=m["f_Hz"] / 1e9,
+                                         basis=m["basis"], source="haslam.physics.rfline.AntennaSpace"),
+            fix=f"put {ref} at the board edge with its antenna end outward or over the edge, or cut the board around it"))
     return out

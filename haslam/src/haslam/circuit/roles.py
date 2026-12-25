@@ -808,6 +808,9 @@ def shunt_ohms(text: str) -> float | None:
 
 
 # =============================================================================== part kinds
+ANTENNA_MAX_NETS = 4        # a dual-feed antenna's two feeds and two grounds
+
+
 def classify_part(part: Part) -> tuple[str, str | None, float, list]:
     """(kind, subtype, confidence, evidence) for one part, from its own text and pins."""
     sc = defaultdict(float)
@@ -907,6 +910,11 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
             sc[k] -= 1.0
     if 'board_only' in part.attrs and part.npads == 0:
         add('graphic', 1.0, ev('attr', 'board_only with no pads', 1.0))
+    if sc.get('antenna', 0) > 0 and len({p.net for p in part.active_pins()}) > ANTENNA_MAX_NETS:
+        # a radio module whose description says it has an antenna ('Wi-Fi module, PCB antenna') is no antenna: that
+        # has a feed, a ground and at most a second pair of them
+        sc['antenna'] = 0.0
+        add('module', 3.0, ev('count', f"'antenna' in its text, but {n_act} connected pins", 3.0))
     # IC subtype: a part number that names a regulator, MCU, ... is itself evidence of an IC
     isub, imatch = _ic_subtype(part)
     if isub == 'esd_array':

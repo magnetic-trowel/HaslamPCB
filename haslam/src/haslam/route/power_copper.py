@@ -855,6 +855,9 @@ class PowerCopper:
             from haslam.circuit.brief import build
             brief = build(self.board)
         self.brief = brief
+        # the antenna section of a radio module whose footprint draws no rule area: no copper grows into it
+        from haslam.circuit.radio_module import routing_keepouts
+        self.board.keepouts = list(self.board.keepouts or []) + routing_keepouts(self.board)
         if info is None:
             with tempfile.TemporaryDirectory(prefix="haslam-pc-") as d:
                 info = pcbnew_io.export_dsn(self.path, Path(d) / "board.dsn")

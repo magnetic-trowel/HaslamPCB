@@ -1862,7 +1862,7 @@ def input_locked_hazard(info, shown=12):
 def edge_hazards(rep, board, poses):
     """rep['hazards'] gets a connector_off_edge entry for each user-facing connector haslam placed
     (`poses`: {uuid: pose} of the parts haslam moved) away from the board edge
-    (haslam.place.edge_check; audit P4). Earlier entries of that code are replaced, so a caller that
+    (haslam.place.edge_check; audit P4). Earlier entries of its codes are replaced, so a caller that
     moved parts again (the KiCad loop) calls it again."""
     from . import edge_check
     hz = [h for h in rep.get("hazards", []) if h.get("code") != "connector_off_edge"]
@@ -1878,9 +1878,9 @@ def edge_hazards(rep, board, poses):
 def antenna_hazards(rep, board, poses):
     """rep['hazards'] gets an antenna_space_changed entry for each part carrying an antenna whose free space the
     placement (`poses`: {uuid: pose} of the parts placed) filled with parts the input kept out of it: the antenna
-    must be re-simulated (haslam.place.antenna). Earlier entries of that code are replaced, as edge_hazards does."""
+    must be re-simulated (haslam.place.antenna). Earlier entries of its codes are replaced, as edge_hazards does."""
     from . import antenna
-    hz = [h for h in rep.get("hazards", []) if h.get("code") != "antenna_space_changed"]
+    hz = [h for h in rep.get("hazards", []) if h.get("code") not in antenna.CODES]
     try:
         hz += antenna.hazards(board, poses)
     except Exception as e:      # noqa: BLE001 - a check must not cost the placement

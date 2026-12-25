@@ -720,7 +720,9 @@ def pour_regions(board, layer, net, clearance):
     if not pieces:
         return []
     region = unary_union([p.buffer(-edge) for p in pieces])
-    cut = [k.outline for k in board.keepouts or [] if k.outline is not None and _forbids_pour(k, layer)]
+    from haslam.circuit.radio_module import routing_keepouts
+    cut = [k.outline for k in list(board.keepouts or []) + routing_keepouts(board)
+           if k.outline is not None and _forbids_pour(k, layer)]
     cut += [z.outline.buffer(clearance) for z in board.zones or []
             if getattr(z, "outline", None) is not None and z.net and z.net != net and layer in (z.layers or [])
             and int(z.priority or 0) <= 0]

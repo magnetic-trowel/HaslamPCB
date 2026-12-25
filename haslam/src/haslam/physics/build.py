@@ -32,6 +32,7 @@ import math
 import re
 
 import numpy as np
+from shapely.geometry import Polygon, box
 
 from haslam import materials as MAT
 from haslam.excite import quantity as QT
@@ -50,7 +51,9 @@ from .structures import (
     DecapLoop,
     DecapPairLoop,
     EsdComp,
+    AntennaSpaceComp,
     FeedComp,
+    RfFeedComp,
     LoopComp,
     LoopShape,
     NearestLoopComp,
@@ -296,9 +299,7 @@ def build_structures(terms):
                 if st:
                     S.append(st)
             elif kind == 'antenna':
-                st = _antenna(ctx, s, Struct)
-                if st:
-                    S.append(st)
+                S.extend(st for st in (_antenna(ctx, s, Struct), _antenna_space(ctx, s, Struct)) if st)
         except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
             terms.warnings.append(f"{s.get('id', kind)}: {type(e).__name__}: {e}")
     pull = ctx.t.knobs.power_pull
@@ -1101,8 +1102,42 @@ def _antenna(ctx, s, Struct):
     if len(T) < 2:
         return None
     alloc = ctx.budget(s, 'dB') or PR.feed_budget()
+    comp = FeedComp(T, PR.WORLD['feed_alpha_db_mm'])
+    st = getattr(ctx.t.board, 'stackup', None)
+    if s.get('reaches') and st is not None and len(st.copper) > 1:
+        # the line the router can draw between these lands: 50 ohm wide, or as wide as the narrowest land
+        from . import rfline as RL
+        h, er = RL.outer_reference(ctx.t.board, st.copper[0])
+        w = min([RL.width_for(RL.Z_PORT, h, er)] + [t.a for t in T])
+        z, ee = RL.z0(w, h, er)
+        f = float(s.get('f_Hz') or RL.F_BAND['wifi_bt'])
+        comp = RfFeedComp(T, PR.WORLD['feed_alpha_db_mm'], lambda ln: RL.mismatch_db(z, ln, f, ee))
     return Struct(id=s.get('id') or 'antenna', kind='antenna', conf=ctx.conf(s), alloc=alloc,
-                  comps=[FeedComp(T, PR.WORLD['feed_alpha_db_mm'])], labels=['feed'])
+                  comps=[comp], labels=['feed'])
+
+
+def _antenna_space(ctx, s, Struct):
+    """The board copper an antenna's near field keeps clear of (haslam.physics.rfline.AntennaSpace), in the same dB and
+    against the same budget as its feed's loss: a printed or chip antenna, or the antenna section of a radio module. An
+    antenna connector (external) and a module whose footprint does not show the section have none."""
+    if s.get('external') or ctx.bv.outline is None:
+        return None
+    i = ctx.part(s.get('part'))
+    if i is None:
+        return None
+    if s.get('integrated'):
+        if not s.get('section'):
+            return None
+        shape = Polygon(s['section'])
+    else:
+        shape = box(*ctx.bv.parts[i].cy_bbox) if ctx.bv.parts[i].cy_bbox else None
+    if shape is None or shape.is_empty:
+        return None
+    from . import rfline as RL
+    space = RL.AntennaSpace(shape, ctx.bv.outline, float(s.get('f_Hz') or RL.F_BAND['wifi_bt']))
+    return Struct(id=f"{s.get('id') or 'antenna'}:space", kind='antenna', conf=ctx.conf(s),
+                  alloc=ctx.budget(s, 'dB') or PR.feed_budget(), comps=[AntennaSpaceComp(i, space)],
+                  labels=['near field'])
 
 
 def _world_cm(ctx, specs, aggs, Struct):

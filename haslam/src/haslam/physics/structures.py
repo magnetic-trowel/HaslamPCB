@@ -881,6 +881,31 @@ class FeedComp:
                                                       *self._scr)
 
 
+class RfFeedComp(FeedComp):
+    """FeedComp with the line's mismatch: mismatch(length mm) -> dB (haslam.physics.rfline.mismatch_db)."""
+
+    def __init__(self, terms, alpha, mismatch):
+        super().__init__(terms, alpha)
+        self.mismatch = mismatch
+
+    def value(self, st):
+        loss = super().value(st)
+        return loss + self.mismatch(loss / self.alpha)
+
+
+class AntennaSpaceComp:
+    """Efficiency loss (dB) of an antenna by the board copper in its near field, at its part's pose
+    (haslam.physics.rfline.AntennaSpace)."""
+
+    def __init__(self, i, space):
+        self.i, self.space = i, space
+        self.parts = (i,)
+
+    def value(self, st):
+        i = self.i
+        return self.space.loss_db(st.X[i], st.Y[i], st.C[i], st.S[i], st.G[i])
+
+
 class TreeLossComp:
     """DC feed loss of a power net (mW): I^2 R over the edges of its terminals' Euclidean minimum spanning tree,
     each edge at the current through it and the width that current needs (haslam.physics.feeds: tree_loss).
