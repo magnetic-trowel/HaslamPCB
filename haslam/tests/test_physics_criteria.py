@@ -74,7 +74,8 @@ def test_evaluator_bound_is_the_placers_criterion():
     assert HA.overshoot_bound({"V_V": 12.0, "V_max_V": 30.0}, 9.9, legacy=2.4) == pytest.approx(18.0)
     assert HA.overshoot_bound({"V_V": 12.0}, 9.9, legacy=2.4) == 2.4
     # the placer's budget reaches the same peak: a = (0.85 V_abs - V_in) / V_in
-    assert "a = 0.13" in PR.hot_loop_budget("buck", 12.0, 120, 1.5).basis
+    assert "a = 0.13" in PR.hot_loop_budget("buck", 12.0, 120, 1.5, v_abs=16.0).basis
+    assert "a = 0.18" in PR.hot_loop_budget("buck", 12.0, 120, 1.5).basis      # no rating known: the expected one, no ladder
     assert "a = 0.42" in PR.hot_loop_budget("buck", 12.0, 120, 1.5, v_abs=20.0).basis
     assert PR.hot_loop_budget("buck", 12.0, 120, 1.5, v_abs=30.0).value == 50.0    # never reaches 25.5 V
 
@@ -90,6 +91,25 @@ def test_shared_overshoot_switch(monkeypatch):
     assert PR.budget_v_abs({"V_abs": 30.0}) is None
     monkeypatch.setenv("HASLAM_SHARED_OVERSHOOT", "1")
     assert PR.budget_v_abs({"V_abs": 30.0}) == 30.0
+
+
+def test_the_hot_loop_budget_has_no_step_in_the_bus_voltage():
+    """24.0 against 24.1 V: the budget went from 1.18 to 17.1 nH through the switch-edge default and the rating ladder."""
+    from haslam.circuit.structures import integrated_t_sw
+    from haslam.excite.params import T_I
+    b = lambda v: PR.hot_loop_budget("buck", v, t_sw_ns=integrated_t_sw(v)[0]).value
+    vs = [3.0 * 1.01 ** k for k in range(280)]                   # 3 to 48 V
+    assert max(abs(b(y) / b(x) - 1) for x, y in zip(vs, vs[1:])) < 0.02
+    assert b(24.0) == pytest.approx(b(24.1), rel=0.01)
+    lo, hi = T_I["integrated"]
+    assert lo < integrated_t_sw(12.0)[0] * 1e-9 < hi
+
+
+def test_a_part_rating_below_the_prior_tightens_the_budget(monkeypatch):
+    monkeypatch.delenv("HASLAM_SHARED_OVERSHOOT", raising=False)
+    assert PR.budget_v_abs({"V": 5.0, "V_abs": 6.0}) == 6.0          # a 5.5 V part: less headroom than the prior's 6.9 V
+    assert PR.budget_v_abs({"V": 5.0, "V_abs": 30.0}) is None        # more: overshoot does not bound the loop
+    assert PR.hot_loop_budget("buck", 5.0, v_abs=6.0).value < PR.hot_loop_budget("buck", 5.0).value
 
 
 def test_place_report_flags_a_loop_past_the_abs_max():

@@ -129,12 +129,16 @@ def budget_v_abs(excite):
     """The V_abs the placer's and the critical router's hot-loop allocation uses. A rating the commander's facts
     state (facts parts.<ref>.v_sw_max_V or cells.<id>.v_sw_max_V; haslam.intent.facts.apply writes it as excite
     V_abs with V_abs_source 'intent') always: a stated fact reaches every consumer. A rating from the part
-    table (structure excite V_abs, from haslam.parts.board) only under CR.shared_overshoot() (HASLAM_SHARED_OVERSHOOT=1;
-    its A/B, components-overshoot-ab, kept it off: the known rating loosened 11 boards' loops 1.4x with no gain
-    elsewhere); else None (the 1.25 V_in ladder prior). Hazards always use the known rating."""
+    table (structure excite V_abs, from haslam.parts.board) where it lies below the prior's (v_abs_expected): a 6 V
+    part on a 5 V bus has less headroom than the prior gives it, whatever else the loop costs. A higher one only under
+    CR.shared_overshoot() (HASLAM_SHARED_OVERSHOOT=1): overshoot is then not what bounds the loop, and its A/B
+    (components-overshoot-ab) grew 11 boards' loops 1.4x with no gain elsewhere. Else None (the prior). Hazards always
+    use the known rating."""
     ex = excite or {}
-    if ex.get('V_abs') and (ex.get('V_abs_source') == 'intent' or CR.shared_overshoot()):
-        return ex['V_abs']
+    va = ex.get('V_abs')
+    if va and (ex.get('V_abs_source') == 'intent' or CR.shared_overshoot() or
+               ex.get('V') and va < v_abs_expected(abs(float(ex['V'])))):
+        return va
     return None
 
 
@@ -147,6 +151,15 @@ def v_abs_source(excite):
 def v_abs_rating(v_in, margin=CR.RATING_MARGIN):
     """Smallest standard rating >= margin * V_in (E5: parts are rated one step above)."""
     return CR.v_abs_prior(v_in, margin)
+
+
+def v_abs_expected(v_in, margin=CR.RATING_MARGIN):
+    """The rating a budget expects of a switch nothing states, without the ladder's steps. The next standard rating at or
+    above margin x V lies between that and one step more, a ratio r of the ladder's mean step; over buses of any voltage
+    it is log-uniform there, so its typical is margin sqrt(r) V (1.38 V). The rating itself stepped: 24.0 V took 30 V
+    and 24.1 V took 36, 2.6 times the overshoot for the same circuit."""
+    lad = CR.V_ABS_LADDER
+    return margin * math.sqrt((lad[-1] / lad[0]) ** (1.0 / (len(lad) - 1))) * v_in
 
 
 def cell_bus(spec, volts, default=None):
@@ -182,10 +195,9 @@ def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, d
         L_max = sigma^2 / (2 C ln(1/a')),  a' = a exp(pi/(2Q)),
     with a = (derate V_abs - V_in) / V_in: the switch node's peak at most 0.85 of the switch's
     absolute maximum (haslam.physics.criteria, the evaluators' criterion too). V_abs is the switch's
-    rating when the brief has it (structure excite V_abs, from haslam/src/haslam/parts/board), else
-    the next standard rating at or above 1.25 V_in; V_in is the bus's nominal voltage (a +10 %
-    input tolerance is not added: the rating prior already sits one or two ladder steps above it).
-    Example: 12 V (a 16 V rating), 120 pF, 1.5 ns -> 0.78 nH. The research case
+    rating when the caller has one (budget_v_abs), else the rating expected of the bus (v_abs_expected);
+    V_in is the bus's nominal voltage (a +10 % input tolerance is not added: the rating prior already
+    sits above it). Example: 12 V (16.6 V expected), 120 pF, 1.5 ns -> 0.93 nH. The research case
     (dr_switch_cell_budget.py buck_12V: 13.2 V on a 20 V part, a = 0.29) gives 1.36 nH by this
     closed form, 1.05 nH by the ODE."""
     c0, t0, _, margin, q0 = CELL_CLASS.get(cell_class, CELL_CLASS['unknown'])
@@ -195,7 +207,7 @@ def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, d
     t = t_sw_ns or t0
     q = q or q0
     v_in = max(v_in, 1.0)
-    vabs = v_abs if v_abs else v_abs_rating(v_in, margin)
+    vabs = v_abs if v_abs else v_abs_expected(v_in, margin)
     a = max(1e-3, (derate * vabs - v_in) / v_in)
     ap = a * math.exp(math.pi / (2.0 * q))
     sigma = t / 2.563
