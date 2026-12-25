@@ -218,6 +218,14 @@ def check_facts(f):
                     raise FactsError(f"facts.parts.{ref}.{k}: {{rail net: value}}, not {v!r}")
                 for r, x in v.items():
                     _interval(x, f"facts.parts.{ref}.{k}.{r}")
+            elif k == "pins":
+                # what the part's pins respond to, {pin function: {name: value}} (haslam.excite.receivers)
+                if not isinstance(v, dict) or not all(isinstance(x, dict) for x in v.values()):
+                    raise FactsError(f"facts.parts.{ref}.pins: {{pin name: {{f_c_Hz, V_th_rise_V, ...: value}}}}, not {v!r}")
+                for fn, x in v.items():
+                    for name, y in x.items():
+                        if name != "why" and not isinstance(y, (str, bool)):
+                            _interval(y, f"facts.parts.{ref}.pins.{fn}.{name}")
             elif k != "why" and not isinstance(v, (str, bool)):      # a yes/no fact (cff_required) is no interval
                 _interval(v, f"facts.parts.{ref}.{k}")
     return f
@@ -269,6 +277,9 @@ def apply(brief, facts, origin="intent"):
     for ref in (facts.get("parts") or {}):
         if ref not in uuid_of:
             rec["unmatched"].append(f"parts.{ref}: no such part on the board")
+        elif facts["parts"][ref].get("pins"):    # its pins' responses (haslam.excite.receivers), for the placer's coupling
+            brief["parts"][uuid_of[ref]]["pins"] = facts["parts"][ref]["pins"]
+            rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
     known = {s["id"] for s in cells}
     for cid in (facts.get("cells") or {}):
         if cid not in known:
