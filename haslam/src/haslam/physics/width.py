@@ -9,10 +9,14 @@ from functools import lru_cache
 
 import numpy as np
 
+from haslam.physics import ipc2152
+
 MIL = 0.0254           # mm
 
 
 def ipc2221_width_mm(amps, rise_c, copper_um, outer=True):
+    """IPC-2221 width; outer=False is its inner curve, half the outer one's current, which was never measured
+    (haslam.physics.ipc2152): no verdict uses it."""
     if amps <= 0:
         return 0.0
     k = 0.048 if outer else 0.024
@@ -61,12 +65,14 @@ def trace_width(amps, thickness_mm, rise_c, length_mm=0., drop_mv=None, hz=0.):
 
 
 def ampacity(w_mm, t_mm, rise, outer=True, law="ipc2221"):
-    """Current (A) an infinitely long track carries at a temperature rise (C): IPC-2221 (I = k dT^0.44 A^0.725),
-    IPC-2152 (the Brooks-Adam fit, dT = 215.3 I^2 W^-1.15 Th^-1, mils; outer only) or the smaller of the two
-    ('hotter'); inner layers IPC-2221 internal under every law (haslam.route.critical_physics)."""
+    """Current (A) an infinitely long track carries at a temperature rise (C). Outer layers: IPC-2221
+    (I = k dT^0.44 A^0.725), IPC-2152 (the Brooks-Adam fit, dT = 215.3 I^2 W^-1.15 Th^-1, mils) or the smaller of
+    the two ('hotter'). Inner layers: IPC-2152's inner fit under every law (haslam.physics.ipc2152)."""
+    if not outer:
+        return ipc2152.inner_ampacity(w_mm, t_mm, rise)
     a_mil2 = (w_mm / MIL) * (t_mm / MIL)
-    i21 = (0.048 if outer else 0.024) * rise ** 0.44 * a_mil2 ** 0.725
-    if not outer or law == "ipc2221":
+    i21 = 0.048 * rise ** 0.44 * a_mil2 ** 0.725
+    if law == "ipc2221":
         return i21
     i52 = math.sqrt(rise * (w_mm / MIL) ** 1.15 * (t_mm / MIL) / 215.3)
     return i52 if law == "ipc2152" else min(i21, i52)
@@ -74,8 +80,10 @@ def ampacity(w_mm, t_mm, rise, outer=True, law="ipc2221"):
 
 def ipc_rise(i, w_mm, t_mm, rise, outer=True, law="ipc2221"):
     """Temperature rise (C) an infinitely long track reaches at current i under the law whose ampacity at `rise`
-    is ampacity(): IPC-2221's I ~ dT^0.44 gives dT = rise (I / I_amp)^(1 / 0.44); IPC-2152's fit is dT ~ I^2
+    is ampacity(): IPC-2221's I ~ dT^0.44 gives dT = rise (I / I_amp)^(1 / 0.44); IPC-2152's outer fit is dT ~ I^2
     ('hotter': whichever law set the ampacity)."""
+    if not outer:
+        return ipc2152.inner_dT(i, w_mm, t_mm)
     i21 = ampacity(w_mm, t_mm, rise, outer, "ipc2221")
     amp = ampacity(w_mm, t_mm, rise, outer, law)
     return rise * (i / amp) ** (1 / 0.44 if amp == i21 else 2.0)

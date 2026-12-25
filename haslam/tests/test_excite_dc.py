@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""haslam.excite.dc: the DC power flow balances on every island, and its heating law is IPC-2221's."""
+"""haslam.excite.dc: the DC power flow balances on every island, and its heating law is the router's."""
 import pytest
 
 from haslam.excite import dc as DC
@@ -9,9 +9,16 @@ from haslam.route.critical_physics import ipc2221_width
 
 
 def test_heating_inverts_the_ipc2221_width():
+    from haslam.route.critical_physics import track_width
     for I, dT, internal in [(0.5, 10.0, False), (2.0, 20.0, True), (5.0, 5.0, False)]:
-        w = ipc2221_width(I, dT, 0.035, internal=internal)
+        w = track_width(I, dT, 0.035, internal=internal, law="ipc2221")
         assert DC.ipc_dT(I, w, 0.035, external=not internal) == pytest.approx(dT, rel=1e-9)
+
+
+def test_an_inner_track_is_judged_by_ipc2152s_inner_measurements():
+    """2 A on 0.9 mm of 35 um copper inside the board: 9 K by IPC-2152's inner fit. IPC-2221's halved current gave
+    38 K, so a track sized by the fit failed the 10 K limit it was sized for."""
+    assert DC.ipc_dT(2.0, 0.9, 0.035, external=False) == pytest.approx(9.1, abs=0.2)
 
 
 # docs/topics/rules/power/high-current.md, "Trace width": rise (K) of a 3 mm outer track, copper mm ->

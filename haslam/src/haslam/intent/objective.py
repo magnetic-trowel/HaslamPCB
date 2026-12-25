@@ -68,7 +68,7 @@ KINDS = {
     "loss.copper": ("W", "Copper dissipation of the DC band (and, in the wideband evaluator, the switching "
                     "harmonics): every rail's current through its copper, at each operating corner."),
     "drop.rail": ("V", "DC voltage drop from a rail's source to one load's pins (rail and ground copper together)."),
-    "heat.track": ("K", "Temperature rise of the hottest track (IPC-2221) at each corner; scope names it."),
+    "heat.track": ("K", "Temperature rise of the hottest track (IPC-2221 outer, IPC-2152 inner) at each corner; scope names it."),
     "pickup.peak": ("V", "Peak noise the layout's copper couples from one aggressor (a switching cell, a clock, "
                     "an IC's core current) into one victim pin (feedback, analog, reset), switching fundamental "
                     "plus edge: the layout's share only (routed minus ideal copper). Its u is the pickup through "

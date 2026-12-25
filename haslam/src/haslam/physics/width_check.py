@@ -20,9 +20,9 @@ Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `ver
     hottest point of the net's tracks over the rise limit (`--rise`, else the tighter of board.trace_rise_c and
     the intent's requirements.dT_max_K). Each track piece is a 1-D fin (`fin_network`): copper conduction k A along
     it, Joule heat I^2 rho / A, and a film G' to the board fitted so an infinitely long track at its IPC ampacity
-    rises exactly the limit (`film_g`; IPC-2221 by default, `--heat-law`). Pieces join at their ends; pads are
+    rises exactly the limit (`film_g`; outer layers IPC-2221 by default, `--heat-law`; inner ones IPC-2152). Pieces join at their ends; pads are
     lumped sinks of their own copper's film, fill pieces sheet sinks (2 pi k t / ln(1.123 lambda / r0)), vias half
-    barrels. A long narrow track therefore fails where IPC-2221 fails it; a short neck between wider copper rises
+    barrels. A long narrow track therefore fails where its IPC law fails it; a short neck between wider copper rises
     little (decay length lambda = sqrt(kA / G'): 4 mm at 0.127 mm, 5.4 mm at 0.4 mm, 8.4 mm at 2 mm, 10 C).
     Length under a wider same-net track or inside a same-net pad is not a neck (its copper is the wider one's);
   current_density: a bare track piece (> 0.1 mm outside its pads and wider tracks) above `--j-max`, default 280
@@ -38,7 +38,7 @@ Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `ver
   `ground_rails` what each rail returned. The ipc verdict keeps the plan's ground flow.
   Each check fails at `--margin` (default 0.9) x its limit: i_max is often a class prior, so a net with no
   headroom is not a pass (corpus-combo: 11 nets the IPC rule flagged passed physics within 10 % of a limit).
-- ipc (the gate until 2026-12, `--verdict ipc`): mm of track narrower than the IPC-2221 width for its current, as
+- ipc (the gate until 2026-12, `--verdict ipc`): mm of track narrower than the IPC width for its current, as
   below; > 0.1 mm fails. Kept as information. It fails a 0.5 mm long, 0.4 mm entry to a 0.4 mm pin beside wide
   copper (a datasheet layout) and exempts any neck within `--neck` of a pad however thin; on long tracks the two
   verdicts agree by construction (the film fit).
@@ -71,8 +71,8 @@ Current per segment (`--basis branch`, the default):
   ripple and transients (judging it by the net total counted VBAT's zero-current stubs as failures: FRICTION.md #65).
 - A net with no usable injections (no source and load on it) is judged by its `i_max` on every segment (`basis:
   net`, the conservative fallback); `--basis net` does that for every net.
-IPC verdict's required width: IPC-2221, I = k dT^0.44 A^0.725 (A in mil^2, k 0.048 outer / 0.024 inner), 35 um
-copper, rise `--rise` (default the netlist's board.trace_rise_c, else 10 C). The length of a segment within `--neck` mm
+IPC verdict's required width: IPC-2221, I = 0.048 dT^0.44 A^0.725 (A in mil^2), on outer layers, IPC-2152's inner fit
+(haslam.physics.ipc2152) on inner ones, 35 um copper, rise `--rise` (default the netlist's board.trace_rise_c, else 10 C). The length of a segment within `--neck` mm
 of a same-net pad is exempt (fine-pitch escapes; the rest of the segment is judged); the length under a same-net filled
 zone is counted as poured (the pour carries the current; zones must be filled in the file).
 Exit status 1 when any net fails the selected verdict. Validation and old-vs-new tables:
@@ -90,6 +90,7 @@ from pathlib import Path
 
 import numpy as np
 
+from haslam.physics import ipc2152
 from haslam.physics.width import (
     ALPHA_CU, CV_CU, DROP_SHARE, DROP_SPLIT, FUSE_S, G_LINK, J_MAX, K_CU, MARGIN, MIL,
     R0_FILL, RHO_CU, T_AMB_C, T_MELT_C, T_PLATE, W_SHEET, ampacity, fill_drop_floor_mv,
@@ -425,7 +426,8 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             L = math.dist(t.start, t.end)
             i = max(cur.get(_key(t.start, t.end), cur.get(_key(t.end, t.start), 0.0)), stub * i_net) \
                 if used == "branch" else i_net
-            need = ipc2221_width_mm(i, rise, cu_um, t.layer in outer)
+            need = (ipc2221_width_mm(i, rise, cu_um) if t.layer in outer
+                    else ipc2152.inner_width(i, rise, cu_um / 1000))
             r["total_mm"] += L
             r["min_mm"] = min(r["min_mm"], t.width)
             r["need_max_mm"] = max(r["need_max_mm"], need)
