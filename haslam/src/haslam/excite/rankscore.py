@@ -10,7 +10,6 @@ whose difference is compared with ln(1 + margin) instead of their ratio with the
 - rail: the worst rail resistance in mOhm of the routed copper (haslam.route.critical_recheck.board_physics "_rails",
   the joint scorecard's worst_rail_mohm): power copper drawn narrow or long reads high (obd-solar FRICTION #55, W4);
   null when a load's rail is not routed to it;
-- cell: haslam.excite.cellquote's score (sum over the cells of ln L + ln R of the hot-loop window);
 - cell: haslam.excite.cellquote's score, {cell: ln L + ln R of its hot-loop window, null without a quote}; restart.py
   sums the cells both boards have a quote for;
 - refplane: haslam.physics.return_path's score, the sum of dV/V = L_x / (Z0 t_r) over the return-path findings (voids
