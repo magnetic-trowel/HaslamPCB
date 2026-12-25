@@ -120,3 +120,38 @@ def test_a_supply_return_is_as_wide_as_its_rail():
     from haslam.route.constraints import _path_rails
     bd = board([conn('J1', 'VIN', 'BATN'), R('R9', '0.01', 'BATN', 'GND', lib='Resistor_SMD:R_2512_6332Metric'), ldo(), mcu(), *caps()])
     assert _path_rails(bd, build(bd), {'VIN': (1.0, 0.5), '+3V3': (0.5, 0.2)}) == {'BATN': {'VIN'}}
+
+
+@pytest.mark.parametrize('value,amps,assumed,codes', [
+    ('G5LE-1 coil 5V 80mA contact 10A 250VAC', 10, False, ['load_clearance_unproven']),
+    ('SRD-05VDC-SL-C', 2.39, True, ['load_current_unstated', 'load_voltage_unknown']),
+    ('SRD-05VDC 71.4mA', 2.39, True, ['load_current_unstated', 'load_voltage_unknown'])])
+def test_a_relays_coil_never_silences_its_contacts(value, amps, assumed, codes):
+    """R1 B3: the coil's 80 mA was taken for the contacts' rating as a fact, its 5 V for their voltage."""
+    from haslam import board_hazards as B
+    bd = board(relay_board(value))
+    br = build(bd)
+    c = br['nets']['COM']['carries']
+    assert (c['amps'], c['assumed']) == (amps, assumed)
+    assert [x['code'] for x in B.load_hazards(Rules(), br, 'x.kicad_pcb', bd)] == codes
+    bd.tracks = [Track(uuid='1', net='COM', layer='F.Cu', width=0.15, start=(5.0, 0.0), end=(25.0, 0.0))]
+    assert [x['code'] for x in B.load_width_hazards(bd, br)] == ['load_net_narrow']
+
+
+def test_two_contacts_of_a_connector_carry_twice_its_rating():
+    j = conn('J1', 'COM', 'COM', 'NO', 'NC', value='8A 130V Screw Terminal')
+    parts = [p for p in relay_board('G5RL contact 16A 250VAC') if p.ref != 'J1'] + [j]
+    n = nets(parts)
+    assert n['COM']['carries']['amps'] == 16 and n['NO']['carries']['amps'] == 8
+
+
+def test_a_failed_width_check_is_said(monkeypatch):
+    from haslam import settings
+    from haslam.circuit import load_paths
+    from haslam.route.constraints import load_widths
+    monkeypatch.setattr(load_paths, 'widths', lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(settings, '_NOTICES', {})
+    bd = board(relay_board())
+    assert load_widths('x.kicad_pcb', bd, build(bd)) == {} and [x['code'] for x in settings.notices()] == ['load_widths_failed']
+    with pytest.raises(ZeroDivisionError):
+        load_widths('x.kicad_pcb', bd, build(bd), strict=True)

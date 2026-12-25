@@ -213,7 +213,7 @@ def static_hazards(board_path, brief=None, board=None):
     try:
         out += load_hazards(rules, brief, board_path, board)
     except Exception as e:      # noqa: BLE001 - static hazards must never stop a report
-        out.append(H.make("load_check_failed", "info", "data", f"Load-current nets not checked: {e}"[:200]))
+        out.append(H.make("load_check_failed", "warn", "safety", f"Load-current nets not checked: {e}"[:200]))
     return out
 
 
@@ -383,30 +383,36 @@ def capacitor_voltage_hazards(brief):
 
 def load_hazards(rules, brief, board_path=None, board=None):
     """Nets that carry a load's current and are no rail (haslam.circuit.load_paths): load_current_unstated, no part on them
-    states a current and the design states none, so their width rests on a land; load_clearance_unproven, a contact or fuse
-    on them may be used at a voltage above HV_VOLTS and their class clearance is below what IPC-2221B asks at it."""
+    surely states a current and the design states none; load_clearance_unproven, a contact or fuse on them may be used at a
+    voltage above HV_VOLTS and their class clearance is below what IPC-2221B asks at it; load_voltage_unknown, they join a
+    relay contact or a fuse and nothing states the voltage (a relay's coil voltage says nothing of its contacts')."""
     from haslam.route.constraints import load_widths
     nets = {n: d for n, d in ((brief or {}).get("nets") or {}).items() if isinstance(d, dict) and d.get("carries")}
     if not nets:
         return []
-    need = load_widths(board_path, board, brief) if board_path and board is not None else {}
+    need = load_widths(board_path, board, brief, strict=True) if board_path and board is not None else {}
     out = []
     unknown = sorted(n for n, d in nets.items() if (need[n][1] if n in need else d["carries"]["assumed"]))
     if unknown:
         c = nets[unknown[0]]["carries"]
         out.append(H.make("load_current_unstated", "warn", "safety",
-                          f"{len(unknown)} net(s) carry a load's current ({c['why']}) and no part on them states how much; "
-                          "their width is estimated from the parts' lands, and their working voltage is not known.",
+                          f"{len(unknown)} net(s) carry a load's current ({c['why']}) and no part on them surely states how much; "
+                          "their width rests on an estimate from the parts.",
                           objects=unknown, evidence=dict(estimated_A={n: nets[n]["carries"]["amps"] for n in unknown[:12]},
                                                          limit=c["limit"], source="haslam.circuit.load_paths"),
                           fix="State each net's largest current and working voltage in the intent's facts.nets.<net> (I_A, V_V). "
                               "For mains, also set its clearance and creepage in the net class or a custom rule: haslam does not choose them."))
     if rules is not None:
         classes, board_nets = getattr(rules, "netclasses", None) or {}, getattr(board, "nets", None) or {}
-        low = {}
+        known = _stated_volts(board_path)
+        low, dark = {}, []
         for n, d in nets.items():
             v = d["carries"].get("volts_rated")
-            if d.get("volts") is not None or not v or v <= HV_VOLTS:        # a known voltage: _voltage_hazards judges it
+            if d.get("volts") is not None or n in known:                    # a known voltage: _voltage_hazards judges it
+                continue
+            if not v and re.search(r"relay|fuse", d["carries"]["why"]):
+                dark.append(n)
+            if not v or v <= HV_VOLTS:
                 continue
             cls = getattr(board_nets.get(n), "netclass", None) or "Default"
             nc = classes.get(cls) or classes.get("Default")
@@ -420,7 +426,23 @@ def load_hazards(rules, brief, board_path=None, board=None):
                               objects=sorted(n for n, _ in rows), evidence=dict(rated_V=v, need_mm=round(ask, 3), source="IPC-2221B table 6-1, B2"),
                               fix="State the working voltage (facts.nets.<net>.V_V); if it is mains, give the nets a class with the clearance and "
                                   "creepage of the product's safety standard."))
+        if dark:
+            out.append(H.make("load_voltage_unknown", "warn", "safety",
+                              f"{len(dark)} net(s) join a relay contact or fuse, and neither the parts nor the design state their working "
+                              "voltage: it may be mains, for which no clearance or creepage has been checked.",
+                              objects=sorted(dark), evidence=dict(source="haslam.circuit.load_paths"),
+                              fix="State it (facts.nets.<net>.V_V). For mains, give the nets a class with the clearance and creepage of the "
+                                  "product's safety standard: haslam does not choose them."))
     return out
+
+
+def _stated_volts(board_path):
+    """The nets the board's intent states a voltage for."""
+    from haslam.intent import facts as F
+    if not board_path:
+        return set()
+    facts = F.facts_of(F.for_board(str(board_path))[0]) or {}
+    return {n for n, d in (facts.get("nets") or {}).items() if (d or {}).get("V_V") is not None or (d or {}).get("range_V")}
 
 
 NARROW_MM = 0.1         # mm of too-narrow track that counts (haslam.physics.width_check's ipc verdict)
@@ -435,7 +457,7 @@ def load_width_hazards(board, brief, project_board=None):
     from haslam.physics.distribution import outer_cu_mm
     from shapely.geometry import LineString
     from shapely.ops import unary_union
-    need = load_widths(project_board or board.path, board, brief)
+    need = load_widths(project_board or board.path, board, brief, strict=True)
     if not need:
         return []
     t_cu = outer_cu_mm(board)
@@ -857,7 +879,7 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
                 if not brief:                       # else static_hazards has said it
                     extra += load_hazards(getattr(out_board, "rules", None), b2, project_board, out_board)
             except Exception as e:      # noqa: BLE001 - a report is always written
-                extra.append(H.make("load_width_check_failed", "info", "data", f"Load-current widths not checked: {e}"[:200]))
+                extra.append(H.make("load_width_check_failed", "warn", "safety", f"Load-current widths not checked: {e}"[:200]))
     if kind == "route" and out_board is not None:
         hz, rp = return_path_hazards(out_board, brief, deadline)
         extra += hz
