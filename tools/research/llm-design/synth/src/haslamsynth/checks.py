@@ -492,10 +492,12 @@ class Checker:
                 pos, neg = self._pins_nets(p, [r.polarity[0]]), self._pins_nets(p, [r.polarity[1]])
                 if pos and neg:
                     rng = self.vdiff(pos[0], neg[0])
-                    if rng and rng[0] < -1.0:
-                        self.add("rating.polarity", "error",
+                    if rng and rng[0] < -1e-6:
+                        # within 1 V a maker may allow a short reverse, none a steady one: reported, not refused
+                        self.add("rating.polarity", "error" if rng[0] < -1.0 else "warning",
                                  f"{p.ref} ({p.value}): polarized part can see {rng[0]:.3g} V reverse "
-                                 f"({pos[0].full_name} below {neg[0].full_name})", [p.ref])
+                                 f"({pos[0].full_name} below {neg[0].full_name})"
+                                 + ("" if rng[0] < -1.0 else "; check that its data sheet allows it"), [p.ref])
 
     def _check_zener_conducts(self, p):
         """A zener whose nets can exceed its Vz conducts: its current must be limited and declared."""
@@ -532,6 +534,8 @@ class Checker:
             if lo < lim.v_min:
                 self.add("rating.voltage", "error",
                          f"{p.ref} ({p.value}): {what} can reach {lo:.3g} V, below its {lim.v_min:g} V limit", [p.ref])
+            elif lim.derate and lo < 0:          # the negative side has its own rating (a gate's -8 V)
+                self._rate("rating.voltage", p, -lo, -lim.v_min, what, " on its negative side")
             worst = max(hi, 0.0)
         if not lim.derate:
             if worst > lim.v_max:
@@ -866,7 +870,7 @@ class Checker:
                 continue
             farads = parse_value(p.value)
             vr = defn.ratings.v_max
-            if not farads or farads < 1e-6 or not vr:
+            if not farads or not vr:
                 continue
             if p.v_across is not None:
                 v = p.v_across
@@ -878,6 +882,8 @@ class Checker:
                 v = max(abs(rng[0]), abs(rng[1]))
             pkg = mlcc_package(defn)
             k = mlcc_bias_factor(farads, v, pkg, diel) if pkg else None
+            if farads < 1e-6 and (k is None or k >= 0.5):
+                continue        # a small part in a normal body keeps its value; only the estimate says when it does not
             who = f"{p.ref} ({p.value} {diel} {vr:g} V{' ' + pkg if pkg else ''})"
             if k is None:
                 if v / vr > 0.5:
