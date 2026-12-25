@@ -140,6 +140,29 @@ def test_cpl_rotation_table_and_convention():
     assert row[1:3] == ("10.0000mm", "-17.4600mm")
 
 
+def test_cpl_rotations_against_tape_quadrants():
+    """The tables disagree on SOT-23 (180 or -90) and QFN (90 or 270): the parts' tape orientation decides, and where it
+    differs between parts of a package, or nothing states it, the part is listed for JLC's preview."""
+    fo = _load("fab_outputs")
+    table, quads = fo.load_rotations(fo.ROT_EXTRA) + fo.load_rotations(), fo.load_quadrants()
+    assert all(src and set(q) <= set(fo.QUADRANT_CORRECTION) for _, q, src in quads)
+
+    def judge(name):
+        m = fo.match_rotation("Lib:" + name, table)
+        return m and m[2], fo.rotation_doubt("Lib:" + name, m and m[2], quads, fo.load_rotations())
+    for name, want in (("SOT-23", 180), ("SOT-23-5", 180), ("TSOT-23-6", 180), ("SOIC-8_3.9x4.9mm_P1.27mm", 270),
+                       ("TSSOP-16_4.4x5mm_P0.65mm", 270), ("SOT-223-3_TabPin2", 180), ("VSSOP-8_2.3x2mm_P0.5mm", 180)):
+        assert judge(name) == (want, None), name
+    corr, why = judge("QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm")
+    assert corr == 0 and "differs between parts" in why
+    for name, want in (("SSOP-8_2.95x2.8mm_P0.65mm", 180), ("VSSOP-8_3x3mm_P0.65mm", 270)):     # ours, against the plugin's
+        corr, why = judge(name)
+        assert corr == want and "where the plugin's table has" in why
+    assert "differs between parts" in judge("SOT-23-6")[1] and "would be 0" in judge("LQFP-64_10x10mm_P0.5mm")[1]
+    assert judge("D_SMA") == (None, "no correction known for this package")
+    assert judge("CP_Elec_8x10")[1] == "correction from the plugin's table only"
+
+
 def test_cpl_polarised_parts_are_flagged():
     fo = _load("fab_outputs")
     assert fo.polarised("D3", "Diode_SMD:D_SMA", 2) and fo.polarised("C9", "Capacitor_SMD:CP_Elec_8x10", 2)
