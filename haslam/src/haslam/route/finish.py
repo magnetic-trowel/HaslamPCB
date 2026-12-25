@@ -33,6 +33,8 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (g) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
+`pairs` (haslam.route.pair_relay: each differential pair re-laid as one object, one journal entry a pair) can be added
+to `parts`, first, so the parts after it work on the pairs' new copper; off by default until a routed A/B.
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
 after `power`.
@@ -64,7 +66,7 @@ from pathlib import Path
 from . import journal as J
 
 PARTS = ("tails", "taut", "power", "planes", "return_vias")
-OPTIONAL = ("trim", "balance")     # parts a caller names in `parts`; off by default
+OPTIONAL = ("pairs", "trim", "balance")   # parts a caller names in `parts`; off by default
 COPPER_PARTS = ("power", "planes", "return_vias")  # the copper parts a placement flow runs on its kept board (joint)
 DEFAULTS = dict(
     parts=PARTS,
@@ -75,6 +77,7 @@ DEFAULTS = dict(
                             # gated board, behind a second gate (its input DRC is the first gate's last)
     margin=None,            # mm: new copper this close to another net's removed copper depends on its removal
                             # (None: the project's largest net-class clearance, journal.clearance_margin)
+    pairs_opts=None,        # pair_relay.DEFAULTS overrides (the `pairs` part)
     tails_opts=None,        # pad_reroute.run keyword overrides (rails, target, operating)
     taut_opts=None,         # taut.DEFAULTS overrides
     power_opts=None,        # power_copper.DEFAULTS overrides
@@ -86,10 +89,10 @@ DEFAULTS = dict(
 
 # Seconds per part from the board's size, for planning inside a budget (which parts start). tails, taut and power
 # were fitted on the 12 boards of the taut and power-copper smoke sets (planning only, gates excluded): taut 2-124 s
-# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; trim, balance and return_vias are not fitted.
+# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; pairs, trim, balance and return_vias are not fitted.
 # A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
-            return_vias=(5.0, 0.02))
+            return_vias=(5.0, 0.02), pairs=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 # planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
 # reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
@@ -105,7 +108,7 @@ PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad 
 # pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
 # and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
 # its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
-# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
+# (pairs, trim, balance, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
 # finish does before its first part (staging the input, the estimate, the journal): the report's total less every
 # timed stage, on the same 267 runs (median 0.0 s, 95th percentile 0.1 s, at most 0.2 s of counted work); the parts'
 # rows do not include it (a part's seconds start at that part), so need() adds it.
@@ -170,6 +173,9 @@ def can_start(board_path, parts, time_s, drc_s=None):
 
 def _pass(part, src, dst, o, wd, timeout, log):
     """Run one part with its gate off. Returns its report (with "_entries")."""
+    if part == "pairs":
+        from . import pair_relay
+        return pair_relay.run(src, dst, opts=o.get("pairs_opts"), workdir=wd, timeout=timeout, log=log)
     if part == "tails":
         from . import pad_reroute
         kw = dict(o.get("tails_opts") or {})
@@ -538,7 +544,7 @@ def main(argv=None):
     ap.add_argument("output")
     ap.add_argument("--project", help="the task board whose .kicad_pro/.kicad_dru are the rules (default: INPUT's)")
     ap.add_argument("--time", type=float, help="seconds at most (parts that do not fit are skipped)")
-    ap.add_argument("--parts", default=",".join(PARTS), help="comma list of tails, taut, power, trim (in order)")
+    ap.add_argument("--parts", default=",".join(PARTS), help=f"comma list, run in this order (known: {', '.join(PARTS + OPTIONAL)})")
     ap.add_argument("--input-drc", help="a KiCad DRC JSON report of INPUT with the task's rules (reused by the gate)")
     ap.add_argument("--drc-s", type=float, help="seconds one KiCad DRC of this board takes (for the estimates)")
     ap.add_argument("--drc-budget", type=int, default=DEFAULTS["drc_budget"])

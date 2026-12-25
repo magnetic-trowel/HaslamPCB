@@ -80,3 +80,12 @@ def test_scorecard_tier_sees_a_pair_class_with_no_interface():
     b.tracks += tr("/SIG_P", (0.0, 0.0), (20.0, 0.0)) + tr("/SIG_N", (0.0, 0.65), (20.0, 0.65))
     rows = [r for r in board_scorecard(b)["pairs"] if r.get("p") in ("/SIG_P", "/SIG_N")]
     assert rows and rows[0]["tier"] == "rule"
+
+
+def test_the_uncoupled_hazard_names_a_command_that_exists():
+    import re
+    from haslam.route import finish
+    row = dict(p="/USB_D+", n="/USB_D-", tier="interface", coupled_3w=0.1, skew_mm=0.1, len_mean=20.0, limit={})
+    (h,) = P.hazard_entries([row])
+    part = re.search(r"python -m haslam\.route\.finish IN OUT --parts (\w+)", h["fix"]).group(1)
+    assert part in finish.PARTS + finish.OPTIONAL

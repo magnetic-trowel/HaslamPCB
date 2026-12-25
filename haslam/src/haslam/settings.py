@@ -48,6 +48,7 @@ REGISTRY = {
     "critical_taut": ("haslam.route.critical_taut", "DEFAULTS"),
     "power_copper": ("haslam.route.power_copper", "DEFAULTS"),
     "taut": ("haslam.route.taut", "DEFAULTS"),
+    "pair_relay": ("haslam.route.pair_relay", "DEFAULTS"),
     "pad_balance": ("haslam.route.pad_balance", "DEFAULTS"),
     "return_vias": ("haslam.route.return_vias", "DEFAULTS"),
     "ref_planes": ("haslam.route.ref_planes", "DEFAULTS"),
