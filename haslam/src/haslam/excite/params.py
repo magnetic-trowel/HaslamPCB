@@ -189,9 +189,14 @@ def _drive(bd, brief, st, ref, channel="N"):
         ohms[u] = (off if on is None else on, on if off is None else off)
     u = min(found, key=lambda x: (not found[x]["known"], sum(ohms[x]), x))
     nets = brief.get("nets") or {}
-    volts = [abs(float(d["volts"])) for t, net in net_of.items() if t.rsplit(".", 1)[0] == u and SUPPLY_PIN.match((fn.get(t) or "").strip())
-             and ptype.get(t) != "power_out"
+    rails = [(abs(float(d["volts"])), SUPPLY_PIN.match((fn.get(t) or "").strip()) and ptype.get(t) != "power_out")
+             for t, net in net_of.items() if t.rsplit(".", 1)[0] == u
              for d in [nets.get(net) or {}] if d.get("volts") and not d.get("volts_assumed")]
+    # its supply: the rail on its supply pin, else the highest rail it touches, which its output cannot pass. A converter's controller or
+    # a charger makes its gate supply itself: its V_CC pin is an output, whatever its net is called
+    volts = [v for v, named in rails if named] or [v for v, _ in rails]
+    if str(parts[u].get("subtype") or "").startswith(("regulator", "charger", "pmic")):
+        volts = []
     return _text(parts[u]), ohms[u], max(volts, default=None)
 
 

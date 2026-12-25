@@ -287,6 +287,16 @@ def test_split_outputs_take_one_direction_each_and_the_drivers_supply_is_the_boa
     assert _path([("R", "LOH", "GL", 10.0)], split, nets={"+5V": dict(volts=5.0, volts_assumed={})} | {"+5V": dict(volts=5.0, volts_assumed={"x": 1})})[2] is None
 
 
+def test_a_driver_without_pin_names_swings_to_its_highest_stated_rail():
+    pads = {**GATE_LO, "U1.1": ("LO", ""), "U1.6": ("+3V3", ""), "U1.7": ("+1V8", "")}
+    bd = NS(net_of={t: v[0] for t, v in pads.items()}, pin_fn={}, pads_of={"LO": ["U1.1"], "GL": ["Q1.1"]}, grounds={"GND"},
+            circuit=NS(elems=[NS(kind="R", a="LO", b="GL", z=lambda w: 10.0 + 0j)]))
+    for sub, volts in (("mcu", 3.3), ("regulator_switching", None)):            # a converter's controller makes its own gate supply
+        brief = dict(nets={"+3V3": dict(volts=3.3), "+1V8": dict(volts=1.8)}, parts={
+            "u": dict(ref="U1", kind="ic", subtype=sub, value="NOSUCHIC"), "q": dict(ref="Q1", kind="transistor", value=LO)})
+        assert PA._drive(bd, brief, dict(sw="SW", vin="VIN", vout="VOUT", gnd="GND"), "Q1") == ("NOSUCHIC ", (10.0, 10.0), volts)
+
+
 def test_a_driver_whose_packages_agree_is_known():
     """LM5106 has a record for each of two packages, with one output."""
     assert board.record("LM5106 PSONL10", PA.DRIVERS) is None
