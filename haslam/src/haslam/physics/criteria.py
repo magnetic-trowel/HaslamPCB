@@ -50,6 +50,15 @@ def v_abs_prior(v_bus, margin=RATING_MARGIN):
     return margin * v_bus
 
 
+def v_abs_expected(v_bus, margin=RATING_MARGIN):
+    """The rating to expect of a switch nothing states, without the ladder's steps: the next standard rating at or above
+    margin x V lies between that and one ladder step more (a ratio r, the ladder's mean step), log-uniform there over
+    buses of any voltage, so its typical is margin sqrt(r) V (1.38 V). v_abs_prior itself steps: a 24.0 V bus gets a 30 V
+    switch and 1.5 V of headroom, a 24.1 V one a 36 V switch and 6.5 V, for the same circuit."""
+    lad = V_ABS_LADDER
+    return margin * math.sqrt((lad[-1] / lad[0]) ** (1.0 / (len(lad) - 1))) * v_bus
+
+
 def overshoot_limits(v_bus, v_abs=None, derate=OVERSHOOT_DERATE):
     """(allowed overshoot above V_bus at the derated line, overshoot that reaches V_abs itself, V_abs used,
     whether V_abs is the part's own rating). Overshoots are in V above the bus. The switch stands off the bus's
@@ -57,14 +66,14 @@ def overshoot_limits(v_bus, v_abs=None, derate=OVERSHOOT_DERATE):
     smallest of the ladder and its headroom V_abs + 12 V)."""
     known = v_abs is not None and v_abs > 0
     vb = abs(v_bus)
-    va = float(v_abs) if known else v_abs_prior(max(vb, 1e-3))
+    va = float(v_abs) if known else v_abs_expected(max(vb, 1e-3))
     return max(derate * va - vb, 1e-3), max(va - vb, 1e-3), va, known
 
 
 def overshoot_basis(v_bus, v_abs=None, derate=OVERSHOOT_DERATE):
     _, _, va, known = overshoot_limits(v_bus, v_abs, derate)
-    src = "the switch's rating" if known else f"prior: the next standard rating >= {RATING_MARGIN:g} x V"
-    return f"peak <= {derate:g} x V_abs ({va:g} V, {src}) on a {v_bus:g} V bus"
+    src = "the switch's rating" if known else f"prior: the rating expected of a switch chosen at >= {RATING_MARGIN:g} x V"
+    return f"peak <= {derate:g} x V_abs ({va:.4g} V, {src}) on a {v_bus:g} V bus"
 
 
 def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHOOT_DERATE, where=""):
@@ -76,17 +85,17 @@ def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHO
     if overshoot <= ok:
         return None
     peak = math.copysign(abs(v_bus) + overshoot, v_bus)       # the ring runs past the bus, away from ground
-    ev = dict(V_bus=round(v_bus, 3), overshoot_V=round(overshoot, 3), peak_V=round(peak, 3), V_abs=va,
+    ev = dict(V_bus=round(v_bus, 3), overshoot_V=round(overshoot, 3), peak_V=round(peak, 3), V_abs=round(va, 3),
               V_abs_source="part" if known else "prior", derated_peak_V=round(derate * va, 3),
               limit_source="hot-loops.md: peak <= 0.85 x V_abs; above V_abs the switch is outside its rating")
     if overshoot > at_abs:
         sev = "block" if known else "warn"
         msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above the switch's absolute maximum "
-               f"{va:g} V" + ("" if known else " (a prior: no rating known)") + ": the part would fail in use")
+               f"{va:.4g} V" + ("" if known else " (a prior: no rating known)") + ": the part would fail in use")
         code = "overshoot_over_abs_max"
     else:
         sev = "warn"
-        msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above {derate:g} x its {va:g} V rating "
+        msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above {derate:g} x its {va:.4g} V rating "
                f"({derate * va:.3g} V): no reliability margin left")
         code = "overshoot_over_derating"
     fix = ("shrink the hot loop (input capacitor beside the switch and its ground, on the same layer, "

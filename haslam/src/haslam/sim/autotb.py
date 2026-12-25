@@ -12,8 +12,8 @@ becomes `*@unknown` (the test still runs and reports values, but cannot pass or 
 - i2c:<net>        open-drain bus: the board's pull-up, routed copper and a pin capacitance per device;
                    30-70% rise time at each pin against 1000 / 300 / 120 ns (UM10204 modes).
 - sw:<cell>        switch-node peak of a buck cell: complementary switches in the controller's place,
-                   the inductor held at I_OUT, C_oss on the switch node; against 85% of the next standard
-                   rating above 1.25 V_in (haslam.physics.priors.v_abs_rating).
+                   the inductor held at I_OUT, C_oss on the switch node; against 85% of the
+                   rating expected on V_in (haslam.physics.criteria.v_abs_expected).
 - pair:<p>/<n>     delay from a driver pin to each other pin of a differential pair, and the skew.
 """
 from __future__ import annotations
@@ -616,9 +616,9 @@ def cell_tests(c):
                         "let e_sw = (haslam_psim-p_cond)/v(haslam_fsim)[0]",
                         "let p_loss = p_cond+e_sw*v(haslam_fsw)[0]",
                         "print p_loss p_cond e_sw", ".endc"]
-            rating = PR.v_abs_rating(vbus)
+            rating = round(PR.CR.v_abs_expected(vbus), 3)
             t.requires.append(Require("vsw_max", "<=", 0.85 * rating,
-                                      f'prior:"85% of {fmt(rating)} V, the next standard rating above 1.25 x {fmt(vbus)} V"'))
+                                      f'prior:"85% of {fmt(rating)} V, the rating expected of a switch on {fmt(vbus)} V"'))
             t.info += ["vsw_min", "p_loss", "p_cond", "e_sw", "v_far"]
             out.append(t)
     return out

@@ -52,7 +52,20 @@ def test_overshoot_limits_derate_the_rating():
     ok, at_abs, va, known = CR.overshoot_limits(12.0, 30.0)
     assert (ok, at_abs, va, known) == (pytest.approx(13.5), pytest.approx(18.0), 30.0, True)
     ok, _, va, known = CR.overshoot_limits(12.0)
-    assert va == 16.0 and not known and ok == pytest.approx(1.6)
+    assert va == pytest.approx(16.61, abs=0.01) and not known and ok == pytest.approx(0.85 * va - 12)
+
+
+def test_an_unstated_ratings_headroom_has_no_step_in_the_bus_voltage():
+    """24.0 V took a 30 V switch (1.5 V allowed), 24.1 V a 36 V one (6.5 V)."""
+    ok = lambda v: CR.overshoot_limits(v)[0]
+    assert ok(24.1) == pytest.approx(ok(24.0), rel=0.01)
+    vs = [1.8 * 1.01 ** k for k in range(500)]                   # 1.8 to 260 V
+    assert max(abs(ok(b) / ok(a) - 1) for a, b in zip(vs, vs[1:])) < 0.02
+    # it is the ladder's own typical: the mean of log(rating / bus) over log-spaced buses
+    import math
+    lad = [1.0 * (400.0 / 5.5) ** (k / 4000) * 4.4 for k in range(3800)]
+    mean = sum(math.log(CR.v_abs_prior(v) / v) for v in lad) / len(lad)
+    assert math.exp(mean) == pytest.approx(CR.v_abs_expected(1.0), rel=0.03)
 
 
 def test_overshoot_hazard_blocks_past_a_known_abs_max():
@@ -61,19 +74,19 @@ def test_overshoot_hazard_blocks_past_a_known_abs_max():
     assert h["severity"] == "warn" and h["code"] == "overshoot_over_derating"
     h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 19.0, 30.0)
     assert h["severity"] == "block" and h["code"] == "overshoot_over_abs_max" and h["evidence"]["peak_V"] == 31.0
-    h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 5.0)                 # past the prior's 16 V: may be rated higher
+    h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 5.0)                 # past the prior's 16.6 V: may be rated higher
     assert h["severity"] == "warn" and h["evidence"]["V_abs_source"] == "prior"
     assert {"code", "severity", "category", "message", "objects", "evidence", "fix"} <= set(h)
 
 
 def test_evaluator_bound_is_the_placers_criterion():
     assert HA.overshoot_bound({"V_V": 12.0, "V_max_V": 30.0}, 9.9) == pytest.approx(13.5)
-    assert HA.overshoot_bound({"V_V": 12.0}, 9.9) == pytest.approx(0.85 * 16 - 12)
+    assert HA.overshoot_bound({"V_V": 12.0}, 9.9) == pytest.approx(0.85 * CR.v_abs_expected(12.0) - 12)
     assert HA.overshoot_bound({}, 9.9) == 9.9
     # the router's legacy prices (HASLAM_SHARED_OVERSHOOT off)
     assert HA.overshoot_bound({"V_V": 12.0, "V_max_V": 30.0}, 9.9, legacy=2.4) == pytest.approx(18.0)
     assert HA.overshoot_bound({"V_V": 12.0}, 9.9, legacy=2.4) == 2.4
-    # the placer's budget reaches the same peak: a = (0.85 V_abs - V_in) / V_in
+    # the placer's budget is the same peak's: a = (0.85 V_abs - V_in) / V_in, on the ladder's rating when none is known
     assert "a = 0.13" in PR.hot_loop_budget("buck", 12.0, 120, 1.5).basis
     assert "a = 0.42" in PR.hot_loop_budget("buck", 12.0, 120, 1.5, v_abs=20.0).basis
     assert PR.hot_loop_budget("buck", 12.0, 120, 1.5, v_abs=30.0).value == 50.0    # never reaches 25.5 V
