@@ -599,6 +599,21 @@ def margin_for_util(util):
     return float(min(1.0, max(0.0, 2.0 * (0.7 - util))))
 
 
+def _clearance_for_all(rules):
+    """The clearance of the last .kicad_dru rule that applies to any two pads on both outer sides (no condition, or one
+    that only asks for pads; a 2 oz board's "outer copper 0.16 mm"), 0.0 without one."""
+    from haslam.board import dru_cond
+    out = 0.0
+    for rule in getattr(rules, "custom", None) or []:
+        cond = (rule.get("condition") or "").strip()
+        ast = dru_cond.parse(cond) if cond else dru_cond.ALWAYS
+        vals = [c["min"] for c in rule.get("constraints", []) if c.get("type") == "clearance"
+                and isinstance(c.get("min"), (int, float))]
+        if vals and ast is not None and (rule.get("layer") or "").strip() in ("", "outer") and dru_cond.for_every_pair(ast):
+            out = float(vals[0])
+    return out
+
+
 class Problem:
     """Everything the seed, annealer and legalizer need, derived once from a Board."""
 
@@ -758,6 +773,9 @@ class Problem:
         # floor above a netclass *shrink* the pad inflation (0.15 -> 0.5 mm moved pads 0.1 mm
         # closer), so grid-disjoint pads sat closer than the board allows
         floor = float(r.clearance or 0.0) if r else 0.0
+        # a custom clearance rule for every pad pair on both outer sides takes the place of the classes' (the last one
+        # wins). Above them it is the spacing the pads need; one below them loosens the exact check only
+        floor = max(floor, _clearance_for_all(r))
         clr = [floor]
         if r:
             for nc in r.netclasses.values():
