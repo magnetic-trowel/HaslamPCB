@@ -145,11 +145,25 @@ Severity: the step a return detour puts on the signal, as a share of its swing,
 |---|---|---|
 | void: no reference copper w/2 + h inside the trace edge on the nearest layer | `return_path_void` | L'(w,h) len + slot-line stubs to the void's ends (100 ohm; one stub when the void is open on one side); open on both sides: (L'(w, sqrt(h^2+d^2)) - L'(w,h)) len, d to the nearest copper |
 | hop: the void is backed by copper on another layer | `return_path_void` | (L'(w,h2) - L'(w,h1)) len |
-| return_via: both references the same net, no via or through pad of it spanning them nearby | `return_via_missing` | mu0 t / pi ln(d/r), plane-pair spreading from the via (radius r) to the nearest return d |
+| return_via: both references the same net, no via or through pad of it spanning them nearby | `return_via_missing` | mu0 t / pi ln(d/r), plane-pair spreading from the via barrel (drill radius r) to the nearest return d |
 | ref_change: references of different nets | `return_reference_change` | plane pair to the nearest two-pad part between them + 1 nH mounting |
 
-A `return_via` finding carries `return_within_mm`: the d that gives dV/V = 0.01, clamped to 0.3–10 mm; the finish
-part `return_vias` uses it (§8).
+A `return_via` finding carries `return_within_mm`, the d that gives dV/V = 0.01, at least the distance two vias can
+stand apart and at most 10 mm, and `dv_nearest`, the dV/V left with a return via that near. For edges of 0.5 ns and
+faster on a 1 mm plane gap the 0.01 distance (0.18 mm) is inside the via's own land: such a layer change always costs
+something. It stays a finding (and in the score) but raises `return_via_missing` only while a via could still win 0.01.
+
+**Pairs.** Where both legs of a brief diff pair (analog ones aside) change layers together, the crossing is judged once:
+each leg returns through the other, and only the uncancelled share spreads between the planes,
+
+    share = 0.1 + skew / t_r   (at most 1),   L_x = share mu0 t / pi ln(d/r) + mu0 t / pi ln(s / s_min)
+
+with the routed legs' skew, a driver imbalance of 10 % assumed for every pair (USB 2.0 §7.1.2 allows 90–111 % rise/fall
+mismatch at full speed), s the legs' via pitch and s_min the closest two vias can stand (the second term only where
+s > s_min). Archambeault and Connor ([IEEE EMC Society newsletter, Winter 2011](https://ewh.ieee.org/soc/emcs/acstrial/newsletters/winter11/DesignTips.html)):
+little noise couples between the planes at a pair's vias even without a return via; one ground via beside a single leg
+raises the conversion to common mode, symmetric placement had over 40 dB less. Before (until 2026-12) each leg was
+judged as a single-ended net at its full swing.
 
 Calibration on the three prepared human boards (2026-12-04; thresholds unchanged):
 
@@ -170,15 +184,19 @@ Decision inputs, each off until a sprint (or, for the pipeline, a calibration) s
 
 ## 8. Fix: return vias in finish
 
-`haslam.route.return_vias` acts on §7's `return_via` findings: one via of the reference net per signal via, at the
-nearest spot within `return_within_mm` that `critical_space.Space` finds legal and where the reference fill already
-covers half the via's land on both reference layers (so the refill joins it). A finding with no such spot is reported
-`unfixed`.
+`haslam.route.return_vias` acts on §7's `return_via` findings: a via of the reference net at the nearest spot that
+`critical_space.Space` finds legal and where the reference fill already covers half the via's land on both reference
+layers (so the refill joins it). It looks out to where a via stops helping: the via brings dV/V under 0.01, or lowers
+it by at least 0.01 (at most 10 mm away). Vias it has placed serve later findings (`served`). A pair's crossing gets one
+via on the legs' perpendicular bisector or two that mirror each other across it, never one beside a single leg, and no
+via goes nearer to a pair's leg than to the via it serves. A finding with no such spot is reported `unfixed`. Each row
+has `dv` before and `dv_after`. (Until 2026-12 it looked only within `return_within_mm`, which for 0.5 ns and faster lay
+nearer than its first candidate: the fastest nets never got a via.)
 
-1. Finish part `return_vias`, last; gate=False, one journal entry per signal via, so finish's DRC gate reverts single
+1. Finish part `return_vias`, last; gate=False, one journal entry per signal via or pair, so finish's DRC gate reverts single
    vias. Standalone (`python -m haslam.route.return_vias IN OUT`) it gates itself, all or nothing.
-2. Off by default: setting `finish_return_vias` (HASLAM_FINISH_RETURN_VIAS=1 as a project text variable or in the
-   environment), or `return_vias` in finish's `parts`. Adopt only after a sprint A/B on completion, DRC and the §7 score.
+2. On in `finish.PARTS` and `finish.COPPER_PARTS` (joint's power-copper pass on its kept board). The CLI's `finish
+   --parts` default leaves it out; setting `finish_return_vias` (HASLAM_FINISH_RETURN_VIAS=1) adds it there.
 3. Check on can485 (2026-12-04), the GND via 0.88 mm from a 485A layer change deleted, both RS-485 lines given an
    intent edge of 0.8 ns: the pass put a GND via back 0.85 mm from the signal via; the 485B change, in the crowded
    transceiver corner, had no legal spot within 2.0 mm (`unfixed`). The standalone gate dropped the via: rejoining
