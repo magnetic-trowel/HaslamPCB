@@ -41,6 +41,9 @@ Consequences:
     tasks/<task-id>/input-blocking.json the input's errors no method can avoid or inherit (`winnable`)
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
+    pintypes.json                     the schematic's pin types, on the task's pads from task spec 13 on (pintypes.py)
+    design-rules.json                 recorded design rules of the task from spec 13 on, where no source file states them
+                                      (bench/README, "Design rules"); part of the task id. `--rules original`: as imported
     overrides/<name>.json             recorded rule changes (haslam.feasibility.overrides) an experiment created with
                                       --overrides <name> runs the board under: another task id; the original stays
     incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
@@ -391,6 +394,7 @@ Before task spec 10, prepare drew random uuids for objects that a board file sto
 - **Alias.** `find_run` counts a run made on another task of the same board file, kind and KiCad when that task's content, as prepared by the run's own harness (`task_prepared_by`, else `harness_commit`), equals a content recorded for the wanted task. Inputs that differ never alias. A spec-9 preparation of a board without uuids is random, so it never equals the seeded one.
 - **Old tasks.** Their content is computed lazily. The first job on a board at a newer spec re-prepares the board with each older harness commit whose runs it could reuse (`fill_old_contents`, one prepare per commit), if that harness's code is in `code/`. `haslamres job --content-only --harness H --board B --method M ...` does only this, so the queue can do it ahead of an experiment.
 - **Spec 12.** Boards with no net-carrying pour or copper graphic give the same task files as under spec 11, so their runs alias; boards whose pours or power polygons are now stripped get new inputs and their methods run again. The human reference of those boards is scored anew too: its pours reach the scorer as added copper.
+- **Spec 13.** Pads carry the schematic's pin types (`pintypes.json`) and the project the design's own rules (the Eagle or Altium source's, or the board's `design-rules.json`). Boards with neither alias. The recipe holds the sha256 of both files, and `design_rules: original` for the rules as imported; a run whose recorded facts have changed since is not re-scored and not reused, because its task cannot be prepared again.
 - **Older-spec methods.** From spec 10 on, a method pinned to a harness of an older task spec runs, with its own harness, on tasks prepared by the experiment's harness (`prep_harness`), and `exp create` accepts it. Its stored runs on unchanged boards are reused; on changed boards it runs again, on a deterministic task. Runs keep the DRC evaluation of the harness that scored them, as before. A spec-11 harness scores with score v15, which judges added zones by their outline (a pour past the board edge or across a no-pour keepout is invalid) and treats copper graphics on a net as foreign; register controls at a spec-12 harness so method and human are scored alike.
 
 ## Report columns
