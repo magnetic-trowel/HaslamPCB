@@ -270,6 +270,9 @@ class Mesh:
                         dist = lambda q: abs((cx(q)[0] - xa) * dy - (cx(q)[1] - ya) * dx)
                         cells.append(min(cand, key=dist))
                     cells.append(c)
+            # each bar's share of the track's length: of the whole segment's bars, not only of those on the grid (a track
+            # that left a cell window at once carried its whole length's resistance on the few bars inside)
+            n_bars = max(len(cells) - 1, 1)
             cells = [(j, i) for j, i in cells if 0 <= j < self.ny and 0 <= i < self.nx]
             if len(cells) < 2:
                 for j, i in cells:
@@ -284,7 +287,7 @@ class Mesh:
                 if carry is not None and not (cells and carry == cells[-1]):
                     gap += seg
                 continue
-            scale = seg / ((len(cells) - 1) * p)
+            scale = seg / (n_bars * p)
             pre = {c: lab[c] == k for c in cells}
             # a cell another net's copper owns is not taken (a fine-pitch neighbour shares the raster cell):
             # the chain skips it and the cells either side are joined by a bridge (bridge_gaps)
