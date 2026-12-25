@@ -7,7 +7,7 @@ import pytest
 from shapely.geometry import box
 
 from haslam.board import stackup as ST
-from haslam.board.model import Footprint, Net, NetClass, Pad, Rules, Stackup, Track, Zone
+from haslam.board.model import Footprint, Keepout, Net, NetClass, Pad, Rules, Stackup, Track, Zone
 from haslam.physics import pair_geometry as G
 
 CU4 = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
@@ -109,6 +109,11 @@ def test_a_plane_counts_where_the_pair_runs():
     assert "derived" in of(_zone("In1.Cu", LEFT), _zone("In1.Cu", RIGHT))                         # one net in two pieces
     assert "derived" not in of(_zone("In1.Cu", WHOLE), _zone("In1.Cu", RIGHT, net="+5V", priority=1))
     assert "derived" not in of(_zone("In1.Cu", big), _zone("In2.Cu", WHOLE))       # half of it over In1, half over In2
+    b = _board(None, zones=[_zone("In1.Cu", WHOLE)])
+    b.keepouts = [Keepout(uuid="", name="", layers=["In1.Cu"], outline=box(5, 8, 7, 12), copperpour=True)]
+    assert "derived" not in G.for_board(b, BRIEF)[0]                               # a hole in the pour, on the way
+    b.keepouts[0].outline = box(15, 15, 16, 16)
+    assert "derived" in G.for_board(b, BRIEF)[0]
 
 
 def test_routed_pairs_are_judged_on_their_own_path_and_layer():
@@ -167,3 +172,28 @@ def test_copper_stated_as_zero_thick_is_a_reason():
     st = Stackup(CU4, [0.0] * 4, [0.2, 1.1, 0.2], [4.4, 4.6, 4.4])
     r = G.pair_geometry(st, "F.Cu", {"In1.Cu"}, 90.0, 0.15, 0.1)
     assert not r.ok and "thickness" in r.reason and G.impedance_of(st, "F.Cu", {"In1.Cu"}, 0.2, 0.15) is None
+
+
+def test_a_stated_width_without_a_whole_plane_is_reported():
+    half = [_zone("In1.Cu", box(5, 0.5, 19.5, 19.5))]                     # not under J1
+    for nc in (NetClass("USB", 0.15, 0.24, diff_pair_width=0.24, diff_pair_gap=0.15), NetClass("USB", 0.15, 0.24)):      # pair, track only
+        r, = G.for_board(_board(nc, zones=half), BRIEF)
+        assert r["stated"]["width"] == 0.24 and r["stated"]["z"] is None and "derived" not in r
+        h, = G.hazards([r])
+        assert h["code"] == "pair_no_impedance" and "In1.Cu" in h["message"] and "stated" in h["message"]
+    # a proposal that fails for another reason says nothing against the stated width
+    fine = [_pads("J1", 3, pitch=0.5, h=0.3), _pads("U1", 9)]
+    ok = NetClass("USB", 0.15, 0.5, diff_pair_width=0.5, diff_pair_gap=0.15)
+    r, = G.for_board(_board(ok, zones=[_zone("In2.Cu", WHOLE)], parts=fine), BRIEF)
+    assert "reason" in r and not G.hazards([r])
+
+
+def test_the_outline_is_worked_out_once(monkeypatch):
+    b = _board(None, zones=[_zone("In1.Cu", WHOLE)])
+    b.outline = [box(i, 0, i + 1, 20) for i in range(20)]
+    for k in range(30):
+        b.nets.update({n: Net(name=n) for n in (f"USB{k}_D+", f"USB{k}_D-")})
+    brief = dict(diff_pairs=[dict(p=f"USB{k}_D+", n=f"USB{k}_D-", interface="usb2") for k in range(30)])
+    seen, real = [], G.unary_union
+    monkeypatch.setattr(G, "unary_union", lambda g: seen.append(g is b.outline) or real(g))
+    assert len(G.for_board(b, brief)) == 30 and sum(seen) == 1

@@ -28,6 +28,7 @@ import math
 import re
 from dataclasses import asdict, dataclass, field
 
+import shapely
 from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
@@ -275,29 +276,53 @@ class References:
         routed = any(t.layer in self.inner for t in board.tracks)
         # no plane drawn anywhere: the default flow makes them next to the outer layers (haslam.route.ref_planes)
         self.assumed = set() if self.poured or routed else set(self.inner[:1] + self.inner[-1:])
-        self._cu = {}
+        self.outline = unary_union(board.outline) if board.outline else None
+        shapely.prepare(self.outline)
+        self._cu, self._holes, self._inside, self._covers = {}, {}, {}, {}
+
+    def inside(self, edge):
+        """The board less a rim of `edge`, or None without an outline."""
+        if edge not in self._inside:
+            self._inside[edge] = self.outline.buffer(-edge) if self.outline is not None else None
+        return self._inside[edge]
+
+    def covering(self, edge):
+        """The poured layers whose plane lies under all of inside(edge)."""
+        if edge not in self._covers:
+            area = self.inside(edge)
+            self._covers[edge] = {l for l in self.poured if area is not None and self.under(l, area)}
+        return self._covers[edge]
 
     def copper(self, layer):
-        """{net: its zones' outlines on the layer}, less what a zone of higher priority or a keep-out takes."""
+        """{net: its zones' outlines on the layer}, less what a zone of higher priority takes (keep-outs: `holed`)."""
         if layer not in self._cu:
             zs = [z for z in self.b.zones if z.net and layer in z.layers and z.outline is not None]
             out = {}
             for z in zs:
                 g = z.outline.buffer(0)
                 take = [o.outline for o in zs if o.net != z.net and o.priority > z.priority]
-                take += [k.outline for k in self.b.keepouts if k.copperpour and layer in k.layers and k.outline is not None]
                 out.setdefault(z.net, []).append(g.difference(unary_union(take)) if take else g)
             self._cu[layer] = {n: unary_union(gs).buffer(1e-3) for n, gs in out.items()}
         return self._cu[layer]
+
+    def holed(self, layer, path):
+        """Whether a keep-out of pours lies under some of `path`. A tree: a board can have thousands of them."""
+        if layer not in self._holes:
+            self._holes[layer] = shapely.STRtree([k.outline for k in self.b.keepouts
+                                                  if k.copperpour and layer in k.layers and k.outline is not None])
+        return self._holes[layer].query(path, predicate="intersects").size > 0
+
+    def under(self, layer, path):
+        """Whether one net's copper lies under all of `path`."""
+        return any(g.covers(path) for g in self.copper(layer).values()) and not self.holed(layer, path)
 
     def split(self, path):
         """(layers that are one net's copper under all of `path`, layers that have copper under some of it)."""
         whole, part = set(self.assumed), set()
         for l in self.poured:
-            cu = self.copper(l).values()
-            if path is not None and any(g.covers(path) for g in cu):
+            if path is not None and self.under(l, path):
                 whole.add(l)
-            elif path is None or any(g.intersects(path) for g in cu):
+            elif path is None or any(g.intersects(path) for g in self.copper(l).values()):
                 part.add(l)
         return whole, part
 
@@ -306,7 +331,7 @@ def _pads_of(board, pair):
     return [(f, q) for f in board.footprints for q in f.pads if q.net in pair]
 
 
-def _way(board, pair, edge):
+def _way(board, ref, pair, edge):
     """(layer, where the pair runs, how that is known: 'tracks' | 'pins' | 'board') less its own pads. Its tracks on the
     layer that carries most of them once they span its pins; else the area between its pins; for parts not placed, all of
     the board a track `edge` from its outline can use (None without an outline)."""
@@ -325,11 +350,11 @@ def _way(board, pair, edge):
         return layer, unary_union(by[layer]).difference(lands), "tracks"
     sides = {l for _, q in own for l in q.layers if q.kind == "smd" and l in cu}
     layer = cu[-1] if sides == {cu[-1]} else cu[0]
-    outline = unary_union(board.outline) if board.outline else None
     shut = [k.outline for k in board.keepouts if k.tracks and layer in k.layers and k.outline is not None]
-    if own and all(f.on_board for f, _ in own) and (outline is None or all(outline.covers(p) for p in pts)):
+    if own and all(f.on_board for f, _ in own) and (ref.outline is None or all(ref.outline.covers(p) for p in pts)):
         return layer, unary_union(pts).convex_hull.difference(unary_union([lands, *shut])), "pins"
-    return layer, outline.buffer(-edge).difference(unary_union(shut)) if outline is not None else None, "board"
+    area = ref.inside(edge)
+    return layer, area.difference(unary_union(shut)) if area is not None else None, "board"
 
 
 def _lands(f, layer):
@@ -366,8 +391,8 @@ def stated_pair(rules, netclass, why=()):
 def for_board(board, brief=None):
     """A row per high-speed pair with a target: {p, n, interface, target, window, source, netclass, layer, gap, stated
     ({width, gap, z} the rules give, z None when they leave it open), derived (a Geometry as a dict) or reason,
-    matters_from_mm, assumed [what of the stackup, the planes and the route no file states]}. layer: the one that carries
-    most of its tracks, else the outer layer of its pins."""
+    unreferenced (stated ones: no plane is known to be under all of it), matters_from_mm, assumed [what of the stackup, the
+    planes and the route no file states]}. layer: the one that carries most of its tracks, else the outer layer of its pins."""
     from haslam.route import pairs as PR
     if brief is None:
         from haslam.circuit import brief as B
@@ -385,10 +410,9 @@ def for_board(board, brief=None):
         c = rules.netclasses.get(nc) or rules.netclasses.get("Default")
         gap = max((c.clearance if c else 0) or 0.0, rules.clearance or 0.0) or CLEARANCE
         edge = (rules.edge_clearance or 0.0) + floor + gap / 2                 # a pair's middle comes no closer to the outline
-        layer, way, how = _way(board, (pr.p, pr.n), edge)
+        layer, way, how = _way(board, ref, (pr.p, pr.n), edge)
         planes, broken = ref.split(way)
-        kept = [l for l in ref.poured if l in planes]
-        everywhere = how == "tracks" or not kept or bool(board.outline) and set(kept) <= ref.split(unary_union(board.outline).buffer(-edge))[0]
+        everywhere = how == "tracks" or ref.poured & planes <= ref.covering(edge)
         row = dict(p=pr.p, n=pr.n, interface=pr.interface, target=z, window=[lo, hi], source=why, netclass=nc, layer=layer,
                    gap=gap, assumed=(["stackup"] if assumed else []) + (["planes"] if ref.assumed else [])
                    + ([] if everywhere else ["route between the pins"]))
@@ -396,6 +420,7 @@ def for_board(board, brief=None):
         if w is not None:
             both = w and s
             row["stated"] = dict(width=w or None, gap=s or None, z=impedance_of(st, layer, planes, w, s, broken=broken) if both else None)
+            row["unreferenced"] = bool(broken_plane(st, layer, planes, broken)) or cross_section(st, layer, planes) is None
         key = (z, gap, layer, frozenset(planes), frozenset(broken))
         if key not in memo:
             memo[key] = pair_geometry(st, layer, planes, z, gap, floor, broken=broken)
@@ -444,7 +469,8 @@ def hazards(rows):
     known = [r for r in rows if r.get("derived")]
     off = [r for r in rows if (r.get("stated") or {}).get("z") and not r["window"][0] <= r["stated"]["z"] <= r["window"][1]]
     open_ = [r for r in known if not r.get("stated")]
-    none = [r for r in rows if r.get("reason") and not r.get("stated")]
+    none = [r for r in rows if r.get("reason") and (not r.get("stated") or r.get("unreferenced"))]
+    kept = sum(bool(r.get("stated")) for r in none)
     if off:
         out.append(H.make("pair_impedance_off", "info", "electrical",
                           f"The width and gap the rules give {len(off)} differential pair(s) miss their impedance on "
@@ -460,7 +486,8 @@ def hazards(rows):
     if none:
         why = sorted({r["reason"] for r in none})
         out.append(H.make("pair_no_impedance", "info", "electrical",
-                          f"No width and gap for {len(none)} differential pair(s) with an impedance target: {'; '.join(why)}.", objects=[name(r) for r in none], evidence=ev(none),
+                          f"No width and gap for {len(none)} differential pair(s) with an impedance target: {'; '.join(why)}."
+                          + (f" {kept} of them have a stated width, whose impedance is therefore not known." if kept else ""), objects=[name(r) for r in none], evidence=ev(none),
                           fix="Keep the pairs short (their edge decides the length from which the mismatch acts), keep one "
                               "net's copper under all of them, or take a stackup with a plane next to their layer."))
     return out
