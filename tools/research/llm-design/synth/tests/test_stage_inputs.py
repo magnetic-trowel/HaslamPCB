@@ -1,0 +1,228 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""A stage's pass and a routed seed hold only for the inputs they came from (pipeline.py, design_inputs.py). After a
+design edit, three seeds of the previous circuit passed `layout`, and its first went on to fab (audit 2026-12-24)."""
+import argparse
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPTS = Path(__file__).parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import board_matches as BM  # noqa: E402
+import design_inputs as DI  # noqa: E402
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+ARGS = dict(collect=False, seed=None, time=0, fresh=False, return_gate=False)
+
+
+class Bench:
+    """A design folder, its build output and a pipeline whose child programs are replaced by file writers."""
+
+    def __init__(self, tmp, monkeypatch):
+        self.pl = _load("pipeline")
+        monkeypatch.setattr(self.pl, "REPO", tmp)
+        monkeypatch.setattr(self.pl, "sh", self.sh)
+        monkeypatch.setattr(self.pl, "extent", lambda b: None)
+        monkeypatch.setattr(self.pl, "_return_path", lambda c, run, refresh=False: None)
+        self.dd = tmp / "designs" / "x"
+        (self.dd / "out").mkdir(parents=True)
+        self.calls = []
+        self.during = None
+        (self.dd / "parts.py").write_text("")
+        self.design(r="150")
+
+    def design(self, r="150", en="+5V", lcsc="C1", i_max=0.1, outline=(50, 40), note="", intent=1):
+        """What `haslamsynth build` writes for this circuit."""
+        o = self.dd / "out"
+        (self.dd / "design.py").write_text(f"r={r} en={en} lcsc={lcsc} i={i_max} {outline} {intent} # {note}")
+        (o / "netlist.json").write_text(json.dumps(dict(nets=[dict(name=en, i_max=i_max)], parts=[
+            dict(ref="R1", value=r, footprint="R:R_0603", pins={"1": dict(net=en), "2": dict(net="GND")}),
+            dict(ref="U1", value="LDO", mpn=lcsc, footprint="S:SOT", pins={"1": dict(net=en), "2": dict(net=None)})])))
+        (o / "board.json").write_text(json.dumps(dict(outline=outline, layers=2, note=note)))
+        for ext, text in ((".kicad_pro", "{}"), (".kicad_dru", "(version 1)"), (".kicad_sch", f"{r}{en}{lcsc}"),
+                          (".haslam_intent.json", json.dumps(dict(x=intent)))):
+            (o / f"x{ext}").write_text(text)
+        (o / "report.md").write_text("")
+
+    def sh(self, cmd, log=None, env=None, cwd=None):
+        cmd = [str(c) for c in cmd]
+        what = next((Path(c).name for c in cmd if c.endswith((".py", ".sh"))), cmd[-1])
+        self.calls.append(what)
+        nl = (self.dd / "out" / "netlist.json").read_text()
+        if what == "sch_to_board.py":
+            (self.dd / "out" / "x.kicad_pcb").write_text(nl)
+        if what == "layout.sh":
+            run = Path(cmd[3])
+            if env.get("EVAL_ONLY") != "1":
+                (run / "eval").mkdir(parents=True)
+                (run / "x.kicad_pcb").write_text((self.dd / "out" / "x.kicad_pcb").read_text())
+                (run / "x.haslam_intent.json").write_text((self.dd / "out" / "x.haslam_intent.json").read_text())
+            (run / "eval" / "drc.json").write_text("{}")
+            (run / "eval" / "width.json").write_text(json.dumps(dict(fail=[], of=nl)))
+        if self.during:
+            self.during()
+        return 0, "ok"
+
+    def run(self, stage, **kw):
+        c = self.pl.Ctx(self.dd)
+        c.began = c.upstream(stage)
+        return self.pl.RUN[stage](c, argparse.Namespace(**dict(ARGS, **kw)))
+
+    def route(self, n=3):
+        for s in ("build", "board", "preflight"):
+            assert self.run(s) == 0
+        c = self.pl.Ctx(self.dd)                 # the size stage's verdict, at board.json's own outline
+        assert c.record("size", True, "", best=[50, 40]) == 0
+        for s in ("board", "preflight"):
+            assert self.run(s) == 0
+        return [self.run("layout") for _ in range(n)]
+
+    def ok(self, *stages):
+        c = self.pl.Ctx(self.dd)
+        return [c.gate_ok(s) for s in stages]
+
+    @property
+    def status(self):
+        return self.pl.Ctx(self.dd).status
+
+
+@pytest.fixture
+def b(tmp_path, monkeypatch):
+    return Bench(tmp_path, monkeypatch)
+
+
+def test_seeds_of_an_edited_circuit_do_not_count(b):
+    assert b.route() == [1, 1, 0]
+    assert b.ok("build", "board", "preflight", "size", "layout") == [True] * 5
+    b.design(r="330", en="+3V3")
+    assert b.ok("build", "board", "preflight", "size", "layout") == [False] * 5
+    for s in ("build", "board", "preflight"):
+        b.run(s)
+    b.pl.Ctx(b.dd).record("size", True, "", best=[50, 40])
+    b.run("board"), b.run("preflight")
+    assert b.run("layout", collect=True) == 1                       # was: PASS 3/3 seeds, best s1
+    lay = b.status["layout"]
+    assert lay["detail"].startswith("0/3 seeds") and "s1, s2, s3" in lay["detail"] and lay["best"] is None
+    assert [b.run("layout") for _ in range(3)] == [1, 1, 0]         # new seeds take new numbers
+    assert Path(b.status["layout"]["best"]).name == "s4"
+    b.design()                                                       # the first circuit again: its seeds are its own
+    b.run("build"), b.run("board"), b.run("preflight")
+    b.pl.Ctx(b.dd).record("size", True, "", best=[50, 40])
+    assert b.run("layout", collect=True) == 0 and Path(b.status["layout"]["best"]).name == "s1"
+
+
+def test_edits_that_change_no_copper_keep_the_seeds(b):
+    b.route()
+    n = b.calls.count("layout.sh")
+    b.design(note="a comment and a note in board.json")              # nothing the build writes for the router changed
+    assert b.ok("build", "layout") == [False, True]
+    b.design(lcsc="C2", i_max=0.5, intent=2)                          # currents: the width gate judges again
+    assert b.ok("layout") == [False]
+    for s in ("build", "board", "preflight"):
+        b.run(s)
+    assert b.run("layout", collect=True) == 0
+    assert b.calls.count("layout.sh") == n + 3
+    assert json.loads((b.dd / "out/netlist.json").read_text()) == json.loads(json.loads(
+        (Path(b.status["layout"]["best"]) / "eval/width.json").read_text())["of"])
+
+
+def test_inputs_changed_while_a_seed_routes(b):
+    b.route(2)
+    b.during = lambda: b.design(r="330")
+    b.run("layout")
+    assert "0/3 seeds" in b.status["layout"]["detail"]
+    assert not (b.pl.Ctx(b.dd).work / "layout" / "s3" / DI.SEED_FILE).exists()
+
+
+def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
+    b.during = lambda: b.design(r="330")
+    b.run("build"), b.run("build")
+    assert b.run("board") == 0
+    b.design(r="150")
+    assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
+
+
+def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
+    b.route()
+    cost = {"s1": 1.0, "s2": 2.0, "s3": 3.0}
+
+    def evaluate(c, run, refresh=False):
+        (run / "eval/excite.json").write_text(json.dumps(dict(cost=cost[run.name])))
+        assert json.loads((run / "x.haslam_intent.json").read_text()) == json.loads(
+            (b.dd / "out/x.haslam_intent.json").read_text())
+        return dict(tiers=dict(hard=0, limit=0, cost=cost[run.name]), complete=True, terms=[]), None
+    monkeypatch.setattr(b.pl, "_evaluate", evaluate)
+    monkeypatch.setattr(b.pl, "tombstones", lambda run, slug: dict(warnings=[]))
+    assert b.run("physics") == 0 and b.run("warnings") == 0
+    assert b.ok("physics", "warnings") == [True, True]
+    cost["s3"] = 0.5
+    assert b.run("physics") == 0 and Path(b.status["physics"]["best"]).name == "s3"
+    assert b.ok("physics", "warnings") == [True, False]             # was: warnings stayed PASS for s1
+    (b.dd / "drc_warnings.json").write_text("{}")
+    assert b.run("warnings") == 0
+    (b.dd / "drc_warnings.json").unlink()
+    assert b.ok("warnings") == [False]
+    assert b.run("layout") == 0                                      # a fourth passing seed: physics has not seen it
+    assert b.ok("layout", "physics") == [True, False]
+    b.design(intent=2)                                               # new limits: the seed is judged under them
+    b.run("build"), b.run("board"), b.run("preflight")
+    cost["s4"] = 4.0
+    assert b.run("layout", collect=True) == 0 and b.run("physics") == 0
+
+
+def test_a_status_without_recorded_inputs_is_stale(b):
+    b.route()
+    c = b.pl.Ctx(b.dd)
+    del c.status["layout"]["rests"]
+    c.save()
+    assert b.ok("layout") == [False] and c.lapsed("layout") == ["its inputs (not recorded)"]
+
+
+def test_board_matches_names_each_difference():
+    nl = dict(parts=[dict(ref="R1", value="330", footprint="R:0603", dnp=False, pins={"1": dict(net="+3V3"), "2": dict(net=None)}),
+                     dict(ref="C1", value="1u", footprint="C:0603", dnp=False, pins={"1": dict(net="GND")})])
+    good = dict(R1=dict(footprint="R:0603", value="330", dnp=False, pins={"1": {"+3V3"}, "2": {""}}),
+                C1=dict(footprint="C:0603", value="1u", dnp=False, pins={"1": {"GND"}, "MP": {""}}))
+    assert BM.differences(good, nl) == []
+    bad = dict(R1=dict(good["R1"], value="150", pins={"1": {"+5V"}, "2": {""}}), R9=good["R1"])
+    assert BM.differences(bad, nl) == [
+        "R9 is on the board but not in the design", "C1 is in the design but not on the board",
+        "R1: value '150' on the board, '330' in the design", "R1.1: net +5V on the board, +3V3 in the design"]
+
+
+def test_size_search_of_another_circuit_starts_again(tmp_path, monkeypatch, capsys):
+    ss = _load("size_search")
+    out, wd = tmp_path / "out", tmp_path / "size"
+    out.mkdir()
+    (out / "x.kicad_pro").write_text("{}")
+    (out / "report.md").write_text("courtyards 100 mm2 on 400 mm2")
+    (out / "board.json").write_text(json.dumps(dict(outline=[20, 20])))
+
+    def circuit(net, value="1k"):
+        (out / "netlist.json").write_text(json.dumps(dict(parts=[dict(ref="R1", value=value, footprint="R:0603",
+                                                                    pins={"1": dict(net=net)})])))
+    monkeypatch.setattr(ss, "attempt", lambda do, bj, w, ol, seed, t, env: dict(
+        outline=list(ol), seed=seed, ok=True, stage="gates", detail={}, **{"class": "pass"}))
+    circuit("A")
+    args = [str(out), str(out / "board.json"), str(wd), "--max-attempts", "1"]
+    ss.main(args), ss.main(args)
+    assert len(json.loads((wd / "state.json").read_text())["attempts"]) == 2
+    circuit("A", value="2k")                                          # a value changes nothing that needs room
+    ss.main(args)
+    n = len(json.loads((wd / "state.json").read_text())["attempts"])
+    assert n > 2
+    circuit("B")
+    ss.main(args)
+    assert len(json.loads((wd / "state.json").read_text())["attempts"]) == 1
+    assert "circuit changed since this search" in capsys.readouterr().out and len(list(wd.glob("state-*.json"))) == 1

@@ -173,6 +173,7 @@ def test_provisional_best_is_the_least_bad_seed(tmp_path):
     seed("s1", 1, 10.0)
     seed("s2", 0, 60.0)
     seed("s3", 0, 30.0)
+    pl.seed_changes = lambda c, run: []                      # all routed from the present design
     c = type("C", (), {"work": tmp_path, "status": {}, "provisional": True})()
     assert Path(pl._best(c)).name == "s3"
 

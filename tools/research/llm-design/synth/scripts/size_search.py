@@ -30,7 +30,8 @@ parts and holes to edges (board_spec.py) so it serves every outline.
    --outline W H (a required outline, board.json "outline_required"): only that outline is tried (and retried with
    the next seed after a local failure); the search never grows or shrinks it.
 4. WORKDIR/state.json records every attempt, so the search resumes where it stopped (calls can be short enough for a
-   runner's time limit). `best` is the smallest fit (`best_class` pass or local, `best_local` the local errors the
+   runner's time limit). It resumes only for the same inputs (design_inputs.size_inputs: nets, footprints, geometry,
+   rules); the search of another design is kept aside as state-<hash>.json and a new one starts. `best` is the smallest fit (`best_class` pass or local, `best_local` the local errors the
    layout stage must clear); `best_pass` the smallest outline that passed every gate.
 Exit 0 when a fitting outline exists.
 """
@@ -47,6 +48,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import design_inputs as DI  # noqa: E402
 
 
 def courtyard_area(design_out):
@@ -255,6 +258,8 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
         return {"outline": [W, H], "seed": seed, "ok": False, "class": "size", "stage": "preflight",
                 "detail": fails[:6]}
     run = d / f"s{seed}"
+    if run.exists():                      # an earlier search's board and reports must not be read as this one's
+        shutil.rmtree(run)
     lenv = dict(env, HASLAM_EVAL="0", **({"HASLAM_TIME": str(time_s)} if time_s else {}))
     with open(d / f"s{seed}.log", "w") as log:
         subprocess.run(["bash", str(HERE / "layout.sh"), str(board), str(run), str(seed)], stdout=log,
@@ -297,7 +302,15 @@ def main(argv=None):
     state_p = wd / "state.json"
     area = courtyard_area(a.design_out)
     W0, H0 = json.loads(Path(a.board_json).read_text())["outline"]
-    st = json.loads(state_p.read_text()) if state_p.exists() else {"area_mm2": area, "aspect": W0 / H0, "attempts": []}
+    inputs = DI.size_inputs(a.design_out, next(Path(a.design_out).glob("*.kicad_pro")).stem, a.board_json)
+    st = json.loads(state_p.read_text()) if state_p.exists() else None
+    if st is not None and st.get("inputs") != inputs:
+        old = wd / f"state-{DI.digest(st.get('inputs'))}.json"
+        print(f"size_search: {', '.join(DI.changed(st.get('inputs'), inputs))} changed since this search: starting a new "
+              f"one (the old one's record: {old.name})")
+        state_p.replace(old)
+        st = None
+    st = st or {"area_mm2": area, "aspect": W0 / H0, "inputs": inputs, "attempts": []}
     env = dict(os.environ)
     ol, seed, why = next_step(st["attempts"], st["aspect"], area, a)
     for _ in range(a.max_attempts):
