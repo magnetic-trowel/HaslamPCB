@@ -8,7 +8,7 @@ Keys: DeepPCB, InstaDeep, Cooper, Sebulba, Jumanji Connector, FanoutNet, MCTS ro
 2. DeepPCB (commercial RL) reported the top one-attempt PCBWorld-Bench scores (0.929 / 0.800) when published; since exceeded on D3-A/B by haslam's bridge (1.00 / 1.00 under both scorers, [pcbworld-d3-2611](../../research/routing/pcbworld-d3-2611.md)), PCBRouteAgent (0.949 / 1.00, [arXiv 2611.08175](https://arxiv.org/html/2611.08175v2)) and ProtoFlow's router (91 of 99, [post](https://www.protoflow.ai/blog/how-ai-pcb-autorouting-works)) [V]; Koppar and TraceMaker report full routing on other board sets. DeepPCB's scores are vendor-run, mostly 2-layer, excludes DDR, length matching, impedance, RF and complex BGA fanout.
 3. DATE'23 polygon-partition MCTS router: 10/10 real 2-layer boards (FreeRouting and DeepPCB 8/10); guarantees global ⇒ detailed feasibility by re-partitioning after each net.
 4. VLSI generative routers transfer poorly: GPCB 0.69% NRR on OmniRouting's real boards vs PcbRouter 56.2%.
-5. Highest transfer: learned control of classical routers (cost schedules 1.56–3× faster; −92% DRVs, VLSI).
+5. Highest expected transfer: learned control of classical routers (cost schedules 1.56–3× faster; −92% DRVs, VLSI). Our static version found little to learn ([below](#transferability-ranking)).
 
 ## DeepPCB (InstaDeep / BioNTech)
 
@@ -32,7 +32,7 @@ Li, Zhang, Xu, Liu; AAAI'23; WHUT/Huawei; [PDF](https://ojs.aaai.org/index.php/A
   5. Hierarchical rip-up (DFS top, MCTS per path); random order.
   Result: 10/10 real 2-layer boards vs 8/10 FreeRouting and DeepPCB; better WL, worse vias.
 - He & Bao 2020: max-reward UCT + DFS/DNN rollout on single-layer 30×30 grids; solves cases A*/Lee cannot; "not prone to net ordering" ([arXiv 2006.13607](https://arxiv.org/abs/2006.13607) [P]).
-- Port the DATE'23 router as a research engine: LLM as PUCT prior over neighbouring polygons (conditioned on net class and homotopy hints) and rip-up chooser; copy the re-partitioning invariant regardless of MCTS [I]. LLM-as-PUCT literature → [cross-domain routing](cross-domain-routing-transplants.md#game-search).
+- Port the DATE'23 router as a research engine: LLM as PUCT prior over neighbouring polygons (conditioned on net class and homotopy hints) and rip-up chooser; copy the re-partitioning invariant regardless of MCTS [I]. Not built. Our own MCTS over placement-and-routing steps did not work at 120 CPU-s, beam search did (completion 0.863 → 0.891; [tree search](../../research/joint/tree-search.md)) [C]. LLM-as-PUCT literature → [cross-domain routing](cross-domain-routing-transplants.md#game-search).
 
 ## Other learned PCB routing
 
@@ -56,7 +56,8 @@ Li, Zhang, Xu, Liu; AAAI'23; WHUT/Huawei; [PDF](https://ojs.aaai.org/index.php/A
 
 [I]
 1. High: learned control of a classical router (cost-weight schedules, net ordering, cost maps, search-region pruning, flow warm starts); the engine guarantees legality. Learn or LLM-propose + optimizer-refine net order and cost schedules for Freerouting/KRT/PathFinder from logged runs.
-2. Medium: congestion/thermal predictors as cost fields (TRouter, RUDY).
+   - Tested since on Freerouting [C]: no static cost factor moved opens by more than 2.4 % ([settings](../../research/routing/freerouting-settings-2611.md)); start rip-up cost 200, adopted above 1,000 pads only, gives ×0.950 [0.903, 0.989] ([rip-up cost](../../research/routing/fr-ripup-ab6-2611.md)). Order rules did not help: failed nets first 83 → 100–104 open, bus pin order 53 → 51 ([closing opens](../../research/routing/haslam-closing-open-connections.md#what-did-not-work)). Choosing the best knob per board is worth −2.1 % [−5.1, +0.7] ([dead ends](../../research/dead-ends-2611.md#6-llm-diagnosis-from-report-test-on-past-abs)). Schedules that change per pass, and learned orders, are untested here.
+2. Medium: congestion/thermal predictors as cost fields (TRouter, RUDY). On our boards RUDY ranks placements near chance and a learned failure model did not beat counting crossings (0.52–0.56 vs 0.629 of pairs; [dead ends](../../research/dead-ends-2611.md#4-learned-placement-level-failure-model)) [C].
 3. Low: generative "draw the route" models (gcell outputs, ISPD overflow metrics, need repair).
 
 ## Open questions
