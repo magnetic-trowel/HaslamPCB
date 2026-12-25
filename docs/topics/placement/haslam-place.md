@@ -18,6 +18,7 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 | Exact closed loop | Per-part polygon check; repair moves each offender to the nearest grid-free, exactly clean spot, with eviction, re-seed and lookahead escalation | `exact.py` | [exact legality](../../research/placement/haslam-exact-legality.md) |
 | Order pass | Puts protection parts back between connector and protected part within a physics bound | `exact.fix_order` | same |
 | Silk pass | Moves the smaller part of each silk conflict within +3% physics and +10% local HPWL | `exact.fix_silk` | same |
+| Silk text (by hand only) | `python -m haslam.place.silk_text IN OUT`: moves only footprint fields (designators) that lie on pads or other silk to a clear spot nearer their own part than any other; no part, copper or board text. Not in any flow: the benchmark refuses a moved field as a changed input | `place/silk_text.py` | off |
 | KiCad loop | kicad-cli DRC on the written board; findings become constraints; repair; rewrite; up to 6 rounds | `cli._kicad_loop`, `exact.kicad_feedback` | same |
 
 - Budget: finish in min(0.85·time − 10 s, 20 s + 3 s per movable part); annealer counts CPU seconds; CP-SAT wall seconds with `--workers` threads; split C median 11.7k moves/s ([split C sweep](../../../bench/results/2026-10-23-place-split-c-e171267.md)) [C].
