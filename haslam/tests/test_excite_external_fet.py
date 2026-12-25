@@ -367,6 +367,8 @@ def test_the_bus_question_comes_before_the_cables_when_it_matters_more():
 @pytest.mark.parametrize("cls, names, supply", [
     ("charger", ["VDD", "VBAT", "VSS"], {"VDD"}), ("controller", ["VBAT", "SW", "GND"], {"VBAT"}), ("controller", ["VIN", "VCC (LDO out)"], {"VIN"}),
     ("controller", ["VCC", "SW", "GND"], {"VCC"}), ("gate_driver", ["IN", "VDD"], {"VDD"}), ("gate_driver", ["VCCI", "VDDA", "VDDB"], {"VDDA", "VDDB"}),
+    ("gate_driver", ["GVDD", "IN", "BST"], {"GVDD"}), ("controller", ["SW", "IN (>= 1 uF ceramic to AGND)"], {"IN (>= 1 uF ceramic to AGND)"}),
+    ("controller", ["GND", "exposed pad = VIN (not ground)"], {"exposed pad = VIN (not ground)"}),
     ("gate_driver", ["VCC1", "VCC2"], {"VCC2"}), ("gate_driver", ["VCC", "VDD"], {"VCC"})])
 def test_a_parts_input_range_belongs_to_its_input_pin_only(cls, names, supply):
     assert {n for n in names if PA.supply_pin(n, names, cls)} == supply
@@ -379,3 +381,12 @@ def test_neither_a_chargers_battery_nor_a_converters_own_supply_bounds_the_bus()
     ctrl = dict(r=dict(ref="U5", kind="ic", value="LM5122MH", lib_id=""))
     assert board.record("LM5122MH ", ("controller",))
     assert _assumed(pads={"U5.9": ("VIN", "VCC")}, more=ctrl)[0].hi == 30.0
+
+
+@pytest.mark.parametrize("mpn, pads, want", [
+    ("IR2104STRPBF", {"U5.1": "VDD", "U5.2": "IN"}, (10.0, 20.0)), ("TPS54331DR", {"U5.2": "VCC"}, (3.5, 28.0)), ("MCP1825S-1202E/DB", {"U5.1": "VDD"}, (3.3, 6.0)),
+    ("LM2104DR", {"U5.1": ""}, (9.0, 18.0)), ("MIC2876-AYMT-TR", {"U5.3": ""}, (3.3, 5.5)), ("AOZ1284PI", {"U5.9": ""}, (3.3, 36.0)),
+    ("TPS54620RGYR", {"U5.4": "PVIN"}, (3.3, 17.0)), ("TPS54620RGYR", {"U5.6": "VIN"}, (4.5, 17.0)), ("TPS54620RGYR", {"U5.4": "PVIN", "U5.6": "VIN"}, (4.5, 17.0))])
+def test_a_supply_pin_is_found_whatever_the_board_calls_it(mpn, pads, want):
+    V, _ = _assumed(high="CSD18540Q5B", low="CSD18540Q5B", pads={t: ("VIN", n) for t, n in pads.items()}, more=dict(r=dict(ref="U5", kind="ic", value=mpn, lib_id="")))
+    assert (V.lo, V.hi) == want

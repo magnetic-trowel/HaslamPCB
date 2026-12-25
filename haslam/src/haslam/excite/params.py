@@ -289,7 +289,7 @@ def _edges(bd, brief, st, main, ctrl_text, amps):
         "" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
 
 
-SUPPLIED = re.compile(r"^([AP]?V(IN|CC|DD|BAT|M)|V?IN\d?$|VI$|SUPPLY|INPUT|V\+)", re.I)
+SUPPLIED = re.compile(r"^([APG]?V(IN|CC|DD|BAT|M)|V?IN\d?( ?\(|$)|VI$|SUPPLY|INPUT|V\+)", re.I)
 VIN_PIN = re.compile(r"^([AP]?VIN|V?IN\d?\b|VI$|SUPPLY|INPUT|V\+)", re.I)
 
 
@@ -297,9 +297,10 @@ def supply_pin(name, names, cls):
     """Whether the pin called `name` takes the voltage whose range the record gives (vin_V; a gate driver's supply_V). names: all the
     part's pins. A charger's VBAT is its output. Where a converter has an input pin, its VCC or VDD is its own regulator's output or a bias.
     A gate driver's IN is a signal; of two supplies the range is the output side's (VCC2, VDDA), and VCC's beside a logic VDD."""
+    name, *names = (re.sub(r"^exposed pad *= *", "", n, flags=re.I) for n in (name, *names))
     if not SUPPLIED.match(name):
         return False
-    low = re.match(r"^[AP]?V(CC|DD)", name, re.I)
+    low = re.match(r"^[APG]?V(CC|DD)", name, re.I)
     if cls == "gate_driver":
         side = re.compile(r"^V(CC|DD)(A|B|2)$", re.I)
         if not low or re.match(r"^V(CC|DD)(I|1)$", name, re.I):
@@ -325,13 +326,16 @@ def _bus_range(v, lo, hi, net, brief, bd, rated):
         if (parts.get(ref) or {}).get("kind") not in ("ic", "module"):
             continue
         for kinds, key in ((("controller", "charger", "regulator", "load_switch", "reference"), "vin_V"), (("gate_driver",), "supply_V")):
-            rec = part_records.record(_text(parts[ref]), kinds, lambda r: {k: r["params"].get(key, {}).get(k) for k in ("min", "max")})     # noqa: B023
-            fn, pins = getattr(bd, "pin_fn", None) or {}, ((rec or {}).get("package") or {}).get("pins") or {}
-            name = (fn.get(t) or pins.get(number) or "").strip()
-            p = rec and rec["params"].get(key)
-            names = [str(x).strip() for x in [*pins.values(), *(v for k, v in fn.items() if k.rsplit(".", 1)[0] == ref)] if x]
-            if not p or not supply_pin(name, names, rec["class"]):
+            rec = part_records.record(_text(parts[ref]), kinds, lambda r: [r["params"].get(q, {}).get(k) for q in (key, "pvin_V") for k in ("min", "max")])     # noqa: B023
+            # one name per pad, the board's where it has one: two names of one pin (VCC, VDD) are no two supplies
+            names = {**(((rec or {}).get("package") or {}).get("pins") or {}),
+                     **{k.rsplit(".", 1)[1]: v for k, v in (getattr(bd, "pin_fn", None) or {}).items() if v and k.rsplit(".", 1)[0] == ref}}
+            names = {k: str(v).strip() for k, v in names.items()}
+            name = names.get(number, "")
+            if not rec or key not in rec["params"] or not supply_pin(name, names.values(), rec["class"]):
                 continue
+            # the switches' own input can have a range of its own beside the controller's
+            p = rec["params"].get("pvin_V" if re.match(r"^PVIN", name, re.I) else key) or rec["params"][key]
             a, b = max(lo, p.get("min", lo)), min(hi, p.get("max", hi))
             if a <= b and (a, b) != (lo, hi):
                 lo, hi = a, b
