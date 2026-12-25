@@ -33,7 +33,8 @@ bench/scripts/setup.sh --all     # installs KiCad 10, the router and the Python 
 ./quickstart.sh                  # lays out a small USB LED board
 ```
 
-Then open `haslam-work/quickstart/routed/usb-led.kicad_pcb` in KiCad.
+On a 4-core cloud machine that already had KiCad, the setup took about 4 minutes and the board 6. Then open
+`haslam-work/quickstart/routed/usb-led.kicad_pcb` in KiCad.
 
 ### Design your own board with Claude Code
 
