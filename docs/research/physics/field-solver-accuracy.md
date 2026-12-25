@@ -166,7 +166,7 @@ A longer diagonal therefore used to beat a shorter straight track by up to 40%.
 
 **What remains.** The current is uniform across a thin track: 3–7% high in L at 10 MHz and about 10% low in R there (the edges' crowding), the same at every angle. The capacitance of a thin track keeps the raster's width in its image terms (−15 to −20%), and steps by about 10–20% at 3 cells. `haslam.em.strips` (`HASLAM_CELL_QUOTE=strips`) still uses the staircase.
 
-**Cost.** `haslam.excite.evaluate` on three boards: CPU +5%, +7% and +22%, peak memory +6%, +8% and +21%.
+**Cost.** `haslam.excite.evaluate` on three boards: CPU +5%, +7% and +22%, peak memory +6%, +8% and +21%. With `--scope losses` on ten more runs of five boards on a loaded machine: CPU +24% median, +40% at most.
 
 Tests: `haslam/tests/test_em_invariance.py`.
 
