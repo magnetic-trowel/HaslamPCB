@@ -202,7 +202,8 @@ def build():
   basic/extended, date) and the build writes the `JLC` field and checks stock (`bom.stock`).
 - Part cards may carry haslam facts for every part made from them, `haslam=dict(I_A=[lo, hi], I_sustained_A=typ,
   core_I_A=..., core_f_Hz=..., core: False, why=...)`; keys pass through as written (haslam's loader judges them).
-  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's 10 mA class-prior core
+  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's class-prior core: 10 mA for most ICs,
+  50 mA for an MCU or a module, more for an FPGA or a memory (`haslam.excite.sources.DYNAMIC`, `MODULE_I`)
   (`haslam_intent.supply_prior` names it; converter controllers with a `d.haslam.cell` are exempt). Only in a
   design that states haslam facts (a `d.haslam` declaration or a card's `haslam=`): one with placement relations
   only is not taken through haslam's physics.
@@ -290,11 +291,12 @@ marked `source: auto`.
 `synth/scripts/sch_to_board.py` builds the unplaced board from; `d.place.fixed(ref, x, y, rotation=, side=,
 source=)` places the parts the mechanics fix. The build writes `out/board.json` (`haslamsynth.boardgeom`), and
 `sch_to_board.py OUT_DIR` reads it by default. KiCad's frame: mm, origin at the outline's top-left, y down.
-It is written when the design uses the layout geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or
-`d.place.fixed`, has a hand board.json, or with `d.board(..., board_json=True)`: designs written before gave
-`d.board` coordinates from the lower-left corner, y up, and descriptive keep-outs, which board.json would mirror
-(`board_json=False` stops it). A board with only an outline and holes gets none and a `board.no_board_json` info
-saying so (set `board_json=True` once its holes are in KiCad's frame). Holes other than 3.2 mm and keep-outs
+It is written when the board has an outline and nothing else at a position, when the design uses the layout
+geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or `d.place.fixed`, has a hand board.json, or with
+`d.board(..., board_json=True)`: designs written before gave `d.board` coordinates from the lower-left corner, y up,
+and descriptive keep-outs, which board.json would mirror (`board_json=False` stops it). A board with an outline and
+only holes or keep-outs gets none and a `board.no_board_json` info saying so (set `board_json=True` once they are in
+KiCad's frame). Holes other than 3.2 mm and keep-outs
 without a numeric `rect` and a layer list are left out with a `board.geometry` warning (sch_to_board drills M3
 only). **Declare the ground pour**: sch_to_board pours only the `zones` given, so a board without one gets GND as
 tracks; with a converter cell or a power switch node that is a `layout.no_ground_pour` error (dcdc-50v-buck reached
@@ -466,7 +468,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
-| `board.no_board_json` | info | a board with only an outline and holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
+| `board.no_board_json` | info | a board with an outline and only holes, keep-outs or fixed mounting holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
 | `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |
 | `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |
@@ -478,7 +480,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `layout.density`, `layout.fab_minimums` | warn/info/error | courtyard area vs board area (warn above 40 % on 2 layers; a courtyard over 2.5x the body and reaching over 3 mm past it, an antenna keep-out, counts as the body: F.Fab and pads + 0.25 mm, named in the finding); board min track/clearance from the finest pitch when `BoardSpec` leaves them unset (0.127/0.15 mm at <= 0.65 mm pitch); a library footprint with holes below the minimum drill, naming a same-library variant that passes: an error below the design's `min_drill_mm`, a warning below the default when it names none (0.3 mm on 1-2 layers, 0.2 mm on 4+, JLCPCB's standard processes; KiCad's `_ThermalVias` variants have 0.2 mm) |
 | `layout.region_crosses_slot` | warning | a compass `region()` (haslam: the board's third on that side) that contains part of a slot: use `area:NAME` |
 | `place.unknown_requirement` | error | a relation's `req=` that is no `d.require` id |
-| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a 10 mA class-prior core |
+| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a class-prior core (10 mA for most ICs, 50 mA for an MCU or a module) |
 | `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
 | `haslam_intent.fsw_prior` | warning | a commutation cell with no `f_sw_Hz` on the cell, its controller's facts or haslam's part table: haslam takes a 1 MHz prior |
 | `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
