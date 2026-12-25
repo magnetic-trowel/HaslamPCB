@@ -20,7 +20,7 @@ alone and the placer alone. Reports list `joint-fixed` first.
 git clone https://github.com/magnetic-trowel/HaslamPCB
 cd HaslamPCB
 bench/scripts/setup.sh          # KiCad 10 + symbol/footprint libraries, the Freerouting fork (pinned), bench/.venv
-                                # --all: also haslam/.venv and the synth venv (README.md Part 1)
+                                # --all: also haslam/.venv and the synth venv (docs/agents/design-a-board.md)
                                 # --dry-run: print the installs, write env.sh only (bench/tests/test_setup.py)
 source bench/.venv/bin/activate
 haslambench doctor              # ok/WARN/FAIL per tool; WARN on an untested KiCad version or missing libraries

@@ -69,7 +69,7 @@ Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=
 ## What `haslamsynth build` checks, in order
 
 This is stage 3 of the board pipeline; the whole pipeline (board, pre-flight, size, layout, physics, review, fab),
-run by `scripts/pipeline.py`, is the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
+run by `scripts/pipeline.py`, is the stage table in [design-a-board](../../../../docs/agents/design-a-board.md#stages).
 
 1. **Brief → requirements.** `require`, `assume`, `question(blocking=...)`, `hazard(...)` records
    live in `design.py`. An unanswered blocking question marks the build "not ready for fabrication".
