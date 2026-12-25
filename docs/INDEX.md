@@ -38,7 +38,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Recognizing circuit blocks and net roles | [pipeline](topics/llm/design-understanding-pipeline.md#pipeline), [net roles](topics/llm/net-role-classification.md#layered-classifier) |
 | Encoding rules for one interface or converter | `topics/rules/interfaces/<iface>.md`, `topics/rules/power/<topology>.md`; start at [hot loops](topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies) |
 | Writing a checker | [SI/EMI](topics/rules/checkers-si-emi.md#custom-checker-specifications), [power](topics/rules/checkers-power.md#checker-design-rules), [critic stack](topics/verification/critic-stack.md#critic-tiers) |
-| Evaluating results | [evaluation stack](topics/verification/evaluation-stack.md#tiers), [benchmarks](topics/verification/benchmarks.md#benchmark-conclusions), [benchmark plan](topics/verification/benchmark-plan.md#benchmark-tracks) |
+| Evaluating results | [smallest physics difference the evaluator resolves](topics/verification/evaluator-resolution.md#rules-of-thumb), [evaluation stack](topics/verification/evaluation-stack.md#tiers), [benchmarks](topics/verification/benchmarks.md#benchmark-conclusions), [benchmark plan](topics/verification/benchmark-plan.md#benchmark-tracks) |
 | Changing haslam and measuring the change | [agents/improve-haslam](agents/improve-haslam.md) |
 | Running the benchmark harness | [bench/README](../bench/README.md), [harness](topics/verification/harness.md#pipeline-stages), [haslamq queue](../tools/haslamq/README.md), [haslamres results](../tools/haslamres/README.md) |
 | Laying out one board with every flow (code pinned behind main) | [maxeffort](../tools/maxeffort/README.md) |

@@ -1,6 +1,6 @@
 # Experiment tiers
 
-Scope: the four experiment tiers, their board suites and per-board CPU limit, the control (current main), the rules. Not here: how the suites are built -> [suites README](../../../bench/suites/README.md#how-the-suites-were-built); the guard's estimate -> [haslamres](../../../tools/haslamres/README.md#tiers).
+Scope: the four experiment tiers, their board suites and per-board CPU limit, the control (current main), the rules. Not here: the smallest physics difference a run can read -> [evaluator resolution](evaluator-resolution.md); how the suites are built -> [suites README](../../../bench/suites/README.md#how-the-suites-were-built); the guard's estimate -> [haslamres](../../../tools/haslamres/README.md#tiers).
 Keys: tier overrides, total CPU-hour limit, experiment size, allow-off-main, control is main, unpriced board, experiment tiers, tier, puzzles, sprint, ladder, canary, sprint-frontier, sprint-quality, tier guard, --tier, stored control, control-w48, control-w47, weekly tag, baseline tag, undecided, near-miss closure, signal per CPU-hour
 
 ## Why tiers
@@ -45,7 +45,8 @@ Mechanism suites: an experiment on one mechanism (BGA escape, differential pairs
 3. No total CPU-hour limit: the session sizes the experiment from the printed estimate, large enough to get a result without bogging down the shared host. `--cpu-cap H` sets the session's own budget for the cost watchdog; without it there is no cap.
 4. Verdicts: worked, did not work, or **undecided** ([status legend](../../research/README.md#status-legend)), from outcomes only: completion, DRC errors, physics. Several arms or metrics: keep the non-dominated set (no other arm is at least as good on every metric and better on one) instead of pass/fail gates; a limit counts by how far it is exceeded. Counts of what a mechanism did are diagnostics, not guards. Report near-miss closure (boards within 5 open connections of clean) and big-board open connections separately, paired per board and seed.
 5. A trimmed or waiting experiment still gets a verdict from its kept boards.
-6. State lives in the experiment's folder. No session-to-session messages; `haslamq note` only when a job's owner must act.
+6. Before a claim about physics, compare the difference with the evaluator's own noise per quantity ([evaluator resolution](evaluator-resolution.md#rules-of-thumb)); a pair does not cancel it.
+7. State lives in the experiment's folder. No session-to-session messages; `haslamq note` only when a job's owner must act.
 
 ## Commands
 

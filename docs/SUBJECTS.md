@@ -1031,7 +1031,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - commit: [physics/physics-core-v2-api#1-rules-the-api-enforces](topics/physics/physics-core-v2-api.md#1-rules-the-api-enforces)
 - commit group: [kicad/ipc-api-10-vs-11#10x-backend-recipe](topics/kicad/ipc-api-10-vs-11.md#10x-backend-recipe)
 - CommitResult: [architecture/physics-engine-design-details#api-signatures](topics/architecture/physics-engine-design-details.md#api-signatures)
-- common bias: [physics/lens-in#1-principles](topics/physics/lens-in.md#1-principles)
+- common bias: [physics/lens-in#1-principles](topics/physics/lens-in.md#1-principles); [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - common centroid: [rules/analog-mixed-signal](topics/rules/analog-mixed-signal.md); [ideas/physics-first/lens-sy#d-mirror-symmetry-and-balance](ideas/physics-first/lens-sy.md#d-mirror-symmetry-and-balance)
 - common factors: [physics/validation-program#2-the-first-board-val-1-in27](topics/physics/validation-program.md#2-the-first-board-val-1-in27)
 - common mode: [rules/diff-pairs#diff-pair-design-rules](topics/rules/diff-pairs.md#diff-pair-design-rules); [rules/emc-placement](topics/rules/emc-placement.md); [digests/rules-hs-emi-interfaces#stackup-and-differential-pairs](digests/rules-hs-emi-interfaces.md#stackup-and-differential-pairs)
@@ -1180,7 +1180,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - COPPER-BAL: [physics/physics-critics-catalog#e-thermal-high-voltage-manufacturing-physics](topics/physics/physics-critics-catalog.md#e-thermal-high-voltage-manufacturing-physics)
 - copper-only Q alarm: [ideas/physics-first/lens-th#a-where-every-joule-goes](ideas/physics-first/lens-th.md#a-where-every-joule-goes)
 - copper_from: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
-- copper_opt: [STATE#switches-power_copper](STATE.md#switches-power_copper); [physics/copper-shape-synthesis](topics/physics/copper-shape-synthesis.md); [code route/copper_opt.py](../haslam/src/haslam/route/copper_opt.py) Bounded copper search in the post-route power pass (power_copper.optimization
+- copper_opt: [STATE#switches-power_copper](STATE.md#switches-power_copper); [physics/copper-shape-synthesis](topics/physics/copper-shape-synthesis.md); [verification/evaluator-resolution#method](topics/verification/evaluator-resolution.md#method); [code route/copper_opt.py](../haslam/src/haslam/route/copper_opt.py) Bounded copper search in the post-route power pass (power_copper.optimization
 - COPPER_PARTS: [routing/finish-stage#where-the-code-differs-from-the-design](topics/routing/finish-stage.md#where-the-code-differs-from-the-design)
 - copper_scale: [research/dead-ends-2611b#4-re-splitting-a-sources-pin-currents-with-the-copper-in-its-path-cm-scale](research/dead-ends-2611b.md#4-re-splitting-a-sources-pin-currents-with-the-copper-in-its-path-cm-scale) (2026-11)
 - copper_sheet: [physics/solver-ladder#rungs-in-code-at-head-2026-12-03](topics/physics/solver-ladder.md#rungs-in-code-at-head-2026-12-03); [physics/README#in-code-at-head-2026-12-25](topics/physics/README.md#in-code-at-head-2026-12-25); [code physics/copper_sheet.py](../haslam/src/haslam/physics/copper_sheet.py) Resistive sheet FEM for the routed width gate
@@ -1998,6 +1998,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - evaluator c3e877f84ac4: [physics/functional-evaluation](topics/physics/functional-evaluation.md)
 - evaluator contract: [physics/solver-ladder#1-one-evaluator-contract](topics/physics/solver-ladder.md#1-one-evaluator-contract); [ideas/physics-first/simulation#a-evaluator-contract-and-infrastructure](ideas/physics-first/simulation.md#a-evaluator-contract-and-infrastructure)
 - evaluator memory: [research/physics/cell-window-memory](research/physics/cell-window-memory.md) (2026-12)
+- evaluator resolution: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
+- evaluator_noise.py: [verification/evaluator-resolution#rules-of-thumb](topics/verification/evaluator-resolution.md#rules-of-thumb)
 - evict_push: [research/placement/haslam-exact-legality#results](research/placement/haslam-exact-legality.md#results) (worked, 2026-10)
 - evidence: [llm/net-role-classification#layered-classifier](topics/llm/net-role-classification.md#layered-classifier); [code circuit/evidence.py](../haslam/src/haslam/circuit/evidence.py) The evidence model: every role and structure is a sum of cited facts
 - evidence model: [research/placement/haslam-comprehension-brief#idea-and-how-it-works](research/placement/haslam-comprehension-brief.md#idea-and-how-it-works) (worked, 2026-10)
@@ -3017,6 +3019,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - improvement_threshold: [routing/freerouting#interfaces](topics/routing/freerouting.md#interfaces)
 - impulse voltage: [rules/isolation-creepage#safety-spacing-rules](topics/rules/isolation-creepage.md#safety-spacing-rules)
 - IN: [research/physics/first-principles-lenses#idea-and-how-it-works](research/physics/first-principles-lenses.md#idea-and-how-it-works) (partial, 2026-12); [licensing/reuse-matrix#kicad-and-its-interfaces](topics/licensing/reuse-matrix.md#kicad-and-its-interfaces); [ideas/physics-first/README#start-here-30-ideas-in-build-order](ideas/physics-first/README.md#start-here-30-ideas-in-build-order)
+- IN14: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
+- IN17: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - IN1–IN37: [ideas/physics-first/lens-in](ideas/physics-first/lens-in.md)
 - IN27: [research/physics/validation-program#code](research/physics/validation-program.md#code) (untested idea, 2026-12); [physics/validation-program#2-the-first-board-val-1-in27](topics/physics/validation-program.md#2-the-first-board-val-1-in27)
 - IN28: [research/physics/validation-program#code](research/physics/validation-program.md#code) (untested idea, 2026-12)
@@ -3331,6 +3335,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Kelvin taps from equipotentials: [physics/cross-workstream-synthesis#3-synergies-combinations-worth-more-than-their-parts](topics/physics/cross-workstream-synthesis.md#3-synergies-combinations-worth-more-than-their-parts)
 - Kelvin's law: [physics/cross-domain-lessons#l2-murray-kelvin-branched-transport--widths-and-topology-of-power-trees](topics/physics/cross-domain-lessons.md#l2-murray-kelvin-branched-transport--widths-and-topology-of-power-trees)
 - kelvin_tap: [physics/physics-graph#operators](topics/physics/physics-graph.md#operators)
+- kept: [verification/evaluator-resolution#method](topics/verification/evaluator-resolution.md#method)
 - kept-board last mile: [architecture/joint-loop](topics/architecture/joint-loop.md)
 - kernels: [research/physics/physics-ir-and-core#deductions-for-haslam](research/physics/physics-ir-and-core.md#deductions-for-haslam) (not finished, 2026-12); [research/physics/quick-physics-design#4-prototype-strip-and-tile-peec-on-the-buck-fixture-c](research/physics/quick-physics-design.md#4-prototype-strip-and-tile-peec-on-the-buck-fixture-c) (2026-12); [research/physics/domain-models#deductions-for-haslam](research/physics/domain-models.md#deductions-for-haslam) (partial, 2026-12); [research/physics/first-principles-lenses#verdict](research/physics/first-principles-lenses.md#verdict) (partial, 2026-12); [code em/kernels.py](../haslam/src/haslam/em/kernels.py) Partial inductances of the raster's conductors, in SI units (m, H). - `bar_mutual`: exact mutual partial ...; [code physics/kernels.py](../haslam/src/haslam/physics/kernels.py) Closed-form physics kernels for the placement terms (docs/topics/physics/place-terms.md). Units throughout: ...
 - kernels K1–K8: [research/physics/physics-ir-and-core](research/physics/physics-ir-and-core.md) (not finished, 2026-12)
@@ -3959,6 +3964,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - minor: [verification/review-checklist#checklist-facts](topics/verification/review-checklist.md#checklist-facts)
 - minplus_w: [research/joint/jc-extensions#min-plus-best-response-maps-t1](research/joint/jc-extensions.md#min-plus-best-response-maps-t1) (did not work, 2026-10)
 - MIPI: [rules/interfaces/mipi#qualcomm-d-phy-length-vs-rate-and-cable-loss](topics/rules/interfaces/mipi.md#qualcomm-d-phy-length-vs-rate-and-cable-loss); [ideas/inventory-rules-hs-emi#interface-packs](ideas/inventory-rules-hs-emi.md#interface-packs)
+- mirror: [verification/evaluator-resolution#fast-evaluator-and-rail-loss](topics/verification/evaluator-resolution.md#fast-evaluator-and-rail-loss)
 - mirror before rotation: [kicad/transform-math-pitfalls#mirror-before-rotation](topics/kicad/transform-math-pitfalls.md#mirror-before-rotation)
 - mirror decomposition: [physics/lens-sy#1-principles](topics/physics/lens-sy.md#1-principles)
 - mirror window: [physics/lens-ls#3-derivation-b-the-plane-as-a-spatial-filter](topics/physics/lens-ls.md#3-derivation-b-the-plane-as-a-spatial-filter)
@@ -4264,6 +4270,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - node–loop crossover r*: [ideas/physics-first/lens-sy](ideas/physics-first/lens-sy.md)
 - node–loop duality: [ideas/physics-first/language#a-atoms-and-grammar](ideas/physics-first/language.md#a-atoms-and-grammar)
 - .noise: [physics/schematic-to-physics#susceptibility-from-one-adjoint-solve](topics/physics/schematic-to-physics.md#susceptibility-from-one-adjoint-solve); [ideas/physics-first/lens-th#b-every-loss-is-a-noise-source](ideas/physics-first/lens-th.md#b-every-loss-is-a-noise-source); [ideas/physics-first/reasoning#a-characterizing-the-schematic](ideas/physics-first/reasoning.md#a-characterizing-the-schematic)
+- noise floor: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - noise matrix: [ideas/physics-first/critics#b-return-path-reference-and-emi-critics](ideas/physics-first/critics.md#b-return-path-reference-and-emi-critics)
 - noise potential: [physics/physics-in-the-loop-optimization#placement-with-physics-fields](topics/physics/physics-in-the-loop-optimization.md#placement-with-physics-fields); [ideas/physics-first/optimization#b-physics-terms-for-placement-evaluated-while-parts-move](ideas/physics-first/optimization.md#b-physics-terms-for-placement-evaluated-while-parts-move)
 - noise temperature: [physics/lens-th#1-principles](topics/physics/lens-th.md#1-principles); [ideas/physics-first/lens-th#b-every-loss-is-a-noise-source](ideas/physics-first/lens-th.md#b-every-loss-is-a-noise-source)
@@ -4311,6 +4318,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Numberlink: [placement/joint-pnr-experiments](topics/placement/joint-pnr-experiments.md); [research/joint/anneal-and-repair#cpsat-idea-36-spr-numberlink-sat-as-the-repair-window-solver](research/joint/anneal-and-repair.md#cpsat-idea-36-spr-numberlink-sat-as-the-repair-window-solver) (worked, 2026-10); [routing/cross-domain-routing-transplants#puzzles-and-sat](topics/routing/cross-domain-routing-transplants.md#puzzles-and-sat)
 - Numberlink SAT: [ideas/original/joint-pnr#g-other-domains-mapped](ideas/original/joint-pnr.md#g-other-domains-mapped)
 - numeric net rebinding: [kicad/file-format-and-version-hazards](topics/kicad/file-format-and-version-hazards.md)
+- numerical noise: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - NVIDIA US 2025/0315590: [landscape/patents-watchlist#search-scope-and-headline-findings](topics/landscape/patents-watchlist.md#search-scope-and-headline-findings)
 - NVlabs: [verification/benchmarks#other-benchmarks-and-datasets](topics/verification/benchmarks.md#other-benchmarks-and-datasets)
 - NVM: [routing/layer-assignment-and-vias#methods-and-tool-settings](topics/routing/layer-assignment-and-vias.md#methods-and-tool-settings)
@@ -4573,6 +4581,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - pair_swap: [research/placement/pair-swaps-margin-2611#results-pair-swap-ab-2026-11-13](research/placement/pair-swaps-margin-2611.md#results-pair-swap-ab-2026-11-13) (2026-11)
 - pair_uncoupled: [research/routing/haslam-diff-pair-report#hazards](research/routing/haslam-diff-pair-report.md#hazards) (2026-11)
 - paired comparison: [physics/functional-evaluation#2-principles](topics/physics/functional-evaluation.md#2-principles)
+- paired noise: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - pairing: [physics/comprehension#33-capacitor-allocation-and-pin-pairing](topics/physics/comprehension.md#33-capacitor-allocation-and-pin-pairing)
 - pairs: [STATE#switches-taut](STATE.md#switches-taut); [research/routing/haslam-diff-pair-report#what-a-pair-is-and-when-it-matters](research/routing/haslam-diff-pair-report.md#what-a-pair-is-and-when-it-matters) (2026-11); [research/unbuilt-2612#major-areas-most-important-first](research/unbuilt-2612.md#major-areas-most-important-first) (2026-12); [research/routing/bus-yardstick-2611#columns](research/routing/bus-yardstick-2611.md#columns) (2026-11); [code route/pairs.py](../haslam/src/haslam/route/pairs.py) Differential pairs: which nets are one, whether one matters, and a hazard when it was not routed as one
 - pairs first: [research/dead-ends-2611c#4-differential-pairs-first-build-pairs-first-post-re-lay-post-re-lay-with-rip-up-diffpair-ab3](research/dead-ends-2611c.md#4-differential-pairs-first-build-pairs-first-post-re-lay-post-re-lay-with-rip-up-diffpair-ab3) (2026-11)
@@ -5401,6 +5410,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - rail copper demand: [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant)
 - rail group: [routing/critical-net-routing#what-is-routed](topics/routing/critical-net-routing.md#what-is-routed)
 - rail groups: [research/placement/haslam-comprehension-brief#idea-and-how-it-works](research/placement/haslam-comprehension-brief.md#idea-and-how-it-works) (worked, 2026-10)
+- rail loss 0 mW: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - rail stiffness I/V: [ideas/physics-first/power-distribution](ideas/physics-first/power-distribution.md)
 - rail voltage: [research/placement/haslam-comprehension-brief](research/placement/haslam-comprehension-brief.md) (worked, 2026-10)
 - rail_clear: [research/dead-ends-2612-placer#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear](research/dead-ends-2612-placer.md#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear)
@@ -5435,6 +5445,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - rankscore: [research/unbuilt-2612#built-but-off](research/unbuilt-2612.md#built-but-off) (2026-12); [physics/functional-evaluation#1-the-current-evaluator-m](topics/physics/functional-evaluation.md#1-the-current-evaluator-m); [physics/physics-critics#7-package-critic-haslamphysicsreturn_path](topics/physics/physics-critics.md#7-package-critic-haslamphysicsreturn_path); [code excite/rankscore.py](../haslam/src/haslam/excite/rankscore.py) A physics score for ranking layouts of one board that KiCad ranks equal (tools/haslamres/restart.py ...
 - rankstage: [architecture/power-stage-synthesis#8-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#8-pst5-physics-in-the-delivered-board-key); [code stage/rankstage.py](../haslam/src/haslam/stage/rankstage.py) Physics score of a routed board's converter stages (PST5, docs/topics/architecture/power-stage-synthesis.md). ...
 - raster artefacts: [research/physics/quick-physics-design](research/physics/quick-physics-design.md) (2026-12)
+- raster origin: [verification/evaluator-resolution#field-evaluator](topics/verification/evaluator-resolution.md#field-evaluator)
 - raster shift: [physics/physics-set-coverage#4-mesh-accuracy-and-ab-comparisons](topics/physics/physics-set-coverage.md#4-mesh-accuracy-and-ab-comparisons)
 - rate_victims: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - RATES: [research/counted-budgets-2611#sources](research/counted-budgets-2611.md#sources) (2026-12)
@@ -5800,6 +5811,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - RotatePoint: [research/placement/haslam-board-model#idea-and-how-it-works](research/placement/haslam-board-model.md#idea-and-how-it-works) (worked, 2026-10); [kicad/transform-math-pitfalls#rotation-pads-and-text-angle-spelling-rounding](topics/kicad/transform-math-pitfalls.md#rotation-pads-and-text-angle-spelling-rounding)
 - rotation encoding: [solvers/cp-sat-milp-smt](topics/solvers/cp-sat-milp-smt.md)
 - rotation errors: [llm/spatial-reasoning-limits](topics/llm/spatial-reasoning-limits.md)
+- rotation invariance: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - rotation math: [ux/field-failure-modes](topics/ux/field-failure-modes.md)
 - rotation matrix: [kicad/transform-math-pitfalls](topics/kicad/transform-math-pitfalls.md)
 - round-trip constraint extraction: [data/training-recipes#synthetic-generators-in-order-of-value-i](topics/data/training-recipes.md#synthetic-generators-in-order-of-value-i)
@@ -6334,6 +6346,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - SMAC: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence)
 - small ball grid: [research/placement/escape-keepouts](research/placement/escape-keepouts.md) (did not work, 2026-11)
 - smallest cap closest: [rules/myths-and-contested#contested-rules-requiring-an-explicit-selector](topics/rules/myths-and-contested.md#contested-rules-requiring-an-explicit-selector)
+- smallest difference: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - SMC: [landscape/deeppcb#mechanism-patents](topics/landscape/deeppcb.md#mechanism-patents)
 - SMC look-ahead: [landscape/patents-watchlist#granted-and-pending-us-patents](topics/landscape/patents-watchlist.md#granted-and-pending-us-patents)
 - SMD via factor: [research/routing/freerouting-settings-2611](research/routing/freerouting-settings-2611.md) (undecided, 2026-11)
@@ -6447,6 +6460,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - split ground: [rules/analog-mixed-signal#ott-on-split-grounds-and-lsb-budget](topics/rules/analog-mixed-signal.md#ott-on-split-grounds-and-lsb-budget); [rules/myths-and-contested#myths-and-context-dependent-rules](topics/rules/myths-and-contested.md#myths-and-context-dependent-rules); [physics/rule-genealogy-power-analog-thermal](topics/physics/rule-genealogy-power-analog-thermal.md)
 - split plane: [physics/fields-si-emi#2-discontinuities-as-extra-return-impedance](topics/physics/fields-si-emi.md#2-discontinuities-as-extra-return-impedance); [physics/fields-emi-budget](topics/physics/fields-emi-budget.md)
 - split termination: [rules/interfaces/can-rs485#can-rules](topics/rules/interfaces/can-rs485.md#can-rules)
+- split tracks: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - split-conformal: [physics/solver-ladder#3-trust-radius-made-concrete-v4](topics/physics/solver-ladder.md#3-trust-radius-made-concrete-v4)
 - SPLIT-X: [physics/physics-critics-catalog#a-return-path-and-reference-structure](topics/physics/physics-critics-catalog.md#a-return-path-and-reference-structure)
 - split_band: [physics/physics-graph#operators](topics/physics/physics-graph.md#operators)
@@ -7062,6 +7076,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - typed circuit IR: [research/llm-design/haslamsynth#idea-and-how-it-works](research/llm-design/haslamsynth.md#idea-and-how-it-works) (partial, 2026-12); [research/llm-design/README](research/llm-design/README.md)
 - typed JSON schema: [placement/analog-constraint-placement](topics/placement/analog-constraint-placement.md)
 - typed quantities: [research/physics/quick-physics-design](research/physics/quick-physics-design.md) (2026-12)
+- typical board: [verification/evaluator-resolution#past-verdicts](topics/verification/evaluator-resolution.md#past-verdicts)
 
 ## U
 
@@ -7115,6 +7130,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - unsafe_file_fallback: [kicad/file-format-and-version-hazards#live-versus-saved-divergence](topics/kicad/file-format-and-version-hazards.md#live-versus-saved-divergence)
 - unsat core: [placement/llm-relations-input#r5-feedback-conflicts-and-relaxations](topics/placement/llm-relations-input.md#r5-feedback-conflicts-and-relaxations)
 - unsized netclass: [kicad/specctra-freerouting-integration](topics/kicad/specctra-freerouting-integration.md)
+- unsolved net: [verification/evaluator-resolution](topics/verification/evaluator-resolution.md)
 - unstated export: [research/physics/export-current-one-percent#1-the-rule](research/physics/export-current-one-percent.md#1-the-rule) (2026-12)
 - unstated stackup: [rules/stackup](topics/rules/stackup.md)
 - untangle: [research/placement/placement-routability-2611#design](research/placement/placement-routability-2611.md#design) (worked, 2026-11)
