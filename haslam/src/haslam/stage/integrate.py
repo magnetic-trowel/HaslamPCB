@@ -215,13 +215,14 @@ def _extent(board, f):
 def conflicts(board, plan, exclude=()):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
     parts' courtyards at their module poses (same side; a footprint that draws none: its body), other parts' pads on
-    the module's copper (same layer) or within the larger of the two nets' clearances of a held part's pad of another
-    net (same layer: a part without a courtyard is otherwise held with its pads on a neighbour's), or fixed copper
-    (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or via."""
+    the module's copper (same layer) or nearer a held part's pad of another net than the placer allows
+    (haslam.place.exact.PadClearance; same layer: a part without a courtyard is otherwise held with its pads on a
+    neighbour's), or fixed copper (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a
+    held pad or via."""
     from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
     from haslam.board import transform as T
     from haslam.place.legalize import pad_shape
-    from haslam.route.critical_recheck import pad_poly
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
     held = {u for u in plan["moves"]}
     held_cy = []
@@ -234,13 +235,21 @@ def conflicts(board, plan, exclude=()):
                 held_cy.append((s0, Polygon(piece.exterior)))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
-    from haslam.stage.copper import net_clearance
+    from haslam.place.exact import PadClearance, _npth_without_copper
+    from haslam.place.legalize import hole_shape
     from haslam.stage.resources import clearance
     # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
     pads, held_pads = [], []
-    # the placer's tolerance (haslam.place.exact: KiCad's arc approximation error): a gap equal to the rule is legal, and
-    # the hold never asks the placer to move a part it finds legal
-    tol = max(1e-4, float(getattr(board.rules, "max_error", 0.0) or 0.0))
+    # the placer's clearances and tolerance (KiCad's arc approximation error: a gap equal to the rule is legal): the hold
+    # never asks the placer to move a part it finds legal
+    bc = _board_cache(board)
+    if "pad_clearance" not in bc:
+        bc["pad_clearance"] = PadClearance(board)
+    rule = bc["pad_clearance"]
+    # a hole that flashes no copper reaches every layer
+    bare = lambda q: bool(q.drill) and _npth_without_copper(q)
+    layers_of = lambda q: set(cu) if bare(q) else _poly_layers(q, cu)
+    extent = {}                             # held part -> its courtyard and pads, for a rule on a rule area
     for f in board.footprints:
         if f.uuid in held:
             x0, y0, r0, s0 = plan["moves"][f.uuid]
@@ -248,8 +257,11 @@ def conflicts(board, plan, exclude=()):
                 if q.net:
                     pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
                         max(q.size) / 2)))
-                g = T.place_geom(pad_shape(q), x0, y0, r0, s0)
-                held_pads.append((q, _poly_layers(q, cu), g, g.bounds))
+                g = T.place_geom(hole_shape(q) if bare(q) else pad_shape(q), x0, y0, r0, s0)
+                held_pads.append((f, q, layers_of(q), g, g.bounds))
+            if rule.areas and rule.part_rules:
+                extent[f.uuid] = unary_union([g for h, _q, _l, g, _b in held_pads if h is f] +
+                                             list(T.courtyard(f, x0, y0, r0, s0, which="extent") or []))
     for n, l, g in fixed_copper(board, exclude):
         for pn, pl, pg in pads:
             if pn != n and l in pl and pg.distance(g) < clearance(board, n):
@@ -259,7 +271,6 @@ def conflicts(board, plan, exclude=()):
             if v["net"] != n and Point(v["x"], v["y"]).distance(g) < v.get("size", 0.6) / 2 + clearance(board, n):
                 why.append(f"fixed copper of {n} on a held {v['net']} via")
                 break
-    bc = _board_cache(board)
     if "inside" not in bc:
         ins = board_inside(board)
         bc["inside"] = None if ins is None else ins.buffer(1e-3)
@@ -281,18 +292,27 @@ def conflicts(board, plan, exclude=()):
             if s0 == f.side and any(over(c.bounds, gb) and c.intersection(g).area > 1e-3 for c in cy):
                 why.append(f"{f.ref} courtyard over a held part")
                 break
-        hit = None
+        hit, mine = None, None
         for p, pp in _pad_polys(board, f):
             ls = _poly_layers(p, cu)
             pb = pp.bounds
             if any(l in ls and over(pb, gb) and pp.intersects(g) for l, g, gb in zb):
                 hit = f"{f.ref}.{p.number} on held copper"
                 break
-            for q, hl, g, gb in held_pads:
-                if (q.net and q.net == p.net) or not hl.intersection(ls):
+            near = max(rule.reach, p.clearance or 0.0)
+            pl = layers_of(p)
+            pg = T.place_geom(hole_shape(p), f.x, f.y, f.rot, f.side) if bare(p) else pp
+            pb = pg.bounds
+            for h, q, hl, g, gb in held_pads:
+                c = max(near, q.clearance or 0.0)
+                if (q.net and q.net == p.net) or not hl & pl or \
+                        not over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)):
                     continue
-                c = max(net_clearance(board, q.net), net_clearance(board, p.net), q.clearance or 0.0, p.clearance or 0.0)
-                if over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)) and pp.distance(g) < c - tol:
+                if mine is None and extent:
+                    mine = unary_union([x for _p, x in _pad_polys(board, f)] + list(cy))
+                c = rule.need(h, extent.get(h.uuid), q, f, mine, p,
+                              [k for k, l in enumerate(("F.Cu", "B.Cu")) if l in hl & pl])
+                if c is not None and pg.distance(g) < c - rule.tol:
                     hit = f"{f.ref}.{p.number} on a held {q.net or 'unconnected'} pad"
                     break
             if hit:
@@ -1281,7 +1301,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     around it (haslam.joint.stages: the held parts are locked and the module's keep-outs keep footprints off its
     copper). poses: {cell: (x, y, rot)} of the anchors (the pick's; default where they stand). immovable: uuids
     of the parts placement will not move (the placer's pinned and anchored parts, beside the locked ones): a stage
-    on one of them is not held. Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped: [{cell,
+    on one of them is not held. Returns {held: [{cell, anchor, zones, vias, locked, sealed, conflicts}], skipped: [{cell,
     why}]}."""
     from haslam.board.kicad_file import load
     from haslam.module import apply, plan
@@ -1324,9 +1344,11 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         _project_beside(src, nxt)
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
         r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
+        sealed = p.get("sealed") or []
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
-                                conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at, via_uuids=r["via_uuids"]))
-        log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
+                                sealed=sealed, conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at, via_uuids=r["via_uuids"]))
+        log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)" +
+            (f"; no way out of the held copper for {', '.join(sealed)}" if sealed else ""))
         cur = nxt
     shutil.copy2(cur, dst)
     _project_beside(src, dst)

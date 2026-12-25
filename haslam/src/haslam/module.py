@@ -95,7 +95,8 @@ _FITS = {}      # id(module) -> (module, {(slot, part uuid, anchor side, part si
 
 def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True, keepout_margin=0.05,
          inside=None):
-    """{moves: {uuid: (x, y, rot, side)}, refs, zones, vias, slots, unmatched} for `module` held at `anchor` (a ref).
+    """{moves: {uuid: (x, y, rot, side)}, refs, zones, vias, slots, unmatched, sealed} for `module` held at `anchor` (a
+    ref). sealed: the nets a held pad has no way out for (_exits).
     at: (x, y, rot) of the anchor; default its pose on `board`. A part fills a slot only when its pads fit the slot's points
     within fit_tol mm rms (another package has another pad pitch: a 1206 in an 0603 slot fits at 0.78 mm and would sit
     on its neighbours); the best fit wins. inside: a polygon (board mm) the module's copper is clipped to (the board
@@ -254,8 +255,8 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
     # bootstrap capacitor's BST) has to reach the rest of its net through held copper the router may not cross: a lane
     # is cut out of that copper and the net's track held along it. After the vias: a pour one of them joins to
     # another layer has its way, and the lanes go round the others
-    zones, exits = _exits(board, zones, moves, held_pads, inside, linked={t["net"] for t in tracks}, vias=vias,
-                          tracks=tracks)
+    zones, exits, sealed = _exits(board, zones, moves, held_pads, inside, linked={t["net"] for t in tracks}, vias=vias,
+                                  tracks=tracks)
     for e in exits:
         on_lane = [v for v in vias if v["net"] != e["net"] and _via_gap(board, v, e) < -1e-6]
         dropped += len(on_lane)         # a pad with no other way out (_exits): the lane takes their place
@@ -296,7 +297,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 keepouts.append(dict(layer=z["layer"], outline=[list(c) for c in piece.exterior.coords][:-1]))
     return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, keepouts=keepouts,
                 exits=[{k: v for k, v in e.items() if k not in ("lane", "path", "clearance")} for e in exits],
-                tracks=tracks, slots=out_slots, unmatched=unmatched)
+                tracks=tracks, slots=out_slots, unmatched=unmatched, sealed=sealed)
 
 
 def _simple(g):
@@ -487,7 +488,7 @@ def _pad_layers(pad, copper):
 
 
 def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()):
-    """(zones, exits): the module's `zones` with a lane cut, and the net's track to be held along it, where the other
+    """(zones, exits, sealed): the module's `zones` with a lane cut, and the net's track to be held along it, where the other
     nets' held copper on a held pad's layer would otherwise keep it from the rest of its net:
     - a net none of the zones carries and no module track joins (`linked`) that reaches a part that is not held: a
       lane from each of its held pads out of the held copper;
@@ -509,10 +510,12 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
     fill clearing it. It keeps that clearance from the other nets' held pads and `tracks` and stays on the board. It goes
     round the other nets' `vias` too (they are the hot loop's own); only when that strands a net are the lanes laid
     as if the vias were not there, and plan drops the ones they take. Of the pad's
-    layers the one whose lane cuts the least held copper (mm^2) wins; nothing is cut when a way crosses none (the
-    router takes it). The raster pitch is half the lane's half width (a resolution, not a physics number).
+    layers the one whose lane cuts the least held copper (mm^2) wins; nothing is cut or held when a way crosses none (the
+    router takes it), but the later lanes keep clear of that way (for a net with a pour: of the shortest one, when no
+    pad or via of it is free). The raster pitch is half the lane's half width (a resolution, not a physics number).
     exits: [{net, pad, layer, lane, cut_mm2, width, clearance, path}]; plan lays the net's track along `path` with the stage
-    (held like its copper: a lane left empty is taken by the other nets' routing before this net's)."""
+    (held like its copper: a lane left empty is taken by the other nets' routing before this net's).
+    sealed: the nets of `ends` still without a way: the held pads or tracks of other nets fence them in."""
     from shapely.geometry import LineString, Point, Polygon
     from shapely.ops import unary_union
     from .route.width_human import class_width
@@ -580,11 +583,14 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
             joined = []                         # internal: what the net's later pads join, [(layers, copper)]
             joined_free = False                 # ... and whether the router reaches it off the held copper
             found, free, lost = None, False, False
+            open_way = None                     # poured: the shortest way of its pads that crosses no held copper
             for k, (name, local, o, layers, boxed, open_, mine) in enumerate(ends[n]):
                 if (internal and k == 0) or (open_ and (joined_free or not internal)):
                     joined.append((layers, mine))
                     joined_free = joined_free or open_
-                    free = free or (poured and open_)
+                    if poured and open_:
+                        free, open_way = True, None
+                        break                   # the net leaves here, whatever its other pads do
                     continue
                 c = net_clearance(board, n, local)
                 w = class_width(board, n) or track_min
@@ -619,6 +625,13 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
                     if way[0] <= 0:
                         best = None             # a way that crosses no other net's held copper: the router takes it
                         free = True
+                        # one point: the pad stands outside the held copper, no lane comes between it and the board
+                        kept = (n, l, LineString(way[2]), w, c) if len(way[2]) > 1 else None
+                        if poured:
+                            if open_way is None or way[1] < open_way[0]:
+                                open_way = (way[1], kept)
+                        elif kept:
+                            laid.append(kept)
                         break
                     spine = LineString(way[2]).simplify(h / 4)
                     if spine.intersection(bl).length > 1e-9 or not (on_board is None or on_board.covers(spine)):
@@ -640,6 +653,8 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
                     continue
                 keep(n, name, best, exits, cut, laid)
                 joined.append(([best[1]], best[3].buffer(best[4] / 2)))
+            if open_way is not None and open_way[1]:
+                laid.append(open_way[1])
             if poured and found is not None and not free:
                 keep(n, found[1], found[0], exits, cut, laid)
             elif poured and found is None and not free and lost:
@@ -663,16 +678,16 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
             exits, cut, stuck = lay(order, round_vias)
             key = (len(set(stuck)), not round_vias, sum(e["cut_mm2"] for e in exits))
             if best is None or key < best[0]:
-                best = (key, exits, cut)
+                best = (key, exits, cut, sorted(set(stuck)))
             if not stuck:
                 break
             first = list(dict.fromkeys(stuck))
             order = first + [n for n in order if n not in first]
         if not best[0][0]:
             break
-    _key, exits, cut = best
+    _key, exits, cut, sealed = best
     if not cut:
-        return zones, exits
+        return zones, exits, sealed
     out = []
     for z in zones:
         mine = [g for n, g in cut.get(z["layer"], ()) if n != z["net"]]     # a net's own lane leaves its pour whole
@@ -684,7 +699,7 @@ def _exits(board, zones, moves, held_pads, inside, linked=(), vias=(), tracks=()
             if piece.geom_type == "Polygon" and piece.area > 1e-6:
                 out.append(dict(z, outline=[list(c) for c in piece.exterior.coords][:-1],
                                 holes=[[list(c) for c in r.coords][:-1] for r in piece.interiors]))
-    return out, exits
+    return out, exits, sealed
 
 
 def apply(src, dst, module_path, anchor, at=None, priority=10, report=None, inside=None):

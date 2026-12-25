@@ -667,3 +667,50 @@ def test_a_held_pad_on_a_locked_parts_pad_cannot_be_cleared():
     assert SI._locked_conflict(b, HELD_A) == []
     b.footprints[1].locked = True
     assert SI._locked_conflict(b, HELD_A) == ["B"]
+
+
+def test_a_bare_hole_keeps_hole_clearance_from_a_held_pad_not_copper_clearance():
+    """The placer judges an unplated hole that flashes no copper by the hole clearance; a stage beside a locked mounting
+    hole was refused at the copper clearance."""
+    def hole(gap):
+        b = _two_pads(gap)
+        q = b.footprints[1].pads[0]
+        q.kind, q.drill, q.shape, q.layers, q.net = "np_thru_hole", 1.0, "circle", ["*.Cu", "*.Mask"], ""
+        b.rules.hole_clearance = 0.1
+        return b
+    assert SI.conflicts(hole(0.12), HELD_A) == []
+    assert SI.conflicts(hole(0.08), HELD_A) == ["B.1 on a held N1 pad"]
+    b = hole(0.12)
+    b.rules.hole_clearance = 0.2                         # and a larger one binds
+    assert SI.conflicts(b, HELD_A) == ["B.1 on a held N1 pad"]
+
+
+@pytest.mark.parametrize("condition", ["A.memberOfFootprint('B')", "A.NetName == 'N1' && B.NetName == 'N2'"])
+def test_a_custom_rule_replaces_the_class_clearance_to_a_held_pad(condition):
+    """As the placer and KiCad: the last matching .kicad_dru rule is the clearance, also when it is the smaller."""
+    def ruled(gap, v):
+        b = _two_pads(gap)
+        b.rules.custom = [dict(name="r", condition=condition, constraints=[dict(type="clearance", min=v)])]
+        return b
+    assert SI.conflicts(_two_pads(0.12), HELD_A) != []
+    assert SI.conflicts(ruled(0.12, 0.1), HELD_A) == []
+    assert SI.conflicts(ruled(0.08, 0.1), HELD_A) != []
+    assert SI.conflicts(ruled(0.2, 0.3), HELD_A) != []
+
+
+def test_the_hold_reports_the_nets_it_leaves_without_a_way_out(tmp_path, monkeypatch):
+    import shutil
+    from pathlib import Path
+    import haslam.module as M
+    import haslam.route.critical_write as CW
+    src = tmp_path / "placed.kicad_pcb"
+    shutil.copy2(Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb", src)
+    monkeypatch.setattr(M, "plan", lambda b, m, anchor, at=None, inside=None: dict(
+        unmatched=[], moves={}, zones=[], vias=[], sealed=["FB"]))
+    monkeypatch.setattr(SI, "conflicts", lambda b, p, **kw: [])
+    monkeypatch.setattr(CW, "routing", lambda p: [])
+    monkeypatch.setattr(M, "apply", lambda s, d, *a, **k: shutil.copy2(s, d) and dict(zones=0, vias=0, locked=[]))
+    said = []
+    mod = dict(source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1"))
+    r = SI.hold(src, tmp_path / "held.kicad_pcb", [("a.module.json", mod)], log=said.append)
+    assert r["held"][0]["sealed"] == ["FB"] and any("FB" in s for s in said)

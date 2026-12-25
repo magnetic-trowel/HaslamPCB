@@ -188,6 +188,63 @@ def _local_clr(pd):
     return float(getattr(pd, "clearance", 0.0) or 0.0)
 
 
+class PadClearance:
+    """The clearance ExactModel wants between two pads of different nets, for a caller with a board and poses of its own
+    (haslam.stage.integrate.conflicts): the last matching .kicad_dru rule, else the larger of the two class clearances,
+    never below the pads' own; a hole that flashes no copper is judged by the hole clearance."""
+
+    def __init__(self, board):
+        from types import SimpleNamespace
+        from .problem import Problem
+        self.board = board
+        self.P = SimpleNamespace(board=board)
+        Problem._rules(self.P, board)
+        self.tol = max(1e-4, float(self.P.max_error))
+        self.hole = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
+        self.part_rules = _custom_clearances(self.P)
+        self.net_rules = _net_clearances(self.P)
+        self.areas = {ko.name: ko.outline for ko in (board.keepouts or []) if ko.name}
+        self.reach = max([self.P.clr_max, self.hole] + [r[3] for r in self.part_rules] + [r[2] for r in self.net_rules])
+        self._class = {}
+
+    def _part_rule(self, a, ga, b, gb):
+        """(order, clearance) of the last footprint, library or area rule that names part a (its extent ga) or b."""
+        import fnmatch
+
+        def names(kind, pat, f, g):
+            if kind == "area":
+                area = self.areas.get(pat)
+                return area is not None and g is not None and g.intersects(area)
+            return fnmatch.fnmatchcase(f.ref if kind == "ref" else f.lib_id or "", pat)
+        return max(((order, v) for order, kind, pat, v in self.part_rules
+                    if names(kind, pat, a, ga) or names(kind, pat, b, gb)), default=None)
+
+    def need(self, a, ga, p, b, gb, q, sides):
+        """mm between pad p of part a (extent ga) and pad q of part b (gb), which share the outer copper `sides`
+        (0 front, 1 back); None when no rule applies between them."""
+        from haslam.board import dru_cond
+        from .legalize import _net_clr
+        local = max(_local_clr(p), _local_clr(q))
+        bare = _npth_without_copper(p), _npth_without_copper(q)
+        if any(bare):
+            return None if all(bare) or self.hole <= 0 else max(self.hole, local)
+        best = self._part_rule(a, ga, b, gb) if self.part_rules else None
+
+        def item(f, pd):
+            n = self.board.nets.get(pd.net) if pd.net else None
+            return dru_cond.Item(net=pd.net or "", netclass=(n.netclass if n is not None else "") or "Default",
+                                 ref=f.ref, lib=f.lib_id or "")
+        base = max(_net_clr(self.P, p.net, self._class), _net_clr(self.P, q.net, self._class))
+        out = []
+        for side in sides or (None,):
+            r = best
+            for order, ast, value, on, _ in self.net_rules:
+                if side in on and (r is None or order > r[0]) and dru_cond.pair_matches(ast, item(a, p), item(b, q)):
+                    r = (order, value)
+            out.append(base if r is None else r[1])
+        return max(out + [local])
+
+
 class ExactModel:
     def __init__(self, P, st):
         from .legalize import _copper_sides

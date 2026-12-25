@@ -216,7 +216,7 @@ def test_a_held_pad_of_a_net_the_module_does_not_carry_gets_a_way_out_of_the_hel
     from haslam.module import _exits
     zones = [dict(layer="F.Cu", net="VIN", outline=[[17, 12], [23, 12], [23, 18], [17, 18]], holes=[])]
     held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in b.footprints[0].pads]
-    cut, exits = _exits(b, zones, {"uuid-U1": (20.0, 15.0, 0.0, "F")}, held_pads, None)
+    cut, exits, _sealed = _exits(b, zones, {"uuid-U1": (20.0, 15.0, 0.0, "F")}, held_pads, None)
     lane = exits[0]["lane"]
     after = unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
     assert lane.contains(Point(20.0, 15.0)) and not lane.difference(Polygon(zones[0]["outline"])).is_empty
@@ -245,7 +245,7 @@ def test_a_net_only_held_parts_carry_is_joined_through_the_held_copper():
     held_pads = [(q.net, Point(x + q.lx, 15.0).buffer(q.size[0] / 2).envelope)
                  for f, x in ((u1, 20.0), (c1, 24.0)) for q in f.pads]
     pour = [dict(layer="F.Cu", net="VIN", outline=[[16, 11], [23.5, 11], [23.5, 19], [16, 19]], holes=[])]
-    cut, exits = _exits(b, pour, moves, held_pads, None)
+    cut, exits, _sealed = _exits(b, pour, moves, held_pads, None)
     assert [(e["net"], e["layer"]) for e in exits] == [("BST", "F.Cu")]
     lane, after = exits[0]["lane"], unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
     ends = [Point(exits[0]["path"][0]), Point(exits[0]["path"][-1])]
@@ -269,7 +269,7 @@ def test_a_poured_net_another_nets_pour_boxes_in_gets_one_way_out_through_it():
     sw = dict(layer="F.Cu", net="SW", outline=[[19, 14], [21, 14], [21, 16], [19, 16]], holes=[])
     ring = dict(layer="F.Cu", net="GND", outline=[[16, 11], [26, 11], [26, 19], [16, 19]],
                 holes=[[[18.6, 13.6], [21.4, 13.6], [21.4, 16.4], [18.6, 16.4]]])
-    cut, exits = _exits(b, [sw, ring], moves, held_pads, None)
+    cut, exits, _sealed = _exits(b, [sw, ring], moves, held_pads, None)
     assert [(e["net"], e["pad"]) for e in exits] == [("SW", "U1.1")]
     gnd = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "GND"])
     own = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "SW"])
@@ -296,7 +296,7 @@ def test_two_nets_lanes_out_of_one_pour_keep_their_clearance_from_each_other():
     ring = dict(layer="F.Cu", net="GND",
                 outline=[[16, 11], [20.0, 11], [20.0, 14.4], [20.6, 14.4], [20.6, 11], [26, 11], [26, 19], [16, 19]],
                 holes=[[[19.6, 14.6], [21.05, 14.6], [21.05, 15.4], [19.6, 15.4]]])
-    _cut, exits = _exits(b, [ring], moves, held_pads, None)
+    _cut, exits, _sealed = _exits(b, [ring], moves, held_pads, None)
     assert sorted(e["net"] for e in exits) == ["A", "B"]
     a, bb = (LineString(e["path"]).buffer(e["width"] / 2) for e in sorted(exits, key=lambda e: e["net"]))
     need = max(net_clearance(b, n, 0.0) for n in ("A", "B"))
@@ -320,7 +320,7 @@ def test_a_net_the_lanes_before_it_strand_is_laid_first():
                 holes=[[[19.5, 14.6], [21.5, 14.6], [21.5, 15.4], [19.5, 15.4]]])
     # where a lane may run: round the pins, one corridor up between them (room for one lane), one left from A
     inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.3, 7.0, 20.7, 15.0), box(8.0, 14.7, 19.6, 15.3)])
-    _cut, exits = _exits(b, [pour], moves, held_pads, inside)
+    _cut, exits, _sealed = _exits(b, [pour], moves, held_pads, inside)
     assert sorted(e["net"] for e in exits) == ["A", "B"]
     a = next(e for e in exits if e["net"] == "A")
     assert min(x for x, _y in a["path"]) < 15.0                                  # A takes the way left
@@ -482,3 +482,48 @@ def test_a_paste_opening_is_no_pad_of_another_net():
     assert len(p["vias"]) == 1 and p["vias_dropped"] == 0
     paste.layers = ["F.Cu"]                             # a bare copper pad there does take its place
     assert M.plan(board(u), mod, "U1")["vias"] == []
+
+
+def test_a_way_out_that_needs_no_lane_is_kept_free_of_the_other_nets_lanes():
+    """giovanniraseraf BUCK_EN, mcqn FB: a pin with a way out that crosses no held copper got no lane, the way was not
+    remembered, and the next net's lane with its held track took it. Here A leaves by a corridor the pour leaves open and
+    B, cut through the pour, would take the same corridor: it takes its longer way."""
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "A", 0.0, 0.0, 0.3, 0.3), ("2", "B", 1.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "A", 0.0, 0.0, 1.0, 1.0), ("2", "B", 0.0, 2.54, 1.0, 1.0)], 35.0, 25.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    # the pour is open round A and up the corridor at x = 20.5; B's pin stands in the pour
+    pour = dict(layer="F.Cu", net="GND", holes=[], outline=[
+        [10, 9], [20.0, 9], [20.0, 14.4], [19.6, 14.4], [19.6, 15.4], [20.75, 15.4], [20.75, 14.4], [21.0, 14.4], [21.0, 9],
+        [30, 9], [30, 17], [10, 17]])
+    # where a lane may run: round the pins, the corridor (room for one track), and right from B
+    inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.3, 7.0, 20.7, 15.0), box(21.0, 14.7, 32.0, 15.3)])
+    _cut, exits, sealed = _exits(b, [pour], moves, held_pads, inside)
+    assert [e["net"] for e in exits] == ["B"] and sealed == []
+    assert max(x for x, _y in exits[0]["path"]) > 30.0                           # B takes the way A does not need
+
+
+def test_a_net_left_without_a_way_out_is_reported():
+    """A pad fenced in by other nets' held pads got no lane and nothing said so: the plan names its net."""
+    import math
+    from haslam.module import plan
+    ring = [(str(3 + k), "VIN", 0.55 * math.cos(k * math.pi / 4), 0.55 * math.sin(k * math.pi / 4), 0.3, 0.3)
+            for k in range(8)]
+    b = _boxed(pads=[("1", "VIN", -2.0, 0.0, 0.5, 0.5), ("2", "FB", 0.0, 0.0, 0.3, 0.3)] + ring)
+    p = plan(b, _mod([_pour("F.Cu")]), "U1")
+    assert p["exits"] == [] and p["sealed"] == ["FB"]
+    assert plan(_boxed(), _mod([_pour("F.Cu")]), "U1")["sealed"] == []
+
+
+def test_a_paste_opening_over_a_pin_does_not_take_its_lane():
+    """olimex U1: a paste opening overlaps the FB pin; counted as another net's pad it left the pin no way out."""
+    from haslam.module import plan
+    b = _boxed(pads=(("1", "VIN", -2.0, 0.0, 0.5, 0.5), ("2", "FB", 0.0, 0.0, 0.5, 0.5), ("", "", 0.2, 0.0, 0.6, 0.6)))
+    b.footprints[0].pads[2].layers = ["F.Paste"]
+    p = plan(b, _mod([_pour("F.Cu")]), "U1")
+    assert [e["net"] for e in p["exits"]] == ["FB"] and p["sealed"] == []
