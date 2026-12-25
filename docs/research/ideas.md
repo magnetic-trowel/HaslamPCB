@@ -17,6 +17,7 @@ Keys: untested ideas, defensive publication, prior art, original ideas, transpla
 - [Joint place and route: untested catalog ideas](#joint-place-and-route-untested-catalog-ideas)
 - [Problem transformations](#problem-transformations)
 - [Untested pieces of the haslam line](#untested-pieces-of-the-haslam-line)
+- [Inventory items our experiments have answered](#inventory-items-our-experiments-have-answered)
 - [The physics-first catalog (about 890 ideas)](#the-physics-first-catalog-about-890-ideas)
 
 ## Original ideas (58)
@@ -86,6 +87,25 @@ On main, off by default; no stored result found (2026-12-25). Tested parts of th
 - **Free part angles.** `haslam place --angles STEP`: parts take any multiple of STEP degrees in the annealer; heatsink-mount packages keep right angles; CP-SAT stays on right angles. Paired test `tools/research/place/anglepolish.py`: both arms start from the same finished legal placement and get the same number of low-temperature moves (geometric schedule T0·hot → T0·1e-4, final legality weight, same seed), scored on HPWL and the physics scorecard. No recorded paired result. First appeared in [6a32272](https://github.com/magnetic-trowel/HaslamPCB/commit/6a322723ca7e85f6136de3655071a9c132c2b163) and [e171267](https://github.com/magnetic-trowel/HaslamPCB/commit/e171267e73ad11b230df15ac32a9ef9e2e832be0), 2026-10-23.
 - **Edge-mate.** Footprints that carry Edge.Cuts (edge connectors, cut-outs) are placed by mating their outline segments to the board outline (`haslam/src/haslam/place/edges.py`, `--edge-mate`). The six outline-incomplete tasks stayed held out, so no result. First appeared in [1120fc0](https://github.com/magnetic-trowel/HaslamPCB/commit/1120fc039a1dbb970fe7f05bfe731f6513094e5d), 2026-10-22.
 
+## Inventory items our experiments have answered
+
+The six inventories list others' methods; these are the entries a stored result of ours speaks to (`alg` = [algorithms](../ideas/inventory-algorithms.md), `eco` = [ecosystem](../ideas/inventory-ecosystem.md), `llm` = [LLM, data, UX](../ideas/inventory-llm-data-ux.md)). Our form is seldom the published one.
+
+| Items | Answer |
+|---|---|
+| alg 55 side choice | undecided ([physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25), JPR23) |
+| alg 165 cut capacity | did not work as a cut term, worked as a gated channel term (JPR14) |
+| alg 124 corpus-calibrated distances | did not work as springs ([dead-ends-2611d § 14](dead-ends-2611d.md)) |
+| alg 152 negotiated grid routing | worked, default last mile ([routing](routing/README.md)) |
+| alg 190, eco 104 pin swaps | undecided ([dead-ends-2611 § 5](dead-ends-2611.md)) |
+| alg 192 fanout first | undecided, opens −8.7 %, p 0.056 |
+| alg 208–216 pairs first | did not work, opens ×1.34 ([dead-ends-2611c](dead-ends-2611c.md)) |
+| alg 232, 299 tree search | did not work ([tree search](joint/tree-search.md)) |
+| alg 303 quality-diversity archive | no gain ([jc extensions](joint/jc-extensions.md)) |
+| alg 350, 351, 353 early stopping, recombining starts | did not work (`starts-16`) |
+| llm 278–280 learned rankers | did not work ([dead-ends-2611 § 4](dead-ends-2611.md)) |
+| llm 281 a real route as the gate | worked, the restart portfolio ([restart portfolio](routing/haslam-restart-portfolio.md)) |
+
 ## The physics-first catalog (about 890 ideas)
 
-[docs/ideas/physics-first/](../ideas/physics-first/) (first on branch `claude/vigilant-mayer-i91rrr`): about 660 ideas in eleven theme files (rule replacements, a design language, reasoning and joint place-route; optimization and simulation; power, SI/EMI/RF, thermal, high-voltage and manufacturing; critics and cross-domain transplants) + 232 in seven first-principles lens files. Builds on original ideas I1, N7, N8, R2, V1, V2 without repeating them. What has code or a computed prototype, by id: [status table](../ideas/physics-first/README.md#status-at-head-2026-12-25); every other id is untested. Computed parts: [physics area](physics/README.md). Areas ranked by benefit: [unbuilt](unbuilt-2612.md).
+[docs/ideas/physics-first/](../ideas/physics-first/) (first on branch `claude/vigilant-mayer-i91rrr`): about 660 ideas in eleven theme files (rule replacements, a design language, reasoning and joint place-route; optimization and simulation; power, SI/EMI/RF, thermal, high-voltage and manufacturing; critics and cross-domain transplants) + 232 in seven first-principles lens files. Builds on original ideas I1, N7, N8, R2, V1, V2 without repeating them. What has code, a computed prototype or an answer from a later experiment, by id: [status tables](../ideas/physics-first/README.md#status-at-head-2026-12-25); for every other id nothing was found. Computed parts: [physics area](physics/README.md). Areas ranked by benefit: [unbuilt](unbuilt-2612.md).

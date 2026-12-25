@@ -12,7 +12,7 @@ Where an idea quotes a number, the topic doc it links to is authoritative. Find 
 
 ## Status at HEAD (2026-12-25)
 
-Every id was compared with the source at `ff8ae7808`. The ids below have code or a computed prototype, alone or as part of something else; **every other id is untested: nothing in `haslam/`, `bench/` or `tools/`.** No stored run of an entry's own proposed test was found. The code was mostly written without naming ids, so "related" means same mechanism, not the idea as specified. Modules are under `haslam/src/haslam/`; `T/` = `tools/research/physics/`.
+Every entry was read in full and compared with the source at `ff8ae7808`, the research pages and the stored experiments. The ids in the three tables have code, a prototype or a result on the same mechanism; **for every other id nothing was found in `haslam/`, `bench/` or `tools/`.** No stored run of an entry's own proposed test was found; prototypes were not run again. The code was mostly written without naming ids, so "related" means same mechanism, not the idea as specified. Modules are under `haslam/src/haslam/`; `T/` = `tools/research/physics/`.
 
 | Ids | State | Code / page |
 |---|---|---|
@@ -34,7 +34,7 @@ Every id was compared with the source at `ff8ae7808`. The ids below have code or
 | OP31 | built, called by nothing: A* with physics prices | `em/{pnr,route}.py` |
 | JPR1, JPR2, JPR11, JPR14, JPR15, JPR18, JPR33 | partly, opt-in: band tension and pressure, trust radius shrunk on plan churn, outline that may shrink | `elastic/{relax,loop,plan,outline}.py`; elastic clean 44–47 of 129 runs against staged 122 (experiment `stage-vs-elastic`) |
 | JPR19 | built: windows of up to 6 movable parts; **did not work** as built | `joint/`, [dead-ends-2611 § 13](../../research/dead-ends-2611.md) |
-| JPR46 | protocol used as the benchmark's control (restart portfolio) | `route/portfolio.py` |
+| JPR46 | protocol used; four whole starts beat one (`joint-starts-1`); an equal-work control was still running on 2026-12-25 (`starts-equal-cpu`) | `route/portfolio.py` |
 | JPR31, OP38, XD31, SIM24, PW30 | partly: Pareto front of stage layouts; adjoint price of added copper for loss, loop L, switch-node C | `stage/{front,adjoint,terms}.py` (opt-in), `em/{fields,cprice}.py` |
 | SIM33, XD28, LA22, RG17, PC22, PW13, OP1 | built: passive reduced model, static capacitance, well-type pad contacts, one sheet mesh for DC and heat; decap reach not included | `em/{reduce,static,strips,thermal}.py` |
 | SY1, XD35, DR4, LA16 | built: victims as reciprocity observers | `excite/{observe,receivers}.py` |
@@ -50,10 +50,52 @@ Every id was compared with the source at `ff8ae7808`. The ids below have code or
 | SIM46 | prototype [C]; the package has one raster core (`em/`) beside the fast filament kernels | `T/pc2_core_skeleton.py` |
 | PC29, PC30, PC31 | prototype [C]: 31/31 planted faults found, 0/7 benign twins flagged | `T/pc_refplane.py`, [critics](../../research/physics/physics-critics-and-passports.md) |
 | CD1 | prototype [C] | `T/{cd_conductor_passport,suite_passports}.py` |
-| CT1, SY7, XD2 | prototype [C]: cut and edit prices | `T/{ct_cut_topology,rt_cut_law,vp_edit_pricing}.py` |
-| VP1, VP2, VP3, OP2, OP3 | prototype [C]: floors and optimized pours | `T/{vp_floors,val_floor_census,op_topopt_pour}.py` |
+| CT1, CT2, SY7, XD2 | prototype [C]: cut and edit prices | `T/{ct_cut_topology,rt_cut_law,vp_edit_pricing}.py` |
+| VP1, VP2, VP3, OP2, OP3, OP47 | prototype [C]: floors and optimized pours | `T/{vp_floors,val_floor_census,op_topopt_pour}.py` |
 | DR3, TH1, TH2, TH3 | prototype [C]: noise adjoint, damping ledger and snubber tuning | `T/{dr_noise_adjoint,th_damping_ledger,rt_damping}.py` |
 | PW2, LA4, DR28, IN27, LS30 | predictions computed; no coupon or board made | `T/rt_impedance_match.py`, `T/val_*.py` |
+
+Prototype [C] only (closed forms or small solves in `T/`; no pipeline stage uses them):
+
+| Ids | Script |
+|---|---|
+| SIM7, SIM34, IN14, IN16–IN19 | `in_decision_quality.py`, `ex_{fidelity,surrogate}.py` |
+| IN6, IN10; SIM26 | `in_emi_voi.py`, `rt_voi_sensitivity.py`; `eng_window_schur.py` |
+| JPR41 | `jpr_joint_vs_sequential.py`: joint ties an equal-CPU restart portfolio, 5 of 10 ([experiment](../../topics/physics/joint-place-route-experiment.md)) |
+| DR9, DR13; LA17; RG48 | `dr_switch_cell_budget.py`; `vo_ir_check.py`; `vo_return_spread.py` |
+| FE11, FE20, FE24, FE25, FE27, FE30, FE40, FE41 | `fe_{emi_budget,field2d,geometry,cavity}.py` |
+| PW3, PW20, PW22, PW24, PW26, PW33, PW34, PW37, PW41, PW42, PW46 | `pw_{cells,eddy,peec,sheet,xsec}.py` |
+| TM20–TM22, TM30–TM41 | `tm_*.py` |
+| XD22, XD39, XD47, XD52, XD53, XD113 | `xd_{sheet,power_tree,lengths,loop_coupling}.py` |
+| LS1–LS4, LS12, LS15; SY6, SY8–SY12, SY14, SY18 | `ls_{thin_sheet,post_lattice,regime_map}.py`; `sy_*.py` |
+| CT9, CT11, CT12, CT19, CT22, CT24 | `ct_cut_topology.py`, `rt_world_cm.py` |
+| VP11, VP12, VP14, VP16, VP19 | `vp_*.py` |
+| TH4–TH9, TH14, TH17, TH19, TH27, TH29, TH30, TH32 | `th_*.py` |
+
+Answered, at least in part, by later experiments. They tested the nearest mechanism, not the entry's own form:
+
+| Ids | Answer | Source |
+|---|---|---|
+| JPR14, JPR15 | channel demand as a placement term **worked** (no legalizer built): opens −13.6 % [−17.7, −9.4]; gated on margin −14.0 % [−23.4, −4.4]. As a cut-overflow term (JPR12) it did not | `chan-ladder`; [channel term](../../research/placement/channel-term-and-custom-pads-2611.md); [dead-ends-2611 § 3](../../research/dead-ends-2611.md) |
+| RG20, XD122, VP22, CD24 | ground fill of plane-free inner layers **worked**, physics −17 % routed, −21 % joint-fixed; the coupling guard is not built | `plane-free-fill30` |
+| OP4, DR29 | choosing planes by physics **worked**, 0.74 [0.66, 0.83], default; a continuous plane share did not | `plane-choice30`; [dead-ends-2612 § 5](../../research/dead-ends-2612.md) |
+| PC43 | choosing among attempts of equal KiCad rank by physics **worked**, −0.162 [−0.300, −0.038] | `plx-rank-physics` |
+| JPR1, JPR11, XD44 | forces and pressure on parts did not work in the research engine | [forces and fields](../../research/joint/forces-and-fields.md) |
+| JPR19–JPR21, CD26 | small repair windows did not work, exact ones won 0; exact solves on a physics objective are untested | [dead-ends-2611 § 13](../../research/dead-ends-2611.md); [anneal and repair](../../research/joint/anneal-and-repair.md) |
+| JPR22 | pin and pair swaps: undecided as a search variable, did not work in the placer | [§ 5](../../research/dead-ends-2611.md); [pair swaps](../../research/placement/pair-swaps-margin-2611.md) |
+| JPR23 | side by rule: undecided, opens ×1.092 [0.989, 1.237] | `side-front-ab` |
+| JPR24 | part slides in the last mile did not work | [§ 2](../../research/dead-ends-2611.md) |
+| JPR25; JPR48 | tree search; LLM proposer: did not work | [tree search](../../research/joint/tree-search.md); [LLM proposer](../../research/joint/llm-proposer.md) |
+| JPR42 | learned value and learned placement failure did not work; a net-level signal exists | [jc extensions](../../research/joint/jc-extensions.md); [§ 4](../../research/dead-ends-2611.md) |
+| JPR45 | stopping weak starts early did not work | [restart screen](../../research/joint/restart-screen-2611.md); `starts-16` |
+| JPR39, JPR51 | no basis for recombining starts: good placements are no closer to each other than bad ones (102 boards, replay 2026-12-24, not on main) | `starts-16` |
+| OP44 | quality-diversity archive: no gain | [jc extensions](../../research/joint/jc-extensions.md) |
+| OP45, SIM10, IN8 | exact physics before routing changed 0 of 50 decisions: nothing to escalate for at that stage | [exact physics](../../research/placement/haslam-exact-physics-before-routing.md) |
+| OP37 | pairs routed first did not work, opens ×1.34; pairs and buses as one object are untested | [dead-ends-2611c § 3](../../research/dead-ends-2611c.md) |
+| DR17 | nearest test, high-current classes first, did not work | [dead-ends-2611d § 17](../../research/dead-ends-2611d.md) |
+| IN25 | priors were fitted from the corpus; as placer springs they did not work | [dead-ends-2611d § 14–15](../../research/dead-ends-2611d.md) |
+| XD91 | done as a check: shuffles beat the human placement only on the thermal term | [physics terms](../../research/placement/haslam-physics-terms.md) |
+| TM18, PW48 | chart check only: IPC-2152 reads 1.4–2.9× hotter than IPC-2221 at every tabulated point | [anchors](../../research/physics/anchors-2611.md) |
 
 Named gaps, checked: no rank-1 update machinery (CD2, CD3, XD51), no guaranteed intervals (VP7, VP8), no value-of-information engine (IN8, IN9), no common-source inductance (PW45), no creepage or Paschen term. Ranked by benefit: [unbuilt research](../../research/unbuilt-2612.md).
 
