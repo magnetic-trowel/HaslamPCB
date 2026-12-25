@@ -14,11 +14,11 @@ Keys: physics coupon, validation board, loop inductance twins, diagonal track, 3
 | Does a 0.3 mm plane slot cost inductance? | SL03 against S050 | 1.32; main 1.00 to 1.28, by where the raster falls | up to 10 sigma |
 | Does a plane under a track cool it? | T2, T4 against T0 | 0.53 and 0.75; IPC-2152's one-trace fit has no plane term: 1.00 | 22 and 9 sigma |
 | Return on the next plane down | H3 against S050 | 3.5; plate formula without fringing 13.9 | 57 sigma |
-| What does a 0402's mount cost? | DEND, DFAR, DSIDE, DBOTH | 1.30 / 1.92 / 1.16 / 0.70 nH; haslam 10 to 15 % lower | **not separated**, see below |
+| What does a 0402's mount cost? | DEND, DFAR, DSIDE, DBOTH | 1.30 / 1.92 / 1.16 / 0.70 nH; haslam 2 to 16 % lower | **not separated**, see below |
 | Film coefficient and laminate spreading | P0, P2, P4, T0 | one h for all | a fit, not a verdict |
 
 - **Two solver faults need no board.** D45/S050 is 1 by symmetry and the slot's cost is common to every method tried. The measurement confirms the bench and gives a number to cite; it is not needed to accept the fix. The fixed solver (branch `audit/em-raster-invariance`) already reads 1.01 and 1.29.
-- **The decap mounts do not separate today's solvers.** The independent value still moves 3 to 9 % with its mesh, so its lead over haslam is within 1 to 2 combined sigma as ratios. They stay because no measured mount inductance exists anywhere in the project, and the four differ from one another by 3 sigma or more.
+- **The decap mounts do not separate today's solvers.** The independent value still moves 3 to 9 % with its mesh, so its lead over haslam is within 1 to 2 combined sigma as ratios. They stay because no measured mount inductance exists anywhere in the project, and the bench can tell the four apart by 3 of its own sigma or more (DSIDE from DEND only just).
 - **IPC-2152 against the plane** is the result most likely to change a rule: width laws in use ignore the plane.
 
 ## 2. Boards
