@@ -107,6 +107,20 @@ def test_split_grounds_stay_distinct():
     assert sub['EARTH'] == 'chassis'
 
 
+def test_an_earth_net_that_is_the_boards_only_ground_is_the_circuit_ground():
+    """KiCad's Earth symbol drawn as the ground: the ICs return on it, so it is the reference; an earth no IC returns
+    on stays a chassis net."""
+    def sub(ground):
+        parts = [IC('U1', 'ADS1115', 'Package_SO:MSOP-10_3x3mm_P0.5mm',
+                    [('1', 'GND', ground, 'power_in'), ('3', 'VDD', '+3V3', 'power_in'), ('4', 'AIN0', 'AIN0', 'input')]),
+                 C('C1', '100nF', '+3V3', ground), C('C2', '10uF', '+3V3', ground),
+                 fp('J2', 'USB_B', 'Connector_USB:USB_B_OST', [('5', 'Earth', 'Shield', 'passive')])]
+        _nl, r = roles_of(parts)
+        return r.nets['Earth'].subrole if 'Earth' in r.nets else None
+    assert sub('Earth') == 'ground'
+    assert sub('Net-(U1-Pad1)') == 'chassis'
+
+
 def test_rails_with_voltage_sources():
     nl, r = roles_of(buck_board() + mcu_parts())
     assert r.nets['+12V'].role == 'rail' and r.nets['+12V'].attrs['volts']['value'] == 12.0

@@ -1205,10 +1205,22 @@ def _grounds(nl: Netlist, roles: Roles):
     order = sorted(cands, key=lambda n: (-len(nl.nets[n].pins) * (0.3 if CHASSIS_NET.search(nl.nets[n].short) else 1.0), n))
     roles.grounds = order
     roles.gnd = order[0] if order else None
+
+    def chassis_named(n):
+        s = nl.nets[n].short
+        return bool(CHASSIS_NET.search(s)) and not re.search(r'^S?GND$', s)
+    # a chassis or earth net carries no circuit return; where every ground of the board is named so and the ICs'
+    # ground pins sit on one (KiCad's Earth symbol drawn as the ground), that net is the return, whatever its name
+    only_chassis = all(chassis_named(n) for n in order)
     for n in order:
         conf, evs = cands[n]
         s = nl.nets[n].short
-        if CHASSIS_NET.search(s) and not re.search(r'^S?GND$', s):
+        if only_chassis and n == roles.gnd and any(
+                GND_PIN.match(p.fn) and p.fn not in ('COM', 'SUB') and roles.parts[p.ref].kind in ('ic', 'module')
+                for p in nl.nets[n].pins):
+            subrole = 'ground'
+            evs = evs + [ev('topology', "the board's only ground: the ICs' ground pins are on it", 1.0)]
+        elif chassis_named(n):
             subrole = 'chassis'
         elif re.search(r'AGND|GNDA|VSSA|ANA|XADC|ADCGND|AVSS|^AG$|GND_?A$', s):
             subrole = 'analog_ground'
