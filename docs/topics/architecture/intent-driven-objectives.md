@@ -145,10 +145,10 @@ minimize lexicographically   ( H_hard,  H_limit,  C )
 ## Status: what the LLM reads
 
 ```json
-{"observedGeneration": 7, "complete": true, "tiers": {"hard": 0, "limit": 41.0, "cost": 212.4},
+{"observedGeneration": 7, "complete": true, "tiers": {"hard": 0, "limit": 176.0, "cost": 212.4},
  "terms": [
   {"id": "T4", "value": "-171.2 dBm/Hz", "limit": "-180 dBm/Hz", "met": false, "margin": "-8.8 dB",
-   "contribution": 176.0, "share": 0.46, "dominant": "buck5 SW harmonic 1575.0 MHz via L4-C30 loop",
+   "contribution": 176.0, "share": 0.45, "dominant": "buck5 SW harmonic 1575.0 MHz via L4-C30 loop",
    "validity": "out_of_model: 1.575e9 Hz > f_max 3.0e8 Hz; value extrapolated from the trapezoid envelope",
    "rests_on": ["prior cell:U3 t_i_s [1e-9, 2e-8]"],
    "buys": [{"knob": "place.distance[buck5,gnss_fe]", "per": "+5 mm", "delta": "-3.1 dB", "how": "first-order"}]}],
