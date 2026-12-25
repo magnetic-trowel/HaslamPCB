@@ -964,11 +964,12 @@ class _Members:
 
 
 class _AllocCtx:
-    """What critical_modules.allocation needs: volts, rail_volts, npins, terms."""
+    """What critical_modules.allocation needs: volts, rail_volts, npins, power_pins, parts, terms."""
 
     def __init__(self, rb, brief, terms):
         self.rb, self.terms = rb, terms
-        self.nets = brief.get("nets") or {}
+        self.fp = rb.fp
+        self.nets, self.parts = brief.get("nets") or {}, brief.get("parts") or {}
 
     def volts(self, net):
         from .critical_modules import Ctx
@@ -977,6 +978,10 @@ class _AllocCtx:
     def rail_volts(self, net, what=""):
         from .critical_modules import Ctx
         return Ctx.rail_volts(self, net, what)
+
+    def power_pins(self, u):
+        from .critical_modules import Ctx
+        return Ctx.power_pins(self, u)
 
     def npins(self, u):
         from .critical_modules import pin_count

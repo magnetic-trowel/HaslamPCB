@@ -171,8 +171,11 @@ class _Ctx:
         b = self.budget(s, 'L_nH')
         per_pin = s.get('function') not in PR.STABILITY_FUNCTIONS and not self.is_module(ic)
         if b is None:
-            b = PR.decap_budget(vr, n_pins(self.bv.parts[ic]), len(pp), function=s.get('function'),
-                                n_ic_power_pins=self.ic_power_pins(ic), module=self.is_module(ic))
+            P, n_all = self.bv.parts[ic], self.ic_power_pins(ic)
+            i, why = PR.ic_transient(n_pins(P), (self.parts.get(P.uuid) or {}).get('draw'), s.get('rail'), len(pp),
+                                     n_all, P.ref)
+            b = PR.decap_budget(vr, n_pins(P), len(pp), function=s.get('function'), i_ic=i, i_why=why,
+                                n_ic_power_pins=n_all, module=self.is_module(ic))
         return b, per_pin
 
     def net_volts(self, net):

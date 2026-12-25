@@ -305,6 +305,28 @@ def ic_current_prior(n_pins):
     return 1.0
 
 
+def ic_transient(n_pins, draw=None, rail=None, n_rail_pins=1, n_power_pins=1, ref=None):
+    """(A, basis) of an IC's transient supply current, all its power pins together, for decap_budget. draw: what the
+    operating facts state of the part (the brief part's `draw`, haslam.intent.facts.apply):
+
+    - core_I_A, its core's current step on each supply rail: that step on this rail's pins;
+    - I_A_by_rail[rail] or I_A, its draw: the largest step it can make is from idle to the top of it;
+    - else the prior by pin count, marked assumed with the fact that states it."""
+    from haslam.intent.facts import interval
+    d = draw or {}
+    whole = max(1, n_power_pins, n_rail_pins) / max(1, n_rail_pins)      # a rail's current as the whole IC's by pins
+    by = d.get('I_A_by_rail') or {}
+    for v, k, what in ((d.get('core_I_A'), whole, 'core_I_A'), (by.get(rail), whole, f'I_A_by_rail.{rail}'),
+                       (d.get('I_A'), 1.0, 'I_A')):
+        if v is None:
+            continue
+        typ, _, hi = interval(v, what)
+        i = (typ if what == 'core_I_A' else hi) * k
+        if i > 0:
+            return i, f"the facts' parts.{ref or '<ref>'}.{what}"
+    return ic_current_prior(n_pins), (f'assumed: {n_pins}-pin prior; parts.{ref or "<ref>"}.core_I_A or I_A states it')
+
+
 # A decap budget is held between what a careful layout achieves and twice that (E5): the
 # loop of the same capacitor placed beside the pin (L_c, Terms evaluates it on the board)
 # bounds it from below, so a target no discrete capacitor can meet (a sub-nH core-rail
@@ -337,7 +359,7 @@ L_STABILITY_NH = 10.0
 
 
 def decap_budget(v_rail=3.3, n_ic_pins=32, n_power_pins=1, ripple=0.05, f_handover_ghz=0.1, i_ic=None,
-                 function=None, n_ic_power_pins=None, module=False):
+                 function=None, n_ic_power_pins=None, module=False, i_why=None):
     """Decoupling-loop inductance budget per IC power pin (nH).
 
     HF decoupling (functions load, entry, converter_*, regulator_input): from a target
@@ -360,7 +382,8 @@ def decap_budget(v_rail=3.3, n_ic_pins=32, n_power_pins=1, ripple=0.05, f_handov
     zt = ripple * max(v_rail, 0.5) / i
     n = max(1, n_power_pins, n_ic_power_pins or 0)
     lpin = n * zt / (2.0 * math.pi * f_handover_ghz)
-    return Belief(lpin, 'nH', f'target impedance {zt * 1e3:.0f} mOhm ({ripple:.0%} of {v_rail:g} V at {i * 1e3:.0f} mA)'
+    return Belief(lpin, 'nH', f'target impedance {zt * 1e3:.0f} mOhm ({ripple:.0%} of {v_rail:g} V at {i * 1e3:.3g} mA'
+                              + (f', {i_why}' if i_why else '') + ')'
                               f' x {n} power pins of the IC up to {f_handover_ghz * 1e3:.0f} MHz')
 
 

@@ -60,6 +60,8 @@ PART_CELL_KEYS = ("f_sw_Hz", "t_i_s", "v_sw_max_V")
 # switch), else its current step on each supply rail, the step's edge and its repetition
 # (docs/topics/workflow/intent-file-fields.md#a4b-core-sources-partsrefcore)
 PART_CORE_KEYS = ("core", "core_I_A", "core_t_s", "core_f_Hz")
+# what a part draws, as the brief part's `draw` (haslam.physics.priors.ic_transient: its decoupling budget)
+PART_DRAW_KEYS = ("core_I_A", "I_A", "I_A_by_rail")
 # a part's current per rail, {rail net: value} (haslam.excite.dc, heat): a connector's exports to a board that
 # draws its rails unequally; the rails it does not name share parts.<ref>.I_A / I_sustained_A by supply pads
 PART_BY_RAIL_KEYS = ("I_A_by_rail", "I_sustained_A_by_rail")
@@ -280,6 +282,12 @@ def apply(brief, facts, origin="intent"):
         elif facts["parts"][ref].get("pins"):    # its pins' responses (haslam.excite.receivers), for the placer's coupling
             brief["parts"][uuid_of[ref]]["pins"] = facts["parts"][ref]["pins"]
             rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
+    for ref, d in (facts.get("parts") or {}).items():
+        # what the part draws, for its decoupling budget (haslam.physics.priors.ic_transient)
+        draw = {k: d[k] for k in PART_DRAW_KEYS if k in d}
+        if draw and ref in uuid_of:
+            brief["parts"][uuid_of[ref]]["draw"] = draw
+            rec["applied"].append(dict(what=f"parts.{ref}.draw", value=draw, was=None))
     known = {s["id"] for s in cells}
     for cid in (facts.get("cells") or {}):
         if cid not in known:

@@ -166,6 +166,12 @@ class Ctx:
         f = self.fp.get(fp_uuid)
         return pin_count(f) if f is not None else 2
 
+    def power_pins(self, fp_uuid):
+        """The IC's pins on supply rails, every rail (distinct pad numbers, as haslam.physics.build counts them)."""
+        f = self.fp.get(fp_uuid)
+        rails = {n for n, r in self.nets.items() if (r or {}).get("role") == "rail"}
+        return len({p.number for p in f.pads if p.net in rails}) if f is not None else 0
+
     def volts(self, net):
         """A net's magnitude from the brief (None for a net without volts: not a rail)."""
         r = self.nets.get(net) or {}
@@ -1353,7 +1359,14 @@ def allocation(ctx, m):
     if m.kind == "decap":
         v = ctx.rail_volts(s.get("rail"), s.get("id"))
         pins = s.get("power_pins") or []
-        return PR.decap_budget(v, ctx.npins(s.get("ic")), max(1, len(pins)), function=s.get("function"))
+        # as the place terms' decap_alloc: the transient the facts state, over all the IC's power pins, and a module's
+        # bulk capacitor by its stability
+        ic, n = s.get("ic"), max(1, len(pins))
+        p = ctx.parts.get(ic) or {}
+        n_all = ctx.power_pins(ic)
+        i, why = PR.ic_transient(ctx.npins(ic), p.get("draw"), s.get("rail"), n, n_all, p.get("ref"))
+        return PR.decap_budget(v, ctx.npins(ic), n, function=s.get("function"), i_ic=i, i_why=why, n_ic_power_pins=n_all,
+                               module=(p.get("kind") or p.get("role")) == "module")
     if m.kind == "crystal":
         return PR.crystal_budget(s.get("f_Hz"), c_load_pf=PR.crystal_cl(s))[0]
     if m.kind == "chain":

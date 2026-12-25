@@ -1109,7 +1109,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - core-hours: [verification/dev-eval-protocol#compute-on-the-benchmark-host](topics/verification/dev-eval-protocol.md#compute-on-the-benchmark-host)
 - core: false: [workflow/intent-file-fields#a4b-core-sources-partsrefcore](topics/workflow/intent-file-fields.md#a4b-core-sources-partsrefcore)
 - core_f_Hz: [workflow/intent-file-fields#a4b-core-sources-partsrefcore](topics/workflow/intent-file-fields.md#a4b-core-sources-partsrefcore)
-- core_I_A: [workflow/intent-file-fields#a4b-core-sources-partsrefcore](topics/workflow/intent-file-fields.md#a4b-core-sources-partsrefcore)
+- core_I_A: [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts)
 - core_split: [research/physics/evaluator-audit-2611](research/physics/evaluator-audit-2611.md)
 - core_t_s: [workflow/intent-file-fields#a4b-core-sources-partsrefcore](topics/workflow/intent-file-fields.md#a4b-core-sources-partsrefcore)
 - corner capacitance: [physics/rf-geometry#1-geometry-matters-above-x-50-ω-microstrip-h--01-mm-w--019-mm-εr-43-c-fe_geometry-a](topics/physics/rf-geometry.md#1-geometry-matters-above-x-50-ω-microstrip-h--01-mm-w--019-mm-εr-43-c-fe_geometry-a)

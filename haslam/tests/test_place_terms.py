@@ -497,3 +497,45 @@ def test_neumann_pair_is_the_integral():
             return math.asinh((l1 - p) / r) + math.asinh(p / r)
         want = K.MU * c * quad(inner, 0, l2, limit=200)[0]
         assert K.neumann(l1, l2, qx, qy, c, s, z) == pytest.approx(want, rel=1e-4, abs=2e-3)
+
+
+def test_a_stated_supply_current_sets_the_decap_budget_in_the_placer_and_the_router():
+    """parts.<ref>.core_I_A / I_A were ignored: the pin-count prior stood, without saying that it is one."""
+    from types import SimpleNamespace
+    from haslam.intent import facts as F
+    from haslam.route.critical_modules import allocation
+    from haslam.route.critical_recheck import _AllocCtx
+
+    def budgets(facts):
+        b, brief = decap_board()
+        brief['parts']['uuid-U1']['kind'] = 'ic'
+        F.apply(brief, {'parts': {'U1': facts}} if facts else {})
+        T = _terms(b, brief)
+        P = T.bv.parts[T.u2i['uuid-U1']]
+        from haslam.physics.build import _Ctx
+        placer = _Ctx(T).decap_alloc(brief['structures'][0], P.i, 3.3, [0])[0]
+        s = brief['structures'][0]
+        rb = SimpleNamespace(fp={f.uuid: f for f in b.footprints})
+        brief['nets'] = {n: dict(d, volts=3.3) if d.get('role') == 'rail' else d for n, d in brief['nets'].items()}
+        router = allocation(_AllocCtx(rb, brief, None), SimpleNamespace(kind='decap', id=s['id'], spec=s))
+        assert router.value == pytest.approx(placer.value)
+        return placer
+    prior = budgets(None)
+    assert 'assumed' in prior.basis and 'parts.U1.core_I_A' in prior.basis            # 6 pins: 20 mA
+    assert budgets({'I_A': [0.05, 0.1]}).value == pytest.approx(prior.value * 0.02 / 0.1)
+    assert budgets({'core_I_A': 0.04}).value == pytest.approx(prior.value * 0.02 / 0.04)
+    assert budgets({'core_I_A': 0.04, 'I_A': 0.5}).value == pytest.approx(prior.value * 0.02 / 0.04)
+    assert budgets({'I_A_by_rail': {'3V3': 0.01}}).value == pytest.approx(prior.value * 0.02 / 0.01)
+    assert 'assumed' not in budgets({'I_A': 0.1}).basis
+
+
+def test_the_routers_decap_budget_of_a_module_is_its_stability():
+    from types import SimpleNamespace
+    from haslam.route.critical_modules import allocation
+    from haslam.route.critical_recheck import _AllocCtx
+    b, brief = decap_board()
+    brief['parts']['uuid-U1']['kind'] = 'module'
+    brief['nets'] = {n: dict(d, volts=3.3) if d.get('role') == 'rail' else d for n, d in brief['nets'].items()}
+    s = brief['structures'][0]
+    ctx = _AllocCtx(SimpleNamespace(fp={f.uuid: f for f in b.footprints}), brief, None)
+    assert allocation(ctx, SimpleNamespace(kind='decap', id=s['id'], spec=s)).value == PR.L_STABILITY_NH
