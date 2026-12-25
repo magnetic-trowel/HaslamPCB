@@ -1,7 +1,7 @@
-# KiCad IPC API: 10.0.x vs KiCad 11 (master)
+# KiCad IPC API: 10.0.x vs KiCad 11 (master, RC1 2026-12)
 
 Scope: IPC transport, versions and cadence, capability matrix 10.0 / master / kipy, behaviour observed by MCP servers, the 10.x backend recipe. Not here: kipy and SWIG details -> [kipy-and-swig-bindings.md](kipy-and-swig-bindings.md); `RunAction` names -> [built-in-automation-features.md](built-in-automation-features.md#action-names-100-and-master).
-Keys: IPC API, protobuf, NNG, api.sock, KICAD_API_SOCKET, KICAD_API_TOKEN, BeginCommit, EndCommit, commit group, RefillZones async, AS_BUSY, AS_TOKEN_MISMATCH, AS_UNIMPLEMENTED, stackup read-only, api-server headless, CustomRule proto, SetNetClasses, RunAction, KiCad 11, release cadence, BoardSession
+Keys: IPC API, protobuf, NNG, api.sock, KICAD_API_SOCKET, KICAD_API_TOKEN, BeginCommit, EndCommit, commit group, RefillZones async, AS_BUSY, AS_TOKEN_MISMATCH, AS_UNIMPLEMENTED, stackup read-only, api-server headless, CustomRule proto, SetNetClasses, RunAction, KiCad 11, KiCad 11 RC1, 11.0.0-RC1, release cadence, BoardSession
 
 ## Versions and cadence
 | Item | Value |
@@ -10,7 +10,7 @@ Keys: IPC API, protobuf, NNG, api.sock, KICAD_API_SOCKET, KICAD_API_TOKEN, Begin
 | KiCad 10.0.0 | 2026-03-20, 7,609 unique commits [P] ([notes](https://www.kicad.org/blog/2026/03/Version-10.0.0-Released/)) |
 | 10.0.x | .1 2026-04-15 · .2 05-09 · .3 05-15 · .4 06-21 · .5 07-22 · .6 08-29 · .7 10-07 (tag 10-06) [P] ([blog src](https://gitlab.com/kicad/services/kicad-website/-/tree/master/content/blog/2026)) |
 | Release policy | Feature merge window closes **Oct 31**; major "annually by January 31st"; 9 and 10 both shipped late [P] ([policy](https://dev-docs.kicad.org/en/rules-guidelines/release-policy/)) |
-| KiCad 11 | Not announced; ~Q1 2027 [I]; plan a migration point. Master changes daily (a custom-rules commit is dated 2026-10-20) |
+| KiCad 11 | **11.0.0-RC1 announced 2026-12-16**, final "soon" unless critical issues appear [P] ([blog](https://www.kicad.org/blog/2026/12/KiCad-Version-11.0.0-Release-Candidate-1-Available/)); image `kicad/kicad:11.0.0-rc1`. What breaks for us → [smoke check](kipy-and-swig-bindings.md#kicad-1100-rc1-smoke-check). The "master" columns below were read from source in October 2026, before RC1 |
 
 ## Mechanics
 - **Transport:** protobuf over NNG on UNIX sockets (named pipes on Windows), handled on KiCad's single UI thread: clients "need to anticipate that API messages may sometimes timeout or fail because KiCad is busy" and "should not open multiple connections" [P] ([dev-docs](https://dev-docs.kicad.org/en/apis-and-binding/ipc-api/)).
@@ -79,7 +79,7 @@ Status at HEAD (2026-12-03): haslam has no IPC code (no `kipy`, no `BoardSession
 
 ## Open questions
 - Can `UpdateItems` modify every field of every item type (padstacks, zone fill settings)? Not tested.
-- KiCad 11 date and final IPC surface not announced.
+- KiCad 11's final release date; the IPC surface of RC1 was not re-read against the matrix above.
 - Socket ownership by project manager vs pcbnew is secondhand [S].
 
 ## Sources
