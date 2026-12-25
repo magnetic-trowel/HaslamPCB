@@ -384,7 +384,7 @@ def _loop_keys():
 def _run_budget(a):
     """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
     pass's own need when it runs (loop final_power_copper; stages.power_copper_need), and that of its power-alone
-    retry, which come after the loop's --time and are not taken from it."""
+    retry, and the link repair's (final_link_repair), which come after the loop's --time and are not taken from it."""
     from haslam import settings as S
     from .loop import DEFAULTS
     t = float(a.time)
@@ -393,7 +393,8 @@ def _run_budget(a):
     before = os.environ.get(S.ENV)
     try:
         S.use(a.set)
-        on = S.merge("loop", DEFAULTS, {}).get("final_power_copper")
+        o = S.merge("loop", DEFAULTS, {})
+        on, links = o.get("final_power_copper"), o.get("final_link_repair")
     except S.SettingError:
         return t                    # run() reports the bad key
     finally:
@@ -401,14 +402,17 @@ def _run_budget(a):
             os.environ.pop(S.ENV, None)
         else:
             os.environ[S.ENV] = before
-    if not on:
-        return t
+    from haslam.route.link_repair import need as link_repair_need
+
     from .stages import power_copper_need
     try:
-        # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
-        return t + power_copper_need(a.input) + power_copper_need(a.input, ["power"])
+        if on:      # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
+            t += power_copper_need(a.input) + power_copper_need(a.input, ["power"])
+        if links:
+            t += link_repair_need(a.input)
     except OSError:
-        return t
+        return float(a.time)
+    return t
 
 
 def _menu_auto(sets):

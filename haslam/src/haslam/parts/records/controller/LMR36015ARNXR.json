@@ -596,6 +596,12 @@
    "src": "model",
    "loc": "LMR36015A_TRANS.LIB .PARAM",
    "method": "model"
+  },
+  "dead_time_ns": {
+   "typ": 2,
+   "cond": "switch voltage dead time; not ensured by production testing",
+   "src": "ds",
+   "loc": "8.7 System Characteristics, p. 8"
   }
  },
  "curves": {
@@ -2162,10 +2168,6 @@
   {
    "key": "rdson_vs_tj",
    "reason": "No RDS(on) vs temperature curve; only 25 C typ and the over-temperature maximum are given."
-  },
-  {
-   "key": "dead_time_ns",
-   "reason": "Not specified."
   },
   {
    "key": "stock",

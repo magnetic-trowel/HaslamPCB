@@ -162,6 +162,32 @@ def _sig(x,n=4):
     return float(f'{x:.{n}g}')
 
 
+def attach_rise(rec,fig,irms,where=''):
+    """Put the temperature-rise curve of one part into its record, and say so in its gap; returns the ambiguities it raises."""
+    T,amb,C = fig['T'],[],rec['curves']
+    pts = [(0.,0.)]+[(x,max(0.,y)) for x,y in T if x>.01*fig['xtop']]
+    at = _at(pts,irms)
+    tn = f'Curve ends at {pts[-1][0]:.4g} A, {pts[-1][1]:.3g} °C. The 0 A point is definitional.'
+    if at is not None:
+        tn += f" At the table's Irms ({irms:g} A for 40 °C) the curve shows {at:.3g} °C."
+        if abs(at-40)>5:
+            amb.append(dict(kind='figure',keys=['irms_A','temperature_rise_vs_current'],says=f"At the table's Irms ({irms:g} A, defined at 40 °C rise) the plotted temperature rise is {at:.3g} °C; the sheet states no test board for either.",
+                            used='both, as printed: params hold the table, curves the figure. Neither is corrected.'))
+    if fig.get('tsaid'):
+        amb.append(dict(kind='figure',keys=['temperature_rise_vs_current'],says=f"The temperature axis of the panel prints {fig['tsaid']}: the other labels run evenly.",used='the even axis; the label is taken as a misprint'))
+    few = [[_sig(x),_sig(y,3)] for x,y in thin(pts,fig['xtop'],fig['ttop'],.003)]
+    limit_T = lambda y:max(fig.get('tres',0),.0075)*fig['ttop']
+    few = figpanels.fill(few,pts,limit_T,lambda x,y:[_sig(x),_sig(y,3)])
+    figpanels.refuse_far(few,pts,limit_T,f"{rec['mpn']} temperature_rise_vs_current")
+    C['temperature_rise_vs_current'] = dict(x='current_A',y='temperature_rise_K',points=few,
+        cond='DC; ambient and test board not stated',src='ds',loc=fig.get('where_T') or where.replace('blue curve (left axis)','red curve (right axis)'),method='digitized',
+        uncertainty=fig.get('unc_T') or f"±{_sig(max(fig['tres'],.01)*fig['ttop'],2):g} °C and ±{_sig(max(fig['xres'],.004)*fig['xtop'],2):g} A: vector path, right axis taken evenly between the frame edges",note=tn)
+    for g in rec['gaps']:
+        if g['key']=='irms_20K_rise_A':
+            g['reason'] = 'Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current.'
+    return amb
+
+
 def attach(rec,fig,isat,drop,irms):
     """Put the curves of one part (an entry of read()) into its record: curves, what they say against the table, gaps and texts."""
     L,T = fig['L'],fig['T']
@@ -197,26 +223,7 @@ def attach(rec,fig,isat,drop,irms):
         uncertainty=fig.get('unc') or f"±{_sig(max(fig['yres'],.004)*fig['ytop'],2):g} µH and ±{_sig(max(fig['xres'],.004)*fig['xtop'],2):g} A: "+scale.format(f"{max(fig['xres'],fig['yres']):.1%}"),note=note)
     closed = {'inductance_vs_current'}
     if T:
-        pts = [(0.,0.)]+[(x,max(0.,y)) for x,y in T if x>.01*fig['xtop']]
-        at = _at(pts,irms)
-        tn = f'Curve ends at {pts[-1][0]:.4g} A, {pts[-1][1]:.3g} °C. The 0 A point is definitional.'
-        if at is not None:
-            tn += f" At the table's Irms ({irms:g} A for 40 °C) the curve shows {at:.3g} °C."
-            if abs(at-40)>5:
-                amb.append(dict(kind='figure',keys=['irms_A','temperature_rise_vs_current'],says=f"At the table's Irms ({irms:g} A, defined at 40 °C rise) the plotted temperature rise is {at:.3g} °C; the sheet states no test board for either.",
-                                used='both, as printed: params hold the table, curves the figure. Neither is corrected.'))
-        if fig.get('tsaid'):
-            amb.append(dict(kind='figure',keys=['temperature_rise_vs_current'],says=f"The temperature axis of the panel prints {fig['tsaid']}: the other labels run evenly.",used='the even axis; the label is taken as a misprint'))
-        few = [[_sig(x),_sig(y,3)] for x,y in thin(pts,fig['xtop'],fig['ttop'],.003)]
-        limit_T = lambda y:max(fig.get('tres',0),.0075)*fig['ttop']
-        few = figpanels.fill(few,pts,limit_T,lambda x,y:[_sig(x),_sig(y,3)])
-        figpanels.refuse_far(few,pts,limit_T,f"{rec['mpn']} temperature_rise_vs_current")
-        C['temperature_rise_vs_current'] = dict(x='current_A',y='temperature_rise_K',points=few,
-            cond='DC; ambient and test board not stated',src='ds',loc=fig.get('where_T') or where.replace('blue curve (left axis)','red curve (right axis)'),method='digitized',
-            uncertainty=fig.get('unc_T') or f"±{_sig(max(fig['tres'],.01)*fig['ttop'],2):g} °C and ±{_sig(max(fig['xres'],.004)*fig['xtop'],2):g} A: vector path, right axis taken evenly between the frame edges",note=tn)
-        for g in rec['gaps']:
-            if g['key']=='irms_20K_rise_A':
-                g['reason'] = 'Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current.'
+        amb += attach_rise(rec,fig,irms,where)
     rec['gaps'] = [g for g in rec['gaps'] if g['key'] not in closed]
     if amb:
         rec['ambiguities'] = rec.get('ambiguities',[])+amb

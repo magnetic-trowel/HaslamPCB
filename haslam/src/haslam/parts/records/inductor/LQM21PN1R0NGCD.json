@@ -209,17 +209,10 @@
   },
   "srf_MHz": {
    "typ": 99.0,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 99.0",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data"
-  },
-  "impedance_peak_ohm": {
-   "typ": 1374.0,
-   "cond": "at 99.03 MHz, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "cond": "typical value of the list, no DC bias; the served |Z| is highest there (1374 ohm) but the data end at 110 MHz, before it has fallen by 10 %; minimum 50 MHz from the sheet (p. 1 ratings table, row LQM21PN1R0NGCD)",
+   "src": "list",
+   "loc": "column SRF(MHz)",
+   "min": 50.0
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 1.221,
@@ -236,7 +229,7 @@
    "method": "vendor-data"
   },
   "srf_model_MHz": {
-   "typ": 296.5,
+   "typ": 33.27,
    "cond": "|Z| maximum of the netlist",
    "src": "net",
    "loc": "nodal analysis of the netlist",
@@ -771,6 +764,10 @@
      1241.0
     ],
     [
+     92.3332,
+     1342.0
+    ],
+    [
      99.0311,
      1374.0
     ],
@@ -779,7 +776,7 @@
      1266.0
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -961,15 +958,35 @@
      1.499
     ],
     [
+     77.5038,
+     1.346
+    ],
+    [
+     80.2657,
+     1.2461
+    ],
+    [
      83.126,
      1.1021
+    ],
+    [
+     86.0883,
+     0.91839
+    ],
+    [
+     89.1561,
+     0.68991
+    ],
+    [
+     92.3332,
+     0.42683
     ],
     [
      95.6235,
      0.13179
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 197 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 197",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1019,6 +1036,10 @@
      147.8
     ],
     [
+     352.737,
+     155.9
+    ],
+    [
      365.307,
      154.7
     ],
@@ -1027,8 +1048,20 @@
      159.0
     ],
     [
+     420.228,
+     165.3
+    ],
+    [
      466.774,
      170.6
+    ],
+    [
+     483.407,
+     178.1
+    ],
+    [
+     500.634,
+     177.5
     ],
     [
      536.95,
@@ -1135,6 +1168,10 @@
      4073.0
     ],
     [
+     14434.1,
+     4693.0
+    ],
+    [
      15481.1,
      5549.0
     ],
@@ -1143,8 +1180,16 @@
      7390.0
     ],
     [
+     17808.6,
+     8193.0
+    ],
+    [
      19781.1,
      11520.0
+    ],
+    [
+     21216.1,
+     14570.0
     ],
     [
      22755.1,
@@ -1159,7 +1204,7 @@
      39730.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1182,13 +1227,17 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQM21PN1R0NGC",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 7.835e-07; L2 2-3 6.19e-08; L3 3-4 6.19e-08; R1 port1-1 148.8; R2 2-3 3499; R3 3-4 1.067; R4 4-port2 0.1; CP port1-3 2.602e-12; C1 1-2 4.337e-11. Evaluated: L(100 kHz) 0.9072 µH, |Z| peak 226.8 ohm at 296.5 MHz, Re Z(500 kHz) 134.3 mΩ (measured 177.5). Against the measured |Z| up to half the resonance the largest difference is -60 %. It leaves the measured curve by more than 10 % from 0.103564 MHz: use the impedance curve, not the netlist, from there up."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 7.835e-07; L2 2-3 6.19e-08; L3 3-4 6.19e-08; R1 port1-1 148.8; R2 2-3 3499; R3 3-4 1.067; R4 4-port2 0.1; CP port1-3 2.602e-12; C1 1-2 4.337e-11. Evaluated: L(100 kHz) 0.9072 µH, |Z| peak 213.3 ohm at 33.27 MHz, Re Z(500 kHz) 134.3 mΩ (measured 177.5). Against the measured |Z| up to half the resonance the largest difference is -60 %. It leaves the measured curve by more than 10 % from 0.103564 MHz: use the impedance curve, not the netlist, from there up."
   }
  ],
  "gaps": [
   {
    "key": "isat_A",
    "reason": "The sheet has no rating based on inductance change, and at 20 °C the SimSurfing curve ends at 1 A with L only 28.8 % down. Use inductance_vs_current inside its range."
+  },
+  {
+   "key": "impedance_peak_ohm",
+   "reason": "The served |Z| data end at 110 MHz, before the curve has clearly fallen from its highest point, 1374 ohm at 99.03 MHz"
   },
   {
    "key": "core_loss_large_signal",
@@ -1216,7 +1265,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 99 (|Z| maximum, no DC bias; list column SRF(MHz) 99.0; |Z| curve maximum), the maker's model typ 296.5 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 50/typ 99 (typical value of the list, no DC bias; the served |Z| is highest there (1374 ohm) but the data end at 110 MHz, before it has fallen by 10 %; minimum 50 MHz from the sheet (p. 1 ratings table, row LQM21PN1R0NGCD); column SRF(MHz)), the maker's model typ 33.27 (|Z| maximum of the netlist)."
   },
   {
    "kind": "figure",

@@ -1219,7 +1219,14 @@
    "cond": "SPICE subcircuit ss34 evaluated at 25 °C (TNOM 27 °C, IS scaled with EG and XTI): two parallel diodes legd and grd, each with its RS, solved for the terminal voltage",
    "method": "model",
    "src": "spice",
-   "loc": "computed from .model legd and .model grd"
+   "loc": "computed from .model legd and .model grd",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V",
+     "vf_1A_V"
+    ]
+   }
   },
   "vf_vs_if_spice_150C": {
    "x": "if_A",
@@ -1293,7 +1300,13 @@
    "cond": "same subcircuit at 150 °C (RS has no temperature coefficient in the model)",
    "method": "model",
    "src": "spice",
-   "loc": "computed from .model legd and .model grd"
+   "loc": "computed from .model legd and .model grd",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_3A_150C_V"
+    ]
+   }
   },
   "cj_vs_vr_spice": {
    "x": "vr_V",
@@ -1347,7 +1360,13 @@
    "cond": "depletion capacitance of legd, CJO/(1 + VR/VJ)^M",
    "method": "model",
    "src": "spice",
-   "loc": "computed from .model legd CJO, VJ, M"
+   "loc": "computed from .model legd CJO, VJ, M",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "cj_pF"
+    ]
+   }
   }
  },
  "models": [

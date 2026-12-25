@@ -1,12 +1,12 @@
 # Switching-converter hot loops: membership, measured loop inductance, plane proximity
 
 Scope: canonical home for switching-converter hot-loop rules shared by every topology doc in this folder: membership, loop inductance vs area and plane distance, vertical vs lateral loops, area tiers, estimator. Not here: per-topology numbers -> topology docs (table below); checker implementation -> [../checkers-power.md](../checkers-power.md).
-Keys: hot loop, loop inductance, nH, di/dt, overshoot, CIN_HF, vertical loop, lateral loop, plane distance, image plane, AN-139, SNVA803, EPC WP010, SLYT682, SNVA731, INTVCC loop, loop area tiers, PWR_HOT
+Keys: hot loop, loop inductance, nH, di/dt, overshoot, CIN_HF, vertical loop, lateral loop, plane distance, image plane, AN-139, SNVA803, EPC WP010, simulated or measured, loop inductance anchor, SLYT682, SNVA731, INTVCC loop, loop area tiers, PWR_HOT
 
 ## Hot-loop rules (all topologies)
 1. Hot loop = branches whose current steps 0 → I at each switching edge. Every source ranks it first: make it smallest, place it first, CIN on the IC's layer (hard, integrated converters), solid plane on the next layer (a vertical loop closes through it).
 2. Membership follows from topology (table below): code derives it from the netlist; the LLM only confirms the topology from the datasheet. Detector: topology classifier ([../checkers-power.md](../checkers-power.md)) → member list → ordered pad polygon.
-3. Score loop inductance, not mm. Estimator inputs: area, L1→L2 dielectric, via count. Calibrate absolute nH on SNVA803 and EPC (real 2–20 mm² loops); use AN-139 (10 × 10 cm test loop at 27 MHz; 187 vs 13 nH) only for the plane-distance trend. Report nH, overshoot = L_est × di/dt (warn if >0.2 × V_DS,max, IRP §11), and EPC-style efficiency impact.
+3. Score loop inductance, not mm. Estimator inputs: area, L1→L2 dielectric, via count. No open source gives a measured nH for a dimensioned converter loop, so absolute nH is uncalibrated ([what each source measured](#what-each-source-measured)): SNVA803 and EPC fix the order of magnitude and the ranking of layouts, AN-139 (10 × 10 cm test loop; 187 vs 13 nH) the plane-distance trend. Report nH, overshoot = L_est × di/dt (warn if >0.2 × V_DS,max, IRP §11), and EPC-style efficiency impact.
 4. Via count and next-layer GND coverage (loop hull + 1 mm) are scored through the estimate, not gated, so vertical loops (vias to the first inner plane, SNVA803/EPC) stay legal. Area tiers are soft; never treat a mm number as DRC. No primary source gives a pass/fail loop area.
 5. Second priority: the INTVCC/driver loop.
 6. Stackup: ≥4 layers with L1–L2 dielectric ≤0.127 mm under power stages (soft, strong); prefer vertical loops on multilayer boards when there is room.
@@ -53,19 +53,30 @@ AN-139 Table 1, a 10 × 10 cm loop at 27 MHz [P], VERIFIED by VR:
 ## Second hot loop
  The INTVCC/driver decoupling loop carries about 20 dB less RF energy than the input-cap loop. Make it small and shield it with a solid next-layer plane (AN-139 p.6; [Kueck Pt 1](https://www.analog.com/media/en/technical-documentation/technical-articles/kueck_layout_power_supply_part_1.pdf)) [P].
 
+## What each source measured
+Primary texts re-read 2026-12-24.
+
+| Source | Measured | Not measured |
+|---|---|---|
+| EPC WP010 | Efficiency, power loss and switch-node overshoot of prototype boards; "around 2 nH" for its Si MOSFET board, method not stated | Loop inductance against board thickness and inner-layer distance (Fig. 7: "were simulated"), so the 65 % and 80 % figures below; how the nH axis of the efficiency and overshoot plots was obtained is not stated |
+| TI SNVA803 | Switch-node waveforms | "greater than 1 nH" and "less than 500 pH": no method, model or fixture given |
+| AN-139 Table 1 | L of a 10 × 10 cm loop by resonance ([below](#measured-loop-inductance-vs-plane-distance)) | A converter loop; trace width and fixture inductance not given |
+
+Agreement of our model with the EPC curves is model against model; agreement with SNVA803 is a check against two bounds of unknown origin.
+
 ## Lateral vs vertical loops
 - **TI SNVA803** (LM5146-Q1, [PDF](https://www.ti.com/lit/pdf/snva803)) [P]:
-  - A lateral loop of about 20 mm² is still >1 nH, even over an L2 image plane.
-  - A vertical loop using L2 as the return measures 2 mm² and <500 pH, with about 4 V less overshoot.
+  - A lateral loop of about 20 mm² is stated as >1 nH, even over an L2 image plane.
+  - A vertical loop using L2 as the return has an area of 2 mm² and is stated as <500 pH; about 4 V less overshoot (measured).
   - Four 10 nF 0402/0603 caps at the HS drain, grounded to L2 through multiple 12 mil (0.3 mm) vias.
   - SW polygon = inductor pad + minimum FET connection; SW and BST routed on one layer.
 - **EPC** ([WP010](https://epc-co.com/epc/Portals/0/epc/documents/papers/Optimizing%20PCB%20Layout%20with%20eGaN%20FETs.pdf); [slides](https://epc-co.com/epc/Portals/0/epc/documents/presentations/High-Performance%20Layout%20Techniques%20to%20Maximize%20GaN%20Device%20Performance.pdf)) [P]:
-  - Raising loop inductance from 0.4 to 2.9 nH costs more than 4% efficiency (1 MHz, 12→1.2 V).
-  - Overshoot is 100% of V_in at 1.6 nH vs 30% at 0.4 nH.
-  - The "internal vertical" layout, called "optimal", uses the first inner layer as the return. It gives about 65% lower inductance than the best conventional loop, and +0.8% / +1% full-load efficiency over the vertical and lateral loops.
-  - A vertical loop's inductance rises by up to 80% when board thickness doubles from 31 to 62 mil.
+  - Raising loop inductance from 0.4 to 2.9 nH costs more than 4% efficiency (1 MHz, 12→1.2 V; efficiency measured).
+  - Overshoot is 100% of V_in at 1.6 nH vs 30% at 0.4 nH (overshoot measured).
+  - The "internal vertical" layout, called "optimal", uses the first inner layer as the return. It gives about 65% lower inductance than the best conventional loop (simulated), and +0.8% / +1% full-load efficiency over the vertical and lateral loops.
+  - A vertical loop's inductance rises by up to 80% when board thickness doubles from 31 to 62 mil (simulated).
   - Lateral loops depend on shield distance: 4, 12 and 26 mil were tested, and 4 mil was best.
-  - Benchmark loops: Si MOSFET about 2 nH, eGaN about 1 nH.
+  - Benchmark loops: Si MOSFET about 2 nH ("measured", method not stated), eGaN about 1 nH.
 - **DTU** ([IAS 2020](https://orbit.dtu.dk/files/236953218/IAS_accepted_PCB_for_GaN_2020.pdf)) [S] prefers vertical loops on multilayer boards, but notes they are harder to characterise (via effects).
 - **TI SLYT682** [P]: use a minimum-thickness shield dielectric (for example a 5-mil core) and avoid vias in the hot loop, so noise current stays on the top layer.
 
@@ -73,7 +84,7 @@ AN-139 Table 1, a 10 × 10 cm loop at 27 MHz [P], VERIFIED by VR:
 
 | Threshold | Value | Evidence |
 |---|---|---|
-| Anchors | 20 mm² lateral → >1 nH; 2 mm² vertical → <0.5 nH | SNVA803 [P] |
+| Order of magnitude | 20 mm² lateral → >1 nH; 2 mm² vertical → <0.5 nH | SNVA803 [P], stated without a method |
 | Tiers (IRP §8) | ≤2 mm² excellent, ≤10 mm² acceptable, >20 mm² poor (IRP calls it `fail`; a soft score, not a reject) | [I] |
 | Blog target | <10 mm² | [embeddedhardwaredesign](https://embeddedhardwaredesign.com/dc-dc-buck-converter-pcb-layout-design-guidelines/) [V] |
 | Boost target | <1 cm² | [Firgelli calculator](https://www.firgelliauto.com/blogs/engineering-calculators/boost-converter-calculator) [V] |
@@ -85,7 +96,7 @@ AN-139 Table 1, a 10 × 10 cm loop at 27 MHz [P], VERIFIED by VR:
 ## Open questions
 - **Hubing** ([LearnEMC](https://learnemc.com/not-so-good-emc-design-guidelines)) [P]: the "one layer over an adjacent plane" advice "can be misleading … supplies generating 100 Watts or more may require an isolated return". This needs a power-level context switch.
 - **No primary loop-area limit.** EPC's 0.4 vs 1.6 nH and AN-139's 13 vs 187 nH are performance data, not limits (VR §3).
-- Estimator uncalibrated: calibrate on vendor eval-board layouts.
+- Estimator uncalibrated: no published case gives both the loop's dimensions and a measured nH (a 2025 GaN loop, [Electronics 14:2935](https://www.mdpi.com/2079-9292/14/15/2935), measures 3.02 / 2.60 / 2.34 nH by VNA but prints no dimensions [S]); a coupon or a dimensioned eval board would settle it.
 
 ## Sources
 - [rules_power_rf_analog_dfm.md § 1, § 20](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/rules_power_rf_analog_dfm.md); [verification_rules.md § 1B, § 2, § 3](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/verification_rules.md); [interface_rule_packs.md § 8](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md)

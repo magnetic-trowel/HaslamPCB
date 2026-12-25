@@ -139,14 +139,14 @@ def kicad_net_name(net):
     return net.name if net.is_global else f"/{net.block.name}/{net.name}"
 
 
-def write_project(outdir, design, symtable, netclasses, slug=None, parts=None, fplibs=None):
+def write_project(outdir, design, symtable, netclasses, slug=None, parts=None, fplibs=None, board=None):
     import os
     slug = slug or design.slug
     parts = design.all_parts() if parts is None else parts
     from .. import fab as FAB
     rules = {}
-    bs = design.board_spec
-    prof = FAB.load(bs.fab) if bs and getattr(bs, "fab", None) else None
+    bs = design.boards.get(board) or design.board_spec
+    prof, _ = FAB.for_board(bs)
     if prof:
         rules.update(FAB.board_rules(prof))          # every fab limit, not only track and clearance
     # the design's own minimums may only tighten the fab's (build.py reports one below the profile)
@@ -190,15 +190,15 @@ def write_project(outdir, design, symtable, netclasses, slug=None, parts=None, f
     (outdir / "fp-lib-table").write_text("(fp_lib_table\n  (version 7)\n" + "\n".join(fp_rows) + "\n)\n")
 
 
-def dru_text(design, netclasses, info=None):
+def dru_text(design, netclasses, info=None, board=None):
     """The .kicad_dru text. `info` (a dict), when given, receives pair_mm {frozenset of two KiCad net names: mm}
     of the functional rules and bridging [refs] whose own pads are exempt (haslamsynth.layout reads both)."""
     """Custom DRC rules: barrier clearance/creepage between domain net classes."""
     lines = ["(version 1)", ""]
-    bs = design.board_spec
-    if bs and getattr(bs, "fab", None):
-        from .. import fab as FAB
-        lines += [FAB.dru_rules(FAB.load(bs.fab)), ""]      # first: design rules below take precedence
+    from .. import fab as FAB
+    prof, _ = FAB.for_board(design.boards.get(board) or design.board_spec)
+    if prof:
+        lines += [FAB.dru_rules(prof), ""]      # first: design rules below take precedence
     by_domain = {}
     for c in netclasses.classes.values():
         by_domain.setdefault(c["domain"], []).append(c["name"])

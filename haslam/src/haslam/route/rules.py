@@ -911,14 +911,33 @@ def disallowed(board, item, layer, kind=None):
     default the item's type in lower case): KiCad's items_not_allowed. Geometric conditions are read as not
     matching (an area-limited disallow is the rule areas' business)."""
     kind = (kind or str(item.get("type", ""))).lower()
-    for rule in board.rules:
-        if rule.source != "custom" or not _matches_layer(rule, layer):
-            continue
-        for c in rule.constraints:
-            if c.type == "disallow" and kind in c.items and (rule.condition is None or
-                                                           _cond(board, rule, "disallow", item, None, layer, False)):
-                return True
-    return False
+    return any(rule.source == "custom" and any(c.type == "disallow" and kind in c.items for c in rule.constraints)
+               and matches_item(board, rule, "disallow", item, layer) for rule in board.rules)
+
+
+def matches_item(board, rule, ctype, item, layer):
+    """Whether `rule` applies to `item` alone on `layer`, its geometric conditions read as not matching."""
+    return bool(_matches_layer(rule, layer)
+                and (rule.condition is None or _cond(board, rule, ctype, item, None, layer, False)))
+
+
+def in_area(node):
+    """Whether a compiled condition asks where an item is (GEOMETRIC functions): it holds in part of the board only."""
+    return isinstance(node, tuple) and bool(node) and (
+        (node[0] == "call" and node[2].lower() in GEOMETRIC) or
+        any(in_area(x) for part in node[1:] for x in (part if isinstance(part, list) else (part,))))
+
+
+def physical(board, ctype, a, b=None, layer=None):
+    """The minimum of the custom `ctype` rules (physical_clearance, physical_hole_clearance) between two items, 0.0
+    without one. KiCad tests them beside the electrical clearance, whatever the nets, and reports them as clearance /
+    hole_clearance. An area's rule is read as not matching: over the whole board it would ask for more than KiCad does."""
+    if not any(_by_type(board, ctype)):
+        return 0.0
+    c = evaluate(board, ctype, a, b, layer, geometric=False)
+    if c.severity is not None and str(c.severity).lower() in NON_ERROR:
+        return 0.0
+    return c.min or 0.0
 
 
 def strictest(board, ctype, a, b=None, layer=None):

@@ -35,7 +35,7 @@ from pathlib import Path
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
-from . import geom, sexpr
+from . import geom, sexpr, stackup as STACK
 from .model import Board, Footprint, Keepout, Net, NetClass, Pad, Rules, Stackup, Track, Via, Zone
 from .sexpr import first, flag, kids, value
 from .transform import courtyard, flip_layer, fp_pads_xy, norm_deg, rotate, transform_coords
@@ -443,15 +443,18 @@ class _Reader:
                         diel.append((th(g), er))
         if order and sorted(order) == sorted(self.cu) and all(g > 0 for g in gaps):
             self.cu = order
-            return Stackup(copper=order, cu_thickness=tcu, gaps=gaps, er=ers, thickness=thickness, source="file")
-        if su is not None and order:
-            self.warnings.append("stackup does not match the copper layers; using KiCad's default stackup")
-        # KiCad's default (BOARD_STACKUP::BuildDefaultStackupList): 35 um copper, 10 um mask
-        # per side, the rest split evenly between the dielectrics
-        n = len(self.cu)
-        d = (thickness - 0.035 * n - 0.02) / max(1, n - 1)
-        return Stackup(copper=list(self.cu), cu_thickness=[0.035] * n, gaps=[d] * (n - 1), er=[4.5] * (n - 1),
-                       thickness=thickness, source="default")
+            unedited = STACK.untouched_default(gaps, ers, thickness)
+            if unedited is None:
+                return Stackup(copper=order, cu_thickness=tcu, gaps=gaps, er=ers, thickness=thickness, source="file")
+            why, thickness = unedited
+            if STACK.edited_copper(tcu):
+                self.warnings.append(f"the stackup's dielectrics are KiCad's unedited default ({why}); assuming the fab's "
+                                     "standard build for them and keeping the copper thicknesses the file states")
+                return STACK.fab_default(order, thickness, tcu)
+            self.warnings.append(f"the stackup is KiCad's unedited default ({why}); assuming the fab's standard build")
+        elif su is not None and order:
+            self.warnings.append("stackup does not match the copper layers; assuming the fab's standard build")
+        return STACK.fab_default(self.cu, thickness)
 
     def expand_layers(self, names):
         out = []

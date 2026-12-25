@@ -45,7 +45,7 @@
   "body_mm": [
    6.6,
    6.6,
-   5.7
+   6.0
   ],
   "pins": {
    "1": "anode (+)",
@@ -68,7 +68,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 11 \"Landing Pad\", diameter 6.3: A 1.9 (gap), B 3.5 (pad length), C 1.6 (pad width) mm; pad centres at +-(A/2 + B/2) = +-2.7 mm (computed). body_mm is the seat plate W x H 6.6 x 6.6 mm (p. 2 size EB) and can length L 5.7 mm; can diameter 6.3 mm. Pin numbering (1 = anode) is this record's convention"
+  "loc": "p. 11 \"Landing Pad\", diameter 6.3: A 1.9 (gap), B 3.5 (pad length), C 1.6 (pad width) mm; pad centres at +-(A/2 + B/2) = +-2.7 mm (computed). body_mm is the seat plate W x H 6.6 x 6.6 mm (p. 2 size EB) and can length L 5.7 mm; can diameter 6.3 mm. Pin numbering (1 = anode) is this record's convention; body height: the maximum"
  },
  "params": {
   "capacitance_uF": {
@@ -200,6 +200,10 @@
   {
    "key": "capacitance_vs_temperature",
    "reason": "not published: the datasheet gives only the +-20 % tolerance at 20 C and post-test limits; no capacitance-vs-temperature curve or limit at temperature"
+  },
+  {
+   "key": "dissipation_factor_fraction",
+   "reason": "Table 1 of the series data sheet has no dissipation factor column for A765; only its end-of-test limit relative to an unprinted specified value is given"
   }
  ],
  "notes": [

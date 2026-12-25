@@ -6,7 +6,8 @@ reference rules.
 The scorer never judges the file a method wrote. It transplants only what the task lets
 a method change into a fresh copy of the task input: tracks, arcs and vias for routing,
 plus, in route and joint tasks, the copper zones and net copper graphics a method adds and pads'
-own zone connection; footprint poses (position, rotation, side) for placement. Edits to anything
+own zone connection; footprint poses (position, rotation, side) and the place and angle of the moved
+parts' visible Reference and Value labels for placement. Edits to anything
 else (rules, outline, keepouts, the zones the task gives, other pad properties, layers, nets)
 therefore cannot change a score. Since task spec 12 the task inputs carry no net-carrying pours or
 copper graphics (prepare.py): what a method builds is all its own, and the human reference's pours
@@ -17,7 +18,8 @@ and power polygons reach the scorer as added copper, judged like a method's. The
          connect anything); added zones legal (below)
   joint  as place (added zones and pads' zone connection excepted: never in the placement that
          is judged), then as route, added zones included (joint and joint-fixed tasks)
-  place  pad nets and every non-pose property untouched; locked footprints unmoved; no
+  place  pad nets and every non-pose property untouched (a label may move, v18, not be hidden, resized,
+         put on another layer or taken off the board); locked footprints unmoved; no
          footprints added or removed; no copper added
 
 Added zones (route, joint and joint-fixed tasks, score v10, v17; pcbnew_ops._added_zones). In joint
@@ -94,7 +96,14 @@ from .boardfiles import board_path, install_rules, unconnected_ignored
 #     keepout is legal: the fill is clipped and knocked out, DRC checks it; overlapping zones at equal priority
 #     are legal: the filler breaks the tie by uuid, which must be unique), and copper graphics on a task net are routing (transplanted). With task spec 12 the human
 #     reference's pours and power polygons are added copper, and qualify the board only if they pass
-SCORE_VERSION = 17
+# 18: two kinds of input errors 16 missed are inherited: a footprint text ("Footprint text of U1": 16 read a part
+#     called "text", so it was no rigid violation) and unresolved_variable without any item (tools.ITEMLESS_INPUT_TYPES).
+#     A board without an outline stays an error and is reported as blocking: the task input is defective
+#     Also in 18: a placement may move and turn the visible Reference and Value labels of the parts it places (not hide, resize
+#     or re-layer them, nor take them off the board). A label's place depends on the parts around it, so a finished
+#     layout moves them; before, doing so was a foreign change and silkscreen checks judged the library's position.
+#     An output that leaves its labels alone scores exactly as in v17
+SCORE_VERSION = 18
 # KiCad 10's DRC report stops listing unconnected items at 499 and other violations at 199
 # per type (drc_engine ERROR_LIMIT / EXTENDED_ERROR_LIMIT).
 DRC_UNCONNECTED_CAP = 499
@@ -257,7 +266,8 @@ def _strict_input_report(board, scoring_dir):
 
 def blocking_errors(report, refs):
     """{type: n} of a task input's error-level violations that keep every method from `clean` (score 16): no placement
-    can change them (tools.rigid_violation) and the scorer cannot inherit them, because an item has no uuid or their
+    can change them (tools.rigid_violation) and the scorer cannot inherit them, because the board has no outline
+    (tools.no_outline: a defective task, to repair or drop), an item has no uuid or their
     type fills the DRC report's cap (the input's and the output's capped lists need not hold the same violations).
     Net-less shorts are no errors."""
     errs = tools.split_drc(report)["own"]

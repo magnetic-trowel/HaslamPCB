@@ -16,6 +16,8 @@ import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import zener
 
+import partgen_zener
+
 NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice')
 RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'zener').glob('*.json'))]
 get = lambda mpn:next(r for r in RECORDS if r['mpn']==mpn)
@@ -33,7 +35,8 @@ def volts(records,ma,temp=27):
     text = ['zener']
     for k,r in enumerate(records):
         s = zener.subckt(r)[0]
-        text += [s,f"X{k} k{k} 0 {re.search(r'.subckt (\S+)',s)[1]}",f'I{k} 0 k{k} {ma(r)}m']
+        name = re.search(r'.subckt (\S+)',s)[1]
+        text += [s,f'X{k} k{k} 0 {name}',f'I{k} 0 k{k} {ma(r)}m']
     text += [f'.options temp={temp} tnom=27','.control','op',*(f'print v(k{k})' for k in range(len(records))),'.endc','.end']
     return [float(x) for x in re.findall(r'^v\(k\d+\) = (\S+)',ngspice(text),re.M)]
 
@@ -128,6 +131,20 @@ class Records(unittest.TestCase):
             zener.impedance({**r,'curves':{}})
 
 
+class Licence(unittest.TestCase):
+    """onsemi's models are marked as licensed software: linked, never read."""
+    def test_no_record_holds_a_value_of_a_model(self):
+        for r in RECORDS:
+            self.assertFalse([k for part in ('params','curves') for k,v in r.get(part,{}).items() if v.get('method')=='model' or 'model' in k],r['mpn'])
+            self.assertFalse([s for s in r['sources'] if s['kind']=='model'],r['mpn'])
+
+    def test_the_generator_runs_no_model(self):
+        source = Path(partgen_zener.__file__).read_text(encoding='utf-8')
+        self.assertNotIn("method='model'",source)
+        self.assertNotIn('NGSPICE',source)
+        self.assertNotIn("kind='model'",source)
+
+
 @unittest.skipUnless(NGSPICE,'ngspice is not installed')
 class Spice(unittest.TestCase):
     def test_nominal_voltage_at_the_test_current(self):
@@ -158,7 +175,8 @@ class Spice(unittest.TestCase):
         for k,r in enumerate(some):
             s = zener.subckt(r)[0]
             end = r['curves']['cj_vs_vr']['points'][-1][0]
-            text += [s,f"X{k} k{k} 0 {re.search(r'.subckt (\S+)',s)[1]}",f'V{k} k{k} 0 dc {end} ac 1']
+            name = re.search(r'.subckt (\S+)',s)[1]
+            text += [s,f'X{k} k{k} 0 {name}',f'V{k} k{k} 0 dc {end} ac 1']
         text += ['.options temp=27 tnom=27','.control','ac lin 1 1meg 1meg',*(f'print imag(i(v{k}))' for k in range(len(some))),'.endc','.end']
         out = ngspice(text)
         got = [abs(float(x))/(2e6*math.pi)*1e12 for x in re.findall(r'^imag\(i\(v\d+\)\) = (\S+)',out,re.M)]

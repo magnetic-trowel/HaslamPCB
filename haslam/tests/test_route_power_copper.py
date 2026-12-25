@@ -252,3 +252,90 @@ def test_design_currents_use_staged_netlist_without_weakening_part_loads(tmp_pat
     assert pc.design_currents(board, None, nets, {"VIN"}, {"GND"}) == {"VIN": 3}
     op = {"parts": {"J": {"I_A": 4}}}
     assert pc.design_currents(board, op, nets, {"VIN"}, {"GND"}) == {"VIN": 4, "GND": 4}
+
+
+# ---- one current per net for power copper and the width gate (F7 audit, 2026-12-24: +3V3 sized at the DC plan's 0.072 A
+# and judged at 0.5 A; the switch node judged at 1 A and never sized)
+def _netlist(tmp_path, monkeypatch, *nets):
+    import json
+    d = tmp_path / "out"
+    d.mkdir()
+    (d / "netlist.json").write_text(json.dumps({"board": {}, "nets": list(nets)}))
+    monkeypatch.delenv("HASLAM_POWER_NETLIST", raising=False)
+    monkeypatch.delenv("HASLAM_WIDTH_INJECTIONS", raising=False)
+    return d / "b.kicad_pcb"
+
+
+def _bare(project, tracks=(), power=(), ground=()):
+    from types import SimpleNamespace as NS
+    p = object.__new__(pc.PowerCopper)
+    p.path = p.project = project
+    p.o = dict(pc.DEFAULTS)
+    p.log = lambda *a: None
+    p.board = NS(tracks=list(tracks), vias=[])
+    p.power, p.ground, p.current, p.current_src = set(power), set(ground), {}, {}
+    p.edits, p.rated = {}, {}
+    return p
+
+
+def test_run_sizes_the_staged_board_with_the_projects_netlist(tmp_path, monkeypatch):
+    seen = {}
+
+    class Stop(Exception):
+        pass
+
+    def fake(path, opts=None, log=print, project=None):
+        seen.update(path=path, project=project)
+        raise Stop
+    project = _netlist(tmp_path, monkeypatch, {"name": "+3V3", "i_max": 0.5})
+    routed = tmp_path / "s1" / "b.kicad_pcb"
+    routed.parent.mkdir()
+    routed.write_text("(kicad_pcb)")
+    monkeypatch.setattr(pc, "PowerCopper", fake)
+    with pytest.raises(Stop):
+        pc.run(routed, tmp_path / "o.kicad_pcb", workdir=tmp_path / "w", project=project)
+    assert pc.design_currents(seen["project"], None, {}, {"+3V3"}, set()) == {"+3V3": 0.5}
+    assert pc.design_currents(seen["path"], None, {}, {"+3V3"}, set()) == {}         # what it read before
+
+
+def test_rails_take_the_width_gates_current_not_the_assumed_plan(tmp_path, monkeypatch):
+    from haslam.physics import width_check as WC
+    p = _bare(_netlist(tmp_path, monkeypatch, {"name": "+3V3", "i_max": 0.5}), power={"+3V3", "VX"}, ground={"GND"})
+    p.current, p.current_src = {"+3V3": 0.072, "GND": 0.066}, {"+3V3": "plan (assumed)", "GND": "plan (assumed)"}
+    monkeypatch.setattr(WC, "netlist_with_estimates", lambda path, nl, *a, **k: {"nets": nl["nets"] + [
+        dict(name="GND", i_max=0.198, tier="dc_plan", confidence="high"),
+        dict(name="VX", i_max=9.0, tier="part_rating", confidence="low")]})
+    p._gate_currents()
+    assert p.current == {"+3V3": 0.5, "GND": 0.198}
+    assert "VX" not in p.current                       # the gate only warns there
+
+
+def test_a_declared_switch_node_gets_the_narrowest_width_that_passes(tmp_path, monkeypatch):
+    from haslam.board.model import Track
+    from haslam.physics import width_check as WC
+    tr = [Track("a", "SW", "F.Cu", 0.35, (0, 0), (5, 0)), Track("b", "OK", "F.Cu", 0.35, (0, 2), (5, 2))]
+    p = _bare(_netlist(tmp_path, monkeypatch, {"name": "SW", "i_max": 1.0}, {"name": "OK", "i_max": 0.1},
+                       {"name": "+3V3", "i_max": 0.5}), tr, power={"+3V3"})
+
+    def gate(path, nl, injections=None, pc=None, nets=None):
+        w = min(t.width for t in pc.board.tracks if t.net == "SW")
+        return {"fail": ["SW"] if "SW" in nets and w < need else []}
+    monkeypatch.setattr(WC, "check", gate)
+    need = 0.45
+    assert p.rated_widths() == {"SW": dict(amps=1.0, from_mm=0.35, to_mm=0.5)}
+    assert p.board.tracks == tr                        # the board itself is untouched
+    need = 99.0
+    assert p.rated_widths()["SW"]["to_mm"] is None
+
+
+def test_a_width_that_still_fails_names_net_place_and_what_was_tried(tmp_path, monkeypatch):
+    from haslam.board.model import Track
+    p = _bare(_netlist(tmp_path, monkeypatch), [Track("a", "SW", "F.Cu", 0.35, (0, 0), (5, 0))])
+    p.rated = {"SW": dict(amps=1.0, from_mm=0.35, to_mm=0.5)}
+    p.edits = {"a": [((0, 0), (3, 0), 0.5, "a"), ((3, 0), (5, 0), 0.35, "x")]}
+    p.beside = lambda *a: ("track of ADC_IN", 0.2)
+    row = dict(i_max=1.0, physics_fail=["heat"], hot_at=dict(x=4.0, y=0.0, layer="F.Cu"))
+    r = pc.width_report(p, dict(accepted=True, after_rows={"SW": row}), set())
+    assert r["rated"]["SW"]["widened_mm"] == 3 and len(r["lines"]) == 1
+    for s in ("SW: still fails", "1 A", "routed 0.35 mm, needs 0.5 mm", "(4.00, 0.00) F.Cu", "0.2 mm from track of ADC_IN"):
+        assert s in r["lines"][0]

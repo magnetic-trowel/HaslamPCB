@@ -37,7 +37,7 @@ from haslam import settings as _settings
 from haslam.budget import now as clock_now
 
 from .feedback import PartGeom
-from .scorecard import PLACEMENT_TYPES, Scorecard
+from .scorecard import PLACEMENT_TYPES, Scorecard, open_ids
 
 
 def _log(msg):
@@ -1018,7 +1018,7 @@ class HaslamStages:
             if _stage is not None:
                 bopts.update(_stage[0])
             rep = BR.route(locked, raw, seed=seed, time_s=time_s, workdir=self.wd / f"it{it:02d}" / "bridge",
-                           opts=bopts, log=lambda m: self.log(f"bridge: {m}"))
+                           opts=bopts, log=lambda m: self.log(f"bridge: {m}"), task_input=self.input)
         out = self._path(it, "routed") if _stage is None else self._path(it, f"routed_s{_stage[1]}")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
@@ -1071,6 +1071,34 @@ class HaslamStages:
         new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
                      guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
         new.info["power_copper"] = summary
+        return new
+
+    def link_repair_need(self):
+        """The kept board's link repair's own budget (s): haslam.route.link_repair.need."""
+        from haslam.route import link_repair as LR
+        return LR.need(self.input)
+
+    def link_repair(self, lay, it, time_s):
+        """haslam.route.link_repair on the routed board of `lay` (never worse than the board it got). Returns a new Layout,
+        or None when it kept nothing. It stops with a DRC of the board left in the run's wall limit, for the caller's
+        judgement (rail clear once ran into the limit and the run's last DRC got no time)."""
+        from haslam import budget
+        from haslam.route import drc
+        from haslam.route import link_repair as LR
+        time_s = min(float(time_s), budget.room() - drc.need_s(lay.board))
+        if time_s <= 0:
+            return None
+        d = self.wd / f"it{it:02d}" / "links"
+        d.mkdir(parents=True, exist_ok=True)
+        out = self._path(it, "links")
+        rep = LR.run(self.input, lay.board, out, time_s=time_s, workdir=d, log=lambda m: self.log(m))
+        if not rep["kept"]:
+            return None
+        _project(self.input, out)
+        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
+                     guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
+        new.info["link_repair"] = dict(kept=rep["kept"], tries=len(rep["tries"]), seconds=rep["seconds"],
+                                       physics=[rep["start"]["physics"], rep["final"]["physics"]])
         return new
 
     def diagnose(self, lay, drc_report, it, time_s):
@@ -1133,6 +1161,7 @@ class HaslamStages:
             if stage:
                 rc = recheck(lay.board, brief, stage, terms=self.terms)
                 card.modules = {k: (v or {}).get("u_routed") for k, v in (rc.get("modules") or {}).items()}
+                card.open_modules = open_ids(rc.get("modules") or {})
                 card.method = "recheck"
             elif (brief or {}).get("structures"):
                 # no module stage (or nothing it routed): the routed physics of every module,
@@ -1141,11 +1170,12 @@ class HaslamStages:
                 ph = board_physics(lay.board, brief=brief, terms=self.terms)
                 rc = dict(modules={}, retweak=[], rails=ph.get("_rails"))
                 card.modules = {k: v.get("u") for k, v in ph.items() if not k.startswith("_") and isinstance(v, dict)}
+                card.open_modules = open_ids(ph)
                 card.method = "board_physics"
         except Exception as e:  # noqa: BLE001 - routing results stand without physics
             self.log(f"recheck failed: {type(e).__name__}: {e}")
             rc = {}
-            card.modules, card.method = {}, ""
+            card.modules, card.open_modules, card.method = {}, set(), ""
             card.checked["physics"] = False
             notes.append(f"physics not checked: recheck failed ({type(e).__name__}: {e})")
         if self.brief_error and not card.modules:

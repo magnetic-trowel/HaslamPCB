@@ -832,14 +832,18 @@ class EsdComp:
         self._hc = {}
         self.parts = tuple(sorted({t.i for t in (t_conn, t_prot, t_ic) if t is not None}))
 
+    def consts(self, h):
+        """(L' nH/mm of the surge trace, nH of the protector's via) over a plane at h (inf: the board's thickness)."""
+        h = self.bv.thickness if h == INF else h
+        return lprime_hj(self.w, h), FL.m_self(h, 0.15) + FL._collinear(h, h, 0.0)
+
     def _lp_lv(self, st, px, py):
         """(L' of the surge trace, L of the protector's via down to the plane under it)."""
         h = self.bv.h_ref(st.G[self.tp.i], px, py)
         hh = self.bv.thickness if h == INF else h
         cc = self._hc.get(hh)
         if cc is None:
-            cc = (lprime_hj(self.w, hh), FL.m_self(hh, 0.15) + FL._collinear(hh, hh, 0.0))
-            self._hc[hh] = cc
+            cc = self._hc[hh] = self.consts(hh)
         return cc
 
     def via(self, st):

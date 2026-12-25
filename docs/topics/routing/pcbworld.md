@@ -1,7 +1,7 @@
 # PCBWorld: Gym environment over KiCad PNS, results and lessons (VP-verified)
 
 Scope: PCBWorld environment, agent interface, reward, datasets, results and failure modes. Not here: other benchmarks -> [routing benchmarks](benchmarks-and-datasets.md); PNS engine -> [PNS](kicad-pns-router.md).
-Keys: PCBWorld, PCBWorld-Bench, PCBWorld-Engine, LG AI Research, Gymnasium, PNS::ROUTER, net_select, start_route, make_line, make_via, finish, candidate pool, potential Φ, f_drv, Clean Pass, CP@5, @1, D1, D2, D3-A, D3-B, D3-C, PPO, GRPO, PPO w/o finish, OrthoRoute, KRT, tokens per board
+Keys: PCBWorld, PCBWorld-Bench, PCBWorld-Engine, LG AI Research, Gymnasium, PNS::ROUTER, net_select, start_route, make_line, make_via, finish, candidate pool, potential Φ, f_drv, Clean Pass, CP@5, @1, D1, D2, D3-A, D3-B, D3-C, haslam on D3-C, PPO, GRPO, PPO w/o finish, OrthoRoute, KRT, tokens per board
 
 **Results**
 1. Engine-grounded actions decide LLM success; per-step LLM routing is ruled out on token cost and speed (→ [LLM agents](#llm-agents)).
@@ -42,7 +42,16 @@ API groups: configuration (routing/corner mode, track width, via diameter/drill)
 | D3-C (large challenge split; unevaluated in the paper, since evaluated by two parties on 10 boards, see below the table) | 292 | 6–451 | 101–2,103 | 2–8 (VP) |
 
 - D3 = "679 boards derived from PCBench's open-source PCB corpus": survivors of PCBench's 1,182-board `PCBs_version_9` pool converted to KiCad 9 (VP #7). The compatibility pass edited only `.kicad_pro` (some checks set to ignore, some rule floors zeroed; board files byte-identical), so design rules were not simply kept. A board was kept only if still fully connected and DRV-free after that pass; each keeps its original routing as the reference.
-- D3-C, 10 boards, clean pass: human reference 0.90, Freerouting 0.30, KRT 0.00, PPO 0.00, PCBRouteAgent 0.10 (Haiku) / 0.40 (Opus) ([arXiv 2611.08175](https://arxiv.org/html/2611.08175v2)) [P]; TraceMaker 0.90, Freerouting 2.2.4 0.30 ([PUNKFAB](https://punkfab.com/blog/tracemaker-router/), the author's own run) [V]. haslam has not run D3-C (suite `bench/suites/pcbworld-d3c-test.txt`).
+- D3-C, 10 boards, clean pass: human reference 0.90, Freerouting 0.30, KRT 0.00, PPO 0.00, PCBRouteAgent 0.10 (Haiku) / 0.40 (Opus) ([arXiv 2611.08175](https://arxiv.org/html/2611.08175v2)) [P]; TraceMaker 0.90, Freerouting 2.2.4 0.30 ([PUNKFAB](https://punkfab.com/blog/tracemaker-router/), the author's own run) [V]; Trouting 1.00, KRT 0.50 ([Trouting](https://github.com/TommyHolt/trouting), the author's own run through PCBWorld's scorer) [V].
+- **haslam on the same 10 D3-C boards** (suite `bench/suites/pcbworld-d3c-test.txt`, 2026-11-21, haslam `c2dd008`, KiCad 10.0.7, one attempt per board) [C]:
+
+  | Method | Clean pass | Completion | DRC errors | CPU median / p90 (s) |
+  |---|---|---|---|---|
+  | human copper | 0.900 | 0.938 | 0 | — |
+  | haslam bridge, restarts, fork `37b1a8b` | 0.900 | 0.999 | 0 | 335 / 2,165 |
+  | fork `37b1a8b` alone (`-mp 10`) | 0.900 | 0.994 | 0 | 101 / 143 |
+
+  Scored by haslambench only, not by PCBWorld's own chain (D3-A/B were scored by both, [pcbworld-d3-2611](../../research/routing/pcbworld-d3-2611.md)); 10 boards cannot separate methods one board apart; an older haslam than HEAD. The board the bridge missed (`0496 f-91w`) has one open connection.
 - Evaluations use 99 D3-A boards and 10 D3-B boards (2-layer, one per pad-count quantile; VP #8). Freerouting/RL rows are 4-seed means; LLM rows a single best-of-5 run (so D3-B values on 10 boards are not multiples of 0.1).
 Rule: mine D3 human boards for relation/offset priors and ordinal-magnitude calibration only outside the 99 D3-A + 10 D3-B evaluation boards; never mine, fit or calibrate on those (per-board licences apply) [I].
 

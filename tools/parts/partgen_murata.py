@@ -34,6 +34,7 @@ import numpy as np
 
 import _haslam  # noqa: F401
 import capesl
+import figcurves
 from haslam.parts import library as partlib
 
 SERVICE = 'https://ds.murata.co.jp/simserve/characteristics?'
@@ -362,8 +363,8 @@ def record(part,cache,use=''):
                        f'max deviation |Z| {ez.max()*100:.2g} % (at {fz[kz][ez.argmax()]/1e6:.3g} MHz), ESR {er.max()*100:.2g} % (at {fr[kr][er.argmax()]/1e6:.3g} MHz)')
         tag = '' if v==0 else f'_dc{key(v)}V'
         cond = f'{v:g} V DC, 25 C, small signal, series connection, component only (land pattern and via holes removed, meas p. 4)'
-        for name,y,vals,what in (('esr','esr_mohm',z.real,'Re Z(f)'),('impedance','impedance_mohm',abs(z),'|Z(f)|')):
-            C[f'{name}_vs_frequency{tag}'] = dict(x='frequency_Hz',y=y,points=[[sig(f),sig(q*1e3)] for f,q in zip(grid,vals)],cond=cond,src=id,
+        for name,y,pts,what in (('esr','esr_mohm',[[sig(f),sig(q*1e3)] for f,q in zip(grid,z.real)],'Re Z(f)'),('impedance','impedance_mohm',with_dip(grid,z,fine,zf),'|Z(f)|')):
+            C[f'{name}_vs_frequency{tag}'] = dict(x='frequency_Hz',y=y,points=pts,cond=cond,src=id,
                                                   loc=f'{what} from the Murata netlist for this DC bias, all elements',method='model',uncertainty=unc)
         i = int(np.argmin(abs(zf)))
         P[f'srf_model{tag}_MHz'] = dict(typ=sig(fine[i]/1e6,3),cond=f'frequency of minimum |Z| ({sig(abs(zf[i])*1e3,3):g} mohm), {v:g} V DC, 25 C, component only',src=id,loc='argmin |Z| on 5001 log-spaced points '+(f'{floor/1e6:g}-{top/1e6:g} MHz' if floor else '10 kHz-1 GHz')+' from the netlist',method='model')
@@ -389,9 +390,9 @@ def record(part,cache,use=''):
         why = f'the Murata netlist holds from {floor/1e6:g} MHz (its own Frequency Range) and the measured curves start there'
         P['netlist_frequency_min_MHz'] = dict(min=floor/1e6,cond='lowest frequency the netlist, esr_vs_frequency and impedance_vs_frequency hold for',src='net_dc0',loc='header "Frequency Range"')
     metric,inch = re.match(r'(\d+)M?/(\d+)',row['LWSize_mm_inch']).groups()
-    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[1]],
+    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[2]],
                    lands_mm=[[1,-sig((a+b)/2),0,sig(b),sig(c)],[2,sig((a+b)/2),0,sig(b),sig(c)]],src='spec',
-                   loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2')
+                   loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2; body height: the maximum')
 
     gaps = []
     if floor:
@@ -423,9 +424,9 @@ def record(part,cache,use=''):
     for v in NETLIST_BIASES[1:]:
         p,z = P.get(f'capacitance_bias_{key(v)}V_smallsignal_uF'),C.get(f'impedance_vs_frequency_dc{key(v)}V')
         if p and z:
-            i = min(range(len(grid)),key=lambda j:abs(grid[j]-1e4))
-            x = (z['points'][i][1]**2-C[f'esr_vs_frequency_dc{key(v)}V']['points'][i][1]**2)**.5*1e-3
-            c = 1e6/(2*np.pi*z['points'][i][0]*x)
+            f,r = min(C[f'esr_vs_frequency_dc{key(v)}V']['points'],key=lambda q:abs(q[0]-1e4))
+            x = (dict(map(tuple,z['points']))[f]**2-r**2)**.5*1e-3
+            c = 1e6/(2*np.pi*f*x)
             if abs(c/p['typ']-1)>0.05:
                 split.append(f"{v:g} V {c:.3g} against {p['typ']:.3g} uF")
     if split:
@@ -439,6 +440,17 @@ def record(part,cache,use=''):
                  note='Murata SPICE netlist (.mod, series R-L-C ladder, "Copyright(C) Murata Manufacturing Co., Ltd."); static small-signal, one per dc=<V> and tc=<degC>. First series capacitor per bias at 25 C: '+', '.join(f'{v:g} V {sig(x*1e6,3):g} uF' for v,x in mains.items())+'. Files not committed.')
     return dict(schema=partlib.SCHEMA,mpn=part,manufacturer='Murata',**{'class':'capacitor'},status='research record',summary=summary,
                 family=f'Murata {part[:3]} ({metric}M) {tc} {rated:g} V',sources=src,package=package,params=P,curves=C,models=[model],gaps=gaps,**({'ambiguities':ambiguities} if ambiguities else {}),notes=notes)
+
+
+def with_dip(grid,z,fine,zf):
+    """[[Hz, mohm]] of |Z|: the grid, at which the ESR is given too, and as many of the fine points as a reader needs to stay within 2 % (the dip of a
+    multilayer part is narrower than a step of the grid)."""
+    pts = {sig(f):sig(q*1e3) for f,q in zip(grid,abs(z))}
+    own = {sig(f):q*1e3 for f,q in (*zip(fine,abs(zf)),*zip(grid,abs(z)))}
+    f = sorted(own)
+    y = [own[k] for k in f]
+    keep = figcurves.fill(f,y,[sig(q) for q in y],[k for k,q in enumerate(f) if q in pts],[.019*q for q in y])
+    return [[f[k],sig(y[k])] for k in keep]
 
 
 def _meta(cache,part,id):
