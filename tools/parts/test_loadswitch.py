@@ -61,6 +61,29 @@ class Use(unittest.TestCase):
         self.assertTrue(ls.rds_on(r,.5)[1])
         self.assertRaises(ValueError,ls.operate,r,6,1)
 
+    def test_the_maximum_is_the_printed_one(self):
+        R = lambda mpn,tj,vin=5.:ls.rds_on(get(mpn),vin,tj,worst=True)[0]*1e3
+        for tj in (25,60,105):                                                 # AP22980: one maximum, over -40 to 105 C, and a typical curve
+            self.assertAlmostEqual(R('AP22980FCF10-7',tj),7.5)
+        self.assertAlmostEqual(R('TPS259470ARPWR',25,20.),45)                  # a higher input does not lower it
+        self.assertAlmostEqual(R('MT9700',60),100)
+        self.assertAlmostEqual(R('TPS22919DCKR',25),125)
+        self.assertAlmostEqual(R('TPS22919DCKR',60),200)
+        self.assertAlmostEqual(R('TPS2115APWR',125),150)                       # two maxima, at 25 and at 125 C
+        self.assertTrue(110<R('TPS2115APWR',70)<150<R('TPS2115APWR',135))
+        for r in RECORDS:
+            P = r['params']
+            if 'rds_on_mohm' in P:
+                with self.subTest(r['mpn']):
+                    v = typ(r,'vin_at_V')
+                    y = [ls.rds_on(r,v,t,worst=True)[0]*1e3 for t in range(25,151,5)]
+                    self.assertTrue(all(a<=b+1e-9 for a,b in zip(y,y[1:])),y)
+                    self.assertTrue(all(ls.rds_on(r,v,t)[0]*1e3<=q+1e-9 for t,q in zip(range(25,151,5),y)))
+                    for t,wide,top in ls.maxima(r):
+                        self.assertGreaterEqual(ls.rds_on(r,v,t,worst=True)[0]*1e3,top-1e-9)
+                        bare = dict(r,curves={k:c for k,c in r.get('curves',{}).items() if k!='rds_on_vs_temperature'})
+                        self.assertAlmostEqual(ls.rds_on(r,v,t,worst=True)[0],ls.rds_on(bare,v,t,worst=True)[0])      # a typical curve moves no printed maximum
+
     def test_refusals(self):
         refused(self,ls,'an input of 12 V is refused','TPS22965DSGR','--vin',12,'--iout',1)
         refused(self,ls,'an input of 12 V is refused','AP22980FCF10-7','--vin',12,'--iout',1)
@@ -76,7 +99,8 @@ class Use(unittest.TestCase):
         self.assertIn('ABOVE THE LIMIT of 125 C',out)
         self.assertIn('one of 2 channels',out)
         self.assertIn('VBIAS not given',out)
-        out = run(ls,'AP22980FCF10-7','--vin',5,'--iout',3)[1]
+        self.assertIn('maximum: 7.5 mOhm',run(ls,'AP22980FCF10-7','--vin',5,'--iout',3)[1])
+        out = run(ls,'SY6280AAC','--vin',5,'--iout',1)[1]
         self.assertIn('maximum unknown, typical resistance',out)
         self.assertIn('NOT a maximum',out)
 

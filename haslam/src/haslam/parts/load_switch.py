@@ -9,8 +9,9 @@
     inrush(record, cout, vin)            # current into the output capacitor at the published rise time
     short(record, vin, ta, theta)        # power in the switch while the limit holds a short circuit
 
-Typical values, worst case with worst=True. The resistance follows rds_on_vs_vin and the shape of rds_on_vs_temperature; without the
-second it rises linearly to rds_on_hot_mohm. Nothing is extrapolated in voltage. `assumed` lists what the record did not give.
+Typical values, worst case with worst=True. The typical resistance follows rds_on_vs_vin and the shape of rds_on_vs_temperature; without
+the second it rises linearly to rds_on_hot_mohm. The worst case is a printed maximum, never the typical curve (`highest`).
+Nothing is extrapolated in voltage. `assumed` lists what the record did not give.
 One channel of a dual switch, at the VBIAS the record names. An input, bias, current or ambient outside the record is refused; a junction above its limit
 is computed and flagged (`too_hot`). vin in V, iout in A, theta in K/W, cout in uF.
 """
@@ -44,6 +45,57 @@ def hot(record):
     return float(m[1]),top/(r['max'] if 'max' in h and 'max' in r else r.get('typ',r.get('max')))
 
 
+def shape(record,tj,at):
+    """(ratio of the typical resistance at tj to that at `at`, assumed) from rds_on_vs_temperature; (None, []) without the curve."""
+    if 'rds_on_vs_temperature' not in record.get('curves',{}):
+        return None,[]
+    (a,b),(c,d) = record['curves']['rds_on_vs_temperature']['points'][-2:]
+    y = [curve(record,'rds_on_vs_temperature',t)[0]*(1+(d-b)/(c-a)*(t-c)/d if t>c else 1) for t in (tj,at)]      # the last slope goes on
+    return y[0]/y[1],[f'rds_on_vs_temperature ends at {c:g} C: its last slope goes on'] if tj>c else []
+
+
+def maxima(record):
+    """The printed maxima, mohm: [(temperature or top of the range, covers a range, value)], that of 25 C first."""
+    out = []
+    for key in ('rds_on_mohm','rds_on_hot_mohm'):
+        q = record['params'].get(key,{})
+        m = 'max' in q and re.search(r'(-?\d+ to )?(\d+) C\b(?!.*\d C\b)',q['cond'])
+        if m:
+            out.append((float(m[2]),bool(m[1]),q['max']))
+    return out
+
+
+def highest(record,tj):
+    """(maximum resistance at tj, mohm, assumed) from the printed maxima; (None, []) where the record has none.
+
+    A maximum over a temperature range holds as it stands up to the top of the range; at 25 C and below, that of 25 C is the closer one.
+    A maximum at one temperature is scaled by the typical curve's ratio to its value there, between two of them by the curve's course.
+    Beyond the last one the curve goes on from it, or without a curve the straight line from 25 C."""
+    at = maxima(record)
+    if not at:
+        return None,[]
+    (t0,wide,low),(t1,over,top) = at[0],at[-1]
+    if tj<=t0 and wide:
+        return low,[]
+    if tj<=t0 or len(at)==1 and not wide:
+        k,why = shape(record,tj,t0)
+        return (low*k,why) if k is not None else (low,[] if tj==t0 else ['no temperature dependence in the record'])
+    if over and tj<=t1:
+        return top,[]
+    k,why = shape(record,tj,t1)
+    if tj<t1:
+        if k is None:
+            return low+(top-low)*(tj-t0)/(t1-t0),['the maximum rises linearly to rds_on_hot_mohm']
+        end = shape(record,t0,t1)[0]
+        return low+(top-low)*(k-end)/(1-end),why
+    if k is None and t0==t1 and len(at)>1:
+        k,why = 1.,['no temperature dependence in the record']
+    elif k is None:
+        cool = low if len(at)>1 else typ(record,'rds_on_mohm')              # at 25 C
+        k,why = 1+(1-cool/top)*(tj-t1)/(t1-25),['the maximum rises linearly beyond rds_on_hot_mohm']
+    return top*k,why
+
+
 def rds_on(record,vin=None,tj=25.,worst=False):
     P,C,assumed = record['params'],record.get('curves',{}),[]
     if 'rds_on_mohm' not in P:
@@ -58,26 +110,20 @@ def rds_on(record,vin=None,tj=25.,worst=False):
             assumed.append(f'rds_on_vs_vin does not reach {vin:g} V: its end value')
     elif vin is not None and at is not None and vin!=at:
         assumed.append(f'the resistance at {at:g} V holds at {vin:g} V')
-    if worst and not P['rds_on_mohm'].get('max'):
+    if worst:
+        top,why = highest(record,tj)
+        if top is not None:
+            return max(r/typ(record,'rds_on_mohm'),1.)*top*1e-3,assumed+why      # a higher input than the maximum's does not lower it
         assumed.append('NOT a maximum: the record has the typical resistance only')
-    elif worst:
-        r *= P['rds_on_mohm']['max']/typ(record,'rds_on_mohm')
     if tj!=25:
         h = hot(record)
-        if 'rds_on_vs_temperature' in C:
-            pts = C['rds_on_vs_temperature']['points']
-            k = curve(record,'rds_on_vs_temperature',tj)[0]/curve(record,'rds_on_vs_temperature',25.)[0]
-            if tj>pts[-1][0]:                                             # carry the last slope on to a hotter junction
-                (a,b),(c,d) = pts[-2:]
-                k *= 1+(d-b)/(c-a)*(tj-c)/d
-                assumed.append(f'rds_on_vs_temperature ends at {c:g} C: its last slope goes on')
-        elif h:
-            k = 1+(h[1]-1)*(tj-25)/(h[0]-25)
-            assumed.append('the resistance rises linearly to rds_on_hot_mohm')
-        else:
-            k = 1.
-            assumed.append('no temperature dependence in the record')
+        k,why = shape(record,tj,25.)
+        if k is None and h:
+            k,why = 1+(h[1]-1)*(tj-25)/(h[0]-25),['the resistance rises linearly to rds_on_hot_mohm']
+        elif k is None:
+            k,why = 1.,['no temperature dependence in the record']
         r *= k
+        assumed += why
     return r*1e-3,assumed
 
 
@@ -157,7 +203,7 @@ def main(argv=None):
         print(f'one of {n} channels, the other without load')
     for name,worst in (('typical',False),('maximum',True)):
         o = operate(r,a.vin,a.iout,a.ta,a.theta,worst,a.vbias)
-        if worst and 'max' not in r['params']['rds_on_mohm']:
+        if worst and not maxima(r):
             name = 'maximum unknown, typical resistance'
         print(f"{name}: {o['ohm']*1e3:.1f} mOhm, {o['drop_V']*1e3:.0f} mV, {o['loss_W']*1e3:.0f} mW, TJ {o['tj_C']:.0f} C{refuse.hot(r,o['tj_C'])}",
               *([f"{abs(o['limit_margin_A']):.2f} A {'below' if o['limit_margin_A']>=0 else 'ABOVE'} the lowest current limit ({r['params']['current_limit_A']['cond']})"] if o['limit_margin_A'] is not None else []),*(f'assumed: {x}' for x in o['assumed']),sep='; ')
