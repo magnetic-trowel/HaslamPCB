@@ -33,6 +33,7 @@ Keys: sparrow, jagua-rs, hazards, guided local search, irregular nesting, sequen
 - **Origami/foldable PCBs**: PCB Origami, PCBend joints free of rigid parts, Miura-ori stretchable boards [S].
 
 ## Use in haslam
+Status at HEAD (2026-12-25): no sparrow, sequence-pair, HOLA, IPSep, DEE or ASP code. Nearest own test: swapping and turning interchangeable parts to remove crossings (untangle) did not work, opens +5.4 %, p 0.98 ([routability](../../research/placement/placement-routability-2611.md#routing-test-placement-routability-2026-11-15)); it is weak evidence against orientation cleanup on crossings alone, not a test of DEE [I].
 - **sparrow-style legalizer** [I]: fix outline; courtyards = interior hazards; outline complement, keep-outs, hole clearances, connector-overhang zones = hazards with per-type filters (height zones under heatsinks, no-back-side zones); allow overlaps; GLS on weighted overlap proxy + displacement-from-target + HPWL; then compress block bounding boxes. Keep connectivity terms or inflate courtyards by channel margins (nesting ignores nets).
 - **Sequence-pair bridge** [I]: LLM pairwise relations = partial SP → complete by topological sort (tie-break by netlist proximity) → longest-path decode = non-overlapping packing (reject cyclic relation sets first; outline/keep-out/fixed-part legality via the legalizer); anneal remaining freedom with the LLM's partial order as hard precedence.
 - **Block floorplanning as UAFLP**: LLM supplies flow matrix (net count × criticality) and area estimates; slicing-tree GA or MIP [I].

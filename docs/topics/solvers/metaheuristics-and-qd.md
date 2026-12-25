@@ -35,6 +35,8 @@ PyPI metadata, 2026-10-20 [P].
 
 ## PCB QD pipeline (warehouse port)
 
+Tested since [C]: a MAP-Elites archive over joint layouts (part spread × vias) did not beat plain restarts: legal 0.955 for both, clean 0.682 vs 0.659 (noise); on large boards only 2–3 continuations fit in 120 CPU-s ([archive](../../research/joint/jc-extensions.md#quality-diversity-archive-map-elites)). It had no LLM emitter and no surrogate, so the DSAGE part of the plan below is untested. Annealing on routed cost worked as a stage ([anneal and repair](../../research/joint/anneal-and-repair.md)).
+
 [I]
 - Map: layout → placement; throughput → routability (completion, vias, length from PathFinder/MCTS router/Freerouting); MILP repair → legalizer (sparrow-style GLS or CP-SAT NoOverlap2D); DSAGE → CNN/GNN predicting legalized congestion map and routing success.
 - Measures: board area, single- vs double-sided fraction, signal-flow straightness, thermal spread.

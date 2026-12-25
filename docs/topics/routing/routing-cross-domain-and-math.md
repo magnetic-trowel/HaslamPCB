@@ -4,8 +4,8 @@ Scope: convergence machinery from FPGA/VLSI routers, global-routing ideas, MAPF-
 Keys: oscillation, history-centric negotiation, alt-weights, HUS, Revisiting PathFinder, connection-based rip-up, CRoute, RWRoute, nextpnr router2, VPR failure predictor, dynamic bounding box, TritonRoute, clip, route box, DRC box, stubborn tiles, FlexDR strategy, TritonRoute-WXL, Dr. CU, GRIP, floating terminals, column generation, BonnRoute, resource sharing, FastRoute, CUGR, GAMER, InFO RDL, MAPF-LNS2, SIPPS, CBSH2-RTC, Okamura–Seymour, cut condition, Cole–Siegel, Schrijver homotopic, flux, circle graph, LDS, thickness
 
 **Results**
-1. Our earlier region-wide PathFinder oscillated. FPGA routers ship three fixes: history-centric negotiation (present cost constant or slow, history does the work: nextpnr `alt-weights`, HUS switch, "Revisiting PathFinder"); connection-based rip-up of conflicted connections only, with dynamic bounding boxes; a log-linear failure predictor that stops non-converging runs.
-2. Better fits than global PathFinder for "re-route a BGA window": MAPF-LNS2 (repair a few conflicting nets, accept only non-increasing conflicts: monotone progress) and TritonRoute's clip schedule (small shifted windows, three boxes per clip, decaying marker history, 3×3 cost portfolio for stubborn tiles).
+1. Our first region-wide PathFinder oscillated. FPGA routers ship three fixes: history-centric negotiation (present cost constant or slow, history does the work: nextpnr `alt-weights`, HUS switch, "Revisiting PathFinder"); connection-based rip-up of conflicted connections only, with dynamic bounding boxes; a log-linear failure predictor that stops non-converging runs.
+2. Better fits than global PathFinder for "re-route a BGA window": MAPF-LNS2 (repair a few conflicting nets, accept only non-increasing conflicts: monotone progress) and TritonRoute's clip schedule (small shifted windows, three boxes per clip, decaying marker history, 3×3 cost portfolio for stubborn tiles). Built since with the fixes of 1, LNS2 repair and terminals floating by 1 mm ([`region.py`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/route-bga-next/kae/src/kae/route/region.py), archived), and did not work: 2,422 → 3,054 open at 6× the budget; windows judged one at a time crowd later connections ([window repair](../../research/routing/bga-window-repair.md)) [C].
 3. Fixed boundary crossings inherited from Freerouting can alone make a window infeasible; GRIP-style floating terminals let the solver choose where nets cross the window edge.
 4. Exact tests exist only in narrow cases: max-flow (unordered escape); Okamura–Seymour (terminals on one face); Cole–Siegel/Schrijver cut condition (fixed topology); longest decreasing subsequence and circle-graph clique (layer counts with fixed order). Everything else is a sound but loose bound → [certificates](routing-infeasibility-certificates.md).
 5. Choosing the topology is the NP-hard part (single-layer routing NP-complete; edge-disjoint paths NP-complete even in grids): exact search pays only on small residual windows.
@@ -93,19 +93,19 @@ Others [S]: EECBS (bounded-suboptimal, ~50 conflicting agents), LaCAM3, large-ag
 
 ### 8. Proposed window-routing method for haslam
 
-[I]
+[I] Steps 1–3 were built on an archived branch and did not reduce opens (Results 2); 4 and 6 are not built.
 1. Window reroute (work item 2) as LNS, not global PathFinder: treat a BGA window as MAPF-LNS2; every window net routed with conflicts allowed; lexicographic A* on (conflicting cells with other nets, length + via cost); repair 4–16 nets at a time, chosen adaptively from three generators; accept if conflicting pairs do not rise. Reuses `lastmile.py`'s grid and A*, replaces its greedy rip-up rounds inside the window.
 2. If PathFinder stays: history-centric costs from iteration 1 (router2 `alt-weights`: present 5, history 0.5) or the HUS switch; connection-based reroute, order shuffled under a seed; dynamic boxes; keep the best state; VPR-style predictor with a floor of ~3 conflicts; stop and hand over to the certificate ladder when the slope of log(conflicts) ≥ 0 for 10 iterations.
 3. Floating terminals: each net's window crossing = an interval of the border on any allowed layer (one super-terminal); re-stitch outside the window with the last mile.
 4. TritonRoute clips for big BGAs: clips ~6–10 ball pitches wide, offsets shifted per pass; route, DRC and context boxes; reserve pin-access vias first; marker history with decay; 3×3 cost portfolio on stubborn tiles.
-5. Exact residual solve: with ≤ ~10 conflicting nets left, CP-SAT or MonoSAT on the residual sub-window with other nets fixed, or CBS branching on gap ownership. UNSAT proves only "infeasible with the others fixed": then grow the free set (LNS neighbourhood).
+5. Exact residual solve (our CP-SAT place-and-route windows beat the heuristic in 0 of 112 runs, [anneal and repair](../../research/joint/anneal-and-repair.md#verdict) [C]): with ≤ ~10 conflicting nets left, CP-SAT or MonoSAT on the residual sub-window with other nets fixed, or CBS branching on gap ownership. UNSAT proves only "infeasible with the others fixed": then grow the free set (LNS neighbourhood).
 6. Topology test after Freerouting: Cole–Siegel/Schrijver cut test per layer on the routed topology. Rules-level certificates pass + this test fails → fix = re-topologize (rip-up), not relax rules.
 
 ## Open questions
 
 - HUS thresholds (0.5, 0.4) not visible in the arXiv HTML; only the 2 → 1.1 and 1 → 2 switch values were.
 - CRoute, NCTU-GR, NTHU-Route, FastRoute and EECBS read from abstracts or memory only.
-- No study measures LNS vs PathFinder on PCB windows: our experiment to run.
+- No study measures LNS vs PathFinder on PCB windows; our window repair chains both and was compared only with no repair.
 
 ## Sources
 

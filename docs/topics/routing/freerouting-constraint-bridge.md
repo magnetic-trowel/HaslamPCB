@@ -19,7 +19,7 @@ Keys: haslam.route, bridge, rule port, rules.py, EvalRules, effective constraint
 3. Route: Freerouting runs isolated, every relied-on setting passed explicitly, deadline inside the budget ([freerouting.py](../../../haslam/src/haslam/route/freerouting.py)).
 4. Import: session fixed up (placement stripped, net names quoted, via sizes restored), imported by KiCad.
 5. Repair: [repair.py](../../../haslam/src/haslam/route/repair.py) runs KiCad DRC with zones refilled, as the scorer does, and repairs what it finds → [repair loop](../../research/routing/haslam-repair-loop.md).
-6. Thermal vias under hot parts (`haslam.route.thermal_vias`, with operating facts), diagnose what stays open (`haslam.route.blocked`, on), then finish (`haslam.route.finish`; on in the CLI, off for library callers of `bridge.route`) → [routing stages § 7](routing-stages.md#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs).
+6. Thermal vias under hot parts (`haslam.route.thermal_vias`, with operating facts), diagnose what stays open (`haslam.route.blocked`, on), then finish (`haslam.route.finish`; on in the CLI, off for library callers of `bridge.route`) → [finish stage](finish-stage.md#where-the-code-differs-from-the-design).
 
 ### Effective constraints
 

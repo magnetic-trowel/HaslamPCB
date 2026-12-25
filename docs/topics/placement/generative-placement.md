@@ -23,6 +23,7 @@ Keys: diffusion placement, chip diffusion, ICML'25, synthetic netlists, inverted
 - RFdiffusion motif scaffolding = conditional inpainting around fixed motifs; unified via Doob's h-transform [S].
 
 ## Use in haslam (research track)
+Status at HEAD (2026-12-25): not built and not tested.
 A netlist-conditioned diffusion placer is plausible for PCBs (chip diffusion trains at ~200 objects, PCB scale); long-horizon track, not v1 [I].
 - Port the synthetic-data generator to PCBs [I]: real KiCad footprints (courtyards, pad positions) placed legally at random; nets between pads with p ∝ exp(−l/s) plus PCB structure (one power net touching many parts, very short decap pairs, connector-to-IC buses); condition on footprint geometry, side and 4-way rotation (discrete).
 - Guidance = our constraint DSL as potentials (courtyard overlap, outline, keep-outs, decap distance, HPWL) with dual ascent on legality ([LLM-guided](llm-guided-placement.md)) [I].

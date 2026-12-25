@@ -38,6 +38,10 @@ Keys: side assignment, double-sided, thermal-aware placement, TRouter, thermal s
 - MAGE (VLSI): place one reference per family of identical groups, then transform-and-merge ([LLM-guided](llm-guided-placement.md)).
 
 ## Use in haslam
+Tested since [C]:
+- Sides chosen by rule instead of kept from the human: undecided. All parts: opens ×1.092 [0.989, 1.237]; passives only: ×1.029 [0.951, 1.139], and ×0.810 [0.645, 0.886] on 16 merit boards. Not merged; haslam keeps the input board's sides ([verdict](../../research/placement/side-front-ab-verdict-2611.md)). LLM-chosen sides are untested.
+- Loop-inductance, coupling and thermal-excess terms are built and on: worked, thermal partial ([physics terms](../../research/placement/haslam-physics-terms.md)).
+
 - **LLM assigns sides explicitly**: decaps/small passives under BGAs/QFNs on bottom; tall, THT and user-facing parts on top; then two-sided density + PA-ICM-style "bottom pins under the IC" clustering [I].
 - Thermal: fast surrogate (RBF/CNN) as differentiable penalty or SA cost, or Σ PᵢPⱼ/(d²+ε) spreading term; offer a Pareto (wire length vs thermal spread) view [I].
 - Power converters: hot-loop area term (input cap, switch, diode/inductor) + anchors; `away_from` constraints between aggressors and victims ([analytical](../solvers/analytical-differentiable.md)) [I].
