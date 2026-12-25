@@ -24,7 +24,7 @@ Rules applied to the copy (`scope` "all", the default, "netclass:NAME", or "boar
 - netclass_via: [diameter, drill]: the net class's via set to it (raised or lowered: a class via the board's own
   rules refuse, feasibility finding netclass_via_illegal), the board minimums unchanged;
 - microvia: [diameter, drill]: net-class and board microvia sizes;
-- hole_clearance, hole_to_hole: the board minimums;
+- hole_clearance, hole_to_hole, edge_clearance (copper to the board edge): the board minimums;
 - dru: a custom rule appended to the .kicad_dru (checked with haslam.board.dru_check when KiCad's grammar is known);
 - facts: {"facts": {"nets": {...}, "parts": {...}}}: operating facts (haslam.intent.facts: a rail's V_V with its
   source and why) merged into the board's intent file (<stem>.haslam_intent.json), what a rail voltage estimated from
@@ -43,10 +43,12 @@ import json
 import shutil
 from pathlib import Path
 
+from haslam.board.kicad_file import RULE_DEFAULTS
+
 from .core import OVERRIDES
 
-APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole", "dru",
-           "facts")
+APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole",
+           "edge_clearance", "dru", "facts")
 RECORDED = ("stackup", "note")
 
 
@@ -124,6 +126,10 @@ def change(pro, dru_lines, ch):
         _floor(rules, "min_hole_clearance", float(ch["value"]), log)
     elif r == "hole_to_hole":
         _floor(rules, "min_hole_to_hole", float(ch["value"]), log)
+    elif r == "edge_clearance":
+        # KiCad's own default (0.5 mm) binds where the project leaves the key out
+        rules.setdefault("min_copper_edge_clearance", RULE_DEFAULTS["min_copper_edge_clearance"])
+        _floor(rules, "min_copper_edge_clearance", float(ch["value"]), log)
     elif r == "dru":
         text = str(ch["text"]).strip()
         if not text.startswith("(rule"):
