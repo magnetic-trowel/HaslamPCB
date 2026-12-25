@@ -12,15 +12,17 @@ A net is one when (loads):
 
 Its current is bounded by the parts on it, never guessed from a name or a class. Every conducting part states a rating
 (its value, part number or description, or the parts library) or does not. A net carries at most the largest rating of its
-parts and at most what its other parts can bring in or take away; a part in series carries at most what either of its nets
-does, so the weakest rated element limits its whole path. A transistor's rated drain current holds on an ideal heat sink,
+parts (a connector's or relay's is per contact) and at most what its other parts can bring in or take away; a part in
+series carries at most what either of its nets does, so the weakest rated element limits its whole path. A figure that
+may be another thing's than the load path's (haslam.circuit.ratings) limits nothing: it only raises the estimate. A transistor's rated drain current holds on an ideal heat sink,
 so its land limits it too. Where no part states a rating the estimate is geometric: the
 current that heats a track as wide as the narrowest land on the path by the design rise (IPC-2221 turned round), as the
 part's maker sized that land for its current. It is marked assumed, and haslam.board_hazards asks for the real one.
-The working voltage is only ever a stated one: the net's name, else a contact's or fuse's rated voltage as an upper bound (a terminal
-block's is no sign of its use: most are rated 300 V or more)."""
+The working voltage is only ever a stated one: the net's name, else the highest a contact or fuse on it is rated for (a terminal
+block's is no sign of its use: most are rated 300 V or more), else unknown."""
 import re
 
+from . import ratings
 from . import values as V
 
 # parts that conduct a load current from one terminal to the other
@@ -29,22 +31,14 @@ SIGNAL_KINDS = ('ic', 'module', 'optocoupler', 'crystal', 'oscillator', 'antenna
 SIGNAL_CONNECTORS = ('rf', 'audio', 'usb', 'ethernet', 'hdmi', 'card', 'debug', 'board_to_board', 'ffc_fpc', 'sfp')
 SHUNT_OHM = 0.2         # a resistor at or below this is a current shunt (haslam.circuit.roles)
 LINK_OHM = 1.0          # at or below this it is in the power path (haslam.circuit.roles._series_power)
-_AMPS = re.compile(r'(?<![\w.])[TF]?' + V.NUM + r'\s?(m?)A(?![\w/])')
-_VOLTS = re.compile(r'(?<![\w.])' + V.NUM + r'\s?V(?:AC|DC)?(?![\w/])')
 
 
-def _text(part):
-    return ' '.join([part.value or '', *(str(v) for k, v in part.fields.items() if k not in ('Datasheet', 'Sheetfile', 'Sheetname', 'Reference'))])
-
-
-def rated_amps(part):
-    """(A, source) a part states for itself: written in its value, part number or description, else a parts-library record
-    (a transistor's drain current, a diode's average current), else None. A list of ratings counts its first."""
-    m = _AMPS.search(_text(part))
-    if m:
-        a = float(m.group(1)) * (1e-3 if m.group(2) else 1.0)
-        if a > 0:
-            return a, f"{part.refdes} states {m.group(0).strip()}"
+def rated_amps(part, kind):
+    """The haslam.circuit.ratings.Rating of the current `part` states for its load path, else a parts-library record's (a
+    transistor's drain current, a diode's average current), else None."""
+    r = ratings.amps(part, kind)
+    if r:
+        return r
     try:
         from haslam.excite.beliefs import lookup
         f = lookup(part.value) if part.value else {}
@@ -52,13 +46,8 @@ def rated_amps(part):
         f = {}
     for k in ('I_d_max_A', 'I_f_max_A'):
         if f.get(k):
-            return float(f[k][0]), f"{part.refdes}: parts library {k}"
+            return ratings.Rating(float(f[k][0]), f"{part.refdes}: parts library {k}", True)
     return None
-
-
-def rated_volts(part):
-    v = [float(m.group(1)) for m in _VOLTS.finditer(_text(part))]
-    return max(v) if v else None
 
 
 def coil_nets(nl, roles, ref):
@@ -177,34 +166,46 @@ def loads(nl, roles, land=None, t_cu=0.035, dT=10.0):
     # the ratings: a part's own, then every net's bound, then a series part's through its nets, to a fixed point
     inf = float('inf')
     from haslam.route.power_copper import ipc_current
-    lim = {}
+    lim, least = {}, {}                 # least: {part: a current its text states for it, or for something else}; no limit
     for r in sorted({r for on, _ in nets.values() for r in on}):
-        lim[r] = v = rated_amps(nl.parts[r]) or (inf, None)
+        v = rated_amps(nl.parts[r], roles.parts[r].kind)
+        lim[r] = (v.value, v.source) if v and v.sure else (inf, None)
         w = [x for x in (land(r, n) for n in cond[r]) if x] if land and roles.parts[r].kind == 'transistor' else []
-        if w and ipc_current(min(w), dT, t_cu) < v[0]:
+        if w and ipc_current(min(w), dT, t_cu) < lim[r][0]:
             # a transistor's rated drain current holds on an ideal heat sink; on a board its land and the track on it limit it
             lim[r] = (ipc_current(min(w), dT, t_cu), f"assumed: what a track as wide as {r}'s {min(w):.2f} mm land carries at {dT:g} K" +
-                      (f" ({v[1]} on a heat sink)" if v[1] else ""))
+                      (f" ({v.source} on a heat sink)" if v else ""))
+        elif v and not v.sure:
+            least[r] = (v.value, v.source)
+
+    def contacts(r, n):
+        """How many contacts of a connector or relay a net has: such a part rates one of them."""
+        return len({p.number for p in nl.nets[n].pins if p.ref == r}) if roles.parts[r].kind in ('connector', 'relay') else 1
+
+    def on_net(r, n):
+        """A part's limit on one net."""
+        k, (a, src) = contacts(r, n), lim[r]
+        return (a, src) if k == 1 or a == inf else (k * a, f"{src} on each of {k} contacts")
     bound = {n: (inf, None) for n in nets}
     for _ in range(len(nets) + 1):
         done = True
         for n, (on, _w) in nets.items():
-            a = sorted((lim[r] for r in on), key=lambda x: -x[0])
+            a = sorted((on_net(r, n) for r in on), key=lambda x: -x[0])
             rest = sum(x[0] for x in a[1:])
             new = a[0] if a[0][0] <= rest else (rest, a[1][1] if len(a) == 2 else 'the sum of its smaller parts\' ratings')
             if new[0] < bound[n][0]:
                 bound[n], done = new, False
         for n, (on, _w) in nets.items():
             for r in on:
-                if roles.parts[r].kind not in ('connector', 'battery') and len(cond[r]) == 2 and bound[n][0] < lim[r][0]:
-                    lim[r], done = bound[n], False
+                if roles.parts[r].kind not in ('connector', 'battery') and len(cond[r]) == 2 and bound[n][0] / contacts(r, n) < lim[r][0]:
+                    lim[r], done = (bound[n][0] / contacts(r, n), bound[n][1]), False
         if done:
             break
     out = {}
     for n, (on, why) in sorted(nets.items()):
         a, src = bound[n]
         assumed = a == inf
-        known = [lim[r] for r in on if lim[r][0] < inf]
+        known = [on_net(r, n) for r in on if lim[r][0] < inf]
         if assumed and known:                       # the parts without a rating could carry more than the one that has it
             a, src = max(known)
             src = f"assumed: {src.removeprefix('assumed: ')}; other parts on the net state none"
@@ -216,10 +217,13 @@ def loads(nl, roles, land=None, t_cu=0.035, dT=10.0):
                 src = f"assumed: no part on it states a current; what a track as wide as {r}'s {mm:.2f} mm land carries at {dT:g} K"
             else:
                 a, src = None, 'no part on it states a current'
+        for r in on & set(least) if assumed else ():
+            if a is None or least[r][0] > a:        # an ambiguous figure never lowers the estimate
+                a, src = least[r][0], f"assumed: {least[r][1]}, which may not be its load path's rating"
         assumed = assumed or str(src).startswith('assumed')
-        v = [x for x in (rated_volts(nl.parts[r]) for r in on if roles.parts[r].kind in ('relay', 'fuse', 'switch')) if x]
+        v = [x for x in (ratings.volts(nl.parts[r], roles.parts[r].kind) for r in on if roles.parts[r].kind in ('relay', 'fuse', 'switch')) if x]
         out[n] = dict(amps=None if a is None else float(f"{a:.3g}"), assumed=assumed, why='; '.join(why), limit=src,
-                      volts_rated=min(v) if v else None, parts=sorted(on))
+                      volts_rated=max(v) if v else None, parts=sorted(on))
     return out
 
 

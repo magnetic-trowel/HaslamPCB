@@ -767,9 +767,10 @@ def _path_rails(board, brief, rails):
     return {n: r for n, r in out.items() if r}
 
 
-def load_widths(board_path, board, brief):
+def load_widths(board_path, board, brief, strict=False):
     """{net: (heat width mm, assumed)} of the nets that carry a load's current and are no rail
-    (haslam.circuit.load_paths): the design's own rated current where it states one, else the bound its parts give."""
+    (haslam.circuit.load_paths): the design's own rated current where it states one, else the bound its parts give. A failure leaves the class widths and records a notice, which the run's
+    report carries; `strict` raises it (the hazard checks)."""
     try:
         from haslam.circuit.load_paths import widths as load_need
         from haslam.excite.dc import DT_MAX
@@ -781,7 +782,11 @@ def load_widths(board_path, board, brief):
         stated = {n: a for n, d in (facts.get("nets") or {}).items() if (a := _fact_hi((d or {}).get("I_A")))}
         stated.update(loads(board_path))
         return load_need(brief, stated, outer_cu_mm(board), float((facts.get("requirements") or {}).get("dT_max_K") or DT_MAX))
-    except Exception:           # noqa: BLE001 - no brief of the loads: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - class widths as before, never a failed route, but never silently
+        if strict:
+            raise
+        from haslam.settings import notice
+        notice("load_widths_failed", f"Nets that carry a load's current keep their class width: {type(e).__name__}: {e}"[:200])
         return {}
 
 
