@@ -209,10 +209,11 @@
   },
   "srf_MHz": {
    "typ": 7.96,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 8.0",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 8.0; minimum 5 MHz from the sheet (p. 2 ratings table, row LQH44PN151MPRL)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 5.0
   },
   "impedance_peak_ohm": {
    "typ": 93970.0,
@@ -591,10 +592,6 @@
      0.0
     ],
     [
-     0.03419,
-     -0.1007
-    ],
-    [
      0.06709,
      0.2614
     ],
@@ -638,7 +635,8 @@
    "cond": "DC; board and ambient not stated by the service",
    "src": "ss_temprisepi",
    "loc": "Temp. rise curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "Left out, a fault of the served data: -0.1007 K at 0.03419 A (below zero, or above the rise at the next higher current)."
   },
   "dcr_vs_temperature": {
    "x": "temperature_C",
@@ -799,6 +797,10 @@
      6172.0
     ],
     [
+     4.70724,
+     7108.0
+    ],
+    [
      5.0487,
      8330.0
     ],
@@ -807,24 +809,72 @@
      11070.0
     ],
     [
+     6.01471,
+     14070.0
+    ],
+    [
+     6.22905,
+     16210.0
+    ],
+    [
      6.45102,
      19090.0
+    ],
+    [
+     6.68091,
+     23150.0
+    ],
+    [
+     6.91899,
+     29280.0
     ],
     [
      7.16555,
      39380.0
     ],
     [
+     7.4209,
+     58090.0
+    ],
+    [
+     7.68535,
+     91860.0
+    ],
+    [
      7.95922,
      93970.0
+    ],
+    [
+     8.24285,
+     60000.0
+    ],
+    [
+     8.53659,
+     40300.0
+    ],
+    [
+     8.84079,
+     29810.0
     ],
     [
      9.15584,
      23500.0
     ],
     [
+     9.48212,
+     19320.0
+    ],
+    [
+     9.82002,
+     16370.0
+    ],
+    [
      10.17,
      14180.0
+    ],
+    [
+     10.9077,
+     11140.0
     ],
     [
      11.699,
@@ -907,7 +957,7 @@
      516.7
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1089,15 +1139,31 @@
      408.98
     ],
     [
+     6.45102,
+     462.82
+    ],
+    [
+     6.68091,
+     537.28
+    ],
+    [
      6.91899,
      645.58
+    ],
+    [
+     7.16555,
+     808.42
+    ],
+    [
+     7.4209,
+     1026.9
     ],
     [
      7.68535,
      864.91
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 125 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 125",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1151,8 +1217,16 @@
      7996.0
     ],
     [
+     378.325,
+     8349.0
+    ],
+    [
      405.769,
      8537.0
+    ],
+    [
+     435.204,
+     9358.0
     ],
     [
      466.774,
@@ -1207,6 +1281,10 @@
      66970.0
     ],
     [
+     2336.83,
+     75640.0
+    ],
+    [
      2506.34,
      87450.0
     ],
@@ -1219,75 +1297,199 @@
      149400.0
     ],
     [
+     3434.81,
+     177900.0
+    ],
+    [
      3683.98,
      216500.0
+    ],
+    [
+     3951.22,
+     266100.0
     ],
     [
      4237.85,
      334200.0
     ],
     [
+     4545.26,
+     432400.0
+    ],
+    [
      4707.24,
      497900.0
+    ],
+    [
+     5048.7,
+     678000.0
+    ],
+    [
+     5228.62,
+     806100.0
     ],
     [
      5414.94,
      974800.0
     ],
     [
+     5607.91,
+     1200000.0
+    ],
+    [
+     5807.75,
+     1499000.0
+    ],
+    [
+     6014.71,
+     1931000.0
+    ],
+    [
      6229.05,
      2568000.0
+    ],
+    [
+     6451.02,
+     3562000.0
+    ],
+    [
+     6680.91,
+     5220000.0
+    ],
+    [
+     6918.99,
+     8362000.0
     ],
     [
      7165.55,
      15040000.0
     ],
     [
+     7420.9,
+     32890000.0
+    ],
+    [
+     7685.35,
+     81820000.0
+    ],
+    [
      7959.22,
      85990000.0
+    ],
+    [
+     8242.85,
+     34910000.0
+    ],
+    [
+     8536.59,
+     15730000.0
+    ],
+    [
+     8840.79,
+     8568000.0
     ],
     [
      9155.84,
      5315000.0
     ],
     [
+     9482.12,
+     3593000.0
+    ],
+    [
+     9820.02,
+     2566000.0
+    ],
+    [
+     10170.0,
+     1924000.0
+    ],
+    [
      10532.4,
      1486000.0
+    ],
+    [
+     10907.7,
+     1178000.0
+    ],
+    [
+     11296.4,
+     956400.0
     ],
     [
      11699.0,
      788800.0
     ],
     [
+     12115.9,
+     660500.0
+    ],
+    [
+     12547.6,
+     559200.0
+    ],
+    [
+     12994.7,
+     478600.0
+    ],
+    [
      13457.8,
      414200.0
+    ],
+    [
+     14434.1,
+     315700.0
     ],
     [
      15481.1,
      246800.0
     ],
     [
+     16604.2,
+     197400.0
+    ],
+    [
      17195.8,
      178600.0
+    ],
+    [
+     17808.6,
+     159900.0
+    ],
+    [
+     19100.5,
+     131800.0
     ],
     [
      19781.1,
      121900.0
     ],
     [
+     20486.1,
+     110000.0
+    ],
+    [
      22755.1,
      85560.0
+    ],
+    [
+     24405.8,
+     73050.0
     ],
     [
      25275.5,
      69530.0
     ],
     [
+     27109.0,
+     58390.0
+    ],
+    [
      29075.6,
      51810.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1297,7 +1499,7 @@
   "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
   "coefficients": {
    "k": 2.004,
-   "a": 1.2118,
+   "a": 1.2117,
    "b": 2
   },
   "valid": "switching frequency 0.133-0.796 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",

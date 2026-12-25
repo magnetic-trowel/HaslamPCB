@@ -235,10 +235,11 @@
   },
   "srf_MHz": {
    "typ": 81.3,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 81.3",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 81.3; minimum 45 MHz from the sheet (p. 1 ratings table, row LQH3NPN3R3MJRL)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 45.0
   },
   "impedance_peak_ohm": {
    "typ": 4343.0,
@@ -522,21 +523,13 @@
     [
      1.5,
      1.1188
-    ],
-    [
-     1.6,
-     0.0
-    ],
-    [
-     1.7,
-     0.0
     ]
    ],
    "cond": "105 °C, DC bias; measurement frequency not stated by the service",
    "src": "ss_lc105",
    "loc": "L-Current 105degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 3.7123 µH by: 10 % at 0.685 A, 20 % at 0.895 A, 30 % at 1.04 A; 100.0 % at the last point (1.7 A)."
+   "note": "Below the 0 A value 3.7123 µH by: 10 % at 0.685 A, 20 % at 0.895 A, 30 % at 1.04 A; 69.9 % at the last point (1.5 A). From 1.6 A on the service gives 0 µH, which no winding has: no reading, left out."
   },
   "temperature_rise_vs_current": {
    "x": "current_A",
@@ -763,6 +756,10 @@
      845.5
     ],
     [
+     41.6022,
+     984.6
+    ],
+    [
      46.1198,
      1165.0
     ],
@@ -771,28 +768,60 @@
      1565.0
     ],
     [
+     56.68,
+     1753.0
+    ],
+    [
      62.8349,
      2267.0
+    ],
+    [
+     66.1586,
+     2618.0
     ],
     [
      77.2224,
      4039.0
     ],
     [
+     81.3072,
+     4343.0
+    ],
+    [
+     85.608,
+     4191.0
+    ],
+    [
      90.1364,
      3850.0
+    ],
+    [
+     99.9243,
+     2838.0
     ],
     [
      110.775,
      2066.0
     ],
     [
+     116.635,
+     1781.0
+    ],
+    [
      129.3,
      1407.0
     ],
     [
+     143.341,
+     1146.0
+    ],
+    [
      150.923,
      1045.0
+    ],
+    [
+     167.312,
+     879.2
     ],
     [
      185.481,
@@ -843,27 +872,63 @@
      65.8
     ],
     [
+     1315.08,
+     60.64
+    ],
+    [
+     1384.64,
+     57.62
+    ],
+    [
      1457.88,
      56.55
+    ],
+    [
+     1535.0,
+     54.25
     ],
     [
      1791.7,
      44.08
     ],
     [
+     1986.26,
+     40.59
+    ],
+    [
      2091.33,
      40.9
+    ],
+    [
+     2201.95,
+     43.25
+    ],
+    [
+     2318.43,
+     48.4
+    ],
+    [
+     2441.06,
+     57.2
     ],
     [
      2570.19,
      68.98
     ],
     [
+     2706.14,
+     78.02
+    ],
+    [
+     2849.28,
+     75.59
+    ],
+    [
      3000.0,
      65.97
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1045,15 +1110,27 @@
      4.5832
     ],
     [
+     66.1586,
+     4.8432
+    ],
+    [
      69.6582,
      4.7356
+    ],
+    [
+     73.3428,
+     4.1533
+    ],
+    [
+     77.2224,
+     2.7399
     ],
     [
      81.3072,
      1.0394
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 131 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 131",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1083,8 +1160,8 @@
      161.3
     ],
     [
-     185.621,
-     168.9
+     195.44,
+     173.4
     ],
     [
      216.663,
@@ -1235,15 +1312,15 @@
      69930.0
     ],
     [
-     26160.5,
-     94580.0
+     24846.2,
+     85340.0
     ],
     [
      29001.2,
      116600.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 111 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 111",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1288,15 +1365,6 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 324.8 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 286.7 (real part of the netlist impedance at 500 kHz)."
-  },
-  {
-   "kind": "model",
-   "keys": [
-    "srf_MHz",
-    "srf_model_MHz"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 81.3 (|Z| maximum, no DC bias; list column SRF(MHz) 81.3; |Z| curve maximum), the maker's model typ 75.16 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

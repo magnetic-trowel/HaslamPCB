@@ -239,7 +239,7 @@
    "src": "ss_z",
    "loc": "|Z| curve maximum",
    "method": "vendor-data",
-   "min": 45
+   "min": 45.0
   },
   "impedance_peak_ohm": {
    "typ": 3402.0,
@@ -583,21 +583,13 @@
     [
      2.0,
      0.84292
-    ],
-    [
-     2.1,
-     0.0
-    ],
-    [
-     2.2,
-     0.0
     ]
    ],
    "cond": "105 °C, DC bias; measurement frequency not stated by the service",
    "src": "ss_lc105",
    "loc": "L-Current 105degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 2.4424 µH by: 10 % at 0.943 A, 20 % at 1.24 A, 30 % at 1.43 A; 100.0 % at the last point (2.2 A)."
+   "note": "Below the 0 A value 2.4424 µH by: 10 % at 0.943 A, 20 % at 1.24 A, 30 % at 1.43 A; 65.5 % at the last point (2 A). From 2.1 A on the service gives 0 µH, which no winding has: no reading, left out."
   },
   "temperature_rise_vs_current": {
    "x": "current_A",
@@ -832,24 +824,56 @@
      1285.0
     ],
     [
+     69.6582,
+     1657.0
+    ],
+    [
      77.2224,
      2238.0
+    ],
+    [
+     85.608,
+     3045.0
     ],
     [
      90.1364,
      3402.0
     ],
     [
+     94.9042,
+     3347.0
+    ],
+    [
+     99.9243,
+     3120.0
+    ],
+    [
      110.775,
      2287.0
+    ],
+    [
+     116.635,
+     1946.0
+    ],
+    [
+     122.804,
+     1672.0
     ],
     [
      129.3,
      1453.0
     ],
     [
+     143.341,
+     1134.0
+    ],
+    [
      150.923,
      1016.0
+    ],
+    [
+     167.312,
+     832.6
     ],
     [
      185.481,
@@ -858,6 +882,10 @@
     [
      216.499,
      549.9
+    ],
+    [
+     240.008,
+     475.6
     ],
     [
      266.071,
@@ -904,23 +932,47 @@
      46.36
     ],
     [
+     1616.2,
+     41.51
+    ],
+    [
      1791.7,
      40.85
+    ],
+    [
+     1886.47,
+     42.89
     ],
     [
      2091.33,
      52.09
     ],
     [
+     2201.95,
+     57.08
+    ],
+    [
+     2318.43,
+     59.29
+    ],
+    [
+     2441.06,
+     57.71
+    ],
+    [
      2570.19,
      53.86
+    ],
+    [
+     2849.28,
+     48.12
     ],
     [
      3000.0,
      47.95
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1102,15 +1154,27 @@
      3.0862
     ],
     [
+     73.3428,
+     3.3329
+    ],
+    [
      77.2224,
      3.3504
+    ],
+    [
+     81.3072,
+     3.1163
+    ],
+    [
+     85.608,
+     2.3649
     ],
     [
      90.1364,
      0.88103
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 133 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 133",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1140,8 +1204,8 @@
      108.9
     ],
     [
-     185.621,
-     116.1
+     195.44,
+     120.2
     ],
     [
      216.663,
@@ -1292,15 +1356,15 @@
      42790.0
     ],
     [
-     26160.5,
-     56450.0
+     24846.2,
+     51410.0
     ],
     [
      29001.2,
      68430.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 111 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 111",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"

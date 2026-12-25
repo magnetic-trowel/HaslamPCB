@@ -197,10 +197,11 @@
   },
   "srf_MHz": {
    "typ": 83.1,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 83.1",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 83.1; minimum 60 MHz from the sheet (p. 1 ratings table, row LQH2MCN5R6M02L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 60.0
   },
   "impedance_peak_ohm": {
    "typ": 9739.0,
@@ -222,13 +223,6 @@
    "src": "ss_acrf",
    "loc": "ACR-f curve, log interpolation at 0.5 MHz",
    "method": "vendor-data"
-  },
-  "srf_model_MHz": {
-   "typ": 248.9,
-   "cond": "|Z| maximum of the netlist",
-   "src": "net",
-   "loc": "nodal analysis of the netlist",
-   "method": "model"
   },
   "ac_resistance_500kHz_model_mohm": {
    "typ": 1424.0,
@@ -575,28 +569,76 @@
      1992.0
     ],
     [
+     49.1623,
+     2262.0
+    ],
+    [
      54.6076,
      2810.0
+    ],
+    [
+     58.5689,
+     3315.0
     ],
     [
      65.0561,
      4450.0
     ],
     [
+     69.7754,
+     5641.0
+    ],
+    [
      77.5038,
      8310.0
+    ],
+    [
+     80.2657,
+     9210.0
+    ],
+    [
+     83.126,
+     9739.0
+    ],
+    [
+     86.0883,
+     9627.0
+    ],
+    [
+     89.1561,
+     8957.0
     ],
     [
      92.3332,
      8002.0
     ],
     [
+     99.0311,
+     6117.0
+    ],
+    [
+     102.56,
+     5384.0
+    ],
+    [
      110.0,
      4266.0
     ],
     [
+     112.59,
+     3522.0
+    ],
+    [
+     121.976,
+     2851.0
+    ],
+    [
      126.957,
      2601.0
+    ],
+    [
+     143.158,
+     2025.0
     ],
     [
      155.091,
@@ -605,6 +647,10 @@
     [
      182.024,
      1356.0
+    ],
+    [
+     205.251,
+     1141.0
     ],
     [
      222.36,
@@ -643,12 +689,24 @@
      194.4
     ],
     [
+     977.967,
+     164.9
+    ],
+    [
      1059.49,
      148.6
     ],
     [
+     1147.8,
+     136.3
+    ],
+    [
      1243.48,
      129.3
+    ],
+    [
+     1402.15,
+     121.4
     ],
     [
      1519.03,
@@ -659,19 +717,35 @@
      96.15
     ],
     [
+     1931.43,
+     90.44
+    ],
+    [
      2092.43,
      91.54
+    ],
+    [
+     2177.89,
+     96.37
+    ],
+    [
+     2455.8,
+     120.9
     ],
     [
      2556.11,
      126.0
     ],
     [
+     2769.17,
+     124.9
+    ],
+    [
      3000.0,
      112.6
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 284 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 284",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -853,15 +927,31 @@
      8.7365
     ],
     [
+     69.7754,
+     10.307
+    ],
+    [
      72.2619,
      10.37
+    ],
+    [
+     74.837,
+     9.9622
+    ],
+    [
+     77.5038,
+     8.6298
+    ],
+    [
+     80.2657,
+     5.644
     ],
     [
      83.126,
      1.2105
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 193 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 193",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -987,8 +1077,16 @@
      4395.0
     ],
     [
+     3951.22,
+     4739.0
+    ],
+    [
      4237.85,
      5276.0
+    ],
+    [
+     4388.86,
+     5447.0
     ],
     [
      4707.24,
@@ -1051,7 +1149,7 @@
      150200.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1074,7 +1172,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH2MCN5R6M02",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 3.33e-06; L2 1-2 1.7534e-06; L3 2-3 2.573e-07; R1 port1-1 743.959; R2 1-2 575.57; R3 2-3 1.6118; R4 3-port2 0.9; CP port1-2 1.1e-15. Evaluated: L(100 kHz) 5.338 µH, |Z| peak 1302 ohm at 248.9 MHz, Re Z(500 kHz) 1424 mΩ (measured 1261). Against the measured |Z| up to half the resonance the largest difference is -45 %. It leaves the measured curve by more than 10 % from 14.4341 MHz: use the impedance curve, not the netlist, from there up."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 3.33e-06; L2 1-2 1.7534e-06; L3 2-3 2.573e-07; R1 port1-1 743.959; R2 1-2 575.57; R3 2-3 1.6118; R4 3-port2 0.9; CP port1-2 1.1e-15. Evaluated: L(100 kHz) 5.338 µH, no |Z| peak, Re Z(500 kHz) 1424 mΩ (measured 1261). Against the measured |Z| up to half the resonance the largest difference is -45 %. It leaves the measured curve by more than 10 % from 14.4341 MHz: use the impedance curve, not the netlist, from there up."
   }
  ],
  "gaps": [
@@ -1085,6 +1183,10 @@
   {
    "key": "core_loss_large_signal",
    "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; loss_model comes from small-signal AC resistance and leaves out the rise with ripple amplitude and DC bias."
+  },
+  {
+   "key": "srf_model_MHz",
+   "reason": "|Z| of the netlist has no maximum up to 249 MHz: it keeps rising past the resonance of the part. The netlist does not hold there; use impedance_vs_frequency"
   },
   {
    "key": "stock",
@@ -1100,15 +1202,6 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 1261 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 1424 (real part of the netlist impedance at 500 kHz)."
-  },
-  {
-   "kind": "model",
-   "keys": [
-    "srf_MHz",
-    "srf_model_MHz"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 83.1 (|Z| maximum, no DC bias; list column SRF(MHz) 83.1; |Z| curve maximum), the maker's model typ 248.9 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

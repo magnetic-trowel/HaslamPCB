@@ -18,8 +18,10 @@ from haslam.parts.library import number
 
 
 def reactance(curves):
-    """f (Hz), |Im Z| (ohm) at the points of impedance_vs_frequency."""
+    """f (Hz), |Im Z| (ohm) at the points of impedance_vs_frequency that esr_vs_frequency has too, or at all of them if the two share fewer than ten."""
     z,r = (np.array(curves[k]['points'],float).T for k in ('impedance_vs_frequency','esr_vs_frequency'))
+    both = np.isin(z[0],r[0])
+    z = z[:,both] if both.sum()>=10 else z
     esr = np.exp(np.interp(np.log(z[0]),np.log(r[0]),np.log(r[1])))
     return z[0],np.sqrt(np.clip(z[1]**2-esr**2,0,None))*1e-3
 
