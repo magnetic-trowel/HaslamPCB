@@ -1,6 +1,6 @@
 # Research not yet in the code (2026-12-04, checked 2026-12-25)
 
-Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; switches that are built but off, with their results; tests on stored data that nobody has run. Not here: dead ends -> [dead-ends-2611](dead-ends-2611.md), [b](dead-ends-2611b.md), [c](dead-ends-2611c.md), [d](dead-ends-2611d.md), [2612](dead-ends-2612.md); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
+Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; switches that are built but off, with their results; tests on stored data that nobody has run. Not here: dead ends -> [table](README.md#dead-ends); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
 Keys: unbuilt research, remaining work, improvement areas, docs vs code, gap list, roadmap, built but off, status at HEAD, what is not implemented
 
 Method: first list 2026-12-03/04, every row checked again at `ff8ae7808` on 2026-12-25 by search of `haslam/src`, `bench/src`, `tools/` and by the stored experiments. "Measured" = a stored result of ours; "expected" = inferred. Size: S = one sprint, M = weeks, L = months or hardware.
@@ -11,7 +11,7 @@ Method: first list 2026-12-03/04, every row checked again at `ff8ae7808` on 2026
 |---|---|
 | Placement: annealer with exact legality, physics terms, crossing and gated channel terms, intent relations (10 kinds) | `haslam/src/haslam/place/`, [haslam-place](../topics/placement/haslam-place.md) |
 | Routing: reference planes and stitching before routing, Freerouting (pinned fork) bridge, DRC repair, last mile, restart portfolio, finish (pad tails, taut arcs, power copper, planes, return vias), power-board necking | `haslam/src/haslam/route/`, [routing-stages](../topics/routing/routing-stages.md) |
-| Joint flow: module stage (`optimize_modules`), then repair windows of up to 6 parts; the benchmark's staged control turns both off | `haslam/src/haslam/joint/`, [joint-loop](../topics/architecture/joint-loop.md) |
+| Joint flow: module stage (`optimize_modules`), then repair windows of up to 6 parts, then a finishing stage and power copper; the benchmark's staged control turns the first two off | `haslam/src/haslam/joint/`, [joint-loop](../topics/architecture/joint-loop.md) |
 | Opt-in: synthesized power stages (`stages.stage_modules`), elastic joint placement and routing (`haslam.elastic`) | `haslam/src/haslam/stage/`, `elastic/` |
 | Evaluators: raster R+jωL solve, converter excitation, DC drop, heat with junction nodes, cable common mode, ngspice ideal-vs-routed | `haslam/src/haslam/em/`, `excite/`, `sim/` |
 | Design pipeline: circuit as code -> schematic, rules, intent, size search, layout, physics gate, JLC outputs | `tools/research/llm-design/synth/`, [README](../../README.md) |
