@@ -578,7 +578,11 @@ not run re-routes; the routing is deterministic per seed). Physics warnings at 3
 2 patches, 12 combos; 8 hazards where every remedy hits other copper), ratio 51 -> 47, copper removed / added 21 / 23
 mm^2; DRC 0, unrouted 0, width_check unchanged. Table, model, settings sweep and caveats: [tombstone-land-balance](../../../../docs/research/routing/tombstone-land-balance.md#b5-bench-rwrzneck_selective-vs-balance-power_width_bench-seeds-1-3---time-120).
 
-## Haslam-placed arms (branch `width/placement-approach`; obd_u301 probes only, bench not run)
+## Haslam-placed arms (branch `width/placement-approach`)
+
+The 3-seed bench ran on 2026-12-04, after the probes below: `power_approach` lost and `power_repair` helped only after
+the rails router ([dead ends](../../../../docs/research/dead-ends-2612-power-width.md) §1-§2,
+[table](../../../haslamres/experiments/placement-approach/REPORT.md)).
 
 `place_arm.py ROUTER_ARM ...`: place the board from scratch with `haslam place` (HASLAM_BUDGET=work, 60 nominal s,
 seed = the run's seed; the same work on any host load, so a placement is a function of board, settings and seed),
