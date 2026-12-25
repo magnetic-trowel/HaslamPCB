@@ -145,6 +145,15 @@ def test_the_strip_outside_a_margin_rectangle_is_cut_off(tmp_path):
     assert not Problem.build(b, severity="board").reach.on
 
 
+def test_a_margin_line_through_the_middle_closes_neither_half_the_parts_need(tmp_path):
+    many = [_part(f"C{k}", 3 + 4 * (k % 4), 2 + 2 * (k // 4), ("GND", "A"), 20 + k) for k in range(32)]
+    m = [(-5, 9.9, 25, 10.1)]
+    assert _judge(tmp_path, [_part("R1", 5, 16, ("GND", "A"), 1)] + many, margin=m, size=20) == (False, False)
+    # few parts: one half holds them all, and copper may not cross the line
+    P = Problem.build(_board(tmp_path, [_part("R1", 5, 16, ("GND", "A"), 1)], margin=m))
+    assert len(P.reach.comps) > len(P.reach.open)
+
+
 def test_a_wall_between_two_regions_closes_neither(tmp_path):
     """An isolation gap: both sides are board to use (barriers prices the nets that cross)."""
     wall = _area((9, 0, 10, 20))

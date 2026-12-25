@@ -12,7 +12,8 @@ The board's own copper decides it, with no weight:
 - Pieces of different layers are one component where a via fits in both. Rule areas can divide a board
   into regions on purpose (an isolation gap, a panel: haslam.place.barriers): the largest component and
   every other of at least barriers.MIN_REGION_SHARE is board to use. What a Margin shape cuts off
-  a region (the strip between it and the board edge) is not, nor is a sliver between areas.
+  a region (the strip between it and the board edge) is not, unless the parts do not fit without it (a
+  line through the middle), nor is a sliver between areas.
 - A pad is reachable when its copper meets, on a layer it has, a piece its net can use, or a zone
   of its own net (its outline less the areas that forbid fills). Pads of a part that touch and
   share a net are one conductor: one of them is enough.
@@ -26,10 +27,11 @@ rule area lets a via pass and the track leaves on another layer. Areas a movable
 move with it: haslam.place.exact judges them pair by pair.
 """
 import shapely
+from shapely.geometry import box
 
 from haslam.board import transform
 
-from .barriers import MIN_REGION_SHARE
+from .barriers import CAPACITY, MIN_REGION_SHARE
 
 TOUCH = 1e-6         # mm: numerical slack of "meets"
 EP_RATIO = 2.0       # haslam.route.thermal_vias.EP_RATIO: an exposed pad against the part's next-largest pad
@@ -139,6 +141,13 @@ class Reach:
             return
         e = float(P.edge_clearance or 0.0)
         out = P.outline
+        if not any(o.area > 0 for o in board.outline or []):
+            # no outline in the file (P.outline is a stand-in): only the areas and Margin shapes bound copper
+            bs = [out.bounds] + [ko.outline.bounds for ko, _ in self.areas] + ([margin.bounds] if margin is not None else []) + \
+                [(q.x, q.y, q.x, q.y) for p in P.parts for q in p.fp.pads]
+            pad = max(1.0, w + d + e)
+            out = box(min(b[0] for b in bs) - pad, min(b[1] for b in bs) - pad,
+                      max(b[2] for b in bs) + pad, max(b[3] for b in bs) + pad)
 
         def free(gs, r):
             gs = [g.buffer(r) for g in gs if g is not None]
@@ -160,13 +169,30 @@ class Reach:
                                       for l, g in self.free.items()})
         size = lambda c: sum(g.area for g in c.values())  # noqa: E731
         total = sum(size(c) for c in whole)
-        self.open = set()
+        top = lambda c: max(g.area for g in c.values())  # noqa: E731
+        self.open, cut = set(), []
         for n, c in enumerate(whole):
             if n and size(c) < MIN_REGION_SHARE * total:
                 continue
             inside = [k for k, q in enumerate(self.comps) if any(l in c and g.representative_point().within(c[l])
                                                                  for l, g in q.items())]
-            self.open |= set(inside[:1])
+            main = shapely.union_all([g for k in inside[:1] for g in self.comps[k].values()])
+            for k in inside:
+                # over or under the region's largest piece: another layer of it, not cut off by the line
+                flat = shapely.union_all(list(self.comps[k].values()))
+                if flat.intersection(main).area > 0.5 * flat.area:
+                    self.open.add(k)
+                else:
+                    cut.append(k)
+        # a line through the middle leaves pieces the board needs: the largest open until the parts fit
+        need = [0.0, 0.0]
+        for p in P.parts:
+            if p.fp.on_board or p.movable:
+                need[0 if p.s > 0 else 1] += p.area
+        for k in sorted(cut):
+            if CAPACITY * sum(top(self.comps[q]) for q in self.open) >= max(need):
+                break
+            self.open.add(k)
         self._nets(P)
         self._cache = {}
 
