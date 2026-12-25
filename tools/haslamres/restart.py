@@ -1381,10 +1381,11 @@ def main():
                     help="a score must be lower by more than this to win a tie-break")
     ap.add_argument("--tiebreak-s", type=float, default=600.0, help="time limit of one tie-break command")
     ap.add_argument("--rank-score", default="auto",
-                    help="attempts of equal KiCad rank are ranked by their routed physics: auto (default), this "
-                         "checkout's haslam.excite.rankpick on the tied boards (with HASLAM_RANK_PY, else this Python; "
-                         "where haslam cannot run the first board is kept); off; or a COMMAND (@BOARD@, @OUT@: JSON "
-                         "with 'score', a list, lower better element by element); not with --alt-env")
+                    help="auto (default: haslam.excite.rankpick of this checkout, run by HASLAM_RANK_PY, else this Python; "
+                         "where it cannot run the first board is kept), off, or a "
+                         "COMMAND (@BOARD@, @OUT@: JSON with 'score', a list, lower better element by element): attempts "
+                         "of equal KiCad rank are ranked by it (for haslam `python -m haslam.excite.rankscore @BOARD@ "
+                         "--score-out @OUT@`: worst rail mOhm, then the hot loops' quote); not with --alt-env")
     ap.add_argument("--rank-score-margin", type=float, default=0.05,
                     help="relative difference of a --rank-score element that decides (an element the score file flags "
                          "in 'log' is a sum of logs: it decides at a difference of ln(1 + margin))")
