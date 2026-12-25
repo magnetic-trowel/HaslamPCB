@@ -8,10 +8,11 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from haslam import materials as MAT
 from haslam.excite import dc as DC
 
 T = 0.035
-RHO, K = 1.72e-8, 390.0
+RHO, K = 1e-3 * MAT.RHO_CU_OHM_MM, 390.0
 
 
 def _t(x0, x1, w, k, net="V", layer="F.Cu", y=0.0):
