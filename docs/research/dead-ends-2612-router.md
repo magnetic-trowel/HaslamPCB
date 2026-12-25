@@ -26,7 +26,7 @@ Keys: dead ends 2612 router, ground_side_cost, ground-side price, ground_side_re
   - The cost sits on large boards: 4 boards over 1,000 pads, open connections 154 -> 334 (k = 4) and 154 -> 210 (k = 2) over two seeds. Freerouting's first pass leaves more unrouted there; the repair rounds are not the cause.
 - **Why it stopped:**
   - Task inputs carry no net pours since task spec 12, so the rule finds no ground side and does nothing.
-  - The gap it was to close is gone. Main pours the reference on both outer layers of a two-layer board after routing (`haslam.route.ref_planes`, 2026-12-17), which costs no routing room. Measured 2026-12-25 with the same `return_board.py` on 60 two-layer boards of `joint-starts-1`'s control (main 2300457c, place-and-route, seed 0) against the human boards, 95 % bootstrap over boards:
+  - The gap it was to close is gone. Main pours the reference on both outer layers of a two-layer board after routing (`haslam.route.ref_planes`, 2026-12-17), which costs no routing room. Measured 2026-12-25 with the same `return_board.py` on 60 two-layer boards (58 or more with the pours) of `joint-starts-1`'s control (main 2300457c, place-and-route, seed 0) against the human boards, 95 % bootstrap over boards:
 
     | Boards | `cov_opp` ours / human | difference | `cov_any` difference |
     |---|---|---|---|
@@ -36,7 +36,7 @@ Keys: dead ends 2612 router, ground_side_cost, ground-side price, ground_side_re
     Limits: other placements than the human's, one seed, a pseudo-fill instead of KiCad's.
   - k is a hand-set multiplier; a price for the default flow has to come from the physics.
 - **Reopen if:** the evaluator's physics, not coverage, is shown to improve with the price on finished boards. Then the layer to keep clear has to be chosen from the brief before routing (no pour is in the input), and k derived from what a cut in the pour costs the returns that cross it.
-- **Code:** `archive/route/ground-side-gate-main` 565777e32fd2 (price, `ground_side_repair`, plans, root cause, verdicts) and `archive/route/ground-side-default-on-main` af8c22ce3 (default 4, `ground-side-confirm` plan): `haslam/src/haslam/route/ground_side.py`, `tools/haslamres/{quality,return_board,return_check}.py`. Host: `$HASLAM_RESULTS/experiments/ground-side-*/`.
+- **Code:** `archive/route/ground-side-gate-main` 565777e3 (price, `ground_side_repair`, plans, root cause, verdicts) and `archive/route/ground-side-default-on-main` af8c22ce (default 4, `ground-side-confirm` plan): `haslam/src/haslam/route/ground_side.py`, `tools/haslamres/{quality,return_board,return_check}.py`. Host: `$HASLAM_RESULTS/experiments/ground-side-*/`.
 
 ## 2. Pin-first access: walled-in pins led out before Freerouting
 
