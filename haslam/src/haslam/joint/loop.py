@@ -422,7 +422,7 @@ class JointLoop:
         # ---- the kept board always gets a last mile: when no finishing try could run (time
         # spent, e.g. an iteration 0 that overran), lastmile.close on its open nets for at least
         # last_mile_min_s, however late (it may use the write reserve; OUTPUT already holds the
-        # incumbent). The first route skipped its last mile only because a finish follows.
+        # incumbent). The first route has run its own last mile (off only with --set first_last_mile=0).
         nets = sorted({n for sp in unrouted_spots(best_fb.get("drc") or {}) for n in sp.nets})
         if (o["finish"] and not finished and not best_card.clean and nets and best_card.checked.get("drc", True)
                 and hasattr(st, "close_open")):
