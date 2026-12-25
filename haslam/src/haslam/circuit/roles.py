@@ -1209,17 +1209,26 @@ def _grounds(nl: Netlist, roles: Roles):
     def chassis_named(n):
         s = nl.nets[n].short
         return bool(CHASSIS_NET.search(s)) and not re.search(r'^S?GND$', s)
-    # a chassis or earth net carries no circuit return; where every ground of the board is named so and the ICs'
-    # ground pins sit on one (KiCad's Earth symbol drawn as the ground), that net is the return, whatever its name
-    only_chassis = all(chassis_named(n) for n in order)
+    # a chassis or earth net carries no circuit return; where every ground of the board is named so and more of the ICs'
+    # ground pins sit on one than on any other net (KiCad's Earth symbol drawn as the ground), that net is the return,
+    # whatever its name. One pin proves nothing: an exposed pad on the shield leaves the return where the other pins
+    # are, on a net no name rule knows ('BAT-', 'Net-(U1-Pad1)'). A net named as a supply ('-12V' on V- pins) is no
+    # rival; the pads of one pin count once.
+    returns = Counter()
+    for ref, net, _num in {(p.ref, n, p.number) for n, nv in nl.nets.items() for p in nv.pins if not nv.nn.unconnected
+                           and GND_PIN.match(p.fn) and p.fn not in ('COM', 'SUB')
+                           and roles.parts[p.ref].kind in ('ic', 'module')}:
+        returns[net] += 1
+    rival = max((k for n, k in returns.items() if n != roles.gnd
+                 and not PWR_NET.search(nl.nets[n].short) and not V.net_voltage(n)), default=0)
+    earth_return = all(chassis_named(n) for n in order) and returns[roles.gnd] > rival
     for n in order:
         conf, evs = cands[n]
         s = nl.nets[n].short
-        if only_chassis and n == roles.gnd and any(
-                GND_PIN.match(p.fn) and p.fn not in ('COM', 'SUB') and roles.parts[p.ref].kind in ('ic', 'module')
-                for p in nl.nets[n].pins):
+        if earth_return and n == roles.gnd:
             subrole = 'ground'
-            evs = evs + [ev('topology', "the board's only ground: the ICs' ground pins are on it", 1.0)]
+            evs = evs + [ev('topology', f"the board's only named ground: {returns[n]} IC ground pins on it, at most "
+                                     f"{rival} on any other net", 1.0)]
         elif chassis_named(n):
             subrole = 'chassis'
         elif re.search(r'AGND|GNDA|VSSA|ANA|XADC|ADCGND|AVSS|^AG$|GND_?A$', s):
