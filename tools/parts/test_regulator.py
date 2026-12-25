@@ -227,7 +227,7 @@ class Records(TestCase):
                 if k['name'].startswith(('SOT-89','SOT-223','DPAK','TO-252','TO-263')):
                     self.assertIn('TAB',k['pins'])
                 self.assertLessEqual({row[0] for row in k.get('lands_mm',[])},set(k['pins']))
-                if set(k['pins'])=={'1','2','3','TAB'}:                        # one piece of metal with the middle lead in every such package
+                if set(k['pins'])=={'1','2','3','TAB'} and k['pins']['TAB']!='NOT NAMED' and k['pins']['2'] not in ('NC','EN','CTL','ON/OFF'):      # one piece of metal with the middle lead, unless that lead is a control or not connected
                     self.assertEqual(k['pins']['TAB'],k['pins']['2'])
 
     def test_pin_order_by_suffix(self):
