@@ -510,7 +510,7 @@ alarm. A package difference is an error only when the card names the record's ma
 maker and an SMC part from another.
 
 These checks do not replace a review. On 48 wrong circuits written without sight of them (2026-12-24) the first version
-reported 17; two of 23 correct ones got a false error. `tests/circuit_cases.py` keeps 25 of the 48, with the known
+reported 16 for the right reason; two of 23 correct ones got a false error. `tests/circuit_cases.py` keeps 25 of the 48, with the known
 misses marked: logic levels, thermal limits, polarity dots, timing pins, connector pinouts, comparator sense.
 
 ## Known limits
