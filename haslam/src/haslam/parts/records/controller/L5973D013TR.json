@@ -585,6 +585,16 @@
    "reason": "no vendor SPICE/SIMPLIS model found: the data sheet names none and www.st.com product pages refused the fetch (HTTP/2 INTERNAL_ERROR, curl 92)"
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vref_out_temp_V"
+   ],
+   "says": "vref_out_temp_V: the recorded revision (DS2671 Rev 17, September 2025) was read with the condition IREF 0 mA; Rev 16 (January 2008), Table 4 p. 6, prints the same limits for IREF 0 to 5 mA.",
+   "used": "the condition as read in Rev 17; Rev 17 was not available for a second check."
+  }
+ ],
  "notes": [
   "Non-synchronous: needs an external Schottky (STPS340U in Figure 1, STPS2L25U on the demo board).",
   "Current limit: 2.5/3/3.5 A peak switch current at 25 C (pulse by pulse, with frequency reduction in short circuit); rated output about 2 A.",
@@ -592,7 +602,8 @@
   "Quiescent current is mA class (3 mA typ operating); standby 50 uA typ with INH high. INH is active high and the device is off if INH floats.",
   "RDS(on) 250 mohm typ, 500 mohm max over TJ; no curve vs temperature is published.",
   "RthJA 40 C/W is a maximum with the package mounted on an undescribed board.",
-  "Not in catalog13.json or library13.json."
+  "Not in catalog13.json or library13.json.",
+  "The sheet of the recorded revision (DS2671 Rev 17, September 2025) was not available for a second check on 2026-12-25; the values were compared with Rev 16, January 2008 only."
  ],
  "stock": [
   {

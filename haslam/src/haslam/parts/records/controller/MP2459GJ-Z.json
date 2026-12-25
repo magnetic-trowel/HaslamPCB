@@ -666,11 +666,23 @@
    "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "fb_current_uA",
+    "switch_leakage_uA"
+   ],
+   "says": "fb_current_uA, switch_leakage_uA: read as typical values in the recorded revision (Rev. 1.1, 5/21/2021); Rev. 1.01 (6/19/2014), p. 3, prints 0.1 uA and 1 uA in the column of the maxima.",
+   "used": "typical values as read in Rev. 1.1; Rev. 1.1 was not available for a second check."
+  }
+ ],
  "notes": [
   "Typical application (p. 13, 3.3 V 0.5 A): input pi filter C1 2.2 uF 50 V - L1 10 uH - C2 2.2 uF 50 V; EN divider R5 100k (to IN) / R4 26.1k (EN start about 6.5 V from the 1.35 V typ threshold, computed); C3 100 nF BST with R6 0 ohm; D2 bootstrap diode not stuffed; L2 15 uH; D1 DFLS160; C5 4.7 uF 6.3 V, output ferrite bead FB1 (0805) and C4 4.7 uF 6.3 V; R2 124k, R1 40.2k; R3/C6 not stuffed.",
   "External BST diode (IN4148) from the output to BST recommended when VOUT is 5 V or 3.3 V and duty > 65 %; BST cap then 0.1-1 uF (p. 12, Figure 3).",
   "Inductors (Table 2): 10-22 uH, DCR 0.12-0.19 ohm, 0.95-1.66 A (Wurth 744042100/744052150/744053220, ABC SH40xx, TDK VLCF50xx, Coilcraft LPS5030).",
-  "Layout (p. 11): minimize the loop CIN - high-side switch - Schottky; power ground - Schottky - SW short and wide; feedback parts close to the IC; SW away from FB; IN, SW and GND to large copper. GND pin kept off the D1-to-C1 ground path (p. 8)."
+  "Layout (p. 11): minimize the loop CIN - high-side switch - Schottky; power ground - Schottky - SW short and wide; feedback parts close to the IC; SW away from FB; IN, SW and GND to large copper. GND pin kept off the D1-to-C1 ground path (p. 8).",
+  "The sheet of the recorded revision (Rev. 1.1, 5/21/2021) was not available for a second check on 2026-12-25; the values were compared with Rev. 1.01, 6/19/2014 only."
  ],
  "stock": [
   {
