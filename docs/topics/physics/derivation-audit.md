@@ -5,6 +5,8 @@ Keys: derivation audit, derivable, derivable-with-regime, habit-wrong, conventio
 
 [C] = [da_derivations.py](../../../tools/research/physics/da_derivations.py) (§A–§H), [da_inductor_cutout.py](../../../tools/research/physics/da_inductor_cutout.py), [da_coverage.py](../../../tools/research/physics/da_coverage.py) (parses the table). Other numbers: genealogy docs and lenses, cited inline.
 
+Status at 2026-12-25: an audit, nothing to build; what haslam computes of these rules is in [physics-coverage](../../research/physics-coverage-2612.md).
+
 ## Method
 
 160 rules = [P01–P59](rule-genealogy-power-analog-thermal.md), [S01–S55](rule-genealogy-si-emi-rf.md), [R01–R46](rule-genealogy-routing-style-dfm.md); one attempted derivation each, one line in the [table](derivation-audit-table.md). **Derived** = the line yields the rule's direction (and number, if any) from principles, geometry and material constants, and states the regime where it holds.

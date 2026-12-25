@@ -79,7 +79,7 @@ ops:
   - {op: relocate_port, target: J4, args: {edge: north}}
 ```
 
-- **Loss spend** [C]: FR-4 (Df 0.02), 5 mil traces: 0.21 dB/in dielectric (Bogatin-style 2.3·f·Df·√Dk) + 0.25 dB/in conductor ≈ 0.46 dB/in. Two vias (about 1 in each), ESD+CMC (about 1 in) and 0.5 dB for AC caps and receptacle [I] leave 3.6 dB, about 200 mm of trace. The conductor-loss constant is from memory, unverified [I].
+- **Loss spend** [C]: FR-4 (Df 0.02), 5 mil traces: 0.21 dB/in dielectric (Bogatin-style 2.3·f·Df·√Dk) + 0.25 dB/in conductor ≈ 0.46 dB/in. Two vias (about 1 in each), ESD+CMC (about 1 in) and 0.5 dB for AC caps and receptacle [I] leave 3.6 dB, about 200 mm of trace. Checked by a 2-D solve at 2.44 GHz (0.19 mm over 0.1 mm): 0.18 dielectric + 0.21 conductor with 1.6× roughness = 0.39 dB/in, so the rule is 18% high [C].
 - **Skew is a CM budget, not a length:** 5 mil = 0.77 ps at 6 ps/mm; 60 ps edge, 0.5 V leg swing → CM spike ≈ 3 mV [C]. The vendor spread (2 mil to 0.7 mm, [usb3-usb4-typec](../rules/interfaces/usb3-usb4-typec.md)) collapses into one `V_cm` budget each vendor profile can tighten.
 - **Connector = reference transition:** the discontinuity entity makes the return device explicit (GND vias within 1 mm), compiled as a via-site reservation (R3).
 - **The antenna has two named halves:** J1's shell and the DC jack J4's shell. The budget is LearnEMC's 1 mV between antenna halves and Ott's 5 µA cable CM current for Class B ([emc-placement](../rules/emc-placement.md)) [P]. `relocate_port` (both connectors on one edge) is the cheapest fix, consistent with LearnEMC's connector zoning [P].
@@ -202,7 +202,7 @@ ops:
 ## Open questions
 
 - The undamped LC-step model of [dr_switch_cell_budget.py](../../../tools/research/physics/dr_switch_cell_budget.py) predicts near-100% overshoot almost independent of L for both power examples, so V_pk budgets need a damped, vendor-calibrated cell model before they gate anything.
-- The Johnson K bound for FB pickup and the dB/in loss rule are rough; both need a 2D field-solver check ([solver-ladder](solver-ladder.md)).
+- The Johnson K bound for FB pickup holds for D ≥ 3h; at D = 2h, h = 0.1 mm and 35 µm copper NEXT is 26% against its 20% ([errors by regime](verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid)) [C].
 - Desense budgets (`P ≤ −110 dBm` in channel) are placeholders; they need the radio's blocking and spur specs.
 
 ## Sources

@@ -10,6 +10,8 @@ Keys: corner capacitance, |Γ| ≈ Z0·ΔC/(2t_r), mitre, Douville–James, Kirs
 - Pad voids are impedance matching with a stackup-specific answer: Z_pad 25 Ω unvoided, 32 Ω 60% void, 39 Ω 100%, 46 Ω void 0.1 mm past the pad: the TI 60%-vs-100% conflict is settled by solving (§4).
 - RF rules decompress: fence rows closer than TE10 cut-off c/(2f√εr), one row's isolation ≈ 20·log(2s·ln(s/2πr)/λ_d) (finite boards scatter it); antenna keep-out = Chu sphere, radius ≥ 7.5 mm for VSWR 2 over the 2.4 GHz band; "match at the pin" scales with pin Q (2 mm costs 0.03 dB at Q = 0.3, 3 dB at Q = 4); "only GND under RF on every layer" is a proxy: one solid plane absorbs 46 dB at 100 MHz, 146 dB at 1 GHz.
 
+Status at 2026-12-25: none of these (|Γ| budget, stub length, weave angle, voids, fences) is computed in the package or was tested on routed boards; of RF, only feed loss and antenna keep-outs are ([unbuilt](../../research/unbuilt-2612.md)).
+
 [C] scripts: [fe_geometry.py](../../../tools/research/physics/fe_geometry.py) (closed forms), [fe_field2d.py](../../../tools/research/physics/fe_field2d.py) (2-D field), [fe_cavity.py](../../../tools/research/physics/fe_cavity.py) (fences); corner closed forms cross-checked with [rg_corners.py](../../../tools/research/physics/rg_corners.py) ([rule-genealogy-si-emi-rf](rule-genealogy-si-emi-rf.md)).
 
 ## 1. "Geometry matters above X" (50 Ω microstrip, h = 0.1 mm, w = 0.19 mm, εr 4.3) [C fe_geometry A]
