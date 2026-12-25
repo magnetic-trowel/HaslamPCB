@@ -78,6 +78,7 @@ Keys: hazards, `hazard_summary`, `blocked`, `--fail-on`, exit 4, `exit_status`, 
 | `drc_check_downgraded` | warn (block class), info (warn class) | the project runs a check of the table below its required severity |
 | `dru_rule_downgraded` | warn | a custom rule with `(severity ignore|warning|exclusion)` |
 | `dru_rejected` | warn | `haslam.board.dru_check.rejection` (`haslam dru-check`): KiCad drops the whole file on any error |
+| `dru_value_unread` | warn | a custom rule's value that `haslam.board.dru_value` cannot evaluate (a time, a function; plain arithmetic is evaluated): KiCad applies the limit, haslam does not |
 | `stackup_assumed` | warn (3+ copper layers), info (2) | `haslam.excite.evaluate`: the board states no stackup, so the field solve assumed one ([physics-set-coverage](../physics/physics-set-coverage.md)) |
 | `below_fab_floor` | warn | board minimum, net-class or custom-rule clearance/width/drill/annular/edge/hole-to-hole below the smallest absolute limit of JLCPCB, PCBWay and OSH Park: 0.09 mm space and width, 0.15 mm drill, 0.10 mm annular, 0.2 mm edge, 0.127 mm hole-to-hole ([dfm-fab-limits.md](../rules/dfm-fab-limits.md)) |
 | `hv_clearance_below_ipc` | warn, safety | a net haslam.circuit puts above 30 V whose class clearance is below IPC-2221B Table 6-1 B2 (external, uncoated) for its voltage to the lowest net; a custom clearance rule naming the net or class at that value clears it (register RC10) |

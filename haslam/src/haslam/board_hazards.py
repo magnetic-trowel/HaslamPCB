@@ -208,6 +208,7 @@ def static_hazards(board_path, brief=None, board=None):
         except Exception:      # noqa: BLE001 - static hazards must never stop a report
             rules = None
     if rules is not None:
+        out += _unread_value_hazards(rules)
         out += _fab_floor_hazards(rules)
         out += _voltage_hazards(rules, brief, board)
     out += _pair_impedance_hazards(board_path, brief, board)
@@ -287,6 +288,21 @@ _DRU_FLOOR = dict(clearance="clearance", track_width="track_width", hole_size="h
                   edge_clearance="edge_clearance", hole_to_hole="hole_to_hole")
 
 
+def _unread_value_hazards(rules):
+    """Custom rules with a value haslam cannot evaluate: KiCad applies the limit, haslam does not."""
+    from haslam.board.dru_value import unread
+    out = []
+    for r in getattr(rules, "custom", None) or []:
+        vals = unread(r.get("constraints"))
+        if vals:
+            out.append(H.make("dru_value_unread", "warn", "data",
+                              f"haslam cannot evaluate {', '.join(vals)} in custom rule '{r.get('name')}', so it places "
+                              "and routes without that limit; KiCad's DRC applies it.", objects=[r.get("name")],
+                              evidence=dict(values=vals, source=".kicad_dru"),
+                              fix="Write the value as one number with a unit; check a time limit with KiCad's DRC."))
+    return out
+
+
 def _fab_floor_hazards(rules):
     """Design minimums below every mainstream fab's absolute limit (FAB_FLOORS)."""
     out = []
@@ -314,7 +330,7 @@ def _fab_floor_hazards(rules):
         for c in r.get("constraints") or []:
             key = _DRU_FLOOR.get(c.get("type"))
             v = c.get("min")
-            if key and v is not None and 0 < v < FAB_FLOORS[key] - 1e-9:
+            if key and isinstance(v, (int, float)) and 0 < v < FAB_FLOORS[key] - 1e-9:
                 flag(f"rule {r.get('name')}", f"custom rule '{r.get('name')}' {c.get('type')} minimum", round(v, 4),
                      FAB_FLOORS[key], ".kicad_dru")
     return out
@@ -418,7 +434,7 @@ def _voltage_hazards(rules, brief, board):
         have = max(getattr(nc, "clearance", None) or 0.0, getattr(rules, "clearance", 0.0) or 0.0)
         if have + 1e-9 >= need:
             continue
-        if any(c.get("type") == "clearance" and (c.get("min") or 0) + 1e-9 >= need
+        if any(c.get("type") == "clearance" and isinstance(c.get("min"), (int, float)) and c["min"] + 1e-9 >= need
                and (n in (r.get("condition") or "") or cls in (r.get("condition") or ""))
                for r in custom for c in r.get("constraints") or []):
             continue
