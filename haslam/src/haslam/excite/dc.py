@@ -127,6 +127,28 @@ SUPPLY_PIN = re.compile(r"^(V(CC|DD|IN|BAT|BUS|S|M|PP|IO|CORE|DDA|DDIO|USB|SYS|P
                         r"AVCC|DVCC|VIN\d*|PWR|POWER|\+V\w*|V\+|VREG_IN|IN)$", re.I)
 VOLT_PIN = re.compile(r"^\+?\d+V\d*$|^\+?\d+(\.\d+)?V$", re.I)     # '3V3', '5V', '+1.8V': a supply pin by its voltage
 
+STRAP_PIN = re.compile(r"^(V?(SEL|SET|SNS|SENSE?)|\w+_(SEL|SET|SNS|SENSE|EN|MODE))\d?$", re.I)   # VSEL, VSNS: SUPPLY_PIN reads them too
+
+
+def is_strap(fn):
+    """Whether a pin's name says it is a logic, setting or feedback pin (EN, FB2, VSEL, MODE, A0): tied to a rail or to
+    ground it reads that net's level and carries none of its current, whatever type its library gives it."""
+    from haslam.circuit.roles import EN_PIN, FB_PIN, SIGNAL_PIN
+    from haslam.circuit.structures import CTRL_PIN
+    return bool(fn) and any(rx.match(fn) for rx in (EN_PIN, FB_PIN, CTRL_PIN, SIGNAL_PIN, STRAP_PIN))
+
+
+def current_pins(pp, net, side):
+    """The pad numbers of a part (pads pp [(number, net, pintype, pinfunction)]) that carry its current on `net`:
+    side "supply" (it draws there), "out" (it delivers there) or "ground" (it returns there). Its pins named or typed for
+    that; else those that are no strap (is_strap); else all of them (a part whose pins say nothing)."""
+    from haslam.circuit.roles import GND_PIN
+    named, typed = {"supply": (lambda f: SUPPLY_PIN.match(f) or VOLT_PIN.match(f), "power_in"),
+                    "out": (OUT_PIN.match, "power_out"), "ground": (GND_PIN.match, "power_in")}[side]
+    on = [(n, pt, fn or "") for n, nt, pt, fn in pp if nt == net]
+    free = [x for x in on if not is_strap(x[2])]
+    return [n for n, _, _ in [x for x in free if x[1] == typed or named(x[2])] or free or on]
+
 
 def fact_interval(v, what="value"):
     """(typ, lo, hi) of an operating fact's value: haslam.intent.facts.interval, the reader of every form the
@@ -154,6 +176,8 @@ def draws_from(pp, net, rails):
         if nt != net:
             continue
         f = (fn or "").split("/")[0].strip()
+        if is_strap(f):
+            continue                # an enable or a setting tied to the rail draws nothing from it
         if pt == "power_in" or (pt != "power_out" and (SUPPLY_PIN.match(f) or VOLT_PIN.match(f))):
             return True
         if not f and not pt and (net in rails or _unannotated_pin_sem(net) == "supply"):
@@ -321,14 +345,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return [f"{ref}.{n}" for n in nums]
 
     def gnd_pads(ref):
-        return tok(ref, [n for n, net, _, _ in pads.get(ref, []) if net in grounds])
+        """The pads a part's current returns at: an IC's ground pins, not its straps to ground; another part's all."""
+        pp = pads.get(ref, [])
+        if (parts.get(uuid_of.get(ref)) or {}).get("kind") in ("ic", "module"):
+            return _ground_pins(pp, ref, grounds)
+        return tok(ref, [n for n, net, _, _ in pp if net in grounds])
 
     def on(ref, net, sel=None):
         return tok(ref, [n for n, nt, pt, fn in pads.get(ref, []) if nt == net and (sel is None or sel(pt, fn))])
 
     def supply(ref, net):
-        s = on(ref, net, lambda pt, fn: pt == "power_in" or SUPPLY_PIN.match(fn))
-        return s or on(ref, net)
+        return tok(ref, current_pins(pads.get(ref, []), net, "supply"))
 
     def volts(net):
         """The rail's voltage with its sign (the operating facts', else the brief's), None unknown."""
@@ -481,13 +508,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
         kind, sub = (parts.get(uuid_of.get(src_ref)) or {}).get("kind"), (parts.get(uuid_of.get(src_ref)) or {}).get("subtype")
         fr, fk = (facts.get(r) or {}).get("from"), (facts.get(r) or {}).get("kind")
         ins = [(n, net) for n, net, pt, fn in pads[src_ref] if net in rails and net != r and
-               (pt == "power_in" or SUPPLY_PIN.match(fn))] if kind in ("ic", "module") else []
+               not is_strap(fn) and (pt == "power_in" or SUPPLY_PIN.match(fn))] if kind in ("ic", "module") else []
         if kind in ("ic", "module") and fr and fr != r and any(net == fr for _, net, _, _ in pads[src_ref]):
             ins = [(n, net) for n, net, _, _ in pads[src_ref] if net == fr]      # the facts' input net
         if kind in ("ic", "module") and ins:
             # an IC that supplies this rail from another one converts: switching by its class, else linear
             rin = ins[0][1]
-            outs = on(src_ref, r, lambda pt, fn: pt == "power_out" or OUT_PIN.match(fn)) or on(src_ref, r)
+            outs = tok(src_ref, current_pins(pads[src_ref], r, "out"))
             fk = (facts.get(r) or {}).get("kind")
             f = dict(kind=fk if fk in ("linear", "switching") else ("switching" if sub in SWITCHING else "linear"),
                      ref=src_ref, rin=rin, out=outs,
@@ -610,7 +637,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     # the input current enters at the cell's input: a boost's inductor (its input is the inductor's
                     # current), else the controller's input pins (or an external-FET leg's high side)
                     ent = (c.get("ext") or {}).get("in_high") or (c["ind"] if _top(c) in ("boost", "boost_led") else None)
-                    f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else on(c["ctrl"], c["vin"])
+                    f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else supply(c["ctrl"], c["vin"])
                     f["gnd"] = gnd_pads(c["ctrl"])
                 else:
                     f["gnd"] = f.get("gnd") or gnd_pads(f["ref"])
@@ -1247,6 +1274,15 @@ def _offboard(pl, bd, P, cells, connectors):
                     f"pads ({where})")
 
 
+def _ground_pins(pp, ref, grounds):
+    """The ground pads an IC's current returns at (current_pins), over all its ground nets; where only straps are on one
+    of several, none there."""
+    nets = sorted({net for _, net, _, _ in pp if net in grounds})
+    free = [net for net in nets if any(nt == net and not is_strap(fn) for _, nt, _, fn in pp)]
+    keep = {(net, n) for net in free or nets for n in current_pins(pp, net, "ground")}
+    return [f"{ref}.{n}" for n, net, _, _ in pp if (net, n) in keep]
+
+
 def _add(inj, toks, a):
     if not toks or a == 0:
         return
@@ -1407,7 +1443,10 @@ def injections(pl, cv, lost=None):
         return [f"{ref}.{n}" for n, nt, _, _ in pads.get(ref, []) if nt == net]
 
     def gnd(ref):
-        return [f"{ref}.{n}" for n, nt, _, _ in pads.get(ref, []) if nt in pl.grounds]
+        return _ground_pins(pads.get(ref, []), ref, pl.grounds)
+
+    def pins(ref, net, side):
+        return [f"{ref}.{n}" for n in current_pins(pads.get(ref, []), net, side)]
 
     def add(toks, a, what):
         if a and not toks and lost is not None:
@@ -1457,7 +1496,7 @@ def injections(pl, cv, lost=None):
             ctrl, rin = c["ctrl"], c["vin"]
             x, top = abs(s), _top(c)
             xin = x * _ratio(pl, r, cv)                         # the input current (the cell's duty, or P_out / eta)
-            sw, ins, gs = on(ctrl, c["sw"]), on(ctrl, rin), gnd(ctrl)
+            sw, ins, gs = on(ctrl, c["sw"]), pins(ctrl, rin, "supply"), gnd(ctrl)
             boost = top in ("boost", "boost_led")
             if top == "inverting_buck_boost":
                 # TI SLVA721: the high side carries I_in = D I_L from the input pins into the switch node, the low side
@@ -1467,7 +1506,7 @@ def injections(pl, cv, lost=None):
                 add(ins, -s_in, f"{r}: {c['id']} input")
                 add(sw, s_in, f"{r}: {c['id']} high side")
                 if not c["rect"]:
-                    add(on(ctrl, r), s, f"{r}: {c['id']} low side")
+                    add(pins(ctrl, r, "out"), s, f"{r}: {c['id']} low side")
                     add(sw, -s, f"{r}: {c['id']} low side")
             elif c.get("ext"):
                 # a 4-switch buck-boost with external FETs (either region): the input current enters at the input
@@ -1501,7 +1540,7 @@ def injections(pl, cv, lost=None):
                     IL = max(x, xin)                                # bucking the output current, boosting the input's
                     add(sw, IL * m, f"{r}: {c['id']} input switches")           # the input switches drive I_L into SW1
                     add(on(ctrl, c["sw2"]), -IL * m, f"{r}: {c['id']} inductor")  # it comes back through the inductor at SW2
-                    add(on(ctrl, r), x * m, f"{r}: {c['id']} output")           # the output switches deliver the output current
+                    add(pins(ctrl, r, "out"), x * m, f"{r}: {c['id']} output")           # the output switches deliver the output current
                     add(ins, -s_in, f"{r}: {c['id']} input")
                     add(gs, (xin - x) * m, f"{r}: {c['id']} losses")
                 elif boost:
@@ -1515,7 +1554,7 @@ def injections(pl, cv, lost=None):
                     add(ret, (IL - x) * m, f"{r}: {c['id']} switch return")     # to ground
                     if not c["rect"]:                               # synchronous: the rectifier inside too
                         add(sw, -x * m, f"{r}: {c['id']} rectifier")
-                        add(on(ctrl, r), x * m, f"{r}: {c['id']} rectifier")
+                        add(pins(ctrl, r, "out"), x * m, f"{r}: {c['id']} rectifier")
                     ins = []                                        # the input feeds the inductor (lumped)
                 else:
                     hs_sw = sw
@@ -1537,7 +1576,7 @@ def injections(pl, cv, lost=None):
                 # a plan made without mark_unfed (a hand-built one): the flow enters at the controller, its input
                 # pins (a boost's inductor) or its ground; an input current from nowhere left the copper open (a
                 # buck) or drew it through whatever resistors join the input to ground
-                tgt = ins if not boost else (on(ctrl, rin) or [])
+                tgt = ins if not boost else pins(ctrl, rin, "supply")
                 if boost and not tgt:
                     tgt = [t for t in on(c["ind"], rin)] if c.get("ind") else []
                 add(tgt or gs, s_in, f"{r}: {c['id']} unfed input")
