@@ -197,6 +197,7 @@ class Clock:
         self.keeps = []                      # keep_wall(): wall seconds a later stage needs, kept from room()
         self.keep_at = (-math.inf, 0.0)      # (wall, seconds kept) of the last evaluation of the keeps
         self.keep_hit = False
+        self.lent = 0.0                      # wall time until which lend() opens a keep for work the later stage reuses
 
     def charge(self, kind, units=1.0):
         """Count `units` of `kind` work; in work mode they advance the clock at RATES[kind]."""
@@ -260,14 +261,16 @@ class Clock:
         r = wall_left()
         if self.mode == "work" and self.ceiling is not None:
             r = min(r, self.ceiling - self.wall())
-        return r - self.kept()
+        return max(r - self.kept(), min(r, self.lent - self.wall()))
 
     def deadline(self, seconds):
         return self.now() + float(seconds)
 
     def left(self, deadline):
+        if deadline is None:
+            return math.inf
         n = self.now()
-        return -1.0 if n == math.inf else deadline - n
+        return -1.0 if math.inf in (n, deadline) else deadline - n
 
     def event(self, name, **info):
         """Record that a timeout, cap or stop fired (name, the open span, the run's wall and charged time)."""
@@ -611,10 +614,23 @@ class Deadline:
 
     def passed(self):
         n = now(self.kind)
-        return n == math.inf or n > self.end
+        return math.inf in (n, self.t0) or n > self.end
 
     def elapsed(self):
         return now(self.kind) - self.t0
+
+
+def left(deadline):
+    """Budget seconds to `deadline`, a now() + s that a caller handed on: inf for None (no deadline), -1 once the clock
+    is infinite (the wall ceiling, a spent keep_wall) or when it was already so as the deadline was made. A bare
+    `deadline - now()` is inf - inf = nan there, and every comparison with nan is false."""
+    return clock().left(deadline)
+
+
+def passed(deadline):
+    """Whether `deadline` (as left()'s; None: never) has passed. A bare `now() > deadline` is inf > inf, false, for a
+    deadline made on an infinite clock."""
+    return deadline is not None and left(deadline) < 0.0
 
 
 def wall_left():
@@ -657,6 +673,19 @@ def keep_wall(need):
         c.keeps.remove(need)
         c.keep_at = (-math.inf, 0.0)
         c.keep_hit = False
+
+
+@contextlib.contextmanager
+def lend(seconds):
+    """Within, and for at most `seconds` of wall time: the enclosed work may use what the open keep_wall()s hold back, as
+    far as the run's own room() goes. For a step whose result the stage they keep for needs anyway and would otherwise
+    make itself (the KiCad DRC that both the repair rounds and finish start from)."""
+    c = clock()
+    before, c.lent = c.lent, c.wall() + float(seconds)
+    try:
+        yield
+    finally:
+        c.lent = before
 
 
 def wall_rate(mark=None, min_s=0.0):

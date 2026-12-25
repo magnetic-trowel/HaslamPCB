@@ -52,7 +52,7 @@ from __future__ import annotations
 from haslam import settings as _settings
 
 from haslam.budget import start_run as _start_run
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import argparse
 import json
 import math
@@ -322,7 +322,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
     wd.mkdir(parents=True, exist_ok=True)
 
     def left():
-        return float("inf") if deadline is None else deadline - clock_now()
+        return time_left(deadline)
 
     rep = dict(input=str(inp), project=str(project), parts=dict(ran=[], skipped={}, failed={}), stages={},
                seconds={}, hazards=[], budget_s=time_s, margin_s=margin)

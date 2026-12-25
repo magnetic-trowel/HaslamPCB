@@ -38,7 +38,7 @@ would have drawn go into the last mile's first round and are judged with its joi
 DRC; only when the last mile does not run are they added alone (_spokes_round), judged by
 the same rule.
 """
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, lend, now as clock_now, wall_rate
 import json
 import math
 import re
@@ -624,6 +624,12 @@ def round0_need(pads):
     return coef * max(1.0, float(pads)) ** exp_ * q
 
 
+def round0_wall_s(board):
+    """Wall seconds round 0's KiCad DRC of `board` may take on this host: its need at the wall per charged second of
+    this process's DRCs, or of all its work where that is slower (before the first DRC the only measure there is)."""
+    return max(drc.wall_need_s(board), drc.need_s(board) * wall_rate())
+
+
 LEVELS = ("items", "nets", "region", "free")   # "region" only with opts region_level (experimental)
 FAILS = 2
 REGION_TUBE = (2.0, 4.0)   # mm each side of an open connection's straight line: the "region" level's rip-up,
@@ -699,7 +705,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
     reserve = float(opts.get("last_mile_reserve_s", 90.0)) if opts.get("last_mile") else 0.0
 
     def left():
-        return deadline - clock_now()
+        return time_left(deadline)
 
     def check(board, d):
         staged = drc.stage_board(board, input_path, d)
@@ -717,7 +723,9 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
         return errors_no_worse(s_, ref, base_["v"])
 
     try:
-        best_rep, best_dir = check(output_path, wd / "repair0" / "drc"), wd / "repair0" / "drc"
+        # finish and the last mile start from this DRC too: it may use the wall time kept for them (budget.lend)
+        with lend(round0_wall_s(output_path)):
+            best_rep, best_dir = check(output_path, wd / "repair0" / "drc"), wd / "repair0" / "drc"
     except drc.DrcError as e:
         return dict(rounds=[dict(round=0, drc_error=str(e))], final=None)
     best = drc.summary(best_rep)
@@ -1031,7 +1039,7 @@ def stitch_pours(input_path, board, rdir, info, plan, opts, deadline, best, best
     from .critical_space import Space
 
     def left():
-        return deadline - clock_now()
+        return time_left(deadline)
     if not opts.get("stitch_pours", True) or not best.get("unconnected") or left() < STITCH_MIN_S:
         return None
     want = pour_stitch.zone_nets(best_rep, info)
@@ -1231,7 +1239,7 @@ def input_errors(input_path, wd, deadline):
         d = Path(wd) / "input_drc"
         try:
             rep = drc.run(drc.stage_board(p, p, d), d / "drc.json",
-                          timeout=max(10, deadline - clock_now() - 60))
+                          timeout=max(10, time_left(deadline) - 60))
             _BASE[key] = drc.summary(rep)["by_type"]
         except (drc.DrcError, OSError):
             return {}
@@ -1281,7 +1289,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
     from . import lastmile
 
     def left():
-        return deadline - clock_now()
+        return time_left(deadline)
     sev = opts.get("severities") or {}
     fixed = set(fixed)
     # critical copper the last mile may rip as a last resort (haslam.route.critical passes it with

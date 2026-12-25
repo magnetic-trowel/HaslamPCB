@@ -62,7 +62,7 @@ blocked (haslam.route.blocked's format: cause "rule", summary), laid, wanted}.
 """
 from __future__ import annotations
 
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now, passed
 import math
 import time
 
@@ -970,7 +970,7 @@ def plan_grid(sp, pkg, info, opts=None, deadline=None, order=None):
     paths = {}
 
     def layer_plan(l, assigned):
-        left = 20.0 if deadline is None else max(3.0, min(20.0, deadline - clock_now()))
+        left = 20.0 if deadline is None else max(3.0, min(20.0, time_left(deadline)))
         got = _stage2(sp, ctx, l, assigned, taken, left)
         if got is None or len(got) < len(assigned):
             # the sides cost escapes (or no integer plan in time): one commodity escapes as
@@ -989,7 +989,7 @@ def plan_grid(sp, pkg, info, opts=None, deadline=None, order=None):
     # the balls the rounding left out: each layer in turn takes them if it then escapes more
     for l in real:
         lost = [k for k in ctx["sig"] if not any(k in got for _a, got in per_layer.values())]
-        if not lost or (deadline is not None and clock_now() > deadline):
+        if not lost or passed(deadline):
             break
         add = []
         for k in lost:
@@ -1174,7 +1174,7 @@ def certificate(sp, pkg, info, opts=None, log=print, deadline=None):
         return e is not None and e >= demand - 0.5
 
     def more_time():
-        return deadline is None or clock_now() < deadline
+        return not passed(deadline)
     cur = dict(w=min(R[l]["w"] for l in real), c=min(R[l]["c"] for l in real), c_pad=meta["cpad"],
                D=min(R[l]["D"] for l in real))
     dr = min(R[l]["drill"] for l in real)
@@ -1317,7 +1317,7 @@ def own_via(sp, pkg, info, opts=None, log=print, deadline=None):
     prof, nlay = _fab(sp, opts)
     fl = fab_floors(prof, nlay)
     lv = legal_via(sp, fl)
-    if lv is None or (deadline is not None and clock_now() > deadline):
+    if lv is None or passed(deadline):
         return None
     ctx = _setup(sp, pkg, info, opts, minimum=True, floors=fl)
     vias = {n: sp.via_size(n) for n in {ctx["balls"][k][0].net for k in ctx["sig"]}}
@@ -1571,7 +1571,7 @@ def run(sp, info, opts=None, log=print, deadline=None):
                     out["blocked"].append(c)
                     out["packages"].append(dict(ref=pkg["ref"], kind="ring", certificate=c["summary"]))
                 continue
-            if deadline is not None and clock_now() > deadline:
+            if passed(deadline):
                 log(f"escape plan {pkg['ref']}: no time left")
                 continue
             routed = _routed_inside(sp, pkg)
