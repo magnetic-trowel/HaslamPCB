@@ -61,6 +61,7 @@ from .structures import (
     _Coupled,
 )
 from haslam.circuit.values import NUM
+from .victims import Receivers, divider_ohm
 from haslam.circuit.names import GND_RE
 
 
@@ -93,6 +94,11 @@ class _Ctx:
         self.gnd = gn
         gm = self.bv.gmask(gn) if gn else None
         self.has_plane = bool(gm is not None and gm.any())
+
+    def receivers(self):
+        if getattr(self, '_rx', None) is None:
+            self._rx = Receivers(self.bv, self.t.brief or {})
+        return self._rx
 
     def part(self, key):
         if key is None:
@@ -414,7 +420,7 @@ def _commutation(ctx, s, Struct):
                   alloc=alloc, comps=comps, reduce='loopnet', labels=labels,
                   info=dict(cls=cls, V_in=vin, excite=excite, ownership=pmax, sw=s.get('sw'), L_abs_nH=l_abs,
                             V_abs=ex.get('V_abs') or PR.v_abs_rating(vin), V_abs_known=bool(ex.get('V_abs')),
-                            V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior,
+                            V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior, f_sw_Hz=ex.get('f_sw_Hz'),
                             sw_nets=s.get('sw_nets') or ([s.get('sw')] if s.get('sw') else [])))
 
 
@@ -1042,21 +1048,31 @@ def _victim(ctx, s, aggs, Struct):
         return None
     cls = s.get('class') or 'analog'
     alloc, zv = PR.victim_budget(cls)
+    zv = divider_ohm(s.get('divider')) or zv
+    # what the net's pins respond to, by the evaluator's receivers; the raw peak only where no IC pin says
+    agg = [(st.id, ex, st.info.get('f_sw_Hz')) for st, _, _, ex in aggs]
+    seen = ctx.receivers().of(nets, cls, alloc.value, s.get('divider'), zv, agg)
+    if seen is not None and seen[0] is None:
+        return None             # every IC pin on the net is an output or a supply: nothing here receives
+    rx = seen[1] if seen else [None] * len(aggs)
+    if seen:
+        alloc = PR.Belief(seen[0], 'mV', '; '.join(dict.fromkeys(f'{r.kind}: {r.budget.basis}' for r in seen[2])))
     alloc = ctx.budget(s, 'V_mV') or alloc
-    comps, labels = [], []
+    comps, labels, pins = [], [], []
     gp = bool(ctx.gnd)
     vparts = set((loop.parts if loop else ()) + (node.parts if node else ()))
-    for st, aloop, anode, ex in aggs:
+    for (st, aloop, anode, ex), r in zip(aggs, rx):
         own = set(st.comps[0].parts) if st.comps else set(getattr(st, 'comps_parts', ()))
         if own & vparts and st.kind == 'commutation' and s.get('class') != 'feedback':
             continue        # the victim is part of the aggressor's own cell
-        comps.append(CouplingComp(bv, aloop, anode, loop, node, ex['didt'], ex['V'], ex['t_sw'], zv, gp))
+        comps.append(CouplingComp(bv, aloop, anode, loop, node, ex['didt'], ex['V'], ex['t_sw'], zv, gp, rx=r))
         comps[-1].kern = ctx.t.kern
         labels.append(st.id)
+        pins.append(r and {'pin': r.pin, 'kind': r.kind, 'f_rx_Hz': r.f_rx_Hz, 'c_net_pF': round(r.c_net_pF, 3)})
     if not comps:
         return None
     return Struct(id=s.get('id') or f'victim:{cls}', kind='coupling', conf=ctx.conf(s), alloc=alloc, comps=comps,
-                  reduce='sum', labels=labels, info=dict(cls=cls, z_victim=zv))
+                  reduce='sum', labels=labels, info=dict(cls=cls, z_victim=zv, receivers=pins))
 
 
 # ----------------------------------------------------------------------------- (f)
