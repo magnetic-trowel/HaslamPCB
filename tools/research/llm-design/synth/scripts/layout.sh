@@ -111,7 +111,7 @@ if [ "${EVAL_ONLY:-0}" != 1 ]; then
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
 stage place_route
 rc=0
-# --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
+# --rank-score: attempts of equal KiCad rank go to the routed physics (open supplies, limits passed, then watts);
 # plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %; that arm
 # also let running attempts finish after the first clean board (--rank-wait), so there is something to rank
 (cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \

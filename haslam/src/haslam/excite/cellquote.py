@@ -15,7 +15,8 @@ the quotes differ by more than 10 %. A cell is "open" when its loop does not clo
 hotloop.MAX_GROW times) or when the DRC report lists a loop member as unconnected (as the evaluator does).
 
 Rows: {source, state ok|open|invalid|not_computed, L_nH, R_mohm (at f_sw, skin-corrected unless --no-skin), window,
-pitch, seconds, engine}. `score(rows)` turns them into one number per board for a portfolio's tie-break.
+pitch, seconds, engine, and loss_W and overshoot_u at the cell's operating point (operating)}. `score(rows)` turns
+them into one number per board for a portfolio's tie-break; haslam.excite.rankscore ranks on the watts and the overshoot.
 
 Engines (`engine=`, HASLAM_CELL_QUOTE, --engine; default raster until the A/B decides): raster, the window solve above;
 strips, the strip-and-tile PEEC of haslam.em.strips on the same window (the cell's nets' tracks, vias, pads and KiCad
@@ -121,14 +122,15 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
             continue
         o = next((x for x in obs if x.kind == "overshoot" and x.meta.get("source") == s.name), None)
         if o is None:
-            rows.append(dict(row, state="not_computed", why="no overshoot observer"))
+            rows.append(dict(row, state="not_computed", why="no overshoot observer", any_copper=True))
             continue
         f_fund = P[s.name]["f_sw"].typ
         f_edge = O.gentle_f(s)
         f_edge = max(f_edge, 2 * f_fund) if f_fund >= f_edge else f_edge
         box = HL._pad_box(bm0, HL.window_pads(bd, s, o, [f_fund, f_edge], edge=f_edge))
         if box is None:
-            rows.append(dict(row, state="not_computed", why="no pad of the cell in the copper model"))
+            rows.append(dict(row, state="not_computed", why="no pad of the cell in the copper model",
+                             any_copper=True))
             continue
         margin, z, grown, info = margin0, None, 0, None
         while True:
@@ -159,8 +161,8 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
                              R_raw_mohm=round(R * 1e3, 4), window=[round(x, 3) for x in win], pitch=pc))
             continue
         rows.append(dict(row, state="ok", L_nH=round(L * 1e9, 4), R_mohm=round(R * 1e3, 4),
-                         window=[round(x, 3) for x in win], pitch=pc, grown=grown, seconds=round(time.time() - t1, 1),
-                         engine="raster"))
+                         **operating(L, R, bd, brief, s, P, f_fund), window=[round(x, 3) for x in win], pitch=pc, grown=grown,
+                         seconds=round(time.time() - t1, 1), engine="raster"))
         log(f"quote {s.name}: L {L * 1e9:.3f} nH, R {R * 1e3:.3f} mOhm at {pc:g} mm ({time.time() - t1:.1f}s)")
     return rows
 
@@ -188,7 +190,8 @@ def _quote_strips(path, intent, drc, log, only, pitch, fills=None):
             continue
         win, box = ST.cell_window(ctx, s)
         if win is None:
-            rows.append(dict(row, state="not_computed", why="no overshoot observer or no pad of the cell on the copper"))
+            rows.append(dict(row, state="not_computed", why="no overshoot observer or no pad of the cell on the copper",
+                             any_copper=True))
             continue
         margin, grown, work, q = ctx.margin0, 0, 0.0, None
         while True:
@@ -212,11 +215,29 @@ def _quote_strips(path, intent, drc, log, only, pitch, fills=None):
             rows.append(dict(row, state="invalid", why=bad, L_raw_nH=round(L * 1e9, 4), R_raw_mohm=round(R * 1e3, 4),
                              **info))
             continue
-        rows.append(dict(row, state="ok", L_nH=round(L * 1e9, 4), R_mohm=round(R * 1e3, 4), **info,
+        rows.append(dict(row, state="ok", L_nH=round(L * 1e9, 4), R_mohm=round(R * 1e3, 4),
+                         **operating(L, R, ctx.bd, ctx.brief, s, ctx.P, ST.cell_bands(ctx, s)[0]), **info,
                          seconds=round(time.time() - t1, 1)))
         log(f"quote {s.name} (strips): L {L * 1e9:.3f} nH, R {R * 1e3:.3f} mOhm at {q.pitch:g} mm, {q.unknowns} "
             f"unknowns ({time.time() - t1:.1f}s, {work:.2f} s charged)")
     return rows
+
+
+def operating(L, R, bd, brief, s, P, f_fund):
+    """What a closed loop's L and R cost at the cell's typical operating point (its parameters P[s.name]), by the evaluator's
+    own formulas: loss_W = 1/2 L I_pk^2 f_sw + I^2 D (1 - D) R (loss.loop, loss.loop_ac without its harmonics), I_pk the
+    current the switch turns off; overshoot_u, the switch node's overshoot over what its rating allows
+    (haslam.excite.harm). {} for a cell without a current, edge, f_sw or bus voltage."""
+    from . import harm as HA
+    from .evaluate import _turnoff_currents
+    cp = {(p.subject, p.name): p.typ for p in P[s.name].values()}
+    _turnoff_currents(bd, brief, [s], P, {s.name: [cp]}, {s.name: dict(fund=f_fund)})
+    val = {k[1]: v for k, v in cp.items()}
+    if not all(k in val for k in ("I_A", "t_i_s", "f_sw_Hz", "V_V")):
+        return {}
+    I, f, D = val["I_A"], val["f_sw_Hz"], min(max(val.get("D", 0.5), 0.0), 1.0)
+    u, _ = HA.pair_u("overshoot", None, complex(R, 2 * math.pi * f * L), L, val)
+    return dict(loss_W=float(0.5 * L * val.get("I_pk_A", I) ** 2 * f + I * I * D * (1 - D) * R), overshoot_u=float(u))
 
 
 def unphysical(L, R, V, I, f_edge):

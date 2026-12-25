@@ -732,14 +732,10 @@ VALUES = {"cell": cell_value, "path": cell_value, "decap": decap_values, "crysta
 
 
 # ----------------------------------------------------------------------------- rails (DC)
-def rail_drops(rb, brief):
-    """Per routed rail: the copper resistance (mOhm) of the least-resistance path from the
-    source to each load (tracks R_s l / w, vias, pours as 2 mm strips) and the drop at the
-    E5 design current; the DC passport (tools/research/physics/suite_passports.py) is the
-    exact check."""
-    out = {}
-    nets = brief.get("nets") or {}
-    for net, r in nets.items():
+def _rail_paths(rb, brief):
+    """(rail net, source part, {load part: the least-resistance path from the source to it as [(piece, ohm)], None without
+    one}) per routed rail with a source part (tracks R_s l / w, vias, pours as 2 mm strips)."""
+    for net, r in (brief.get("nets") or {}).items():
         if (r or {}).get("role") != "rail":
             continue
         src = (r.get("source") or {}).get("part")
@@ -749,24 +745,53 @@ def rail_drops(rb, brief):
         ks = [k for (fu, num), kk in g.pad_node.items() if fu == src for k in kk]
         if not ks:
             continue
-        loads = {fu for (fu, num) in g.pad_node if fu != src}
-        res = {}
-        for u in loads:
+        paths = {}
+        for u in {fu for (fu, num) in g.pad_node if fu != src}:
             kd = [k for (fu, num), kk in g.pad_node.items() if fu == u for k in kk]
             p = g.path(ks, kd)
             if p is None:
-                res[rb.fp[u].ref] = None
+                paths[u] = None
                 continue
-            R = 0.0
-            last = None
+            hops, last = [], None
             for piece, a, b in p:
                 kind, l, pa, pb, w = piece
                 if last is not None and l != last:
-                    R += r_via(rb.thickness, 0.3)
-                R += r_track(math.dist(pa, pb), w)
+                    hops.append((("via", tuple(sorted((last, l))), tuple(pa)), r_via(rb.thickness, 0.3)))
+                hops.append(((l, *sorted((tuple(pa), tuple(pb)))), r_track(math.dist(pa, pb), w)))
                 last = l
-            res[rb.fp[u].ref] = round(1e3 * R, 3)
-        out[net] = res
+            paths[u] = hops
+        yield net, src, paths
+
+
+def rail_drops(rb, brief):
+    """Per routed rail: the copper resistance (mOhm) of the least-resistance path from the
+    source to each load; the DC passport (tools/research/physics/suite_passports.py) is the
+    exact check."""
+    return {net: {rb.fp[u].ref: None if p is None else round(1e3 * sum(R for _, R in p), 3) for u, p in paths.items()}
+            for net, _, paths in _rail_paths(rb, brief)}
+
+
+def rail_flow(rb, brief, inj):
+    """Per routed rail what its loads' currents do in those paths: {net: dict(loads={ref: dict(I_A, drop_V)},
+    loss_W, open=[refs of loads that draw current and have no path])}. inj: {"REF.NUM": A into the copper} (haslam.excite.dc.planned_injections):
+    a part that delivers (the sign of the source's own current) or carries no DC current (a capacitor) is no load. A
+    piece several loads share carries the sum of their currents, so its drop and its I^2 R are the sum's."""
+    out = {}
+    for net, src, paths in _rail_paths(rb, brief):
+        at = {}
+        for (u, num) in rb.graph(net).pad_node:
+            at[u] = at.get(u, 0.0) + inj.get(f"{rb.fp[u].ref}.{num}", 0.0)
+        out_sign = 1.0 if at.get(src, 0.0) >= 0 else -1.0
+        draw = {u: -out_sign * at.get(u, 0.0) for u in paths}
+        draw = {u: i for u, i in draw.items() if i > 0}
+        flow, ohm = {}, {}
+        for u, i in draw.items():
+            for k, R in paths[u] or ():
+                flow[k], ohm[k] = flow.get(k, 0.0) + i, R
+        out[net] = dict(loads={rb.fp[u].ref: dict(I_A=i, drop_V=sum(R * flow[k] for k, R in paths[u]))
+                               for u, i in sorted(draw.items()) if paths[u] is not None},
+                        loss_W=sum(ohm[k] * i * i for k, i in flow.items()),
+                        open=sorted(rb.fp[u].ref for u in draw if paths[u] is None))
     return out
 
 

@@ -1348,7 +1348,7 @@ def main():
     ap.add_argument("--rank-score", default="",
                     help="COMMAND (@BOARD@, @OUT@: JSON with 'score', a list, lower better element by element): attempts "
                          "of equal KiCad rank are ranked by it (for haslam `python -m haslam.excite.rankscore @BOARD@ "
-                         "--score-out @OUT@`: worst rail mOhm, then the hot loops' quote); not with --alt-env")
+                         "--score-out @OUT@`: open supplies, limits passed, then the watts of rails and hot loops); not with --alt-env")
     ap.add_argument("--rank-score-margin", type=float, default=0.05,
                     help="relative difference of a --rank-score element that decides (an element the score file flags "
                          "in 'log' is a sum of logs: it decides at a difference of ln(1 + margin))")
