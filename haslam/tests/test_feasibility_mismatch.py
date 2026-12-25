@@ -100,6 +100,16 @@ def test_a_correction_never_goes_below_what_the_fab_builds(tmp_path):
     assert c["value"] == pytest.approx(0.10) and "finest the fab builds" in c["reason"]
 
 
+def test_the_class_via_stays_at_the_size_the_design_lays_when_the_minimum_drops(tmp_path):
+    b = _board(tmp_path, [0.3] * 3, _pro())
+    b.write_text(b.read_text().rstrip().removesuffix(")") + "".join(
+        f'\t(via (at 30 {20 + k}) (size 0.55) (drill 0.25) (layers "F.Cu" "B.Cu") (net 1))\n' for k in range(3)) + ")\n")
+    src = tmp_path / "x.pro"
+    src.write_text("[pcbnew]\nMinViaDiameter=0.45\nMinViaDrill=0.2\n")
+    cs = correction(check(b, b, author=_author(b, tmp_path), source=src), b, "repo", "test")
+    assert [(c["rule"], c["value"]) for c in cs["changes"]] == [("via", [0.45, 0.2]), ("netclass_via", [0.55, 0.25])]
+
+
 def test_a_class_width_its_nets_do_not_use_is_reported_and_corrected_only_when_asked(tmp_path):
     pro = _pro(track=0.2)
     pro["board"]["design_settings"]["track_widths"] = [0.0, 0.15]

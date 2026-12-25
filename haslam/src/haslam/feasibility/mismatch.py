@@ -311,6 +311,15 @@ def correction(rep, task_board, provenance, decided_by, also=(), class_sizes=Fal
         ring = val.get("annular", r["annular"]["task"])
         add("via", [round(max(D, d + 2 * ring), 4), d], "via",
             "; ".join(f"{k}: {why[k]}" for k in ("via_diameter", "via_drill", "annular") if k in val))
+        # the change above lowers the net classes' via to the new minimum; the via the design lays may be larger
+        # (and cheaper to drill)
+        least, cls = out[-1]["value"], (br.board.rules.netclasses or {}).get("Default")
+        kept = [r[k]["human"]["kept"] for k in ("via_diameter", "via_drill")]
+        if cls and None not in kept and not r["via_diameter"]["stated_by"]:
+            v = [max(a, min(b, c)) for a, b, c in zip(least, kept, (cls.via_diameter, cls.via_drill))]
+            if v != least:
+                add("netclass_via", v, "via", f"the rule above is the minimum; most nets of the human copper use "
+                                              f"{kept[0]:g}/{kept[1]:g} mm vias", scope="netclass:Default")
     for d in ("edge_clearance", "hole_clearance", "hole_to_hole"):
         if d in val:
             add(d, val[d], None, why[d])
