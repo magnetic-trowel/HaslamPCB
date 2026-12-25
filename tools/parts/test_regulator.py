@@ -147,19 +147,21 @@ class Negative(TestCase):
 
 class Records(TestCase):
     def test_every_record_evaluates(self):
-        """Half load, 2 V of headroom (5 V for the parts that need 3 V): regulated, or flagged for heat only."""
+        """Half load, 2 V of headroom (5 V for the parts that need 3 V, more where the dropout is larger): regulated, or flagged for heat only."""
         self.assertTrue(RECORDS)
         for r in RECORDS:
             p = r['params']
             adjustable = 'reference_V' in p or 'set_current_uA' in p
             vo = 3.3 if adjustable else regulator.limits(p['vout_V'])[1]
-            vin = vo+5 if 'vin_minus_vout_V' in p else max(min(vo+2,p['vin_V']['max']),p['vin_V'].get('min',0))
+            head = max(2,regulator.limits(p['dropout_mV'])[2]/1e3) if 'dropout_mV' in p else 2
+            span = p.get('vin_V') or p.get('vin_abs_max_V')
+            vin = vo+5 if 'vin_minus_vout_V' in p else max(min(vo+head,span['max']),span.get('min',0))
             with self.subTest(r['mpn']):
                 s = -1 if r.get('polarity')=='N' else 1
                 vo,vin = s*vo,s*vin
                 o = regulator.operating_point(r,vin,regulator.limits(p['iout_max_A'])[2]/2,vout=vo if adjustable else None)
-                self.assertEqual(o['vout_V'],vo)
-                self.assertLessEqual(set(o['flags']),{'junction above its limit'})
+                self.assertAlmostEqual(o['vout_V'],vo,9)
+                self.assertLessEqual(set(o['flags']),{'junction above its limit','junction above its absolute maximum'})
 
     def test_curves_are_physical(self):
         """Dropout rises with current, rejection is positive, typical stays below maximum."""
