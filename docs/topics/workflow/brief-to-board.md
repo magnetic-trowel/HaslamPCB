@@ -118,7 +118,7 @@ Open:
 | # | Gap | Evidence | Where |
 |---|---|---|---|
 | G1 | Keep the placer's own physics scorecard as an artifact of the layout job (scoring itself is the `physics` stage) | B1's placement already printed the boost loop at 178 % of budget, unused | `synth/scripts/layout.sh` |
-| G9 | A thermal-relief ring keeps out other nets' pads, so a fine-pitch zone pin's corridor can cover its neighbours (solar-small U302.7 over I2C pins 6 and 8). The fix was tested three times and **did not work** (confirming run: opens +0.63 per run [-0.12, +1.67]); not in the code | [dead-ends-2611d § 13](../../research/dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring) | `route/constraints.py` `thermal_corridors` |
+| G9 | A thermal-relief ring keeps out other nets' pads, so a fine-pitch zone pin's corridor can cover its neighbours (solar-small U302.7 over I2C pins 6 and 8). The fix was tested three times and stays **undecided** (confirming run: opens +0.63 per run [-0.12, +1.67]); not adopted, not in the code | [dead-ends-2611d § 13](../../research/dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring) | `route/constraints.py` `thermal_corridors` |
 | G18 | haslam's connectivity (`repair.net_clusters`) joins a track to a fill wherever it overlaps it; KiCad only at its ends, so the last mile "joins" parts KiCad still sees apart | solar-small: 4 joins per round, gap unchanged | its own experiment |
 | G20 | haslam does not warn when a board has no project file: `.kicad_pro`, `.kicad_dru` and `.haslam_intent.json` are found by stem, so a renamed stage board runs on KiCad's default rules and no facts | B1's BAT_P track 0.26 mm from F201 under a 0.6 mm rule (`run_ab.sh` fixed) | stage inputs |
 
