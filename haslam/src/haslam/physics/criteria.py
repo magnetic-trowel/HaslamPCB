@@ -110,7 +110,7 @@ def bus_hazard(cell, objects, v_bus, v_abs, bus_known=True, holds_to=None):
     if abs(v_bus) < line:
         return None
     over = abs(v_bus) >= v_abs
-    msg = (f"{cell}: a {abs(v_bus):.3g} V bus{'' if bus_known else ', which is assumed,'} is above "
+    msg = (f"{cell}: a {abs(v_bus):.3g} V bus{'' if bus_known else ', which is assumed,'} reaches "
            + (f"the {v_abs:g} V rating of its switch: this supply cannot be used with this part" if over else
               f"{OVERSHOOT_DERATE:g} x the {v_abs:g} V rating of its switch ({line:.3g} V): the parts leave no room for any overshoot, whatever the layout"))
     if holds_to is not None:
