@@ -76,6 +76,29 @@ def test_accept_prices_missing_at_the_cap_and_compares_like_with_like():
     assert accept(card(unc=3, mods={"cell1": 0.9, "dec1": 0.5}), card(unc=3, mods={"dec1": 0.45}))[0]
 
 
+def test_open_loops_never_read_as_better_physics():
+    """An open loop is measured as a straight strip, which reads lower than routed copper (28 of 29 real boards
+    improved when every track and via was deleted): it leaves the sum and counts as open."""
+    from haslam.joint.scorecard import no_worse, physics_change
+    routed = {f"m{i}": 1.0 + i for i in range(4)}
+    old = card(unc=3, err=1, mods=routed)
+    for lost in (["m0"], ["m1", "m3"], list(routed)):
+        new = card(unc=3, err=1, mods={k: 0.3 * u if k in lost else u for k, u in routed.items()})
+        new.open_modules = set(lost)
+        p0, p1, n0, n1 = physics_change(old, new)
+        assert p0 == p1 and (n0, n1) == (0, len(lost))
+        for rule in (accept, no_worse, physics_guard):
+            assert not rule(old, new)[0], (rule.__name__, lost)
+        # the other way round, closing them is a gain although the routed loops read higher
+        assert accept(new, old)[0] and no_worse(new, old)[0]
+    # one closed at the cost of worse physics on the rest: not a gain on both, reverted
+    new = card(unc=3, err=1, mods=dict(routed, m1=2.5))
+    a = card(unc=3, err=1, mods=routed)
+    a.open_modules = {"m0"}
+    assert not accept(a, new)[0]
+    assert a.to_dict()["open_modules"] == ["m0"]
+
+
 class Lay:
     def __init__(self, broken, poses, tag):
         self.broken = set(broken)       # connections still unrouted (by part ref)

@@ -822,12 +822,13 @@ def _physics_guard(brief_terms, slack):
     physics_guard on the two boards' routed physics (critical_recheck.board_physics, the modules'
     u), with the (brief, place terms) that `brief_terms()` returns."""
     def card(board, summary):
-        from haslam.joint.scorecard import Scorecard
+        from haslam.joint.scorecard import Scorecard, open_ids
         from .critical_recheck import board_physics
         brief, terms = brief_terms()
         ph = board_physics(board, brief=brief, terms=terms)
         c = Scorecard(unconnected=summary["unconnected"], errors=summary["errors"])
         c.modules = {k: v.get("u") for k, v in ph.items() if not k.startswith("_") and isinstance(v, dict)}
+        c.open_modules = open_ids(ph)
         c.open_hops = {k: v.get("open_hops") for k, v in ph.items() if not k.startswith("_") and isinstance(v, dict)}
         return c
 
