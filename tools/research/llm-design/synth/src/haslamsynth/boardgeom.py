@@ -144,6 +144,8 @@ def fixed_refs(design):
 def outline_size(polygon):
     """(W, H) of an outline polygon, which overrides the spec's width and height; (None, None) when it is not a
     rectangle with its corner at the origin."""
+    if any(len(p) != 2 for p in polygon):       # a third value (an arc's bulge): not a straight-sided rectangle
+        return None, None
     pts = [(float(x), float(y)) for x, y in polygon]
     W, H = max(x for x, _ in pts), max(y for _, y in pts)
     area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2

@@ -208,7 +208,8 @@ L_SHAPE = [(0, 0), (30, 0), (30, 10), (15, 10), (15, 20), (0, 20)]
 
 
 @pytest.mark.parametrize("kw", [{}, dict(board_json=True), dict(zones=[{"net": "GND", "layer": "B.Cu", "rect": [1, 1, 9, 9]}])])
-@pytest.mark.parametrize("outline", [L_SHAPE, [(x + 5, y) for x, y in ((0, 0), (30, 0), (30, 20), (0, 20))]])
+@pytest.mark.parametrize("outline", [L_SHAPE, [(x + 5, y) for x, y in ((0, 0), (30, 0), (30, 20), (0, 20))],
+                                     [(0, 0), (30, 0, 0.4), (30, 20), (0, 20)]])      # an arc bulge
 def test_a_polygon_outline_is_refused_not_written_as_its_rectangle(tmp_path, kw, outline):
     """board.json carries a W x H rectangle from the origin; d.board(outline=) overrides width and height."""
     out = []
