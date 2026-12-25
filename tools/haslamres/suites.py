@@ -171,7 +171,9 @@ class Inputs:
         self.owner = {r["id"]: owner_of(r.get("repo") or r["id"]) for r in rows}
         use = next(p for p in (tags / "usability.jsonl", tags / "structural" / "usability.jsonl") if p.exists())
         use = [r for r in jsonl(use) if r["id"] in self.owner]
-        self.routable = {r["id"] for r in use if r.get("usable_route_test")}
+        # the held-out boards are in no other suite (holdout.py)
+        held = {b for n in ("holdout", "holdout-hard") for p in [REPO / "bench" / "suites" / f"{n}.txt"] if p.exists() for b in read_ids(p)}
+        self.routable = {r["id"] for r in use if r.get("usable_route_test")} - held
         self.tag = {t: set(read_ids(tags / "suites" / f"{t}.txt")) for t in QUALITY_TAGS}
         # human-clean: the human layout has no DRC error (tag) and the prepared task confirms it clean and complete
         self.human_clean = (set(read_ids(tags / "suites" / "human_drc_errors.clean.txt")) & self.routable

@@ -40,6 +40,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Evaluating results | [evaluation stack](topics/verification/evaluation-stack.md#tiers), [benchmarks](topics/verification/benchmarks.md#benchmark-conclusions), [benchmark plan](topics/verification/benchmark-plan.md#benchmark-tracks) |
 | Running the benchmark harness | [bench/README](../bench/README.md), [harness](topics/verification/harness.md#pipeline-stages), [haslamq queue](../tools/haslamq/README.md), [haslamres results](../tools/haslamres/README.md) |
 | Sizing an experiment (which boards, how much CPU, which baseline) | [experiment tiers](topics/verification/experiment-tiers.md#tiers), [suites](../bench/README.md#experiment-tier-suites) |
+| Confirming a change on boards nobody tuned on | [holdout protocol](topics/verification/holdout-protocol.md#rules-of-use) |
 | Checking that a one-design fix leaves other boards unchanged | [neutrality A/B](topics/verification/neutrality-ab.md#method) |
 | Planning placer/router development and evaluation | [dev-eval plan](topics/verification/dev-eval-plan.md#plan-summary), [protocol](topics/verification/dev-eval-protocol.md#evaluation-protocol), [routing](topics/routing/strategy-candidates.md#strategy-table) and [placement](topics/placement/strategy-candidates.md#strategy-table) candidates |
 | Choosing what to build next (research the code does not implement) | [unbuilt research (2026-12-04)](research/unbuilt-2612.md#major-areas-most-important-first) |

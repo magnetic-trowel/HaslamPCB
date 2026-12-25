@@ -1366,15 +1366,22 @@ SPRINT_SUITES = ("sprint-frontier.txt", "sprint-quality.txt")
 SUITES_DIR = HERE.parents[1] / "bench" / "suites"
 
 
-def control_template(base, commit, fork):
+def fresh_seed(name):
+    """The first seed of an experiment run with --fresh-seeds: from its name, so nobody picks it, and never 0-999, which
+    every earlier experiment drew from. Below 10^8, so loop.py's and the router's seed arithmetic stays in 32 bits."""
+    return 1000 + int(hashlib.sha256(name.encode()).hexdigest(), 16) % (10 ** 8 - 1000)
+
+
+def control_template(base, commit, fork, seed0=0):
     """The command of main's control of `base` at haslam `commit` with Freerouting fork build `fork` (its numba cache is
     the commit's: a cache serves only the code that made it; warm it with experiments/warm-numba.sh, jobs never fill it).
-    At dfbd333 and fork 37b1a8b it is the command of the stored control-w48 methods."""
+    Attempt k runs seed seed0 + k. At dfbd333 and fork 37b1a8b it is the command of the stored control-w48 methods."""
     kh = "$HOME/.cache/haslambench"
     fr = f"{kh}/haslam-freerouting-fork-{fork}/bin/freerouting"
     return (f"cp -r {kh}/numba-default-{commit[:7]} numba 2>/dev/null; env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 "
             f"NUMBA_CACHE_DIR=$PWD/numba OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING={fr} HASLAM_FREEROUTING={fr} "
-            f"{{py:haslam}} {SPRINT_BASES[base][1]}")
+            f"{{py:haslam}} "
+            + SPRINT_BASES[base][1].replace("{attempt}", f"$(( {seed0} + {{attempt}} ))" if seed0 else "{attempt}"))
 
 
 def main_commit(repo):
@@ -1450,6 +1457,24 @@ def parse_arm(spec):
     return name, sets
 
 
+HOLDOUT_SUITES = ("holdout", "holdout-hard")
+HOLDOUT_LEDGER = SUITES_DIR / "holdout-ledger.md"
+
+
+def holdout_refusal(a):
+    """Why a sprint may not use the held-out boards as asked, else None (docs/topics/verification/holdout-protocol.md):
+    every use has a line in the ledger before it runs, seeds of its own and all of the suite's boards."""
+    if not a.suite or suite_file(a.suite).stem not in HOLDOUT_SUITES:
+        return None
+    named = HOLDOUT_LEDGER.is_file() and any(
+        ln.startswith("|") and a.name in re.findall(r"[A-Za-z0-9_.-]+", ln) for ln in HOLDOUT_LEDGER.read_text().splitlines())
+    why = [w for bad, w in (
+        (not named, f"{a.name} has no line in {HOLDOUT_LEDGER.name}: enter the use before it runs"),
+        (not getattr(a, "fresh_seeds", False), "give --fresh-seeds: no seed is used twice on these boards"),
+        (a.skip_over_cap, "no --skip-over-cap: a board left out for its cost is left out for a result")) if bad]
+    return "refused: held-out boards. " + "; ".join(why) if why else None
+
+
 def cmd_sprint(a):
     """A sprint experiment in one command (bench/suites/README.md): the control is main now (its sha recorded), each arm
     is that main plus one change: the control's recipe of `--base` at `--commit` with its settings. They run on one
@@ -1461,9 +1486,20 @@ def cmd_sprint(a):
     if not (d / "PLAN.md").exists():
         raise SystemExit(f"refused: no {d / 'PLAN.md'} (the question, the one change, what will decide it).\n"
                          "Do this: write it, then run the same command again.")
+    held = holdout_refusal(a)
+    if held:
+        raise SystemExit(held)
     repo = main_repo()
     main = main_commit(repo)
+    if getattr(a, "control_commit", None):   # the main an earlier experiment used, so both read against one control
+        want = git(repo, "rev-parse", f"{a.control_commit}^{{commit}}")
+        try:
+            git(repo, "merge-base", "--is-ancestor", want, main)
+        except subprocess.CalledProcessError:
+            raise SystemExit(f"refused: --control-commit {want[:7]} was never main ({main[:7]} does not contain it).")
+        main = want
     fork = fork_pin(repo, main)
+    seed0 = fresh_seed(a.name) if getattr(a, "fresh_seeds", False) else 0
     commit = git(repo, "rev-parse", f"{a.commit}^{{commit}}")
     # an arm is main plus one change: on a commit not built on main, every change it lacks counts as the arm's
     off_main = getattr(a, "allow_off_main", None)
@@ -1481,6 +1517,8 @@ def cmd_sprint(a):
                   **({"off_main": off_main} if off_main else {}))
     kind, _, what = SPRINT_BASES[a.base]
     tpl = getattr(a, "control_method", None)
+    if tpl and seed0:
+        raise SystemExit("--fresh-seeds: not with --control-method (its recipe names its own seeds)")
     if tpl:
         # another control recipe (the BGA baseline: the stored TraceMaker hybrid), run at main
         tpl = find_method(tpl)
@@ -1490,11 +1528,11 @@ def cmd_sprint(a):
                             f"control at main {main[:7]}: the recipe of {tpl['name']!r} {tpl['id']}, Freerouting fork {fork}")
     else:
         cid = cmd_method_add(argparse.Namespace(
-            name=f"control {SPRINT_NAMES[a.base]} single {main[:7]} fr{fork}",
+            name=f"control {SPRINT_NAMES[a.base]} single {main[:7]} fr{fork}" + (f" seed {seed0}+" if seed0 else ""),
             description=f"control at main {main[:7]}, sprint tier: {what} ({SPRINT_BASES[a.base][1].split()[1]} at "
                         f"{main[:7]}), no restart wrapper, no operating facts, counted-work budget 900 s x "
                         f"sqrt(footprints/40), Freerouting fork {fork}",
-            reference=False, adapter=None, binary=None, command=control_template(a.base, main, fork), kind=kind,
+            reference=False, adapter=None, binary=None, command=control_template(a.base, main, fork, seed0), kind=kind,
             code=[f"haslam={repo}@{main}"], harness=main, param=list(SPRINT_PARAMS), timeout=900, kicad_threads=2,
             build=None, allow_dirty=False))
     ctl = find_method(cid)
@@ -1531,7 +1569,8 @@ def cmd_sprint(a):
     boards = list(dict.fromkeys(b for f in files for b in suite_boards(f)))
     suite = a.suite or "+".join(Path(f).stem for f in SPRINT_SUITES)
     cost = control_costs(ctl["id"], boards)
-    record = dict(control=dict(method=ctl["id"], name=ctl["name"], main=main, fork=fork), change=change)
+    record = dict(control=dict(method=ctl["id"], name=ctl["name"], main=main, fork=fork), change=change,
+                  **({"seed0": seed0} if seed0 else {}))
     if a.skip_over_cap:
         cap, price = TIERS["sprint"]["board_cpu_h"], board_pricer(cost)   # the guard's prices; unpriced counts as over
         skipped = {b: None if c is None else round(c, 2) for b in boards for c in [price(b)[0]] if c is None or c > cap}
@@ -4234,6 +4273,10 @@ def main():
                    "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the one its commit pins; part of the arm's identity")
     s.add_argument("--control-method", metavar="ID", help="a stored command method whose recipe, run at main, is the "
                    "control instead of main's --base recipe; the BGA baseline: the TraceMaker hybrid (bench/suites/README.md)")
+    s.add_argument("--fresh-seeds", action="store_true", help="seeds from the experiment's name instead of 0..N-1 (control "
+                   "and arms alike); required on the held-out suites")
+    s.add_argument("--control-commit", metavar="SHA", help="an earlier main as the control, so experiments share one "
+                   "(default: origin/main now)")
     s.add_argument("--dry-run", action="store_true", help="register and create, write the job file, submit nothing")
     s.set_defaults(f=cmd_sprint)
     s = sub.add_parser("job", help="one board (what each queued job runs)")
