@@ -392,6 +392,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
         report.setdefault("hazards", []).extend(p.unheld_rules)
+        constraints.assumed_copper_notice(p)
         dsn = wd / "board.dsn"
         specctra.write(tree, dsn)
         translate.write_rules(p, dsn)
@@ -971,5 +972,6 @@ def plan_summary(p):
         classes={n: dict(nets=len(rc.nets), netclass=rc.netclass, widths=rc.widths, via=rc.via)
                  for n, rc in p.classes.items()},
         obstacle_classes=len(p.obstacle_classes), obstacles=len(p.obstacles), net_graphics=len(p.net_graphics),
+        **({"copper_assumed": p.copper_assumed} if p.copper_assumed else {}),
         pins=len(p.pin_class), edge_clearance=p.edge_clearance, neck_width=p.neck_width, min_width=p.min_width,
         notes={k: v for k, v in p.notes.items() if k != "same_net_via_pitch"})

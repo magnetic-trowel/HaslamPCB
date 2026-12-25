@@ -184,3 +184,48 @@ def test_the_fork_gets_the_need_per_layer_where_the_copper_differs():
     assert "autorouter.current_net_layer_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS, power_boards=False))
     p.current_layer_nets = {}
     assert "autorouter.current_net_layer_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
+
+
+STATED = ('(stackup (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "prepreg") (thickness 0.2) '
+          '(epsilon_r 4.4)) (layer "In1.Cu" (type "copper") (thickness 0.0152)) (layer "dielectric 2" (type "core") '
+          '(thickness 1.1) (epsilon_r 4.6)) (layer "In2.Cu" (type "copper") (thickness 0.0152)) (layer "dielectric 3" '
+          '(type "prepreg") (thickness 0.2) (epsilon_r 4.4)) (layer "B.Cu" (type "copper") (thickness 0.035)))')
+
+
+@pytest.mark.parametrize("stackup", ["", STATED])
+def test_widths_on_assumed_copper_are_said_once_per_board(tmp_path, monkeypatch, stackup):
+    # a 4-layer file without a stackup gets the fab's 35 / 15.2 um: the plan lists the nets those thicknesses size, by
+    # layer, and the run says so in one notice. The same thicknesses stated in the file: same plan, nothing said.
+    import critical_fixtures as F
+    import haslam.physics.distribution as D
+    from haslam import settings as S
+    from haslam.board.kicad_file import load
+    from haslam.route import bridge as B
+    from haslam.route import constraints as C
+    path = F.write_board(tmp_path)
+    text = path.read_text().replace('"F.Cu" signal)', '"F.Cu" signal)\n(4 "In1.Cu" signal)\n(6 "In2.Cu" signal)', 1)
+    path.write_text(text.replace("(setup", "(setup " + stackup, 1))
+    board = load(path)
+    assert board.stackup.cu_thickness == pytest.approx([0.035, 0.0152, 0.0152, 0.035])
+    assert board.stackup.cu_source == ("file" if stackup else "assumed")
+    monkeypatch.setattr(S, "_NOTICES", {})
+    # +3V3 needs more than its 0.25 mm class everywhere, VIN on the inner copper only, GND nowhere
+    monkeypatch.setattr(D, "rail_targets", lambda T, poses, t=0.035: {"+3V3": (0.0175 / t,) * 2, "VIN": (0.007 / t,) * 2})
+    monkeypatch.setattr(D, "ground_needs", lambda board, gnd: {"GND": (0.05, False)})
+    p = C.plan(F.synth_info(board), path, {})
+    w = {n: p.classes[p.net_class[n]].widths for n in ("+3V3", "VIN", "GND")}
+    assert w["+3V3"]["In1.Cu"] > w["+3V3"]["F.Cu"] >= 0.5 and w["VIN"]["In1.Cu"] > w["VIN"]["F.Cu"] == 0.25
+    B.constraints.assumed_copper_notice(p)
+    B.constraints.assumed_copper_notice(p)      # a second seed of the same board
+    got = [n for n in S.notices() if n["code"] == "copper_thickness_assumed"]
+    if stackup:
+        assert not got and not p.copper_assumed and "copper_assumed" not in B.plan_summary(p)
+        return
+    inner, outer = dict(mm=0.0152, nets=["+3V3", "VIN"]), dict(mm=0.035, nets=["+3V3"])
+    want = {"F.Cu": outer, "In1.Cu": inner, "In2.Cu": inner, "B.Cu": outer}
+    assert {l: dict(a, nets=sorted(a["nets"])) for l, a in p.copper_assumed.items()} == want
+    assert B.plan_summary(p)["copper_assumed"] == p.copper_assumed
+    (n,) = got
+    assert n["objects"] == ["+3V3", "VIN"] and n["severity"] == "warn" and n["evidence"]["layers"] == p.copper_assumed
+    for part in ("assumed", "F.Cu, B.Cu at 35 um: +3V3", "In1.Cu, In2.Cu at 15.2 um", "Physical Stackup"):
+        assert part in n["message"]

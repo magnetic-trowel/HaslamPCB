@@ -54,7 +54,7 @@ Procedure: [bench/suites/README.md](../../../bench/suites/README.md).
 ```bash
 K="python3 tools/haslamres/haslamres.py"
 $K sprint my-ab --base bridge --commit SHA [--set KEY=VALUE]     # main plus one change against main, priority 5
-$K exp report my-ab && $K quality my-ab --control '<control name>'   # `quality` is on branch quality-report, not in haslamres.py at HEAD
+$K exp report my-ab
 $K exp create my-ab-ladder ... --boards @bench/suites/ladder.txt --tier ladder
 ```
 

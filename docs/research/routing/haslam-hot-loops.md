@@ -22,7 +22,7 @@ Status at HEAD (2026-12-03): `haslam.route.hotloop` is on main as the bridge's f
 | X1 | Smallest-package ceramic CIN_HF at VIN/PGND pins, same layer, no vias | < 2 mm from the pins | MPS AN065 [P] via [buck](../../topics/rules/power/buck.md) |
 | X2 | Solid ground on the next layer, thin dielectric | ground plane +4 dBµV/m margin; cutting it under the high-current path −6 dB; cap placement −3.6 V spike, −28 mV ripple | TI SNVA638 [P] |
 | X3 | Vertical loop through L2 | 2 mm² < 0.5 nH vs 20 mm² lateral > 1 nH; ~4 V less overshoot | TI SNVA803 [P] |
-| X4 | First inner layer as return ("optimal" loop) | ~65 % below best conventional; L +80 % when board 31 → 62 mil | EPC WP009/WP010 [P] |
+| X4 | First inner layer as return ("optimal" loop) | ~65 % below best conventional; L +80 % when board 31 → 62 mil (both simulated by EPC) | EPC WP009/WP010 [P] |
 | X5 | Wide VIN/PGND copper, minimal SW copper | SW > 2.54 mm "too much capacitive loading" (LM10504); doubling SW length < 1 dB far field | TI [P]; SNVA638 [P] |
 | X6 | Many vias, spread, outside the CIN–IC path | ≥ 1 via/A; > 20 between input caps (NB675); 4 vias at 2 mm pitch = 16 at 0.6 mm | SLYT614, AN065 [P]; [pdn § 2](../../topics/physics/pdn-and-commutation.md#2-vias-parallel-count-pitch-and-current-sharing) [C] |
 | X7 | Split CIN symmetric about the IC | −6 dB H-field (MPS); field cancellation (Silent Switcher) | [Hedrich, MPS](https://media.monolithicpower.com/mps_cms_document/2/0/2019-aip-pcb-design-for-low-emi-dc-dc-converters_r1.0.pdf) [P]; [ADI](https://www.analog.com/en/resources/analog-dialogue/articles/is-it-possible-to-fit-low-emi-power-supplies-onto-crowded-boards.html) [S] |

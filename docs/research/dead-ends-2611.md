@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Ideas dropped 2026-11-20 to 2026-11-22
 
-Scope: the fifteen ideas dropped after the 2026-11-20 design sessions: what was tried, the evidence, why each is a dead end, what would reopen it. Not here: the audit that set them up -> [audit-2611b](audit-2611b.md); ideas that passed (ground-side routing cost, TraceMaker hybrid) -> their experiments `ground-side-ab`, `tm-hybrid`.
+Scope: the fifteen ideas dropped after the 2026-11-20 design sessions: what was tried, the evidence, why each is a dead end, what would reopen it. Not here: the audit that set them up -> [audit-2611b](audit-2611b.md); ideas that passed at the time (ground-side routing cost, since dropped, § 14; TraceMaker hybrid) -> their experiments `ground-side-ab`, `tm-hybrid`.
 Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut overflow, learned failure model, pin swap, bus inversion, LLM diagnosis, count certificate, stop rule, conflict-set closure, repair_cycles, permute_pins, reach check, confidence sequence, TraceMaker, joint-loop windows, ground skeleton, budget exponent, seed diversity
 
 **Status:** per item (first line of each section; README rows carry the same). **Dates:** 2026-11-20 (stage 0 analyses) to 2026-11-22 (sprint verdicts). **Code tags:** each item's **Code** line names the `archive/<branch>` tag that keeps its branch (tag = branch tip; pre-rename `kae` paths inside); later dead ends: [dead-ends-2611b](dead-ends-2611b.md). **Code base:** tag `baseline/2026-w47` (main c2dd008); stored control `control-w47` (seeds 0, 1; counted-work budget 900 s × √(footprints / 40); Freerouting fork 37b1a8b). **Kinds:** *experiment* = sprint run judged by kicad-cli DRC; *stored-data analysis* = no new run, a pre-registered kill line applied to stored outputs (mostly `s2-merit213`); *micro replay* = short re-run from stored boards. Intervals: 95 % board bootstrap unless named.
@@ -160,9 +160,9 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 
 - **Tried:** stored-data analysis (`s0_return.py`, design-session scratch) on 46 2-layer boards finished by the human, bridge and staged: reserved ground bands as `haslam-crit:` zones, which `constraints.py` treats as hard obstacles, laid before signals.
 - **Evidence** [C]: ground within 1 mm on the same layer or directly opposite (`cov_any`): bridge − human −1.3 points [−3.2, +0.5], within noise. Ground directly under the track (`cov_opp`): bridge −3.7 [−6.3, −1.0], staged −9.8 [−13.7, −6.1]. 2-10 % of opens involve a zone, so a skeleton buys no completion.
-- **Why dead:** the gap is `cov_opp`, which the price form closes: `ground-side-ab` +8.4 points [+5.5, +11.6] (0.507 → 0.591), adopted as candidate. On the 6 of 43 boards with no ground zone the human is no reference (`cov_any` 5 %); the skeleton's value there rests on a secondary source only.
-- **Reopen if:** the ground-side cost fails its completion guard on the ladder, or a measured return-path row shows a gap on plane-less boards.
-- **Code:** design-session scratch, not committed (no tag); the ground-side cost is the live `ground-side-*` line.
+- **Why dead:** the gap is `cov_opp`, which the price form closes: `ground-side-ab` +8.4 points [+5.5, +11.6] (0.507 → 0.591), a candidate at the time. It raised coverage again in its follow-ups but lost finished boards: `ground-side-ladder` (84 boards, price 2) coverage +9.4 points [+6.7, +12.4], clean +1 / −6; `ground-side-repair-ab` (36 board-seeds) clean +1 / −4, "did not work" (2026-11-26). It is not in the code on main, so the gap is still open there. On the 6 of 43 boards with no ground zone the human is no reference (`cov_any` 5 %); the skeleton's value there rests on a secondary source only.
+- **Reopen if:** another way to close `cov_opp` without losing finished boards also fails, or a measured return-path row shows a gap on plane-less boards.
+- **Code:** design-session scratch, not committed (no tag); the ground-side cost has no code on main; plans and verdicts are in the `ground-side-*` experiments of the results store.
 
 ## 15. More budget and seed restarts for big boards
 

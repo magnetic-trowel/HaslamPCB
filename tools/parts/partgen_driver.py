@@ -434,7 +434,7 @@ NOMATCH = dict(delay_matching_ns='Not stated.')
 F['ti/lm5106'] = dict(maker='Texas Instruments',family=LM,summary='1.2 A source / 1.8 A sink half-bridge driver with one input and a dead time set by a resistor, 118 V boot, 8 V lockout version, for an external bootstrap diode',
  rows=lm51(4,4,5,5,5,6,dict(iq='0.34/0.6',on='6.2/6.9/7.6',bon='5.9/6.6/7.3',src='1.2',snk='1.8',voh='0.5/0.85',vol='0.21/0.4',toff='32/56',tr='15',tf='10',hsneg=''))
  +'\npropagation_delay_on_ns|6|85/115/160|1|RDT 10 k; 520 typ at 100 k; includes the dead time\ndead_time_ns|6|/86/|1|RDT 10 k; 510 typ at 100 k',
- calc={**off27(6.9,.5,6.6,.4,5),**SUPPLY12},gaps=NOMATCH,pad='thermal pad, connected to VSS',
+ calc={**off27(6.9,.5,6.6,.4,5),**SUPPLY12},gaps=NOMATCH,pad='exposed pad, no electrical contact inside; connect to the system ground plane',
  parts={'LM5106MM/NOPB':dict(pkg='DGS',pins='VDD HB HO HS NC RDT EN IN VSS LO',rows=theta(5,'DGS','165.3','58.9','54.4')),
         'LM5106SD/NOPB':dict(pkg='DPR',pins='VDD HB HO HS NC RDT EN IN VSS LO',rows=theta(5,'DPR','37.9','38.1','14.9','4.4'))})
 F['ti/lm5105'] = dict(maker='Texas Instruments',family=LM,summary='1.8 A source / 1.6 A sink half-bridge driver with one input and a dead time set by a resistor, 118 V boot, 8 V lockout version, on-chip bootstrap diode',
@@ -611,6 +611,7 @@ input_high_V|5|1.85/2.05/2.25|1|IN+
 input_low_V|5|0.9/1.1/1.3|1|IN+
 source_current_A|5|/4/|1|OUTH, peak, 0.22 uF, 1 kHz; by design
 sink_current_A|5|/6/|1|OUTL, peak, 0.22 uF, 1 kHz; by design
+rout_high_ohm|5|/1/2|1|OUTH, 25 C, 25 to 50 mA; the maximum at 50 mA, -40 to 140 C|~
 rout_low_ohm|5|/0.35/1.5|1|OUTL, 25 C, 25 to 50 mA; the maximum at 50 mA, -40 to 140 C|~
 rise_time_ns|5|/5/|1|1 nF; the span of the edge is not stated
 fall_time_ns|5|/5/|1|1 nF; the span of the edge is not stated
@@ -621,7 +622,7 @@ switching_supply_V|5|/12/|1|VDD of the switching times; the output swings to VRE
 channels_count|1|/1/|1|one output, split into OUTH and OUTL|~
 tj_max_C|4|-40//140|1|recommended operating junction temperature
 tj_abs_max_C|3|-40//150|1|absolute maximum
-"""+theta(4,'DRV','80.3','11.9','49.7','18.8'),gaps=dict(quiescent_uA='The table gives only the current at start-up, with VDD 3 V.',rout_high_ohm='The pull-up resistance is printed with the limits only.'),
+"""+theta(4,'DRV','80.3','11.9','49.7','18.8'),gaps=dict(quiescent_uA='The table gives only the current at start-up, with VDD 3 V.'),
  pad='GND PAD',parts={'UCC27611DRVR':dict(pkg='DRV',pins='VDD IN- IN+ OUTL OUTH VREF')})
 F['ti/ucc27614'] = dict(maker='Texas Instruments',family='Texas Instruments UCC2761x, low-side driver',summary='single 10 A low-side gate driver, inputs that stand -10 V, 4.5 to 26 V',
  rows="""supply_V|4|4.5/12/26|1|recommended operating conditions
@@ -654,8 +655,8 @@ F['ti/lm5110'] = dict(maker='Texas Instruments',family='Texas Instruments LM511x
 supply_abs_max_V|4|-0.3//15|1|VCC to VEE
 uvlo_rising_V|5|2.3/2.9/3.5|1|VCC to IN_REF
 uvlo_hysteresis_V|5|/230/|0.001|
-input_high_V|5|//2.2|1|
-input_low_V|5|0.8//|1|
+input_high_V|5|2.2//|1|
+input_low_V|5|//0.8|1|
 source_current_A|5|/3/|1|peak, output at half the supply, 200 ns
 sink_current_A|5|/5/|1|peak, output at half the supply, 200 ns
 rout_high_ohm|5|/30/50|1|10 mA; the MOS part of the output alone

@@ -96,7 +96,7 @@ Hence pins and nets are written `<…>` (illegal in node names, so never passed 
 `kicad-cli` 10.0.7 [C]: exports `--format spice` and `kicadsexpr` from KiCad 6+ schematics (elements named by reference, nodes by net); upgrades a 2015 board (`pcb upgrade`); returns an empty netlist for a KiCad 5 `.sch` and fails to upgrade one. Read values and fields from the schematic through `kicad-cli` (KiCad 6+); for KiCad 5 boards, ask for an upgrade in KiCad or use the board netlist plus our KiCad 5 parser.
 
 KiCad 11:
-- SWIG `pcbnew` bindings planned for removal in 11.0 ([KiCad dev docs](https://dev-docs.kicad.org/en/apis-and-binding/pcbnew/)), already gone from nightlies ([devlist](https://mid.mail-archive.com/devlist@kicad.org/msg00846.html)); about 15 of our modules use them. Port them to the IPC API before KiCad 11 (separate work, needed whatever the format).
+- SWIG `pcbnew` is removed in 11.0.0-RC1; which of our scripts fail: [smoke check](../kicad/kipy-and-swig-bindings.md#kicad-1100-rc1-smoke-check). Port them to the IPC API before moving to KiCad 11 (separate work, needed whatever the format).
 - The IPC API (`kicad-python`) gains headless mode, design rules and export.
 - A schematic API appears in 11 per third-party projects; not confirmed officially.
 
