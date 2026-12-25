@@ -266,7 +266,7 @@ def _netlist(tmp_path, monkeypatch, *nets):
     return d / "b.kicad_pcb"
 
 
-def _bare(project, tracks=(), power=(), ground=()):
+def _bare(project, tracks=(), power=(), ground=(), switch=()):
     from types import SimpleNamespace as NS
     p = object.__new__(pc.PowerCopper)
     p.path = p.project = project
@@ -274,7 +274,7 @@ def _bare(project, tracks=(), power=(), ground=()):
     p.log = lambda *a: None
     p.board = NS(tracks=list(tracks), vias=[])
     p.power, p.ground, p.current, p.current_src = set(power), set(ground), {}, {}
-    p.edits, p.rated = {}, {}
+    p.edits, p.rated, p.switch = {}, {}, set(switch)
     return p
 
 
@@ -315,7 +315,7 @@ def test_a_declared_switch_node_gets_the_narrowest_width_that_passes(tmp_path, m
     from haslam.physics import width_check as WC
     tr = [Track("a", "SW", "F.Cu", 0.35, (0, 0), (5, 0)), Track("b", "OK", "F.Cu", 0.35, (0, 2), (5, 2))]
     p = _bare(_netlist(tmp_path, monkeypatch, {"name": "SW", "i_max": 1.0}, {"name": "OK", "i_max": 0.1},
-                       {"name": "+3V3", "i_max": 0.5}), tr, power={"+3V3"})
+                       {"name": "+3V3", "i_max": 0.5}), tr, power={"+3V3"}, switch={"SW", "OK"})
 
     def gate(path, nl, injections=None, pc=None, nets=None):
         w = min(t.width for t in pc.board.tracks if t.net == "SW")

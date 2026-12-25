@@ -173,8 +173,19 @@ def _fact_hi(v):
         return None
 
 
+def stated_net_currents(operating):
+    """{net: A} the facts state for nets themselves (nets.<net>.I_A, the upper end)."""
+    out = {}
+    for n, f in ((operating or {}).get("nets") or {}).items():
+        a = _fact_hi((f or {}).get("I_A")) if isinstance(f, dict) else None
+        if isinstance(a, (int, float)) and a > 0:
+            out[n] = float(a)
+    return out
+
+
 def net_currents(operating, pads_by_ref, power, ground):
-    """{net: A} from operating facts: each part's current (the upper end of I_A, else I_sustained_A)
+    """{net: A} from operating facts: a power or ground net's own stated current (nets.<net>.I_A) at least, and each
+    part's current (the upper end of I_A, else I_sustained_A)
     on every power net it has a pad on. Charge a unique local return when known.
     With ambiguous or missing returns retain the conservative all-ground fallback.
     pads_by_ref: {ref: set of nets of its pads}."""
@@ -194,6 +205,9 @@ def net_currents(operating, pads_by_ref, power, ground):
             for g in (local if len(local) == 1 else returns):
                 returns[g] += float(a)
     out.update(returns)
+    for n, a in stated_net_currents(operating).items():
+        if n in power or n in ground:
+            out[n] = max(a, out.get(n, 0.0))
     return out
 
 
@@ -883,6 +897,9 @@ class PowerCopper:
         for n, a in declared.items():
             if a > self.current.get(n, 0.0):
                 self.current[n], self.current_src[n] = a, "declared"
+        for n, a in stated_net_currents(op or self._intent_facts()).items():
+            if (n in self.switch or n in self.power or n in self.ground) and a > self.current.get(n, 0.0):
+                self.current[n], self.current_src[n] = a, "declared"
         self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
         if self.o.get("plan_currents", True):
@@ -948,12 +965,37 @@ class PowerCopper:
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
 
     # ---------------------------------------------------------------- currents
+    def _intent_facts(self):
+        """The facts of the board's own intent file ({} without one, or where it cannot be read: said)."""
+        from haslam.excite.beliefs import board_facts
+        try:
+            return board_facts(None, str(self.path)) or {}
+        except Exception as e:      # noqa: BLE001 - no facts: the plan's currents alone, never a failed pass
+            self.log(f"[power-copper] intent facts unread ({type(e).__name__}: {e})")
+            return {}
+
+    def _switch_widths(self):
+        """{net: dict(amps, from_mm, to_mm)} as rated_widths, of the switch nodes with a planned or stated current whose
+        routed copper is narrower than its IPC-2221 width: the ladder width that carries it (None: above current_cap, the
+        widest track; the rest is a pour, stranded_rails). Copper of a switch node is grown to its current's need and no
+        further: its area couples into its neighbours."""
+        out = {}
+        for n in sorted(self.switch):
+            need = ipc_width(self.current.get(n, 0.0))
+            ws = [t.width for t in self.board.tracks if t.net == n]
+            if ws and min(ws) < need - 1e-6:
+                steps = [w for w in self.o["ladder"] if need <= w <= self.o["current_cap"]]
+                out[n] = dict(amps=self.current[n], from_mm=min(ws), to_mm=min(steps) if steps else None,
+                              src=self.current_src.get(n))
+        return out
+
     def _plan_currents(self, op):
         """The evaluator's DC plan (haslam.excite.dc.planned_injections, per net, at the typical point) of this board
         under its operating facts, else its intent file, else the class priors the evaluator itself uses: every
         power/ground net the operating facts give no current takes the plan's (the sum of what enters its copper).
         A net whose load currents rest on a class prior is marked "plan (assumed)": a prior, estimated from the
         parts, that the evaluator scores the same way; "plan" when every load is a stated fact or a curated part.
+        A switch node takes the plan's inductor current alike (_switch_widths, stranded_rails).
         No plan (no rail with a source and a load): nothing changes."""
         from haslam.board.kicad_file import load
         from haslam.excite import dc as DC
@@ -975,7 +1017,7 @@ class PowerCopper:
         amps, known = {}, {}
         for tok, a in inj.items():
             n = net_of.get(tok)
-            if n in self.power or n in self.ground:
+            if n in self.power or n in self.ground or n in self.switch:
                 if a > 0:
                     amps[n] = amps.get(n, 0.0) + float(a)
                 known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
@@ -1007,14 +1049,16 @@ class PowerCopper:
         """{net: dict(amps, from_mm, to_mm)} of the nets with a declared current that are neither rail nor ground (a
         converter's switch node) and whose routed copper fails the width gate: the narrowest ladder width at which
         the gate passes (to_mm None: none does, the net gets the widest). A switch node takes no more copper than that:
-        its area couples into its neighbours. widen() then grows it where the board has room."""
+        its area couples into its neighbours. widen() then grows it where the board has room. A switch node the design
+        states no rated current for takes the DC plan's (_switch_widths)."""
         from dataclasses import replace
         from haslam.physics import width_check as WC
         from .electrical import injections, loads, netlist
         amps = {n: a for n, a in loads(self.project).items() if n not in self.power | self.ground}
         amps = {n: a for n, a in amps.items() if any(t.net == n for t in self.board.tracks)}
+        own = {n: r for n, r in self._switch_widths().items() if n not in amps}
         if not amps:
-            return {}
+            return own
         nl = netlist(self.project)
         inj = injections(self.project, nl)
         inj = json.loads(inj.read_text()) if inj else None
@@ -1041,8 +1085,8 @@ class PowerCopper:
                 todo = left
         except Exception as e:      # noqa: BLE001 - the gate itself says why it cannot judge this board
             self.log(f"[power-copper] rated nets not judged ({type(e).__name__}: {e})")
-            return {}
-        return out
+            return own
+        return {**own, **out}
 
     def beside(self, net, x, y, layer):
         """(text, gap mm) of the nearest copper or keepout of another net to (x, y) on `layer`, or None."""
@@ -1115,6 +1159,9 @@ class PowerCopper:
         poured = {z.net for z in getattr(self.board, "zones", []) or []
                   if z.net and not str(getattr(z, "name", "") or "").startswith("haslam-")}
         nets = ((self.power & poured) if poured_only else set(self.power)) - self.switch
+        if not poured_only:
+            # a switch node whose current asks for more copper than the widest track: a pour carries the rest
+            nets |= {n for n in self.switch if ipc_width(self.current.get(n, 0.0)) > self.o["current_cap"]}
         if not nets:
             return {}
         out = {}
@@ -1634,7 +1681,11 @@ class PowerCopper:
                 own = [it for it in sp.items[layer] if it.net == net and it.kind in ("track", "pad")]
                 if not any(it.kind == "track" for it in own):
                     continue
-                cap = width_cap(self.o["max_width"], self.current.get(net), self.o["current_margin"], self.o["current_cap"])
+                # a pour is as wide as its net's current asks for where that is more than the widest track; a switch
+                # node's no wider than that (its area couples)
+                heat = ipc_width(self.current.get(net) or 0.0)
+                cap = heat if net in self.switch else max(heat, width_cap(
+                    self.o["max_width"], self.current.get(net), self.o["current_margin"], self.o["current_cap"]))
                 seeds = unary_union([it.geom.buffer(it.r) if it.r else it.geom for it in own])
                 corridor = seeds.buffer(cap / 2)
                 if sp.outline is not None:
@@ -2811,6 +2862,8 @@ def width_report(pc, electrical, skip):
     for n in sorted(set(rated) | set(fail)):
         r, f = rated.get(n), fail.get(n)
         t = f"{n}: {'still fails' if f else 'passes'} the width gate at {(r or f).get('amps', (f or {}).get('i_max')):g} A"
+        if r and r.get("src") and not f:
+            t = f"{n}: a switch node at {r['amps']:.3g} A ({r['src']})"       # no design current: the gate judged none
         if r:
             t += (f"; routed {r['from_mm']:g} mm, needs {r['to_mm']:g} mm" if r["to_mm"] else
                   f"; routed {r['from_mm']:g} mm, no width up to {pc.o['current_cap']:g} mm passes")

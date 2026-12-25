@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""A buck charger controller with external FETs, from its panel to its battery terminals:
+
+    J1 -> VPV -> Q1 (blocking FET) -> SYSIN -> Q2 / Q3 -> SW -> L1 -> VOUT -> R1 (shunt) -> VBAT -> F1 -> BAT+ -> H1
+
+The cell's input is the high-side FET's drain, not the net of a controller pin; the whole path carries the stated charge
+current, through the parts that conduct it; the switches heat by their own on-resistance; layout sizes the path for it."""
+import pytest
+from circuit_fixtures import C, IC, L, Q, R, board, fp
+
+from haslam.circuit.brief import build
+from haslam.excite import dc as DC
+from haslam.excite import params as PA
+from haslam.route import power_copper as PC
+
+SON = 'Package_SON:VSON-8_5x6mm'
+STUD = 'Connector:Stud_M4'
+I = 12.0
+
+
+def _parts():
+    u = IC('U1', 'BQ25820', 'Package_DFN_QFN:QFN-36', [
+        ('1', 'VAC', 'VPV', 'power_in'), ('2', 'SW1', 'SW', 'passive'), ('3', 'HIDRV1', 'HG', 'output'),
+        ('4', 'LODRV1', 'LG', 'output'), ('5', 'BATSRC', 'VBAT', 'power_in'), ('6', 'PGND', 'GND', 'power_in'),
+        ('7', 'SRP', 'VOUT', 'input'), ('8', 'SRN', 'VBAT', 'input'), ('9', 'ACDRV', 'AG', 'output')])
+    return [u, fp('J1', 'Panel', 'Connector:TerminalBlock', [('1', 'VPV', '', 'passive'), ('2', 'GND', '', 'passive')]),
+            C('C1', '1uF', 'VPV', 'GND'), Q('Q1', 'CSD18502Q5B', 'AG', 'SYSIN', 'VPV', lib=SON),
+            C('C2', '10uF', 'SYSIN', 'GND'), C('C3', '100nF', 'SYSIN', 'GND'),
+            Q('Q2', 'CSD18502Q5B', 'HG', 'SYSIN', 'SW', lib=SON), Q('Q3', 'CSD18502Q5B', 'LG', 'SW', 'GND', lib=SON),
+            L('L1', '3.3uH 20A', 'SW', 'VOUT'), C('C4', '22uF', 'VOUT', 'GND'), C('C6', '22uF', 'VOUT', 'GND'),
+            R('R1', '5m', 'VOUT', 'VBAT', lib='Resistor_SMD:R_2512'), C('C5', '10uF', 'VBAT', 'GND'),
+            fp('F1', '25A', 'Fuse:Fuseholder_Blade', [('1', 'VBAT', '', 'passive'), ('2', 'BAT+', '', 'passive')]),
+            fp('H1', 'BAT+', STUD, [('1', 'BAT+', '', 'passive')]), fp('H2', 'BAT-', STUD, [('1', 'GND', '', 'passive')])]
+
+
+FACTS = {"nets": {"VPV": {"V_V": 18.0}, "SYSIN": {"V_V": 18.0}, "VOUT": {"V_V": 3.6}, "VBAT": {"V_V": 3.6}, "BAT+": {"V_V": 3.6}},
+         "parts": {"H1": {"I_A": I}}}
+
+
+def _cell(brief):
+    (c,) = [s for s in brief["structures"] if s["kind"] == "commutation_cell"]
+    return c
+
+
+def test_the_input_is_the_high_side_fets_drain_not_a_controller_pins_net():
+    b = build(board(_parts()), facts=False)
+    c = _cell(b)
+    assert (c["rail"], c["vout"]) == ("SYSIN", "VOUT")
+    caps = {b["parts"][u]["ref"] for u in c["caps"]}
+    assert {"C2", "C3"} <= caps and "C1" not in caps            # the hot loop closes on the FET's side of Q1
+    assert b["nets"]["SYSIN"]["role"] == "rail"
+    assert b["nets"]["VBAT"]["source"]["upstream"] == "VOUT"      # behind the shunt: the charger's pin there senses
+
+
+def test_the_charge_current_flows_from_the_panel_to_the_battery_stud():
+    bo = board(_parts())
+    inj = DC.planned_injections(bo, FACTS, per_net=True)
+    assert inj["H1.1"] == pytest.approx(-I) and inj["H2.1"] == pytest.approx(I)       # back at its mate on ground
+    assert inj["L1.1"] == pytest.approx(-I) and inj["L1.2"] == pytest.approx(I)       # SW takes the inductor's current
+    assert inj["R1.1"] == pytest.approx(-I) and inj["F1.2"] == pytest.approx(I)       # through the shunt and the fuse
+    assert inj["Q2.2"] + inj["Q3.3"] == pytest.approx(I)                              # from the two FETs
+    assert not any(t.startswith("U1.") for t in inj)                                  # none of it through the controller
+    assert inj["J1.1"] == pytest.approx(-inj["Q1.2"]) and 0.2 * I < inj["J1.1"] < 0.3 * I
+
+
+def test_external_fets_heat_by_their_own_on_resistance():
+    b = build(board(_parts()), facts=False)
+    fets = PA.switch_fets(_cell(b), b)
+    assert set(fets) == {"Q2", "Q3"}
+    typ, lo, hi, source, _ = PA.fet_on_resistance(fets["Q2"])
+    assert source == "part_table" and 1e-3 < lo <= typ <= hi < 4e-3
+    q = dict(ref="Q9", value="unknown part", lib_id=SON, kind="transistor")
+    assert PA.fet_on_resistance(q)[3] == "prior" and PA.fet_on_resistance(q)[0] == 10e-3      # its package class
+    assert PA.fet_on_resistance(q, {"parts": {"Q9": {"R_on_ohm": 0.004}}})[:4] == (0.004, 0.004, 0.004, "intent")
+
+
+def test_a_current_stated_for_a_net_sizes_its_copper():
+    op = {"nets": {"VOUT": {"I_A": [8, 12, 16]}, "SW": {"I_A": 12}}, "parts": {"U2": {"I_A": 0.1}}}
+    assert PC.stated_net_currents(op) == {"VOUT": 16.0, "SW": 12.0}
+    cur = PC.net_currents(op, {"U2": {"VOUT", "GND"}}, {"VOUT"}, {"GND"})
+    assert cur == {"VOUT": 16.0, "GND": pytest.approx(0.1)}
+
+
+def test_a_switch_node_is_widened_to_its_planned_current_and_no_further():
+    from types import SimpleNamespace as NS
+    p = object.__new__(PC.PowerCopper)
+    p.o, p.switch = dict(PC.DEFAULTS), {"SW", "BIG", "WIDE"}
+    p.current, p.current_src = {"SW": 2.0, "BIG": 15.0, "WIDE": 2.0}, {"SW": "plan"}
+    p.board = NS(tracks=[NS(net="SW", width=0.25), NS(net="BIG", width=0.25), NS(net="WIDE", width=2.0)])
+    got = p._switch_widths()
+    assert set(got) == {"SW", "BIG"}                                     # WIDE already carries it
+    assert PC.ipc_width(2.0) <= got["SW"]["to_mm"] <= 1.0 and got["BIG"]["to_mm"] is None      # beyond a track: a pour

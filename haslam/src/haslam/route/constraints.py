@@ -732,10 +732,22 @@ def drop_widths(board_path, opts, copper):
     return drop_targets(board_path, opts, copper)[0]
 
 
+def _facts_of(board_path):
+    """The board's operating facts ({} without any, or where they cannot be read: said by the plan that needs them)."""
+    from haslam.excite.beliefs import board_facts
+    from . import power_copper as PC
+    try:
+        return board_facts(PC._operating(board_path), str(board_path)) or {}
+    except Exception as e:      # noqa: BLE001 - no facts: the plan's currents alone
+        _no_widths("reading the currents the facts state for nets", e)
+        return {}
+
+
 def drop_targets(board_path, opts, copper):
     """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
-    current the DC plan returns through it, which is also its width), all within power_copper's current_cap;
+    current the DC plan returns through it, which is also its width), each switch node's (the inductor current's heat
+    width) and each net's whose current the facts state (nets.<net>.I_A), all within power_copper's current_cap;
     and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
         return {}, {}, []
@@ -755,7 +767,8 @@ def drop_targets(board_path, opts, copper):
         return {}, {}, []
     try:
         from haslam.physics.distribution import ground_needs
-        gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
+        # a switch node carries its converter's inductor current: its heat width too, and no more (its area couples)
+        gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") in ("ground", "switch_node")}
         gn = ground_needs(board, gnd) if gnd else {}
     except Exception as e:      # noqa: BLE001 - no DC plan: grounds without a need
         _no_widths("the heat width of the grounds", e)
@@ -763,6 +776,15 @@ def drop_targets(board_path, opts, copper):
     cap = PC.DEFAULTS["current_cap"]
     need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
     widths = {n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()}
+    from haslam.physics.distribution import ipc_width_mm, outer_cu_mm
+    from haslam.excite.dc import DT_MAX
+    facts = _facts_of(board_path)
+    dT = float((facts.get("requirements") or {}).get("dT_max_K") or DT_MAX)
+    for n, a in PC.stated_net_currents(facts).items():
+        # a current the facts state for the net itself (nets.<net>.I_A): at least its heat width
+        w = min(cap, ipc_width_mm(a, dT, outer_cu_mm(board)))
+        need[n] = max(need.get(n, 0.0), w, min(cap, gn.pop(n, (0.0, False))[0]))
+        widths[n] = {l: max(need[n], widths.get(n, {}).get(l, 0.0)) for l in copper}
     for n, (nd, _) in gn.items():
         if n not in need:
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
