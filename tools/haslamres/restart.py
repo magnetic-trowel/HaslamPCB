@@ -1258,7 +1258,8 @@ def score_batch(a, infos, cache, seconds):
     t = time.monotonic()
     env = _haslam_env()
     env.update(HASLAM_BUDGET=os.environ.get("HASLAM_BUDGET", ""), **(todo[0].get("env") or {}))
-    env.setdefault("NUMBA_CACHE_DIR", str(d.parent / "numba-rank"))        # compiled kernels kept for the next batch
+    # compiled kernels: the attempt's own cache where its command made one (haslam's recipes: ./numba), else one of this run
+    env.setdefault("NUMBA_CACHE_DIR", str(d / "numba" if (d / "numba").is_dir() else d.parent / "numba-rank"))
     with open(d / "rankpick.log", "w") as f:
         run_group([os.environ.get("HASLAM_RANK_PY") or sys.executable, "-m", "haslam.excite.rankpick", "--out", str(o),
                    *(str(i["out"]) for i in todo)], seconds, cwd=d, stdout=f, stderr=subprocess.STDOUT, env=env)
