@@ -1204,7 +1204,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
         W.stage(tmp, wd, f"rt{k}_g")
         out = wd / f"rt{k}_routed.kicad_pcb"
         b = BR.route(tmp, out, seed=seed + k, time_s=max(30.0, 0.8 * left() - 20.0), workdir=wd / f"bridge_rt{k}",
-                     opts=dict(bridge_opts or {}, keep=True), log=log)
+                     opts=dict(bridge_opts or {}, keep=True), log=log, task_input=input_path)
         if not out.exists():
             hist.append(dict(round=k, ripped=len(rip), note=f"bridge: {b.get('status')}"))
             break
