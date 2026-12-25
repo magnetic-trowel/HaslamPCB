@@ -290,6 +290,26 @@ def _edges(bd, brief, st, main, ctrl_text, amps):
 
 
 SUPPLIED = re.compile(r"^([AP]?V(IN|CC|DD|BAT|M)|V?IN\d?$|VI$|SUPPLY|INPUT|V\+)", re.I)
+VIN_PIN = re.compile(r"^([AP]?VIN|V?IN\d?\b|VI$|SUPPLY|INPUT|V\+)", re.I)
+
+
+def supply_pin(name, names, cls):
+    """Whether the pin called `name` takes the voltage whose range the record gives (vin_V; a gate driver's supply_V). names: all the
+    part's pins. A charger's VBAT is its output. Where a converter has an input pin, its VCC or VDD is its own regulator's output or a bias.
+    A gate driver's IN is a signal; of two supplies the range is the output side's (VCC2, VDDA), and VCC's beside a logic VDD."""
+    if not SUPPLIED.match(name):
+        return False
+    low = re.match(r"^[AP]?V(CC|DD)", name, re.I)
+    if cls == "gate_driver":
+        side = re.compile(r"^V(CC|DD)(A|B|2)$", re.I)
+        if not low or re.match(r"^V(CC|DD)(I|1)$", name, re.I):
+            return False
+        if any(side.match(n) for n in names):
+            return bool(side.match(name))
+        return not (re.match(r"^VDD$", name, re.I) and any(re.match(r"^VCC$", n, re.I) for n in names))
+    if cls == "charger" and re.match(r"^VBAT", name, re.I):
+        return False
+    return not (low and any(VIN_PIN.match(n) for n in names))
 
 
 def _bus_range(v, lo, hi, net, brief, bd, rated):
@@ -306,9 +326,11 @@ def _bus_range(v, lo, hi, net, brief, bd, rated):
             continue
         for kinds, key in ((("controller", "charger", "regulator", "load_switch", "reference"), "vin_V"), (("gate_driver",), "supply_V")):
             rec = part_records.record(_text(parts[ref]), kinds, lambda r: {k: r["params"].get(key, {}).get(k) for k in ("min", "max")})     # noqa: B023
-            name = ((getattr(bd, "pin_fn", None) or {}).get(t) or ((rec or {}).get("package") or {}).get("pins", {}).get(number) or "").strip()
+            fn, pins = getattr(bd, "pin_fn", None) or {}, ((rec or {}).get("package") or {}).get("pins") or {}
+            name = (fn.get(t) or pins.get(number) or "").strip()
             p = rec and rec["params"].get(key)
-            if not p or not SUPPLIED.match(name):
+            names = [str(x).strip() for x in [*pins.values(), *(v for k, v in fn.items() if k.rsplit(".", 1)[0] == ref)] if x]
+            if not p or not supply_pin(name, names, rec["class"]):
                 continue
             a, b = max(lo, p.get("min", lo)), min(hi, p.get("max", hi))
             if a <= b and (a, b) != (lo, hi):

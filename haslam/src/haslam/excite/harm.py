@@ -38,7 +38,8 @@ def peak(Zf, Le, I, D, ti, I_off=None):
 def ring_edge(val, L_loop):
     """The current edge (s) that rings a cell's hot loop at one point of its intervals: the turn-off (t_i_s), or the turn-on (t_on_s, known for
     a switch outside its controller) where that is faster. At turn-on the loop and the switch share the bus voltage, so its copper
-    L_loop alone never sees more than the bus: L I / t <= V. At turn-off nothing bounds it so."""
+    L_loop alone sees at most the bus: L I / t <= V. At turn-off nothing bounds it so. Not counted: the other switch's reverse
+    recovery, and the node's voltage step, which rings the loop with that switch's C_oss (the node can then reach twice the bus)."""
     if "t_on_s" not in val or not val.get("V_V"):
         return val["t_i_s"]
     return min(val["t_i_s"], max(val["t_on_s"], abs(L_loop) * abs(val.get("I_pk_A", val["I_A"])) / abs(val["V_V"])))

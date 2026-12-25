@@ -362,3 +362,20 @@ def test_the_bus_question_comes_before_the_cables_when_it_matters_more():
     assert "swing" not in row
     first = [kinds(dict(row, **s))[0] for s in ({}, dict(swing=1.0), dict(swing=9.0), dict(swing=None))]
     assert first[0] == first[1] != "assumed_bus" and first[2] == first[3] == "assumed_bus"
+
+
+@pytest.mark.parametrize("cls, names, supply", [
+    ("charger", ["VDD", "VBAT", "VSS"], {"VDD"}), ("controller", ["VBAT", "SW", "GND"], {"VBAT"}), ("controller", ["VIN", "VCC (LDO out)"], {"VIN"}),
+    ("controller", ["VCC", "SW", "GND"], {"VCC"}), ("gate_driver", ["IN", "VDD"], {"VDD"}), ("gate_driver", ["VCCI", "VDDA", "VDDB"], {"VDDA", "VDDB"}),
+    ("gate_driver", ["VCC1", "VCC2"], {"VCC2"}), ("gate_driver", ["VCC", "VDD"], {"VCC"})])
+def test_a_parts_input_range_belongs_to_its_input_pin_only(cls, names, supply):
+    assert {n for n in names if PA.supply_pin(n, names, cls)} == supply
+
+
+def test_neither_a_chargers_battery_nor_a_converters_own_supply_bounds_the_bus():
+    chg = dict(r=dict(ref="U5", kind="ic", value="MCP73831T-2ACI/OT", lib_id=""))
+    assert board.record("MCP73831T-2ACI/OT ", ("charger",))
+    assert _assumed(pads={"U5.3": ("VIN", "VBAT")}, more=chg)[0].hi == 30.0 and _assumed(pads={"U5.4": ("VIN", "VDD")}, more=chg)[0].hi == 6.0
+    ctrl = dict(r=dict(ref="U5", kind="ic", value="LM5122MH", lib_id=""))
+    assert board.record("LM5122MH ", ("controller",))
+    assert _assumed(pads={"U5.9": ("VIN", "VCC")}, more=ctrl)[0].hi == 30.0

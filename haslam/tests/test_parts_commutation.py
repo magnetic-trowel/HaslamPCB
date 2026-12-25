@@ -4,6 +4,7 @@
 import numpy as np
 import pytest
 
+from haslam.parts import board as B
 from haslam.parts import commutation as C
 
 
@@ -59,7 +60,7 @@ def test_equal_fets_side_by_side_take_the_time_of_one_at_its_share_with_n_charge
 def test_an_unknown_driver_leaves_the_sheets_times_which_are_voltage_and_current_together():
     e = C.commutate(_fet(tr_ns=(4.0, "")), None, 10.0)
     assert not e.known and e.off.typ == pytest.approx(8e-9 / 0.8 * 1.0 / 4.0) and e.off.lo <= e.off.typ <= e.off.hi
-    assert e.on.typ == pytest.approx(max(4e-9 / 0.8 * 1.0 / 4.0, 5e-9 / 2.5))
+    assert e.on.typ == pytest.approx(4e-9 / 0.8 * 1.0 / 4.0)
     assert e.voltage.typ == pytest.approx(12e-9 / 0.8 * 3.0 / 4.0)
     assert "resistive-load fall time 8 ns and rise time 4 ns" in e.basis and "RG = 3 ohm" in e.basis and "driver's strength is not known" in e.basis
 
@@ -133,3 +134,19 @@ def test_a_small_current_takes_no_less_than_the_drivers_edge_and_weak_inversion(
     assert slow > 0 and first(C.outputs(_driver()), 1e-5) == pytest.approx(slow, rel=0.01)
     assert first({k: v._replace(slew=1e12) for k, v in out.items()}, 10.0) == first(C.outputs(_driver()), 10.0)       # a fast driver changes nothing
     assert "own output edge is not published" in C.commutate(_fet(), _driver(), 1.0).basis
+
+
+def test_each_edge_of_the_sheets_times_has_its_own_voltage_over_the_source_inductance():
+    # 5 nH x 10 A: 2.5 V (threshold to plateau, halfway) drives the turn-off, 10 V less that the turn-on
+    row = C.sheet(C.gate(_fet(ls_model_nH=(5.0, ""), tr_ns=(4.0, ""))), 10.0)[1]
+    assert row[0][0] == pytest.approx(50e-9 / 2.5) and row[1][0] == pytest.approx(50e-9 / 7.5)
+    for amps, mpn, want in ((9.0, "CSD18540Q5B", 1.31e-9), (0.98, "IRF8721PBF", 0.91e-9)):
+        assert np.sqrt(np.prod([r[1][0] for r in C.sheet(C.gate(B.record(mpn, ("mosfet",))), amps)])) == pytest.approx(want, rel=0.01)
+
+
+def test_the_sheets_times_too_end_at_weak_inversion():
+    g = C.gate(_fet(ls_model_nH=(1e-6, "")))
+    least = 8e-9 / 0.8 / 4.0 * C.WEAK / C.FULL_SWING / g.dv
+    assert [r[0][0] for r in C.sheet(g, 1e-6)] == pytest.approx([least] * 2)
+    small = C.sheet(C.gate(B.record("CSD25310Q2", ("mosfet",))), 0.106)
+    assert np.sqrt(small[0][0][0] * small[1][0][0]) == pytest.approx(0.35e-9, rel=0.02)

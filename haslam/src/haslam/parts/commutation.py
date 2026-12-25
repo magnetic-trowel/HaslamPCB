@@ -15,7 +15,7 @@ V is what drives the gate: turning off, the gate's own voltage, (V_th + V_platea
 on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. The current's part is also no
 shorter than the driver's published output edge takes for the same gate voltage: its sheet shows it no faster, though with a load that
 may be larger than the gate. That gate voltage has a least value too (WEAK), so a small current does not commutate in no time. Either
-current edge (`off`, `on`) rings the hot loop, the turn-on's at most by the bus voltage, which is all that stands across the loop then
+current edge (`off`, `on`) rings the hot loop, the turn-on's at most by the bus voltage, which is all that stands across the loop then without reverse recovery
 (haslam.excite.harm.ring_edge). All four parts together are the time in which the switch carries current and voltage at once (`overlap`).
 
 Q2 is what the sheet prints for that stretch (Qgs2, Qsw - Qgd or Qgs - Qg(th)), else C_iss (V_plateau - V_th), else Qgs - C_iss V_th, else
@@ -46,7 +46,7 @@ from .switches import condition
 
 Time = namedtuple('Time','typ lo hi')
 Edges = namedtuple('Edges','off on overlap voltage known basis')
-Gate = namedtuple('Gate','mpn channel vth dv q2 qgd rg ls ls_how amps tf tr drive how')     # V, V, C, C, ohm, H (typ, lo, hi), A, s; at `amps`
+Gate = namedtuple('Gate','mpn channel vth dv q2 qgd rg ls ls_how amps tf tr drive volts how')     # V, V, C, C, ohm, H (typ, lo, hi), A, s, V (the sheet's gate voltage); at `amps`
 Drive = namedtuple('Drive','ohm limit volts slew',defaults=(None,))     # an output's resistance, peak current, supply and slew in V/s (None: not known)
 # V: the least a gate moves while the current goes from 10 % to 90 %, over FULL_SWING: at a small current a MOSFET is in weak inversion, where
 # the current grows by at most e per kT/q (25 C)
@@ -154,10 +154,11 @@ def gate(record):
     if 'turn-on' in times.get('tf_ns',{}).get('cond',''):
         times = {}                                      # the drain's fall as the switch turns ON
     cond = ' '.join(p[k]['cond'] for k in ('tf_ns','tr_ns','td_on_ns') if k in p) if times else ''
+    vgs = re.search(r'V_?G(?:S|EN)\w*\s*=?\s*(?:0 ?→ ?)?(-?[\d.]+) V',cond)       # else the charge test's: one sheet drives its tests alike
     said = [m[0].strip() for m in (re.search(r'R_?G\w*(?:,ext|\(ext\))?\s*=?\s*[\d.]+ ?(?:ohm|Ω)?',cond),re.search(r'V_?G(?:S|EN)\w*\s*=?\s*-?[\d.]+ V',cond)) if m]
     tf,tr = (times[k].get('typ',times[k].get('max'))*1e-9 if k in times else None for k in ('tf_ns','tr_ns'))
     return Gate(record['mpn'],record.get('polarity','N'),vth,dv,q2,qgd*1e-9,_any(record,'rg_ohm'),*source_inductance(record),amps,tf,tr,
-                ', '.join(said) or 'the sheet\'s gate drive',how)
+                ', '.join(said) or 'the sheet\'s gate drive',abs(float(vgs[1])) if vgs else test,how)
 
 
 def output(record,side):
@@ -232,10 +233,16 @@ def driven(g,out,amps,ohm=(0.,0.),n=1,volts=None,ls=None):
 
 
 def sheet(g,amps,n=1,ls=None):
-    """The same by the two laws from the sheet's fall and rise times, a current's edge at least what the source inductance alone takes; or None."""
+    """The same by the two laws from the sheet's fall and rise times, a current's edge at least what the source inductance alone takes of the
+    voltage that drives the gate; or None. A gate voltage the sheet does not say leaves the turn-on without that least time."""
     ls = g.ls[0] if ls is None else ls
-    part = lambda t,x:t and (max(t/FULL_SWING*g.q2*x/(g.q2+g.qgd),ls*amps/n/(g.vth+g.dv*x/2)),t/FULL_SWING*g.qgd/(g.q2+g.qgd))
-    return [(part(g.tf,x),part(g.tr,x)) for x in laws(g,amps/n)] if g.tf else None
+    rows = []
+    for x in laws(g,amps/n) if g.tf else ():
+        x = max(x,WEAK/FULL_SWING/g.dv)
+        mid = g.vth+g.dv*x/2
+        part = lambda t,v:t and (max(t/FULL_SWING*g.q2*x/(g.q2+g.qgd),ls*amps/n/v if v else 0.),t/FULL_SWING*g.qgd/(g.q2+g.qgd))       # noqa: B023
+        rows.append((part(g.tf,mid),part(g.tr,g.volts-mid if g.volts and g.volts>mid else None)))
+    return rows or None
 
 
 def together(row):
