@@ -176,6 +176,18 @@
    "src": "ds",
    "loc": "p. 1 ratings table, row LQM18DH6R8M70L; list column rated_current_temp"
   },
+  "irms_ambient_max_C": {
+   "max": 125,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 1 ratings table, column heading"
+  },
+  "irms_150C_A": {
+   "max": 0.01,
+   "cond": "rated current at an ambient temperature of 150 °C",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM18DH6R8M70L, column Ambient temperature 150 °C"
+  },
   "isat_A": {
    "max": 0.12,
    "cond": "rated current based on inductance change: L within 50 % of its initial value",
@@ -224,10 +236,11 @@
   },
   "srf_MHz": {
    "typ": 50.6,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 50.6",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 50.6; minimum 40 MHz from the sheet (p. 1 ratings table, row LQM18DH6R8M70L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 40.0
   },
   "impedance_peak_ohm": {
    "typ": 3591.0,
@@ -616,6 +629,10 @@
      3591.0
     ],
     [
+     54.7723,
+     3517.0
+    ],
+    [
      59.3379,
      3314.0
     ],
@@ -736,7 +753,7 @@
      38.44
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -914,19 +931,31 @@
      8.0566
     ],
     [
+     41.3868,
+     6.7469
+    ],
+    [
      43.0772,
      5.8837
+    ],
+    [
+     44.8366,
+     4.7676
     ],
     [
      46.6679,
      3.5172
     ],
     [
+     48.574,
+     2.1552
+    ],
+    [
      50.5579,
      0.81939
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 99 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 99",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1068,6 +1097,10 @@
      14280.0
     ],
     [
+     11964.9,
+     16710.0
+    ],
+    [
      12453.6,
      18030.0
     ],
@@ -1080,8 +1113,16 @@
      32040.0
     ],
     [
+     15213.2,
+     38230.0
+    ],
+    [
      15834.6,
      46290.0
+    ],
+    [
+     16481.3,
+     56250.0
     ],
     [
      17154.5,
@@ -1116,7 +1157,7 @@
      694500.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 85 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 85",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1126,14 +1167,14 @@
   "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
   "coefficients": {
    "k": 0.02396,
-   "a": 1.6769,
+   "a": 1.6768,
    "b": 2
   },
   "valid": "switching frequency 1-5.06 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",
   "method": "fit",
   "src": "ss_acrf",
   "loc": "ACR-f data 1-28.9 MHz; P = sum over the harmonics inside the data of (A_n^2/2)*(ACR(n f) - 0.74 ohm), A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)), ACR interpolated log-log; least squares on ln P at 31 log-spaced frequencies",
-  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 9.0 %, rms 3.1 %. Summed values at 1 A pp, D = 0.5: 22 mW at 1000 kHz. At D = 0.25 the sum is 1.22 times the D = 0.5 value at 2251 kHz."
+  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 9.0 %, rms 3.1 %. Summed values at 1 A pp, D = 0.5: 22 mW at 1000 kHz. At D = 0.25 the sum is 1.22 times the D = 0.5 value at 2250 kHz."
  },
  "models": [
   {
@@ -1153,6 +1194,7 @@
   }
  ],
  "notes": [
+  "Between 125 and 150 °C ambient the sheet derates the rated currents on a straight line; at 150 °C only 0.01 A is left (irms_150C_A), whatever isat_A and irms_A say.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

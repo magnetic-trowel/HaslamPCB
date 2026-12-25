@@ -15,7 +15,7 @@ import corpus_coverage
 import partgen_regulator
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
-from haslam.parts import regulator
+from haslam.parts import refuse,regulator
 
 NGSPICE = which(os.environ.get('NGSPICE','ngspice'))
 RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'regulator').glob('*.json'))]
@@ -58,6 +58,33 @@ class Evaluator(TestCase):
                 regulator.operating_point(FIXED,vin,.1)
         with self.assertRaises(ValueError):
             regulator.operating_point(FIXED,5.,.1,vout=3.)
+
+    def test_only_an_absolute_junction_limit(self):
+        """Without an operating limit the absolute maximum is the limit, and the text says so."""
+        r = copy.deepcopy(FIXED)
+        r['params']['tj_abs_max_C'] = dict(max=150.)
+        both = regulator.operating_point(r,6.,.5)
+        self.assertEqual(both,regulator.operating_point(FIXED,6.,.5))    # the operating limit goes first
+        del r['params']['tj_max_C']
+        o = regulator.operating_point(r,6.,.5)
+        self.assertGreater(o['tj_C'],150)
+        self.assertIn('junction above its absolute maximum',o['flags'])
+        self.assertIn('no operating junction limit in the record; checked against the absolute maximum of 150 C',o['notes'])
+        self.assertNotIn('junction above its absolute maximum',regulator.operating_point(r,5.,.1)['flags'])
+        self.assertEqual(refuse.hot(r,151.),' ABOVE THE LIMIT of 150 C (absolute maximum)')
+        self.assertEqual(refuse.hot(FIXED,151.),' ABOVE THE LIMIT of 125 C')
+        del r['params']['tj_abs_max_C']
+        self.assertIn('no junction limit in the record',regulator.operating_point(r,6.,.5)['notes'])
+
+    def test_only_an_absolute_input_limit(self):
+        """Without an operating input range the absolute maximum still refuses an input, and the text says which limit it is."""
+        r = copy.deepcopy(FIXED)
+        r['params']['vin_abs_max_V'] = dict(max=15.)
+        self.assertEqual(regulator.operating_point(r,5.,.2),regulator.operating_point(FIXED,5.,.2))      # the operating range goes first
+        del r['params']['vin_V']
+        self.assertIn('no operating input range in the record; checked against the absolute maximum of 15 V',regulator.operating_point(r,12.,.01)['notes'])
+        with self.assertRaisesRegex(ValueError,'absolute maximum of 15 V'):
+            regulator.operating_point(r,15.1,.01)
 
     def test_adjustable(self):
         r = copy.deepcopy(FIXED)
@@ -120,19 +147,21 @@ class Negative(TestCase):
 
 class Records(TestCase):
     def test_every_record_evaluates(self):
-        """Half load, 2 V of headroom (5 V for the parts that need 3 V): regulated, or flagged for heat only."""
+        """Half load, 2 V of headroom (5 V for the parts that need 3 V, more where the dropout is larger): regulated, or flagged for heat only."""
         self.assertTrue(RECORDS)
         for r in RECORDS:
             p = r['params']
             adjustable = 'reference_V' in p or 'set_current_uA' in p
             vo = 3.3 if adjustable else regulator.limits(p['vout_V'])[1]
-            vin = vo+5 if 'vin_minus_vout_V' in p else max(min(vo+2,p['vin_V']['max']),p['vin_V'].get('min',0))
+            head = max(2,regulator.limits(p['dropout_mV'])[2]/1e3) if 'dropout_mV' in p else 2
+            span = p.get('vin_V') or p.get('vin_abs_max_V')
+            vin = vo+5 if 'vin_minus_vout_V' in p else max(min(vo+head,span['max']),span.get('min',0))
             with self.subTest(r['mpn']):
                 s = -1 if r.get('polarity')=='N' else 1
                 vo,vin = s*vo,s*vin
                 o = regulator.operating_point(r,vin,regulator.limits(p['iout_max_A'])[2]/2,vout=vo if adjustable else None)
-                self.assertEqual(o['vout_V'],vo)
-                self.assertLessEqual(set(o['flags']),{'junction above its limit'})
+                self.assertAlmostEqual(o['vout_V'],vo,9)
+                self.assertLessEqual(set(o['flags']),{'junction above its limit','junction above its absolute maximum'})
 
     def test_curves_are_physical(self):
         """Dropout rises with current, rejection is positive, typical stays below maximum."""
@@ -198,6 +227,16 @@ class Records(TestCase):
                 if k['name'].startswith(('SOT-89','SOT-223','DPAK','TO-252','TO-263')):
                     self.assertIn('TAB',k['pins'])
                 self.assertLessEqual({row[0] for row in k.get('lands_mm',[])},set(k['pins']))
+                if set(k['pins'])=={'1','2','3','TAB'} and k['pins']['TAB']!='NOT NAMED' and k['pins']['2'] not in ('NC','EN','CTL','ON/OFF'):      # one piece of metal with the middle lead, unless that lead is a control or not connected
+                    self.assertEqual(k['pins']['TAB'],k['pins']['2'])
+
+    def test_pin_order_by_suffix(self):
+        """Families whose suffix changes the pin order: read on the pin drawing of each sheet."""
+        have = {r['mpn']:r['package']['pins'] for r in RECORDS}
+        for mpn,want in (('AP2114H-3.3TRG1','GND OUT IN OUT'),('AP2114HA-3.3TRG1','IN GND OUT GND'),('AP2204R-3.3TRG1','IN GND OUT GND'),
+                         ('AP2204RA-3.3TRG1','GND IN OUT IN'),('AP2204RB-3.3TRG1','OUT GND IN GND')):
+            with self.subTest(mpn):
+                self.assertEqual(' '.join(have[mpn].values()),want)
 
 
 class Generator(TestCase):

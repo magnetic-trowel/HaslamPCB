@@ -860,8 +860,8 @@ def _tables(T, st):
     E = Coup(*(getattr(e, k) for k in ("LT_i", "LT_xy", "L_meta", "L_f", "NT_i", "NT_xya", "N_meta", "N_w", "Lp", "Lk",
                                        "Cp", "Ck")),
              *(getattr(e, k).copy() for k in ("GP", "Lc", "Ls", "PX", "PY", "PA", "PC", "Nc", "Ns")),
-             *J.GAUSS, *(np.zeros_like(x) for x in _scratch()), np.zeros(max(1, e.n_l), np.int64),
-             np.zeros(max(1, e.n_c), np.int64), np.zeros(max(1, e.n_l)), np.zeros(max(1, e.n_c)), np.zeros(1, np.int64))
+             *J.GAUSS, *(np.zeros_like(x) for x in _scratch(int(e.L_meta[:, 1].max(initial=0)))),
+             np.zeros(max(1, e.n_l), np.int64), np.zeros(max(1, e.n_c), np.int64), np.zeros(max(1, e.n_l)), np.zeros(max(1, e.n_c)), np.zeros(1, np.int64))
     E.Ls[:] = -1
     E.Ns[:] = -1
     first = np.cumsum([0] + [len(s.comps) for s in T.structs])

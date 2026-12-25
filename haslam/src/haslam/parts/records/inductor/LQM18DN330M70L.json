@@ -224,10 +224,11 @@
   },
   "srf_MHz": {
    "typ": 19.3,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 19.3",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 19.3; minimum 13 MHz from the sheet (p. 1 ratings table, row LQM18DN330M70L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 13.0
   },
   "impedance_peak_ohm": {
    "typ": 9194.0,
@@ -536,12 +537,24 @@
      4634.0
     ],
     [
+     14.0427,
+     5477.0
+    ],
+    [
      15.2132,
      6558.0
     ],
     [
      17.1545,
      8345.0
+    ],
+    [
+     18.5844,
+     9166.0
+    ],
+    [
+     19.3435,
+     9194.0
     ],
     [
      20.1336,
@@ -554,6 +567,10 @@
     [
      25.5997,
      5984.0
+    ],
+    [
+     27.7335,
+     5122.0
     ],
     [
      30.0453,
@@ -696,7 +713,7 @@
      32.42
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -874,6 +891,10 @@
      51.053
     ],
     [
+     16.4813,
+     47.225
+    ],
+    [
      17.1545,
      40.182
     ],
@@ -882,11 +903,15 @@
      30.304
     ],
     [
+     18.5844,
+     18.135
+    ],
+    [
      19.3435,
      5.387
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 75 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 75",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -960,6 +985,10 @@
      12080.0
     ],
     [
+     3323.29,
+     12640.0
+    ],
+    [
      3459.03,
      13690.0
     ],
@@ -976,6 +1005,10 @@
      18070.0
     ],
     [
+     4398.12,
+     19700.0
+    ],
+    [
      4577.76,
      20460.0
     ],
@@ -984,12 +1017,24 @@
      25060.0
     ],
     [
+     5161.9,
+     28120.0
+    ],
+    [
      5372.74,
      30010.0
     ],
     [
+     5592.18,
+     33170.0
+    ],
+    [
      5820.59,
      41680.0
+    ],
+    [
+     6058.32,
+     42090.0
     ],
     [
      6305.77,
@@ -1000,8 +1045,16 @@
      65780.0
     ],
     [
+     7110.41,
+     75950.0
+    ],
+    [
      7400.83,
      92560.0
+    ],
+    [
+     7703.11,
+     110200.0
     ],
     [
      8017.73,
@@ -1016,16 +1069,32 @@
      245800.0
     ],
     [
+     9410.09,
+     311400.0
+    ],
+    [
      9794.44,
      392200.0
+    ],
+    [
+     10194.5,
+     487700.0
     ],
     [
      10610.9,
      604200.0
     ],
     [
+     11044.3,
+     759100.0
+    ],
+    [
      11495.3,
      946100.0
+    ],
+    [
+     11964.9,
+     1166000.0
     ],
     [
      12453.6,
@@ -1036,8 +1105,16 @@
      2194000.0
     ],
     [
+     14042.7,
+     2711000.0
+    ],
+    [
      14616.2,
      3354000.0
+    ],
+    [
+     15213.2,
+     4090000.0
     ],
     [
      15834.6,
@@ -1054,6 +1131,10 @@
     [
      19343.5,
      9171000.0
+    ],
+    [
+     20133.6,
+     9036000.0
     ],
     [
      20955.9,
@@ -1076,7 +1157,7 @@
      2693000.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 85 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 85",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1085,15 +1166,15 @@
  "loss_model": {
   "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
   "coefficients": {
-   "k": 0.2154,
-   "a": 1.7677,
+   "k": 0.2153,
+   "a": 1.769,
    "b": 2
   },
   "valid": "switching frequency 1-1.93 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",
   "method": "fit",
   "src": "ss_acrf",
   "loc": "ACR-f data 1-28.9 MHz; P = sum over the harmonics inside the data of (A_n^2/2)*(ACR(n f) - 2.4 ohm), A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)), ACR interpolated log-log; least squares on ln P at 31 log-spaced frequencies",
-  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 3.4 %, rms 1.4 %. Summed values at 1 A pp, D = 0.5: 223 mW at 1000 kHz. At D = 0.25 the sum is 1.33 times the D = 0.5 value at 1390 kHz."
+  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 3.5 %, rms 1.4 %. Summed values at 1 A pp, D = 0.5: 223 mW at 1000 kHz. At D = 0.25 the sum is 1.33 times the D = 0.5 value at 1392 kHz."
  },
  "models": [
   {

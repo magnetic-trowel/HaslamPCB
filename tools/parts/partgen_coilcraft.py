@@ -589,7 +589,8 @@ class Series:
         model = self.spice_part(base,L,r,dcr,P,C,gaps,notes)
         gaps.append(dict(key='core_loss_large_signal',reason='Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests '
                          'with HTTP 403; no large-signal loss numbers.'+(' loss_model is the small-signal SPICE-model fit.' if model else '')))
-        gaps.append(dict(key='inductance_vs_current_other_temperatures',reason=f'Doc {doc} gives the saturation data at 25 °C only; {'its temperature derating is on a web page that answers automated requests with HTTP 403' if F['derating'] else 'no temperature derating is published in it'}.'))
+        derating = 'its temperature derating is on a web page that answers automated requests with HTTP 403' if F['derating'] else 'no temperature derating is published in it'
+        gaps.append(dict(key='inductance_vs_current_other_temperatures',reason=f'Doc {doc} gives the saturation data at 25 °C only; {derating}.'))
         gaps.append(dict(key='dcr_temperature_coefficient',reason=f'Not published in Doc {doc}.'))
         pk = package(self.name,cfg,base,self.sibling(base))
         if own:
@@ -606,8 +607,9 @@ class Series:
         pct = '/'.join(str(d) for d in drops)
         irms = f", Irms {'/'.join(fmt(r[f'r{d}']) for d in rises)} A at {'/'.join(map(str,rises))} °C rise" if rises else ''
         dtext = f"{fmt(dcr['typ'])}/{fmt(dcr['max'])} mOhm typ/max" if len(dcr)==2 else f"{fmt(*dcr.values())} mOhm {next(iter(dcr))}"
+        volts = f"; {fmt(F['volts'])} V" if 'volts' in F else ''
         summary = (f"{fmt(L)} µH ±{tol:g} % {kind} power inductor ({head}), {body[0]:g} × {body[1]:g} × {body[2]:g} mm, DCR {dtext} at 25 °C, Isat {amps} A at {pct} % drop{irms}, "
-                   f"SRF {fmt(r[srf])} MHz{'' if srf=='srf' else ' min'}{f'; {fmt(F['volts'])} V' if 'volts' in F else ''}{'; AEC-Q200' if F.get('aec') else ''}.")
+                   f"SRF {fmt(r[srf])} MHz{'' if srf=='srf' else ' min'}{volts}{'; AEC-Q200' if F.get('aec') else ''}.")
         packs = [f"{base}{r['letters'][:2]}{c} ({F['packs'][c]}-inch reel)" for c in sorted(F['packs'])] or [mpn]
         if mpn not in packs[0]:
             packs.sort(key=lambda v:not v.startswith(mpn))
@@ -731,7 +733,7 @@ class Series:
             if at:
                 P['inductance_1MHz_figure_uH'] = dict(typ=sig(at),cond='typical curve, 1 MHz, 0 Adc',src='ds',loc=loc,method='digitized',uncertainty=say)
         else:
-            gaps.append(dict(key='inductance_vs_frequency',reason=f'Doc {doc} {self.cfg.get('lf_gap','draws no L against frequency curve that can be assigned to this value.')}'))
+            gaps.append(dict(key='inductance_vs_frequency',reason=f'Doc {doc} '+self.cfg.get('lf_gap','draws no L against frequency curve that can be assigned to this value.')))
         name,got = self.figs.find(self.figs.esr,self.rows[base]['L'])
         got = self.mine(base,got)
         if len(got)==1:
@@ -764,7 +766,7 @@ class Series:
                      f"Printed: {said(alias)}; neighbours: {'; '.join(said(n) for n in odd[2])}. {'Most likely a misprint' if base in self.cfg.get('misprint',()) else 'A misprint, or a different fit'}: the document does not say.")
             full = ', '.join(f'{x} {raw[x]}' for x in ('R1','R2','C',*ELEMENTS[3:]))
             if base in self.cfg.get('misprint',()):
-                why = f'the Document 267 row looks misprinted (see ambiguities): loss from it would be far {'above' if odd[1] else 'below'} that of the neighbouring values, so nothing computed from it is kept'
+                why = f'the Document 267 row looks misprinted (see ambiguities): loss from it would be far {"above" if odd[1] else "below"} that of the neighbouring values, so nothing computed from it is kept'
                 self.doubt = dict(kind='document',keys=[],says=f'{doubt} Whole row: {full}.',used='no loss_model, AC resistance or impedance: the row is only quoted here')
             else:
                 self.doubt = dict(kind='document',keys=['ac_resistance_vs_frequency','ripple_loss_vs_frequency'],says=doubt,used='as printed; loss_model and the curves computed from the row carry the doubt')

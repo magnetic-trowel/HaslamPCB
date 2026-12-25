@@ -103,13 +103,13 @@
    "loc": "p. 1 ratings"
   },
   "theta_ja_K_W": {
-   "typ": 250.0,
+   "max": 250.0,
    "cond": "junction to ambient, 2 oz Cu pad of note 1a",
    "src": "ds",
    "loc": "p. 1 thermal characteristics"
   },
   "theta_jc_K_W": {
-   "typ": 75.0,
+   "max": 75.0,
    "cond": "junction to the solder surface of the drain pin",
    "src": "ds",
    "loc": "p. 1 thermal characteristics"
@@ -1396,7 +1396,13 @@
    "cond": "ID 1.5 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_mohm"
+    ]
+   }
   },
   "rds_on_vs_vgs_model_125C": {
    "x": "vgs_V",
@@ -1542,7 +1548,13 @@
    "cond": "ID 1.5 A, 125 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_125C_mohm"
+    ]
+   }
   },
   "rds_on_vs_temperature_model": {
    "x": "tj_C",
@@ -1634,7 +1646,13 @@
    "cond": "VGS 0 V, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "body_diode_vf_V"
+    ]
+   }
   },
   "body_diode_vf_model_125C": {
    "x": "if_A",
@@ -1782,7 +1800,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
   },
   "coss_vs_vds_model": {
    "x": "vds_V",
@@ -1884,7 +1908,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
   },
   "crss_vs_vds_model": {
    "x": "vds_V",
@@ -1986,7 +2016,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "crss_pF"
+    ]
+   }
   },
   "gate_charge_model": {
    "x": "gate_charge_nC",
@@ -2160,7 +2196,13 @@
    "cond": "VDS 15 V, ID 1.5 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fdn358p.lib run in ngspice (spicefet.py)"
+   "loc": "fdn358p.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "qg_nC"
+    ]
+   }
   }
  },
  "models": [

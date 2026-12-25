@@ -152,6 +152,14 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics"
   },
+  "reverse_leakage_uA": {
+   "typ": 0.009,
+   "method": "digitized",
+   "uncertainty": "about 0.0015 uA, 0.5 % of the full scale of the figure",
+   "cond": "into the output, VOUT 5.5 V, VINx at ground, 25 C; 0.24 typ at 105 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-7"
+  },
   "theta_ja_K_W": {
    "typ": 111.5,
    "cond": "DRL, JEDEC board",
@@ -243,6 +251,52 @@
   }
  },
  "curves": {
+  "reverse_leakage_vs_vout": {
+   "x": "vout_V",
+   "y": "reverse_leakage_uA",
+   "points": [
+    [
+     1.6,
+     0.004503
+    ],
+    [
+     3.3,
+     0.004917
+    ],
+    [
+     5.489,
+     0.009002
+    ]
+   ],
+   "cond": "typical, into the output, VINx at ground, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-7",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "reverse_leakage_vs_vout_105C": {
+   "x": "vout_V",
+   "y": "reverse_leakage_uA",
+   "points": [
+    [
+     1.6,
+     0.12
+    ],
+    [
+     3.3,
+     0.15
+    ],
+    [
+     5.478,
+     0.2391
+    ]
+   ],
+   "cond": "typical, into the output, VINx at ground, 105 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6-7",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
   "rds_on_vs_vin": {
    "x": "vin_V",
    "y": "rds_on_mohm",
@@ -321,10 +375,6 @@
   {
    "key": "rds_on_vs_temperature",
    "reason": "No figure against temperature: the figures against the input voltage have curves at -40, 25, 85 and 105 C, of which rds_on_vs_vin and rds_on_vs_vin_105C are two."
-  },
-  {
-   "key": "reverse_leakage_uA",
-   "reason": "The table gives the threshold and the response of the reverse blocking and no leakage current."
   },
   {
    "key": "stock",

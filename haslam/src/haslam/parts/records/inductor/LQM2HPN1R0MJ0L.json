@@ -219,18 +219,11 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "typ": 106.0,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 106.2",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data"
-  },
-  "impedance_peak_ohm": {
-   "typ": 1935.0,
-   "cond": "at 106.2 MHz, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "typ": 106.2,
+   "cond": "typical value of the list, no DC bias; the served |Z| is highest there (1935 ohm) but the data end at 110 MHz, before it has fallen by 10 %; minimum 70 MHz from the sheet (p. 1 ratings table, row LQM2HPN1R0MJ0L)",
+   "src": "list",
+   "loc": "column SRF(MHz)",
+   "min": 70.0
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 1.01,
@@ -891,6 +884,10 @@
      650.0
     ],
     [
+     72.2619,
+     754.3
+    ],
+    [
      77.5038,
      890.7
     ],
@@ -903,11 +900,19 @@
      1774.0
     ],
     [
+     102.56,
+     1896.0
+    ],
+    [
+     106.215,
+     1935.0
+    ],
+    [
      110.0,
      1902.0
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1093,11 +1098,23 @@
      1.7026
     ],
     [
+     92.3332,
+     1.6045
+    ],
+    [
+     95.6235,
+     1.4121
+    ],
+    [
+     99.0311,
+     1.0783
+    ],
+    [
      102.56,
      0.59284
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 199 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 199",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1151,6 +1168,10 @@
      126.5
     ],
     [
+     378.325,
+     126.1
+    ],
+    [
      405.769,
      134.0
     ],
@@ -1177,6 +1198,10 @@
     [
      907.901,
      250.3
+    ],
+    [
+     973.762,
+     260.2
     ],
     [
      1008.46,
@@ -1271,8 +1296,16 @@
      4733.0
     ],
     [
+     17808.6,
+     5167.0
+    ],
+    [
      19781.1,
      6972.0
+    ],
+    [
+     21216.1,
+     8506.0
     ],
     [
      22755.1,
@@ -1283,11 +1316,15 @@
      14000.0
     ],
     [
+     27109.0,
+     17010.0
+    ],
+    [
      29075.6,
      20690.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1315,6 +1352,10 @@
  ],
  "gaps": [
   {
+   "key": "impedance_peak_ohm",
+   "reason": "The served |Z| data end at 110 MHz, before the curve has clearly fallen from its highest point, 1935 ohm at 106.2 MHz"
+  },
+  {
    "key": "core_loss_large_signal",
    "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; loss_model comes from small-signal AC resistance and leaves out the rise with ripple amplitude and DC bias."
   },
@@ -1332,15 +1373,6 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 155.3 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 123.5 (real part of the netlist impedance at 500 kHz)."
-  },
-  {
-   "kind": "model",
-   "keys": [
-    "srf_MHz",
-    "srf_model_MHz"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 106 (|Z| maximum, no DC bias; list column SRF(MHz) 106.2; |Z| curve maximum), the maker's model typ 84.33 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

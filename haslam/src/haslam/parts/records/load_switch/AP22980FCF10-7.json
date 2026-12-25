@@ -284,6 +284,49 @@
    "method": "table",
    "loc": "p. 4 electrical characteristics",
    "src": "ds"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40,
+     3.96
+    ],
+    [
+     -15,
+     4.4
+    ],
+    [
+     10,
+     4.84
+    ],
+    [
+     25,
+     5.13
+    ],
+    [
+     35,
+     5.27
+    ],
+    [
+     60,
+     5.7
+    ],
+    [
+     85,
+     6.14
+    ],
+    [
+     105,
+     6.59
+    ]
+   ],
+   "cond": "typical, VIN 5 V, VBIAS 5.5 V; the curves from 0.285 to 5.5 V lie within 0.1 mOhm, the figure names no load current",
+   "method": "digitized",
+   "loc": "p. 9 Switch On-Resistance vs. Temperature, VBIAS 5.5 V",
+   "uncertainty": "middle of the line in the image of the figure, scaled on its grid; about 0.05 mOhm",
+   "src": "ds"
   }
  },
  "equations": {
@@ -303,10 +346,6 @@
   {
    "key": "reverse_leakage_uA",
    "reason": "The data sheet does not mention reverse current."
-  },
-  {
-   "key": "rds_on_vs_temperature",
-   "reason": "The sheet has typical values at 25 C and maxima to 105 C only."
   },
   {
    "key": "spice_model",

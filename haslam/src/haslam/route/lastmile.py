@@ -398,7 +398,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     left by a rip-up here or by an earlier stage) is taken out, not joined. Returns {joined, failed,
     ripped: [uuid], ripped_soft: [uuid], pruned: [uuid] (stranded copper taken out), rerouted: [net],
     added: [uuid], nets: {net: status}, undone, reached: [net] (the nets that had a turn, as `nets`
-    names them; see round_robin)}."""
+    names them; see round_robin), open: {net: connections still missing}}."""
     import time
     cap = max_joins if max_joins is not None else float("inf")
 
@@ -547,6 +547,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     rep["rerouted"] = sorted(n for n in set(ripped_ids.values())
                              if len([p for p in parts(sp, fp, n) if _relevant(p)]) < 2)
     rep["pruned"] = sorted(pruned_ids)
+    rep["open"] = {given.get(n) or n: v for n in open_now if (v := _open_count(sp, fp, n))}
     rep["added"] = _write(sp, board, out, remove=rep["ripped"] + rep["pruned"])
     # which join laid each new item: a caller may take out the joins KiCad's DRC faults
     rep["join_of"] = {it.uuid: it.owner[1] for it in sp.routed if _own(it)}

@@ -2138,6 +2138,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - fin λ: [research/physics/domain-models](research/physics/domain-models.md) (partial, 2026-10)
 - --final: [research/routing/haslam-closing-open-connections#what-worked](research/routing/haslam-closing-open-connections.md#what-worked) (worked, 2026-11)
 - final_fidelity: [physics/exact-physics-in-haslam#3-using-it](topics/physics/exact-physics-in-haslam.md#3-using-it)
+- final_link_repair: [STATE#switches-loop](STATE.md#switches-loop)
 - final_power_copper: [STATE#switches-loop](STATE.md#switches-loop)
 - Finding: [architecture/system-design#loop-i-review-an-existing-board](topics/architecture/system-design.md#loop-i-review-an-existing-board)
 - Finding schema: [verification/critic-stack#critic-stack-rules](topics/verification/critic-stack.md#critic-stack-rules)
@@ -3515,6 +3516,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - linear charger: [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
 - linear regulator: [research/physics/converter-parts-library#linear-regulators](research/physics/converter-parts-library.md#linear-regulators); [rules/power/ldo](topics/rules/power/ldo.md)
 - linear regulator list: [data/parts-index](topics/data/parts-index.md)
+- link_repair: [STATE#switches-loop](STATE.md#switches-loop); [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages); [code route/link_repair.py](../haslam/src/haslam/route/link_repair.py) Post-route repair of the module links whose copper fell furthest short of their placement
 - list_changed: [kicad/mcp-server-lessons#tool-gating](topics/kicad/mcp-server-lessons.md#tool-gating)
 - lithium cell: [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
 - live vs file DRC: [kicad/drc-report-and-repair-loop](topics/kicad/drc-report-and-repair-loop.md)
@@ -4897,7 +4899,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - pour_w: [research/joint/pour-models#pour-damage-maps-in-jc-t4](research/joint/pour-models.md#pour-damage-maps-in-jc-t4) (did not work, 2026-10)
 - pours: [STATE#switches-taut](STATE.md#switches-taut); [physics/rule-genealogy-routing-style-dfm#pours-planes-and-reliefs](topics/physics/rule-genealogy-routing-style-dfm.md#pours-planes-and-reliefs)
 - power: [code elastic/power.py](../haslam/src/haslam/elastic/power.py) Cheap power estimates for placement and routing
-- power copper: [routing/routing-stages#3-why-this-order-step-by-step](topics/routing/routing-stages.md#3-why-this-order-step-by-step)
+- power copper: [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages)
 - power diagram: [ideas/original/layer-collapse](ideas/original/layer-collapse.md)
 - power inductor list: [data/parts-index](topics/data/parts-index.md)
 - power integrity: [verification/checklist-full-power-ground-hs-rf-emc#checklist-items](topics/verification/checklist-full-power-ground-hs-rf-emc.md#checklist-items)

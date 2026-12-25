@@ -239,11 +239,10 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "min": 110.0,
-   "cond": "lower bound: |Z| still rises at the last point of the served data, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve, last point",
-   "method": "vendor-data"
+   "min": 100.0,
+   "cond": "no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM2HPNR47MG0L, column Self-resonant frequency (MHz min.)"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 0.4758,
@@ -1139,7 +1138,7 @@
      439.1
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1297,6 +1296,10 @@
      0.52759
     ],
     [
+     34.6388,
+     0.52855
+    ],
+    [
      35.8732,
      0.52849
     ],
@@ -1321,15 +1324,31 @@
      0.43888
     ],
     [
+     86.0883,
+     0.40112
+    ],
+    [
      92.3332,
      0.3479
+    ],
+    [
+     99.0311,
+     0.27602
+    ],
+    [
+     102.56,
+     0.23237
+    ],
+    [
+     106.215,
+     0.1837
     ],
     [
      110.0,
      0.1312
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1343,72 +1362,204 @@
      25.67
     ],
     [
+     103.564,
+     26.1
+    ],
+    [
+     111.076,
+     25.0
+    ],
+    [
      115.034,
      25.74
+    ],
+    [
+     123.379,
+     24.18
     ],
     [
      127.776,
      27.25
     ],
     [
+     132.329,
+     24.94
+    ],
+    [
+     137.045,
+     25.12
+    ],
+    [
+     141.929,
+     27.11
+    ],
+    [
      146.986,
      26.9
+    ],
+    [
+     152.224,
+     28.14
+    ],
+    [
+     157.649,
+     27.57
+    ],
+    [
+     163.267,
+     29.27
     ],
     [
      169.085,
      28.48
     ],
     [
+     175.11,
+     27.99
+    ],
+    [
+     181.35,
+     29.07
+    ],
+    [
      187.813,
      27.12
+    ],
+    [
+     194.506,
+     27.51
+    ],
+    [
+     201.437,
+     29.48
     ],
     [
      216.049,
      30.03
     ],
     [
+     239.979,
+     32.85
+    ],
+    [
      248.531,
      30.32
+    ],
+    [
+     257.388,
+     33.17
+    ],
+    [
+     266.56,
+     34.27
     ],
     [
      276.059,
      33.18
     ],
     [
+     296.085,
+     37.89
+    ],
+    [
+     306.636,
+     35.81
+    ],
+    [
      317.563,
      36.83
+    ],
+    [
+     328.879,
+     34.94
+    ],
+    [
+     340.599,
+     35.54
     ],
     [
      365.307,
      40.64
     ],
     [
+     378.325,
+     39.88
+    ],
+    [
+     391.806,
+     41.06
+    ],
+    [
      405.769,
      39.07
+    ],
+    [
+     435.204,
+     42.62
     ],
     [
      466.774,
      43.56
     ],
     [
+     518.474,
+     46.72
+    ],
+    [
      536.95,
      50.32
+    ],
+    [
+     556.085,
+     49.01
+    ],
+    [
+     596.424,
+     50.74
     ],
     [
      617.678,
      55.04
     ],
     [
+     639.689,
+     57.39
+    ],
+    [
+     662.485,
+     57.4
+    ],
+    [
      686.093,
      60.42
+    ],
+    [
+     710.542,
+     62.1
+    ],
+    [
+     735.863,
+     60.84
     ],
     [
      789.243,
      63.9
     ],
     [
+     817.368,
+     69.74
+    ],
+    [
+     846.496,
+     70.5
+    ],
+    [
      907.901,
      76.44
+    ],
+    [
+     940.255,
+     75.54
     ],
     [
      1008.46,
@@ -1423,8 +1574,16 @@
      99.06
     ],
     [
+     1431.3,
+     110.9
+    ],
+    [
      1482.3,
      108.8
+    ],
+    [
+     1535.12,
+     114.1
     ],
     [
      1705.16,
@@ -1459,6 +1618,10 @@
      258.6
     ],
     [
+     4388.86,
+     273.5
+    ],
+    [
      4707.24,
      287.5
     ],
@@ -1491,20 +1654,40 @@
      916.7
     ],
     [
+     12547.6,
+     1058.0
+    ],
+    [
      13457.8,
      1248.0
+    ],
+    [
+     14434.1,
+     1511.0
     ],
     [
      15481.1,
      1874.0
     ],
     [
+     16032.8,
+     2088.0
+    ],
+    [
      17195.8,
      2676.0
     ],
     [
+     18443.3,
+     3525.0
+    ],
+    [
      19781.1,
      4658.0
+    ],
+    [
+     21216.1,
+     6149.0
     ],
     [
      22755.1,
@@ -1519,7 +1702,7 @@
      17580.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1564,15 +1747,6 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 45.3 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 51.96 (real part of the netlist impedance at 500 kHz)."
-  },
-  {
-   "kind": "model",
-   "keys": [
-    "srf_MHz",
-    "srf_model_MHz"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives min 110 (lower bound: |Z| still rises at the last point of the served data, no DC bias; |Z| curve, last point), the maker's model typ 95.5 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

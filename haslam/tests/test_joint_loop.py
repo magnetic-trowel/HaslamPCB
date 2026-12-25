@@ -600,6 +600,37 @@ def test_the_last_diagnosis_gets_its_need_not_the_whole_room_after_a_loop_begun_
     assert given == [pytest.approx(max(30.0, blocked.need_s(size_of(spent_keep)["pads"], 1)), abs=1.0)]
 
 
+class LinkStages(PowerStages):
+    def link_repair_need(self):
+        return 55.0
+
+    def link_repair(self, lay, it, time_s):
+        self.calls.append(("link_repair", it, time_s))
+        if self.outcome == "none":
+            return None
+        new = copy.deepcopy(lay)
+        new.tag = "links"
+        if self.outcome == "worse":
+            new.broken = set(lay.broken) | {"R3"}
+        return new
+
+
+def test_link_repair_runs_after_the_power_copper_in_its_own_budget_and_is_judged_no_worse():
+    st = LinkStages(broken=())
+    rep = _run(st, max_iters=0)
+    assert [c[0] for c in st.calls[-2:]] == ["power_copper", "link_repair"]
+    assert st.calls[-1][2] == 55.0                    # its own need, not what the loop left
+    last = rep["iterations"][-1]
+    assert last["finish"] == "link repair" and last["accepted"] and st.final.tag == "links"
+    for outcome in ("worse", "none"):
+        st2 = LinkStages(outcome=outcome, broken=())
+        rep2 = _run(st2, max_iters=0)
+        assert not rep2["iterations"][-1]["accepted"] and st2.final.tag == "placed"
+    st3 = LinkStages(broken=())
+    _run(st3, max_iters=0, final_link_repair=False)
+    assert not [c for c in st3.calls if c[0] == "link_repair"]
+
+
 def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):
     from haslam.joint.stages import carry_pc_zones
     src = tmp_path / "src.kicad_pcb"
