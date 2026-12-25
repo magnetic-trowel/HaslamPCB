@@ -49,6 +49,8 @@ from haslam.board import transform
 from .problem import cut_out_polys, edge_exempt, geom_to_lib, is_drilled, keepout_sides
 
 AREA_EPS = 1e-6
+KICAD_DRC_EPS = 0.0005   # mm a gap may fall short of its rule before KiCad reports it: its DRC epsilon, whatever the
+#                          board's max_error (measured on KiCad 10.0.7: tools/research/place/kicad_drc_tolerance.py)
 EDGE_TOL = 0.05    # mm the copper-to-edge check forgives (outline arcs are polygonized)
 EDGE_STEP = 0.05   # mm a part's edge clearance grows each time KiCad reports it against the edge
 SILK_AREA = 1e-5   # mm^2 of overlap that makes a silk conflict (touching is not one; KiCad
@@ -194,11 +196,11 @@ class ExactModel:
     def __init__(self, P, st):
         from .legalize import _copper_sides, pad_faces
         self.P, self.st = P, st
-        # KiCad's 5 um courtyard deflation, plus the level_c profile's take-in (Problem.cy_shrink)
-        self.deflate = P.max_error + float(getattr(P, "cy_shrink", 0.0) or 0.0)
+        # KiCad's fixed 5 um courtyard deflation (not the board's max_error), plus the level_c profile's take-in
+        # (Problem.cy_shrink)
+        self.deflate = transform.KICAD_COURTYARD_DEFLATE + float(getattr(P, "cy_shrink", 0.0) or 0.0)
         self.clr_of = {}
-        # KiCad approximates arcs to max_error: a gap equal to the rule is legal
-        self.tol = max(1e-4, float(getattr(P, "max_error", 0.005) or 0.005))
+        self.tol = KICAD_DRC_EPS
         fbs = (getattr(P, "feedback", None) or {}).get("sep", {})
         rules = getattr(P.board, "rules", None)
         holes = [float(getattr(rules, k, 0.0) or 0.0) for k in ("hole_clearance", "hole_to_hole")] if rules else []

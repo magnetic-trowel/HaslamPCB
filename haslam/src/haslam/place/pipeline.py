@@ -352,13 +352,12 @@ def courtyard_margin_overlaps(P, st, min_area=1e-4, max_pairs=40):
     are the margins the take-in let neighbours share."""
     from shapely.strtree import STRtree
     from haslam.board import transform
-    defl = float(getattr(P, "max_error", 0.0) or 0.0)
     by_layer = {}
     for p in P.parts:
         x, y, rot, side = st.pose(p.i)
         own_l, opp_l = transform.courtyard_layers(p.fp, side)
         for which, layer in (("own", own_l), ("opposite", opp_l)):
-            for g in transform.courtyard(p.fp, x, y, rot, side, which=which, deflate=defl) or ():
+            for g in transform.courtyard(p.fp, x, y, rot, side, which=which, deflate=transform.KICAD_COURTYARD_DEFLATE) or ():
                 if g is not None and not g.is_empty:
                     by_layer.setdefault(layer, []).append((p.i, g))
     out = []
