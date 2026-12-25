@@ -410,8 +410,8 @@ Before task spec 10, prepare drew random uuids for objects that a board file sto
 The module physics (Σu) never asks whether the rails meet the board's current, drop and heat needs, so an arm can look
 better while a rail gets worse. `$K rephysics submit NAME --rails --harness H --haslam K` measures an experiment's stored
 runs, rebuilt as the scorer built them, with haslam's full board evaluation (`haslam.excite.evaluate`, then
-`haslam.intent status`) and judges the rails. Nothing runs by default, because it is not cheap: a median board took 3 min
-and 2 GB, the largest 22 h and 89 GB per layout. `rails_board.py` measures and judges; the evaluator id hashes it,
+`haslam.intent status`) and judges the rails. Nothing runs by default, because it is not cheap: before the
+window solves became leaner (#266) a median board took 3 min and 2 GB, the largest 22 h and 89 GB per layout. `rails_board.py` measures and judges; the evaluator id hashes it,
 `haslam/src` and the KiCad version. Each evaluation is `evals/<id>.json` (`rails`), the raw one `<id>.eval.json.gz`.
 
 - **Limit checks** at the typical point (u = value / limit > 1 fails): every rail -> load drop, the hottest track's rise,
@@ -424,9 +424,9 @@ and 2 GB, the largest 22 h and 89 GB per layout. `rails_board.py` measures and j
   checks are compared by their number. Pairs without a DC solve are left out and named.
 - **`results.csv`** has the per-run values (`rail_W`, `rail_drop_sum_V`, `rail_fail`, `rail_open`, ...; `rails_report.COLUMNS`).
   They are one board's: do not compare arms' sums of them without the pairing above.
-- **Reproducible.** The evaluator runs without haslam's environment settings and with `HASLAM_CELL_WINDOW_GB=0`. By default
-  a cell window plans its pitch for the memory free at that moment, so one layout gave values up to 11 % apart in loop
-  inductance on a quiet and a busy host. `submit` declares the board's median measured memory.
+- **Reproducible.** The evaluator runs without haslam's environment settings and with `HASLAM_CELL_WINDOW_GB=0`: a memory
+  limit set on the job would otherwise coarsen the cell windows, and the values with them. `submit` declares the board's
+  median measured memory.
 
 ## Manufacturability columns
 
