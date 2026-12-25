@@ -36,12 +36,14 @@ haslamsynth parts search 'buck-boost' --min-pitch 0.65 # JLC parts; also `datash
 haslamsynth jlc --search TPS63900 'buck boost' --match 'nA' --min-stock 100 [--basic]   # JLC/LCSC candidates
 haslamsynth jlc ../designs/<slug>/design.py           # LCSC numbers for generic passives, stock + basic/extended
                                                       # for every carded LCSC code -> designs/<slug>/jlc.json (dated); exit 1 when JLC gave no answer
-haslamsynth ds TPS3700 --section 'Absolute Maximum'   # datasheet: vendor URL or LCSC's copy, cached, a section
+haslamsynth ds TPS3700 --section 'Absolute Maximum'   # datasheet: the maker's PDF, else LCSC's copy; cached; a section
 haslamsynth ds U3 --design ../designs/<slug>/design.py --grep 'IDD'   # by reference: the card's datasheet first
 haslamsynth check-board ../designs/<slug>/design.py BOARD.kicad_pcb  # calcs with board= on the routed board
 pytest tests                                        # KiCad tests skip without kicad-cli
 ```
 
+`ds` skips a copy that is mostly Chinese or names neither the part nor its series while another source is left (never the card's own URL), and says `CHECK:` when it has to
+use one.
 `ds` keeps PDFs and their `pdftotext -layout` text in `$HASLAMSYNTH_DS_CACHE` (default `~/.cache/haslamsynth/ds`);
 `--section` prints a numbered heading's body up to the next heading of its level (contents lines skipped), `--grep`
 the matching lines with page numbers (`datasheet`, under Parts, saves into the design and renders pages instead).

@@ -174,6 +174,32 @@ def fetch_pdf(cands, client=None, log=print, refresh=False):
     return None, None, None
 
 
+def doubts(text, mpn=""):
+    """[(why a fetched PDF's text may not be the English datasheet of `mpn`, whether another copy may be better)]: a
+    parts shop's copy is sometimes the maker's Chinese edition (its equations and section titles then do not survive
+    text extraction) or another document altogether (an ISO certificate). A document that names only the series ("SWPA"
+    for an SWPA8040, "0603WAF" for a resistor's value code) is normally the right one: said, but no reason to move on.
+    Empty text says nothing: a scanned drawing has none.
+
+    The name check looks for the MPN's shortest start that ends in digits, anywhere in the text. It catches a document
+    about something else. It does not catch a sibling's datasheet where that start is shared (any SN74 part's passes
+    for an SN74LVC1G08), nor one that names the part only in passing (a selection guide); a
+    short series start ("LM") can also begin an unrelated word."""
+    out = []
+    if not text.strip():
+        return out
+    cjk, words = len(re.findall(r"[\u4e00-\u9fff]", text)), len(re.findall(r"[A-Za-z]{2,}", text))
+    if cjk > words:
+        out.append((f"mostly Chinese text ({cjk} Chinese characters, {words} Latin words)", True))
+    base = (_numeric_prefixes(re.sub(r"#.*", "", mpn.upper())) or [""])[0]
+    if base and re.sub(r"[^A-Z0-9]", "", base) not in re.sub(r"[^A-Z0-9]", "", text.upper()):
+        series = re.sub(r"[^A-Z0-9]*\d+$", "", base)         # the start before the part's own number
+        named = bool(re.search(rf"(?<![A-Z0-9]){re.escape(series)}", text.upper()))
+        out.append((f"the text names the series {series} but never {base}", False) if named else
+                   (f"the text never names {base}", True))
+    return out
+
+
 POPPLER_TIMEOUT = 120  # s per poppler call: a hostile or broken PDF must not hang the command
 
 
@@ -327,6 +353,8 @@ def run(query, design=None, out=None, pages=None, url=None, pdf=None, refresh=Fa
     text = txt_path.read_text(errors="replace") if txt_path.exists() else ""
     if text:        # the agent is told to read this file: say on its first line whose words follow (pages unchanged)
         txt_path.write_text(f"{FILE_NOTE}\n{text}")
+    for why, _ in doubts(text, info.get("mpn") or ""):
+        log(f"  CHECK: {why}; it may not be the datasheet you want (--url URL gives another copy)")
     secs = section_pages(text) if text else {}
     npages = text.count("\f") or None
     meta = dict(query=query, mpn=info.get("mpn"), lcsc=info.get("lcsc"), maker=info.get("maker"),
