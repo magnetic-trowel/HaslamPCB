@@ -6,7 +6,7 @@ Scope: why Freerouting reports a pour board fully routed while KiCad finds open 
 Keys: pour truth, plane_as_obstacle, fill fragmentation, zone min width, thermal spokes, PlaneFillConnectivity, R5, R6, E14.
 
 **Status:** root cause measured; `plane_as_obstacle` did not work (A/B stopped early, `r6-plane-obstacle`).
-**First published:** 2026-11-09, branch `fr-pours`. **Commit measured:** fork 06d2686 stored runs (`fr-baseline`); tools in `tools/research/routing/fr_pour_truth/`.
+**First published:** 2026-11-09, tag `archive/fr-pours`. **Commit measured:** fork 06d2686 stored runs (`fr-baseline`); tools in `tools/research/routing/fr_pour_truth/`.
 
 **Branch:** `fr-pours`, first commit [1461e42](https://github.com/magnetic-trowel/HaslamPCB/commit/1461e42514218558b02ae54ead05c7319ef6d4da) (2026-11-09), last [6ec594f](https://github.com/magnetic-trowel/HaslamPCB/commit/6ec594f6d785bba021b3a2f61171828b767cccda) (2026-11-09). The code, plans and scripts named here are at [6ec594f](https://github.com/magnetic-trowel/HaslamPCB/tree/6ec594f6d785bba021b3a2f61171828b767cccda), not on main.
 

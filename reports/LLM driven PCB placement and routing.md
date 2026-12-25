@@ -3,7 +3,14 @@
 Scope: executive map of LLM-driven KiCad placement and routing (status 2026-10-21); conclusions only, each linking to its evidence. Not here: physics-first layout -> [Physics-first report](Physics-first%20PCB%20layout.md); full map -> [docs/INDEX.md](../docs/INDEX.md).
 Keys: intent compiler, Option A, pcb-intent, relations vs coordinates, PCBWorld D3, OmniRouting, Cypress, top-10 ideas, patents, KiCad 10 vs 11
 
-Status at HEAD (2026-12-03): built since this report: the `haslam` package (physics-aware placer, Freerouting bridge with repair and last mile, joint loop, intent files; no LLM inside, no `pcb-intent` → DRC compiler, no MCP server, no PNS) and its measured results → [research map](../docs/research/README.md); per-idea state → [original ideas](../docs/ideas/original/README.md#status-at-head-2026-12-03); engines in use → [recommended-stack](../docs/topics/solvers/recommended-stack.md#integrated-at-head-2026-12-03).
+Status (2026-12-25): dated report of 2026-10-21, text kept as written. Current conclusions: [research map](../docs/research/README.md), [state of the code](../docs/STATE.md), [original ideas by id](../docs/ideas/original/README.md#status-at-head-2026-12-25), [what is not built](../docs/research/unbuilt-2612.md), engines in use: [recommended-stack](../docs/topics/solvers/recommended-stack.md#integrated-at-head-2026-12-03).
+
+What no longer holds, or has been answered since:
+- Conclusion 5 (Option A as the spine) was built in another form: circuit as code and intent files feed a physics-aware placer and a Freerouting bridge (`haslam`). There is no `pcb-intent` → DRC compiler, MCP server or PNS stage, and no LLM inside the engines.
+- Conclusion 6 and "Missing": an open placer with physics terms, hot-loop cells placed as macros, and return-path and hot-loop checks now exist in `haslam`; decap assignment by mounting inductance and homotopy menus do not.
+- Conclusion 7, routing target met: the bridge is clean on every D3-A and D3-B board (1.00 / 1.00 at 5 seeds) under our scorer and PCBWorld's ([pcbworld-d3-2611](../docs/research/routing/pcbworld-d3-2611.md)). The Cypress-protocol target was not run.
+- Ideas to try first: P6 (slot assignment) showed no gain in its closest tests ([pair-swaps-margin-2611](../docs/research/placement/pair-swaps-margin-2611.md)); P4 (sides) is undecided; the others were not tried under their own test.
+- Priority domains, power: AN-139's 187 nH against 13 nH anchors only the trend with plane distance, not the values ([anchors-2611](../docs/research/physics/anchors-2611.md)).
 
 Evidence caveat: many numbers are vendor-reported [V] or single-study; cross-paper scores are rarely comparable (router versions, @k, seeds, harnesses differ: [pcb-llm-benchmarks](../docs/topics/llm/pcb-llm-benchmarks.md)). Tags: [P] primary, [S] secondary, [V] vendor, [I] inference. Every architecture and original idea below is untested [I].
 

@@ -90,7 +90,7 @@ Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] u
 - **Hartley:** problems track rise time, not clock frequency.
 - **Stub limits:**
   - Ott: L[in] ≤ t_r[ns] ([Rules of thumb](https://hott.shielddigitaldesign.com/techtips/rulesofthumb.html) [P]).
-  - Bogatin, via Telian: the ¼-wave stub length is 3/Gbps inches; with a 10× margin, keep stubs **<0.3/Gbps** ([Telian SIJ](https://www.signalintegrityjournal.com/articles/2962-fixing-the-problem-of-stubs) [P; VERIFIED]).
+  - Bogatin, via Telian: the ¼-wave stub length is 3/Gbps inches; with a 10× margin (about 8× at ε_eff 6.2), keep stubs **<0.3/Gbps** ([Telian SIJ](https://www.signalintegrityjournal.com/articles/2962-fixing-the-problem-of-stubs) [P; VERIFIED]).
     - A 12" channel at 12 Gb/s with a 0.250" stub passes <2% at 6 GHz; with a 0.025" stub there is no visible effect.
     - At 30 Gb/s the limit is about 10 mil. A non-backdrilled via stub is 11 mil (4 + 3 + 4). Count the middle pad ring even on backdrilled vias. "50 mils is too long for even an 8 Gbps stub."
   - Quarter-wave frequency of a via stub: f = c/(4·L·√ε_eff) ≈ 1.19/L[in] GHz with ε_eff ≈ 6.2. The barrel's capacitance to the antipads and the in-plane Dk raise ε_eff above the laminate's: Simonovich's measured and simulated differential vias give 6.14 and 6.4 (0.27 in stubs resonate at 4.3–4.4 GHz) [S, read by the December 2026 audit]. The common 1.5/L assumes ε ≈ 4 and reads about 25 % high.
@@ -117,7 +117,7 @@ Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] u
   - Cross-check [I]: with w ≈ 2h, a 2W gap means D = 6h, and K ≈ 2.7%. The three rules agree, so encode Johnson's closed form.
 - **Johnson, broadside pairs:** in a 20.5 mil cavity, moving traces from 6 to 4 mil above the plane (7→5 mil wide) cut crosstalk from 220 to 143 mV at 13 mil pitch and from 38 to 25 mV at 19 mil pitch, about 35% less [P].
 - **Guard traces** (CORRECTED; see [myths-and-contested.md](myths-and-contested.md)): stripline only, end-shorted and length-matched; never in microstrip.
-- **Ground fill** on multilayer boards does nothing and modulates Z0 ([Johnson](https://www.sigcon.com/Pubs/edn/GroundFill.htm) [P]).
+- **Ground fill** on multilayer boards with planes does nothing and modulates Z0; on a two-layer board without a plane it helps ([Johnson](https://www.sigcon.com/Pubs/edn/GroundFill.htm) [P]). Without a plane the stitched fill is the return path, and haslam pours and stitches it (`haslam.route.ref_planes`).
 - **I/O coupling:** fast nets near I/O nets drive cable common mode (LearnEMC; this is also a HyperLynx rule).
 - **Adjacent signal layers:**
   - TI: route them "at a 90° offset" ([SPRAAR7J p.14](https://www.ti.com/lit/pdf/spraar7) [P; VR FOUND]); HD3SS3220 says the same.

@@ -8,7 +8,54 @@ Where an idea quotes a number, the topic doc it links to is authoritative. Find 
 
 - Novelty: **new** (not in the corpus), **combo** (known parts, new combination), **sharp** (an existing idea made buildable or given a number).
 - Effort: S (days), M (weeks), L (months).
-- Evidence: everything is untested [I] unless a number is tagged [C] (computed by us) or [P]; tags per [CONVENTIONS](../../CONVENTIONS.md#evidence-tags-and-links).
+- Evidence: everything is untested [I] unless a number is tagged [C] (computed by us) or [P], or the id is in the [status table](#status-at-head-2026-12-25); tags per [CONVENTIONS](../../CONVENTIONS.md#evidence-tags-and-links).
+
+## Status at HEAD (2026-12-25)
+
+Every id was compared with the source at `ff8ae7808`. The ids below have code or a computed prototype, alone or as part of something else; **every other id is untested: nothing in `haslam/`, `bench/` or `tools/`.** No stored run of an entry's own proposed test was found. The code was mostly written without naming ids, so "related" means same mechanism, not the idea as specified. Modules are under `haslam/src/haslam/`; `T/` = `tools/research/physics/`.
+
+| Ids | State | Code / page |
+|---|---|---|
+| OP21, OP22, PW25, SIM16, SIM21, XD109, SIM27 (RG13 partly: mounting loop, no spreading term) | built: loop L by image-plane filaments (vias from `barrel.py`), used by placer and critical copper; nested fine window with a two-grid correction in the evaluator | `physics/{kernels,fastloop,barrel}.py`, `excite/hotloop.py` |
+| SIM15 | superseded by the row above | — |
+| PC17, JPR26 | built: loops scored as routed, not from pins | `route/critical_physics.py`, `critical_recheck.py` |
+| XD12, LA9 | built: a commutation cell is one placement macro | `place/clusters.py`, `stage/cells.py` (opt-in) |
+| OP23, TM2, XD114; TM1 partly | built: thermal kernel with images at adiabatic edges and fin length | `physics/place_terms.py`, `structures.py` (`ThermalField`) |
+| FE21, PC15, PC21, PW43 | partly: coupling as a mV budget, M·dI/dt + C·dV/dt | `physics/place_terms.py` (`CouplingComp`), [place-terms](../../topics/physics/place-terms.md) |
+| RG22, RG23, DR47 | partly: ESD surge path in nH, crystal load in ppm | `physics/place_terms.py` |
+| DR12, JPR29 | built: budgets in closed form; soft barrier on spend/budget | `physics/place_terms.py`, `priors.py` |
+| VP6, RG14 | built, default on: rail copper needed for the drop budget from where loads sit; planned width from drop and IPC-2221 heating | `physics/distribution.py`, `feeds.py`, `route/constraints.py` (`width_drop`) |
+| RG5, RG53 | built for one use: rails grow away from a signal by the crosstalk gap from D/h | `route/power_copper.py` (`victim_gap`) |
+| PC6, PC10, FE1, FE5, FE8 | partly: finds void crossings and layer changes without a return via, adds vias; no price per path | `physics/return_path.py`, `route/return_vias.py` (default) |
+| LS8, LS9, FE27, RG21, DR29 | partly: plane choice per board; stitching pitch from f_p = 0.5/t_r | `route/ref_planes.py` (default) |
+| RG29, TM39, PC28 | built: tombstone judged by time constants; lands balanced only when named | `route/tombstone.py`, `pad_balance.py`, [tombstone-land-balance](../../research/routing/tombstone-land-balance.md) |
+| RG28, TM42, OP9 | partly: thermal relief handled when power copper is laid | `route/power_copper.py` |
+| TM48, OP34 | partly: shortest path in its homotopy class with arcs; length only, no stress or physics term | `route/taut.py` (default), [haslam-taut-arcs](../../research/routing/haslam-taut-arcs.md) |
+| OP31 | built, called by nothing: A* with physics prices | `em/{pnr,route}.py` |
+| JPR1, JPR2, JPR11, JPR14, JPR15, JPR18, JPR33 | partly, opt-in: band tension and pressure, trust radius shrunk on plan churn, outline that may shrink | `elastic/{relax,loop,plan,outline}.py`; elastic clean 44–47 of 129 runs against staged 122 (experiment `stage-vs-elastic`) |
+| JPR19 | built: windows of up to 6 movable parts; **did not work** as built | `joint/`, [dead-ends-2611 § 13](../../research/dead-ends-2611.md) |
+| JPR46 | protocol used as the benchmark's control (restart portfolio) | `route/portfolio.py` |
+| JPR31, OP38, XD31, SIM24, PW30 | partly: Pareto front of stage layouts; adjoint price of added copper for loss, loop L, switch-node C | `stage/{front,adjoint,terms}.py` (opt-in), `em/{fields,cprice}.py` |
+| SIM33, XD28, LA22, RG17, PC22, PW13, OP1 | built: passive reduced model, static capacitance, well-type pad contacts, one sheet mesh for DC and heat; decap reach not included | `em/{reduce,static,strips,thermal}.py` |
+| SY1, XD35, DR4, LA16 | built: victims as reciprocity observers | `excite/{observe,receivers}.py` |
+| PC19, XD21, DR25, XD55, PC25 | built or partly: drop per load, ripple harmonics on copper, heat per part | `excite/{dc,ripple,heat}.py` |
+| RG50, TM16, TM19, PW49 | built: copper loss and temperature solved to a fixed point | `excite/heat.py` |
+| PC18, PW40, FE26 | partly, report only: rail impedance screen and cavity modes | `excite/pdn.py`, [pdn-screener](../../research/physics/pdn-screener.md) |
+| IN1, SIM1 | partly: values carry source and interval; no propagation, no value of information | `excite/{beliefs,quantity}.py` |
+| LA27, PW52, PC41, DR34 | partly: priced what-ifs, prediction stored against outcome | `intent/{advise,session}.py` |
+| LA40 | partly: assumed values asked back as questions | `circuit/resolve.py` |
+| LS5, LS7, FE15 | partly: edge-rate thresholds t_r/6 and t_r/2; no Z0 target | `circuit/edges.py` |
+| DR10 | partly: ideal against routed in ngspice; no pipeline stage calls it | `sim/` |
+| PC42 | built: the human layout is scored by the same evaluators; width against the human's | `bench/`, `route/width_human.py` |
+| SIM46 | prototype [C]; the package has one raster core (`em/`) beside the fast filament kernels | `T/pc2_core_skeleton.py` |
+| PC29, PC30, PC31 | prototype [C]: 31/31 planted faults found, 0/7 benign twins flagged | `T/pc_refplane.py`, [critics](../../research/physics/physics-critics-and-passports.md) |
+| CD1 | prototype [C] | `T/{cd_conductor_passport,suite_passports}.py` |
+| CT1, SY7, XD2 | prototype [C]: cut and edit prices | `T/{ct_cut_topology,rt_cut_law,vp_edit_pricing}.py` |
+| VP1, VP2, VP3, OP2, OP3 | prototype [C]: floors and optimized pours | `T/{vp_floors,val_floor_census,op_topopt_pour}.py` |
+| DR3, TH1, TH2, TH3 | prototype [C]: noise adjoint, damping ledger and snubber tuning | `T/{dr_noise_adjoint,th_damping_ledger,rt_damping}.py` |
+| PW2, LA4, DR28, IN27, LS30 | predictions computed; no coupon or board made | `T/rt_impedance_match.py`, `T/val_*.py` |
+
+Named gaps, checked: no rank-1 update machinery (CD2, CD3, XD51), no guaranteed intervals (VP7, VP8), no value-of-information engine (IN8, IN9), no common-source inductance (PW45), no creepage or Paschen term. Ranked by benefit: [unbuilt research](../../research/unbuilt-2612.md).
 
 ## Theme files
 

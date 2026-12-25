@@ -32,7 +32,7 @@ Pad positions always come from pcbnew, never from our own rotation maths ([trans
 | P6 | Own analytical global placer (weighted-average WL, pairwise overlap, outline SDF, orientation relaxation) | torch / jax | 8–12 d | Cypress ablation: crossings 0.31 → 0.27 with orientation [P] | Gate: P3 can't finish > 300-part boards in 15 min |
 | P7 | Weight tuning (MOTPE) on a 40-board train set, evaluated on val | Optuna (MIT) | 3–4 d | Cypress was tuned this way [P] | Held-out gain < 2 points of probe completion |
 
-Status at HEAD (2026-12-03):
+Status at HEAD (2026-12-25):
 
 | ID | State | Where |
 |---|---|---|
