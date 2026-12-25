@@ -174,6 +174,7 @@ def test_a_gate_drivers_bridge_has_its_fets_edge_and_its_driver_no_cell():
     assert len(cells) == 1
     c = next(iter(cells.values()))
     assert c['integrated_switches'] is False and c['excite']['t_sw_ns'] == 15.0
+    assert not [s for s in b['structures'] if s['id'] == 'heat:U1']         # its FETs carry the current
 
 
 def test_a_small_class_d_amplifier_drives_a_speaker_not_5_a():
