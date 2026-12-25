@@ -151,23 +151,23 @@ tj_max_C|4|-40//150|1|absolute maximum""",
  gaps=dict(load_capacitance_uF=STABLE+f'stable_current_vs_load_* ({first}{low}).'),figures=figures)
 
 
-def curves_li(page_t,at_t,gate,phase,z,frame,fz,stab,title,g,h):
+def curves_li(page_t,at_t,gate,phase,z,frame,fz,stab,title,g,h,at_z):
     o = lambda ends:dict(tol=.012,ends={ends[0]:ends[1]})
     x = ('log!',100,1e7)
-    return [fig(VT,6,0,*at_t,'cathode at Vref; x = junction temperature','Figure 1',sy=1e-3 if at_t[1]>9 else 1),
+    return [fig(VT,6,0,*at_t,'cathode at Vref, 1 mA; x = free-air temperature','Figure 1',sy=1e-3 if at_t[1]>9 else 1),
             fig(GAIN,7,0,*gate,'typical, 10 mA, 25 C',g,o(((7,*frame),(x,('linear!',0,75))))),
             fig(PHASE,7,0,*phase,'typical, 10 mA, 25 C; the right-hand scale',g,o(((7,*frame),(x,('linear!',0,200))))),
-            fig(Z,7,2,*z,'typical, 10 mA, 25 C',h,o(((7,*fz),(('log!',1e3,2e6),('log!',.1,100))))),
+            fig(Z,7,2,*z,f'typical, {at_z}, 25 C',h,o(((7,*fz),(('log!',1e3,2e6),('log!',.1,100))))),
             *[stable(n,8,0,[at],f'typical limit, 25 C, 150 ohm to the supply, cathode at {w}',f'{title}, curve {c}',dict(tol=.012)) for n,w,c,at in stab]]
 
 
 F['ti/tl431li'] = dict(LI('TL431LI','2.495','Figure 12','',curves_li(6,(39.74,2.4974),(2.505e5,25.8),(1.344e5,72.35),(9.598e4,.9366),(177,177),(188,383),
-      [('vka_vref','Vref','A',(.1124,7.475)),('vka5V','5 V','B',(.1,4.102)),('vka10V','10 V','C',(.1,2.001))],'Figure 12','Figure 6','Figure 8')),
+      [('vka_vref','Vref','A',(.1124,7.475)),('vka5V','5 V','B',(.1,4.102)),('vka10V','10 V','C',(.1,2.001))],'Figure 12','Figure 6','Figure 8','10 mA')),
  family='Texas Instruments TL431LI, adjustable shunt reference',
  parts={m:li('TL431LI',{'C':'2.5/11','I':'6/17','Q':'10/27'},{'A':('2470/2495/2520',1,5),'B':('2483/2495/2507',.5,5)},'//1|1')(m) for m in
         'TL431LIACDBZR TL431LIAIDBZR TL431LIAQDBZR TL431LIBCDBZR TL431LIBIDBZR TL431LIBQDBZR TL432LIACDBZR TL432LIAIDBZR TL432LIAQDBZR TL432LIBCDBZR TL432LIBIDBZR TL432LIBQDBZR'.split()})
 F['ti/atl431li'] = dict(LI('ATL431LI','2.5','Figure 13 above 1 mA; the curves of Figure 15 go on below 1 mA nearly straight down','',curves_li(6,(41.49,2.501),(2.387e5,26.34),(1.209e5,74.7),(9.903e4,.9589),(177,157),(188,370),
-      [('vka_vref','Vref','A',(.119,7.454)),('vka5V','5 V','B',(.1,4.103)),('vka10V','10 V','C',(.1,1.999))],'Figure 13','Figure 7','Figure 9')),
+      [('vka_vref','Vref','A',(.119,7.454)),('vka5V','5 V','B',(.1,4.103)),('vka10V','10 V','C',(.1,1.999))],'Figure 13','Figure 7','Figure 9','1 mA')),
  family='Texas Instruments ATL431LI, adjustable shunt reference',
  parts={m:li('ATL431LI',{'I':'6/17','Q':'10/27'},{'A':('2475/2500/2525',1,5),'B':('2487/2500/2512',.5,5)},'/65/80|0.001')(m) for m in
         'ATL431LIAIDBZR ATL431LIAQDBZR ATL431LIBIDBZR ATL431LIBQDBZR ATL432LIAIDBZR ATL432LIAQDBZR ATL432LIBIDBZR ATL432LIBQDBZR ATL431LIAIDQNR ATL431LIAQDQNR ATL431LIBIDQNR ATL431LIBQDQNR'.split()})
@@ -599,8 +599,8 @@ load_regulation_hot_ppm_mA|7|//50|1|10 mA, VIN = VOUT + 0.75 V, -40 to 125 C
 current_short_mA|7|/25/|1|output at ground
 quiescent_uA|8|/0.8/1|1000|25 C
 quiescent_hot_uA|8|//1.2|1000|-40 to 125 C
-vin_abs_max_V|5|-0.3//18|1|absolute maximum"""+theta(6,pkg,*{'D':('115','63.4','57.1'),'DGK':('160.9','53.9','82.9')}[pkg]),low,18,'p. 5 recommended operating conditions',pkg={'D':'D8','DGK':'DGK'}[pkg],pins='DNC VIN TEMP GND TRIM/NR VOUT NC DNC',
-      gaps=dict(load_capacitance_uF='The table holds at 1 uF; no range of stable capacitance is given for this version.'))
+load_capacitance_uF|26|1//50|1|REF50xxI and REF50xxAI, series resistance at most 1.5 ohm
+vin_abs_max_V|5|-0.3//18|1|absolute maximum"""+theta(6,pkg,*{'D':('115','63.4','57.1'),'DGK':('160.9','53.9','82.9')}[pkg]),low,18,'p. 5 recommended operating conditions',pkg={'D':'D8','DGK':'DGK'}[pkg],pins='DNC VIN TEMP GND TRIM/NR VOUT NC DNC')
 
 
 rowgen.PADS['DGK'] = ('DGK0008A','VSSOP-8 (DGK0008A)',[3,3,1.1],rowgen.dual(8,4.4,.65,1.4,.45),'1.4 0.45 0.65 4.4')
@@ -637,7 +637,8 @@ DIO = 'Diodes Incorporated'
 
 
 def dsot23(page):
-    return dict(name='SOT-23-3 (SOT23)',body_mm=[2.9,1.3,1.1],lands_mm=[['1',-1,-.675,.9,.8],['2',-1,.675,.9,.8],['3',1,0,.9,.8]],numbers='2.0 0.8 1.35 0.9 2.9',loc=f'p. {page} suggested pad layout')
+    """X1 = 1.35 of the drawing runs from the centre line to the outer edge of a lead's land 0.8 wide: centres at 0.95."""
+    return dict(name='SOT-23-3 (SOT23)',body_mm=[2.9,1.3,1.1],lands_mm=[['1',-1,-.95,.9,.8],['2',-1,.95,.9,.8],['3',1,0,.9,.8]],numbers='2.0 0.8 1.35 0.9 2.9',loc=f'p. {page} suggested pad layout')
 
 
 # page, voltage | error at 25 C of B C D, mV | -40 to 125 C | smallest current 25 C typ, B C D | -40 to 125 C | drift 1 mA | change to 1 mA typ, B C D | 1 to 15 mA typ, B C D | impedance typ, B C D | noise
