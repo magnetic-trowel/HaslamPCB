@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import math
 import re
+from dataclasses import replace
 
 import numpy as np
 
@@ -281,17 +282,49 @@ def merge_buckboost(cells):
     return cells
 
 
-def parallel_cells(c, cells):
+def input_joins(brief, nets_of):
+    """{net: one name for all the nets that get their current from it or give it theirs through parts in series}: the
+    nets on both sides of a fuse, bead, jumper, filter inductor (not a cell's) or shunt, and a rail with the net its
+    source part (the brief's: a resistor, diode, transistor or load switch) takes it from. Each phase of a converter may
+    have its own bead, shunt or fuse from the one input. nets_of: {ref: nets on its pads}."""
+    parts, nets = brief.get("parts") or {}, brief.get("nets") or {}
+    # (a switch node is a net of its cell's alone: joined through nothing)
+    skip = {n for n, d in nets.items() if (d or {}).get("role") == "ground"} | \
+        {x.get("sw") for x in brief.get("structures") or []}
+    coils = {x.get("inductor") for x in brief.get("structures") or [] if x.get("kind") == "commutation_cell"}
+    root = {}
+
+    def find(n):
+        while root.get(n, n) != n:
+            n = root[n]
+        return n
+    for u, p in parts.items():
+        on = sorted(set(nets_of.get(p.get("ref")) or ()) - skip)
+        kind, sub = p.get("kind"), p.get("subtype")
+        if p.get("dnp") or u in coils:
+            continue
+        feeds = [n for n in on if ((nets.get(n) or {}).get("source") or {}).get("part") == u]
+        if kind == "ic" and sub == "load_switch":
+            on = [n for n in on if (nets.get(n) or {}).get("role") == "rail"]
+        elif kind in ("ic", "module", "connector", "battery"):
+            continue
+        if len(on) == 2 and (feeds or kind in ("fuse", "ferrite", "jumper", "inductor") or sub == "shunt"):
+            root[find(on[1])] = find(on[0])
+    return {n: find(n) for n in set(root) | set(root.values())}
+
+
+def parallel_cells(c, cells, joins=None):
     """The other cells that work in parallel with cell c (dicts with cls or class, vin, vout, sw: the plan's cells or the
     brief's structures): the same class between the same input and output rail, each with its own switch node (the phases
-    of a multiphase converter, two regulators paralleled for current). Cells that make one rail from different inputs are
-    alternatives (USB or battery), not parallel."""
-    key = lambda x: (x.get("cls") or x.get("class"), x.get("vin"), x.get("vout"))
+    of a multiphase converter, two regulators paralleled for current). The input is the same when parts in series join
+    the cells' input nets (joins: input_joins). Cells that make one rail from different inputs are alternatives (USB or
+    battery), not parallel."""
+    key = lambda x: (x.get("cls") or x.get("class"), (joins or {}).get(x.get("vin"), x.get("vin")), x.get("vout"))
     if not (c.get("vin") and c.get("vout") and c.get("sw")):
         return []
     out, seen = [], {c["sw"]}
     for x in cells:
-        if x.get("id") != c.get("id") and key(x) == key(c) and x.get("sw") and x["sw"] not in seen:
+        if x.get("id") != c.get("id") and x.get("vin") and key(x) == key(c) and x.get("sw") and x["sw"] not in seen:
             seen.add(x["sw"])
             out.append(x)
     return out
@@ -495,6 +528,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return (*vals, pi.source, f"{sid}'s operating current ({pi.source}: {pi.basis})")
     # feeds: what delivers each rail's current
     over = {n: (d or {}).get("source") for n, d in ((intent or {}).get("nets") or {}).items() if (d or {}).get("source")}
+    joins = input_joins(brief, {ref: {nt for _, nt, _, _ in pp if nt} for ref, pp in pads.items()})
     for r in sorted(rails):
         d = nets.get(r) or {}
         cell = next((c for c in cells.values() if c["vout"] == r), None)
@@ -504,9 +538,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # (cell_split) by what each delivers at its own operating point; a cell from another input is an
             # alternative source, and one supplies at a time
             others = [c2 for c2 in cells.values() if c2["vout"] == r and c2 is not cell]
-            par = parallel_cells(cell, others)
+            par = parallel_cells(cell, others, joins)
             fs = [cell_feed(r, c2) for c2 in [cell] + par]
             pl.feeds[r] = fs[0]
+            if len({(f2["eta"].typ, f2["eta"].lo, f2["eta"].hi) for f2 in fs if f2.get("eta")}) > 1:
+                for f2 in fs:            # phases of one controller, each with its own stated efficiency: its own parameter
+                    if f2.get("eta"):
+                        f2["eta"] = replace(f2["eta"], subject=f"{f2['eta'].subject}:{f2['cell']['id']}")
             pl.params += {f2["eta"].subject: f2["eta"] for f2 in fs if f2.get("eta")}.values()      # one per controller
             if len(fs) > 1:
                 outs = [cell_output(f2["cell"], r) for f2 in fs]

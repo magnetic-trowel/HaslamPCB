@@ -167,9 +167,13 @@ def stated_rail_current(intent, vout):
 def _phase_share(sid, st, brief, bd, top, vi, vo, own):
     """(share, n) of cell sid in its rail's current: its own parts' rating (own, A out) over the sum of the parallel
     cells' (haslam.excite.dc.parallel_cells), and how many share the rail; (1, 1) for a cell on its own."""
-    from .dc import parallel_cells
+    from .dc import input_joins, parallel_cells
     parts = brief.get("parts") or {}
-    sib = parallel_cells(st, [x for x in brief.get("structures") or [] if x.get("kind") == "commutation_cell"])
+    on = {}
+    for t, n in (getattr(bd, "net_of", None) or {}).items():
+        on.setdefault(t.rsplit(".", 1)[0], set()).add(n)
+    sib = parallel_cells(st, [x for x in brief.get("structures") or [] if x.get("kind") == "commutation_cell"],
+                         input_joins(brief, on))
     Rs = []
     for x in sib:
         c = parts.get(x.get("controller")) or {}

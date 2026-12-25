@@ -216,3 +216,6 @@ def test_parallel_stages_divide_the_rails_stated_current_and_its_connector():
     sts[1]["vin"] = "VBAT"
     a, b = get({"nets": {"VOUT": {"I_A": 1.5}}})
     assert a["I_out"][0] == b["I_out"][0] == 1.5
+    parts["uF1"] = dict(ref="F1", kind="fuse", value="5A", lib_id="")           # the second phase's own fuse from VIN
+    net_of.update({"F1.1": "VIN", "F1.2": "VBAT"})
+    assert get({"nets": {"VOUT": {"I_A": 1.5}}})[0]["I_out"][0] == pytest.approx(0.75)
