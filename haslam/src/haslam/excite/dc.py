@@ -45,9 +45,6 @@ Observers (requirements: the intent file's, else these priors):
              a 10 K track on 35 um is wider than 0.41 mm (above 1.25 A; 1.5-1.9x on 3 mm at 5-10 A)
              and cooler below; inner layers use IPC-2221's internal curve, which the fit does not
              cover (docs/research/physics/anchors-2611.md, check 3)
-             A chart is an infinitely long track's rise. The net's tracks, pads, vias and fills are solved as a
-             network of fins whose heat and film are the chart's (track_rises), so a long track reads the chart and a
-             short neck what its ends leave of it; never above the hottest long-track rise of its net
 """
 from __future__ import annotations
 
