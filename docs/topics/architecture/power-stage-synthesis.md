@@ -78,7 +78,7 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 | Family | Return path | When valid | Physics [published] |
 |---|---|---|---|
 | F1 lateral + image return | L1 loop, solid L2 directly under it, thin L1–L2 | ≥ 4 layers, or 2 layers with a bottom pour reserved under the loop | ~5× lower L than no plane (Horowitz 2021: 4.71 → 0.81 nH) |
-| F2 L2-return "optimal" | caps beside HS drain, return on L2 under the loop, interleaved SW/GND vias | ≥ 4 layers | −65 % vs best conventional (EPC WP010) |
+| F2 L2-return "optimal" | caps beside HS drain, return on L2 under the loop, interleaved SW/GND vias | ≥ 4 layers | −65 % vs best conventional (EPC WP010, simulated) |
 | F3 mirrored split | input caps split symmetrically about the IC's VIN/PGND pins | the pinout is symmetric (dual VIN/PGND) | field cancellation; vendor −6 to −20 dB; X7 |
 | F4 vertical | caps on the opposite side under the switches | two-sided assembly allowed | thickness-sensitive (+80 % 31 → 62 mil); standing-loop radiation worse (Bhargava 2011) |
 

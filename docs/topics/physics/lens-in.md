@@ -23,7 +23,7 @@ Symbols: θ unknowns, a action, ℓ loss, ŷ estimate of y, b common bias, u can
 | E3 | Rules are compressed posteriors | A rule stores a threshold x*(z₀) from home regime z₀; the truth is x*(z). Threshold error ≈ (∂x*/∂z)(z − z₀). The direction survives iff sign(∂y/∂x) holds for all z |
 | E4 | Budget the unknown | p = p̂ + δ. A known p̂ is compensated (C_L choice, trim, tuning); only δ spends budget, s·σ_δ. Var(y) ≈ Σ s_j²σ_j²: shrink s_j (robust geometry) or σ_j (information), whichever is cheaper |
 | E5 | Locality of knowledge | Footprint F_ε(q) = {x : \|∂q/∂g(x)\| > ε}, from one adjoint solve. Small footprints keep local models valid, verification incremental and verdicts stable under distant edits |
-| E6 | Independent evidence | Two estimates with error correlation ρ average to variance σ²(1+ρ)/2. Methods sharing an idealization (ρ → 1) add nothing by agreeing: AN-139, EPC, SNVA803, Archambeault and Ott are independent evidence; three PEEC codes sharing the image-plane idealization are not |
+| E6 | Independent evidence | Two estimates with error correlation ρ average to variance σ²(1+ρ)/2. Methods sharing an idealization (ρ → 1) add nothing by agreeing: AN-139, Archambeault and Ott are independent evidence (EPC's inductances are themselves simulated and SNVA803 states no method, [hot-loops](../rules/power/hot-loops.md#what-each-source-measured)); three PEEC codes sharing the image-plane idealization are not |
 | E7 | Predict, then observe | Register ŷ ± σ before every run; the surprise −log p(y_obs \| ŷ, σ) updates model trust; interval coverage sets trust radii and autonomy (Bogatin rule 9; [S4](../../ideas/original/system-loop.md)) |
 
 Circuits are the gentle limit: every parasitic known and zero. Layout makes them nonzero and only *partly* known, so a good layout keeps parasitics invisible *or known*. Solid planes, symmetry, Kelvin, differential and ratiometric topology, controlled impedance and guards make parasitics *predictable*: over a solid adjacent plane, local geometry gives the return. Locality of fields has an epistemic twin (E5), which is why reviewers prize convention; organic copper must beat convention by more than its extra σ and review cost.
@@ -108,7 +108,7 @@ The coupon list of [research-gaps](research-gaps.md) gap 1, through VOI:
 
 | Coupon | Verdict |
 |---|---|
-| Hot loops vs h | Anchored to 1.3–2× (AN-139, SNVA803, EPC); options differ ~3.5×. Measure the *circuit link*: ring Q, overshoot vs L with real FETs |
+| Hot loops vs h | Within 1.3–2× of published values, of which only AN-139 is a documented measurement of L; options differ ~3.5×. Measure the *circuit link*: ring Q, overshoot vs L with real FETs |
 | Slots | Keep, at 1–5 mm (merged antipads), where models disagree and decisions flip |
 | Bridging caps, lattices, decap clusters, via fields | Only when a decision hinges on them |
 | *Missing* | **Pre-scan with real cables in the enclosure, stackup TDR, IR image**, fixing common factors once per class |
