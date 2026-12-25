@@ -38,10 +38,14 @@ from haslam.physics import converter as CV
 
 from . import quantity as QT
 from .beliefs import Param, corners, intent_value, n_points
+from .models import FERRITE_R, FUSE_R, FUSE_R_RANGE
 
 T_MAX = {"ic": 125.0, "module": 85.0, "diode": 125.0, "transistor": 125.0, "inductor": 125.0,
          "capacitor": 105.0, "resistor": 125.0, "ferrite": 125.0, "led": 85.0, "connector": 85.0}
 V_F = (0.3, 0.4, 0.5)           # V, a small Schottky's forward drop (lo, typ, hi)
+# {part kind: (typ, lo, hi, what)}: the class resistance the circuit gives a series part (haslam.excite.models), ohm
+SERIES_R = {"fuse": (FUSE_R, *FUSE_R_RANGE, "a fuse (a cartridge's tens of mOhm to a small polyfuse's 1 ohm)"),
+            "ferrite": (FERRITE_R, FERRITE_R, FERRITE_R, "a ferrite bead (one class value, its spread not known)")}
 R_ON = (0.03, 0.1, 0.3)         # ohm, an integrated switch's on-resistance without a datasheet value
 # parts that pass the power they draw on to another rail or a battery: what they draw is not their heat
 # (a charger's or regulator's own loss is its conversion loss, haslam.excite.dc's feeds)
@@ -238,13 +242,12 @@ def params(bd, dcp, P, intent=None):
                        Param(f"heat:{f['ref']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                              "load switch on-resistance (switch class range); no datasheet value"))
         kind = bd.part_kind.get(f["ref"], ("",))[0]
-        if f.get("conducts") and kind in ("fuse", "ferrite") and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_dc_ohm"}:
-            # its loss is this resistance times the rail's current squared, and the resistance is no record's
-            R = next((float(e.z(1.0).real) for e in bd.circuit.elems if e.name == f["ref"]), None)
-            if R:
-                out.append(Param(f"heat:{f['ref']}", "R_dc_ohm", R, R, R, "ohm", "prior",
-                                 f"DC resistance of a {kind}: one class value for all of them (haslam.excite.models), its spread not known; "
-                                 f"it decides this part's loss"))
+        if f.get("conducts") and kind in SERIES_R and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
+            # its loss is this resistance times the rail's current squared (lumped_ratio)
+            iv, (typ, lo, hi, why) = intent_value(intent, "parts", f["ref"], "R_on_ohm"), SERIES_R[kind]
+            out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
+                       Param(f"heat:{f['ref']}", "R_on_ohm", typ, lo, hi, "ohm", "prior", f"DC resistance of {why}, no record of it: state "
+                             f"parts.{f['ref']}.R_on_ohm"))
         if f["kind"] != "cell":
             continue
         c = f["cell"]
@@ -306,11 +309,11 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
             out[ref] = out.get(ref, 0.0) + w
             if loss and losses is not None:
                 losses[ref] = losses.get(ref, 0.0) + w
-    xs = DC.load_currents(dcp, cv)
+    xs, left = DC.load_currents(dcp, cv), DC.left_volts(dcp, cv)
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
         if pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
-            add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
+            add(ld["ref"], x * sum(left.get(r, DC.rail_mag(dcp, r)) for r in (ld["rail"], ld.get("ret")) if r), loss=False)
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat
         add(sl["ref"], cv.get(sl["key"], 0.0) * DC.rail_mag(dcp, sl["rail"]), loss=False)
@@ -451,6 +454,13 @@ def winding_R(bd, ref):
         if e.name == ref and e.kind == "L":
             return float(e.z(1.0).real)         # at 1 rad/s: the winding capacitance in parallel is open
     return 0.0
+
+
+def lumped_ratio(bd, val, ref):
+    """This corner's resistance of a series part over the one the circuit was solved with (the rail's loads set its current,
+    so its loss goes with it); 1 for a part whose resistance is no parameter."""
+    R = val.get((f"heat:{ref}", "R_on_ohm")) if bd.part_kind.get(ref, ("",))[0] in SERIES_R else None
+    return 1.0 if R is None else R / SERIES_R[bd.part_kind[ref][0]][0]
 
 
 def lumped_heat(net, x, kinds, least=0.0):
@@ -843,6 +853,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         # (a part that no current flows through carries the solve's rounding: no loss of its own to report)
         carry = lumped_heat(info["net"], info["x"], kinds, DC.EPS * max((abs(a) for a in injs[c].values()), default=0.0))
         for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
+            w *= lumped_ratio(bd, val, ref)
             heat[ref] = heat.get(ref, 0.0) + w
             if ref in carry:
                 lc[ref] = lc.get(ref, 0.0) + w

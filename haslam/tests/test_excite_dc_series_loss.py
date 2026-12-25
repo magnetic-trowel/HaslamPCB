@@ -6,6 +6,7 @@ import pytest
 from haslam.board import kicad_file
 from haslam.excite import dc as DC
 from haslam.excite import evaluate as EV
+from haslam.excite import heat as H
 from test_evaluator_ground_truth import HDR, _board, _fp, _pad, _seg
 
 L_LIB, FB_LIB, R_LIB = "Inductor_SMD:L_4.0x4.0mm_H1.8mm", "Inductor_SMD:L_0805_2012Metric", "Resistor_SMD:R_1206_3216Metric"
@@ -97,19 +98,46 @@ def test_assumed_loads_get_what_the_stated_ones_leave_of_an_assumed_rating(tmp_p
     assert DC.load_currents(pl, cv) == pytest.approx([stated * k, assumed * k])
 
 
-def test_a_series_part_passes_at_most_its_input_rails_voltage_over_its_resistance(tmp_path):
-    """1 kohm from 5 V: an assumed 30 mA export read 0.9 W in it, a 30 V drop. Nothing passes more than 5 mA."""
+def _hiR(tmp_path, I=None):
     p, b, intent = _series(tmp_path, "R1", "1k", R_LIB)
-    del intent["parts"]
-    _, pl, cv = DC._nominal_plan(b, intent, None)
-    assert cv[pl.loads[0]["key"]] == pytest.approx(0.03) and DC.load_currents(pl, cv) == pytest.approx([0.005])
-    assert any("R1 (1000 ohm) from VIN's 5 V passes at most 0.005 A" in n and "cut to 0.005 A" in n for n in pl.notes)
+    intent["parts"] = {"J2": {"I_A": I}} if I else {}
+    return (p, b, intent, *DC._nominal_plan(b, intent, None)[1:])
+
+
+def test_an_assumed_load_behind_a_resistance_draws_at_most_the_current_of_its_greatest_power(tmp_path):
+    """1 kohm from 5 V: an assumed 30 mA export read 0.9 W in it, a 30 V drop. No load takes more power there than at 2.5 mA."""
+    p, b, intent, pl, cv = _hiR(tmp_path)
+    assert cv[pl.loads[0]["key"]] == pytest.approx(0.03) and DC.load_currents(pl, cv) == pytest.approx([0.0025])
+    assert DC.left_volts(pl, cv) == pytest.approx({"OUT": 2.5})
+    assert any("behind R1 (1000 ohm) from VIN's 5 V takes the most power at 0.0025 A" in n and "cut to 0.0025 A" in n for n in pl.notes)
     r = EV.evaluate(str(p), b=b, pitch=0.5, fills={}, n_corners=2, drc=False, cells=False, scope="losses", log=lambda m: None, intent=intent)
-    assert r["part_power_W"]["R1"] == pytest.approx(0.025, rel=0.01)
-    # stated: the facts contradict each other, and the note says so
-    _, pl, cv = DC._nominal_plan(b, dict(intent, parts={"J2": {"I_A": 0.03}}), None)
-    assert DC.load_currents(pl, cv) == [0.03]
+    assert r["part_power_W"]["R1"] == pytest.approx(0.0025 ** 2 * 1000, rel=0.01)
+
+
+def test_a_stated_load_that_drops_more_than_the_input_stands_and_is_named(tmp_path):
+    *_, pl, cv = _hiR(tmp_path, 0.03)
+    assert DC.load_currents(pl, cv) == [0.03] and DC.left_volts(pl, cv) == {"OUT": 0.0}
     assert any("a drop of 30 V across R1 (1000 ohm) from VIN's 5 V" in n and "contradict" in n for n in pl.notes)
+    *_, pl, cv = _hiR(tmp_path, 0.004)              # 4 V of the 5 V: possible
+    assert DC.load_currents(pl, cv) == [0.004] and not any("contradict" in n for n in pl.notes)
+
+
+@pytest.mark.parametrize("stated, left", [(0.001, 0.0015), (0.0024999, 1e-7), (0.0025001, 0.0), (0.006, 0.0)])
+def test_assumed_loads_get_what_the_stated_ones_leave_of_that_current_without_a_jump(tmp_path, stated, left):
+    *_, pl, cv = _hiR(tmp_path, stated)
+    pl.loads.append(dict(pl.loads[0], ref="J3", key=("dc:J3", "I_A")))
+    pl.params.append(DC.Param("dc:J3", "I_A", 0.03, 0.03, 0.03, "A", "prior", "test"))
+    assert DC.load_currents(pl, {**cv, ("dc:J3", "I_A"): 0.03}) == pytest.approx([stated, left], abs=1e-12)
+
+
+def test_a_loads_heat_is_booked_at_the_voltage_the_series_part_leaves_it(tmp_path):
+    """The part's loss and its load's heat together are what the source delivers."""
+    p, b, intent = _series(tmp_path, "R1", "1k", R_LIB)
+    intent["parts"] = {"J2": {"I_A": 0.002}}
+    bd, pl, cv = DC._nominal_plan(b, intent, None)
+    pl.loads[0]["ref"] = "U9"                       # a consumer on the board, no connector
+    w = H.part_heat(bd, pl, cv, {}, DC.injections(pl, cv, solve=True))
+    assert w == pytest.approx({"U9": 0.002 * 3.0}) and w["U9"] + 0.002 ** 2 * 1000 == pytest.approx(5.0 * 0.002)
 
 
 def _two(tmp_path, parts, nets, segs, intent, jacks=(("J1", 5, "VIN"), ("J2", 35, "OUT"))):
@@ -163,5 +191,17 @@ def test_a_fuses_loss_is_its_resistance_once_and_its_class_value_is_in_the_ledge
                         [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")],
                         {"nets": {"VIN": _v("J1", kind="external"), "OUT": dict(_v("F1", **{"from": "VIN"}), V_V=out)}, "parts": {"J2": {"I_A": 0.8}}})
     assert got["F1"] == pytest.approx(0.064, rel=0.01) and seen["F1"] == pytest.approx(0.064, rel=0.01)
-    row = [p for p in r["ledger"] if p["subject"] == "heat:F1" and p["name"] == "R_dc_ohm"]
-    assert len(row) == 1 and row[0]["typ"] == 0.1 and row[0]["source"] == "prior" and "one class value" in row[0]["basis"]
+    row = [p for p in r["ledger"] if p["subject"] == "heat:F1" and p["name"] == "R_on_ohm"]
+    assert len(row) == 1 and (row[0]["typ"], row[0]["lo"], row[0]["hi"], row[0]["source"]) == (0.1, 0.01, 1.0, "prior")
+    assert "state parts.F1.R_on_ohm" in row[0]["basis"]
+    ws = next(o["values"] for o in r["observations"] if o["id"] == "loss.part" and o["scope"]["part"] == "F1")
+    assert min(ws) < 0.3 * ws[0] and max(ws) > 3 * ws[0]                   # the corners span the assumed resistance
+
+
+def test_a_stated_fuse_resistance_sets_its_loss(tmp_path):
+    got, _, r = _two(tmp_path, [("F1", "2A", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
+                     [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")],
+                     {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("F1", **{"from": "VIN"})},
+                      "parts": {"J2": {"I_A": 0.8}, "F1": {"R_on_ohm": 0.03}}})
+    assert got["F1"] == pytest.approx(0.64 * 0.03, rel=0.01)
+    assert [p["source"] for p in r["ledger"] if p["subject"] == "heat:F1" and p["name"] == "R_on_ohm"] == ["intent"]

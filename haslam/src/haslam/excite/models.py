@@ -82,6 +82,8 @@ REG_R = 0.05
 REG_L = 0.2e-6
 PKG_L = 1.0e-9                  # IC pin: bond wire plus lead
 FUSE_R = 0.1                    # ohm, a fuse's or resettable PTC's cold resistance (class prior)
+FUSE_R_RANGE = (0.01, 1.0)      # ohm, from a cartridge's tens of mOhm to a small polyfuse's 0.1-1 Ohm
+FERRITE_R = 0.05                # ohm, a ferrite bead's DC resistance (class prior)
 PKG_R = 5e-3
 DIE_C = {"logic": 1e-9, "memory": 5e-9, "mcu": 5e-9, "fpga": 50e-9, "opamp": 20e-12, "regulator_linear": 1e-9,
          "regulator_switching": 1e-9, "adc_dac": 1e-9, "reference": 50e-12, "motor_driver": 2e-9, "": 1e-9}
@@ -553,7 +555,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         if m:
             R100 = float(m.group(1))
         Lb = R100 / (2 * 3.14159 * 50e6)
-        c.z(ref, a.net, b.net, _par(_rl(0.05, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
+        c.z(ref, a.net, b.net, _par(_rl(FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
     elif kind == "diode" and len(tw) == 2:
         a, b = tw
         if in_cell:

@@ -56,7 +56,7 @@ import numpy as np
 from haslam.physics import converter as CV
 from haslam.physics import ipc2152
 
-from .beliefs import Param
+from .beliefs import Param, intent_value
 from .beliefs import lookup as lookup_part
 
 LOSS_SHARE = 0.01       # copper may dissipate 1 % of the delivered power (prior requirement)
@@ -669,7 +669,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
             f["conducts"] = any(frozenset((a, b_)) in joins for a in f.get("inp") or [] for b_ in f.get("out") or [])
             if f["conducts"]:
                 # the resistance between the two rails: every part of the circuit that joins them, side by side
-                f["R_ohm"] = 1 / sum(1 / max(float(e.z(1.0).real), 1e-6) for e in bd.circuit.elems
+                ohm = lambda e: (intent_value(intent, "parts", e.name, "R_on_ohm") or (float(e.z(1.0).real),))[0]      # noqa: E731
+                f["R_ohm"] = 1 / sum(1 / max(ohm(e), 1e-6) for e in bd.circuit.elems
                                      if e.kind in DC_KINDS and {e.a, e.b} == {r, f["rin"]})
     feeders = {f["ref"] for f in pl.feeds.values()}
 
@@ -1331,11 +1332,12 @@ def _rail_totals(pl, cv, loads):
 
 
 def _passes(pl, r):
-    """The most current (A) the series part that feeds rail r can carry: its input rail's whole voltage across its
-    resistance. None for any other feed."""
+    """The most current (A) an assumed load may draw through the series part that feeds rail r: V_in / 2R, at which a load
+    behind a resistance takes the most power it can take there. Above it a larger current gives the load less; at V_in / R
+    nothing is left for it. None for any other feed."""
     f = pl.feeds[r]
     v = (getattr(pl, "volts", None) or {}).get(f.get("rin"))
-    return abs(v) / f["R_ohm"] if f.get("R_ohm") and v else None
+    return abs(v) / (2 * f["R_ohm"]) if f.get("R_ohm") and v else None
 
 
 def _note_limits(pl, cv):
@@ -1345,19 +1347,19 @@ def _note_limits(pl, cv):
     for r, a in sorted(every.items()):
         f, s = pl.feeds[r], said.get(r, 0.0)
         R, P = f.get("rating") or _cell_cap(pl, r, cv), _passes(pl, r)
-        more = f", the assumed ones keep at most {P:.3g} A" if P and a > s * (1 + EPS) else ""
+        more = ", and the assumed ones get nothing" if a > s * (1 + EPS) else ""
         kept = "; the loads it does not state keep their assumed current" if a > s * (1 + EPS) else ""
         if f.get("rating_assumed") and R and s > R * (1 + EPS):
             pl.notes.append(f"{r}: the loads the facts state draw {s:.3g} A; {f['ref']} was assumed to deliver at most {R:.3g} A "
                             f"({f.get('rating_basis')}): the stated loads stand and that limit is dropped{kept}; check that {f['ref']} "
                             f"carries them")
-        if P and a > P * (1 + EPS):
+        if P and s > 2 * P * (1 + EPS) or P and a > max(P, s) * (1 + EPS):
             v, by = abs(pl.volts[f["rin"]]), f"{f['ref']} ({f['R_ohm']:.4g} ohm) from {f['rin']}'s"
             pl.notes.append(f"{r}: the loads the facts state draw {s:.3g} A, a drop of {s * f['R_ohm']:.3g} V across {by} {v:g} V: they "
                             f"contradict each other; the stated loads stand{more}. Check the current, {f['ref']}'s value and what feeds {r}"
-                            if s > P * (1 + EPS) else
-                            f"{r}: {by} {v:g} V passes at most {P:.3g} A; the loads that are assumed on it, {a - s:.3g} A, are cut to "
-                            f"{P - s:.3g} A. State them (parts.<ref>.I_A)")
+                            if s > 2 * P * (1 + EPS) else
+                            f"{r}: a load behind {by} {v:g} V takes the most power at {P:.3g} A (half the voltage); the loads that are "
+                            f"assumed on it, {a - s:.3g} A, are cut to {max(P - s, 0.0):.3g} A. State them (parts.<ref>.I_A)")
 
 
 def load_currents(pl, cv):
@@ -1367,9 +1369,8 @@ def load_currents(pl, cv):
     A rating that is only assumed (the feed's `rating_assumed`) cuts the assumed loads to what the stated ones leave of it.
     Stated loads above it refute it: the part evidently delivers more than was assumed, and a consumer on the board is
     better evidence than a class value, so it cuts nothing (_note_limits says so).
-    A series part cannot carry more than its input rail's voltage across its resistance (_passes). That cuts the assumed
-    loads too; a stated load above it is a contradiction in the facts, and then the assumed ones together keep at most
-    that current."""
+    Behind a series part no load is assumed to draw more than the current of its greatest power (_passes): the assumed
+    loads get what the stated ones leave of it, nothing where those exceed it."""
     stated = _stated(pl)
     xs = [cv.get(ld["key"], 0.0) for ld in pl.loads]
     tot = _rail_totals(pl, cv, pl.loads)
@@ -1384,7 +1385,7 @@ def load_currents(pl, cv):
             elif s < R:
                 ka = (R - s) / (a - s)
         if P and a > P and a > s:
-            ka = min(ka, (P - s if s < P else P) / (a - s))
+            ka = min(ka, max(P - s, 0.0) / (a - s))
         share[r] = (ks, ka)
     out = []
     for ld, x in zip(pl.loads, xs):
@@ -1397,6 +1398,25 @@ def load_volts(pl, ld):
     """The voltage magnitude across a load: its rail's, or a split-supply load's span between its two rails. Every
     rail has a voltage (the brief's, haslam.circuit.resolve)."""
     return rail_mag(pl, ld["rail"]) + (rail_mag(pl, ld["ret"]) if ld.get("ret") else 0.0)
+
+
+def left_volts(pl, cv):
+    """{rail: V} of the rails fed through a series part: what the part's own drop at this corner's loads leaves of its input
+    rail's voltage magnitude, no more than the rail's own. The two are named alike, and the rail's loads were booked at the
+    full voltage beside the part's loss: more power than the source delivers."""
+    tot = _rail_totals(pl, {**cv, **{ld["key"]: x for ld, x in zip(pl.loads, load_currents(pl, cv))}}, pl.loads)
+    out = {}
+
+    def at(r):
+        f = pl.feeds.get(r) or {}
+        if f.get("R_ohm") and pl.volts.get(f["rin"]) and pl.volts.get(r) and r not in out:
+            out[r] = rail_mag(pl, r)            # (a cycle of feeds ends here)
+            out[r] = min(out[r], max(at(f["rin"]) - tot.get(r, 0.0) * f["R_ohm"], 0.0))
+        return out[r] if r in out else rail_mag(pl, r)
+    for r in pl.feeds:
+        if pl.feeds[r].get("R_ohm"):
+            at(r)
+    return out
 
 
 def rail_mag(pl, r):
