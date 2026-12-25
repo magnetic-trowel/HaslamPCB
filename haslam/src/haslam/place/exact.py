@@ -46,7 +46,7 @@ import shapely
 
 from haslam.board import transform
 
-from .problem import edge_cut_polys, edge_exempt, geom_to_lib, is_drilled, keepout_sides
+from .problem import cut_out_polys, edge_exempt, geom_to_lib, is_drilled, keepout_sides
 
 AREA_EPS = 1e-6
 EDGE_TOL = 0.05    # mm the copper-to-edge check forgives (outline arcs are polygonized)
@@ -239,7 +239,7 @@ class ExactModel:
                     q = P.parts[oi]
                     self.ko_owned.setdefault(oi, []).append(
                         (ko, sides, geom_to_lib(ko.outline, q.x0, q.y0, q.rot0, q.fp.side)))
-        self.cuts = {p.i: edge_cut_polys(p.fp) for p in P.parts}
+        self.cuts = {p.i: cut_out_polys(p.fp, P.board) for p in P.parts}
         # an NPTH pad that flashes no copper is no copper (KiCad skips it for clearance and
         # shorting; its hole still counts for hole clearance)
         self.cs = {p.i: [() if _no_copper(pd) else self._copper_sides(pd, p.side) for pd in p.fp.pads]
