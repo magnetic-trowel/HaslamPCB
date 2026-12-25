@@ -8,7 +8,7 @@ Tags: [P] primary, [S] snippet, [I] inference, [VR] verification_rules.md.
 1. Placement is an annulus: `distance_window` [dist_min (vendor: ESP32 ≥2.7 mm, ESP32-S3 ≥2.0 mm), 12 mm (Microchip)] as objective (minimise inside the window); `same_side`; caps on both sides of the crystal, CL1 (XIN cap) first, series R at the chip side. "≤5 mm" is a heuristic [VR].
 2. Score parasitic capacitance (trace length × C′ from the stackup) against XIN–GND 1 pF / XOUT–GND 2 pF / XIN–XOUT 0.5 pF (total stray 2–5 pF); each 0.1 pF matters (0.175 pF × 45 ppm/pF ≈ 7.8 ppm, ST).
 3. Keep-out: rule area `disallow track via` for foreign nets on F.Cu and the adjacent layer; HS traces and magnetics radius 3 mm [I] (uncalibrated warning); zero test points on oscillator nets; XIN/XOUT separation `D ≥ H·√(1/K − 1)` ([si-fundamentals.md](si-fundamentals.md)) [I], not a bare "3W".
-4. GND guard ring around the circuit, no foreign nets inside or under it; tie scheme, can grounding and copper-under are switched by the MCU vendor profile (single tie to MCU GND/AVSS per ST AN2867, TI SLAA322D vs stitched into main ground with dense GND vias per Espressif). The tie scheme is decided by the board, not the vendor: stitched over a solid plane, a single tie without one (XTAL-GUARD).
+4. GND guard ring around the circuit, no foreign nets inside or under it. The board decides the tie, not the vendor: stitched over a solid plane, a single tie to the oscillator ground without one (XTAL-GUARD, which has the vendors' conflicting advice). Can grounding and copper under the crystal stay vendor switches (XTAL-CAN).
 
 ## Crystal rule table
 Source: [IF] §7.

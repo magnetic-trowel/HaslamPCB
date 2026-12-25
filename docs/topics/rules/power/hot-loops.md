@@ -6,7 +6,7 @@ Keys: hot loop, loop inductance, nH, di/dt, overshoot, CIN_HF, vertical loop, la
 ## Hot-loop rules (all topologies)
 1. Hot loop = branches whose current steps 0 → I at each switching edge. Every source ranks it first: make it smallest, place it first, CIN on the IC's layer (hard, integrated converters), solid plane on the next layer (a vertical loop closes through it).
 2. Membership follows from topology (table below): code derives it from the netlist; the LLM only confirms the topology from the datasheet. Detector: topology classifier ([../checkers-power.md](../checkers-power.md)) → member list → ordered pad polygon.
-3. Score loop inductance, not mm. Estimator inputs: area, L1→L2 dielectric, via count. No open source gives a measured nH for a dimensioned converter loop, so absolute nH is uncalibrated ([what each source measured](#what-each-source-measured)): SNVA803 and EPC fix the order of magnitude and the ranking of layouts, AN-139 (10 × 10 cm test loop; 187 vs 13 nH) the plane-distance trend. Report nH, overshoot = L_est × di/dt (warn if >0.2 × V_DS,max, IRP §11), and EPC-style efficiency impact.
+3. Score loop inductance, not mm. Estimator inputs: area, L1→L2 dielectric, via count. No open source gives a measured nH for a dimensioned converter loop, so absolute nH is uncalibrated ([what each source measured](#what-each-source-measured)): SNVA803 and EPC fix the order of magnitude and the ranking of layouts, AN-139 (10 × 10 cm test loop; 187 vs 13 nH) the plane-distance trend. Report nH, overshoot = L_est × di/dt (criterion: [below](#hot-loop-principle)), and EPC-style efficiency impact.
 4. Via count and next-layer GND coverage (loop hull + 1 mm) are scored through the estimate, not gated, so vertical loops (vias to the first inner plane, SNVA803/EPC) stay legal. Area tiers are soft; never treat a mm number as DRC. No primary source gives a pass/fail loop area.
 5. Second priority: the INTVCC/driver loop.
 6. Stackup: ≥4 layers with L1–L2 dielectric ≤0.127 mm under power stages (soft, strong); prefer vertical loops on multilayer boards when there is room.
@@ -51,7 +51,7 @@ AN-139 Table 1, a 10 × 10 cm loop at 27 MHz [P], VERIFIED by VR:
 - [Kueck Pt 2](https://www.analog.com/media/en/technical-documentation/technical-articles/Kueck_Layout_power_supply_part_2.pdf) recommends ≥4 layers, because a 2-layer board's shield sits more than 1 mm away.
 
 ## Second hot loop
- The INTVCC/driver decoupling loop carries about 20 dB less RF energy than the input-cap loop. Make it small and shield it with a solid next-layer plane (AN-139 p.6; [Kueck Pt 1](https://www.analog.com/media/en/technical-documentation/technical-articles/kueck_layout_power_supply_part_1.pdf)) [P].
+The INTVCC/driver decoupling loop carries about 20 dB less RF energy than the input-cap loop. Make it small and shield it with a solid next-layer plane (AN-139 p.6; [Kueck Pt 1](https://www.analog.com/media/en/technical-documentation/technical-articles/kueck_layout_power_supply_part_1.pdf)) [P].
 
 ## What each source measured
 Primary texts re-read 2026-12-24.
@@ -60,7 +60,7 @@ Primary texts re-read 2026-12-24.
 |---|---|---|
 | EPC WP010 | Efficiency, power loss and switch-node overshoot of prototype boards; "around 2 nH" for its Si MOSFET board, method not stated | Loop inductance against board thickness and inner-layer distance (Fig. 7: "were simulated"), so the 65 % and 80 % figures below; how the nH axis of the efficiency and overshoot plots was obtained is not stated |
 | TI SNVA803 | Switch-node waveforms | "greater than 1 nH" and "less than 500 pH": no method, model or fixture given |
-| AN-139 Table 1 | L of a 10 × 10 cm loop by resonance ([below](#measured-loop-inductance-vs-plane-distance)) | A converter loop; trace width and fixture inductance not given |
+| AN-139 Table 1 | L of a 10 × 10 cm loop by resonance ([above](#measured-loop-inductance-vs-plane-distance)) | A converter loop; trace width and fixture inductance not given |
 
 Agreement of our model with the EPC curves is model against model; agreement with SNVA803 is a check against two bounds of unknown origin.
 
@@ -91,7 +91,7 @@ Agreement of our model with the EPC curves is model against model; agreement wit
 | `max_mm2: 15` | YAML example in RPA | Unsourced |
 
 ## Edge rate
- LearnEMC: transition times longer than about 1% of the switching period noticeably reduce efficiency [P]. Slowing edges (for example a series bootstrap resistor) trades efficiency for EMI ([Richtek AN045](https://www.richtek.com/Design%20Support/Technical%20Document/AN045)) [S].
+LearnEMC: transition times longer than about 1% of the switching period noticeably reduce efficiency [P]. Slowing edges (for example a series bootstrap resistor) trades efficiency for EMI ([Richtek AN045](https://www.richtek.com/Design%20Support/Technical%20Document/AN045)) [S].
 
 ## Open questions
 - **Hubing** ([LearnEMC](https://learnemc.com/not-so-good-emc-design-guidelines)) [P]: the "one layer over an adjacent plane" advice "can be misleading … supplies generating 100 Watts or more may require an isolated return". This needs a power-level context switch.
