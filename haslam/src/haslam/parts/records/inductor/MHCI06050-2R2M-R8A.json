@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MHCI06050-2R2M-R8A",
+ "manufacturer": "Chilisin",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % molded magnetically shielded power choke (MHCI06050), 7.3 × 6.6 × 5 mm, DCR max 12.5 mΩ, Isat 12 A typ at 30 % drop, Irms 8 A typ at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "family": "Chilisin MHCI06050, molded magnetically shielded power choke ('Molding Power Choke')",
+ "variants": [
+  "MHCI06050-2R2M-R8A (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a8c88491c6eccf1203c96061e881ed6.pdf?productCode=C285744",
+   "revision": "Chilisin \"Molding Power Choke - MHCC/MHCI Series\" catalogue, 23 pages, LCSC copy; no revision printed (PDF created 2012-11-07, modified 2017-03-22)",
+   "retrieved": "2026-12-24",
+   "sha256": "b5e20874ad2aff2f728300822c16d5a60974fea2a54ca6e6ced8e874fee8fdef"
+  }
+ ],
+ "package": {
+  "name": "06050 (7.3 x 6.6 mm, MHCI06050)",
+  "body_mm": [
+   7.3,
+   6.6,
+   5.0
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.025,
+    0,
+    2.35,
+    3.5
+   ],
+   [
+    2,
+    3.025,
+    0,
+    2.35,
+    3.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Shape and Dimensions, type 06050: B 7.3 max (length along the terminals) × A 6.6 ±0.2 mm, C 5 max (height); body_mm holds A nominal, B maximum and C maximum; Recommended Pattern: A 3.5 (pad length across the terminal axis) × C 2.35 (pad width) mm, B 6.05 mm read as the pad centre distance from the drawing"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Inductance column",
+   "cond": "100 kHz, 0.5 V (Measure Equipment note), 0 A DC; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Tolerance column",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Test Frequency column",
+   "cond": "0.5 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.5,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "table notes, \"L: WK 3260B or WK 6500P, 100kHz 0.5V\""
+  },
+  "dcr_mohm": {
+   "max": 12.5,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, RDC (mΩ) Max column",
+   "cond": "maximum; the catalogue prints no typical value; temperature not stated"
+  },
+  "isat_A": {
+   "typ": 12.0,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Isat (A) Typ. column",
+   "cond": "typical DC current at which inductance drops 30 % from its value without current (table note); temperature not stated"
+  },
+  "isat_30pct_A": {
+   "typ": 12.0,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Isat (A) Typ. column",
+   "cond": "typical, 30 % inductance drop"
+  },
+  "irms_A": {
+   "typ": 8.0,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Irms (A) Typ. column",
+   "cond": "typical DC current for a 40 °C temperature rise from 25 °C ambient (table note); test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 8.0,
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Irms (A) Typ. column",
+   "cond": "typical, 40 °C rise from 25 °C ambient; test board not stated"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating temperature including self-temperature rise",
+   "src": "ds",
+   "loc": "table notes, Operating temperature range"
+  },
+  "voltage_max_V": {
+   "max": 30,
+   "cond": "absolute maximum voltage, DC",
+   "src": "ds",
+   "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the zero-current inductance; typical Isat",
+   "src": "ds",
+   "loc": "p. 18 electrical table of MHCI06050, row MHCI06050-2R2M-R8A, Isat column; table notes",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     2.023
+    ],
+    [
+     2.045,
+     1.995
+    ],
+    [
+     6.975,
+     1.849
+    ],
+    [
+     7.994,
+     1.791
+    ],
+    [
+     10.04,
+     1.734
+    ],
+    [
+     11.99,
+     1.648
+    ],
+    [
+     13.01,
+     1.59
+    ],
+    [
+     15.99,
+     1.502
+    ],
+    [
+     18.03,
+     1.417
+    ]
+   ],
+   "cond": "DC bias, typical curve; temperature of the figure not stated",
+   "src": "ds",
+   "loc": "p. 18, chart \"Inductance vs DC Current\", curve 2R2 (told apart by its 0 A level and the labels in the chart)",
+   "method": "digitized",
+   "uncertainty": "±0.014 µH (0.7% of nominal) and ±0.12 A: vector polyline whose points are rounded to 0.75 page points; axis residual 0.3%",
+   "note": "Curve ends at 18.03 A, 1.417 µH (29.9% below its own 0 A value of 2.023 µH, which is -8.1% from nominal). 10 % below at 7.48 A. 20 % below at 12.5 A. At the table's Isat (12 A for 30 %) the curve is 18.6% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.97,
+     0.781
+    ],
+    [
+     4.031,
+     4.02
+    ],
+    [
+     5.993,
+     8.87
+    ],
+    [
+     7.964,
+     16.2
+    ],
+    [
+     8.99,
+     21.8
+    ],
+    [
+     10.02,
+     28.3
+    ],
+    [
+     11.99,
+     45.3
+    ],
+    [
+     13.01,
+     55.8
+    ],
+    [
+     15.07,
+     78.5
+    ],
+    [
+     16.48,
+     97.1
+    ],
+    [
+     16.95,
+     105.0
+    ],
+    [
+     17.98,
+     120.0
+    ]
+   ],
+   "cond": "DC; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 18, chart \"Temperature Change vs DC Current\", the curve in the colour of 2R2 in the inductance chart",
+   "method": "digitized",
+   "uncertainty": "±0.7 °C and ±0.12 A: vector polyline whose points are rounded to 0.75 page points; axis residual 0.3%",
+   "note": "Curve ends at 17.98 A, 120 °C. The 0 A point is definitional. At the table's Irms (8 A for 40 °C) the curve shows 16.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The catalogue gives no core-loss, AC-resistance or impedance data and no model."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the catalogue."
+  },
+  {
+   "key": "dcr_typ",
+   "reason": "Only the maximum RDC is printed."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Not published."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's Irms (8 A, defined at 40 °C rise) the plotted temperature rise is 16.4 °C; the sheet states no test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's Isat (12 A, defined at 30 % drop) the plotted curve is only 18.6% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical values (column headers \"Typ.\"); RDC is a maximum. Test conditions are one note block per size table: the notes are the same on every size.",
+  "Pin numbers are this record's convention; the catalogue drawing shows no start-of-winding mark.",
+  "The plotted curves are straight pieces between a few measured or computed points: do not extrapolate past their ends."
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF35500QDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF35500QDBVR: series voltage reference, 5.0 V, 0.05 %, 12 ppm/C, 10 mA, 0.65 uA supply, SOT-23-6 (DBV0006A).",
+ "family": "Texas Instruments REF35, nanopower series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF35102QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35120QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35125QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35160QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35170QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35180QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35205QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35250QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35300QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35330QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35360QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35409QDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF35500QDBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref35.pdf",
+   "revision": "SNAS809C - DECEMBER 2021 - REVISED SEPTEMBER 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "a3ba3224bd4fb37a551b3f15aa492713af0734511488d930926c6727a2e31dd4"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "EN",
+   "4": "VIN",
+   "5": "NR",
+   "6": "VREF"
+  },
+  "src": "ds",
+  "loc": "p. 42 DBV0006A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison",
+   "method": "computed"
+  },
+  "tolerance_pct": {
+   "max": 0.05,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0.1,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 164.4,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 12.0,
+   "cond": "-40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 20.0,
+   "max": 60.0,
+   "cond": "sourcing 0 to 10 mA, VIN = VREF + dropout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 40.0,
+   "max": 350.0,
+   "cond": "sinking 0 to 5 mA, VIN = VREF + dropout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.65,
+   "max": 0.9,
+   "cond": "enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 2.6,
+   "cond": "enabled, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 0.1,
+   "cond": "25 C; 0.5 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dropout_mV": {
+   "max": 250.0,
+   "cond": "10 mA; 120 at 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 33.0,
+   "cond": "sourcing, 25 C; 21 sinking",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "min": -5.0,
+   "max": 10.0,
+   "cond": "recommended operating conditions; negative: into the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 102.5,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 59.6,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 40.0,
+   "max": 120.0,
+   "cond": "input VREF + dropout to 6 V, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 3.5,
+   "cond": "rms, 10 Hz to 1 kHz, 1 uF; printed as 0.7 ppm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 19.0,
+   "cond": "peak to peak, 0.1 to 10 Hz; printed as 3.8 ppm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 5.25,
+   "max": 6,
+   "cond": "10 mA; the output voltage and 0.25 V",
+   "src": "ds",
+   "loc": "p. 5 power supply and dropout",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings name an ambient range of -55 to 125 C and no junction temperature."
+  },
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 6-1 draws the change in ppm of the 1.25, 2.5 and 5 V parts and could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

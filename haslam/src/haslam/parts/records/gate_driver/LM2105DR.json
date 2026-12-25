@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2105DR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "LM2105DR: 0.5 A source / 0.8 A sink half-bridge driver, 107 V boot, 5 V lockout version, on-chip bootstrap diode, TTL inputs, SOIC-8 (D0008A).",
+ "family": "Texas Instruments LM21xx, 107 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "LM2105DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2105DSGR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2105.pdf",
+   "revision": "SNVSCB0C - JANUARY 2023 - REVISED SEPTEMBER 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "9ccb3e284360a8fb74c231af434c8b4c3c77462e2d4bbac0d09e4b43e15b069a"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GVDD",
+   "2": "INH",
+   "3": "INL",
+   "4": "GND",
+   "5": "GL",
+   "6": "SH",
+   "7": "GH",
+   "8": "BST"
+  },
+  "src": "ds",
+  "loc": "p. 25 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 5.0,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.6,
+   "max": 4.8,
+   "cond": "GVDD, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.3,
+   "cond": "GVDD, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.5,
+   "cond": "peak, output at 0 V, 12 V supply; not tested in production",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 0.8,
+   "cond": "peak, output at 12 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 8.0,
+   "cond": "GL and GH, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 2.5,
+   "cond": "GL and GH, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 115.0,
+   "cond": "no load, 50 % of the input to 10 % of the output, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 115.0,
+   "cond": "no load, 50 % of the input to 90 % of the output, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 28.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 18.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "VDD and HB to HS of the switching times, from the heading of the table",
+   "src": "ds",
+   "loc": "switching characteristics heading",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 430.0,
+   "cond": "GVDD, outputs off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 133.2,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 19.5,
+   "cond": "GVDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "typ": 4.25,
+   "max": 4.7,
+   "cond": "BST to SH, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 3.4,
+   "typ": 4.0,
+   "cond": "BST to SH, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 130.0,
+   "cond": "BST to SH, outputs off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 33.3,
+   "cond": "BST to GND, SH and BST at 95 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -1.0,
+   "max": 95.0,
+   "cond": "SH, DC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 107.0,
+   "cond": "BST to GND",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 2.0,
+   "cond": "highest slew rate allowed on SH",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "typ": 1.45,
+   "max": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_diode_vf_V": {
+   "typ": 2.1,
+   "cond": "on-chip bootstrap diode, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "typ": 12.5,
+   "cond": "on-chip bootstrap diode, dynamic, 80 to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 30.0,
+   "cond": "between GL and GH, turn-on and turn-off",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 75.2,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 76.7,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "hs_max_V": {
+   "min": -1,
+   "max": 93,
+   "cond": "SH, DC, recommended operating conditions: BST at most 105 V, less a supply of 12 V",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMCD8",
+   "kind": "spice",
+   "note": "LM2105 PSpice Model (LM2105DR) (Rev. A); plain text netlist; stops at an error in ngspice"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "boot_supply_V",
+   "reason": "BST to SH: the sheet gives only the lowest voltage, SH + 5.0 V; the highest is the rating of 19.5 V."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27425DGNR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27425DGNR: dual 4 A inverting (A) and non-inverting (B) low-side gate driver with enable, 4 to 15 V, no undervoltage lockout stated, HVSSOP-8 with pad (DGN0008).",
+ "family": "Texas Instruments UCC2742x, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "UCC27423DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27423DGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27424DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27424DGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27425DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27425DGNR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27424.pdf",
+   "revision": "SLUS545F - NOVEMBER 2002 - REVISED NOVEMBER 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "4d8593ee9d2ec48ef0eb6c46e9b39fc0577f6c1d1a8ef3b4c2c31c4c9cce9d77"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "ENBA",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "VDD",
+   "7": "OUTA",
+   "8": "ENBB",
+   "9": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 38 DGN0008[DGH] land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "outputs OUTA and OUTB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 4.0,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, VDD 14 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, VDD 14 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.2,
+   "max": 2.5,
+   "cond": "10 mA; the MOS transistor of the pull-up alone",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.7,
+   "max": 1.2,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "1.8 nF, input rising of the non-inverting channel B, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "max": 50.0,
+   "cond": "1.8 nF, input falling of the non-inverting channel B, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "max": 40.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "max": 700.0,
+   "cond": "INA high, INB low, VDD 15 V, both enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 56.6,
+   "cond": "DGN, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "input_high_V": {
+   "min": 1.6,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 1.0,
+   "cond": "between the channels, typical; description",
+   "src": "ds",
+   "loc": "p. 13 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "propagation_delay_inverting_on_ns": {
+   "typ": 35.0,
+   "max": 50.0,
+   "cond": "1.8 nF, input falling to the output rising of the inverting channel A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_inverting_off_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "1.8 nF, input rising to the output falling of the inverting channel A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.8,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 32.6,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 5.9,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM509",
+   "kind": "spice",
+   "note": "UCC27425 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 14 V with 1.8 nF the inverting output has moved 10 % after 23.6 ns (falling) and 34.7 ns (rising)"
+  }
+ ],
+ "notes": [
+  "The output is a MOS pair in parallel with a bipolar pair: rout_high_ohm and rout_low_ohm hold near the rails, the bipolar pair gives the peak current."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout threshold."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout threshold."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are stated for the whole range, VDD 4.5 to 15 V."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

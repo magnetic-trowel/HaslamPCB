@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27712DR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27712DR: 1.8 A source / 2.8 A sink half-bridge driver with interlock and dead time, 600 V, for an external bootstrap diode, TTL inputs, SOIC-8 (D0008A).",
+ "family": "Texas Instruments UCC2771x, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "UCC27712DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27712.pdf",
+   "revision": "SLUSCE9B - JUNE 2017 - REVISED MARCH 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "cdb1da658647bafcd5c4b4cae3a5cfebabcdbb3a732c2729ac98c085844c06c9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "LI",
+   "2": "HI",
+   "3": "VDD",
+   "4": "COM",
+   "5": "LO",
+   "6": "HS",
+   "7": "HO",
+   "8": "HB"
+  },
+  "src": "ds",
+  "loc": "p. 43 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "MOSFETs, recommended operating conditions; to 20 V for IGBTs",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.9,
+   "max": 9.8,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.4,
+   "max": 9.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.8,
+   "cond": "peak, output at 0 V, pulse below 10 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.8,
+   "cond": "peak, output at 15 V, pulse below 10 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 3.0,
+   "max": 6.8,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.5,
+   "max": 4.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "without the dead time, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 16.0,
+   "max": 50.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "max": 30.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "supply of the output tests",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 190.0,
+   "max": 320.0,
+   "cond": "VDD to COM, inputs static",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 108.3,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.2,
+   "typ": 8.2,
+   "max": 9.2,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 6.4,
+   "typ": 7.3,
+   "max": 8.3,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 65.0,
+   "max": 100.0,
+   "cond": "HB to HS, inputs static",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 20.0,
+   "cond": "HB and HS at 600 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -11.0,
+   "max": 600.0,
+   "cond": "HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "HB to COM",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "HB to HS, MOSFETs; to 20 V for IGBTs",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": -50.0,
+   "max": 50.0,
+   "cond": "slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.6,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 12.0,
+   "max": 30.0,
+   "cond": "turn-off of LO and HO; 5 typ at turn-on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 100.0,
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 25.0,
+   "max": 45.0,
+   "cond": "on pulse; 35 typ for an off pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.5,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 57.9,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM637",
+   "kind": "spice",
+   "note": "UCC27712 Unencrypted PSpice Transient Model; plain text netlist; did not finish in 300 s in ngspice"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range is given for the ambient, -40 to 125 C; the junction has an absolute maximum of 150 C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

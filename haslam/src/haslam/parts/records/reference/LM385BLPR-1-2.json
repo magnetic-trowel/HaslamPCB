@@ -1,0 +1,190 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM385BLPR-1-2",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "LM385BLPR-1-2: 1.235 V fixed shunt reference to 20 mA, 0.97 %, 0 to 70 C, TO-92 (LP0003A).",
+ "family": "Texas Instruments LM385, micropower shunt reference",
+ "variants": [
+  {
+   "mpn": "LM285DR-1-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385DR-1-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385BDR-1-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385BLPR-1-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM385LPR-1-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385BPWR-1-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385PWR-1-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm385-1.2.pdf",
+   "revision": "SLVS075J - APRIL 1989 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "97e20d3ada7f59b2cd3a2886b0096d17df29cc5c38d53f8021b0848d33ab8dda"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (LP0003A)",
+  "body_mm": [
+   4.83,
+   3.68,
+   5.34
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 20 package outline LP0003A"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.223,
+   "typ": 1.235,
+   "max": 1.247,
+   "cond": "15 uA to 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.972,
+   "cond": "of the limits at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0,
+   "cond": "the loop is stable with all capacitive loads",
+   "src": "ds",
+   "loc": "p. 7 feature description",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 140.0,
+   "cond": "LP, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "cathode_max_mA": {
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cathode_abs_max_mA": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tempco_ppm_C": {
+   "typ": 20.0,
+   "cond": "average, either sign, over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cathode_min_mA": {
+   "typ": 0.008,
+   "max": 0.015,
+   "cond": "over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_low_mV": {
+   "max": 1.0,
+   "cond": "change from 15 uA to 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_low_hot_mV": {
+   "max": 1.5,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_high_mV": {
+   "max": 20.0,
+   "cond": "change from 15 uA to 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_high_hot_mV": {
+   "max": 30.0,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dynamic_impedance_ohm": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "100 uA, 25 Hz, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dynamic_impedance_hot_ohm": {
+   "max": 1.5,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 60.0,
+   "cond": "broadband, 10 Hz to 10 kHz, 100 uA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 4 is a picture, not a vector drawing."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "The sheet has no figure of the impedance against frequency."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: p. 21 gives the hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

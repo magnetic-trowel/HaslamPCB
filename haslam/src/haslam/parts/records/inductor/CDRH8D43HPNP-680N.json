@@ -1,0 +1,161 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH8D43HPNP-680N",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "68 µH ±30 % magnetically shielded drum-core high-power power inductor (CDRH8D43HPNP), 8 × 8 × 4.7 mm (height max), DCR 294/363 mΩ typ/max at 20 °C, Isat 1.6 A at 35 % drop, Irms 0.8 A at 40 °C rise; table values only.",
+ "family": "Sumida CDRH8D43HPNP, magnetically shielded drum-core high-power, power inductor (CDRH8D43 data sheet)",
+ "variants": [
+  "CDRH8D43HPNP-680NB (box)",
+  "CDRH8D43HPNP-680NC (carrier tape)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://rcscomponents.kiev.ua/datasheets/CDRH8D43.pdf",
+   "revision": "Sumida CDRH8D43 type data sheet (2 pages), distributor copy; no revision printed",
+   "retrieved": "2026-12-24",
+   "sha256": "647a52ed3bf9afaa57ccbe020780752234c1a5e9d409482f4d186b621ff16b24"
+  }
+ ],
+ "package": {
+  "name": "8D43 (8 x 8 mm, CDRH8D43)",
+  "body_mm": [
+   8.0,
+   8.0,
+   4.7
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: 8.0 ±0.3 × 8.0 ±0.3 mm, height 4.5 mm max (CDRH8D43) or 4.7 mm max (CDRH8D43/HP) (body_mm: length and width nominal, height maximum); Land Pattern: two 2.0 × 2.8 mm pads, 10.1 mm overall, 6.1 mm between the pads (centres 8.1 mm apart)",
+  "lands_mm": [
+   [
+    1,
+    -4.05,
+    0,
+    2.0,
+    2.8
+   ],
+   [
+    2,
+    4.05,
+    0,
+    2.0,
+    2.8
+   ]
+  ]
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 68.0,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Inductance",
+   "cond": "100 kHz, 1 V, 0 A DC; tolerance ±30 % (printed as [Within])"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Inductance [Within]",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, column header",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, column header",
+   "cond": "test signal at 100 kHz (rms not stated)"
+  },
+  "dcr_mohm": {
+   "typ": 294.0,
+   "max": 363.0,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, D.C.R. Max.(Typ.)",
+   "cond": "at 20 °C; maximum and typical both printed"
+  },
+  "isat_A": {
+   "typ": 1.6,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Saturation Current",
+   "cond": "DC current at which the inductance decreases to 65 % of its nominal value (note 1); at 20 °C"
+  },
+  "irms_A": {
+   "typ": 0.8,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Temperature Rise current",
+   "cond": "DC current for a temperature rise of 40 °C at Ta = 20 °C (note 2); column not marked typ or max; test board not stated"
+  },
+  "isat_35pct_A": {
+   "typ": 1.6,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Saturation Current",
+   "cond": "35 % inductance drop; at 20 °C"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.8,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Temperature Rise current",
+   "cond": "40 °C rise at Ta = 20 °C; test board not stated"
+  },
+  "isat_100C_A": {
+   "typ": 1.4,
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Saturation Current (at 100 °C)",
+   "cond": "DC current at which the inductance decreases to 65 % of its nominal value, at 100 °C"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.6,
+     0.35
+    ]
+   ],
+   "cond": "drop relative to the nominal (0 A) inductance; at 20 °C",
+   "src": "ds",
+   "loc": "p. 2 Specification(CDRH8D43/HP) table, row CDRH8D43HPNP-680N, Saturation Current; note 1",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current graph. Known: nominal at 0 A and the 35 % drop point of the table (inductance_drop_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss, AC-resistance or impedance data and no model."
+  }
+ ],
+ "notes": [
+  "Saturation current: the DC current at which the inductance decreases to 65% of its nominal value (the data sheet's note 1); temperature rise current: the DC current at which the temperature rise is 40 °C at Ta = 20 °C (note 2). Neither column is marked typical or maximum.",
+  "The part name prints a slashed zero (Ø) for 0 in the data sheet; the ordering suffix B (box) or C (carrier tape) is not part of the electrical data.",
+  "The HP table prints the saturation current at 20 °C and at 100 °C; both are kept (isat_A and isat_100C_A)."
+ ]
+}

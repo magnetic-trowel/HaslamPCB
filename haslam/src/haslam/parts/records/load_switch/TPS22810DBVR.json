@@ -1,0 +1,323 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22810DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22810DBVR: 2.7 to 18 V, 2 A, 79 mOhm load switch with adjustable rise, lockout and discharge pin, SOT-23-6 (DBV0006A).",
+ "family": "Texas Instruments TPS22810, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22810DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS22810DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22810.pdf",
+   "revision": "SLVSDH0C - DECEMBER 2016 - REVISED JANUARY 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "16b853c021d0e4603a7edcb5c9e9dc017a540b4addda4ef2382d82942a8893f7"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN/UVLO",
+   "4": "CT",
+   "5": "QOD",
+   "6": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 31 DBV0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN, EN/UVLO",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended, 65 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 79.0,
+   "max": 86.0,
+   "cond": "VIN 12 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 62.0,
+   "max": 80.0,
+   "cond": "VIN 12 V, -40 to 85 C; 85 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 2.3,
+   "cond": "VIN 12 V, -40 to 85 C; 3.8 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 460.0,
+   "cond": "VIN 12 V, CT 2200 pF, 0.1 uF, 10 ohm, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 265.0,
+   "max": 350.0,
+   "cond": "QOD pin, VIN 12 V, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 182.0,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 115.0,
+   "cond": "VIN 12 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.54,
+   "max": 2.62,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.13,
+   "typ": 1.23,
+   "max": 1.3,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.08,
+   "typ": 1.13,
+   "max": 1.18,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VIN 18 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VIN 18 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 380.0,
+   "cond": "VIN 12 V, CT 2200 pF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 3.3,
+   "cond": "VIN 12 V, CT 2200 pF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 127.2,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.63,
+     66.79
+    ],
+    [
+     24.99,
+     85.88
+    ],
+    [
+     85.0,
+     106.0
+    ],
+    [
+     104.6,
+     114.5
+    ]
+   ],
+   "cond": "typical, VIN 3.3 V, 200 mA; the curves from 5 V up lie 1.6 mOhm lower",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.739,
+     90.34
+    ],
+    [
+     3.3,
+     85.85
+    ],
+    [
+     5.0,
+     83.1
+    ],
+    [
+     17.96,
+     82.96
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "SR = 46.62/CT, V/us with CT in pF; rise time 10 to 90 % = 0.8*VIN/SR; for CT of 1 nF or more",
+   "src": "ds",
+   "loc": "p. 16 adjustable rise time, equation 3",
+   "method": "text",
+   "check": "CT 2200 pF: 0.0212 V/us, 453 us at 12 V; the switching table measures 460 us"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMBV7",
+   "kind": "spice",
+   "note": "TPS22810 and TPS22810-Q1 Unencrypted PSpice Transient Model Package (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "No reverse blocking: the body diode of the switch conducts from the output to the input."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

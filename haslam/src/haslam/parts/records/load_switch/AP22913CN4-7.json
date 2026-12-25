@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22913CN4-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22913CN4-7: 1.4 to 5.5 V, 2 A, 54 mOhm P-channel load switch with reverse blocking and output discharge, DSBGA-4 (X1-WLB0909-4).",
+ "family": "Diodes AP22913, load switch",
+ "variants": [
+  {
+   "mpn": "AP22913CN4-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP22913W6-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP22913.pdf",
+   "revision": "DS41203 Rev. 6 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "e7d8c5dc7b48a8738dd7edc58bb04a6ccefcc747e17b2183974908adb19d2d93"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-4 (X1-WLB0909-4)",
+  "body_mm": [
+   0.87,
+   0.87,
+   0.455
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.25,
+    -0.25,
+    0.235,
+    0.235
+   ],
+   [
+    "A2",
+    0.25,
+    -0.25,
+    0.235,
+    0.235
+   ],
+   [
+    "B1",
+    -0.25,
+    0.25,
+    0.235,
+    0.235
+   ],
+   [
+    "B2",
+    0.25,
+    0.25,
+    0.235,
+    0.235
+   ]
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VIN",
+   "B1": "GND",
+   "B2": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 16 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, ON",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 54.0,
+   "max": 70.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1.4,
+   "max": 7.0,
+   "cond": "VIN 5.25 V, no load, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5.25 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 660.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "VIN 3.3 V, 30 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.3,
+   "cond": "from VIN, VOUT 5.5 V, VIN 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 136.0,
+   "cond": "WLB0909-4, four-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.5,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "VIN 3.6 to 5.5 V; 0.4 below 3.6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 44.0,
+   "cond": "output above the input that turns the switch off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 10.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "max": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 720.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 95.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 76.0,
+   "max": 100.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 31.0,
+   "cond": "WLB0909-4",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     92.0
+    ],
+    [
+     1.8,
+     76.0
+    ],
+    [
+     2.5,
+     60.0
+    ],
+    [
+     3.3,
+     56.0
+    ],
+    [
+     4.2,
+     55.0
+    ],
+    [
+     5.0,
+     54.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Page 6 draws it without naming the package; the picture is an image."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

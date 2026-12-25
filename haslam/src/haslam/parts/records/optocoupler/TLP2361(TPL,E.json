@@ -1,0 +1,214 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP2361(TPL,E",
+ "manufacturer": "Toshiba",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "TLP2361(TPL,E: optocoupler with totem-pole logic output, 15 MBd, 3.75 kV, 2.7 to 5.5 V, on at 1.6 mA, SOP-6 (SO6, 5 pins, 11-4L1S).",
+ "family": "Toshiba TLP2361, high-speed logic optocoupler",
+ "variants": [
+  {
+   "mpn": "TLP2361(TPL,E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ecf1cd8277534c97a26aa40e285f7e10.pdf?productCode=C107626",
+   "revision": "Rev.5.0",
+   "retrieved": "2026-12-24",
+   "sha256": "97b3fc235c385f0b928aca2f52293b4a06ea41edaaad2fb4abe20532a2d84236",
+   "note": "copy of the maker's sheet kept by LCSC under C107626"
+  }
+ ],
+ "package": {
+  "name": "SOP-6 (SO6, 5 pins, 11-4L1S)",
+  "body_mm": [
+   3.7,
+   4.55,
+   2.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    -3.15,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    3.15,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "5",
+    3.15,
+    0.0,
+    1.2,
+    0.8
+   ],
+   [
+    "6",
+    3.15,
+    -1.27,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "3": "CATHODE",
+   "4": "GND",
+   "5": "VO",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 11 land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.35,
+   "typ": 1.5,
+   "max": 1.65,
+   "cond": "IF 2 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "typ": 3.75,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.5,
+   "max": 1.6,
+   "cond": "-40 to 125 C; 1.3 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.12,
+   "max": 0.4,
+   "cond": "IF 2 mA, 3.2 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 650.0,
+   "max": 1000.0,
+   "cond": "output low, IF 2 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 49.0,
+   "max": 80.0,
+   "cond": "high to low: IF 2 mA, input resistance 1.68 kohm, 15 pF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 39.0,
+   "max": 80.0,
+   "cond": "low to high: IF 2 mA, input resistance 1.68 kohm, 15 pF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 20.0,
+   "typ": 25.0,
+   "cond": "1000 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "switching_load_ohm",
+   "reason": "A totem-pole output: the delays hold with 15 pF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

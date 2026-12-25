@@ -1,0 +1,422 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS259535DSGR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS259535DSGR: 2.7 to 18 V eFuse, 4 A, 34 mOhm, output clamp at 5.45 V, retries after a thermal shutdown, output discharge pin, WSON-8 (DSG0008A).",
+ "family": "Texas Instruments TPS2595, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS259520DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259521DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259525DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259530DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259531DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259533DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259535DSGR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS259540DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259541DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259570DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259571DSGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259573DSGR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2595.pdf",
+   "revision": "SLVSE57C - JUNE 2017 - REVISED APRIL 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "8232a038691081217286009bd81218f2c05d53348ed2d96e4a031381fc889b4f"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (DSG0008A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.9,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "DVDT",
+   "2": "EN/UVLO",
+   "3": "IN",
+   "4": "IN",
+   "5": "OUT",
+   "6": "QOD",
+   "7": "ILM",
+   "8": "GND",
+   "9": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 47 DSG0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions; with a clamp the nominal input stays below it",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "recommended continuous current, junction to 125 C; 5 A to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 34.0,
+   "max": 37.0,
+   "cond": "VIN 4 to 18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 175.0,
+   "max": 250.0,
+   "cond": "enabled, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.45,
+   "max": 2.0,
+   "cond": "EN below 0.5 V, VIN 5 to 18 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.87,
+   "typ": 4.17,
+   "max": 4.42,
+   "cond": "RILM 487 ohm, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 248.0,
+   "cond": "VIN 12 V, DVDT open, 1 uF, 100 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 19.0,
+   "cond": "the QOD pin, tied to the output",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.6,
+   "cond": "DSG, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 4.0,
+   "cond": "lowest input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 53.0,
+   "cond": "VIN 4 to 18 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.13,
+   "typ": 1.2,
+   "max": 1.27,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.03,
+   "typ": 1.1,
+   "max": 1.17,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.49,
+   "max": 4.17,
+   "cond": "typical limits of the table, RILM 4420 to 487 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 250.0,
+   "cond": "20 % above the limit; 5 us into a short",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0382,
+   "cond": "VIN 12 V, DVDT open, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 157.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 73.3,
+   "cond": "DSG",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.3,
+   "cond": "DSG",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 9.8,
+   "cond": "DSG",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.7,
+   "typ": 2.8,
+   "max": 2.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.58,
+   "typ": 2.68,
+   "max": 2.78,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clamp_V": {
+   "min": 5.2,
+   "typ": 5.45,
+   "max": 5.7,
+   "cond": "output while clamping, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.98,
+     26.22
+    ],
+    [
+     25.0,
+     33.91
+    ],
+    [
+     84.99,
+     42.6
+    ],
+    [
+     125.0,
+     49.36
+    ]
+   ],
+   "cond": "typical, VIN 12 V, 0.5 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     36.0
+    ],
+    [
+     4.0,
+     34.0
+    ],
+    [
+     18.0,
+     34.0
+    ]
+   ],
+   "cond": "typical, 25 C; the table has one value to 4 V and one from 4 to 18 V",
+   "method": "table",
+   "loc": "p. 7 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RILM (ohm) = 2000/(ILIMIT (A) - 0.04)",
+   "src": "ds",
+   "loc": "p. 21 equation 4",
+   "method": "text",
+   "check": "487 ohm gives 4.15 A; the table has 4.17"
+  },
+  "rise_time_setting": {
+   "expr": "CdVdt (pF) = 42000/SR (V/ms)",
+   "src": "ds",
+   "loc": "p. 21 equation 3",
+   "method": "text",
+   "check": "3300 pF gives 12.7 V/ms; the table has 12.4 at 12 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCB8",
+   "kind": "spice",
+   "note": "TPS259535 Unencrypted PSpice Transient Model Package (Rev. B); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet gives no current with the output above the input; the output rating ends 0.3 V above it."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

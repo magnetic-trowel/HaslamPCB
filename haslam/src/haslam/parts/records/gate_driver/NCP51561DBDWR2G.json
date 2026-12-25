@@ -1,0 +1,425 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP51561DBDWR2G",
+ "manufacturer": "onsemi",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "NCP51561DBDWR2G: isolated dual 4.5 A source / 9 A sink gate driver with programmable dead time, 5 kV rms, 17 V lockout version, disable input, SOIC-16 wide (CASE 751G).",
+ "family": "onsemi NCP51561, isolated dual driver",
+ "variants": [
+  {
+   "mpn": "NCP51561BADWR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP51561BBDWR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP51561DADWR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP51561DBDWR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp51561-d.pdf",
+   "revision": "October, 2022 - Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "7b9eb38e4b08fe83962066e2f0561a053e3e7e9363a5118b28dddf90954782e6"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (CASE 751G)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.69,
+    -4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "2",
+    -4.69,
+    -3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "3",
+    -4.69,
+    -1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "4",
+    -4.69,
+    -0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "5",
+    -4.69,
+    0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "6",
+    -4.69,
+    1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "7",
+    -4.69,
+    3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "8",
+    -4.69,
+    4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "9",
+    4.69,
+    4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "10",
+    4.69,
+    3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "11",
+    4.69,
+    1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "12",
+    4.69,
+    0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "13",
+    4.69,
+    -0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "14",
+    4.69,
+    -1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "15",
+    4.69,
+    -3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "16",
+    4.69,
+    -4.445,
+    1.62,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "INA",
+   "2": "INB",
+   "3": "VDD",
+   "4": "GND",
+   "5": "DIS",
+   "6": "DT",
+   "7": "ANB",
+   "8": "VDD",
+   "9": "VSSB",
+   "10": "OUTB",
+   "11": "VCCB",
+   "12": "NC",
+   "13": "NC",
+   "14": "VSSA",
+   "15": "OUTA",
+   "16": "VCCA"
+  },
+  "src": "ds",
+  "loc": "p. 31 CASE 751G recommended mounting footprint, a drawing without text"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "isolated outputs",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 18.5,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 17.0,
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 15.0,
+   "typ": 16.0,
+   "max": 17.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 2.6,
+   "typ": 4.5,
+   "cond": "peak, VCC 12 V, pulse below 5 us; bench test",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 7.0,
+   "typ": 9.0,
+   "cond": "peak, VCC 12 V, pulse below 5 us; bench test",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.4,
+   "max": 2.7,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 22.0,
+   "typ": 36.0,
+   "max": 55.0,
+   "cond": "VCC 12 V, no load, to the output rising",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 22.0,
+   "typ": 36.0,
+   "max": 55.0,
+   "cond": "VCC 12 V, no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 9.0,
+   "max": 16.0,
+   "cond": "VCC 12 V, 1.8 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 8.0,
+   "max": 16.0,
+   "cond": "VCC 12 V, 1.8 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 200.0,
+   "typ": 280.0,
+   "max": 500.0,
+   "cond": "VCC, one channel, input low",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 81.0,
+   "cond": "100 mm2 of 2 oz copper on one layer; 120 with 1 oz",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 5.0,
+   "cond": "VDD, input side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 33.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "input_uvlo_rising_V": {
+   "min": 2.7,
+   "typ": 2.8,
+   "max": 2.9,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.8,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "min": 500.0,
+   "typ": 780.0,
+   "max": 1000.0,
+   "cond": "VDD, inputs low, enabled; 7 to 16 mA with both inputs high",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": -5.0,
+   "max": 5.0,
+   "cond": "between the channels",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 145.0,
+   "typ": 200.0,
+   "max": 255.0,
+   "cond": "RDT 20 k; 1000 typ at 100 k, 10 typ with DT open, overlap allowed with DT at VDD",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 200.0,
+   "cond": "common-mode transient immunity",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  }
+ },
+ "equations": {
+  "dead_time": {
+   "expr": "dead_time_ns = 10*rdt_kohm",
+   "src": "ds",
+   "loc": "p. 5 pin description, DT",
+   "method": "text",
+   "check": "20 k gives 200 ns and 100 k 1000 ns, the typical values of the table"
+  }
+ },
+ "notes": [
+  "Each channel is isolated from the other and from the input, so either can be the high side.",
+  "The input ANB makes OUTB the complement of OUTA from INA alone."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

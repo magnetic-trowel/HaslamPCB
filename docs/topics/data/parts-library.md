@@ -18,7 +18,7 @@ The board physics reads both kinds ([part lookup](#part-lookup)); `python -m has
 
 ## Record layout
 
-One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`, `protection` (ESD and surge protectors), `zener`, `charger` (linear, one lithium cell).
+One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>.json`, with `/` in the MPN written `_`. Classes: `controller` (switching), `regulator` (linear), `inductor`, `capacitor`, `mosfet`, `bjt`, `diode`, `protection` (ESD and surge protectors), `zener`, `charger` (linear, one lithium cell), `gate_driver`, `load_switch` (load and USB power switches, eFuses, ideal diodes, power multiplexers), `reference` (shunt and series voltage references), `optocoupler` (transistor, darlington and logic outputs).
 
 | Field | Content |
 |---|---|
@@ -93,6 +93,10 @@ Curve methods:
 | protection | `vrwm_V`, `vbr_V` (with `vbr_at_mA`), `ir_uA`, `vclamp_V` (with `vclamp_at_A`), `ipp_A`, `ppk_W`, `rdyn_ohm`, `cj_pF`, `esd_contact_kV`, `tj_max_C`, `vclamp_vs_ipp`, `cj_vs_vr` |
 | zener | `vz_V`, `vz_at_mA`, `zz_ohm`, `zzk_ohm`, `zzk_at_mA`, `ir_uA`, `ir_at_V`, `tempco_mV_K`, `vf_V`, `vf_at_mA`, `cj_pF`, `pd_W`, `theta_ja_K_W`, `tj_max_C`, `zz_vs_iz`, `vz_vs_iz`, `cj_vs_vr` |
 | charger | `vin_V`, `uvlo_rising_V`, `vreg_V`, `icharge_max_A`, `prog_gain_V`, `iprecharge_ratio`, `vprecharge_V`, `iterm_ratio`, `recharge_drop_V`, `rds_on_mohm`, `quiescent_uA`, `battery_leakage_uA`, `tj_reg_C`, `tj_max_C`, `theta_ja_K_W`, `icharge_vs_tj`, `equations.charge_current` |
+| gate_driver | `channels_count`, `supply_V` (of the output stage), `uvlo_rising_V`, `uvlo_falling_V`, `source_current_A`, `sink_current_A`, `rout_high_ohm`, `rout_low_ohm`, `propagation_delay_on_ns`, `propagation_delay_off_ns` (named after the rising and the falling edge of the output, also of an inverting driver), `rise_time_ns`, `fall_time_ns`, `switching_load_nF`, `switching_supply_V`, `quiescent_uA`, `tj_max_C`, `theta_ja_K_W`; `delay_matching_ns` with more than one channel; with a floating high side (`hs_max_V`) `boot_supply_V`, `boot_quiescent_uA`, `boot_leakage_uA`, `dead_time_ns`, `dvdt_immunity_V_ns`; with an isolation barrier (`isolation_kV`) `input_supply_V`, `dvdt_immunity_V_ns` |
+| load_switch | `channels_count`, `vin_V`, `vin_abs_max_V`, `iout_max_A`, `rds_on_mohm` (at 25 C and `vin_at_V`; of one path in a multiplexer), `quiescent_uA`, `shutdown_uA`, `current_limit_A`, `rise_time_us`, `discharge_ohm`, `reverse_leakage_uA` (switch off, output above the input), `tj_max_C`, `theta_ja_K_W`, curves `rds_on_vs_vin`, `rds_on_vs_temperature`; `equations.current_limit_setting` and `equations.rise_time_setting` when a pin sets them |
+| reference | `reference_V` and `tolerance_pct` (at 25 C), `tempco_ppm_C` or `reference_deviation_mV`, `load_capacitance_uF` (stable range), `tj_max_C`, `theta_ja_K_W`, curve `reference_vs_temperature`; shunt: `cathode_min_mA`, `cathode_max_mA`, `dynamic_impedance_ohm`, curve `impedance_vs_frequency`; adjustable shunt besides: `cathode_max_V`, `reference_input_uA`, `reference_vs_cathode_mV_V` (printed negative: `min` is the largest magnitude), curves `gain_vs_frequency`, `phase_vs_frequency`, `equations.output_setting`; series: `vin_V`, `dropout_mV`, `quiescent_uA`, `iout_max_mA`, `line_regulation_ppm_V`, `load_regulation_ppm_mA`, `noise_uV`. Curves `stable_current_vs_load_vka*` give the cathode current above which a load capacitor is stable, by cathode voltage |
+| optocoupler | `channels_count`, `input_vf_V`, `input_abs_max_mA`, `isolation_kV` (rms, one minute), `isolation_capacitance_pF`, `creepage_mm`, `ambient_max_C`; transistor output: `ctr_pct` (range of the grade at `ctr_at_mA` and 25 C), `vce_sat_V`, `vceo_V`, `collector_max_mA`, `dark_current_nA`, `rise_time_us`, `fall_time_us`, `switching_load_ohm`, `bandwidth_kHz`, curves `ctr_vs_current`, `ctr_vs_temperature` (axis `ctr_pct`, or `ctr_ratio` to the value at `ctr_at_mA` and 25 C); logic output (a pin `VCC`): `supply_V`, `input_threshold_mA`, `quiescent_uA`, `output_low_V`, `output_max_mA`, `propagation_delay_on_ns`, `propagation_delay_off_ns`, `switching_load_ohm`, `dvdt_immunity_V_ns` |
 
 `equations.clock_setting.set_by` of a controller: `fixed`, `resistor`, `capacitor`, `pin`, `register`, or `none` (no clock: hysteretic). Any but `fixed` and `none` needs `clock_range_kHz` or a
 gap for it: `clock_kHz` then holds for the data sheet's test circuit only. `library.annotate` fills it where the text is plain.
@@ -111,7 +115,7 @@ A board record is a `haslam.part/1` record with `status` `board record`, without
 | `match` | regular expression tested against a part's value, footprint and part-number fields; limits in `library.match_problem` (at most 48 characters, no repetition, at least 5 letters or digits every match contains) |
 | `library` | file name of the datasheet copy in the local datasheet library; absent on a record written or corrected by hand, which `build_part_table.py` never changes |
 
-Classes: those of the full records and `driver`, `load_switch`, `mcu`, `module`. Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
+Classes: those of the full records and `driver` (any chip that drives motors or gates; the full record of one without power switches has the class `gate_driver`, and `compare` takes the two together), `mcu`, `module`. Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
 
 `board.facts(record)` gives the evaluator's numbers:
 
@@ -153,8 +157,14 @@ From `haslam/src`:
 | `python -m haslam.parts index` | the [index page](parts-index.md) |
 | `python -m haslam.parts.regulator MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` | operating point: output limits, dropout, ground current, loss, junction temperature |
 | `python -m haslam.parts.charger MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` | charge current, phase, what limits it, loss, junction temperature; no input-current limit or system load |
+| `python -m haslam.parts.gate_driver MPN --qg 20 --f 200 (kHz) [--qsw 6 --vplateau 3] [--vdd 12] [--ron 0] [--roff 0] [--rg 1] [--cboot 0.1]` | output resistance fitted to the published edge, switching time at the plateau, drive loss and junction temperature, bootstrap ripple |
+| `python -m haslam.parts.load_switch MPN --vin 5 --iout 1.5 [--ta 25] [--theta K/W] [--cout 47] [--vbias 5]` | drop, loss and junction temperature with the resistance at that temperature and input, margin to the current limit, inrush into the output capacitor, power in a short circuit |
+| `python -m haslam.parts.reference MPN [--r1 10000 --r2 10000] [--ta -40 85] [--swing 1] [--vin 4.5 5.5] [--load 0 2] [--cload 1 --current 5]` | output with the divider, error by cause with sum and root of squares, range of the bias resistor of a shunt, stability with a load capacitor |
+| `python -m haslam.parts.optocoupler MPN [--current 1] [--ta -40 85] [--feedback VOUT VKA IC_MA] [--pullup VCC OHM] [--crossover HZ] [--drive V VOL --resistor OHM --tol 5]` | range of the transfer ratio at a current and over temperature, largest diode resistor of an isolated feedback, saturation margin of a pull-up, phase lag of the published pole, diode current of a logic type against its threshold; a ratio away from `ctr_at_mA` and 25 C is an estimate from the curves, named as not guaranteed, and refused without them |
 | `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS fitted to the typical curve, else to the table maxima |
 | `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit, each assumption a comment |
+
+The evaluators of `gate_driver`, `load_switch`, `reference` and `optocoupler` refuse a supply, input, current or temperature outside the record (`parts/refuse.py`): one line on stderr, exit status 2. A junction above its limit is computed and marked `ABOVE THE LIMIT`.
 
 From Python: `library.load(path)`, `library.records()`, `library.interpolate(record, curve, x, logx=False, logy=False)` (never extrapolates), `regulator.psrr_dB(record, f)`, `charger.charge(record, cell, mah, rprog)`.
 

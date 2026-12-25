@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF3112AIDBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF3112AIDBZR: series voltage reference, 1.25 V, 0.2 %, 20 ppm/C, 10 mA, SOT-23-3 (DBZ0003A).",
+ "family": "Texas Instruments REF31, series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF3112AIDBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "REF3120AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3125AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3130AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3133AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3140AIDBZR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref31.pdf",
+   "revision": "SBVS046E - DECEMBER 2003 - REVISED APRIL 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "1fd81fb15648b7b69fb9cc14760b4949877fc63eff3632228815f40c79e164f9"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "OUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 29 DBZ0003A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.2475,
+   "typ": 1.25,
+   "max": 1.2525,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.2,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0,
+   "cond": "no load capacitor needed, stable with any",
+   "src": "ds",
+   "loc": "p. 18 application information",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 292.9,
+   "cond": "DBZ, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "box method, -40 to 125 C; 15 maximum from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 20.0,
+   "max": 65.0,
+   "cond": "input VREF + 0.05 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 5.0,
+   "max": 50.0,
+   "cond": "no load, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "negative: into the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 50.0,
+   "cond": "sourcing; 40 sinking",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "typ": 115.0,
+   "max": 135.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 124.4,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 89.0,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "noise_uV": {
+   "typ": 24.0,
+   "cond": "rms, 10 Hz to 10 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 17.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 8.0,
+   "max": 24.0,
+   "cond": "sourcing 0 to 10 mA, VIN = VREF + 250 mV; printed as 10 typical and 30 maximum uV/mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 16.0,
+   "max": 40.0,
+   "cond": "sinking 0 to 10 mA, VIN = VREF + 100 mV; printed as 20 typical and 50 maximum uV/mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "no load; the output voltage and 0.05 V, at least 1.8 V",
+   "src": "ds",
+   "loc": "p. 7 power supply",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 6-3 (of the 2.5 V part) could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

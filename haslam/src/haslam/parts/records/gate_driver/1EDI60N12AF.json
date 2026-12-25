@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1EDI60N12AF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "1EDI60N12AF: 10 A source / 9.4 A sink isolated gate driver, 120 ns delay, 9.1 V lockout, split outputs, functional isolation to 1200 V, SOIC-8 (DSO-8 narrow body).",
+ "family": "Infineon EiceDRIVER 1EDI Compact, single-channel isolated driver",
+ "variants": [
+  {
+   "mpn": "1EDI20N12AF",
+   "note": "own record"
+  },
+  {
+   "mpn": "1EDI60N12AF",
+   "note": "this record"
+  },
+  {
+   "mpn": "1EDI20I12AF",
+   "note": "own record"
+  },
+  {
+   "mpn": "1EDI60I12AF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-1edi60n12af-datasheet-en.pdf",
+   "revision": "2023-06-23",
+   "retrieved": "2026-12-24",
+   "sha256": "a571f55a8ae0891a61de29bb362aad6f65b906c38225319de250bf3c4d3980df"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (DSO-8 narrow body)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.845,
+    -1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "2",
+    -2.845,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "3",
+    -2.845,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "4",
+    -2.845,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "5",
+    2.845,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "6",
+    2.845,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "7",
+    2.845,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "8",
+    2.845,
+    -1.905,
+    1.31,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "VCC1",
+   "2": "IN+",
+   "3": "IN-",
+   "4": "GND1",
+   "5": "VCC2",
+   "6": "OUT+",
+   "7": "OUT-",
+   "8": "GND2"
+  },
+  "src": "ds",
+  "loc": "p. 16 Figure 10, footprint F1, F2, F3 at the middle of their limits"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "one output, split into source and sink pins",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 13.0,
+   "max": 35.0,
+   "cond": "VCC2 to GND2, output side, operating parameters",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 9.1,
+   "max": 10.0,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 6.0,
+   "typ": 10.0,
+   "cond": "peak, VCC2 15 V; by design",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 6.0,
+   "typ": 9.4,
+   "cond": "peak, VCC2 15 V; by design",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 95.0,
+   "typ": 120.0,
+   "max": 142.0,
+   "cond": "100 pF, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 105.0,
+   "typ": 125.0,
+   "max": 150.0,
+   "cond": "100 pF, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "1 nF, 20 to 80 %",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 9.0,
+   "max": 19.0,
+   "cond": "1 nF, 80 to 20 %",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC2 of the switching times",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "VCC2 15 V, output high",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 165.0,
+   "cond": "output side, 85 C ambient; 145 K/W on the input side",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VCC2 to GND2, output side",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "input_supply_V": {
+   "min": 3.1,
+   "max": 17.0,
+   "cond": "VCC1, input side, operating parameters",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "typ": 2.85,
+   "max": 3.1,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.55,
+   "typ": 2.75,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.5,
+   "cond": "VCC1 5 V; 0.7 of VCC1",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.5,
+   "cond": "VCC1 5 V; 0.3 of VCC1",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "typ": 650.0,
+   "max": 1000.0,
+   "cond": "VCC1 5 V, output high",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 100.0,
+   "cond": "common-mode transient, 1000 V",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_kV": {
+   "max": 1.2,
+   "cond": "voltage between GND2 and GND1, rating; functional isolation without a safety approval",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "creepage_mm": {
+   "typ": 4.0,
+   "cond": "creepage of the package, from page 1",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "pulse_min_ns": {
+   "min": 30.0,
+   "typ": 40.0,
+   "cond": "pulses shorter than this are suppressed",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range is given for the ambient, -40 to 125 C; the junction has an absolute maximum of 150 C."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives peak currents and no resistance or drop."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives peak currents and no resistance or drop."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

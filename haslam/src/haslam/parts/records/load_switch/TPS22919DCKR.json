@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22919DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22919DCKR: 1.6 to 5.5 V, 1.5 A load switch with controlled rise, short-circuit limit and discharge pin, SC70-6 (DCK0006A).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22919DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22919.pdf",
+   "revision": "SLVSEN5B - OCTOBER 2018 - REVISED MAY 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "743c59b01fb0891d2d0f1faba779161cd2d2b6c18edf68e6d5b3279016240c84"
+  }
+ ],
+ "package": {
+  "name": "SC70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "6",
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "ON",
+   "4": "NC",
+   "5": "QOD",
+   "6": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 25 DCK0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VON, QOD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 89.0,
+   "max": 125.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "enabled, output open, 25 C; 20 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.002,
+   "max": 0.02,
+   "cond": "25 C; 800 nA max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "output less than 1.5 V below the input",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1280.0,
+   "cond": "VIN 5 V, 0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 24.0,
+   "cond": "QOD pin, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 210.7,
+   "cond": "DCK, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.5,
+   "cond": "2 ms, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 200.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 105.0,
+   "max": 300.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 0.03,
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "output below the short detection threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "short_threshold_V": {
+   "min": 0.3,
+   "typ": 0.36,
+   "max": 0.46,
+   "cond": "VIN - VOUT",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 180.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 145.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_1V8_us": {
+   "typ": 750.0,
+   "cond": "VIN 1.8 V, 0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1950.0,
+   "cond": "VIN 5 V, 0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 6.0,
+   "cond": "0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0032,
+   "cond": "VIN 5 V, 0.1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 142.0,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 69.0,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.59,
+     68.49
+    ],
+    [
+     25.0,
+     89.02
+    ],
+    [
+     105.0,
+     119.5
+    ],
+    [
+     124.6,
+     124.8
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 200 mA; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     105.0
+    ],
+    [
+     3.6,
+     90.0
+    ],
+    [
+     5.0,
+     89.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCW8",
+   "kind": "spice",
+   "note": "TPS22919 Unencrypted PSpice Transient Model Package (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "\"Internally limited\": the tables run to 125 C, the shutdown is at 180 C."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

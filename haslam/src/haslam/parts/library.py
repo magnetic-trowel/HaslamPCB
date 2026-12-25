@@ -22,11 +22,17 @@ SCHEMA = 'haslam.part/1'
 ROOT = Path(__file__).resolve().parent/'records'
 STATUS = ('research record','board record')
 CLASSES = ('controller','regulator','inductor','capacitor','mosfet','bjt','protection','diode','zener','charger')
-BOARD_CLASSES = CLASSES+('driver','load_switch','mcu','module')    # classes a board record may have
+CLASSES += ('gate_driver',)
+CLASSES += ('load_switch',)
+CLASSES += ('reference',)
+CLASSES += ('optocoupler',)
+BOARD_CLASSES = CLASSES+('driver','mcu','module')    # classes a board record may have
 UNITS = {'V','kV','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
          'dB','S','mS','uS','A_V','V_V','V_s','V_us','A_us','ppm_C','pct_C','count','mV_V','mV_A','mV_K'}
+UNITS |= {'V_ns'}            # slew rate and common-mode transient immunity; 1 V/ns = 1 kV/us
+UNITS |= {'ppm_V','ppm_mA','deg'}  # line and load regulation of a reference, phase
 STRINGS = {'cond','src','loc','note','type','method','uncertainty'}
 NUMBERS = {'min','typ','max'}
 METHODS = {'table','text','digitized','model','vendor-data','computed','fit'}
@@ -89,6 +95,36 @@ REQUIRED = {
     'diode': ['vrrm_V','if_avg_A','ifsm_A','vf_V','ir_uA','cj_pF','tj_max_C','theta_K_W',
               'vf_vs_if','ir_vs_vr','cj_vs_vr'],
 }
+# A gate driver without power switches (a board record of one has the wider class `driver`). supply_V feeds the output stage;
+# rise_time_ns, fall_time_ns and the delays hold at switching_load_nF and switching_supply_V. More facts are due by what the
+# record has: DRIVER_ALSO.
+REQUIRED['gate_driver'] = ['channels_count','supply_V','uvlo_rising_V','uvlo_falling_V','source_current_A','sink_current_A',
+                           'rout_high_ohm','rout_low_ohm','propagation_delay_on_ns','propagation_delay_off_ns','rise_time_ns','fall_time_ns',
+                           'switching_load_nF','switching_supply_V','quiescent_uA','tj_max_C','theta_ja_K_W']
+DRIVER_ALSO = {'hs_max_V': ['boot_supply_V','boot_quiescent_uA','boot_leakage_uA','dead_time_ns','dvdt_immunity_V_ns'],   # a floating high side
+               'isolation_kV': ['input_supply_V','dvdt_immunity_V_ns']}                                                  # an isolation barrier
+# A switch between a supply and its load: load switches, USB power switches, eFuses, ideal diodes and power multiplexers, with the
+# switch inside or as a controller. rds_on_mohm holds at vin_at_V; the resistance of a multiplexer is of one path. The pins say what
+# else is due: SWITCH_SETTINGS.
+REQUIRED['load_switch'] = ['channels_count','vin_V','vin_abs_max_V','iout_max_A','rds_on_mohm','quiescent_uA','shutdown_uA','current_limit_A',
+                           'rise_time_us','discharge_ohm','reverse_leakage_uA','tj_max_C','theta_ja_K_W','rds_on_vs_vin','rds_on_vs_temperature']
+SWITCH_SETTINGS = {'equations.current_limit_setting': r'I_?(LIM|LM|SET|LIMIT|REF)\d?|R_?(ILIM|SET)',      # a pin of this name sets it with a resistor
+                   'equations.rise_time_setting': r'CT\d?|C?SS|SR|D[Vv]/?D[Tt]|CSLEW|CDLY'}               # and this one with a capacitor
+# A voltage reference. reference_V and tolerance_pct (largest deviation from the nominal value) hold at 25 C; the spread over
+# temperature is tempco_ppm_C or, as the sheet has it, reference_deviation_mV. The pins say which facts are due besides: REFERENCE_ALSO.
+REQUIRED['reference'] = ['reference_V','tolerance_pct','load_capacitance_uF','tj_max_C','theta_ja_K_W','reference_vs_temperature']
+REFERENCE_ALSO = {'shunt': ['cathode_min_mA','cathode_max_mA','dynamic_impedance_ohm','impedance_vs_frequency'],                              # a pin CATHODE, no supply pin
+                  'adjustable': ['cathode_max_V','reference_input_uA','reference_vs_cathode_mV_V','gain_vs_frequency','phase_vs_frequency',
+                                 'equations.output_setting'],                                                                                 # a shunt with a pin REF or FB
+                  'series': ['vin_V','dropout_mV','quiescent_uA','iout_max_mA','line_regulation_ppm_V','load_regulation_ppm_mA','noise_uV']}
+# An optocoupler of one or more equal channels. The input is a light-emitting diode; isolation_kV is the rms test voltage of one minute. What
+# else is due depends on the output, by the pins: OPTO_ALSO. ctr_pct holds at ctr_at_mA and 25 C; ctr_vs_current and ctr_vs_temperature have
+# an axis ctr_pct or, relative to the value at ctr_at_mA and 25 C, ctr_ratio.
+REQUIRED['optocoupler'] = ['channels_count','input_vf_V','input_abs_max_mA','isolation_kV','isolation_capacitance_pF','creepage_mm','ambient_max_C']
+OPTO_ALSO = {'transistor': ['ctr_pct','ctr_at_mA','vce_sat_V','vceo_V','collector_max_mA','dark_current_nA','rise_time_us','fall_time_us',
+                            'switching_load_ohm','bandwidth_kHz','ctr_vs_current','ctr_vs_temperature'],                       # a pin COLLECTOR
+             'logic': ['supply_V','input_threshold_mA','quiescent_uA','output_low_V','output_max_mA','propagation_delay_on_ns',
+                       'propagation_delay_off_ns','switching_load_ohm','dvdt_immunity_V_ns']}                                  # a pin VCC
 
 
 def filename(mpn):
@@ -496,6 +532,21 @@ def missing(record):
     if record.get('class')=='regulator':
         need += ['equations.output_setting']*bool({'reference_V','set_current_uA'} & have)
         need += [at for k,at in (('dropout_mV','dropout_at_A'),('psrr_dB','psrr_at_Hz')) if k in record.get('params',{})]
+    if record.get('class')=='gate_driver':
+        need += [k for has,also in DRIVER_ALSO.items() if has in have for k in also]
+        need += ['delay_matching_ns']*(record.get('params',{}).get('channels_count',{}).get('typ',1)>1)
+    if record.get('class')=='load_switch':
+        need += ['vin_at_V']*('rds_on_mohm' in record.get('params',{}))
+        pins = record.get('package',{}).get('pins',{}).values()
+        need += [k for k,name in SWITCH_SETTINGS.items() if any(re.fullmatch(name,p) for p in pins)]
+    if record.get('class')=='reference':
+        pins = set(record.get('package',{}).get('pins',{}).values())
+        need += [] if 'reference_deviation_mV' in have else ['tempco_ppm_C']
+        need += REFERENCE_ALSO['shunt' if 'CATHODE' in pins else 'series']
+        need += REFERENCE_ALSO['adjustable']*('CATHODE' in pins and bool(pins & {'REF','FB'}))
+    if record.get('class')=='optocoupler':
+        pins = set(record.get('package',{}).get('pins',{}).values())
+        need += OPTO_ALSO['logic' if 'VCC' in pins else 'transistor']
     return [k for k in need if k not in have]
 
 
@@ -549,6 +600,13 @@ INDEX_COLUMNS = {
     'zener': [('VZ V','vz_V'),('at mA','vz_at_mA'),('ZZ Ω','zz_ohm'),('ZZK Ω','zzk_ohm'),('IR µA','ir_uA'),('TC mV/K','tempco_mV_K'),('C pF','cj_pF'),('PD W','pd_W')],
     'diode': [('VRRM V','vrrm_V'),('IF A','if_avg_A'),('VF V','vf_V'),('IR µA','ir_uA'),('IFSM A','ifsm_A')],
 }
+INDEX_COLUMNS['gate_driver'] = [('ch','channels_count'),('VDD V','supply_V'),('UVLO V','uvlo_rising_V'),('source A','source_current_A'),('sink A','sink_current_A'),
+                                ('tPLH ns','propagation_delay_on_ns'),('tr ns','rise_time_ns'),('at nF','switching_load_nF'),('HS V','hs_max_V'),('isolation kV','isolation_kV')]
+INDEX_COLUMNS['load_switch'] = [('ch','channels_count'),('VIN V','vin_V'),('IOUT A','iout_max_A'),('Rds mΩ','rds_on_mohm'),('at V','vin_at_V'),('limit A','current_limit_A'),
+                                ('IQ µA','quiescent_uA'),('ISD µA','shutdown_uA'),('tr µs','rise_time_us'),('Rdis Ω','discharge_ohm'),('θJA K/W','theta_ja_K_W')]
+INDEX_COLUMNS['reference'] = [('VREF V','reference_V'),('tol %','tolerance_pct'),('TC ppm/K','tempco_ppm_C'),('dev mV','reference_deviation_mV'),('IK min mA','cathode_min_mA'),
+                              ('IK max mA','cathode_max_mA'),('Z Ω','dynamic_impedance_ohm'),('VK max V','cathode_max_V'),('VIN V','vin_V'),('IQ µA','quiescent_uA'),('IOUT mA','iout_max_mA')]
+INDEX_COLUMNS['optocoupler'] = [('CTR %','ctr_pct'),('at mA','ctr_at_mA'),('VCEO V','vceo_V'),('IF on mA','input_threshold_mA'),('VCC V','supply_V'),('fc kHz','bandwidth_kHz'),('Viso kV','isolation_kV')]
 
 
 def _named(land,pins):
@@ -621,7 +679,7 @@ def index(recs):
         if not rows:
             continue
         cols = INDEX_COLUMNS[kind]
-        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor',protection='ESD and surge protector').get(kind,kind.capitalize())}s ({len(rows)})",'',
+        out += [f"### {dict(mosfet='MOSFET',bjt='Bipolar transistor',protection='ESD and surge protector').get(kind,kind.capitalize().replace('_',' '))}s ({len(rows)})",'',
                 '| MPN | Maker | Package | '+('type | ' if kind=='controller' else '')+' | '.join(c for c,_ in cols)+
                 ' | JLC | req | models |',
                 '|'+'---|'*(len(cols)+6+(kind=='controller'))]

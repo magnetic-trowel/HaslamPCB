@@ -21,13 +21,15 @@ RIBBON = 1.7                  # widest stroke, in points, that a filled outline 
 NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
 
 
-def _paths(svg,rules=False,ribbons=False):
+def _paths(svg,rules=False,ribbons=False,steps=8):
     """Stroked paths in page points: (group, colour, width, [polyline]).
 
     rules adds the filled paths that are nothing but thin boxes: grid lines drawn as filled rectangles.
 
     ribbons adds the filled paths that are long and thin, as centre lines (_ribbon): curves drawn as
     the filled outline of their stroke.
+
+    steps is the number of chords a Bezier piece is drawn out in.
 
     The group is the origin of the path's transform: one figure keeps its origin,
     while grid and traces may be drawn under different scales."""
@@ -66,8 +68,8 @@ def _paths(svg,rules=False,ribbons=False):
             elif op=='C':
                 p0 = cur[-1]
                 x1,y1,x2,y2,x3,y3 = num(6)
-                for k in range(1,9):
-                    t = k/8
+                for k in range(1,steps+1):
+                    t = k/steps
                     u = 1-t
                     cur.append((u**3*p0[0]+3*u*u*t*x1+3*u*t*t*x2+t**3*x3,u**3*p0[1]+3*u*u*t*y1+3*u*t*t*y2+t**3*y3))
             else:

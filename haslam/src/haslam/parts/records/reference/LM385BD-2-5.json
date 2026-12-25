@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM385BD-2-5",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "LM385BD-2-5: 2.5 V fixed shunt reference to 20 mA, 1.5 %, 0 to 70 C, SOIC-8 (D0008A).",
+ "family": "Texas Instruments LM385, micropower shunt reference",
+ "variants": [
+  {
+   "mpn": "LM285D-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385DR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385BD-2-5",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM385BLPR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385LPR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385BPWR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM385PWR-2-5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm385-2.5.pdf",
+   "revision": "SLVS023L - JANUARY 1989 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "85c7a590eeed5fb75f8f3c36e46bcb580927fcd764fd1f65c980b0165ad71a6a"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "NC",
+   "3": "NC",
+   "4": "ANODE",
+   "5": "NC",
+   "6": "NC",
+   "7": "NC",
+   "8": "CATHODE"
+  },
+  "src": "ds",
+  "loc": "p. 18 D0008A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.462,
+   "typ": 2.5,
+   "max": 2.538,
+   "cond": "20 uA to 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 1.52,
+   "cond": "of the limits at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0,
+   "cond": "the loop is stable with all capacitive loads",
+   "src": "ds",
+   "loc": "p. 8 feature description",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 112.0,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "cathode_max_mA": {
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cathode_abs_max_mA": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tempco_ppm_C": {
+   "typ": 20.0,
+   "cond": "average, either sign, over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cathode_min_mA": {
+   "typ": 0.008,
+   "max": 0.02,
+   "cond": "over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_low_mV": {
+   "max": 2.0,
+   "cond": "change from 20 uA to 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_low_hot_mV": {
+   "max": 2.0,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_high_mV": {
+   "max": 20.0,
+   "cond": "change from 1 mA to 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_regulation_high_hot_mV": {
+   "max": 30.0,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dynamic_impedance_ohm": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "100 uA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dynamic_impedance_hot_ohm": {
+   "max": 1.5,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 120.0,
+   "cond": "broadband, 10 Hz to 10 kHz, 100 uA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.5,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 52.1,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     10.28,
+     0.6942
+    ],
+    [
+     23.06,
+     1.141
+    ],
+    [
+     68.41,
+     2.441
+    ],
+    [
+     228.9,
+     6.086
+    ],
+    [
+     479.8,
+     11.02
+    ],
+    [
+     1823.0,
+     36.23
+    ],
+    [
+     3219.0,
+     60.39
+    ],
+    [
+     4919.0,
+     85.65
+    ],
+    [
+     9633.0,
+     141.6
+    ],
+    [
+     18100.0,
+     216.0
+    ],
+    [
+     34030.0,
+     315.1
+    ],
+    [
+     63420.0,
+     438.0
+    ],
+    [
+     116200.0,
+     578.3
+    ],
+    [
+     207500.0,
+     722.3
+    ],
+    [
+     358200.0,
+     850.4
+    ],
+    [
+     592300.0,
+     940.5
+    ],
+    [
+     930300.0,
+     973.4
+    ]
+   ],
+   "cond": "typical, 100 uA, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "Figure 4 is a picture, not a vector drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
