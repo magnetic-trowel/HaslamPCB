@@ -18,14 +18,15 @@ the severity of DRC_CHECKS, whatever the project said. The board and its project
 edited; scoring is untouched (the scorer still uses the board's own severities, register B1).
 
 `static_hazards(board_path, brief)` needs no KiCad: checks the project downgrades, custom
-rules that downgrade their own severity, a .kicad_dru KiCad drops, design minimums below
-what mainstream fabs build, and net classes whose clearance is below IPC-2221B Table 6-1
+rules that downgrade their own severity, a .kicad_dru KiCad drops, design minimums and component
+holes below what the board's fab builds, and net classes whose clearance is below IPC-2221B Table 6-1
 for the voltage haslam.circuit assigns the net. The list and its reasons:
 docs/topics/kicad/mcp-tool-surface-spec.md ("Hazards").
 """
 from __future__ import annotations
 
 import json
+import math
 import re
 import shutil
 import tempfile
@@ -122,11 +123,20 @@ KICAD_DEFAULTS = dict(hole_to_hole="warning", holes_co_located="warning", track_
                       missing_courtyard="ignore")
 _RANK = dict(ignore=0, warning=1, error=2)
 
-# Smallest absolute limits among JLCPCB (2L and multilayer), PCBWay standard and OSH Park
-# (dfm-fab-limits.md, fab pages read 2026-10-20): a design minimum below these is not
-# standard capability at any of them (advanced/HDI services may still build it).
-FAB_FLOORS = dict(clearance=0.09, track_width=0.09, hole=0.15, annular=0.10, edge_clearance=0.2,
-                  hole_to_hole=0.127)
+# Smallest value (mm, 1 oz) each fab builds, by copper layers (dfm-fab-limits.md, fab pages read 2026-10-20): `annular` and
+# `hole_to_hole` are a via's, `pad_annular` and `pad_hole_to_hole` a component hole's, which JLCPCB limits more tightly
+# (a component hole is drilled larger, for a lead, and its ring carries the solder joint). A value a fab does not publish
+# is absent. JLCPCB's via ring is its 0.25 mm via on a 0.15 mm hole.
+_JLC = dict(hole=0.15, annular=0.05, edge_clearance=0.2, hole_to_hole=0.2, pad_hole_to_hole=0.45)
+_PCBWAY = dict(clearance=0.10, track_width=0.10, hole=0.15, annular=0.15, pad_annular=0.15, edge_clearance=0.2)
+_OSH = dict(hole=0.254, edge_clearance=0.381, hole_to_hole=0.127, pad_hole_to_hole=0.127)
+FAB_LIMITS = {
+    "jlcpcb": dict(name="JLCPCB", two_layer=dict(_JLC, clearance=0.10, track_width=0.10, pad_annular=0.18),
+                   multilayer=dict(_JLC, clearance=0.09, track_width=0.09, pad_annular=0.15)),
+    "pcbway": dict(name="PCBWay", two_layer=_PCBWAY, multilayer=_PCBWAY),
+    "oshpark": dict(name="OSH Park", two_layer=dict(_OSH, clearance=0.152, track_width=0.152, annular=0.127, pad_annular=0.127),
+                    multilayer=dict(_OSH, clearance=0.127, track_width=0.127, annular=0.102, pad_annular=0.102)),
+}
 
 # IPC-2221B Table 6-1, minimum conductor spacing (mm) by peak voltage between conductors:
 # B1 internal, B2 external uncoated (<= 3050 m). Rows: (upper V, B1, B2); above 500 V the last row plus mm per volt above 500.
@@ -208,7 +218,11 @@ def static_hazards(board_path, brief=None, board=None):
         except Exception:      # noqa: BLE001 - static hazards must never stop a report
             rules = None
     if rules is not None:
-        out += _fab_floor_hazards(rules)
+        fab = _board_fab(board_path)
+        cu = getattr(getattr(board, "stackup", None), "copper", None) if board is not None else None
+        out += _fab_floor_hazards(rules, len(cu) if cu else None, fab)
+        if cu:
+            out += component_hole_hazards(board, fab)
         out += _voltage_hazards(rules, brief, board)
     return out
 
@@ -270,36 +284,156 @@ _DRU_FLOOR = dict(clearance="clearance", track_width="track_width", hole_size="h
                   edge_clearance="edge_clearance", hole_to_hole="hole_to_hole")
 
 
-def _fab_floor_hazards(rules):
-    """Design minimums below every mainstream fab's absolute limit (FAB_FLOORS)."""
+def _board_fab(board_path=None):
+    """The board's fab (haslam.route.fab.profile: --set fab, HASLAM_FAB, else the default) where its limits are known here."""
+    from haslam.route.fab import profile
+    try:
+        key = profile(board_path=board_path)["key"]
+    except KeyError:
+        return None
+    return key if key in FAB_LIMITS else None
+
+
+def _fab_verdict(value, key, layers, fab):
+    """What the fabs make of `value` for limit `key`: dict(floor, by, cannot, can, unknown) when the board's `fab` does not
+    build it (with no known fab: when none that publishes the limit does), else None. layers None: read as multilayer."""
+    side = "two_layer" if layers is not None and layers <= 2 else "multilayer"
+    lim = {k: f[side].get(key) for k, f in FAB_LIMITS.items()}
+    names = lambda ks: [FAB_LIMITS[k]["name"] for k in ks]  # noqa: E731
+    cannot = [k for k, v in lim.items() if v is not None and value < v - 1e-9]
+    can = [k for k, v in lim.items() if v is not None and k not in cannot]
+    judge = fab if fab and lim.get(fab) is not None else None
+    if (judge not in cannot) if judge else (not cannot or can):
+        return None
+    return dict(floor=lim[judge] if judge else min(lim[k] for k in cannot), by=names([judge])[0] if judge else None,
+                cannot=names(cannot), can=names(can), unknown=names([k for k, v in lim.items() if v is None]))
+
+
+def _fab_words(v):
+    """'below the 0.2 mm JLCPCB builds; OSH Park builds it' for a _fab_verdict."""
+    s = f"below the {v['floor']:g} mm {v['by'] or 'any of ' + ', '.join(v['cannot'])} builds"
+    others = [n for n in v["cannot"] if n != v["by"]] if v["by"] else []
+    if others:
+        s += f"; {' and '.join(others)} {'does' if len(others) == 1 else 'do'} not build it either"
+    if v["can"]:
+        s += f"; {' and '.join(v['can'])} {'does' if len(v['can']) == 1 else 'do'}"
+    if v["unknown"]:
+        s += f" ({' and '.join(v['unknown'])}: no figure on file)"
+    return s
+
+
+def _fab_floor_hazards(rules, layers=None, fab=None):
+    """Design minimums below what the board's fab builds (FAB_LIMITS); the message says what the other fabs do."""
     out = []
 
-    def flag(obj, what, val, floor, src):
+    def check(obj, what, val, key, src):
+        v = _fab_verdict(val, key, layers, fab) if val and val > 0 else None
+        if v is None:
+            return
         out.append(H.make("below_fab_floor", "warn", "manufacturing",
-                          f"{what} is {val:g} mm, below the {floor:g} mm that JLCPCB, PCBWay and OSH Park build "
-                          "at standard capability; copper drawn to it needs an advanced (HDI) fab.",
-                          objects=[obj], evidence=dict(value_mm=val, floor_mm=floor, source=src,
-                                                       limit_source="dfm-fab-limits.md fab profiles"),
-                          fix=f"Raise it to at least {floor:g} mm, or confirm the fab and its capability."))
+                          f"{what} is {round(val, 4):g} mm, {_fab_words(v)}.",
+                          objects=[obj], evidence=dict(value_mm=round(val, 4), floor_mm=v["floor"], fab=v["by"], cannot_build=v["cannot"],
+                                                       can_build=v["can"], source=src, limit_source="dfm-fab-limits.md fab profiles"),
+                          fix=f"Raise it to at least {v['floor']:g} mm, or confirm the fab and its capability."))
     for f, key, what in _FLOOR_FIELDS:
-        v = getattr(rules, f, None)
-        if v and 0 < v < FAB_FLOORS[key] - 1e-9:
-            flag(f, what, round(v, 4), FAB_FLOORS[key], ".kicad_pro design rules")
+        check(f, what, getattr(rules, f, None), key, ".kicad_pro design rules")
     for name, nc in (getattr(rules, "netclasses", None) or {}).items():
         if "," in name:
             continue
         for f, key in (("clearance", "clearance"), ("track_width", "track_width"), ("via_drill", "hole")):
-            v = getattr(nc, f, None)
-            if v and 0 < v < FAB_FLOORS[key] - 1e-9:
-                flag(f"netclass {name}", f"net class '{name}' {f.replace('_', ' ')}", round(v, 4), FAB_FLOORS[key],
-                     ".kicad_pro net class")
+            check(f"netclass {name}", f"net class '{name}' {f.replace('_', ' ')}", getattr(nc, f, None), key, ".kicad_pro net class")
     for r in getattr(rules, "custom", None) or []:
         for c in r.get("constraints") or []:
             key = _DRU_FLOOR.get(c.get("type"))
-            v = c.get("min")
-            if key and v is not None and 0 < v < FAB_FLOORS[key] - 1e-9:
-                flag(f"rule {r.get('name')}", f"custom rule '{r.get('name')}' {c.get('type')} minimum", round(v, 4),
-                     FAB_FLOORS[key], ".kicad_dru")
+            if key:
+                check(f"rule {r.get('name')}", f"custom rule '{r.get('name')}' {c.get('type')} minimum", c.get("min"), key, ".kicad_dru")
+    return out
+
+
+def _hole_axis(p, x, y, rot):
+    """(axis, radius) of a pad's hole at (x, y) turned by `rot` degrees (counter-clockwise, y down): a slot's centre line, a
+    round hole's centre."""
+    from shapely.geometry import LineString, Point
+    w, h = p.slot or (p.drill, p.drill)
+    half, a = abs(w - h) / 2, math.radians(rot + (0 if w >= h else 90))
+    dx, dy = half * math.cos(a), -half * math.sin(a)
+    return (LineString([(x - dx, y - dy), (x + dx, y + dy)]) if half > 1e-9 else Point(x, y)), min(w, h) / 2
+
+
+def _thermal_via(p, same):
+    """Is this hole one of an exposed pad's, inside a surface pad of its number?"""
+    from haslam.place.legalize import pad_shape
+    axis, _ = _hole_axis(p, p.lx, p.ly, p.lrot)
+    return any(q.kind == "smd" and pad_shape(q).covers(axis) for q in same)
+
+
+def _ring(p, same):
+    """Narrowest copper ring (mm) round the plated hole of pad `p`, over its padstack's layers; 0 where the hole reaches the
+    copper's edge. `same`: the footprint's pads of its number, whose copper may complete a pad drawn in pieces."""
+    from haslam.place.legalize import pad_shape
+    axis, rad = _hole_axis(p, p.lx, p.ly, p.lrot)
+    out = []
+    for layer in {None, *p.layer_shapes}:
+        cu = pad_shape(p, layer)
+        for q in same:
+            if q is not p and set(q.layers) >= {c for c in p.layers if c.endswith(".Cu")}:
+                cu = cu.union(pad_shape(q, layer))
+        out.append(axis.distance(cu.boundary) - rad)
+    return max(0.0, min(out))
+
+
+def component_hole_hazards(board, fab=None):
+    """component_hole_below_fab (warn): plated component holes whose ring, or whose wall to the next one, is below what the
+    board's fab drills. Holes are the footprint library's: DRC judges them by the board's rules only, which are set for vias."""
+    from shapely.strtree import STRtree
+    layers = len(getattr(getattr(board, "stackup", None), "copper", None) or []) or None
+    holes, rings = [], {}
+    for i, fp in enumerate(board.footprints):
+        by_number = {}
+        for p in fp.pads:
+            by_number.setdefault(p.number, []).append(p)
+        for p in fp.pads:
+            if p.kind != "thru_hole" or not p.drill:
+                continue
+            if _thermal_via(p, by_number[p.number]):
+                continue                                         # a via drawn as a pad: no lead, the board's via rules hold
+            name = f"{fp.ref}.{p.number}"
+            if p.fab != "castellated":
+                ring = _ring(p, by_number[p.number])
+                if ring > 0 or p.net:                            # no copper and no net: a locating hole, drilled bare
+                    rings[name] = min(ring, rings.get(name, ring))
+            holes.append((name, i, *_hole_axis(p, p.x, p.y, fp.rot + (-p.lrot if fp.side == "B" else p.lrot))))
+    out = []
+
+    def report(what, key, found, fix):
+        bad = sorted((v, n) for n, v in found.items() if _fab_verdict(v + 1e-3, key, layers, fab))     # 1 um: polygon arcs
+        if not bad:
+            return
+        v = _fab_verdict(bad[0][0] + 1e-3, key, layers, fab)
+        out.append(H.make("component_hole_below_fab", "warn", "manufacturing",
+                          f"{len(bad)} {what}, the narrowest {bad[0][0]:.3g} mm at {bad[0][1]}, {_fab_words(v)}.",
+                          objects=[n for _, n in bad[:12]],
+                          evidence=dict(limit=key, n=len(bad), value_mm=round(bad[0][0], 4), floor_mm=v["floor"], fab=v["by"],
+                                        cannot_build=v["cannot"], can_build=v["can"], layers=layers,
+                                        limit_source="dfm-fab-limits.md fab profiles"), fix=fix))
+    report("plated component hole(s) with a thin copper ring", "pad_annular", rings,
+           "Use a footprint with a larger pad or a smaller hole, or a fab that builds this ring.")
+    gaps = {}
+    top = max((f[s].get("pad_hole_to_hole") or 0.0 for f in FAB_LIMITS.values() for s in ("two_layer", "multilayer")), default=0.0)
+    if len(holes) > 1:
+        rmax = max(h[3] for h in holes)
+        tree = STRtree([h[2] for h in holes])
+        for i, (n, part, axis, rad) in enumerate(holes):
+            for j in tree.query(axis, predicate="dwithin", distance=rad + rmax + top):
+                n2, part2, axis2, rad2 = holes[int(j)]
+                if j <= i:
+                    continue
+                d = axis.distance(axis2)
+                if d < 1e-6 or (d < rad + rad2 and (n, part) == (n2, part2)):
+                    continue                           # on one another (KiCad's holes_co_located), or one slot drawn as several
+                gaps[f"{n} - {n2}"] = min(d - rad - rad2, gaps.get(f"{n} - {n2}", math.inf))
+    report("pair(s) of plated component holes close together", "pad_hole_to_hole", gaps,
+           "Use a footprint with a wider pitch or smaller holes, move the parts apart, or a fab that builds this wall.")
     return out
 
 

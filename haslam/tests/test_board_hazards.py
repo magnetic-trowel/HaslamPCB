@@ -3,12 +3,13 @@
 """haslam.board_hazards: the recheck with forced severities, and static project hazards."""
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from haslam import board_hazards as B
 from haslam import hazards as H
-from haslam.board.model import NetClass, Rules
+from haslam.board.model import Footprint, NetClass, Pad, Rules
 
 TWO_PADS = Path(__file__).parents[2] / "bench" / "tests" / "fixtures" / "two_pads.kicad_pcb"
 
@@ -78,6 +79,40 @@ def test_voltage_and_fab_floor_hazards():
     assert B._voltage_hazards(rules, brief, board) == []
     ff = B._fab_floor_hazards(rules)
     assert [h["objects"] for h in ff] == [["clearance"]]
+
+
+def test_fab_floor_is_the_board_fabs_own():
+    """A value one fab builds is not said to be built by the others, and the board's fab decides."""
+    rules = Rules(clearance=0.13, track_min=0.13, annular_min=0.075, edge_clearance=0.25, hole_to_hole=0.15)
+    jlc = {h["objects"][0]: h for h in B._fab_floor_hazards(rules, 4, "jlcpcb")}
+    assert set(jlc) == {"hole_to_hole"}                                     # vias need 0.2 mm there; a 0.075 mm via ring is built
+    e = jlc["hole_to_hole"]
+    assert e["evidence"]["cannot_build"] == ["JLCPCB"] and e["evidence"]["can_build"] == ["OSH Park"]
+    assert "0.2 mm JLCPCB builds" in e["message"] and "OSH Park does" in e["message"]
+    osh = {h["objects"][0] for h in B._fab_floor_hazards(rules, 4, "oshpark")}
+    assert osh == {"annular_min", "edge_clearance"}
+    assert {h["objects"][0] for h in B._fab_floor_hazards(rules, 2, "oshpark")} == {"clearance", "track_min", "annular_min", "edge_clearance"}
+
+
+def _holes(*pads, rot=0.0, side="F"):
+    ps = [Pad(number=str(i + 1), net="N", kind="thru_hole", shape="circle", size=sz, lx=x, ly=y, lrot=0, x=x, y=y, drill=d, slot=slot,
+              layers=["F.Cu", "B.Cu"]) for i, (x, y, sz, d, slot) in enumerate(pads)]
+    fp = Footprint(ref="J1", value="", lib_id="", uuid="", x=0, y=0, rot=rot, side=side, locked=False, fields={}, pads=ps, attrs=[])
+    return lambda n: SimpleNamespace(footprints=[fp], stackup=SimpleNamespace(copper=[f"L{i}" for i in range(n)]))
+
+
+def test_component_holes_against_the_fab():
+    """A component hole's ring and spacing have limits of their own, not a via's."""
+    board = _holes((0, 0, (1.33, 1.33), 1.0, None), (1.4, 0, (1.4, 1.4), 1.0, None), (10, 0, (1.7, 1.7), 1.0, None))
+    two = {h["evidence"]["limit"]: h for h in B.component_hole_hazards(board(2), "jlcpcb")}
+    assert two["pad_annular"]["objects"] == ["J1.1"] and two["pad_annular"]["evidence"]["value_mm"] == pytest.approx(0.165, abs=1e-3)      # 0.18 on 2 layers
+    assert two["pad_hole_to_hole"]["objects"] == ["J1.1 - J1.2"] and two["pad_hole_to_hole"]["evidence"]["value_mm"] == 0.4   # 0.45
+    assert {h["evidence"]["limit"] for h in B.component_hole_hazards(board(4), "jlcpcb")} == {"pad_hole_to_hole"}  # 0.15 on 4
+    assert B.component_hole_hazards(board(2), "oshpark") == []
+    # slots: the wall runs between their sides, whichever way the footprint is turned
+    slots = lambda rot: _holes((0, 0, (3, 1.6), 1.0, (2.4, 1.0)), (0, 1.8, (3, 1.6), 1.0, (2.4, 1.0)), rot=rot)(4)  # noqa: E731
+    assert B.component_hole_hazards(slots(0), "jlcpcb") == []                                # 0.8 mm between the long sides
+    assert B.component_hole_hazards(slots(90), "jlcpcb")[0]["evidence"]["value_mm"] < 0      # end to end they meet
 
 
 def test_static_hazards_from_project(tmp_path):
@@ -240,3 +275,23 @@ def test_the_return_path_check_has_its_own_need(monkeypatch):
         assert rp == dict(skipped="time") and hz[0]["code"] == "return_path_skipped"
     finally:
         budget.set_mode("time")
+
+
+def test_a_pad_drawn_in_pieces_is_one_pad():
+    """Two holes of one number that overlap are one slot, and another pad of the number can carry a hole's copper."""
+    board = _holes((0, 0, (1.4, 1.4), 1.0, None), (0.5, 0, (1.4, 1.4), 1.0, None))(4)
+    for p in board.footprints[0].pads:
+        p.number = "1"
+    assert B.component_hole_hazards(board, "jlcpcb") == []
+    small = _holes((0, 0, (0.7, 0.7), 1.0, None))(4)
+    assert B.component_hole_hazards(small, "jlcpcb")[0]["evidence"]["value_mm"] == 0.0
+    small.footprints[0].pads.append(Pad(number="1", net="N", kind="thru_hole", shape="rect", size=(2, 2), lx=0, ly=0, lrot=0, x=0, y=0,
+                                        layers=["F.Cu", "B.Cu"]))
+    assert B.component_hole_hazards(small, "jlcpcb") == []
+    # an exposed pad's thermal vias are vias, whatever the footprint draws them as
+    ep = _holes(*[(x, 0, (0.4, 0.4), 0.2, None) for x in (0, 0.6)])(4)
+    for p in ep.footprints[0].pads:
+        p.number = "9"
+    assert {h["evidence"]["limit"] for h in B.component_hole_hazards(ep, "jlcpcb")} == {"pad_annular", "pad_hole_to_hole"}
+    ep.footprints[0].pads.append(Pad(number="9", net="N", kind="smd", shape="rect", size=(3, 3), lx=0, ly=0, lrot=0, x=0, y=0, layers=["F.Cu"]))
+    assert B.component_hole_hazards(ep, "jlcpcb") == []
