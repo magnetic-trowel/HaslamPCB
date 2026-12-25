@@ -866,8 +866,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     rep["severity"] = dict(mode=P.severity_mode, project_downgrades=dict(P.downgraded))
     rep["severity_used"] = P.severity_mode
     rep.setdefault("hazards", []).extend(P.severity_hazards())
-    if fixed_text(board):
-        # board-level copper text: KiCad's glyphs for the exact check (and the silk texts with
+    if fixed_text(board) or P.inner_text or any(p.fp.cu_text for p in P.parts):
+        # copper text (the board's on any layer, a footprint's own): KiCad's glyphs for the exact check (and the silk texts with
         # them, one pcbnew call)
         rep["silk_text"] = exactmod.refine_silk_text(P, log=log)
     if angle_step:

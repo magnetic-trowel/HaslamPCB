@@ -201,17 +201,20 @@ class Footprint(_Dict):
     #                                            frame, stroked graphics
     silk_text: dict = field(default_factory=dict)  # library layer (F/B.SilkS) -> [Polygon]: visible texts,
     #                                                estimated boxes (haslam.place.exact.refine_silk_text: glyphs)
+    cu_text: dict = field(default_factory=dict)    # the same for visible texts on F/B.Cu: copper without a net
 
     _to = {"pads": lambda v: [p.to_dict() for p in v], "courtyard": _polys_to, "body": _polys_to,
            "courtyard_back": _polys_to, "edge_cuts": _lines_to,
            "graphics": lambda v: {k: _polys_to(p) for k, p in v.items()},
            "silk": lambda v: {k: _polys_to(p) for k, p in v.items()},
-           "silk_text": lambda v: {k: _polys_to(p) for k, p in v.items()}}
+           "silk_text": lambda v: {k: _polys_to(p) for k, p in v.items()},
+           "cu_text": lambda v: {k: _polys_to(p) for k, p in v.items()}}
     _from = {"pads": lambda v: [Pad.from_dict(p) for p in v], "courtyard": _polys_from,
              "body": _polys_from, "courtyard_back": _polys_from, "edge_cuts": _lines_from,
              "graphics": lambda v: {k: _polys_from(p) for k, p in v.items()},
              "silk": lambda v: {k: _polys_from(p) for k, p in v.items()},
-             "silk_text": lambda v: {k: _polys_from(p) for k, p in v.items()}}
+             "silk_text": lambda v: {k: _polys_from(p) for k, p in v.items()},
+             "cu_text": lambda v: {k: _polys_from(p) for k, p in v.items()}}
 
 
 @dataclass
@@ -376,10 +379,13 @@ class Board(_Dict):
     #                                                 (gr_* shapes with stroke widths; gr_text as its box)
     copper: dict = field(default_factory=dict)      # net -> {layer: [Polygon]}: board-level copper shapes that
     #                                                 carry a net (KiCad 8+: they conduct, like a small pour)
+    netless: dict = field(default_factory=dict)     # layer -> [Polygon]: board-level copper without a net (artwork,
+    #                                                 marks, texts as their boxes): every net keeps its clearance
 
     _to = {"footprints": lambda v: [f.to_dict() for f in v],
            "graphics": lambda v: {k: _polys_to(p) for k, p in v.items()},
            "copper": lambda v: {n: {k: _polys_to(p) for k, p in d.items()} for n, d in v.items()},
+           "netless": lambda v: {k: _polys_to(p) for k, p in v.items()},
            "nets": lambda v: {k: n.to_dict() for k, n in v.items()},
            "outline": _polys_to,
            "keepouts": lambda v: [k.to_dict() for k in v],
@@ -391,6 +397,7 @@ class Board(_Dict):
     _from = {"footprints": lambda v: [Footprint.from_dict(f) for f in v],
              "graphics": lambda v: {k: _polys_from(p) for k, p in v.items()},
              "copper": lambda v: {n: {k: _polys_from(p) for k, p in d.items()} for n, d in v.items()},
+             "netless": lambda v: {k: _polys_from(p) for k, p in v.items()},
              "nets": lambda v: {k: Net.from_dict(n) for k, n in v.items()},
              "outline": _polys_from,
              "keepouts": lambda v: [Keepout.from_dict(k) for k in v],
