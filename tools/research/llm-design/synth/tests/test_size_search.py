@@ -133,3 +133,23 @@ def test_old_state_records_are_judged_from_their_runs(tmp_path):
     assert S.attempt_class(old) == "local" and S.attempt_seed(old) == 1
     gone = {"outline": [70, 72], "ok": False, "stage": "gates", "run": str(tmp_path / "nope" / "s3")}
     assert S.attempt_class(gone) == "size" and S.attempt_seed(gone) == 3
+
+
+def _edge(run, *fail):
+    (run / "eval" / "edge.json").write_text(json.dumps(dict(parts={}, fail=list(fail), unknown=[])))
+    return run
+
+
+def test_a_part_off_its_edge_fails_the_attempt_and_does_not_grow_the_board(tmp_path):
+    ok = _edge(run_dir(tmp_path, "ok"))
+    assert S.classify(ok)[0] == "pass"
+    bad = _edge(run_dir(tmp_path, "a", [STARVED]), "J2: 11.4 mm inside the east edge")
+    cls, why = S.classify(bad)
+    assert cls == "edge" and "J2: 11.4 mm" in why[0]
+    r1 = rec(bad, (60, 30)) | {"detail": {k: v[1] for k, v in S.gates(bad).items()}}
+    ol, seed, why = S.next_step([r1], 2.0, 500, opts())
+    assert ol == (60, 30) and seed == 2 and "J2" in why                      # the placement's fault: another seed
+    ol, _, why = S.next_step([r1, dict(r1, seed=2)], 2.0, 500, opts())
+    assert ol is None and "J2" in why
+    pre = dict(outline=[60, 30], seed=1, ok=False, stage="preflight", **{"class": "edge"}, detail=["FAIL board.edge: J2"])
+    assert S.next_step([pre], 2.0, 500, opts())[0] is None                   # a fixed part: no seed moves it

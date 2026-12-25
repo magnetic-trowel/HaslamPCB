@@ -14,12 +14,13 @@ parts and holes to edges (board_spec.py) so it serves every outline.
 2. Each attempt: a copy of DESIGN_OUT in WORKDIR/<W>x<H>/out, sch_to_board.py --outline, preflight.py, then layout.sh
    with HASLAM_EVAL=0 (physics is scored once, at the chosen size) and HASLAM_TIME=--time when given.
 3. Gates: KiCad DRC on the routed board 0 errors and 0 unconnected (eval/drc.json), width_check.py passes
-   (eval/width.json). Each attempt is classified (classify()):
+   (eval/width.json), edge_check.py passes (eval/edge.json). Each attempt is classified (classify()):
    | class | meaning | search |
    |---|---|---|
    | pass | every gate passes | fits: shrink |
    | local | 0 unconnected, width passes, the only DRC errors are starved_thermal (a zone-fill spoke count) and at most MAX_SLIPS clearance / hole_clearance errors (router slips at one or two spots) | fits: shrink (more room would not change them); the layout stage must still pass its seeds |
    | width | 0 unconnected and only local DRC errors, but tracks too narrow | stop before any fit: the router's widths do not depend on room (obd-solar FRICTION.md #47) |
+   | edge | the same, but a part that belongs on an edge does not reach it or something stands in its mating direction (edge_check.py) | before any fit: the next seed (--local-retries), then stop; at once when a fixed part fails in preflight. Room does not move a part to its edge |
    | size | anything else: open connections, other DRC errors, more slips, a failed preflight | grow (before a fit) or stop (after one) |
    Before the first fit the outline grows by 1/--shrink in area; after it, the next outline is the smallest fit
    shrunk by --shrink; the search stops at the first non-fit after a fit, at --max-density, or after --max-attempts
@@ -83,6 +84,12 @@ def gates(run):
         g["width"] = (not f, f"too narrow: {', '.join(f)}" if f else "all current-carrying nets wide enough")
     else:
         g["width"] = (False, "no eval/width.json (width_check did not run)")
+    e = run / "eval" / "edge.json"
+    if e.exists():                                  # absent: a run routed before this gate existed
+        d = json.loads(e.read_text())
+        f, u = d.get("fail", []), d.get("unknown", [])
+        g["edge"] = (not f, ("edge parts: " + "; ".join(f) if f else "edge parts at their edge")
+                     + (f" (not judged: {'; '.join(u)})" if u else ""))
     return g
 
 
@@ -100,7 +107,7 @@ FIT = ("pass", "local")
 
 
 def classify(run, allow_local=True):
-    """(class, [reasons]) of one routed attempt: 'pass', 'local', 'width' or 'size' (module docstring, step 3).
+    """(class, [reasons]) of one routed attempt: 'pass', 'local', 'width', 'edge' or 'size' (module docstring, step 3).
     Reasons name what failed: each local DRC error for 'local', the gate details otherwise."""
     g = gates(run)
     if all(ok for ok, _ in g.values()):
@@ -117,9 +124,11 @@ def classify(run, allow_local=True):
     local_drc = unc == 0 and not other and len(slips) <= MAX_SLIPS
     if local_drc and not g["width"][0]:
         return "width", [g["width"][1]]
+    if local_drc and not g.get("edge", (True,))[0]:
+        return "edge", [g["edge"][1]]
     if local_drc and allow_local:
         return "local", [_describe(v) for v in minor + slips]
-    why = [g["drc"][1]] + ([] if g["width"][0] else [g["width"][1]])
+    why = [g["drc"][1]] + [g[k][1] for k in ("width", "edge") if not g.get(k, (True,))[0]]
     if unc == 0 and not other and slips:
         why.append(f"{len(slips)} clearance errors (more than {MAX_SLIPS}: not a local slip)"
                    if len(slips) > MAX_SLIPS else "local errors only, counted as a failure (--no-local)")
@@ -188,6 +197,13 @@ def next_step(attempts, aspect, area, a):
             return None, None, ("every connection routed but tracks are too narrow; a larger board will not fix the "
                                 "router's widths (obd-solar FRICTION.md #47)")
         last = attempts[-1]["outline"]
+        if cls[-1] == "edge":
+            d = attempts[-1].get("detail")
+            what = "; ".join(d) if isinstance(d, list) else (d or {}).get("edge") if isinstance(d, dict) else d
+            if attempts[-1].get("stage") != "preflight" and len(at(last)) <= a.local_retries:
+                seed = max(attempt_seed(x, a.seed) for x, _ in at(last)) + 1
+                return tuple(last), seed, f"the placement missed an edge ({what}): try seed {seed}"
+            return None, None, f"a larger board does not move a part to its edge: {what}"
         f = math.sqrt(1 / a.shrink)
         return (math.ceil(last[0] * f), math.ceil(last[1] * f)), a.seed, "grow: no outline fits yet"
     first = next(i for i, c in enumerate(cls) if c in FIT)
@@ -255,7 +271,8 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     r = subprocess.run([sys.executable, str(HERE / "preflight.py"), str(board)], capture_output=True, text=True, env=env)
     if r.returncode != 0:
         fails = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
-        return {"outline": [W, H], "seed": seed, "ok": False, "class": "size", "stage": "preflight",
+        edge = any(ln.startswith("FAIL board.edge") for ln in fails)
+        return {"outline": [W, H], "seed": seed, "ok": False, "class": "edge" if edge else "size", "stage": "preflight",
                 "detail": fails[:6]}
     run = d / f"s{seed}"
     if run.exists():                      # an earlier search's board and reports must not be read as this one's

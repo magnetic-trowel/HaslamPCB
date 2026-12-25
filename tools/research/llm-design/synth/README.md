@@ -316,6 +316,15 @@ d.board(width_mm=50, height_mm=78, quantity=5,                 # quantity: board
 d.place.fixed("J1", 18.65, 3.5, rotation=90, source="host header on the north edge")
 ```
 
+The size search changes the outline, so the build writes the edge beside the coordinates (`edge`, `inset`, `along`) for a
+fixed part whose courtyard is within 1 mm of an edge and that belongs there (a connector, or a body that overhangs the
+edge or faces it by its footprint); `sch_to_board.py --outline` then moves it with that edge. A fixed connector elsewhere
+keeps its coordinates and is named by `board.fixed_edge` (info). A hand board.json may state the same part as an edge
+anchor: only position, side and rotation have to agree. `scripts/edge_check.py` judges the routed board
+(`eval/edge.json`, a gate of the size and layout stages) and preflight's fixed parts (`board.edge`): the part reaches its
+edge and nothing on its side of the board stands in its mating direction. A mating side the footprint does not show is
+listed as not judged.
+
 When the brief fixes the outline (an enclosure, a module size), say so: `d.board(..., outline_required="REQ-4: 50 x 35 mm module")`
 writes board.json `outline_required`, and `pipeline.py size` then tries only that outline instead of searching.
 
@@ -471,6 +480,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
+| `board.fixed_edge` | info | fixed connectors not on an edge: they keep their coordinates when the size search changes the outline |
 | `board.no_board_json` | info | a board with only an outline and holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
 | `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |

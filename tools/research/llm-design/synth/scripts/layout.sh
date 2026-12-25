@@ -6,7 +6,7 @@
 # finishing, then KiCad DRC on the re-opened board, the width and tombstone gates and the physics of the intent file.
 #   layout.sh BOARD.kicad_pcb OUTDIR [SEED]          (minutes to hours: through haslamq on a shared host)
 # BOARD's .kicad_pro, .kicad_dru, .haslam_intent.json (and the folder's fp-lib-table) sit beside it. Writes
-# OUTDIR/<stem>.kicad_pcb, OUTDIR/eval/{drc.json,width.json,excite.json,status.json,settings.json,timing.tsv,...}
+# OUTDIR/<stem>.kicad_pcb, OUTDIR/eval/{drc.json,width.json,edge.json,excite.json,status.json,settings.json,timing.tsv,...}
 # and OUTDIR/RESULT, one line:
 #   OK <board> drc_errors=N unconnected=M ...      exit 0
 #   FAILED layout: ...                             exit 1 (no board written)
@@ -198,6 +198,16 @@ if [ -f "$NL" ]; then
   PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/width_check.py" "$OUT" "$NL" \
     ${WI:+--injections "$WI"} --json "$OUTD/eval/width.json" > "$OUTD/eval/width.txt" 2>&1 || true
 fi
+# parts that belong on a board edge reach it and nothing stands in their mating direction (edge_check.py): KiCad's DRC
+# has no rule for it. A crash is a failed gate, not a missing one.
+BJ=; for f in "$(dirname "$IN")/board.json" "$(dirname "$IN")/../board.json"; do
+  if [ -f "$f" ]; then BJ=$f; break; fi
+done
+rm -f "$OUTD/eval/edge.json"
+PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/edge_check.py" "$OUT" ${BJ:+"$BJ"} --json "$OUTD/eval/edge.json" \
+  > "$OUTD/eval/edge.txt" 2>&1 || true
+[ -s "$OUTD/eval/edge.json" ] || echo '{"parts": {}, "fail": ["edge_check.py did not run (eval/edge.txt)"], "unknown": []}' \
+  > "$OUTD/eval/edge.json"
 export PYTHONPATH=$SRC/haslam/src
 # HASLAM_EVAL=0 skips the physics evaluation (tens of minutes): size_search.py judges each size on DRC and width
 # first and scores physics once, at the chosen size

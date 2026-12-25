@@ -238,12 +238,21 @@ def _resolved(hand):
         return hand
 
 
+def _pose(f, hand):
+    """What two statements of a fixed part must agree on: x, y, side and rot. How a hand entry says it (edge, along,
+    inset) is not compared, nor is rot when it gives "face" instead (sch_to_board.py turns that into a rotation)."""
+    keys = {"x": None, "y": None, "side": "top", "rot": 0}
+    if "face" in hand and "rot" not in hand:
+        del keys["rot"]
+    return {k: f.get(k, v) for k, v in keys.items()}
+
+
 def merge(generated, hand):
     """(merged dict, [(key, generated value, hand value)] disagreements, [keys only the hand file states]).
     `fixed` is compared and merged per part; the other keys as a whole. Edge-anchored hand entries are compared at
     their resolved coordinates and kept anchored, so a size search's outline override still moves them."""
     out, bad, extra = dict(generated), [], []
-    rh = _resolved(hand)
+    rh = _resolved({"outline": generated["outline"], **hand} if generated.get("outline") else hand)
     for k, v in hand.items():
         if k not in generated:
             out[k] = v
@@ -254,10 +263,10 @@ def merge(generated, hand):
                 if ref not in fx:
                     fx[ref] = f
                     extra.append(f"fixed.{ref}")
-                elif not _same({"rot": 0, "side": "top", **fx[ref]}, {"rot": 0, "side": "top", **rh["fixed"][ref]}):
+                elif not _same(_pose(fx[ref], f), _pose(rh["fixed"][ref], f)):
                     bad.append((f"fixed.{ref}", fx[ref], f))
-                elif "edge" in f:
-                    fx[ref] = f
+                elif "edge" in f or "face" in f:
+                    fx[ref] = {"rot": fx[ref].get("rot", 0), **f}    # sch_to_board.py checks rot against "face"
             out["fixed"] = fx
         elif not _same(generated[k], rh.get(k, v)):
             bad.append((k, generated[k], v))
@@ -266,10 +275,45 @@ def merge(generated, hand):
     return out, bad, extra
 
 
-def write(design, design_dir, outdir, add):
+def anchor_edges(design, geometry, fplibs, add):
+    """`geometry` with the edge written beside x and y for every fixed part that sits on one (board_spec.edge_anchor),
+    so that the size search moves it with the outline. d.place.fixed gives coordinates for the outline the design
+    states; before, another outline left them in place (F7 audit, 2026-12-24: a 60 x 30 mm design tried at 71 x 36
+    had its USB-C receptacle inside the board behind a button, with 0 DRC errors). Whether a part belongs on the edge
+    comes from its footprint and its card's category; a connector for which that shows no edge is named (info)."""
+    fixed = geometry.get("fixed") or {}
+    if not fixed or not fplibs or not geometry.get("outline"):
+        return geometry
+    from . import layout as LY
+    bs = LY._board_spec()
+    W, H = geometry["outline"]
+    at = _resolved(geometry).get("fixed") or {}
+    parts = {p.ref: p for p in design.all_parts() if p.ref in fixed}
+    out, left = dict(fixed), []
+    P = LY._Parts(design, fplibs, at)
+    for ref, f in fixed.items():
+        if "edge" in f or ref not in P.geo or P.geo[ref][1] is None:
+            continue
+        rot, _, box = P.placements(ref)[0]
+        faces = LY.faces(str(fplibs.path(parts[ref].defn.footprint)), at[ref], rot)
+        connector = parts[ref].defn.category == "connector"
+        a = bs.edge_anchor(at[ref]["x"], at[ref]["y"], box, W, H, faces, connector)
+        if a:
+            out[ref] = {**f, **a}
+        elif connector:
+            left.append(f"{ref} ({'faces ' + faces if faces else 'its footprint shows no face'}, nearest edge "
+                        f"{min(bs.edge_gaps(box, W, H).values()):.1f} mm from its courtyard)")
+    if left:
+        add("board.fixed_edge", "info", f"fixed connector(s) not on a board edge: {'; '.join(left)}. They keep "
+            f"their coordinates when the size search changes the {W:g} x {H:g} mm outline; if one mates over an edge, "
+            f"place it there", [x.split(" ", 1)[0] for x in left])
+    return dict(geometry, fixed=out)
+
+
+def write(design, design_dir, outdir, add, fplibs=None):
     """Write out/board.json (single board) or out/board-<name>/board.json (several) from the design merged with a
     hand-written designs/<slug>/board.json; add(check, severity, message, objects). Returns the first board's
-    merged geometry ({} when neither source gives an outline)."""
+    merged geometry ({} when neither source gives an outline). fplibs: the footprints anchor_edges reads."""
     from pathlib import Path
     hand_path = Path(design_dir) / "board.json" if design_dir else None
     hand = json.loads(hand_path.read_text()) if hand_path and hand_path.exists() else {}
@@ -305,6 +349,7 @@ def write(design, design_dir, outdir, add):
             merged = gen
         if not merged:
             continue
+        merged = anchor_edges(design, merged, fplibs, add)
         sub = Path(outdir) / (f"board-{name}" if len(names) > 1 else "")
         sub.mkdir(parents=True, exist_ok=True)
         (sub / "board.json").write_text(json.dumps(merged, indent=1) + "\n")

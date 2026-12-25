@@ -316,7 +316,7 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
     from . import boardgeom
     add = lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs)))
     design_dir = Path(design_path).resolve().parent if not isinstance(design_path, Design) else None
-    geometry = boardgeom.write(d, design_dir, outdir, add)
+    geometry = boardgeom.write(d, design_dir, outdir, add, fplibs)
     boardgeom.check_regions(d, geometry, add)
     boardgeom.check_ground_pour(d, geometry, add)
     from .boardcheck import check_measures
