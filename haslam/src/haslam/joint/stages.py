@@ -1080,8 +1080,14 @@ class HaslamStages:
 
     def link_repair(self, lay, it, time_s):
         """haslam.route.link_repair on the routed board of `lay` (never worse than the board it got). Returns a new Layout,
-        or None when it kept nothing."""
+        or None when it kept nothing. It stops with a DRC of the board left in the run's wall limit, for the caller's
+        judgement (rail clear once ran into the limit and the run's last DRC got no time)."""
+        from haslam import budget
+        from haslam.route import drc
         from haslam.route import link_repair as LR
+        time_s = min(float(time_s), budget.room() - drc.need_s(lay.board))
+        if time_s <= 0:
+            return None
         d = self.wd / f"it{it:02d}" / "links"
         d.mkdir(parents=True, exist_ok=True)
         out = self._path(it, "links")
