@@ -1,0 +1,226 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H11L3S1(TA)",
+ "manufacturer": "Everlight Electronics",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "H11L3S1(TA): optocoupler with Schmitt trigger and open-collector output, 1 MHz, 5 kV, on at 5 mA, DIP-6 gull wing (option S1).",
+ "family": "Everlight H11L, Schmitt trigger optocoupler",
+ "variants": [
+  {
+   "mpn": "H11L1S1(TA)",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11L2S1(TA)",
+   "note": "own record"
+  },
+  {
+   "mpn": "H11L3S1(TA)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000022.pdf",
+   "revision": "DPC-0000022 Rev.7",
+   "retrieved": "2026-12-24",
+   "sha256": "483bda7dda69cb5e1d6cd94cc707814c9d7a54d8a65e9400bdc0c18ecb6512a9",
+   "note": "copy of the maker's sheet kept by LCSC under C78589"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 gull wing (option S1)",
+  "body_mm": [
+   7.12,
+   6.5,
+   3.6
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.62,
+    -2.54,
+    1.83,
+    1.71
+   ],
+   [
+    "2",
+    -4.62,
+    0.0,
+    1.83,
+    1.71
+   ],
+   [
+    "3",
+    -4.62,
+    2.54,
+    1.83,
+    1.71
+   ],
+   [
+    "4",
+    4.62,
+    2.54,
+    1.83,
+    1.71
+   ],
+   [
+    "5",
+    4.62,
+    0.0,
+    1.83,
+    1.71
+   ],
+   [
+    "6",
+    4.62,
+    -2.54,
+    1.83,
+    1.71
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "VO",
+   "5": "GND",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 8 pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.15,
+   "max": 1.5,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 100.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 16.0,
+   "cond": "allowed range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 100.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_off_mA": {
+   "typ": 1.0,
+   "cond": "VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1600.0,
+   "max": 5000.0,
+   "cond": "IF 10 mA, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "VCC 5 V, 270 ohm, IF at the largest turn-on current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "max": 4000.0,
+   "cond": "turn-on time; VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "max": 4000.0,
+   "cond": "turn-off time; VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 270.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 5.0,
+   "cond": "VCC 5 V, 270 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

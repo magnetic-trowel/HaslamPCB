@@ -1,0 +1,302 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM66100DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "LM66100DCKR: 1.5 to 5.5 V, 1.5 A, 79 mOhm ideal diode with reverse polarity protection; the input is compared with the CE pin, SC70-6 (DCK0006A).",
+ "family": "Texas Instruments LM66xxx, ideal diode",
+ "variants": [
+  {
+   "mpn": "LM66100DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
+   "revision": "SLVSEZ8A - MARCH 2019 - REVISED JUNE 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "a2900bf8275613ce2f1962c611d3750a9a97aa8568f6677b1c72152d34cfe188"
+  }
+ ],
+ "package": {
+  "name": "SC70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "6",
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "CE",
+   "4": "NC",
+   "5": "ST",
+   "6": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 21 DCK0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -6.0,
+   "max": 6.0,
+   "cond": "VIN; the other pins -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 79.0,
+   "max": 95.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.15,
+   "max": 0.3,
+   "cond": "VIN 3.6 V, on, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.12,
+   "max": 0.3,
+   "cond": "VIN 3.6 V, CE above VIN, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.2,
+   "max": 0.5,
+   "cond": "output to input, VOUT up to 5.5 V above VIN, 25 C; 8 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 192.0,
+   "cond": "DCK, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.5,
+   "cond": "up to 120 ms, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 120.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 141.0,
+   "max": 180.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_A": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "CE tied to VOUT",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ce_on_mV": {
+   "min": -250.0,
+   "typ": -150.0,
+   "max": -80.0,
+   "cond": "CE - VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ce_off_mV": {
+   "min": 0.0,
+   "typ": 35.0,
+   "max": 80.0,
+   "cond": "CE - VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "min": 0.1,
+   "typ": 0.5,
+   "max": 1.1,
+   "cond": "10 mA, switch off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 27.0,
+   "cond": "VIN 5 V, 100 nF, 1 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 124.0,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 52.0,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.6,
+     62.63
+    ],
+    [
+     24.99,
+     78.88
+    ],
+    [
+     105.0,
+     98.41
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 200 mA; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     141.0
+    ],
+    [
+     3.6,
+     91.0
+    ],
+    [
+     5.0,
+     79.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMD40",
+   "kind": "spice",
+   "note": "LM66100 Unencrypted PSpice Transient Model Package (Rev. B); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The switching table has the turn-on time and no rise time."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

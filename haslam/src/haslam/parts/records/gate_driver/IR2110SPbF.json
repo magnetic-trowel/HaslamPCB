@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR2110SPbF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "IR2110SPbF: 2.5 A half-bridge driver, two independent inputs, shutdown and a separate logic supply, 500 V, for an external bootstrap diode, SOIC-16 wide (MS-013AA).",
+ "family": "Infineon IR2110, 500 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "IR2110SPbF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ir2110-datasheet-en.pdf",
+   "revision": "Data Sheet No. PD60147 rev.V",
+   "retrieved": "2026-12-24",
+   "sha256": "e8ed2058e4b5c6f1d24a804af1ceb585a09dbbd09d8b1bb2d49409e243e8cc08"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (MS-013AA)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "pins": {
+   "1": "LO",
+   "2": "COM",
+   "3": "VCC",
+   "4": "NC",
+   "5": "NC",
+   "6": "VS",
+   "7": "VB",
+   "8": "HO",
+   "9": "NC",
+   "10": "NC",
+   "11": "VDD",
+   "12": "HIN",
+   "13": "SD",
+   "14": "LIN",
+   "15": "VSS",
+   "16": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 16 case outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "the outputs LO and HO of the pin table, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.4,
+   "typ": 8.5,
+   "max": 9.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.2,
+   "max": 9.4,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 2.0,
+   "typ": 2.5,
+   "cond": "peak, output at 0 V, pulse of 10 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 2.0,
+   "typ": 2.5,
+   "cond": "peak, output at 15 V, pulse of 10 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "1 nF, bridge at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 94.0,
+   "max": 125.0,
+   "cond": "1 nF, bridge at 500 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "1 nF; the sheet draws the span of the edge in its timing figure",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 17.0,
+   "max": 25.0,
+   "cond": "1 nF; the sheet draws the span of the edge in its timing figure",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC and boot to bridge of the tables",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 180.0,
+   "max": 340.0,
+   "cond": "VCC, inputs at 0 V or high",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 100.0,
+   "cond": "16-lead SOIC, board mounted, still air",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "boot to bridge, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -4.0,
+   "max": 500.0,
+   "cond": "bridge pin, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the bridge pin",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.5,
+   "typ": 8.6,
+   "max": 9.7,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.2,
+   "max": 9.4,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 125.0,
+   "max": 230.0,
+   "cond": "boot to bridge, inputs at 0 V or high",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "boot and bridge at 500 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 10.0,
+   "cond": "between the high and the low side",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "logic_supply_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "VDD to VSS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The input thresholds follow the logic supply: 9.5 V and 6.0 V at VDD 15 V; a figure gives them for lower VDD."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives the output drops at no load, from which no resistance follows; the peak currents are given."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives the output drops at no load, from which no resistance follows; the peak currents are given."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern for this package"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

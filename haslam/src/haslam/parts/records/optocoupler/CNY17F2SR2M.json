@@ -1,0 +1,411 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CNY17F2SR2M",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "CNY17F2SR2M: optocoupler with phototransistor, 4.17 kV, 70 V, current transfer ratio 63 to 125 %, DIP-6 gull wing (CASE 646BY).",
+ "family": "onsemi CNY17, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "CNY171SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY172SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY173SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY174SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY17F1SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY17F2SR2M",
+   "note": "this record"
+  },
+  {
+   "mpn": "CNY17F3SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CNY17F4SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC8106SR2M",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cny17f4m-d.pdf",
+   "revision": "December, 2022 − Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "642f12dd98f746889afc953cc7f116b0afcc8f90e88dcc1d7e3ca215a27936e1"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 gull wing (CASE 646BY)",
+  "body_mm": [
+   8.51,
+   6.35,
+   4.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.51,
+    -2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "2",
+    -4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "3",
+    -4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "4",
+    4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "5",
+    4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "6",
+    4.51,
+    -2.54,
+    1.52,
+    1.78
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "EMITTER",
+   "5": "COLLECTOR",
+   "6": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 10 CASE 646BY mounting footprint"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.0,
+   "typ": 1.15,
+   "max": 1.5,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 4.17,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.2,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage and clearance",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "typ": 1.0,
+   "max": 50.0,
+   "cond": "VCE 10 V, no input current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "not saturated: IC 2 mA, VCC 10 V, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "not saturated: IC 2 mA, VCC 10 V, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 63.0,
+   "max": 125.0,
+   "cond": "IF 10 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IF 10 mA, IC 2.5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "max": 4.0,
+   "cond": "IF 10 mA, VCC 5 V, 75 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_us": {
+   "max": 3.5,
+   "cond": "IF 10 mA, VCC 5 V, 75 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 75.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_current": {
+   "x": "input_mA",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     0.08446,
+     0.06846
+    ],
+    [
+     0.1053,
+     0.1174
+    ],
+    [
+     0.2186,
+     0.2451
+    ],
+    [
+     0.4999,
+     0.4232
+    ],
+    [
+     1.025,
+     0.6233
+    ],
+    [
+     1.87,
+     0.817
+    ],
+    [
+     3.11,
+     0.9758
+    ],
+    [
+     4.822,
+     1.071
+    ],
+    [
+     7.214,
+     1.074
+    ],
+    [
+     8.457,
+     1.048
+    ],
+    [
+     9.68,
+     1.015
+    ],
+    [
+     13.62,
+     0.8872
+    ],
+    [
+     16.45,
+     0.7829
+    ],
+    [
+     19.93,
+     0.646
+    ]
+   ],
+   "cond": "relative to IF 10 mA, VCE 5 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     -55.04,
+     0.8682
+    ],
+    [
+     -49.58,
+     0.9036
+    ],
+    [
+     -43.28,
+     0.9384
+    ],
+    [
+     -35.09,
+     0.9761
+    ],
+    [
+     -25.34,
+     1.01
+    ],
+    [
+     -14.4,
+     1.035
+    ],
+    [
+     -2.622,
+     1.044
+    ],
+    [
+     10.57,
+     1.03
+    ],
+    [
+     19.26,
+     1.014
+    ],
+    [
+     27.84,
+     0.9911
+    ],
+    [
+     39.79,
+     0.9516
+    ],
+    [
+     55.53,
+     0.8917
+    ],
+    [
+     75.47,
+     0.8074
+    ],
+    [
+     100.0,
+     0.6943
+    ]
+   ],
+   "cond": "IF 10 mA, relative to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The sheet gives switching times only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

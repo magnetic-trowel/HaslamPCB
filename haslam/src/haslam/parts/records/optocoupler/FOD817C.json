@@ -1,0 +1,364 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FOD817C",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "FOD817C: optocoupler with phototransistor, 5 kV, 70 V, current transfer ratio 200 to 400 %, DIP-4 (CASE 646CA).",
+ "family": "onsemi FOD817, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "FOD817ASD",
+   "note": "own record"
+  },
+  {
+   "mpn": "FOD817BSD",
+   "note": "own record"
+  },
+  {
+   "mpn": "FOD817CSD",
+   "note": "own record"
+  },
+  {
+   "mpn": "FOD817DSD",
+   "note": "own record"
+  },
+  {
+   "mpn": "FOD817B",
+   "note": "own record"
+  },
+  {
+   "mpn": "FOD817C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fod814-d.pdf",
+   "revision": "November, 2024 − Rev. 10",
+   "retrieved": "2026-12-24",
+   "sha256": "03b09a18b5a91fc88486f332144221493837a9eaea78c9c2b0b3d30470f6f124"
+  }
+ ],
+ "package": {
+  "name": "DIP-4 (CASE 646CA)",
+  "body_mm": [
+   4.6,
+   6.5,
+   4.6
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 9 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage and clearance",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 210.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "max": 250.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 4.0,
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 3.0,
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 200.0,
+   "max": 400.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "IF 20 mA, IC 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 20 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_current": {
+   "x": "input_mA",
+   "y": "ctr_pct",
+   "points": [
+    [
+     0.9816,
+     73.04
+    ],
+    [
+     1.109,
+     76.64
+    ],
+    [
+     1.277,
+     80.66
+    ],
+    [
+     1.533,
+     85.76
+    ],
+    [
+     1.905,
+     91.61
+    ],
+    [
+     2.429,
+     97.9
+    ],
+    [
+     3.152,
+     104.3
+    ],
+    [
+     4.13,
+     110.5
+    ],
+    [
+     5.404,
+     116.2
+    ],
+    [
+     7.016,
+     121.0
+    ],
+    [
+     9.052,
+     125.0
+    ],
+    [
+     11.62,
+     128.3
+    ],
+    [
+     14.87,
+     130.8
+    ],
+    [
+     18.97,
+     132.6
+    ],
+    [
+     24.19,
+     133.6
+    ],
+    [
+     30.85,
+     134.0
+    ],
+    [
+     39.8,
+     132.5
+    ],
+    [
+     50.54,
+     129.2
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, one typical part",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 8",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     -55.64,
+     0.8479
+    ],
+    [
+     -45.1,
+     0.9036
+    ],
+    [
+     -37.69,
+     0.9359
+    ],
+    [
+     -28.83,
+     0.9682
+    ],
+    [
+     -18.83,
+     0.9964
+    ],
+    [
+     -7.966,
+     1.016
+    ],
+    [
+     3.451,
+     1.024
+    ],
+    [
+     15.64,
+     1.015
+    ],
+    [
+     28.8,
+     0.9896
+    ],
+    [
+     42.61,
+     0.9514
+    ],
+    [
+     56.74,
+     0.9033
+    ],
+    [
+     84.67,
+     0.7902
+    ],
+    [
+     110.0,
+     0.6755
+    ]
+   ],
+   "cond": "IF 5 mA, VCE 5 V, relative to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 11",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The table gives the cut-off frequency of the FOD814 only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

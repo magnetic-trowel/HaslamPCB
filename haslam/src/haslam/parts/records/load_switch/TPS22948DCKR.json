@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22948DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22948DCKR: 2.5 to 5.5 V load switch with 240 mA current limit, reverse blocking and fault output, SC70-6 (DCK0006A).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22948DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22948.pdf",
+   "revision": "SLVSEZ7A - MARCH 2019 - REVISED OCTOBER 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "6de0e7fef6d907553cf01726d4da8881590ea188eb50efb805450f680ab27a2d"
+  }
+ ],
+ "package": {
+  "name": "SC70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    "6",
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "ON",
+   "4": "NC",
+   "5": "FLT",
+   "6": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 19 DCK0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VON, VFLT",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.13,
+   "cond": "recommended output current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "50 mA, 25 C; no input voltage named, the table holds at 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 85.0,
+   "cond": "enabled, output open, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 5.0,
+   "cond": "output at ground, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.13,
+   "typ": 0.24,
+   "max": 0.35,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 600.0,
+   "cond": "5 V, 18 nF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 213.5,
+   "cond": "DCK, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 500.0,
+   "cond": "50 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 2.0,
+   "cond": "hard short",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 60.0,
+   "cond": "VOUT - VIN that turns the switch off; 44 mV release",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 3.0,
+   "cond": "VOUT 1 V above VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 150.0,
+   "max": 170.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "min": 100.0,
+   "typ": 120.0,
+   "max": 140.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 820.0,
+   "cond": "5 V, 18 nF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 15.0,
+   "cond": "5 V, 18 nF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0066,
+   "cond": "5 V, 18 nF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 148.8,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 66.9,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMD59",
+   "kind": "spice",
+   "note": "TPS22948 Unencrypted PSpice Transient Model Package (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "\"Internally limited\": the tables run to 125 C, the shutdown is at 150 C."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The table gives the input current with the output 1 V above it, 15 uA typical, not what the output takes."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table and the figures give no resistance against the input voltage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure; the table has 350 mOhm max at 25 C, 450 to 85 C and 500 to 125 C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
