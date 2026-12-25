@@ -315,6 +315,7 @@ PWR_PIN = rx(r'^(P?VIN\d*[A-Z]?|VIN_?\w*|VCC\w*|VDD\w*|AVDD\w*|DVDD\w*|IOVDD|PVD
              r'3V3|5V|1V8|1V2|VLED|VDRV|VAUX|VHV|VPWR|PWR|V_?IN|V_?CC|V_?DD|VLOGIC|VL|VCP)$')
 GND_PIN = rx(r'^(P?GND\w*|AGND\w*|DGND\w*|SGND|VSS\w*|[A-Z]{1,2}VSS\w*|EP|EPAD|E?PAD|THERMAL\w*|TAB|GNDA|GNDD|0V|COM|V-|-VS|PAD\d?|'
              r'GND_?EP|EXP|SLUG|PGND\d*|GROUND|SUB)$')
+NEG_SUPPLY_PIN = rx(r'^(V-|-VS|VSS\w*)$')         # of GND_PIN: also an op-amp's or a switch's negative supply
 SW_PIN = rx(r'^(SW\d?[A-Z]?|LX\d?|PH|PHASE\d?|SW_?\d|LX_?\d|L\d|SWA|SWB|SW[12]|L[12]|LXA|LXB|DRAIN|SH[ABC]?|VSW\d?|'
             r'V?LX_?SMPS|VLX\w*|\w*_LX\d?|LX_\w+|SW_(BUCK|BOOST|REG|DCDC)\w*|(BUCK|BOOST|DCDC|SMPS|REG)\d?_?(SW|LX)\d?|SMPS_?(SW|LX))$')
 OUT_PIN = rx(r'^(V?OUT\d?|P?VOUT\d?|VO|OUTPUT|VREG(_?OUT)?|V_?OUT|LDO_?OUT|VOUT_?\w*|VREG_VOUT|OUT[12]?|V[A-Z0-9]+_OUT|[+-]V?O(UT)?\d?|V?O(UT)?[+-]|'
@@ -1212,15 +1213,17 @@ def _grounds(nl: Netlist, roles: Roles):
     # a chassis or earth net carries no circuit return; where every ground of the board is named so and more of the ICs'
     # ground pins sit on one than on any other net (KiCad's Earth symbol drawn as the ground), that net is the return,
     # whatever its name. One pin proves nothing: an exposed pad on the shield leaves the return where the other pins
-    # are, on a net no name rule knows ('BAT-', 'Net-(U1-Pad1)'). A net named as a supply ('-12V' on V- pins) is no
-    # rival; the pads of one pin count once.
+    # are, on a net no name rule knows ('BAT-', 'Net-(U1-Pad1)') or one named like a rail ('PWR_RTN', '12V_RTN').
+    # Only a negative supply's pins return nothing: V- or VSS on a net that states a negative voltage ('-12V'); a GND
+    # or exposed pad there still counts. The pads of one pin count once.
+    def negative_supply_pin(p, net):
+        return bool(NEG_SUPPLY_PIN.match(p.fn)) and (V.net_voltage(net) or (0.0,))[0] < 0
     returns = Counter()
     for ref, net, _num in {(p.ref, n, p.number) for n, nv in nl.nets.items() for p in nv.pins if not nv.nn.unconnected
-                           and GND_PIN.match(p.fn) and p.fn not in ('COM', 'SUB')
+                           and GND_PIN.match(p.fn) and p.fn not in ('COM', 'SUB') and not negative_supply_pin(p, n)
                            and roles.parts[p.ref].kind in ('ic', 'module')}:
         returns[net] += 1
-    rival = max((k for n, k in returns.items() if n != roles.gnd
-                 and not PWR_NET.search(nl.nets[n].short) and not V.net_voltage(n)), default=0)
+    rival = max((k for n, k in returns.items() if n != roles.gnd), default=0)
     earth_return = all(chassis_named(n) for n in order) and returns[roles.gnd] > rival
     for n in order:
         conf, evs = cands[n]

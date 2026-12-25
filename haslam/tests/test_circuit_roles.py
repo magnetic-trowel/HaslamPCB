@@ -136,6 +136,23 @@ def test_an_exposed_pad_on_earth_does_not_make_it_the_circuit_ground(ground, ics
     assert r.nets['Earth'].subrole == 'chassis'
 
 
+@pytest.mark.parametrize('pin', ['GND', 'VSS', 'V-', 'EP'])
+@pytest.mark.parametrize('ground', ['PWR_RTN', 'POWER_RETURN', 'V_RTN', 'VBAT_N', 'VIN_RTN', '12V_RTN', '24V_COM', 'SUPPLY_RTN',
+                                    '-12V_RTN'])
+def test_a_return_named_like_a_supply_is_still_a_rival_of_earth(ground, pin):
+    """Six ICs return on a net whose name starts like a rail's, one exposed pad is on Earth: Earth stays chassis."""
+    if ground == '-12V_RTN' and pin in ('VSS', 'V-'):
+        pytest.skip('a negative supply pin on a net that states a negative voltage')
+    parts = [fp('J2', 'USB_B', 'Connector_USB:USB_B_OST', [('5', 'Earth', 'Shield', 'passive')])]
+    for i in range(1, 7):
+        ep = [('EP', 'EP', 'Earth', 'passive')] if i == 1 else []
+        parts += [IC(f'U{i}', 'ADS1115', 'Package_SO:MSOP-10_3x3mm_P0.5mm',
+                     [('1', pin, ground, 'power_in'), ('3', 'VDD', '+3V3', 'power_in'), ('4', 'AIN0', f'A{i}', 'input')] + ep),
+                  C(f'C{i}', '100nF', '+3V3', ground)]
+    _nl, r = roles_of(parts)
+    assert r.nets['Earth'].subrole == 'chassis'
+
+
 def test_a_negative_supply_is_no_rival_of_an_earth_drawn_as_the_ground():
     """Op-amps with V- on -12V and one regulator and one logic IC on Earth: Earth is the return."""
     parts = [IC(f'U{i}', 'TL072', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
