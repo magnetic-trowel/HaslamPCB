@@ -49,7 +49,7 @@ Every term is scored by E; that is its use. A design stage takes a term only whe
 | Term kind (limit or hard, with `max`) | Stage | How |
 |---|---|---|
 | `pickup.peak`, where `net` / `to_part` | P | the victim structure's noise budget `budget.V_mV` (tightest term; `physics/build.py:_victim`) |
-| `heat.track`, where `net` / `rail` / none | R | the IPC-2221 rise (inner layers: IPC-2152) of those nets' critical copper (`critical_modules.dT_max(ctx, net)`) |
+| `heat.track`, where `net` / `rail` / none | R | the IPC-2221 rise of those nets' critical copper (`critical_modules.dT_max(ctx, net)`) |
 | `drop.rail`, where `net` / `rail` / none | R | that rail's drop budget, max / V (`critical_rails.drop_share(ctx, net, v)`) |
 
 A stated `requirements.dT_max_K` / `drop_share` still applies where it is the tighter. Scored only (E), and why: a `pickup.peak` scoped to an aggressor or section (the placer's victim term sums every aggressor), or on a net with no victim structure; `supply.peak` (the placer's decap budget is a target impedance at a class current); `overshoot.peak` (P and R size hot loops from the facts' rating, `parts.v_sw_max_V`); `loss.*` (no loss price in P or R; the hot-loop term already shortens the loop the loop losses scale with); `temp.junction`, `temp.rise`, `cable_cm.v`, `emission.cable_E` (need the board's heat or field solve, or the declared cables). `report` and `ignore` terms bind no stage.

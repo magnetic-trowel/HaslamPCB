@@ -136,7 +136,7 @@ Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 /
 
 Changes:
 - `haslam.excite.dc`: the comment now says where each formula is the hotter; `ipc2152_dT` added beside `ipc_dT`. The heating observer still reports IPC-2221 (an evaluator is not changed by a check).
-- `haslam.route.critical_physics`: `ipc2152_width`, and `track_width`, which the critical router, the intent widths and `haslam.em.pnr` now size with. Setting `HASLAM_TRACK_HEAT` = `ipc2221` (default, widths unchanged), `ipc2152` (the fit on outer layers) or `hotter` (the wider of the two on outer layers); inner layers kept IPC-2221 internal then; since 2026-12 they use the inner-chart fit under every setting ([high-current](../../topics/rules/power/high-current.md#trace-width)).
+- `haslam.route.critical_physics`: `ipc2152_width`, and `track_width`, which the critical router, the intent widths and `haslam.em.pnr` now size with. Setting `HASLAM_TRACK_HEAT` = `ipc2221` (default, widths unchanged), `ipc2152` (the fit on outer layers) or `hotter` (the wider of the two on outer layers); inner layers keep IPC-2221 internal; since 2026-12 only the evaluators' `heat.track` reads them by the inner-chart fit ([high-current](../../topics/rules/power/high-current.md#trace-width)).
 - Tests (`haslam/tests/test_excite_dc.py`): both formulas against the tabulated values, the crossing, the default returning `ipc2221_width` exactly.
 
 Meaning:

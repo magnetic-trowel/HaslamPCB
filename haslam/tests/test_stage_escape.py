@@ -106,7 +106,7 @@ def test_escape_honors_via_only_keepouts_and_allows_vias_in_track_only_areas(tmp
 
 
 def test_power_escape_is_sized_on_the_inner_layer_it_traverses(tmp_path, monkeypatch):
-    from haslam.physics.ipc2152 import inner_dT
+    from haslam.route.critical_physics import ipc2221_dT
 
     monkeypatch.setenv("HASLAM_TRACK_HEAT", "ipc2221")
     _p, b, _cell, info, region = _setup(tmp_path)
@@ -119,7 +119,7 @@ def test_power_escape_is_sized_on_the_inner_layer_it_traverses(tmp_path, monkeyp
     assert row["status"] == "reserved"
     assert row["port"]["layer"] == "In1.Cu"
     inner_width, = {w for _, layer, w, *_ in result["tracks"] if layer == "In1.Cu"}
-    assert inner_dT(2., inner_width, .0175) == pytest.approx(10.)
+    assert ipc2221_dT(2., inner_width, .0175, internal=True) == pytest.approx(10.)
     assert row["port"]["w_mm"] == round(inner_width, 4)
 def test_stage_pours_wall_the_bootstrap_pin_unless_channels_are_reserved(tmp_path):
     p, b, cell, _info, _R = _setup(tmp_path)

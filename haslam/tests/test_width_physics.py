@@ -169,15 +169,6 @@ def test_derived_ground_still_fails_a_thin_return():
     assert "heat" in r["physics_fail"] and "current_density" in r["physics_fail"]
 
 
-def test_inner_tracks_follow_ipc2152s_inner_fit_under_every_law():
-    from haslam.physics.ipc2152 import inner_dT
-    for law in ("ipc2221", "ipc2152", "hotter"):
-        i = wc.ampacity(0.8, 0.0152, 10.0, False, law)
-        assert inner_dT(i, 0.8, 0.0152) == pytest.approx(10.0)
-        assert wc.ipc_rise(2 * i, 0.8, 0.0152, 10.0, False, law) == pytest.approx(40.0)      # 0.5 oz: dT ~ I^2
-        assert i * i * wc.RHO_CU / (0.8e-3 * 0.0152e-3) / wc.film_g(0.8, 0.0152, 10.0, False, law) == pytest.approx(10.0)
-
-
 def test_ipc_rise_inverts_the_ampacity_law():
     """The printed IPC rise at current I is the rise whose ampacity is I: under IPC-2221 (I ~ dT^0.44) twice the
     ampacity for 10 C is 48.3 C, not the 40 C an I^2 law gives; IPC-2152's fit is I^2."""

@@ -23,13 +23,12 @@ L(x) = P_AA + 2x P_AB + 2(1-x) P_AC + x^2 P_BB + (1-x)^2 P_CC + 2x(1-x) P_BC).
 
 DC: a track of length l and width w on copper of thickness t has R = rho l / (w t); a
 via barrel R = rho h / (pi (d + t_p) t_p) with plating t_p = 20 um (haslam.materials: IPC-6012
-class 2). Widths from current use IPC-2221 on outer layers (k = 0.048, dT = 10 K) and IPC-2152's inner charts
-on inner ones (haslam.physics.ipc2152), E5 thermal proxies (docs/topics/rules/power/high-current.md); the drop
-budget sets the rest.
+class 2). Widths from current use IPC-2221 (external k = 0.048, internal 0.024, dT = 10 K), an E5
+thermal proxy (docs/topics/rules/power/high-current.md); the drop budget sets the rest.
 
 Heat: `track_dT` gives a track's rise by IPC-2221 and by IPC-2152 (the Brooks-Adam fit KiCad's
-calculator uses; no plane, the conservative case); `track_width` sizes an outer track by the formula
-HASLAM_TRACK_HEAT names (IPC-2221 by default), an inner one by IPC-2152's inner fit; `via_current` the current one via carries
+calculator uses; no plane, the conservative case); `track_width` sizes a track by the formula
+HASLAM_TRACK_HEAT names (IPC-2221 by default); `via_current` the current one via carries
 and `vias_needed` how many a current needs (see there); `heat_hazard` turns copper narrower
 than its current asks into a hazard for the report.
 """
@@ -40,7 +39,6 @@ import math
 from haslam import materials as MAT
 from haslam.physics import exact as EX
 from haslam.physics import fastloop as FL
-from haslam.physics import ipc2152
 from haslam.physics.kernels import cprime_hj, gmd_rect
 
 INF = math.inf
@@ -103,11 +101,10 @@ HEAT_LAWS = ("ipc2221", "ipc2152", "hotter")
 
 def heat_law():
     """The formula that sizes tracks for their current: HASLAM_TRACK_HEAT = 'ipc2221' (default: the methods as
-    they were), 'ipc2152' (the Brooks-Adam fit) or 'hotter' (the wider of the two), all on outer layers. Inner
-    layers use IPC-2152's inner fit (haslam.physics.ipc2152) under every setting: IPC-2221's inner curve halves
-    the outer one's current, which was never measured and which IPC-2152's measurements contradict. At 10 K on
-    35 um the two outer widths are equal at 1.25 A (0.41 mm); above it IPC-2152 asks for the wider track (1.65x
-    at 5 A, 2.11x at 10 A), below it the narrower (0.72x at 0.5 A)
+    they were), 'ipc2152' (the Brooks-Adam fit on outer layers) or 'hotter' (the wider of the two on outer
+    layers). Inner layers keep IPC-2221's internal curve under every setting: the fit is of IPC-2152's
+    external chart. At 10 K on 35 um the two widths are equal at 1.25 A (0.41 mm); above it IPC-2152 asks
+    for the wider track (1.65x at 5 A, 2.11x at 10 A), below it the narrower (0.72x at 0.5 A)
     (docs/research/physics/anchors-2611.md, check 3). The hazards report both rises under every setting."""
     import os
     v = os.environ.get("HASLAM_TRACK_HEAT", "ipc2221").strip().lower() or "ipc2221"
@@ -118,12 +115,10 @@ def heat_law():
 
 def track_width(current_a, dT=10.0, t_mm=0.035, internal=False, law=None):
     """Track width (mm) for a current at a temperature rise by the sizing formula in force (`law`, else
-    heat_law()): ipc2221_width by default; an inner track by IPC-2152's inner fit."""
+    heat_law()): ipc2221_width by default."""
     law = law or heat_law()
-    if internal:
-        return ipc2152.inner_width(current_a, dT, t_mm)
-    w21 = ipc2221_width(current_a, dT, t_mm)
-    if law == "ipc2221":
+    w21 = ipc2221_width(current_a, dT, t_mm, internal=internal)
+    if internal or law == "ipc2221":
         return w21
     w52 = ipc2152_width(current_a, dT, t_mm)
     return w52 if law == "ipc2152" else max(w21, w52)
