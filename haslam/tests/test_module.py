@@ -174,3 +174,17 @@ def test_an_internal_lane_that_changes_layer_keeps_its_via():
     p = M.plan(board(u, c), mod, "U1")
     boot = [v for v in p["vias"] if v["net"] == "BOOT"]
     assert len(boot) == 1 and (boot[0]["x"], boot[0]["y"]) == T.to_board(0.0, 2.0, 10, 20, 0, "F")
+
+
+def test_a_paste_opening_is_no_pad_of_another_net():
+    """A thermal pad's paste openings are pads without a copper layer and without a net: every via of the module under
+    one was dropped as standing on another net's pad (a boost converter kept 4 of its 16)."""
+    ep, paste = pad("9", "GND", 0.0, 0.0, 2.0, 2.0), pad("", "", 0.5, 0.5, 0.8, 0.8)
+    ep.layers, paste.layers = ["F.Cu", "F.Mask"], ["F.Paste"]
+    u = fp("U1", [ep, paste], x=10, y=20)
+    mod = dict(anchor=dict(pins={"9": "gnd"}), slots=[], vias=[dict(net="gnd", x=0.5, y=0.5, size=0.5, drill=0.3)],
+               copper=[dict(layer="F.Cu", net="gnd", outline=[[-1, -1], [1, -1], [1, 1], [-1, 1]])])
+    p = M.plan(board(u), mod, "U1")
+    assert len(p["vias"]) == 1 and p["vias_dropped"] == 0
+    paste.layers = ["F.Cu"]                             # a bare copper pad there does take its place
+    assert M.plan(board(u), mod, "U1")["vias"] == []

@@ -595,3 +595,27 @@ def test_an_unjudged_variant_ranks_after_every_judged_one():
     two = [dict(obj=dict(objs[0], **{"W.feed": w})) for w in (0.03, 0.01)]
     assert SI.pick(two, axes=None)[0] == 1
     assert [f for f, _ in SI.menus([("bad", bad), ("good", good)])["c"]] == ["good", "bad"]
+
+
+def test_the_hold_judges_a_stage_by_the_boards_own_rules(tmp_path, monkeypatch):
+    """hold() copied the board without its project, so its conflicts read the loader's default copper-to-edge
+    clearance (0.5 mm) instead of the board's own (0 here): every pose front() found legal near the edge was refused
+    as 'a held part off the board' and the cell was dropped (ericmullally power-supply, j101-staged-builder)."""
+    import shutil
+    from pathlib import Path
+    import haslam.module as M
+    data = Path(__file__).parent / "data" / "board"
+    src = tmp_path / "placed.kicad_pcb"
+    shutil.copy2(data / "fixture.kicad_pcb", src)
+    pro = json.loads((data / "fixture.kicad_pro").read_text())
+    pro["board"]["design_settings"]["rules"]["min_copper_edge_clearance"] = 0.0
+    src.with_suffix(".kicad_pro").write_text(json.dumps(pro))
+    seen = []
+    monkeypatch.setattr(M, "plan", lambda b, m, anchor, at=None, inside=None: dict(unmatched=[], moves={}, zones=[],
+                                                                                    vias=[]))
+    monkeypatch.setattr(SI, "conflicts", lambda b, p, **kw: seen.append(b.rules.edge_clearance) or
+                        ["a held part off the board"])
+    mod = dict(source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1"))
+    r = SI.hold(src, tmp_path / "held.kicad_pcb", [("a.module.json", mod)], log=lambda *_: None)
+    assert seen == [0.0] and r["skipped"]
+    assert (tmp_path / "held.kicad_pro").exists()          # the held board keeps the project too

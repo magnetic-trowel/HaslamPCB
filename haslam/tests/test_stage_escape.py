@@ -379,3 +379,70 @@ def test_a_lane_necks_to_the_legal_minimum_where_its_class_width_does_not_fit(tm
     clr = C.net_clearance(b, BST)
     assert E.walled(b, _ring(gap=0.15 + 2 * clr + 0.1), info, R, grid=0.025) == []        # necked, it fits
     assert E.walled(b, _ring(gap=0.15 + 2 * clr - 0.1), info, R, grid=0.025) != []        # narrower than the neck
+
+
+def test_a_back_side_stage_is_written_front_side_up_and_held_on_its_own_side(tmp_path):
+    """The module is in the anchor's frame, front side up: its coordinates are mirrored for a back-side anchor, so
+    are its layers. Written with the board's own layer names, haslam.module.plan flipped them a second time and a
+    back-side stage's copper was held on the far side from its parts."""
+    from haslam import module as M
+    from haslam.stage import macro
+    p = write_board(tmp_path / "b", back=("U1", "C1", "C2", "L1", "C6"), extra=(CBOOT,))
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("GND", "B.Cu", 0.25, (118.0, 108.0), (120.0, 108.0), new_uuid(), False)])
+    q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    m = macro.export(str(p), cell, margin=1.5)
+    (t,) = m["tracks"]
+    assert t["layer"] == "F.Cu"                           # the anchor's own side, named as the front
+    plan = M.plan(b, m, "U1")
+    assert {tr["layer"] for tr in plan["tracks"] if tr["net"] == "GND"} == {"B.Cu"}
+
+
+def _back_side_module(tmp_path, copper=2):
+    """(board, module) of the back-side stage U1 on a board of `copper` layers, one ground track of it on each."""
+    from haslam.stage import macro
+    p = write_board(tmp_path / "b", back=("U1", "C1", "C2", "L1", "C6"), extra=(CBOOT,))
+    inner = "".join(f'({2 * k + 2} "In{k}.Cu" signal)\n' for k in range(1, copper - 1))
+    p.write_text(p.read_text().replace('(2 "B.Cu" signal)', inner + '(2 "B.Cu" signal)', 1))
+    cu = load(p).stackup.copper
+    assert len(cu) == copper
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("GND", l, 0.25, (118.0, 108.0 + k), (120.0, 108.0 + k), new_uuid(), False)
+                               for k, l in enumerate(cu)])
+    q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    return b, macro.export(str(p), cell, margin=2.5)
+
+
+@pytest.mark.parametrize("copper", [2, 4, 6])
+def test_a_back_side_stages_inner_layers_come_back_to_their_place(tmp_path, copper):
+    """The export mirrors the whole stack of a back-side stage and plan turned back only the outer two: In1 and In2 changed
+    places (absis-ale IC2: the bootstrap link on the ground plane's layer)."""
+    from haslam import module as M
+    b, m = _back_side_module(tmp_path, copper)
+    y = {round(108.0 + k, 3): l for k, l in enumerate(b.stackup.copper)}
+    got = {round(t["a"][1], 3): t["layer"] for t in M.plan(b, m, "U1")["tracks"] if t["net"] == "GND"}
+    assert got == {k: l for k, l in y.items() if k in got} and len(got) == copper
+
+
+def test_a_back_side_module_without_its_frame_is_refused_with_a_notice(tmp_path):
+    """Files exported before the frame was written hold a back-side stage's layers as the board names them: read as front side
+    up, its copper came out on the far side of the board from its parts, silently."""
+    from haslam import module as M
+    from haslam.stage import integrate as SI
+    b, m = _back_side_module(tmp_path)
+    assert m["frame"] == M.FRAME
+    old = {k: v for k, v in m.items() if k != "frame"}
+    with pytest.raises(ValueError, match="export it again"):
+        M.plan(b, old, "U1")
+    assert "export it again" in SI.StagePose(b, old).why
+    said = []
+    r = SI.hold(b.path, tmp_path / "held.kicad_pcb", [("a.module.json", old)], log=said.append)
+    assert not r["held"] and "export it again" in str(r["skipped"][0]["why"]) and "export it again" in said[0]
+    # a module drawn by hand is in the documented frame; a front-side export reads the same either way
+    M.plan(b, dict(old, source={}), "U1")
+    f = load(write_board(tmp_path / "f", extra=(CBOOT,)))
+    M.plan(f, old, "U1")

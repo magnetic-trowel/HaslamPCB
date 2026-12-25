@@ -401,7 +401,11 @@ class StagePose:
         if a is None:
             self.why = "anchor not on the board"
             return
-        p0 = plan(board, module, self.anchor)
+        try:
+            p0 = plan(board, module, self.anchor)
+        except ValueError as e:
+            self.why = str(e)
+            return
         if p0["unmatched"]:
             self.why = f"{len(p0['unmatched'])} slot(s) unmatched"
             return
@@ -1014,6 +1018,7 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             sp = StagePose(board, m, immovable, feeds, exclude, blocked)
             if sp.why:
                 row["why"] = sp.why
+                log(f"stage {cell}: {name} not tried ({sp.why})")
                 continue
             area = sp.area()
             pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
@@ -1251,6 +1256,18 @@ def agreement(pairs):
     return out
 
 
+PROJECT_FILES = (".kicad_pro", ".kicad_dru", ".kicad_prl", ".haslam_intent.json")
+
+
+def _project_beside(src, dst):
+    """Copy the project files of board `src` beside board `dst` (same stem): a board read without them takes the
+    loader's rule defaults (a 0.5 mm copper-to-edge clearance, say) instead of the board's own."""
+    for ext in PROJECT_FILES:
+        s, t = Path(src).with_suffix(ext), Path(dst).with_suffix(ext)
+        if s.exists() and s.resolve() != t.resolve():
+            shutil.copy2(s, t)
+
+
 def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=None):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
@@ -1263,6 +1280,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     from haslam.module import apply, plan
     cur = Path(dst).with_suffix(".hold0.kicad_pcb")
     shutil.copy2(src, cur)
+    _project_beside(src, cur)       # its rules are the board's own, as front()'s legal poses read them
     rep = dict(held=[], skipped=[])
     for k, (f, m) in enumerate(modules):
         cell = (m.get("source") or {}).get("cell")
@@ -1275,6 +1293,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
             why = conflicts(b, p)
         except ValueError as e:
             rep["skipped"].append(dict(cell=cell, why=str(e)))
+            log(f"stage {cell}: not held ({e})")
             continue
         if p["unmatched"]:
             rep["skipped"].append(dict(cell=cell, why=[f"{len(p['unmatched'])} slot(s) unmatched"] + why[:8]))
@@ -1295,6 +1314,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         from haslam.route.critical_write import routing
         before = {x["uuid"] for x in routing(cur)}
+        _project_beside(src, nxt)
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
         r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
@@ -1302,6 +1322,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
+    _project_beside(src, dst)
     if rep["held"]:
         # the held copper above every zone the board came with: a stage zone that ties in priority with a board zone
         # it overlaps is an integrity fault (the fill would depend on uuid order), and the board's own zones must
@@ -1584,7 +1605,8 @@ def _soft_zones(board, module):
             role_net.setdefault(r, p.net)
     for r, n in (module.get("nets") or {}).items():     # roles no anchor pad carries (haslam.module.plan does the same)
         role_net.setdefault(r, n)
-    flip = (lambda l: {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(l, l)) if T.side_sign(a.side) < 0 else (lambda l: l)
+    n_cu = len(board.stackup.copper) if board.stackup and board.stackup.copper else 2
+    flip = (lambda l: T.flip_layer(l, n_cu)) if T.side_sign(a.side) < 0 else (lambda l: l)
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
     inside = unary_union(board.outline).buffer(-edge) if board.outline else None
     out = []

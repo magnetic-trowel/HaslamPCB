@@ -6,6 +6,9 @@
 
 A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint's library frame:
 
+- frame (written by the stage export): "anchor front side up": coordinates and layer names both as if the anchor stood on
+  the front; for an anchor on the back `plan` mirrors the coordinates and the whole layer stack (In1 <-> the last
+  inner layer). An export for a back-side anchor that does not state it is refused.
 - anchor: {"pins": {pad number: role}}: roles name the anchor's nets; a role's board net is the net of that pad.
 - nets (optional): {role: net name} for roles no anchor pad carries; used when the board has a net of that name.
 - slots: [{"pads": [{"net": role, "x": mm, "y": mm}, ...]}]: one part each. The board part filling a slot has exactly
@@ -42,6 +45,17 @@ from pathlib import Path
 from .board import transform as T
 
 SCHEMA = "haslam.module/1"
+FRAME = "anchor front side up"      # the "frame" haslam.stage.macro.export writes (_checked_frame)
+
+
+def _checked_frame(module, side):
+    """Raise for a stage export held on the back whose file does not state its frame: before the frame was written, the
+    export mirrored a back-side stage's coordinates but kept the board's own layer names, so its copper would be held on
+    the far side of the board from its parts. A module drawn by hand (no source cell) is in the documented frame."""
+    cell = (module.get("source") or {}).get("cell")
+    if cell and T.side_sign(side) < 0 and module.get("frame") != FRAME:
+        raise ValueError(f"module of {cell} for a back-side anchor was written before modules stated their frame: its "
+                         "layers may be on the wrong side; export it again (haslam.stage.macro.export)")
 
 
 def load(path):
@@ -92,6 +106,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
     a = fps[anchor]
     ax, ay, arot = (a.x, a.y, a.rot) if at is None else at
     side = a.side
+    _checked_frame(module, side)
     role_net = {}
     for p in a.pads:
         r = module["anchor"]["pins"].get(p.number)
@@ -160,7 +175,8 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         refs.append(ref)
         out_slots.append(dict(slot=i, ref=ref, rms_mm=round(err, 3)))
     zones = []
-    flip = (lambda l: {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(l, l)) if T.side_sign(side) < 0 else (lambda l: l)
+    n_cu = len(getattr(getattr(board, "stackup", None), "copper", None) or ()) or 2
+    flip = (lambda l: T.flip_layer(l, n_cu)) if T.side_sign(side) < 0 else (lambda l: l)
     for c in module.get("copper") or []:
         n = role_net.get(c["net"])
         if n is None:
@@ -189,6 +205,9 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             continue
         x0, y0, r0, s0 = moves[f.uuid]
         for p in f.pads:
+            ls = getattr(p, "layers", None)
+            if ls and not any(l.endswith(".Cu") for l in ls):
+                continue            # no copper: a thermal pad's paste opening
             w, h = p.size
             c = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
             pts = []

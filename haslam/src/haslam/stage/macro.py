@@ -34,6 +34,7 @@ from __future__ import annotations
 from haslam.board import transform
 
 SCHEMA = "haslam.module/1"
+FRAME = "anchor front side up"         # haslam.module.FRAME
 
 
 def _roles(info):
@@ -42,6 +43,16 @@ def _roles(info):
 
 def _local(anchor, x, y):
     return transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)
+
+
+def _canon(b, anchor):
+    """Layer name on board `b` -> the module's: the anchor's frame is front side up (coordinates go through _local,
+    which mirrors a back-side anchor's), so a back-side anchor's layers are flipped too; haslam.module.plan flips them
+    back for the side the module is held on (a back-side stage written with board layers came out on the far side)."""
+    if transform.side_sign(anchor.side) > 0:
+        return lambda l: l
+    n = len(b.stackup.copper) if b.stackup and b.stackup.copper else 2
+    return lambda l: transform.flip_layer(l, n)
 
 
 def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=None, driven=False, outside=None):
@@ -59,6 +70,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
     if anchor is None:
         raise ValueError(f"{cell.get('id')}: no anchor part")
     roles = _roles(info)
+    canon = _canon(b, anchor)
 
     pin_role = {}                       # a net no stage role names, by the anchor pin that carries it ("n<pad>")
     for p in anchor.pads:
@@ -69,7 +81,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
         return roles.get(net) or (f"n{pad}" if pad is not None else (pin_role.get(net) or net or ""))
     members = movable(b, cell, info, bootstrap=bootstrap, driven=driven)   # bootstrap: the bootstrap capacitor too
 
-    m = dict(schema=SCHEMA, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
+    m = dict(schema=SCHEMA, frame=FRAME, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
              anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id,
                          pins={p.number: role(p.net, p.number) for p in anchor.pads if p.net}),
              slots=[], copper=[], vias=[], ports=[],
@@ -93,7 +105,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
             soft = z.name.endswith(SOFT_ZONE_SUFFIX)
             # the fill settings it was judged with (KiCad's fill reads them: a default 0.5 mm clearance or 0.25 mm
             # minimum width drops most of a small stage's pour on the board it is held on)
-            item = dict(layer=z.layers[0], net=role(z.net), priority=z.priority, min_thickness=z.min_thickness,
+            item = dict(layer=canon(z.layers[0]), net=role(z.net), priority=z.priority, min_thickness=z.min_thickness,
                         clearance=z.clearance, connect=z.connect,
                         name=z.name if soft else f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{role(z.net)}",
                         outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords],
@@ -110,7 +122,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
     m["tracks"] = []
     for t in b.tracks:
         if t.net in nets and R.contains(LineString([t.start, t.end])):
-            m["tracks"].append(dict(net=role(t.net), layer=t.layer, width=t.width,
+            m["tracks"].append(dict(net=role(t.net), layer=canon(t.layer), width=t.width,
                                     a=list(_local(anchor, *t.start)), b=list(_local(anchor, *t.end))))
     edge = R.exterior
     for t in b.tracks:
@@ -120,7 +132,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
             for q in [hit] if hit.geom_type == "Point" else list(getattr(hit, "geoms", [])):
                 if hasattr(q, "x"):
                     x, y = _local(anchor, q.x, q.y)
-                    m["ports"].append(dict(net=role(t.net), layer=t.layer, width=t.width, x=x, y=y, kind="track"))
+                    m["ports"].append(dict(net=role(t.net), layer=canon(t.layer), width=t.width, x=x, y=y, kind="track"))
     if synth is not None:
         ports, lanes = module_ports(b, cell, info, anchor, synth, currents, outside=outside)
         m["ports"] += [dict(p, net=role(p["net"]) if p["kind"] == "edge" else p["net"]) for p in ports]
@@ -142,6 +154,7 @@ def module_ports(b, cell, info, anchor, synth, currents=None, outside=None):
     from haslam.route.critical_recheck import pad_poly
     from haslam.stage.copper import STAGE_ZONE_PREFIX
     L = info["layer"]
+    canon = _canon(b, anchor)
     loc = lambda x, y: [round(v, 4) for v in _local(anchor, x, y)]      # noqa: E731
     roles = _roles(info)
     mem = {fp.uuid for fp in info["fps"]}
@@ -181,7 +194,7 @@ def module_ports(b, cell, info, anchor, synth, currents=None, outside=None):
         on = cu.boundary.intersection(edge.buffer(eps))
         segs = [g for g in getattr(on, "geoms", [on]) if g.geom_type == "LineString" and g.length > eps]
         cur = (currents or {}).get(roles.get(net))
-        rec = dict(kind="edge", net=net, layer=L, current_A=cur)
+        rec = dict(kind="edge", net=net, layer=canon(L), current_A=cur)
         if segs:
             segs.sort(key=lambda g: -g.length)
             mid = segs[0].interpolate(0.5, normalized=True)
@@ -196,11 +209,11 @@ def module_ports(b, cell, info, anchor, synth, currents=None, outside=None):
         pt = e.get("port")
         if not pt:
             continue
-        ports.append(dict(kind="lane", net=e["net"], layer=pt["layer"], x=loc(pt["x"], pt["y"])[0],
+        ports.append(dict(kind="lane", net=e["net"], layer=canon(pt["layer"]), x=loc(pt["x"], pt["y"])[0],
                           y=loc(pt["x"], pt["y"])[1], w_mm=pt.get("w_mm"), current_A=pt.get("current_A"),
                           pads=e.get("pads"), victim=bool(e.get("victim"))))
     ch = (synth or {}).get("channels") or {}
-    lanes = dict(tracks=[dict(net=n, layer=lay, width=w, a=loc(*a), b=loc(*bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
+    lanes = dict(tracks=[dict(net=n, layer=canon(lay), width=w, a=loc(*a), b=loc(*bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
                  vias=[dict(net=n, x=loc(x, y)[0], y=loc(x, y)[1], size=sz, drill=dr)
                        for n, x, y, sz, dr in ch.get("vias") or []])
     return ports, lanes
