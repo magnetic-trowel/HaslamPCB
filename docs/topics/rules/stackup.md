@@ -135,14 +135,19 @@ The stack is less certain than the solver: JLCPCB's guide is quoted with 7.1 mil
 
 **Two layers, 1.6 mm:** no width is emitted. With ground poured beside the pair 0.29–0.37 mm at a 0.15 mm gap does solve to 90 Ω (0.50 mm without the pour), but only over an unbroken pour on the far side, which the other tracks cut, and ±20 % of width moves it to 70–108 Ω. The finding states the length from which the mismatch matters, t_r/(2·delay), with t_r from `haslam.circuit.edges`: 43 mm at t_r 0.5 ns, 26 mm at 0.3 ns.
 
-**What human boards do** (census of tagged routed corpus boards, the first 520 read, all with inner layers; 392 have a high-speed pair) [M 2026-12-25]:
+**What human boards do** (census of 2400 tagged routed corpus boards, 1200 with inner layers and 1200 with two; 1678 have a high-speed pair) [M 2026-12-25]:
 
 | Boards | Pairs with no width/gap rule | Drawn copper inside the interface's window |
 |---|---|---|
-| Stackup stated (237 with pairs, 2181 pairs) | 1226 (56 %); 70 more keep KiCad's default pair | 126 of 225 boards on every pair, 47 on none; USB 2.0 76 %, USB3 86 %, PCIe 85 %, MIPI 74 % of pairs |
-| Stackup assumed (155 with pairs, 656 pairs) | 382 (58 %); 17 more keep KiCad's default pair | 56 of 142 boards on every pair, 60 on none; USB 2.0 50 %, median 1.14× the target |
+| Inner layers, stackup stated (529 with pairs, 4819 pairs) | 2741 (57 %); 260 more keep KiCad's default pair | 276 of 498 boards on every pair, 117 on none; USB 2.0 75 %, USB3 88 %, PCIe 82 %, MIPI 66 % of pairs |
+| Inner layers, stackup assumed (381 with pairs, 1788 pairs) | 1130 (63 %); 37 more keep KiCad's default pair | 129 of 346 boards on every pair, 159 on none; USB 2.0 52 %, median 1.11× the target |
+| Two layers (768 with pairs, 1085 pairs) | 814 (75 %); 32 more keep KiCad's default pair | 73 of 644 boards on every pair, 550 on none; USB 2.0 14 %, 83 % too high, median 1.32× the target |
 
-Width and gap stated by the pair's own class are inside the window for 70 % of 516 pairs that run on an outer layer over the plane next to it, stackup stated (58 % of 62 when assumed). An assumed stackup can itself be the miss.
+Two-layer pairs are measured where a pour lies under them, so the figures flatter the board. USB 2.0 pairs there are 17 mm long at the median; 83 % of 863 are shorter than the 43 mm (t_r 0.5 ns) from which the mismatch acts, 68 % shorter than the 26 mm at 0.3 ns.
+
+Width and gap stated by the pair's own class are inside the window for 74 % of 1137 pairs that run on an outer layer over the plane next to it, stackup stated (60 % of 129 when assumed). An assumed stackup can itself be the miss.
+
+**Against the class width the pairs have now** (192 of the multilayer boards, 148 with target pairs) [M 2026-12-25]: of 242 pairs with a derived width and no stated one, the derived width is wider for 120, narrower for 36 and within 2 % for 86; median 1.01×, 90th percentile 1.72×. This is what the hazard proposes, on 64 boards; no board's routed width changes, since only haslamsynth writes the class.
 
 ## Open questions
 - **Common 6-layer (LF/G/HF/HF/P/LF).** Ott says it is acceptable with careful decoupling; Hartley says it is "even worse". The selector should be plane separation and edge rate.
