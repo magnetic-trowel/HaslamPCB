@@ -11,7 +11,7 @@ Keys: validation coupons, LM return band, ℓ_m(f), f_x(h), FP stitching cut-off
 
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed by `val_*.py` in [`tools/research/physics/`](../../../tools/research/physics/): [val_lm_coupon.py](../../../tools/research/physics/val_lm_coupon.py), [val_fp_coupon.py](../../../tools/research/physics/val_fp_coupon.py), [val_coupling_coupon.py](../../../tools/research/physics/val_coupling_coupon.py), [val_slot_coupon.py](../../../tools/research/physics/val_slot_coupon.py), [val_cm_coupon.py](../../../tools/research/physics/val_cm_coupon.py), [val_voi_rank.py](../../../tools/research/physics/val_voi_rank.py). Program and first board: [validation-program](validation-program.md).
 
-Status at HEAD (2026-12-03): no coupon is laid out in KiCad, ordered or measured; every prediction is a `val_*.py` output ([record](../../research/physics/validation-program.md)).
+Status (2026-12-24): none of the coupons below is laid out in KiCad, ordered or measured. A smaller passive pair of boards that tests haslam's own solvers (loop inductance twins, decap mounts, trace heating) is laid out and exported with registered predictions, not ordered: [physics-coupon](../../../tools/research/llm-design/designs/physics-coupon/DESIGN.md). Here every prediction is a `val_*.py` output ([record](../../research/physics/validation-program.md)).
 
 ## 1. Common setup
 
@@ -38,7 +38,7 @@ Intervals are corner or Monte Carlo ranges over stated tolerances, read as about
 
 Value is Σ s × EVPI over the claims each coupon settles, in engineer-weeks (EW). The inputs are elicited and the ranking survives ×/÷3 changes ([validation-program](validation-program.md) §1).
 
-**In situ on VAL-1, not as coupons:** tuned vs textbook snubbers and edge rate (real, nonlinear C_oss), and |Z| at real pins. **Dropped:** hot-loop L vs h (anchored by AN-139, SNVA803, EPC; [lens-in](lens-in.md) §5); bridging caps (zero decision value); thermal spreaders (h_conv is a common factor); the DC cut law (exact; one notch on the R_s strip checks the fab).
+**In situ on VAL-1, not as coupons:** tuned vs textbook snubbers and edge rate (real, nonlinear C_oss), and |Z| at real pins. **Dropped here:** hot-loop L vs h (one height pair is on the [physics-coupon](../../../tools/research/llm-design/designs/physics-coupon/DESIGN.md); otherwise anchored by AN-139, SNVA803, EPC; [lens-in](lens-in.md) §5); bridging caps (zero decision value); thermal spreaders (h_conv is a common factor); the DC cut law (exact; one notch on the R_s strip checks the fab).
 
 ## 3. Coupon LM: where a return current flows at kHz
 

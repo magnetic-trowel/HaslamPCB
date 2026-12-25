@@ -12,7 +12,7 @@ Keys: validation program, value of information, EVPI, engineer-weeks, VAL-1, IN2
 
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed by [val_voi_rank.py](../../../tools/research/physics/val_voi_rank.py), [val_board.py](../../../tools/research/physics/val_board.py), [val_floor_census.py](../../../tools/research/physics/val_floor_census.py) and the coupon scripts. VAL-1 values are design-stage: the registered numbers are recomputed from the frozen copper.
 
-Status at HEAD (2026-12-03): nothing fabricated, ordered or measured ([record](../../research/physics/validation-program.md)). Computed: the VOI ranking, VAL-1 design-stage predictions, the coupon predictions and the 4-board pilot census (the `val_*.py` scripts). Not built: VAL-1 and coupon layouts, the suite-scale census, the mutation benchmark, the router audit, `haslambench physics-report` (no such subcommand in `bench/src/haslambench/cli.py`), the measurement registry.
+Status at HEAD (2026-12-03): nothing fabricated, ordered or measured ([record](../../research/physics/validation-program.md)). Computed: the VOI ranking, VAL-1 design-stage predictions, the coupon predictions and the 4-board pilot census (the `val_*.py` scripts). Laid out, not ordered: the passive [physics-coupon](../../../tools/research/llm-design/designs/physics-coupon/DESIGN.md) for haslam's own inductance and heat numbers (2026-12-24). Not built: VAL-1 and the coupon layouts of section 3, the suite-scale census, the mutation benchmark, the router audit, `haslambench physics-report` (no such subcommand in `bench/src/haslambench/cli.py`), the measurement registry.
 
 ## 1. What is worth testing
 

@@ -1,0 +1,9 @@
+(version 1)
+(rule "JLC inner via to copper"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Via'"))
+(rule "JLC plated hole to track"
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+(rule "JLC routed edge"
+  (constraint edge_clearance (min 0.3mm)))
