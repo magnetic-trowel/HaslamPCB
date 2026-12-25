@@ -78,11 +78,11 @@ Keys: dead ends 2612 router, ground_side_cost, ground-side price, ground_side_re
 **Superseded on main (no A/B)**; branch of 2026-11-19.
 
 - **Tried:** in the repair loop's greedy last mile (`txn=False`) a pass that lowers no open count and rips nothing is undone, and its net is queued again only when its own count fell. Cause: solar-small alternated between two nets for 3.5 h, each pass adding dead copper.
-- **Evidence** [C], logs of three stored controls: such a pass that also added copper occurs 0 times in 681 runs (joint-starts-1 at 2300457c 208 runs, router-patience-1 at bccc0bda 204, spec12-main2 route at 80f485b7 269). No-gain passes are common (2,041 of 5,494) but, apart from 154 that touched another net, they joined nothing, so there is nothing to undo. Repeats are bounded by `RETRY_NO_PROGRESS`.
+- **Evidence** [C], logs of three stored controls: such a pass that also added copper occurs 0 times in 681 runs (joint-starts-1 at 2300457c 208 runs, router-patience-1 at bccc0bda 204, spec12-main2 route at 80f485b9 269). No-gain passes are common (2,041 of 5,494) but, apart from 154 that touched another net, they joined nothing, so there is nothing to undo. Repeats are bounded by `RETRY_NO_PROGRESS`.
 - **Reopen if:** a log shows `kept, N -> N open on 1 nets` with 1 or more joins.
 - **Code:** `archive/route/lastmile-no-requeue` f421cb5c.
 
 ## 5. Addenda to earlier entries (measured 2026-12-25)
 
-- **Net-carrying copper graphics in the last mile** ([dead-ends-2612 § 2](dead-ends-2612.md#2-last-mile-joins-net-carrying-copper-graphics-lmgfx)): its reopen condition is not met. Of 6,265 open connections in 1,089 route runs of `spec12-main2` (main 80f485b7), none has a copper graphic on either end.
+- **Net-carrying copper graphics in the last mile** ([dead-ends-2612 § 2](dead-ends-2612.md#2-last-mile-joins-net-carrying-copper-graphics-lmgfx)): its reopen condition is not met. Of 6,265 open connections in 1,089 route runs of `spec12-main2` (main 80f485b9), none has a copper graphic on either end.
 - **Thermal-relief ring** ([dead-ends-2611d § 13](dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring)): on main ff8ae780 the spoke corridor of a zone pin still lies over its neighbours' pads (the branch's unit test fails). The puzzle its reopen condition asks for, a 0.4 mm-pitch row with one zone pin and a 0.5 mm zone clearance, was built: our grid router finds the way out of both neighbours with the old corridor too, so the condition is not met. Freerouting, which gets the corridors as keepouts, was not tested on it.
