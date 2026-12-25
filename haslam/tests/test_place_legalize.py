@@ -1062,6 +1062,7 @@ def _strip(g, mover_x):
     them, and near x = 5-13 mm only by covering two. Returns (P, st, mover index)."""
     from types import SimpleNamespace as NS
     from haslam.place.problem import sat
+    from haslam.place.state import State
 
     def c(v):
         return int(round(v / g))
@@ -1158,6 +1159,7 @@ def test_a_silk_gap_under_a_large_silk_clearance_is_found_beyond_the_copper_reac
     from haslam.board.kicad_file import load
     from haslam.place import exact
     from haslam.place.problem import Problem
+    from haslam.place.state import State
     B = load(Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb")
     P = Problem.build(B)
     P.severity = dict(P.severity or {}, silk_overlap="error", silk_over_copper="error")
