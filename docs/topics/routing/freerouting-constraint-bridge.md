@@ -125,7 +125,6 @@ Splits A+B (33 boards), k=1, 600 s per board, KiCad 10.0.7, Freerouting 2.5.0; s
 From the 2026-12-24 audit; its other findings here are fixed on main (#334).
 
 - Custom clearance rules between two named nets (`A.NetName == 'X' && B.NetName == 'Y'`) can miss the class matrix: on one board 55 of 2,556 net pairs were routed at 0.15 mm where the rule asks 0.6 mm. KiCad's DRC still reports them.
-- `physical_clearance` and `physical_hole_clearance` are held between nets only, not within one net or inside areas; `creepage` rules, and `disallow` of a net's vias or by an area named in the condition, are not held. Each is reported as a hazard `rule_not_held_*` (`constraints.unheld_rules`).
 - A layer rule can overwrite the via clearances inside the fork.
 
 ## Open questions
