@@ -430,12 +430,14 @@ def window(board_path, cell=None, intent=None, pitch=None, nsub=2, skin=True, lo
     from haslam.excite.capacitive import stack_of
     from haslam.excite.circuit import lump_into
     from haslam.excite.evaluate import _turnoff_currents, assume_stackup, board_window, coarsen_pitch, ledger_for
+    from haslam.intent.facts import name_parts
     from haslam.route.critical_recheck import fills_of
     t0 = time.time()
     pitch = pitch or HL.CELL_PITCH
     b = load(board_path)
     canonical_order(b)
     PF.apply(b, (intent or {}).get("pins"))
+    name_parts(b, intent or {})
     b.stackup, _, _ = assume_stackup(b)
     brief = B.build(b)
     bd = M.build(b, brief)

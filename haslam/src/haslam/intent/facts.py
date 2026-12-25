@@ -114,12 +114,42 @@ def fact_field(subject, name):
     return None
 
 
+# what a fact says a part is, written into the board's part fields under this prefix (no board file has such a field)
+NAMING = ("DCR_ohm",)
+NAMED = "facts.parts."
+
+
+def _check_naming(ref, d):
+    if "DCR_ohm" in d and not interval(d["DCR_ohm"], f"facts.parts.{ref}.DCR_ohm")[1] > 0:
+        raise FactsError(f"facts.parts.{ref}.DCR_ohm: a winding's resistance is above 0 ohm, not {d['DCR_ohm']!r}")
+
+
+def name_parts(board, facts):
+    """Write a part's own values in the facts (NAMING: parts.<ref>.DCR_ohm, an inductor's winding) into its board
+    fields before the circuit is built, which reads them first (haslam.excite.models); values of an earlier call go.
+    Returns what was applied, {ref: {fact: value}}: an evaluation records it (`named_parts`) and `board_of` applies it
+    again."""
+    parts = facts_of(facts).get("parts") or {}
+    done = {}
+    for fp in board.footprints:
+        if any(k.startswith(NAMED) for k in fp.fields or ()):
+            fp.fields = {k: v for k, v in fp.fields.items() if not k.startswith(NAMED)}
+        d = {k: parts[fp.ref][k] for k in NAMING if parts[fp.ref].get(k) is not None} if fp.ref in parts else {}
+        if d:
+            _check_naming(fp.ref, d)
+            fp.fields = {**(fp.fields or {}), **{NAMED + k: v for k, v in d.items()}}
+            done[fp.ref] = d
+    return done
+
+
 def board_of(ev):
-    """The board of an evaluation as its circuit was built: the file with the pin facts of that evaluation."""
+    """The board of an evaluation as its circuit was built: the file with the pin facts and the part values of that
+    evaluation. A value stated since is not in the stored transfers, so it is not in this circuit either."""
     from haslam.board import pinfacts as PF
     from haslam.board.kicad_file import load
     b = load(ev["board"])
     PF.apply(b, ev.get("pins"))
+    name_parts(b, {"parts": ev.get("named_parts") or {}})
     return b
 
 
@@ -237,6 +267,7 @@ def check_facts(f):
     for ref, d in (f.get("parts") or {}).items():
         if "core" in d and not isinstance(d["core"], bool):
             raise FactsError(f"facts.parts.{ref}.core: true or false (false: the part has no clocked core source)")
+        _check_naming(ref, d)
         for k in PART_CORE_KEYS[1:]:
             lo = interval(d[k], f"facts.parts.{ref}.{k}")[1] if k in d else 1.0
             if lo < 0 or lo == 0 and k != "core_I_A":
