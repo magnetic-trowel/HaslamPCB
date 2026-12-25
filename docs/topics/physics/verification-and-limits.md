@@ -89,9 +89,9 @@ Checked 2026-12-25 (scripts not in the repository) [C]; BEM = 2-D boundary eleme
 | Plane-pair spreading ln(D/r) | acosh(D/2r) | +10% at D 0.5 mm (r 0.15), +1% at 1 mm, 0 beyond 2 | valid with r the barrel |
 | Slot or void L (`return_path`; the page formula is similar) | sheet PEEC, extrapolated in pitch | 0.4 mm slots, l ≥ 20h, h 0.1–0.2: ±17%; wide voids (1.2–2 mm): −10…−32%; h 0.5: +16…+207%; h 1.5: +65% (16 × 2 mm) to 16× (2 × 0.4 mm) | h ≤ 0.2 mm only |
 | Coupling K_L, K_C from thin strips | BEM | copper thickness adds about 40% to NEXT at h 0.1, 20% at 0.2, 6% at 1.5 | D ≥ 3h |
-| Overshoot from L, C_oss, t_sw | ODE; then half-bridge with body diode and load | same circuit: 1% for t_sw/T ≤ 0.5, budget 3–14% too loose at 0.7–0.93. With load current the true limit is 0.7–1.4× the budget to 2 A, 0.43–0.95× at 5–10 A | ±40% to 2 A; up to 2.3× too loose above |
-| Edge term L·I/t_i (`harm.peak`) | LC ring, Q 8, ramped edge | 0.28 / 0.56 / 0.88 / 1.3 / 1.8× at t_i/T 0.05 / 0.1 / 0.16 / 0.25 / ≥ 0.5 | order only; low for fast edges |
-| dV/V = L/(Z₀t_r) | matched line | 1% to 0.4; 2.0 reads 1.26. This is the voltage across L; the reflection is half | < 0.4 |
+| Overshoot from L, C_oss, t_sw | ODE; then half-bridge with body diode and load | same circuit: 1% for t_sw/T ≤ 0.5, budget 3–12% tight at 0.7–0.93. With load current the true limit is 0.7–1.4× the budget to 2 A, 0.43–1.1× at 5–10 A | ±40% to 2 A; up to 2.3× too loose above |
+| Edge term L·I/t_i (`harm.peak`) | LC ring, Q 8, ramped edge | 3.6 / 1.8 / 1.1 / 0.78 / 0.55× at t_i/T 0.05 / 0.1 / 0.16 / 0.25 / ≥ 0.5 | order only; high for fast edges, low for slow |
+| dV/V = L/(Z₀t_r) | matched line | 1% to 0.4; 2.0 where 1.26 is exact. This is the voltage across L; the reflection is half | < 0.4 |
 | Target impedance \|Z\| ≤ Z_t | 400 random rail networks, 100 MHz | one step: droop 0.44 Z_t·I median, 0.82 max (flat rail 1.14). Worst repeating pattern: 1.3 median, 2.55 max | steps; not resonant patterns |
 | Track rise, IPC-2221 external | 2-D FV, h 10 per side, no plane | 1.3–1.8× at w ≤ 0.5 mm, 1.0× at 1, 0.65–0.75× at ≥ 2.5; internal layers 5–14× | see [thermal-physics](thermal-physics.md#ipc-22212152-as-a-thermal-model-vs-a-thermal-network) |
 | Fin K₀(r/λ) | FV with separate layers | 2 × 1 oz unstitched: −26 / −19 / −10 / −3% at 3 / 5 / 10 / 19 mm; own rise −35%, −66% with 20% top copper | ≥ 10 mm, or layers stitched |
