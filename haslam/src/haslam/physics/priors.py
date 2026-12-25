@@ -131,14 +131,15 @@ def budget_v_abs(excite):
     state (facts parts.<ref>.v_sw_max_V or cells.<id>.v_sw_max_V; haslam.intent.facts.apply writes it as excite
     V_abs with V_abs_source 'intent') always: a stated fact reaches every consumer. A rating from the part
     table (structure excite V_abs, from haslam.parts.board) where it lies below the prior's (v_abs_expected): a 6 V
-    part on a 5 V bus has less headroom than the prior gives it, whatever else the loop costs. A higher one only under
+    part on a 5 V bus has less headroom than the prior gives it, whatever else the loop costs (one at or below the bus
+    itself says that the bus or the part is misread, not that the loop needs 0 nH). A higher one only under
     CR.shared_overshoot() (HASLAM_SHARED_OVERSHOOT=1): overshoot is then not what bounds the loop, and its A/B
     (components-overshoot-ab) grew 11 boards' loops 1.4x with no gain elsewhere. Else None (the prior). Hazards always
     use the known rating."""
     ex = excite or {}
     va = ex.get('V_abs')
     if va and (ex.get('V_abs_source') == 'intent' or CR.shared_overshoot() or
-               ex.get('V') and va < v_abs_expected(abs(float(ex['V'])))):
+               ex.get('V') and abs(float(ex['V'])) < va < v_abs_expected(abs(float(ex['V'])))):
         return va
     return None
 
