@@ -907,7 +907,8 @@ def _mm(v):
 
 
 def read_dru(path):
-    """Custom rules from a .kicad_dru: [{'name', 'condition', 'layer', 'constraints'}]."""
+    """Custom rules from a .kicad_dru: [{'name', 'condition', 'layer', 'constraints',
+    'severity'}] (severity None: error)."""
     text = "\n".join(ln for ln in Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
                      if not ln.lstrip().startswith("#"))
     tree = sexpr.parse("(dru " + text + ")")
@@ -927,7 +928,7 @@ def read_dru(path):
         out.append(dict(name=r[1] if len(r) > 1 and type(r[1]) is str else "",
                         # a second (condition) overwrites the first in KiCad
                         condition=sexpr.last_value(r, "condition", ""), layer=value(r, "layer", ""),
-                        constraints=cons))
+                        constraints=cons, severity=value(r, "severity", None)))
     return out
 
 

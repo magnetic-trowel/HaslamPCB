@@ -253,7 +253,7 @@ def _prop(ctx, which, attr):
         return UNDEF
     key = _PROPS.get(attr.lower(), attr.lower())
     if key == "layer":
-        return ("layer", ctx.layer)
+        return ("layer", item.get("own_layer") or ctx.layer)       # own_layer: an item tested against one on another
     if key not in item or item[key] is None:
         return UNDEF
     v = item[key]

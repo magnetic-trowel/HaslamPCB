@@ -457,7 +457,9 @@ class ExactModel:
         # Margin-layer shapes are edges too (KiCad's edge clearance, at their stroke width): copper
         # touching one, or within the clearance of it, is an error wherever it lies on the board
         margin = getattr(P, "margin_edges", None)
+        own_e, e_part = getattr(P, "edge_pads", {}).get(P.parts[i].uuid, {}), e
         for geom, k, pd in A["pads"]:
+            e = own_e[k] + self.edge_extra.get(i, 0.0) if k in own_e else e_part
             if k in ok_out:
                 continue        # a straddling part's outer pads (Problem._straddle_check)
             if not outline.contains(geom.centroid):
@@ -470,6 +472,15 @@ class ExactModel:
                 add("copper_edge_clearance", [i], f"{pd.number} crosses the edge")
             elif margin is not None and geom.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
                 add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(margin):.3f}<{e} from a Margin edge")
+        e = e_part
+        need = getattr(P, "cy_edge", {}).get(P.parts[i].uuid)
+        if need and P.holds_cy_edge(P.parts[i]):
+            for side, mm in ((A["side"], need[0]), (1 - A["side"], need[1])):
+                c = A["cy"].get(side)
+                if mm > 0 and c is not None and not c.is_empty:
+                    d = c.distance(boundary) - self.deflate if outline.contains(c) else 0.0
+                    if d < mm - etol:
+                        add("courtyard_edge_clearance", [i], f"courtyard {d:.3f}<{mm:.3f} from the edge")
         for side in (0, 1) if edge_on else ():
             for g in A["gfx"]["cu"][side]:
                 if not outline.contains(g):

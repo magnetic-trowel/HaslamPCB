@@ -50,11 +50,11 @@ Keys: dru-check, dru_vocab, silent rejection, sentinel rule, #25848, 91358c2230,
 | Constraint | Args / units | Notes, DRC key(s) |
 |---|---|---|
 | `clearance` | min; negative allows overlap | Router honours; **different nets only**. `clearance`, `hole_clearance`, `shorting_items`, `tracks_crossing`, `zones_intersect` |
-| `physical_clearance` | min | Net-agnostic; same layer only except Edge.Cuts (all layers); "much slower". **Reported as `clearance`/`hole_clearance`.** Router since 10.0.4 |
+| `physical_clearance` | min | Net-agnostic; same layer only except Edge.Cuts (all layers); "much slower". The one constraint that holds a **courtyard or a whole footprint off the board edge** (10.0.7, stroke edge to stroke edge; `A.Layer == 'F.Courtyard'` or `(layer F.Courtyard)`; F.Fab is not tested). **Reported as `clearance`/`hole_clearance`.** Router since 10.0.4 |
 | `physical_hole_clearance` | min | Round holes only ("drilling tolerance"); router since 10.0.4; `hole_clearance` |
 | `hole_clearance` | min | Drilled hole to copper of another net |
-| `edge_clearance` | min; negative allowed | Edge = Edge.Cuts **and oval pad holes** ("milling tolerance"). `copper_edge_clearance`, `silk_edge_clearance` |
-| `courtyard_clearance` | min; negative allowed | No courtyard → no error. `courtyards_overlap` (+ `missing_courtyard`, `malformed_courtyard`, `pth_`/`npth_inside_courtyard`) |
+| `edge_clearance` | min; negative allowed | Edge = Edge.Cuts **and oval pad holes** ("milling tolerance"). Copper and silkscreen only: a condition on a courtyard or `A.Type == 'Footprint'` matches nothing in 10.0.7; a value below the board setup's minimum replaces it. `copper_edge_clearance`, `silk_edge_clearance` |
+| `courtyard_clearance` | min; negative allowed | No courtyard → no error. Between courtyards only, never against Edge.Cuts. `courtyards_overlap` (+ `missing_courtyard`, `malformed_courtyard`, `pth_`/`npth_inside_courtyard`) |
 | `creepage` | min | Surface path between nets |
 | `connection_width` | min | Narrowest copper incl. zone necks |
 | `silk_clearance` | min; negative allowed | `silk_overlap`, `silk_over_copper` |

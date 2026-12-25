@@ -41,6 +41,8 @@ from shapely.geometry import box
 from haslam.board import transform
 from haslam.board.kicad_file import margin_shapes
 
+from . import edge_rules
+
 ROTS = (0.0, 90.0, 180.0, 270.0)
 COURTYARD_EXCESS = 0.25   # mm around pads for footprints that draw no courtyard
 GRID_LADDER = (0.025, 0.05, 0.1, 0.2, 0.25)
@@ -619,6 +621,11 @@ class Problem:
         self.kin_geom = []
         self.clearance = 0.0
         self.edge_clearance = 0.0
+        self.edge_by_ref = {}       # ref -> mm: parts whose copper a custom rule decides
+        self.edge_pads = {}         # footprint uuid -> {pad index: mm}: pads whose copper a custom rule decides
+        self.edge_rules = []        # custom rules on the distance to the edge (edge_rules.read)
+        self.cy_edge = {}           # footprint uuid -> (own side, other side) mm, courtyard to edge, centre lines
+        self.cy_edge_dropped = []   # parts that fit only without it
         self.notes = []
 
     # ------------------------------------------------------------------ construction
@@ -648,6 +655,9 @@ class Problem:
         P._severities(board, severity)
         if not P.is_error("copper_edge_clearance"):
             P.edge_clearance = 0.0              # the project does not check copper against the edge
+            P.edge_by_ref, P.edge_pads = {}, {}
+        # what the custom rules ask between a drawn courtyard and the edge, which KiCad reports as clearance
+        P.cy_edge = edge_rules.courtyard_need(board, P.edge_rules) if P.is_error("clearance") else {}
         # Margin-layer shapes: KiCad's DRC tests copper against them as board edges (at their stroke
         # width), wherever they lie inside the outline (an enclosure's or a card guide's keep-back line)
         P.margin_edges = margin_shapes(board) if P.is_error("copper_edge_clearance") else None
@@ -719,6 +729,15 @@ class Problem:
                 "shorting_items": ("electrical", "pads of different nets may touch"),
                 "hole_clearance": ("manufacturing", "drilled holes may come closer to other copper than "
                                    "the hole clearance")}
+        out += edge_rules.unheld(getattr(self, "edge_rules", None) or [], self.edge_clearance)
+        cy_edge = getattr(self, "cy_edge", None) or {}
+        off = list(getattr(self, "cy_edge_dropped", ())) + [
+            p.ref for p in self.parts if p.uuid in cy_edge and not self.holds_cy_edge(p)]
+        if off:
+            out.append(dict(code="edge_rule_not_held", severity="warn", category="manufacturing", objects=sorted(off),
+                            message=(f"{len(off)} parts are exempt from the rules that keep courtyards off the board edge: "
+                                     "they are fixed, do not fit inside that distance, or hang over the edge."),
+                            fix="Move or enlarge what holds them, or except them in the rule."))
         for c, sev in sorted(getattr(self, "downgraded", {}).items()):
             cat, risk = what[c]
             if self.severity_mode in ("strict", "level_c"):
@@ -795,6 +814,8 @@ class Problem:
         if r and pad_rule is not None:
             e = pad_rule
         self.edge_clearance = e
+        self.edge_rules = edge_rules.read(board)
+        self.edge_pads = edge_rules.pad_edge(board, self.edge_rules)
         self.max_error = (r.max_error if r else 0.005) or 0.005
         self.netclass_clr = {}
         if r:
@@ -1010,19 +1031,26 @@ class Problem:
             lib_opp.append(cut)
         else:
             lib_cut = None
+        e_part = self.edge_by_ref.get(fp.ref, self.edge_clearance)     # its own, when a custom rule names it
         # every pad, bare NPTH holes included, keeps the copper-to-edge clearance (conservative:
         # whether KiCad exempts bare holes is unverified, and agreement with KiCad comes first)
         # (KiCad skips castellated and edge-connector pads in that check: they only stay inside)
         exempt = [r for r, q in zip(pad_rects, pads) if edge_exempt(q)]
-        cu_rects = [r for r, q in zip(pad_rects, pads) if not edge_exempt(q)] + \
-            [polys_lib_rect([q]) for ly in ("F.Cu", "B.Cu") for q in gr.get(ly, ()) if not q.is_empty]
+        own_e = self.edge_pads.get(fp.uuid, {})
+        gr_rects = [polys_lib_rect([q]) for ly in ("F.Cu", "B.Cu") for q in gr.get(ly, ()) if not q.is_empty]
+        cu_rects = [rect_grow(r, own_e.get(k, e_part) - e_part) for k, (r, q) in enumerate(zip(pad_rects, pads))
+                    if not edge_exempt(q)] + gr_rects
         holes = []
         copper = rect_union(cu_rects)
         if any(p.shape == "custom" for p in pads) and cy is not None:
             copper = rect_union([copper, cy])   # primitives are not in the model: assume the courtyard
-        lib_edge = rect_union([rect_grow(copper, self.edge_clearance + 0.002) if copper is not None else None,
+        lib_edge = rect_union([rect_grow(copper, e_part + 0.002) if copper is not None else None,
                                rect_union(holes), rect_union(exempt)])
-        lib_board_full = rect_union([lib_edge, cy if cy is not None else lib_own, lib_cut])
+        # a rule that keeps the courtyard off the edge (edge_rules): the drawn courtyards, that far
+        cy_far = [rect_grow(polys_lib_rect(polys), need) for need, polys in
+                  zip(self.cy_edge.get(fp.uuid, ()), (fp.courtyard, fp.courtyard_back)) if need > 0 and polys]
+        lib_board_plain = rect_union([lib_edge, cy if cy is not None else lib_own, lib_cut])
+        lib_board_full = rect_union([lib_board_plain] + cy_far)
         lib_board_pads = rect_union([lib_edge if lib_edge is not None else lib_own, lib_cut])
         # pad groups that must each lie inside (a module may bridge a cut-out with its pad rows)
         # a custom pad covered by its own shape (cu_cover) lies inside by that cover too, not by its box
@@ -1031,13 +1059,13 @@ class Problem:
             if not edge_exempt(pads[k]):
                 try:
                     from .legalize import pad_shape
-                    g = pad_shape(pads[k]).buffer(self.edge_clearance + 0.002, join_style=2)
-                    e_cov += poly_min_cover_rects(g, self._min_part_area()) or [rect_grow(pad_rects[k], self.edge_clearance + 0.002)]
+                    g = pad_shape(pads[k]).buffer(own_e.get(k, e_part) + 0.002, join_style=2)
+                    e_cov += poly_min_cover_rects(g, self._min_part_area()) or [rect_grow(pad_rects[k], own_e.get(k, e_part) + 0.002)]
                 except Exception:       # noqa: BLE001 - its box stands
-                    e_cov.append(rect_grow(pad_rects[k], self.edge_clearance + 0.002))
-        boxed = [r for k, (r, q) in enumerate(zip(pad_rects, pads)) if not edge_exempt(q) and k not in cu_cover] + \
-            [polys_lib_rect([q]) for ly in ("F.Cu", "B.Cu") for q in gr.get(ly, ()) if not q.is_empty]
-        groups = _cluster_rects([rect_grow(r, self.edge_clearance + 0.002) for r in boxed] + exempt +
+                    e_cov.append(rect_grow(pad_rects[k], own_e.get(k, e_part) + 0.002))
+        boxed = [rect_grow(r, own_e.get(k, e_part) - e_part) for k, (r, q) in enumerate(zip(pad_rects, pads))
+                 if not edge_exempt(q) and k not in cu_cover] + gr_rects
+        groups = _cluster_rects([rect_grow(r, e_part + 0.002) for r in boxed] + exempt +
                                 [h for h in holes if h is not None], max_n=4) + e_cov
         if lib_cut is not None:
             groups.append(lib_cut)
@@ -1048,7 +1076,7 @@ class Problem:
         board_pieces = None
         if cu_cover:
             base = list(cy_pieces) if cy_pieces else ([cy] if cy is not None else [lib_own])
-            board_pieces = [r for r in base + groups if r is not None]
+            board_pieces = [r for r in base + groups + cy_far if r is not None]
         pad_net = np.array([name_to_net.get(p.net, -1) if p.net else -1 for p in pads], dtype=int)
         local = transform.local_pads(fp)
         movable = not fp.locked and fp.uuid not in self.held
@@ -1058,7 +1086,9 @@ class Problem:
         own_parts = ([cy] if (cy is not None and self.is_error("courtyards_overlap")) else []) + \
             [infl[k] for k in near] + \
             ([cut] if cut is not None else []) + ko_own
-        part._lib = dict(own=lib_own, opp=lib_opp, board_full=lib_board_full, board_pads=lib_board_pads,
+        part._lib = dict(own=lib_own, opp=lib_opp, board_full=lib_board_full,
+                         board_plain=(lib_board_plain, board_pieces and [r for r in board_pieces if r not in cy_far])
+                         if cy_far else None, board_pads=lib_board_pads,
                          board_groups=lib_board_groups, board_pieces=board_pieces,
                          crt=cy if cy is not None else lib_own,
                          own_pads=rect_union([infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
@@ -1123,17 +1153,27 @@ class Problem:
         for p in self.parts:
             if not p.movable:
                 continue
-            ok = False
-            for r in p.rots:
-                if self._fits_somewhere(to_grid(r.board, self.g)):
-                    ok = True
-                    break
+            ok = any(self._fits_somewhere(to_grid(r.board, self.g)) for r in p.rots)
+            if not ok and p._lib.get("board_plain"):
+                # not with the distance a rule asks of its courtyard: as if there were no such rule
+                full, pieces = p._lib["board_plain"]
+                for r in p.rots:
+                    r.board = rot_rect(full, r.rot, p.s)
+                    r.boards = tuple(rot_rect(q, r.rot, p.s) for q in pieces) if pieces else (r.board,)
+                self.cy_edge.pop(p.uuid, None)
+                self.cy_edge_dropped.append(p.ref)
+                ok = any(self._fits_somewhere(to_grid(r.board, self.g)) for r in p.rots)
             if not ok:
                 p.fits = False
                 for r in p.rots:
                     r.board = rot_rect(p._lib["board_pads"], r.rot, p.s)
                     r.boards = tuple(rot_rect(gr, r.rot, p.s) for gr in p._lib["board_groups"])
                 self.notes.append(f"{p.ref}: courtyard does not fit on the board; only its pads are kept inside")
+
+    def holds_cy_edge(self, p):
+        """Whether the placement can keep part p's courtyard off the edge as the rules ask."""
+        return bool(p.movable and getattr(p, "fits", True) and not getattr(p, "overhang", False)
+                    and not getattr(p, "outside_ok", None))
 
     def allow_overhang(self, parts):
         """Let parts' courtyards overhang the board edge (only their pads, with the copper-to-

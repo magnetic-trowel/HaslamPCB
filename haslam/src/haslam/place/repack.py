@@ -60,7 +60,7 @@ SLAB_SPLIT = 16         # a slab with a slanted or curved edge is cut into at mo
 W_HPWL = 10             # objective weight per um of net-weighted HPWL
 W_DISP = 5              # objective weight per um of displacement
 W_ROT = 5000            # objective cost of a rotation change (in units of W_DISP um)
-EDGE_TYPES = ("copper_edge_clearance", "pad_outside")
+EDGE_TYPES = ("copper_edge_clearance", "pad_outside", "courtyard_edge_clearance")
 W_WAIVE = 10 ** 10      # objective cost of waiving one part's copper-to-edge clearance
 BIG_NET = 64            # nets with more pins stay out of the HPWL term (their box barely moves)
 
@@ -181,6 +181,7 @@ def part_boxes(E, i, A, clustered=True, edge=None):
     web = max(E.mask_web, 1e-4) if E.mask_on else 0.0
     edge_on = P.is_error("copper_edge_clearance")
     e = edge_clearance(E, i) if edge is None else edge
+    part_e, own_e = edge_clearance(E, i) - E.edge_extra.get(i, 0.0), getattr(P, "edge_pads", {}).get(p.uuid, {})
     ok_out = getattr(p, "outside_ok", ()) or ()
     B = Boxes()
     for side in (0, 1):
@@ -212,11 +213,18 @@ def part_boxes(E, i, A, clustered=True, edge=None):
         c = geom.centroid
         pt = (c.x, c.y, c.x, c.y)
         B.centres.append(pt)
-        if not edge_on or _no_copper(pd) or edge_exempt(pd) or e <= 0:
+        ek = max(0.0, e + own_e[k] - part_e) if k in own_e else e       # a pad's own rule, relaxed as the part is
+        if not edge_on or _no_copper(pd) or edge_exempt(pd) or ek <= 0:
             B.edge.append(pt)
         else:
-            B.edge.append(_grow(b, e))
-            B.pads.append((_grow(b, e), pt))
+            B.edge.append(_grow(b, ek))
+            B.pads.append((_grow(b, ek), pt))
+    need = getattr(P, "cy_edge", {}).get(p.uuid)
+    if need and P.holds_cy_edge(p):         # a rule keeps the courtyard off the edge (place.edge_rules)
+        for side, mm in ((A["side"], need[0]), (1 - A["side"], need[1])):
+            c = A["cy"].get(side)
+            if mm > 0 and c is not None and not c.is_empty:
+                B.edge.append(_grow(c.bounds, mm))
     for side in (0, 1):
         for g in A["gfx"]["cu"][side]:
             B.cu[side].append(_grow(g.bounds, max(P.clr_max - cmin / 2, 0.0)))
