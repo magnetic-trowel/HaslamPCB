@@ -150,11 +150,14 @@ def assume_stackup(b):
         return su, [], None
     new = su if su.source == "assumed" else fab_default(su.copper, su.thickness)
     n, gaps = len(new.copper), new.gaps
-    text = (f"stackup: the board states none; {n} copper layers, {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics "
-            "(JLCPCB's build for an order without a stackup requirement)")
+    um = "/".join(f"{t * 1e3:.3g}" for t in new.cu_thickness)
+    text = (f"stackup: the board states {'none' if new.cu_source == 'assumed' else 'its copper thicknesses but no dielectrics'}; "
+            f"{n} copper layers, assumed {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics (JLCPCB's build for an order "
+            f"without a stackup requirement), {'assumed' if new.cu_source == 'assumed' else 'stated'} {um} um copper")
     hz = dict(code="stackup_assumed", severity="warn" if n > 2 else "info", category="data",
               message=f"{text}. Loop inductance scales with the dielectric height, so absolute inductive harms rest on this.",
-              objects=[], evidence=dict(copper_layers=n, gaps_mm=[round(g, 4) for g in gaps],
+              objects=[], evidence=dict(copper_layers=n, gaps_mm=[round(g, 4) for g in gaps], gaps_source="assumed",
+                                        cu_mm=[round(t, 4) for t in new.cu_thickness], cu_source=new.cu_source,
                                         source="haslam.board.stackup (jlcpcb.com/impedance, read 2026-12-24)"),
               fix="State the board's stackup in the KiCad board setup.")
     return new, [hz], text
@@ -789,7 +792,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 part_power_W={k: round(v, 6) for k, v in sorted(part_power.items())},
                 solver_stats=solver_stats,
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
-                assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps)), pins=(intent or {}).get("pins") or None)
+                assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
+                                                          cu_source=b.stackup.cu_source, cu_mm=list(b.stackup.cu_thickness)),
+                pins=(intent or {}).get("pins") or None)
 
 
 
