@@ -38,14 +38,16 @@ def test_method_table_means_over_common_boards():
     def row(method, board, errors, phys, status="ok"):
         return dict(method=method, board=board, attempt=0, status=status, clean=errors == 0, completion=1.0, unconnected=0,
                     errors=errors, timed_out=False, partial=False, cpu_s=1.0, attempts=1, runtime_s=1.0,
-                    physics_total=phys, physics_vs_human=None, module_ratio_median=None)
+                    physics_vs_human=None, module_ratio_median=None, physics_open_modules=None if phys is None else 1,
+                    _modules=None if phys is None else dict(m=dict(u=phys, open_hops=0), gone=dict(u=0.1, open_hops=method == "a")))
     rows = [row("a", "b1", 0, 1.0), row("a", "hard", 10, 9.0),
             row("b", "b1", 2, 3.0), row("b", "hard", None, None, status="no_output")]
     out = haslamres.method_table(rows, ["a", "b"], "t")
-    assert "DRC errors / board, 1 common boards" in out[2] and "physics Σu, 1 common boards" in out[2]
+    assert "DRC errors / board, 1 common boards" in out[2] and "modules closed in every method measured alike, 1 boards" in out[2]
     cells = {ln.split(" | ")[0].strip("| "): ln.split(" | ") for ln in out[4:6]}
     assert cells["a"][9:11] == ["5.00 (2)", "0.00"] and cells["b"][9:11] == ["2.00 (1)", "2.00"]
-    assert cells["a"][17:19] == ["5.000 (2)", "1.000"] and cells["b"][17:19] == ["3.000 (1)", "3.000"]
+    # `gone` is open in a, where it reads low: it is in neither sum, and it counts as open
+    assert cells["a"][17:19] == ["1.00 (2)", "1.000"] and cells["b"][17:19] == ["1.00 (1)", "3.000"]
 
 
 def _r(method, board, attempt, clean, status="ok", unconnected=None):
@@ -695,15 +697,24 @@ def test_u_cap_matches_the_scorecard():
     assert float(_re.search(r"^U_CAP = ([0-9.]+)", src, _re.M).group(1)) == haslamres.PHYSICS_U_CAP
 
 
-def test_physics_table_means_only_over_boards_with_observations():
-    def r(m, b, tot, val, obs, vs=None, vvs=None):
-        return dict(method=m, board=b, attempt=0, physics_total=tot, physics_valued_total=val, physics_observations=obs,
-                    physics_vs_human=vs, physics_valued_vs_human=vvs)
-    rows = [r("a", "b1", 4.0, 1.0, 2, 1.0, 2.0), r("a", "b2", 6.0, None, 0, 1.0, None), r("human", "b1", 3.0, 1.0, 2, 1.0, 1.0)]
-    out = haslamres.physics_table(rows, ["human", "a"])
-    assert out[6].split(" | ")[:3] == ["| human", "1", "0"]
-    cells = out[7].split(" | ")
-    assert cells[:8] == ["| a", "2", "1", "2.0", "4.000", "1.000", "1.000", "2.000 |"]
+def test_physics_table_shows_coverage_and_no_sum():
+    """A method's own Σu falls when its copper goes missing, so it is not shown as a number to compare."""
+    def r(m, b, obs, opened, vs=None):
+        return dict(method=m, board=b, attempt=0, physics_observations=obs, physics_open_modules=opened, physics_missing=1, physics_vs_human=vs)
+    out = haslamres.physics_table([r("a", "b1", 2, 1, 2.0), r("a", "b2", 0, 0), r("human", "b1", 2, 0, 1.0)], ["human", "a"])
+    assert out[6].startswith("| human | 1 | 0 | 2.0 | 0.00 | 1.0 | 1.000 |") and out[7].startswith("| a | 2 | 1 | 1.0 | 0.50 | 1.0 | 2.000 |")
+
+
+def test_a_run_against_the_human_counts_modules_closed_on_both(tmp_path):
+    (tmp_path / "evals").mkdir()
+    import json
+    r = dict(method_name="p", method_id="p", run="p.a0", attempt=0, task_id="t", status="ok")
+    ph = dict(physics_total=1.1, modules=dict(x=dict(u=1.0, open_hops=0), y=dict(u=0.1, open_hops=1)))
+    (tmp_path / "evals" / "ph.json").write_text(json.dumps(dict(physics=ph)))
+    (tmp_path / "evals" / "drc1.json").write_text(json.dumps(dict(score=dict(valid=True, clean=False, unconnected=1))))
+    human = dict(physics_total=4.0, modules=dict(x=dict(u=1.0, open_hops=0), y=dict(u=3.0, open_hops=0)))
+    v = haslamres.run_view("b", tmp_path, r, dict(drc="drc1", physics="ph"), human)
+    assert v["physics_vs_human"] == 1.0 and v["physics_open_modules"] == 1       # 0.275 with the open loop's strip value
 
 
 def test_intent_totals_leave_out_loss_part_and_count_observations(tmp_path):
@@ -1054,21 +1065,23 @@ def test_an_experiment_name_is_a_plain_directory_name(tmp_path, monkeypatch):
 
 
 def test_physics_guard_flags_a_completion_gain_bought_with_worse_physics():
-    """The physics guard compares valued Σu on boards with the same measured-module count, and flags an arm
-    that is better on cp1/completion but worse on physics; an arm better on both is not flagged."""
-    def ph(r, v, obs=3):
-        return dict(r, physics_valued_total=v, physics_observations=obs)
+    """The guard compares the modules closed on both boards and flags an arm that is better on cp1/completion but worse
+    on physics; an arm better on both is not flagged. An arm that leaves loops open does not read as better physics."""
+    def ph(r, v, opened=False, ev="p"):
+        return dict(r, evaluator_physics=ev, _modules=dict(a=dict(u=v, open_hops=0), b=dict(u=0.1 if opened else 2.0, open_hops=int(opened))))
     rows = []
     for i in range(10):
         rows += [ph(_r("base", f"b{i}", 0, False), 1.0), ph(_r("worse", f"b{i}", 0, True), 1.5 + 0.01 * i),
-                 ph(_r("better", f"b{i}", 0, True), 0.8)]
-    rows += [ph(_r("base", "m", 0, False), 1.0, obs=2), ph(_r("worse", "m", 0, True), 9.0, obs=3),
-             ph(_r("better", "m", 0, True), 0.8, obs=2)]
-    out = "\n".join(haslamres.physics_guard_table(rows, "base", ["base", "worse", "better"], {}))
-    worse = next(ln for ln in out.splitlines() if ln.startswith("| worse | 10 | 1 |"))   # m: module counts differ
-    assert "FLAG" in worse and "cp1" in worse and "10 / 0" in worse
-    better = next(ln for ln in out.splitlines() if ln.startswith("| better | 11 | 0 |"))
+                 ph(_r("better", f"b{i}", 0, True), 0.8), ph(_r("open", f"b{i}", 0, True), 1.0, opened=True)]
+    rows += [ph(_r("base", "m", 0, False), 1.0), ph(_r("worse", "m", 0, True), 9.0, ev="other"),
+             ph(_r("better", "m", 0, True), 0.8), ph(_r("open", "m", 0, True), 1.0)]
+    out = "\n".join(haslamres.physics_guard_table(rows, "base", ["base", "worse", "better", "open"], {}))
+    worse = next(ln for ln in out.splitlines() if ln.startswith("| worse | 10 | 0 / 1 |"))   # m: another evaluator
+    assert "FLAG: physics worse" in worse and "cp1" in worse and "10 / 0" in worse
+    better = next(ln for ln in out.splitlines() if ln.startswith("| better | 11 | 0 / 0 |"))
     assert "FLAG" not in better and "physics worse" not in better
+    opened = next(ln for ln in out.splitlines() if ln.startswith("| open | 11 |"))
+    assert "1.182 → 1.182" in opened and "FLAG: more modules open" in opened
     assert "| worse | b9 |" in out
 
 

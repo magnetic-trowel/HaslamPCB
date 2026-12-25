@@ -1089,7 +1089,7 @@ def cmd_exp_create(a):
         if old_runs:
             raise SystemExit("methods with runs from other experiments on these boards: "
                              + "; ".join(f"{m['name']} {m['id']} ({old_runs[m['id']]} runs)" for m in ms if m["id"] in old_runs)
-                             + ". Runs made at another time are not comparable (host load moves results by ~14 %): "
+                             + ". Runs made at another time are not comparable (host load and an unwarmed numba cache move CPU and what a wall limit cuts): "
                              "register a replicate of each (method add '<name> <tag>' ... --param replicate=<tag>, same "
                              "recipe otherwise; reports tell methods of one name apart by id) "
                              "so every arm runs now, side by side; or pass --reuse-runs to compare with them anyway.")
@@ -2589,6 +2589,46 @@ def physics_valued(ph):
     return round(sum(min(PHYSICS_U_CAP, max(0.0, float(u))) for u in us), 4), len(us)
 
 
+@functools.lru_cache(maxsize=1)
+def _compare():
+    """compare.py (it imports haslambench's statistics, so only the report loads it)."""
+    sys.path.insert(0, str(HERE))
+    import compare
+    return compare
+
+
+def open_modules(row):
+    """How many modules of a run's physics evaluation are open (no copper all the way round their loop, or no value where
+    the evaluator tried); a chain or crystal of an evaluator that does not say is counted closed. None without modules."""
+    ms = row.get("_modules")
+    if ms is None:
+        return None
+    return sum(1 for m in ms.values() if m.get("u") is not None and _compare().module_state(m, row.get("unconnected") == 0) == "open")
+
+
+def common_closed(rows, names):
+    """({(method, board): capped sum over the modules closed in every method's attempt 0}, boards): the only physics sums
+    that compare methods side by side. One evaluator, the one most runs have (a method measured only by another, often the
+    human reference, has no value here); boards need the modules of every method it measured."""
+    rows = [r for r in rows if r["attempt"] == 0 and r["method"] in names and r.get("_modules")]
+    ev = next(iter(Counter(r.get("evaluator_physics") for r in rows).most_common(1)), (None, 0))[0]
+    by = defaultdict(dict)
+    for r in rows:
+        if r.get("evaluator_physics") == ev:
+            by[r["board"]][r["method"]] = r
+    have = {n for rs in by.values() for n in rs}
+    out, boards = {}, []
+    for b, rs in by.items():
+        if set(rs) != have:
+            continue
+        shared = set.intersection(*({k for k, m in r["_modules"].items()
+                                     if _compare().module_state(m, r["unconnected"] == 0) == "closed"} for r in rs.values()))
+        if shared:
+            boards.append(b)
+            out.update({(n, b): physics_valued(dict(modules={k: r["_modules"][k] for k in shared}))[0] for n, r in rs.items()})
+    return out, boards
+
+
 MFG_COLUMNS = ("ca_short_per_m_pours", "width_at_class_min", "copper_pair_diff_pp", "copper_flag", "vip_small_signal",
                "fab_class_jlcpcb", "phantom_share", "exp_breakout_40um", "acute_per_m")
 
@@ -2706,20 +2746,22 @@ def run_view(bid, d, r, evs, human_phys=None):
                physics_total=ph.get("physics_total"), physics_modules=ph.get("n_modules"), physics_missing=ph.get("n_missing"),
                physics_open=ph.get("n_open"), worst_rail_mohm=ph.get("worst_rail_mohm"), physics_error=ph.get("error"),
                physics_vs_human=None, module_ratio_median=None, scored=bool(s), physics_scored=bool(ph),
-               physics_valued_total=None, physics_observations=None, physics_valued_vs_human=None,
+               physics_valued_total=None, physics_observations=None, physics_open_modules=None,
+               _modules=ph.get("modules") if ph and not ph.get("error") else None,      # "_": not in results.csv
                mfg_refilled=mfg.get("refilled"), **{f"mfg_{c}": mfg.get(c) for c in MFG_COLUMNS})
     if ph and not ph.get("error"):
         row["physics_valued_total"], row["physics_observations"] = physics_valued(ph)
+        row["physics_open_modules"] = open_modules(row)
     if human_phys and ph and not ph.get("error") and not human_phys.get("error"):
-        if human_phys.get("physics_total"):
-            row["physics_vs_human"] = round(ph["physics_total"] / human_phys["physics_total"], 4)
+        # over the modules closed on both boards: an open loop is measured as a straight strip, which reads better
+        # than most routed copper (compare.py). The human layout is taken as connected
+        p = _compare().physics_pair(human_phys.get("modules") or {}, ph.get("modules") or {}, True, row["unconnected"] == 0)
+        if p["a"] > 0:
+            row["physics_vs_human"] = round(p["b"] / p["a"], 4)
         ratios = [x["value"] / hm["value"] for k, x in (ph.get("modules") or {}).items()
                   if x.get("value") and not x.get("open_hops")
                   and (hm := (human_phys.get("modules") or {}).get(k) or {}).get("value") and not hm.get("open_hops")]
         row["module_ratio_median"] = round(statistics.median(ratios), 4) if ratios else None
-        hv = physics_valued(human_phys)[0]
-        if hv and row["physics_valued_total"] is not None:
-            row["physics_valued_vs_human"] = round(row["physics_valued_total"] / hv, 4)
     return row
 
 
@@ -2928,6 +2970,7 @@ def _exp_rows(e):
                 v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
             v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
                      foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
+                     foreign_physics=use["physics"] is not None and use["physics"] != (evs.get("physics_current") or evs["physics"]),
                      kind=_run_kind(r), xc=clean_net_of_input(v), legal_h=legal_vs_human(v),
                      winnable=None if fixed_errors is None else not fixed_errors)
             brows.append(v)
@@ -2954,7 +2997,7 @@ def _exp_rows(e):
             apart.append(bid)
     if apart:
         print(f"warning: on {len(apart)} boards the methods' runs were made more than {APART_H} h apart "
-              f"(e.g. {apart[0]}): host load moves results by ~14 %, so those comparisons are not reliable",
+              f"(e.g. {apart[0]}): host load can move what a wall-clock budget cuts off; look at counted work",
               file=sys.stderr)
     e["_apart"] = apart
     if stale:
@@ -3024,7 +3067,8 @@ def paired_table(rows, base, names, repos):
            "did not finish are counted per arm by reason (not_run: no run yet; killed_<reason>: its job was killed; "
            "prepare_failed; score_error: the scorer failed, on the method's output or on the host); none is left out. "
            "p: exact McNemar for cp1/cpk, sign-flip for completion and cp1_mean; Holm over cp1, cpk, completion; "
-           "CI: 95 % bootstrap of B − A resampling repositories. Significant at p < 0.05.", "",
+           "CI: 95 % bootstrap of B − A resampling repositories, a description and not a test. The verdict column looks at "
+           "cp1_mean alone; the one that counts every endpoint and arm is under Paired endpoints.", "",
            "| B | boards | attempts not finished A / B | k | cp1_mean A → B (p) | cp1 A → B | cp1 +/− boards | p cp1 (Holm) | cpk A → B | p cpk (Holm) | "
            "completion A → B | p (Holm) | B − A cp1, 95 % CI | verdict (cp1_mean) |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -3076,72 +3120,74 @@ PHYSICS_GUARD_RATIO = 1.10
 
 
 def physics_guard_table(rows, base, names, repos):
-    """Report-only physics guard of each method against `base`: attempt-0 physics on the boards where both arms have a
-    valued total over the same number of measured modules (`physics_valued_total`, `physics_observations`: the flat 3
-    physics_total counts for an unmeasured module would make open copper look like a physics change). Sign-flip on
-    B - A (lower is better), bootstrap CI over repositories, boards 10 % worse / better. The guard flags an arm whose
-    physics is worse (p < 0.05, or mean ratio over PHYSICS_GUARD_RATIO) while cp1, cpk or completion is better: a
-    completion gain bought with worse loops. It changes no score (docs/research/physics-coverage-2612.md)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bench" / "src"))
-    from haslambench import stats
+    """Report-only physics guard of each method against `base`, attempt 0: the capped Σu over the modules closed on both
+    boards (compare.physics_pair), and the modules open on each as an objective of their own. Boards whose two arms were
+    measured by different physics evaluators are left out and counted. Sign-flip on B − A (lower is better), bootstrap CI
+    over repositories. The guard flags an arm that is worse on either (p < 0.05, or mean physics ratio over
+    PHYSICS_GUARD_RATIO) while cp1, cpk or completion is better. It changes no score (docs/research/physics-coverage-2612.md)."""
+    C = _compare()
+    stats = C.stats
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:
         by[r["method"]][r["board"]].append(r)
-
-    def first(arm, b):
-        rs = [r for r in arm.get(b, []) if r["attempt"] == 0]
-        return rs[0] if rs else None
+    att0 = lambda rs: next((r for r in rs if r["attempt"] == 0), None)
     out = [f"### Physics guard against {base}", "",
            "Report-only: the benchmark score has no physics term, so an arm can gain cp1 or completion with worse loops "
-           "and return paths. Attempt 0, boards where both arms have a valued physics total (modules with a value, "
-           "each min(u, 5)) over the same number of measured modules. Lower is better. p: sign-flip on B − A; "
-           f"CI: 95 % bootstrap over repositories. Flag: physics worse (p < 0.05 or mean ratio > {PHYSICS_GUARD_RATIO}) "
-           "while cp1, cpk or completion is better.", "",
-           "| B | boards compared | left out (unmeasured or module count differs) | valued Σu A → B | B − A, 95 % CI | p | "
-           "mean ratio B/A | boards ≥ 10 % worse / better | flag |", "|---|---|---|---|---|---|---|---|---|"]
+           "and return paths. Attempt 0. Σu: each min(u, 5), over the modules closed on both boards (an open loop is measured "
+           "as a straight strip and reads better than routed copper). Lower is better. p: sign-flip on B − A; "
+           f"CI: 95 % bootstrap over repositories. Flag: physics worse (p < 0.05 or mean ratio > {PHYSICS_GUARD_RATIO}) or more "
+           "modules open (p < 0.05) while cp1, cpk or completion is better.", "",
+           "| B | boards compared | left out: not measured / mixed evaluators | Σu closed in both A → B | B − A, 95 % CI | p | "
+           "mean ratio B/A | boards ≥ 10 % worse / better | open modules / board A → B (p) | flag |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
     worst = []
     for n in names:
         if n == base or n not in by:
             continue
         A, B = by[base], by[n]
         both = sorted(set(A) & set(B))
-        va, vb, ratios, left = {}, {}, {}, 0
+        va, vb, oa, ob, ratios, left, mixed = {}, {}, {}, {}, {}, 0, 0
         for b in both:
-            ra, rb = first(A, b), first(B, b)
-            ok = ra and rb and all(r["status"] == "ok" and r.get("physics_valued_total") is not None for r in (ra, rb)) \
-                and ra.get("physics_observations") == rb.get("physics_observations")
-            if not ok:
+            ra, rb = att0(A[b]), att0(B[b])
+            if not (ra and rb and all(r["status"] == "ok" and r.get("_modules") for r in (ra, rb))):
                 left += 1
                 continue
-            va[b], vb[b] = ra["physics_valued_total"], rb["physics_valued_total"]
-            if va[b] > 0:
-                ratios[b] = vb[b] / va[b]
+            if ra.get("evaluator_physics") != rb.get("evaluator_physics"):
+                mixed += 1
+                continue
+            p = C.physics_pair(ra["_modules"], rb["_modules"], ra["unconnected"] == 0, rb["unconnected"] == 0)
+            oa[b], ob[b] = p["open_a"], p["open_b"]
+            if p["shared"]:
+                va[b], vb[b] = p["a"], p["b"]
+                if va[b] > 0:
+                    ratios[b] = vb[b] / va[b]
         if not va:
-            out.append(f"| {n} | 0 | {left} | — | — | — | — | — | no data |")
+            out.append(f"| {n} | 0 | {left} / {mixed} | — | — | — | — | — | — | no data |")
             continue
-        t = stats.paired(va, vb, clusters={b: repos.get(b) or b for b in va})
+        cl = {b: repos.get(b) or b for b in oa}
+        t, o = stats.paired(va, vb, clusters=cl), stats.paired(oa, ob, clusters=cl)
         ratio = _mean(list(ratios.values()))
         # per-board 10 % cut: as uncalibrated as PHYSICS_GUARD_RATIO
         worse = sorted((b for b, x in ratios.items() if x >= 1.10), key=lambda b: -ratios[b])
         better = [b for b, x in ratios.items() if x <= 1 / 1.10]
-        phys_worse = (t["diff"] or 0) > 0 and (t["p"] < 0.05 or (ratio or 0) > PHYSICS_GUARD_RATIO)
+        bad = [w for w, x in (("physics worse", (t["diff"] or 0) > 0 and (t["p"] < 0.05 or (ratio or 0) > PHYSICS_GUARD_RATIO)),
+                              ("more modules open", (o["diff"] or 0) > 0 and o["p"] < 0.05)) if x]
 
         def gain(f):
             ga = {b: f(A[b]) for b in both}
             gb = {b: f(B[b]) for b in both}
             return (_mean(list(gb.values())) or 0) > (_mean(list(ga.values())) or 0)
-        att0 = lambda rs: next((r for r in rs if r["attempt"] == 0), None)
         gained = [k for k, f in (("cp1", lambda rs: 1.0 if (att0(rs) or {}).get("clean") else 0.0),
                                  ("cpk", lambda rs: 1.0 if any(r["clean"] for r in rs) else 0.0),
                                  ("completion", lambda rs: (att0(rs) or {}).get("completion") or 0.0)) if gain(f)]
-        flag = ("**FLAG: physics worse while " + ", ".join(gained) + " better**") if phys_worse and gained else \
-            ("physics worse" if phys_worse else "—")
-        out.append(f"| {n} | {len(va)} | {left} | {_f(t['mean_a'])} → {_f(t['mean_b'])} | {_f(t['diff'])} "
-                   f"[{_f(t['ci'][0])}, {_f(t['ci'][1])}] | {_f(t['p'], 4)} | {_f(ratio)} | {len(worse)} / {len(better)} | {flag} |")
+        flag = (f"**FLAG: {', '.join(bad)} while " + ", ".join(gained) + " better**") if bad and gained else ", ".join(bad) or "—"
+        out.append(f"| {n} | {len(va)} | {left} / {mixed} | {_f(t['mean_a'])} → {_f(t['mean_b'])} | {_f(t['diff'])} "
+                   f"[{_f(t['ci'][0])}, {_f(t['ci'][1])}] | {_f(t['p'], 4)} | {_f(ratio)} | {len(worse)} / {len(better)} | "
+                   f"{_f(o['mean_a'], 2)} → {_f(o['mean_b'], 2)} ({_f(o['p'], 4)}) | {flag} |")
         worst += [f"| {n} | {b} | {_f(va[b])} | {_f(vb[b])} | {_f(ratios[b])} |" for b in worse[:10]]
     if worst:
         out += ["", "Boards with physics ≥ 10 % worse (first 10 per method, worst first):", "",
-                "| B | board | valued Σu A | valued Σu B | ratio |", "|---|---|---|---|---|"] + worst
+                "| B | board | Σu A | Σu B | ratio |", "|---|---|---|---|---|"] + worst
     return out + [""]
 
 
@@ -3155,17 +3201,19 @@ def _xc_cell(rs):
 
 def method_table(rows, names, title):
     """Per-method table over every board of `rows` (exp_rows: one row per board, method and attempt), an attempt that did
-    not finish counted not clean and counted in the boards column by reason (unfinished). DRC errors and physics are
+    not finish counted not clean and counted in the boards column by reason (unfinished). Physics is summed over the modules
+    closed in every method (common_closed), with the open modules beside it. DRC errors are
     averaged over the ok runs that have a value, which differ by method (a board with no output drops out instead of counting as worst, which favours
     methods that fail on hard boards): each is shown with its board count, and again over the boards
     on which every method has a value, the comparable number."""
     every = rows
     rows = [r for r in rows if r["attempt"] == 0]
-    ce, cp = _common(rows, names, "errors"), _common(rows, names, "physics_total")
+    ce = _common(rows, names, "errors")
+    closed, cp = common_closed(rows, names)
     out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
            f"DRC errors / board, {len(ce)} common boards | "
            "timeouts | no output | errors | CPU s median / p90 / total h | restarts median / p90 | wall s median | "
-           f"physics Σu (boards) | physics Σu, {len(cp)} common boards | Σu vs human (median) | module ratio (median) |",
+           f"open modules / board (boards) | physics Σu, modules closed in every method measured alike, {len(cp)} boards | Σu vs human (median) | module ratio (median) |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in names:
         rs = [r for r in rows if r["method"] == n]
@@ -3175,7 +3223,7 @@ def method_table(rows, names, title):
         ok = [r for r in rs if r["status"] == "ok"]
         cpu = [r["cpu_s"] for r in rs]
         errs = [r["errors"] for r in ok if r["errors"] is not None]
-        phys = [r["physics_total"] for r in rs if r["physics_total"] is not None]
+        opened = [r["physics_open_modules"] for r in rs if r.get("physics_open_modules") is not None]
         out.append("| " + " | ".join([
             n, str(len(rs)) + (f" ({u})" if (u := _unfinished_cell(rs)) else ""), str(len(ok)),
             _f(_mean([1.0 if r["clean"] else 0.0 for r in rs])), _xc_cell(rs), str(k), _f(cpk),
@@ -3187,8 +3235,8 @@ def method_table(rows, names, title):
             f"{_f(_med(cpu), 1)} / {_f(_q(cpu, 0.9), 1)} / {_f(sum(x or 0 for x in cpu) / 3600, 1)}",
             f"{_f(_med([r.get('attempts') for r in rs]), 0)} / {_f(_q([r.get('attempts') for r in rs], 0.9), 0)}",
             _f(_med([r["runtime_s"] for r in rs]), 0),
-            f"{_f(_mean(phys), 3)} ({len(phys)})",
-            _f(_mean([r["physics_total"] for r in ok if r["board"] in cp]), 3),
+            f"{_f(_mean(opened), 2)} ({len(opened)})",
+            _f(_mean([closed[n, b] for b in cp if (n, b) in closed]), 3),
             _f(_med([r["physics_vs_human"] for r in rs]), 3),
             _f(_med([r["module_ratio_median"] for r in rs]), 3)]) + " |")
     return out + [""]
@@ -3256,25 +3304,24 @@ def legal_h_table(rows, names):
 
 
 def physics_table(rows, names):
-    """physics_total beside the valued-only total and how many boards measured anything: a module with no value counts a
-    flat 3 in physics_total, and a board with no observation counts only that (E6, E28), so per-board means here use only
-    the boards with at least one observation."""
+    """What each method's physics evaluations cover: modules with a value, open ones and those without a value. No sum here:
+    a method's own Σu falls when its loops are open (an open loop reads as a straight strip), so sums are compared
+    only over modules closed on both sides (method_table, physics_guard_table, compare.py)."""
     rows = [r for r in rows if r["attempt"] == 0]
-    out = ["### Physics: valued only, and where anything was measured", "",
-           "Σu = `physics_total` (modules without a value count 3, 36-56 % of the sum on these boards). Σu valued = the same "
-           "sum over the modules that have a value. Boards with no measured module (`observations` 0) are left out of both means; "
-           "no module kind in this evaluator is layout-independent, so Σu valued is also the layout-dependent total here "
-           "(see Intent physics for intent evaluations). Report-only.", "",
-           "| method | boards with physics | observations 0 (left out) | observations / board | Σu mean | Σu valued mean | Σu vs human (median) | Σu valued vs human (median) |",
-           "|---|---|---|---|---|---|---|---|"]
+    out = ["### Physics: what was measured", "",
+           "Per board with a physics evaluation: modules with a value, those of them whose loop copper does not close, and modules "
+           "without a value. Σu vs human: over the modules closed on both boards. Report-only.", "",
+           "| method | boards with physics | no module measured | measured / board | open / board | without a value / board | Σu vs human (median) |",
+           "|---|---|---|---|---|---|---|"]
     for n in names:
-        rs = [r for r in rows if r["method"] == n and r.get("physics_total") is not None]
+        rs = [r for r in rows if r["method"] == n and r.get("physics_observations") is not None]
         if not rs:
             continue
-        seen = [r for r in rs if r.get("physics_observations")]
-        out.append(f"| {n} | {len(rs)} | {len(rs) - len(seen)} | {_f(_mean([r['physics_observations'] for r in seen]), 1)} | "
-                   f"{_f(_mean([r['physics_total'] for r in seen]), 3)} | {_f(_mean([r['physics_valued_total'] for r in seen]), 3)} | "
-                   f"{_f(_med([r.get('physics_vs_human') for r in seen]), 3)} | {_f(_med([r.get('physics_valued_vs_human') for r in seen]), 3)} |")
+        out.append(f"| {n} | {len(rs)} | {sum(1 for r in rs if not r['physics_observations'])} | "
+                   f"{_f(_mean([r['physics_observations'] for r in rs]), 1)} | "
+                   f"{_f(_mean([r['physics_open_modules'] for r in rs if r.get('physics_open_modules') is not None]), 2)} | "
+                   f"{_f(_mean([r['physics_missing'] for r in rs if r.get('physics_missing') is not None]), 1)} | "
+                   f"{_f(_med([r.get('physics_vs_human') for r in rs]), 3)} |")
     return out + [""]
 
 
@@ -3425,9 +3472,9 @@ def _exp_report(a, e):
         k = (find_method(m["id"]) or {}).get("recipe", {}).get("kind", "route")
         return KIND_ORDER.index(k) if k in KIND_ORDER else len(KIND_ORDER)
     names = [label[m["id"]] for m in sorted((m for m, _ in exp_arms(e)), key=rank)]
-    fields = list(rows[0].keys()) if rows else ["board"]
+    fields = [k for k in rows[0] if not k.startswith("_")] if rows else ["board"]
     with open(d / "results.csv.tmp", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     os.replace(d / "results.csv.tmp", d / "results.csv")
@@ -3492,10 +3539,15 @@ def _exp_report(a, e):
     if foreign:
         rep += ["", f"**Note:** {foreign} runs were scored by a different DRC evaluator than this experiment's (reused runs from "
                 "an older scorer). Rescore them before comparing numbers."]
+    foreign = sum(1 for r in rows if r.get("foreign_physics"))
+    if foreign:
+        rep += ["", f"**Note:** {foreign} runs have physics by another evaluator than this experiment's. Two evaluators' values "
+                "are not compared: such pairs are left out below and counted. Re-measure them (`haslamres rephysics`)."]
     if e.get("_apart"):
         rep += ["", f"**Warning:** on {len(e['_apart'])} boards the methods' runs were made more than {APART_H} h apart "
-                "(runs reused from other experiments). Host load moves results by ~14 % on this host (zone-keepout-ab2), "
-                "so differences on those boards are not reliable; register replicates and run the arms side by side."]
+                "(runs reused from other experiments). Their raw CPU and wall seconds are not comparable (load, clock, and an "
+                "unwarmed numba cache: up to 4x on compiled steps); counted work is (Paired endpoints). Where a wall limit "
+                "cut a run, its result depends on the load too: run the arms side by side to be sure."]
     rep += ["", "Columns: boards = every board of the experiment (since 2026-12-04; before, only boards with a run): an "
             "attempt with no finished run (not_run, killed_<reason>, prepare_failed) or whose scorer failed (score_error) "
             "counts as not clean in every column and is counted in brackets by reason; cp1 = share of boards routed clean "
@@ -3509,8 +3561,9 @@ def _exp_report(a, e):
             "share of initially unconnected items routed (0 for no output or not finished); not closed = boards with "
             "unconnected items left; "
             "timeouts = stopped at the deadline (partial); CPU s = the method's own processes (router, DSN export, SES import), "
-            "not scoring; physics Σu = haslam module physics total (lower is better; modules without a value count 3); Σu vs "
-            "human = per-board ratio to the human board's; module ratio = per-board median of method / human module value "
+            "not scoring; open modules = physics modules whose loop copper does not close; physics Σu = each min(u, 5) over the "
+            "modules closed in every method shown (lower is better); Σu vs "
+            "human = per-board ratio to the human board's over the modules closed on both; module ratio = per-board median of method / human module value "
             "over modules routed in both (lower is better). The human method is the original copper scored the same way.", ""]
     rep += method_table(rows, names, "All boards")
     rep += winnable_table(rows, names, harness_task_spec(e["harness"]["commit"]))
@@ -3522,6 +3575,7 @@ def _exp_report(a, e):
                             {r["board"]: r.get("repo") for r in rows})
         rep += physics_guard_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
                                    {r["board"]: r.get("repo") for r in rows})
+        rep += endpoints_section(e, next(i for i, n in label.items() if n == base), label, human)
     rep += method_table([r for r in rows if r["human_clean"]], names, "Boards whose human layout is DRC-clean")
     for sp in ("A", "B", "C"):
         rep += method_table([r for r in rows if r["split"] == sp], names,
@@ -3557,6 +3611,24 @@ def _exp_report(a, e):
             bl[head], bl[head + 1]] + nondrc[:30]
     (d / "REPORT.md").write_text("\n".join(rep) + "\n")
     print(f"wrote {d / 'REPORT.md'}, results.csv ({len(rows)} rows), bugs/ ({len(bugs)} records)")
+
+
+def endpoints_section(e, base, label, human):
+    """compare.py's table of the experiment: every endpoint of every arm against `base` (a method id), Holm over them all,
+    with the control's own attempts as the null. Arms of another task kind than the baseline's are not paired."""
+    kind = find_method(base)["recipe"].get("kind", "route")
+    arms = [i for i in label if i != base and (not human or i != human["id"]) and find_method(i)["recipe"].get("kind", "route") == kind]
+    if not arms:
+        return []
+    boards = (exp_dir(e["name"]) / "boards.txt").read_text().split()
+    evs = e["evaluators"]
+    with _store_reads():
+        tasks = {b: exp_task_id(e, b, kind) for b in boards}
+        repos = {b: ((task_meta(b, tasks[b] or "") or {}).get("record") or {}).get("repo") for b in boards}
+        res, null, _ = _compare().compare_methods(
+            sys.modules[__name__], base, arms, boards, list(range(e.get("attempts") or 1)), tasks, repos,
+            evs.get("drc_current") or evs.get("drc"), evs.get("physics_current") or evs.get("physics"))
+    return _compare().report([(label[i], r) for i, r in zip(arms, res)], null)
 
 
 def cmd_exp_status(a):
