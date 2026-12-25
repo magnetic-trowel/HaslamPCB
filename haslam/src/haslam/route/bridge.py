@@ -24,9 +24,10 @@ so a run that is killed still leaves its best board. Returns a JSON-able report.
 """
 from haslam import settings as _settings
 from haslam import budget as _budget
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import contextlib
 import json
+import math
 import os
 import shutil
 import tempfile
@@ -282,7 +283,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             keep = _budget.keep_wall(finish_wall_need(input_path, fin_need, _budget.mark()))
 
     def left():
-        return time_s - (clock_now() - t0)
+        # (a run that starts on an already infinite clock has no time: inf - inf is nan, which no comparison stops)
+        return -1.0 if t0 == math.inf else time_s - (clock_now() - t0)
 
     first = opts.get("first_router") or "freerouting"
     if first not in ("freerouting", "tracemaker", "tracemaker-only"):
@@ -511,8 +513,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         r0 = repair.round0_need(n_pads)
         if opts.get("repair") and _budget.room() >= r0:
             # the loop's round 0 (the DRC every later stage reuses) gets its own need even when routing used the time
-            report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts,
-                                           deadline=max(t0 + time_s - tv_s - esc_s, clock_now() + r0), log=log)
+            # (where routing also spent the wall time kept for finish, budget.lend opens it for that DRC, which finish
+            # starts from too; the deadline is then finite, and the loop's later steps see the spent keep and stop)
+            with _budget.lend(repair.round0_wall_s(output_path)):
+                until = max(t0 + time_s - tv_s - esc_s, clock_now() + r0)
+            report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts, deadline=until, log=log)
             final_rep = report["repair"].pop("_report", None)
             report.setdefault("hazards", []).extend(report["repair"].pop("hazards", None) or [])
             if hl is not None and hl.get("_ko") and final_rep and left() > 30 \
@@ -549,7 +554,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if opts.get("blocked") and final_rep and opens:
                 from . import blocked as _blocked
                 need = _blocked.need_s(n_pads, opens)
-                diag = finish_time(need, left(), _budget.room())
+                diag = finish_time(need, left(), min(_budget.room(), _budget.kept_room()))
                 report["blocked_budget"] = dict(need_s=round(need, 1), given_s=round(diag, 1))
                 if diag > 0:
                     report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
@@ -559,6 +564,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             staged = drc.stage_board(output_path, input_path, wd / "drc")
             rep = drc.run(staged, wd / "drc" / "drc.json", timeout=max(10, left() - 5))
             report["drc"] = drc.summary(rep)
+        report.setdefault("hazards", []).extend(no_verdict(report, opts, _budget.room(), r0))
         if hl is not None and hl.get("guards") and output_path.exists():
             # the keep-outs guided the routing only; the output never carries them (the pours stay)
             from . import critical_write as W
@@ -677,6 +683,23 @@ def routing_cut(time_s, need_s, room_s):
     return max(0.0, time_s + need_s - room_s) if room_s >= need_s else 0.0
 
 
+def no_verdict(report, opts, room_s, need_s):
+    """[hazard] when the repair stage was asked for and ended without a KiCad DRC of the board it hands on: no repair
+    round and no last mile ran, and what the report says of the board's errors and open connections is not checked."""
+    if not opts.get("repair") or (report.get("repair") or {}).get("final"):
+        return []
+    from haslam import hazards as H
+    err = next((r["drc_error"] for r in (report.get("repair") or {}).get("rounds") or [] if r.get("drc_error")), None)
+    why = f"its first KiCad DRC failed: {err}" if err else \
+        f"{room_s:.0f} s to the run's wall limit, {need_s:.0f} s needed for its first KiCad DRC"
+    return [H.make("repair_not_run", "warn", "data",
+                   f"The repair rounds and the last mile did not run ({why}): the board is as the router left it, its DRC "
+                   f"errors not repaired and its open connections not retried.", objects=["repair"],
+                   evidence=dict(reason=why),
+                   fix="Run python -m haslam.route.cli lastmile on the board, or route it again on a less loaded host or "
+                       "with a later hard deadline.")]
+
+
 def finish_time(need_s, left_s, room_s):
     """finish's budget: its own `need_s`, or what routing left (`left_s`) when that is more, within `room_s`."""
     return min(max(need_s, left_s), room_s)
@@ -792,7 +815,7 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
         # soft copper (haslam.em.pnr's) on the board as it stands: the last mile's last tier may rip it
         _add_soft(opts, board_path, [r["uuid"] for r in routing(board_path) if r.get("locked")], report, log)
         staged = drc.stage_board(output_path, input_path, wd / "start")
-        rep = drc.run(staged, wd / "start" / "drc.json", timeout=max(10, deadline - clock_now()))
+        rep = drc.run(staged, wd / "start" / "drc.json", timeout=max(10, time_left(deadline)))
         if hotloop.active(hotloop.settings(input_path, opts)):
             # the keep-outs, with the corridors of the cell pins this board leaves open
             cz = hotloop.last_mile_crit_zones(input_path, board_path, info, wd / "hotloop", opts, log=log,
