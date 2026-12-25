@@ -83,7 +83,7 @@ CASES = [
         ("A.hasNetclass(5)", False), ("null == 1", False),
         ("A.Width > 0 && B.Width > 0", True), ("A.Width > 1+1", True), ("A.Width > -5", True),
         ("A.Width > +5", False), ("A.Width > 0.1 mm", True), ("A.Width > 0,1", False), ("A.Width > .1mm", False),
-        ("foo == 'x'", False), ("A.Width == foo", False), ("A.hasNetclass()", False), ("L.Layer == 'F.Cu'", True),
+        ("foo == 'x'", False), ("A.Width == foo", False), ("A.hasNetclass()", False), ("A.fromTo('a')", False), ("L.Layer == 'F.Cu'", True),
         ("AB.NetName == 'x'", False), ("A.Origin_X > 1mm", True)]],
     *[(f"value {c}", f'(version 1)\n(rule "u" (constraint {c}))', ok) for c, ok in [
         ("track_angle (min 90)", True), ("track_angle (min 90deg)", False), ("track_angle (min 90mm)", False),
@@ -94,7 +94,7 @@ CASES = [
         ("clearance (min 1mm) (max 2deg)", False), ("length (min 1mm) (max 2ps)", False),
         ("length (min 1ps) (max 2fs)", True), ("min_resolved_spokes 5", True), ("min_resolved_spokes 2mm", False),
         ("via_dangling (max 1)", True), ("disallow", True), ('assertion "A.Width > 0"', True),
-        ('assertion "A.Zork == 1mm"', True)]],
+        ('assertion "A.Zork == 1mm"', True), ("assertion 2", False)]],
 ]
 STATIC_WARN_ONLY: set = set()
 

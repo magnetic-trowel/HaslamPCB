@@ -55,7 +55,7 @@ SEVERITIES: set = set()
 FUNCTIONS: set = set()
 DEPRECATED_FUNCTIONS: dict = {}
 MASTER_ONLY_FUNCTIONS: set = set()
-NEEDS_ARGUMENT: set = set()
+ARGUMENTS: dict = {}        # function -> how many arguments it needs
 PROPERTIES: set = set()
 AB_PROPERTIES: set = set()  # only on A. and B., not AB. or L.
 UNITLESS: set = set()       # constraints whose values take no unit
@@ -80,7 +80,7 @@ def use_vocab(label: str | None = None) -> str:
     """Load the vocabulary for `label` (e.g. '10.0'); default: the newest release label."""
     global VOCAB_LABEL, CONSTRAINTS, DEPRECATED_CONSTRAINTS, MASTER_ONLY_CONSTRAINTS, DISALLOW_ITEMS
     global ZONE_CONNECTIONS, SEVERITIES, FUNCTIONS, DEPRECATED_FUNCTIONS, MASTER_ONLY_FUNCTIONS, PROPERTIES
-    global AB_PROPERTIES, UNITLESS, IMPLIED_DEGREES, TIME_OK, LONE_NUMBER_NEEDS_UNIT, NEEDS_ARGUMENT
+    global AB_PROPERTIES, UNITLESS, IMPLIED_DEGREES, TIME_OK, LONE_NUMBER_NEEDS_UNIT, ARGUMENTS
     global ASSERTION_ERRORS_REJECT
     from haslam.board import dru_vocab
     have = dru_vocab.labels()
@@ -96,7 +96,7 @@ def use_vocab(label: str | None = None) -> str:
     FUNCTIONS = {f.lower() for f in v["functions"]}
     DEPRECATED_FUNCTIONS = {f.lower(): REPLACEMENTS.get(f.lower(), "a current function")
                             for f in v["deprecated_functions"]}
-    NEEDS_ARGUMENT = {f.lower() for f, args in v["function_args"].items() if args != "()"}
+    ARGUMENTS = {f.lower(): args.count(",") + 1 for f, args in v["function_args"].items() if args != "()"}
     PROPERTIES = {p.lower() for p in (*v["properties"], *v["property_aliases"])}
     AB_PROPERTIES = {p.lower() for p in v["ab_properties"]}
     UNITLESS, IMPLIED_DEGREES = set(v["unitless_constraints"]), set(v["implied_degree_constraints"])
@@ -270,6 +270,19 @@ def _lone_bare_number(toks: list) -> str | None:
     return nums[0]
 
 
+def _arguments(toks: list, k: int) -> int:
+    """How many arguments the call whose '(' is token k has."""
+    if toks[k + 1:k + 2] == [("op", ")")]:
+        return 0
+    n, depth = 1, 0
+    for _, t in toks[k:]:
+        depth += (t == "(") - (t == ")")
+        n += t == "," and depth == 1
+        if depth == 0:
+            break
+    return n
+
+
 def _tokens(expr: str) -> list:
     """(kind, text) tokens of an expression, up to an unterminated string."""
     toks, pos = [], 0
@@ -358,9 +371,9 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list, value_of: str 
                 close = [f for f in FUNCTIONS if f[:5] == nl[:5]]
                 hint = f"; did you mean {close[0]}()?" if close else ""
                 issues.append(Issue(line, col, "error", f"unknown function {name}(){hint}", rule))
-            elif nl in NEEDS_ARGUMENT and toks[idx + 2:idx + 3] == [("op", ")")]:
-                issues.append(Issue(line, col, "error", f"{name}() needs an argument; KiCad rejects the file "
-                                                        f"without one", rule))
+            elif _arguments(toks, idx + 1) < ARGUMENTS.get(nl, 0):
+                issues.append(Issue(line, col, "error", f"{name}() needs {ARGUMENTS[nl]} argument(s); KiCad rejects "
+                                                        f"the file with fewer", rule))
             elif obj == "AB" and nl != "iscoupleddiffpair":
                 issues.append(Issue(line, col, "warning", f"AB.{name}(): only isCoupledDiffPair() "
                                                           f"is a pair function", rule))
@@ -562,7 +575,8 @@ def _check_constraint(node: Node, rule: str, issues: list) -> str:
             issues.append(Issue(node.line, node.col, "warning", f"{ctype} {args[0].text}: KiCad loads it, but a "
                                                                 f"relief has 0-4 spokes", rule))
     elif form == "string":
-        if len(args) != 1 or not isinstance(args[0], Atom):
+        if (len(args) != 1 or not isinstance(args[0], Atom)
+                or not args[0].quoted and re.fullmatch(r"[-+]?[\d.]+", args[0].text)):
             issues.append(Issue(node.line, node.col, "error", "assertion takes one quoted expression", rule))
         else:
             found: list = []
