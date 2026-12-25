@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A cell whose bus has no voltage is priced at the class prior, capped at V_abs / 1.25 when the switch's rating is
-known (haslam.physics.priors.cell_v_in's rule): no corner runs a part past its own rating."""
+known (haslam.circuit.resolve's rule): no corner runs a part past its own rating."""
 from types import SimpleNamespace
 
 import pytest

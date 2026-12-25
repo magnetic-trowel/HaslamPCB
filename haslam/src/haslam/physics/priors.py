@@ -231,6 +231,7 @@ def power_path_budget(v=5.0, i=1.0):
 # 20 % of cells). A high prior, so these loops still count rather than vanish: 24 V lies above
 # 90 % of the 51 named converter inputs of the 112-board corpus (median 12 V, p80 15 V), and a
 # higher V_in both tightens the overshoot budget and raises the excitation (E5).
+# Not what a run uses: the brief gives every cell a V (haslam.circuit.resolve, V_IN_TYP 12 V), read by cell_bus_v_in.
 V_IN_UNKNOWN = Belief(24.0, 'V', 'unnamed converter input: high prior, above 90 % of named inputs in the corpus')
 
 
@@ -240,7 +241,8 @@ def cell_v_in(excite, named_v=None):
     prior is capped at V_abs / RATING_MARGIN: a part is not run above its rating, and E5 rates parts one
     step above 1.25 x their bus. Without the cap a 20 V converter on an unnamed rail was priced at 24 V,
     past its own rating, so its loop budget hit the floor and the place report called any loop over
-    0.45 nH a block hazard. Returns (V, whether V is a prior)."""
+    0.45 nH a block hazard. Returns (V, whether V is a prior). No stage calls it since the brief resolves V
+    (cell_bus_v_in)."""
     ex = excite or {}
     v = ex.get('V') or named_v
     if v:

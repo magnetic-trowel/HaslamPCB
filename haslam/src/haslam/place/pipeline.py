@@ -233,7 +233,7 @@ def hot_loop_hazards(rows):
             continue
         known = bool(info.get("V_abs_known"))
         # block only when both ends are the board's: the part's rating and a named input voltage. On an
-        # unnamed rail V_in is a prior (priors.cell_v_in), so the ring past V_abs is an estimate: warn.
+        # unnamed rail V_in is a prior (haslam.circuit.resolve), so the ring past V_abs is an estimate: warn.
         sure = known and not info.get("V_in_prior")
         out.append(dict(code="hot_loop_over_abs_max", severity="block" if sure else "warn", category="electrical",
                         message=(f"{r.get('id')}: the hot loop's estimated {L:.2g} nH lets the switch node ring past "
