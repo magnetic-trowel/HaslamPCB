@@ -49,6 +49,7 @@ from .structures import (
     CrystalComp,
     DecapLoop,
     DecapPairLoop,
+    EsdClampComp,
     EsdComp,
     FeedComp,
     LoopComp,
@@ -292,9 +293,7 @@ def build_structures(terms):
             elif kind == 'crystal':
                 S.extend(_crystal(ctx, s, Struct))
             elif kind == 'connector_chain':
-                st = _esd(ctx, s, Struct)
-                if st:
-                    S.append(st)
+                S.extend(_esd(ctx, s, Struct) or [])
             elif kind == 'antenna':
                 st = _antenna(ctx, s, Struct)
                 if st:
@@ -1090,9 +1089,12 @@ def _esd(ctx, s, Struct):
         ti = None
     comp = EsdComp(ctx.bv, tc, tp, ti, None, detour=ctx.t.knobs.detour('esd'))
     alloc = ctx.budget(s, 'L_nH') or PR.esd_budget()
-    return Struct(id=s.get('id') or f'esd:{ctx.bv.parts[tc.i].ref}', kind='esd', conf=ctx.conf(s), alloc=alloc,
-                  comps=[comp], labels=['surge path'], info=dict(protector=ctx.bv.parts[tp.i].ref,
-                                                                   protected=ctx.bv.parts[ti.i].ref if ti else None))
+    sid = s.get('id') or f'esd:{ctx.bv.parts[tc.i].ref}'
+    info = dict(protector=ctx.bv.parts[tp.i].ref, protected=ctx.bv.parts[ti.i].ref if ti else None)
+    clamp = EsdClampComp(ctx.bv, tc, tp, ti, None, detour=ctx.t.knobs.detour('esd'))
+    return [Struct(id=sid, kind='esd', conf=ctx.conf(s), alloc=alloc, comps=[comp], labels=['surge path'], info=info),
+            Struct(id=f'{sid}:clamp', kind='esd', conf=ctx.conf(s), alloc=PR.esd_clamp_budget(), comps=[clamp],
+                   labels=['shunt path'], info=dict(info, of=sid))]
 
 
 def _antenna(ctx, s, Struct):

@@ -281,6 +281,24 @@ def test_esd_surge_path_grows_with_protector_distance():
     assert vals[0] < vals[1] < vals[2]
 
 
+def test_the_esd_clamp_path_carries_the_whole_surge():
+    """The protected pin sees the clamp plus (tap + ground) x dI/dt (TI SLVA680A 2.1): its budget is k times the coupling
+    path's, it does not grow with the connector's distance, and it grows once the protector lies past the pin."""
+    from haslam.physics.place_terms import n_structures
+    b, brief = buck_board()
+    T = _terms(b, brief)
+    st = {s.id: s for s in T.structs}
+    path, clamp = st['chain:J1:1'], st['chain:J1:1:clamp']
+    assert clamp.alloc.value == pytest.approx(PR.WORLD['esd_k_adj'] * path.alloc.value)
+    vals = []
+    for x in (10.0, 16.0, 24.0, 30.0):          # D1's line pad 2 mm left of x, on J1.1 -> U1.1, which is at x 17.5
+        poses = dict(T.bv.pose0())
+        poses['uuid-D1'] = (x, 22.0, *poses['uuid-D1'][2:])
+        vals.append(_value(T, poses, 'chain:J1:1:clamp'))
+    assert vals[0] == pytest.approx(vals[1]) and vals[1] < vals[2] < vals[3]
+    assert n_structures(T.structs) == len(T.structs) - sum(s.id.endswith(':clamp') for s in T.structs)
+
+
 # ----------------------------------------------------------------------------- priors and currency
 def test_phi_is_continuous_and_saturates():
     for b in (1.0, 4.0):

@@ -169,7 +169,8 @@ class Annealer:
                 self.tparts = set(terms.parts())
             except Exception:
                 self.tparts = set(self.uuid)
-            self.nstruct = max(1, len(getattr(terms, "structs", [])) or len(self.tparts) // 2 or 1)
+            from haslam.physics.place_terms import n_structures
+            self.nstruct = max(1, n_structures(getattr(terms, "structs", [])) or len(self.tparts) // 2 or 1)
             self.phys = terms.total(self.poses)
         else:
             self.nstruct = 1

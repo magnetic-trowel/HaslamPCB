@@ -97,7 +97,8 @@ class Physics:
         touched = set(self.T.inc) | set(self.T.th_parts)
         self.bodies = sorted({int(self.tpart_body[i]) for i in touched if self.tpart_body[i] >= 0})
         self.body_set = set(self.bodies)
-        self.nstruct = max(1, len(self.T.structs))
+        from haslam.physics.place_terms import n_structures
+        self.nstruct = max(1, n_structures(self.T.structs))
         self._poses = {}
         self._bpose = {}
         self.weight = None

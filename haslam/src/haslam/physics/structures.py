@@ -23,7 +23,7 @@ only what it touches. Models (derivations and validation: docs/topics/physics/pl
 * `CrystalComp`: Pierce load pulling from the trace capacitance of the XIN/XOUT nets.
 * `ThermalField`: fin kernel with adiabatic-edge images; victims' rise from all sources
   and each source's own rise, incremental by rows and columns.
-* `CmComp`, `EsdComp`, `FeedComp`: world node (cable common-mode current, windowed by the
+* `CmComp`, `EsdComp`, `EsdClampComp`, `FeedComp`: world node (cable common-mode current, windowed by the
   copper gap), protection order (ESD loop inductance), antenna feed loss.
 """
 from __future__ import annotations
@@ -816,8 +816,7 @@ class EsdComp:
     inductance L'(w, h) l(conn -> prot) + L_via sets the area over which the surge's dI/dt
     spreads before it is shunted (designers place the protector at the connector and route
     the protected net through its pad, so a lateral offset from the conn -> IC line costs
-    nothing). A protector farther from the connector than the protected pin (projected on
-    the conn -> IC line) lets the pin see the surge first: the excess is charged twice."""
+    nothing). What of the path lies between the line and ground is EsdClampComp's."""
 
     def __init__(self, bv, t_conn, t_prot, t_ic, t_prot_gnd, w=0.25, detour=1.0):
         self.bv = bv
@@ -847,14 +846,29 @@ class EsdComp:
         px, py = txy(st, self.tp)
         lp, lv = self._lp_lv(st, px, py)
         ln = _hyp(px - ax, py - ay)
-        beyond = 0.0
-        if self.ti is not None:
-            bx, by = txy(st, self.ti)
-            ux, uy = bx - ax, by - ay
-            lab = _hyp(ux, uy)
-            if lab > 1e-9:
-                beyond = max(0.0, ((px - ax) * ux + (py - ay) * uy) / lab - lab)
-        return lp * (1.0 + self.detour * math.sqrt(ln)) * (ln + 2.0 * beyond) + lv
+        return lp * (1.0 + self.detour * math.sqrt(ln)) * ln + lv
+
+    def beyond(self, st):
+        """How far (mm) the protector lies past the protected pin, along the connector -> pin line."""
+        if self.ti is None:
+            return 0.0
+        ax, ay = txy(st, self.tc)
+        px, py = txy(st, self.tp)
+        bx, by = txy(st, self.ti)
+        ux, uy = bx - ax, by - ay
+        lab = _hyp(ux, uy)
+        return max(0.0, ((px - ax) * ux + (py - ay) * uy) / lab - lab) if lab > 1e-9 else 0.0
+
+
+class EsdClampComp(EsdComp):
+    """ESD shunt path (nH): what the whole surge current runs through between the protected line and the plane, so its
+    voltage adds to the clamp's at the protected pin (haslam.physics.priors.esd_clamp_budget). The protector's via,
+    and, for a protector past the protected pin, the trace beyond the pin: the pin then taps the line before it."""
+
+    def value(self, st):
+        lp, lv = self._lp_lv(st, *txy(st, self.tp))
+        b = self.beyond(st)
+        return lp * (1.0 + self.detour * math.sqrt(b)) * b + lv
 
 
 class FeedComp:
