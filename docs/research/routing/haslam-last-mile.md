@@ -5,7 +5,7 @@ Keys: last mile, lastmile.close, _SoftRouter, _join, _conflicts, GridRouter, cri
 
 **Status:** worked (the soft critical tier: partial, thin evidence).
 **First published:** 2026-10-24, commit [6195e0b](https://github.com/magnetic-trowel/HaslamPCB/commit/6195e0b0588903ef27e5424b04e07093ce5cc802) on branch `claude/vigilant-mayer-i91rrr` (history costs [ba32e1e](https://github.com/magnetic-trowel/HaslamPCB/commit/ba32e1e70bf875537826f4679dfc219a03343b14); on by default since [c9c49d6](https://github.com/magnetic-trowel/HaslamPCB/commit/c9c49d6bd21128a526a9b1386a56e8ec875068db); soft tier [546ce1d](https://github.com/magnetic-trowel/HaslamPCB/commit/546ce1d5c85a51529055c59a7a6685f5c5ecb02b)).
-**Merit methods:** part of "haslam bridge (restarts)" and "haslam critical+bridge (restarts)"; the soft tier is **"haslam critical soft (restarts)"** (`haslam.route.critical_cli route --last-mile-soft`). 500-board comparison: pending (merit-500r3 / merit-500r3k running).
+**Merit methods:** part of "haslam bridge (restarts)" and "haslam critical+bridge (restarts)"; the soft tier is **"haslam critical soft (restarts)"** (`haslam.route.critical_cli route --last-mile-soft`). 500-board comparison: never written up ([research README](../README.md#the-500-board-comparison)).
 
 When Freerouting stops (COMPLETED or STAGNATION) with 1–3 items still open, more time does not help. The last mile reloads the board as KiCad sees it, splits each open net into connected parts, joins them with an exact grid A* router, and rips and re-routes foreign copper PathFinder-style when needed. A+B: bridge cp1 0.727 → 0.909, cpk 0.818 → 0.970, no physics cost.
 

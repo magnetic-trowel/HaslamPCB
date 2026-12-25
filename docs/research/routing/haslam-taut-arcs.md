@@ -2,9 +2,9 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # haslam taut arcs: every connection pulled to its shortest path in its own topology, with true arcs
 
-**Status:** partial. 12 boards: DRC never worse, copper −2.7 %, corners −56 %; physics better on 9 of 11 boards with taut alone; the power-copper interaction is mixed. Not the default anywhere.
+**Status:** partial. 12 boards: DRC never worse, copper −2.7 %, corners −56 %; physics better on 9 of 11 boards with taut alone; the power-copper interaction is mixed. On by default in finish since the route-finish work of 2026-11.
 **First published:** 2026-11-04, branch `arc-taut` (off `pad-edge-entry`).
-Status at HEAD (2026-12-03): default as the `taut` part of the finish stage, before power copper (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power; on in `haslam.route.cli route`, `haslam.route.portfolio`, `restart.py --finish`); corner style by `arc_policy` (`constraints.DEFAULTS`, default `arcs`; `keep45`; env `HASLAM_ARC_POLICY`). "Not the default anywhere" below is the 2026-11-04 state.
+Status at HEAD (2026-12-25): default as the `taut` part of the finish stage, before power copper (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power, planes, return_vias; on in `haslam.route.cli route`, `haslam.route.portfolio`, `restart.py --finish`); corner style by `arc_policy` (`constraints.DEFAULTS`, default `arcs`; `keep45`; env `HASLAM_ARC_POLICY`). The verdict below is the 2026-11-04 state.
 
 ## Design note (written before the code)
 
@@ -146,7 +146,8 @@ Taut alone against the arc-taut head (e415d23, re-run byte-identical; per board 
 
 - **Worth adopting as a post-pass before power copper.** DRC never worse, 2 connections closed, copper −2.7 %, corners −56 %, every rewritten branch certified optimal for its homotopy class, physics better on 9 of 11 boards.
 - **Before power copper:** better than power copper alone on 6 boards, worse on 3. Fix the power-copper gate's mask-bridge noise (magtag) before making taut + pc the default.
-- **Next:** an A/B through the bridge's final stage (cp1/cpk, merit physics); heat.track on a finer pitch; letting locked repair joins move (861 attempts); via sliding.
+- **A/B through the final stage:** done for finish as a whole, not for taut alone: [route-finish-ab](../../../bench/results/2026-11-11-route-finish-ab.md), [confirm-default-ab](../../../bench/results/2026-11-13-confirm-default-ab.md).
+- **Not done:** heat.track on a finer pitch; letting locked repair joins move (861 attempts); via sliding.
 
 ## Code
 

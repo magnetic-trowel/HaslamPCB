@@ -5,7 +5,7 @@ Keys: restart portfolio, portfolio.run, _rank, waves, parallel, first_s, growth,
 
 **Status:** worked.
 **First published:** 2026-10-24, commit [17f2185](https://github.com/magnetic-trowel/HaslamPCB/commit/17f218519310a0cb5330365065241d0b7a70c8bf) on branch `claude/vigilant-mayer-i91rrr` (stop-reason parsing [0865c48](https://github.com/magnetic-trowel/HaslamPCB/commit/0865c488a3e90241fb1f2268c56edcf953bda657)).
-**Merit method:** none of its own: the merit script notes "haslam portfolio is left out: it is haslam bridge in this same wrapper", because main's restart wrapper (`tools/haslamres/restart.py`) plays the portfolio's role for every merit method. 500-board comparison (haslam methods under that wrapper, merit-500r3 / merit-500r3k): pending.
+**Merit method:** none of its own: the merit script notes "haslam portfolio is left out: it is haslam bridge in this same wrapper", because main's restart wrapper (`tools/haslamres/restart.py`) plays the portfolio's role for every merit method. 500-board comparison: never written up ([research README](../README.md#the-500-board-comparison)).
 
 Freerouting is deterministic in DSN item order, and its failures on A+B are not clock-bound (at 10× budgets the same attempts fail; every stop is COMPLETED or STAGNATION; on big boards opens do fall along resumed runs, and seeds 0/2 and 1/3 give identical results there: [audit-2611b](../audit-2611b.md#corrected-beliefs)). So `haslam.route.portfolio` runs waves of differently seeded attempts in parallel with a doubling wave budget and keeps the first clean board. A+B: clean on 99/99 attempts (single attempt 91/99), worst wall time 224 s instead of 1,626 s; C6: 12/12.
 
@@ -37,7 +37,7 @@ A+B (33 boards), k = 3, 1800 s per attempt, fork heap 2 GB: single `haslam.route
 - A+B portfolio: attempts launched per board median 4, max 10; winning wave 60 s on 66 attempts, 120 s on 23, 240 s on 10; paw3395 won with its 9th and 10th seeds.
 - C6: every board won in the first wave; canhw-processor, whose single first route timed out, routed clean in 190 s and 128 s with other seeds.
 - 10× run: bridge stops COMPLETED 91 / STAGNATION 8 (critical arms 63 / 36); on split C only canhw's first route ran long (7,000–8,500 s, still 2–9 open). The k = 10 stock baseline also has cp1 = cpk on every split ([qualified-k10-baseline](../../../bench/results/2026-10-22-qualified-k10-baseline.md)).
-- Caveats: the 10× run is a single run predating the last mile; CPU cost (up to `parallel` cores and JVMs per board) not measured (harness sandbox hides child processes); the full split-C portfolio arm was still running at the branch's handoff and has no results file.
+- Caveats: the 10× run is a single run predating the last mile; CPU cost (up to `parallel` cores and JVMs per board) not measured (harness sandbox hides child processes); the full split-C portfolio arm has no results file.
 
 ## Verdict
 

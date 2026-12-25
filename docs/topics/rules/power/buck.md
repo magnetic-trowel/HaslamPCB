@@ -12,7 +12,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 6. Contested defaults need a context switch (Open questions): copper under the inductor, CIN/COUT ground separation, PMIC ground cuts.
 
 ## Buck numeric quick reference
- ([interface_rule_packs.md § 8](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md), cross-checked with VR):
+([interface_rule_packs.md § 8](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md), cross-checked with VR):
 
 | Item | Value | Source |
 |---|---|---|
@@ -88,7 +88,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 - "Star ground everything" is context-dependent. On multilayer boards, a plane + local hot loop + AGND island + single tie works; a literal star of traces adds inductance [I].
 
 ## PMIC ground cuts
- Renesas DA9080 ([AN](https://www.renesas.com/en/document/apn/da9080-pcb-layout-recommendations)) [P]: input caps on the device layer; L2 as the power-GND return, **with GND cuts between bucks**; output current on the top layer without vias.
+Renesas DA9080 ([AN](https://www.renesas.com/en/document/apn/da9080-pcb-layout-recommendations)) [P]: input caps on the device layer; L2 as the power-GND return, **with GND cuts between bucks**; output current on the top layer without vias.
 
 ## Buck rule IDs
 (RPA §1; full classes in [../datasheet-to-constraints.md](../datasheet-to-constraints.md)):

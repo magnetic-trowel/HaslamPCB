@@ -5,7 +5,7 @@ Keys: haslam critical+bridge (restarts), haslam.route.critical, critical_cli, mo
 
 **Status:** partial. Physics better than the bridge's and the human boards'; completion worse.
 **First published:** 2026-10-23, commit [c5c53c4](https://github.com/magnetic-trowel/HaslamPCB/commit/c5c53c40404a972ba3ede1e0d3ab1a5dcc3e58a0) on branch `claude/vigilant-mayer-i91rrr` (grid router [6b36f77](https://github.com/magnetic-trowel/HaslamPCB/commit/6b36f779771940134a3baaca01538a4df501ef1e); recheck and topic doc [6b5447e](https://github.com/magnetic-trowel/HaslamPCB/commit/6b5447ea3b6b23930743f8d2caba1358d3cd7c1d)).
-**Merit methods:** **"haslam critical+bridge (restarts)"** (`haslam.route.critical_cli route`); soft last-mile variant **"haslam critical soft (restarts)"** ([last mile](haslam-last-mile.md)). 500-board comparison: pending (merit-500r3 / merit-500r3k running).
+**Merit methods:** **"haslam critical+bridge (restarts)"** (`haslam.route.critical_cli route`); soft last-mile variant **"haslam critical soft (restarts)"** ([last mile](haslam-last-mile.md)). 500-board comparison: never written up ([research README](../README.md#the-500-board-comparison)).
 
 `haslam.route.critical` routes the few physics-deciding connections first on the placed board at the geometry the physics wants, prices them with the placer's objective, locks them, and lets the [bridge](haslam-freerouting-bridge.md) route the rest. Decap loops ~0.74× the bridge's, rail drop about a third; locked copper walls off paths: A+B cp1 0.667 vs 0.727 for the bridge (k = 3, 1800 s).
 

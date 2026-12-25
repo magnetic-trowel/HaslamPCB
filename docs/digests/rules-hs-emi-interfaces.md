@@ -41,6 +41,6 @@ Keys: return path, return via, rise time, t_r/6, via stub, crosstalk K, common m
 - Tiers: hard fab, hard topology, hard in declared scope, soft-strong, soft-weak, context switch; blog-only mm become rank objectives. → [tiers](../topics/rules/rule-pack-format.md#rule-strength-tiers)
 - Precedence interface 20 < vendor 30 < datasheet 40; [S] never overrides [P]; fab/safety minimums are floors after resolution. → [resolution](../topics/rules/rule-pack-format.md#resolution-policy)
 - KiCad 10: ps delay, `fromTo()`, backdrill; master adds `return_path`, `stub_length`, net chains, via stitching. → [native](../topics/rules/checkers-si-emi.md#kicad-native-capability)
-- Custom checkers A–I cover the rest; rank findings by consequence, not count. → [checkers](../topics/rules/checkers-si-emi.md#custom-checker-specifications)
+- Checkers A–I are specified for the rest; haslam has return-path, stitching and loop counterparts, none for via stubs or connector zoning. Rank findings by consequence, not count. → [checkers](../topics/rules/checkers-si-emi.md#custom-checker-specifications)
 - Reusable: kicad-happy, EMI Guardian (MIT), emcvisual (0BSD-style), RF-tools (GPL-3.0); `return_path` checker and EMC Auditor are reference only. → [open checkers](../topics/rules/checkers-si-emi.md#existing-open-source-checkers)
 - No public tool closes generate → route → physics-check inside KiCad. → [policy](../topics/rules/checkers-si-emi.md#siemi-checker-policy)

@@ -5,7 +5,7 @@ Keys: repair loop, repair.loop, repair.analyse, widen, rip level items/nets/free
 
 **Status:** worked (enabler; no isolated ablation).
 **First published:** 2026-10-23, commit [d28e7de](https://github.com/magnetic-trowel/HaslamPCB/commit/d28e7de1e031ceb3475000ab47c777d56ab9a198) on branch `claude/vigilant-mayer-i91rrr` (spokes and fill-piece planes in [6b36f77](https://github.com/magnetic-trowel/HaslamPCB/commit/6b36f779771940134a3baaca01538a4df501ef1e); rip-errors in [0465818](https://github.com/magnetic-trowel/HaslamPCB/commit/04658186e01f08a079acf025a41b7fb844f1f150)).
-**Merit methods:** part of every haslam merit method (haslam bridge, haslam critical+bridge, haslam critical soft, haslam staged, haslam joint loop). 500-board comparison: pending (merit-500r3 / merit-500r3k running).
+**Merit methods:** part of every haslam merit method (haslam bridge, haslam critical+bridge, haslam critical soft, haslam staged, haslam joint loop). 500-board comparison: never written up ([research README](../README.md#the-500-board-comparison)).
 
 After Freerouting's session is imported, `kicad-cli` DRC on the re-opened board names what is wrong; each error maps to an action (widen, rip, draw spokes, re-route against the real fill pieces). Routed copper is then locked and Freerouting routes only what is open, in a new item order. This is why the [bridge](haslam-freerouting-bridge.md) ends with 0 DRC errors on the benchmark.
 

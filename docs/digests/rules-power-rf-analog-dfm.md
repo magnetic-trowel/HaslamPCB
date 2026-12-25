@@ -24,7 +24,7 @@ Keys: hot loop, loop inductance nH, buck order, CIN distance, hard vs soft rule,
 - Vendor errors: SLVA959's 5.73 °C/W per via (a plated barrel is ~150–261 °C/W); via-current tables differ 2.6×; AN-72 gives two spark-gap distances. → [SLVA959 errors](../topics/rules/power/motor-drivers.md#errors-in-slva959), [via ampacity](../topics/rules/power/high-current.md#via-ampacity), [AN-72](../topics/rules/power/flyback-offline.md#open-questions)
 
 ## Domain rules
-- PDN: mounting inductance governs, not value; target impedance on the transient share only, flat profile, peaks ≤1.57 × Z_t; derate MLCCs, beads at ~20% of rating; no open-source PDN screener exists. → [PDN rules](../topics/rules/decoupling-pdn.md#decoupling-and-pdn-rules)
+- PDN: mounting inductance governs, not value; target impedance on the transient share only, flat profile, peaks ≤1.57 × Z_t; derate MLCCs, beads at ~20% of rating; haslam screens each rail itself. → [PDN rules](../topics/rules/decoupling-pdn.md#decoupling-and-pdn-rules)
 - RF: per-part module data is primary; match at the pin; only GND under RF on every layer except datasheet-mandated voids; λ_g/20 stitching is soft; arcs or 135° corners. → [RF rules](../topics/rules/rf.md#rf-rules)
 - Mixed-signal: one partitioned plane chosen by ADC bits (isolated regions only at ≥14 bits); low-digital-current converters' AGND/DGND to analog ground at the package; guard high-Z nodes; minimise summing-node copper. → [grounding](../topics/rules/analog-mixed-signal.md#mixed-signal-grounding-rules)
 - Precision: the dominant error picks the rules; the two photodiode-TIA regimes need opposite copper, so classify first. → [precision rules](../topics/rules/precision-sensing.md#precision-front-end-rules), [Kelvin](../topics/rules/power/current-sense-kelvin.md#kelvin-sensing-rules)
@@ -36,5 +36,5 @@ Keys: hot loop, loop inductance nH, buck order, CIN distance, hard vs soft rule,
 ## Checkers and method
 - Place by constraint rigidity, template-first then global; route critical nets first and freeze them. → [methodology](../topics/rules/placement-methodology.md#placement-methodology-rules)
 - The LLM extracts roles and classifies; code checks geometry and physics; a human confirms criticality map and safety classes. → [checker rules](../topics/rules/checkers-power.md#checker-design-rules)
-- Build first: converter detector with hot-loop polygon, loop-inductance estimator, creepage engine, PDN/thermal screeners, KiCad-style marker reports; no open-source equivalent exists. → [checker rules](../topics/rules/checkers-power.md#checker-design-rules)
+- Built: converter detector, loop-inductance solve, PDN screener, heat solve. Not built: creepage engine, marker reports. → [checker rules](../topics/rules/checkers-power.md#checker-design-rules)
 - The criticality map is the LLM's core contribution (Pease: knowing which circuits are critical is tacit). → [criticality map](../topics/rules/checkers-power.md#criticality-map)

@@ -11,7 +11,7 @@ power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
 Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge, net_current, i_max estimate, i_max_src, estimate tier, gate coverage, part rating, fuse hold current, copper tier, low-confidence warn, width_gate_coverage
 
-Status at HEAD (2026-12-03): the branches named below (`obd-solar-e2e`, `width/metric-human`, `width/beyond-class-2611`, `width/selective-neck`, `width/pad-balance`, `width/physics-verdict`, `width/gate-coverage`, `width/placement-room`, `width/placement-approach`, the bridge options of `width/router-fork-neck`) are on main (#198, #200). Defaults in code: `bridge.DEFAULT_OPTS` `power_boards=1.4` (the adopted form of W7's `gfix-route-width` row: `start_necked` stays true and is sent false only on boards with a wide class, [power-net-necking-2611](power-net-necking-2611.md)), `neck_floor="min"`, `neck_rewiden=0`, `neck_corridor_um=0`, `fat_pins=False`; `constraints.DEFAULTS` `width_current_margin=0`, `width_role_floor=0`, `power_room=0`, `power_approach=0`; `power_copper.DEFAULTS` `neck=True` (all), `to_class=False`; `haslam.route.power_repair` and finish part `balance` run only when called. The design recipe `synth/scripts/layout.sh` runs `power_copper --mode vector --vector-out zones --neck selective`; `width_check.py` defaults to `--verdict physics --margin 0.9`. The fork patch `0001-neck-rewiden-corridor.patch` is not in the pinned build (`bench/freerouting.ref` 37b1a8b). `circuit.structures.OUT_SW_PIN` matches PVOUT (W7's `gfix-pvout-cell` row).
+Status at HEAD (2026-12-25): the branches named below (`obd-solar-e2e`, `width/metric-human`, `width/beyond-class-2611`, `width/selective-neck`, `width/pad-balance`, `width/physics-verdict`, `width/gate-coverage`, `width/placement-room`, `width/placement-approach`, the bridge options of `width/router-fork-neck`) are on main (#198, #200). Defaults in code: `bridge.DEFAULT_OPTS` `power_boards=True` (per net since #281: a net with a planned current never starts necked and retries at its need before the neck, [power-net-necking-2611 § 4](power-net-necking-2611.md#4-the-change)), `neck_floor="min"`, `neck_rewiden=0`, `neck_corridor_um=0`, `fat_pins=False`; `constraints.DEFAULTS` `width_current_margin=0`, `width_role_floor=0`, `power_room=0`, `power_approach=0`; `power_copper.DEFAULTS` `neck=True` (all), `to_class=False`, `optimization="auto"` (widths from the DC plan's currents, #243, #257); `haslam.route.power_repair` and finish part `balance` run only when called. The design recipe `synth/scripts/layout.sh` runs `power_copper --mode vector --vector-out zones --neck selective`; `width_check.py` defaults to `--verdict physics --margin 0.9`. The fork patch `0001-neck-rewiden-corridor.patch` is not in the pinned build ([STATE](../../STATE.md)) and was dropped ([dead ends 2612 § 3](../dead-ends-2612.md#3-neck-rewiden-and-corridor-on-the-need-width-retry-fork-patch-0001)). `circuit.structures.OUT_SW_PIN` matches PVOUT (W7's `gfix-pvout-cell` row).
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -132,7 +132,7 @@ Status at HEAD (2026-12-03): the branches named below (`obd-solar-e2e`, `width/m
    into an external battery nor converter inputs, so obd-solar supplies injections by hand.
 3. Cell-window solves at 0.0625 mm needed > 8.5 GB on a spread cell (OOM kill at 13.2 GB); `--cell-pitch 0.125` took 84 s, 3 GB.
 
-## W7. Changes made and pending
+## W7. Changes made
 
 | Change | Where | Status |
 |---|---|---|
@@ -142,9 +142,9 @@ Status at HEAD (2026-12-03): the branches named below (`obd-solar-e2e`, `width/m
 | Width gate (net basis), then branch-current basis, pour credit | `a2e5ed6`, `5bdc8f8`, `6ee7923` | on `obd-solar-e2e` |
 | `power_copper` post-pass in `layout.sh` | `896a21d` | on `obd-solar-e2e` (zones-into-pads default staged) |
 | Hot loops as requested near relations | `af417e4` | on `obd-solar-e2e` |
-| `start_necked=false` default, `neck_floor="class"`, opt <= 0 guard | `5895488` | branch `gfix-route-width`, experiment pending |
-| `power_copper to_class` (switch nodes, narrowed nets to class width) | branch `gfix-auto-widen` | prototype, experiment pending |
-| PVOUT as converter output pin | `10561d8` | branch `gfix-pvout-cell`, experiment pending |
+| `start_necked=false` default, `neck_floor="class"`, opt <= 0 guard | `5895488` | not adopted as written; the necking policy on main is `power_boards` ([power-net-necking-2611](power-net-necking-2611.md)); `neck_floor="class"` did not work ([2611d § 18](../dead-ends-2611d.md#18-necking-no-narrower-than-the-narrowest-class-neck_floorclass)) |
+| `power_copper to_class` (switch nodes, narrowed nets to class width) | branch `gfix-auto-widen` | on main, off (`to_class`); measured in W10 (`width-beyond-class`) |
+| PVOUT as converter output pin | `10561d8` | on main (`circuit.structures.OUT_SW_PIN`) |
 
 ## W7a. One-seed smoke A/B of gfix-route-width (FRICTION.md #72)
 
@@ -184,7 +184,7 @@ on that branch.
 
 1. The gap is corpus-wide and holds in the power-distribution, buck, boost and battery-charging suites (bridge 0.32-0.50).
 2. About 1/5 of it is necking below the class (W2); the rest is haslam staying at class width where the human widened past
-   the class by hand (1,116 of 1,705 power nets). Router neck fixes (Open question 3) can close at most `share_neck`
+   the class by hand (1,116 of 1,705 power nets). Router neck fixes ([power-net-necking-2611](power-net-necking-2611.md)) can close at most `share_neck`
    (~0.08 bridge, ~0.11 staged); the rest needs a width source other than the class (current sizing, W3; widening, W5).
 3. obd-solar (current-sized classes): all narrow length is necking: `share_neck` 0.70 routed, 0.45 widened, 0.31 zones into pads.
 4. Measures: `deficit` (missing width) is the most stable (seed-to-seed rank correlation 0.97 bridge, 0.98 staged); report
@@ -362,13 +362,14 @@ python3 tools/research/routing/width_gate_coverage.py --report haslam-work/wgc -
    under-width power copper on corpus boards, or only with current-sized classes?
 2. **How often does class width exceed pad entry?** Over the corpus: power nets whose class width exceeds the narrowest pad
    they connect to, and by how much. Predicts where W2 triggers.
-3. **Experiment `gfix-route-width`** against `control-w48`: arms (a) `start_necked` off, (b) (a) + `neck_floor=class`, (c) (a) +
+3. **Experiment `gfix-route-width`.** Answered by the `sn-*` sprints: (a) + (c) helps, (b) does not → [power-net-necking-2611 § 3](power-net-necking-2611.md#3-results). Planned arms (a) `start_necked` off, (b) (a) + `neck_floor=class`, (c) (a) +
    `--set bridge.neckdown=1` (pin-local neck, already in the fork: `MazeSearchEngine`, `FoundConnectionInserter`); suites
    sprint + `bench/suites/mech/` power-distribution, buck, boost, battery-charging (width gain) and fine-pitch, usb, diffpairs
    (neck regressions). Report completion, cp1/cpk, per-type DRC and the width metric of question 1.
-4. **Experiment `gfix-auto-widen`** (`to_class`) and zones into pads. Since score v10 the route scorer accepts zones a method
+4. **Experiment `gfix-auto-widen`** (`to_class`) and zones into pads. Answered in W10. Since score v10 the route scorer accepts zones a method
    adds (integrity rules in `bench/src/haslambench/score.py`), so zones into pads can be benchmarked on route tasks.
-5. Fork option if (3c) falls short: after a necked retry, re-insert the connection's traces beyond k x pin pitch at class width.
+5. Fork option: after a necked retry, re-insert the connection's traces beyond k x pin pitch at class width. Built twice,
+   lost connections both times → [2611d § 16](../dead-ends-2611d.md#16-re-widening-necked-power-traces-inside-the-router-neck_rewiden-neck_steps), [2612 § 3](../dead-ends-2612.md#3-neck-rewiden-and-corridor-on-the-need-width-retry-fork-patch-0001).
 6. Check haslamsynth designs (solar-small, leadacid, liion, prius, rpi) with `width_check.py`: solar-small "routed clean" was
    never width-checked.
 

@@ -10,7 +10,7 @@ Tags: [P] primary, [S] snippet, [I] inference, [VR] verification_rules.md.
 | Impedance | 100 Ω ±15% | [TI TUSB9261](https://www.ti.com/lit/ds/symlink/tusb9261.pdf) [P] |
 | Impedance (TI SoC) | 85–115 Ω | [TI SPRAAR7J](https://www.ti.com/lit/pdf/spraar7) [P] |
 | Intra-pair skew | ≤2.5 mil (TUSB9261); ≤5 mil (SPRAAR7J) | [P] |
-| Length / vias (TI SoC) | ≤3500 mil (AM57xx) or ≤5500 mil (KeyStone II); **0 vias** (family-scoped) | SPRAAR7J [VR] |
+| Length / vias (TI SoC) | ≤3500 mil (AM57xx) or ≤5500 mil (KeyStone II); **0 vias** for these two families only; AM64x/65x allow 2 ([common](common.md#vendor-profile-selection)) | SPRAAR7J [VR] |
 | AC caps | Inline ≤0402, no C-packs, symmetric, close to SATA connector (TUSB9261). Values 0.3–12 nF, typ. 10 nF, on TX and RX (TI TDA2 [S]). Within ~10 mm of connector (LattePanda [S]) | [P]/[S] |
 | TX↔RX spacing | 5W | TUSB9261 |
 | **Polarity** | TUSB9261: "permissible to swap the plus and minus on the SATA differential pair", never TX with RX. **Conflict:** LattePanda: no polarity inversion [S]. Make P/N swap a controller-profile flag the router uses only when allowed | Controller-dependent |
@@ -39,7 +39,7 @@ Source: [Qualcomm](https://docs.qualcomm.com/doc/80-PV086-5P/topic/UFS%20routing
 | ID | Rule | Check |
 |---|---|---|
 | SATA-ACV | 10 nF TX/RX caps, ≤0402, near the connector | M + G |
-| SATA-SKEW | 0.064–0.127 mm; 0 vias (TI SoC) | K |
+| SATA-SKEW | 0.064–0.127 mm; 0 vias (AM57xx, KeyStone II) | K |
 | UFS-SKEW | 0.7 mm intralane / 4.2 mm lane-to-lane | K |
 | SD-MATCH | CLK↔DATA/CMD ≤6 mm / ≤2 mm; Espressif ±1.27 mm | K `skew` on CLK + CMD/DATA group |
 | SD-LEN | <150 mm / <50 mm; Espressif ≤50.8 mm | K `length` |

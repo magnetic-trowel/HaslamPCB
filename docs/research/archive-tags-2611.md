@@ -1,11 +1,11 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Archive tags of 2026-11 branches
+# Archive tags
 
-Scope: one line per `archive/<branch>` tag made when the November 2026 experiment branches were deleted: the tip it keeps, the line it holds, where the line is written up. Not here: the verdicts themselves -> [dead-ends-2611](dead-ends-2611.md), [dead-ends-2611b](dead-ends-2611b.md), [dead-ends-2611c](dead-ends-2611c.md), [dead-ends-2611d](dead-ends-2611d.md); earlier archive tags (`archive/research-prototypes-2611`, October branches) -> [README § How the pages are organised](README.md#how-the-pages-are-organised).
-Keys: archive tags, archive/, deleted branches, branch tips, git show archive, pre-rename paths, kae paths, branch manifest
+Scope: one line per `archive/*` and `dead-end/*` tag: the tip it keeps, the line it holds, where the line is written up; then the tags of the Freerouting fork and the `superseded/*` group. Not here: the verdicts -> [2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md), [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md), [2612](dead-ends-2612.md).
+Keys: archive tags, archive/, dead-end/, superseded/, deleted branches, branch tips, git show archive, pre-rename paths, kae paths, branch manifest
 
-**Use:** `git fetch origin 'refs/tags/archive/*:refs/tags/archive/*'`, then `git show archive/<branch>:<path>` or `git log archive/<branch>`; on GitHub `https://github.com/magnetic-trowel/HaslamPCB/tree/archive/<branch>`. A tag points at the branch tip at archiving (2026-11-25); the tip SHA is listed so a tag can be checked or re-made. Branches predate PR #163 (kae → haslam), so paths inside are `kae/src/kae/...`, `tools/kaeres/...`. Branches deleted without a tag were duplicates: their content is on main, or their tip is inside a tag below or a live branch.
+**Use:** `git fetch origin 'refs/tags/archive/*:refs/tags/archive/*'`, then `git show archive/<branch>:<path>` or `git log archive/<branch>`; on GitHub `https://github.com/magnetic-trowel/HaslamPCB/tree/archive/<branch>`. A tag points at the branch tip at archiving (most on 2026-11-25; the October branches and the December ones on other days); the tip SHA is listed so a tag can be checked or re-made. Branches from before PR #163 (2026-11-25, kae → haslam) have paths like `kae/src/kae/...`, `tools/kaeres/...`. Branches deleted without a tag were duplicates: their content is on main, or their tip is inside a tag below or a live branch.
 
 | Tag | Tip | Line | Write-up |
 |---|---|---|---|
@@ -14,12 +14,26 @@ Keys: archive tags, archive/, deleted branches, branch tips, git show archive, p
 | `archive/array-macros-gated-m3` | b53043aec290be968f7c58654f148a23eafb6429; local 21a62aa0 behind | Matrix-only array macros, gated (array-matrix-ab) and the placement-term integration (d6-allon) | [dead-ends-2611b § 6](dead-ends-2611b.md#6-matrix-only-array-macros-gated-array-matrix-ab-and-the-placement-term-integration-d6-allon) |
 | `archive/array-macros-gated-m5` | f15e532b1efc2a3569ba4ec03f6c386231e4af09 | Matrix-only array macros, gated (array-matrix-ab) and the placement-term integration (d6-allon) | [dead-ends-2611b § 6](dead-ends-2611b.md#6-matrix-only-array-macros-gated-array-matrix-ab-and-the-placement-term-integration-d6-allon) |
 | `archive/array-macros-gated-m6` | 26874a6f5d1fb90894261a8c3ebd6a09acd503e0 | Matrix-only array macros, gated (array-matrix-ab) and the placement-term integration (d6-allon) | [dead-ends-2611b § 6](dead-ends-2611b.md#6-matrix-only-array-macros-gated-array-matrix-ab-and-the-placement-term-integration-d6-allon) |
+| `archive/autoplace-experiments` | 7a540b4e3af8b13dc6a1550b4349052738ccaeda | `autoplace` annealer with the router and DRC in the loop | [autoplace](placement/autoplace.md) |
+| `archive/autoplace-kae-router` | bb952a0ecce95e4a9bcaaab65ef75001b6f98d6d | the same annealer with haslam's router (written `archive/autoplace-haslam-router` in some pages: that tag does not exist) | [autoplace-haslam-router](placement/autoplace-haslam-router.md) |
+| `archive/board-aware-stage-search` | f34c0cde02253b5bb356f9b14104aec5e4fa1ef3 | stage search that relaxes the picked poses on the board; synthesis deadline (2026-12) | none: this row and the commit messages |
 | `archive/bridge-fixes-ab` | ecd09b9dfababa976983b16d38c655e05dc07e27 | Session widths given back after Freerouting (bridge-ses-width, W / W2) | [dead-ends-2611c § 1](dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2) |
 | `archive/bridge-fixes-combined` | b135072a33bbbcc5e30c0f36eb7c107d15315ee3 | Session widths given back after Freerouting (bridge-ses-width, W / W2) | [dead-ends-2611c § 1](dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2) |
 | `archive/bus-alone-b1` | 9b17ab27243f7bed59b3502c964eac83ac04733c | Bus lanes fail alone; ordered bus escapes laid before Freerouting | [dead-ends-2611c § 2](dead-ends-2611c.md#2-bus-lanes-fail-alone-ordered-bus-escapes-laid-before-freerouting) |
 | `archive/bus-escape` | cea194b219143bdeb762765bca633d2d67d39401 | Bus lanes fail alone; ordered bus escapes laid before Freerouting | [dead-ends-2611c § 2](dead-ends-2611c.md#2-bus-lanes-fail-alone-ordered-bus-escapes-laid-before-freerouting) |
 | `archive/cfw-test` | 2916105e288688ebce1b830f7d83e1b1b9073986 | completion-first + windows on boards open after phase 1 (`--open-alt`), adopted: cf-windows 112 boards CF-W 1,096 vs CF 1,303 opens (−15.9 %, 51/19, p 0.0042), clean 124 vs 120, CPU 405.4 vs 417.9 h; plans `tools/kaeres/experiments/{completion-first,cf-windows,cfw2,module-escape}/` only here; contains `restart-completion-first` | [restart-last-slot-2611](joint/restart-last-slot-2611.md#where-it-applies) |
 | `archive/chassis-soft` | fa3ad30495e12c1941ffd0d6f0268a749482d6ce | Rippable module copper in the first route (module_soft) | [dead-ends-2611d § 1](dead-ends-2611d.md#1-rippable-module-copper-in-the-first-route-module_soft) |
+| `archive/claude/awesome-cerf-t7niqd` | 1de2dc10c3ccd9b1f1681cff1a9a6152bdb130d7 | first version of the job queue haslamq; the queue is on main | [tools/haslamq](../../tools/haslamq/) |
+| `archive/claude/focused-hamilton-a7ocm0` | 99d4aad50313ed6f2891501d1e1da84ebdf9ac3e | four LLM-made designs with their independent reviews | [haslamsynth](llm-design/haslamsynth.md) |
+| `archive/claude/keen-wright-mlkjv6` | 50c4b8de0d5184f6fd5adba42a5c642d32b4f85d | the `pnr` joint engine | [engine](joint/engine.md) |
+| `archive/claude/kind-curie-r4ytvo` | 383954882535a4547101137156449890450f30f2 | docs and digests of 2026-10 | [docs/digests](../digests/) |
+| `archive/claude/vigilant-mayer-i91rrr` | ee609723152e674ac48c9a5a4903e22d11160032 | first haslam placer, bridge, last mile, portfolio and joint loop | [bridge](routing/haslam-freerouting-bridge.md) |
+| `archive/close-bga-escape` | ccba3e0b277b510540dfab9f01813b415d954d01 | whole-package escape plans and certificates for ball grids | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/close-blocked` | 1b81c1d4bcd812358801601a4dfa7ed26a567793 | rule-blocked report (`haslam.route.blocked`), on main | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/close-dense` | 23a19b476fedb3c56add33953db8865d82ddadec | dog-bones and last-mile rules for dense boards | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/close-nearmiss` | 98b9f673c6698c17faa54134cb7a1f5d117e3253 | earlier failures routed first (did not work) | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/close-placeroute` | 5da34f199266152211476c8f715f5664260484fc | placement legality gate and successive halving in `restart.py` | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/close-topology` | 65d36bc020187d2a9b1fea0b123cc49b151af19f | bus order and pin fields (did not work) | [closing open connections](routing/haslam-closing-open-connections.md) |
 | `archive/cm-scale` | d2e2623cadaa167d1581fba988f66c2a80555d7f | Re-splitting a source's pin currents with the copper in its path (cm-scale) | [dead-ends-2611b § 4](dead-ends-2611b.md#4-re-splitting-a-sources-pin-currents-with-the-copper-in-its-path-cm-scale) |
 | `archive/crowded-fixes` | 2b7e75e5a2688f2f8c089632e1193306703c2c48 | crowded-ab: three helps for crowded boards (edge headers, unfit parts, finer grid); superseded by `crowded-pinclear` (on main) | [crowded-headers-2611](placement/crowded-headers-2611.md#data-and-code) |
 | `archive/crowded-fixes2` | add33ce31ca5683278e1b3e04c4428cbc22ce9ab | crowded-ab2: header pinned only where it fits nowhere; superseded by `crowded-pinclear` | [crowded-headers-2611](placement/crowded-headers-2611.md#data-and-code) |
@@ -53,6 +67,7 @@ Keys: archive tags, archive/, deleted branches, branch tips, git show archive, p
 | `archive/diffpair-ab4-m2` | d2ad33016320a673f09c1babb610e9e385e083d0 | Differential pairs routed first (pair stage before the bridge) | [dead-ends-2611b § 5](dead-ends-2611b.md#5-differential-pairs-routed-first-pair-stage-before-the-bridge) |
 | `archive/diffpair-route` | c6a1a6c9aa05824d13b4b08afe2fcc85d134e3ce | Differential pairs, first build: pairs-first, post re-lay, post re-lay with rip-up (diffpair-ab3) | [dead-ends-2611c § 4](dead-ends-2611c.md#4-differential-pairs-first-build-pairs-first-post-re-lay-post-re-lay-with-rip-up-diffpair-ab3) |
 | `archive/drc-zone-canonical` | 6500f09505f7606b53fc22ffb3e502efc704cf04 | zone-canonical DRC pairs, A/A at 16 threads; content on main, tag keeps the cited commit 7c91b4cd | [2026-11-20-drc-zone-canonical](2026-11-20-drc-zone-canonical.md) |
+| `archive/e3-capacitive-prices` | 3352c47619d23e90adecb47a015e79ea14e8594a | router priced by mutual capacitance; on main | [physics-frequency-coverage](../topics/architecture/physics-frequency-coverage.md) |
 | `archive/exp-bus-pose` | 8b547790232278eecbb70bec4b9bec5c60e9fa74 | Bus pose compiler: rotations of bus ends from pin tables (bus_pose) | [dead-ends-2611d § 6](dead-ends-2611d.md#6-bus-pose-compiler-rotations-of-bus-ends-from-pin-tables-bus_pose) |
 | `archive/fr-fixes-ab` | 4c10d4f604103ad1a8aeab356b8f047a97d1d53e | fork fixes #8-#10 adopted (pin d137fd1): timeouts 233 → 209 (p 8e-7), bridge opens 446 → 374 (p 0.035); write-up `docs/research/routing/freerouting-fork-fixes-2611.md` only here | — |
 | `archive/fr-ladder-ab` | ba0b0c6295c9b3f9f26c316b3b2b0bdc4e8813c3 | Freerouting fallback ladder without fanout, in-call and late | [dead-ends-2611c § 5](dead-ends-2611c.md#5-freerouting-fallback-ladder-without-fanout-in-call-and-late) |
@@ -69,9 +84,16 @@ Keys: archive tags, archive/, deleted branches, branch tips, git show archive, p
 | `archive/fr-ripup-m5` | 8aa07ff4ebda19f90b135251d1b179fbeefb66e1 | Freerouting start rip-up cost 200 on boards over 1,000 pads (fr-ripup-ab6, 2026-11-21) | [fr-ripup-ab6-2611](routing/fr-ripup-ab6-2611.md) |
 | `archive/fr-ripup-m6` | 8f6e9aa58ed15e9fbea3b1c376fdc108a41d8d5c | Freerouting start rip-up cost 200 on boards over 1,000 pads (fr-ripup-ab6, 2026-11-21) | [fr-ripup-ab6-2611](routing/fr-ripup-ab6-2611.md) |
 | `archive/fr-settings-ab` | db2d2f5548e85ac4706ef0530dff5194f089f652 | undecided, no default moved; plans e09-sweep, fr-settings-ab, ripupmemory-ab; the bridge options `fr.*`, `fr_cycle`, `repair_passes` (7f17a5d3) are only here, not on main; contains `fr-bridge-knobs` | [freerouting-settings-2611](routing/freerouting-settings-2611.md) |
+| `archive/fresh-attempts-2612` | 2d624c78e55aef05cdb2dd538af0f0c1a1837927 | joint loop repeats place and route in the time a run leaves (`loop.fresh_attempts`, 2026-12-07); not on main; no A/B result in the tag | none: this row and the commit messages |
 | `archive/gfix-thermal-ring` | 3eb6a72f7e54dfdbfe650e7c9536b25feef51950 | Thermal-relief ring keeps out other nets' pads (pre-rename original) | [dead-ends-2611d § 13](dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring) |
+| `archive/hotloop-amg-lean-precond` | f32e1e36d3170ec11d57ba83e1a141ad42ee0f79 | replay of a leaner multigrid preconditioner for the cell-window solve (2026-12-13) | none: this row and the commit messages |
 | `archive/hotloop-exempt` | 422692f7a6a86733573adb8a4ab6fc502fb56747; local only | Net-exempt hot-loop keep-outs | [dead-ends-2611c § 7](dead-ends-2611c.md#7-net-exempt-hot-loop-keep-outs) |
+| `archive/hybrid-pnr-kae` | 958fb3de902b43b9fd14cefdd930a7f827170536 | a `pnr` placement routed by haslam's bridge | none: this row and the commit messages |
+| `archive/integrate-2026-11` | 51adca86f99da7c842e126326d862b8c98bedc7f | integration branch of 2026-11-01; on main | — |
 | `archive/intent-fast-nets-analogw-w47` | 345498fd34f6e23665d6e63e87bef8baceb60010 | Analog nets without the 1.2 placement weight | [dead-ends-2611d § 10](dead-ends-2611d.md#10-analog-nets-without-the-12-placement-weight) |
+| `archive/kae-complete` | 0b40909b926dc7881fc734f426d8447a776dadba | the haslam methods of the merit runs (completion fixes) | [post-audit baselines](routing/post-audit-baselines.md) |
+| `archive/kae-route-fixes` | 26442b5910aa1a5bc4524996cd11d041f5caa5ae | rip-up of vias with their tracks; `--set bridge.KEY=VALUE` | — |
+| `archive/kaeres-joint-physics` | e87baedbfb2334c30d56fc7d597ecb19cd23bea1 | per-attempt physics jobs in haslamres; on main | — |
 | `archive/loop-exp` | 62d600f317e41e95a8842a5ad62c71abe10b6c1c | windows at a real budget (loop-window-bench, loop-compute-matched, loop-physics-matched, loop-polish); window-choice proposal; contains `loop-j4-legalizer`, `loop-j5-window-budget` | [window-budget-2611](joint/window-budget-2611.md) |
 | `archive/loop-j3-unfixable-drc` | bb053e5875e28081cd3ab84f3cf9c69face1148f | J3: skipping windows on unfixable DRC types saves no useful time; `NO_MOVE_FIXES` not on main | [window-outcomes-2611](joint/window-outcomes-2611.md) |
 | `archive/loop-legal-exp3` | 6d42431172dc099e427023f9bbe660927f2b97de | KiCad-verified anchoring worked (PR #56); loop-legal-ab2/ab3 plans only here; contains `loop-legal-exp2`, `kaeres-loop-reports` | [anchor-tight-parts](placement/anchor-tight-parts.md) |
@@ -84,7 +106,11 @@ Keys: archive tags, archive/, deleted branches, branch tips, git show archive, p
 | `archive/materials-values` | 0fce1554317e35501b7391db4f8916e8ce76df6b | Copper resistivity from its conductivity (IEC 60028) and one EPS0 | [dead-ends-2611d § 11](dead-ends-2611d.md#11-copper-resistivity-from-its-conductivity-iec-60028-and-one-eps0) |
 | `archive/module-escape` | 8b6e2d24276f3525b92d7d23a00cb292359e209c | Module-stage rail share and copper ablations (module_rail_share) | [dead-ends-2611d § 2](dead-ends-2611d.md#2-module-stage-rail-share-and-copper-ablations-module_rail_share) |
 | `archive/openalt-ladder` | 754cc81bcfbccaf6446b43986be769889f364681 | Exact legality for windows, and a resumed bridge instead of windows (legal_exact, openalt) | [dead-ends-2611b § 1](dead-ends-2611b.md#1-exact-legality-for-windows-and-a-resumed-bridge-instead-of-windows-legal_exact-openalt) |
+| `archive/passive-priors` | 3a9484d0aa4fd5f4be537a9e6d9b303e4779deee | served-pin springs for passives and for feedback dividers | [2611d § 14](dead-ends-2611d.md#14-served-pin-springs-for-2-pad-passives-from-corpus-priors-place_passive_springs), [§ 15](dead-ends-2611d.md#15-served-pin-springs-for-feedback-dividers-only-fb-springs) |
 | `archive/phist-b-m2` | d2aac53be37f2772d5c08d7e48e81edc7424b660 | Routing history as placer input, design B (place_history on 8 extreme boards) | [dead-ends-2611d § 7](dead-ends-2611d.md#7-routing-history-as-placer-input-design-b-place_history-on-8-extreme-boards) |
+| `archive/physics-copper-eval` | ae756d7f0ff2e53e2fc547181481f3bb9a258644 | pads modelled with KiCad's true shapes in the evaluator | [docs/research/physics](physics/README.md) |
+| `archive/physics-functional-eval` | 968206723391cfbee06f07e6cb32d6356c1a7780 | field solver, intent and routing work of 2026-10; on main | [field-solver routing](physics/field-solver-routing-and-intent.md) |
+| `archive/physics-unannotated-pins` | cb30f27ca33b69164e8492ac21002edc3152665f | an IC pin with neither name nor type takes its net's meaning | [comprehension brief](placement/haslam-comprehension-brief.md) |
 | `archive/place-barrier-avoidable` | 510d8f8ec13d30189e9002e43752ee800fe10d2f | Barrier crossing net weight by avoidability and detour (barrier_weight_mode) | [dead-ends-2611d § 4](dead-ends-2611d.md#4-barrier-crossing-net-weight-by-avoidability-and-detour-barrier_weight_mode) |
 | `archive/place-barrier-avoidable-m2` | 99b6737178d647f82b070704e0533218f43f041c | Barrier crossing net weight by avoidability and detour (barrier_weight_mode) | [dead-ends-2611d § 4](dead-ends-2611d.md#4-barrier-crossing-net-weight-by-avoidability-and-detour-barrier_weight_mode) |
 | `archive/place-barrier-detour` | 822e275365f0d058409cc4a15688fa0ed3cdb509 | Barrier crossing net weight by avoidability and detour (barrier_weight_mode) | [dead-ends-2611d § 4](dead-ends-2611d.md#4-barrier-crossing-net-weight-by-avoidability-and-detour-barrier_weight_mode) |
@@ -93,21 +119,86 @@ Keys: archive tags, archive/, deleted branches, branch tips, git show archive, p
 | `archive/place-physics-satisficing` | 2f3e7d8ef983818a2b6a840d2f99e657faa5cad6 | Satisficing physics term in the placer | [dead-ends-2611 § 1](dead-ends-2611.md#1-satisficing-physics-term-in-the-placer) |
 | `archive/place-routab-exp` | f6214ea1efd0d3537fbf51b7fdf6fa592c314097 | routability in the placer (untangle, crossing term, `place_history`, channel term); contains `place-route-history`, `place-w-chan` | [placement-routability-2611](placement/placement-routability-2611.md) |
 | `archive/place-side-force-front` | 990c67854d901dc24ab88ea30d05d0089117303f | part sides by rule instead of the human's (side-front-ab): undecided | [side-front-ab-verdict-2611](placement/side-front-ab-verdict-2611.md) |
+| `archive/pnr-fast-router` | eaf1719b8c33c5070f5b3875c92ab8723a9771f4 | connection-level legalize in the `pnr` router | [engine](joint/engine.md) |
+| `archive/pnr-speed2` | 7b50773ff619f0ffcc60b1a303cb2ad8fa7fcd6c | `pnr` placement correlations by summed-area table | [engine](joint/engine.md) |
 | `archive/polish-merit` | 141a0da075b776282f7deced5793b0f7db81ec7a | Windows after restarts on the merit boards (P-late, polish-merit) | [dead-ends-2611d § 3](dead-ends-2611d.md#3-windows-after-restarts-on-the-merit-boards-p-late-polish-merit) |
 | `archive/polish-replay` | 75a7e8eebd2b2f2c9299e0b9e1b78a601562dccb | −9.4 % opens, 73 % from the resumed bridge pass; `RESULT.md`, `docs/research/joint/polish-replay-2611.md` only here | [restart-last-slot-2611](joint/restart-last-slot-2611.md#idea) |
 | `archive/power-copper-tht` | 63ad94c90ee060c2fc5b1b4580af906eca9ddcd9 | THT necks sized by short-conductor heating, land caps, grown-loss budget | [dead-ends-2611c § 8](dead-ends-2611c.md#8-tht-necks-sized-by-short-conductor-heating-land-caps-grown-loss-budget) |
 | `archive/qp-c2` | 4fd4c3676e2829b4327df5e968686f4f70e0ed60 | Strip-and-tile PEEC as the router's cell quote (quick physics M2) | [dead-ends-2611b § 3](dead-ends-2611b.md#3-strip-and-tile-peec-as-the-routers-cell-quote-quick-physics-m2) |
+| `archive/r4-spectrum-prices` | 7f01c36449709fd09c32010624111d849132f2c5 | router priced over the whole spectrum; on main | [physics-frequency-coverage](../topics/architecture/physics-frequency-coverage.md) |
+| `archive/r4b-short-ports` | 0a8d37550a0e0391fbd5240778abccd16e70cfea | hops priced through their connection's port; on main | [physics-frequency-coverage](../topics/architecture/physics-frequency-coverage.md) |
 | `archive/repair-zone-clusters` | a6677d13cf7a2aa29fe09a939d8fab0939a62122 | zone-clusters change merged (PR #117); the `zone-clusters-ab` plan only here, its run trimmed 2026-11-20 without a verdict | [2026-11-20-drc-zone-canonical](2026-11-20-drc-zone-canonical.md) |
+| `archive/research-prototypes-2611` | ca98570edba288d631e2c4c2d1f56e128049b51e | `tools/research/` prototypes removed from HEAD on 2026-11-15 | [tools/research](../../tools/research/README.md#archived-prototypes) |
+| `archive/research-routing-closeout` | 9213b0b4cd68f7326de36b7afb49c05d1df79460 | write-up of the closing-open-connections work; on main | [closing open connections](routing/haslam-closing-open-connections.md) |
 | `archive/restart-curve-log` | 95598c4b5414ed3ea71ed178e6d28edd49f21b00 | More seeds of the default recipe on hard boards (seeds16) | [dead-ends-2611c § 9](dead-ends-2611c.md#9-more-seeds-of-the-default-recipe-on-hard-boards-seeds16) |
+| `archive/restart-resume` | a046c925138f6f1879eb24411c20a766432a960b | `restart.py --resume`; on main | — |
 | `archive/route-bga-next` | a6e0897208dc6a47638640c4a30c83367c1f5e7c | monotone BGA window repair did not work; code stays here (main links edabfb6, a6e0897); contains `close-bga-region` | [bga-window-repair](routing/bga-window-repair.md) |
 | `archive/route-budget-fixes` | c582091373741a9851e959ac5f16ce47be7f3daa | Routing-budget reserve and repair loop | [dead-ends-2611 § 10](dead-ends-2611.md#10-routing-budget-reserve-and-repair-loop) |
+| `archive/route-combined` | 64c31386a75b04eef1ed0f4693ae1e3781688f4b | combination branch of the 2026-10-30 route fixes | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/route-fine-pitch` | f185949eb9a4650f8ed97fdc7d03c5c72b67f36c | exact escapes out of zero-slack fine-pitch pads | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/route-lastopen` | 9df1a1b9f85ce604de5bad1cfcac2a7eceee25e2 | last mile joins without rip-up before it rips | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/route-pinneck-wide-only-w48` | cf9be9107cf6ccc9304853586c4538c119371dc6 | necking limited to the current-sized classes, start-necked exemption | [2611d § 19](dead-ends-2611d.md#19-the-necking-policy-limited-to-the-current-sized-classes-neckdown_net_classes-start_necked_exempt_classes) |
+| `archive/route-pinneck-wide-w48` | 82fc01861db3fca30f280e29c733b215d67a30c8 | necking limited to the current-sized classes | [2611d § 19](dead-ends-2611d.md#19-the-necking-policy-limited-to-the-current-sized-classes-neckdown_net_classes-start_necked_exempt_classes) |
+| `archive/route-start-necked-off-w48` | 129226304e942acbac14deec0bc038eeb7fedb49 | `start_necked` off on every board; adopted only as `power_boards` | [power-net necking](routing/power-net-necking-2611.md) |
 | `archive/route-thermal-ring` | f5cc6e10286d33e7c5115fa49d0a2ef4fc01ecf2 | Thermal-relief ring keeps out other nets' pads, ported, with `bench/suites/mech/thermal-ring.txt` | [dead-ends-2611d § 13](dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring) |
 | `archive/route-thermal-ring-w48` | 9e0eb0648e4071af658f3eb65a1fe95174e5a677 | Thermal-relief ring, the arm's code on baseline/2026-w48 (gfix-thermal-ring-3) | [dead-ends-2611d § 13](dead-ends-2611d.md#13-thermal-relief-ring-that-keeps-out-other-nets-pads-gfix-thermal-ring) |
+| `archive/route-timesplit` | e60c32e104d9ccb321f3ec424f858dbb9b4572f6 | last mile takes the time once router rounds stop paying | [2611c § 10](dead-ends-2611c.md#10-last-mile-takes-the-time-once-router-rounds-stop-paying-full-time-split) |
+| `archive/route-timesplit-lite` | d9e0c12a56b688e21b3c8a696ab889d609816971 | the lite split that replaced it; on main through `rules-merge2` | [2611c § 10](dead-ends-2611c.md#10-last-mile-takes-the-time-once-router-rounds-stop-paying-full-time-split) |
 | `archive/rule-quantize` | 6af25472c3fea4e14c432f4c9e8efe34be38701e | rule-aware quantizer, on main; the tag keeps the cited commit af3cc286 | [rule-quantize-2611](routing/rule-quantize-2611.md) |
+| `archive/rules-bga` | a6aa12b24be06fde70d244d0f8dc2f24b75c7528 | 134-line dog-bones for ball grids | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-congestion` | f5a75c590afa9c163b9806d7a09d28c9eda15210 | layer directions and widest-span-first net order | [2611c § 12](dead-ends-2611c.md#12-freerouting-layer-directions-and-widest-span-first-net-order) |
+| `archive/rules-drc` | 1e152ad0e455753d99b2e36f141836fffd6a4d2a | spokes and widening keep clear of every keepout | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-escape` | 08cee9405a61384496d671716b92193a5919f93c | escape pre-pass for grid packages | [2611c § 11](dead-ends-2611c.md#11-escape-pre-pass-dog-bones-for-grid-packages-before-freerouting) |
+| `archive/rules-merge` | 299ee7136723bd316c76e874dd678329704ecdcb | first combination of the rule round | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-merge2` | 8e2f46815c3fdbedef9a500e6c1c05a70a79359e | second combination of the rule round | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-merge3` | c3afac062f300ef4df1e675401928b3a5f39c10e | third combination; on main since 2026-11-01 | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-placement` | aa0cfe639034a6900d4acd8f2c5b17851ed19fa6 | placement untangle pass (did not work) | [placement routability](placement/placement-routability-2611.md) |
+| `archive/rules-planevar` | 4e4257313b2a4eea5a1664420ba1d443af1777f1 | strict inner planes on odd seeds | [closing open connections](routing/haslam-closing-open-connections.md) |
+| `archive/rules-power` | bf54dde4df1e8148b47fd46f4a591241340f7627 | plane escapes before routing; no traces on filled inner layers | [closing open connections](routing/haslam-closing-open-connections.md) |
 | `archive/rwx-after-restarts` | e9455162a3aae0052eefad73238b21bad11be3eb | Exact legality for windows, and a resumed bridge instead of windows (legal_exact, openalt) | [dead-ends-2611b § 1](dead-ends-2611b.md#1-exact-legality-for-windows-and-a-resumed-bridge-instead-of-windows-legal_exact-openalt) |
 | `archive/select-physics-alt-start` | a3d91d2c5d89361b40d9a46877d5bea97d387320 | Physics chooses among equal-rank boards; --alt from the clean board (select-physics) | [dead-ends-2611d § 8](dead-ends-2611d.md#8-physics-chooses-among-equal-rank-boards---alt-from-the-clean-board-select-physics) |
+| `archive/speed-round2` | beb7c2a6372c0aab24366720e7edb32aa2f90c9f | merit runner of 2026-10-30; on main | — |
+| `archive/stage-builder-research-j101` | 11d82db042afe4c2b3d0a08f6259e761fcf683cf | power-stage builder and LLM electrical intent combined on one branch (2026-12-14) | none: this row and the commit messages |
+| `archive/stage-jostle-boost-cap-at-inductor` | 55d41163f8f2ed5ff306693a53f18797d35f8c50 | stage placer push-and-shove, variant: a boost's input cap at the inductor | none: this row and the commit messages |
+| `archive/stage-jostle-deep-shove` | 668737f88368c898622f82e46c48e0b7a6f043fd | push-and-shove, variant: pushed members push in turn; escape lanes | none: this row and the commit messages |
+| `archive/stage-jostle-loop-order` | 3441d948fa453d7b7dcf5e7cc5438b07e2f0ba12 | push-and-shove, variant: a member shoves only later loop members | none: this row and the commit messages |
+| `archive/stage-jostle-slope-weights` | 2d572debf47eb0391ad9e3bc868c55d0c6aa002c | push-and-shove, variant: pushes weighted by current slope (one board 1.7x the watts, message of the loop-order tag) | none: this row and the commit messages |
+| `archive/stage-jostle-stale-push-targets` | 2d2e28355c79418e505cbc364075b73a498f4dda | push-and-shove, variant: pushes priced with targets from before the push (buck hot loops 1.5x the watts, message of the unweighted-push tag) | none: this row and the commit messages |
+| `archive/stage-jostle-unweighted-push` | 891b36563708ae6ae7d19a6e7d2776ecaf6e536a | push-and-shove, variant: targets derived again after the push, no weights | none: this row and the commit messages |
 | `archive/stress-dial-pilot` | bab5366ff34dd40a170fe2fd99b1f5ad6bcf99ee | Stress dial: rules scaled to make saturated boards informative | [dead-ends-2611c § 6](dead-ends-2611c.md#6-stress-dial-rules-scaled-to-make-saturated-boards-informative) |
 | `archive/tracemaker-trial` | 0fae2dbdb214d54a49cd9e31f21a052e1f319955 | TraceMaker as a replacement engine | [dead-ends-2611 § 12](dead-ends-2611.md#12-tracemaker-as-a-replacement-engine) |
+| `archive/width-power-trunk` | 9e2c505bd856c45650011e339d6420df751d6f1c | router options of the power-net necking sprints | [2611d §§ 16-19](dead-ends-2611d.md#16-re-widening-necked-power-traces-inside-the-router-neck_rewiden-neck_steps) |
 | `archive/window-diag` | bfca33a179855005ccde6cb340795a82b7545706 | Windows that keep their routing: ends-only rip-up and soft window copper (window-ends, 2026-11) | [window-ends-2611](joint/window-ends-2611.md) |
 | `archive/window-ends` | 24ad25e6cdd4454183e865c48bb2e6144e3c0ae5 | ends-only rip-up, soft window copper; the windows line concluded; contains `window-diag`, `window-fixes` | [window-ends-2611](joint/window-ends-2611.md) |
 | `archive/window-fixes` | 602c07ee8184e92b2cbc1740625fcf3a14efb23a | Windows that keep their routing: ends-only rip-up and soft window copper (window-ends, 2026-11) | [window-ends-2611](joint/window-ends-2611.md) |
+| `archive/xf-experiments` | 1406d8631ddbb6c1a119eb10660295b1c8a0db93 | `xf` rounds on the `pnr` engine | [jc extensions](joint/jc-extensions.md) |
+
+## dead-end/* tags
+
+Lines dropped in December 2026 keep their code at `dead-end/<name>`; paths inside are the current `haslam/` ones.
+
+| Tag | Tip | Line | Write-up |
+|---|---|---|---|
+| `dead-end/egate-default` | d937d4a0ca73f7d1ffda55217be34954d0a7c76d | electrical gate around finishing on every board | [2612 § 1](dead-ends-2612.md#1-electrical-gate-around-finishing-on-every-board-egate-default) |
+| `dead-end/elastic-hazards-in-rank` | 727e0fc7bc67d2609700b59354847180157b1792 | elastic: the plane audit's hazards counted with the opens in the rank (2026-12-06). On solar-small the full bridge then won with 2-3x the plane cut | comment of `rank_key` in `haslam/src/haslam/elastic/negotiate.py` |
+| `dead-end/elastic-rudy-seed-room` | 9baff9cd7df5bafc52d349bcf5ac40a3d00e71e0 | elastic: routing room of the seed from RUDY at a fixed point (2026-12-06). 3 seeds: bme280-array opens 0 -> 2, obd-solar physics 412 -> 549 | comment of `SEED_ESCAPE_MM` in `haslam/src/haslam/elastic/relax.py` |
+| `dead-end/lastmile-copper-graphics` | 1e3507ce52b1f2de10c197ed23862f74733a8ac9 | last mile joins copper graphics that carry a net | [2612 § 2](dead-ends-2612.md#2-last-mile-joins-net-carrying-copper-graphics-lmgfx) |
+| `dead-end/plane-continuum` | 745c66809264670f114da97ae738138acf05cb59 | one plane plus a routed, ground-filled inner layer | [2612 § 5](dead-ends-2612.md#5-plane-continuum-one-plane-plus-a-routed-ground-filled-inner-layer) |
+| `dead-end/router-rewiden-0001` | 164a1affd091a7c18a7428e913ad881b3d08a554 | neck rewiden and corridor on the need-width retry | [2612 § 3](dead-ends-2612.md#3-neck-rewiden-and-corridor-on-the-need-width-retry-fork-patch-0001) |
+| `dead-end/rule-fold-cache` | 3cb3837499bc7feb0280768e1fb659fea05e94aa | rule conditions folded per item, cached on the board | [2612 § 4](dead-ends-2612.md#4-rule-conditions-folded-per-item-cached-on-the-board) |
+| `dead-end/swnode-edge-vt2` | 2541713554b54a57a6243e879a106fc0b1d268a6 | switch-node edge coupling with inductive paths priced at V/t_v²; superseded by the switch's di/dt over the node's capacitance (2026-12-09) | message of the annotated tag |
+
+## Tags in the Freerouting fork
+
+In `magnetic-trowel/freerouting`, not in this repo.
+
+| Tag | Tip | Line | Write-up |
+|---|---|---|---|
+| `archive/neck-rewiden` | bc68f2a | neck rewiden steps | [2611d § 16](dead-ends-2611d.md#16-re-widening-necked-power-traces-inside-the-router-neck_rewiden-neck_steps) |
+| `archive/neckdown-classes` | e5e6196 | necking policy per net class | [2611d § 19](dead-ends-2611d.md#19-the-necking-policy-limited-to-the-current-sized-classes-neckdown_net_classes-start_necked_exempt_classes) |
+| `dead-end/fr-share-by-need` | b2bf3bd | first-pass work shares by measured need | [2612 § 6](dead-ends-2612.md#6-first-pass-work-shares-by-measured-connection-need-fork-21) |
+| `dead-end/router-rewiden-0001` | a95dbb33 | patch 0001 as a fork commit | [2612 § 3](dead-ends-2612.md#3-neck-rewiden-and-corridor-on-the-need-width-retry-fork-patch-0001) |
+
+## superseded/* tags
+
+`superseded/<branch>` (83 tags, `git tag -l 'superseded/*'`) keeps branches replaced by a later copy of the same line (milestone copies `-m2` … `-m6`, ports `-w47` / `-w48` onto a newer main, first versions of merged work). They are not listed one by one.
