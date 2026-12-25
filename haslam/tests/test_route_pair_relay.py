@@ -180,3 +180,21 @@ def test_the_skew_of_a_star_does_not_cancel_and_a_chains_does():
     assert PR.tree_skew(chain, [1.0, -1.0]) == pytest.approx(0.0)      # through an ESD part: end to end
     assert PR.tree_skew([(0, 1)], [0.7]) == pytest.approx(0.7)
     assert PR.tree_skew(star, [1.0, -1.0, 0.0]) == pytest.approx(1.0)       # each branch by itself (the sum is 0)
+
+
+def test_a_pair_starts_only_where_it_fits_and_leaves_the_later_parts_their_need(tmp_path, monkeypatch):
+    from haslam.budget import now
+    p = _board(tmp_path, monkeypatch)
+    n = PR.need(p)
+    (row,) = PR.plan(p, deadline=now() + 0.5 * n, log=lambda *a: None)[3]
+    assert row["status"] == "skipped" and row["reason"] == "time"
+    (row,) = PR.plan(p, deadline=now() + 2.0 * n, log=lambda *a: None)[3]
+    assert row["status"] == "kept"
+    assert finish.need(p, ("pairs", "tails")) == pytest.approx(finish.need(p, ("tails",)) + n, abs=0.2)
+    seen = {}
+    monkeypatch.setattr(finish, "_pass", lambda part, src, dst, o, wd, timeout, log: seen.setdefault(part, timeout) and 1 / 0)
+    monkeypatch.setattr(finish.J, "gate", lambda *a, **k: 1 / 0)
+    pads = finish.size_of(p)["pads"]
+    with pytest.raises(ZeroDivisionError):
+        finish.run(p, tmp_path / "f.kicad_pcb", opts=dict(parts=("pairs", "tails")), time_s=finish.need(p, ("pairs", "tails")))
+    assert n - 3 <= seen["pairs"] <= n + 3                      # not the time tails needs

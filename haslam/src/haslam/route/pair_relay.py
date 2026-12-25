@@ -1255,9 +1255,11 @@ def better(old, new, tol):
 
 
 # ----------------------------------------------------------------------------- the budget
-# Searches one pair's candidates take (_candidates: starts, leads, turns): the 95th percentile on SEARCHES_OF pairs of
-# stored routed boards. It hardly depends on the pair; what a search costs does: the cells of its window on every layer.
-SEARCHES = 81
+# What one pair's candidates take (_candidates: starts, leads, turns, pads joined): searches, and rasters of the whole pads'
+# window on every copper layer. The largest of 8 pairs on 3 stored boards (searches 45-233, rasters 20-79; 12 pads the most);
+# the work follows the window's cells and the pads to join, hardly the copper near it.
+SEARCHES = 233
+RASTERS = 79
 MAX_CELLS = 1_500_000           # cells of one layer of a search (the grid is coarser on a larger window)
 
 
@@ -1267,7 +1269,7 @@ def _wanted(board, o):
 
 
 def pair_need(board, pr, o):
-    """Counted seconds re-laying one pair takes: SEARCHES searches, each its fixed cost and its rasters, the pads' window
+    """Counted seconds re-laying one pair takes at most: SEARCHES searches and RASTERS rasters of the pads' window
     (GridRouter.window's margin and cell limit) at the search's grid step on every copper layer."""
     at = [(q.x, q.y) for f in board.footprints for q in f.pads if q.net in (pr.p, pr.n)]
     if not at:
@@ -1275,7 +1277,8 @@ def pair_need(board, pr, o):
     (x0, y0), (x1, y1) = np.min(at, axis=0), np.max(at, axis=0)
     m = max(2.0, 0.35 * max(x1 - x0, y1 - y0))
     cells = min((x1 - x0 + 2 * m) * (y1 - y0 + 2 * m) / o["fan_res"] ** 2, MAX_CELLS)
-    return SEARCHES * (_budget.RATES["crit_search"] + _budget.RATES["pair_cells"] * cells * sum(l.endswith(".Cu") for l in board.layers))
+    return SEARCHES * _budget.RATES["crit_search"] \
+        + RASTERS * _budget.RATES["pair_cells"] * cells * sum(l.endswith(".Cu") for l in board.layers)
 
 
 def need(board_path, opts=None):
