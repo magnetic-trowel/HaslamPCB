@@ -18,7 +18,7 @@ These two limits are the interval, their geometric mean the typical value.
 
 A sheet's fall time t_f is no such time. It is taken with a RESISTIVE load, where the drain voltage rises while the current falls, both from
 90 % to 10 %, and the gate gives up the plateau charge Qgd and Q2 together. The current's own part is t_f / 0.8 x Q2 / (Q2 + Qgd), at the
-gate drive the sheet names. It answers where the board's driver is not known.
+gate drive the sheet names. It answers where the board's driver is not known and the board has no resistor in the gate's path.
 
 What is not known is taken from the library's records and marked: an unknown driver from the outputs of all gate drivers and
 controllers that publish one, an unknown MOSFET from all MOSFETs, as 10 % to 90 % of what they give. Source inductance that the
@@ -162,7 +162,7 @@ def turn_off(fet,driver,amps,ohm=None,n=1):
             return Time(_mid(ts),min(ts),max(ts),True,f"current's fall at turn-off, {head}, driven by {driver['mpn']} ({what}){r_said}, {scale}{rg}")
         many = [t for o in library_outputs(side) for t in driven(g,o,amps,r,n)]
         lo,mid,hi = _range(many)
-        ts = sheet(g,amps,n)
+        ts = None if ohm else sheet(g,amps,n)               # a resistor on the board: the sheet's gate drive is not the board's
         why = f'the driver\'s strength is not known: {100*SHARE[0]:.0f}-{100*SHARE[1]:.0f} % of the {len(library_outputs(side))} gate drives in the library'
         if ts:
             mid = _mid(ts)
@@ -170,7 +170,8 @@ def turn_off(fet,driver,amps,ohm=None,n=1):
                         f"resistive-load fall time {g.tf*1e9:g} ns (voltage and current together; {g.drive}), {scale}; {why}{r_said}{rg}")
         return Time(mid,lo,hi,False,f"current's fall at turn-off, {head}, {scale}; {why}{r_said}{rg}")
     gates = [q for q in library_gates() if out is None or (q.channel=='P')==(side=='source')]
-    ts = [_mid(t) for q in gates for t in [driven(q,out,amps,r,n) if out else sheet(q,amps,n)] if t]
+    drive = out or ohm and (float(np.median([o[0] for o in library_outputs(side)])),None)
+    ts = [_mid(t) for q in gates for t in [driven(q,drive,amps,r,n) if drive else sheet(q,amps,n)] if t]
     lo,mid,hi = _range(ts)
     return Time(mid,lo,hi,False,f"current's fall at turn-off at {amps:.3g} A; no gate charge of the switch is known: {100*SHARE[0]:.0f}-{100*SHARE[1]:.0f} % "
-                f"of the library's {len(ts)} MOSFETs, "+(f"driven by {driver['mpn']}{r_said}" if out else "each from its sheet's fall time and gate drive"))
+                f"of the library's {len(ts)} MOSFETs, "+(f"driven by {driver['mpn'] if out else f'the median gate drive of the library ({drive[0]:.2g} ohm)'}{r_said}" if drive else "each from its sheet's fall time and gate drive"))

@@ -46,6 +46,14 @@ def test_an_unknown_driver_leaves_the_sheets_fall_time_which_is_voltage_and_curr
     assert "resistive-load fall time 8 ns" in t.basis and "RG = 3 ohm" in t.basis and "driver's strength is not known" in t.basis
 
 
+def test_a_gate_resistor_on_the_board_replaces_the_sheets_gate_drive():
+    t = C.turn_off(_fet(), None, 10.0, 47.0)
+    assert not t.known and "47 ohm on the board" in t.basis and "resistive-load" not in t.basis
+    assert t.lo <= t.typ <= t.hi and t.typ > 47.0 * 1e-9 / 2.5              # at least the resistor's own share
+    u = C.turn_off(None, None, 10.0, 47.0)
+    assert u.typ > 3 * C.turn_off(None, None, 10.0).typ and "median gate drive" in u.basis
+
+
 def test_a_p_channel_is_turned_off_by_the_drivers_pull_up():
     p = dict(_fet(), polarity="P")
     n, q = C.turn_off(_fet(), _driver(), 10.0), C.turn_off(p, _driver(), 10.0)

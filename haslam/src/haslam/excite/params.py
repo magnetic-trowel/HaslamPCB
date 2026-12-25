@@ -59,13 +59,21 @@ def _mag(v):
 GATE_PIN = re.compile(r"^G(ATE)?\d*$", re.I)
 
 
-def _nets_of(bd, ref):
-    """({gate nets}, {other nets}) of a transistor; no gate net where no pin is named G."""
+def _power_nets(st, bd):
+    """The nets a cell's switches have their drains and sources on, and the grounds."""
+    return {st.get(k) for k in ("sw", "rail", "vin", "vout", "gnd")} | set(getattr(bd, "grounds", None) or ())
+
+
+def _nets_of(bd, ref, power=()):
+    """({gate nets}, {other nets}) of a transistor: the gate by its pin's or pad's name, else (a footprint without pin names) the one
+    net that is none of `power`."""
     fn, gate, rest = getattr(bd, "pin_fn", None) or {}, set(), set()
     for t, net in (getattr(bd, "net_of", None) or {}).items():
         if t.rsplit(".", 1)[0] == ref:
-            (gate if GATE_PIN.match((fn.get(t) or "").strip()) else rest).add(net)
-    return gate, rest
+            (gate if GATE_PIN.match((fn.get(t) or t.rsplit(".", 1)[1]).strip()) else rest).add(net)
+    if not gate and len(rest - set(power)) == 1 and len(rest) > 2:
+        gate = rest - set(power)
+    return gate, rest - gate
 
 
 def external_fets(st, brief, bd=None):
@@ -78,9 +86,10 @@ def external_fets(st, brief, bd=None):
         u = sw.get(side)
         p = parts.get(u) or {}
         if u and u != st.get("controller") and p.get("kind") == "transistor":
-            text, (gate, rest) = _text(p), _nets_of(bd, p["ref"])
+            text, power = _text(p), _power_nets(st, bd)
+            rest = _nets_of(bd, p["ref"], power)[1]
             twins = [q["ref"] for q in parts.values() if q.get("kind") == "transistor" and q["ref"] != p["ref"] and _text(q) == text
-                     and not q.get("dnp") and len(rest) > 1 and _nets_of(bd, q["ref"])[1] == rest]
+                     and not q.get("dnp") and len(rest) > 1 and _nets_of(bd, q["ref"], power)[1] == rest]
             out[role] = (p["ref"], text, (p["ref"], *sorted(twins)))
     return out
 
@@ -89,14 +98,14 @@ def _text(p):
     return " ".join(str(p.get(k) or "") for k in ("value", "lib_id"))
 
 
-def _drive(bd, brief, ref):
+def _drive(bd, brief, st, ref):
     """(text of the IC that drives transistor ref's gate or None, the resistance between them in ohm or None) as the circuit
-    has them: the IC on the gate's net, or on the net behind a resistor there (a diode beside it that empties the gate faster
-    counts as no resistance, so its resistance is not used)."""
+    has them: the IC on the gate's net, or on the net behind a resistor there (with a diode beside it no resistance is
+    counted: the diode is there to empty the gate faster)."""
     kind = {p["ref"]: p for p in (brief.get("parts") or {}).values()}
     ic = lambda net: next((_text(kind[r]) for t in (getattr(bd, "pads_of", None) or {}).get(net, ())      # noqa: E731
                            for r in [t.rsplit(".", 1)[0]] if (kind.get(r) or {}).get("kind") in ("ic", "module")), None)
-    for net in sorted(_nets_of(bd, ref)[0]):
+    for net in sorted(_nets_of(bd, ref, _power_nets(st, bd))[0]):
         if ic(net):
             return ic(net), 0.0
         for e in getattr(getattr(bd, "circuit", None), "elems", None) or []:
@@ -195,8 +204,12 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         out["V"] = _p(L, sid, "V_V", *vb, "V", "board", f"rail {s.meta.get('bus')}: its name, regulator or divider")
     elif va_ and vneg is None:
         # the brief's assumption for the bus (haslam.circuit.resolve: its parts' bounds, the converter's input prior)
-        v = abs(float(nets[s.meta.get("bus")]["volts"]))
-        out["V"] = _p(L, sid, "V_V", v, *va_["interval"], "V", "prior", f"bus voltage unknown: {va_['basis']}")
+        v, (lo, hi) = abs(float(nets[s.meta.get("bus")]["volts"])), va_["interval"]
+        # it knows the controller's rating only: an external switch's bounds the bus as well (the rule below)
+        r = rating(intent, sid, st, brief, bd, tab, fets) if fets else None
+        cap = r[1] / CR.RATING_MARGIN if r else math.inf
+        out["V"] = _p(L, sid, "V_V", min(v, cap), min(lo, cap), min(hi, cap), "V", "prior", f"bus voltage unknown: {va_['basis']}"
+                      + (f"; capped at the switch rating {r[1]:g} V / {CR.RATING_MARGIN:g}" if cap < hi else ""))
     else:
         # no rail voltage: the class prior, capped at V_abs / RATING_MARGIN when the switch's rating is known (the
         # facts' or the part table's), the rule haslam.physics.priors.cell_v_in applies for the placer: a part is not
@@ -291,11 +304,12 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
     elif "main" in fets and not gan:
         ref, ftext, refs = fets["main"]
-        driver, ohm = _drive(bd, brief, ref)
+        driver, ohm = _drive(bd, brief, st, ref)
         t = commutation.turn_off(part_records.record(ftext, ("mosfet",)),
                                  part_records.record(driver or text, ("gate_driver", "controller")), max(abs(out["I"].typ), 1e-3), ohm, len(refs))
-        out["t_i"] = _p(L, sid, "t_i_s", t.typ, t.lo, t.hi, "s", "physics" if t.known else "prior", f"{ref}: {t.basis}"
-                        + ("" if t.known else f"; state parts.{ref}.t_i_s"))
+        out["t_i"] = _p(L, sid, "t_i_s", t.typ, t.lo, t.hi, "s", "physics" if t.known and driver else "prior", f"{ref}: {t.basis}"
+                        + ("" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
+                        + ("" if t.known and driver else f"; state parts.{ref}.t_i_s"))
     elif "t_i_s" in tab and "main" not in fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)

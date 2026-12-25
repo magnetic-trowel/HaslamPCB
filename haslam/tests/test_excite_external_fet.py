@@ -29,7 +29,7 @@ def _ledger(high=HI, low=LO, ctrl="NOSUCHIC", cls="buck", intent=None, integrate
     brief = dict(parts=parts, structures=[st], nets={n: dict(volts=v) for n, v in volts.items()})
     s = NS(name="cell:c", kind="cell", meta=dict(cell="c", cls=cls, bus=vin, sw="SW"))
     bd = NS(part_kind={}, inductors={}, _sides={}, net_of={t: v[0] for t, v in pads.items()},
-            pin_fn={t: v[1] for t, v in pads.items()}, cell_refs={}, _drill={})
+            pin_fn={t: v[1] for t, v in pads.items()}, pads_of={n: [t for t, v in pads.items() if v[0] == n] for n, _ in pads.values()}, grounds={"GND"}, cell_refs={}, _drill={})
     P, _ = EV.ledger_for(bd, brief, [s], intent or {})
     return P["cell:c"], s, brief, st
 
@@ -89,8 +89,11 @@ def test_an_external_switch_commutates_by_its_own_gate_charge():
     t = _ledger()[0]["t_i"]
     want = commutation.turn_off(board.record(HI, ("mosfet",)), None, _ledger()[0]["I"].typ)
     assert (t.typ, t.lo, t.hi, t.source) == (want.typ, want.lo, want.hi, "prior") and "parts.Q1.t_i_s" in t.basis
-    t = _ledger(ctrl="LM5146")[0]["t_i"]                        # a controller whose driver is recorded
-    assert t.source == "physics" and "driven by LM5146" in t.basis
+    t = _ledger(ctrl="LM5146")[0]["t_i"]                        # the driver is recorded, the way to the gate is not seen
+    assert t.source == "prior" and "driven by LM5146" in t.basis and "no gate resistor is counted" in t.basis
+    for names in (True, False):                                 # footprints with and without pin names
+        t = _ledger(ctrl="LM5146", more={k: (net, fn if names else "") for k, (net, fn) in GATES.items()})[0]["t_i"]
+        assert t.source == "physics" and "driven by LM5146" in t.basis and "no gate resistor" not in t.basis
     assert _ledger(intent={"parts": {"Q1": {"t_i_s": 7e-9}}})[0]["t_i"].typ == 7e-9
     assert _ledger(intent={"parts": {"Q1": {"t_i_s": 7e-9}}, "cells": {"c": {"t_i_s": 8e-9}}})[0]["t_i"].typ == 8e-9
     assert (_ledger(integrated=True)[0]["t_i"].lo, _ledger(integrated=True)[0]["t_i"].hi) == PA.T_I["integrated"]
@@ -113,6 +116,15 @@ def test_the_overshoot_limit_is_the_lowest_rating_of_the_parts_that_see_the_node
     assert v(intent={"cells": {"c": {"v_sw_max_V": 25.0}}, "parts": {"Q2": {"v_sw_max_V": 20.0}}}).typ == 25.0
     assert "no rating known of Q2" in v(low="NOSUCHFET").basis
     assert v(high="NOSUCHFET", low="NOSUCHFET") is None
+
+
+def test_an_assumed_bus_stays_under_the_external_switchs_rating():
+    """The brief assumes 3.3-60 V for a bus nothing states; it knows the controller's rating only. A 30 V FET is not run at 60 V."""
+    P, s, brief, st = _ledger()
+    brief["nets"]["VIN"] = dict(volts=12.0, volts_assumed=dict(interval=[3.3, 60.0], basis="its parts' bounds"))
+    bd = NS(net_of={}, pin_fn={}, pads_of={}, grounds={"GND"}, part_kind={}, inductors={}, _sides={}, cell_refs={}, _drill={})
+    V = EV.ledger_for(bd, brief, [s], {})[0]["cell:c"]["V"]
+    assert (V.typ, V.lo, V.hi) == (12.0, 3.3, pytest.approx(30.0 / 1.25)) and "capped at the switch rating 30 V" in V.basis
 
 
 def test_the_unmodelled_current_limit_is_said_and_asked_for():
@@ -180,3 +192,15 @@ def test_equal_fets_side_by_side_share_the_current():
     assert b["Q2"] == b["Q3"] == pytest.approx(a["Q2"] / 4) and b["Q1"] == pytest.approx(a["Q1"])
     ids = [r["A"] for r in _ledger(twins=True, more=GATES)[1].meta["default_load"]["ratings"] if "Q2 and Q3" in r["what"]]
     assert ids == [pytest.approx(2 * lookup(LO)["I_d_max_A"][0])]
+
+
+def test_a_gate_resistor_is_read_from_the_circuit():
+    far = {**GATES, "U1.1": ("HO", "HO")}
+    R = NS(kind="R", a="HO", b="G1", z=lambda w: 47.0 + 0j)
+    brief = dict(parts={"u": dict(ref="U1", kind="ic", value="LM5146"), "h": dict(ref="Q1", kind="transistor", value=HI)})
+    bd = lambda *e: NS(net_of={t: v[0] for t, v in far.items()}, pin_fn={t: v[1] for t, v in far.items()}, pads_of={"HO": ["U1.1"], "G1": ["Q1.1"]},      # noqa: E731
+                       circuit=NS(elems=list(e)), grounds={"GND"})
+    st = dict(sw="SW", vin="VIN", vout="VOUT")
+    assert PA._drive(bd(R), brief, st, "Q1") == ("LM5146 ", 47.0)
+    assert PA._drive(bd(R, NS(kind="D", a="G1", b="HO")), brief, st, "Q1") == ("LM5146 ", 0.0)
+    assert PA._drive(bd(), brief, st, "Q1") == (None, None)
