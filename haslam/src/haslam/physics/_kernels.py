@@ -118,14 +118,75 @@ def gmd_lin(d1, d2, z):
 
 
 @jit
-def pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adjacent, cos_min, dmin, dsep, wov, ovdz):
+def seg_gap(ax, ay, bx, by, cx, cy, dx, dy):
+    """Distance between the segments A-B and C-D in the plane (0 when they touch or cross)."""
+    ux = bx - ax
+    uy = by - ay
+    vx = dx - cx
+    vy = dy - cy
+    s1 = ux * (cy - ay) - uy * (cx - ax)
+    s2 = ux * (dy - ay) - uy * (dx - ax)
+    s3 = vx * (ay - cy) - vy * (ax - cx)
+    s4 = vx * (by - cy) - vy * (bx - cx)
+    if s1 * s2 < 0.0 and s3 * s4 < 0.0:
+        return 0.0
+    return min(pt_seg(ax, ay, cx, cy, vx, vy), pt_seg(bx, by, cx, cy, vx, vy),
+               pt_seg(cx, cy, ax, ay, ux, uy), pt_seg(dx, dy, ax, ay, ux, uy))
+
+
+@jit
+def pt_seg(px, py, ax, ay, ux, uy):
+    """Distance from a point to the segment from A along (ux, uy)."""
+    l2 = ux * ux + uy * uy
+    t = ((px - ax) * ux + (py - ay) * uy) / l2 if l2 > 0.0 else 0.0
+    t = min(max(t, 0.0), 1.0)
+    ex = ax + t * ux - px
+    ey = ay + t * uy - py
+    return math.sqrt(ex * ex + ey * ey)
+
+
+@jit
+def skew_f(x, y, z, c, s):
+    """Double antiderivative of 1 / |r| for filaments along directions with cosine c and sine s > 0, z apart, x and y
+    measured from the feet of their common perpendicular."""
+    r = math.sqrt(max(x * x + y * y - 2.0 * x * y * c + z * z, 0.0))
+    t = 0.0
+    a = r + y - x * c
+    b = r + x - y * c
+    if a > 1e-300:
+        t += x * math.log(a)
+    if b > 1e-300:
+        t += y * math.log(b)
+    if z > 0.0:
+        t -= z / s * math.atan2(z * z * c + x * y * s * s, z * r * s)
+    return t
+
+
+@jit
+def neumann(l1, l2, qx, qy, c, s, z):
+    """Mutual (nH) of a filament of length l1 along (1, 0) from the origin and one of length l2 along (c, s) from
+    (qx, qy), z above it: Neumann's integral in closed form (Campbell; Grover's parallel formula below 1e-3 rad)."""
+    if abs(s) < 1e-3:
+        d = max(math.hypot(qy + 0.5 * l2 * s, z), 1e-9)
+        lo = qx if c > 0.0 else qx - l2
+        m = G(lo + l2, d) - G(lo + l2 - l1, d) - G(lo, d) + G(lo - l1, d)
+        return MU * m if c > 0.0 else -MU * m
+    x0 = qx - qy * c / s
+    y0 = -qy / s
+    sa = abs(s)
+    return MU * c * (skew_f(l1 - x0, l2 - y0, z, c, sa) - skew_f(-x0, l2 - y0, z, c, sa)
+                     - skew_f(l1 - x0, -y0, z, c, sa) + skew_f(-x0, -y0, z, c, sa))
+
+
+@jit
+def pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adjacent, dmin, dsep, wov, ovdz):
     """2 [M(j, k) - M(j, image k)] for horizontal segments j = A->B and k = C->D, k lying
     dz above or below j, with the plane image of k at vertical distance zi from j
-    (inf: no plane). Pairs closer to perpendicular than cos_min give 0; adjacent pairs
-    (sharing a corner) with |cos| < 0.7 use the corner formula. Otherwise the parallel-
-    filament formula over the projected overlap with the geometric mean distance of the
-    linearly varying offset, floored at dsep (antiparallel or non-adjacent pairs: two
-    conductors on one layer cannot overlap) or dmin (the conductor's own GMD).
+    (inf: no plane), each M Neumann's integral. Where the axes come closer than fl = dsep (antiparallel or
+    non-adjacent pairs: two conductors on one layer cannot overlap) or dmin (the conductor's own GMD), the pair is
+    taken that far apart: lifted so that its closest approach is fl. (A lateral offset averaged over the overlap in
+    the parallel formula instead overstated the mutual of hops that cross or meet at a sharp corner, up to a loop
+    of no inductance: the annealer put decaps 10-16 mm from their pins to reach those poses.)
     wov > 0 marks a board hop against a part's internal path. A trace cannot pass under a
     part's pads on its own layer, so if the hop runs under the part (lateral offset < wov
     over more than a quarter of the shorter length) it is taken on the far layer, ovdz
@@ -141,62 +202,31 @@ def pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adjacent, cos_min, dmin, ds
         return 0.0
     ux /= l1
     uy /= l1
-    c = (ux * vx + uy * vy) / l2
-    if -cos_min < c < cos_min:
+    vx /= l2
+    vy /= l2
+    c = ux * vx + uy * vy
+    if abs(c) < 1e-9:
         return 0.0
-    qx = cx - ax
-    qy = cy - ay
-    rx = dx - ax
-    ry = dy - ay
-    s0 = qx * ux + qy * uy
-    s1 = rx * ux + ry * uy
-    d1 = qx * uy - qy * ux
-    d2 = rx * uy - ry * ux
-    if s1 >= s0:
-        lo = s0
-        e1 = s1
-    else:
-        lo = s1
-        e1 = s0
-    e2 = e1 - l1
-    e3 = lo - l1
+    s = ux * vy - uy * vx
+    qx = (cx - ax) * ux + (cy - ay) * uy
+    qy = (cy - ay) * ux - (cx - ax) * uy
     if wov > 0.0:
-        ov = min(e1, l1) - max(lo, 0.0)
-        if ov > 0.25 * min(l1, l2) and gmd_lin(d1, d2, 0.0) < wov:
+        e = qx + l2 * c
+        ov = min(max(qx, e), l1) - max(min(qx, e), 0.0)
+        if ov > 0.25 * min(l1, l2) and gmd_lin(qy, qy + l2 * s, 0.0) < wov:
             if ovdz < 0.0:
                 return 0.0
             if dz < ovdz:
                 dz = ovdz
-    di = INF
-    if adjacent and -0.7 < c < 0.7:
-        R = math.hypot(dx - ax, dy - ay)
-        a = min(l2 / (l1 + R), 1.0 - 1e-12)
-        b = min(l1 / (l2 + R), 1.0 - 1e-12)
-        m = c * (l1 * math.log((1 + a) / (1 - a)) + l2 * math.log((1 + b) / (1 - b)))
-    else:
-        d = gmd_lin(d1, d2, dz)
-        fl = dsep if (c < 0.0 or not adjacent) else dmin
-        if d < fl:
-            # the conductors' axes cannot come closer than fl: the image sees the same
-            # floored lateral offset
-            if zi != INF:
-                di = math.sqrt(max(fl * fl - dz * dz, 0.0) + zi * zi)
-            d = fl
-        elif zi != INF:
-            di = gmd_lin(d1, d2, zi)
-        m = G(e1, d) - G(e2, d) - G(lo, d) + G(e3, d)
-        if c < 0:
-            m = -m
+    fl = dsep if (c < 0.0 or not adjacent) else dmin
+    lift = 0.0
+    if dz < fl:
+        g = seg_gap(ax, ay, bx, by, cx, cy, dx, dy)
+        lift = max(fl * fl - g * g - dz * dz, 0.0)
+    m = neumann(l1, l2, qx, qy, c, s, math.sqrt(dz * dz + lift))
     if zi != INF:
-        if adjacent and -0.7 < c < 0.7:
-            di = gmd_lin(d1, d2, zi)
-        d = di
-        mi = G(e1, d) - G(e2, d) - G(lo, d) + G(e3, d)
-        if c > 0:
-            m -= mi
-        else:
-            m += mi
-    return 2.0 * MU * m
+        m -= neumann(l1, l2, qx, qy, c, s, math.sqrt(zi * zi + lift))
+    return 2.0 * m
 
 
 @jit
@@ -287,12 +317,14 @@ def side_vias(GS, ti, isbody, px, py, n, thick, rvia):
 
 
 @jit
-def loop_core(X, Y, C, S, GS, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, cos_min, clr, detour, thick, rvia,
+def loop_core(X, Y, C, S, GS, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, clr, detour, thick, rvia,
               Hf, Hb, Nf, Nb, gmask, rx0, ry0, rres, px, py, hs, fs):
     """Loop inductance (nH). clr: copper clearance (mm); detour: c of the expected route
-    length l (1 + c sqrt(l / 1 mm)) of a straight board hop of length l: each board hop is
-    stretched about its midpoint by that factor (priors.HOP_DETOUR). px, py, hs, fs:
-    scratch arrays of length >= n (points, plane heights, stretch factors)."""
+    length l (1 + c sqrt(l / 1 mm)) of a straight board hop of length l (priors.HOP_DETOUR): its
+    self term takes that length; its mutuals keep the straight chord, since the excursions of a
+    detour cancel in Neumann's integral (stretched about its midpoint, a hop ran past its own
+    terminals and across the hop that meets it there). px, py, hs, fs: scratch arrays of length
+    >= n (points, plane heights, stretch factors)."""
     for k in range(n):
         i = ti[k]
         c = C[i]
@@ -372,7 +404,7 @@ def loop_core(X, Y, C, S, GS, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, cos_mi
             Af += ties(z, r, bodyd[k], 0.0) + strip_self(bodyd[k], w[k], z)
         else:
             hs[k] = hk
-    # board hops, each stretched about its midpoint by its expected detour
+    # board hops, each as long as its expected detour
     for k in range(n):
         fs[k] = 1.0
         if isbody[k]:
@@ -392,28 +424,12 @@ def loop_core(X, Y, C, S, GS, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, cos_mi
         ay = py[j]
         bx = px[j1]
         by = py[j1]
-        f = fs[j]
-        if f != 1.0:
-            mx = 0.5 * (ax + bx)
-            my = 0.5 * (ay + by)
-            ax = mx + (ax - mx) * f
-            ay = my + (ay - my) * f
-            bx = mx + (bx - mx) * f
-            by = my + (by - my) * f
         for k in range(j + 1, n):
             k1 = k + 1 if k + 1 < n else 0
             cx = px[k]
             cy = py[k]
             dx = px[k1]
             dy = py[k1]
-            f = fs[k]
-            if f != 1.0:
-                mx = 0.5 * (cx + dx)
-                my = 0.5 * (cy + dy)
-                cx = mx + (cx - mx) * f
-                cy = my + (cy - my) * f
-                dx = mx + (dx - mx) * f
-                dy = my + (dy - my) * f
             sj = GS[ti[j]]
             sk = GS[ti[k]]
             if shield and sj != sk:
@@ -440,9 +456,9 @@ def loop_core(X, Y, C, S, GS, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, cos_mi
                 # route runs on the far layer; a nearer plane shields it
                 ovdz = thick if (hb == INF or hb >= 0.5 * thick) else -1.0
             if k == j + 1 or not adj:
-                m = pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adj, cos_min, dmin, dsep, wov, ovdz)
+                m = pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adj, dmin, dsep, wov, ovdz)
             else:
-                m = pair_mut(cx, cy, dx, dy, ax, ay, bx, by, dz, zi, adj, cos_min, dmin, dsep, wov, ovdz)
+                m = pair_mut(cx, cy, dx, dy, ax, ay, bx, by, dz, zi, adj, dmin, dsep, wov, ovdz)
             if j == gnd or k == gnd:
                 MAB += 0.5 * m
             else:
