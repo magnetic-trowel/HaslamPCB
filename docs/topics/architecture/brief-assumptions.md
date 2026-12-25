@@ -43,12 +43,12 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 
 | value | order (first that applies) |
 |---|---|
-| a converter's bus volts | the class prior of converter inputs `V_IN_TYP` 12 V within `V_IN_RANGE` 3.3-48 V (the evaluator's), capped at its switch rating / `RATING_MARGIN` and by what the board bounds the bus to |
+| a converter's bus volts | the interval left by the part's own input or output range (`circuit.part_limits.limits`: the library's record, else the switcher table), what the board bounds the bus to, and the stated volts on the cell's other side (a buck's input is above its output); without a part range, `V_IN_RANGE` 3.3-48 V capped at the switch rating / `RATING_MARGIN`. Typical: `V_IN_TYP` 12 V where it lies inside, else the geometric mean |
 | a power path's end | the other end's volts (a pass element does not change the voltage) |
-| any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack; `roles._rail_voltage`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
-| a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: inductor value, switcher table, part table `I_out_max_A`, else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |
+| any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack, `roles._rail_voltage`; the converters on it, `resolve._converter_bounds`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
+| a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: the inductor's own text (`circuit.values.current_rating`: A or mA, never read from a URL or file name), the controller's `I_out_max_A` in the part table, else its row in `circuit.part_limits.SWITCHER_TABLE` (each checked against its data sheet), else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |
 | a cell's f_sw | part table, switcher table, else `F_SW_PRIOR` by kind: motor driver 20 kHz (1-100k), discrete half bridge 100 kHz (20-500k), integrated converter 1 MHz (0.3-3M) |
-| a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind within the evaluator's class range `excite.params.T_I` |
+| a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind (a gate driver with external FETs is a discrete bridge) within the evaluator's class range `excite.params.T_I` |
 | a power path's I | its pass elements' ratings and dissipation (`structures._path_current`) |
 
 ## Open questions
