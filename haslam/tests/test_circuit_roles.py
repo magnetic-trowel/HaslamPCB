@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Part and net roles (haslam.circuit.roles), including the failure modes found by the suite physics run
 (docs/topics/physics/suite-physics-results.md)."""
+import pytest
 from circuit_fixtures import C, D, IC, L, Q, R, board, buck_board, fp, mcu_parts
 
 from haslam.circuit.netlist import Netlist
@@ -105,6 +106,62 @@ def test_split_grounds_stay_distinct():
     assert sub['PGND'] == 'power_ground'
     assert sub['GND_ISO'] == 'isolated_ground'
     assert sub['EARTH'] == 'chassis'
+
+
+def test_an_earth_net_that_is_the_boards_only_ground_is_the_circuit_ground():
+    """KiCad's Earth symbol drawn as the ground: the ICs return on it, so it is the reference; an earth no IC returns
+    on stays a chassis net."""
+    def sub(ground):
+        parts = [IC('U1', 'ADS1115', 'Package_SO:MSOP-10_3x3mm_P0.5mm',
+                    [('1', 'GND', ground, 'power_in'), ('3', 'VDD', '+3V3', 'power_in'), ('4', 'AIN0', 'AIN0', 'input')]),
+                 C('C1', '100nF', '+3V3', ground), C('C2', '10uF', '+3V3', ground),
+                 fp('J2', 'USB_B', 'Connector_USB:USB_B_OST', [('5', 'Earth', 'Shield', 'passive')])]
+        _nl, r = roles_of(parts)
+        return r.nets['Earth'].subrole if 'Earth' in r.nets else None
+    assert sub('Earth') == 'ground'
+    assert sub('Net-(U1-Pad1)') == 'chassis'
+
+
+@pytest.mark.parametrize('ground', ['Net-(U1-Pad1)', 'BAT-', '0', 'COM', 'MINUS', 'Net-(BT1--)'])
+@pytest.mark.parametrize('ics', [1, 2, 6])
+def test_an_exposed_pad_on_earth_does_not_make_it_the_circuit_ground(ground, ics):
+    """The ICs return on a net no name rule knows; only U1's exposed pad is on Earth, over nine pads: Earth stays chassis."""
+    parts = [fp('J2', 'USB_B', 'Connector_USB:USB_B_OST', [('5', 'Earth', 'Shield', 'passive')])]
+    for i in range(1, ics + 1):
+        ep = [('EP', 'EP', 'Earth', 'passive')] * 9 if i == 1 else []
+        parts += [IC(f'U{i}', 'ADS1115', 'Package_SO:MSOP-10_3x3mm_P0.5mm',
+                     [('1', 'GND', ground, 'power_in'), ('3', 'VDD', '+3V3', 'power_in'), ('4', 'AIN0', f'A{i}', 'input')] + ep),
+                  C(f'C{i}', '100nF', '+3V3', ground)]
+    _nl, r = roles_of(parts)
+    assert r.nets['Earth'].subrole == 'chassis'
+
+
+@pytest.mark.parametrize('pin', ['GND', 'VSS', 'V-', 'EP'])
+@pytest.mark.parametrize('ground', ['PWR_RTN', 'POWER_RETURN', 'V_RTN', 'VBAT_N', 'VIN_RTN', '12V_RTN', '24V_COM', 'SUPPLY_RTN',
+                                    '-12V_RTN'])
+def test_a_return_named_like_a_supply_is_still_a_rival_of_earth(ground, pin):
+    """Six ICs return on a net whose name starts like a rail's, one exposed pad is on Earth: Earth stays chassis."""
+    if ground == '-12V_RTN' and pin in ('VSS', 'V-'):
+        pytest.skip('a negative supply pin on a net that states a negative voltage')
+    parts = [fp('J2', 'USB_B', 'Connector_USB:USB_B_OST', [('5', 'Earth', 'Shield', 'passive')])]
+    for i in range(1, 7):
+        ep = [('EP', 'EP', 'Earth', 'passive')] if i == 1 else []
+        parts += [IC(f'U{i}', 'ADS1115', 'Package_SO:MSOP-10_3x3mm_P0.5mm',
+                     [('1', pin, ground, 'power_in'), ('3', 'VDD', '+3V3', 'power_in'), ('4', 'AIN0', f'A{i}', 'input')] + ep),
+                  C(f'C{i}', '100nF', '+3V3', ground)]
+    _nl, r = roles_of(parts)
+    assert r.nets['Earth'].subrole == 'chassis'
+
+
+def test_a_negative_supply_is_no_rival_of_an_earth_drawn_as_the_ground():
+    """Op-amps with V- on -12V and one regulator and one logic IC on Earth: Earth is the return."""
+    parts = [IC(f'U{i}', 'TL072', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
+                [('4', 'V-', '-12V', 'power_in'), ('8', 'V+', '+12V', 'power_in'), ('1', '', f'OUT{i}', 'output')]) for i in range(1, 6)]
+    parts += [IC(f'U{i}', 'SN74HC14', 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm',
+                 [('7', 'GND', 'Earth', 'power_in'), ('14', 'VCC', '+5V', 'power_in')]) for i in (7, 8)]
+    parts += [C('C1', '100nF', '+5V', 'Earth'), C('C2', '100nF', '-12V', 'Earth')]
+    _nl, r = roles_of(parts)
+    assert r.gnd == 'Earth' and r.nets['Earth'].subrole == 'ground'
 
 
 def test_rails_with_voltage_sources():
