@@ -5604,7 +5604,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - residual surrogate: [ideas/physics-first/simulation#f-surrogates-and-learning](ideas/physics-first/simulation.md#f-surrogates-and-learning)
 - residual variant: [routing/routing-infeasibility-certificates#the-ladder-for-a-bga-region](topics/routing/routing-infeasibility-certificates.md#the-ladder-for-a-bga-region)
 - resolution policy: [rules/rule-pack-format#resolution-policy](topics/rules/rule-pack-format.md#resolution-policy)
-- resolve: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule); [physics/place-terms#1-one-currency](topics/physics/place-terms.md#1-one-currency); [ideas/physics-first/README#status-at-head-2026-12-25](ideas/physics-first/README.md#status-at-head-2026-12-25); [code circuit/resolve.py](../haslam/src/haslam/circuit/resolve.py) Every circuit value the stages read, resolved once in the brief, with the ones the board does not state ...
+- resolve: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule); [research/physics/component-priors#overshoot](research/physics/component-priors.md#overshoot) (undecided, 2026-11); [physics/place-terms#1-one-currency](topics/physics/place-terms.md#1-one-currency); [ideas/physics-first/README#status-at-head-2026-12-25](ideas/physics-first/README.md#status-at-head-2026-12-25); [code circuit/resolve.py](../haslam/src/haslam/circuit/resolve.py) Every circuit value the stages read, resolved once in the brief, with the ones the board does not state ...
 - resolving power: [verification/dev-eval-protocol#evaluation-protocol](topics/verification/dev-eval-protocol.md#evaluation-protocol)
 - resonance method: [research/physics/anchors-2611](research/physics/anchors-2611.md) (worked, 2026-11)
 - resource node: [routing/bga-routing-survey#1-the-exact-single-layer-escape-network-yanwong](topics/routing/bga-routing-survey.md#1-the-exact-single-layer-escape-network-yanwong)
@@ -6231,7 +6231,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - skidl-skills: [synthesis/schematic-generation-landscape#code-first-tools-and-commercial-generators](topics/synthesis/schematic-generation-landscape.md#code-first-tools-and-commercial-generators)
 - skill atrophy: [ux/designer-demand-and-trust#design-implications-i](topics/ux/designer-demand-and-trust.md#design-implications-i)
 - skin: [research/physics/field-solver-accuracy](research/physics/field-solver-accuracy.md) (partial, 2026-12); [physics/hot-loop-evaluation#1-what-a-cell-is-measured-as](topics/physics/hot-loop-evaluation.md#1-what-a-cell-is-measured-as); [research/physics/README](research/physics/README.md); [code em/skin.py](../haslam/src/haslam/em/skin.py) Skin and proximity crowding through a copper layer's thickness, and the surface-impedance correction of a ...
-- skin correction: [physics/hot-loop-evaluation](topics/physics/hot-loop-evaluation.md)
+- skin correction: [physics/hot-loop-evaluation#3-the-window-solve](topics/physics/hot-loop-evaluation.md#3-the-window-solve)
 - skin depth: [physics/power-copper#5-ac-effects](topics/physics/power-copper.md#5-ac-effects)
 - skip_empty_windows: [research/joint/window-ends-2611#code](research/joint/window-ends-2611.md#code) (did not work, 2026-11)
 - skip_unfixable_drc: [research/joint/window-outcomes-2611](research/joint/window-outcomes-2611.md) (did not work, 2026-11)
