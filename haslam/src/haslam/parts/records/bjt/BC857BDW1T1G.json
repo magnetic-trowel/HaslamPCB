@@ -5,7 +5,7 @@
  "class": "bjt",
  "polarity": "P",
  "status": "research record",
- "summary": "BC857BDW1T1G: dual 45 V 100 mA PNP transistor in SC-88; hFE 220-475 (IC 2.0 mA), VCE(sat) 0.3 V max (IC 10 mA, IB 0.5 mA), maker SPICE model evaluated.",
+ "summary": "BC857BDW1T1G: dual 45 V 100 mA PNP transistor in SC-88; hFE 220-475 (IC 2.0 mA), VCE(sat) 0.3 V max (IC 10 mA, IB 0.5 mA).",
  "family": "onsemi BC856BDW1T1",
  "variants": [],
  "sources": [
@@ -16,14 +16,6 @@
    "revision": "BC856BDW1T1/D, November 2026, Rev. 12",
    "retrieved": "2026-12-23",
    "sha256": "f7a7f8b0e89b2ebf30835704aeb951a40ffc5800b9e84e07c2da8bdc611e0c1b"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/bc857bdw1t1.lib",
-   "revision": "onsemi PSpice library, .model Qbc857bdw1t1, as served",
-   "retrieved": "2026-12-23",
-   "sha256": "d60c9b26f80dfca65e5925ff6fba7f1fe89c62f34a46258e1acd6f1bcb911cbb"
   }
  ],
  "package": {
@@ -234,55 +226,6 @@
    "cond": "VCB 30 V, 150 C",
    "src": "ds",
    "loc": "p. 2 Electrical characteristics"
-  },
-  "model_is_A": {
-   "typ": 1.44226e-13,
-   "cond": ".model Qbc857bdw1t1: IS",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_bf_ratio": {
-   "typ": 832.498,
-   "cond": ".model Qbc857bdw1t1: BF",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_tf_ns": {
-   "typ": 0.586186,
-   "cond": ".model Qbc857bdw1t1: TF",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_tr_ns": {
-   "typ": 100.0,
-   "cond": ".model Qbc857bdw1t1: TR",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_cje_pF": {
-   "typ": 2.64064,
-   "cond": ".model Qbc857bdw1t1: CJE",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_cjc_pF": {
-   "typ": 9.26733,
-   "cond": ".model Qbc857bdw1t1: CJC",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
-  },
-  "model_hfe_ratio": {
-   "typ": 331.0,
-   "cond": "IC 2.0 mA, VCE 5.0 V, 25 C; evaluated from the maker's model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1",
-   "method": "model"
   }
  },
  "curves": {
@@ -762,323 +705,13 @@
    "src": "ds",
    "loc": "p. 4 Figure 12",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vbe_on_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.0001037,
-     0.5908
-    ],
-    [
-     0.0002173,
-     0.6121
-    ],
-    [
-     0.0003778,
-     0.628
-    ],
-    [
-     0.0007755,
-     0.6489
-    ],
-    [
-     0.001007,
-     0.6566
-    ],
-    [
-     0.002131,
-     0.6789
-    ],
-    [
-     0.003856,
-     0.6972
-    ],
-    [
-     0.008144,
-     0.7217
-    ],
-    [
-     0.0122,
-     0.736
-    ],
-    [
-     0.02329,
-     0.7614
-    ],
-    [
-     0.03898,
-     0.7848
-    ],
-    [
-     0.0536,
-     0.8012
-    ],
-    [
-     0.06881,
-     0.8154
-    ],
-    [
-     0.09774,
-     0.8382
-    ]
-   ],
-   "cond": "VCE 10 V, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1"
-  },
-  "vce_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vce_V",
-   "points": [
-    [
-     0.0001037,
-     0.03929
-    ],
-    [
-     0.0007171,
-     0.0397
-    ],
-    [
-     0.00166,
-     0.04133
-    ],
-    [
-     0.01047,
-     0.05752
-    ],
-    [
-     0.03839,
-     0.1037
-    ],
-    [
-     0.08263,
-     0.1699
-    ],
-    [
-     0.09774,
-     0.1916
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1"
-  },
-  "vbe_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.0001037,
-     0.6023
-    ],
-    [
-     0.0001633,
-     0.6155
-    ],
-    [
-     0.000247,
-     0.6276
-    ],
-    [
-     0.000503,
-     0.6487
-    ],
-    [
-     0.0008931,
-     0.6661
-    ],
-    [
-     0.001223,
-     0.676
-    ],
-    [
-     0.001679,
-     0.6862
-    ],
-    [
-     0.002344,
-     0.6973
-    ],
-    [
-     0.003776,
-     0.7144
-    ],
-    [
-     0.006416,
-     0.7357
-    ],
-    [
-     0.009079,
-     0.7516
-    ],
-    [
-     0.01773,
-     0.7892
-    ],
-    [
-     0.02797,
-     0.8227
-    ],
-    [
-     0.03943,
-     0.8542
-    ],
-    [
-     0.06184,
-     0.907
-    ],
-    [
-     0.09698,
-     0.9779
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1"
-  },
-  "cob_vs_vcb_model": {
-   "x": "vcb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.3966,
-     7.004
-    ],
-    [
-     0.5034,
-     6.655
-    ],
-    [
-     0.6242,
-     6.324
-    ],
-    [
-     0.7752,
-     5.98
-    ],
-    [
-     0.9563,
-     5.641
-    ],
-    [
-     1.085,
-     5.437
-    ],
-    [
-     1.296,
-     5.152
-    ],
-    [
-     1.645,
-     4.774
-    ],
-    [
-     2.043,
-     4.441
-    ],
-    [
-     2.507,
-     4.138
-    ],
-    [
-     2.976,
-     3.894
-    ],
-    [
-     3.644,
-     3.619
-    ],
-    [
-     4.398,
-     3.376
-    ],
-    [
-     4.926,
-     3.235
-    ],
-    [
-     6.342,
-     2.94
-    ],
-    [
-     8.28,
-     2.653
-    ],
-    [
-     9.616,
-     2.503
-    ],
-    [
-     11.59,
-     2.326
-    ],
-    [
-     13.6,
-     2.184
-    ],
-    [
-     17.11,
-     1.994
-    ],
-    [
-     23.01,
-     1.772
-    ],
-    [
-     29.13,
-     1.613
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1"
-  },
-  "cib_vs_veb_model": {
-   "x": "veb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.5125,
-     1.516
-    ],
-    [
-     1.211,
-     0.9888
-    ],
-    [
-     1.577,
-     0.8426
-    ],
-    [
-     2.056,
-     0.7094
-    ],
-    [
-     3.191,
-     0.522
-    ],
-    [
-     3.886,
-     0.4517
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc857bdw1t1"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/bc857bdw1t1.lib",
-   "note": ".model Qbc857bdw1t1; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1101,14 +734,6 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.09774 A, model 0.838, curve 0.933. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.09774 A, model 0.192, curve 0.315. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.02797 A, model 0.823, curve 0.86. Cob: up to -13% (at 29.13 V). Cib: up to -94% (at 3.886 V), so take it from the curve, not from the model. hFE at the table's 0.002 A, 5 V: model 331, inside the limits.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
   }
  ],
  "notes": [

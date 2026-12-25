@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD752DXAR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD752DXAR: two-line 24 V 3 pF bidirectional ESD and surge protector in DFN1110-3; stand-off 24 V, clamps at 38 V typical at 16 A (100 ns transmission line pulse), 3 pF.",
+ "family": "TI ESD752, bidirectional snapback ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd752.pdf",
+   "revision": "SLVSJ54A, December 2025, revised December 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "649d0cd32050f07cfdce89769bb52f6e0a88442785cd7eac5a9fad1dbd61e39c"
+  }
+ ],
+ "package": {
+  "name": "DFN1110-3 (DXA0003A)",
+  "body_mm": [
+   1.0,
+   1.1,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    -0.325,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.45,
+    0.325,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    0.2,
+    0,
+    0.4,
+    0.9
+   ],
+   [
+    3,
+    0.55,
+    0,
+    0.3,
+    0.25
+   ]
+  ],
+  "loc": "example board layout DXA0003A: pads 1 and 2 0.5 x 0.25 mm, 0.65 mm apart; pad 3 0.4 x 0.9 mm with a 0.3 x 0.25 mm tab, here two rectangles; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.5,
+   "max": 35.5,
+   "cond": "10 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.05,
+   "cond": "24 V, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.43,
+   "cond": "either polarity, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 37.0,
+   "cond": "4.7 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "ipp_A": {
+   "max": 4.7,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 210.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 284.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 38.0,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     30.5
+    ],
+    [
+     16.0,
+     38.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     2.72
+    ],
+    [
+     6.0,
+     2.4
+    ],
+    [
+     12.0,
+     2.18
+    ],
+    [
+     18.0,
+     2.16
+    ],
+    [
+     24.0,
+     2.2
+    ]
+   ],
+   "cond": "typical; the figure is an embedded picture",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 32 V once it triggers: do not put it on a line held above 32 V."
+ ]
+}

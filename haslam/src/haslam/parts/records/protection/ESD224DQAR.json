@@ -1,0 +1,376 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD224DQAR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD224DQAR: four-line 0.5 pF bidirectional ESD protector with series resistor to the system side; stand-off 3.6 V, clamps at 14 V typical at 16 A (100 ns transmission line pulse), 0.5 pF.",
+ "family": "TI ESD224, bidirectional snapback ESD protection array with series resistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd224.pdf",
+   "revision": "SLVSEB4A, February 2018, revised March 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "7ba63f1a19de4787c15dd23d5c86ba73f663e909ebb60d1a17ee2c71da505695"
+  }
+ ],
+ "package": {
+  "name": "USON-10 (DQA0010A)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ],
+   [
+    2,
+    -0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    3,
+    -0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    4,
+    -0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    5,
+    -0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    6,
+    0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    7,
+    0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    8,
+    0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    9,
+    0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    10,
+    0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ]
+  ],
+  "loc": "example board layout DQA0010A: pads 0.565 x 0.2 mm (3 and 8: 0.4 mm), pitch 0.5, rows 0.835 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1 (connector side)",
+   "2": "I/O 2 (connector side)",
+   "3": "GND",
+   "4": "I/O 3 (connector side)",
+   "5": "I/O 4 (connector side)",
+   "6": "I/O 4 (system side)",
+   "7": "I/O 3 (system side)",
+   "8": "GND",
+   "9": "I/O 2 (system side)",
+   "10": "I/O 1 (system side)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "4",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.6,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.0,
+   "max": 7.9,
+   "cond": "1 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 6.3,
+   "cond": "1 mA, after the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.5,
+   "cond": "either polarity, 100 ns TLP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.28,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 17.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 173.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0001,
+   "max": 0.01,
+   "cond": "3.6 V, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "insertion_loss_dB": {
+   "typ": 0.3,
+   "cond": "DC, connector side to system side",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 7.0,
+   "cond": "1 A, 100 ns transmission line pulse, connector side pin to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 9.0,
+   "cond": "5 A, 100 ns transmission line pulse, connector side pin to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 14.0,
+   "cond": "100 ns transmission line pulse, connector side pin to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     6.54
+    ],
+    [
+     1,
+     6.766
+    ],
+    [
+     2,
+     7.302
+    ],
+    [
+     3,
+     7.822
+    ],
+    [
+     4,
+     8.399
+    ],
+    [
+     5,
+     8.896
+    ],
+    [
+     6,
+     9.434
+    ],
+    [
+     8,
+     10.49
+    ],
+    [
+     10,
+     11.42
+    ],
+    [
+     12,
+     12.42
+    ],
+    [
+     14,
+     13.38
+    ],
+    [
+     16,
+     14.42
+    ],
+    [
+     18,
+     15.44
+    ],
+    [
+     20,
+     16.44
+    ],
+    [
+     24,
+     18.62
+    ],
+    [
+     28,
+     20.98
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, connector side pin to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.478
+    ],
+    [
+     1.2,
+     0.477
+    ],
+    [
+     2.4,
+     0.489
+    ],
+    [
+     3.6,
+     0.566
+    ]
+   ],
+   "cond": "I/O to GND, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 6.3 V once it triggers: do not put it on a line held above 6.3 V.",
+  "Each line has two pins with a series resistor between them inside the package (functional block diagram, p. 9): connector side pins 1, 2, 4, 5 with the clamp, system side pins 10, 9, 7, 6. The sheet does not give the resistance; the topology holds the clamps at the connector side pins and leaves the resistors out. For 8 kV contact discharge the sheet gives 8 V at 30 ns on the system side."
+ ]
+}

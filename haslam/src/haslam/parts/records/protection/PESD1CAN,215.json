@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD1CAN,215",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD1CAN,215: 24 V two-line bidirectional CAN bus ESD protection diode in SOT23; stand-off 24 V, clamps at 70 V max at 3 A (8/20 us pulse), 11 pF.",
+ "family": "Nexperia PESD1CAN, CAN bus ESD protection diode, bidirectional two-line array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f7e17f2784b44a479860aa1ec967b207.pdf?productCode=C15771",
+   "revision": "PESD1CAN, Rev. 04, 15 February 2008",
+   "retrieved": "2026-12-24",
+   "sha256": "0ffb4174744d5409cc623352099043efbc1e19e9381ab870729da96edbe5174a"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (TO-236AB, Nexperia)",
+  "body_mm": [
+   3.0,
+   1.4,
+   1.1
+  ],
+  "loc": "package outline figure: body maxima of the printed ranges; the reflow footprint was not taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "per diode",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.4,
+   "typ": 27.8,
+   "max": 30.3,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdif_1mA_ohm": {
+   "max": 300.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 11.0,
+   "max": 17.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 0.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us, pin 1 or 2 to pin 3",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "8/20 us, pin 1 or 2 to pin 3",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 23.0,
+   "cond": "IEC 61000-4-2 contact discharge, rating, ten pulses",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 40.0,
+   "cond": "1 A, 8/20 us pulse, pin 1 or 2 to pin 3",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 70.0,
+   "cond": "8/20 us pulse, pin 1 or 2 to pin 3",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     40.0
+    ],
+    [
+     3.0,
+     70.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 1 or 2 to pin 3, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     11.27
+    ],
+    [
+     0.4988,
+     10.4
+    ],
+    [
+     0.9974,
+     9.732
+    ],
+    [
+     1.503,
+     9.239
+    ],
+    [
+     2.001,
+     8.85
+    ],
+    [
+     2.5,
+     8.525
+    ],
+    [
+     2.999,
+     8.263
+    ],
+    [
+     3.497,
+     8.032
+    ],
+    [
+     4.003,
+     7.822
+    ],
+    [
+     5.0,
+     7.475
+    ],
+    [
+     6.004,
+     7.192
+    ],
+    [
+     7.999,
+     6.75
+    ],
+    [
+     10.0,
+     6.404
+    ],
+    [
+     12.0,
+     6.121
+    ],
+    [
+     14.0,
+     5.89
+    ],
+    [
+     16.0,
+     5.69
+    ],
+    [
+     18.01,
+     5.522
+    ],
+    [
+     20.0,
+     5.365
+    ],
+    [
+     22.0,
+     5.228
+    ],
+    [
+     24.0,
+     5.123
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "The table gives the differential resistance at 1 mA only (rdif_1mA_ohm); the slope of vclamp_vs_ipp gives the resistance under a pulse."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Package outline figure: body maxima of the printed ranges; the reflow footprint was not taken over."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vbr_V",
+    "vrwm_V"
+   ],
+   "says": "p. 2: the pinning table calls pins 1 and 2 cathodes and pin 3 the common cathode, while the symbol draws two diodes back to back between each of pins 1 and 2 and pin 3, and Fig 6 is for a bidirectional diode.",
+   "used": "the topology follows the symbol and Fig 6: each line is bidirectional against pin 3."
+  }
+ ],
+ "notes": []
+}

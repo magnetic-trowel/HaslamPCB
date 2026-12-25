@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "MBR120ESFT1G: 20 V 1 A low-leakage Schottky rectifier in SOD-123FL; VF 0.53 V max (IF 1.0 A), IR 10 uA max at 25 C, CJ 126 pF, maker SPICE model evaluated.",
+ "summary": "MBR120ESFT1G: 20 V 1 A low-leakage Schottky rectifier in SOD-123FL; VF 0.53 V max (IF 1.0 A), IR 10 uA max at 25 C, CJ 126 pF.",
  "family": "onsemi MBR120ESFT1G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "MBR120ESFT1/D, January 2024, Rev. 5",
    "retrieved": "2026-12-22",
    "sha256": "f48575ebd2a76d41561926d1a2e0fd5cbc66ae227335c9937f1b0fdb41ea3a91"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/mbr120esft1.lib",
-   "revision": "onsemi PSpice library, .model Dmbr120esft1, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "ea51732574190b73257a8f1cc6551f6700e1b3525cdf32e20506134572ca554d"
   }
  ],
  "package": {
@@ -195,41 +187,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.101-1 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 1.54021e-07,
-   "cond": ".model Dmbr120esft1: IS (EG 0.758558, XTI 2.2487, BV 20, IBV 0.00025)",
-   "src": "model",
-   "loc": ".model Dmbr120esft1",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 1.17838,
-   "cond": ".model Dmbr120esft1: N",
-   "src": "model",
-   "loc": ".model Dmbr120esft1",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 0.0142599,
-   "cond": ".model Dmbr120esft1: RS",
-   "src": "model",
-   "loc": ".model Dmbr120esft1",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 377.02,
-   "cond": ".model Dmbr120esft1: CJO (VJ 0.285998, M 0.393194)",
-   "src": "model",
-   "loc": ".model Dmbr120esft1",
-   "method": "model"
-  },
-  "model_tt_ns": {
-   "typ": 1.0,
-   "cond": ".model Dmbr120esft1: TT",
-   "src": "model",
-   "loc": ".model Dmbr120esft1",
-   "method": "model"
   }
  },
  "curves": {
@@ -836,247 +793,13 @@
    "src": "ds",
    "loc": "p. 4 Figure 7",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.1011,
-     0.4124
-    ],
-    [
-     0.1267,
-     0.4196
-    ],
-    [
-     0.1484,
-     0.4247
-    ],
-    [
-     0.1736,
-     0.4298
-    ],
-    [
-     0.2029,
-     0.435
-    ],
-    [
-     0.2766,
-     0.4454
-    ],
-    [
-     0.378,
-     0.4563
-    ],
-    [
-     0.4777,
-     0.4648
-    ],
-    [
-     0.5623,
-     0.4709
-    ],
-    [
-     0.6612,
-     0.4773
-    ],
-    [
-     0.9109,
-     0.4905
-    ],
-    [
-     1.247,
-     0.5048
-    ],
-    [
-     1.57,
-     0.5164
-    ],
-    [
-     2.162,
-     0.5345
-    ],
-    [
-     3.141,
-     0.5598
-    ],
-    [
-     4.639,
-     0.593
-    ],
-    [
-     6.899,
-     0.6372
-    ],
-    [
-     9.749,
-     0.6883
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr120esft1"
-  },
-  "vf_vs_if_model_100C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.1011,
-     0.3088
-    ],
-    [
-     0.1283,
-     0.3182
-    ],
-    [
-     0.1523,
-     0.325
-    ],
-    [
-     0.1806,
-     0.3319
-    ],
-    [
-     0.2139,
-     0.3388
-    ],
-    [
-     0.2531,
-     0.3457
-    ],
-    [
-     0.2995,
-     0.3527
-    ],
-    [
-     0.3542,
-     0.3599
-    ],
-    [
-     0.4191,
-     0.3672
-    ],
-    [
-     0.5274,
-     0.3774
-    ],
-    [
-     0.6207,
-     0.3849
-    ],
-    [
-     0.8501,
-     0.4001
-    ],
-    [
-     0.9914,
-     0.408
-    ],
-    [
-     1.347,
-     0.4246
-    ],
-    [
-     1.776,
-     0.4412
-    ],
-    [
-     2.687,
-     0.4699
-    ],
-    [
-     4.854,
-     0.5232
-    ],
-    [
-     7.442,
-     0.5763
-    ],
-    [
-     8.758,
-     0.6013
-    ],
-    [
-     9.749,
-     0.6194
-    ]
-   ],
-   "cond": "TJ 100 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr120esft1"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.0662,
-     347.4
-    ],
-    [
-     0.5852,
-     243.3
-    ],
-    [
-     0.9056,
-     215.1
-    ],
-    [
-     1.563,
-     181.0
-    ],
-    [
-     2.107,
-     163.5
-    ],
-    [
-     2.763,
-     148.7
-    ],
-    [
-     3.786,
-     132.7
-    ],
-    [
-     5.066,
-     119.2
-    ],
-    [
-     7.026,
-     105.4
-    ],
-    [
-     10.22,
-     91.41
-    ],
-    [
-     12.97,
-     83.42
-    ],
-    [
-     15.72,
-     77.46
-    ],
-    [
-     19.97,
-     70.61
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr120esft1"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/mbr120esft1.lib",
-   "note": ".model Dmbr120esft1; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1088,16 +811,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 495 mV, curve 492 mV; largest gap from 2 % to 200 % of that current -4 mV at 0.1011 A. VF at 100 C, 1 A: model 408 mV, curve 406 mV; largest gap from 2 % to 200 % of that current +3 mV at 0.5274 A. CJ up to +10% off the curve (at 0.0662 V); junction charge 2.18 nC against 2.14 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
- "notes": [
-  "The model leaks 0.13 uA at 19.97 V, 25 C against 0.4082 uA on the curve: take leakage from ir_vs_vr, not from the model."
  ]
 }

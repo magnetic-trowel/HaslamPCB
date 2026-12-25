@@ -19,7 +19,7 @@ A new or changed board record, and a new full record of a controller, MOSFET or 
 1. Every number comes from a document that was opened: datasheet, maker's characteristic data or maker's model. Never from memory, a distributor's table or a similar part.
 2. A fact that is not published goes into `gaps` with the reason. A gap is a valid result; a guess is not.
 3. `min`, `typ` and `max` stay as printed. `cond` states the test conditions, `loc` the page and table or figure.
-4. The maker's SPICE model is used wherever it can be read. Values from it have `method` `model` and a `model_` name; where sheet and model disagree the sheet value stays under the plain name and an [ambiguity](../data/parts-library.md#ambiguities) gives both (written by `library.write`).
+4. The maker's SPICE model is used wherever it can be read. Values from it have `method` `model` and a `model_` name; where sheet and model disagree the sheet value stays under the plain name and an [ambiguity](../data/parts-library.md#ambiguities) gives both (written by `library.write`). Exception: a file whose header calls it licensed software ("UNPUBLISHED LICENSED SOFTWARE", "Commercial Use or Resale Restricted") gives no values, only a link. Run `python tools/parts/modelterms.py CACHE` after fetching models; it lists such files by hash.
 5. Model files, datasheets and page images are never committed: only values, curves, links and the SHA-256 of the file.
 6. A P-channel or PNP part stores magnitudes; `polarity` carries the sign.
 7. Values computed from a curve (Qoss from Coss) have `method` `computed` and say how in `loc`.
@@ -71,6 +71,7 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
 | `partgen_nexfet.py` | TI NexFET MOSFETs from data-sheet tables, vector figures and models |
+| `modelterms.py` | finds model files with a proprietary licence notice and lists their hashes; `--records` takes their values out |
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
 | `partgen_ihlp.py` | Vishay IHLP inductors |

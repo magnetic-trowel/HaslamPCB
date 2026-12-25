@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTVS12VP1UP,115",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PTVS12VP1UP,115: 12 V 600 W unidirectional TVS diode in SOD128; stand-off 12 V, clamps at 19.9 V max at 30.2 A (10/1000 us pulse).",
+ "family": "Nexperia PTVSxP1UP, 600 W unidirectional transient voltage suppressor",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43f48b9bd8c4fa64a83db439e06ea302.pdf?productCode=C461181",
+   "revision": "PTVSxP1UP series, Rev. 2, 6 January 2011",
+   "retrieved": "2026-12-24",
+   "sha256": "e968b01fb867280222e31641e740931ea52c45507652b7445f20e741f9700863"
+  }
+ ],
+ "package": {
+  "name": "SOD128 (Nexperia)",
+  "body_mm": [
+   3.8,
+   2.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    0,
+    1.4,
+    2.1
+   ],
+   [
+    2,
+    2.2,
+    0,
+    1.4,
+    2.1
+   ]
+  ],
+  "loc": "p. 8 reflow footprint: solder lands 1.4 x 2.1 mm, centres 4.4 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "typ": 14.0,
+   "max": 14.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 2.5,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 30.2,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 100.0,
+   "cond": "8.3 ms half sine",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "FR4, single-sided copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jsp_K_W": {
+   "max": 12.0,
+   "cond": "to the solder point",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 19.9,
+   "cond": "10/1000 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 30.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     14.0
+    ],
+    [
+     30.2,
+     19.9
+    ]
+   ],
+   "cond": "10/1000 us pulse, maximum; the first point is the typical breakdown voltage",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.014,
+     1071.0
+    ],
+    [
+     1.519,
+     978.5
+    ],
+    [
+     2.025,
+     910.7
+    ],
+    [
+     2.53,
+     857.3
+    ],
+    [
+     3.034,
+     816.2
+    ],
+    [
+     3.535,
+     780.1
+    ],
+    [
+     4.037,
+     751.1
+    ],
+    [
+     4.544,
+     726.0
+    ],
+    [
+     5.043,
+     701.8
+    ],
+    [
+     5.55,
+     683.4
+    ],
+    [
+     6.047,
+     665.6
+    ],
+    [
+     6.562,
+     648.3
+    ],
+    [
+     7.062,
+     633.8
+    ],
+    [
+     7.554,
+     621.9
+    ],
+    [
+     8.063,
+     607.9
+    ],
+    [
+     8.573,
+     596.6
+    ],
+    [
+     9.076,
+     585.4
+    ],
+    [
+     9.572,
+     576.7
+    ],
+    [
+     10.07,
+     568.0
+    ],
+    [
+     10.58,
+     559.5
+    ],
+    [
+     11.09,
+     551.1
+    ],
+    [
+     12.08,
+     534.7
+    ]
+   ],
+   "cond": "1 MHz, 25 C, Figure 4, drawn from 1 V up",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors between the printed ends of the logarithmic axes, about 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "No table value; Figure 4 (cj_vs_vr) starts at 1 V."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

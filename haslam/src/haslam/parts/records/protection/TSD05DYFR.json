@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSD05DYFR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TSD05DYFR: one-line 5.5 V 60 A unidirectional surge protector in SOD-323; stand-off 5.5 V, clamps at 9 V typical at 60 A (8/20 us pulse), 19 pF.",
+ "family": "TI TSD, unidirectional TVS diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tsd05.pdf",
+   "revision": "SLVSH43C, July 2023, revised May 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "fd3777115948d94b3edbd8d24b7381a1c28aeaf2f481b34b4983235d0893ed50"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (DYF0002A)",
+  "body_mm": [
+   1.7,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0,
+    0.9,
+    0.5
+   ],
+   [
+    2,
+    1.3,
+    0,
+    0.9,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DYF0002A: pads 0.9 x 0.5 mm, centres 2.6 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "leakage below 50 nA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.05,
+   "cond": "5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 19.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 7.5,
+   "cond": "16 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 60.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 529.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 672.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vclamp_24A_V": {
+   "typ": 8.0,
+   "cond": "24 A, 8/20 us pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 9.0,
+   "cond": "8/20 us pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "max": 15.0
+  },
+  "vclamp_at_A": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     24.0,
+     8.0
+    ],
+    [
+     60.0,
+     9.0
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to GND, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     0.7
+    ],
+    [
+     60.0,
+     5.5
+    ]
+   ],
+   "cond": "8/20 us pulse, GND to I/O, typical, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     19.23
+    ],
+    [
+     2,
+     19.17
+    ],
+    [
+     4,
+     19.11
+    ],
+    [
+     5.5,
+     19.04
+    ]
+   ],
+   "cond": "I/O to GND, typical, Figure 5-9",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10 figure",
+   "uncertainty": "vertices of the vector drawing, placed between the printed ends of the axes, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-55 to 150 C)."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

@@ -6273,7 +6273,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - tool-call audit: [llm/datasheet-extraction#extraction-pipeline-for-our-system](topics/llm/datasheet-extraction.md#extraction-pipeline-for-our-system)
 - tool-selection evals: [kicad/mcp-server-testing-practices#practices-by-server](topics/kicad/mcp-server-testing-practices.md#practices-by-server)
 - tooling reliability: [ideas/inventory-llm-data-ux](ideas/inventory-llm-data-ux.md)
-- tools/parts: [workflow/adding-parts#steps](topics/workflow/adding-parts.md#steps)
+- tools/parts: [workflow/adding-parts#rules](topics/workflow/adding-parts.md#rules)
 - top 10: [ideas/original/README#top-10-to-try-first-impact-vs-effort](ideas/original/README.md#top-10-to-try-first-impact-vs-effort)
 - topic areas: [INDEX#topic-areas](INDEX.md#topic-areas)
 - TOPO: [physics/physics-critics-catalog#b-signal-integrity](topics/physics/physics-critics-catalog.md#b-signal-integrity)

@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "MBRA140T3G: 40 V 1 A Schottky rectifier in SMA; VF 0.55 V max (IF 1.0 A), IR 500 uA max at 25 C, CJ 60.4 pF, maker SPICE model evaluated.",
+ "summary": "MBRA140T3G: 40 V 1 A Schottky rectifier in SMA; VF 0.55 V max (IF 1.0 A), IR 500 uA max at 25 C, CJ 60.4 pF.",
  "family": "onsemi MBRA140T3G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "MBRA140T3/D, February 2020, Rev. 12",
    "retrieved": "2026-12-22",
    "sha256": "350a4e46288dd1ccd2d7a60da59db39c4fbecdcace4a136e9bb70532c3cde0ba"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/mbra140t3.lib",
-   "revision": "onsemi PSpice library, .model Dmbra140t3, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "5b120a09207d7d8e04a34d9462b8f305eb29d15d76e92bc06f9656534d514c8d"
   }
  ],
  "package": {
@@ -183,34 +175,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 0.101-1 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 4.21144e-07,
-   "cond": ".model Dmbra140t3: IS (EG 0.596398, XTI 2.44859, BV 40, IBV 0.0005)",
-   "src": "model",
-   "loc": ".model Dmbra140t3",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 0.973949,
-   "cond": ".model Dmbra140t3: N",
-   "src": "model",
-   "loc": ".model Dmbra140t3",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 0.098312,
-   "cond": ".model Dmbra140t3: RS",
-   "src": "model",
-   "loc": ".model Dmbra140t3",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 144.86,
-   "cond": ".model Dmbra140t3: CJO (VJ 1.09761, M 0.536808)",
-   "src": "model",
-   "loc": ".model Dmbra140t3",
-   "method": "model"
   }
  },
  "curves": {
@@ -765,211 +729,13 @@
    "src": "ds",
    "loc": "p. 4 Figure 8",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.1015,
-     0.3245
-    ],
-    [
-     0.1292,
-     0.3332
-    ],
-    [
-     0.1584,
-     0.3412
-    ],
-    [
-     0.194,
-     0.3498
-    ],
-    [
-     0.2905,
-     0.3694
-    ],
-    [
-     0.4326,
-     0.3933
-    ],
-    [
-     0.56,
-     0.4123
-    ],
-    [
-     0.8541,
-     0.4518
-    ],
-    [
-     1.655,
-     0.5471
-    ],
-    [
-     2.497,
-     0.6401
-    ],
-    [
-     2.877,
-     0.681
-    ],
-    [
-     4.04,
-     0.8039
-    ],
-    [
-     5.935,
-     0.9998
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbra140t3"
-  },
-  "vf_vs_if_model_125C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.1015,
-     0.2057
-    ],
-    [
-     0.1285,
-     0.2162
-    ],
-    [
-     0.1519,
-     0.2241
-    ],
-    [
-     0.1794,
-     0.2324
-    ],
-    [
-     0.2117,
-     0.2411
-    ],
-    [
-     0.2496,
-     0.2503
-    ],
-    [
-     0.2941,
-     0.2601
-    ],
-    [
-     0.3462,
-     0.2707
-    ],
-    [
-     0.4531,
-     0.2902
-    ],
-    [
-     0.7085,
-     0.3302
-    ],
-    [
-     0.9101,
-     0.3584
-    ],
-    [
-     1.153,
-     0.3902
-    ],
-    [
-     1.956,
-     0.4868
-    ],
-    [
-     2.227,
-     0.5178
-    ],
-    [
-     3.139,
-     0.6189
-    ],
-    [
-     5.131,
-     0.8312
-    ],
-    [
-     5.935,
-     0.9151
-    ]
-   ],
-   "cond": "TJ 125 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbra140t3"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.1793,
-     133.6
-    ],
-    [
-     1.051,
-     101.0
-    ],
-    [
-     2.238,
-     79.77
-    ],
-    [
-     3.446,
-     67.57
-    ],
-    [
-     4.816,
-     58.66
-    ],
-    [
-     5.606,
-     54.84
-    ],
-    [
-     8.461,
-     45.33
-    ],
-    [
-     10.9,
-     40.12
-    ],
-    [
-     15.81,
-     33.37
-    ],
-    [
-     23.83,
-     27.1
-    ],
-    [
-     28.12,
-     24.88
-    ],
-    [
-     39.81,
-     20.77
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbra140t3"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/mbra140t3.lib",
-   "note": ".model Dmbra140t3; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -981,16 +747,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 470 mV, curve 449 mV; largest gap from 2 % to 200 % of that current +46 mV at 1.655 A. VF at 125 C, 1 A: model 370 mV, curve 376 mV; largest gap from 2 % to 200 % of that current -47 mV at 1.956 A. CJ up to +12% off the curve (at 0.1793 V); junction charge 1.49 nC against 1.49 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
- "notes": [
-  "The model leaks 0.35 uA at 39.93 V, 25 C against 42.21 uA on the curve: take leakage from ir_vs_vr, not from the model."
  ]
 }

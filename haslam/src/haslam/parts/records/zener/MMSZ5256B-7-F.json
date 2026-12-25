@@ -68,6 +68,14 @@
    "src": "ds",
    "loc": "p. 2 electrical characteristics"
   },
+  "tempco_mV_K": {
+   "typ": 32.4,
+   "cond": "at the test current, typical; 0.108 %/C read at this nominal voltage, times the voltage",
+   "src": "ds",
+   "loc": "p. 3 Figure 6",
+   "method": "digitized",
+   "uncertainty": "0.002 %/C, 0.6 mV/K"
+  },
   "vf_V": {
    "max": 0.9,
    "cond": "10 mA, 25 C",
@@ -79,6 +87,14 @@
    "cond": "test current of vf_V",
    "src": "ds",
    "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.8,
+   "cond": "VR 1 V, 1 MHz, 25 C, typical, read at this nominal voltage",
+   "src": "ds",
+   "method": "digitized",
+   "loc": "p. 3 Figure 4",
+   "uncertainty": "3 %: logarithmic axes, the grid is drawn to 1 % of the axis"
   },
   "pd_W": {
    "max": 0.5,
@@ -98,6 +114,41 @@
    "cond": "operating and storage",
    "src": "ds",
    "loc": "p. 2 ratings"
+  },
+  "cj_at_V": {
+   "typ": 1.0,
+   "cond": "bias of cj_pF",
+   "src": "ds",
+   "loc": "p. 3 Figure 4"
+  },
+  "zz_1mA_ohm": {
+   "typ": 37.2,
+   "cond": "1 mA, typical, read at this nominal voltage",
+   "src": "ds",
+   "loc": "p. 3 Figure 5",
+   "method": "digitized",
+   "uncertainty": "5 %: logarithmic axes, the grid is drawn to 1 % of the axis"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     15.8
+    ],
+    [
+     2.0,
+     13.8
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical, read at this nominal voltage",
+   "src": "ds",
+   "method": "digitized",
+   "loc": "p. 3 Figure 4",
+   "uncertainty": "3 %: logarithmic axes, the grid is drawn to 1 % of the axis"
   }
  },
  "package": {
@@ -132,28 +183,16 @@
  },
  "gaps": [
   {
-   "key": "tempco_mV_K",
-   "reason": "no value for this voltage in the sheet"
-  },
-  {
-   "key": "cj_pF",
-   "reason": "the capacitance figure does not reach or cannot be read at this voltage"
-  },
-  {
    "key": "zz_vs_iz",
-   "reason": "the sheet gives maxima at two currents only for this part; its impedance figure does not reach or cannot be read at this voltage"
+   "reason": "the sheet gives maxima at two currents and draws the typical impedance at 1 mA only (Figure 5, zz_1mA_ohm)"
   },
   {
    "key": "vz_vs_iz",
-   "reason": "needs the typical impedance over current"
-  },
-  {
-   "key": "cj_vs_vr",
-   "reason": "the capacitance figure does not reach or cannot be read at this voltage"
+   "reason": "Figures 2 and 3 draw the breakdown of 12 voltages; this one is not among them"
   },
   {
    "key": "spice_model",
-   "reason": "none was looked for: the maker closes its document folder to scripts"
+   "reason": "the maker's SPICE page, which lists files such as BZT52C5V1.spice.txt and MMSZ5231B.spice.txt, and its product pages refuse automated requests (403)"
   },
   {
    "key": "stock",

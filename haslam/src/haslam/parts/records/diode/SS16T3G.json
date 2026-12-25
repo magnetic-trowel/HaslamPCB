@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "SS16T3G: 60 V 1 A Schottky rectifier in SMA; VF 0.72 V max (IF 1.0 A), IR 200 uA max at 25 C, CJ 80.9 pF, maker SPICE model evaluated.",
+ "summary": "SS16T3G: 60 V 1 A Schottky rectifier in SMA; VF 0.72 V max (IF 1.0 A), IR 200 uA max at 25 C, CJ 80.9 pF.",
  "family": "onsemi SS16T3G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "SS16/D, August 2023, Rev. 10",
    "retrieved": "2026-12-22",
    "sha256": "6e5efb1091baff2f9e208a9d66ab398bb6a98039893df6ad3091f24f80f31d90"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/ss16.lib",
-   "revision": "onsemi PSpice library, .model Dss16, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "ff38b3f2e16c89381bfd702b4f6f71ccb92af423d60ec119a5df2de404518e96"
   }
  ],
  "package": {
@@ -165,34 +157,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 0.000119367,
-   "cond": ".model Dss16: IS (EG 0.64331, XTI 0.5, BV 60, IBV 2e-08)",
-   "src": "model",
-   "loc": ".model Dss16",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 1.73244,
-   "cond": ".model Dss16: N",
-   "src": "model",
-   "loc": ".model Dss16",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 0.0658135,
-   "cond": ".model Dss16: RS",
-   "src": "model",
-   "loc": ".model Dss16",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 205.074,
-   "cond": ".model Dss16: CJO (VJ 0.4, M 0.421584)",
-   "src": "model",
-   "loc": ".model Dss16",
-   "method": "model"
   }
  },
  "curves": {
@@ -906,323 +870,13 @@
    "src": "ds",
    "loc": "p. 3 Figure 4",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.01004,
-     0.2028
-    ],
-    [
-     0.01242,
-     0.2123
-    ],
-    [
-     0.01516,
-     0.2213
-    ],
-    [
-     0.02016,
-     0.2342
-    ],
-    [
-     0.02552,
-     0.245
-    ],
-    [
-     0.03474,
-     0.2593
-    ],
-    [
-     0.05017,
-     0.2767
-    ],
-    [
-     0.0629,
-     0.2875
-    ],
-    [
-     0.08286,
-     0.3011
-    ],
-    [
-     0.09287,
-     0.3068
-    ],
-    [
-     0.1775,
-     0.3412
-    ],
-    [
-     0.2768,
-     0.3675
-    ],
-    [
-     0.3808,
-     0.3886
-    ],
-    [
-     0.5594,
-     0.4174
-    ],
-    [
-     0.7027,
-     0.437
-    ],
-    [
-     0.9535,
-     0.4671
-    ],
-    [
-     1.322,
-     0.5059
-    ],
-    [
-     1.991,
-     0.5681
-    ],
-    [
-     2.848,
-     0.6405
-    ],
-    [
-     4.62,
-     0.7786
-    ],
-    [
-     9.822,
-     1.155
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dss16"
-  },
-  "vf_vs_if_model_100C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.01004,
-     0.09822
-    ],
-    [
-     0.01092,
-     0.1022
-    ],
-    [
-     0.01411,
-     0.1146
-    ],
-    [
-     0.02155,
-     0.1361
-    ],
-    [
-     0.03103,
-     0.1555
-    ],
-    [
-     0.04023,
-     0.1698
-    ],
-    [
-     0.05124,
-     0.1834
-    ],
-    [
-     0.06823,
-     0.1999
-    ],
-    [
-     0.0881,
-     0.215
-    ],
-    [
-     0.1492,
-     0.2479
-    ],
-    [
-     0.2002,
-     0.2674
-    ],
-    [
-     0.2885,
-     0.2934
-    ],
-    [
-     0.3693,
-     0.3124
-    ],
-    [
-     0.5635,
-     0.3486
-    ],
-    [
-     0.6666,
-     0.3647
-    ],
-    [
-     0.833,
-     0.388
-    ],
-    [
-     1.117,
-     0.423
-    ],
-    [
-     1.395,
-     0.4537
-    ],
-    [
-     1.861,
-     0.5004
-    ],
-    [
-     2.47,
-     0.5562
-    ],
-    [
-     3.409,
-     0.636
-    ],
-    [
-     4.04,
-     0.687
-    ],
-    [
-     5.162,
-     0.7744
-    ],
-    [
-     6.837,
-     0.9003
-    ],
-    [
-     9.822,
-     1.117
-    ]
-   ],
-   "cond": "TJ 100 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dss16"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.4699,
-     147.8
-    ],
-    [
-     0.8275,
-     127.8
-    ],
-    [
-     1.324,
-     110.8
-    ],
-    [
-     1.822,
-     99.53
-    ],
-    [
-     2.346,
-     91.03
-    ],
-    [
-     3.451,
-     78.94
-    ],
-    [
-     4.141,
-     73.64
-    ],
-    [
-     4.693,
-     70.16
-    ],
-    [
-     6.019,
-     63.64
-    ],
-    [
-     7.151,
-     59.43
-    ],
-    [
-     7.868,
-     57.2
-    ],
-    [
-     9.249,
-     53.59
-    ],
-    [
-     10.27,
-     51.37
-    ],
-    [
-     10.8,
-     50.33
-    ],
-    [
-     12.56,
-     47.32
-    ],
-    [
-     14.72,
-     44.35
-    ],
-    [
-     15.68,
-     43.21
-    ],
-    [
-     18.41,
-     40.45
-    ],
-    [
-     21.01,
-     38.3
-    ],
-    [
-     26.78,
-     34.63
-    ],
-    [
-     31.11,
-     32.54
-    ],
-    [
-     35.84,
-     30.68
-    ],
-    [
-     41.11,
-     28.97
-    ],
-    [
-     53.34,
-     25.98
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dss16"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/ss16.lib",
-   "note": ".model Dss16; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1235,18 +889,7 @@
    "reason": "No distributor listing looked up."
   }
  ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 472 mV, curve 646 mV; largest gap from 2 % to 200 % of that current -220 mV at 1.991 A. VF at 100 C, 1 A: model 409 mV, curve 527 mV; largest gap from 2 % to 200 % of that current -122 mV at 1.395 A. CJ up to +36% off the curve (at 31.11 V); junction charge 2.27 nC against 1.94 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
  "notes": [
-  "The figure marks the bottom of the forward-current axis \"0\"; its grid puts it at 0.01 A, which is what the curves use.",
-  "The model misses the forward curve by -220 mV at 25 C: use vf_vs_if at that temperature, not the model.",
-  "The model misses the forward curve by -122 mV at 100 C: use vf_vs_if_100C at that temperature, not the model.",
-  "The model leaks 110 uA at 60 V, 25 C against 4.493 uA on the curve: take leakage from ir_vs_vr, not from the model."
+  "The figure marks the bottom of the forward-current axis \"0\"; its grid puts it at 0.01 A, which is what the curves use."
  ]
 }

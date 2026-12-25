@@ -213,26 +213,134 @@
    "method": "table",
    "src": "ds",
    "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     81.23
+    ],
+    [
+     0.0625,
+     78.61
+    ],
+    [
+     0.157,
+     75.89
+    ],
+    [
+     0.2702,
+     73.14
+    ],
+    [
+     0.3957,
+     70.43
+    ],
+    [
+     0.527,
+     67.82
+    ],
+    [
+     0.6577,
+     65.36
+    ],
+    [
+     0.7812,
+     63.1
+    ],
+    [
+     0.891,
+     61.07
+    ],
+    [
+     0.9934,
+     59.54
+    ],
+    [
+     1.151,
+     57.69
+    ],
+    [
+     1.351,
+     55.69
+    ],
+    [
+     1.579,
+     53.65
+    ],
+    [
+     1.822,
+     51.69
+    ],
+    [
+     2.065,
+     49.92
+    ],
+    [
+     2.296,
+     48.42
+    ],
+    [
+     2.5,
+     47.26
+    ],
+    [
+     2.721,
+     46.25
+    ],
+    [
+     3.004,
+     45.17
+    ],
+    [
+     3.332,
+     44.08
+    ],
+    [
+     3.685,
+     43.04
+    ],
+    [
+     4.047,
+     42.07
+    ],
+    [
+     4.398,
+     41.24
+    ],
+    [
+     4.722,
+     40.57
+    ],
+    [
+     4.999,
+     40.1
+    ]
+   ],
+   "cond": "line to common anode, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
   }
  },
- "models": [],
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/smf05ct1g.lib",
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
+  }
+ ],
  "gaps": [
   {
    "key": "rdyn_ohm",
    "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
   },
   {
-   "key": "cj_vs_vr",
-   "reason": "Figure 4 draws it, but its curves run through their labels; not taken over."
-  },
-  {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  },
-  {
-   "key": "spice_model",
-   "reason": "onsemi's model library path returned no file under this part's name."
   }
- ],
- "notes": []
+ ]
 }
