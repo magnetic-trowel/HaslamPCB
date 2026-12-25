@@ -37,7 +37,7 @@ whose new copper is then too close to the restored copper), then by distance, th
 from __future__ import annotations
 from haslam import settings as _settings
 
-from haslam.budget import now as clock_now
+from haslam.budget import now as clock_now, passed
 import argparse
 import json
 import math
@@ -1070,7 +1070,7 @@ class Taut:
         t0 = clock_now()
 
         def late():
-            if deadline is None or clock_now() < deadline:
+            if not passed(deadline):
                 return False
             self.stats["stopped"] = "time"
             return True

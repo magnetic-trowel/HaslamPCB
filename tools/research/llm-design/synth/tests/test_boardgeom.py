@@ -200,3 +200,46 @@ def test_outline_required_reaches_board_json(tmp_path):
     d.finalize()
     boardgeom.write(d, tmp_path, tmp_path / "out", lambda *a: None)
     assert json.loads((tmp_path / "out" / "board.json").read_text())["outline_required"] == "REQ-4: module size"
+
+
+def test_edge_anchored_hand_entry_agrees_with_the_design(tmp_path):
+    """F7 audit, finding 2: a hand board.json that puts a part where the design does, said as an edge, was refused
+    because the whole entries were compared."""
+    d = _design()
+    hand = {"fixed": {"U101": {"edge": "west", "along_mm": 35, "inset": 7.5, "note": "by hand"}}}
+    (tmp_path / "board.json").write_text(json.dumps(hand))
+    out = []
+    g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
+    assert not [m for c, s, m in out if s == "error"]
+    assert g["fixed"]["U101"]["edge"] == "west"
+    hand["fixed"]["U101"]["inset"] = 9                                      # somewhere else: still refused
+    (tmp_path / "board.json").write_text(json.dumps(hand))
+    boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
+    assert [m for c, s, m in out if s == "error"]
+
+
+@pytest.mark.kicad
+def test_fixed_connector_follows_a_new_outline(tmp_path):
+    from haslamsynth.kicadlib import FootprintLibs, footprint_dir
+    d = Design("edge")
+    d.net("GND", v=0, kind="ground")
+    d.domain("LV", ref="GND")
+    b = d.block("b")
+    usb = PartDef(mpn="USB", category="connector", footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+                  pins=[PinDef("A1", "GND")])
+    ic = PartDef(mpn="S", category="ic", footprint="Package_TO_SOT_SMD:SOT-23", pins=[PinDef("1", "G")])
+    j1, j2, u = b.add(usb, ref="J1"), b.add(usb, ref="J2"), b.add(ic, ref="U1")
+    d.nets["GND"].connect(j1["GND"], j2["GND"], u["G"])
+    d.board(width_mm=60, height_mm=30)
+    d.place.fixed("J1", 55.5, 15, rotation=90, source="on the east edge")
+    d.place.fixed("J2", 30, 15, rotation=90, source="inside")
+    d.place.fixed("U1", 2, 15, source="sensor")
+    d.finalize()
+    out = []
+    g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)),
+                        FootprintLibs(footprint_dir()))
+    f = boardgeom._resolved(dict(g, outline=[71, 36]))["fixed"]
+    assert (f["J1"]["x"], f["J1"]["y"]) == (66.5, 18)
+    assert (f["J2"]["x"], f["U1"]["x"]) == (30, 2)
+    said = [m for c, s, m in out if c == "board.fixed_edge"]
+    assert len(said) == 1 and "J2" in said[0] and "J1" not in said[0] and "U1" not in said[0]

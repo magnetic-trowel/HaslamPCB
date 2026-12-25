@@ -68,7 +68,7 @@ import re
 import time
 from pathlib import Path
 
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 
 from . import constraints as CN
 from .critical_modules import cell_return
@@ -459,7 +459,7 @@ def escape_round(input_path, output_path, wd, plan, info, opts, hl, final_rep, d
         hit, opads = implicated(rep)
         if not hit and not (level == "corridors" and opads):
             break
-        if deadline - clock_now() < 30:
+        if time_left(deadline) < 30:
             break
         nets = sorted({n for n, _s, _e in hit})
         if level == "corridors":
@@ -530,7 +530,7 @@ def escape_round(input_path, output_path, wd, plan, info, opts, hl, final_rep, d
     if not lifts:
         return None
     left_open = drc.summary(rep)["unconnected"] if rep else 0
-    if left_open and deadline - clock_now() > 60 and any(lf["level"] in ("crossing", "plane") for lf in lifts):
+    if left_open and time_left(deadline) > 60 and any(lf["level"] in ("crossing", "plane") for lf in lifts):
         # the last mile alone cannot undo what the locked cell copper blocked during Freerouting's repair
         # rounds (bq25306 and hdmi2rgb H): Freerouting repair rounds on the lifted board, the lifted cells'
         # copper but the core loop ripable, inside the escape round's own time
@@ -541,7 +541,7 @@ def escape_round(input_path, output_path, wd, plan, info, opts, hl, final_rep, d
             shutil.copy2(wd.parent / "kicad.dsn", rwd / "kicad.dsn")
         core = set(ko.get("core_uuids") or ())
         o2 = dict(opts, fixed_uuids=sorted(set(opts.get("fixed_uuids") or ()) - (cell_cu - core)))
-        log(f"hotloop: Freerouting repair after the lifts ({left_open} open, {deadline - clock_now():.0f} s)")
+        log(f"hotloop: Freerouting repair after the lifts ({left_open} open, {time_left(deadline):.0f} s)")
         rr = repair.loop(input_path, output_path, rwd, p2, info, o2, deadline=deadline, log=log)
         got = rr.pop("_report", None)
         if got is not None:
@@ -1310,7 +1310,7 @@ def clear(input_path, board_path, wd, opts=None, deadline=None, log=_log, info=N
     wd.mkdir(parents=True, exist_ok=True)
 
     def left():
-        return deadline - clock_now()
+        return time_left(deadline)
     try:
         info = info or pcbnew_io.export_dsn(input_path, wd / "kicad.dsn")
         if not (wd / "kicad.dsn").exists():

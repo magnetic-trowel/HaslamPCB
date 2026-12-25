@@ -38,7 +38,7 @@ from __future__ import annotations
 import os
 
 from haslam import budget
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import math
 import time
 from pathlib import Path
@@ -1157,7 +1157,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
     t0 = clock_now()
 
     def left():
-        return (deadline - clock_now()) if deadline else 1e9
+        return time_left(deadline) if deadline else 1e9
 
     def score(board):
         st = D.stage_board(board, input_path, wd / f"drc_{Path(board).stem}")
@@ -1204,7 +1204,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
         W.stage(tmp, wd, f"rt{k}_g")
         out = wd / f"rt{k}_routed.kicad_pcb"
         b = BR.route(tmp, out, seed=seed + k, time_s=max(30.0, 0.8 * left() - 20.0), workdir=wd / f"bridge_rt{k}",
-                     opts=dict(bridge_opts or {}, keep=True), log=log)
+                     opts=dict(bridge_opts or {}, keep=True), log=log, task_input=input_path)
         if not out.exists():
             hist.append(dict(round=k, ripped=len(rip), note=f"bridge: {b.get('status')}"))
             break

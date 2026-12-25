@@ -30,7 +30,7 @@ def test_kwargs_show_the_constructor_they_reach():
     lines = {ln.split("(")[0]: ln for ln in api.text().splitlines() if "(" in ln}
     assert "v=None" in lines["d.net"] and "i_max=None" in lines["d.net"] and "**kw" not in lines["d.net"]
     assert "v_across=None" in lines["blk.add"] and "i_through=None" in lines["blk.add"]
-    assert "width_mm=None" in lines["d.board"] and "fab='jlc-2layer-1oz'" in lines["d.board"]
+    assert "width_mm=None" in lines["d.board"] and "fab=''" in lines["d.board"]
     assert "grade" in lines["d.barrier"] and "creepage_mm" in lines["d.barrier"]
 
 

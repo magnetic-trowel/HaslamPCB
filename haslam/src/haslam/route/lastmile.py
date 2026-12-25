@@ -37,8 +37,7 @@ from __future__ import annotations
 
 from haslam import settings as _settings
 
-from haslam.budget import charge
-from haslam.budget import now as clock_now
+from haslam.budget import charge, left as time_left, now as clock_now, passed
 import numpy as np
 from shapely import STRtree
 from shapely.geometry import Polygon, box
@@ -404,7 +403,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     cap = max_joins if max_joins is not None else float("inf")
 
     def more():
-        return joins < cap and (deadline is None or clock_now() < deadline)
+        return joins < cap and not passed(deadline)
     soft = set(soft or ())
     b = load(board)
     sp = Space(b, info, plan=plan, sev=sev or {})
@@ -713,14 +712,14 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
         # attempts reuse it from the cache, escape._cache_get)
         esc = dict(packages=[], blocked=[], laid=0, wanted=0) if eo.get("escape_plan") is False else escape.run(sp, info, eo, log=log,
                          deadline=None if deadline is None else clock_now() + max(
-                             float(eo.get("escape_min_s", 45.0)), 0.7 * max(0.0, deadline - clock_now())))
+                             float(eo.get("escape_min_s", 45.0)), 0.7 * max(0.0, time_left(deadline))))
         rep["escape"] = esc
         rep["dog_bones"] = escape.dog_bones(sp, info, log=log)    # after the plan: it plans the bare board
     from . import constraints as CN
     if fp and CN.setting_env("escape_ground_vias", board, escape_opts):
         rep["ground_vias"] = ground_vias(sp, b, plan, fp, log=log)
     for net in sorted(fp):
-        if deadline is not None and clock_now() > deadline:
+        if passed(deadline):
             break
         if not any(it.net == net and it.kind == "pad" for it in sp.pads):
             continue
@@ -731,7 +730,7 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
         if not planes:
             continue
         for p in ps:
-            if deadline is not None and clock_now() > deadline:
+            if passed(deadline):
                 break
             if any(n.kind == "fill" for n in p) or not any(n.kind == "pad" for n in p):
                 continue
