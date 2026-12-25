@@ -125,7 +125,7 @@ Measured costs per board (build, factor, solve, window, Green block, rank-8 upda
 
 - **Tolerances and backends.** Identities hold to 10⁻¹² within one factorization; against an independent solver real boards give 2×10⁻¹¹–10⁻⁹ (conditioning), so tests state c·ε·κ. SuperLU takes 7–9 s at 0.7–0.8M nodes and refreshes a window in 7.6 s at 810k: hence a compiled factorization from M1.
 - **Untested here:** P1 on graded quadtrees (only a uniform-grid test); selected inversion, including for multi-node pieces, which relies on supernodes aligned with tiles [I]; pivot-free complex LDLᵀ; stream-function duals on real copper with holes (one unknown constant per hole).
-- **Suite run** (110/112 boards logged, grids coarsened to ≤ 300k nodes): passports median 6 s, p90 79 s, max 397 s; peak memory median 0.5 GB, max 3.4 GB. Scorecard targets hold at that resolution; finer grids need the compiled factorization ([suite-physics-results](../physics/suite-physics-results.md)).
+- **Suite run** (112 boards, grids coarsened to ≤ 300k nodes): passports median 5.2 s, p90 21.8 s, max 147 s; peak memory median 0.56 GB, max 3.3 GB. Scorecard targets hold at that resolution; finer grids need the compiled factorization ([suite-physics-results](../physics/suite-physics-results.md)).
 - **scikit-sparse 0.5** timed refactorization inconsistently; its up/downdate needs sorted row indices. Pin and test it.
 
 ## Sources

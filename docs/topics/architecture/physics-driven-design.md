@@ -11,6 +11,8 @@ Status at HEAD (2026-12-25), against §8: M1 T2 solver built (`haslam.em.mesh`, 
 
 **Verdict: feasible** [I]: every component is established physics with a known method at a cost fitting its tier (§7). Open risks: router integration, excitations for unmodelled parts, no measured ground truth.
 
+Provenance (checked 2026-12-25): no stored raw run was found for the [C] costs and check values. Recomputed and right: the quasi-static and free-space frequency limits, and the constants that the code holds.
+
 ## 1. The problem, formally
 
 Givens: netlist N (parts with behavioural models: vendor, stand-in or envelope); operating envelope E (inputs, loads, corners); fixed mechanics (outline, connectors, holes); stackup S (layers, dielectric heights h, copper weights).

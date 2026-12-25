@@ -9,6 +9,8 @@ Model: for the net(s) routed before the next refresh, each unrouted connection i
 
 Verdict on routing: better two-band score, worse wideband (2899 vs 806), cable common mode near 72–77 MHz -> [field-solver-routing-and-intent](../../research/physics/field-solver-routing-and-intent.md).
 
+Provenance (checked 2026-12-25): no stored raw run was found for the tables of §3 or the times of §4; `em_r4b_check.py` reruns the first table, the boost table needs a router run with `--verify`.
+
 ## 1. Why the old prices missed
 
 A hop replaces a field-free short through which pattern currents already crossed, returning in the planes. T1 priced the whole coupling as if the return were new: right for the board *with* the hop (R4: 1.01–1.07), wrong for the change the per-pair gate measures and the harm responds to. T1's image subtraction counted the short's old return twice: why R4 failed below 0.3 MHz.
