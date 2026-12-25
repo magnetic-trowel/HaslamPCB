@@ -68,18 +68,19 @@ def maxima(record):
 def highest(record,tj):
     """(maximum resistance at tj, mohm, assumed) from the printed maxima; (None, []) where the record has none.
 
-    A maximum over a temperature range holds as it stands up to the top of the range; at 25 C and below, that of 25 C is the closer one.
-    A maximum at one temperature is scaled by the typical curve's ratio to its value there, between two of them by the curve's course.
+    A maximum over a temperature range holds as it stands up to the top of the range. At 25 C and below, that of 25 C holds as it stands
+    (the resistance rises with temperature), so the result steps up just above 25 C (`step`). Above its temperature a maximum at one
+    temperature is scaled by the typical curve's ratio to its value there, between two of them by the curve's course.
     Beyond the last one the curve goes on from it, or without a curve the straight line from 25 C."""
     at = maxima(record)
     if not at:
         return None,[]
     (t0,wide,low),(t1,over,top) = at[0],at[-1]
-    if tj<=t0 and wide:
+    if tj<=t0:
         return low,[]
-    if tj<=t0 or len(at)==1 and not wide:
+    if len(at)==1 and not wide:
         k,why = shape(record,tj,t0)
-        return (low*k,why) if k is not None else (low,[] if tj==t0 else ['no temperature dependence in the record'])
+        return (low*k,why) if k is not None else (low,['no temperature dependence in the record'])
     if over and tj<=t1:
         return top,[]
     k,why = shape(record,tj,t1)
@@ -94,6 +95,14 @@ def highest(record,tj):
         cool = low if len(at)>1 else typ(record,'rds_on_mohm')              # at 25 C
         k,why = 1+(1-cool/top)*(tj-t1)/(t1-25),['the maximum rises linearly beyond rds_on_hot_mohm']
     return top*k,why
+
+
+def step(record):
+    """Text on the step of the maximum just above 25 C, where a maximum over a range takes over from that of 25 C; None without one."""
+    at = maxima(record)
+    if len(at)<2 or at[0][1] or not at[1][1] or at[0][2]==at[1][2]:
+        return None
+    return f'steps up just above {at[0][0]:g} C: the printed maximum is {at[0][2]:g} mOhm at {at[0][0]:g} C and {at[1][2]:g} mOhm over the range to {at[1][0]:g} C'
 
 
 def rds_on(record,vin=None,tj=25.,worst=False):
@@ -206,7 +215,8 @@ def main(argv=None):
         if worst and not maxima(r):
             name = 'maximum unknown, typical resistance'
         print(f"{name}: {o['ohm']*1e3:.1f} mOhm, {o['drop_V']*1e3:.0f} mV, {o['loss_W']*1e3:.0f} mW, TJ {o['tj_C']:.0f} C{refuse.hot(r,o['tj_C'])}",
-              *([f"{abs(o['limit_margin_A']):.2f} A {'below' if o['limit_margin_A']>=0 else 'ABOVE'} the lowest current limit ({r['params']['current_limit_A']['cond']})"] if o['limit_margin_A'] is not None else []),*(f'assumed: {x}' for x in o['assumed']),sep='; ')
+              *([f"{abs(o['limit_margin_A']):.2f} A {'below' if o['limit_margin_A']>=0 else 'ABOVE'} the lowest current limit ({r['params']['current_limit_A']['cond']})"] if o['limit_margin_A'] is not None else []),
+              *([step(r)] if worst and step(r) else []),*(f'assumed: {x}' for x in o['assumed']),sep='; ')
     if a.cout and typ(r,'rise_time_us'):
         i = inrush(r,a.cout,a.vin)
         print(f"inrush {i['inrush_A']:.2f} A into {a.cout:g} uF over {i['rise_us']:.0f} us",*i['assumed'],sep='; ')
