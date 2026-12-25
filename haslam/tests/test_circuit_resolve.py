@@ -79,6 +79,44 @@ def test_a_linear_regulators_input_is_above_its_output_and_on_its_side_of_ground
     assert h['P_W'] == round((18.0 - 12.0) * 0.8, 3)
 
 
+@pytest.mark.parametrize('value, vout, sign, record', [
+    ('L7812CV', '+12V', 1, 'L7812CV'), ('LM7912', '-12V', -1, None)])
+def test_a_regulators_input_never_collapses_onto_its_output(value, vout, sign, record):
+    """The output is the board's highest stated rail: that rail bounds nothing above it, so the upper end is the part's
+    input range where the library has the part, else the low-voltage range."""
+    from haslam.circuit.resolve import VOLTS_SELV
+    from haslam.parts import library
+    hi = library.load(library.ROOT / 'regulator' / f'{record}.json')['params']['vin_V']['max'] if record else VOLTS_SELV
+    b = build(_regulator_board(value, vout), facts=False)
+    d = b['nets']['Net-(D1-A)']
+    assert d['volts_assumed']['interval'] == [12.0, hi] and (record or 'low-voltage range') in d['volts_assumed']['basis']
+    assert sign * d['volts'] == pytest.approx((12.0 * hi) ** 0.5, abs=1e-3)
+
+
+@pytest.mark.parametrize('value, vin, vout, anode, cathode', [
+    ('LM7805', '+12V', '+5V', '+12V', '+5V'), ('LM7905', '-12V', '-5V', '-5V', '-12V'),
+    ('LM7805', 'Net-(D1-A)', '+5V', 'Net-(D1-A)', '+5V'), ('LM7905', 'Net-(D1-A)', '-5V', '-5V', 'Net-(D1-A)')])
+def test_a_diode_from_a_regulators_input_to_its_output_changes_no_source(value, vin, vout, anode, cathode):
+    """A diode that conducts input to output (a bypass) is left out as the protection diode is: the output keeps the
+    regulator as its source, a rail behind the output keeps the output, and the input is fed from neither."""
+    from circuit_fixtures import C, fp
+    d = fp('D7', '1N4002', 'Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal', [('1', cathode, 'K', 'passive'), ('2', anode, 'A', 'passive')])
+    behind = [fp('F1', '1A', 'Fuse:Fuse_1206_3216Metric', [('1', vout, '', 'passive'), ('2', 'VLOAD', '', 'passive')]),
+              C('C8', '100nF', 'VLOAD', 'GND'), C('C9', '10uF', 'VLOAD', 'GND')]
+
+    def nets(extra):
+        parts = list(_regulator_board(value, vout).footprints) + behind + extra
+        for f in parts:
+            for p in f.pads:
+                p.net = vin if p.net == 'Net-(D1-A)' else p.net
+        return build(board(parts), facts=False)['nets']
+    a, b = nets([d]), nets([])
+    assert {n: x['volts'] for n, x in a.items() if x.get('volts')} == {n: x['volts'] for n, x in b.items() if x.get('volts')}
+    for n in (vout, 'VLOAD'):
+        assert a[n].get('source') == b[n].get('source'), n
+    assert a[vout]['source']['kind'] == 'regulator' and (a[vin].get('source') or {}).get('kind') != 'derived'
+
+
 @pytest.mark.parametrize('value, vout, anode, cathode', [('LM7812', '+12V', '+12V', 'Net-(D1-A)'), ('LM7912', '-12V', 'Net-(D1-A)', '-12V')])
 def test_a_regulators_protection_diode_feeds_no_rail(value, vout, anode, cathode):
     from circuit_fixtures import fp

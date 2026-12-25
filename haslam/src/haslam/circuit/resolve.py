@@ -37,6 +37,8 @@ Stages read these values from the brief and keep no defaults of their own: `need
 from __future__ import annotations
 
 import math
+import re
+from functools import lru_cache
 
 # the low-voltage range a rail no part bounds lies in: the lowest core supply rails run at (an 0.8 V FPGA or SoC
 # core; haslam.circuit.roles' capacitor-bound floor) up to the extra-low-voltage DC limit (IEC 61140 ELV, 60 V)
@@ -114,9 +116,9 @@ def _signed(v, lo, hi):
 
 
 def _regulator_inputs(parts, nets):
-    """{input net: (ref, V_out signed)} of the linear regulators whose output's volts the board states: the input is at
-    least |V_out| and on the same side of ground (the regulator only drops voltage). The highest output of a net's
-    regulators bounds it."""
+    """{input net: (ref, V_out signed, [part texts])} of the linear regulators whose output's volts the board states: the
+    input is at least |V_out| and on the same side of ground (the regulator only drops voltage). The highest output of a
+    net's regulators bounds it; the texts name every regulator on the net."""
     out = {}
     for p in parts.values():
         m = p.get('P_W_model') or {}
@@ -124,9 +126,48 @@ def _regulator_inputs(parts, nets):
             continue
         d = nets.get(m.get('vout')) or {}
         v = d.get('volts') if d.get('volts') and not d.get('volts_assumed') else m.get('vout_V')
-        if v and abs(v) > abs(out.get(m['vin'], (None, 0.0))[1]):
-            out[m['vin']] = (p.get('ref'), float(v))
+        if v:
+            ref, vo, texts = out.get(m['vin'], (None, 0.0, []))
+            texts = texts + [str(p.get('value') or '')]
+            out[m['vin']] = (p.get('ref'), float(v), texts) if abs(v) > abs(vo) else (ref, vo, texts)
     return out
+
+
+@lru_cache(maxsize=1)
+def _regulator_records():
+    """{plain part number: record path} of the parts library's linear regulators (file names only)."""
+    from haslam.parts import library
+    from haslam.parts.board import plain
+    return {plain(f.stem): f for f in sorted((library.ROOT / 'regulator').glob('*.json'))}
+
+
+@lru_cache(maxsize=1024)
+def _input_max(text):
+    """(V, part number) of the highest input voltage the parts library gives the linear regulator a text names (its input
+    range, else its absolute maximum), or None. A text that only starts part numbers takes the lowest over the family."""
+    from haslam.parts import library
+    from haslam.parts.board import FAMILY_MIN, plain
+    recs = _regulator_records()
+    words = sorted({plain(w) for t in re.split(r'[\s:,;()]+', text) for w in (t, *t.split('_'))}, key=len, reverse=True)
+    hit = next(([w] for w in words if w in recs), None) or next(
+        (h for w in words if len(w) >= FAMILY_MIN and re.search(r'[A-Z]', w) and re.search(r'\d', w)
+         and (h := [n for n in recs if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())])), ())
+    tops = []
+    for n in hit:
+        r = library.load(recs[n])
+        v = (r['params'].get('vin_V') or {}).get('max') or (r['params'].get('vin_abs_max_V') or {}).get('max')
+        if v:
+            tops.append((float(v), r['mpn']))
+    return min(tops, default=None)
+
+
+def _above_output(vo, texts):
+    """(hi, basis) of a regulator's input whose output reaches every rail the board states, so that none of them bounds
+    it: the lowest input rating of the regulators on the net, else the low-voltage range; None when neither is above it."""
+    top = min((r for r in map(_input_max, texts) if r and r[0] > abs(vo)), default=None)
+    if top:
+        return top[0], f"at most {top[1]}'s input range ({top[0]:g} V)"
+    return (VOLTS_SELV, f"at most the low-voltage range ({VOLTS_SELV:g} V)") if VOLTS_SELV > abs(vo) else None
 
 
 def _rail_bounds(d, known):
@@ -222,9 +263,13 @@ def resolve(brief, nl=None, roles=None):
         lo, hi, why = _rail_bounds(d, known)
         side = 1.0
         if n in regs:
-            r, vo = regs[n]
+            r, vo, texts = regs[n]
             side = math.copysign(1.0, vo)
-            if abs(vo) <= hi:                     # else a rating below the output: the readings disagree, keep the part's
+            rated = bool(((d.get('volts_belief') or {}).get('interval') or [None, None])[1])      # hi is a part's rating
+            top = None if rated or abs(vo) < hi else _above_output(vo, texts)
+            if top:
+                lo, hi, why = abs(vo), top[0], f"{r} only steps it down to {vo:g} V, no rail of the board is above that; {top[1]}"
+            elif abs(vo) < hi:                    # else a rating at or below the output: the readings disagree, keep the part's
                 lo = max(lo, abs(vo))
                 why += f"; {r} only steps it down to {vo:g} V"
         _assume_net(n, d, side * gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")

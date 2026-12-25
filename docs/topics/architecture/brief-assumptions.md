@@ -45,7 +45,7 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 |---|---|
 | a converter's bus volts | the class prior of converter inputs `V_IN_TYP` 12 V within `V_IN_RANGE` 3.3-48 V (the evaluator's), capped at its switch rating / `RATING_MARGIN` and by what the board bounds the bus to |
 | a power path's end | the other end's volts (a pass element does not change the voltage) |
-| a linear regulator's input | at least \|V_out\| and with V_out's sign, since the regulator only drops voltage; the upper end as for any other rail. The diode across it (output back to input) protects it and feeds neither rail (`roles._rail_sources`) |
+| a linear regulator's input | at least \|V_out\| and with V_out's sign, since the regulator only drops voltage; the upper end as for any other rail, or, where the output is the board's highest stated rail, the lowest input range of the regulators on it in the parts library, else `VOLTS_SELV`. The diode across it (output back to input) protects it and feeds neither rail (`roles._rail_sources`) |
 | any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack; `roles._rail_voltage`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
 | a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: inductor value, switcher table, part table `I_out_max_A`, else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |
 | a cell's f_sw | part table, switcher table, else `F_SW_PRIOR` by kind: motor driver 20 kHz (1-100k), discrete half bridge 100 kHz (20-500k), integrated converter 1 MHz (0.3-3M) |
