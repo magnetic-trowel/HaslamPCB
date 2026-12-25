@@ -159,7 +159,8 @@ def pin_kind(fn, sub, cls, on_ground=False):
 
 PORT_FN = re.compile(r"^([PR][A-K]\d|P\d|PIO|GPIO|IO\d|GP\d)")   # a port pin: logic, or an ADC channel
 ANALOG_SUPPLY = re.compile(r"^(A(VDD|VCC)|(VDD|VCC)_?A)(?!\w*IO)", re.I)     # AVDD, AVCC, VDDA, VCCA: an analog supply
-ANALOG_FN = re.compile(r"^A?V?REF|(^|_)(ADC|AIN)_?\d|^(XTAL|EXTAL|XIN|XOUT|XI$|XO$|OSC)")   # beside roles.ANALOG_PIN
+XTAL_FN = re.compile(r"^(XTAL|EXTAL|XIN|XOUT|XI$|XO$|OSC)")                 # an oscillator pin
+ANALOG_FN = re.compile(r"^A?V?REF|(^|_)(ADC|AIN)_?\d|" + XTAL_FN.pattern)   # beside roles.ANALOG_PIN
 LOGIC_SUBS = ("logic", "memory", "motor_driver", "gate_driver", "load_switch")    # AIN1 of a bridge driver is logic (roles)
 
 
@@ -190,24 +191,43 @@ def pin_class(fn, sub):
     return "sensitive" if _analog(fn, sub) or kind != "amplifier" else "unknown"
 
 
-def sensitive_nets(bd):
-    """The nets, neither rail nor ground, that a reference, ADC, oscillator or other analog pin receives, by the pins'
-    own names (pin_class); a pin with a logic and an analog function counts where the designer gave the net an analog
-    name. The brief gives a net the role "signal" when its evidence stops short of "analog" (an MCU's AREF or VREF+
-    with its capacitor)."""
+OUT_RETURN = re.compile(r"^(-V(O|OUT)?\d?|V?O(UT)?\d?-)$", re.I)      # the negative terminal of a converter's output
+
+
+def sensitive_nets(bd, brief=None):
+    """{net: its reference grounds} of the nets, neither rail nor ground, that a reference, ADC, oscillator or other
+    analog pin receives, by the pins' own names (pin_class); a pin with a logic and an analog function counts where the
+    designer gave the net an analog name. The brief gives a net the role "signal" when its evidence stops short of
+    "analog" (an MCU's AREF or VREF+ with its capacitor). A net with one pad has nothing to carry and is left out.
+
+    The reference grounds are those every such pin's IC returns to: the pin reads its net against that ground, so
+    copper of it beside the net only adds capacitance to the pin's own reference and brings no voltage between the
+    two. Not a ground that a switching stage returns through: its copper carries the stage's pulsed current, and the
+    drop along it stands between the copper beside the net and the pin's return. A ground that a converter meets only
+    at its output's return pin (an isolated module: its pulsed loop closes on the input side) carries the load
+    current, like any other. None for an oscillator pin, whose
+    crystal the added capacitance detunes."""
     from haslam.circuit.roles import ANALOG_NET
-    out = set()
+    grounds, noisy = {}, {s.get("gnd") for s in (brief or {}).get("structures") or [] if s.get("kind") == "commutation_cell"}
+    for tok, net in bd.net_of.items():
+        if net in bd.grounds:
+            ref = tok.rsplit(".", 1)[0]
+            grounds.setdefault(ref, set()).add(net)
+            if (bd.part_kind.get(ref) or ("", None))[1] in SWITCHER_SUBS and not OUT_RETURN.match(bd.pin_fn.get(tok, "")):
+                noisy.add(net)
+    out = {}
     for net, toks in bd.pads_of.items():
-        if not net or net in bd.rails or net in bd.grounds:
+        if not net or net in bd.rails or net in bd.grounds or len(toks) < 2:
             continue
         named = not net.startswith("Net-(") and bool(ANALOG_NET.search(net.rsplit("/", 1)[-1].upper()))
         for tok in toks:
-            kind, sub, _ = bd.part_kind.get(tok.rsplit(".", 1)[0]) or ("unknown", None, "")
-            fn = bd.pin_fn.get(tok, "")
+            ref = tok.rsplit(".", 1)[0]
+            kind, sub, _ = bd.part_kind.get(ref) or ("unknown", None, "")
+            fn = clean_fn(bd.pin_fn.get(tok, ""))
             if kind in ("ic", "module") and (
-                    (c := pin_class(fn, sub)) == "sensitive" or c == "either" and named and _analog(clean_fn(fn), sub)):
-                out.add(net)
-                break
+                    (c := pin_class(fn, sub)) == "sensitive" or c == "either" and named and _analog(fn, sub)):
+                own = set() if XTAL_FN.search(fn) else grounds.get(ref, set()) - noisy
+                out[net] = out[net] & own if net in out else own
     return out
 
 
