@@ -127,6 +127,7 @@ def fam(**k):
 
 TLV_NOTE = 'no minimum on time in the data sheet: the off time is timed and the on time ends at the peak current; in light load the part skips pulses'
 STOCK = dict(key='stock',reason='not looked up: the distributor listings this library used before are not open to automated requests')
+PFM_IQ = dict(quiescent_uA='the data sheet prints it for the PFM versions only; this version runs in forced PWM and draws its switching current at no load')
 F = {}
 F['tlv62569'] = fam(
  family='TLV62569/TLV62569P (one data sheet); 1-A sister part TLV62568',lib='SLVMBW3',lib_title='TLV62569 PSpice transient model',
@@ -677,7 +678,7 @@ model_comp_cc_nF|1.75|in series with model_comp_rc_kohm|C3 Vc1 3 1.75n''',
 F['tps560430'] = fam(
  family='TPS560430 (X 1.1 MHz, Y 2.1 MHz; F forced PWM; 3 fixed 3.3 V), one data sheet',locked=['SLUM621','SLUM625','SLUM631','SLUM635','SLUM639'],
  parts={'TPS560430XDBVR':dict(pkg='DBV6',pins='CB GND FB EN VIN SW',rows='reference_V|5|0.985/1.00/1.015|1|TJ -40 to 125 C',f='pulse skipping at light load, 1.0 V reference'),
-  'TPS560430X3FDBVR':dict(pkg='DBV6',pins='CB GND FB EN VIN SW',vout=3.3,rows='output_V|5|3.25/3.3/3.35|1|fixed output, TJ -40 to 125 C\ncurrent_limit_negative_A|5|-0.7/-0.5/-0.3|1|forced PWM version',f='forced PWM, 3.3 V fixed output')},
+  'TPS560430X3FDBVR':dict(pkg='DBV6',pins='CB GND FB EN VIN SW',vout=3.3,rows='output_V|5|3.25/3.3/3.35|1|fixed output, TJ -40 to 125 C\ncurrent_limit_negative_A|5|-0.7/-0.5/-0.3|1|forced PWM version',f='forced PWM, 3.3 V fixed output',leave=PFM_IQ)},
  summary='4-36 V input, 600 mA synchronous step-down converter with integrated 450/240 mohm switches, 1.1 MHz fixed-frequency peak current mode, {f}, internal compensation and soft start, hiccup',
  rows='''vin_V|4|4//36|1|recommended operating conditions
 vin_abs_max_V|4|-0.3//38|1|VIN
@@ -945,7 +946,7 @@ F['lmr51430'] = fam(
  family='LMR51430 (X 500 kHz, Y 1.1 MHz; F forced PWM), one data sheet',
  parts={'LMR51430XDDCR':dict(pkg='DDC',pins='GND SW VIN FB EN CB',rows='clock_kHz|5|450/500/560|1|CCM, 500 kHz version\ninductor_5V_uH|16|/6.8/|1|5 V output at 500 kHz|text',f='500 kHz',m='PFM at light load'),
   'LMR51430YDDCR':dict(pkg='DDC',pins='GND SW VIN FB EN CB',rows='clock_kHz|5|0.95/1.1/1.25|1000|CCM, 1.1 MHz version\ninductor_5V_uH|16|/3.3/|1|5 V output at 1.1 MHz|text',f='1.1 MHz',m='PFM at light load'),
-  'LMR51430YFDDCR':dict(pkg='DDC',pins='GND SW VIN FB EN CB',rows='clock_kHz|5|0.95/1.1/1.25|1000|CCM, 1.1 MHz version\ncurrent_limit_negative_A|6|/1.6/|1|low side, sinking, forced PWM version\ninductor_5V_uH|16|/3.3/|1|5 V output at 1.1 MHz|text',f='1.1 MHz',m='forced PWM')},
+  'LMR51430YFDDCR':dict(pkg='DDC',pins='GND SW VIN FB EN CB',rows='clock_kHz|5|0.95/1.1/1.25|1000|CCM, 1.1 MHz version\ncurrent_limit_negative_A|6|/1.6/|1|low side, sinking, forced PWM version\ninductor_5V_uH|16|/3.3/|1|5 V output at 1.1 MHz|text',f='1.1 MHz',m='forced PWM',leave=PFM_IQ)},
  summary='4.5-36 V input, 3 A synchronous step-down converter with integrated 120/70 mohm switches, {f} fixed-frequency peak current mode, {m}, 0.6 V reference, internal compensation and 4 ms soft start, hiccup',
  rows='''vin_V|4|4.5//36|1|recommended operating conditions
 vin_abs_max_V|4|-0.3//38|1|VIN
@@ -1093,7 +1094,7 @@ LMR544 = {'10':('LMR54410','1','1.25/1.6/1.9','.9/1.1/1.3','1 A'),'06':('LMR5440
 F['lmr54406'] = fam(
  family='LMR54410 (1 A), LMR54406 (0.6 A), F suffix forced PWM, one data sheet',locked=['SLUM800','SLUM802'],
  parts={f'LMR544{n}{s}DBVR':dict(pkg='DBV6',pins='CB GND FB EN VIN SW',f=('forced PWM' if s else 'pulse skipping at light load')+f', {i} output',
-   rows=f'iout_max_A|4|0//{o}|1|recommended operating conditions\ncurrent_limit_A|5|{hs}|1|inductor current|type:peak (high side)\ncurrent_limit_valley_A|5|{ls}|1|inductor current|type:valley (low side)')
+   rows=f'iout_max_A|4|0//{o}|1|recommended operating conditions\ncurrent_limit_A|5|{hs}|1|inductor current|type:peak (high side)\ncurrent_limit_valley_A|5|{ls}|1|inductor current|type:valley (low side)',leave=PFM_IQ if s else {})
   for n,(m,o,hs,ls,i) in LMR544.items() for s in ('','F')},
  summary='4-36 V input synchronous step-down converter with integrated 450/240 mohm switches, 1.1 MHz fixed-frequency peak current mode, {f}, 0.8 V reference, internal compensation and soft start',
  rows='''vin_V|4|4//36|1|recommended operating conditions
@@ -1822,7 +1823,9 @@ def record(mpn,cache):
     equations = {k:(e(libname) if callable(e) else dict(e)) for k,e in f['equations'].items()}
     if 'check' not in equations['clock_setting']:
         equations['clock_setting']['check'] = clock_check(params,f['summary'],p.get('vout'))
-    gaps = [dict(key=k,reason=r) for k,r in f.get('gaps',[]) if k not in params]+[STOCK]
+    for k in p.get('leave',{}):                                           # a row of the family table that is not of this version
+        del params[k]
+    gaps = [dict(key=k,reason=r) for k,r in [*f.get('gaps',[]),*p.get('leave',{}).items()] if k not in params]+[STOCK]
     if 'lib' not in f and 'spice_model' not in [g['key'] for g in gaps]:
         gaps.append(dict(key='model_values',reason=f.get('lock_note','the vendor model is encrypted, so no value could be read from it')))
     pins = p['pins'].split(';') if ';' in p['pins'] else p['pins'].split()

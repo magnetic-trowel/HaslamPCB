@@ -50,7 +50,7 @@ from __future__ import annotations
 import math
 import re
 
-from haslam.budget import now as clock_now
+from haslam.budget import passed
 from haslam.circuit.resolve import bound, need
 from haslam.circuit.values import NUM
 from haslam.circuit.names import SUPPLY_PIN
@@ -318,8 +318,7 @@ def rail_currents(ctx):
 
 def _late(ctx):
     """Past the module stage's deadline (route_rails' `deadline`; none: never)."""
-    dl = getattr(ctx, "rail_deadline", None)
-    return dl is not None and clock_now() > dl
+    return passed(getattr(ctx, "rail_deadline", None))
 
 
 def route_rails(ctx, mode="auto", deadline=None):

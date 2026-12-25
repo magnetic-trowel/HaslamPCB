@@ -1,6 +1,6 @@
 # Physics anchors 2026-11: four checks against published data
 
-**Status:** worked as a check: AN-139 fails as posed and anchors only the trend; shipped boards mark the commutation and ESD budgets as priors, decap at the line, crystal and antenna as limits; track heating passes after two doc cells were corrected, and "IPC-2221 is conservative" is rejected; the predicted junction-to-ambient resistance fails on 15 measured boards (check 4, 2026-12-25): right order; WSON within 13 %, SOT-23 11 to 25 % below the measurement, TO-252 30 to 44 % below it on four of five boards. The gap is not attributed to the copper.
+**Status:** worked as a check: AN-139 fails as posed and anchors only the trend; shipped boards mark the commutation and ESD budgets as priors, decap at the line, crystal and antenna as limits; track heating passes after two doc cells were corrected, and "IPC-2221 is conservative" is rejected; the predicted junction-to-ambient resistance fails on 15 measured boards (check 4, 2026-12-25): right order; WSON within 7 %, SOT-23 7 to 23 % below the measurement, TO-252 28 to 39 % below it on four of five boards. The gap is not attributed to the copper.
 **First published:** 2026-11-20, branch `physics-anchors`; criteria in commit 825e4e95, before any run.
 
 Scope: first checks of the project's physics against published measurements and shipped products, with pass and fail lines written before each run: AN-139 loop inductance vs plane distance, budget utilisation on boards of vendors that sell assembled products, track heating by IPC-2221 and IPC-2152, board thermal resistance of 15 measured regulator boards. Not here: the validation plan with fabricated coupons -> [validation-program](validation-program.md); the measured tables -> [hot-loops](../../topics/rules/power/hot-loops.md), [high-current](../../topics/rules/power/high-current.md).
@@ -139,11 +139,11 @@ Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/track_heating.
 | 40 K, 1 oz | 3.44 A (0.71 mm) | ×1.14, ×1.47 | ×0.50 |
 | 10 K, 2 oz | 0.97 A (0.14 mm) | ×1.80, ×2.31 | ×0.79 |
 
-Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm).
+Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm) and than the inner-chart fit found later (0.25 / 4.0 / 13.4 mm).
 
 Changes:
 - `haslam.excite.dc`: the comment now says where each formula is the hotter; `ipc2152_dT` added beside `ipc_dT`. The heating observer still reports IPC-2221 (an evaluator is not changed by a check).
-- `haslam.route.critical_physics`: `ipc2152_width`, and `track_width`, which the critical router, the intent widths and `haslam.em.pnr` now size with. Setting `HASLAM_TRACK_HEAT` = `ipc2221` (default, widths unchanged), `ipc2152` (the fit on outer layers) or `hotter` (the wider of the two on outer layers); inner layers keep IPC-2221 internal.
+- `haslam.route.critical_physics`: `ipc2152_width`, and `track_width`, which the critical router, the intent widths and `haslam.em.pnr` now size with. Setting `HASLAM_TRACK_HEAT` = `ipc2221` (default, widths unchanged), `ipc2152` (the fit on outer layers) or `hotter` (the wider of the two on outer layers); inner layers keep IPC-2221 internal; since 2026-12 only the evaluators' `heat.track` reads them by the inner-chart fit ([high-current](../../topics/rules/power/high-current.md#trace-width)).
 - Tests (`haslam/tests/test_excite_dc.py`): both formulas against the tabulated values, the crossing, the default returning `ipc2221_width` exactly.
 
 Meaning:
@@ -155,46 +155,48 @@ Meaning:
 
 Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/board_theta_ja.py --sensitivity` [C]. θ_JA in K/W.
 
-**Verdict: fail.** Order right for all three packages; largest error −44 %. The predicted junction-to-ambient resistance is below TI's on 13 of 15 boards. It is the sum of a datasheet's junction-to-pad resistance and the computed board, so the error is not the error of the copper's temperature: that was not measured.
+**Verdict: fail.** Order right for all three packages; largest error −39 %. The predicted junction-to-ambient resistance is below TI's on 11 of 15 boards. It is the sum of a datasheet's junction-to-pad resistance and the computed board, so the error is not the error of the copper's temperature: that was not measured.
 
 | Board (copper joined to the ground pad outside the top layer) | WSON-6 measured | Model | TO-252 measured | Model | SOT-23-5 measured | Model |
 |---|---|---|---|---|---|---|
-| Top layer only (1S0P) | 169.2 | 174.1 (+3 %) | 91.2 | 89.9 (−1 %) | 227 | 202.9 (−11 %) |
-| Inner copper in pieces, not joined (0.07 in²) | 83.1 | 72.1 (−13 %) | 46.1 | 26.0 (−44 %) | 156 | 116.3 (−25 %) |
-| JEDEC-like high-K (10.2 in²) | 61.3 | 64.3 (+5 %) | 31.9 | 20.2 (−37 %) | 155 | 116.2 (−25 %) |
-| Enhanced: ground pour and via array | 46.8 | 43.4 (−7 %) | 26.8 | 18.8 (−30 %) | 108 | 85.6 (−21 %) |
-| All layers filled | 43.2 | 40.0 (−7 %) | 26.3 | 15.6 (−41 %) | 104 | 81.8 (−21 %) |
+| Top layer only (1S0P) | 169.2 | 176.8 (+4 %) | 91.2 | 87.7 (−4 %) | 227 | 199.0 (−12 %) |
+| Inner copper in pieces, not joined (0.07 in²) | 83.1 | 77.6 (−7 %) | 46.1 | 28.3 (−39 %) | 156 | 121.2 (−22 %) |
+| JEDEC-like high-K (10.2 in²) | 61.3 | 65.5 (+7 %) | 31.9 | 20.3 (−36 %) | 155 | 118.8 (−23 %) |
+| Enhanced: ground pour and via array | 46.8 | 49.7 (+6 %) | 26.8 | 19.3 (−28 %) | 108 | 100.6 (−7 %) |
+| All layers filled | 43.2 | 46.2 (+7 %) | 26.3 | 16.2 (−38 %) | 104 | 93.9 (−10 %) |
+
+These are the figures of the mesh and heat solve of 2026-12-25 (#337), which give a narrow track its own width. The first run of this check used the solve before it, which gave a one-cell track a cell's width, and a script that put pads and lands on nets of their own; its figures (−44 to +5 %) are withdrawn.
 
 1. **What the report leaves open, each varied alone.** Range of the error over the five boards of a package:
 
    | Varied | WSON | TO-252 | SOT-23 |
    |---|---|---|---|
-   | as posed (h 10, dielectric 0.21/1.07/0.21 mm) | −13 to +5 % | −44 to −1 % | −25 to −11 % |
-   | h = 8 W/m²K | −10 to +9 % | −39 to +7 % | −24 to −7 % |
-   | h = 15 | −17 to 0 % | −52 to −15 % | −27 to −17 % |
-   | h = 20 | −19 to −3 % | −57 to −24 % | −29 to −20 % |
-   | dielectric 0.36/0.78/0.36 mm | −7 to +13 % | −41 to −1 % | −21 to −10 % |
-   | dielectric 0.5/0.5/0.5 mm | −6 to +18 % | −40 to −1 % | −21 to −10 % |
-   | heat by the exposed pad alone | −4 to +15 % | −39 to +34 % | −25 to −11 % |
-   | laminate k 0.4 through, 1.06 in plane | −18 to +1 % | −47 to −12 % | −29 to −17 % |
+   | as posed (h 10, dielectric 0.21/1.07/0.21 mm) | −7 to +7 % | −39 to −4 % | −23 to −7 % |
+   | h = 8 W/m²K | −4 to +12 % | −34 to +4 % | −22 to −5 % |
+   | h = 15 | −11 to +2 % | −49 to −17 % | not redone |
+   | h = 20 | not redone | not redone | not redone |
+   | dielectric 0.36/0.78/0.36 mm | not redone | not redone | not redone |
+   | dielectric 0.5/0.5/0.5 mm | not redone | not redone | not redone |
+   | heat by the exposed pad alone | not redone | not redone | not redone |
+   | laminate k 0.4 through, 1.06 in plane | not redone | not redone | not redone |
 
    Not varied, not stated either: airflow left after the oven is switched off, board orientation, solder mask, the drift of the shutdown temperature with power, solder voids. The oven was held to ±2 °C.
-2. **No single cooling coefficient explains it.** At 0.5 mm mesh the TO-252 board with all layers filled needs h ≈ 4 to 5 W/m²K to reach the measured 26.3; at h = 4 the WSON board then reads 21 % high (0.5 mm mesh, which itself reads low).
-3. **Not all of the TO-252 gap can lie in the board.** With the datasheet's junction path taken off (2.8 K/W for TO-252, 20.8 for WSON), the filled boards leave 23.5 K/W measured for TO-252 and 22.4 for WSON (model 12.8 and 19.2). The copper is nearly the same and the TO-252 tab is far larger, so its board part should be clearly the smaller, not the larger. Part of the gap must therefore lie in the package path (die to copper, solder joint) or in the measurement (the shutdown temperature read as the junction's). How much is not known.
-4. **Another TI tab part misses the other way.** The same solver, h and mesh against both:
+2. **No single cooling coefficient explains it.** At 0.5 mm mesh the TO-252 board with all layers filled needs h between 4 and 5 W/m²K to reach the measured 26.3; at h = 5 the WSON board then reads 37 % high.
+3. **Not all of the TO-252 gap can lie in the board.** With the datasheet's junction path taken off (2.8 K/W for TO-252, 20.8 for WSON), the filled boards leave 23.5 K/W measured for TO-252 and 22.4 for WSON (model 13.4 and 25.4). The copper is nearly the same and the TO-252 tab is far larger, so its board part should be clearly the smaller, not the larger. Part of the gap must therefore lie in the package path (die to copper, solder joint) or in the measurement (the shutdown temperature read as the junction's). How much is not known.
+4. **Another TI tab part misses the other way.** The same model at the same h, against both:
 
    | Tab part | Boards | Measured θ_JA | Model against measured |
    |---|---|---|---|
-   | TO-252 (TPS7B82-Q1, this check) | 3 × 3 in, 4 layers, 2/1 oz, four boards with inner copper | 26.3 to 46.1 K/W | 30 to 44 % below |
+   | TO-252 (TPS7B82-Q1, this check) | 3 × 3 in, 4 layers, 2/1 oz, four boards with inner copper | 26.3 to 46.1 K/W | 28 to 39 % below |
    | TL1963A, KTT package (datasheet table 7-3) | 50 × 50 mm, 1 oz, 125 to 2,500 mm² on top | 23 to 33 K/W | 27 to 56 % above |
 
-   The TL1963A row is a comparison of 2026-12-24 that is not in the repository. It assumes θ_JC = 1.0 K/W, full copper on the back, and no heat leaving by the package body or leads. The two rows allow no general correction for tab parts, in either direction.
-5. **The mesh matters where the copper is small.** Top-layer-only WSON at 1.0 / 0.5 / 0.25 / 0.125 mm: 98 / 131 / 174 / 177 K/W; at the default 0.25 mm it has converged within 2 %, at 0.5 mm it reads 25 % low. The other WSON boards still move by 2 to 8 % from 0.25 to 0.125 mm (errors then −9 to +7 %), the TO-252 boards by 1 to 5 % (−41 to −2 %): the mesh does not explain the TO-252 gap. SOT-23 was not read at 0.125 mm.
+   The TL1963A row is a comparison of 2026-12-24 that is not in the repository, made with the heat solve before #337 and not repeated since. It assumes θ_JC = 1.0 K/W, full copper on the back, and no heat leaving by the package body or leads. The two rows allow no general correction for tab parts, in either direction.
+5. **The mesh.** Top-layer-only WSON at 1.0 / 0.5 / 0.25 mm: 265 / 171 / 177 K/W. In a 12 mm window round the part the solve moves by 1 % from 0.5 to 0.25 mm and by less than 0.2 % from there to 0.0625 mm. The other boards were not run finer than 0.25 mm; from 0.5 to 0.25 mm WSON and TO-252 move by at most 10 %, SOT-23 by 3 %.
 6. **The report's own numbers agree with each other.** Its θ_JA values are the slopes of its power and ambient points within 3 %, and the copper drawn here has its stated areas within 3 % (`haslam/tests/test_measured_board_thermal.py`). The dimensions were read off the layer drawings to about 0.1 mm; the other parts' lands, the jumper block and the bodies are left out.
 
 Meaning:
-- Rankings of layouts by copper are supported by measurement; absolute junction temperatures are not. The WSON boards agree within 13 % (one part, five boards). For tab parts the junction prediction missed by up to 44 % below and 56 % above, and no factor follows from that. Nothing here shows that the computed copper is too cool or too hot.
-- SOT-23 says little about the copper: 63.8 of its 82 to 203 K/W is the datasheet's ψ_JB, a characterisation number, not a resistance to the pads.
+- Rankings of layouts by copper are supported by measurement; absolute junction temperatures are not. The WSON boards agree within 7 % (one part, five boards). For tab parts the junction prediction missed by up to 39 % below and 56 % above, and no factor follows from that. Nothing here shows that the computed copper is too cool or too hot.
+- SOT-23 says little about the copper: 63.8 of its 94 to 199 K/W is the datasheet's ψ_JB, a characterisation number, not a resistance to the pads.
 - No constant changes. The cause on TO-252 is open: the datasheet's θ_JC(bottom) as the whole path from die to copper, the solder joint, the shutdown reading, and the board's cooling.
 - **What would separate them:** the copper temperature measured beside the tab, together with the junction's, at a known power. Junction minus copper tests the package path and the junction reading; copper minus ambient tests this solver. Neither TI source gives the copper temperature.
 - The hot region of these boards is one part on 58 cm²; boards with several sources and enclosures are not covered.

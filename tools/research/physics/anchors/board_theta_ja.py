@@ -169,6 +169,15 @@ SOT23 = dict(
 PACKAGES = {"WSON": WSON, "TO-252": TO252, "SOT-23": SOT23}
 
 
+def _net_of(d, name, g):
+    """The net of a pad or a land: that of the top-side track that touches it (heat crosses only copper of one net),
+    else its own name."""
+    nets = {net for net, pts, w in d["tracks"] if LineString(pts).buffer(w / 2).intersects(g)}
+    if len(nets) > 1:
+        raise ValueError(f"{name}: tracks of {sorted(nets)} touch it")
+    return nets.pop() if nets else name
+
+
 def copper(pk, layout):
     """([{net: shapely geometry}] per layer, [(net, layer, points, width)] tracks, [(x, y)] vias) of one board."""
     d, k = PACKAGES[pk], LAYOUTS.index(layout)
@@ -183,10 +192,8 @@ def copper(pk, layout):
     if k == 1:
         vias += d.get("extra", [])
         ground += d.get("extra", [])
-    for i, (name, g) in enumerate(d["pads"].items()):
-        add(0, "GND" if name in d["gnd"] else name, g)
-    for i, g in enumerate(d["lands"]):
-        add(0, f"J{i}", g)
+    for i, (name, g) in enumerate([*d["pads"].items(), *((f"J{i}", g) for i, g in enumerate(d["lands"]))]):
+        add(0, "GND" if name in d["gnd"] else _net_of(d, name, g), g)
     holes = lambda vs: unary_union([Point(x, y).buffer(ANTIPAD / 2) for x, y in vs]) if vs else Polygon()
     rest = lambda vs: [v for v in vias if v not in set(vs)]
     slots = lambda layer: unary_union([LineString(p).buffer(w / 2 + (SLIT if layer else GAP)) for _n, l, p, w in tracks + links
@@ -241,10 +248,10 @@ def theta_ja(pk, layout, pitch=.25, h=MAT.H_AIR, gaps=GAPS, k_fr4=MAT.K_FR4_THRO
     m = Mesh.over(0, 0, SIZE, SIZE, pitch, [Layer(n, z[k], CU[k]) for k, n in enumerate(("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"))])
     for layer, nets in enumerate(per):
         for net, g in nets.items():
-            m.paint_connected(layer, net, g)
+            m.paint(layer, net, g)
     for net, layer, pts, w in tracks:
         if w >= 3 * pitch:
-            m.paint_connected(layer, net, LineString(pts).buffer(w / 2))
+            m.paint(layer, net, LineString(pts).buffer(w / 2))
         else:
             m.paint_line(layer, net, pts, w)
     m.vias = [Via(x, y, [0, 1, 2, 3], 0, DRILL, PLATING) for x, y in vias]

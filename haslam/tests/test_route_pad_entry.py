@@ -125,6 +125,10 @@ def test_setting_and_env(tmp_path, monkeypatch):
     assert CN.pad_entry_mode(p, {"pad_entry": "edge"}) == "centreline"   # the superseded edge rule
     monkeypatch.setenv("HASLAM_PAD_ENTRY", "centre")
     assert CN.pad_entry_mode(p, {}) == "centre"
+    # an option that states the default is stated: the environment decides only where nothing else does (it turned a
+    # control arm that said pad_entry=centreline into the test arm)
+    assert CN.pad_entry_mode(p, {"pad_entry": "centreline"}) == "centreline"
+    assert CN.setting_env("pad_entry", p, {"pad_entry": ""}) == "centre"
     monkeypatch.setenv("HASLAM_PAD_ENTRY", "bogus")
     assert CN.pad_entry_mode(p, {}) == "centreline"
 

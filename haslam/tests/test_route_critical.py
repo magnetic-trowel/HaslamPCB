@@ -252,6 +252,32 @@ def test_board_physics_reads_the_routed_copper(routed, tmp_path):
     ph0 = board_physics(routed.path, brief=routed.brief, fills=None)
     cell0 = next(v for k, v in ph0.items() if k.startswith("cell:"))
     assert cell0["open_hops"] >= 1
+    # a crystal without tracks reads 0 ppm and a surge chain a straight strip: both say they are open
+    kinds = [k for k, v in ph0.items() if isinstance(v, dict) and v.get("kind") in ("crystal", "chain")]
+    assert {ph0[k]["kind"] for k in kinds} == {"crystal", "chain"}
+    assert all(ph0[k]["open_hops"] >= 1 for k in kinds)
+    done = {m.id for m in routed.modules if m.status == "routed"}
+    assert all(ph[k]["open_hops"] == 0 for k in kinds if k in done and ph[k]["kind"] == "chain")
+
+
+def test_removing_copper_never_wins_an_equal_rank(routed, tmp_path):
+    from haslam.board.kicad_file import load
+    from haslam.joint.scorecard import Scorecard, accept, open_ids
+    from haslam.route.critical_recheck import board_physics
+    out = tmp_path / "out.kicad_pcb"
+    routed.write(out)
+
+    def card(strip):
+        b = load(out)
+        if strip:
+            b.tracks, b.vias = [], []
+        ph = board_physics(b, brief=routed.brief, fills=None)
+        return Scorecard(unconnected=5, modules={k: v.get("u") for k, v in ph.items() if not k.startswith("_")},
+                         open_modules=open_ids(ph), method="board_physics")
+    full, bare = card(False), card(True)
+    assert len(bare.open_modules) > len(full.open_modules)
+    keep, why = accept(full, bare)
+    assert not keep and "open" in why
 
 
 # ----------------------------------------------------------------------------- joint
@@ -472,7 +498,8 @@ def test_run_retries_the_bridge_when_it_returns_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(pcbnew_io, "export_dsn", lambda path, dsn, *a, **k: F.synth_info(load(path)))
     calls = []
 
-    def fake_route(inp, out, seed=0, time_s=0.0, workdir=None, opts=None, log=None):
+    def fake_route(inp, out, seed=0, time_s=0.0, workdir=None, opts=None, log=None, task_input=None):
+        assert Path(task_input) == Path(src)      # its copper alone is the input's; `inp` carries ours
         calls.append(time_s)
         if len(calls) == 1:
             return dict(status="no_session")      # Freerouting killed at its deadline

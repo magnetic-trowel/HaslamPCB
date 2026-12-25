@@ -4,7 +4,7 @@ Scope: what LLMs can do in layout; interfaces, agent loops, design understanding
 Keys: LLM limits, coupled relations, RAC, relation bundle, ordinal magnitude, read state, vision feedback, DRC-Aid, bounded action space, design understanding, NetlistBench, net roles, staged datasheet extraction, PCBench licences, measured priors, field failure modes, intent record
 
 ## What LLMs can and cannot do
-- LLMs fail at emitting copper: OmniRouting best LMM 12.60% NRR zero-shot, 27.98% agentic, vs PcbRouter 56.20%, humans 93.58%. → [OmniRouting](../topics/routing/llm-routing-evidence.md#omnirouting)
+- Mid-2026 LLMs fail at emitting copper: OmniRouting best LMM 27.98% NRR agentic, PcbRouter 56.20%, humans 93.58%. → [OmniRouting](../topics/routing/llm-routing-evidence.md#omnirouting)
 - LLM placement is connectivity-aware but illegal: frontier routability beats academic placers, yet 79.82% of outputs have a pad overlap. → [results](../topics/llm/pcb-llm-benchmarks.md#results)
 - Difficulty scales with coupled relations, not objects; tools fix arithmetic, not planning (Python lowered RAC coordinate clean-pass 23.2% -> 21.0%). → [limits](../topics/llm/spatial-reasoning-limits.md#limits)
 - PCBWorld LLM numbers are a lower bound, yet ~425k (D3-A) to ~1.92M (D3-B) tokens per episode rules out per-segment LLM routing. → [LLM agents](../topics/routing/pcbworld.md#llm-agents)
@@ -19,7 +19,7 @@ Keys: LLM limits, coupled relations, RAC, relation bundle, ordinal magnitude, re
 - Bounded menus + deterministic realization + independent checks win (DRC-Aid 92.5% clean vs 6.6% static prompting). → [pattern](../topics/llm/agent-loop-patterns.md#bounded-action-space-deterministic-realization-independent-check)
 - Default to a mid-tier model; escalate on verified failure (evidence: analog IC repair). → [loop design](../topics/llm/agent-loop-patterns.md#loop-design-for-our-system)
 - LLM placement roles that worked: grouping + MILP legalization (Li DAC'26: 15%/13% WL/vias vs Quilter, 6 boards, [S]), fine-tuned constraint graphs (ModuPlace), weak VLM anchors (VeoPlace). → [roles](../topics/llm/llm-guided-placement-systems.md#llm-roles-across-systems), [systems](../topics/placement/llm-guided-placement.md#methods-and-results)
-- Offline LLM evolution of placer code: generalized gains small (EvoPlace 0.509–2.85%), unreplicated. → [systems](../topics/llm/code-and-objective-evolution.md#systems)
+- Offline LLM evolution of placer code: generalized gains 0.5–5.6% on chips; none on PCBs. → [systems](../topics/llm/code-and-objective-evolution.md#systems)
 
 ## Design understanding and datasheets
 - Pipeline: deterministic graph → VF2/rules → LLM via tools (adjudication, detector code) → user validation → KiCad-native intent → per-constraint checks. → [pipeline](../topics/llm/design-understanding-pipeline.md#pipeline)

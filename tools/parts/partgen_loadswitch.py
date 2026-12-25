@@ -417,6 +417,8 @@ rise_time_us|{tsd_page if tsd_page>6 else 6}|/1.7/|1000|soft start, VIN 5 V, 100
 
 
 RV105 = ('rds_on_vs_vin_105C',*RV[1:])
+RL = ('reverse_leakage_vs_vout','vout_V','reverse_leakage_uA')
+RL105 = ('reverse_leakage_vs_vout_105C',*RL[1:])
 F['ti/tps2116'] = dict(maker=TI,family='Texas Instruments TPS211x, power multiplexer',summary='1.6 to 5.5 V, 2.5 A, 37 mOhm two-input power multiplexer with priority and manual selection',
  rows=drl8(6,7)+"""
 reverse_leakage_uA|6|/0.01/|1|into the output, VOUT 5.5 V, one input at ground, 25 C; 0.25 max at 105 C
@@ -427,8 +429,10 @@ pr1_reference_V|6|0.92/1/1.08|1|comparator of PR1""",
 F['ti/lm66200'] = dict(maker=TI,family='Texas Instruments LM66xxx, ideal diode',summary='1.6 to 5.5 V, 2.5 A, 37 mOhm dual ideal diode, the higher input feeds the output',
  rows=drl8(5,6)+'\nen_threshold_V|5|0.8/1/1.2|1|ON pin, low enables',
  gaps=dict(tj_max_C='"Internally limited": recommended up to 125 C ambient, the shutdown is at 170 C.',current_limit_A='The data sheet describes no current limit.',discharge_ohm='The data sheet describes no output discharge.',
-           rds_on_vs_temperature=NOTEMP,reverse_leakage_uA='The table gives the threshold and the response of the reverse blocking and no leakage current.'),
- figures=[fig(RV,7,5,3.3,40.06,'typical, channel 1, 25 C','Figure 6-5'),fig(RV105,7,5,3.3,45.95,'typical, channel 1, 105 C','Figure 6-5')],
+           rds_on_vs_temperature=NOTEMP),
+ calc={'reverse_leakage_uA':(dict(typ=.009,method='digitized',uncertainty='about 0.0015 uA, 0.5 % of the full scale of the figure'),'into the output, VOUT 5.5 V, VINx at ground, 25 C; 0.24 typ at 105 C','p. 8 Figure 6-7')},
+ figures=[(8,1,[(5.489,9.002)],*RL,1,.001,'typical, into the output, VINx at ground, 25 C','Figure 6-7'),fig(RL105,8,1,3.3,150,'typical, into the output, VINx at ground, 105 C','Figure 6-7',sy=.001),
+  fig(RV,7,5,3.3,40.06,'typical, channel 1, 25 C','Figure 6-5'),fig(RV105,7,5,3.3,45.95,'typical, channel 1, 105 C','Figure 6-5')],
  parts={'LM66200DRLR':dict(pkg='DRL8',pins='GND VOUT VIN1 ON GND VIN2 VOUT ST')})
 F['ti/lm66100'] = dict(maker=TI,family='Texas Instruments LM66xxx, ideal diode',summary='1.5 to 5.5 V, 1.5 A, 79 mOhm ideal diode with reverse polarity protection; the input is compared with the CE pin',
  rows="""channels_count|1|/1/|1|one switch
@@ -905,8 +909,10 @@ rise_time_us|5|/350/|1|VIN 5 V, VBIAS 5 V, SS open, 0.1 uF, 100 ohm; 2550 with S
 turn_on_us|5|/370/|1|VIN 5 V, VBIAS 5 V, SS open, 0.1 uF, 100 ohm
 tj_max_C|3|//150|1|absolute maximum
 theta_ja_K_W|3|/55/|1|QFN1520, four-layer JEDEC board
-theta_jc_top_K_W|3|/7.7/|1|QFN1520""",curves=tab(4,'0.285:5.2 1.125:5.2 1.8:5.2 3.3:5.2 5:5.1','typical, VBIAS 5.5 V, 200 mA, 25 C'),
- gaps=dict(current_limit_A=NOLIM,reverse_leakage_uA=NORCB,rds_on_vs_temperature='The sheet has typical values at 25 C and maxima to 105 C only.'),
+theta_jc_top_K_W|3|/7.7/|1|QFN1520""",curves={**tab(4,'0.285:5.2 1.125:5.2 1.8:5.2 3.3:5.2 5:5.1','typical, VBIAS 5.5 V, 200 mA, 25 C'),
+  'rds_on_vs_temperature':dict(x='temperature_C',y='rds_on_mohm',points=[[-40,3.96],[-15,4.4],[10,4.84],[25,5.13],[35,5.27],[60,5.7],[85,6.14],[105,6.59]],cond='typical, VIN 5 V, VBIAS 5.5 V; the curves from 0.285 to 5.5 V lie within 0.1 mOhm, the figure names no load current',
+   method='digitized',loc='p. 9 Switch On-Resistance vs. Temperature, VBIAS 5.5 V',uncertainty='middle of the line in the image of the figure, scaled on its grid; about 0.05 mOhm')},
+ gaps=dict(current_limit_A=NOLIM,reverse_leakage_uA=NORCB),
  equations={'rise_time_setting':('SS is a three-state input: high 2 mV/us, low 1 mV/us, open 16.7 mV/us; no capacitor is allowed at the pin','p. 11 tri-state soft-start time','the switching table on p. 5 has 15 mV/us for the open pin at 3.3 V')},
  parts={'AP22980FCF10-7':dict(pkg=dpk('QFN-10 (W-QFN1520-10)',13,[1.5,2,.75],[['1',-.5625,-.75,.475,.35],['2',-.4375,-.25,.725,.35],['3',-.4375,.25,.725,.35],['4',-.5625,.75,.475,.35],['5',0,.8125,.35,.475],['6',.5625,.75,.475,.35],['7',.4375,.25,.725,.35],['8',.4375,-.25,.725,.35],['9',.5625,-.75,.475,.35],['10',0,-.8125,.35,.475]],
      '0.500 0.350 1.850 2.100 0.475 0.725 1.600'),pins='VBIAS VIN VIN VIN GND VOUT VOUT VOUT SS EN')})

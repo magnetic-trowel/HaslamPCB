@@ -12,7 +12,7 @@ Boards designed from plain-language briefs with [`haslamsynth`](../synth/README.
   `report.md`. Only `report.md` and `erc.json` are committed here; rebuild the rest with
   `haslamsynth build designs/<slug>/design.py -v` (deterministic up to the title-block date, `--date`).
 
-Taking a design to a routed board: the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
+Taking a design to a routed board: the stage table in [design-a-board](../../../../docs/agents/design-a-board.md#stages).
 
 Parts already carded and cited (copy before re-reading datasheets), and parts rejected after reading: [BLOCKS.md](BLOCKS.md).
 

@@ -1,14 +1,15 @@
 # Docs index
 
 Scope: entry point: lookup, digests, task table, area maps. Not here: facts (linked docs hold them); authoring rules -> [CONVENTIONS.md](CONVENTIONS.md).
-Keys: docs index, entry point, where to start, digests, by task, topic areas, idea inventories, research map, SUBJECTS.md, IDS.md
+Keys: docs index, entry point, where to start, digests, by task, topic areas, idea inventories, research map, SUBJECTS.md, IDS.md, STATE.md, dead ends list
 
 ## How to look things up
 
 1. Term: `grep -i '<term>' docs/SUBJECTS.md`, open the first link (one section).
-2. Idea id (XD113, OP38, N7): `grep -w <id> docs/IDS.md`.
-3. Otherwise read one digest (one linked line per conclusion), then the one section it points to.
-4. Raw evidence: [research notes](../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/), only via a topic doc's `Sources`.
+2. What the code does now (versions, default flow, switches): [STATE](STATE.md), generated from the code. What was tried and dropped: dead ends [2611](research/dead-ends-2611.md), [b](research/dead-ends-2611b.md), [c](research/dead-ends-2611c.md), [d](research/dead-ends-2611d.md), [2612](research/dead-ends-2612.md).
+3. Idea id (XD113, OP38, N7): `grep -w <id> docs/IDS.md`.
+4. Otherwise read one digest (one linked line per conclusion), then the one section it points to.
+5. Raw evidence: [research notes](../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/), only via a topic doc's `Sources`.
 
 Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20PCB%20placement%20and%20routing.md), [physics-first layout](../reports/Physics-first%20PCB%20layout.md).
 
@@ -57,7 +58,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Looking up a part's data, or adding a part | [parts library](topics/data/parts-library.md#layout), [adding parts](topics/workflow/adding-parts.md#steps), [parts index](topics/data/parts-index.md) |
 | Generating schematics from a description | [landscape](topics/synthesis/schematic-generation-landscape.md#papers-and-benchmarks-20242026), [part selection](topics/synthesis/part-selection-and-verification.md#schematic-verification-beyond-erc-q3), [haslamsynth](research/llm-design/README.md) |
 | Getting or using board corpora | [local corpus (~14k boards)](topics/data/local-board-corpus.md#getting-the-corpus), [open sources](topics/data/open-board-sources.md#pointer-manifest), [wide corpus](topics/data/wide-board-corpus.md#corpus-at-a-glance), [corpus research](research/data/README.md) |
-| Taking a new design from a brief to a placed, routed, physics-scored board | [workflow/brief-to-board](topics/workflow/brief-to-board.md) |
+| Taking a new design from a brief to a placed, routed, physics-scored board | [agents/design-a-board](agents/design-a-board.md) (setup, stage table), then [workflow/brief-to-board](topics/workflow/brief-to-board.md) |
 | Reviewing an LLM design's schematic (REVIEW.md) | [workflow/design-review-checklist](topics/workflow/design-review-checklist.md) |
 | Planning the agent's workflow | [state machine](topics/workflow/expert-state-machine.md#state-table), [trust](topics/workflow/trust-requirements.md#the-11-trust-requirements-practitioners-words) |
 | Choosing the overall architecture | [system design](topics/architecture/system-design.md#packages), [hybrid options](topics/architecture/hybrid-architecture-options.md#comparison), [status 2026-10-25](topics/architecture/status-2026-10-25.md#results-at-handoff) |

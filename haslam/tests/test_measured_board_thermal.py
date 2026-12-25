@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Anchor check 4: haslam.em.thermal on the 15 measured regulator boards of TI SLVAE85A.
 
-The predicted junction-to-ambient resistance is below TI's on 13 of the 15, by 30 to 44 % on four of the five TO-252
+The predicted junction-to-ambient resistance is below TI's on 11 of the 15, by 28 to 39 % on four of the five TO-252
 boards (docs/research/physics/anchors-2611.md, check 4). That is no statement about the copper's temperature: part of the
-gap must lie in the package path or in the measurement, and against another TI tab part (TL1963A) the same solver reads
-27 to 56 % above. Only the copper temperature measured beside the tab would separate the causes. No test here bounds the
+gap must lie in the package path or in the measurement, and against another TI tab part (TL1963A) an earlier
+version of the solver read 27 to 56 % above. Only the copper temperature measured beside the tab would separate the causes. No test here bounds the
 error: they hold the data, the board drawings and the order, and pin the model's own values, so a change of the thermal
 model shows up here and is judged against the measurement again (run the script at 0.25 mm, update the page)."""
 import importlib.util
@@ -19,11 +19,11 @@ spec = importlib.util.spec_from_file_location(
 B = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(B)
 
-# the model at 1 mm cells (coarse: seconds, not the values to quote), K/W, layouts in B.LAYOUTS' order
-MODEL_1MM = {
-    "WSON": (98.1, 54.0, 53.1, 42.7, 40.1),
-    "TO-252": (59.4, 20.8, 18.8, 18.0, 15.3),
-    "SOT-23": (135.9, 95.6, 96.2, 84.2, 81.4),
+# the model at 0.5 mm cells (coarse: 20 s a package, not the values to quote), K/W, layouts in B.LAYOUTS' order
+MODEL_HALF_MM = {
+    "WSON": (170.7, 70.4, 64.0, 53.7, 50.7),
+    "TO-252": (86.6, 26.9, 20.1, 19.3, 16.3),
+    "SOT-23": (198.0, 121.0, 117.7, 97.9, 93.4),
 }
 
 
@@ -48,7 +48,18 @@ def test_drawn_copper_has_the_stated_areas(pk):
 
 
 @pytest.mark.parametrize("pk", B.MEASURED)
+def test_pads_and_lands_are_on_the_net_of_their_track(pk):
+    """Copper conducts between cells of one net only: a pad on a net of its own is cut off from the track that feeds it
+    (it read WSON-6 1S0P 230 K/W instead of 177)."""
+    per, tracks, _v = B.copper(pk, "1S0P")
+    for net, layer, pts, w in tracks:
+        track = B.LineString(pts).buffer(w / 2)
+        if layer == 0:
+            assert [n for n, g in per[0].items() if n != net and g.intersects(track)] == [], net
+
+
+@pytest.mark.parametrize("pk", B.MEASURED)
 def test_model_ranks_the_boards_as_measured_and_keeps_its_values(pk):
-    got = [B.theta_ja(pk, l, 1.0) for l in B.LAYOUTS]
+    got = [B.theta_ja(pk, l, 0.5) for l in B.LAYOUTS]
     assert B.misordered(B.MEASURED[pk], got) == []
-    assert got == pytest.approx(MODEL_1MM[pk], rel=.02)
+    assert got == pytest.approx(MODEL_HALF_MM[pk], rel=.02)

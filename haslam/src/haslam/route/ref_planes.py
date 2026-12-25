@@ -71,7 +71,7 @@ from shapely.geometry import Point, box
 from shapely.ops import unary_union
 
 from haslam import settings as _settings
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 
 from . import critical_write as W
 
@@ -1035,8 +1035,8 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
     holes = [] if holes is None else holes        # (x, y, r) already cut; extended in place
     passes, last_s = 0, 0.0
     while True:
-        if passes and deadline is not None and clock_now() + last_s > deadline:
-            rep["relief_stopped"] = f"deadline: {deadline - clock_now():.0f} s left, a pass takes {last_s:.0f} s"
+        if passes and deadline is not None and time_left(deadline) < last_s:
+            rep["relief_stopped"] = f"deadline: {time_left(deadline):.0f} s left, a pass takes {last_s:.0f} s"
             log(f"[ref-planes] {net}: relief passes stopped ({rep['relief_stopped']})")
             break
         passes += 1
@@ -1099,8 +1099,8 @@ def relieve_reference(path, log=print, deadline=None):
     holes, written = [], {}          # (net, x, y, r) cut so far
     passes, last_s = 0, 0.0
     while True:
-        if passes and deadline is not None and clock_now() + last_s > deadline:
-            rep["relief_stopped"] = f"deadline: {deadline - clock_now():.0f} s left, a pass takes {last_s:.0f} s"
+        if passes and deadline is not None and time_left(deadline) < last_s:
+            rep["relief_stopped"] = f"deadline: {time_left(deadline):.0f} s left, a pass takes {last_s:.0f} s"
             log(f"[ref-planes] planes: relief passes stopped ({rep['relief_stopped']})")
             break
         passes += 1

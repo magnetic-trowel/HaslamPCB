@@ -76,6 +76,45 @@ def test_deadline_made_past_the_ceiling_has_passed():
         budget.set_mode("time")
 
 
+def test_a_deadline_handed_on_as_a_number_has_passed_on_an_infinite_clock():
+    """`now() > deadline` and `deadline - now() < s` are both false for a deadline made past the wall (inf > inf, nan):
+    loops of haslam.route had no time limit then."""
+    budget.set_mode("work", rates={"poll": 0.0})
+    try:
+        d = budget.now() + 10.0
+        assert not budget.passed(d) and budget.left(d) == 10.0
+        assert not budget.passed(None) and budget.left(None) == float("inf")
+        c = budget.clock()
+        c.ceiling = -1.0
+        late = budget.now() + 10.0
+        assert late == float("inf")
+        for x in (d, late):
+            assert budget.passed(x) and budget.left(x) == -1.0
+        late_d = budget.Deadline(10.0)
+        c.ceiling = None                          # a spent keep_wall was left: the clock runs again, the deadline is past
+        assert budget.passed(late) and late_d.passed() and not budget.passed(d)
+    finally:
+        budget.set_mode("time")
+
+
+def test_lend_opens_a_spent_keep_for_a_bounded_wall_time(monkeypatch):
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    try:
+        budget.set_mode("work", rates={"poll": 0.0})
+        budget.set_ceiling(100.0)                      # 400 s of wall room
+        with budget.keep_wall(lambda: 1e6):
+            assert budget.now() == float("inf") and budget.kept_room() < 0
+            with budget.lend(30.0):
+                assert budget.now() < float("inf") and 29.0 < budget.kept_room() <= 30.0
+            assert budget.now() == float("inf")
+            with budget.lend(1e6):                     # never past the run's own room
+                assert 399.0 < budget.kept_room() <= 400.0
+        with budget.keep_wall(lambda: 100.0), budget.lend(30.0):
+            assert budget.kept_room() > 299.0          # and never less than the keep leaves
+    finally:
+        budget.set_mode("time")
+
+
 def test_start_run_turns_sigterm_into_an_exit_that_flushes_and_reports(tmp_path):
     """A run killed with SIGTERM (a job queue's timeout) exits 143 through SystemExit: `finally` blocks and exit
     handlers run, so buffered output and the clock's report are not lost."""

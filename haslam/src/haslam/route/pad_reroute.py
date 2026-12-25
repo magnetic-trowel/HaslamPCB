@@ -43,7 +43,7 @@ locked tracks, and arcs.
 """
 from __future__ import annotations
 
-from haslam.budget import now as clock_now
+from haslam.budget import now as clock_now, passed
 import argparse
 import json
 import math
@@ -206,7 +206,7 @@ def plan(text, info, sp, gr, overlap=0.05, log=print, deadline=None, rails="midd
         outcome[k] = outcome.get(k, 0) + 1
 
     for s in segs:
-        if deadline is not None and clock_now() > deadline:
+        if passed(deadline):
             note("time")
             break
         if s["uuid"] in done or s["locked"] or (only is not None and s["uuid"] not in only):

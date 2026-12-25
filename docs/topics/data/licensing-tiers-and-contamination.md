@@ -1,7 +1,7 @@
 # Data licensing tiers, contamination and bias
 
 Scope: which board licences permit which data uses (training, redistribution, retrieval, testing), contamination control and hobby bias. Not here: licences of our own data/rules/weights and base models -> [../licensing/data-rulepacks-weights.md](../licensing/data-rulepacks-weights.md); per-row licence decisions -> [wide-board-corpus](wide-board-corpus.md#licence-policy-user-decisions-applied-to-every-row); code reuse -> [../licensing/reuse-matrix.md](../licensing/reuse-matrix.md).
-Keys: tier A/B/C, noncommercial, ND, CERN-OHL-S §3.2, larger work, derivative, contamination, VeriContaminated, Min-K%, time-split, cluster-split, hobbyist bias, opt-out list
+Keys: tier A/B/C, noncommercial, ND, CERN-OHL-S §3.2, larger work, derivative, contamination, VeriContaminated, Min-K%, time-split, cluster-split, hobbyist bias, opt-out list, licence tier, licence tier A
 
 ## Measured licence mixes [P, measured]
 

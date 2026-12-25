@@ -97,13 +97,6 @@
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
-  "quiescent_uA": {
-   "typ": 80.0,
-   "max": 120.0,
-   "cond": "PFM version, EN 3.3 V, VFB 1.1 V, not switching",
-   "src": "ds",
-   "loc": "p. 5 Specifications"
-  },
   "shutdown_uA": {
    "typ": 3.0,
    "max": 10.0,
@@ -279,6 +272,10 @@
   }
  ],
  "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the data sheet prints it for the PFM versions only; this version runs in forced PWM and draws its switching current at no load"
+  },
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"

@@ -89,7 +89,7 @@ M0 ─► M1 ─┬─► M2 ─┬─► M3 ─► M4 ─┐
 
 - **Critical path:** snapshot reader → K1, K2, K4 → critics and mutation gate → refiner → joint search → design from schematic. A slip in the snapshot reader or the critic gate moves everything.
 - **Off the critical path** (parallel, join at M2 and M5): circuit simulation, plugin and MCP server, hardware track.
-- **External:** KiCad 11 (expected ≈ Q1 2027 [I]) removes SWIG and adds the headless server, DSN/SES over IPC and `kicad-cli pcb export specctra`. A two-week spike within a month of release moves the SWIG helper to them, adds the headless session and `CustomRule` emission, and re-runs baselines ([kipy-and-swig-bindings](../kicad/kipy-and-swig-bindings.md)).
+- **External:** KiCad 11 (RC1 2026-12-16) removes SWIG and adds the headless server, DSN/SES over IPC and `kicad-cli pcb export specctra`. A two-week spike within a month of release moves the SWIG helper to them, adds the headless session and `CustomRule` emission, and re-runs baselines ([kipy-and-swig-bindings](../kicad/kipy-and-swig-bindings.md)).
 
 ## How milestones are judged
 

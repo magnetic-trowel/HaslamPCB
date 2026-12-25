@@ -10,6 +10,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from .circuit import CircuitChecks
 from .ir import GRADES, OFF_BOARD, THREATS, DesignError, PinRef
 from .kicadlib import LEGACY_HINT
 from .units import parse_value
@@ -30,6 +31,15 @@ class Finding:
             d["waived_by"] = self.waived_by
         return d
 
+    @property
+    def consequence(self):
+        """A warning that the circuit may be wrong and that nobody has explained: counted at the gate."""
+        return self.severity == "warning" and not self.waived_by and bool(CONSEQUENCE.match(self.check))
+
+
+# Checks whose warnings say that the circuit may not work or a card may not be its part (haslamsynth.circuit; a
+# footprint pad the card has no pin for). The others are about documentation, stock, margins or layout.
+CONSEQUENCE = re.compile(r"circuit\.|part\.\w+_vs_library$|part\.library_unavailable$|rating\.library$|lib\.unused_pads$")
 
 # fraction of time a pulled-up signal line is assumed held low for a pull-up's default dissipation: 1.0, the
 # conservative worst case (a line held low, e.g. a stuck bus or a reset held), for every design. A 50 % default
@@ -66,6 +76,7 @@ class Checker:
         self.check_current()
         self.check_power()
         self.check_library()
+        CircuitChecks(self).run()
         self.check_bom()
         self.check_provenance()
         self.check_dc_bias()
@@ -1230,10 +1241,11 @@ def _natkey(s):
 
 
 def summarize(findings):
-    out = {"error": 0, "warning": 0, "info": 0, "waived": 0}
+    out = {"error": 0, "warning": 0, "info": 0, "waived": 0, "unacknowledged": 0}
     for f in findings:
         if f.waived_by:
             out["waived"] += 1
         else:
             out[f.severity] += 1
+            out["unacknowledged"] += f.consequence
     return out

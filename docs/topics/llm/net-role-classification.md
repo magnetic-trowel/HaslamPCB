@@ -26,13 +26,17 @@ Rules [I]:
 `haslam.circuit.edges` answers "is this net fast?" with the computation above, not with names.
 
 - **t_r** is the fastest driver on the net: an IC, module or oscillator pin typed output, bidirectional, tri-state or open-drain (untyped pins count). Each family row names its source and is marked `assumed`: it is a family default, not this part's datasheet or IBIS `[Ramp]`. Values are 10–90 %. Logic and FPGA rows are the family's fastest edge; MCU rows are the pin's reset default, since the netlist cannot show what slew firmware sets (user decision, 2026-11): the brief's `edge.slew` and every edge hazard's fix say that a pin set to a fast slew or higher drive needs review.
+- **A bus takes the faster edge.** A reset-default edge says nothing about a net firmware must have set faster: an STM32F405 pin at reset speed is limited to 4–8 MHz. On a net of a known bus (SPI, QSPI, SDIO, I2S, RGMII/RMII, its clock line included) `t_r` is the faster of the driver's row and the interface's (`edges.INTERFACE_TR`, 2 ns for the tens-of-MHz buses, assumed), unless every driver has a fixed edge (logic, AVR); `edge.driver_t_r_ns` keeps the driver's. Card-detect and write-protect lines, sidebands (HPD, PERST) and names that only suggest the bus (`TXD0`, `DIN`, `IO2` without a part of that bus on the net: speed `unconfirmed`) keep the driver's edge.
+- **How fast the interface runs** comes from the parts on the net (`roles._interface_speeds`; brief `speed`, `speed_source`). USB 2.0 D± is full speed (4 ns) as soon as one part it reaches, through series resistors, chokes and ESD arrays, has no high-speed port (STM32 without a high-speed PHY, RP2040, nRF52, CP210x, CH340, …) or a 1.5 kΩ pull-up sits on it (USB 2.0 §7.1.5); high speed (0.3 ns, USB-IF compliance test EL_6) when every part has one; else high speed marked assumed. SDR SDRAM, HyperBus, RMII/MII and ULPI get 1–2 ns, not the 0.1 ns of a DDR lane.
 - **A receiver is required** (`edges.receivers`, 2026-12-04): another IC, module or connector pin, or a two-terminal part leading on to another signal net (series resistor, LED). Not receivers: the driver's own other pins, a test point, a cap or resistor to ground or a rail (a shunt). A net with only shunts beside its driver has `t_r_ns` None, `judged_by` "no receiver". Before, an untyped pin counted as a driver everywhere, so an MCU's AREF with its cap was judged at the chip's fastest edge; on the three prepared boards this drops can485 AREF, ubertooth's CC2400 bias resistor net and two tied LPC1756 pins.
 
   | Family | t_r | Source |
   |---|---|---|
   | 74LVC/ALVC/AVC/LVT, NC7SZ; 74AC/ACT/F | 1.5 ns | TI E2E [S]; *Complete PCB Design* family table [S] |
   | 74AHC; 74HC; 74HCT; 74LS | 2.3; 6; 8; 10 ns | TI E2E (0.7 ns/V) [S]; [SN74HC04](https://www.ti.com/lit/ds/symlink/sn74hc04.pdf) t_t typ at 6 V [P]; SN74HCT04 [P]; family table [S] |
-  | STM32; GD32/APM32 | 100 ns | DS8626 I/O AC table, OSPEEDR=00 (reset) at 50 pF; 2.5 ns only at OSPEEDR=11 [S]; GD32 assumed alike [I] |
+  | STM32F2/F4/F7; GD32/APM32 | 100 ns | STM32F405 DS8626 Rev 12 table 50, OSPEEDR=00 (reset), max at 50 pF; at OSPEEDR=11 2.5 ns max at 10 pF [P]; F2, F7, GD32, APM32 assumed alike [I] |
+  | STM32F0/F1/F3; G0; G4/L4; H7 | 125; 75; 17; 10 ns | slowest setting, max at the lightest load listed: STM32F103; G071; G431 and L476 (25 ns at 50 pF); H743 (16.6 ns at 50 pF) [P]; F0, F3 assumed like F1 [I] |
+  | other STM32 | 10 ns | assumed: the fastest reset edge of the rows above [I] |
   | nRF52 | 8 ns | PS GPIO: DRIVE resets to S0S1, 8 ns at 15 pF (simulated) [S] |
   | SAM D/L/C | 13 ns | I/O pin characteristics: DRVSTR=0 at reset, 13–15 ns at 20 pF [S] |
   | AVR | 3.6 ns | ATmega328P Table 28-6, SPI master; no slew setting [P] |
