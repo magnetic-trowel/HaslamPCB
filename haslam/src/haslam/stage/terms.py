@@ -348,16 +348,17 @@ def graded(view, limits=None):
 
 def overshoot_exchange_W(v_edge, bound, V, I_off, f_sw, t_i):
     """Watts it costs to bring an edge overshoot back to its bound by the one mitigation the evaluator's own model
-    has: a slower edge. The evaluator's overshoot is V_f + L_loop I_off / t_i (haslam.excite.harm.peak: a
-    fundamental term and an L di/dt edge term; it has no ring: no C_oss, no damping). At fixed layout the edge term
-    falls as 1 / t_i, so reaching `bound` from `v_edge` needs t_i' = t_i v_edge / bound, and a hard-switched edge
+    has: a slower edge. The evaluator's overshoot is a fundamental term and the loop's L di/dt with its ring
+    (haslam.excite.harm.edge_ring), whose slow-edge limit is L_loop I_off / t_i. At that limit and fixed layout the edge
+    term falls as 1 / t_i (faster just above half a ring period, slower below it), so reaching `bound` from `v_edge` needs t_i' = t_i v_edge / bound, and a hard-switched edge
     dissipates 1/2 V I t f while voltage and current overlap:
 
         dP = 1/2 V I_off f_sw t_i (v_edge / bound - 1)      for v_edge > bound, else 0
 
     0 inside the bound: margin beyond a rating's derating has no physical price (how much margin is enough is a
     policy, its own axis). Every input is the cell's own (ledger V, I, f_sw, t_i). What this is not: the price of an
-    RC snubber (about C_snub V^2 f_sw with C_snub a few C_oss), which needs the ring the evaluator does not model."""
+    RC snubber (about C_snub V^2 f_sw with C_snub a few C_oss), which needs a snubber's
+    damping of that ring: not modelled."""
     if not (v_edge and bound and v_edge > bound):
         return 0.0
     return 0.5 * abs(V) * I_off * f_sw * t_i * (v_edge / bound - 1.0)

@@ -450,11 +450,13 @@ class PhysRouter:
                 r -= sum(self.pat[kk].get(q, 0) * self.vid[ks].get(q, 0) for q in self.pat[kk])   # the layout's share
                 L = r.imag / self.w
                 self.Lks[(o.name, s.name)] = L
-                # both terms are proportional to |L| here, so u = g |L| with g per corner
+                # both terms are proportional to |L| here, so u = g |L| with g per corner: a cell's overshoot is priced at
+                # its slow-edge limit L I / t_i (no C_sw), since the ring (harm.edge_ring) is not proportional to L
                 # a victim's receiver at its typical values (haslam.excite.receivers): the router's corners carry the
                 # aggressors' parameters by name only
                 rxv = O.rx_at(o, s.name)
-                gd = [HA.pair_u(o.kind, o.bound, 2j * math.pi * v["f_sw_Hz"] * 1e-9, 1e-9, v, rxv)
+                gd = [HA.pair_u(o.kind, o.bound, 2j * math.pi * v["f_sw_Hz"] * 1e-9, 1e-9,
+                                {k: x for k, x in v.items() if k != "C_sw_F"}, rxv)
                       for v in self.cval[s.name]]
                 g = np.array([u / 1e-9 for u, _ in gd])
                 us = g * abs(L)
