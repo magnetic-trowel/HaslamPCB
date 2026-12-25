@@ -1,0 +1,365 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EL357N(C)(TA)-G",
+ "manufacturer": "Everlight Electronics",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "EL357N(C)(TA)-G: optocoupler with phototransistor, 3.75 kV, 80 V, current transfer ratio 200 to 400 %, SOP-4 (2.54 mm pitch).",
+ "family": "Everlight EL357N, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "EL357N(A)(TA)-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL357N(B)(TA)-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL357N(C)(TA)-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "EL357N(D)(TA)-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL357N(E)(TA)-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL357N(F)(TA)-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000014.pdf",
+   "revision": "DPC-0000014 Rev. 10",
+   "retrieved": "2026-12-24",
+   "sha256": "06636ecb37b8f2ad1ece218165315c9f458a620ed19e8679eddc213e26cdbc3e",
+   "note": "copy of the maker's sheet kept by LCSC under C6649"
+  }
+ ],
+ "package": {
+  "name": "SOP-4 (2.54 mm pitch)",
+  "body_mm": [
+   4.1,
+   4.4,
+   2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.175,
+    -1.27,
+    1.5,
+    0.6
+   ],
+   [
+    "2",
+    -3.175,
+    1.27,
+    1.5,
+    0.6
+   ],
+   [
+    "3",
+    3.175,
+    1.27,
+    1.5,
+    0.6
+   ],
+   [
+    "4",
+    3.175,
+    -1.27,
+    1.5,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 7 pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 3.75,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "max": 250.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_us": {
+   "max": 18.0,
+   "cond": "VCE 2 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 200.0,
+   "max": 400.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "IF 20 mA, IC 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 20 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_ratio",
+   "points": [
+    [
+     -54.95,
+     1.004
+    ],
+    [
+     -31.29,
+     1.03
+    ],
+    [
+     -30.52,
+     1.067
+    ],
+    [
+     6.9,
+     1.067
+    ],
+    [
+     7.67,
+     1.03
+    ],
+    [
+     28.47,
+     1.004
+    ],
+    [
+     28.8,
+     0.9692
+    ],
+    [
+     35.51,
+     0.9692
+    ],
+    [
+     36.28,
+     0.936
+    ],
+    [
+     41.67,
+     0.936
+    ],
+    [
+     42.56,
+     0.9042
+    ],
+    [
+     47.07,
+     0.9042
+    ],
+    [
+     47.95,
+     0.8733
+    ],
+    [
+     57.85,
+     0.8506
+    ],
+    [
+     59.06,
+     0.8217
+    ],
+    [
+     62.8,
+     0.8217
+    ],
+    [
+     63.69,
+     0.7936
+    ],
+    [
+     67.43,
+     0.7936
+    ],
+    [
+     68.64,
+     0.7664
+    ],
+    [
+     76.89,
+     0.7467
+    ],
+    [
+     78.21,
+     0.7212
+    ],
+    [
+     81.96,
+     0.7212
+    ],
+    [
+     82.73,
+     0.6965
+    ],
+    [
+     86.03,
+     0.6965
+    ],
+    [
+     87.35,
+     0.6726
+    ],
+    [
+     90.21,
+     0.6726
+    ],
+    [
+     91.42,
+     0.6496
+    ],
+    [
+     99.34,
+     0.6329
+    ],
+    [
+     100.1,
+     0.6112
+    ],
+    [
+     103.9,
+     0.6112
+    ],
+    [
+     104.3,
+     0.5903
+    ],
+    [
+     110.1,
+     0.5701
+    ]
+   ],
+   "cond": "collector current at IF 5 mA and VCE 5 V relative to its value at 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The sheet gives switching times only."
+  },
+  {
+   "key": "ctr_vs_current",
+   "reason": "Figure 3 (relative, p. 4) could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

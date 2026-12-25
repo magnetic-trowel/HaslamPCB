@@ -1,0 +1,360 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS25200DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS25200DRVR: 2.5 to 6.5 V eFuse, 2.6 A, 60 mOhm, adjustable current limit, output clamp at 5.4 V and input lockout at 7.6 V, stands 20 V, WSON-6 (DRV0006A).",
+ "family": "Texas Instruments TPS25200, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS25200DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25200.pdf",
+   "revision": "SLVSCJ0F - MARCH 2014 - REVISED JULY 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "a73f82cc605addc515814fa83c1e629c2d7478a2d8cfd738c52d6d4810e6dd03"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "ILIM",
+   "3": "FAULT",
+   "4": "EN",
+   "5": "GND",
+   "6": "IN",
+   "7": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 29 DRV0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "IN; the other pins -0.3 to 7 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.6,
+   "cond": "recommended continuous current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 60.0,
+   "max": 70.0,
+   "cond": "VIN 2.5 to 5 V, 2.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 143.0,
+   "max": 200.0,
+   "cond": "VIN 5 V, RILIM 33 kohm, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 5.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.773,
+   "typ": 2.952,
+   "max": 3.127,
+   "cond": "RILIM 33 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 2050.0,
+   "max": 3200.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 480.0,
+   "max": 625.0,
+   "cond": "VOUT 5 V, disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "into the output, VOUT 6.5 V, VIN and EN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 66.5,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "typ": 60.0,
+   "max": 99.0,
+   "cond": "VIN 2.5 to 5 V, 2.5 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "highest input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "max": 1.9,
+   "cond": "largest turn-on threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.6,
+   "cond": "smallest turn-off threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 6.8,
+   "typ": 7.6,
+   "max": 8.45,
+   "cond": "input lockout, rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clamp_V": {
+   "min": 5.25,
+   "typ": 5.4,
+   "max": 5.55,
+   "cond": "output at VIN 6.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.35,
+   "max": 2.45,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 30.0,
+   "cond": "reference only",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_limit_C": {
+   "min": 135.0,
+   "cond": "in current limit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 5120.0,
+   "max": 7300.0,
+   "cond": "VIN 2.5 to 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 3.5,
+   "cond": "VIN 5 V; reference only",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 5.0,
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "overcurrent",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 83.4,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.1,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 7.6,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.04,
+     45.76
+    ],
+    [
+     -8.976,
+     51.28
+    ],
+    [
+     6.158,
+     54.57
+    ],
+    [
+     24.97,
+     59.93
+    ],
+    [
+     84.98,
+     75.77
+    ],
+    [
+     125.0,
+     87.79
+    ]
+   ],
+   "cond": "typical, VIN 5 V; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 5-4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "IOS(nom) = 98322/RILIM^1.003, max 96754/RILIM^0.985 + 30, min 97399/RILIM^1.015 - 30, mA with RILIM in kohm, 33 to 1100 kohm",
+   "src": "ds",
+   "loc": "p. 16 equation 1",
+   "method": "text",
+   "check": "RILIM 33 kohm gives 2948 mA, max 3120, min 2771; the table has 2952, 3127 and 2773"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMA73",
+   "kind": "spice",
+   "note": "TPS25200 Unencrypted PSpice Transient Model Package (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table gives one value for inputs of 2.5 to 5 V."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

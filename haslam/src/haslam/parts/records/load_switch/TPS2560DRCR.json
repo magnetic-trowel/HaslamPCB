@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2560DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2560DRCR: 2.5 to 6.5 V, 2.5 A dual power distribution switch with adjustable current limit, enabled by a low level, VSON-10 (DRC0010J).",
+ "family": "Texas Instruments TPS256x, USB power switch",
+ "variants": [
+  {
+   "mpn": "TPS2560DRCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS2561DRCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2561.pdf",
+   "revision": "SLVS930C - DECEMBER 2009 - REVISED OCTOBER 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "3c66a28fc393240072e121964ee33835e677de7ffa7f344dffc104990ec12d96"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "IN",
+   "4": "EN1",
+   "5": "EN2",
+   "6": "FAULT2",
+   "7": "ILIM",
+   "8": "OUT2",
+   "9": "OUT1",
+   "10": "FAULT1",
+   "11": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 28 DRC0010J land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two switches, one input",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, EN, ILIM, FAULT; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.5,
+   "cond": "recommended continuous current of one switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 44.0,
+   "max": 50.0,
+   "cond": "one switch, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "VIN 6.5 V, RILIM 20 kohm, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "VIN 6.5 V, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.59,
+   "typ": 2.8,
+   "max": 3.005,
+   "cond": "RILIM 20 kohm, one switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 2000.0,
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "VIN 6.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "into the output, VOUT 6.5 V, VIN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.8,
+   "cond": "DRC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.66,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 70.0,
+   "cond": "one switch, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 9000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.56,
+   "max": 2.8,
+   "cond": "typical limits of the table, RILIM 100 to 20 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 3.5,
+   "cond": "VIN 5 V; reference only",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.35,
+   "max": 2.45,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 35.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 6.0,
+   "typ": 9.0,
+   "max": 13.0,
+   "cond": "overcurrent",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_limit_C": {
+   "min": 135.0,
+   "cond": "in current limit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 66.2,
+   "cond": "DRC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.4,
+   "cond": "DRC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 4.9,
+   "cond": "DRC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "IOS(nom) = 56000/RILIM, min 61200/RILIM^1.056, max 52850/RILIM^0.957, mA with RILIM in kohm",
+   "src": "ds",
+   "loc": "p. 14 equation 1",
+   "method": "text",
+   "check": "RILIM 20 kohm gives 2800 mA, as in the table"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "vin_at_V",
+   "reason": "The table names no input voltage: rds_on_mohm holds over the recommended 2.5 to 6.5 V."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table and the figures give no resistance against the input voltage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Figure 7-9 has it; its curve is drawn in separate pieces the figure reader does not join."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF3018EAIDBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF3018EAIDBZR: series voltage reference, 1.8 V, 0.1 %, 15 ppm/C, 10 mA, SOT-23-3 (DBZ0003A).",
+ "family": "Texas Instruments REF30, series voltage reference",
+ "variants": [
+  {
+   "mpn": "REF3012AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3020AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3025AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3030AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3033AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3040AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3012EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3016EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3018EAIDBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "REF3020EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3025EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3030EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3033EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3040EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3045EAIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF3050EAIDBZR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+   "revision": "SBVS032K - MARCH 2002 - REVISED DECEMBER 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "71c2732f824439ab82a323975a167d637ff1f03c3eaf0b9b974c0d5829ac4d0a"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "OUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 35 DBZ0003A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.7982,
+   "typ": 1.8,
+   "max": 1.8018,
+   "cond": "VIN = VOUT + 300 mV, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.1,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0.1,
+   "max": 22.0,
+   "cond": "-40 to 125 C, series resistance 10 to 500 mohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 218.5,
+   "cond": "DBZ, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "noise_uV": {
+   "typ": 37.0,
+   "cond": "rms, 10 Hz to 10 kHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 14.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 6.11111,
+   "max": 69.4444,
+   "cond": "printed as 11 typical and 125 uV/V, input to 5.75 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 5.0,
+   "max": 15.0,
+   "cond": "box method, -40 to 125 C; 20 maximum from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 3.0,
+   "max": 15.0,
+   "cond": "sourcing 0 to 10 mA, VIN = VOUT + 500 mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 3.0,
+   "max": 150.0,
+   "cond": "sinking 0 to 10 mA, VIN = VOUT + 500 mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 20.0,
+   "max": 200.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 27.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 37.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 35.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "recommended operating conditions; negative: into the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 120.6,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 48.7,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.75,
+   "cond": "no load; the output voltage and 0.2 V",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "The description says that the REF30 needs no load capacitor; the table of this version gives a stable range of 0.1 to 22 uF."
+ ],
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "No figure of the output voltage against temperature for this version could be read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

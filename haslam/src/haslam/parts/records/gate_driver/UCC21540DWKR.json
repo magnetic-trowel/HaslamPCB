@@ -1,0 +1,444 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC21540DWKR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC21540DWKR: isolated dual 4 A source / 6 A sink gate driver with programmable dead time, 5.7 kV rms, 8 V lockout version, SOIC-14 wide on a 16-pin outline (DWK0014A).",
+ "family": "Texas Instruments UCC21xxx, isolated dual driver",
+ "variants": [
+  {
+   "mpn": "UCC21540DWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21540DWKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC21540ADWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21540ADWKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21541DWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21542DWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21542DWKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC21542ADWKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc21540.pdf",
+   "revision": "SLUSDE1E - SEPTEMBER 2018 - REVISED NOVEMBER 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "305618506676fd172910fe452ddcc43a7478caa7a0eb96c26d12fea796ffc52b"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14 wide on a 16-pin outline (DWK0014A)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.875,
+    -4.445,
+    1.65,
+    0.6
+   ],
+   [
+    "2",
+    -4.875,
+    -3.175,
+    1.65,
+    0.6
+   ],
+   [
+    "3",
+    -4.875,
+    -1.905,
+    1.65,
+    0.6
+   ],
+   [
+    "4",
+    -4.875,
+    -0.635,
+    1.65,
+    0.6
+   ],
+   [
+    "5",
+    -4.875,
+    0.635,
+    1.65,
+    0.6
+   ],
+   [
+    "6",
+    -4.875,
+    1.905,
+    1.65,
+    0.6
+   ],
+   [
+    "7",
+    -4.875,
+    3.175,
+    1.65,
+    0.6
+   ],
+   [
+    "8",
+    -4.875,
+    4.445,
+    1.65,
+    0.6
+   ],
+   [
+    "9",
+    4.875,
+    4.445,
+    1.65,
+    0.6
+   ],
+   [
+    "10",
+    4.875,
+    3.175,
+    1.65,
+    0.6
+   ],
+   [
+    "11",
+    4.875,
+    1.905,
+    1.65,
+    0.6
+   ],
+   [
+    "14",
+    4.875,
+    -1.905,
+    1.65,
+    0.6
+   ],
+   [
+    "15",
+    4.875,
+    -3.175,
+    1.65,
+    0.6
+   ],
+   [
+    "16",
+    4.875,
+    -4.445,
+    1.65,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "INA",
+   "2": "INB",
+   "3": "VCCI",
+   "4": "GND",
+   "5": "DIS",
+   "6": "DT",
+   "7": "NC",
+   "8": "VCCI",
+   "9": "VSSB",
+   "10": "OUTB",
+   "11": "VDDB",
+   "14": "VSSA",
+   "15": "OUTA",
+   "16": "VDDA"
+  },
+  "src": "ds",
+  "loc": "p. 49 DWK0014A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "isolated outputs",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 9.2,
+   "max": 25.0,
+   "cond": "VDD to VSS, output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.7,
+   "typ": 8.5,
+   "max": 8.9,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 7.9,
+   "max": 8.4,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, bench measurement, 1 kHz",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 6.0,
+   "cond": "peak, bench measurement, 1 kHz",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 5.0,
+   "cond": "10 mA; P-channel part of the pull-up",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.55,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 26.0,
+   "typ": 33.0,
+   "max": 45.0,
+   "cond": "no load, to the output rising",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 26.0,
+   "typ": 33.0,
+   "max": 45.0,
+   "cond": "no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 5.0,
+   "max": 16.0,
+   "cond": "1.8 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 6.0,
+   "max": 12.0,
+   "cond": "1.8 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2500.0,
+   "cond": "VDD, one channel, input 0 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 74.1,
+   "cond": "DWK, JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VDD to VSS, output side",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "VCCI, input side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 2.55,
+   "typ": 2.7,
+   "max": 2.85,
+   "cond": "VCCI",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.5,
+   "max": 2.65,
+   "cond": "VCCI",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2000.0,
+   "cond": "VCCI, inputs 0 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.2,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 125.0,
+   "cond": "common-mode transient immunity",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "isolation_kV": {
+   "typ": 5.7,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 1000.0,
+   "cond": "rms, sine wave",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.0,
+   "cond": "clearance and creepage of the package; the land pattern may give less",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "dead_time_ns": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "RDT 10 k; none with DT tied to VCCI, 500 typ at 50 k",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 5.0,
+   "cond": "between the channels, TJ -10 to 150 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.1,
+   "cond": "DWK",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 32.8,
+   "cond": "DWK",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  }
+ },
+ "equations": {
+  "dead_time": {
+   "expr": "dead_time_ns = 10*rdt_kohm",
+   "src": "ds",
+   "loc": "p. 11 dead time and overlap programming",
+   "method": "text",
+   "check": "20 k gives 200 ns, 50 k 500 ns, the typical values of the table"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM656",
+   "kind": "spice",
+   "note": "UCC21540 PSpice Transient Model; plain text netlist; shows no output edge in ngspice"
+  }
+ ],
+ "notes": [
+  "rout_high_ohm is the P-channel transistor of the pull-up alone; an N-channel transistor beside it helps during the edge, which the peak current and the rise time show.",
+  "Each channel is isolated from the other and from the input, so either can be the high side."
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

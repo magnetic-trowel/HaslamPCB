@@ -1140,6 +1140,46 @@ def _pad_requirements(info, rb, p, pad, sev, outside=False):
 
 
 # ----------------------------------------------------------------------------- obstacles
+def tie_pads(info, g, layer):
+    """A net tie's own pads that its copper graphic `g` joins on `layer`: [(net, pad geometry)], empty
+    for any other graphic. KiCad excuses a track that meets the graphic at the tie's pad of the track's
+    own net (DRC_ENGINE::IsNetTieExclusion)."""
+    if g.get("net") or not g.get("owner"):
+        return []
+    copper = [x for x in (_poly(r) for r in (g.get("layers") or {}).get(layer, [])) if x is not None]
+    out = []
+    for pad in info["pads"] if copper else ():
+        if pad.get("net_tie") and pad.get("net") and pad.get("comp") == g["owner"]:
+            q = _pad_shapes(pad)[1].get(layer)
+            if q is not None and not q.is_empty and any(q.intersects(x) for x in copper):
+                out.append((pad["net"], q))
+    return out
+
+
+def _tie_obstacles(p, l, geo, pads, vec):
+    """Obstacles for a net tie's graphic on layer l: [(geometry, class)]. Whole, it walled the tie's own
+    nets off their pads (the graphic lies on them, at full clearance to every class). A track of a tied
+    net may bring its centre line anywhere onto its pad, so the graphic counts from half that track's
+    width past the pads; nearer than half a width plus the clearance only as copper not to be touched
+    by the classes of the tied nets, and beyond that at full clearance for all. Other nets lose nothing:
+    the pads keep their own clearance, and a track between two pads closer than the inner zone's double
+    reach does not fit."""
+    own = {p.net_class[n] for n, _ in pads if n in p.net_class}
+    if not own:
+        return [(geo, _obstacle_class(p, "haslam_cu", vec))]
+    lands = unary_union([q for _, q in pads])
+    half = max(p.classes[n].widths[l] for n in own) / 2
+    reach = half + max(vec[(n, l)][0] for n in own if (n, l) in vec)
+    near = {k: (EPS_SHORT, EPS_SHORT) if k[0] in own else v for k, v in vec.items()}
+    inner, outer = lands.buffer(half + 2 * EPS_SHORT), lands.buffer(reach)
+    out = []
+    for g, v in ((geo.intersection(outer).difference(inner), near), (geo.difference(outer), vec)):
+        g = unary_union([q for q in getattr(g, "geoms", [g]) if isinstance(q, Polygon) and q.area > 1e-6])
+        if not g.is_empty:
+            out.append((g, _obstacle_class(p, "haslam_cu", v)))
+    return out
+
+
 def _obstacle_class(p, prefix, vec):
     for name, oc in p.obstacle_classes.items():
         if name.startswith(prefix) and oc.values == vec:
@@ -1316,7 +1356,8 @@ def _obstacles(info, rb, p, sev, opts):
                 vec[(n, l)] = (up(max(tw, EPS_SHORT)), up(max(vw, EPS_SHORT)))
         if not vec:
             continue
-        cls = _obstacle_class(p, "haslam_cu", vec)
+        ties = {l: tie_pads(info, g, l) for l in g["layers"]}
+        cls = None if any(ties.values()) else _obstacle_class(p, "haslam_cu", vec)
         why = f"copper {g.get('cls')} {g.get('owner') or 'board'} {g.get('net') or 'no net'}"
         shapes = {}
         for l, polys in g["layers"].items():
@@ -1331,7 +1372,9 @@ def _obstacles(info, rb, p, sev, opts):
             p.net_graphics.append((net, shapes, cls, why))
             continue
         for l, geo in shapes.items():
-            p.obstacles.append(Obstacle("keepout", l, geo, cls, why))
+            for part, c in _tie_obstacles(p, l, geo, ties[l], vec) if ties.get(l) else \
+                    [(geo, cls or _obstacle_class(p, "haslam_cu", vec))]:
+                p.obstacles.append(Obstacle("keepout", l, part, c, why))
     # ---- haslam.route.critical's pours: hard obstacles for the other nets
     for z in opts.get("crit_zones") or []:
         net = z.get("net") or ""
@@ -1622,8 +1665,11 @@ def thermal_corridors(info, p, pad_uuids=None, sev=None, solid=False):
             for g in info.get("graphics") or []:
                 if g.get("net") == net and net:
                     continue
+                own = [q for n, q in tie_pads(info, g, layer) if n == net]
                 for r in (g.get("layers") or {}).get(layer, []):
                     pg = _poly(r)
+                    if pg is not None and own:      # a net tie's copper on this net's own pad
+                        pg = pg.difference(unary_union(own).buffer(clr + EPS_SHORT))
                     if pg is not None:
                         geos.append(pg.buffer(clr, quad_segs=4))
             foreign_cache[key] = unary_union(geos) if geos else Polygon()

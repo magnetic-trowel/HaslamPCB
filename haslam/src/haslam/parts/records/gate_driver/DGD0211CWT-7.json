@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DGD0211CWT-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "DGD0211CWT-7: single 1.9 A source / 1.8 A sink low-side gate driver, inverting and non-inverting input, 4.5 to 18 V, no undervoltage lockout stated, SOT-23-5 thin (TSOT25 Type TH).",
+ "family": "Diodes DGD0211C, single low-side driver",
+ "variants": [
+  {
+   "mpn": "DGD0211CWT-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/DGD0211C.pdf",
+   "revision": "DS42459 Rev. 3 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "6788a368bf34ee4046abd48a96589ef85950139aae75ac1807b13517ee6bd5f0"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 thin (TSOT25 Type TH)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.0995,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.0995,
+    0.0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.0995,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.0995,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.0995,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "COM",
+   "3": "IN",
+   "4": "IN*",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 9 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "one output",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.9,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.8,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 35.0,
+   "max": 50.0,
+   "cond": "VCC 12 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "max": 55.0,
+   "cond": "VCC 12 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "VCC, input at 0 V or high",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 188.0,
+   "cond": "TSOT25, two-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "the input switches at 1.6 V typ",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "the input switches at 1.3 V typ",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum among the ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "A drop of 25 mV typ is printed without its current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "A drop of 25 mV typ is printed without its current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

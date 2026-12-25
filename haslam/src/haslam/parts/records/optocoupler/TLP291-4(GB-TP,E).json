@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP291-4(GB-TP,E)",
+ "manufacturer": "Toshiba",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "TLP291-4(GB-TP,E): four optocouplers with phototransistor, 2.5 kV, 80 V, current transfer ratio 100 to 400 %, SOP-16 (SO16, 11-11F1).",
+ "family": "Toshiba TLP291, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "TLP291-4(TP,E)",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLP291-4(GB-TP,E)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/66e520a0abe24097a0ec9d46878670c1.pdf?productCode=C60900",
+   "revision": "Rev.5.0",
+   "retrieved": "2026-12-24",
+   "sha256": "22f0795bccfa6545d21dd0a2c7975379e9362be9e5cb7817f1a69047aefa25d5",
+   "note": "copy of the maker's sheet kept by LCSC under C60900"
+  }
+ ],
+ "package": {
+  "name": "SOP-16 (SO16, 11-11F1)",
+  "body_mm": [
+   10.3,
+   4.55,
+   2.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -4.445,
+    1.2,
+    0.8
+   ],
+   [
+    "2",
+    -3.15,
+    -3.175,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    -3.15,
+    -1.905,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    -3.15,
+    -0.635,
+    1.2,
+    0.8
+   ],
+   [
+    "5",
+    -3.15,
+    0.635,
+    1.2,
+    0.8
+   ],
+   [
+    "6",
+    -3.15,
+    1.905,
+    1.2,
+    0.8
+   ],
+   [
+    "7",
+    -3.15,
+    3.175,
+    1.2,
+    0.8
+   ],
+   [
+    "8",
+    -3.15,
+    4.445,
+    1.2,
+    0.8
+   ],
+   [
+    "9",
+    3.15,
+    4.445,
+    1.2,
+    0.8
+   ],
+   [
+    "10",
+    3.15,
+    3.175,
+    1.2,
+    0.8
+   ],
+   [
+    "11",
+    3.15,
+    1.905,
+    1.2,
+    0.8
+   ],
+   [
+    "12",
+    3.15,
+    0.635,
+    1.2,
+    0.8
+   ],
+   [
+    "13",
+    3.15,
+    -0.635,
+    1.2,
+    0.8
+   ],
+   [
+    "14",
+    3.15,
+    -1.905,
+    1.2,
+    0.8
+   ],
+   [
+    "15",
+    3.15,
+    -3.175,
+    1.2,
+    0.8
+   ],
+   [
+    "16",
+    3.15,
+    -4.445,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "ANODE",
+   "4": "CATHODE",
+   "5": "ANODE",
+   "6": "CATHODE",
+   "7": "ANODE",
+   "8": "CATHODE",
+   "9": "EMITTER",
+   "10": "COLLECTOR",
+   "11": "EMITTER",
+   "12": "COLLECTOR",
+   "13": "EMITTER",
+   "14": "COLLECTOR",
+   "15": "EMITTER",
+   "16": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 9 Fig. 13.1 land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 4.0,
+   "cond": "four channels",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "typ": 2.5,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "both chips, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "VCE 48 V, 25 C; 50 uA at 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IF 8 mA, IC 2.4 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 2.0,
+   "cond": "VCC 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 3.0,
+   "cond": "VCC 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 60.0,
+   "cond": "saturated: 1.9 kohm, VCC 5 V, IF 16 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 100.0,
+   "max": 400.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ctr_sat_pct": {
+   "min": 30.0,
+   "cond": "IF 1 mA, VCE 0.4 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "bandwidth_kHz",
+   "reason": "The sheet gives switching times only."
+  },
+  {
+   "key": "ctr_vs_current",
+   "reason": "Fig. 11.11 (p. 6) is a picture."
+  },
+  {
+   "key": "ctr_vs_temperature",
+   "reason": "Fig. 11.13 (collector current, p. 7) is a picture."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

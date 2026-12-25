@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27611DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27611DRVR: single 4 A source / 6 A sink low-side gate driver with split outputs and a 5 V regulated output stage for GaN transistors, 4 to 18 V, WSON-6 (DRV0006A).",
+ "family": "Texas Instruments UCC27611, low-side driver for GaN transistors",
+ "variants": [
+  {
+   "mpn": "UCC27611DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27611.pdf",
+   "revision": "SLUSBA5F - DECEMBER 2012 - REVISED MARCH 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "ec41475732fe9d937427b56b33a5f630e1dc68caed9665e580a66d58bb173145"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "IN-",
+   "3": "IN+",
+   "4": "OUTL",
+   "5": "OUTH",
+   "6": "VREF",
+   "7": "GND PAD"
+  },
+  "src": "ds",
+  "loc": "p. 28 DRV0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one output, split into OUTH and OUTL",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 4.0,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.55,
+   "typ": 3.8,
+   "max": 4.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.3,
+   "typ": 3.55,
+   "max": 3.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "OUTH, peak, 0.22 uF, 1 kHz; by design",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 6.0,
+   "cond": "OUTL, peak, 0.22 uF, 1 kHz; by design",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.35,
+   "max": 1.5,
+   "cond": "OUTL, 25 C, 25 to 50 mA; the maximum at 50 mA, -40 to 140 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "1 nF, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "1 nF, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 5.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 5.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the switching times; the output swings to VREF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 140.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.3,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "IN+, IN-",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "gate_supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VREF, on-chip regulator of the output stage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.85,
+   "typ": 2.05,
+   "max": 2.25,
+   "cond": "IN+",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "IN+",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 11.9,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 49.7,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 18.8,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM487",
+   "kind": "spice",
+   "note": "UCC27611 Unencrypted PSpice Transient Model (Rev. B); plain text netlist; in ngspice at 5 V with 1 nF the output has moved 10 % after 12.3 ns (rising) and 12.2 ns (falling)"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives only the current at start-up, with VDD 3 V."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The pull-up resistance is printed with the limits only."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

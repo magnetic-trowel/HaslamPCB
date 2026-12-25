@@ -1,0 +1,399 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2121RUXR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2121RUXR: 2.8 to 22 V, 4.5 A, 56 mOhm two-input power multiplexer with adjustable current limit and soft start, VQFN-HR-12 (RUX0012A).",
+ "family": "Texas Instruments TPS212x, power multiplexer",
+ "variants": [
+  {
+   "mpn": "TPS2121RUXR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+   "revision": "SLVSEA3F - AUGUST 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "b2f5950f596dc2c4ca33e4ebac27fd35e4dcc68ea63e173466123e1118e91a06"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-12 (RUX0012A)",
+  "body_mm": [
+   2,
+   2.5,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.675,
+    -0.35,
+    1.05,
+    0.4
+   ],
+   [
+    "2",
+    -0.675,
+    0.35,
+    1.05,
+    0.4
+   ],
+   [
+    "3",
+    -0.75,
+    1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "4",
+    -0.25,
+    1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "5",
+    0.25,
+    1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "6",
+    0.75,
+    1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "7",
+    0.675,
+    0.35,
+    1.05,
+    0.4
+   ],
+   [
+    "8",
+    0.675,
+    -0.35,
+    1.05,
+    0.4
+   ],
+   [
+    "9",
+    0.75,
+    -1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    -1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    -0.25,
+    -1.15,
+    0.2,
+    0.6
+   ],
+   [
+    "12",
+    -0.75,
+    -1.15,
+    0.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "IN2",
+   "3": "CP2",
+   "4": "OV2",
+   "5": "OV1",
+   "6": "PR1",
+   "7": "IN1",
+   "8": "OUT",
+   "9": "ST",
+   "10": "ILIM",
+   "11": "SS",
+   "12": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 39 RUX0012A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two inputs, one output",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.8,
+   "max": 22.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "IN1, IN2, OUT",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "iout_max_A": {
+   "max": 4.5,
+   "cond": "recommended continuous input current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 56.0,
+   "max": 70.0,
+   "cond": "input of 5 V or more, 200 mA, 25 C, one path",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "into the input that feeds the output, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.5,
+   "max": 5.0,
+   "cond": "RILM 22.1 kohm, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "min": -1.0,
+   "max": 1.0,
+   "cond": "input to output, 5 V or less between them, 25 C; -80 to 80 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.2,
+   "cond": "RUX, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "lowest input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 100.0,
+   "cond": "input of 5 V or more, 200 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 0.0,
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "into the other input, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.65,
+   "max": 2.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switchover_us": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switchover_fast_us": {
+   "typ": 5.0,
+   "cond": "CP2 at or above its reference",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 1.5,
+   "max": 5.2,
+   "cond": "typical limits of the table, RILM 80 to 18.7 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 250.0,
+   "cond": "steady state",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_threshold_A": {
+   "min": 0.2,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "current from output to input that turns the path off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 38.5,
+   "cond": "RUX",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.4,
+   "cond": "RUX",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.702,
+     61.96
+    ],
+    [
+     5.001,
+     57.0
+    ],
+    [
+     21.95,
+     54.61
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 7-5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin_125C": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.702,
+     84.21
+    ],
+    [
+     5.001,
+     78.07
+    ],
+    [
+     12.0,
+     77.05
+    ],
+    [
+     20.0,
+     76.52
+    ],
+    [
+     21.95,
+     76.22
+    ]
+   ],
+   "cond": "typical, 200 mA, 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 7-5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "ILM = 65.2/RILM^0.861, A with RILM in kohm, 18 to 100 kohm",
+   "src": "ds",
+   "loc": "p. 13 current limit, equation 2",
+   "method": "text",
+   "check": "RILM 22.1 kohm gives 4.54 A; the table has 4.5 A"
+  },
+  "rise_time_setting": {
+   "expr": "slew rate 780 V/s at VIN 5 V, 800 at 12 V and 880 at 20 V with CSS 100 nF; 88, 92 and 92 with 1 uF; 8.8, 9.6 and 10.4 with 10 uF",
+   "src": "ds",
+   "loc": "p. 13 table 9-1",
+   "method": "text",
+   "check": "CSS 100 nF at 12 V: 12/800 = 15 ms"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMCO8",
+   "kind": "spice",
+   "note": "TPS2121 Unencrypted PSpice Transient Model Package (Rev. A); plain text netlist; not simulated"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "shutdown_uA",
+   "reason": "The table has the quiescent and the standby current and no current with both paths off."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "Set by the soft-start capacitor: equations.rise_time_setting."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure against temperature: Figure 7-5 against the input voltage has curves at -40, 25, 85 and 125 C, of which rds_on_vs_vin and rds_on_vs_vin_125C are two."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

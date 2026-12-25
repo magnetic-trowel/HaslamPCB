@@ -91,7 +91,7 @@ class _Space:
 
     def __init__(self, routed, info, plan):
         from shapely.strtree import STRtree
-        from .constraints import _pad_shapes, _poly
+        from .constraints import _pad_shapes, _poly, tie_pads
         self.routed, self.plan = routed, plan
         self.items = []   # (geometry, net, kind, layer or None, obstacle class or None, uuid)
         for u, r in routed.items():
@@ -104,6 +104,8 @@ class _Space:
                     self.items.append((g, pd.get("net") or "", "pad", l, cls, None))
         for g in info.get("graphics") or []:
             for l, polys in (g.get("layers") or {}).items():
+                if tie_pads(info, g, l):
+                    continue      # a net tie's copper: the plan's obstacles hold what of it binds
                 for rr in polys:
                     pg = _poly(rr)
                     if pg is not None:

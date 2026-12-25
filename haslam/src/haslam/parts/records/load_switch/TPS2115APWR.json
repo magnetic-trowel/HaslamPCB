@@ -1,0 +1,375 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2115APWR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2115APWR: 2.8 to 5.5 V, 1.25 A, 84 mOhm two-input power multiplexer with adjustable current limit and automatic or manual selection, TSSOP-8 (PW0008A).",
+ "family": "Texas Instruments TPS211x, power multiplexer",
+ "variants": [
+  {
+   "mpn": "TPS2114APWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2115APWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS2115ADRBR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2115a.pdf",
+   "revision": "MARCH 2004",
+   "retrieved": "2026-12-24",
+   "sha256": "a8e8a6ddffb36145779bb6f1e7cba8ca62c23c114993e437a0d6a918c4d468a1"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-8 (PW0008A)",
+  "body_mm": [
+   3,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "STAT",
+   "2": "D0",
+   "3": "D1",
+   "4": "ILIM",
+   "5": "GND",
+   "6": "IN2",
+   "7": "OUT",
+   "8": "IN1"
+  },
+  "src": "ds",
+  "loc": "p. 31 PW0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two inputs, one output",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.8,
+   "max": 5.5,
+   "cond": "recommended; one input may be as low as 1.5 V while the other is at 2.8 V or more",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN1, IN2, D0, D1, ILIM",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 84.0,
+   "max": 110.0,
+   "cond": "both inputs 5 V, 500 mA, 25 C, one path",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 90.0,
+   "cond": "into IN1 at 5.5 V, IN2 at 3.3 V, IN1 on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "into IN1 at 5.5 V, IN2 at 3.3 V, both off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.95,
+   "typ": 1.25,
+   "max": 1.56,
+   "cond": "RILIM 400 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 1000.0,
+   "typ": 1800.0,
+   "max": 3000.0,
+   "cond": "5 V, 1 uF, 500 mA, 25 C, from enable",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.3,
+   "max": 5.0,
+   "cond": "output at 5.5 V to an input at ground, both off, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 256.0,
+   "cond": "PW, 1 over the printed derating factor of 3.9 mW/C",
+   "src": "ds",
+   "loc": "p. 3 dissipation ratings",
+   "method": "computed"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "D0, D1",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "D0, D1",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 5.0,
+   "cond": "IN1 to the shorted output, both off, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.58,
+   "max": 2.8,
+   "cond": "internal supply, the higher input",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.53,
+   "cond": "internal supply, the higher input",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "VOUT - VIN below which the switch closes",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "cond": "in current limit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switchover_us": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "10 uF, 500 mA, 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 150.0,
+   "cond": "both inputs 5 V, 500 mA, 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.63,
+   "max": 1.25,
+   "cond": "recommended adjustment range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.41,
+     67.32
+    ],
+    [
+     14.9,
+     81.41
+    ],
+    [
+     35.1,
+     87.62
+    ],
+    [
+     47.47,
+     90.8
+    ],
+    [
+     125.0,
+     114.1
+    ]
+   ],
+   "cond": "typical; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 14 Figure 8",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.803,
+     83.6
+    ],
+    [
+     3.662,
+     83.6
+    ],
+    [
+     3.899,
+     83.86
+    ],
+    [
+     4.389,
+     83.86
+    ],
+    [
+     4.631,
+     84.11
+    ],
+    [
+     5.156,
+     84.11
+    ],
+    [
+     5.303,
+     84.36
+    ],
+    [
+     5.505,
+     84.36
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 14 Figure 9",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "IL = 500/RILIM, A with RILIM in ohm",
+   "src": "ds",
+   "loc": "p. 17 current limiting",
+   "method": "text",
+   "check": "RILIM 400 ohm gives 1.25 A, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1EDN6550BXTSA1",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "1EDN6550BXTSA1: 4 A source / 8 A sink gate driver with differential inputs that stand a ground shift, split outputs, 12.2 V lockout, 4.5 to 20 V, SOT-23-6 (PG-SOT23-6).",
+ "family": "Infineon EiceDRIVER 1EDNx550, single-channel driver with true differential inputs",
+ "variants": [
+  {
+   "mpn": "1EDN7550BXTSA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "1EDN8550BXTSA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "1EDN6550BXTSA1",
+   "note": "this record"
+  },
+  {
+   "mpn": "1EDN9550BXTSA1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-1edn7550b-datasheet-en.pdf",
+   "revision": "2026-01-08",
+   "retrieved": "2026-12-24",
+   "sha256": "966e5d932c998786ab844a5a4396d818951a3b3a7fb0fa233243868ff79e98d4"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (PG-SOT23-6)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.5
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.5
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.5
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.5
+   ],
+   [
+    "5",
+    1.2,
+    0.0,
+    0.8,
+    0.5
+   ],
+   [
+    "6",
+    1.2,
+    -0.95,
+    0.8,
+    0.5
+   ]
+  ],
+  "pins": {
+   "1": "IN-",
+   "2": "GND",
+   "3": "IN+",
+   "4": "VDD",
+   "5": "OUT_SRC",
+   "6": "OUT_SNK"
+  },
+  "src": "ds",
+  "loc": "p. 25 Figure 16, footprint, a drawing without text"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "one output, split into source and sink pins",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 20.0,
+   "cond": "operating range; the lockout sets the lower end",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.7,
+   "typ": 12.2,
+   "max": 12.7,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 11.0,
+   "typ": 11.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "OUT_SRC, peak, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 8.0,
+   "cond": "OUT_SNK, peak, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.85,
+   "cond": "OUT_SRC, 50 mA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.35,
+   "cond": "OUT_SNK, 50 mA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 38.0,
+   "typ": 45.0,
+   "max": 55.0,
+   "cond": "200 pF, to the output rising",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 38.0,
+   "typ": 45.0,
+   "max": 55.0,
+   "cond": "200 pF, to the output falling",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 6.5,
+   "max": 15.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 4.5,
+   "max": 15.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the tables, unless stated otherwise",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 900.0,
+   "cond": "VDD 12 V, output low; 1.1 mA with the output high",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range; use above 125 C may shorten the life",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.1,
+   "cond": "SOT23-6",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VDD to GND",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "input_threshold_rising_V": {
+   "typ": 1.7,
+   "cond": "difference of the two input resistors' far ends, any VDD",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_threshold_falling_V": {
+   "typ": 1.5,
+   "cond": "difference of the two input resistors' far ends, any VDD",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 25.0,
+   "cond": "input pulse",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 79.9,
+   "cond": "SOT23-6",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 65.2,
+   "cond": "SOT23-6",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  }
+ },
+ "notes": [
+  "Resistors in series with IN+ and IN- set the common-mode range; the thresholds hold for the voltage difference before them."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

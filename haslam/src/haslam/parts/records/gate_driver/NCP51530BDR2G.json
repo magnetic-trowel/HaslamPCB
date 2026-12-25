@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP51530BDR2G",
+ "manufacturer": "onsemi",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "NCP51530BDR2G: 3.5 A source / 3 A sink half-bridge driver, two independent inputs, 700 V, for an external bootstrap diode, SOIC-8 (CASE 751-07).",
+ "family": "onsemi NCP51530, 700 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "NCP51530ADR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP51530BDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp51530-d.pdf",
+   "revision": "Rev. 6",
+   "retrieved": "2026-12-24",
+   "sha256": "76f559581a46881456f6f6e2cc6002d7439fec8628e1d1b1e7e0282939100709"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (CASE 751-07)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "2",
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "3",
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "4",
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "5",
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "6",
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "7",
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "8",
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "HIN",
+   "2": "LIN",
+   "3": "GND",
+   "4": "LO",
+   "5": "VCC",
+   "6": "HB",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 28 CASE 751-07 soldering footprint"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.6,
+   "typ": 9.1,
+   "max": 9.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 8.6,
+   "cond": "VDD rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 3.5,
+   "cond": "peak, output at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 3.0,
+   "cond": "peak, output at the supply",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.5,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.25,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "no load, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "1 nF; the span of the edge is a figure",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC and boot to bridge of the tables",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 150.0,
+   "max": 250.0,
+   "cond": "VCC, both inputs low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 183.0,
+   "cond": "SOIC8, 50 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "boot to bridge, both inputs low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 6.0,
+   "max": 11.0,
+   "cond": "boot and bridge at 700 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -1.0,
+   "max": 700.0,
+   "cond": "bridge pin, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 17.0,
+   "cond": "boot to bridge, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the bridge pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.3,
+   "typ": 2.7,
+   "max": 3.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 1.0,
+   "typ": 1.4,
+   "max": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 7.0,
+   "cond": "between the high and the low side, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_uvlo_falling_V": {
+   "typ": 8.0,
+   "cond": "HB to HS rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
