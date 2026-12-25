@@ -20,6 +20,7 @@ when the record gives a typical value and a limit:
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
     cj_F         cj_pF of a diode and its cj_vs_vr curve from 1 V up
+    vf_V         a diode's forward drop (forward_V): [lowest, typical, highest] at the current asked for, else at the printed one
     I_out_max_A  iout_max_A                                           one number: typ, else max, else min
     I_sw_max_A   current_limit_A of a converter with its switch inside: a bound on the switch current, never an output current.
                                                                       One number: min, else typ, else max
@@ -28,7 +29,7 @@ when the record gives a typical value and a limit:
     I_supply_A   supply_A, supply_max_A                               [typ/3, typ, max]; max is 3 typ where the sheet gives
                                                                       none or one over 10 typ (a driver's load current)
 
-lookup(text, best) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
+lookup(text, best, amps) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
 text that holds only the start of part numbers (`LMR51430`, made at 500 kHz and at 1.1 MHz) gets, for every fact, the range over
 all records of the family, and its source names them: the board does not say which one is fitted. A board record whose own part
 number is the text comes before the family; any other fills in what the full records do not state.
@@ -54,6 +55,8 @@ RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_m
 CONSUMERS = ('mcu','module')
 FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
+_IF = re.compile(r'\bI_?F *=? *([\d.]+) *(m?)A\b',re.I)    # the forward current a printed drop holds at
+_AT_C = re.compile(r'vf_vs_if(?:_(\d+)C)?$')               # the measured curves from 25 C up; a maker's model has another name
 FAMILY_MIN = 5                                          # letters and digits of a text that may name a family by its start
 
 
@@ -95,13 +98,43 @@ def _sources(record):
             out[name] = [key]
     if 'I_sw_max_A' in out and library.topology(record.get('summary','')).endswith('controller'):
         del out['I_sw_max_A']                           # its switches are other parts
+    if kind=='diode' and 'vf_V' in params:
+        out['vf_V'] = ['vf_V']
     if kind in CONSUMERS and params.get('supply_A',{}).get('typ'):
         out['I_supply_A'] = [k for k in ('supply_A','supply_max_A') if k in params]
     return out
 
 
-def facts(record):
-    """{name: number, [lo, hi] or [lo, typ, hi]} for the evaluator; {} when the record holds nothing it reads."""
+def forward_V(record,amps=None):
+    """A diode's forward drop [lowest, typical, highest], or one number, at a forward current (A; None: the one its printed drop holds at).
+
+    typical   the typical curve at 25 C, else the printed typical drop, else the printed maximum
+    lowest    the lowest of the curves from 25 C up: a warm junction drops less
+    highest   the printed maximum: it bounds every smaller current too. Beyond its own current it rises as the typical curve does
+
+    A curve is read at its end where the current lies outside it: too high a drop below, too low a one above."""
+    printed,curves = record['params']['vf_V'],record.get('curves',{})
+    at = _IF.search(printed.get('cond',''))
+    at = float(at[1])*(1e-3 if at[2] else 1) if at else None
+    i = amps or at
+
+    def read(name,x):
+        pts = curves[name]['points']
+        return library.interpolate(record,name,min(max(x,pts[0][0]),pts[-1][0]))
+    warm = [read(k,i) for k in curves if _AT_C.match(k) and int(_AT_C.match(k)[1] or 25)>=25] if i else []
+    typ = read('vf_vs_if',i) if i and 'vf_vs_if' in curves else None
+    if amps is None or typ is None:
+        typ = printed.get('typ',typ or printed.get('max',printed.get('min')))
+    top = printed.get('max',typ)
+    if amps and at and amps>at and 'vf_vs_if' in curves:
+        top += read('vf_vs_if',amps)-read('vf_vs_if',at)
+    lo,hi = min([typ,*warm]),max([typ,top,*warm])
+    return typ if lo==hi else [lo,typ,hi]
+
+
+def facts(record,amps=None):
+    """{name: number, [lo, hi] or [lo, typ, hi]} for the evaluator; {} when the record holds nothing it reads. amps: the forward current of a
+    diode, for its drop."""
     params,out = record.get('params',{}),{}
     scale = {name:x for name,_,x,_ in SPANS}
     order = {name:o for name,_,_,o in RATINGS}
@@ -114,6 +147,8 @@ def facts(record):
             out[name] = [_si(x,scale[name]) for x in v] if isinstance(v,list) else _si(v,scale[name])
         elif name in order:
             out[name] = next(params[keys[0]][n] for n in order[name] if params[keys[0]].get(n,0)>0)
+        elif name=='vf_V':
+            out[name] = forward_V(record,amps)
         else:
             typ,top = params['supply_A']['typ'],params.get('supply_max_A',{}).get('max')
             out[name] = [typ/3,typ,top if top and typ<=top<=10*typ else 3*typ]
@@ -192,9 +227,9 @@ def full(text):
 
 
 @lru_cache(maxsize=512)
-def _read(path):
+def _read(path,amps=None):
     r = library.load(path)
-    return r['mpn'],facts(r),sources(r)
+    return r['mpn'],facts(r,amps),sources(r)
 
 
 def _join(values):
@@ -205,15 +240,16 @@ def _join(values):
     return lo if lo==hi else [lo,typ.pop(),hi] if len(typ)==1 else [lo,hi]
 
 
-def lookup(text,best):
-    """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None."""
+def lookup(text,best,amps=None):
+    """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None. amps: the forward current of
+    a diode, for its drop (a board record has the printed one only)."""
     paths,exact,word = full(text)
     out = {}
     if exact:
-        _,data,src = _read(paths[0])
+        _,data,src = _read(paths[0],amps)
         out = {k:(v,src[k]) for k,v in data.items()}
     elif paths:
-        family = [_read(p) for p in paths]
+        family = [_read(p,amps) for p in paths]
         whole = best and plain(best['mpn'])==word       # the board record is of the very part the text names: it comes first
         if whole:
             out = {k:(v,best['sources'][k]) for k,v in best['data'].items()}

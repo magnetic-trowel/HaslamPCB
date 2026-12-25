@@ -185,9 +185,39 @@ def junction_param(bd, intent, ref):
                  f"parts.{ref}.theta_jc_bot_C_W, psi_jb_C_W or theta_jb_C_W")
 
 
-def params(bd, dcp, P, intent=None):
+def forward_drop(ref, intent, text, amps):
+    """Param heat:<ref>.V_f_V of a rectifying diode: the intent file's parts.<ref>.V_f_V, else the library record its text names at the
+    current it carries (haslam.parts.board.forward_V), else None. text, amps: {ref: value and footprint name}, {ref: A}."""
+    from .beliefs import intent_value, lookup
+    iv = intent_value(intent, "parts", ref, "V_f_V")
+    if iv:
+        return Param(f"heat:{ref}", "V_f_V", *iv, "V", "intent", "the intent file")
+    i = (amps or {}).get(ref) or None
+    v = lookup((text or {}).get(ref, ""), i).get("vf_V")
+    return v and Param(f"heat:{ref}", "V_f_V", *v[:3], "V", "part_table",
+                       f"forward drop at {f'the {i:.3g} A it carries' if i else 'its rated current'}: {v[3]}")
+
+
+def rectified_A(bd, dcp, cv):
+    """{diode ref: A} while it conducts, at a corner cv of the DC flow: the inductor current of the cell it rectifies, what a rail fed
+    through it draws."""
+    from . import dc as DC
+    out, inj = {}, None
+    for r, f in dcp.feeds.items():
+        if f["kind"] == "cell" and f["cell"]["rect"]:
+            i, ref = (cv.get(f["cell"]["src"]) or {}).get("I_A", 0.0), f["cell"]["rect"]
+        elif f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
+            inj = DC.injections(dcp, cv) if inj is None else inj
+            i, ref = DC._sign(dcp, r) * sum(inj.get(q, 0.0) for q in f.get("out") or []), f["ref"]
+        else:
+            continue
+        out[ref] = max(out.get(ref, 0.0), i)
+    return out
+
+
+def params(bd, dcp, P, intent=None, text=None, amps=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps: forward_drop."""
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -232,6 +262,10 @@ def params(bd, dcp, P, intent=None):
     for ref in sorted(r for r in hot if r):
         out.append(junction_param(bd, intent, ref))
     for f in dcp.feeds.values():
+        if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
+            drop = forward_drop(f["ref"], intent, text, amps)
+            if drop and (drop.subject, drop.name) not in {(p.subject, p.name) for p in out}:
+                out.append(drop)
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
             iv = intent_value(intent, "parts", f["ref"], "R_on_ohm")
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
@@ -241,7 +275,8 @@ def params(bd, dcp, P, intent=None):
             continue
         c = f["cell"]
         if c["rect"]:
-            out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
+            out.append(forward_drop(c["rect"], intent, text, amps) or
+                       Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
                              "rectifier forward drop (small Schottky class range)"))
         ron = (P.get(c["src"]) or {}).get("R_on")
         out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
@@ -687,11 +722,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     from . import dc as DC
     from . import harm as HA
     t0 = time.time()
-    hp = params(bd, dcp, P, intent)
-    for p in hp if ledger is not None else []:
-        ledger.add(p)
     ncp = n_points(n_corners)
-    hc = corners(hp, n=n_corners, seed=seed + 2)
     own = corners(dcp.params, n=n_corners, seed=seed + 1) if dcp.params else [{} for _ in range(ncp)]
     # a package's thermal time constant is seconds: its temperature follows the sustained draw, not a
     # radio's transmit burst or a boot peak, so the loads' currents sit at their typical point here (the
@@ -727,10 +758,12 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                 cell_out[f["cell"]["src2"]] = cell_out[f["cell"]["src"]]
     idle = idle_cells(bd, cell_out)
     nlp = noload_params(dcp, idle, intent)
-    for p in nlp if ledger is not None else []:
-        ledger.add(p)
     nlc = corners(nlp, n=n_corners, seed=seed + 3) if nlp else [{}] * ncp   # own samples: the others stay as they were
     cvs, ac_scale = cell_points(dcp, srcs, cps, own, cell_out, nlc, idle, P)
+    hp = params(bd, dcp, P, intent, {fp.ref: f"{fp.value} {fp.lib_id}" for fp in b.footprints}, rectified_A(bd, dcp, cvs[0]))
+    for p in hp + nlp if ledger is not None else []:
+        ledger.add(p)
+    hc = corners(hp, n=n_corners, seed=seed + 2)
     if ac_parts:
         ac_parts = {k: [w * ac_scale.get(k, [1.0] * ncp)[c] for c, w in enumerate(v)] for k, v in ac_parts.items()}
     m = bm.m

@@ -129,14 +129,14 @@ def best_match(entries, pattern_of, text, value=None, name_of=None):
     return best
 
 
-def lookup(text):
+def lookup(text, amps=None):
     """{name: (typ, lo, hi, source text)} for the part a board's text names: the full record with that part number, else the
     range over the family it starts, with the board record that names it best (match_rank: from a word boundary, the most
     specific) for what those leave out (haslam.parts.board.lookup). The source text starts with the document and says
-    AMBIGUOUS where the records disagree."""
+    AMBIGUOUS where the records disagree. amps: a diode's forward current, for its drop vf_V."""
     from haslam.intent.facts import interval
     best = best_match(parts_table(), lambda e: e["match"], text)
-    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(text, best).items()}
+    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(text, best, amps).items()}
 
 
 def intent_value(intent, section, key, name):
