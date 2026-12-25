@@ -242,9 +242,13 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
             d.board_spec.min_clearance_mm = d.board_spec.min_clearance_mm or c
             findings.append(Finding("layout.fab_minimums", "info",
                                     f"board minimums track {t:g} mm, clearance {c:g} mm ({why})"))
-    if d.board_spec is not None and getattr(d.board_spec, "fab", None):
-        from . import fab as FAB
-        prof = FAB.load(d.board_spec.fab)
+    from . import fab as FAB
+    for bs in d.boards.values():
+        problem = FAB.for_board(bs)[1]
+        if problem:
+            findings.append(Finding("layout.fab_profile", "error", problem))
+    prof = FAB.for_board(d.board_spec)[0]
+    if prof:
         br = FAB.board_rules(prof)
         for attr, key in (("min_track_mm", "min_track_width"), ("min_clearance_mm", "min_clearance")):
             v = getattr(d.board_spec, attr)
@@ -294,8 +298,8 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
                 w = SchematicWriter(d, symlibs, title_date=date, blocks=blocks, slug=slug, board=name)
                 w.write(sub)
                 write_project(sub, d, w.st, netclasses, slug=slug, parts=[p for b in blocks for p in b.parts],
-                              fplibs=fplibs)
-                (sub / f"{slug}.kicad_dru").write_text(dru_text(d, netclasses))
+                              fplibs=fplibs, board=name)
+                (sub / f"{slug}.kicad_dru").write_text(dru_text(d, netclasses, board=name))
                 if use_kicad and kicad.get("ran"):
                     probs = parity(kicad_cli(), sub / f"{slug}.kicad_sch", d, netclasses, blocks)
                     kicad["boards"][name] = probs

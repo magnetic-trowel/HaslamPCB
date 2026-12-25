@@ -28,6 +28,28 @@ def names():
     return sorted(p.stem for p in HERE.glob("*.json"))
 
 
+def for_board(spec):
+    """(profile or None, problem or None) of a board: the profile it names, else the one for its layer count and outer
+    copper weight, whose limits differ (JLC's narrowest track is 0.10 mm at 1 oz and 0.16 mm at 2 oz). `problem` says
+    that the named profile is for another build, or that no profile covers this one."""
+    if spec is None:
+        return None, None
+    build = f"{spec.layers} layers, {spec.copper_oz:g} oz"
+
+    def covers(p):
+        lo, hi = p["layers"]
+        return lo <= spec.layers <= hi and abs(p["copper_oz"] - spec.copper_oz) < 1e-9
+    if spec.fab:
+        p = load(spec.fab)
+        return p, None if covers(p) else (f"board {spec.name} ({build}) names fab profile {p['name']}, which is for "
+                                          f"{p['layers'][0]}-{p['layers'][1]} layers at {p['copper_oz']:g} oz")
+    fit = [p for p in map(load, names()) if covers(p)]
+    if fit:
+        return fit[0], None
+    return None, (f"no fab profile covers board {spec.name} ({build}); profiles: {', '.join(names())}. Add one with the "
+                  "fab's limits for this build")
+
+
 def board_rules(profile):
     """{.kicad_pro rule key: mm}."""
     return {k: v[0] for k, v in profile.get("board", {}).items()}

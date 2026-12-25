@@ -61,7 +61,7 @@ native KiCad, `HASLAM_KICAD_PYTHON` (KiCad's own Python; the PATH `python3` may 
 `haslam.board.dru_check` (setup.sh `--all` puts `haslam/src` on this venv's path with a `.pth` file; else put it on
 `PYTHONPATH`); without it, the build runs haslamsynth's own lint only and says so.
 
-Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`, default `jlc-2layer-1oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
+Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`; by default JLCPCB's for the board's `layers` and `copper_oz`: `jlc-2layer-1oz`, `jlc-4layer-1oz` (4 or more layers), `jlc-2layer-2oz`, `jlc-4layer-2oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
 
 `build` exits non-zero while any unwaived error remains. Iterate until it is clean, then read
 `report.md`: warnings are things a reviewer will ask about.

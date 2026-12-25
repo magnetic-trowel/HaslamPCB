@@ -285,13 +285,19 @@ def finest_pitch(design, fplibs):
 
 def board_minimums(design, fplibs):
     """(min track, min clearance, why) for the board: the design's BoardSpec values, else FINE_PITCH_MINS when a
-    footprint's pitch is at or below FINE_PITCH, else DEFAULT_MINS."""
+    footprint's pitch is at or below FINE_PITCH, else DEFAULT_MINS; the defaults never below the board's fab profile."""
+    from . import fab as FAB
     bs = design.board_spec
     pitch, ref = finest_pitch(design, fplibs)
     fine = pitch <= FINE_PITCH
     dt, dc = FINE_PITCH_MINS if fine else DEFAULT_MINS
     why = (f"{ref} pitch {pitch:.2f} mm <= {FINE_PITCH} mm: JLCPCB standard 2-layer minimums" if fine
            else "no footprint finer than 0.65 mm: KiCad's defaults")
+    prof, _ = FAB.for_board(bs)
+    limits = FAB.board_rules(prof) if prof else {}
+    ft, fc = max(dt, limits.get("min_track_width", 0)), max(dc, limits.get("min_clearance", 0))
+    if (ft, fc) != (dt, dc):
+        dt, dc, why = ft, fc, f"{why}; raised to fab profile {prof['name']}"
     t = bs.min_track_mm if bs and bs.min_track_mm else dt
     c = bs.min_clearance_mm if bs and bs.min_clearance_mm else dc
     if bs and (bs.min_track_mm or bs.min_clearance_mm):
