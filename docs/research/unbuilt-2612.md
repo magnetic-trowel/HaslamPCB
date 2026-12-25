@@ -65,7 +65,7 @@ Checked at `fce4f3725` on the 189 boards of its A/Bs: main finds all 278 cells `
 
 ## Tests nobody has run
 
-Written 2026-12-25; searched for in the docs, `tools/` and the stored experiments, none found. All use stored boards; costs are estimates. Not listed: work already on open branches (link price, link repair, second router). Rows 1 and 2 have been run since; their last column holds the result.
+Written 2026-12-25; searched for in the docs, `tools/` and the stored experiments, none found. All use stored boards; costs are estimates. Not listed: work already on open branches (link price, link repair, second router). Rows 1, 2, 7 and 8 have been run since; their last column holds the result.
 
 | # | Question (ids) | Cheapest decisive test | Cost | Killed by |
 |---|---|---|---|---|
@@ -75,8 +75,8 @@ Written 2026-12-25; searched for in the docs, `tools/` and the stored experiment
 | 4 | **Where a decoupling via helps most** (CD3, CD21, VP11) | 40 stored boards: try one more ground or rail via at each legal spot near the 10 worst capacitors, keep the best, evaluate | ~10 CPU-h | median loop inductance falls under 5 %, or legal spots exist for under a quarter |
 | 5 | **How much DC loss does our rail copper waste against the human's?** (VP3, OP29) | Floor of equal copper area (closed form of `val_floor_census.py`) on the rails of 40 boards, ours and human, currents from the DC plan | ~5 CPU-h | avoidable share equal within 5 points: shape synthesis (row 12) is not where we lose |
 | 6 | **Inductance shared by gate drive and power loop** (PW45, DR46), which no critic sees | Count discrete half bridges in the corpus; extract the shared source path, human against ours | ~3 CPU-h | under 20 boards, or L·di/dt under a tenth of the gate drive on both sides |
-| 7 | **Copper that couples around a filter** (CT25) | Capacitance between the noisy and the clean side of each input filter, human against ours; the ceiling it sets on attenuation | ~3 CPU-h | ceiling above the filter's own attenuation up to 30 MHz on 9 of 10 boards |
-| 8 | **Closed copper rings under inductors** (CT6) | Holes of zone fills and closed tracks under each converter inductor; induced current from the existing field solver | ~2 CPU-h | ring loss under 1 % of the stage's loss on every board |
+| 7 | **Copper that couples around a filter** (CT25). **Run 2026-12-25, dead** ([result](dead-ends-2612-test-physics.md#7-copper-that-couples-around-a-filter-part-ct25)) | Capacitance between the noisy and the clean side of each input filter, human against ours; the ceiling it sets on attenuation | ~3 CPU-h | Rule fired: the copper stays below the part up to 30 MHz on 30 of 31 boards of ours and 31 of 31 human. Rule: ceiling above the filter's own attenuation up to 30 MHz on 9 of 10 boards |
+| 8 | **Closed copper rings under inductors** (CT6). **Run 2026-12-25, undecided** ([result](dead-ends-2612-test-physics.md#8-closed-copper-rings-under-inductors-ct6)) | Holes of zone fills and closed tracks under each converter inductor; induced current from the existing field solver | ~2 CPU-h | Not fired: 1.4 % on one human layout, at most 0.16 % on ours; 24 of 47 cases not measured, rerun queued. Rule: ring loss under 1 % of the stage's loss on every board |
 
 ## Open questions
 
