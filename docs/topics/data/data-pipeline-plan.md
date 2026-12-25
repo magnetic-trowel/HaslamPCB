@@ -1,7 +1,9 @@
 # Concrete data pipeline plan: scrape, qualify, label, train, evaluate
 
-Scope: the planned end-to-end data pipeline from discovery to evaluation (synthesis plan from the data note; yields extrapolated from samples of 22–1,183 boards, a full run is needed) [I]. Not here: what was actually built -> [research/data/board-corpus](../../research/data/board-corpus.md); recipe evidence -> [training-recipes](training-recipes.md); ranker evidence -> [imitation-and-learned-scores](imitation-and-learned-scores.md).
+Scope: the planned end-to-end data pipeline from discovery to evaluation (synthesis plan from the data note; targets extrapolated from samples of 22–1,183 boards) [I]. Not here: what was actually built -> [research/data/board-corpus](../../research/data/board-corpus.md); recipe evidence -> [training-recipes](training-recipes.md); ranker evidence -> [imitation-and-learned-scores](imitation-and-learned-scores.md).
 Keys: data pipeline, manifest fields, ref_open, qualification, auto-labelling, outcome-labelled placement sets, training order, evaluation splits, baselines, ablations
+
+Status (2026-12-24): steps 1–3 done by the board corpus ([wide-board-corpus](wide-board-corpus.md)). Of step 4 only passive poses were made; of step 5 the prior tables were tested as soft springs and **did not work** ([measured-priors](measured-priors.md#open-questions)). No retrieval, model training or outcome-labelled set exists; not started.
 
 ## Targets and principles [I]
 
@@ -58,7 +60,7 @@ Published data products: CDLA-Permissive-2.0, tier A only.
 
 ## Open questions
 
-- Yields are extrapolations; a full run is needed.
+- Yields, measured on the 14,318 boards of the wide manifests: 11,360 fully routed, 2,449 DRC-clean; permissive (tier A) 4,202 routed, 1,131 routed and DRC-clean, of which 166 with 4 or more layers [M, counted 2026-12-24; boards that declare 16 layers left out of the last count]. The targets are met except professional multilayer boards under tier A.
 - Round-trip "equivalence" tolerance needs calibration.
 - How much expert preference data is needed is unknown.
 
