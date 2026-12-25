@@ -27,9 +27,11 @@ else $HASLAM_KICAD_WRAP kicad-cli. The board's .kicad_pro/.kicad_dru (and the pr
    of a through-hole part. Rotation: KiCad's on the top; 180 - KiCad's on the bottom (JLC reads rotations as seen
    from above); then the per-footprint correction of haslamsynth/fab/jlc_cpl_rotations.csv (that plugin's table,
    first matching regex on the footprint name), after the cited rows of jlc_cpl_rotations_extra.csv (beside this
-   script). The table is a convention, not a measurement (JLCKicadTools' table gives other values for some
-   packages, e.g. QFN 270 and SOT-23 -90 against 90 and 180 here), so the report lists every corrected part, and every polarised part (3+ pads, diodes, LEDs, electrolytics) without an entry,
-   for a check in JLC's placement preview.
+   script). JLC's zero orientation is the part's orientation in its tape, so jlc_tape_quadrants.csv (pin-1 quadrant per
+   package, from manufacturers' tape tables) tells which corrections have evidence: SOT-23 is 180, not the -90 of
+   JLCKicadTools' table; a QFN has no single value, its quadrant depends on the part. The report lists every corrected
+   part, and in `check_in_jlc_preview`, each with its `why`, the parts to look at in JLC's placement preview: a
+   correction the quadrants do not confirm, and a polarised part (3+ pads, diodes, LEDs, electrolytics) with none.
 6. OUTDIR/<stem>-bom.csv (Comment, Designator, Footprint, LCSC Part #) grouped by value, footprint and LCSC
    number, from the footprints' fields; parts marked DNP, excluded from the BOM, board-only, or with an
    "Assembly" field saying they are not JLC's (a plug-in module) are left out and listed in the report.
@@ -56,6 +58,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROT_TABLE = HERE.parent / "src" / "haslamsynth" / "fab" / "jlc_cpl_rotations.csv"
+TAPE_TABLE = HERE / "jlc_tape_quadrants.csv"             # pin-1 quadrant in the tape per package, with sources
 ROT_EXTRA = HERE / "jlc_cpl_rotations_extra.csv"         # cited rows the upstream table lacks, matched first
 LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
 REFILL = r'''
@@ -136,6 +139,34 @@ def match_rotation(fpid, table):
     for row in table if lib else []:
         if ":" not in row[1] and re.search(row[0], lib):
             return row
+    return None
+
+
+# Correction for a footprint with pin 1 top left at 0 degrees, per EIA-481 pin-1 quadrant of its tape. JLC's zero
+# is the tape with its sprocket holes on the left, a quarter turn anticlockwise from EIA-481's view, so pin 1 of a Q2
+# part is top left as KiCad draws it. That turn is fixed by SOIC (Q1, 270) and SOT-223, SOT-89 (Q3, 180), on which
+# every public table agrees.
+QUADRANT_CORRECTION = {"Q1": 270.0, "Q2": 0.0, "Q3": 180.0, "Q4": 90.0}
+
+
+def load_quadrants(path=TAPE_TABLE):
+    """[(compiled regex, {quadrant: ...}, source)] in file order (first match wins)."""
+    lines = [ln for ln in Path(path).read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    return [(re.compile(r[0]), tuple(r[1].split()), r[2]) for r in csv.reader(lines[1:])]
+
+
+def rotation_doubt(fpid, correction, quadrants):
+    """Why a CPL rotation needs a look in JLC's placement preview, or None when the package's tape quadrant confirms the
+    correction (None: no correction was applied)."""
+    name = fpid.rpartition(":")[2]
+    row = next((r for r in quadrants if r[0].search(name)), None)
+    if row is None:
+        return "no correction known for this package" if correction is None else "correction from the plugin's table only"
+    _, quads, src = row
+    if len(quads) > 1:
+        return f"tape orientation differs between parts of this package ({', '.join(quads)}: {src})"
+    if QUADRANT_CORRECTION[quads[0]] != (correction or 0.0) % 360:
+        return f"{correction or 0:g} applied, but tape quadrant {quads[0]} would be {QUADRANT_CORRECTION[quads[0]]:g} ({src})"
     return None
 
 
@@ -282,6 +313,7 @@ def main(argv=None):
         return why is not None
     table = load_rotations(ROT_EXTRA) + load_rotations()
     cpl = out / f"{stem}-cpl.csv"
+    quadrants = load_quadrants()
     corrected, unchecked = [], []
     with open(cpl, "w", newline="") as fo:
         w = csv.writer(fo)
@@ -293,8 +325,10 @@ def main(argv=None):
             w.writerow(row)
             if hit:
                 corrected.append(rec)
-            elif polarised(f["ref"], f["fpid"], f.get("npads", 0)):
-                unchecked.append(rec)
+            if hit or polarised(f["ref"], f["fpid"], f.get("npads", 0)):
+                why = rotation_doubt(f["fpid"], rec.get("correction"), quadrants)
+                if why:
+                    unchecked.append(dict(rec, why=why))
     groups = {}
     for f in fps:
         if excluded(f["ref"]):
@@ -330,7 +364,7 @@ def main(argv=None):
     (out / "fab-report.json").write_text(json.dumps(rep, indent=1))
     print(f"wrote {z.name}, {cpl.name}, {bom.name}: {len(groups)} BOM lines, {len(missing)} without an LCSC number, "
           f"{len(left_out)} parts left out; {len(ext)} of {len(kind)} unique parts extended (or unmarked); CPL: "
-          f"{len(corrected)} rotations corrected, {len(unchecked)} polarised parts without a table entry "
+          f"{len(corrected)} rotations corrected, {len(unchecked)} parts whose rotation nothing confirms "
           f"({', '.join(r['ref'] for r in unchecked[:12])}{' ...' if len(unchecked) > 12 else ''}): check them in "
           f"JLC's placement preview" + (f"; {len(rep['renders'])} renders" if "renders" in rep else ""))
     return 0
