@@ -892,20 +892,15 @@ def _poly(z):
     return pcbnew.SHAPE_POLY_SET(z.Outline())
 
 
-def _overlap(a, b):
-    """Area (nm^2) where the outlines of zones a and b meet."""
-    p = _poly(a)
-    p.BooleanIntersection(_poly(b))
-    return p.Area()
-
-
 def _iou(a, b):
-    inter = _overlap(a, b)
-    if inter <= 0:
-        return 0.0
-    u = _poly(a)
-    u.BooleanAdd(_poly(b))
-    return inter / u.Area() if u.Area() > 0 else 0.0
+    return _poly_iou(_poly(a), _poly(b))
+
+
+def _poly_iou(p, q):
+    inter, u = pcbnew.SHAPE_POLY_SET(p), pcbnew.SHAPE_POLY_SET(p)
+    inter.BooleanIntersection(q)
+    u.BooleanAdd(q)
+    return inter.Area() / u.Area() if u.Area() > 0 else 0.0
 
 
 def _share_layer(a, b):
@@ -940,7 +935,8 @@ def _added_zones(out, board, ref, nets):
     never reaches the rebuilt board.
 
     copy: added zones whose outline matches a human zone on the same net and a shared layer
-    (IoU >= ZONE_COPY_IOU)."""
+    (IoU >= ZONE_COPY_IOU), less those that cover the board's outline (`whole_board`, the same IoU): the task gives the
+    outline, so a whole-board pour that equals the human's says nothing about where it came from."""
     in_ids = {z.m_Uuid.AsString() for z in _zones(board) if not z.IsTeardropArea()}
     out_zones = [z for z in _zones(out) if not z.IsTeardropArea()]
     ids = [z.m_Uuid.AsString() for z in out_zones]
@@ -974,9 +970,13 @@ def _added_zones(out, board, ref, nets):
     copy = None
     if ref is not None:
         human = [h for h in _zones(ref) if not h.IsTeardropArea() and not h.GetIsRuleArea()]
-        matched = sum(1 for z in added if any(
-            h.GetNetname() == z.GetNetname() and _share_layer(z, h) and _iou(z, h) >= ZONE_COPY_IOU for h in human))
-        copy = dict(matched=matched, total=len(added), suspect=matched > 0)
+        pours = [z for z in added if any(
+            h.GetNetname() == z.GetNetname() and _share_layer(z, h) and _iou(z, h) >= ZONE_COPY_IOU for h in human)]
+        edge = pcbnew.SHAPE_POLY_SET()
+        whole = 0
+        if pours and board.GetBoardPolygonOutlines(edge, False) and edge.OutlineCount():
+            whole = sum(1 for z in pours if _poly_iou(_poly(z), edge) >= ZONE_COPY_IOU)
+        copy = dict(matched=len(pours) - whole, total=len(added), suspect=len(pours) > whole, whole_board=whole)
     return accepted, problems, copy
 
 
