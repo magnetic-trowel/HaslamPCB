@@ -1302,7 +1302,7 @@ def prepare(path, intent=None, b=None, fills=None):
     PF.apply(b, (intent or {}).get("pins"))
     b.stackup, _, _ = assume_stackup(b)
     brief = BR.build(b)
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, intent)
     srcs = S.add_all(bd, brief, intent=intent)
     obs = O.observers(bd, brief, srcs)
     P, _ = ledger_for(bd, brief, srcs, intent)

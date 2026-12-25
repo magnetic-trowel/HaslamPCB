@@ -234,7 +234,7 @@ def _predict(s, specs, observer_hint=None):
     from . import advise as AD
     ev, it, brief, board = _ctx(s)
     pr = AD._Pricer(ev, it, brief)
-    cir = AD._Circuit(board, brief, s.state["edits"])
+    cir = AD._Circuit(board, brief, s.state["edits"], it)
     obs, corners = ev["observations"], ev["corners"]
     ok = {i for i, ob in enumerate(obs) if ob.get("id") in ("pickup.peak", "supply.peak")
           and AD._reproduces(ob, corners.get(ob["scope"]["source"], []))}

@@ -45,7 +45,7 @@ def parts_on_priors(board, intent=None):
     b = load(str(board)) if isinstance(board, (str, Path)) else board
     PF.apply(b, facts.get("pins"))
     brief = B.build(b, facts=facts or None)
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, facts)
     bd.radios = dict(facts.get("radios") or {})
     srcs = S.add_all(bd, brief, intent=facts)
     P, _ = ledger_for(bd, brief, srcs, facts)

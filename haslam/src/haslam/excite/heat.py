@@ -242,9 +242,10 @@ def params(bd, dcp, P, intent=None):
                        Param(f"heat:{f['ref']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                              "load switch on-resistance (switch class range); no datasheet value"))
         kind = bd.part_kind.get(f["ref"], ("",))[0]
-        if f.get("conducts") and kind in SERIES_R and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
-            # its loss is this resistance times the rail's current squared (lumped_ratio)
-            iv, (typ, lo, hi, why) = intent_value(intent, "parts", f["ref"], "R_on_ohm"), SERIES_R[kind]
+        iv = (getattr(bd, "stated_R", None) or {}).get(f["ref"])
+        if f.get("conducts") and (kind in SERIES_R or iv) and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
+            # its loss is this resistance times the rail's current squared (lumped_ratios)
+            typ, lo, hi, why = SERIES_R.get(kind) or (None,) * 4
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
                        Param(f"heat:{f['ref']}", "R_on_ohm", typ, lo, hi, "ohm", "prior", f"DC resistance of {why}, no record of it: state "
                              f"parts.{f['ref']}.R_on_ohm"))
@@ -456,11 +457,17 @@ def winding_R(bd, ref):
     return 0.0
 
 
-def lumped_ratio(bd, val, ref):
-    """This corner's resistance of a series part over the one the circuit was solved with (the rail's loads set its current,
-    so its loss goes with it); 1 for a part whose resistance is no parameter."""
-    R = val.get((f"heat:{ref}", "R_on_ohm")) if bd.part_kind.get(ref, ("",))[0] in SERIES_R else None
-    return 1.0 if R is None else R / SERIES_R[bd.part_kind[ref][0]][0]
+def lumped_ratios(dcp, val):
+    """{ref: factor} on the loss of each series part of a conducting feed at this corner: its resistance and its share of the rail's current
+    here, over those the circuit was solved with. n parts side by side share the current by their conductance, so with R the
+    part's and Rp the whole's the loss goes as Rp^2 / R; one part alone gives R over the solved R."""
+    from . import dc as DC
+    out = {}
+    for f in dcp.feeds.values():
+        if f.get("ohms"):
+            k = (DC.series_ohm(f, val) / DC.series_ohm(f, {})) ** 2
+            out.update({q: k * R / max(val.get((f"heat:{q}", "R_on_ohm"), R), 1e-6) for q, R in f["ohms"].items()})
+    return out
 
 
 def lumped_heat(net, x, kinds, least=0.0):
@@ -747,6 +754,9 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         ledger.add(p)
     nlc = corners(nlp, n=n_corners, seed=seed + 3) if nlp else [{}] * ncp   # own samples: the others stay as they were
     cvs, ac_scale = cell_points(dcp, srcs, cps, own, cell_out, nlc, idle, P)
+    # what a series part leaves its loads, and the most they may draw, follow from the same resistance as its loss
+    cvs = [{**cv, **{(f"heat:{q}", "R_on_ohm"): hc[c][f"heat:{q}", "R_on_ohm"] for f in dcp.feeds.values() for q in f.get("ohms") or ()
+                     if (f"heat:{q}", "R_on_ohm") in hc[c]}} for c, cv in enumerate(cvs)]
     if ac_parts:
         ac_parts = {k: [w * ac_scale.get(k, [1.0] * ncp)[c] for c, w in enumerate(v)] for k, v in ac_parts.items()}
     m = bm.m
@@ -851,9 +861,10 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         # which the copper's loss leaves out (haslam.excite.dc.observe). A winding's resistance rises with its temperature
         # (copper TCR from T_REF_C)
         # (a part that no current flows through carries the solve's rounding: no loss of its own to report)
+        ratios = lumped_ratios(dcp, val)
         carry = lumped_heat(info["net"], info["x"], kinds, DC.EPS * max((abs(a) for a in injs[c].values()), default=0.0))
         for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
-            w *= lumped_ratio(bd, val, ref)
+            w *= ratios.get(ref, 1.0)
             heat[ref] = heat.get(ref, 0.0) + w
             if ref in carry:
                 lc[ref] = lc.get(ref, 0.0) + w

@@ -265,7 +265,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     # inverting buck-boost cells: recognised for the evaluator unless HASLAM_CELLS_INVERTING=0 (haslam.circuit.roles)
     from haslam.circuit.roles import cells_inverting
     brief = brief or B.build(b, facts=intent or None, inverting=cells_inverting(True))   # the same facts as the physics
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, intent)
     bd.radios = dict((intent or {}).get("radios") or {})        # the operating facts' radios
     added = [apply_edit(bd, b, e) for e in [f"add:{a}" for a in add_parts] + [f"remove:{r}" for r in remove_parts]
              + list(edits)]

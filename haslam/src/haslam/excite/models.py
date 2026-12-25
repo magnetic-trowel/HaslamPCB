@@ -234,6 +234,7 @@ class Board:
     #                                                switches, its loop's parts, hot-side caps, inductor, snubbers)
     inductors: dict = field(default_factory=dict)  # ref -> its winding's DC resistance (inductor_dcr's dict: DCR, lo,
     #                                                hi, source, basis, L), the circuit's R of the part
+    stated_R: dict = field(default_factory=dict)   # ref -> (typ, lo, hi): the resistance the operating facts state (build)
 
 
 R_SHUNT, L_SHUNT = 0.02, 5e-9   # a jumper shunt on a 2.54 mm header: contact resistance, its loop over the pins
@@ -272,8 +273,9 @@ def port_kind(kind, part, pads):
     return None
 
 
-def build(board, brief=None):
-    """Board from a loaded haslam.board model (and its brief, built if absent)."""
+def build(board, brief=None, intent=None):
+    """Board from a loaded haslam.board model (and its brief, built if absent). intent: the operating facts; a resistance they state
+    for a part in series (parts.<ref>.R_on_ohm, an inductor's also DCR_ohm) is its circuit element's, so every solve has it."""
     from haslam.circuit import brief as B
     from haslam.circuit.netlist import Netlist
     if brief is None:
@@ -288,6 +290,13 @@ def build(board, brief=None):
     ground = max(sorted(grounds), key=lambda g: len(nl.nets[g].pins) if g in nl.nets else 0) if grounds else "GND"
     c = Circuit(ground)
     bd = Board(c, ground, grounds, rails, {}, {}, {})
+    from haslam.intent.facts import facts_of
+    from .beliefs import intent_value
+    intent = facts_of(intent)
+    for ref in intent.get("parts") or {}:
+        iv = intent_value(intent, "parts", ref, "R_on_ohm") or intent_value(intent, "parts", ref, "DCR_ohm")
+        if iv and iv[0] > 0:
+            bd.stated_R[ref] = iv
     cell_parts = {}
     for s in brief.get("structures") or []:
         if s.get("kind") == "commutation_cell":
@@ -487,6 +496,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
     tw = _two(pins)
     pkg = V.package(part.lib_id)
     esl = ESL_THT if pkg.through_hole else ESL.get(pkg.size or "", ESL_DEFAULT)
+    said = bd.stated_R.get(ref)
 
     def tok(p):
         return f"{ref}.{p.number}"
@@ -516,7 +526,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         c.z(ref, a.net, b.net, _rlc(esr, esl, C), tok(a), tok(b), "C",
             par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(pkg.polarized)))
     elif kind == "resistor" and len(tw) == 2:
-        R = V.resistance(part.value)
+        R = said[0] if said else V.resistance(part.value)
         if R is None:
             R = 1e3
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 1 kOhm assumed")
@@ -526,8 +536,9 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         # a fuse or resettable PTC conducts: its cold resistance (class prior: tens of mOhm for a cartridge, 0.1-1 Ohm
         # for a small polyfuse); left out, it opened every rail fed through it
         a, b = tw
-        c.z(ref, a.net, b.net, _rl(FUSE_R, 2e-9), tok(a), tok(b), "R")
-        bd.assumptions.append(f"{ref}: fuse at {FUSE_R * 1e3:g} mOhm cold resistance (class prior)")
+        c.z(ref, a.net, b.net, _rl(said[0] if said else FUSE_R, 2e-9), tok(a), tok(b), "R")
+        if not said:
+            bd.assumptions.append(f"{ref}: fuse at {FUSE_R * 1e3:g} mOhm cold resistance (class prior)")
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         L, how = inductance_of(part.value, text)
@@ -540,7 +551,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
-        d = inductor_dcr(L, text, side, sbasis)
+        d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis="the intent file") if said else inductor_dcr(L, text, side, sbasis)
         bd.inductors[ref] = dict(d, L=L)
         if d["source"] == "prior":
             bd.assumptions.append(f"{ref}: winding {d['DCR'] * 1e3:.3g} mOhm ({d['lo'] * 1e3:.3g} .. {d['hi'] * 1e3:.3g}): "
@@ -555,7 +566,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         if m:
             R100 = float(m.group(1))
         Lb = R100 / (2 * 3.14159 * 50e6)
-        c.z(ref, a.net, b.net, _par(_rl(FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
+        c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
     elif kind == "diode" and len(tw) == 2:
         a, b = tw
         if in_cell:

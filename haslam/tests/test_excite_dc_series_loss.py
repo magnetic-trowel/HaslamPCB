@@ -205,3 +205,46 @@ def test_a_stated_fuse_resistance_sets_its_loss(tmp_path):
                       "parts": {"J2": {"I_A": 0.8}, "F1": {"R_on_ohm": 0.03}}})
     assert got["F1"] == pytest.approx(0.64 * 0.03, rel=0.01)
     assert [p["source"] for p in r["ledger"] if p["subject"] == "heat:F1" and p["name"] == "R_on_ohm"] == ["intent"]
+
+
+STRAIGHT = [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")]
+FUSE_LIB = "Fuse:Fuse_1206_3216Metric"
+
+
+def test_a_stated_resistance_is_the_circuits(tmp_path):
+    """0.1 ohm printed on R1, 1 ohm stated: the loss, the plan's limit and what the load gets all follow the stated one."""
+    intent = {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("R1", **{"from": "VIN"})}, "parts": {"J2": {"I_A": 0.8}, "R1": {"R_on_ohm": 1.0}}}
+    got, seen, _ = _two(tmp_path, [("R1", "0.1", R_LIB, 20, 10, "VIN", "OUT")], ["VIN", "OUT"], STRAIGHT, intent)
+    assert got["R1"] == pytest.approx(0.64, rel=0.01) and seen["R1"] == pytest.approx(0.64, rel=0.01)
+    bd, pl, cv = DC._nominal_plan(kicad_file.load(next(tmp_path.glob("*.kicad_pcb")), rules=False), intent, None)
+    assert next(e.z(1.0).real for e in bd.circuit.elems if e.name == "R1") == 1.0 and DC.left_volts(pl, cv) == pytest.approx({"OUT": 4.2})
+
+
+def test_a_stated_fuse_shares_the_current_with_the_one_beside_it(tmp_path):
+    got, _, _ = _two(tmp_path, [("F1", "2A", FUSE_LIB, 20, 10, "VIN", "OUT"), ("F2", "2A", FUSE_LIB, 20, 5, "VIN", "OUT")], ["VIN", "OUT"],
+                     STRAIGHT + [((18.5, 10), (18.5, 5), "VIN"), ((21.5, 10), (21.5, 5), "OUT")],
+                     {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("F1", **{"from": "VIN"})},
+                      "parts": {"J2": {"I_A": 0.8}, "F1": {"R_on_ohm": 0.2}}})
+    # 0.267 A in F1, 0.533 A in F2 but for some 5 mOhm of copper on the way to F2
+    assert got["F1"] == pytest.approx(0.8 ** 2 / 9 * 0.2, rel=0.08) and got["F2"] == pytest.approx(0.8 ** 2 * 4 / 9 * 0.1, rel=0.08)
+
+
+@pytest.mark.parametrize("key", ["R_on_ohm", "DCR_ohm"])
+def test_a_stated_winding_resistance_is_the_inductors(tmp_path, key):
+    _, b, intent = _series(tmp_path, "L1", "10uH", L_LIB)
+    intent["parts"]["L1"] = {key: 0.03}
+    bd, _, _ = DC._nominal_plan(b, intent, None)
+    assert H.winding_R(bd, "L1") == pytest.approx(0.03) and bd.inductors["L1"]["source"] == "intent"
+
+
+@pytest.mark.parametrize("ohm", [0.01, 0.1, 1.0])
+def test_part_and_load_take_what_the_source_delivers_at_every_corner_of_an_assumed_resistance(tmp_path, ohm):
+    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    bd, pl, cv = DC._nominal_plan(b, intent, None)
+    pl.loads[0]["ref"] = "U9"                       # a consumer on the board, no connector
+    val = {("heat:F1", "R_on_ohm"): ohm}
+    cv = {**cv, **val}
+    w = H.part_heat(bd, pl, cv, val, DC.injections(pl, cv, solve=True))["U9"]
+    loss = 0.8 ** 2 * 0.1 * H.lumped_ratios(pl, val)["F1"]                      # the circuit is solved with 0.1 ohm
+    assert loss == pytest.approx(0.8 ** 2 * ohm) and w + loss == pytest.approx(5.0 * 0.8)
+    assert DC._passes(pl, "OUT", cv) == pytest.approx(5.0 / 2 / ohm)
