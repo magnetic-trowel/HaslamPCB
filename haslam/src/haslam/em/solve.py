@@ -225,6 +225,100 @@ class Operator:
         return out[:, 0] if one else out
 
 
+ORDER = os.environ.get("HASLAM_EM_ORDER", "mmd")     # the node system's fill-reducing ordering: "mmd" or "nd"
+ND_LEAF = 256                                         # nested dissection stops at parts this small (natural order)
+
+
+def node_xy(net, free_idx):
+    """(nfree, 2) grid positions (cell columns, rows) of the free nodes: each node's cells' mean over every layer;
+    a node with no cell (a part's internal node) at its neighbours' mean is left to the caller (NaN)."""
+    nd = np.asarray(net.node)
+    L, ny, nx = nd.shape
+    jj, ii = np.meshgrid(np.arange(ny), np.arange(nx), indexing="ij")
+    cnt = np.zeros(net.n_nodes)
+    sx, sy = np.zeros(net.n_nodes), np.zeros(net.n_nodes)
+    for l in range(L):
+        occ = nd[l] >= 0
+        k = nd[l][occ]
+        np.add.at(cnt, k, 1.0)
+        np.add.at(sx, k, ii[occ])
+        np.add.at(sy, k, jj[occ])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        xy = np.stack([sx / cnt, sy / cnt], axis=1)
+    free = free_idx >= 0
+    out = np.full((int(free.sum()), 2), np.nan)
+    out[free_idx[free]] = xy[free]
+    return out
+
+
+def nd_order(A, xy, leaf=ND_LEAF):
+    """A permutation of A's rows (structurally symmetric) by geometric nested dissection: split the nodes at the median
+    of their longer extent, take the boundary of the smaller side as the separator, order both sides first (recursively)
+    and the separator last. On a planar grid of n nodes this fills O(n log n) against minimum degree's larger factors
+    on big windows (obd-solar's and solar-small's cells: SuperLU's 32-bit factor ran out of index space). Nodes with no
+    position (NaN) go last."""
+    A = sp.csr_matrix(A, dtype=bool)
+    A = (A + A.T).tocsr()
+    n = A.shape[0]
+    pos = np.where(np.isnan(xy).any(axis=1), np.inf, 0.0)
+    has = np.isfinite(pos)
+    out = []
+    stack = [(np.nonzero(has)[0], False)]
+    while stack:
+        nodes, emit = stack.pop()
+        if emit:
+            out.append(nodes)
+            continue
+        if len(nodes) <= leaf:
+            out.append(nodes)
+            continue
+        p = xy[nodes]
+        ax = int(np.argmax(p.max(axis=0) - p.min(axis=0)))
+        med = np.median(p[:, ax])
+        left = p[:, ax] <= med
+        if left.all() or not left.any():
+            left = np.zeros(len(nodes), bool)
+            left[np.argsort(p[:, ax], kind="stable")[:len(nodes) // 2]] = True
+        sub = A[nodes][:, nodes]
+        cross_l = left & ((sub @ (~left).astype(np.int8)) > 0)
+        cross_r = ~left & ((sub @ left.astype(np.int8)) > 0)
+        if cross_l.sum() <= cross_r.sum():
+            sep, a, b = cross_l, left & ~cross_l, ~left
+        else:
+            sep, a, b = cross_r, left, ~left & ~cross_r
+        # order: part a, part b (each recursively), then the separator; the stack runs last-in first-out
+        stack.append((nodes[sep], True))
+        stack.append((nodes[b], False))
+        stack.append((nodes[a], False))
+    rest = np.nonzero(~has)[0]
+    perm = np.concatenate(out + [rest]) if out else rest
+    assert len(perm) == n
+    return perm
+
+
+class _PermutedLU:
+    """splu of P A P^T with the permutation applied in solve: the interface System uses (solve, L, U)."""
+
+    def __init__(self, lu, perm):
+        self.lu, self.perm = lu, perm
+        self.L, self.U = lu.L, lu.U
+
+    def solve(self, b):
+        x = np.empty_like(b)
+        x[self.perm] = self.lu.solve(np.ascontiguousarray(b[self.perm]))
+        return x
+
+
+def factor_nodes(Sn, net, free_idx, order=None):
+    """SuperLU factor of the node system Sn by ORDER: "mmd" (SuperLU's MMD_AT_PLUS_A) or "nd" (nd_order)."""
+    opts = dict(SymmetricMode=True, DiagPivotThresh=0.1)
+    if (order or ORDER) == "nd" and Sn.shape[0] > ND_LEAF:
+        perm = nd_order(Sn, node_xy(net, free_idx))
+        Sp = Sn[perm][:, perm].tocsc()
+        return _PermutedLU(sla.splu(Sp, permc_spec="NATURAL", options=opts), perm)
+    return sla.splu(Sn, permc_spec="MMD_AT_PLUS_A", options=opts)
+
+
 class System:
     """The saddle-point system of one frequency, its preconditioner and its solves."""
 
@@ -321,8 +415,9 @@ class System:
         Sn = (self.DT @ self.Zn_inv @ self.D).tocsc()
         t = time.time()
         # Sn is structurally symmetric: a symmetric ordering with diagonal pivots (threshold 0.1) fills
-        # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
-        self.lu = sla.splu(Sn, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True, DiagPivotThresh=0.1))
+        # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals. ORDER "nd": a geometric nested
+        # dissection of the nodes' grid positions (nd_order) instead of SuperLU's minimum degree
+        self.lu = factor_nodes(Sn, net, self.free_idx)
         self.t_factor = time.time() - t
         budget.charge("em_factor", self.lu.L.nnz + self.lu.U.nnz)    # units: nonzeros of the Schur complement's LU
 
