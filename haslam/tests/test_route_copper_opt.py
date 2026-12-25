@@ -235,7 +235,7 @@ def test_elastic_envelope_and_local_return(board):
     assert d.pad_currents["J1.2"] == pytest.approx(-spec["amps"])
     assert d.pad_currents["U1.2"] == pytest.approx(spec["amps"])
     ns.width = power.target(ns, 30)
-    assert ns.width == pytest.approx(3.64021, abs=.0001)
+    assert ns.width == pytest.approx(3.64897, abs=.0001)      # at 1/58 MS/m; the width goes as the resistivity
     assert ns.seed_width == .25
     assert price.of(d).via_mm("PGND") >= 29.99
     assert power.via_equivalent(ns, 1.6, .6) < power.via_equivalent(ns, 1.6, .3)
