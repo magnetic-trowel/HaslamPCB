@@ -599,7 +599,7 @@ class _Reader:
             fp.edge_cuts = [LineString(p) for p in opens + rings if len(p) >= 2]
         fp.graphics = self._graphics(fp, by_layer, lib)
         fp.silk, fp.silk_text = self._silk(fp, node, by_layer, lib, frot, s)
-        fp.fab = "F.Fab" in by_layer or "B.Fab" in by_layer
+        fp.draws = sorted(by_layer)
         if not fp.courtyard:
             fp.body = self._body(fp, pieces_on, by_layer)
         k0, z0 = len(self.keepouts), len(self.zones)

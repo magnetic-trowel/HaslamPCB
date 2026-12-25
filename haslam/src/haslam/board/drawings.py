@@ -6,8 +6,9 @@ Such a drawing joins no net and can break no copper, courtyard or hole rule, so 
 the placer leaves it out (haslam.place.problem) and `settle` places it last, on the finished board, where it can be read.
 
 - A drawing (`is_drawing`) is known by what the footprint holds: silkscreen, and no pad, courtyard, board edge, copper or
-  mask graphic, rule area or zone. Library and reference names are not looked at. A footprint that draws a body on a fab
-  layer (a lid, the outline of a module that plugs into sockets) is a part, as before.
+  mask graphic, rule area or zone. Library and reference names are not looked at. A footprint that draws
+  on another layer too (a body on a fab or user layer: a lid, the outline of a module that plugs into sockets) is a
+  part, as before.
 - Clear means, at the board's silk clearance: off every solder mask opening of its side (pads, untented vias, mask
   graphics and zones: the fab clips legend there), off all other silkscreen (either could not be read), inside the board
   edge and off Margin lines.
@@ -57,7 +58,8 @@ def _areas(board):
 def is_drawing(fp, area_owners=()):
     """fp holds silkscreen and nothing a part or a rule could meet."""
     return bool(any((fp.silk or {}).values()) or any((fp.silk_text or {}).values())) and not (
-        fp.pads or fp.courtyard or fp.courtyard_back or fp.fab or fp.edge_cuts or any((fp.graphics or {}).values())
+        fp.pads or fp.courtyard or fp.courtyard_back or fp.edge_cuts or set(fp.draws or ()) - set(SILK)
+        or any((fp.graphics or {}).values())
         or fp.uuid in area_owners)
 
 

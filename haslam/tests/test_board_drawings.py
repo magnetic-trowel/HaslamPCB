@@ -34,6 +34,9 @@ def _fp(ref, x, y, w, h, layers=("SilkS",), extra="", side="F", locked=False, fi
 
 PAD = '\t\t(pad "1" smd rect\n\t\t\t(at 0 0)\n\t\t\t(size 1 1)\n\t\t\t(layers "F.Cu" "F.Mask")\n\t\t\t(uuid "00000000-0000-4000-9099-000000000001")\n\t\t)\n'
 
+LID = ('\t\t(fp_line\n\t\t\t(start -2 0)\n\t\t\t(end 2 0)\n\t\t\t(stroke\n\t\t\t\t(width 0.1)\n\t\t\t\t(type solid)\n\t\t\t)\n'
+       '\t\t\t(layer "User.9")\n\t\t\t(uuid "00000000-0000-4000-9098-000000000001")\n\t\t)\n')
+
 
 def _board(d, *extra, staged=()):
     """The fixture's board with `extra` footprints; the parts named in `staged` beside it, as an unplaced task has them."""
@@ -63,7 +66,8 @@ def _lost(p, ref):
 def test_a_drawing_is_known_by_its_contents(tmp_path):
     p = _board(tmp_path, _fp("ART", 110, 125, 3, 2), _fp("R99", 120, 126, 3, 2), _fp("LOGO1", 130, 125, 3, 2, extra=PAD),
                _fp("LOGO2", 130, 128, 3, 2, ("SilkS", "CrtYd")), _fp("LOGO3", 135, 125, 3, 2, ("SilkS", "Cu")),
-               _fp("LOGO4", 135, 128, 3, 2, ("SilkS", "Mask")), _fp("LOGO5", 105, 125, 3, 2, ("Fab",)), _fp("MODULE", 105, 128, 3, 2, ("SilkS", "Fab")))
+               _fp("LOGO4", 135, 128, 3, 2, ("SilkS", "Mask")), _fp("LOGO5", 105, 125, 3, 2, ("Fab",)), _fp("MODULE", 105, 128, 3, 2, ("SilkS", "Fab")),
+               _fp("LID", 110, 128, 3, 2, extra=LID))
     assert sorted(f.ref for f in D.drawings(load(p))) == ["ART", "R99"]
 
 

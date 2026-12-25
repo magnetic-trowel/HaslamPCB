@@ -201,7 +201,7 @@ class Footprint(_Dict):
     #                                            frame, stroked graphics
     silk_text: dict = field(default_factory=dict)  # library layer (F/B.SilkS) -> [Polygon]: visible texts,
     #                                                estimated boxes (haslam.place.exact.refine_silk_text: glyphs)
-    fab: bool = False                # it draws a body on a fab layer (graphics, not text)
+    draws: list = field(default_factory=list)  # layers its graphics are on (not its texts), library frame
 
     _to = {"pads": lambda v: [p.to_dict() for p in v], "courtyard": _polys_to, "body": _polys_to,
            "courtyard_back": _polys_to, "edge_cuts": _lines_to,
