@@ -12,6 +12,8 @@ only its controller's 3 A capped it). Without a stated load the evaluator now as
 The ratings (each converted to the output current it allows, haslam.physics.converter, at the typical duty):
 1. the controller's I_out max: the part table (haslam.parts.board, the datasheet library), else the switcher table
    (haslam.circuit.structures.SWITCHER_TABLE), else the library's class prior (CLASS_A, an interval);
+   Not the class prior where the main switch is a transistor outside the controller: that one's rating (3) then bounds
+   the current, which the controller never carries;
 2. the inductor's current rating: an "<x> A" in its value, else estimated from its self-heating (inductor_rating);
 3. its external switches' I_D max and its rectifier's I_F max (part table), the rectifier carrying I_L (1 - D);
 4. the output connector's class rating (haslam.route.critical_rails.CONNECTOR_A, by name, else by drill), when the
@@ -169,6 +171,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     I_out (typ, lo, hi), source, basis, ask, field), or None (not a DC-DC topology, or the model is missing).
     nets.<vout>.I_A in the facts is the stage's I_out (source intent)."""
     from .beliefs import lookup
+    from .params import external_fets
     if top not in DCDC or bd is None:
         return None
     sub = ((brief.get("parts") or {}).get(st.get("controller")) or {}).get("subtype")
@@ -207,7 +210,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         if vals and len(vals) > 1 and vals[1]:
             add(float(vals[1]), float(vals[1]), f"controller {c} {vals[1]:g} A",
                 f"rated output in haslam.circuit.structures.SWITCHER_TABLE ({pat})")
-        elif st.get("controller"):
+        elif st.get("controller") and not external_fets(st, brief).get("main"):
             # a controller no table knows still carries the stage's current (an integrated switch): its rating is a
             # prior from the library's converters of its class and package, an interval (CLASS_A)
             lo_, v, hi_, n_, why = controller_prior(top, ptext(st.get("controller")))

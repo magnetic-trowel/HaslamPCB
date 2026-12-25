@@ -226,7 +226,7 @@ def params(bd, dcp, P, intent=None):
         # a cell's inductor heats by its winding's DC loss (lumped_heat): its R_jp is a prior like any part's (it
         # took the 2-pin class value at its typical point only, never sampled and never asked for)
         # (and the cell's external switch FETs, which take its switch losses: switch_parts)
-        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | {r for r, _, _ in switch_parts(f["cell"], 0.5)} \
+        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | set(switch_param(f["cell"])) \
             if f["kind"] == "cell" else \
             ({f["ref"]} if f["kind"] in ("linear", "switching") else set())
     for ref in sorted(r for r in hot if r):
@@ -243,16 +243,20 @@ def params(bd, dcp, P, intent=None):
         if c["rect"]:
             out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
                              "rectifier forward drop (small Schottky class range)"))
-        ron = (P.get(c["src"]) or {}).get("R_on")
-        out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
-                   Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
-                         "switch on-resistance (integrated switch class range); no datasheet value"))
-        iv = intent_value(intent, "parts", c["ctrl"], "R_on_tc_per_K")
-        if (f"heat:{c['ctrl']}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
-            out.append(Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
-                       else Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", R_ON_TC[1], R_ON_TC[0], R_ON_TC[2], "1/K", "prior",
-                                  "switch R_on temperature coefficient from 25 C (three integrated bucks' R_DS(on) vs T_J "
-                                  "curves, heat.R_ON_TC); no datasheet curve: state parts.%s.R_on_tc_per_K" % c["ctrl"]))
+        for ref, src, name in switch_sources(c):
+            ron = (P.get(src) or {}).get(name)
+            if ref == c["ctrl"]:
+                prior = "switch on-resistance (integrated switch class range); no datasheet value"
+            else:
+                prior = f"{ref}'s on-resistance (switch class range), no record of it: state parts.{ref}.R_on_ohm"
+            out.append(Param(f"heat:{ref}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
+                       Param(f"heat:{ref}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior", prior))
+            iv = intent_value(intent, "parts", ref, "R_on_tc_per_K")
+            if (f"heat:{ref}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
+                out.append(Param(f"heat:{ref}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
+                           else Param(f"heat:{ref}", "R_on_tc_per_K", R_ON_TC[1], R_ON_TC[0], R_ON_TC[2], "1/K", "prior",
+                                      "switch R_on temperature coefficient from 25 C (three integrated bucks' R_DS(on) vs T_J "
+                                      "curves, heat.R_ON_TC); no datasheet curve: state parts.%s.R_on_tc_per_K" % ref))
     return out
 
 
@@ -318,10 +322,10 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 # in magnitude: on a -12 V input the signed product was negative and add() dropped it
                 add(c["ctrl"], abs(dcp.volts.get(c.get("vin")) or V) * v["I_q_A"])
                 continue
-            ron = val.get((f"heat:{c['ctrl']}", "R_on_ohm"), R_ON[1])
+            ron = {ref: val.get((f"heat:{q}", "R_on_ohm"), R_ON[1]) for ref, q in switch_param(c).items()}
             # the switch conducts I_L for D; with no rectifier part the synchronous one inside the
             # controller conducts it for the rest (1 - D), as the DC flow injects it (haslam.excite.dc)
-            cond = IL ** 2 * ron * (D if c["rect"] else 1.0)
+            on = switch_parts(c, D)
             top = c.get("top") or c["cls"]
             I_out = CV.output_from_inductor(top, IL, D)
             vo = abs(dcp.volts.get(r) or 0.0) or None              # magnitudes: dcp.volts carries the rail's sign
@@ -343,34 +347,36 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 lw = min(loss - rw, IL ** 2 * winding_R(bd, c.get("ind")))
                 # the stated loss has no breakdown into conduction and switching: the switches share it by the time
                 # each conducts (switch_parts)
-                for ref, kc, _ in switch_parts(c, D):
-                    add(ref, kc * (loss - rw - lw))
+                share = sum(t for _, t, _ in on)
+                for ref, t, _ in on:
+                    add(ref, t / share * (loss - rw - lw))
                 continue
             if c["cls"] == "buckboost":
                 # a 4-switch buck-boost: one switch of each leg is on at any time (two R_on in the inductor's path);
                 # the leg that switches is the input one bucking, the output one boosting (its own cell's values)
                 vi = abs(dcp.volts.get(c["vin"]) or 0.0) or None
-                cond = 2 * IL ** 2 * ron
                 if vo and vi and vi < vo and c.get("src2"):
                     v = dict(cv.get(c["src2"]) or {}, I_A=IL)
                     V = v.get("V_V", vo)
+                    on = switch_parts(c, min(max(v.get("D", 0.5), 0.02), 0.98), boosting=True)
                 I_out = IL / max(1.0, DC._ratio(dcp, r, cv))
-            w_c = cond + switching_loss(V, IL, v)
+            cond = [(ref, IL ** 2 * ron[ref] * t, main) for ref, t, main in on]
+            w_sw = switching_loss(V, IL, v)
+            w_c = sum(w for _, w, _ in cond) + w_sw
             w_r = val.get((f"heat:{c['rect']}", "V_f_V"), V_F[1]) * CV.rectifier_current(top, IL, D) if c["rect"] else 0.0
             # a working converter: no more loss than the efficiency prior of a switching regulator without a cell
             # model allows (haslam.excite.dc.ETA, its low end). The class priors' corners alone (C_sw 1.3 nF, a 48 V bus
             # guessed for a 13.5 V input, 2 MHz) read 6 W in a 3.3 V, 0.35 A buck: 1332 C at its junction
             cap = (1 / DC.ETA[0] - 1) * vo * I_out if vo and I_out > 0 else None
             k = min(1.0, cap / (w_c + w_r)) if cap is not None and w_c + w_r > 0 else 1.0
-            # each switch takes its own conduction (the share of cond its on-time carries) and the main switch the
+            # each switch takes its own conduction (its own R_on for its on-time) and the main switch the
             # switching loss (it commutates; a synchronous FET turns on and off at its body diode's few hundred mV);
             # an integrated switch is the controller's. R_on(T) follows the part that conducts.
-            w_sw = w_c - cond
-            alpha = val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1])
-            for ref, kc, main in switch_parts(c, D):
-                add(ref, k * (kc * cond + (w_sw if main else 0.0)))
-                if tsens is not None and k * kc * cond > 0:
-                    tsens.setdefault(ref, []).append((k * kc * cond, alpha, R_ON_T_REF_C))
+            for ref, w, main in cond:
+                add(ref, k * (w + (w_sw if main else 0.0)))
+                if tsens is not None and k * w > 0:
+                    alpha = val.get((f"heat:{ref}", "R_on_tc_per_K"), R_ON_TC[1])
+                    tsens.setdefault(ref, []).append((k * w, alpha, R_ON_T_REF_C))
             add(c["rect"], k * w_r)
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
@@ -400,24 +406,52 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     return out
 
 
-def switch_parts(c, D):
-    """[(part, share, is the main switch)] that a cell's switch losses heat: its external switch FETs where it has
-    them, else the controller (an integrated switch; a 4-switch stage with external legs, c["ext"], keeps the
-    controller, as before). The main switch (a buck's high side, a boost's low side) conducts I_L for D, a synchronous
-    rectifier FET (no rectifier diode) for 1 - D: the shares of the conduction loss (part_heat's cond, which counts D
-    with a rectifier diode and D + (1 - D) without), and of a stated efficiency's loss, which has no breakdown. A
-    controller driving external FETs dissipates its quiescent and gate-drive power, tens of mW: with the switches'
-    loss, obd-solar's 10-pin CN3767 (external PFET Q202) read 1.36 W and 225 C."""
+def switch_sources(c):
+    """[(part, source, ledger name)] of the on-resistances of a cell's switches: which parameter of which source's ledger
+    (haslam.excite.params.cell) is that part's R_on. An integrated switch is the controller's; two positions with one
+    part number (c["one_fet"]) share the main switch's."""
+    e = c.get("ext")
+    if e and c["cls"] == "buckboost":
+        legs = [(e.get("in_high"), c["src"], "R_on"), (e.get("in_low"), c["src"], "R_on_sync"),
+                (e.get("out_low"), c.get("src2") or c["src"], "R_on"), (e.get("out_high"), c.get("src2") or c["src"], "R_on_sync")]
+        return [x for x in legs if x[0]]
+    (main, *_), *rest = switch_parts(c, 0.5)
+    out = [(main, c["src"], "R_on")]
+    return out + [(ref, c["src"], "R_on" if ref == c["ctrl"] else "R_on_sync") for ref, _, _ in rest if not c.get("one_fet")]
+
+
+def switch_param(c):
+    """{part: the part whose heat parameter R_on_ohm is its own}: itself, or the main switch of the same part number."""
+    if c.get("ext") and c["cls"] == "buckboost":
+        return {ref: ref for ref in (c["ext"].get(k) for k in ("in_high", "in_low", "out_high", "out_low")) if ref} | {c["ctrl"]: c["ctrl"]}
+    (main, *_), *rest = switch_parts(c, 0.5)
+    return {main: main, **{ref: main if c.get("one_fet") else ref for ref, _, _ in rest}}
+
+
+def switch_parts(c, D, boosting=False):
+    """[(part, on-time, is the main switch)] of the switches a cell's inductor current runs through: its external switch
+    FETs where it has them, else the controller (an integrated switch). The main switch (a buck's high side, a boost's low
+    side) conducts I_L for D and commutates, a synchronous rectifier FET (no rectifier diode) conducts for 1 - D. In a
+    4-switch stage one switch of each leg is on at any time, so its on-times add to 2: bucking, the input leg switches and
+    the output's high side stays on; boosting, the input's high side stays on and the output leg switches. The on-times
+    also share a stated efficiency's loss, which has no breakdown. A controller driving external FETs dissipates its
+    quiescent and gate-drive power, tens of mW: with the switches' loss, obd-solar's 10-pin CN3767 (external PFET Q202)
+    read 1.36 W and 225 C."""
+    D, e, four = min(max(D, 0.0), 1.0), c.get("ext"), c["cls"] == "buckboost"
+    if e and four:
+        legs = [(e["in_high"], 1.0, False), (e["out_low"], D, True), (e["out_high"], 1.0 - D, False)] if boosting else \
+            [(e["in_high"], D, True), (e["in_low"], 1.0 - D, False), (e["out_high"], 1.0, False)]
+        return [(ref or c["ctrl"], t, main) for ref, t, main in legs]
+    if four:
+        return [(c["ctrl"], 2.0, True)]
     boost = (c.get("top") or c["cls"]) in ("boost", "boost_led")
     main, sync = (c.get("low"), c.get("high")) if boost else (c.get("high"), c.get("low"))
-    ext = bool(c.get("ext"))
-    main = main if main and not ext else c["ctrl"]
+    main = main or c["ctrl"]
     if c.get("rect"):
-        return [(main, 1.0, True)]
-    sync = sync if sync and not ext else c["ctrl"]
+        return [(main, D, True)]
+    sync = sync or c["ctrl"]
     if sync == main:
         return [(main, 1.0, True)]
-    D = min(max(D, 0.0), 1.0)
     return [(main, D, True), (sync, 1.0 - D, False)]
 
 

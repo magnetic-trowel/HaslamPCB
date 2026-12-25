@@ -59,7 +59,21 @@ def test_an_integrated_switch_stays_at_the_controller():
     heat = H.part_heat(BD, _plan(_cell(high=None), False), CV, {}, {})
     assert heat["U1"] > 0 and "Q1" not in heat
     assert H.switch_parts(_cell(high="U1", rect=None, low="U1"), 0.5) == [("U1", 1.0, True)]
-    assert H.switch_parts(_cell(rect=None, low="Q2", ext={"in_high": "Q5"}), 0.5) == [("U1", 1.0, True)]
+
+
+def test_a_4_switch_stage_with_external_fets_heats_the_fets_that_conduct():
+    ext = dict(in_high="Q1", in_low="Q2", out_high="Q3", out_low="Q4", shunt=None)
+    cell = _cell(cls="buckboost", rect=None, low="Q2", ext=ext, src2="cell:o")
+    ron = {("heat:Q1", "R_on_ohm"): 0.01, ("heat:Q2", "R_on_ohm"): 0.02, ("heat:Q3", "R_on_ohm"): 0.03, ("heat:Q4", "R_on_ohm"): 0.04}
+    sw = H.switching_loss(16.5, 0.6, CV["cell:c"])
+    heat = H.part_heat(BD, _plan(cell, False), CV, ron, {})             # 16.5 V to 13.5 V: bucking, Q3 stays on
+    assert heat == pytest.approx({"Q1": 0.36 * 0.01 * 0.82 + sw, "Q2": 0.36 * 0.02 * 0.18, "Q3": 0.36 * 0.03})
+    up = _plan(cell, False)
+    up.volts = {"VIN": 9.0, "OUT": 13.5}
+    cv = dict(CV, **{"cell:o": dict(CV["cell:c"], D=0.4, V_V=13.5)})
+    heat = H.part_heat(BD, up, cv, ron, {})                             # boosting: Q1 stays on, the output leg switches
+    assert heat == pytest.approx({"Q1": 0.36 * 0.01, "Q4": 0.36 * 0.04 * 0.4 + H.switching_loss(13.5, 0.6, cv["cell:o"]), "Q3": 0.36 * 0.03 * 0.6})
+    assert H.switch_parts(_cell(cls="buckboost", rect=None, high="U1", low="U1"), 0.5) == [("U1", 2.0, True)]
 
 
 def test_sustained_load_corner_applies_rail_share_and_keeps_other_parameters():

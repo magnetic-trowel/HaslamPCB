@@ -9,6 +9,9 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
 - f_sw: intent, part table, the comprehension's switcher table, else a prior [0.3, 3] MHz.
 - t_i, the current commutation (switch to rectifier): intent or part table, else a prior by class
   (integrated converter <= 24 V: 1-10 ns; discrete Si: 5-30 ns; GaN: 0.5-3 ns).
+- A switch outside the controller (external_fets) is its own part:
+  R_on (main switch), R_on_sync (synchronous switch) and each switch's C_oss come from the facts or the part table for
+  THAT part. The controller's own record speaks for the switches inside it only.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
   (part table, else [30, 300] pF for a small Schottky).
@@ -31,6 +34,7 @@ from haslam.physics import criteria as CR
 from .beliefs import Param, intent_value, lookup
 
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
+C_OSS = (30e-12, 1000e-12)    # F: C_oss of a switch of unknown on-resistance
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
 T_I = {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
@@ -46,8 +50,49 @@ def _mag(v):
     return abs(v[0]), a, b
 
 
-def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
-    """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}."""
+def external_fets(st, brief):
+    """{"main"|"sync": (ref, text)} of a cell's switches that are transistors outside its controller. The main switch
+    commutates (a boost's low side, else the high side); the other is the synchronous rectifier."""
+    sw, parts = st.get("switches") or {}, brief.get("parts") or {}
+    out = {}
+    for role, side in (("main", "low"), ("sync", "high")) if st.get("class") == "boost" else (("main", "high"), ("sync", "low")):
+        u = sw.get(side)
+        p = parts.get(u) or {}
+        if u and u != st.get("controller") and p.get("kind") == "transistor":
+            out[role] = (p["ref"], " ".join(str(p.get(k) or "") for k in ("value", "lib_id")))
+    return out
+
+
+def _fet_ron(L, sid, name, ref, text, intent):
+    """The on-resistance of the switch `ref` as a ledger parameter: the facts' parts.<ref>.R_on_ohm, else its own
+    record's; None when neither gives one (haslam.excite.heat then takes the class prior)."""
+    iv, tab = intent_value(intent, "parts", ref, "R_on_ohm"), lookup(text)
+    if iv:
+        return _p(L, sid, name, *iv, "ohm", "intent", f"facts parts.{ref}.R_on_ohm")
+    if "r_on_ohm" in tab:
+        t, lo, hi, src = tab["r_on_ohm"]
+        return _p(L, sid, name, t, lo, hi, "ohm", "part_table", f"{ref}: {src}")
+    return None
+
+
+def _coss(tab, ron, ref):
+    """(typ, lo, hi, known, basis) of one external switch's C_oss: its record's, else by the figure of merit from its
+    on-resistance, else the class range."""
+    if "c_sw_F" in tab:
+        t, lo, hi, src = tab["c_sw_F"]
+        return t, lo, hi, True, f"{ref} C_oss {t * 1e12:.0f} pF ({src})"
+    if ron:
+        lo, hi = FOM_RC[0] / ron * 1e-12, FOM_RC[1] / ron * 1e-12
+        return math.sqrt(lo * hi), lo, hi, False, (f"{ref} C_oss {lo * 1e12:.0f}-{hi * 1e12:.0f} pF from its R_on "
+                                                   f"{ron * 1e3:g} mOhm by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
+    lo, hi = C_OSS
+    return math.sqrt(lo * hi), lo, hi, False, f"{ref} C_oss {lo * 1e12:.0f}-{hi * 1e12:.0f} pF (no record of it)"
+
+
+def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
+    """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}. text: the controller's;
+    fets: the switches outside it (external_fets)."""
+    fets = fets or {}
     sid = s.meta["cell"]
     st = next((x for x in brief.get("structures") or [] if x.get("id") == sid), {})
     ex = st.get("excite") or {}
@@ -193,7 +238,21 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         out["t_i"] = _p(L, sid, "t_i_s", math.sqrt(lo * hi), lo, hi, "s", "prior",
                         f"current commutation time of a {klass} switch (class range); no datasheet value")
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
-    if "c_sw_F" in tab:
+    own = {} if "main" in fets else tab         # the controller's record speaks for a main switch inside it
+    ron = {role: _fet_ron(L, sid, n, *fets[role], intent) for role, n in (("main", "R_on_ohm"), ("sync", "R_on_sync_ohm"))
+           if role in fets}
+    if fets:
+        rows = [_coss(lookup(fets[k][1]), ron[k] and ron[k].typ, fets[k][0]) for k in ron]
+        if "main" not in fets:
+            # the main switch inside the controller, the synchronous one outside
+            rows.insert(0, _coss(tab, tab["r_on_ohm"][0] if "r_on_ohm" in tab else None, "the controller's switch"))
+        rt = lookup(rect_text)
+        if rect_text or "sync" not in fets:
+            cj = rt.get("cj_F") or (math.sqrt(C_RECT[0] * C_RECT[1]), *C_RECT, "small Schottky class range")
+            rows.append((*cj[:3], "cj_F" in rt, f"rectifier C_j {cj[1] * 1e12:.0f}-{cj[2] * 1e12:.0f} pF ({cj[3]})"))
+        out["C_sw"] = _p(L, sid, "C_sw_F", *(sum(r[k] for r in rows) for k in range(3)), "F",
+                         "part_table" if all(r[3] for r in rows) else "prior", "; ".join(r[4] for r in rows))
+    elif "c_sw_F" in tab:
         t, lo, hi, src = tab["c_sw_F"]
         out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table", src)
     else:
@@ -203,7 +262,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
             co = (FOM_RC[0] / r * 1e-12, FOM_RC[1] / r * 1e-12)
             cbasis = f"C_oss {co[0]*1e12:.0f}-{co[1]*1e12:.0f} pF from R_on {r*1e3:g} mOhm ({tab['r_on_ohm'][3]}) by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF"
         else:
-            co = (30e-12, 1000e-12)
+            co = C_OSS
             cbasis = "C_oss 30-1000 pF (no on-resistance known)"
         cd = (rt["cj_F"][1], rt["cj_F"][2]) if "cj_F" in rt else C_RECT
         dbasis = (f"rectifier C_j {cd[0]*1e12:.0f}-{cd[1]*1e12:.0f} pF" +
@@ -214,8 +273,11 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # often the controller's largest term: 40 mW typical, 190 mW at its top, at 12 V and 1 MHz)
         src = "physics" if "r_on_ohm" in tab and "cj_F" in rt else "prior"
         out["C_sw"] = _p(L, sid, "C_sw_F", math.sqrt(lo * hi), lo, hi, "F", src, f"{cbasis}; {dbasis}")
-    if "r_on_ohm" in tab:
-        t, lo, hi, src = tab["r_on_ohm"]
+    for role, n in (("main", "R_on"), ("sync", "R_on_sync")):
+        if ron.get(role) is not None:
+            out[n] = ron[role]
+    if "r_on_ohm" in own:
+        t, lo, hi, src = own["r_on_ohm"]
         out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "part_table", src)
     # voltage edge: the switch node cannot move faster than I charges C_sw
     V, I, C = out["V"], out["I"], out["C_sw"]

@@ -290,6 +290,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
     ledger P ({source name: {param: Param}}) for the cells' operating points."""
     from haslam.route.critical_modules import Ctx
     from haslam.route.critical_rails import load_current, source_rating
+    from .params import external_fets
     ctx = Ctx(None, None, brief, board)
     pl = Plan()
     nets = brief.get("nets") or {}
@@ -405,6 +406,9 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # a 4-switch buck-boost with external FETs: its DC flow enters and leaves at its high-side FETs' drains
             c["ext"] = {k: ref_of.get(sw.get(k)) for k in ("in_high", "in_low", "out_high", "out_low", "shunt")}
         c["parts"].discard(None)
+        fets = external_fets(st, brief)
+        # one part number in both positions is one on-resistance (haslam.excite.heat)
+        c["one_fet"] = len(fets) == 2 and fets["main"][1] == fets["sync"][1]
         cells[st["id"]] = c
     merge_buckboost(cells)
     cell_parts = set().union(*[c["parts"] for c in cells.values()]) if cells else set()
