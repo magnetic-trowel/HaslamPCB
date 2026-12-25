@@ -273,7 +273,7 @@ def test_pre_route_chooses_again_from_the_board_without_its_earlier_planes(tmp_p
     monkeypatch.setattr(R, "inner_plane_layers", lambda cu, mode="adjacent", pads=None: ["In1.Cu", "In2.Cu"])
     monkeypatch.setattr(R, "reference_net", lambda brief, nets=None: ("GND", "test"))
     seen = []
-    monkeypatch.setattr(R, "plane_choice", lambda path, board, brief, gnd, free, mode="choose": (
+    monkeypatch.setattr(R, "plane_choice", lambda path, board, brief, gnd, free, mode="choose", pours=None: (
         seen.append((list(free), len(board.zones))) or (dict(planes=[], name="none"), dict(choice="none"))))
     rep = R.pre_route(p, tmp_path / "work", brief={})
     assert seen == [(["In1.Cu", "In2.Cu"], others)]

@@ -62,6 +62,7 @@ from haslam import materials as MAT
 from . import arcs as A
 from . import tombstone as TS
 from . import critical_write as W
+from . import pour_nets
 
 DEFAULTS = dict(
     widen=True,
@@ -918,7 +919,12 @@ class PowerCopper:
         self.zone_nets = ({n for n in self.power | self.ground if self.current.get(n, 0.0) > float(za)}
                           if za is not None else set())
         self.stranded = self.pour_rails(str(self.o.get("pour_rails") or "off"))
-        self.zone_nets |= set(self.stranded)
+        # a net the design does not let be poured (haslam.route.pour_nets) is widened as tracks like any other rail
+        self.pours = pour_nets.for_board(self.path, self.board)
+        barred = {n: self.pours.why_not(n) for n in sorted(self.zone_nets | set(self.stranded))
+                  if not self.pours.allows(n)}
+        self.stranded = {n: v for n, v in self.stranded.items() if n not in barred}
+        self.zone_nets = (self.zone_nets | set(self.stranded)) - set(barred)
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
         self.optimized = set()
@@ -938,6 +944,8 @@ class PowerCopper:
                                                 for n in sorted(self.current) if self.current_src[n] != "operating"}
         if self.stranded:
             self.stats["stranded_rails"] = self.stranded
+        if barred:
+            self.stats["no_pour_nets"] = barred
         log(f"[power-copper] currents {dict((k, round(v, 3)) for k, v in self.current.items())}")
         log(f"[power-copper] {len(self.power)} rails, {len(self.ground)} grounds, {len(self.switch)} switch nodes, "
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
@@ -1543,6 +1551,8 @@ class PowerCopper:
         for layer in sp.cu:
             cand = {}
             for net in sorted(nets if nets is not None else (self.power | self.ground) - set(self.quiet_nets())):
+                if (out or self.o["vector_out"]) == "zones" and not self.pours.allows(net, layer):
+                    continue
                 own = [it for it in sp.items[layer] if it.net == net and it.kind in ("track", "pad")]
                 if not any(it.kind == "track" for it in own):
                     continue

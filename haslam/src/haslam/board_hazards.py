@@ -746,6 +746,11 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
             extra.append(H.make("pair_check_failed", "info", "data", f"Pair coupling not checked: {e}"[:200]))
     if out_board is not None:
         extra += edge_hazards(out_board, brief)
+        try:
+            from haslam.route.pour_nets import hazards as pour_hazards
+            extra += pour_hazards(output, project_board, out_board)
+        except Exception as e:      # noqa: BLE001 - a report is always written
+            extra.append(H.make("pour_check_failed", "info", "data", f"Allowed pours not checked: {e}"[:200]))
     if kind == "route" and out_board is not None:
         hz, rp = return_path_hazards(out_board, brief, deadline)
         extra += hz

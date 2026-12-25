@@ -12,7 +12,7 @@ project carries it (INTENT_EXT is in haslam.board.project.PROJECT_EXTS) and the 
                         "kind": "switching", "eta": [0.85, 0.95], "why": "..."}},
       "parts": {"U101": {"f_sw_Hz": 1.2e6, "v_sw_max_V": 27.5, "theta_jb_C_W": 40, "why": "..."}},
       "cells": {"cell:buck:U101": {"V_V": [5, 25], "I_A": [0.02, 0.85], "t_i_s": [1e-9, 5e-9]}},
-      "requirements": {"thermal": {"T_amb_C": [-20, 60]}}
+      "requirements": {"thermal": {"T_amb_C": [-20, 60]}, "pour_nets": ["GND", "+5V"]}
     }
 
 A value is a number, [lo, hi] (typical: their geometric mean) or [lo, typ, hi], read by `interval` (every reader
@@ -28,6 +28,7 @@ router and the default testbench all start from the same operating points:
   evaluator reads it), unless the cell states I_A;
 - deprecated spellings (DEPRECATED_CELL_KEYS) are read as their replacements by `facts_of` and said in
   brief["facts"]["deprecated"]; none is dropped;
+- requirements.pour_nets: the only nets that may carry a copper zone (haslam.route.pour_nets); absent: any net;
 - what matches nothing on the board comes back in brief["facts"]["unmatched"] (errors as results), and
   every value the brief replaced is listed with what it was.
 
@@ -203,6 +204,10 @@ def check_facts(f):
         # facts had passed this check)
         if k in req and (isinstance(req[k], bool) or not isinstance(req[k], (int, float))):
             raise FactsError(f"facts.requirements.{k}: a limit is one number, not {req[k]!r}")
+    pn = req.get("pour_nets")
+    if pn is not None and not (isinstance(pn, list) and all(isinstance(n, str) and n for n in pn)):
+        raise FactsError(f"facts.requirements.pour_nets: the list of net names that may carry a copper zone (* and ? "
+                         f"match; [] for none), not {pn!r}")
     normalize(f)                                 # a deprecated key that disagrees with its replacement
     for ref, d in (f.get("parts") or {}).items():
         if "core" in d and not isinstance(d["core"], bool):

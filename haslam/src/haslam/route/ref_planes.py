@@ -74,6 +74,7 @@ from haslam import settings as _settings
 from haslam.budget import now as clock_now
 
 from . import critical_write as W
+from . import pour_nets
 
 NAME = "haslam-ref:"         # zone name prefix: haslam-ref:<net>
 C0 = 299792458.0             # m/s
@@ -545,7 +546,7 @@ def _reference_changes(board, brief, gnd, rail, pwr_layer, gnd_layer):
     return out
 
 
-def plane_choice(path, board, brief, gnd, free, mode="choose"):
+def plane_choice(path, board, brief, gnd, free, mode="choose", pours=None):
     """(config, why): what the free inner layers `free` (inner_plane_layers order: the one next to the outer layer
     with the most pads first) become before routing, each candidate scored by what it spends against its own budgets
     and ranked as the joint loop ranks boards: open connections first, then the budgets exceeded, then the budgets
@@ -563,7 +564,8 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
       connections open than the best plane configuration by more than routing_room's uncertainty on that
       difference (ROOM_SIGMA x sqrt(sum of the two estimates)); a plane costs a routing layer but gives every
       signal its return, and an estimate's lead within its own error is no evidence the routing layer is needed.
-    A budget's spend u = spend / budget; exceeded counts max(0, u - 1)."""
+    A budget's spend u = spend / budget; exceeded counts max(0, u - 1).
+    pours (haslam.route.pour_nets): a rail the design does not let be poured on that layer is no power plane."""
     drops, dwhy = rail_drops(path, board, brief)
     u_rail, heads = {}, {}
     for n, (d, assumed) in drops.items():
@@ -578,6 +580,8 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
         cands["gnd"] = ([(l, gnd) for l in free], {gnd})
     if len(free) == 2:
         for r in u_rail:
+            if pours is not None and not pours.allows(r, free[1]):
+                continue
             cands[f"gnd-pwr:{r}"] = ([(free[0], gnd), (free[1], r)], {gnd, r})
     score, detail = {}, {}
     for k, (planes, nets) in cands.items():
@@ -808,13 +812,16 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     zoned = {l for z in board.zones or [] if z.net for l in (z.layers or [])}
     chunks = []
     mode = str(o.get("inner"))
-    free = [l for l in inner_plane_layers(cu, mode, pads) if l not in zoned]
+    pours = pour_nets.for_board(input_path, board)
+    free = [l for l in inner_plane_layers(cu, mode, pads) if l not in zoned and pours.allows(net, l)]
     for layer in inner_plane_layers(cu, mode, pads):
         if layer in zoned:
             rep["skipped"][layer] = "the layer already has copper zones"
+        elif layer not in free:
+            rep["skipped"][layer] = f"no pour of {net}: {pours.why_not(net, layer)}"
     want = [(l, net) for l in free]
     if mode in ("gnd-pwr", "choose") and free:
-        cfg, rep["choice"] = plane_choice(input_path, board, brief, net, free, mode)
+        cfg, rep["choice"] = plane_choice(input_path, board, brief, net, free, mode, pours)
         want = cfg["planes"] if (cfg["planes"] or mode == "choose") else want[:1]
         if mode == "choose" and not want:
             log(f"[ref-planes] no inner planes: {rep['choice'].get('score')}")
@@ -912,10 +919,14 @@ def plan(board_path, opts=None, log=print, deadline=None):
     planned = []        # (layer, polys, params) of the pours, for relieve_starved
     fill = fill_layers(board, o)
     if fill:
+        pours = pour_nets.for_board(path, board)
         have = {l for z in board.zones or [] if z.net == net for l in (z.layers or [])}
         for layer in fill:
             if layer in have:
                 rep["zones"].append(dict(layer=layer, skipped="the net already has a zone there"))
+                continue
+            if not pours.allows(net, layer):
+                rep["zones"].append(dict(layer=layer, skipped=f"no pour of {net}: {pours.why_not(net, layer)}"))
                 continue
             prm = zone_params(board, net, layer, hand=hand)
             polys = pour_regions(board, layer, net, prm["clearance"])

@@ -1480,11 +1480,13 @@ def legalize(board_path, modules, rep, workdir, log=print):
     router, its parts stay). Updates rep["held"] / rep["skipped"]; returns {cell: verdict}."""
     from haslam.board.kicad_file import load
     from haslam.route import drc
+    from haslam.route import pour_nets
     from haslam.stage.copper import synthesize
     from haslam.stage.legal import check
     wd = Path(workdir)
     wd.mkdir(parents=True, exist_ok=True)
     out, keep = {}, []
+    pours = pour_nets.for_board(board_path)
     for h in rep.get("held") or []:
         cell = h["cell"]
         m = next((m for _f, m in modules if (m.get("source") or {}).get("cell") == cell), None)
@@ -1495,6 +1497,16 @@ def legalize(board_path, modules, rep, workdir, log=print):
         ref = drc.run(str(bare), str(wd / f"{tag}.bare.drc.json"))
         st = _cell_struct(load(str(board_path)), cell)
         v = check(board_path, st, ref, out_json=str(wd / f"{tag}.held.drc.json"))
+        # a stage's copper is pours: one on a net the design does not let be poured cannot be held at all
+        barred = sorted({z.net for z in load(str(board_path)).zones or [] if z.net
+                         and (z.name or "").startswith(f"haslam-pst:{cell}:")
+                         and any(not pours.allows(z.net, l) for l in z.layers or [])})
+        if barred:
+            shutil.copy2(bare, board_path)
+            rep.setdefault("skipped", []).append(dict(cell=cell, why=[f"the design allows no pour on {n}" for n in barred]))
+            log(f"stage {cell}: not held, its copper pours {', '.join(barred)}, which the design does not allow")
+            out[cell] = dict(no_pour=barred)
+            continue
         verdict = dict(as_moved=dict(ok=v["ok"], new_errors=v["new_errors"], stage_nets_open=v["stage_nets_open"],
                                      nets_more_open=v.get("unconnected_nets")))
         if not v["ok"] and m and m.get("knobs"):
@@ -1620,11 +1632,13 @@ def add_soft(src, dst, modules, cells=None, extra=()):
     feed_copper's) one priority above the board's own zones, which are not changed, and below the held stage copper.
     cells: only these cells (None: all). Returns the zone count."""
     from haslam.board.kicad_file import load
+    from haslam.route import pour_nets
     from haslam.stage.copper import _append_zones, _raise_zone_priorities
     b = load(str(src))
     zones = [z for _f, m in modules if cells is None or (m.get("source") or {}).get("cell") in cells
              for z in _soft_zones(b, m)] + list(extra)
-    zones = _apart(b, zones)
+    pours = pour_nets.for_board(src, b)
+    zones = _apart(b, [z for z in zones if pours.allows(z[0], z[1])])
     if Path(src).resolve() != Path(dst).resolve():
         shutil.copy2(src, dst)
     if zones:

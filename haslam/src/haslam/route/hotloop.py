@@ -71,6 +71,7 @@ from pathlib import Path
 from haslam.budget import now as clock_now
 
 from . import constraints as CN
+from . import pour_nets
 from .critical_modules import cell_return
 
 HL_PREFIX = "haslam-hl:"          # pours this stage writes (kept in the output)
@@ -654,6 +655,7 @@ def pour_zones(s, mods, prio0, log=_log):
     prio = prio0
     edge = float(getattr(sp.plan, "edge_clearance", 0.0) or 0.0)
     inner = sp.outline.buffer(-edge) if sp.outline is not None else None
+    allowed = pour_nets.for_board(s.path, s.board)
     rule = {}
     for z in sp.info.get("zones") or []:
         if z.get("rule_area"):
@@ -678,6 +680,9 @@ def pour_zones(s, mods, prio0, log=_log):
             else:
                 layer = s.ctx.side_layer(ta.fp)
                 pts = [(ta.x, ta.y), (tb.x, tb.y)]
+            if not allowed.allows(net, layer):
+                rows.append(dict(cell=m.id, hop=k, net=net, layer=layer, skipped=allowed.why_not(net, layer)))
+                continue
             if layer not in ta.layers or layer not in tb.layers:
                 continue
             ga, gb = ta.geom_on(layer), tb.geom_on(layer)
