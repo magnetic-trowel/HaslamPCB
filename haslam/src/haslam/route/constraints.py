@@ -816,6 +816,7 @@ def plan(info, board_path, opts=None):
     custom_net_rules = [r for r in rb.rules if not r.implicit and r.text and
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
+    tied = tied_nets(info)
     by_current = current_widths(board_path, opts, cu)
     drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
     for n, ws in drop_w.items():
@@ -865,7 +866,7 @@ def plan(info, board_path, opts=None):
         off = tuple(l for l in cu if R.disallowed(rb, net_item(info, net, "track", l, widths[l]), l, "track"))
         if len(off) == len(cu):
             off = ()        # disallowed everywhere: no layer to restrict to; KiCad reports it whatever we do
-        sig = (nc_name, dp, tuple(widths[l] for l in cu), (D, d), tuple(rsig), off)
+        sig = (nc_name, dp, tuple(widths[l] for l in cu), (D, d), tuple(rsig), off, net if net in tied else "")
         sig_of[net] = sig
         per_net[net] = dict(widths=widths, wmin=wmin, wmax=wmax, via=(D, d), ring=ring, off=off)
     groups = {}
@@ -1141,7 +1142,7 @@ def _pad_requirements(info, rb, p, pad, sev, outside=False):
 
 # ----------------------------------------------------------------------------- obstacles
 def tie_pads(info, g, layer):
-    """A net tie's own pads that its copper graphic `g` joins on `layer`: [(net, pad geometry)], empty
+    """A net tie's own pads that its copper graphic `g` joins on `layer`: [(net, pad geometry, pad)], empty
     for any other graphic. KiCad excuses a track that meets the graphic at the tie's pad of the track's
     own net (DRC_ENGINE::IsNetTieExclusion)."""
     if g.get("net") or not g.get("owner"):
@@ -1152,32 +1153,86 @@ def tie_pads(info, g, layer):
         if pad.get("net_tie") and pad.get("net") and pad.get("comp") == g["owner"]:
             q = _pad_shapes(pad)[1].get(layer)
             if q is not None and not q.is_empty and any(q.intersects(x) for x in copper):
-                out.append((pad["net"], q))
+                out.append((pad["net"], q, pad))
     return out
+
+
+def tied_nets(info):
+    """The nets of the net ties that join two pads with a copper graphic. Each gets a routing class of its
+    own (`plan`): what the tie's copper allows its net, it allows no other net of the class."""
+    return {n for g in info.get("graphics") or [] for l in g.get("layers") or {} for n, _, _ in tie_pads(info, g, l)}
 
 
 def _tie_obstacles(p, l, geo, pads, vec):
     """Obstacles for a net tie's graphic on layer l: [(geometry, class)]. Whole, it walled the tie's own
     nets off their pads (the graphic lies on them, at full clearance to every class). A track of a tied
-    net may bring its centre line anywhere onto its pad, so the graphic counts from half that track's
-    width past the pads; nearer than half a width plus the clearance only as copper not to be touched
-    by the classes of the tied nets, and beyond that at full clearance for all. Other nets lose nothing:
-    the pads keep their own clearance, and a track between two pads closer than the inner zone's double
-    reach does not fit."""
-    own = {p.net_class[n] for n, _ in pads if n in p.net_class}
-    if not own:
+    net may bring its centre line anywhere onto its own pad, so the graphic counts from half that
+    track's width past the pads. From there to half a width plus the clearance past a pad it is, for the
+    net of that pad only, copper not to be touched; every other net keeps the full clearance. What is
+    left out next to the pads, _tie_pad_room gives back to the other nets as clearance to the pad."""
+    tied = {}
+    for n, q, _ in pads:
+        if n in p.net_class:
+            tied.setdefault(p.net_class[n], []).append(q)
+    if not tied:
         return [(geo, _obstacle_class(p, "haslam_cu", vec))]
-    lands = unary_union([q for _, q in pads])
-    half = max(p.classes[n].widths[l] for n in own) / 2
-    reach = half + max(vec[(n, l)][0] for n in own if (n, l) in vec)
-    near = {k: (EPS_SHORT, EPS_SHORT) if k[0] in own else v for k, v in vec.items()}
-    inner, outer = lands.buffer(half + 2 * EPS_SHORT), lands.buffer(reach)
+    parts = [(geo.difference(_tie_inner(p, l, pads)), ())]
+    for c, qs in tied.items():
+        ring = unary_union(qs).buffer(p.classes[c].widths[l] / 2 + vec.get((c, l), (0.0, 0.0))[0])
+        parts = [x for g, cs in parts for x in ((g.intersection(ring), cs + (c,)), (g.difference(ring), cs))]
     out = []
-    for g, v in ((geo.intersection(outer).difference(inner), near), (geo.difference(outer), vec)):
+    for g, cs in parts:
         g = unary_union([q for q in getattr(g, "geoms", [g]) if isinstance(q, Polygon) and q.area > 1e-6])
         if not g.is_empty:
-            out.append((g, _obstacle_class(p, "haslam_cu", v)))
+            out.append((g, _obstacle_class(p, "haslam_cu", {k: (EPS_SHORT, EPS_SHORT) if k[0] in cs else v
+                                                            for k, v in vec.items()})))
+    _tie_pad_room(p, l, geo, pads, vec, unary_union([g for g, _ in out]))
     return out
+
+
+def _tie_inner(p, l, pads):
+    """The tie's pads, each grown by half its net's track width: where its own track may cover the graphic."""
+    return unary_union([q.buffer((p.classes[p.net_class[n]].widths[l] / 2 if n in p.net_class else 0.0) + 2 * EPS_SHORT)
+                        for n, q, _ in pads])
+
+
+def _tie_pad_room(p, l, geo, pads, vec, rest):
+    """Raises the clearance of a net tie's pads to other nets, on layer l, until it covers the clearance of the
+    tie's copper that is no obstacle (`_tie_inner`; a bar that ends past its pad or is wider than it), where
+    neither the pads nor the obstacles `rest` do."""
+    left = geo.intersection(_tie_inner(p, l, pads)).difference(unary_union([q for _, q, _ in pads]))
+    if left.area <= 1e-6:
+        return
+    have = {i: p.pin_class.get((pad["comp"], pad.get("pin"))) for i, (_, _, pad) in enumerate(pads)}
+    more = {}                   # pad -> {class: [track, via]}, mm
+    for (c, m), need in vec.items():
+        for t in (0, 1) if m == l else ():
+            bare = left.buffer(need[t], quad_segs=16)
+            if not rest.is_empty:
+                bare = bare.difference(rest.buffer(need[t], quad_segs=16))
+            for g in getattr(bare, "geoms", [bare]):
+                for xy in g.exterior.coords if isinstance(g, Polygon) else ():
+                    d, i = min((q.distance(Point(xy)), i) for i, (_, q, _) in enumerate(pads))
+                    if have[i] is not None:
+                        v = p.obstacle_classes[have[i]].values.get((c, l), (0.0, 0.0))[t]
+                        e = (p.pin_exact.get((pads[i][2]["comp"], pads[i][2]["pin"])) or {}).get((c, l))
+                        add = more.setdefault(i, {}).setdefault(c, [0.0, 0.0])
+                        add[t] = max(add[t], d - (v if e is None else e[t]))
+    for i, by in more.items():
+        key = (pads[i][2]["comp"], pads[i][2]["pin"])
+
+        def raised(old):
+            new = dict(old)
+            for c, add in by.items():
+                if (c, l) in new:
+                    new[(c, l)] = tuple(up(v + a) if a > 1e-6 else v for v, a in zip(new[(c, l)], add))
+            return new
+        old = p.obstacle_classes[have[i]].values
+        new = raised(old)
+        if new != old:
+            p.pin_class[key] = _obstacle_class(p, "haslam_pin", new)
+            if key in p.pin_exact:
+                p.pin_exact[key] = raised(p.pin_exact[key])
 
 
 def _obstacle_class(p, prefix, vec):
@@ -1665,7 +1720,7 @@ def thermal_corridors(info, p, pad_uuids=None, sev=None, solid=False):
             for g in info.get("graphics") or []:
                 if g.get("net") == net and net:
                     continue
-                own = [q for n, q in tie_pads(info, g, layer) if n == net]
+                own = [q for n, q, _ in tie_pads(info, g, layer) if n == net]
                 for r in (g.get("layers") or {}).get(layer, []):
                     pg = _poly(r)
                     if pg is not None and own:      # a net tie's copper on this net's own pad

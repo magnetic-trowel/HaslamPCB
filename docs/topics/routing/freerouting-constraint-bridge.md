@@ -48,7 +48,7 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 | Solder-mask openings drawn as graphics (exposed copper) | Keepouts on their outer copper layer at mask-to-copper clearance, unless they cover a pad | — |
 | Rule areas (no tracks / no vias) | `keepout` / `via_keepout` on their layers | — |
 | Copper graphics and texts, no net | Keepouts in their clearance class | — |
-| A net tie's own copper graphic | The same keepout, less what lies within half a track of the pads it joins; near them the tied nets' classes may come close but not touch (`constraints.tie_pads`) | — |
+| A net tie's own copper graphic | The same keepout, less what lies within half a track of the pads it joins; next to a pad the net of that pad, and no other (each tied net has a routing class of its own), may come close but not touch; the pads' clearance to other nets grows to cover the copper left out (`constraints._tie_obstacles`) | — |
 | Copper graphics with a net | Pins of that net, centred inside the copper | — |
 | Diff-pair gap (min) | Raises the pair's track-track clearance | Max gap, uncoupled length: not enforced |
 | Thermal relief (gap, spoke width, `min_resolved_spokes`) | — (Freerouting sees a solid plane) | Spoke tracks from pad into fill; else spoke corridors kept clear |
