@@ -131,6 +131,12 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
+  "current_limit_A": {
+   "typ": 0.5,
+   "cond": "typical current limit, 25 C, text",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics table"
+  },
   "current_short_A": {
    "typ": 0.4,
    "cond": "average current 10 ms after the short",
@@ -217,10 +223,6 @@
   {
    "key": "dropout_mV",
    "reason": "not specified below 2.5 V output, where the 2.7 V minimum input and the current table on p. 3 set the headroom"
-  },
-  {
-   "key": "current_limit_A",
-   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
    "key": "dropout_vs_current",

@@ -1,7 +1,7 @@
 # DFM, DFA and fab limits
 
 Scope: canonical home for fab profiles (JLCPCB, PCBWay, OSH Park, Eurocircuits), copper-weight minimums, courtyards, tombstoning, fiducials, test points, depaneling, orientation/silk, mounting holes, DFM rule IDs. Not here: floor semantics -> [rule-pack-format.md](rule-pack-format.md#rule-pack-requirements); HV spacing -> [isolation-creepage.md](isolation-creepage.md); current capacity -> [power/high-current.md](power/high-current.md).
-Keys: DFM, DFA, fab limits, JLCPCB, PCBWay, OSH Park, Eurocircuits, trace/space, annular ring, drill, V-cut, mouse bite, castellation, panel, copper weight, courtyard, IPC-7351 Level B, tombstoning, fiducial, SMEMA 7.62 mm, test point, flying probe, depaneling, MLCC crack, mounting hole, ISO 273, DFM-01, DFM-12
+Keys: DFM, DFA, fab limits, JLCPCB, PCBWay, OSH Park, Eurocircuits, trace/space, annular ring, drill, V-cut, mouse bite, castellation, panel, copper weight, courtyard, IPC-7351 Level B, tombstoning, fiducial, SMEMA 7.62 mm, test point, flying probe, depaneling, MLCC crack, mounting hole, ISO 273, DFM-01, DFM-12, JLC clearance, JLCPCB clearance
 
 ## DFM rules
 1. DRC minimums = fab absolute limits; router targets = fab recommended + margin. Fab-profile packs set `min` only, `recommended` as router `opt`. They are floors applied after resolution, not a precedence rank: no interface, vendor or datasheet pack can relax them ([rule-pack-format.md](rule-pack-format.md#rule-pack-requirements)); also written into Board Setup → Constraints.
@@ -23,7 +23,7 @@ Official pages read 2026-10-20; compiled in [interface_rule_packs.md § 10](../.
 | Hole to hole | 0.2 via / 0.45 pad | same | table | 0.127 rec | 0.127 rec | `hole_to_hole` |
 | Silk line / text | ≥0.15 / ≥1.0 mm | same | ≥0.15 / ≥0.8 mm (1:5) | 0.127 (0.076) mm | same | `text_thickness`, `text_height` |
 | Pad-to-silk | 0.15 mm | 0.15 mm | — | — | — | `silk_clearance` |
-| Mask bridge | 0.10 (green) / 0.13 mm (black/white) | same | 4 mil class | — | — | DRC |
+| Mask bridge | 0.10 (green) / 0.13 mm (black/white); 0.20 mm at 2 oz | same | 4 mil class | — | — | DRC |
 | Impedance tol. | ±10% (±5% on request) | same | ±10% (±5 Ω ≤50 Ω) | — | — | — |
 
 Sources: [JLCPCB PCB](https://jlcpcb.com/capabilities/pcb-capabilities); [JLCPCB assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities); [PCBWay](https://www.pcbway.com/capabilities.html); [OSH Park 2L](https://docs.oshpark.com/services/two-layer/), [4L](https://docs.oshpark.com/services/four-layer/); [Eurocircuits](https://www.eurocircuits.com/pcb-design-guidelines-classification/).
@@ -78,6 +78,7 @@ Incl. V-cut, castellation and panel geometry; [interface_rule_packs.md § 10](..
   - Eurocircuits: the same track width into both pads, kept for at least 0.25 mm from the pad edge, with vias at least 0.25 mm from the pad ([Eurocircuits](https://www.eurocircuits.com/pcb-assembly-guidelines-tombstoning/)) [S].
   - In a reflow DOE, tombstones appeared on 0402 only, and nitrogen and fast profiles raised the rate ([TU Dresden/rehm](https://www.electronics.org/system/files/technical_resource/E10%26S30_02.pdf)) [P].
   - Vapour phase makes 0402 and smaller worse [S].
+  - Copper imbalance between the lands is one factor, not shown to dominate: an 0201 experiment over 49 candidate parameters names "paste and placement offsets the top contributor to defects" (Circuits Assembly 2007, page 1 of 5 read) [S]. A land-balance check is a layout hygiene rule, not a defect predictor [I].
   - haslam's rule, per land class and process (0.5 mm necks of 0.15/0.25/0.30 mm on 0201/0402/0603–0805 in reflow), is in [haslam-power-copper](../../research/routing/haslam-power-copper.md#necks-at-small-lands-tombstoning-and-manufacturability-2026-11-03).
 
 ## Fiducials

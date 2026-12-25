@@ -1911,7 +1911,7 @@ def record(mpn,cache):
         body = text(pdf,s['model']['page'])
         for part in ('low','high','zener'):
             for k in ('bv','rs'):
-                if not re.search(rf"(?<![\d.]){re.escape(f'{s['model'][part][k]:g}')}",body):
+                if not re.search(r'(?<![\d.])'+re.escape(f"{s['model'][part][k]:g}"),body):
                     raise ValueError(f"model {part} {k} is not printed on p. {s['model']['page']}")
         notes.append(printed_model(p,C,s['model'],mpn))
         real,model = (C[k]['points'] for k in ('vclamp_vs_ipp','vclamp_vs_ipp_model'))

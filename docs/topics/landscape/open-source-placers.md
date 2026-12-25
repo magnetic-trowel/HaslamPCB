@@ -7,7 +7,8 @@ Keys: autoplacer, ar_autoplacer, spread_footprints, Cypress, DREAMPlace, Bookshe
 1. **No mature, constraint-aware, KiCad-integrated open PCB placer exists**: KiCad has only a 2011–12 autoplacer behind `RunAction`; no PCM plugin optimizes; every open AI tool punts on placement [P].
 2. Konnect retired its force-directed and whole-board placers within five weeks (2026-08-26 → 2026-10-01): the force model pulled parts toward board-wide rails, plans did not converge and were applied without proof of improvement. Fix: a scorer first, then small explicit moves [P].
 3. KRT: "The killer isn't the algorithm — it's constraint capture"; refine perturbatively from a seed instead of placing from scratch [P].
-4. Cheap proxies cannot rank close candidates (HPWL r = −0.92 with routability, but 0.83–0.94 spread at equal crossings) → route the top-k to rank [P].
+4. Agents now place whole boards on graded benchmarks ([RealPCB, PrimePCB](measured-tool-comparisons.md#place-and-route-benchmarks-with-outside-graders)); these grade agents, not placers, and publish no placer to reuse [P].
+5. Cheap proxies cannot rank close candidates (HPWL r = −0.92 with routability, but 0.83–0.94 spread at equal crossings) → route the top-k to rank [P].
 
 ## Engines
 | Engine | License | Mechanism | Notes |
@@ -25,6 +26,7 @@ Keys: autoplacer, ar_autoplacer, spread_footprints, Cypress, DREAMPlace, Bookshe
 | **CadMust-Neo** | – | Simulated-annealing KiCad plugin | 29★, created 2026-03 [P] |
 | **Domain placers** | various | kicad-kbplacer (keyboards, 543★), kicad-auto-silkscreen (refdes, 37★), PlaceFootprints (by sheet or pattern) | Not general [P] |
 | **ALIGN, MAGICAL** (analog IC), **SA-PCB** (OpenROAD project), **DREAMPlace**, **OpenROAD** | BSD-3 | Analog-constraint and VLSI placers | OpenROAD solves a different problem (millions of uniform cells vs tens to hundreds of heterogeneous parts) [P/I] |
+| **pcbdc** ([repo](https://github.com/thingsapart/pcbdc)) | MPL-2.0 | Python circuit → placement → routing → KiCad check | Repo page read; no benchmark [S] |
 | **jagua-rs** / **sparrow** | MPL-2.0 / MIT | Nesting and packing libraries | [P] (licensing.md) |
 
 ## PCM placement and reuse plugins (index 2026-10-19)
