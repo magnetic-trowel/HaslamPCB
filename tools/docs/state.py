@@ -37,7 +37,7 @@ FLOW = [
     ("Finish stage of the bridge: every part in `haslam.route.finish.PARTS` (see the versions table), behind a "
      "journaled KiCad DRC gate. The command line turns it on over the `bridge.finish` default below; "
      "`limits.finish_return_vias` acts only when a caller names `parts` without `return_vias`.",
-     [(SRC + "route/bridge.py", r'return list\(opts\.get\("finish_parts"\) or finish\.PARTS\)'),
+     [(SRC + "route/bridge.py", r'return (?:list|_settings\.split_list)\(opts\.get\("finish_parts"\) or finish\.PARTS\)'),
       (SRC + "route/finish.py", r'"return_vias" not in o\["parts"\] and setting_env\("finish_return_vias"')]),
     ("`python -m haslam.joint.cli run` (from the circuit and outline): feasibility check, `haslam.place`, the module "
      "stage (`optimize_modules`; `--no-modules` skips it), the bridge, repair windows until nothing improves "
