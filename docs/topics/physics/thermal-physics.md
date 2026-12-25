@@ -5,7 +5,7 @@ Keys: fin, sheet conductance G_s = Σ k·t, spreading length λ = √(G_s/h_tota
 
 **Results**
 - A board is a 2-D fin with spreading length λ (table below). Below ~2λ a board is nearly isothermal plus local peaks: spacing hot parts lowers the mean rise little (total power / total area sets the floor), still moves a neighbour's peak 10–20% (E5) and matters for fatigue, current hogging, plumes ([lens-th](lens-th.md)) [C]. Express every thermal spacing in units of λ (per region, from stackup and local copper fraction); below ~2λ stop spreading hot parts for the mean rise (still price neighbour peaks; current-hogging parts want proximity); maximise connected copper, edge exposure and metal-standoff paths; use moats to protect victims.
-- Vias matter only when heat must change layers; a cut across the heat flow costs 20–30× the same cut along it [C].
+- Vias matter only when heat must change layers; a cut across the heat flow costs 20–30× the same cut along it in our model [C]; TI measured 5.5 against 1.5 K, about 4× [P].
 - Placement scoring by superposition is exact and cheap once edge images are added (within ~3% of a full solve with one image ring, ~2% with six) [C].
 - Electro-thermal and precision effects (TCR fusing, Seebeck offsets in gradients, electrolytic life, crystal drift) drive layout near sensitive parts; numbers in the victims section.
 
@@ -51,8 +51,8 @@ At 10 mm a neighbour sees 40% of the source's own rise. The ~4–5 K floor is P/
 
 | Rule (values and sources: [thermal.md](../rules/thermal.md)) | Physics | Our check | Verdict |
 |---|---|---|---|
-| ≥15.3 cm²/W two-sided copper for 40 K | Isothermal plate: A = 1/(2hΔT) = 12.5 cm² at h = 10, or 15.2 at h = 8.2 | FV, 1 W in a 3×3 mm EP, stitched pours: 40 K at 12.1 cm² (35 mm square) [C, E1] | Physics. Valid while the pour side is < λ. Beyond ~2λ extra area does nothing; at 64 cm² the rise is still 27.6 K |
-| 261 °C/W per 12 mil via | R = L/(k·π·t_p·(d−t_p)): 1.6 mm, 0.305 mm, 17.5 µm → 260 K/W [C] | 0.3 mm with 25 µm (IPC class 2/3 typical) → 190 K/W; one L1→L2 hop in 0.2 mm → 24 K/W [C] | Physics. Use the real plating and path length, and say whether d is drill or finished hole (`barrel_area` takes the finished hole; up to 14%) |
+| ≥15.3 cm²/W two-sided copper for 40 K | Isothermal plate: A = 1/(2hΔT) = 12.5 cm² at h = 10; TI subtracts θ_JC ≈ 7 K/W from the 40 K, hence 15.3 [I] ([thermal](../rules/thermal.md#ti-snva419c-rules)) | FV, 1 W in a 3×3 mm EP, stitched pours: 40 K at 12.1 cm² (35 mm square) [C, E1] | Physics. Valid while the pour side is < λ. Beyond ~2λ extra area does nothing; at 64 cm² the rise is still 27.6 K |
+| 261 °C/W per 12 mil via | R = L/(k·π·t_p·(d−t_p)): 1.6 mm, 0.305 mm, 17.5 µm → 260 K/W [C] | 0.3 mm drill with 25 µm (IPC class 3; class 2 is 20 µm) → 190 K/W, or 160 if 0.3 mm is the finished hole; one L1→L2 hop in 0.2 mm → 24 K/W [C] | Physics. Use the real plating and path length, and say whether d is drill or finished hole (`barrel_area` takes the finished hole; up to 14%) |
 | "As many vias as fit" | Vias in parallel with spreading and the FR-4 column (a 1×1 mm FR-4 cell is 5333 K/W) | Top pour attached: 0→9 vias, 41.9 → 36.4 K. EP-only top copper: 126 → 97 (1 via) → 53 K (9 vias) [C, E2] | Physics, but conditional. Vias pay only when the heat must change layer |
 | 1 / 2 / 4 oz by dissipation | λ ∝ √t, near-field slope ∝ 1/t | 0.5 → 1 → 2 → 4 oz: 49.8 → 35.6 → 27.6 → 23.3 K (40×40 mm pour) [C, E3]; TI: −25% for 1 → 2 oz [P] | Physics, with diminishing returns once λ exceeds the pour |
 | No cuts across heat flow | Directional resistance in the flux field | 20 × 0.5 mm cut at 5 mm: across the flow +0.87 K (top layer), +1.61 K (both layers); along the flow +0.04 to +0.06 K [C, E4]; TI +5.5 vs +1.5 K [P] | Physics. Score cuts by flux·normal (TM5) |

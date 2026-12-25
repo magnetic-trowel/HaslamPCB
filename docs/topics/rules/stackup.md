@@ -103,7 +103,6 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 6. Minimise h, subject to a manufacturable width at the target Z0. Take up the remaining thickness in the core and keep the stack symmetric.
 7. Pair orthogonal layers that reference the same plane.
 8. Field-solve the width and gap per layer, then emit per-layer net classes and per-layer delay into the KiCad 10 tuning profile.
-
 9. Store each layer's reference plane and the via spans that change reference; return-path, via-stub and crosstalk checkers consume them ([checkers-si-emi.md](checkers-si-emi.md)).
 10. Store fab stack options (cores, prepregs) as data (not researched).
 
