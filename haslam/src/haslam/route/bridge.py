@@ -34,6 +34,7 @@ import time
 from pathlib import Path
 
 from haslam.board import pcbnew_io
+from haslam.proc import publish
 
 from . import constraints, drc, freerouting, specctra, stepcache, tracemaker, translate
 
@@ -296,7 +297,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 seed=seed, bin_spec=opts.get("tracemaker"), log=log, clock=opts.get("tm_clock") or "wall")
             if not tm["ok"]:
                 raise RuntimeError(f"TraceMaker wrote no board (rc {tm['rc']}{', killed' if tm['killed'] else ''})")
-            shutil.copy2(out, output_path)
+            publish(out, output_path)
             report["status"] = "routed"
             return report
         # 1-2: export and plan
@@ -424,13 +425,13 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             tm["router_share_s"] = round(budget, 1)
             from .critical_write import routing
             if tm["ok"]:
-                shutil.copy2(out, output_path)
+                publish(out, output_path)
                 report["status"] = "routed"
             else:
                 # as a Freerouting run without a session: the input goes on unrouted, and the
                 # repair rounds and the last mile route what they can
                 log(f"tracemaker wrote no board (rc {tm['rc']}): the repair rounds start from the input")
-                shutil.copy2(input_path, output_path)
+                publish(input_path, output_path)
                 report["status"] = "no_session"
             routed = routing(output_path)
         else:
@@ -461,7 +462,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             # nothing from the router (a board too big for one pass in the time: polarfire SoM,
             # every attempt): the input goes on unrouted, and the repair rounds and the last
             # mile route what they can, instead of ending the attempt with no board
-            shutil.copy2(input_path, output_path)
+            publish(input_path, output_path)
             from .critical_write import routing
             routed = routing(output_path)
             report["status"] = "no_session"
@@ -721,7 +722,7 @@ def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=
             objects=["finish"], fix="Report the board; it is handed back as routed, without rule D tails, taut "
                                     "arcs or power copper.")])
     if rep.get("kept"):
-        Path(output_path).write_text((wd / "out.kicad_pcb").read_text(encoding="utf-8"), encoding="utf-8")
+        publish(wd / "out.kicad_pcb", output_path)
     for k in ("journal", "gate_rounds"):
         rep.pop(k, None)
     shutil.rmtree(wd / "work", ignore_errors=True)
@@ -746,7 +747,11 @@ def diagnose(output_path, input_path, original_input, info, plan, drc_report, se
         return out
     except Exception as e:  # noqa: BLE001 - a diagnosis never costs the routed board
         log(f"blocked: diagnosis failed: {type(e).__name__}: {e}")
-        return dict(error=f"{type(e).__name__}: {e}")
+        from haslam import hazards as H
+        return dict(error=f"{type(e).__name__}: {e}", hazards=[H.make(
+            "diagnosis_failed", "warn", "data", "The diagnosis of the open connections failed and was skipped: "
+            f"{type(e).__name__}: {e}"[:300], objects=["blocked"], fix="Read an open connection as open for a reason "
+                                                                       "not known, not as congestion.")])
 
 
 def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, workdir=None, opts=None, log=print):
@@ -769,7 +774,7 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
     report = dict(input=str(input_path), board=str(board_path), seed=seed, budget_s=time_s, mode="last mile only")
     deadline = t0 + time_s - 5
     try:
-        shutil.copy2(board_path, output_path)
+        publish(board_path, output_path)
         info = pcbnew_io.export_dsn(input_path, wd / "kicad.dsn")
         opts["severities"] = severities(input_path)
         opts["seed"] = seed
