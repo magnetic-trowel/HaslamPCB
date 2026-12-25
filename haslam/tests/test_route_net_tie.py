@@ -15,7 +15,7 @@ import critical_fixtures as F
 X, Y = 125.0, 115.0
 
 
-def _tie(tmp_path, pitch=1.0, net_tie=True, box=None):
+def _tie(tmp_path, pitch=1.0, net_tie=True, box=None, wide=None):
     """NetTie-2_SMD_Pad0.5mm at (X, Y), a filled 0.5 mm bar between its pads: nets FA and FB."""
     d = pitch / 2
     pads = [("1", "FA", -d, 0.0, 0.5, 0.5, "smd", 0.0, "", "passive"), ("2", "FB", d, 0.0, 0.5, 0.5, "smd", 0.0, "", "passive")]
@@ -28,6 +28,10 @@ def _tie(tmp_path, pitch=1.0, net_tie=True, box=None):
     x0, y0, x1, y1 = box or (-d, -0.25, d, 0.25)
     ring = [[X + x0, Y + y0], [X + x1, Y + y0], [X + x1, Y + y1], [X + x0, Y + y1], [X + x0, Y + y0]]
     info["graphics"] = [dict(cls="PCB_SHAPE", owner="NT1", net="", layers={"F.Cu": [[ring]]})]
+    if wide:                    # FB on a class of its own, `wide` mm tracks
+        info["netclasses"]["Wide"] = dict(info["netclasses"]["Default"], track_width=wide)
+        info["nets"]["FB"]["netclass"] = "Wide"
+        info["probes"].pop("FB", None)
     plan = CN.plan(info, p, {})
     return info, plan, Space(load(p), info, plan=plan), plan.classes[plan.net_class["FA"]].widths["F.Cu"]
 
@@ -107,3 +111,16 @@ def test_only_a_net_tie_board_gets_classes_of_its_own(tmp_path):
     assert plan.classes[plan.net_class["FA"]].nets == ["FA"] and plan.classes[plan.net_class["FB"]].nets == ["FB"]
     _, plan, _, _ = _tie(tmp_path, net_tie=False)
     assert plan.net_class["FA"] == plan.net_class["FB"]
+
+
+def test_a_track_wider_than_the_tie_opens_the_bar_to_no_other_net(tmp_path):
+    """A sense tie: FB's 1.2 mm track may cover the whole bar at its pad, so no obstacle is left of it."""
+    _, plan, sp, w = _tie(tmp_path, wide=1.2)
+    assert plan.classes[plan.net_class["FB"]].widths["F.Cu"] == pytest.approx(1.2)
+    assert not any(o.why.startswith("copper") for o in plan.obstacles)
+    third = next(n for n in sp.plan.net_class if n not in ("FA", "FB"))
+    y = Y - 0.25 - w / 2
+    for net in (third, "FA"):
+        assert _hits(sp, net, w, (X + 0.1, Y - 2), (X + 0.1, Y + 2)), net
+    assert _hits(sp, third, w, (X, Y - 2), (X, y - 0.18))                # its end 0.18 mm from the bar's side
+    assert not _hits(sp, "FA", w, (X - 0.5, Y), (X - 3, Y))

@@ -1206,13 +1206,21 @@ def _tie_pad_room(p, l, geo, pads, vec, rest):
     have = {i: p.pin_class.get((pad["comp"], pad.get("pin"))) for i, (_, _, pad) in enumerate(pads)}
     more = {}                   # pad -> {class: [track, via]}, mm
     for (c, m), need in vec.items():
-        for t in (0, 1) if m == l else ():
-            bare = left.buffer(need[t], quad_segs=16)
+        mine = [q for n, q, _ in pads if p.net_class.get(n) == c]
+        others = [(i, q) for i, (n, q, _) in enumerate(pads) if p.net_class.get(n) != c]
+        for t in (0, 1) if m == l and others else ():
+            if mine:            # a tied net is let to its own pad, not to what another net's pad leaves out
+                half, land = p.classes[c].widths[l] / 2, unary_union(mine)
+                bare = unary_union([left.difference(land.buffer(half + need[t])).buffer(need[t], quad_segs=16),
+                                    left.difference(land.buffer(half + 2 * EPS_SHORT)).buffer(EPS_SHORT)])
+            else:
+                bare = left.buffer(need[t], quad_segs=16)
             if not rest.is_empty:
                 bare = bare.difference(rest.buffer(need[t], quad_segs=16))
             for g in getattr(bare, "geoms", [bare]):
-                for xy in g.exterior.coords if isinstance(g, Polygon) else ():
-                    d, i = min((q.distance(Point(xy)), i) for i, (_, q, _) in enumerate(pads))
+                # the farthest point may lie along an edge, midway between two pads
+                for xy in g.exterior.segmentize(5 * RES).coords if isinstance(g, Polygon) and g.area > 1e-6 else ():
+                    d, i = min((q.distance(Point(xy)), i) for i, q in others)
                     if have[i] is not None:
                         v = p.obstacle_classes[have[i]].values.get((c, l), (0.0, 0.0))[t]
                         e = (p.pin_exact.get((pads[i][2]["comp"], pads[i][2]["pin"])) or {}).get((c, l))
