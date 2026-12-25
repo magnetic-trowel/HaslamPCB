@@ -202,6 +202,9 @@ def read(name, look, boards):
         print(f"{arm}: look {look}, {t['n']} boards: clean {sum(clean[ctl].values())} -> {sum(clean[m].values())}, "
               f"{100 * t['diff']:+.1f} points [{100 * lo:+.1f}, {100 * hi:+.1f}], {t['gained']} gained, {t['lost']} lost, "
               f"p {t['p']:.4f} against {LOOKS[look]}: " + ("different" if t["crossed"] else "undecided"))
+    for m in clean if look == 2 else ():
+        bad = [K.unfinished(rows[m, b]) or rows[m, b]["status"] for b in ids if rows[m, b]["status"] != "ok"]
+        print(f"{m}: {len(bad)} runs without a scored board (counted as not clean): " + ", ".join(f"{k} {bad.count(k)}" for k in sorted(set(bad))))
 
 
 def check_board(bid, harness, method, scan_out):
