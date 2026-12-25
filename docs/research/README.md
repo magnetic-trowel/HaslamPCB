@@ -48,7 +48,8 @@ Each page gives what was tried, the evidence, why it stopped, what would reopen 
 | [dead-ends-2612-trunks](dead-ends-2612-trunks.md) | December triage of the long-lived trunk branches: Freerouting end-of-job width sweep (parked), last-mile width steps, hand-set default current terms, open end-to-end findings |
 | [dead-ends-2612-power-width](dead-ends-2612-power-width.md) | December triage of the power-width branches: placement term for power-pin approaches, move-and-repair of necks, width floors, class-width widening, bench-only router arms, chip-land copper balance (parked) |
 | [dead-ends-2612-elastic](dead-ends-2612-elastic.md) | December triage around the elastic engine: wide default track rule, warm-start repairs (parked), pause and resume (parked), folding copper graphics into footprints |
-| `dead-ends-2612-<name>.md` | December lines written up one file each; `ls docs/research/dead-ends-2612-*.md` |
+| [dead-ends-2612-stages](dead-ends-2612-stages.md) | December triage of the power-stage branches: board-aware stage search (parked, corrected evidence), switch-node coupling price, need-based budget split, rail narrowing before rip-up, precise transient cell (parked) |
+- Archived branches: the November 2026 experiment branches were deleted after their write-ups; each tried line keeps its code at tag `archive/<branch>` (= branch tip, pre-rename `kae` paths). Index: [archive-tags-2611](archive-tags-2611.md); dead ends: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md), [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md), [2612](dead-ends-2612.md), [2612 cells](dead-ends-2612-cells.md).
 
 ## Areas
 
