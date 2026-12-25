@@ -10,7 +10,7 @@ Tags: source number in brackets, then confidence: **[M]** measured, **[S]** simu
 physics (reproducible; formulas given), marked [S].
 
 Status (2026-12-25): literature survey; the calc values were recomputed on 2026-12-25 and hold. In the code: thermal vias under parts of 0.25 W and more (`haslam.route.thermal_vias`, default on, rules 2 and 4), region and part heat sinks in placement (`haslam.place.heat`), a board thermal solve in the evaluator (`haslam.em.thermal`, `haslam.excite.heat`). Not in the code: via count from P and θ, pour sizing by fin radius (rule 5), orientation-specific h (rule 12), altitude (rule 13).
-First comparison with measured boards (2026-12-24 audit, TI SLVAE85A, two packages on five 4-layer layouts, `haslam.em.thermal` at h = 10, nothing fitted): the five layouts are ordered correctly in both packages; θJA error −23 to +9 % (WSON) and −39 to +17 % (TO-252). Fit for ranking layouts, not for a junction-temperature limit.
+First comparison with measured boards (2026-12-24 audit, TI SLVAE85A, two packages on five 4-layer layouts, `haslam.em.thermal` at h = 10, nothing fitted): the five layouts are ordered correctly in both packages; θJA error −23 to +9 % (WSON) and −39 to +17 % (TO-252). These figures are from the heat solve before #337, which was up to three times off on strips narrower than two cells. Fit for ranking layouts, not for a junction-temperature limit.
 Sources behind the conclusions were read again on 2026-12-25: [1], [2], [8] and [11] hold, with the corrections now in the text; [6] refused the download and [3] was not fetched ([list](pcb-cooling-sources.md#checked-at-the-source)). `haslam.em.thermal` reproduces the pour table within 9 % ([check](pcb-cooling-vias-pours.md#check-against-haslamemthermal)).
 
 ---
