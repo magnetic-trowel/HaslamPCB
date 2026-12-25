@@ -4,7 +4,7 @@
 
 Antipads that merge into a slot, foreign tracks through a plane and pours cut into necks all remove copper a supply or
 return current would use. The cost is measured, not counted: the net's copper is solved as resistive sheets
-(haslam.em.mesh, KiCad's own fill) with the currents of the DC plan (haslam.excite.dc.planned_injections), once as it
+(haslam.em.sheet_dc, KiCad's own fill) with the currents of the DC plan (haslam.excite.dc.planned_injections), once as it
 is and once with copper added:
 
   holes    every hole of every fill piece filled
@@ -31,7 +31,12 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-PITCH_MM = 0.25         # raster cell; edge cells carry their true copper share (haslam.em.mesh)
+from haslam.em.sheet_dc import solve
+
+# Grid cell. The cells are cut by the copper's outline, so a slot of any width stays open at any pitch; the pitch only
+# resolves the turn of the current round its ends. At 0.125 the added loss of slots 0.1 and 0.3 mm wide, at 0, 15 and 30
+# degrees and ten offsets each, is within 4 % of the converged value; at 0.25 within 10 %.
+PITCH_MM = 0.125
 
 
 def _polys(g):
@@ -54,34 +59,6 @@ def outlines(board, net, per_layer):
             g = g.intersection(edge)
         out[ly] = _polys(unary_union([g] + ps))
     return out
-
-
-def solve(board, net, per_layer, inj, pitch):
-    """(potentials {token: V}, loss W) of `net`'s copper with these fills; None when its copper does not close."""
-    from haslam.em.kicad import BoardMesh
-    from haslam.em.solve import potentials
-    x0, y0, x1, y1 = bounds(board, net, per_layer)
-    m = BoardMesh(None, (x0, y0, x1, y1), pitch, nsub=1, b=board, fills={net: per_layer}, nets=[net])
-    for t in inj:
-        m.pad(t)
-    V, info = potentials(m.m, inj, 0.0, read=list(inj))
-    if info["unbalanced"] or not info["converged"]:
-        return None
-    V = {t: float(v.real) for t, v in V.items()}
-    return V, sum(inj[t] * V[t] for t in inj)
-
-
-def bounds(board, net, per_layer):
-    from haslam.board import transform
-    bs = [g.bounds for ps in per_layer.values() for g in ps]
-    bs += [(min(t.start[0], t.end[0]), min(t.start[1], t.end[1]), max(t.start[0], t.end[0]), max(t.start[1], t.end[1]))
-           for t in board.tracks if t.net == net]
-    for f in board.footprints:
-        for p in f.pads:
-            if p.net == net:
-                x, y = transform.pad_xy(f, p)
-                bs.append((x, y, x, y))
-    return min(b[0] for b in bs) - 2, min(b[1] for b in bs) - 2, max(b[2] for b in bs) + 2, max(b[3] for b in bs) + 2
 
 
 def added_mv(V, V0):
@@ -136,7 +113,7 @@ def analyze(board, brief=None, fills=None, injections=None, pitch=PITCH_MM):
         if fills.get(net):
             try:
                 out[net] = net_row(b, net, fills[net], inj, pitch)
-            except (ValueError, KeyError) as e:          # a pad with no copper on the raster: this net is not judged
+            except (ValueError, KeyError) as e:          # a pad with no copper: this net is not judged
                 out[net] = dict(error=f"{type(e).__name__}: {e}"[:200])
     return out
 
