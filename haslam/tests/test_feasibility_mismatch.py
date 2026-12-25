@@ -7,6 +7,7 @@ import struct
 
 import pytest
 
+from haslam.feasibility import check as feasibility
 from haslam.feasibility import stated as S
 from haslam.feasibility.mismatch import check, correction
 from haslam.feasibility.overrides import apply
@@ -162,3 +163,12 @@ def test_a_file_that_is_no_compound_file_states_nothing(tmp_path):
     p = tmp_path / "source.pcbdoc"
     p.write_bytes(b"PADS" * 200)
     assert S.read_source(p) is None
+
+
+def test_a_board_without_an_outline_is_reported_as_defective_input(tmp_path):
+    b = _board(tmp_path, [0.3], _pro())
+    assert "no_board_outline" not in {f["code"] for f in feasibility(b)["findings"]}
+    b.write_text("\n".join(l for l in b.read_text().splitlines() if "gr_rect" not in l) + "\n")
+    rep = feasibility(b)
+    f = next(f for f in rep["findings"] if f["code"] == "no_board_outline")
+    assert f["severity"] == "warn" and f["needs_decision"] and not rep["blocked"]
