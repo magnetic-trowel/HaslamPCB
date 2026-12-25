@@ -728,6 +728,79 @@ def chain_value(rb, s):
     return total + lv, dict(surge_path_mm=round(length, 3))
 
 
+def clamp_value(rb, s):
+    """Shunt-path L (nH) of a protected line, what the whole surge current runs through between the line and the plane
+    (haslam.physics.priors.esd_clamp_budget): the copper to the protector's line pad that the connector -> protected pin
+    path does not share (nothing when the line runs through the pad), the copper from its ground pad to the
+    nearest via or through-hole pad that reaches the plane, and that barrel. (None, {}) where the criterion does not
+    apply (no protector from the connector's net to ground); (None, a note) where its copper is missing."""
+    import haslam.physics.fastloop as FL
+    ch = [x for x in (s.get("chain") or []) if x]
+    prot = set(s.get("protection") or [])
+    tc = rb.terminal(ch[0][0], ch[0][1]) if ch else None
+    if tc is None or not prot:
+        return None, {}
+    tp = next((t for t in (rb.terminal(u, [p.number for p in rb.fp[u].pads if p.net == tc["net"]])
+                           for u in sorted(prot) if u in rb.fp) if t is not None), None)
+    if tp is None:
+        return None, {}
+
+    def nh(strips):
+        L = 0.0
+        for l, g, w in strips:
+            for part in getattr(g, "geoms", [g]):
+                if part.length > 0:
+                    h = rb.strip_h(l, part.coords[0], part.coords[-1], n=3)
+                    L += lprime_hj(w, h if h != INF else rb.thickness) * part.length
+        return L
+    from shapely.geometry import LineString
+
+    def strips(pcs):
+        return [(l, LineString([a, c]), w) for k, l, a, c, w in (p for p in pcs or [] if p[0] != "via")]
+    # the tap: where the protector's branch leaves the line to the protected pin
+    td = next((t for t in (rb.terminal(m[0], m[1]) for m in ch[1:] if m[0] not in prot)
+               if t is not None and t["net"] == tc["net"]), None)
+    to_prot, to_pin = hop_pieces(rb, tc["net"], tc, tp), hop_pieces(rb, tc["net"], tc, td) if td is not None else None
+    pads = [p for p in rb.fp[tp["fp"]].pads if p.net in rb.gnd]
+    if not pads:
+        return None, {}
+    if to_prot is None:
+        return None, dict(note="no copper from the connector to the protector")
+    tap = 0.0
+    if to_pin is not None:
+        line = {}
+        for l, g, _ in strips(to_pin):
+            line[l] = g.buffer(1e-3) if l not in line else line[l].union(g.buffer(1e-3))
+        own = tp["geom"]                      # the pad itself is the clamp
+        tap = nh([(l, g.difference(own).difference(line[l]) if l in line else g.difference(own), w)
+                  for l, g, w in strips(to_prot)])
+    # the ground: from the protector's ground pads to the plane
+    best = None
+    f = rb.fp[tp["fp"]]
+    for p in pads:
+        tg = rb.terminal(f.uuid, [p.number])
+        layer = tg["layers"][0]
+        gl = _plane_layer(rb, layer, tg)
+        hh = abs(rb.z[gl] - rb.z[layer]) if gl is not None else rb.thickness
+        lv = FL.m_self(hh, 0.15) + FL._collinear(hh, hh, 0.0)
+        g = rb.graph(p.net)
+        srcs = g.pad_node.get((f.uuid, p.number)) or []
+        far = {gl} if gl is not None else {rb.cu[-1] if layer == rb.cu[0] else rb.cu[0]}
+        if any(far & set(g.nodes[k][1]) for k in srcs):
+            v = lv                            # a through-hole pad is its own barrel
+        else:
+            dsts = [k for k, n in enumerate(g.nodes) if n[0] in ("via", "pad") and layer in n[1] and far & set(n[1])]
+            path = g.path(srcs, dsts) if srcs and dsts else None
+            if path is None:
+                continue
+            v = lv + nh([(pc[1], LineString([a, c]).difference(tg["geom"]), pc[4])
+                         for pc, a, c in ((pc, pc[2], pc[3]) for pc, _, _ in path)])
+        best = v if best is None else min(best, v)
+    if best is None:
+        return None, dict(note="the protector's ground pad has no copper to the plane")
+    return tap + best, dict(tap_nH=round(tap, 4))
+
+
 VALUES = {"cell": cell_value, "path": cell_value, "decap": decap_values, "crystal": crystal_value, "chain": chain_value}
 
 
@@ -804,6 +877,7 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
     elif isinstance(fills, dict):
         fl = fills
     rb = RoutedBoard(b, fills=fl, brief=brief)
+    from haslam.physics import priors as PR
     from .critical_modules import allocation, modules_from_brief, place_structs, place_terms
     if terms is None:
         terms = place_terms(b, brief)
@@ -849,6 +923,17 @@ def board_physics(board, brief=None, fills="kicad", kinds=("cell", "path", "deca
         a = a or allocation(actx, m)
         out[m.id] = dict(kind=m.kind, value=round(v, 4), unit=a.unit, alloc=round(a.value, 4),
                          u=round(v / a.value, 4) if a.value > 0 else None, **extra)
+        if m.kind == "chain":
+            # the same chain's second criterion (the place terms' <id>:clamp): what the protected pin sees
+            a = PR.esd_clamp_budget()
+            try:
+                v, extra = clamp_value(rb, m.spec)
+            except Exception as e:  # noqa: BLE001
+                v, extra = None, dict(error=f"{type(e).__name__}: {e}")
+            if v is not None:
+                extra = dict(value=round(v, 4), unit=a.unit, alloc=round(a.value, 4), u=round(v / a.value, 4), **extra)
+            if extra:                             # (None, {}): the criterion does not apply to this chain
+                out[f"{m.id}:clamp"] = dict(kind="clamp", **extra)
     for st in near:
         if window is not None and not _in_window(rb, _Members([st.info["cap"]] + [ld["ic"] for ld in st.info["loads"]]),
                                                  window):
