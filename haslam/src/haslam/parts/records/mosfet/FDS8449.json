@@ -2100,6 +2100,15 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "qoss_nC: the data sheet gives typ 3.03 (VDS 20 V, VGS 0 V; not tabulated; integral of the Coss curve (p. 4) from 0 to 20 V; the curve starts at 0.0065 V and is held constant below), the maker's model typ 3.555 (VDS 0 to 20 V, VGS 0 V, integral of the simulated Coss)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_vs_vgs_model_25C",
+    "rds_on_10V_mohm"
+   ],
+   "says": "rds_on_vs_vgs_model_25C, run from the maker's model, contradicts the data sheet: at VGS 10 V the curve reads 27.32 mohm against rds_on_10V_mohm typ 21 mohm of the sheet (+30%; p. 2 electrical characteristics).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it."
   }
  ],
  "notes": [

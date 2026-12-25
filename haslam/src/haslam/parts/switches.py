@@ -13,7 +13,8 @@ at that voltage and its charges. Records hold magnitudes; `polarity` decides the
 
 In both cases the body diode conducts from the lower node to the higher one and blocks
 the rail. A P-channel low-side switch would need a gate voltage below ground and is refused.
-Nothing is assumed when a record lacks a number: it is raised, or listed in `unpriced`.
+Nothing is assumed when a record lacks a number: it is raised, or listed in `unpriced`. Only the data sheet's table and figures
+are read, never a curve or value run from the maker's SPICE model (`*_model*`): some are of another part.
 """
 import re
 import numpy as np
@@ -52,7 +53,7 @@ def on_resistance(record,vgs):
     require(rows and vgs>=min(rows),f"{record['mpn']}: no rated on-resistance at or below VGS {vgs:g} V")
     if vgs in rows:
         return rows[vgs]*1e-3,'table'
-    for name in ('rds_on_vs_vgs_25C','rds_on_vs_vgs','rds_on_vs_vgs_model_25C'):
+    for name in ('rds_on_vs_vgs_25C','rds_on_vs_vgs'):
         c = record['curves'].get(name)
         if c and c['x']=='vgs_V' and c['y']=='rds_on_mohm' and c['points'][0][0]<=vgs<=c['points'][-1][0]:
             return interpolate(record,name,vgs)*1e-3,name
@@ -65,12 +66,11 @@ def gate_charge(record,vgs):
     rows = table(record,[k for k in record['params'] if re.fullmatch(r'qg(_\w+V\w?)?_nC',k)])
     if vgs in rows:
         return rows[vgs]*1e-9
-    for name in ('gate_charge','gate_charge_model'):
-        c = record['curves'].get(name)
-        if c and c['x']=='gate_charge_nC' and c['y']=='vgs_V':
-            q,v = np.array(c['points']).T
-            if v[0]<=vgs<=v[-1]:
-                return float(np.interp(vgs,np.maximum.accumulate(v),q))*1e-9
+    c = record['curves'].get('gate_charge')
+    if c and c['x']=='gate_charge_nC' and c['y']=='vgs_V':
+        q,v = np.array(c['points']).T
+        if v[0]<=vgs<=v[-1]:
+            return float(np.interp(vgs,np.maximum.accumulate(v),q))*1e-9
     higher = [v for v in rows if v>vgs]
     return rows[min(higher)]*1e-9 if higher else None
 
@@ -78,11 +78,8 @@ def gate_charge(record,vgs):
 def output_charge(record,volts):
     """(Qoss in C, Eoss in J) at VDS = volts, or None. The curve gives the shape; the rated Qoss,
     where there is one, sets the scale."""
-    for name in ('capacitance_vs_vds','coss_vs_vds_model'):
-        c = record['curves'].get(name)
-        if c and c['y']=='coss_pF' and c['points'][-1][0]>=volts:
-            break
-    else:
+    c = record['curves'].get('capacitance_vs_vds')
+    if not c or c['y']!='coss_pF' or c['points'][-1][0]<volts:
         return None
     x,y = np.array(c['points']).T
     if x[0]>0:

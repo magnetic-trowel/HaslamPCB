@@ -1474,6 +1474,15 @@
   {
    "kind": "model",
    "keys": [
+    "gate_charge_model",
+    "qg_nC"
+   ],
+   "says": "gate_charge_model, run from the maker's model, contradicts the data sheet: at VGS 10 V the curve reads 0.8338 nC against qg_nC typ 1.72 nC of the sheet (-52%; p. 5, \"Figure 10. Gate Charge Characteristics\"; corners of the curve, the table has no gate charge).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it."
+  },
+  {
+   "kind": "model",
+   "keys": [
     "qg_nC",
     "qg_model_nC"
    ],

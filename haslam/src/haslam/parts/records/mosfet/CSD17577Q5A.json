@@ -3053,6 +3053,15 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "rds_on_10V_mohm: the data sheet gives typ 3.5/max 4.2 (VGS 10 V, ID 18 A, TA 25 C; 5.1 Electrical Characteristics, p. 3), the maker's model typ 4.673 (VGS 10 V, ID 18 A, 25 C)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_vs_vgs_model_25C",
+    "rds_on_10V_mohm"
+   ],
+   "says": "rds_on_vs_vgs_model_25C, run from the maker's model, contradicts the data sheet: at VGS 10 V the curve reads 4.673 mohm against rds_on_10V_mohm typ 3.5 mohm of the sheet (+34%; 5.1 Electrical Characteristics, p. 3).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it."
   }
  ],
  "notes": [

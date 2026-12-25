@@ -1258,6 +1258,16 @@
    "keys": [],
    "says": "SPICE vs datasheet at 25 °C: VF(1 A) model 0.275 V vs curve 0.286 V; VF(10 A) 0.422 vs 0.420 V (table typ 0.42); at 125 °C VF(10 A) 0.379 vs curve 0.378 V (table typ 0.38). Cj model 1849 pF vs curve 996 pF at 4 V, 929 vs 539 pF at 10 V: the model CJO is about 2× the curve; use the curve for switching charge.",
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "cj_vs_vr_spice",
+    "cj_pF",
+    "cj_10V_pF"
+   ],
+   "says": "cj_vs_vr_spice, run from the maker's model, contradicts the data sheet: at VR 4 V the curve reads 1849 pF against cj_pF typ 996.5 pF of the sheet (+86%; p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz); at VR 10 V the curve reads 929.1 pF against cj_10V_pF typ 538.9 pF of the sheet (+72%; p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it."
   }
  ],
  "notes": [

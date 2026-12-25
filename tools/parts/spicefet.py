@@ -363,6 +363,7 @@ def disagreements(rated,params,where,limit=.25):
 
 
 def store(path,lib,name,pins='DGS'):
+    import modelcheck
     from haslam.parts import library as partlib
     path = Path(path)
     record = json.loads(path.read_text(encoding='utf-8'))
@@ -376,7 +377,7 @@ def store(path,lib,name,pins='DGS'):
     record['params'].update(params)
     record['curves'].update(curves)
     record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
-    record = partlib.annotate(record)
+    record = modelcheck.state(record)
     if partlib.check(record,path):
         raise ValueError(partlib.check(record,path))
     partlib.write(path,record)
