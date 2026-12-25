@@ -1132,9 +1132,17 @@ def main(argv=None):
                                                       victims=(esc or {}).get("victims") or ())
                 completed.extend(options)
                 notes.extend(failures)
+            legacy = False
+            if not completed and not a.no_lanes:
+                # no closed interface on any core: keep the verified cores as modules without reserved exits (the
+                # export main uses; elastic.stages aims their escapes on the board) rather than losing the cell
+                for path, q, _, _ in beam:
+                    found = {c["id"]: c for c in build(load(str(path)), facts=False)["structures"]}
+                    completed.append((export(path, [found[c] for c in done], q, 1.0, outside_of=b, facts=facts), path))
+                legacy = bool(completed)
             if not completed:
                 raise ValueError("; ".join(notes))
-            if a.no_lanes:
+            if a.no_lanes or legacy:
                 m, stage_path = completed[0]
                 m["alternatives"] = [{k: alt[k] for k in VARIANT_KEYS if k in alt} for alt, _ in completed[1:]]
             else:
@@ -1144,6 +1152,8 @@ def main(argv=None):
             m["trials"] = trials
             m["core_front"] = [dict(drc_excess=s[0], unresolved_quotes=s[1], loop_loss_W=s[2],
                                     escape_mm=s[3], thermal_util=s[4]) for _, _, _, s in beam]
+            if legacy:
+                notes = ["interface not closed: exported without reserved exits"] + notes
             if notes:
                 m["notes"] = notes
             m["seconds"] = round(time.time() - tg, 1)
