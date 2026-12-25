@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.intent.advise: what-ifs re-priced through the intent, the node edit exact against Thevenin."""
+import json
 import math
+import re
 
 import pytest
 
@@ -292,3 +294,41 @@ def test_a_supply_pin_with_noise_beyond_a_tenth_of_its_rail_is_suspect():
     assert AD._suspect([ob], [0], {}, it)
     assert not AD._suspect([dict(ob, values=[0.2])], [0], {}, it)
     assert not AD._suspect([ob], [0], {}, {})                  # no voltage known: not judged
+
+
+def test_a_converters_stored_transfer_gives_its_own_values_with_the_turn_off_current():
+    """The evaluator's edge has the current the switch turns off (I_pk_A), so the advisor's must too: without it no observation of a
+    converter was reproduced, and none was advised on."""
+    corners = [dict(I_A=1.0, I_pk_A=1.4, D=0.3, t_i_s=3e-9, f_sw_Hz=5e5), dict(I_A=2.0, I_pk_A=2.4, D=0.4, t_i_s=1e-9, f_sw_Hz=5e5)]
+    tr = dict(fund=dict(f_Hz=5e5, z=[0.0, 0.01]), edge=dict(f_Hz=1e7, z=[0.0, 0.2]))
+    Le = 0.2 / (2 * math.pi * 1e7)
+    ob = dict(transfer=tr, values=[HA.pair_u("victim", 1.0, 0.01j, Le, c)[1]["volts"] for c in corners])
+    assert AD._reproduces(ob, corners)
+    assert not AD._reproduces(ob, [dict(c, I_pk_A=c["I_A"]) for c in corners])
+
+
+@pytest.mark.parametrize("topology, Vin, Vout", [("buck", 12.0, 3.3), ("boost", 5.0, 24.0), ("inverting", 12.0, 5.0)])
+def test_a_pinned_current_or_duty_moves_the_turn_off_current_through_either_conduction_mode(topology, Vin, Vout):
+    """The ripple by hand from the volts across the inductor while the switch is on, V_in - V_out of a buck and V_in of the others, over
+    D / f; the turn-off current: I + dI / 2, or sqrt(2 I dI) once the valley would be below zero."""
+    L, f = 10e-6, 5e5
+    D, on = {"buck": (Vout / Vin, Vin - Vout), "boost": (1 - Vin / Vout, Vin), "inverting": (Vout / (Vin + Vout), Vin)}[topology]
+    swing = {"buck": Vin, "boost": Vout, "inverting": Vin + Vout}[topology]             # held while the duty is pinned, as in the corners
+
+    def pk(I, D1=D):
+        dI = (on if D1 == D else swing * (1 - D1)) * D1 / (f * L)
+        return I + dI / 2 if dI <= 2 * I else math.sqrt(2 * I * dI)
+    for I0 in (0.05, 3.0):                 # the corner discontinuous, continuous
+        for I1 in (0.02, 0.1, 2.0):
+            assert AD._pinned(dict(I_A=I0, I_pk_A=pk(I0), D=D), "I_A", I1)["I_pk_A"] == pytest.approx(pk(I1), rel=1e-9)
+        for D1 in (0.1, 0.6):
+            assert AD._pinned(dict(I_A=I0, I_pk_A=pk(I0), D=D), "D", D1)["I_pk_A"] == pytest.approx(pk(I0, D1), rel=1e-9)
+    assert "I_pk_A" not in AD._pinned(dict(I_A=1.0, D=D), "I_A", 2.0)
+    assert AD._pinned(dict(I_A=1.0, I_pk_A=1.0, D=D), "I_A", 2.0)["I_pk_A"] == 2.0        # no ripple in the corner: none at the pinned current
+
+
+def test_the_edges_share_of_a_peak_has_the_turn_off_current():
+    c = dict(I_A=1.0, I_pk_A=3.0, D=0.3, t_i_s=3e-9, f_sw_Hz=5e5)
+    ob = dict(transfer=dict(fund=dict(f_Hz=5e5, z=[0.01, 0.0]), edge=dict(f_Hz=1e7, z=[0.0, 0.2])))
+    V, _, ve = HA.peak(0.01, 0.2 / (2 * math.pi * 1e7), 1.0, 0.3, 3e-9, 3.0)
+    assert AD._edge_share(ob, [c]) == pytest.approx(ve / V) and AD._edge_share(ob, [c]) != AD._edge_share(ob, [dict(c, I_pk_A=1.0)])

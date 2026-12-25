@@ -89,19 +89,36 @@ def _cx(p):
     return complex(p[0], p[1])
 
 
+def _pinned(c, name, value):
+    """A corner with one parameter at `value`. A converter's turn-off current I_pk_A follows its average current and its duty: the ripple of
+    continuous conduction, dI = V D (1 - D) / (L f), is recovered from the corner's own pair and taken through haslam.physics.converter again, so a
+    stage that turns discontinuous (or stops being it) peaks as the evaluator has it. A corner without ripple peaks at its current."""
+    from haslam.physics import converter as CV
+    val = dict(c, **{name: value})
+    I, pk, D = c.get("I_A"), c.get("I_pk_A"), c.get("D", 0.5)
+    if name not in ("I_A", "D") or pk is None:
+        return val
+    if not I or pk <= I:
+        return dict(val, I_pk_A=val["I_A"])
+    dI = 2 * (pk - I) if pk <= 2 * I else pk ** 2 / (2 * I)
+    if name == "D" and 0 < D < 1:
+        dI *= value * (1 - value) / (D * (1 - D))
+    val["I_pk_A"] = CV.turnoff_current(val["I_A"], CV.inductor_ripple(val["I_A"], dI))
+    return val
+
+
 def peak_values(ob, corners, zf=None, ze=None, pin=None):
     """An observation's per-corner peak (haslam.excite.harm.peak) from its stored transfer, or with the transfer
-    replaced (zf, ze: complex, V per A) or one parameter pinned (pin: (name, value))."""
+    replaced (zf, ze: complex, V per A) or one parameter pinned (pin: (name, value)). The edge has the current a converter turns off,
+    I_pk_A, where its corners give one."""
     tr = ob["transfer"]
     zf = _cx(tr["fund"]["z"]) if zf is None else zf
     ze = _cx(tr["edge"]["z"]) if ze is None else ze
     Le = ze.imag / (2 * math.pi * tr["edge"]["f_Hz"])
     out = []
     for c in corners:
-        val = dict(c)
-        if pin:
-            val[pin[0]] = pin[1]
-        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"])[0])
+        val = _pinned(c, *pin) if pin else c
+        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"], val.get("I_pk_A"))[0])
     return out
 
 
@@ -1066,7 +1083,7 @@ def _edge_share(ob, cs):
     tr = ob["transfer"]
     Le = _cx(tr["edge"]["z"]).imag / (2 * math.pi * tr["edge"]["f_Hz"])
     c = cs[0]
-    V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"])
+    V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"], c.get("I_pk_A"))
     return ve / V if V else 0.0
 
 
