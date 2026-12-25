@@ -156,6 +156,12 @@ def ipc_width(current_a, dt_k=10.0, t_mm=MAT.CU_1OZ_MM, external=True):
     return area_mil2 / (t_mm / 0.0254) * 0.0254
 
 
+def ipc_current(width_mm, dt_k=10.0, t_mm=MAT.CU_1OZ_MM, external=True):
+    """The current (A) an IPC-2221 track of `width_mm` carries at a `dt_k` rise: ipc_width turned round."""
+    k = 0.048 if external else 0.024
+    return k * dt_k ** 0.44 * (max(width_mm, 0.0) * t_mm / 0.0254 ** 2) ** 0.725
+
+
 def _area_on(k, layer):
     """Whether rule area `k` (haslam.board.model.Keepout) covers copper `layer`: "*.Cu" and "F&B.Cu" cover theirs."""
     ls = k.layers or []
@@ -718,7 +724,8 @@ def ring_candidates(pad_geom, r_via, reach, step=0.1, n_ang=24):
 def classify(brief, board_nets):
     """(power, ground, switch, victims): net-name sets from the physics brief (haslam.circuit.brief)."""
     nets = brief.get("nets") or {}
-    power = {n for n, r in nets.items() if (r or {}).get("role") == "rail"}
+    # a rail, or a net a supply's return current takes to ground (a battery's negative ahead of its shunt)
+    power = {n for n, r in nets.items() if (r or {}).get("role") == "rail" or (r or {}).get("power_path")}
     ground = {n for n, r in nets.items() if (r or {}).get("role") == "ground"}
     switch = {n for n, r in nets.items() if (r or {}).get("role") == "switch_node"}
     victims = {n for n, r in nets.items() if (r or {}).get("role") in VICTIM_ROLES}
@@ -730,7 +737,7 @@ def classify(brief, board_nets):
                 switch.add(s["sw"])
             switch |= {x for x in s.get("sw_nets") or [] if isinstance(x, str)}
     power -= switch | ground
-    victims -= power | ground
+    victims -= power | ground | {n for n, r in nets.items() if (r or {}).get("carries")}     # a load's trunk is no victim
     return power & set(board_nets), ground & set(board_nets), switch, victims
 
 

@@ -43,6 +43,7 @@ import time
 from pathlib import Path
 
 from .evidence import evidence_json
+from . import load_paths
 from .netlist import Netlist
 from .roles import ZDIFF, ZDIFF_SRC, cells_inverting, infer_roles
 from .resolve import need
@@ -213,6 +214,20 @@ def _priority(s: dict) -> tuple[float, str]:
 
 
 # ------------------------------------------------------------------------------- build
+def _land_widths(board, nl):
+    """land(ref, net): the widest land a part has on a net, its short side (mm), or None. Several pads of one
+    terminal are often one land drawn in pieces or a choice of footprints: they are not summed."""
+    of = {str(p.uuid): r for r, p in nl.parts.items() if p.uuid}
+    w = {}
+    for f in getattr(board, 'footprints', None) or ():
+        ref = of.get(str(getattr(f, 'uuid', None)))
+        for p in getattr(f, 'pads', None) or ():
+            size = getattr(p, 'size', None)
+            if ref and p.net and size and min(size) > 0:
+                w[ref, p.net] = max(w.get((ref, p.net), 0.0), min(size))
+    return lambda ref, net: w.get((ref, net))
+
+
 def build(board, *, use_sheets: bool = True, facts=None, inverting: bool | None = None) -> dict:
     """The brief for a haslam.board Board (or any object with Contract 1 field names). inverting: recognise inverting
     buck-boost cells (None: HASLAM_CELLS_INVERTING, off by default; haslam.circuit.roles.cells_inverting).
@@ -280,6 +295,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
                 nr.role, nr.subrole = 'analog', v.get('subclass') or v['class']
                 nr.confidence = max(nr.confidence, v['confidence'])
                 nr.evidence = list(nr.evidence) + [e for e in v['evidence'] if e.weight > 0][:2]
+    carried = load_paths.loads(nl, roles, _land_widths(board, nl))      # nets that carry a load's current and are no rail
     nets = {}
     for name, nr in sorted(roles.nets.items()):
         vb = nr.attrs.get('volts')
@@ -290,6 +306,11 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         for k in ('interface', 'speed', 'pair', 'edge'):
             if nr.attrs.get(k):
                 d[k] = nr.attrs[k]
+        if name in roles.supply_returns:
+            d['power_path'] = roles.supply_returns[name]
+        if name in carried:
+            d['carries'] = dict(carried[name], parts=[ids(r) for r in carried[name]['parts']],
+                                parts_ref=[nl.parts[r].refdes for r in carried[name]['parts']])
         src = nr.attrs.get('source')
         if isinstance(src, str):          # a clock's source part (crystal or oscillator)
             src = {'kind': 'part', 'ref': src}
