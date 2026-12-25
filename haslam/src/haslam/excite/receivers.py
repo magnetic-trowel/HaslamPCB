@@ -112,8 +112,8 @@ CS_FN = re.compile(r"^(CS\d?[+-PN]?|CSP|CSN|ISNS\w*|ISEN\w*|ISENSE\w*|I?SENSE[+-
                    r"IS[+-]|RS[+-]|IPK|ILIM_?SNS|CSA|CSB|SN[PN]|SP|SN)$")
 POWER_SUBS = ("regulator_linear", "regulator_switching", "regulator_module", "pmic", "charger", "charge_pump",
               "load_switch", "gate_driver", "motor_driver", "led_driver")
-SWITCHER_SUBS = ("regulator_switching", "regulator_module", "pmic", "gate_driver", "motor_driver", "led_driver")
 LINEAR_SUBS = ("regulator_linear", "load_switch")
+NO_LOOP_PRIOR = ("charger", "charge_pump")      # a charger may be linear, a charge pump has no inductor's loop
 AMP_SUBS = ("opamp", "current_sense", "adc_dac", "battery_monitor", "audio_amp", "sensor")
 
 
@@ -191,7 +191,17 @@ def pin_class(fn, sub):
     return "sensitive" if _analog(fn, sub) or kind != "amplifier" else "unknown"
 
 
+ANALOG_GND = re.compile(r"^(A_?(GND|VSS)|(GND|VSS)_?A)\d*$", re.I)     # an IC's analog ground pin
+SIDE_GND = re.compile(r"^(GND|VSS)_?B\d*$", re.I)                      # beside it, GNDA is a side of an isolator
 OUT_RETURN = re.compile(r"^(-V(O|OUT)?\d?|V?O(UT)?\d?-)$", re.I)      # the negative terminal of a converter's output
+
+
+def _own_ground(pins):
+    """The ground an IC's analog pins are referred to, as a set of one or none, from its ground pins [(name, net)]."""
+    nets = {n for _, n in pins}
+    if len(nets) > 1:
+        nets = set() if any(SIDE_GND.match(f) for f, _ in pins) else {n for f, n in pins if ANALOG_GND.match(f)}
+    return nets if len(nets) == 1 else set()
 
 
 def sensitive_nets(bd, brief=None):
@@ -200,20 +210,25 @@ def sensitive_nets(bd, brief=None):
     designer gave the net an analog name. The brief gives a net the role "signal" when its evidence stops short of
     "analog" (an MCU's AREF or VREF+ with its capacitor). A net with one pad has nothing to carry and is left out.
 
-    The reference grounds are those every such pin's IC returns to: the pin reads its net against that ground, so
-    copper of it beside the net only adds capacitance to the pin's own reference and brings no voltage between the
-    two. Not a ground that a switching stage returns through: its copper carries the stage's pulsed current, and the
-    drop along it stands between the copper beside the net and the pin's return. A ground that a converter meets only
-    at its output's return pin (an isolated module: its pulsed loop closes on the input side) carries the load
-    current, like any other. None for an oscillator pin, whose
-    crystal the added capacitance detunes."""
-    from haslam.circuit.roles import ANALOG_NET
-    grounds, noisy = {}, {s.get("gnd") for s in (brief or {}).get("structures") or [] if s.get("kind") == "commutation_cell"}
+    The reference grounds are those every such pin is referred to: its IC's ground; of several, the one on the IC's
+    analog ground pin, and none when no single one is (_own_ground). The pin reads its net against that ground, so
+    the voltage of its copper beside the net couples nothing in: the capacitance between them only loads the net.
+    That covers capacitive coupling alone. Current in that copper still induces a voltage in the net, whichever
+    ground it is: more with faster edges and a return further below, less with a capacitor on the net. Nothing here
+    prices it; the net keeps an ordinary signal's gap against it.
+    Not a ground that a switching stage returns through (a commutation cell in the brief, or a part of
+    roles.SWITCHING_SUBS): its copper carries the stage's pulsed current, and the drop along it stands between the
+    copper beside the net and the pin's return. A ground that a converter meets only at its output's return pin (an
+    isolated module: its pulsed loop closes on the input side) carries the load current, like any other. A stage
+    whose part has no known type and no cell in the brief is not seen. None for an oscillator pin, whose crystal the
+    added capacitance detunes."""
+    from haslam.circuit.roles import ANALOG_NET, SWITCHING_SUBS
+    pins, noisy = {}, {s.get("gnd") for s in (brief or {}).get("structures") or [] if s.get("kind") == "commutation_cell"}
     for tok, net in bd.net_of.items():
         if net in bd.grounds:
             ref = tok.rsplit(".", 1)[0]
-            grounds.setdefault(ref, set()).add(net)
-            if (bd.part_kind.get(ref) or ("", None))[1] in SWITCHER_SUBS and not OUT_RETURN.match(bd.pin_fn.get(tok, "")):
+            pins.setdefault(ref, []).append((clean_fn(bd.pin_fn.get(tok, "")), net))
+            if (bd.part_kind.get(ref) or ("", None))[1] in SWITCHING_SUBS and not OUT_RETURN.match(bd.pin_fn.get(tok, "")):
                 noisy.add(net)
     out = {}
     for net, toks in bd.pads_of.items():
@@ -226,7 +241,7 @@ def sensitive_nets(bd, brief=None):
             fn = clean_fn(bd.pin_fn.get(tok, ""))
             if kind in ("ic", "module") and (
                     (c := pin_class(fn, sub)) == "sensitive" or c == "either" and named and _analog(fn, sub)):
-                own = set() if XTAL_FN.search(fn) else grounds.get(ref, set()) - noisy
+                own = set() if XTAL_FN.search(fn) else _own_ground(pins.get(ref, ())) - noisy
                 out[net] = out[net] & own if net in out else own
     return out
 
@@ -318,6 +333,7 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
     """The Receiver of victim observer o (its pad o.pb on net o.meta['net']), its parameters added to ledger L; None
     when the pin is no receiver. st: the victim structure; f_sw_of(ref) -> Param or None, the switching frequency of
     the converter the IC controls; cell_of(ref) -> its commutation source's name or None."""
+    from haslam.circuit.roles import SWITCHING_SUBS
     tok = o.pb
     ref = tok.rsplit(".", 1)[0]
     cls = o.meta.get("cls")
@@ -387,7 +403,7 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
                         f"1 % of {why}: the regulator's output accuracy class"))
         if "f_c_Hz" in facts:
             f = _fact(L, S, "rx_f_Hz", facts, "f_c_Hz", "Hz", LOOP_R, "")
-        elif sub in LINEAR_SUBS or cell_of(ref) is None and sub not in SWITCHER_SUBS:
+        elif sub in LINEAR_SUBS or cell_of(ref) is None and (sub not in SWITCHING_SUBS or sub in NO_LOOP_PRIOR):
             f = None                   # a linear loop's bandwidth has no sourced prior: no credit
         else:
             fs = f_sw_of(ref)

@@ -1298,6 +1298,8 @@ def _is_power_inductor(part: Part, pr: PartRole) -> tuple[bool, float | None]:
 SW_NAME = rx(r'(^|[^A-Z])(SW|LX|PH|PHASE|SW_?NODE|SWN|SWITCH_?NODE)\d?([^A-Z]|$)')
 SW_NAME_NOT = rx(r'^SW\d+$|KEY|BTN|ROW|COL')
 SWITCHER_SUBS = ('regulator_switching', 'pmic', 'charger')
+# every part whose ground pin may return pulsed current: those, a module with its inductor inside, a charge pump, a driver
+SWITCHING_SUBS = SWITCHER_SUBS + ('regulator_module', 'charge_pump', 'gate_driver', 'motor_driver', 'led_driver')
 
 
 def _sw_name(short: str) -> bool:

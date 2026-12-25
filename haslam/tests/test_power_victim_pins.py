@@ -72,6 +72,27 @@ def test_an_isolated_converters_output_return_leaves_its_ground_quiet(pin, want)
     assert quiet(both, {"U3": "regulator_module"}) == set()
 
 
+@pytest.mark.parametrize("sub", ["charger", "charge_pump", "regulator_module", "pmic", "led_driver"])
+def test_every_kind_of_switching_part_makes_its_ground_noisy(sub):
+    assert quiet({"U1.2": ("GND", "GND"), "U3.1": ("GND", "GND")}, {"U3": sub}) == set()
+
+
+@pytest.mark.parametrize("one,two,want", [
+    ("AGND", "PGND", {"GND"}), ("VSSA", "VSS", {"GND"}), ("AVSS", "DGND", {"GND"}), ("GNDA", "GNDD", {"GND"}),
+    ("PGND", "AGND", {"PGND"}),                     # by the IC's pin name, whatever the net is called
+    ("GND", "EP", set()), ("GND1", "GND2", set()),  # nothing names the pin's side
+    ("GNDA", "GNDB", set()), ("AVSS1", "AVSS2", set())])      # the sides of an isolator; two analog grounds
+def test_an_ic_on_several_grounds_refers_an_analog_pin_to_its_analog_ground(one, two, want):
+    assert quiet({"U1.2": ("GND", one), "U1.3": ("PGND", two)}) == want
+
+
+def test_a_chargers_loop_gets_no_filter_without_a_known_switching_stage():
+    """The shared list says which parts may pulse their ground, not that a charger's loop has a switching frequency."""
+    from haslam.circuit import roles
+    assert set(roles.SWITCHER_SUBS) < set(roles.SWITCHING_SUBS) and not hasattr(RX, "SWITCHER_SUBS")
+    assert {"charger", "charge_pump"} == set(roles.SWITCHING_SUBS) & set(RX.NO_LOOP_PRIOR)
+
+
 def test_an_oscillator_keeps_its_gap_from_ground():
     """Ground copper beside an oscillator pin loads the crystal."""
     assert RX.sensitive_nets(circuit({"U1.1": ("N", "XOUT"), "C1.1": ("N", ""), "U1.2": ("GND", "GND")}))["N"] == set()
