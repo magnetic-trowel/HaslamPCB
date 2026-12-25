@@ -52,12 +52,14 @@ def test_ipc2221_is_not_the_conservative_formula_for_wide_tracks():
 def test_track_width_setting_keeps_ipc2221_by_default(monkeypatch):
     from haslam.route import critical_physics as CP
     monkeypatch.delenv("HASLAM_TRACK_HEAT", raising=False)
-    for I, dT, t, internal in [(0.5, 10.0, 0.035, False), (5.0, 10.0, 0.035, False), (8.0, 20.0, 0.07, True)]:
+    for I, dT, t, internal in [(0.5, 10.0, 0.035, False), (5.0, 10.0, 0.035, False), (8.0, 20.0, 0.07, False)]:
         assert CP.track_width(I, dT, t, internal=internal) == ipc2221_width(I, dT, t, internal=internal)
     monkeypatch.setenv("HASLAM_TRACK_HEAT", "ipc2152")
     assert CP.track_width(5.0) == pytest.approx(4.555, abs=0.005)            # the fit, wider than 2.77 mm
     assert CP.track_width(0.5) == CP.ipc2152_width(0.5) < ipc2221_width(0.5)  # and narrower below the crossing
-    assert CP.track_width(5.0, internal=True) == ipc2221_width(5.0, internal=True)   # inner layers: unchanged
+    from haslam.physics.ipc2152 import inner_width
+    for law in CP.HEAT_LAWS:                                                 # inner layers: IPC-2152's inner fit
+        assert CP.track_width(5.0, internal=True, law=law) == inner_width(5.0, 10.0, 0.035)
     monkeypatch.setenv("HASLAM_TRACK_HEAT", "hotter")
     assert CP.track_width(5.0) == CP.ipc2152_width(5.0) and CP.track_width(0.5) == ipc2221_width(0.5)
     monkeypatch.setenv("HASLAM_TRACK_HEAT", "ipc2512")

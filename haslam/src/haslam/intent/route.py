@@ -7,7 +7,7 @@ thickness t costs, in the intent's currency,
     loss:  k_R * rho / (w t)        k_R = loss rate x agg_c(I_c^2) + drop cost rate x max_c |I_c|
     area:  a * (w + s)              a = knobs["route.area_cost"] (currency per mm^2), s the clearance
 so the best width is w* = sqrt(k_R rho / (t a)), taken from the router's ladder, clamped by the class, by
-the intent's per-net knobs, and floored by IPC-2221 at the temperature rise of a heat.track term.
+the intent's per-net knobs, and floored by the IPC width (critical_physics.track_width) at the temperature rise of a heat.track term.
 The loss and drop rates are the evaluator's (haslam.intent.objective): the router prices what it is scored on.
 A drop limit costs nothing once met, so it adds nothing per hop; dc_cost prices its excess."""
 from __future__ import annotations
@@ -104,7 +104,7 @@ class Policy:
 
     def width(self, net, I, t_mm, clearance, ladder, w_lo, w_hi, internal=False):
         """(width mm, reason) for a hop of `net` on copper t_mm thick carrying corner currents I; `internal`:
-        the hop is on an inner layer (IPC-2221 k = 0.024 there, 0.048 outside; high-current.md)."""
+        the hop is on an inner layer (IPC-2152's inner width there, IPC-2221 outside; high-current.md)."""
         k, why = self.k_R(net, I)
         lo = max(w_lo, float(self.wmin.get(net, 0.0)))
         hi = min(w_hi if w_hi is not None else math.inf, float(self.wmax.get(net, math.inf)))
@@ -119,7 +119,7 @@ class Policy:
                 self.capped.append(dict(net=net, term=ht["id"], tier=ht["tier"], I_A=round(Imax, 3), dT_K=dT,
                                         w_need_mm=round(w_ipc, 3), w_cap_mm=round(hi, 3)))
             if w_ipc > lo:
-                lo, why = w_ipc, why + [f"IPC-2221 {Imax:.2f} A at {dT:g} K"]
+                lo, why = w_ipc, why + [f"IPC-{'2152 inner' if internal else 2221} {Imax:.2f} A at {dT:g} K"]
         if k <= 0:
             return min(max(lo, w_lo), hi), "no priced current"
 
@@ -134,7 +134,7 @@ class Policy:
     # ------------------------------------------------------------------ physics terms (per section)
     PHYS = ("pickup.peak", "supply.peak", "overshoot.peak")
     # The kinds the router computes while routing: the pair terms above, the DC band's drops, and track
-    # heating (as an IPC-2221 width floor). A hard term on any other kind is not checked by the router.
+    # heating (as an IPC width floor). A hard term on any other kind is not checked by the router.
     ROUTED = PHYS + ("drop.rail", "heat.track", "loss.copper")
     # Hard terms are a tier of their own, never a price: the router compares candidates by (hard violation,
     # cost) lexicographically, as haslam.intent.objective.key ranks layouts. HARD_SLOPE only steers the path

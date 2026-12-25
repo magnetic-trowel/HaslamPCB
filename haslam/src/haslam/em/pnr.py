@@ -776,7 +776,7 @@ class PhysRouter:
     def _dc_width(self, n, layer, w0, g, Imax):
         """(width, reason) of a hop with DC price g (harm per ohm) and largest current Imax: the ladder
         width minimizing area (relative to the class width and its clearance) plus resistance per mm,
-        never below w0 or the IPC-2221 width for Imax at the DC band's temperature rise."""
+        never below w0 or the IPC width (critical_physics.track_width) for Imax at the DC band's temperature rise."""
         mn, opt, mx = self.sp.width_limits(n, layer)
         L = self.layer_names.index(layer) if layer in self.layer_names else 0
         t = self.mesh.layers[L].t
