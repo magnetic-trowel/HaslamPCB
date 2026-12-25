@@ -149,6 +149,8 @@ def test_a_margin_line_through_the_middle_closes_neither_half_the_parts_need(tmp
     many = [_part(f"C{k}", 3 + 4 * (k % 4), 2 + 2 * (k // 4), ("GND", "A"), 20 + k) for k in range(32)]
     m = [(-5, 9.9, 25, 10.1)]
     assert _judge(tmp_path, [_part("R1", 5, 16, ("GND", "A"), 1)] + many, margin=m, size=20) == (False, False)
+    # a part across that line, both pads on it: which half it belongs to is not known, so it is not refused
+    assert _judge(tmp_path, [_part("R1", 5, 10, ("GND", "A"), 1)] + many, margin=m, size=20) == (False, False)
     # few parts: one half holds them all, and copper may not cross the line
     P = Problem.build(_board(tmp_path, [_part("R1", 5, 16, ("GND", "A"), 1)], margin=m))
     assert len(P.reach.comps) > len(P.reach.open)
@@ -195,3 +197,17 @@ def test_annealer_and_legalizer_bring_the_pads_out(tmp_path):
     st = _at_input(P)
     legalize(P, st, time_s=20.0, workers=1, seed=0)
     assert not grid_violations(st) and exact_check(P, st) == []
+
+
+def test_a_padstack_is_judged_by_each_layers_own_copper(tmp_path):
+    """The exact check hands over the copper of the part's own side; a layer whose shape the padstack does
+    not state has the pad's base shape."""
+    import shapely
+    P = Problem.build(_board(tmp_path, [_part("R1", 5, 5, ("GND", "A"), 1, kind="thru_hole"), FAR, _area(OVER, layers=("F.Cu",))]))
+    p = next(p for p in P.parts if p.ref == "R1")
+    p.fp.pads[0].layer_shapes = {"F.Cu": dict(shape="circle", size=(3.0, 3.0), rratio=0.0)}
+    pose = (p.x0, p.y0, p.rot0, p.side)
+    side = [(shapely.Point(4, 5).buffer(1.5), 0, p.fp.pads[0]), (shapely.Point(6, 5).buffer(0.5), 1, p.fp.pads[1])]
+    got = dict(P.reach._copper(p.fp, [0], pose, side))
+    assert got["F.Cu"].bounds[2] - got["F.Cu"].bounds[0] == pytest.approx(3.0, abs=0.01)
+    assert got["B.Cu"].bounds[2] - got["B.Cu"].bounds[0] == pytest.approx(1.0, abs=0.01)

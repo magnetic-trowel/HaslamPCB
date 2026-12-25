@@ -13,7 +13,7 @@ The board's own copper decides it, with no weight:
   into regions on purpose (an isolation gap, a panel: haslam.place.barriers): the largest component and
   every other of at least barriers.MIN_REGION_SHARE is board to use. What a Margin shape cuts off
   a region (the strip between it and the board edge) is not, unless the parts do not fit without it (a
-  line through the middle), nor is a sliver between areas.
+  line through the middle: then the line itself is no border either), nor is a sliver between areas.
 - A pad is reachable when its copper meets, on a layer it has, a piece its net can use, or a zone
   of its own net (its outline less the areas that forbid fills). Pads of a part that touch and
   share a net are one conductor: one of them is enough.
@@ -154,7 +154,7 @@ class Reach:
             if margin is not None:
                 gs.append(margin.buffer(e + r))
             return out.difference(shapely.union_all(gs)) if gs else out
-        self.free = {l: free([ko.outline for ko, ls in self.areas if l in ls], w / 2) for l in cu}
+        self.free = {l: free(self._walls(l), w / 2) for l in cu}
         no_via = [ko.outline for ko in board.keepouts or [] if ko.vias and area_layers(ko, cu)
                   and (not ko.footprint or (ko.footprint in owner and not owner[ko.footprint].movable))]
         self.via_ok = free(no_via, d / 2)
@@ -170,7 +170,7 @@ class Reach:
         size = lambda c: sum(g.area for g in c.values())  # noqa: E731
         total = sum(size(c) for c in whole)
         top = lambda c: max(g.area for g in c.values())  # noqa: E731
-        self.open, cut = set(), []
+        self.open, cut, whole_of = set(), [], {}
         for n, c in enumerate(whole):
             if n and size(c) < MIN_REGION_SHARE * total:
                 continue
@@ -178,6 +178,7 @@ class Reach:
                                                                  for l, g in q.items())]
             main = shapely.union_all([g for k in inside[:1] for g in self.comps[k].values()])
             for k in inside:
+                whole_of[k] = n
                 # over or under the region's largest piece: another layer of it, not cut off by the line
                 flat = shapely.union_all(list(self.comps[k].values()))
                 if flat.intersection(main).area > 0.5 * flat.area:
@@ -185,6 +186,7 @@ class Reach:
                 else:
                     cut.append(k)
         # a line through the middle leaves pieces the board needs: the largest open until the parts fit
+        split = set()
         need = [0.0, 0.0]
         for p in P.parts:
             if p.fp.on_board or p.movable:
@@ -193,8 +195,27 @@ class Reach:
             if CAPACITY * sum(top(self.comps[q]) for q in self.open) >= max(need):
                 break
             self.open.add(k)
+            if size(self.comps[k]) >= MIN_REGION_SHARE * size(whole[whole_of[k]]):
+                split.add(whole_of[k])              # not just a strip along the edge
+        # such a line is no border of the board the parts need, and nothing here says which side of it a pad on
+        # it belongs to: its own band is open too (the edge check judges copper on the line itself)
+        for n in sorted(split):
+            band = {}
+            for l, g in whole[n].items():
+                here = [self.comps[k][l] for k in self.open if whole_of.get(k) == n and l in self.comps[k]]
+                b = [q for q in _polys(g.difference(shapely.union_all([self.free[l]] + self._walls(l, w / 2))))
+                     if sum(any(q.distance(h) <= TOUCH for h in _polys(x)) for x in here) > 1]
+                if b:
+                    band[l] = shapely.union_all(b)
+            if band:
+                self.open.add(len(self.comps))
+                self.comps.append(band)
         self._nets(P)
         self._cache = {}
+
+    def _walls(self, l, r=0.0):
+        """The areas that forbid tracks on layer l, grown by r."""
+        return [ko.outline.buffer(r) if r else ko.outline for ko, ls in self.areas if l in ls]
 
     # -------------------------------------------------------------- components
     def _components(self, free):
@@ -268,7 +289,7 @@ class Reach:
         for k in ks:
             pd = fp.pads[k]
             for l in pad_layers(pd, fp.side, self.cu):
-                own = l in (pd.layer_shapes or {})
+                own = bool(pd.layer_shapes)           # a padstack: `placed` holds one side's copper
                 out.append((l, placed[k][0] if placed is not None and not own else
                             transform.place_geom(pad_shape(pd, l), *pose)))
         return out
