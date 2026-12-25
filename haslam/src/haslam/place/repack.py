@@ -181,7 +181,7 @@ def part_boxes(E, i, A, clustered=True, edge=None):
     web = max(E.mask_web, 1e-4) if E.mask_on else 0.0
     edge_on = P.is_error("copper_edge_clearance")
     e = edge_clearance(E, i) if edge is None else edge
-    ok_out = getattr(p, "outside_ok", ()) or ()
+    ok_out = E.outside_ok(i)
     B = Boxes()
     for side in (0, 1):
         c = A["cy"].get(side)

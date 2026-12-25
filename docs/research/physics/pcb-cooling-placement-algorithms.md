@@ -145,7 +145,7 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
 | "Filled vias are needed." | Epoxy or conductive-paste fill gives essentially no thermal gain. Only copper fill helps, at 2-3× board cost. Plugging is an assembly measure. [1][V], [calc S] |
 | "Stitch the whole pour densely." | On 4-layer boards with GND planes, adding 0→24 extra vias gave about 0.5%. It matters on 2-layer boards near the source. [2][S] |
 | "Solder mask insulates; leave copper bare for cooling." | Mask raises emissivity and lowered θJA by about 5%. [2][M] |
-| "IPC-2221 internal traces need 2× the width." | The internal curve is a worst case; internal traces run cooler than external ones. IPC-2152 allows 1.1-1.8× more current than the internal chart (1-10 A, 10 K, 1 oz), more with planes. [10][M], [calc S] |
+| "IPC-2221 internal traces need 2× the width." | The internal curve is a worst case; internal traces run cooler than external ones. IPC-2152 allows 1.1-1.8× more current than the internal chart (1-10 A, 10 K, 1 oz), more with planes. [10][M], [calc S] Widths by copper weight: [high-current](../../topics/rules/power/high-current.md#inner-layer-track-width). |
 | "Radiation is negligible." | About 26% of the heat in a validated JEDEC model at ε = 0.5, and 35-40% of h below 1 m/s. [2][S], [11][V] |
 | "Thermal relief on everything." | Wrong for exposed pads and thermal vias. [4][V] |
 | "Copper hatching kills spreading." | Small effect on outer layers when inner planes exist (+3%). Larger when the hatch is the only spreader. [2][M] |

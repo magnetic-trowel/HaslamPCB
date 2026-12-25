@@ -95,6 +95,7 @@ Keys: dead ends 2611c, bridge-ses-width, restore_widths, bus-alone-b1, bus-escap
 - **Evidence:** 25 finished runs: best-of-k diminishing (mystorm 99 → 82 at 9 seeds, stickhub 30 → 26 at 11); no board clean; gain mostly from phase 1. 15 runs ran away (pinned code charged no optimizer or pour-fill work); mystorm seed 10 hit kaeq's 24 h limit. Cancelled by the user 2026-11-18.
 - **Why dropped:** compute needed elsewhere; the trend already says seeds alone do not clean these boards.
 - **Reopen if:** a best-of-k curve is needed on the current pin (counted work charges the optimizer).
+- **Answered since** by `starts-16` (102 boards × 16 starts): clean 0.618 with one start, 0.657, 0.672, 0.681 with 2, 3, 4, 0.699 with 8, 0.716 with 16.
 - **Code:** `archive/restart-curve-log` 95598c4b5414ed3ea71ed178e6d28edd49f21b00 (plan `tools/kaeres/experiments/seeds16/PLAN.md`).
 
 ## 10. Last mile takes the time once router rounds stop paying (full time split)

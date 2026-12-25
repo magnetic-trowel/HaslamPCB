@@ -29,6 +29,7 @@ numbers, and whether it worked. The production placer and router live in the
 | `pcbworld/` | PCBWorld's evaluation chain applied to our runs (report-only) | [pcbworld/README.md](pcbworld/README.md), [PCBWorld D3](../../docs/research/routing/pcbworld-d3-2611.md) |
 | `placement/` | plans, scripts and results of placement experiments (`chan-room`, `crowded-ab4`, `exact-repack`) | [crowded headers](../../docs/research/placement/crowded-headers-2611.md) |
 | `data/` | `drc_consistency.py`: consistency scan of a corpus's stored DRC reports | [data](../../docs/research/data/README.md) |
+| `diagnostics/` | `open_links_extract.py`, `open_links.py`: open connections against placement features and pin order | [open connections](../../docs/research/placement/open-connections-2612.md) |
 | `solver-bench/`, `layout-data/` | survey micro-benchmarks and board measurements (below) | below |
 
 ## Archived prototypes
@@ -46,7 +47,7 @@ the tag. Haslamres recipes pin their code by commit, so stored methods rerun wit
 | [`collapse_assign/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/research-prototypes-2611/tools/research/collapse_assign) | exact layer assignment as a router; lifted cost (plus its driver `pnr/scripts/collapse-runs.sh`) | did not work | [layer-collapse analysis](../../docs/research/joint/layer-collapse-analysis.md#exact-layer-assignment-as-a-router-lifted-cost-as-a-placement-measure-collapse_assign) |
 | [`learn_value/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/research-prototypes-2611/tools/research/learn_value) | learned value of partial boards to prune jc restarts | did not work | [jc extensions](../../docs/research/joint/jc-extensions.md#learned-value-of-partial-boards) |
 | [`xf_physmap/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/research-prototypes-2611/tools/research/xf_physmap) | exact physics maps (T2) in jc | did not work | [jc extensions](../../docs/research/joint/jc-extensions.md#exact-physics-maps-t2) |
-| [`autoplace/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/research-prototypes-2611/tools/research/autoplace) | annealing placer with the router and DRC in the loop (also tags `archive/autoplace-experiments`, `archive/autoplace-haslam-router`) | partial | [autoplace](../../docs/research/placement/autoplace.md), [with haslam's router](../../docs/research/placement/autoplace-haslam-router.md) |
+| [`autoplace/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/research-prototypes-2611/tools/research/autoplace) | annealing placer with the router and DRC in the loop (also tags `archive/autoplace-experiments`, `archive/autoplace-kae-router`) | partial | [autoplace](../../docs/research/placement/autoplace.md), [with haslam's router](../../docs/research/placement/autoplace-haslam-router.md) |
 | [`joint/joint_physics.py`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/research-prototypes-2611/tools/research/joint/joint_physics.py) | routed module physics per A/B arm | replaced by `tools/haslamres/physics_board.py` | [haslam joint loop](../../docs/research/joint/haslam-joint-loop.md) |
 
 Kept although research-only: `pnr/`, `pnr_mcts/`, `pnr_phys/`, `collapse_joint/`, `xf_minplus/`, `xf_common/`

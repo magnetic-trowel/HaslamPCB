@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSD15CDYFR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TSD15CDYFR: one-line 15 V bidirectional surge protector in SOD-323; stand-off 15 V, clamps at 33 V max at 12 A (8/20 us pulse), 6.7 pF.",
+ "family": "TI TSD, bidirectional TVS diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tsd05c.pdf",
+   "revision": "SLVSH42C, June 2023, revised October 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "4cea52fd578835d052f3b564a440c0521249953f16bd8fca726a8674e32bc081"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (DYF0002A)",
+  "body_mm": [
+   1.7,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0,
+    0.9,
+    0.5
+   ],
+   [
+    2,
+    1.3,
+    0,
+    0.9,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DYF0002A: pads 0.9 x 0.5 mm, centres 2.6 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.0,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 19.0,
+   "typ": 22.0,
+   "max": 25.0,
+   "cond": "10 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.005,
+   "max": 0.01,
+   "cond": "15 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 6.7,
+   "max": 9.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 25.0,
+   "cond": "16 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.2,
+   "cond": "either polarity, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 12.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 390.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 683.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 25.6,
+   "cond": "1 A, 8/20 us pulse, either way",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "max": 28.0,
+   "cond": "5 A, 8/20 us pulse, either way",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 33.0,
+   "cond": "8/20 us pulse, either way",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     25.6
+    ],
+    [
+     5.0,
+     28.0
+    ],
+    [
+     12.0,
+     33.0
+    ]
+   ],
+   "cond": "8/20 us pulse, either way, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     5.29
+    ],
+    [
+     4,
+     5.11
+    ],
+    [
+     8,
+     4.93
+    ],
+    [
+     12,
+     4.83
+    ],
+    [
+     16,
+     4.74
+    ],
+    [
+     18,
+     4.73
+    ]
+   ],
+   "cond": "I/O to GND, either way, typical, Figure 5-8; one curve for the 15 V and 18 V types",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 figure",
+   "uncertainty": "vertices of the vector drawing, placed between the printed ends of the axes, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-55 to 150 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "cj_pF: the figure reads 5.29 pF at 0.1 V, the table 6.7 pF typical. Both are kept."
+ ]
+}

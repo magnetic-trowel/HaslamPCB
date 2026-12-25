@@ -1,0 +1,401 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM712-02HTG",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SM712-02HTG: two-line RS-485 surge protector, +12 V and -7 V; stand-off 12 V, clamps at 31 V max at 19 A (8/20 us pulse), 75 pF.",
+ "family": "Littelfuse SM712, asymmetrical TVS array for RS-485, avalanche diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9370579fc272a07f197e184b9dd19e3a.pdf?productCode=C172881",
+   "revision": "SM712 Series, Revised: 10/09/17",
+   "retrieved": "2026-12-24",
+   "sha256": "5d53e47203561da7880e0b80203c739881237ced422507f3e57de0fe2d5f527b"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (Littelfuse)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.145,
+    -0.95,
+    0.78,
+    0.78
+   ],
+   [
+    2,
+    -1.145,
+    0.95,
+    0.78,
+    0.78
+   ],
+   [
+    3,
+    1.145,
+    0,
+    0.78,
+    0.78
+   ]
+  ],
+  "loc": "p. 4 \"Recommended pad layout\": pads 0.78 x 0.78 mm, 0.95 mm to the centre line, rows 2.29 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "line above GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vrwm_negative_V": {
+   "max": 7.0,
+   "cond": "line below GND; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "cond": "1 mA, line above GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_negative_V": {
+   "min": 7.5,
+   "cond": "1 mA, line below GND; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "12 V, line above GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_negative_uA": {
+   "max": 20.0,
+   "cond": "7 V, line below GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 75.0,
+   "cond": "0 V, 1 MHz, line to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 19.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.5,
+   "cond": "(VC2 - VC1)/(IPP2 - IPP1)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 19.0,
+   "cond": "1 A, 8/20 us pulse, line above GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 31.0,
+   "cond": "8/20 us pulse, line above GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 19.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.9865,
+     17.79
+    ],
+    [
+     1.28,
+     18.16
+    ],
+    [
+     1.647,
+     18.58
+    ],
+    [
+     2.252,
+     19.11
+    ],
+    [
+     3.236,
+     19.86
+    ],
+    [
+     4.502,
+     20.77
+    ],
+    [
+     6.095,
+     21.84
+    ],
+    [
+     8.023,
+     23.09
+    ],
+    [
+     9.985,
+     24.34
+    ],
+    [
+     11.99,
+     25.56
+    ],
+    [
+     13.95,
+     26.72
+    ],
+    [
+     15.33,
+     27.54
+    ],
+    [
+     16.09,
+     27.99
+    ],
+    [
+     16.73,
+     28.38
+    ],
+    [
+     17.52,
+     28.9
+    ],
+    [
+     18.18,
+     29.35
+    ],
+    [
+     19.05,
+     29.96
+    ]
+   ],
+   "cond": "8/20 us pulse, line above GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.012,
+     10.8
+    ],
+    [
+     1.306,
+     11.02
+    ],
+    [
+     1.677,
+     11.29
+    ],
+    [
+     2.277,
+     11.65
+    ],
+    [
+     3.262,
+     12.2
+    ],
+    [
+     4.527,
+     12.85
+    ],
+    [
+     6.121,
+     13.58
+    ],
+    [
+     8.048,
+     14.42
+    ],
+    [
+     10.01,
+     15.19
+    ],
+    [
+     12.02,
+     15.81
+    ],
+    [
+     13.97,
+     16.32
+    ],
+    [
+     15.35,
+     16.69
+    ],
+    [
+     16.12,
+     16.86
+    ],
+    [
+     16.76,
+     17.02
+    ],
+    [
+     17.56,
+     17.29
+    ],
+    [
+     18.28,
+     17.55
+    ],
+    [
+     19.19,
+     17.9
+    ]
+   ],
+   "cond": "8/20 us pulse, line below GND, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     73.99
+    ],
+    [
+     1.229,
+     59.88
+    ],
+    [
+     1.729,
+     54.99
+    ],
+    [
+     1.979,
+     53.03
+    ],
+    [
+     2.23,
+     51.45
+    ],
+    [
+     2.48,
+     50.19
+    ],
+    [
+     2.98,
+     48.37
+    ],
+    [
+     4.732,
+     43.99
+    ],
+    [
+     6.734,
+     40.48
+    ],
+    [
+     8.986,
+     37.71
+    ],
+    [
+     11.99,
+     35.22
+    ]
+   ],
+   "cond": "line to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only an operating temperature is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

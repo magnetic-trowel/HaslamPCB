@@ -207,13 +207,49 @@
    "loc": "p. 4 electrical characteristics"
   }
  },
- "curves": {},
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     1.67
+    ],
+    [
+     1.5,
+     1.61
+    ],
+    [
+     2.0,
+     1.59
+    ],
+    [
+     3.0,
+     1.59
+    ],
+    [
+     4.0,
+     1.59
+    ],
+    [
+     4.5,
+     1.64
+    ],
+    [
+     5.0,
+     1.69
+    ]
+   ],
+   "cond": "I/O to GND, VCC 5 V, typical, Figure 6-4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axis from the grid lines, about 1 % of full scale"
+  }
+ },
  "models": [],
  "gaps": [
-  {
-   "key": "cj_vs_vr",
-   "reason": "The sheet has a figure of capacitance against voltage that was not taken over."
-  },
   {
    "key": "rdyn_ohm",
    "reason": "Not in the table."

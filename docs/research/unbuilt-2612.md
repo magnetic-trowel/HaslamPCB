@@ -1,6 +1,6 @@
 # Research not yet in the code (2026-12-04, checked 2026-12-25)
 
-Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; switches that are built but off, with their results; tests on stored data that nobody has run. Not here: dead ends -> [dead-ends-2611](dead-ends-2611.md), [b](dead-ends-2611b.md), [c](dead-ends-2611c.md), [d](dead-ends-2611d.md), [2612](dead-ends-2612.md); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
+Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; switches that are built but off, with their results; tests on stored data that nobody has run. Not here: dead ends -> [table](README.md#dead-ends); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
 Keys: unbuilt research, remaining work, improvement areas, docs vs code, gap list, roadmap, built but off, status at HEAD, what is not implemented
 
 Method: first list 2026-12-03/04, every row checked again at `ff8ae7808` on 2026-12-25 by search of `haslam/src`, `bench/src`, `tools/` and by the stored experiments. "Measured" = a stored result of ours; "expected" = inferred. Size: S = one sprint, M = weeks, L = months or hardware.
@@ -11,7 +11,7 @@ Method: first list 2026-12-03/04, every row checked again at `ff8ae7808` on 2026
 |---|---|
 | Placement: annealer with exact legality, physics terms, crossing and gated channel terms, intent relations (10 kinds) | `haslam/src/haslam/place/`, [haslam-place](../topics/placement/haslam-place.md) |
 | Routing: reference planes and stitching before routing, Freerouting (pinned fork) bridge, DRC repair, last mile, restart portfolio, finish (pad tails, taut arcs, power copper, planes, return vias), power-board necking | `haslam/src/haslam/route/`, [routing-stages](../topics/routing/routing-stages.md) |
-| Joint flow: module stage (`optimize_modules`), then repair windows of up to 6 parts; the benchmark's staged control turns both off | `haslam/src/haslam/joint/`, [joint-loop](../topics/architecture/joint-loop.md) |
+| Joint flow: module stage (`optimize_modules`), then repair windows of up to 6 parts, then a finishing stage and power copper; the benchmark's staged control turns the first two off | `haslam/src/haslam/joint/`, [joint-loop](../topics/architecture/joint-loop.md) |
 | Opt-in: synthesized power stages (`stages.stage_modules`), elastic joint placement and routing (`haslam.elastic`) | `haslam/src/haslam/stage/`, `elastic/` |
 | Evaluators: raster R+jωL solve, converter excitation, DC drop, heat with junction nodes, cable common mode, ngspice ideal-vs-routed | `haslam/src/haslam/em/`, `excite/`, `sim/` |
 | Design pipeline: circuit as code -> schematic, rules, intent, size search, layout, physics gate, JLC outputs | `tools/research/llm-design/synth/`, [README](../../README.md) |
@@ -42,15 +42,15 @@ Built since the first list and removed from the rows above: return-path critic a
 | Switch or part | Result so far | State |
 |---|---|---|
 | `--rank-score` (`excite/rankscore.py`), used by no benchmark recipe | better on physics at equal clean, +12 % CPU (row 3) | ladder tier not run |
-| `tighten` (critical taut) | positive on 4 boards | no sprint |
+| `tighten` (critical taut) | 4 boards: copper changed on 2 of them, critical copper 0-2 % shorter, KiCad errors equal ([run](../../bench/results/2026-11-05-crit-tighten-26f47f6.md)) | no sprint; acts only in the critical module stage, which the benchmark's staged control turns off (`--no-modules`) |
 | `width_role_floor` 1.5 (default 0) | cpk 0.787 -> 0.827, undecided | open |
-| finish part `balance` (tombstone lands) | bench 24 -> 8 physics warnings | no corpus run |
+| finish part `balance` (tombstone lands) | bench 24 -> 8 physics warnings; corpus (147 boards, 294 runs): own judge 3,460 -> 3,258, `tombstone_check` 3,312 -> 3,350, completion and DRC unchanged | parked until the two judges agree, [dead-ends-2612-power-width § 6](dead-ends-2612-power-width.md) |
 | `HASLAM_FR_PIN_ENTRIES=plan` | oblique entries 472 -> 279 | blocked by `starved_thermal` |
 | `power_approach` | 4 boards × 3 seeds (2026-12-03): neck +7.5 mm, 1 better, 4 worse after the rails router; −3.7 mm but 2 more unrouted after the router's own necking | worse by the plan's rule; stays off ([report](../../tools/haslamres/experiments/placement-approach/REPORT.md)) |
 | `power_repair` | same bench: −0.8 mm, 3 better, 1 worse after the rails router (11 pairs); 0.0 after the router's necking | small gain in one flow only; stays off |
 | `power_room` | s2 neck length 41.6 -> 15.8 mm, one seed | not an arm of that bench; undecided |
 | `zone_pull` 3 | twice the pads on their own zones, open connections even | stays off, [zone-aware placement](placement/zone-aware-placement.md) |
-| `--physics-fidelity multi` (default `fast`) | — | suite A/B never run |
+| `--physics-fidelity multi` (default `fast`) | critical router, 33 boards, k = 2: cp1 0.667 both, 0 of 50 decisions changed ([run](../../bench/results/2026-10-24-physics-fidelity-92afed4.md)) | no gain; its acceptance rule changed on 2026-12-18 and was not measured again; same scope limit as `tighten` |
 | `--angles`, `--edge-mate`, `HASLAM_TRACK_HEAT` | — | no stored result found |
 | `escape_ground_vias`, `import_tails`, fanout | `loss.loop` 0.71× but −2 clean boards; fanout −8.7 % (p 0.056) | undecided |
 | `first_router=tracemaker` | completion 0.852 vs 0.827, cpk equal at 0.103, ~3× CPU (29 boards) | stays off, [dead-ends-2611 § 12](dead-ends-2611.md) |
@@ -58,24 +58,25 @@ Built since the first list and removed from the rows above: return-path critic a
 | `HASLAM_SHARED_OVERSHOOT` | loops 1.25× larger, 1.39× where the rating is known (14 boards × 2) | worse; stays off, [component-priors](physics/component-priors.md) |
 | `HASLAM_CRYSTAL_CL=board` | 1.070 [0.951, 1.200] and 1.199 [0.982, 1.677], 58 pairs (`components-crystal-ab`) | undecided; stays off |
 | `place_w_cong` 30 | opens −0.139 [−0.285, −0.025] on quality boards, −0.092 undecided on frontier (`evaudit-wc30`: escape-aware against plain congestion term, both at 30) | term stays off |
-| Converter recognition by function (branches `plx/cell-out-function`, `plx/cell-gaps`) | cells 2,940 -> 3,200 on 14,595 boards; routed physics better (`plx-cell-func`, `plx-cell-gaps`) | those commits are not on main; how much later recognition work covers was not checked |
 
 `neck_rewiden` left this table: dead end ([dead-ends-2612 § 3](dead-ends-2612.md)).
+Converter recognition by function (`plx/cell-out-function`, `plx/cell-gaps`) left it too: on by default since `2703247dc` (#200), so nothing was off.
+Checked at `fce4f3725` on the 189 boards of its A/Bs: main finds all 278 cells `plx/cell-gaps` finds (85 before that work), with the same input, output, controller, switches and loop, and 4 more.
 
 ## Tests nobody has run
 
-Written 2026-12-25; searched for in the docs, `tools/` and the stored experiments, none found. All use stored boards; costs are estimates. Not listed: work already on open branches (link price, link repair, second router).
+Written 2026-12-25; searched for in the docs, `tools/` and the stored experiments, none found. All use stored boards; costs are estimates. Not listed: work already on open branches (link price, link repair, second router). Rows 1, 2, 7 and 8 have been run since; their last column holds the result.
 
 | # | Question (ids) | Cheapest decisive test | Cost | Killed by |
 |---|---|---|---|---|
-| 1 | **Which connection will stay open, seen from the placement?** The blocker of [dead-ends-2611 § 4](dead-ends-2611.md) is gone: `starts-16` holds 1,626 placements with a cause for 4,595 of 4,706 opens | Per connection: spanning-tree length, crowding at both ends, via spots, crossings; fit on 68 boards, test on 34. Then rank the starts of a board by the summed risk | ~5 CPU-h, no routing | held-out within-board AUC over length alone: interval contains 0; or ranking of starts not above the 61 % of the combined placement signals |
-| 2 | **Do opens come from pin order?** ([§ 5](dead-ends-2611.md) asks for this before any pin-swap work) | Same data: is an open connection inverted against its neighbours of the same chip pair more often than closed ones of equal length, board as random effect | ~1 CPU-h | odds ratio interval contains 1, or inverted opens under 5 % of all opens |
+| 1 | **Which connection will stay open, seen from the placement?** **Run 2026-12-25** ([result](placement/open-connections-2612.md)) | 133,186 connections of `starts-16`, folds by repository | ~1 CPU-h | Connection found: AUC 0.841 against 0.663 for length, +0.178 [0.110, 0.245], carried by the room for a via at the pads. Kill line fired on choosing a start: 63 %, +2 points [−3, +8] over the stored signals |
+| 2 | **Do opens come from pin order?** **Run 2026-12-25, undecided** ([result](placement/open-connections-2612.md#pin-order-and-open-connections)) | Same data | in row 1 | Preset rule passed: odds ratio 1.40 [1.08, 1.84], 31 % of opens inverted. Control failed: 1.07 [0.86, 1.38] for the same connection over starts. No basis for pin-swap work |
 | 3 | **How small a physics difference can the evaluator see?** (IN14, IN17) | 30 stored boards: move the board by a fraction of a mesh cell, turn it 90°, split segments; evaluate again; compare the spread with the gaps between starts | ~10 CPU-h | spread under 1 % per module: resolution is no issue, drop. Above the median gap between the best two of four starts: attempt choice partly picks noise |
 | 4 | **Where a decoupling via helps most** (CD3, CD21, VP11) | 40 stored boards: try one more ground or rail via at each legal spot near the 10 worst capacitors, keep the best, evaluate | ~10 CPU-h | median loop inductance falls under 5 %, or legal spots exist for under a quarter |
 | 5 | **How much DC loss does our rail copper waste against the human's?** (VP3, OP29) | Floor of equal copper area (closed form of `val_floor_census.py`) on the rails of 40 boards, ours and human, currents from the DC plan | ~5 CPU-h | avoidable share equal within 5 points: shape synthesis (row 12) is not where we lose |
 | 6 | **Inductance shared by gate drive and power loop** (PW45, DR46), which no critic sees | Count discrete half bridges in the corpus; extract the shared source path, human against ours | ~3 CPU-h | under 20 boards, or L·di/dt under a tenth of the gate drive on both sides |
-| 7 | **Copper that couples around a filter** (CT25) | Capacitance between the noisy and the clean side of each input filter, human against ours; the ceiling it sets on attenuation | ~3 CPU-h | ceiling above the filter's own attenuation up to 30 MHz on 9 of 10 boards |
-| 8 | **Closed copper rings under inductors** (CT6) | Holes of zone fills and closed tracks under each converter inductor; induced current from the existing field solver | ~2 CPU-h | ring loss under 1 % of the stage's loss on every board |
+| 7 | **Copper that couples around a filter** (CT25). **Run 2026-12-25, dead** ([result](dead-ends-2612-test-physics.md#7-copper-that-couples-around-a-filter-part-ct25)) | Capacitance between the noisy and the clean side of each input filter, human against ours; the ceiling it sets on attenuation | ~3 CPU-h | Rule fired: the copper stays below the part up to 30 MHz on 30 of 31 boards of ours and 31 of 31 human. Rule: ceiling above the filter's own attenuation up to 30 MHz on 9 of 10 boards |
+| 8 | **Closed copper rings under inductors** (CT6). **Run 2026-12-25, undecided** ([result](dead-ends-2612-test-physics.md#8-closed-copper-rings-under-inductors-ct6)) | Holes of zone fills and closed tracks under each converter inductor; induced current from the existing field solver | ~2 CPU-h | Not fired: 1.4 % on one human layout, at most 0.16 % on ours; 24 of 47 cases not measured, rerun queued. Rule: ring loss under 1 % of the stage's loss on every board |
 
 ## Open questions
 

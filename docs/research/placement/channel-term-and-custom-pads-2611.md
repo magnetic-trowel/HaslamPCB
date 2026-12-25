@@ -34,7 +34,7 @@ comments in `haslam/src/haslam/route/constraints.py`; the plans and verdicts (`e
 
 | Experiment | Question | Result | Consequence |
 |---|---|---|---|
-| tinkerforge motion-detector, 3 seeds | does the term push parts onto the edge? | walled in by the edge in 3 of 3 seeds (control 1 of 3) | `place_chan_edge` built (pad-to-edge channels as a zone keep-out), off: no A/B |
+| tinkerforge motion-detector, 3 seeds | does the term push parts onto the edge? | the router reported a pad walled in by the edge in 3 of 3 seeds (control 1 of 3); the cause was an `Edge.Cuts` shape outside the closed outline, no movable pad ends near the edge | `place_chan_edge` built (pad-to-edge channels as a zone keep-out), off; bounded offline at 2 % of the opens, [dropped](../dead-ends-2612-placer.md#3-channels-between-pads-and-the-board-edge-place_chan_edge) |
 | cap calibration, 3 boards | can the weight be capped against the seed's channel cost? | seed cost is the unlegalized start's overlap (dvhx 19 × A0, fm4dd 50 × A0, metro-m7 1.2 × A0), unrelated to the final pinches; any cap switches the term off (w 3 -> 0.002) | `place_chan_cap` removed |
 | chan-gated-m6 | where does the term hurt? | its extra shorts were whole-part overlaps on nearly full boards; every extra part-to-part short was a movable edge header stacked on another part (xenon HEAD1, qt-py JP1/JP3, itsybitsy-rp2040 JP4), on boards illegal in every control run | utilization gate, then header gate |
 | chan-room, 7 crowded boards scaled to 0.45, 396 placements | where does utilization start to fail? | no failure below 0.65 in either arm; about a third fail from 0.70 in both; the term does not fail earlier (+1 to +3 points; the pre-registered 5-point rule does not fire) but adds 32 % more part-to-part shorts where placements already fail | gate ramp 0.65-0.70 |
@@ -65,7 +65,6 @@ chan-stack-fix removes them there (13 -> 0). The 96-board guard was not re-run w
 
 ## Open questions
 
-- `place_chan_edge` (pad-to-edge channels) has no A/B.
 - The term's effect on boards the gates switch off is zero by construction; crowded boards need another mechanism
   ([crowded-headers-2611](crowded-headers-2611.md)).
 
@@ -75,4 +74,5 @@ chan-stack-fix removes them there (13 -> 0). The 96-board guard was not re-run w
   and `d6cface` (PR #193: setting, default); their messages carry the numbers above.
 - Settings and their comments: `haslam/src/haslam/route/constraints.py` (`place_w_chan`, `place_chan_util_gate`,
   `place_chan_header_gate`, `place_custom_pad_copper`, `place_chan_edge`).
+- Plans, screen and results of chan-gated and chan-room: tags `archive/chan-gated-m6` 41454fe41 (`tools/kaeres/experiments/chan-gated/`), `archive/chan-util-gate` a48690d46 (`tools/research/placement/chan-room/`).
 - Host-only: `~/haslam-baselines/experiments/chan-ladder/` (PLAN.md, VERDICT.md), `experiments/chan-stack-plan/PLAN.md`.

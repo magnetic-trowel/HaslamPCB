@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMBJ24CA",
+ "manufacturer": "MDD (Microdiode)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMBJ24CA: 24 V 600 W bidirectional glass-passivated TVS diode in SMB; stand-off 24 V, clamps at 38.9 V max at 15.5 A (10/1000 us pulse), 508 pF.",
+ "family": "MDD SMBJ, glass-passivated TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C123819",
+   "revision": "SMBJ5.0(C)A THRU SMBJ440(C)A, Rev:2025A7",
+   "retrieved": "2026-12-24",
+   "sha256": "95385273b5009dc9ec2f2a432e07e215f71626b825bd53a9f5525f4186566d3b"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), MDD outline",
+  "body_mm": [
+   4.7,
+   3.95,
+   2.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    0,
+    2.4,
+    2.8
+   ],
+   [
+    2,
+    2.3,
+    0,
+    2.4,
+    2.8
+   ]
+  ],
+  "loc": "p. 5 Suggested Pad Layout: pads 2.4 x 2.8 mm, centres 4.6 mm apart, 7.0 mm over both; p. 1 outline: body 4.05-4.70 x 3.30-3.95 x 2.00-2.45 mm, maxima",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_V": {
+   "min": 26.7,
+   "max": 29.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "24 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_V": {
+   "max": 38.9,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_at_A": {
+   "typ": 15.5,
+   "cond": "rated peak pulse current",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ipp_A": {
+   "max": 15.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ppk_W": {
+   "min": 600.0,
+   "cond": "10/1000 us pulse, 25 C; the sheet prints it as the minimum",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "steady state, TA 50 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings and characteristics"
+  },
+  "cj_pF": {
+   "typ": 508.0,
+   "method": "digitized",
+   "uncertainty": "about 15 %: line ends read from the PDF vectors, logarithmic axes calibrated on the decades",
+   "cond": "0 V, 1 MHz, 50 mV peak to peak, 25 C, typical of the series at this breakdown voltage",
+   "src": "ds",
+   "loc": "p. 3 Figure 4, the bidirectional line at the middle of VBR"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     29.5
+    ],
+    [
+     15.5,
+     38.9
+    ]
+   ],
+   "cond": "maxima: VBR at its test current, VC at the rated peak pulse current (10/1000 us pulse)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     508.0
+    ],
+    [
+     24.0,
+     262.0
+    ]
+   ],
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4, the bidirectional line at the middle of VBR",
+   "cond": "typical, 1 MHz, 25 C; two points: 0 V, and \"VR\", taken as the stand-off voltage: the sheet does not define it",
+   "uncertainty": "about 15 %: line ends read from the PDF vectors, logarithmic axes calibrated on the decades; at VR the lines for one and both ways cross and cannot be told apart: the middle is taken, 1 % from either"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives the forward surge rating for unidirectional types only (Figure 6)."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_jl_K_W",
+    "theta_ja_K_W"
+   ],
+   "says": "pd_W: the sheet is inconsistent: 5 W at an ambient temperature of 50 C needs 20 K/W to stay at 150 C, but theta_ja_K_W is 100; theta_jl_K_W is 20, so the rating holds with the leads at 50 C.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

@@ -80,6 +80,8 @@ def current(cards,v,celsius=25):
 
 def forward(cards,amps,celsius=25):
     lo,hi = 0.,5.
+    while current(cards,hi,celsius)<amps:
+        lo,hi = hi,2*hi
     for _ in range(60):
         mid = (lo+hi)/2
         lo,hi = (lo,mid) if current(cards,mid,celsius)>amps else (mid,hi)

@@ -21,7 +21,7 @@ Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via curr
   | 2 oz, IPC-2221 / IPC-2152 | 3 / 8 | 8 / 21 | 13 / 32 | 20 / 47 | 34 / 73 |
 
   IPC-2152 width at 10 K, 1 oz: 4.6 mm at 5 A, 15 mm at 10 A (IPC-2221: 2.8 and 7.2) [C].
-- **Inner layers.** haslam uses IPC-2221's internal curve under every setting. Brooks and Adam also published an internal fit of the IPC-2152 data, which asks for less copper at 1 oz, 10 K: 0.08 / 0.25 / 1.66 / 13.3 mm at 0.5 / 1 / 3 / 10 A, against 0.30 / 0.78 / 3.56 / 18.7 mm [S]. It has not been checked against another source at low current, so the code keeps the wider widths.
+- **Inner layers** need the copper weight, the allowed rise and the plane distance stated: [Inner-layer track width](#inner-layer-track-width).
 - Rohm conservative design values: **>1 mm per A (1 oz), >0.7 mm per A (2 oz)**; 2 A → 0.53 mm for a 20 °C rise ([Rohm](https://fscdn.rohm.com/en/products/databook/applinote/ic/power/switching_regulator/converter_pcb_layout_appli-e.pdf)) [P].
 - IR drop: ΔV = I·R, R = ρL/(w·t), ρ_Cu ≈ 1.72e-8 Ω·m, 1 oz ≈ 35 µm.
 - [TI SLAA896](https://www.ti.com/lit/pdf/slaa896) (FR-4, 1 oz, 62 mil board) [P], width → DC R / current:
@@ -34,6 +34,24 @@ Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via curr
   | 80 mil | 3.41 mΩ/in | 5.55 A |
 
   Do not use these resistances for 1 oz copper: they imply about 60 µm of copper; at 35 µm the four widths are 16.4 / 12.3 / 9.8 / 6.1 mΩ/in. By IPC-2221 at 35 µm the currents are a 21–32 K rise, not 10 K [C].
+
+### Inner-layer track width
+A width is an answer only with copper weight and rise. For 5 A at 10 K: about **3.5 mm on 1 oz and 7 mm on JLC's default 0.5 oz inner copper** (15.2 µm finished); 2.1 and 4.0 mm with a 1 oz plane on the other inner layer. Size by a solve, else by the external chart; IPC-2221's internal chart is 2–4× too wide. mm at 10 K [C, [inner_track_heat.py](../../../../tools/research/physics/inner_track_heat.py), 1.6 mm board, 10 W/m²K per face; a model, no inner track was measured]:
+
+| Copper | Current | Solve: alone / with plane | IPC-2221 internal (solved rise there) | IPC-2221 external | IPC-2152 external fit |
+|---|---|---|---|---|---|
+| 1 oz | 1 A | 0.20 / 0.13 | 0.78 (2.2 K) | 0.30 | 0.28 |
+| 1 oz | 3 A | 1.5 / 0.88 | 3.6 (3.6 K) | 1.4 | 1.9 |
+| 1 oz | 5 A | 3.5 / 2.1 | 7.2 (4.1 K) | 2.8 | 4.6 |
+| 1 oz | 10 A | 10.3 / 6.1 | 18.7 (4.2 K) | 7.2 | 15.2 |
+| 15.2 µm | 1 A | 0.43 / 0.28 | 1.8 (2.0 K) | 0.69 | 0.57 |
+| 15.2 µm | 3 A | 3.0 / 1.8 | 8.2 (2.9 K) | 3.2 | 3.9 |
+| 15.2 µm | 5 A | 6.9 / 4.0 | 16.6 (3.0 K; 14.4 mm at the nominal 17.5 µm) | 6.4 | 9.4 |
+
+- Of the two external charts the IPC-2152 fit is safe at every row; IPC-2221's is up to 1.4× too narrow without a plane.
+- Brooks and Adam's own internal fit of the IPC-2152 data asks for 0.08 / 0.25 / 1.66 / 13.3 mm at 0.5 / 1 / 3 / 10 A (1 oz, 10 K) [S], close to the solve.
+- What haslam does (code read, 2026-12-25): the default plan (`width_drop`) gives every layer the width of the **outer** chart at the outer copper's thickness, so an inner track on thinner copper can come out too narrow: at 5 A it asks for 2.8 mm. The internal chart sizes tracks only in paths that are off by default (`em/pnr.py`, `stage/escape.py` with stated currents, `width_current_margin`) and in the width check. On 60 control boards with four or more layers (estimated currents, 1.56 A at most) the internal chart set no planned width.
+- Check IR drop separately: 5 A in 3.5 mm of 1 oz loses 0.7 mV per mm.
 
 ## Via ampacity
 

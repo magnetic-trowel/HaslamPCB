@@ -2,7 +2,7 @@
 
 **Status:** not finished (schemas, a validator, a partial core skeleton and solver prototypes; never wired into the tools; model vs model).
 **First published:** 2026-10-22, commits [ba45def](https://github.com/magnetic-trowel/HaslamPCB/commit/ba45defde956f7d73cf07929345b86e4793cd1aa) (prototypes), [d685262](https://github.com/magnetic-trowel/HaslamPCB/commit/d685262a655b24408249c51ff9efcd8051118b4f) (vocabulary), [c23ca3a](https://github.com/magnetic-trowel/HaslamPCB/commit/c23ca3a7e45ad33f0a1a00821a9ef8fd289b5ffa) (solvers), [0dfe51a](https://github.com/magnetic-trowel/HaslamPCB/commit/0dfe51aadd1968b83f8425a2197befc98c3d32ea) (core v2), [d21f9a1](https://github.com/magnetic-trowel/HaslamPCB/commit/d21f9a1da4a366200a8311f0d319a54142def51b) (synthesis) on branch `claude/vigilant-mayer-i91rrr`.
-**Status at HEAD (2026-12-25, `ff8ae7808`):** still not wired in. Later modules cover parts of the plan under other designs: `haslam/src/haslam/excite/beliefs.py` (assumption ledger: every parameter an interval with its source), `haslam/src/haslam/intent/` (intent documents `haslam.intent/1`, not `pcb-intent`), `haslam/src/haslam/sim/` (the schematic simulated in ngspice, ideal against routed copper). No adjoint susceptibility, layout invisibility index, IR compiler or `PhysicsCore` in `haslam/src`.
+**Status at HEAD (2026-12-25, `ff8ae7808`):** still not wired in. Later modules cover parts of the plan under other designs: `haslam/src/haslam/excite/beliefs.py` (assumption ledger: every parameter an interval with its source), `haslam/src/haslam/intent/` (intent documents `haslam.intent/1`, not `pcb-intent`), `haslam/src/haslam/sim/` (the schematic simulated in ngspice, ideal against routed copper). No adjoint susceptibility, layout invisibility index, IR compiler or `PhysicsCore` in `haslam/src`. The scripts behind the table below were re-run on 2026-12-25 and give its numbers; the PEECN row (no FastHenry here), the 300-label surrogate and the 153k-cell cost were not re-run.
 
 Scope: representation for a physics-first layout tool: vocabulary of the parasitic structures a schematic omits, intent file format with a dimensional validator, multi-fidelity solver ladder with an evaluator contract, "physics core" of copper pieces with exact edit prices. Mostly specification; all results synthetic, against closed forms or other models, nothing measured. Not here: specs -> [vocabulary](../../topics/physics/vocabulary.md), [physics-ir](../../topics/physics/physics-ir.md), [solver-ladder](../../topics/physics/solver-ladder.md), [open-solvers](../../topics/physics/open-solvers.md), [physics-core-v2](../../topics/physics/physics-core-v2.md), [physics-core-v2-api](../../topics/physics/physics-core-v2-api.md).
 Keys: `pcb-intent/0.3`, `pcb-intent/0.4`, `intent.yaml`, `ledger.json`, atoms, half a port, validator, solver ladder F0–F4, C0–C3, SIM1 evaluator contract, SIM7, SIM8, SIM10, MS2, PEECN, Piece, Passport, Jobs, Belief E0–E5, kernels K1–K8, edit spectrum, Woodbury, `PhysicsCore`
@@ -56,6 +56,17 @@ All [C], synthetic.
 Red team -> [redteam-corrections](redteam-corrections.md) rows `rt_loop_proxy` (PEECN reference needs ≥ 31 graded filaments; plain length nearly matches MS2 at fixed stackup), `rt_cut_law` (×2 is square-grid), `rt_sheet_return` (ℓ50 scope, 50 mm plane); core agreement is "algebra, not physics".
 
 Exact physics inside the placer before routing (exact-options, 112 human boards) changed few decisions -> [exact-physics-options](../../topics/physics/exact-physics-options.md), [haslam-exact-physics-before-routing](../placement/haslam-exact-physics-before-routing.md).
+
+## Deductions for haslam
+
+| Deduction | State at `ff8ae7808` |
+|---|---|
+| Rank loops with MS2, never by area | built (`haslam/src/haslam/physics/kernels.py`) |
+| Escalate to PEEC where the proxy cannot decide | built as `--physics-fidelity multi`, never tested in an A/B, default `fast`; before copper exists exact physics changed few decisions ([study](../placement/haslam-exact-physics-before-routing.md)) |
+| Do not trust first-order prices near a disconnect or an anti-resonance | open: no code computes the edit's radius r; `stage/adjoint.py` (opt-in) solves a chosen edit again instead |
+| The LLM writes requirements, code writes observed values | adopted in another form: intent documents and relations in, evaluator report out ([field-solver-routing-and-intent](field-solver-routing-and-intent.md)) |
+| Every value carries σ, rung and validity (SIM1) | not built; only circuit parameters carry intervals (`excite/beliefs.py`) |
+| Passports and jobs per piece | scripts only ([physics-critics-and-passports](physics-critics-and-passports.md)) |
 
 ## Verdict
 

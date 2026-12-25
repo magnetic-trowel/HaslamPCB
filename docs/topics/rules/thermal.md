@@ -87,7 +87,7 @@ RPA §5, §18 [I].
 | TH-07 | Tall parts parallel to airflow, not upstream of hot parts | — | Upstream-cone test | S3 |
 | TH-08 | No SW-node copper as heatsink; use PGND/EP + vias | — | SW area cap | S2 |
 | TH-09 | Never size from R_θJA alone | — | Estimator | S2 |
-| TH-10 | Minimum board area per watt (SNVA419 Rule 1, board-level) | ≥15.3 cm²/W, two-sided solid fills, still air | Board area vs Σ P; per part use TH-04 and the estimator | S2 |
+| TH-10 | Minimum board area per watt (SNVA419 Rule 1, board-level) | ≥15.3 cm²/W, two-sided solid fills, still air; for sources of about 1 W only: on 1 oz the rise saturates near 27 K/W, so 3 W cannot meet 40 K at any area ([model](../physics/thermal-physics.md)) [C] | Board area vs Σ P; per part use TH-04 and the estimator | S2 |
 | TH-11 | EP vias 1 mm pitch, as many as fit, every plane, direct-connect | 0.30–0.33 mm | Pitch/count; zone connection solid | S2 |
 | TH-12 | Copper weight by dissipation (DC-DC converters) | 1 / 2 / 4 oz at 3 / 6 W | Stack-up vs total P | S3 |
 | TH-13 | No breaks perpendicular to heat flow near hot parts | 5.5 vs 1.5 °C | Slot/track angle vs radial within r | S3 |

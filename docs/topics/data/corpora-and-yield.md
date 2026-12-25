@@ -7,7 +7,7 @@ Keys: PCBench census, circuit-skills, ref_drv, bare_drv, kicad-happy catalog, op
 
 - Raw supply: tens of thousands of boards (open-schematics, kicad-happy, PCBench, OSHWA, below); usable supply 1–2 orders of magnitude smaller [P].
 - Only **33%** of licensed, fully routed human boards pass their *own* DRC [P, measured] (circuit-skills, below).
-- Expect **low thousands** of licence-clean, fully routed boards; **a few hundred** also DRC-clean or 4+ layers [I]. Measured result of our own pass: [wide-board-corpus](wide-board-corpus.md).
+- Expect **low thousands** of licence-clean, fully routed boards; **a few hundred** also DRC-clean or 4+ layers [I]. Our own pass found more: 11,360 fully routed and 2,449 DRC-clean of 14,318 licence-clean boards ([board-corpus](../../research/data/board-corpus.md#results)) [M].
 - Use open-schematics and kicad-happy as discovery indexes; re-fetch at pinned SHAs with own licence detection and DRC qualification [I].
 - Hobby bias: keyboards and ESP32 boards dominate; median board ≈ 60 parts [P, measured].
 

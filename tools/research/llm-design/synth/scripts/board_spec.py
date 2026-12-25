@@ -11,7 +11,9 @@ size search (size_search.py) relies on. Absolute entries still work unchanged.
            or [[x, y], ...] / [{"corner": "nw", "inset": 3.5}, ...]
   "fixed": {"J1": {"edge": "west", "along": 0.3, "inset": 5.2, "rot": 90}}
            edge north|south|east|west; along: fraction of that edge (0 = its first corner: north/south from x = 0,
-           east/west from y = 0) or "along_mm"; inset: mm from the edge to the footprint origin; or absolute x/y.
+           east/west from y = 0), "along_mm" (mm from the first corner) or "along_end_mm" (mm from the second);
+           inset: mm from the edge to the footprint origin; or absolute x/y. An entry with both keeps the anchor.
+           haslamsynth.boardgeom writes the anchor of a d.place.fixed part that sits on an edge (edge_anchor)
            "face": "west" instead of "rot": the way the connector's mating face / wire entry points; sch_to_board.py
            computes rot from the footprint (face_from_gaps; "face_at_rot0" states it when the footprint does not
            show it) and refuses when it cannot tell (obd-solar FRICTION.md #23)
@@ -31,11 +33,14 @@ thicknesses, dielectric gaps and er per gap).
 from __future__ import annotations
 
 import copy
+import re
 
 CORNERS = {"nw": (0, 0), "ne": (1, 0), "sw": (0, 1), "se": (1, 1)}
 
 
-def _place(edge, along, inset, W, H, along_mm=None):
+def _place(edge, along, inset, W, H, along_mm=None, along_end_mm=None):
+    if along_end_mm is not None:
+        along_mm = (W if edge in ("north", "south") else H) - along_end_mm
     if edge in ("north", "south"):
         x = along_mm if along_mm is not None else along * W
         y = inset if edge == "north" else H - inset
@@ -81,7 +86,8 @@ def resolve(spec, outline=None):
     s["holes"] = out
     for ref, f in s.get("fixed", {}).items():
         if "edge" in f:
-            f["x"], f["y"] = _place(f["edge"], f.get("along", 0.5), f.get("inset", 0.0), W, H, f.get("along_mm"))
+            f["x"], f["y"] = _place(f["edge"], f.get("along", 0.5), f.get("inset", 0.0), W, H, f.get("along_mm"),
+                                      f.get("along_end_mm"))
     sa = s.get("seed_area")
     if isinstance(sa, dict):
         m = sa.get("margin", 2)
@@ -119,6 +125,55 @@ def facing(face_at_rot0, rot):
     """The direction a footprint facing face_at_rot0 at rot 0 faces at `rot` (multiples of 90), else None."""
     a = (DIRS[face_at_rot0] + rot) % 360
     return next((d for d, v in DIRS.items() if abs(a - v) < 1e-6), None)
+
+
+EDGE_TOL_MM = 1.0         # haslam's on_edge tolerance (haslam.place.edge_check.EDGE_TOL): courtyard to board edge
+EDGE_TEXT = re.compile(r"\s*(pcb|board)\s+edges?\s*", re.I)
+
+
+def edge_mark(texts, lines, pads):
+    """The board edge a footprint's own drawing shows, (side at rot 0, coordinate mm), or None. KiCad's libraries draw
+    it for parts made to sit there: one straight line on Dwgs.User beside a "PCB Edge" text. texts: the footprint's
+    texts; lines: its Dwgs.User segments [(x0, y0, x1, y1)]; pads: [(x, y)]. None unless exactly one line fits."""
+    if not pads or not any(EDGE_TEXT.fullmatch(t or "") for t in texts):
+        return None
+    hv = [ln for ln in lines if abs(ln[0] - ln[2]) < 1e-6 or abs(ln[1] - ln[3]) < 1e-6]
+    if len(hv) != 1:
+        return None
+    x0, y0, x1, y1 = hv[0]
+    k = 1 if abs(y0 - y1) < 1e-6 else 0                   # a horizontal line is a north or south edge
+    at, mid = (y0 if k else x0), sum(p[k] for p in pads) / len(pads)
+    return ((("west", "east"), ("north", "south"))[k][at > mid], at) if abs(at - mid) > 1e-6 else None
+
+
+def edge_gaps(box, W, H):
+    """{side: mm from a box (x0, y0, x1, y1) to that side of the outline}; negative past the edge."""
+    return {"west": box[0], "north": box[1], "east": W - box[2], "south": H - box[3]}
+
+
+def edge_anchor(x, y, box, W, H, faces=None, connector=False):
+    """The edge a part fixed at (x, y) sits on, as board.json keys (edge, inset, along...), or {}: its courtyard `box`
+    is within EDGE_TOL_MM of that edge or past it, and the part belongs there: it faces that edge (`faces`: from the
+    footprint), it hangs over the edge, or it is a connector. A part in a corner keeps
+    its distance from both edges; any other keeps its share of the edge's length."""
+    gaps = edge_gaps(box, W, H)
+    at = sorted((s for s, g in gaps.items() if g <= EDGE_TOL_MM), key=gaps.get)
+    if faces in at:
+        at.sort(key=lambda s: s != faces)
+    elif not connector:
+        at = at if at and gaps[at[0]] < 0 else []
+    if not at:
+        return {}
+    e = at[0]
+    out = {"edge": e, "inset": round({"west": x, "north": y, "east": W - x, "south": H - y}[e], 4)}
+    v, L, ends = (x, W, ("west", "east")) if e in ("north", "south") else (y, H, ("north", "south"))
+    if ends[0] in at:
+        out["along_mm"] = v
+    elif ends[1] in at:
+        out["along_end_mm"] = round(L - v, 4)
+    else:
+        out["along"] = v / L
+    return out
 
 
 # ------------------------------------------------------------------------------------------- layers and stackup

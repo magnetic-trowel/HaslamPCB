@@ -1,6 +1,6 @@
 # Physics domain models: power copper, SI/EMI/RF, thermal/HV/manufacturing, design reasoning, physics in the optimizer, cross-domain transplants
 
-**Status:** partial (computed on synthetic cases, compared with closed forms and published anchors; little of it used in layout, see [Verdict](#verdict); nothing measured by us).
+**Status:** partial (computed on synthetic cases, compared with closed forms and published anchors; little of it used in layout, see [Verdict](#verdict); nothing measured by us). Scripts re-run 2026-12-25: the numbers hold; the order of the EMI chain is corrected. The ngspice `.noise` cross-check was not re-run (ngspice missing).
 **First published:** 2026-10-22, commits [ba45def](https://github.com/magnetic-trowel/HaslamPCB/commit/ba45defde956f7d73cf07929345b86e4793cd1aa) (scripts), [0538ab2](https://github.com/magnetic-trowel/HaslamPCB/commit/0538ab23b72c16789ab0001095c32a089173047f) (power), [11fc505](https://github.com/magnetic-trowel/HaslamPCB/commit/11fc50536849f0419f46e2ef473be249798e0625) (SI/EMI/RF), [5d072c3](https://github.com/magnetic-trowel/HaslamPCB/commit/5d072c3150fdf0a3086ad7103f536ed02dcfa246) (thermal/HV/mfg docs), [a2750c8](https://github.com/magnetic-trowel/HaslamPCB/commit/a2750c88a35e0cbd735f05098ef0a149951741a0) (design reasoning), [1bf5802](https://github.com/magnetic-trowel/HaslamPCB/commit/1bf5802f66a35f9e3bf528a1c34071973b8d5799) (optimization) on branch `claude/vigilant-mayer-i91rrr`.
 
 Scope: six workstreams that built small solvers for the physics behind layout rules and replaced rules by budgets; mechanisms, conclusions and verdict here; numbers and detail in the topic doc linked per section. Main overturns (loop L scales with length × h/w, not area; keep the plane under inductors; via spread beats via count) hold within the models. **All results model against model; the only external anchors are published vendor/literature numbers, not our measurements.**
@@ -44,18 +44,35 @@ All [C], synthetic geometry. Headline numbers live in the topic docs; each row n
 | Domain | Result | Numbers |
 |---|---|---|
 | Power | squares predict R and plane-pair L; corners add little steady-state R; via-cluster spread, not count, sets spreading L; lateral loop L over a close plane barely depends on gap; decap orientation matters; PEEC agrees with closed forms and Archambeault's 1-inch anchor, not his 10-inch one | [power-copper §3–§4](../../topics/physics/power-copper.md#3-trace-vs-pour-vs-plane), [pdn-and-commutation §1–§3](../../topics/physics/pdn-and-commutation.md#1-commutation-loop-geometry) |
-| SI/EMI | microstrip loop L′ and slot ΔL reproduced by meshed-plane PEEC; a trace near the board edge multiplies plane voltage; stitching grids beat random patterns; EMI chain ranks slot > split > stitching cap for one case | [fields-si-emi §2, §5](../../topics/physics/fields-si-emi.md#2-discontinuities-as-extra-return-impedance), [fields-emi-budget §2](../../topics/physics/fields-emi-budget.md#2-worked-cases-fe_emi_budgetpy-c) |
-| Thermal/HV/mfg | FV matches the K0 fin solution; cuts across heat flow cost 20–30× cuts along it; kernel + image rings ≈ FV; corner field follows the wedge law; tombstoning torque ratio scales as 1/L²; dielectric thickness dominates impedance variance | [thermal-physics](../../topics/physics/thermal-physics.md#the-board-as-a-fin), [hv-and-manufacturing-physics](../../topics/physics/hv-and-manufacturing-physics.md#field-enhancement-at-copper-corners-and-edges) |
+| SI/EMI | microstrip loop L′ and slot ΔL reproduced by meshed-plane PEEC; a trace near the board edge multiplies plane voltage; stitching grids beat random patterns; EMI chain for one case (`fe_emi_budget`): against a solid plane a split costs 38 dB, a slot 24 dB; a stitching cap buys back about 10 dB, a 3 ns edge 2.9 dB | [fields-si-emi §2, §5](../../topics/physics/fields-si-emi.md#2-discontinuities-as-extra-return-impedance), [fields-emi-budget §2](../../topics/physics/fields-emi-budget.md#2-worked-cases-fe_emi_budgetpy-c) |
+| Thermal/HV/mfg | FV matches the K0 fin solution; cuts across heat flow cost 20–30× cuts along it (0.87 against 0.04 K at 1 W; TI measured only 3.7×, 5.5 against 1.5 °C, on its own board, [pcb-cooling](pcb-cooling.md)); kernel + image rings ≈ FV; corner field follows the wedge law; tombstoning torque ratio scales as 1/L²; dielectric thickness dominates impedance variance | [thermal-physics](../../topics/physics/thermal-physics.md#the-board-as-a-fin), [hv-and-manufacturing-physics](../../topics/physics/hv-and-manufacturing-physics.md#field-enhancement-at-copper-corners-and-edges) |
 | Reasoning | noise adjoint matches direct AC and ngspice `.noise`; 12 V buck hot-loop budget 1.05 nH exact vs 1.36 nH closed form; the 48 V bridge budget must come from EMI, not overshoot | [schematic-to-physics](../../topics/physics/schematic-to-physics.md) |
 | Optimizer | topology-optimised pour −14.5% loss vs a human trunk-and-branch at equal area; adjoint gradients match finite differences; 9 ms–0.18 s per solve | [copper-shape-synthesis](../../topics/physics/copper-shape-synthesis.md#proof-of-concept) |
 | Cross-domain | Kelvin sizing roughly halves loss vs equal width; IPC-2221 equal-ΔT sizing raises the worst drop; end via columns carry most of a via field's current | [cross-domain-lessons L2, L3](../../topics/physics/cross-domain-lessons.md#l2-murray-kelvin-branched-transport--widths-and-topology-of-power-trees) |
 
 Red-team corrections ([redteam-corrections](redteam-corrections.md)):
 - `pw_cells ring` Q values, `same_edge_db` (an input; board-vs-cable model 6–30 dB), `fe_field2d` resolution, grid-dependent floors: see the red-team page.
-- EMI chain: "slot > cap > edge" holds for one case only; the 3 dB edge-rate figure omits the ring term (12–21 dB). Slot law is ℓ/ln(4ℓ/g), not linear.
+- EMI chain: the order split > slot > cap > edge holds for one case only; the 3 dB edge-rate figure omits the ring term (12–21 dB). Slot law is ℓ/ln(4ℓ/g), not linear.
 - The −14.5% pour gain is "the size of fab and part tolerance", a rule-level effect, not a breakthrough.
 - Thermal kernel vs FV is "method against the same fin model, not independent"; λ = 37.7 mm reproduces independently.
 - Stitching pitch follows isolation distance plus f_p > f_max, not λ/20 (derivation audit D8).
+
+## Deductions for haslam
+
+State at `ff8ae7808`.
+
+| Deduction | State |
+|---|---|
+| Loop L from length × L′(w, h), not from area | built: placer and stages use it (`physics/kernels.py`); within 5 % median of PEEC ([haslam-physics-terms](../placement/haslam-physics-terms.md)) |
+| Hot-loop budget from edge and voltage margin | built (`physics/priors.py hot_loop_budget()`); on vendor boards 29 % of commutation loops exceed 2× the budget, so the budget is a prior, not a limit ([anchors-2611](anchors-2611.md)) |
+| Synthesized pours (SIMP) | not built; the gain is −14.5 % in the model, about fab tolerance. Growing tracks by watts per mm² was built instead (#257) |
+| Width ∝ current at fixed copper area | built in that form: copper is added in order of watts saved per mm² (`route/power_copper.py`) |
+| Rail loss decides placement too | built (#324): rail loss −16.9 % [−25.7, −9.5]; effect on clean boards undecided ([physics-coverage](../physics-coverage-2612.md#changed-since-to-ff8ae7808)) |
+| Via rows across the flow at entry and exit | built: via rows priced with their holes (#270) |
+| Space hot parts by λ, kernel with image rings | built (`physics/structures.py`), weak: random shuffles beat the human on this term, and kernel and finite-volume model disagree on 26–30 % of decisions ([haslam-physics-terms](../placement/haslam-physics-terms.md)) |
+| Return-path cost per slot, split, via | report and gate (`physics/return_path.py`); not a routing price |
+| Tombstone torque balance | built, off: finish part `balance`, no corpus run ([tombstone-land-balance](../routing/tombstone-land-balance.md)) |
+| Order nets by least slack; adjoint susceptibility from the schematic; invisibility index | not built ([physics-coverage](../physics-coverage-2612.md)) |
 
 ## Verdict
 

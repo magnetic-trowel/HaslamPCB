@@ -18,7 +18,7 @@ Status (2026-12-25): a dated audit of `b668bdf`. The tables below are left as fo
 | Hot-loop stage | unchanged (`hotloop_*` 0); synthesized power stages exist as an option (`stages.stage_modules`) | #228 |
 | Converter classes; missing prior currents | the brief resolves each circuit value once and stages keep no fallback constants; part records with full datasheet data | #226 `cc0e663da`, #327 `ff3edf1fe` |
 | Exact repair | rigid physics macros in the repair were built (`place_repair_rigid`) and stay off: the replay found no mechanism on three boards | `7fb526055`, `528255280` |
-| board (`sch_to_board.py`) | the layer count comes from `board.json` (default 2); it is still not chosen from physics | `synth/scripts/sch_to_board.py` |
+| board (`sch_to_board.py`) | the layer count comes from `d.board(layers=)` through `board.json` (default 2); it is still not chosen from physics | `synth/scripts/sch_to_board.py` |
 
 Evidence for the feed-loss default (#324), `rail-place-1`, 104 boards × 2 seeds: rail loss −16.9 % [−25.7, −9.5] summed over the 78 boards connected in both arms (one board holds 161 of the 309 mW; −17 % without it). Its gain in clean boards is **undecided**: +6.8 points on seed 0, 0.0 on seed 1 (9 runs gained, 2 lost, sign test p 0.065), and +0.000 [−0.029, +0.032] over three further seeds on 103 boards (`starts-rail-1`, 2026-12-24 audit).
 
@@ -104,7 +104,7 @@ Measured consequences: 88 % of the opens Freerouting does not see are pours cut 
 | Phase choice (`restart.py`) | staged board or module-stage board | **none**: `p2.rank <= p1.rank` | — |
 | Attempt winner (`restart.py`, `rank.py`) | kept attempt | benchmark: **none**; `layout.sh`: tie-break by `excite.rankscore` | 80 boards: worst rail −10.3 mΩ for +12 % CPU, tie-break only |
 | Field-priced routing (`em/pnr.py`, `em/route.py`) | A* with coupling and loss prices | yes | called by nothing: CLI only |
-| `--physics-fidelity` | PEEC for quotes | default `fast` | suite A/B never run |
+| `--physics-fidelity` | PEEC for quotes | default `fast` | A/B on 33 boards: no decision changed ([unbuilt](unbuilt-2612.md#built-but-off)) |
 | Hazards (`hazards.py`, `board_hazards.py`) | nothing by default | report only; `--fail-on block\|warn` (2026-12-04) turns them into exit 4 | change no ranking or acceptance |
 | Budget | time per stage | — | on the clock the module stage silently skips lower-priority modules, then rails, then tighten |
 | Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC; since 2026-12-04 `haslamres exp report` adds a report-only physics guard (valued Σu, paired, flagged when physics is worse while cp1/cpk/completion is better) | the guard is read, not enforced; the stored control runs without operating facts |

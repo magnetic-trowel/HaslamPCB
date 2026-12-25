@@ -6,7 +6,7 @@ Keys: joint place-and-route, pnr, pnr line, ab33, dev6, phys10, v5 era, v7 era, 
 ## Results
 
 - Placement and routing are not separable: the same continuation with parts frozen after the start used ~2× the copper on 24/24 boards → [jc.md](jc.md#jc).
-- Physics terms in the placement objective cost nothing in routability → [physics-objective.md](physics-objective.md).
+- Physics terms in the pnr placement objective showed no cost in legality, clean rate or completion (equal within noise; 33 boards, mostly one seed) → [physics-objective.md](physics-objective.md).
 - What worked keeps several alternatives alive and judges them by real routing (beam search, annealing, restarts, continuation); continuous forces, exact solvers and an LLM proposer did not beat simple controls [I].
 
 - On the 213 merit boards the haslam line beats the pnr line: clean on attempt 0 joint loop 0.305, staged 0.291, best pnr arm 0.230 → [merit-213.md](merit-213.md).
@@ -31,16 +31,16 @@ Keys: joint place-and-route, pnr, pnr line, ab33, dev6, phys10, v5 era, v7 era, 
 | [pour-models.md](pour-models.md) | minimal-partition pours, pour-damage maps (T4) (`collapse_pour`, `xf_pour`) | did not work; pour-damage maps worked on physics on ab33, no gain on the merit boards |
 | [untested-ideas.md](untested-ideas.md) | T3, T5–T12, untested catalog ideas | untested |
 | [haslam-staged.md](haslam-staged.md) | haslam place, then Freerouting bridge + last mile (`haslam/src/haslam/joint/cli.py` `--max-iters 0 --no-modules`) | worked; the benchmark's control; leaves more opens than the bridge on the human placement |
-| [haslam-joint-loop.md](haslam-joint-loop.md) | haslam joint loop (`haslam/src/haslam/joint/`, `tools/research/joint/`) | worked; undecided against staged on clean boards, more opens |
+| [haslam-joint-loop.md](haslam-joint-loop.md) | haslam joint loop (`haslam/src/haslam/joint/`, `tools/research/joint/`) | undecided against staged on clean boards, more opens |
 | [window-outcomes-2611.md](window-outcomes-2611.md) | how the joint loop's windows end; J3 skip windows on DRC types no move can change | J3 did not work: futile windows gone, freed time unused |
 | [window-budget-2611.md](window-budget-2611.md) | joint-loop windows at 1–4 budgets; fixes J2, J4, J5, J14; compute-matched vs restarts | windows pay only with extra compute; J2/J4/J5 did not work; J14 (`first_last_mile`) worked; restarts beat windows at equal CPU |
-| [restart-screen-2611.md](restart-screen-2611.md) | `restart.py --screen` on the joint method (j1-screen) | did not work: inside replicate noise |
-| [restart-last-slot-2611.md](restart-last-slot-2611.md) | restarts' last slot: fresh attempt vs resumed bridge pass vs windows polish on the kept board (pk3-ab) | resumed pass worked (-6.3 % opens); windows add nothing on top; the default recipe already resumes via `--open-alt` |
+| [restart-screen-2611.md](restart-screen-2611.md) | `restart.py --screen` on the joint method (j1-screen) | undecided: opens −1.6 %, confidence sequence [−0.062, +0.087]; not extended |
+| [restart-last-slot-2611.md](restart-last-slot-2611.md) | restarts' last slot: fresh attempt vs resumed bridge pass vs windows polish on the kept board (pk3-ab) | resumed pass worked (opens ×0.937 [0.908, 0.968]); windows add nothing on top; the default recipe already resumes via `--open-alt` |
 | [dead-ends-2611.md § 2](../dead-ends-2611.md#2-part-slides-inside-the-last-mile) | Part slides inside the last mile, compiled from the blocked diagnosis | 6.0 % of binding gaps name a movable small part (kill line 20 %); a legal slide clears 1-2 %: did not work (stored-data analysis) |
 | [dead-ends-2611.md § 6](../dead-ends-2611.md#6-llm-diagnosis-from-report-test-on-past-abs) | LLM diagnosis-from-report test on past knob A/Bs | "helped" labels fire at 9.4 %, seed noise at 9.2 %: did not work (stored-data analysis) |
 | [dead-ends-2611.md § 13](../dead-ends-2611.md#13-joint-loop-windows-as-built) | Joint-loop windows as built; campaigns `loop-win3`, `j10-joint-window2` retired by user decision | 3.1 % of windows kept; window stage unreached at sprint budgets: did not work |
 | [window-choice-2611](window-choice-2611.md) | Windows chosen from the blocked diagnosis, tabu, exact legality (`loop-win`, `loop-win3`) | Wall vs restarts undecided (d −0.059, p 0.17); delivered opens −20 % vs restarts; tabu worse; evidence no gain; `legal_exact` illegal windows −71 % |
-| [window-ends-2611](window-ends-2611.md) | Window fixes, diagnosis, ends-only rip-up, soft window copper; the windows line concluded | Keep rate stays 5-8 %; window-ends5 opens −1.6 % (p 0.31): did not work |
+| [window-ends-2611](window-ends-2611.md) | Window fixes, diagnosis, ends-only rip-up, soft window copper; the windows line concluded | Keep rate stays 5-8 %; did not work on keep rate; window-ends5 opens −1.6 % (p 0.31), undecided |
 | [dead-ends-2611b § 1](../dead-ends-2611b.md#1-exact-legality-for-windows-and-a-resumed-bridge-instead-of-windows-legal_exact-openalt) | `legal_exact` in the default's windows half; a resumed bridge pass instead of windows (`openalt-ab`, `openalt-ladder`) | Dwx 0.997 [0.980, 1.016] (null); Dbridge 1.163 [1.100, 1.238] (decided loss): windows half kept |
 
 Work beside these lines (state 2026-12-25; facts on the linked pages):

@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD441DPLR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD441DPLR: one-line 1 pF ESD protector in 0201; stand-off 5.5 V, clamps at 7.6 V typical at 16 A (100 ns transmission line pulse), 1 pF.",
+ "family": "TI ESD441, snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd441.pdf",
+   "revision": "SLVSH26C, April 2023, revised August 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "192bf5cb274dc6b56acc39575bcba24c49b1dec0b85b4802d3d41476931183bc"
+  }
+ ],
+ "package": {
+  "name": "X2SON-2 (DPL)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "loc": "package table; no land pattern taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "leakage below 100 nA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 8.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.05,
+   "cond": "5.5 V, either polarity",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.1,
+   "cond": "I/O to GND, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.16,
+   "cond": "GND to I/O, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 7.6,
+   "cond": "6 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 45.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 519.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 6.3,
+   "cond": "1 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 6.5,
+   "cond": "5 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 7.6,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     6.323
+    ],
+    [
+     1,
+     6.297
+    ],
+    [
+     2,
+     6.355
+    ],
+    [
+     3,
+     6.377
+    ],
+    [
+     4,
+     6.425
+    ],
+    [
+     5,
+     6.474
+    ],
+    [
+     6,
+     6.534
+    ],
+    [
+     8,
+     6.683
+    ],
+    [
+     10,
+     6.869
+    ],
+    [
+     12,
+     7.067
+    ],
+    [
+     14,
+     7.263
+    ],
+    [
+     16,
+     7.484
+    ],
+    [
+     18,
+     7.731
+    ],
+    [
+     20,
+     7.975
+    ],
+    [
+     24,
+     8.449
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.059
+    ],
+    [
+     1,
+     1.19
+    ],
+    [
+     2,
+     1.405
+    ],
+    [
+     3,
+     1.583
+    ],
+    [
+     4,
+     1.761
+    ],
+    [
+     5,
+     1.913
+    ],
+    [
+     6,
+     2.069
+    ],
+    [
+     8,
+     2.371
+    ],
+    [
+     10,
+     2.692
+    ],
+    [
+     12,
+     3.004
+    ],
+    [
+     14,
+     3.28
+    ],
+    [
+     16,
+     3.569
+    ],
+    [
+     18,
+     3.879
+    ],
+    [
+     20,
+     4.193
+    ],
+    [
+     24,
+     4.809
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.9498
+    ],
+    [
+     2.0,
+     0.935
+    ],
+    [
+     4.0,
+     0.918
+    ],
+    [
+     5.485,
+     0.9012
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-55 to 150 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Package table; no land pattern taken over."
+  }
+ ],
+ "notes": []
+}

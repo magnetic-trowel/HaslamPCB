@@ -1,15 +1,15 @@
 # Place terms: what a placement spends, estimated fast
 
-Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world terms), their closed forms, validation, human-board results and speed. distribution and rail-loss feed terms. Not here: exact physics instead - [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
+Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world, rail distribution and feed terms), their closed forms, validation, human-board results and speed. Not here: exact physics instead - [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
 Keys: place terms, Terms(board, brief), total, delta, breakdown, spend, allocation, u = v/a, φ(u) barrier, β = 4, u_sat = 10, loop inductance images, Grover, GMD, Hammerstad–Jensen strip self term, detour 1 + c√ℓ, decap clusters, n_IC·Z_t, L_c, coupling quadrupole, crystal pulling, thermal fin K0, heat balance theorem, cable CM, ESD surge path 5.3 nH, human-board perturbation, pt_validate_kernels.py, pt_routed_calib.py, pt_human_perturb.py
 
 Code: [`haslam.physics.place_terms`](../../../haslam/src/haslam/physics/place_terms.py) (`Terms(board, brief)`: `total`, `delta`, `breakdown`, `parts`, `structures_of`); kernels [`_kernels.py`](../../../haslam/src/haslam/physics/_kernels.py); priors [`priors.py`](../../../haslam/src/haslam/physics/priors.py). The brief is [comprehension](comprehension.md). Tags: [C] computed by the scripts under Sources; [S] secondary.
 
+Checked 2026-12-25 at `900723e1b`: §1, §2 formulas, §3 budgets, §5–§7 constants recomputed and match the code; the validation statistics (tables of §2, §4, §8) stand as measured before the GMD floor of 2026-12-18 (commits `65e6724a8`, `1d37a71d1`).
+
 ## 1. One currency
 
 Each structure s returns a spend v_s in physical units, with allocation a_s and u_s = v_s/a_s:
-
-Checked 2026-12-25 at `900723e1b`: §1, §2 formulas, §3 budgets, §5–§7 constants recomputed and match the code; the validation statistics (tables of §2, §4, §8) stand as measured before the GMD floor of 2026-12-18 (commits `65e6724a8`, `1d37a71d1`).
 
 J = Σ_s c_s φ(u_s),  φ(u) = u (u ≤ 1);  u + β(u−1)² (1 < u ≤ u_sat);  φ(u_sat) + φ′(u_sat)·u_sat·ln(u/u_sat) (beyond),
 
@@ -44,7 +44,7 @@ The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × 
 
 **Guards** keep every human-board loop positive [C]: same-layer conductors stay ≥ (w1 + w2)/2 + clearance apart, and L is at least the parts' internal loops over an ideal return.
 
-**Validation [C]** against PEEC (pw_peec) on A*-routed loops (a cap 1.5–7 mm from an IC pin pair; h 0.1–1.5 mm, w 0.25–2 mm): the closed forms are within 5.0% (hot, n 180) and 5.3% (decap, n 144) median, max 9.4%. Straight hops read 8–11% low but order cap poses as PEEC does in 93–94% of pairs. Oblique pair rules are within 0.5% of quadrature. The regime is quasi-static (loops ≪ λ/10); planes act as PEC above about 1 MHz.
+**Validation [C]** against PEEC (pw_peec) on A*-routed loops (a cap 1.5–7 mm from an IC pin pair; h 0.1–1.5 mm, w 0.25–2 mm): the closed forms are within 5.0% (hot, n 180) and 5.3% (decap, n 144) median, max 9.4%. Straight hops read 8–11% low but order cap poses as PEEC does in 93–94% of pairs. Oblique pair rules are within 0.5% of quadrature. The regime is quasi-static (loops ≪ λ/10); planes act as PEC above about 1 MHz. Against real 35 µm copper the strips read 3–16% high, and wide strips in tight loops with no near plane up to 1.5×: [errors by regime](verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid) (also for K0, spreading, Z_cm and the feed loss below).
 
 ### 2a. Routed copper
 
@@ -100,13 +100,13 @@ C′(w, h, εr) times the XIN and XOUT nets' half-perimeters, stretched by 1 + 0
 
 **Theorem 3 (heat balance).** The board-average rise is ΣP/(h_tot·A) for every placement. Placement moves only the excess T − T̄, so budgets apply to it: a hot spot ≤ 20 K above the mean, and victims' rise from neighbours. olimex-dcdc (5.4 W) peaks 157 K above ambient, 149 K of it the mean (excess 18 K, u 0.9).
 
-**Loss split (E5).** A converter's loss goes 0.5 V·I_out·(1 − D) to the rectifier, 15% to the inductor and the rest to the switches; power-path heat, (I/n)²R_on per element, comes from the brief. Against tm_board_thermal_fv (two-layer board, five sources) the fin is within 7.2% median (p90 13.4%) [C].
+**Loss split (E5).** A converter's loss goes 0.5 V·I_out·(1 − D) to the rectifier, 15% to the inductor and the rest to the switches; power-path heat, (I/n)²R_on per element, comes from the brief. Against tm_board_thermal_fv (two-layer board, five sources) the fin is within 7.2% median (p90 13.4%) [C]; closer than 10 mm on unstitched layers it reads up to 26% low.
 
 ## 7. World node (f)
 
 - *Cable CM.* ωMI/Z_cm + ωC_mV at 100 MHz (Z_cm 150 Ω), against 3.7 µA, the evaluator's line as a peak amplitude (`criteria.cable_i_lim` × √2: CISPR 32 B from 1 m of cable, capped at resonance; a receiver reads a harmonic of peak amplitude a as a/√2); Ott's 5 µA, the budget until 2026-11, is 6 dB over it ([fields-emi-budget](fields-emi-budget.md#4-consistency-checks)). Windowed by the copper gap between aggressor and connector: 1 to 15 mm, 0 beyond 30 mm, a cubic step between (past 15 mm, < 10⁻³ of the budget). Human boards sit 3–4 orders below.
 - *ESD surge path.* L′·ℓ·(1 + 0.11√ℓ) (connector → protector) + L_via; distance past the protected pin counts twice, a lateral offset is free. An adjacent trace picks up k·L·dI/dt (k ≈ 0.2); ≤ 40 V at 37.5 A/ns (IEC 61000-4-2 level 4) gives 5.3 nH.
-- *Antenna feed.* 0.015 dB/mm × the feed terminals' minimum spanning tree.
+- *Antenna feed.* 0.015 dB/mm (right for a 0.1 mm dielectric at 2.44 GHz, 1.3–1.9× high on thicker) × the feed terminals' minimum spanning tree.
 
 ### 7a. Rail feeds (g)
 
@@ -123,7 +123,7 @@ Caches are invalidated per sub-term. Every coupling sub-term a move touches goes
 
 ## 10. Priors that matter, and open questions
 
-Within a term rankings ignore the budget (u is linear below it); budgets balance the terms. The priors that matter most: the hot-loop class priors (L_max ∝ t_sw²/C_oss), the ESD pickup (k, 40 V), the victim budgets and the converter loss split. Known limits (audit, 2026-12-24, open): the (c) victim terms compare the raw peak with the budget, without the evaluator's receiver response ([victim-pickup](victim-pickup.md)), so one feedback pin can carry nearly the whole objective (99.5% of the coupling term on obd-solar, u 43.5); the (a) budget depends on edge time and C_oss but not on load current, and steps with the rating ladder (allowed overshoot 6–42% of V_in); the ESD term prices connector → protector inductance only, while the clamp voltage also carries the protector's own leg to ground. Open: snubber, bootstrap and charge-pump loops are unpriced; multi-drop victims follow netlist order; antenna overruns come from misidentified feeds.
+Within a term rankings ignore the budget (u is linear below it); budgets balance the terms. The priors that matter most: the hot-loop class priors (L_max ∝ t_sw²/C_oss), the ESD pickup (k, 40 V), the victim budgets and the converter loss split. Known limits (audit, 2026-12-24, open): the (c) victim terms compare the raw peak with the budget, without the evaluator's receiver response ([victim-pickup](victim-pickup.md)), so one feedback pin can carry nearly the whole objective (99.5% of the coupling term on obd-solar, u 43.5); the (a) budget depends on edge time and C_oss but not on load current (0.7–1.4× a half-bridge transient's limit to 2 A, up to 2.3× too loose at 5–10 A [C]), and steps with the rating ladder (allowed overshoot 6–42% of V_in); the ESD term prices connector → protector inductance only, while the clamp voltage also carries the protector's own leg to ground. Open: snubber, bootstrap and charge-pump loops are unpriced; multi-drop victims follow netlist order; antenna overruns come from misidentified feeds.
 
 ## Sources
 

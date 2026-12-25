@@ -35,7 +35,7 @@ haslamsynth fp 'TerminalBlock_Phoenix:.*5.08'         # search footprints; `hasl
 haslamsynth parts search 'buck-boost' --min-pitch 0.65 # JLC parts; also `datasheet`, `fp-fetch` (see Parts)
 haslamsynth jlc --search TPS63900 'buck boost' --match 'nA' --min-stock 100 [--basic]   # JLC/LCSC candidates
 haslamsynth jlc ../designs/<slug>/design.py           # LCSC numbers for generic passives, stock + basic/extended
-                                                      # for every carded LCSC code -> designs/<slug>/jlc.json (dated)
+                                                      # for every carded LCSC code -> designs/<slug>/jlc.json (dated); exit 1 when JLC gave no answer
 haslamsynth ds TPS3700 --section 'Absolute Maximum'   # datasheet: vendor URL or LCSC's copy, cached, a section
 haslamsynth ds U3 --design ../designs/<slug>/design.py --grep 'IDD'   # by reference: the card's datasheet first
 haslamsynth check-board ../designs/<slug>/design.py BOARD.kicad_pcb  # calcs with board= on the routed board
@@ -61,15 +61,17 @@ native KiCad, `HASLAM_KICAD_PYTHON` (KiCad's own Python; the PATH `python3` may 
 `haslam.board.dru_check` (setup.sh `--all` puts `haslam/src` on this venv's path with a `.pth` file; else put it on
 `PYTHONPATH`); without it, the build runs haslamsynth's own lint only and says so.
 
-Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`, default `jlc-2layer-1oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
+Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`; by default JLCPCB's for the board's `layers` and `copper_oz`: `jlc-2layer-1oz`, `jlc-4layer-1oz` (4 or more layers), `jlc-2layer-2oz`, `jlc-4layer-2oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
 
 `build` exits non-zero while any unwaived error remains. Iterate until it is clean, then read
-`report.md`: warnings are things a reviewer will ask about.
+`report.md`: warnings are things a reviewer will ask about. Warnings that the circuit may be wrong and that nobody
+waived (`circuit.*`, `part.*_vs_library`, `rating.library`, `lib.unused_pads`, `part.library_unavailable`) are printed
+without `-v` and counted as `UNACKNOWLEDGED` on the last line, in `report.md` and in `findings.json` (`status.unacknowledged`).
 
 ## What `haslamsynth build` checks, in order
 
 This is stage 3 of the board pipeline; the whole pipeline (board, pre-flight, size, layout, physics, review, fab),
-run by `scripts/pipeline.py`, is the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
+run by `scripts/pipeline.py`, is the stage table in [design-a-board](../../../../docs/agents/design-a-board.md#stages).
 
 1. **Brief → requirements.** `require`, `assume`, `question(blocking=...)`, `hazard(...)` records
    live in `design.py`. An unanswered blocking question marks the build "not ready for fabrication".
@@ -199,10 +201,12 @@ def build():
   of the two nets (ratings, spacing) uses it, after the `frac=`/`tracks=`/`abs_v=` bounds below; `net.v_rel` lists it
   and errors when it lies outside the nets' ranges.
 - Part cards carry JLC sourcing as `fields={"LCSC": "C92489"}` only: `haslamsynth jlc` looks every code up (stock,
-  basic/extended, date) and the build writes the `JLC` field and checks stock (`bom.stock`).
+  basic/extended, date), and the build writes the `JLC` field and checks stock (`bom.stock`) and that the code is the
+  part on the card (`bom.part_identity`).
 - Part cards may carry haslam facts for every part made from them, `haslam=dict(I_A=[lo, hi], I_sustained_A=typ,
   core_I_A=..., core_f_Hz=..., core: False, why=...)`; keys pass through as written (haslam's loader judges them).
-  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's 10 mA class-prior core
+  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's class-prior core: 10 mA for most ICs,
+  50 mA for an MCU or a module, more for an FPGA or a memory (`haslam.excite.sources.DYNAMIC`, `MODULE_I`)
   (`haslam_intent.supply_prior` names it; converter controllers with a `d.haslam.cell` are exempt). Only in a
   design that states haslam facts (a `d.haslam` declaration or a card's `haslam=`): one with placement relations
   only is not taken through haslam's physics.
@@ -258,6 +262,35 @@ haslamsynth fp-fetch C580689 --design ../designs/<slug> --name LTC3115_FE20 --ch
 that net. `i_max` drives current checks and net-class track widths. A part that carries less than its net's current
 declares `i_through=` (amps, or `{pin: amps}` per winding/pin).
 
+### Label what every pin and net is (haslam reads the board, not `design.py`)
+
+haslam never sees `design.py`. It rebuilds the circuit from the board file and the intent file beside it. What
+crosses over: each pad's pin name (`pinfunction`) and electrical type (`pintype`), net names, net classes, and
+`<slug>.haslam_intent.json`. A net's `kind=` and its domain do not cross. When a name or type is missing,
+haslam guesses from topology; corpus boards (48 % with no pin names at all, 32 % of nets auto-named) show where that
+guess fails (obd-solar FRICTION #45: a buck-boost whose output pin was `PVOUT` got no hot-loop cell). A board this
+pipeline makes states every function, so nothing is left to the guess.
+
+| what | rule | example |
+|---|---|---|
+| IC pin names | every pin carries its datasheet name; a library symbol with unnamed pins gets `pin_names=` | `PinDef("4", "PVOUT", "power_out")` |
+| supply inputs | type `power_in`: VIN, PVIN, VCC, VDD, VBAT and ground pins | `PinDef("17", "PVIN", "power_in")` |
+| regulator outputs | type `power_out` only on a pin that sources a rail other parts draw from | VOUT, PVOUT, VREG of a converter or LDO |
+| internal-regulator pins | type `passive`, not `power_out`: they feed only their own capacitor | VCAP, VCORE, DEC1-4, DCC |
+| switch, bootstrap, feedback | switch and bootstrap pins `passive`, feedback and sense pins `input`; keep the datasheet name | `SW1`, `BST1`, `FB` |
+| RF pins | `passive` (some library symbols type them `power_out`) | `RF_P` |
+| rail nets | named by function and voltage; declare `kind="power"` and `v_typ=` | `+3V3`, `VBUS_5V`, `VBAT`, `VIN_12V` |
+| ground nets | `GND`, and `PGND`/`AGND` for split returns; `kind="ground"` | `GND` |
+| converter nets | switch node `SW_<ref>` (both for a buck-boost: `SW1_<ref>`, `SW2_<ref>`), feedback `FB_<ref>`, bootstrap `BST_<ref>` | `SW_U301`, `FB_U301` |
+| every other net | a name, never a tool's auto name (`Net-(U3-Pad5)`); a local net in a block takes the block's prefix | `CHG_STAT` |
+| each regulator | its output rail's facts: `d.haslam.net(rail, V, source=<ref>, from_=<input rail>, kind="switching"/"linear", eta=, why=)` | `d.haslam.net("VBUS", 5.0, source="U301", from_="PV_IN", kind="switching", eta=(0.85, 0.93), why="DS p.1")` |
+| each switching converter | one `d.haslam.cell(controller, "buck"/"boost", vin=, vout=, I_A=(lo, typ, hi), why=)` per switch node; a 4-switch buck-boost is a buck cell and a boost cell | `d.haslam.cell("U301", "buck", vin="PV_IN", vout="VBUS", ...)` and the same with `"boost"` |
+
+How it is checked: S4 (`haslam brief`) and `scripts/preflight.py` `intent.facts` fail when a fact names a cell, net or
+part haslam does not find on the board, so a converter it cannot recognise is caught before placement instead of
+being placed without its hot loop; `intent.cells` reports the cells haslam found. Compare that count with the cells
+you declared.
+
 ### Placement relations (`d.place.*`; ordinal magnitudes, never coordinates)
 
 Read [layout intent from datasheets](../../../../docs/topics/workflow/layout-intent-from-datasheets.md) first: most datasheet layout advice (cap distances,
@@ -290,11 +323,12 @@ marked `source: auto`.
 `synth/scripts/sch_to_board.py` builds the unplaced board from; `d.place.fixed(ref, x, y, rotation=, side=,
 source=)` places the parts the mechanics fix. The build writes `out/board.json` (`haslamsynth.boardgeom`), and
 `sch_to_board.py OUT_DIR` reads it by default. KiCad's frame: mm, origin at the outline's top-left, y down.
-It is written when the design uses the layout geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or
-`d.place.fixed`, has a hand board.json, or with `d.board(..., board_json=True)`: designs written before gave
-`d.board` coordinates from the lower-left corner, y up, and descriptive keep-outs, which board.json would mirror
-(`board_json=False` stops it). A board with only an outline and holes gets none and a `board.no_board_json` info
-saying so (set `board_json=True` once its holes are in KiCad's frame). Holes other than 3.2 mm and keep-outs
+It is written when the board has an outline and nothing else at a position, when the design uses the layout
+geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or `d.place.fixed`, has a hand board.json, or with
+`d.board(..., board_json=True)`: designs written before gave `d.board` coordinates from the lower-left corner, y up,
+and descriptive keep-outs, which board.json would mirror (`board_json=False` stops it). A board with an outline and
+only holes or keep-outs gets none and a `board.no_board_json` info saying so (set `board_json=True` once they are in
+KiCad's frame). Holes other than 3.2 mm and keep-outs
 without a numeric `rect` and a layer list are left out with a `board.geometry` warning (sch_to_board drills M3
 only). **Declare the ground pour**: sch_to_board pours only the `zones` given, so a board without one gets GND as
 tracks; with a converter cell or a power switch node that is a `layout.no_ground_pour` error (dcdc-50v-buck reached
@@ -312,6 +346,15 @@ d.board(width_mm=50, height_mm=78, quantity=5,                 # quantity: board
         min_drill_mm=0.3)                                      # the fab's smallest hole (layout.fab_minimums)
 d.place.fixed("J1", 18.65, 3.5, rotation=90, source="host header on the north edge")
 ```
+
+The size search changes the outline, so the build writes the edge beside the coordinates (`edge`, `inset`, `along`) for a
+fixed part whose courtyard is within 1 mm of an edge and that belongs there (a connector, or a body that overhangs the
+edge or faces it by its footprint); `sch_to_board.py --outline` then moves it with that edge. A fixed connector elsewhere
+keeps its coordinates and is named by `board.fixed_edge` (info). A hand board.json may state the same part as an edge
+anchor: only position, side and rotation have to agree. `scripts/edge_check.py` judges the routed board
+(`eval/edge.json`, a gate of the size and layout stages) and preflight's fixed parts (`board.edge`): the part reaches its
+edge and nothing on its side of the board stands in its mating direction. A mating side the footprint does not show is
+listed as not judged.
 
 When the brief fixes the outline (an enclosure, a module size), say so: `d.board(..., outline_required="REQ-4: 50 x 35 mm module")`
 writes board.json `outline_required`, and `pipeline.py size` then tries only that outline instead of searching.
@@ -359,7 +402,8 @@ excitation corners); a short input transient above it (a load dump, a surge a TV
 refuses two hard overshoot terms on one cell. `f_sw_Hz` is written on every cell (haslam takes a 1 MHz prior
 without it: `haslam_intent.fsw_prior`). Terms are written only when their inputs are given; the
 docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
-and `d.place`.
+and `d.place`. `fb` and `v_ref` also let `circuit.feedback_divider` compare the divider with `v_out`; `i_out` and
+`f_sw_Hz` are checked against the part and the inductor in its path (`circuit.converter_*`, `circuit.inductor_current`).
 
 ### Pad connection to pours (`d.zone_connect`)
 
@@ -463,12 +507,28 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `lib.*` | error/warn | missing symbols/footprints, symbol pins without pads, hidden power pins |
 | `part.no_datasheet`, `part.no_provenance`, `bom.*` | warn/error | unsourced facts, missing MPN, NRND/obsolete |
 | `bom.stock` | error/warning | JLC stock (jlc.json, dated) 0 (error) or below parts per board x `quantity` (default 5); codes never looked up (one warning: run `haslamsynth jlc`) |
+| `bom.part_identity`, `bom.part_unverified`, `bom.part_package` | error/warning/info | what JLC sells under a part's LCSC code (jlc.json) is another part than the card: manufacturer part number, package or, for a generic resistor/capacitor, value, tolerance and ratings; a code JLC does not list (error); MPNs that differ in the ordering suffix only (warning); codes never looked up (one warning); package names that cannot be compared (one info) |
 | `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
+| `board.fixed_edge` | info | fixed connectors not on an edge: they keep their coordinates when the size search changes the outline |
 | `board.no_board_json` | info | a board with only an outline and holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
 | `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |
+| `part.pins_vs_library`, `part.package_vs_library`, `part.polarity_vs_library`, `part.value_vs_library`, `part.rating_vs_library`, `rating.library` | error/warn | a part card against the part's record in haslam's parts library, else KiCad's symbol of the same name: pin numbers by function (VIN = IN), pins the card leaves out, footprint, channel polarity, value, voltage limits looser than the part's or left out ([records and lookup](#part-cards-against-their-records)) |
+| `part.unverified`, `part.library_unavailable` | info/warn | parts with neither source, so their pins rest on the card alone; haslam not importable, so no card was compared with the library |
+| `part.generic_rating` | error | a generic resistor claiming more power than its package's common part |
+| `circuit.pin_on_wrong_net`, `circuit.shorted_part`, `circuit.unpowered`, `circuit.crossed_pair` | error | a named ground or supply pin on the other; a part with all terminals on one net; a supply nothing feeds; CAN or I2C lines exchanged; USB D+ and D- exchanged, by pin names, the alternate functions of KiCad symbols and net names, followed through series resistors and flow-through ESD parts (a common-mode choke is not followed) |
+| `circuit.connector_polarity` | info | a connector with a supply and ground on unnamed contacts: name them (`pin_names`) and a reversed one is an error |
+| `circuit.diode_forward`, `circuit.led_*`, `circuit.fet_reversed`, `circuit.coil_no_diode` | error/warn | diodes, TVS and LEDs the wrong way round; an LED without a resistor or outside its current; a body diode across the supply; a switched coil with no path for its current |
+| `circuit.floating_gate`, `circuit.gate_drive`, `circuit.high_side`, `circuit.base_no_resistor` | error/warn/info | a gate nothing holds; a gate voltage below the threshold, or one that cannot turn a high-side FET on or off; a base driven directly |
+| `circuit.enable_off`, `circuit.held_in_reset` | error | enable or reset pins tied, or divided, to their off level |
+| `circuit.feedback_divider`, `circuit.feedback_open`, `circuit.reference`, `circuit.output_voltage`, `circuit.feedback_unverified` | error/info | the voltage a divider and the reference (`v_ref`, else the record's) set against the rail's; a fixed regulator or charger of another voltage; what could not be checked |
+| `circuit.divider_range` | error/warn | a net only resistors set, outside its declared range at the rails' highest voltage (error when that breaks a card's limit) |
+| `circuit.converter_current`, `circuit.converter_frequency`, `circuit.inductor_current`, `circuit.converter_unverified` | error/warn/info | a `d.converter`'s declared `i_out` against the output current and switch limit in the record; `f_sw_Hz` against the frequencies it can run at; the inductor's rms and peak current from the converter equations (`circuit.inductor_current`) against `i_max` and `i_sat`; ratings nobody states are listed, not assumed |
+| `circuit.input_range`, `circuit.dropout`, `circuit.step_down_boost`, `circuit.charge_current` | error/warn | a converter's input, headroom and charge current against the record; an undeclared boost's inductor against its input current |
+| `circuit.missing_capacitor`, `circuit.no_bypass`, `circuit.switch_node`, `circuit.bootstrap` | error/warn | input, output (error where the record states a minimum), bypass and bootstrap capacitors; a switch node without inductor or, non-synchronous, without diode |
+| `circuit.no_pullup`, `circuit.pullup_strength`, `circuit.i2c_address`, `circuit.usb_cc`, `circuit.positive_feedback` | error/warn | open drains and I2C lines without a pull-up, or one too strong; two devices at one address; USB-C CC resistors; an op amp fed back to its + input only |
 | `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |
 | `protect.threat`, `protect.entry_fuse` | error/warn | external wires without the protector their threat needs |
 | `standby.budget`, `standby.undeclared` | error/warn/info | off-state current from always-on nets over its budget (typical: error, max: warning); parts on them with no `i_off` |
@@ -478,13 +538,25 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `layout.density`, `layout.fab_minimums` | warn/info/error | courtyard area vs board area (warn above 40 % on 2 layers; a courtyard over 2.5x the body and reaching over 3 mm past it, an antenna keep-out, counts as the body: F.Fab and pads + 0.25 mm, named in the finding); board min track/clearance from the finest pitch when `BoardSpec` leaves them unset (0.127/0.15 mm at <= 0.65 mm pitch); a library footprint with holes below the minimum drill, naming a same-library variant that passes: an error below the design's `min_drill_mm`, a warning below the default when it names none (0.3 mm on 1-2 layers, 0.2 mm on 4+, JLCPCB's standard processes; KiCad's `_ThermalVias` variants have 0.2 mm) |
 | `layout.region_crosses_slot` | warning | a compass `region()` (haslam: the board's third on that side) that contains part of a slot: use `area:NAME` |
 | `place.unknown_requirement` | error | a relation's `req=` that is no `d.require` id |
-| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a 10 mA class-prior core |
+| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a class-prior core (10 mA for most ICs, 50 mA for an MCU or a module) |
 | `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
 | `haslam_intent.fsw_prior` | warning | a commutation cell with no `f_sw_Hz` on the cell, its controller's facts or haslam's part table: haslam takes a 1 MHz prior |
 | `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
 | `haslam_intent.invalid` | error | the `<slug>.haslam_intent.json` haslam's own loader rejects, or names that are not in the design |
 | `haslam_intent.relation_infeasible`, `layout.relation` | error/warn/info | a relation for haslam that board.json's fixed parts already break, or that the footprints' courtyards (pad centres, quarter turns, both on one side) or the 0.5 mm copper-to-edge clearance make impossible (error, with the distance to loosen to), or allow only with courtyards touching (warning, above 90 %); relations whose sides are all fixed are dropped from the intent file (info) |
 | `haslam_intent.relation_unused` | warning | a `d.place` relation haslam has no reader for (each with the reason: a physics term, a board rule, `board.json`, no placer term yet) |
+
+### Part cards against their records
+
+`haslamsynth.partlib` looks a card's MPN up in `haslam.parts` (full records only) and else among KiCad's symbols. It takes
+the same number, or the same number plus a known ordering suffix (`-7-F`, `/NOPB`, `,215`); any other ending is another
+part (ESP32-C3 is not an ESP32, LM2596-12 not an LM2596-5.0). A spelling it does not know costs coverage, not a false
+alarm. A package difference is an error only when the card names the record's manufacturer: SS54 is an SMA part from one
+maker and an SMC part from another.
+
+These checks do not replace a review. On 48 wrong circuits written without sight of them (2026-12-24) the first version
+reported 16 for the right reason; two of 23 correct ones got a false error. `tests/circuit_cases.py` keeps 25 of the 48, with the known
+misses marked: logic levels, thermal limits, polarity dots, timing pins, connector pinouts, comparator sense.
 
 ## Known limits
 
@@ -497,7 +569,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
   (the project's fp-lib-table points there; pads are checked once the file exists).
 - No SPICE yet: a reviewer found a watchdog whose hand calculation missed a discharge
   path. Time-domain behaviour needs a testbench; until then, calculations must state
-  every scenario (signal stuck high and stuck low) and reviewers re-derive them. Typed interfaces (I²C pull-ups, address uniqueness) are not modelled.
+  every scenario (signal stuck high and stuck low) and reviewers re-derive them. Of typed interfaces only I²C pull-ups and addresses, USB-C CC and crossed pairs are checked; logic levels are not.
 - `kicad-cli` 10.0.7 segfaults running DRC with `creepage` rules on a board without an
   Edge.Cuts outline; `dru_check`'s probe board has one.
 - Output targets KiCad 10 (`20260306`); KiCad 9 cannot open it.

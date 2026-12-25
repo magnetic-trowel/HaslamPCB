@@ -5,7 +5,7 @@ Keys: haslam.physics.exact, --physics-fidelity, fast, exact, multi, --physics-k,
 
 Tags: [C] one core of the shared 4-core VM; KiCad 10.0.7 route tasks of `haslam-work-v3`.
 
-**Verdict** [C]: as [exact-physics-options](exact-physics-options.md) predicted, exact copper physics changes few decisions (§4); its value is the reported number, since the closed forms read high. Default is `fast`; no suite A/B of the other modes was run (§5). `multi` costs no more than the ±12% run-to-run noise of the module stage; `exact` adds 10–40%. Study context and A/B: [haslam-exact-physics-before-routing](../../research/placement/haslam-exact-physics-before-routing.md).
+**Verdict** [C]: as [exact-physics-options](exact-physics-options.md) predicted, exact copper physics changes few decisions (§4); its value is the reported number, since the closed forms read high. Default is `fast`; `multi` against `fast` with the critical router on splits A+B (33 boards, k = 2) changed none of 50 decisions, cp1 0.667 both ([run](../../../bench/results/2026-10-24-physics-fidelity-92afed4.md)); `exact` has no suite run (§5). `multi` costs no more than the ±12% run-to-run noise of the module stage; `exact` adds 10–40%. Study context and A/B: [haslam-exact-physics-before-routing](../../research/placement/haslam-exact-physics-before-routing.md).
 
 ## 1. What is exact here
 
@@ -100,7 +100,7 @@ Medians over modules; a cell quote is up to 5 loops (cell variants); stage secon
 
 ## 5. Open questions
 
-- Suite run (all qualified boards, multi vs fast, same KiCad, manifest, suite; cp1, cpk, completion, per-type DRC) is the Stage 1 acceptance test of [exact-physics-options §5](exact-physics-options.md#5-recommendation). Never run (2026-12-25).
+- Full suite run (all qualified boards, multi vs fast, same KiCad, manifest, suite; cp1, cpk, completion, per-type DRC) is the Stage 1 acceptance test of [exact-physics-options §5](exact-physics-options.md#5-recommendation). Run only on splits A+B, by the critical router, before `e01dcaf52` (2026-12-25). Split C, with larger cells, is where `multi` could still change a choice. The mode acts only in the critical module stage, which the benchmark's staged control turns off.
 - Chains in the recheck and crystals keep closed forms (physics floor ESD 0.3%, crystal 0%: [exact-physics-options §3](exact-physics-options.md#3-decision-flips)).
 - Trim-width checks and joint-optimizer module moves stay fast in multi (no candidate list); PEEC in exact.
 

@@ -26,7 +26,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) | rules P01–P59: origin, physics, verdict, replacement budget | P01–P59, hot loop, Kelvin, creepage |
 | [rule-genealogy-si-emi-rf](rule-genealogy-si-emi-rf.md) | rules S01–S55 | S01–S55, return path, 3W, MREMC |
 | [rule-genealogy-routing-style-dfm](rule-genealogy-routing-style-dfm.md) | rules R01–R46 | R01–R46, 90° corners, teardrops, thermal reliefs |
-| [derivation-audit](derivation-audit.md) | method and verdicts: 132 of 160 rules derive (51 cleanly, 81 with a regime); 12 of 67 numbers derive | derivable, habit-wrong, principle D |
+| [derivation-audit](derivation-audit.md) | method and verdicts: 133 of 160 rules derive (51 cleanly, 82 with a regime); 12 of 67 numbers derive | derivable, habit-wrong, principle D |
 | [derivation-audit-table](derivation-audit-table.md) | one row per rule: principles, derivation, regime, number status | verdict, number status |
 
 ### First-principles lenses
@@ -133,10 +133,10 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | Curves instead of right angles? | Only where damage, HV, fast pulses (shorter than ~w²/κ) or RF edges below ~30 ps make the corner field matter (T11, [foundations](foundations.md), [rf-geometry](rf-geometry.md)). For loss a sharp corner adds ~0.56 squares and changes peak temperature by under 0.5% [C] ([rule-genealogy-routing-style-dfm](rule-genealogy-routing-style-dfm.md)). Fabs make curves at no extra cost: allow them where a budget pays. |
 | Pours instead of thin traces? | Yes for DC feeds and returns; shapes already sit near their floor (median 4% avoidable), the leverage is partitioning and pad connections ([validation-program](validation-program.md#4-computational-track-no-hardware-start-now)); switch-node copper is set by coupling to the outside (T1 vs T3). |
 | How much R, L, C, and which to maximize? | Per piece from ΔV/ΔI vs Z0 (T1). Low-impedance pieces want wide copper over thin dielectric, high-impedance nodes little capacitance; useful parasitics: plane-pair C, go/return overlap, designed damping R (T10) ([foundations](foundations.md)). |
-| Keep high current away from sensitive lines? | Loops: a close plane beats distance (coupling ∝ h_a·h_v); wide dv/dt copper: height barely helps, use distance or bury the victim (T9, [lens-sy](lens-sy.md)); precision analog: keep foreign current out of the measurement cycle (T5, T7). |
+| Keep high current away from sensitive lines? | Loops: a close plane first (coupling ∝ h_a·h_v), then distance (1/D² for parallel runs, 1/r⁵ for compact loops); wide dv/dt copper: height barely helps, use distance or bury the victim (T9, [lens-sy](lens-sy.md)); precision analog: keep foreign current out of the measurement cycle (T5, T7). |
 | A physics engine, SPICE, open RF tools? | Eight kernels in one core, SPICE adjoints for the circuit, full-wave (openEMS, Palace) only for finalists and calibration ([physics-core-v2](physics-core-v2.md), [open-solvers](open-solvers.md)). |
 | Near-infinite compute? | Exact counterfactuals, certified floors, QD search, surrogates on solver labels ([solver-ladder](solver-ladder.md#7-spending-near-infinite-compute)); it does not fix a divergent series or unknown cables: those need a new representation or a measurement ([validation-program](validation-program.md)). |
-| Place and route together? | Yes, on a topology-carrying state with physics as shared objective, as a refiner after diverse starts ([joint-place-route](joint-place-route.md), [experiment](joint-place-route-experiment.md)). |
+| Place and route together? | Only as a refiner after diverse starts: on synthetic boards it ties restarts at equal CPU (5 of 10), and our windows on real boards did not pay ([joint-place-route](joint-place-route.md), [experiment](joint-place-route-experiment.md)). |
 
 ## Next steps (owned elsewhere)
 

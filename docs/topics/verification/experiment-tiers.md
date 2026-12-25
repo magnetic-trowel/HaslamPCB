@@ -1,6 +1,6 @@
 # Experiment tiers
 
-Scope: the four experiment tiers, their board suites and per-board CPU limit, the control (current main), the rules. Not here: how the suites are built -> [bench/README](../../../bench/README.md#experiment-tier-suites); the guard's estimate -> [haslamres](../../../tools/haslamres/README.md#tiers).
+Scope: the four experiment tiers, their board suites and per-board CPU limit, the control (current main), the rules. Not here: how the suites are built -> [suites README](../../../bench/suites/README.md#how-the-suites-were-built); the guard's estimate -> [haslamres](../../../tools/haslamres/README.md#tiers).
 Keys: tier overrides, total CPU-hour limit, experiment size, allow-off-main, control is main, unpriced board, experiment tiers, tier, puzzles, sprint, ladder, canary, sprint-frontier, sprint-quality, tier guard, --tier, stored control, control-w48, control-w47, weekly tag, baseline tag, undecided, near-miss closure, signal per CPU-hour
 
 ## Why tiers

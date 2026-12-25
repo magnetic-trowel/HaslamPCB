@@ -160,7 +160,7 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 
 ### Found, not fixed
 
-1. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
+1. `em/pnr.py` `_cut_costs` after the window fix, against exact solves (`nc_pnr_cut_costs.py`, run in full 2026-12-25). Cuts of 1.3 / 3.3 / 7.3 mm beside the trace: at h = 0.2 mm 5.98 / 6.11 / 6.13 pH for 6.24 / 8.48 / 8.94 (0.96–0.69×); at h = 1.5 mm 503 / 515 / 515 pH for 124 / 218 / 272 (4.1–1.9× high: the price is already flat where the true cost still grows). Cuts that start away from the trace are priced 3–5× high at h = 0.2 mm (0.15 for 0.05 pH, 3.4 for 0.70) and 20–40× at 1.5 mm (185 for 9.5 pH, 11.9 for 0.30). Nothing in the default flow calls this router.
 2. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
 3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells. Still so at `ff8ae7808`: two 2 A phases with a 3 A load, 3.0 A at the first switch pin and 0 at the second (`nc_dc_two_cells_one_rail.py`).
 4. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).

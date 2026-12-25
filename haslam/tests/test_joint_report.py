@@ -78,10 +78,11 @@ def test_route_carries_blocked_and_iteration_0_skips_it_when_a_finish_follows(tm
     import haslam.route.bridge as BR
     import haslam.route.critical_write as W
     from haslam.joint.stages import HaslamStages, Layout
-    seen = []
+    seen, given = [], []
 
-    def fake_route(inp, out, seed=0, time_s=0, workdir=None, opts=None, log=None):
+    def fake_route(inp, out, seed=0, time_s=0, workdir=None, opts=None, log=None, task_input=None):
         seen.append(dict(opts))
+        given.append(task_input)
         Path(out).write_text("routed")
         return dict(status="routed", blocked=dict(packages=PKG), repair=dict(final=dict(errors=0, unconnected=3)))
     monkeypatch.setattr(BR, "route", fake_route)
@@ -96,6 +97,8 @@ def test_route_carries_blocked_and_iteration_0_skips_it_when_a_finish_follows(tm
     st.opts = {}                                       # no finish follows: the bridge's default
     st.route(Layout(board=str(b)), 0, seed=1, time_s=100.0)
     assert "blocked" not in seen[-1]
+    # the staged board carries our own copper: the diagnosis is told which board the task gave
+    assert [Path(g) for g in given] == [tmp_path / "in.kicad_pcb"] * 2
 
 
 def test_cli_turns_the_first_diagnosis_off_only_when_the_loop_finishes(tmp_path, monkeypatch):

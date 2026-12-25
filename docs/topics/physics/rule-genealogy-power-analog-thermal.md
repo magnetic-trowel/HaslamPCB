@@ -65,7 +65,7 @@ Store every row as a rule record with `origin`, `basis`, `regime_predicate`, `re
 
 | ID | Rule | Orig | Physics | Verdict | Replacement [cost] |
 |---|---|---|---|---|---|
-| P31 | IPC-2221 width (0.30 mm/A at 1 A, 10 °C) | Hb (1956 NBS tests; internal = ½ external, untested [S]) | **Th** fit I=k·ΔT^0.44·A^0.725; **R** ignored | A for IR drop: 1 A over 20 mm drops 33 mV = 3.3% of 1 V [C §F]; C internal near planes (IPC-2152). A laminate fin reproduces the chart within ~20% (7–8 K for 0.3 mm at 1 A [C da §A]) | width = max(IR budget % of rail, thermal network) [CF/TN] |
+| P31 | IPC-2221 width (0.30 mm/A at 1 A, 10 °C) | Hb (1956 NBS tests; internal = ½ external, untested [S]) | **Th** fit I=k·ΔT^0.44·A^0.725; **R** ignored | A for IR drop: 1 A over 20 mm drops 33 mV = 3.3% of 1 V [C §F]; C internal, with or without planes ([widths](../rules/power/high-current.md#inner-layer-track-width)). A laminate fin reproduces the chart within ~20% (7–8 K for 0.3 mm at 1 A [C da §A]) | width = max(IR budget % of rail, thermal network) [CF/TN] |
 | P32 | Rohm >1 mm/A | Sp | **R**, **Th** | C except ≤1 V rails | same [CF] |
 | P33 | Power traces ≥3× signal width | Hb | none | X (LearnEMC) | current-derived [CF] |
 | P34 | Copper weight by dissipation (1/2/4 oz at 3/6 W) | Sp | **Th**: lateral conductance ∝ t | R order | network [TN] |
@@ -103,7 +103,7 @@ Store every row as a rule record with `origin`, `basis`, `regime_predicate`, `re
 | ID | Rule | Orig | Physics | Verdict | Replacement [cost] |
 |---|---|---|---|---|---|
 | P53 | R_θJA describes the test board | Ph | **Th** network | R | [TN] |
-| P54 | ≥15.3 cm²/W two-sided (SNVA419) | Ph+Sp | **Th**: 1/(h·2A) implies h_eff 8.2 W/m²K [C §H]; fin length √(kt/2h) 21–29 mm (1 oz), 30–41 mm (2 oz) | M: A for one >~2 W source on 1 oz and in enclosures; C with airflow | fin-aware network [TN] |
+| P54 | ≥15.3 cm²/W two-sided (SNVA419) | Ph+Sp | **Th**: 1/(2hA) at h = 10 W/m²K, 40 K at the junction less θ_JC ≈ 7 K/W [I]; fin length √(kt/2h) 21–29 mm (1 oz), 30–41 mm (2 oz) | M: A for one >~2 W source on 1 oz and in enclosures; C with airflow | fin-aware network [TN] |
 | P55 | EP vias 0.3 mm at 1 mm pitch, as many as fit | Ph+Mf | **Th** 160–230 K/W each [C §I] (SNVA419 value: [thermal](../rules/thermal.md#ti-snva419c-rules)) | R; returns diminish once via array R < spreading R | [TN] |
 | P56 | Doubling copper halves lateral R; no perpendicular cuts | Ph | **Th** ∝ 1/t | R | [TN] |
 | P57 | Spread hot parts 5–10 mm, avoid corners | Sp | **Th**: superposed influence fields; mean ΔT set by the board floor 1/(h·A); spacing helps only local peaks; current-hogging parts want proximity (TH D6) | M; reversed for current-hogging parts | influence coefficients [TN] |

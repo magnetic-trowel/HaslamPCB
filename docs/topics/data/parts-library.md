@@ -32,7 +32,7 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
 | `package` | `name`, `body_mm` [L, W, H] (L the longer side of the moulded body, without leads), `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
-| `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
+| `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed. A file with a proprietary licence notice (listed by hash in `parts/marked_models.json`) is linked only: `library.write` takes its values out and `library.check` refuses them |
 | `gaps[]` | `{key, reason}` for every required fact that could not be sourced; where the record holds the fact under a related key (`theta_jl_K_W` for `theta_jc_K_W`, `t_off_ns` for `storage_time_ns`, `cib_vs_veb` for `cib_pF`) the reason names that key, or `library.check` refuses it |
 | `ambiguities[]` | `{kind, keys, says, used}`: where the sources do not agree or a value can be misread ([ambiguities](#ambiguities)) |
 | `notes` | modelling caveats |
@@ -161,8 +161,8 @@ From `haslam/src`:
 | `python -m haslam.parts.load_switch MPN --vin 5 --iout 1.5 [--ta 25] [--theta K/W] [--cout 47] [--vbias 5]` | drop, loss and junction temperature with the resistance at that temperature and input, margin to the current limit, inrush into the output capacitor, power in a short circuit |
 | `python -m haslam.parts.reference MPN [--r1 10000 --r2 10000] [--ta -40 85] [--swing 1] [--vin 4.5 5.5] [--load 0 2] [--cload 1 --current 5]` | output with the divider, error by cause with sum and root of squares, range of the bias resistor of a shunt, stability with a load capacitor |
 | `python -m haslam.parts.optocoupler MPN [--current 1] [--ta -40 85] [--feedback VOUT VKA IC_MA] [--pullup VCC OHM] [--crossover HZ] [--drive V VOL --resistor OHM --tol 5]` | range of the transfer ratio at a current and over temperature, largest diode resistor of an isolated feedback, saturation margin of a pull-up, phase lag of the published pole, diode current of a logic type against its threshold; a ratio away from `ctr_at_mA` and 25 C is an estimate from the curves, named as not guaranteed, and refused without them |
-| `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS fitted to the typical curve, else to the table maxima |
-| `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit, each assumption a comment |
+| `python -m haslam.parts.zener MPN [--ma 2] [--tj 85]` | Zener voltage and a SPICE subcircuit; zz = NBV·VT/I + RS from a typical curve that shows it, else a printed typical value, else the table maxima (never above them); the basis and any scaling of a curve are printed; a missing fact is named |
+| `python -m haslam.parts.protection MPN [--amps 5]` | clamping voltage at a pulse current and a SPICE subcircuit (leakage at VRWM, VBR and clamping points as printed; some parts need ngspice's pwl source), each assumption a comment |
 
 The evaluators of `gate_driver`, `load_switch`, `reference` and `optocoupler` refuse a supply, input, current or temperature outside the record (`parts/refuse.py`): one line on stderr, exit status 2. A junction above its limit is computed and marked `ABOVE THE LIMIT`.
 

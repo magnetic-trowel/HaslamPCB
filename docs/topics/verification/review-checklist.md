@@ -67,7 +67,7 @@ Full rows (check, why, KiCad 10 DRC `type` keys verified in the KiCad-tools veri
 - [silk-hv-outputs-panel-flex](checklist-full-silk-hv-outputs-panel-flex.md): HV-01 Creepage and clearance by voltage, including between layers, per…; HV-02 Isolation barriers adequately sized; CAM-01 DRC and zone fill re-run immediately before export; CAM-03 Uploaded files are the latest and complete; CAM-07 RS-274X/X2, Excellon with tool list, 1:1; FLX-03 Each flex region meets the allowed bend radius; FLX-05 No vias, holes, parts or joints in bend areas or near rigid-flex….
 
 ## Most-agreed Major items
-Source count (in parentheses) measures agreement among checklist authors, not failure frequency; same-publisher keys inflate it. Full rows in the files above. DFM-04 (7), PDN-01 (7), SLK-01 (7), ASM-01 (6), ASM-02 (6), DFT-01 (6), HS-05 (6), PLC-02 (6), THM-01 (6), ANA-02 (5), CAM-04 (5), DFM-01 (5).
+Source count (in parentheses) measures agreement among checklist authors, not failure frequency; same-publisher keys inflate it. Full rows in the files above. DFM-04 (7), PDN-01 (7), SLK-01 (7), ASM-01 (6), ASM-02 (6), DFT-01 (6), HS-05 (6), PLC-02 (6), THM-01 (6), ANA-02, CAM-04, DFM-01, FP-07, GND-03, GND-06, HS-04, HS-11, PRC-07, PRC-10, STK-02, THM-02 (5 each).
 
 Prioritised by the semantic-critic list ([critic-stack.md](critic-stack.md)): GND-10, GND-03, PDN-02/11/15, PWR-02, EMC-06/07, PLC-07/24, HS-17/18, THM-03, ASM-09.
 

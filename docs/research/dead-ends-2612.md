@@ -5,7 +5,7 @@
 Lines tried and dropped (§§ 1-10) or parked (§§ 11-14) in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md). Router lines closed on 2026-12-25:
-[dead-ends-2612-router](dead-ends-2612-router.md).
+[dead-ends-2612-router](dead-ends-2612-router.md). Around the elastic engine: [2612-elastic](dead-ends-2612-elastic.md).
 Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, rank_key, plane audit hazards, SEED_ESCAPE_MM, RUDY seed room, swnode-coupling, V/t_v², edge coupling, hybrid-pnr, hybrid-213, stage jostle, push-and-shove, stage_synth, deadline-s, board-aware stage search, sf-sprint, fresh_attempts, budget-alloc-a3, stage builder, j101, parked lines
 
 ## 1. Electrical gate around finishing on every board (egate default)
@@ -39,7 +39,7 @@ Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_chec
 
 ## 2. Last mile joins net-carrying copper graphics (lmgfx)
 
-**Dropped in favour of strayshapes**; experiments `lmgfx-broad` (2026-12-14..15) and `strayshapes-broad2`
+**Dropped in favour of strayshapes, itself superseded by task spec 12** ([elastic page § 4](dead-ends-2612-elastic.md#4-copper-graphics-of-one-part-folded-into-its-footprint-strayshapes)); experiments `lmgfx-broad` (2026-12-14..15) and `strayshapes-broad2`
 (2026-12-15..17).
 
 - **Tried:** KiCad 10 counts a board graphic on copper that carries a net (`gr_poly (net ...)`) as a connectivity item
@@ -348,9 +348,7 @@ verdict here.
   against 0, opens 11 in both, vias x0.80 [0.65, 0.94], track length x1.022; physics was not evaluated.
 - **Why dead:** the current in an inductive path ramps with the switch's di/dt over the node's capacitance; commit 8ed75cde
   replaced the formula.
-- **After the fix:** `swnode-coupling-2`, 119 of 125 clean; on the boards with physics the loop loss was 1.75x and layout loss 1.12x.
-  `swnode-coupling-3` (gap kept out of the hot loop's own area, seed 0): no significant difference, mW-equivalent 0.976
-  [0.920, 1.036]. Neither is on main (branches `stage/swnode-coupling`, `stage/swnode-coupling-price`).
+- **After the fix:** [dead-ends-2612-stages § 2](dead-ends-2612-stages.md#2-searched-switch-node-gap-and-edge-coupling-onto-rails).
 - **Reopen if:** nothing reopens the V/t² form; the corrected price is the version to test.
 - **Code:** annotated tag `dead-end/swnode-edge-vt2` (2541713554b54a57a6243e879a106fc0b1d268a6).
 
@@ -385,15 +383,7 @@ ratios to the placer without pushes; legal wins of 16 trials). Main took a later
 
 ## 12. Parked: board-aware stage search
 
-**Parked, no verdict** (stage line); 2026-12-11.
-
-- **What it adds:** a full relax on the board for the picked stage poses and their pick scores, and a 1,200 s deadline for the
-  synthesis (`stage_synth --deadline-s`).
-- **Measured** (experiment `sf-sprint`, arm C, before the change): bme280-array physics 23.6 -> 772.6 when picks skipped the
-  relax; picks scored about 45 ended at 773 and 3,170; obd-solar-4l ran into the 3,600 s synthesis limit in every arm.
-- **Missing:** the sprint itself is mostly unfinished (136 boards x 2 seeds planned), so the change has no corpus result.
-- **Resume from:** finish `sf-sprint` with the fixed arm against its control.
-- **Code:** tag `archive/board-aware-stage-search` (f34c0cde02253b5bb356f9b14104aec5e4fa1ef3).
+Moved, with corrected evidence: [dead-ends-2612-stages § 1](dead-ends-2612-stages.md#1-board-aware-stage-search-with-verified-interfaces-prs-236-240).
 
 ## 13. Parked: fresh place-and-route attempts in the time a run leaves
 

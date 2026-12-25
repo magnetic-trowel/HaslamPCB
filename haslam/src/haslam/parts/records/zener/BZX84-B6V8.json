@@ -1,0 +1,374 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84-B6V8",
+ "manufacturer": "Nexperia",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84-B6V8: 6.8 V, 6.66 to 6.94 V, 250 mW Zener diode, SOT-23, at most 15 ohm at 5 mA.",
+ "family": "Nexperia BZX84 series, voltage regulator diodes, planar, 250 mW",
+ "variants": [
+  {
+   "mpn": "BZX84-B6V8",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6cd8164ad20709883ab8293a7d9bf7de.pdf?productCode=C294621",
+   "revision": "BZX84_SER Rev. 7, 1 January 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "e6278027e055c1b077d2fb733903d60f3fd66724e45a310a7501c69edb99ddb9",
+   "note": "copy of the maker's sheet kept by LCSC under C294621"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 6.66,
+   "typ": 6.8,
+   "max": 6.94,
+   "cond": "5 mA, 25 C, tolerance sub-row of the type",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 15.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 80.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 4.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 1.2,
+   "max": 4.5,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, pulse test tp up to 100 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 200.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "Tamb up to 25 C, FR4 board, single-sided 70 um copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "in free air, FR4 board, single-sided 70 um copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "izsm_A": {
+   "max": 6.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge (PZSM)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 330.0,
+   "cond": "junction to the solder point of the cathode tab",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     2e-06,
+     4.289
+    ],
+    [
+     1e-05,
+     4.79
+    ],
+    [
+     0.0001,
+     5.537
+    ],
+    [
+     0.001,
+     6.241
+    ],
+    [
+     0.01,
+     6.681
+    ],
+    [
+     0.1,
+     6.745
+    ],
+    [
+     0.3,
+     6.767
+    ],
+    [
+     1,
+     6.793
+    ],
+    [
+     2,
+     6.813
+    ],
+    [
+     5,
+     6.844
+    ],
+    [
+     10,
+     6.871
+    ],
+    [
+     15,
+     6.886
+    ],
+    [
+     19,
+     6.895
+    ]
+   ],
+   "cond": "Tj 25 C, typical, one curve for the A, B and C types of this voltage",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8",
+   "method": "digitized",
+   "uncertainty": "about 0.04 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 5 mA the figure reads 6.844 V, +0.6 % from the nominal 6.8 V."
+  },
+  "tempco_vs_iz": {
+   "x": "iz_mA",
+   "y": "tempco_mV_K",
+   "points": [
+    [
+     0.11,
+     2.2
+    ],
+    [
+     0.2,
+     2.52
+    ],
+    [
+     0.3,
+     2.69
+    ],
+    [
+     0.5,
+     2.81
+    ],
+    [
+     1,
+     2.91
+    ],
+    [
+     2,
+     2.95
+    ],
+    [
+     5,
+     3.0
+    ],
+    [
+     10,
+     3.03
+    ],
+    [
+     14.9,
+     3.03
+    ],
+    [
+     20,
+     3.03
+    ]
+   ],
+   "cond": "Tj 25 to 150 C, typical, one curve for the A, B and C types of this voltage",
+   "src": "ds",
+   "loc": "p. 9 Fig. 7",
+   "method": "digitized",
+   "uncertainty": "0.1 mV/K"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.6156
+    ],
+    [
+     0.1,
+     0.6739
+    ],
+    [
+     1,
+     0.7339
+    ],
+    [
+     2,
+     0.7525
+    ],
+    [
+     3,
+     0.7636
+    ],
+    [
+     5,
+     0.7778
+    ],
+    [
+     7,
+     0.7875
+    ],
+    [
+     10,
+     0.7982
+    ],
+    [
+     20,
+     0.8217
+    ],
+    [
+     30,
+     0.8371
+    ],
+    [
+     50,
+     0.8604
+    ],
+    [
+     70,
+     0.879
+    ],
+    [
+     100,
+     0.9028
+    ],
+    [
+     200,
+     0.9689
+    ]
+   ],
+   "cond": "Tj 25 C, typical, drawn for the A, B and C types of this voltage",
+   "src": "ds",
+   "loc": "p. 8 Fig. 3",
+   "method": "digitized",
+   "uncertainty": "0.003 V"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (TO-236AB, Nexperia SOT23)",
+  "body_mm": [
+   3.0,
+   1.4,
+   1.1
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.7,
+    0.6
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.7,
+    0.6
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.7,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 10 Fig. 11 outline: body maxima, pins 1 and 2 on one side and 3 alone on the other; functions from p. 2 Table 2. p. 11 Fig. 12 reflow footprint: solder lands 0.7 x 0.6 mm, 1.9 mm between the two on one side, rows 2 mm apart. Origin at the pattern centre, y down, the drawing turned a quarter turn"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two test currents only and no typical impedance figure"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's product pages and its folder of SPICE models refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

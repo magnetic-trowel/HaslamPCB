@@ -36,7 +36,7 @@ dropped once and the board judged again; otherwise the board stays as it was.
 """
 from __future__ import annotations
 
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import math
 import re
 import shutil
@@ -517,7 +517,7 @@ def run(input_path, output_path, wd, plan, info, opts, deadline, best=None, log=
     base = None
 
     def left():
-        return deadline - clock_now()
+        return time_left(deadline)
 
     def ok(s, ref):
         nonlocal base

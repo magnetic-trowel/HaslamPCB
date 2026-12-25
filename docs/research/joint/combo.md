@@ -50,7 +50,7 @@ Merit boards (213, k = 1): `combo` cp1 0.221, completion 0.769; more opens than 
 
 ## Verdict
 
-**Worked.** On every seed in both eras: more legal, more connections completed, −13% copper, −54% vias (v7) vs place-then-route; clean rate higher but within seed noise. [jc](jc.md) later matched or beat it on legality and clean rate.
+**Worked.** On every seed in both eras: never less legal, more connections completed, −13% copper, −54% vias (v7) vs place-then-route; clean rate higher but within seed noise. [jc](jc.md) later matched or beat it on legality and clean rate.
 - Weak spot: v7 routed physics 1.27× human, worse than `seq_phys` (1.11×) despite good place physics; the annealing stage optimizes fast terms only. `combo_full` (stages judged by routed physics) was not finished; its `RoutedPhys` time is outside the CPU clock, so it would get more than 120 CPU-s of work.
 - Merit arm finished: `combo`; `combo_full` pruned, `combo_lv` never selected ([merit list](README.md#merit-list)).
 

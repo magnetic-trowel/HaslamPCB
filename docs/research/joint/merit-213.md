@@ -83,4 +83,4 @@ Same boards, 2026-11-21, haslam `44041bc`, task spec 11, score v12, DRC evaluato
 | haslam critical+bridge | 0.258 | 0.958 | 67 | |
 | Freerouting fork | 0.160 | 0.898 | | |
 
-The order is that of October. What it corrected: [audit-2611b](../audit-2611b.md#corrected-beliefs).
+As in October, haslam's own methods lead and Freerouting trails; among them the order changed (October: joint loop 0.305, staged 0.291, bridge 0.268), by differences this k = 1 run does not resolve. What it corrected: [audit-2611b](../audit-2611b.md#corrected-beliefs).

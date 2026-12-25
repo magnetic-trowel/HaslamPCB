@@ -7,6 +7,8 @@ Keys: model order reduction, MOR, reduced basis, PRIMA, Galerkin projection, two
 
 Copper and passive parts have frequency-independent R, L (and P once added), so the response at every frequency and in time lies in a small subspace spanned by solutions at a few frequencies. Skin effect does not break this: it emerges from the filaments through the thickness, and what `nsub` filaments cannot hold is a per-layer surface-impedance factor applied at evaluation ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md)). A band list combines samples by interpolation, with no error estimate; projection combines them by the physics (Galerkin), so resonances between samples come out right.
 
+Provenance (checked 2026-12-25): no stored raw run was found for the boost evidence (§3), R2, R4 and the snapshot costs; treat them as recorded once. Scripts in `tools/research/physics/`: `em_reduced_basis_check.py`, `em_reduce_gate.py`, `em_r4_check.py`, `em_r4_cost.py`.
+
 ## 1. What the range has to cover
 
 The last column is the state when this page was written. Built since: the whole-spectrum evaluator (`haslam.excite.wideband`, `excite.spectrum`), which covers the rows from kHz to 300 MHz, and capacitive coupling (`excite.capacitive`, `em.static`). Still not modelled: anything above the quasi-static limit.

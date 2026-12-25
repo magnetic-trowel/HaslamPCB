@@ -83,7 +83,7 @@ A 0.5 mm trace (full cells) was nsub-independent before the fix too.
 - **Wideband evaluator: nsub = 2 plus a surface-impedance correction**, on by default (`--no-skin-correction` turns it off).
   - Each layer's reduced resistance block is scaled by k = F/F_2 at every harmonic.
   - The basis is built without it, so the model's error estimate still compares like with like.
-  - Accuracy against nsub = 8, 1–200 MHz: decap 0.97–1.07, hot loop 0.92–1.07, plane pair 0.92–1.03, coplanar pair (two-sided) 0.70–1.09.
+  - Accuracy against nsub = 8, 1–200 MHz: decap 0.97–1.07, hot loop 0.92–1.07, plane pair 0.92–1.03, coplanar pair (two-sided) 0.70–1.09. Both sides share the 0.25 mm raster, so current crowding to a track's edges is missing from both: against a 2-D filament solve the corrected R of a 0.15–1 mm track reads 9–47% low from 10 to 100 MHz ([errors by regime](../../topics/physics/verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid)) [C].
   - **Validity:** one-sided crowding, which covers traces and pours over planes and plane pairs. Where the field is two-sided (go and return side by side with no plane, striplines), the correction under-corrects: R stays low and Q stays high. That is the conservative direction for the ring and emission harms.
   - It costs nothing measurable. An evaluation of the reduced model is a few m × m adds per harmonic.
 - **Not yet measured on a board.** The smallest corpus board with a converter cell and a wideband model (moto:bit, 2 sources, 35 observers) still had not converged its reduced model after 45 minutes and 21 GB per run, so the arms (correction on, off, and nsub = 4 as the reference) were stopped. That run is a follow-up for a heavier job slot.

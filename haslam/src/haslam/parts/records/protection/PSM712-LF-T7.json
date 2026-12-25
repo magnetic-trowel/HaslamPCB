@@ -1,0 +1,355 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PSM712-LF-T7",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PSM712-LF-T7: two-line RS-485 surge protector, +12 V and -7 V; stand-off 12 V, clamps at 30 V max at 30 A (8/20 us pulse), 75 pF.",
+ "family": "ProTek PSM712, asymmetrical TVS array for RS-485, avalanche diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2ed56a8cad54293a14003751ad8d348.pdf?productCode=C32677",
+   "revision": "PSM712, 05094.R8 10/12",
+   "retrieved": "2026-12-23",
+   "sha256": "a3a92d04a81e2da531b9b41e0cccef41b9e3797f970d1869f2db96148f4ab233"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (ProTek JEDEC)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.11
+  ],
+  "loc": "p. 5 outline dimensions A, B, C maxima; the pad layout of p. 5 gives ranges only and was not taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vrwm_negative_V": {
+   "max": 7.0,
+   "cond": "pin 3 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "cond": "1 mA, pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_negative_V": {
+   "min": 7.5,
+   "cond": "1 mA, pin 3 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "12 V, pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_negative_uA": {
+   "max": 20.0,
+   "cond": "7 V, pin 3 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 75.0,
+   "cond": "0 V, 1 MHz, per line",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "8/20 us, per line",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 19.0,
+   "cond": "1 A, 8/20 us pulse, pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 30.0,
+   "cond": "8/20 us pulse, pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "model_positive_bv_V": {
+   "typ": 13.3,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_positive_rs_ohm": {
+   "typ": 0.4,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_positive_cjo_pF": {
+   "typ": 123,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 positive",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_negative_bv_V": {
+   "typ": 7.5,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 negative",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_negative_rs_ohm": {
+   "typ": 0.28,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 negative",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_negative_cjo_pF": {
+   "typ": 146,
+   "cond": "avalanche diode that breaks down with pins 1 and 2 negative",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "model_cj_pF": {
+   "typ": 66.8,
+   "cond": "line to pin 3, 0 V; from the printed CJ0 values",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     19.0
+    ],
+    [
+     30.0,
+     30.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pins 1 and 2 positive, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     11.0
+    ],
+    [
+     34.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 3 positive, maxima, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_vs_ipp_model": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     14.26
+    ],
+    [
+     1,
+     14.99
+    ],
+    [
+     2,
+     15.7
+    ],
+    [
+     5,
+     17.79
+    ],
+    [
+     10,
+     21.22
+    ],
+    [
+     20,
+     28.06
+    ],
+    [
+     30.0,
+     34.88
+    ]
+   ],
+   "cond": "pins 1 and 2 positive, 25 C, lead inductance left out",
+   "method": "model",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  },
+  "vclamp_negative_vs_ipp_model": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     8.497
+    ],
+    [
+     1,
+     9.227
+    ],
+    [
+     2,
+     9.943
+    ],
+    [
+     5,
+     12.03
+    ],
+    [
+     10,
+     15.47
+    ],
+    [
+     20,
+     22.3
+    ],
+    [
+     34.0,
+     31.85
+    ]
+   ],
+   "cond": "pins 1 and 2 negative, 25 C, lead inductance left out",
+   "method": "model",
+   "src": "ds",
+   "loc": "p. 4 Table 2, SPICE parameters"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2ed56a8cad54293a14003751ad8d348.pdf?productCode=C32677",
+   "note": "network and parameters printed on p. 4 of the data sheet; key values in params model_*, clamping voltage in the curves ending in _model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The table gives two clamping points of different currents (30 A and 34 A) and no single rating; features quote 24 A (IEC 61000-4-5 level), see the notes."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with 8 kV contact and 15 kV air, no stress rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 5 outline dimensions A, B, C maxima; the pad layout of p. 5 gives ranges only and was not taken over."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "vclamp_vs_ipp",
+    "vclamp_negative_vs_ipp"
+   ],
+   "says": "The model the sheet prints disagrees with vclamp_vs_ipp and vclamp_negative_vs_ipp of its table: 34.9 V against at most 30 V at 30 A and 31.8 V against at most 17 V at 34 A. Its resistance has no heating or pulse length.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "cj_pF",
+    "model_cj_pF"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "cj_pF: the data sheet gives typ 75 (0 V, 1 MHz, per line; p. 2 electrical characteristics), the maker's model typ 66.8 (line to pin 3, 0 V; from the printed CJ0 values)."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "ppk_W",
+    "vclamp_vs_ipp"
+   ],
+   "says": "p. 2: the rating is 600 W per line at 8/20 us, while the maximum clamping points of the table are 30 V at 30 A (900 W, pins 1 and 2 positive) and 17 V at 34 A (578 W, pin 3 positive).",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "MBR0520LT1G: 20 V 0.5 A low-VF Schottky rectifier in SOD-123; VF 0.385 V max (IF 0.5 A), IR 250 uA max at 25 C, CJ 62.9 pF, maker SPICE model evaluated.",
+ "summary": "MBR0520LT1G: 20 V 0.5 A low-VF Schottky rectifier in SOD-123; VF 0.385 V max (IF 0.5 A), IR 250 uA max at 25 C, CJ 62.9 pF.",
  "family": "onsemi MBR0520LT1G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "MBR0520LT1/D, October 2024, Rev. 7",
    "retrieved": "2026-12-22",
    "sha256": "8691cada8f2f8746704f600aaae8282cafb32af7263f439bbfc87ba48251a6fa"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/mbr0520lt1.lib",
-   "revision": "onsemi PSpice library, .model Dmbr0520lt1, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "e6f2dc66dfa56ffcebb06155e1019fc9d309ceb4f73f43c7f7eb8024a4cb9c3b"
   }
  ],
  "package": {
@@ -177,41 +169,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.05-0.5 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 1e-06,
-   "cond": ".model Dmbr0520lt1: IS (EG 0.6, XTI 2.49881, BV 20, IBV 2e-05)",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 0.874519,
-   "cond": ".model Dmbr0520lt1: N",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 0.115754,
-   "cond": ".model Dmbr0520lt1: RS",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 202.13,
-   "cond": ".model Dmbr0520lt1: CJO (VJ 0.386524, M 0.463886)",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1",
-   "method": "model"
-  },
-  "model_tt_ns": {
-   "typ": 1.0,
-   "cond": ".model Dmbr0520lt1: TT",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1",
-   "method": "model"
   }
  },
  "curves": {
@@ -869,283 +826,13 @@
    "src": "ds",
    "loc": "p. 3 Figure 3",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.01045,
-     0.2136
-    ],
-    [
-     0.0125,
-     0.2178
-    ],
-    [
-     0.01527,
-     0.2227
-    ],
-    [
-     0.0195,
-     0.2286
-    ],
-    [
-     0.02635,
-     0.2362
-    ],
-    [
-     0.03099,
-     0.2404
-    ],
-    [
-     0.03753,
-     0.2454
-    ],
-    [
-     0.04894,
-     0.2527
-    ],
-    [
-     0.06972,
-     0.2631
-    ],
-    [
-     0.08166,
-     0.268
-    ],
-    [
-     0.09787,
-     0.274
-    ],
-    [
-     0.1168,
-     0.2801
-    ],
-    [
-     0.1457,
-     0.2884
-    ],
-    [
-     0.2003,
-     0.3019
-    ],
-    [
-     0.2446,
-     0.3115
-    ],
-    [
-     0.3001,
-     0.3225
-    ],
-    [
-     0.356,
-     0.3328
-    ],
-    [
-     0.5222,
-     0.3607
-    ],
-    [
-     0.9721,
-     0.4267
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1"
-  },
-  "vf_vs_if_model_100C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.01036,
-     0.09867
-    ],
-    [
-     0.01285,
-     0.1048
-    ],
-    [
-     0.01452,
-     0.1084
-    ],
-    [
-     0.01987,
-     0.1177
-    ],
-    [
-     0.02417,
-     0.1236
-    ],
-    [
-     0.02952,
-     0.1298
-    ],
-    [
-     0.03554,
-     0.1356
-    ],
-    [
-     0.04518,
-     0.1434
-    ],
-    [
-     0.05484,
-     0.15
-    ],
-    [
-     0.07553,
-     0.1613
-    ],
-    [
-     0.09911,
-     0.1716
-    ],
-    [
-     0.1134,
-     0.1771
-    ],
-    [
-     0.1533,
-     0.1902
-    ],
-    [
-     0.236,
-     0.2118
-    ],
-    [
-     0.3104,
-     0.2281
-    ],
-    [
-     0.4064,
-     0.2468
-    ],
-    [
-     0.6014,
-     0.2804
-    ],
-    [
-     0.7614,
-     0.3056
-    ],
-    [
-     0.9721,
-     0.3368
-    ]
-   ],
-   "cond": "TJ 100 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.1069,
-     180.5
-    ],
-    [
-     0.3069,
-     154.1
-    ],
-    [
-     0.314,
-     153.4
-    ],
-    [
-     0.3966,
-     145.7
-    ],
-    [
-     0.4379,
-     142.2
-    ],
-    [
-     0.4517,
-     141.1
-    ],
-    [
-     0.6307,
-     129.0
-    ],
-    [
-     0.8168,
-     119.4
-    ],
-    [
-     0.9545,
-     113.5
-    ],
-    [
-     1.003,
-     111.6
-    ],
-    [
-     1.368,
-     100.2
-    ],
-    [
-     1.727,
-     91.91
-    ],
-    [
-     1.975,
-     87.3
-    ],
-    [
-     2.484,
-     79.74
-    ],
-    [
-     3.057,
-     73.29
-    ],
-    [
-     4.028,
-     65.31
-    ],
-    [
-     5.02,
-     59.45
-    ],
-    [
-     6.668,
-     52.55
-    ],
-    [
-     8.48,
-     47.26
-    ],
-    [
-     10.15,
-     43.62
-    ],
-    [
-     11.79,
-     40.79
-    ],
-    [
-     19.96,
-     32.15
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dmbr0520lt1"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/mbr0520lt1.lib",
-   "note": ".model Dmbr0520lt1; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1157,16 +844,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 0.5 A: model 357 mV, curve 356 mV; largest gap from 2 % to 200 % of that current +11 mV at 0.9721 A. VF at 100 C, 0.5 A: model 263 mV, curve 279 mV; largest gap from 2 % to 200 % of that current -22 mV at 0.9721 A. CJ up to -4% off the curve (at 0.4379 V); junction charge 1.07 nC against 1.07 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
- "notes": [
-  "The model leaks 0.82 uA at 19.97 V, 25 C against 19.02 uA on the curve: take leakage from ir_vs_vr, not from the model."
  ]
 }

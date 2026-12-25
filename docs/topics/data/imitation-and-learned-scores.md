@@ -7,7 +7,8 @@ Keys: imitation learning, GeniusRoute, ChiPFormer, DevFormer, TEWL, net ordering
 
 1. Human placements carry learnable signal; part swaps alone cost most of it, so assignment within groups matters ([score study](#which-placement-measures-predict-a-clean-route)) [P, third-party].
 2. Imitation works only in narrow, data-efficient forms; nothing is end-to-end on PCBs [P].
-3. Learned scores beat simple signals only with ≥ tens of diverse boards ([circuit-skills](#which-placement-measures-predict-a-clean-route) vs [kicad-tools](#kicad-tools-calibration-studies)) [P, third-party].
+3. **Our own test, did not work** (stored data, 9,809 placements of 211 boards, 42 features): no model beat the best single feature; on 201 same-arm seed pairs flyline crossings order pairs at 0.629 [0.567, 0.686], every model at 0.52–0.56, HPWL at chance ([dead-ends-2611 § 4](../../research/dead-ends-2611.md#4-learned-placement-level-failure-model)) [C].
+4. Learned scores beat simple signals only with ≥ tens of diverse boards ([circuit-skills](#which-placement-measures-predict-a-clean-route) vs [kicad-tools](#kicad-tools-calibration-studies)) [P, third-party].
 
 ## Imitation-learning precedents
 
@@ -58,9 +59,9 @@ circuit-skills score study [P, third-party, unreviewed]: 64 boards, 320 placemen
 
 ## Open questions
 
-- Learned rankers fail (kicad-tools, 2–7 boards) or help (circuit-skills, 64 boards); corpus size and diversity appear decisive.
+- Learned rankers fail (kicad-tools, 2–7 boards; ours, 211 boards of one placer family and the humans) or help (circuit-skills, 64 boards with several placers and swaps): diversity of placements, not board count, appears decisive [I].
 - Designer clean-route rates 0.56 vs 0.63 ([hint study](layout-retrieval-and-reuse.md#how-much-do-coarse-human-derived-constraints-transfer)) come from different board subsets.
-- No peer-reviewed PCB study of learned vs rule priors; no imitation learning of PCB routing topology.
+- (b) of rule 5 is answered for passives: corpus priors as springs made opens worse ([measured-priors](measured-priors.md#open-questions)). No peer-reviewed PCB study of learned vs rule priors; no imitation learning of PCB routing topology.
 
 ## Sources
 
