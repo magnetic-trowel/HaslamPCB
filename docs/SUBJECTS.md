@@ -4475,6 +4475,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - P-late: [research/dead-ends-2611d#3-windows-after-restarts-on-the-merit-boards-p-late-polish-merit](research/dead-ends-2611d.md#3-windows-after-restarts-on-the-merit-boards-p-late-polish-merit) (2026-11)
 - P/N: [llm/net-role-classification#commercial-detectors](topics/llm/net-role-classification.md#commercial-detectors)
 - P/N swap: [rules/interfaces/sata-ufs-sd#sata-rules](topics/rules/interfaces/sata-ufs-sd.md#sata-rules)
+- P/V²: [ideas/physics-first/power-distribution#12-minimum-rail-copper-σ-id²-pd1s-basis](ideas/physics-first/power-distribution.md#12-minimum-rail-copper-σ-id²-pd1s-basis)
 - P01-P59: [physics/derivation-audit-table](topics/physics/derivation-audit-table.md); [physics/rule-genealogy-power-analog-thermal](topics/physics/rule-genealogy-power-analog-thermal.md)
 - P01–P59: [research/physics/rule-genealogy#idea-and-how-it-works](research/physics/rule-genealogy.md#idea-and-how-it-works) (partial, 2026-12)
 - P0–P7: [verification/dev-eval-plan](topics/verification/dev-eval-plan.md)
@@ -4691,6 +4692,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - PCM: [landscape/kicad-ai-tools-and-mcp-servers#scale](topics/landscape/kicad-ai-tools-and-mcp-servers.md#scale)
 - PCM plugins: [landscape/open-source-placers](topics/landscape/open-source-placers.md)
 - PCM rules: [licensing/kicad-and-gpl-ecosystem-notes#kicad-plugins-and-pcm](topics/licensing/kicad-and-gpl-ecosystem-notes.md#kicad-plugins-and-pcm)
+- PD: [ideas/physics-first/power-distribution#12-minimum-rail-copper-σ-id²-pd1s-basis](ideas/physics-first/power-distribution.md#12-minimum-rail-copper-σ-id²-pd1s-basis); [ideas/physics-first/README#status-at-head-2026-12-25](ideas/physics-first/README.md#status-at-head-2026-12-25)
 - PD2: [rules/isolation-creepage#lookup-tables](topics/rules/isolation-creepage.md#lookup-tables)
 - PDAgent-Bench: [llm/llm-guided-placement-systems#llm-roles-across-systems](topics/llm/llm-guided-placement-systems.md#llm-roles-across-systems); [llm/pcb-llm-benchmarks#understanding-benchmarks](topics/llm/pcb-llm-benchmarks.md#understanding-benchmarks)
 - pdist-pd5: [research/dead-ends-2612-stages#4-narrow-a-rail-before-ripping-up-exppdist](research/dead-ends-2612-stages.md#4-narrow-a-rail-before-ripping-up-exppdist)
@@ -4989,6 +4991,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - POA A/B: [kicad/mcp-server-lessons](topics/kicad/mcp-server-lessons.md)
 - POA mcp-server-kicad: [licensing/reuse-matrix](topics/licensing/reuse-matrix.md)
 - PoE: [rules/interfaces/ethernet#ethernet-rules-table](topics/rules/interfaces/ethernet.md#ethernet-rules-table)
+- point of load: [ideas/physics-first/power-distribution#13-drop-limited-vs-heat-limited-crossover-length](ideas/physics-first/power-distribution.md#13-drop-limited-vs-heat-limited-crossover-length)
 - pointer manifest: [data/open-board-sources#pointer-manifest](topics/data/open-board-sources.md#pointer-manifest)
 - Poisson-disk stitching: [physics/cross-domain-lessons#use-in-haslam](topics/physics/cross-domain-lessons.md#use-in-haslam); [ideas/physics-first/cross-domain-fields-and-computation](ideas/physics-first/cross-domain-fields-and-computation.md)
 - PolarFire: [rules/interfaces/ddr#ddr4-ti-am62xam62lx-rules](topics/rules/interfaces/ddr.md#ddr4-ti-am62xam62lx-rules)
@@ -5051,6 +5054,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - power: [code elastic/power.py](../haslam/src/haslam/elastic/power.py) Cheap power estimates for placement and routing
 - power copper: [routing/routing-stages#as-built-stages-1-2-3-5-6-branch-rf-plan](topics/routing/routing-stages.md#as-built-stages-1-2-3-5-6-branch-rf-plan)
 - power diagram: [ideas/original/layer-collapse](ideas/original/layer-collapse.md)
+- power distribution: [ideas/physics-first/power-distribution](ideas/physics-first/power-distribution.md)
 - power inductor list: [data/parts-index](topics/data/parts-index.md)
 - power integrity: [verification/checklist-full-power-ground-hs-rf-emc#checklist-items](topics/verification/checklist-full-power-ground-hs-rf-emc.md#checklist-items)
 - power layers: [kicad/specctra-freerouting-integration#pitfalls-seen-in-our-benchmark-kicad-1007-freerouting-250](topics/kicad/specctra-freerouting-integration.md#pitfalls-seen-in-our-benchmark-kicad-1007-freerouting-250)
@@ -5364,8 +5368,10 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - radiative boundary: [ideas/physics-first/lens-th#c-heat-paths-are-electrical-elements](ideas/physics-first/lens-th.md#c-heat-paths-are-electrical-elements)
 - radiator inventory: [physics/functional-evaluation#4-excitations-and-radiators-planned](topics/physics/functional-evaluation.md#4-excitations-and-radiators-planned)
 - rail clear: [research/dead-ends-2612-placer#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear](research/dead-ends-2612-placer.md#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear)
+- rail copper demand: [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant)
 - rail group: [routing/critical-net-routing#what-is-routed](topics/routing/critical-net-routing.md#what-is-routed)
 - rail groups: [research/placement/haslam-comprehension-brief#idea-and-how-it-works](research/placement/haslam-comprehension-brief.md#idea-and-how-it-works) (worked, 2026-10)
+- rail stiffness I/V: [ideas/physics-first/power-distribution](ideas/physics-first/power-distribution.md)
 - rail voltage: [research/placement/haslam-comprehension-brief](research/placement/haslam-comprehension-brief.md) (worked, 2026-10)
 - rail_clear: [research/dead-ends-2612-placer#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear](research/dead-ends-2612-placer.md#1-rail-clear-other-nets-ripped-out-of-the-rails-corridors-after-routing-rail_clear)
 - rail_dc: [physics/functional-evaluation#3-checks](topics/physics/functional-evaluation.md#3-checks)
@@ -6926,6 +6932,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - trace_rise_c: [research/dead-ends-2612-trunks#3-default-dc-terms-with-hand-set-rates](research/dead-ends-2612-trunks.md#3-default-dc-terms-with-hand-set-rates)
 - tracemaker: [STATE#environment-variables](STATE.md#environment-variables); [research/dead-ends-2611#12-tracemaker-as-a-replacement-engine](research/dead-ends-2611.md#12-tracemaker-as-a-replacement-engine) (2026-11); [research/routing/pcbworld-d3-2611#rivals-published-claims-all-self-reported-d3-a--d3-b](research/routing/pcbworld-d3-2611.md#rivals-published-claims-all-self-reported-d3-a--d3-b) (2026-11); [landscape/measured-tool-comparisons#other-router-and-tool-measurements](topics/landscape/measured-tool-comparisons.md#other-router-and-tool-measurements); [verification/benchmarks#other-benchmarks-and-datasets](topics/verification/benchmarks.md#other-benchmarks-and-datasets); [licensing/reuse-matrix#tracemaker](topics/licensing/reuse-matrix.md#tracemaker); [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages); [code route/tracemaker.py](../haslam/src/haslam/route/tracemaker.py) TraceMaker as the bridge's first router (bridge opts first_router "tracemaker" / "tracemaker-only"). ...
 - TraceMaker licence: [licensing/reuse-matrix](topics/licensing/reuse-matrix.md)
+- track vs plane scaling: [ideas/physics-first/power-distribution](ideas/physics-first/power-distribution.md)
 - track width: [research/routing/power-net-track-width#w112-a-current-for-every-power-net-widthgate-coverage-2026-12-03](research/routing/power-net-track-width.md#w112-a-current-for-every-power-net-widthgate-coverage-2026-12-03); [data/measured-priors#routing-style-priors-same-128-boards](topics/data/measured-priors.md#routing-style-priors-same-128-boards)
 - Track.length: [kicad/kipy-and-swig-bindings#kipy-traps-found-by-mcp-servers](topics/kicad/kipy-and-swig-bindings.md#kipy-traps-found-by-mcp-servers)
 - track_heating.py: [research/physics/anchors-2611#check-3-result-track-heating](research/physics/anchors-2611.md#check-3-result-track-heating) (worked, 2026-11)
@@ -7557,6 +7564,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 ## Σ
 
 - σ: [physics/solver-ladder#1-one-evaluator-contract](topics/physics/solver-ladder.md#1-one-evaluator-contract); [ideas/physics-first/simulation#b-trust-calibration-and-escalation](ideas/physics-first/simulation.md#b-trust-calibration-and-escalation)
+- Σ I·d²: [ideas/physics-first/power-distribution#12-minimum-rail-copper-σ-id²-pd1s-basis](ideas/physics-first/power-distribution.md#12-minimum-rail-copper-σ-id²-pd1s-basis)
 - σ-margin: [ideas/physics-first/thermal-hv-mfg#d-fabrication-processes](ideas/physics-first/thermal-hv-mfg.md#d-fabrication-processes)
 - Σφ(u): [architecture/physics-driven-build#5-first-routing-ab](topics/architecture/physics-driven-build.md#5-first-routing-ab)
 
