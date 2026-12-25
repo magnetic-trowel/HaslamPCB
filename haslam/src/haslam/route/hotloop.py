@@ -80,6 +80,8 @@ MARGIN_WHY = ("a return at height h spreads as h / (x^2 + h^2): a 1 mm band hold
 SETTINGS = ("hotloop_keepout", "hotloop_keepout_mm", "hotloop_cells", "hotloop_vias", "hotloop_pours",
             "hotloop_budget_s", "hotloop_keepout_pours", "hotloop_lift", "hotloop_keepout_loopvias", "hotloop_clear",
             "hotloop_clear_force")
+CELL_KINDS = ("buck", "boost", "inverting")     # the topologies the stage lays: half bridges gained nothing (loop L
+                                                # 1.06x, hotloop-sw round 3) and their copper walled in the gate nets
 
 
 def _log(msg):
@@ -130,7 +132,8 @@ def _session(board_path, info, st, opts, log, pour_links=False):
     PF.apply(board, (intent or {}).get("pins"))
     copts = dict(kinds=("cell",), rails="none", complete_mm=0.0, island_mm=0.0, thermal_spokes=False,
                  place_allocs=False, guards=(), cell_price="W", cell_via_array=bool(st["vias"]), cell_widest_fit=True,
-                 pour_links=pour_links,
+                 pour_links=pour_links, cell_kinds=CELL_KINDS, cell_wall_fallback=False,
+                 cell_ref_check=("inverting",),
                  intent=intent, **intent_opts(intent))
     return Session(board_path, info=info, opts=copts, log=log, board=board)
 
@@ -746,6 +749,8 @@ def cell_hazards(mods):
         left = [f for f in m.flags if f.get("flag") == "ipc_floor_unroutable"]
         if m.kind != "cell" or not (left or m.status in ("failed", "error", "skipped")):
             continue
+        if any(n.endswith("not a kind the stage lays") for n in m.notes):
+            continue                # left to the general router by the setting, not a cell the stage could not lay
         out.append(H.make(
             "hotloop_cell_unrouted", "warn", "electrical",
             f"{m.id}: the hot-loop stage could not lay {len(left) or 'any'} of its loop hops ({m.status}); the "
@@ -757,9 +762,18 @@ def cell_hazards(mods):
     return out
 
 
-def _pad_fill_contacts(path, info):
+SPOKES_MIN = 2           # contacts (thermal spokes) a pad keeps with its fill before KiCad calls it starved_thermal
+
+
+def _pad_fill_contacts(path, info, tracks=None):
     """{(pad uuid, layer)} of the pads on a zone's net whose copper touches their net's zone fill on
-    `path` (refilled as kicad-cli's DRC does), this stage's own pours and keep-outs left out."""
+    `path` (refilled as kicad-cli's DRC does), this stage's own pours and keep-outs left out. Also
+    (pad uuid, layer, "spokes") for a pad that touches its fill in at least SPOKES_MIN separate places (its thermal
+    spokes), so a pad the cells starve of spokes is lost too (nekoink, cells-robust: 4 of C's 8 new starved_thermal
+    pads within 3 mm of a cell's parts, U1's exposed pad among them). `tracks`: {(net, layer): geometry} of the
+    board's same-net tracks and vias, taken out of the fill before the spokes are counted: KiCad counts only the
+    zone's own spokes, and a track of the pad's net on the pad takes a spoke's place (sporniket xl4005, cells-robust2:
+    the buck's ground hop on U101.1 left it one spoke, starved_thermal; the fill still touched the pad round it)."""
     from shapely.ops import unary_union
     from haslam.board import pcbnew_io as PIO
     fills = {}
@@ -776,7 +790,25 @@ def _pad_fill_contacts(path, info):
             f = fills.get((net, l))
             if f is not None and g is not None and not g.is_empty and g.intersection(f).area > 1e-4:
                 out.add((pad.get("uuid"), l))
+                t_ = (tracks or {}).get((net, l))
+                f_ = f.difference(t_) if t_ is not None and not t_.is_empty else f
+                touch = g.buffer(0.02).intersection(f_).difference(g.buffer(-0.02))
+                parts = [x for x in getattr(touch, "geoms", [touch]) if x.area > 1e-5]
+                if len(parts) >= SPOKES_MIN:
+                    out.add((pad.get("uuid"), l, "spokes"))
     return out
+
+
+def _dist_to_pad(m, pad, layer):
+    """The distance from a cell's other-net copper on `layer` to a pad (0 when the pad has no shape here)."""
+    try:
+        g = (CN._pad_shapes(pad)[1] or {}).get(layer)
+    except Exception:  # noqa: BLE001 - a pad without geometry (a test's): no order
+        g = None
+    if g is None or g.is_empty:
+        return 0.0
+    ds = [it.geom.distance(g) for it in m.copper if it.net != pad.get("net") and layer in (it.layers or ())]
+    return min(ds) if ds else math.inf
 
 
 def pour_check(s, input_path, info, mods, workdir, log=_log, before=None):
@@ -785,18 +817,41 @@ def pour_check(s, input_path, info, mods, workdir, log=_log, before=None):
     by a cell's other-net copper (giacobot: +BATT, +3V3 and GND cell tracks beside U2's LX pins
     left the solid LX pours no way to the pins). The cells with other-net copper inside that pad's
     zone on that layer are reverted (their copper ripped; the general router lays those nets) and a
-    `hotloop_cell_cut_pour` hazard says so. Returns (hazards, cut pads after the revert)."""
+    `hotloop_cell_cut_pour` hazard says so. A pad left with fewer than SPOKES_MIN thermal
+    spokes counts as cut off. The cells are reverted one at a time, nearest the pad first, until the refill reaches the
+    pad again. Returns (hazards, cut pads after the revert)."""
     from shapely.ops import unary_union
     from haslam import hazards as H
     from .critical_joint import _rip
     if not any(m.copper for m in mods):
         return [], []
-    before = _pad_fill_contacts(input_path, info) if before is None else before
+    def same_net(with_cells):
+        """{(net, layer): union of the space's tracks and vias} (the cells' own items only `with_cells`)."""
+        from shapely.ops import unary_union as U
+        cell_ids = {id(it) for m in mods for it in m.copper}
+        acc = {}
+        sp = getattr(s, "space", None)
+        for l_, its in (getattr(sp, "items", None) or {}).items():
+            for it in its:
+                if it.kind not in ("track", "via") or not it.net or (not with_cells and id(it) in cell_ids):
+                    continue
+                acc.setdefault((it.net, l_), []).append(it.geom.buffer((it.width or 0.0) / 2) if it.kind == "track"
+                                                        else it.geom)
+        return {k: U(v) for k, v in acc.items()}
+
+    def contacts(path, cells=True):
+        return _pad_fill_contacts(path, info, tracks=same_net(cells))
+
+    before = contacts(input_path, cells=False) if before is None else before
     probe = Path(workdir) / "hotloop-pourcheck.kicad_pcb"
     s.write(probe)
-    lost = sorted(before - _pad_fill_contacts(probe, info))
-    if not lost:
+    lost_keys = before - contacts(probe)
+    if not lost_keys:
         return [], []
+    lost = sorted({k[:2] for k in lost_keys})
+
+    def back(u, l, now):        # every contact (and the spokes) the pad had on the input is there again
+        return not any(k[:2] == (u, l) and k not in now for k in before)
     pads = {p.get("uuid"): p for p in info.get("pads") or []}
     zones = [z for z in info.get("zones") or [] if not z.get("rule_area") and z.get("net")
              and not hard_zone(z.get("name"))]
@@ -810,26 +865,49 @@ def pour_check(s, input_path, info, mods, workdir, log=_log, before=None):
         clr = max([float(z.get("clearance") or 0.0) for z in zones if z["net"] == net] + [0.0])
         area = unary_union([r for r in rings if r is not None]).buffer(clr + 0.05) if rings else None
         hit = []
+        starved = (u, l, "spokes") in lost_keys and (u, l) not in lost_keys
+        try:
+            pg = (CN._pad_shapes(pad)[1] or {}).get(l)
+        except Exception:  # noqa: BLE001 - a pad without geometry (a test's)
+            pg = None
         for m in mods:
             for it in m.copper:
-                if it.net == net or l not in (it.layers or ()):
+                if l not in (it.layers or ()):
+                    continue
+                if it.net == net:
+                    # starved of spokes: the pad's own net's cell copper on the pad takes a spoke's place
+                    if starved and pg is not None and it.geom.buffer((it.width or 0.0) / 2).distance(pg) < 0.05:
+                        hit.append(m)
+                        break
                     continue
                 if area is not None and it.geom.buffer((it.width or 0.0) / 2).intersects(area):
                     hit.append(m)
                     break
         found.append((u, l, pad, net, hit))
+    def revert(m, pad, net, l):
+        log(f"hotloop: {m.id} cut {pad.get('ref')}.{pad.get('number')} ({net}) off its pour on {l}; reverted")
+        _rip(s, m)
+        m.status = "reverted"
+        m.notes = [f"reverted: its copper cut {pad.get('ref')}.{pad.get('number')} ({net}) off its pour on {l}"]
+
+    # nearest first, the fills re-checked after each revert: a pad cut off from a board-wide pour named every
+    # cell with other-net copper anywhere in it (hvdc: U20.6's GND cut, all four cells reverted, the stage laid
+    # nothing and still spent its time); the cell beside the pad is nearly always the one that cut it
+    now = None
     for u, l, pad, net, hit in found:
-        for m in hit:
-            if m.status != "reverted":
-                log(f"hotloop: {m.id} cut {pad.get('ref')}.{pad.get('number')} ({net}) off its pour on {l}; reverted")
-                _rip(s, m)
-                m.status = "reverted"
-                m.notes = [f"reverted: its copper cut {pad.get('ref')}.{pad.get('number')} ({net}) off its pour on {l}"]
-    if any(hit for *_, hit in found):
-        s.write(probe)
-        gone = sorted(before - _pad_fill_contacts(probe, info))
-    else:
-        gone = lost
+        if now is not None and back(u, l, now):
+            continue
+        for m in sorted(hit, key=lambda m_: _dist_to_pad(m_, pad, l)):
+            if m.status == "reverted":
+                continue
+            revert(m, pad, net, l)
+            s.write(probe)
+            now = contacts(probe)
+            if back(u, l, now):
+                break
+    for f in found:                 # a hazard names the cells actually reverted
+        f[4][:] = [m for m in f[4] if m.status == "reverted"]
+    gone = sorted({k[:2] for k in before - now}) if now is not None else lost
     still = set(gone)
     out = []
     for u, l, pad, net, hit in found:
@@ -855,19 +933,20 @@ def pour_check(s, input_path, info, mods, workdir, log=_log, before=None):
     return out, gone
 
 
-REACH_WINDOW = 2.5     # mm around a pad within which reach_check looks for its way to its net
+REACH_MARGIN = 5.0     # mm round a cell's copper within which reach_check follows every pin's way to its net
 
 
-def _reach(pad, cop, layer, items, info, window):
-    """Whether pad (copper `cop` on `layer`) has a way to its net within `window` past `items` (Space
-    items on that layer): the free room a track of its net's width can use (other nets' copper kept at
-    its clearance) that holds the pad and meets another piece of its net, a zone of its net, or the
-    window's edge (a way on that the window does not see), or a place for a via of its net (a way
-    on another layer, beside or in the pad; the fixture buck's U1.1 sits inside its own cell's loop
-    and leaves by a via)."""
+def _room(net, layer, items, info, window, cache=None, tag=None):
+    """The room `net` has on `layer` within `window` past `items` (Space items on that layer): (free components a
+    track of its net's width can use, its own copper and pourable zones, the via sites, the window, the track
+    width). Other nets' copper is kept at the net's clearance; a zone of the net counts only where it can still
+    pour past them (its clearance, then its minimum width: open-authenticator's U4.2 reached its L1-Pad2 zone's
+    outline at a corner the cell's +3V3 hop had left too thin to pour). Cached per (net, layer, window, tag)."""
+    key = (net, layer, window, tag)
+    if cache is not None and key in cache:
+        return cache[key]
     from shapely.geometry import box
     from shapely.ops import unary_union
-    net = pad.get("net")
     clr, w = CN._class_of(info, net)
     win = box(*window)
     ncs = info.get("netclasses") or {}
@@ -890,54 +969,143 @@ def _reach(pad, cop, layer, items, info, window):
         else:
             obst.append(g.buffer(clr + w / 2))
             raw.append(g)
+    rawu = unary_union(raw) if raw else None
     for z in info.get("zones") or []:
         if z.get("net") == net and layer in (z.get("layers") or []) and not z.get("rule_area"):
-            # the zone where it can still pour past the other nets' copper here (its clearance, then its minimum
-            # width): open-authenticator's U4.2 reached its L1-Pad2 zone's outline at a corner the cell's +3V3 hop
-            # had left too thin to pour, and was left unconnected
             zg = unary_union([x for x in (CN._poly(r) for r in z["rings"]) if x is not None]).intersection(win)
             if zg.is_empty:
                 continue
             zc, mt = float(z.get("clearance") or 0.0), max(float(z.get("min_thickness") or 0.0), 0.05)
-            pour = zg.difference(unary_union([g.buffer(zc) for g in raw])) if raw else zg
+            pour = zg.difference(rawu.buffer(zc)) if rawu is not None else zg
             pour = pour.buffer(-mt / 2).buffer(mt / 2)
             if not pour.is_empty:
                 own.append(pour)
     free = win.difference(unary_union(obst)) if obst else win
+    # a via beside a pad or in it: the last mile leaves a walled-in pad through a via in the pad
+    # (olimex urc: C' joined U1.3 to R4 that way, between the cell's GND copper and U1's other pins)
+    vfree = win.difference(rawu.buffer(clr + via_r)) if rawu is not None else win
+    out = (list(getattr(free, "geoms", [free])), own, vfree, win, w)
+    if cache is not None:
+        cache[key] = out
+    return out
+
+
+VIA_SAMPLES = 400      # at most this many grid points tried as via sites in a pin's room (_reach, via_ok)
+
+
+def _legal_via_in(area, net, via_ok, step=0.1):
+    """Whether `area` (a pin's free room past the cells' copper) holds a point where `via_ok(net, x, y)` allows a via
+    of the net's class: the router's own via rules (critical_space.Space.via_violations), not just room for a via's
+    copper. Grid points over the area's bounds, coarsened to VIA_SAMPLES."""
+    import numpy as np
+    from shapely.geometry import Point
+    if area is None or area.is_empty:
+        return False
+    x0, y0, x1, y1 = area.bounds
+    n = max(1, int(((x1 - x0) / step + 1) * ((y1 - y0) / step + 1)))
+    if n > VIA_SAMPLES:
+        step *= (n / VIA_SAMPLES) ** 0.5
+    for x in np.arange(x0 + step / 2, x1, step):
+        for y in np.arange(y0 + step / 2, y1, step):
+            if area.contains(Point(x, y)) and via_ok(net, float(x), float(y)):
+                return True
+    return False
+
+
+def _reach(pad, cop, layer, items, info, window, cache=None, tag=None, via_ok=None):
+    """Whether pad (copper `cop` on `layer`) has a way to its net within `window` past `items`: the free room
+    (_room) that holds the pad meets another piece of its net, a zone of its net where it can pour, the window's
+    edge (a way on that the window does not see), or a via site (a way on another layer; the fixture buck's U1.1
+    sits inside its own cell's loop and leaves by a via)."""
+    from shapely.ops import unary_union
+    comps_all, own, vfree, win, w = _room(pad.get("net"), layer, items, info, window, cache, tag)
     seed = cop.buffer(-min(w / 2, 0.05)) if not cop.buffer(-min(w / 2, 0.05)).is_empty else cop.centroid.buffer(1e-3)
-    comps = [c for c in getattr(free, "geoms", [free]) if c.intersects(seed)]
+    comps = [c for c in comps_all if c.intersects(seed)]
     if not comps:
         return False
-    room = unary_union(comps).buffer(w / 2)
+    cu = unary_union(comps)
+    room = cu.buffer(w / 2)
     targets = [g for g in own if not g.equals(cop) and g.intersection(cop).area < 0.9 * cop.area]
     if targets and room.intersects(unary_union(targets)):
         return True
     if room.intersects(win.exterior.buffer(w)):
         return True
-    # a via beside the pad or in it: the last mile leaves a walled-in pad through a via in the pad
-    # (olimex urc: C' joined U1.3 to R4 that way, between the cell's GND copper and U1's other pins)
-    vfree = win.difference(unary_union([g.buffer(clr + via_r) for g in raw])) if raw else win
-    return unary_union(comps).intersects(vfree)
+    if via_ok is not None:
+        return _legal_via_in(cu.intersection(vfree), pad.get("net"), via_ok)
+    return cu.intersects(vfree)
+
+
+def drop_cells(s, mods, log=_log):
+    """Rip the copper of a failed cell, whose hops are no loop, and of a partial one with a gap (critical_modules.
+    cell_gaps: a hop the stage could not lay, a return it could not close): its laid hops, locked, walled in the hops
+    left to the router (arvsom U6: L6.1 and U6.5 open; hv-probe U21: a loop 1.29x the router's own). The general router
+    lays those nets."""
+    from .critical_joint import _rip
+    from .critical_modules import cell_gaps
+    for m in mods:
+        if not m.copper:
+            continue
+        if m.status == "failed":
+            log(f"hotloop: {m.id} failed; its {len(m.copper)} item(s) ripped")
+            _rip(s, m)
+            m.status, m.notes = "failed", ["failed: its partial copper ripped"]      # _rip sets "pending"
+        elif m.status == "partial" and cell_gaps(m):
+            gaps = cell_gaps(m)
+            log(f"hotloop: {m.id} partial ({'; '.join(gaps[:3])}); its {len(m.copper)} item(s) ripped")
+            _rip(s, m)
+            m.status, m.notes = "failed", [f"partial, ripped: {g}" for g in gaps[:3]]
+
+
+class _ById:
+    """`in` by identity (Space.via_violations' ignore): the cells' own items."""
+    def __init__(self, ids):
+        self.ids = ids
+
+    def __contains__(self, it):
+        return id(it) in self.ids
 
 
 def reach_check(s, info, mods, log=_log):
-    """The post-cells reachability check: every pad of a net that has a way to its net on the input
-    (its zone, another of its pads, or on out of the window) still has one past the cells' other-net
-    copper, checked on the cells' Space within REACH_WINDOW of the pad (_reach). A pad that lost its
-    way reverts the cells whose other-net copper lies in its window, and a `hotloop_cell_blocks_pin`
-    hazard says so. Catches what the escape lanes and pour links do not foresee (open-authenticator:
-    the cell's GND via between U4's L1 pins and their zones). Returns (hazards, pads still blocked)."""
+    """The post-cells reachability check: every pin near the cells that has a way to its net on the input (another
+    piece of its net, a zone of it where it can pour, a via site, or on out of the window) still has one past the
+    cells' other-net copper. The window is each cell's copper grown by REACH_MARGIN (merged where they overlap),
+    so a pin walled in by a cell's whole loop is seen, not only one closed in within a few mm (kestrel esc, round
+    3: half-bridge cells' locked copper walled in the motor gate nets). A pin that lost its way reverts the cells
+    whose other-net copper lies in that window, and a `hotloop_cell_blocks_pin` hazard says so. Returns (hazards,
+    pins still blocked)."""
     from haslam import hazards as H
     from .critical_joint import _rip
     cell_items = {id(it): m for m in mods for it in m.copper}
     if not cell_items:
         return [], []
     sp = s.space
-    near = {}
+    boxes = []
     for m in mods:
-        for it in m.copper:
-            for l in it.layers:
-                near.setdefault(l, []).append(it)
+        if not m.copper:
+            continue
+        xs = [it.bbox for it in m.copper]
+        boxes.append([min(b[0] for b in xs) - REACH_MARGIN, min(b[1] for b in xs) - REACH_MARGIN,
+                      max(b[2] for b in xs) + REACH_MARGIN, max(b[3] for b in xs) + REACH_MARGIN])
+    merged = True
+    while merged:                       # overlapping windows merge into one
+        merged = False
+        for a in range(len(boxes)):
+            for b in range(a + 1, len(boxes)):
+                A, B = boxes[a], boxes[b]
+                if A[0] <= B[2] and B[0] <= A[2] and A[1] <= B[3] and B[1] <= A[3]:
+                    boxes[a] = [min(A[0], B[0]), min(A[1], B[1]), max(A[2], B[2]), max(A[3], B[3])]
+                    del boxes[b]
+                    merged = True
+                    break
+            if merged:
+                break
+    windows = [tuple(b) for b in boxes]
+    cache = {}
+    # a via site counts only where the router may put the net's via (Space.via_violations), judged without the cells'
+    # copper before and with it after (glider U9.4: room for a via's copper, none legal, the pin left open)
+    mine_ids = _ById(set(cell_items))
+    ok_before = lambda net, x, y: not sp.via_violations(net, x, y, ignore=mine_ids, first=True)
+    ok_after = lambda net, x, y: not sp.via_violations(net, x, y, first=True)
     found = []
     for pad in info.get("pads") or []:
         net = pad.get("net")
@@ -946,14 +1114,18 @@ def reach_check(s, info, mods, log=_log):
         for l, cop in (CN._pad_shapes(pad)[1] or {}).items():
             if cop is None or cop.is_empty or l not in sp.items:
                 continue
-            x0, y0, x1, y1 = cop.bounds
-            window = (x0 - REACH_WINDOW, y0 - REACH_WINDOW, x1 + REACH_WINDOW, y1 + REACH_WINDOW)
-            mine = [it for it in near.get(l, ()) if it.net != net and not (it.bbox[2] < window[0] or it.bbox[0] > window[2]
-                                                                          or it.bbox[3] < window[1] or it.bbox[1] > window[3])]
+            c = cop.centroid
+            window = next((wd for wd in windows if wd[0] <= c.x <= wd[2] and wd[1] <= c.y <= wd[3]), None)
+            if window is None:
+                continue
+            mine = [it for it in sp.items[l] if id(it) in cell_items and it.net != net
+                    and not (it.bbox[2] < window[0] or it.bbox[0] > window[2] or it.bbox[3] < window[1]
+                             or it.bbox[1] > window[3])]
             if not mine:
                 continue
             base = [it for it in sp.items[l] if id(it) not in cell_items]
-            if not _reach(pad, cop, l, base, info, window) or _reach(pad, cop, l, sp.items[l], info, window):
+            if not _reach(pad, cop, l, base, info, window, cache, "before", via_ok=ok_before) \
+                    or _reach(pad, cop, l, sp.items[l], info, window, cache, "after", via_ok=ok_after):
                 continue
             hit = []
             for it in mine:
@@ -970,7 +1142,7 @@ def reach_check(s, info, mods, log=_log):
                 m.status = "reverted"
                 m.notes = [f"reverted: its copper closed {pad.get('ref')}.{pad.get('number')} ({net})'s way to its net on {l}"]
     still = [(pad.get("uuid"), l) for pad, l, net, hit, cop, window in found
-             if not _reach(pad, cop, l, sp.items[l], info, window)]
+             if not _reach(pad, cop, l, sp.items[l], info, window, via_ok=ok_after)]
     out = []
     for pad, l, net, hit, *_ in found:
         name = f"{pad.get('ref')}.{pad.get('number')}"
@@ -1005,6 +1177,7 @@ def stage(input_path, info, workdir, opts=None, log=_log, time_s=None):
             s.route(budget_s=budget)
             mods = [m for m in s.modules if m.kind == "cell"]
             rep["hazards"] += s.hazards() + cell_hazards(mods)
+            drop_cells(s, mods, log=log)
             hz, rep["pour_cut"] = pour_check(s, input_path, s.info, mods, wd, log=log)
             rep["hazards"] += hz
             hz, rep["pin_blocked"] = reach_check(s, s.info, mods, log=log)

@@ -3,6 +3,7 @@
 """haslam.route.hotloop and the cell stage's options (R1-R5 of haslam-hot-loops), on the synthetic
 buck board of critical_fixtures, without KiCad."""
 import math
+from pathlib import Path
 
 import pytest
 from shapely.geometry import Point, Polygon
@@ -435,7 +436,7 @@ def test_pour_check_names_a_cell_for_every_pad_it_cut_and_reports_after_the_reve
                                              geom=LineString([(10, 10), (11, 10)]))], status="routed", notes=[])
     before = {("p7", "F.Cu"), ("p9", "F.Cu")}
     monkeypatch.setattr(hotloop, "_pad_fill_contacts",
-                        lambda path, info: before if cell.status == "reverted" else set())
+                        lambda path, info, tracks=None: before if cell.status == "reverted" else set())
     monkeypatch.setattr(critical_joint, "_rip", lambda s, m: setattr(m, "copper", []))
     s = NS(write=lambda p: None)
     hz, gone = hotloop.pour_check(s, None, info, [cell, other], tmp_path, log=lambda *a: None, before=before)
@@ -443,6 +444,30 @@ def test_pour_check_names_a_cell_for_every_pad_it_cut_and_reports_after_the_reve
     assert [h["evidence"]["reverted"] for h in hz] == [["cell:buck:U2"], ["cell:buck:U2"]]
     assert all(h["evidence"]["restored"] and "touches its pour again" in h["message"] for h in hz)
     assert not any("none was reverted" in h["message"] for h in hz)
+
+
+def test_pour_check_nearest_reverts_only_the_cell_beside_a_pad_cut_off_a_board_wide_pour(tmp_path, monkeypatch):
+    """hvdc (inverters A/B): U20.6's GND pad was cut off the board-wide GND pour, and every cell with other-net copper
+    anywhere in that pour was reverted, so the stage laid nothing. Nearest first, with the fill re-checked after each
+    revert, only the cell beside the pad goes."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import LineString
+    from haslam.route import critical_joint
+    sq = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    pad = dict(uuid="p6", ref="U20", number="6", net="GND", layers=["F.Cu"], poly=[[sq(0.0, 0.0, 1.0, 1.0)]])
+    info = dict(pads=[pad], zones=[dict(net="GND", layers=["F.Cu"], rings=[[sq(-50, -50, 50, 50)]], clearance=0.2)])
+    mk = lambda i, x: NS(id=i, status="routed", notes=[], copper=[NS(net="VIN", layers=("F.Cu",), width=0.3,
+                                                                       geom=LineString([(x, 0.5), (x + 2, 0.5)]))])
+    near, far = mk("cell:buck:U20", 1.3), mk("cell:inverting:U21", 30.0)
+    before = {("p6", "F.Cu")}
+    monkeypatch.setattr(hotloop, "_pad_fill_contacts",
+                        lambda path, info, tracks=None: before if near.status == "reverted" else set())
+    monkeypatch.setattr(critical_joint, "_rip", lambda s, m: setattr(m, "copper", []))
+    hz, gone = hotloop.pour_check(NS(write=lambda p: None), None, info, [far, near], tmp_path,
+                                  log=lambda *a: None, before=before)
+    assert gone == [] and near.status == "reverted" and far.status == "routed"
+    (h,) = hz
+    assert h["evidence"]["reverted"] == ["cell:buck:U20"] and h["evidence"]["restored"]
 
 
 def _walled_bst(tmp_path):
@@ -497,7 +522,7 @@ def test_reach_check_needs_the_zone_to_pour_not_just_its_outline(tmp_path):
     from haslam.route import constraints as CN
     cop = CN._pad_shapes(pad)[1]["F.Cu"]
     x0, y0, x1, y1 = cop.bounds
-    win = (x0 - hotloop.REACH_WINDOW, y0 - hotloop.REACH_WINDOW, x1 + hotloop.REACH_WINDOW, y1 + hotloop.REACH_WINDOW)
+    win = (x0 - 2.5, y0 - 2.5, x1 + 2.5, y1 + 2.5)
     assert hotloop._reach(pad, cop, "F.Cu", s.space.items["F.Cu"], s.info, win)
     s.space.add_track("VIN", "F.Cu", 0.2, (123.5, 108.0), (123.5, 109.8), owner=("hop", "x"))
     assert not hotloop._reach(pad, cop, "F.Cu", s.space.items["F.Cu"], s.info, win)
@@ -521,3 +546,182 @@ def test_escape_lanes_aim_at_where_the_zone_can_pour_and_keep_vias_out(tmp_path)
     spokes = Item("corridor", pad["net"], ["F.Cu"], lane, 0.0, None, owner="spokes U1.6")
     assert s.space.need(esc, "GND", "via", "F.Cu") == 0.0 and s.space.need(esc, "GND", "track", "F.Cu") == 0.0
     assert s.space.need(spokes, "GND", "via", "F.Cu") is None
+
+
+def test_failed_cells_leave_no_copper(tmp_path):
+    """kestrel esc, round 3: failed cells' locked hops walled in the motor gate nets."""
+    s = F.session(tmp_path, kinds=("cell",), rails="none")
+    mk = lambda i, st: CM.Module(id=i, kind="cell", spec={}, parts=[], status=st)
+    fb, ok = mk("cell:buck:U9", "failed"), mk("cell:buck:U1", "routed")
+    for k, m in enumerate((fb, ok)):
+        m.copper = [s.space.add_track("VIN", "F.Cu", 0.2, (130.0 + k, 120.0), (130.0 + k, 121.0), owner=("hop", k))]
+    hotloop.drop_cells(s, [fb, ok], log=lambda *a: None)
+    assert fb.status == "failed" and not fb.copper
+    assert ok.status == "routed" and ok.copper and len(s.space.routed) == 1
+
+
+def test_a_cell_outside_the_kinds_is_not_laid_and_reads_as_no_failed_cell(tmp_path):
+    """kestrel esc, cells-first round 4: its half bridges (Q21+Q22, Q23+Q24) were routed with the default kinds
+    (then buck, boost), spending the stage's budget and pushing the kept cells aside, and ripped only afterwards; one
+    that laid nothing stayed "failed" with a hotloop_cell_unrouted hazard. A cell of another kind is now skipped
+    before it is routed: no copper, no time, no hazard."""
+    s = F.session(tmp_path, kinds=("cell",), rails="none", cell_kinds=("boost",))
+    s.route(budget_s=60)
+    (m,) = [m for m in s.modules if m.kind == "cell"]
+    assert CM.cell_kind(m.id) == "buck" and m.status == "skipped" and not m.copper and "seconds" not in m.physics
+    assert m.notes == ["skipped: buck not a kind the stage lays"]
+    assert hotloop.cell_hazards([m]) == []
+    s2 = F.session(tmp_path / "b", kinds=("cell",), rails="none", cell_kinds=("buck", "boost"))
+    s2.route(budget_s=60)
+    (m2,) = [m for m in s2.modules if m.kind == "cell"]
+    assert m2.status == "routed" and m2.copper
+
+
+# ----------------------------------------------------------------------------- cells-robust
+def _walls_vin(monkeypatch):
+    """Every route of a VIN hop walls off another net's pin (GridRouter.boxes_in), as nekoink U1:3's IPSOUT hop
+    walled in U1.8 and U1.10-13."""
+    from types import SimpleNamespace
+    from haslam.route.critical_grid import GridRouter
+    orig = GridRouter.boxes_in
+    pin = SimpleNamespace(geom=Point(0.0, 0.0).buffer(0.1), net="OTHER")
+    monkeypatch.setattr(GridRouter, "boxes_in", lambda self, rt, *a, **k: [(pin, "F.Cu")] if rt is not None and
+                        rt.net == "VIN" and rt.segs else orig(self, rt, *a, **k))
+    monkeypatch.setattr(CM, "_escape_gap", lambda *a, **k: 0.1)
+
+
+def test_a_cell_hop_that_walls_off_a_pin_is_not_laid_with_the_stages_setting(tmp_path, monkeypatch):
+    """cell_wall_fallback (False in the stage): a hop every route of which walls off another net's pin is
+    not laid, and its cell has a gap; with the old behaviour (True, critical's default) the first such route is laid
+    ("no alternative")."""
+    _walls_vin(monkeypatch)
+    s = F.session(tmp_path / "a", kinds=("cell",), rails="none", cell_wall_fallback=False)
+    s.route(budget_s=60)
+    (m,) = [m for m in s.modules if m.kind == "cell"]
+    assert any("walls off a pin of another net; not laid" in n for n in m.notes)
+    assert not any(it.net == "VIN" for it in m.copper) and m.status in ("partial", "failed")
+    assert any("VIN" in g for g in CM.cell_gaps(m))
+    s2 = F.session(tmp_path / "b", kinds=("cell",), rails="none", cell_wall_fallback=True)
+    s2.route(budget_s=60)
+    (m2,) = [m for m in s2.modules if m.kind == "cell"]
+    assert any("(no alternative)" in n for n in m2.notes) and any(it.net == "VIN" for it in m2.copper)
+
+
+def test_a_closed_cell_has_no_gaps(tmp_path):
+    s = F.session(tmp_path, kinds=("cell",), rails="none")
+    s.route(budget_s=60)
+    (m,) = [m for m in s.modules if m.kind == "cell"]
+    assert m.status == "routed" and CM.cell_gaps(m) == []
+
+
+def test_a_hop_with_no_common_layer_is_a_gap_and_its_partial_cell_is_ripped(tmp_path, monkeypatch):
+    """arvsom U6 (round 4): hop 0 had no common copper layer, the cell was kept partial with 8 items locked, and the
+    general router could not reach L6.1 and U6.5 past them. Its gap is recorded, and drop_cells rips it."""
+    orig = CM.hop_layers
+    monkeypatch.setattr(CM, "hop_layers", lambda ctx, ta, tb, prefer=None: [] if ta.net == "VIN" and tb.net == "VIN"
+                        else orig(ctx, ta, tb, prefer=prefer))
+    s = F.session(tmp_path, kinds=("cell",), rails="none")
+    s.route(budget_s=60)
+    (m,) = [m for m in s.modules if m.kind == "cell"]
+    assert m.status == "partial" and m.copper
+    assert any("no common copper layer" in g for g in CM.cell_gaps(m))
+    hotloop.drop_cells(s, [m], log=lambda *a: None)
+    assert m.status == "failed" and not m.copper and not s.space.routed
+    assert m.notes[0].startswith("partial, ripped: hop")
+
+
+def test_a_partial_cell_whose_only_open_hop_returns_through_the_plane_is_kept(tmp_path):
+    """nekoink U3: the ground hop left to the plane, its return vias laid: no gap, the cell stays."""
+    s = F.session(tmp_path, kinds=("cell",), rails="none")
+    m = CM.Module(id="cell:buck:U9", kind="cell", spec={"_gaps": []}, parts=[], status="partial")
+    m.notes = ["hop 2 (GND): returns through the plane"]
+    m.copper = [s.space.add_track("VIN", "F.Cu", 0.2, (130.0, 120.0), (130.0, 121.0), owner=("hop", 0))]
+    hotloop.drop_cells(s, [m], log=lambda *a: None)
+    assert m.status == "partial" and m.copper
+
+
+def test_pad_fill_contacts_counts_thermal_spokes(monkeypatch):
+    """A pad joined to its fill by four spokes keeps its "spokes" key; with three of them cut by
+    other-net copper only the plain contact is left, so the pour check sees a starved pad (nekoink, cells-robust)."""
+    from shapely.geometry import box
+    from haslam.board import pcbnew_io as PIO
+    sq = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    pad = dict(uuid="p1", net="GND", layers=["F.Cu"], poly=[[sq(0.0, 0.0, 1.0, 1.0)]])
+    relief = box(-3, -3, 4, 4).difference(box(-0.3, -0.3, 1.3, 1.3))
+    spokes = [box(0.4, -0.3, 0.6, 0.1), box(0.4, 0.9, 0.6, 1.3), box(-0.3, 0.4, 0.1, 0.6), box(0.9, 0.4, 1.3, 0.6)]
+    monkeypatch.setattr(PIO, "_polys", lambda rl: rl)
+    for n, want in ((4, True), (1, False)):
+        fill = [relief] + spokes[:n]
+        monkeypatch.setattr(PIO, "zone_fills", lambda path, fill=fill: dict(zones=[dict(name="", net="GND",
+                                                                                       layers={"F.Cu": fill})]))
+        got = hotloop._pad_fill_contacts("x", dict(pads=[pad]))
+        assert ("p1", "F.Cu") in got and (("p1", "F.Cu", "spokes") in got) is want, n
+    # sporniket xl4005 (cells-robust2): a same-net track over three of the four spokes leaves one, which KiCad counts
+    fill = [relief] + spokes
+    monkeypatch.setattr(PIO, "zone_fills", lambda path: dict(zones=[dict(name="", net="GND", layers={"F.Cu": fill})]))
+    over = box(-0.4, -0.4, 1.4, 0.15).union(box(-0.4, 0.85, 1.4, 1.4))      # covers the spokes at the top and bottom
+    got = hotloop._pad_fill_contacts("x", dict(pads=[pad]), tracks={("GND", "F.Cu"): over})
+    assert ("p1", "F.Cu", "spokes") in got                                   # left and right spokes remain: 2
+    over3 = over.union(box(-0.4, 0.3, 0.15, 0.7))
+    got = hotloop._pad_fill_contacts("x", dict(pads=[pad]), tracks={("GND", "F.Cu"): over3})
+    assert ("p1", "F.Cu") in got and ("p1", "F.Cu", "spokes") not in got
+
+
+def test_pour_check_reverts_a_cell_that_starves_a_pad_of_spokes(tmp_path, monkeypatch):
+    from types import SimpleNamespace as NS
+    from shapely.geometry import LineString
+    from haslam.route import critical_joint
+    sq = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    pad = dict(uuid="p49", ref="U1", number="49", net="GND", layers=["F.Cu"], poly=[[sq(0.0, 0.0, 1.0, 1.0)]])
+    info = dict(pads=[pad], zones=[dict(net="GND", layers=["F.Cu"], rings=[[sq(-50, -50, 50, 50)]], clearance=0.2)])
+    cell = NS(id="cell:buck:U1:3", status="routed", notes=[], copper=[NS(net="IPSOUT", layers=("F.Cu",), width=0.3,
+                                                                          geom=LineString([(1.2, 0.5), (3, 0.5)]))])
+    full = {("p49", "F.Cu"), ("p49", "F.Cu", "spokes")}
+    monkeypatch.setattr(hotloop, "_pad_fill_contacts", lambda path, info, tracks=None:
+                        full if cell.status == "reverted" or path is None else {("p49", "F.Cu")})
+    monkeypatch.setattr(critical_joint, "_rip", lambda s, m: setattr(m, "copper", []))
+    hz, gone = hotloop.pour_check(NS(write=lambda p: None), None, info, [cell], tmp_path, log=lambda *a: None)
+    assert cell.status == "reverted" and gone == [] and hz[0]["evidence"]["restored"]
+
+
+def test_the_router_style_reference_keeps_a_loop_no_worse_and_rips_a_worse_one(tmp_path, monkeypatch):
+    """cell_ref_check: hvdc U21 in cells-robust, a laid inverting loop at 1.24x the L the
+    general router made. The fixture's buck is laid wide and short, so it quotes no worse than its class-width
+    reference and is kept; against a reference that quotes lower it is ripped and left to the router."""
+    s = F.session(tmp_path / "a", kinds=("cell",), rails="none", cell_ref_check=("buck",))
+    s.route(budget_s=60)
+    (m,) = [m for m in s.modules if m.kind == "cell"]
+    assert m.status == "routed" and m.copper and any("router-style reference" in n and n.endswith("kept")
+                                                     for n in m.notes)
+    from haslam.route import critical
+    monkeypatch.setattr(critical.Session, "ref_quote", lambda self, m: 1e-6)
+    s2 = F.session(tmp_path / "b", kinds=("cell",), rails="none", cell_ref_check=("buck",))
+    s2.route(budget_s=60)
+    (m2,) = [m for m in s2.modules if m.kind == "cell"]
+    assert m2.status == "failed" and not m2.copper and not s2.space.routed
+    assert "left to the general router" in m2.notes[0]
+
+
+def test_a_via_site_counts_only_where_the_via_is_legal():
+    """glider U9.4 (cells-robust) had room for a via's copper and no legal via; the reach check
+    now asks the router's own via rule at grid points of the pin's room."""
+    from shapely.geometry import box
+    area = box(0, 0, 1, 1)
+    assert hotloop._legal_via_in(area, "N", lambda net, x, y: x > 0.8 and y > 0.8)
+    assert not hotloop._legal_via_in(area, "N", lambda net, x, y: False)
+    assert not hotloop._legal_via_in(box(0, 0, 0, 0), "N", lambda net, x, y: True)
+    big = box(0, 0, 100, 100)
+    calls = []
+    hotloop._legal_via_in(big, "N", lambda net, x, y: calls.append(1) or False)
+    assert len(calls) <= 1.2 * hotloop.VIA_SAMPLES
+
+
+def test_reach_check_asks_the_via_rule(tmp_path, monkeypatch):
+    s, pad = _walled_bst(tmp_path)
+    m = CM.Module(id="cell:test:U1", kind="cell", spec={}, parts=[], status="routed")
+    m.copper = [s.space.add_track("VIN", "F.Cu", 0.2, (124.6, 108.2), (124.6, 109.6), owner=("hop", "x"))]
+    seen = []
+    orig = hotloop._reach
+    monkeypatch.setattr(hotloop, "_reach", lambda *a, **k: seen.append(k.get("via_ok")) or orig(*a, **k))
+    hotloop.reach_check(s, s.info, [m], log=lambda *a: None)
+    assert seen and all(callable(v) for v in seen)
