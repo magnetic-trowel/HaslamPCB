@@ -33,10 +33,11 @@ Keys: board-aware stage search, stage pick by board trial, sf-sprint, planned he
      their loads (one sensor board: physics 23.6 -> 772.6).
   2. The synthesis dropped a cell when no core closed its interface, where main exports it without reserved exits.
 - **After the fixes**: keeping the pick, not reusing its poses, and exporting such a cell gave a physics geometric mean of
-  46.6, against 89.7 for the control and 1286 for the search as run: 6 runs on 3 boards, too few for a verdict. The
-  branch head fixes cause 1 in another way (full relax of the reused poses) and adds a synthesis deadline; no campaign
-  ran it. The export for cause 2 is on no branch: when `completed` is empty, `stage_synth` exports each core of the
-  beam without reserved exits.
+  46.6, against 89.7 for the control and 1286 for the search as run: 6 runs on 3 boards, too few for a verdict. The branch head fixes cause 1 in another way (full relax of the reused poses) and adds a synthesis
+  deadline; no campaign ran it. In the same 6 runs a full relax of the reused poses, with the export for cause 2, was not
+  enough: geometric mean 124.7, and bme280-array seed 1 stayed at 759.6 (control 21.0). This suggests not reusing the
+  poses; 6 runs are too few to settle it. Both versions, unreviewed: branch `housekeep/saved-stage-no-reuse` (first commit:
+  full relax; second: poses not reused, 46.6; both with the export).
 - **Reopen if:** stage picking by board trials comes back. Apply both fixes, then run the `sf-sprint` boards that have
   stage cells against current main. `stage/interface.py` lives on in PR #280.
 - **Code:** tag `archive/board-aware-stage-search` f34c0cde02253b5bb356f9b14104aec5e4fa1ef3 (#240); `archive/claude/board-aware-stage-search`
