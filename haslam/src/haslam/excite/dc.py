@@ -45,6 +45,9 @@ Observers (requirements: the intent file's, else these priors):
              a 10 K track on 35 um is wider than 0.41 mm (above 1.25 A; 1.5-1.9x on 3 mm at 5-10 A)
              and cooler below; inner layers use IPC-2221's internal curve, which the fit does not
              cover (docs/research/physics/anchors-2611.md, check 3)
+             A chart is an infinitely long track's rise. The net's tracks, pads, vias and fills are solved as a
+             network of fins whose heat and film are the chart's (track_rises), so a long track reads the chart and a
+             short neck what its ends leave of it; never above the hottest long-track rise of its net
 """
 from __future__ import annotations
 
@@ -1832,7 +1835,8 @@ def unpowered_loads(pl, V, info):
 
 def observe(pl, cv, V, info, tracks=None):
     """The DC observers at one corner from its solve: dict(loss=(u, P_cu, budget), drops=[(ref, rail, u,
-    dV, budget)], drops_signed=[(ref, rail, signed dV)], heat=[(track index, u, dT, I)]). dV >= 0: a load whose
+    dV, budget)], drops_signed=[(ref, rail, signed dV)], heat=[(track index, u, dT, I, the chart's long-track dT)]);
+    dT is tracks.rises' where the caller set it (track_rises), else the chart's. dV >= 0: a load whose
     ground sits below its source's (a ground shift) reads 0, its signed value in drops_signed."""
     inj = injections(pl, cv)
     net, x = info["net"], info["x"]
@@ -1870,9 +1874,11 @@ def observe(pl, cv, V, info, tracks=None):
         d = max(dv, 0.0)
         out["drops"].append((ld["ref"], ld["rail"], d / b, d, b))
     if tracks:
-        for k, (I, w_eff, t_mm, ext) in enumerate(tracks(x)):
-            dT = ipc_dT(abs(I), w_eff, t_mm, ext)
-            out["heat"].append((k, dT / pl.dT_max, dT, I))
+        got = tracks(x)
+        chart = [ipc_dT(abs(I), w_eff, t_mm, ext) for I, w_eff, t_mm, ext in got]
+        rises = getattr(tracks, "rises", None)
+        for k, (dT, long_dT) in enumerate(zip(rises(got) if rises else chart, chart)):
+            out["heat"].append((k, dT / pl.dT_max, dT, got[k][0], long_dT))
     return out
 
 
@@ -2080,3 +2086,90 @@ def track_currents(bm, board_tracks, net, nets=None):
         return out
     per_track.tracks = kept
     return per_track
+
+
+def chart_film(w_mm, t_mm, external, dT):
+    """W/(m K): the heat a long track loses per metre and kelvin when the chart (ipc_dT) has it dT hotter:
+    I^2 rho / (w t) / dT at the current the chart gives that rise (a power law in I)."""
+    from haslam.physics.width import RHO_CU
+    d1, d2 = ipc_dT(1.0, w_mm, t_mm, external), ipc_dT(2.0, w_mm, t_mm, external)
+    I2 = (dT / d1) ** (2.0 / math.log2(d2 / d1))
+    return I2 * RHO_CU / (w_mm * t_mm * 1e-6) / dT
+
+
+def track_rises(bm, board_tracks, kept):
+    """A function (track_currents' readings) -> [rise K] per track of `kept`: the hottest point of each on its net's
+    copper as a network of fins (haslam.physics.width.fin_network, the width gate's conduction model).
+
+    Each piece of track between two joints has the chart's long-track rise T_inf at its current and width
+    (ipc_dT) and conducts along its copper, k w t; its film is the chart's at the net's hottest T_inf, so the
+    hottest long track reads the chart exactly. Pads and fill pieces take heat through their own copper's film
+    (no credit for a part's leads), vias through their barrels: no end is held at a fixed temperature. Every
+    source is a T_inf and every sink the ambient, so no point exceeds the net's largest T_inf. A track too short
+    for a reading of its own takes the largest current of the tracks it meets."""
+    from types import SimpleNamespace
+
+    from haslam.physics.width import K_CU, fin_geometry, fin_network
+    from haslam.route.power_copper import branch_currents
+    m, b = bm.m, getattr(bm, "b", None)
+    t_of = {l.name: l.t for l in m.layers}
+    outer = {m.layers[0].name, m.layers[-1].name}
+    span = getattr(bm, "span", None) or list
+    board_h = getattr(getattr(b, "stackup", None), "thickness", None) or 1.6
+    index = {id(t): k for k, t in enumerate(kept)}
+    pads_of = {}
+    for tok, lst in (getattr(bm, "pads", None) or {}).items():
+        phys = {}
+        for layer, g, p in lst:
+            if g is not None:
+                phys.setdefault(id(p), (p.net, g, []))[2].append(layer)
+        for n, (net, g, layers) in enumerate(phys.values()):       # pads sharing a number are apart until copper joins them
+            pads_of.setdefault(net, []).append((f"{tok}#{n}" if n else tok, g, layers))
+    nets = []
+    for net in sorted({t.net for t in kept}):
+        ts = [t for t in board_tracks if t.net == net and t.layer in t_of]
+        vias = [SimpleNamespace(net=net, x=v.x, y=v.y, size=v.size, drill=v.drill, uuid=v.uuid, type=v.type,
+                                layers=span(v.layers)) for v in (getattr(b, "vias", None) or []) if v.net == net]
+        fills = (getattr(bm, "fills", None) or {}).get(net) or {}
+        st = dict(want_graph=True)
+        branch_currents(net, ts, vias, pads_of.get(net, []), fills, {}, stats=st)
+        g = st["graph"]
+        geo, links, sinks = fin_geometry(net, ts, vias, pads_of.get(net, []), fills, g, t_of, board_h)
+        pieces, at = [], {}
+        for (na, nb, *_), (t, _x0, _x1, w, tm, bare) in zip(g["tracks"], geo):
+            L = bare.length if bare is not None else 0.0
+            arc = _arc_frame(t) if getattr(t, "mid", None) is not None else None
+            if arc:                                                # the graph runs along the chord; the arc is longer
+                chord = math.dist(t.start, t.end)
+                L += (arc[3] - chord) * (_x1 - _x0) / chord if chord > 0 else arc[3]
+            at.setdefault(na, []).append(len(pieces))
+            at.setdefault(nb, []).append(len(pieces))
+            pieces.append((na, nb, L, w, tm, t.layer in outer, index.get(id(t))))
+        nets.append((len(g["keys"]), pieces, at, links, sinks))
+
+    def rises(got):
+        out = [ipc_dT(abs(I), w, t, e) for I, w, t, e in got]
+        for n, pieces, at, links, sinks in nets:
+            amps = [None if k is None else abs(got[k][0]) for *_, k in pieces]
+            for e, (na, nb, *_) in enumerate(pieces):
+                if amps[e] is None:
+                    amps[e] = max((abs(got[pieces[j][-1]][0]) for v in (na, nb) for j in at[v]
+                                   if pieces[j][-1] is not None), default=0.0)
+            wide = [w if k is None else max(w, got[k][1]) for _a, _b, _L, w, _t, _e, k in pieces]
+            t_inf = [ipc_dT(i, w, p[4], p[5]) for i, w, p in zip(amps, wide, pieces)]
+            top = max(t_inf, default=0.0)
+            if top <= 0:
+                continue
+            elems = []
+            for (na, nb, L, _w, tm, e, _k), w, ti in zip(pieces, wide, t_inf):
+                G = chart_film(w, tm, e, top)
+                elems.append((na, nb, L * 1e-3, K_CU * w * tm * 1e-6, G, G * ti))
+            _T, hot = fin_network(n, elems, sinks(lambda w, t, e: chart_film(w, t, e, top)), links)
+            best = {}
+            for (*_, k), (dT, _at) in zip(pieces, hot):
+                if k is not None:
+                    best[k] = max(best.get(k, 0.0), dT)
+            for k, dT in best.items():
+                out[k] = dT
+        return out
+    return rises
