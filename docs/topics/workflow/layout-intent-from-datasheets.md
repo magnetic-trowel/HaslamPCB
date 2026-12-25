@@ -8,8 +8,7 @@ relation. Not here: the relation vocabulary -> [llm-relations](../placement/llm-
 [intent-file-fields](intent-file-fields.md); the derivation of each rule -> the genealogy rows linked below.
 Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, CIN close, feedback divider, physics not distances, when to write a relation, requested, facts not distances, package stress, reference layout, module certification, symmetric input caps
 
-Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
-Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
+Per-net copper limits (drop, rise, via counts, via-in-pad) go into an optional [power policy](../../../tools/research/llm-design/synth/examples/usb-led/README.md), not into relations.
 
 ## 1. The rule
 

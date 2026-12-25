@@ -74,6 +74,11 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
 | `partgen_ihlp.py` | Vishay IHLP inductors |
+| `partgen_kemet_mpx.py` | KEMET MPX inductors from the maker's one-page sheet per part number |
+| `partgen_sumida.py` | Sumida CDRH8D43 and CDRH104R inductors from the type data sheets |
+| `partgen_sunlord_swrb.py` | Sunlord SWRB1204S / 1205S / 1207S inductors from the catalogue pages |
+| `partgen_opto.py` | optocouplers: phototransistor, darlington and logic outputs, from declared data-sheet rows |
+| `partgen_reference.py` | shunt and series voltage references from declared data-sheet rows |
 | `capesl.py`, `ratings.py` | not generators: `capesl.put` writes `esl_nH` of a capacitor from its curves, `ratings.define` the drop and rise criteria of an inductor's current ratings |
 
 `rowgen.py` is shared by the generators of the classes added last (gate_driver on): declared rows whose numbers must stand together on the page named, curves chosen by a point they pass through, TI land patterns checked against their drawing. `--show` prints the line each row was found on.
