@@ -12,7 +12,7 @@ Evidence: `rules_power_rf_analog_dfm.md`, `verification_rules.md`, `interface_ru
 - Overshoot calculator V = L·di/dt (5 A/ns × 2 nH = 10 V) [hot-loops]
 - Published loop inductances: SNVA803 2/20 mm² (no method), EPC 0.4–2.9 nH (simulated or unstated); AN-139 table (10 × 10 cm test loop, 27 MHz) for the plane-distance trend only [hot-loops]
 - Loop-area tiers ≤2 / ≤10 / >20 mm² as soft scores [I] [hot-loops]
-- Warn when L_est·di/dt > 0.2 × V_DS,max [hot-loops]
+- Warn when the switch-node peak V_bus + L_est·di/dt > 0.85 × V_abs, the part's absolute maximum (criterion in code: `haslam.physics.criteria`) [hot-loops]
 - Efficiency-impact estimate from loop inductance (EPC data) [hot-loops]
 - Prefer vertical loops on multilayer boards; thinner boards cancel better [hot-loops]
 - ≥4 layers with ≤0.127 mm L1–L2 dielectric under power stages [hot-loops]

@@ -30,7 +30,7 @@ Tags: *new* (not in the survey), *combo* (new combination of known parts), *shar
 
 ## C. Power and PDN critics
 
-- **PC17** Hot-loop L from realized copper (*combo, M*). Extract the commutation path the current really takes (pads, pours, vias, plane below), partial L by coarse PEEC/FastHenry; overshoot = L·di/dt vs 0.2·V_DS,max. Pad-centroid shoelace areas miss returns through far planes or via detours. Test: AN-139, SNVA803, EPC anchors as regression points.
+- **PC17** Hot-loop L from realized copper (*combo, M*). Extract the commutation path the current really takes (pads, pours, vias, plane below), partial L by coarse PEEC/FastHenry; peak V_bus + L·di/dt vs 0.85·V_abs. Pad-centroid shoelace areas miss returns through far planes or via detours. Test: AN-139, SNVA803, EPC anchors as regression points.
 - **PC18** Decap effectiveness as impedance at the pin (*sharp, S*). Per power pin, loop pin → via → plane pair → cap vias → cap gives |Z| in the pin's band; replaces "decap within 3 mm" ([DECAP-L](../../topics/physics/physics-critics-catalog.md#c-power-pdn-and-commutation)). Test: M-DECAP-FAR detection; FastHenry spot checks.
 - **PC19** Current-density hotspot map (*combo, M*). Sparse 2-D Laplace per rail per layer, vias as resistors: drop, peak J, via current sharing; finds via-field "Swiss cheese" necks and starved thermal reliefs a width rule cannot see. Test: padne/KiPI agreement; M-NECK, M-THERMAL-RELIEF detection.
 - **PC20** Via-field min-cut screen (*new, S*). Before Laplace, min conductive cross-section along each source-to-sink path (max-flow min cut on a copper raster), ms runtime, flags merged antipads that neck a pour. Test: rank agreement with J-MAX.

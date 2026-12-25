@@ -9,7 +9,7 @@ Inventory shorthands (used by every theme file): `alg#` [algorithms](../inventor
 
 Idea: replace millimetre rules with per-mechanism budgets in physical units (dB, ps, nH, mV, °C), allocated across sub-elements, spent by board objects, reported with per-object attribution.
 Mechanism:
-- Budgets per intent: USB3/PCIe channel: insertion loss at Nyquist (dB), skew (ps), uncoupled length; hot loop: L_max = 0.2·V_DS,max/(di/dt) (nH); decoupling: mounting inductance derived from Z_t; victim net: crosstalk noise (mV) shared across aggressors via K = 1/(1+(D/H)²); hot part: ΔT.
+- Budgets per intent: USB3/PCIe channel: insertion loss at Nyquist (dB), skew (ps), uncoupled length; hot loop: L_max = (0.85·V_abs − V_bus)/(di/dt) (nH); decoupling: mounting inductance derived from Z_t; victim net: crosstalk noise (mV) shared across aggressors via K = 1/(1+(D/H)²); hot part: ΔT.
 - Deterministic *spend models* charge each object: trace segment dB/mm from the stackup; via 25–50 mm equivalent; ESD+CMC ≈1 in; loop polygon nH from area and plane depth; parallel run mV.
 - Ledger row {budget, limit, allocation per segment or sub-block, spent, top spenders}. The LLM's only writes: `allocate(budget, {a: 40%, b: 60%})`, `transfer(from, to)`.
 - Solvers consume allocations as penalties (placement) or costs (routing); checkers recompute spend after realization; with no spend model, fall back to a millimetre proxy tagged [I].
