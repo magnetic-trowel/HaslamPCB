@@ -1,7 +1,7 @@
 # Thermal and electro-thermal physics of the board
 
 Scope: the board as a 2-D fin (G_s, λ), heat-transfer coefficients, TI thermal rules decompressed, IPC-2221/2152 vs a thermal network, TCR feedback, heatsinks and standoffs, pulsed loads, placement scoring by superposition, temperature-sensitive victims. Not here: dissipation, noise, electro-thermal stability theory -> [lens-th](lens-th.md); copper current physics -> [power-copper](power-copper.md).
-Keys: fin, sheet conductance G_s = Σ k·t, spreading length λ = √(G_s/h_total), K₀ kernel, heat-transfer coefficient h, natural convection, radiation, emissivity, 15.3 cm²/W, 261 K/W via, thermal via fill, copper weight, cuts across heat flow, IPC-2221, IPC-2152, line conductance, TCR fixed point, fusing 254 K, TIM, metal standoff, diffusion length √(αt), image lattice kernel, superposition, Arrhenius electrolytic, 32 kHz crystal ppm/K², voltage reference stress, thermocouple error, Seebeck, isotherm alignment
+Keys: fin, sheet conductance G_s = Σ k·t, spreading length λ = √(G_s/h_total), K₀ kernel, heat-transfer coefficient h, natural convection, radiation, emissivity, 15.3 cm²/W, 261 K/W via, thermal via fill, copper weight, cuts across heat flow, IPC-2221, IPC-2152, line conductance, track fin, pin neck, TCR fixed point, fusing 254 K, TIM, metal standoff, diffusion length √(αt), image lattice kernel, superposition, Arrhenius electrolytic, 32 kHz crystal ppm/K², voltage reference stress, thermocouple error, Seebeck, isotherm alignment
 
 **Results**
 - A board is a 2-D fin with spreading length λ (table below). Below ~2λ a board is nearly isothermal plus local peaks: spacing hot parts lowers the mean rise little (total power / total area sets the floor), still moves a neighbour's peak 10–20% (E5) and matters for fatigue, current hogging, plumes ([lens-th](lens-th.md)) [C]. Express every thermal spacing in units of λ (per region, from stackup and local copper fraction); below ~2λ stop spreading hot parts for the mean rise (still price neighbour peaks; current-hogging parts want proximity); maximise connected copper, edge exposure and metal-standoff paths; use moats to protect victims.
@@ -89,6 +89,23 @@ Consequences:
 - **IPC-2221's exponents are physics-plausible.** For narrow traces I ∝ ΔT^0.5·A^0.5; for wide traces I ∝ A·t^−0.5. The 0.44 exponent absorbs the TCR.
 - **So use a network:** per-net line conductance from stackup and planes, plus superposed part heat, plus the TCR fixed point. The IPC laws are the fallback (TM18): IPC-2221 or IPC-2152 on outer layers, on inner ones IPC-2221's width and IPC-2152's inner fit for the rise ([high-current](../rules/power/high-current.md#trace-width)); log which one bound.
 - **How `heat.track` applies the chart** (`haslam.excite.dc.track_currents`): current is the DC flux through a grid line across the track, exact for a raster staircase at any angle or offset. The width is the track's, or its net's copper across it (board geometry). Cells counted along a perpendicular gave 0.7–2× the current, so the rise moved up to 3× when a route merely shifted [C].
+- **`heat.track` conducts along the copper** (`haslam.excite.dc.track_rises`). The chart is an infinitely long track's rise; a pin's short neck sheds its heat into what it joins. Each net's tracks, pads, vias and fills are solved as a network of fins, the width gate's (`haslam.physics.width.fin_network`).
+  - Each piece has the chart's heat and film and conducts k_Cu·w·t along itself. The film is the chart's at the net's hottest long-track rise. A long track therefore reads the chart, and nothing reads above the hottest long track of its net.
+  - No end is held at a fixed temperature: pads and fill pieces lose heat through their own copper's film, vias conduct through their barrels. A part's own heat is not in it (that is `temp.junction` and `temp.rise`), nor does a part's lead cool the pad.
+  - The observation keeps the chart's value as `long_K`.
+  - Checked against finite volume [C] ([tm_track_fin_fv.py](../../../tools/research/physics/tm_track_fin_fv.py)): a 0.127 mm, 1 oz neck of length L between two 2 mm × 15 mm tracks, 2 A, 2-layer 1.6 mm FR-4, h = 10 W/m²K per side.
+
+| L (mm) | FV + TCR peak (K) | IPC-2221, infinite (K) | `heat.track` (K) | ratio to FV |
+|---|---|---|---|---|
+| 0.5 | 4.3 | 201 | 4.1 | 0.95 |
+| 0.8 | 5.4 | 201 | 5.5 | 1.02 |
+| 2 | 10.3 | 201 | 12.7 | 1.23 |
+| 5 | 22.8 | 201 | 39.5 | 1.73 |
+| 8 | 33.1 | 201 | 71.3 | 2.15 |
+| 20 | 56.4 | 201 | 160 | 2.85 |
+| 60 | 72.2 | 201 | 201 | 2.78 |
+
+  The excess on long necks is IPC-2221's own on a thin track. The 5 % shortfall at 0.5 mm is the chart's on the 2 mm tracks, which set the rise there.
 
 **TCR feedback** [C, §E]. At constant current, ΔT = ΔT₀/(1 − αΔT₀) with α = 0.00393/K.
 - A constant-R estimate of 40 K becomes 47.5 K; 100 K becomes 165 K.

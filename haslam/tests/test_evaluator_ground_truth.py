@@ -159,6 +159,25 @@ def test_a_synthetic_boards_drop_and_copper_loss_are_ohms_law(tmp_path):
     assert heat["I_A"] == pytest.approx(1.0, rel=1e-3) and heat["dT_K"] == pytest.approx(4.3, abs=0.06)
 
 
+
+def test_a_short_neck_is_not_an_infinite_track(tmp_path):
+    """The same board with the rail 2 mm wide but for a neck 0.127 mm wide and 0.8 mm long (2.8 mm between centres less
+    the 1 mm round end of each wide track), at 2 A. IPC-2221's infinite track would be at 201 K;
+    by finite volume (tools/research/physics/tm_track_fin_fv.py) such a neck between 15 mm tracks peaks at 5.4 K."""
+    nets = ["VIN", "GND"]
+    fps = [_fp("J1", "Conn_01x02", HDR, 10, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive")], 1),
+           _fp("J2", "Conn_01x02", HDR, 50, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive")], 2)]
+    p = _board(tmp_path, nets, fps, [_seg((10, 10), (28.6, 10), 2.0, 1), _seg((28.6, 10), (31.4, 10), 0.127, 1),
+                                     _seg((31.4, 10), (50, 10), 2.0, 1), _seg((10, 14), (50, 14), 2.0, 2)])
+    r = _evaluate(p, {"nets": {"VIN": {"V_V": 5.0, "source": "J1", "kind": "external"}}, "parts": {"J2": {"I_A": 2.0}},
+                      "requirements": {"thermal": {"T_amb_C": 20}}})
+    heat = {h["observer"]: h for h in r["harms"]}["dc:heating:VIN@F.Cu"]
+    assert heat["I_A"] == pytest.approx(2.0, rel=1e-2)
+    assert 4.0 < heat["dT_K"] < 8.0
+    assert heat["long_K"] > 150
+
 def test_a_linear_regulators_dissipation_is_its_drop_times_its_current(tmp_path):
     """5 V in, a SOT-223 LDO to 3.3 V, a stated 0.5 A export: (5 - 3.3) x 0.5 = 0.85 W, exactly."""
     nets = ["VIN", "3V3", "GND"]

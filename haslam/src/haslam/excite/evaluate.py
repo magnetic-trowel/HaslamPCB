@@ -1309,6 +1309,7 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         notes.append(f"DC: copper open after {OPEN_PASSES} passes: the DC band is not computed")
         return []
     trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
+    trk.rises = DC.track_rises(bm, b.tracks, trk.tracks) if trk.tracks else None
     loss, drops, heat = [], {}, []
     for c, (V, info) in enumerate(res):
         ob = DC.observe(dcp, cvs[c], V, info, tracks=trk)
@@ -1373,16 +1374,20 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         worst = max((h for h in heat if h), key=lambda h: h[1])
         tr = trk.tracks[worst[0]]
         h0 = heat[0]
+        # values: the rise on the net's copper as fins (haslam.excite.dc.track_rises); long_K: the chart's for the same
+        # track, infinitely long
         obs.append(dict(id="heat.track", unit="K", values=[h[2] if h else 0.0 for h in heat], u=u_,
+                        long_K=[h[4] if h else 0.0 for h in heat],
                         scope=dict(kind="dc_heat", nets=[tr.net], layer=tr.layer, width_mm=tr.width),
-                        reference=dict(value=dcp.dT_max, basis="IPC-2221 rise"),
+                        reference=dict(value=dcp.dT_max, basis="IPC-2221 rise, with conduction along the copper"),
                         label=f"temperature rise of the hottest track (worst corner: {tr.net} on {tr.layer}, "
                               f"{tr.width} mm)"))
         QT.check(obs[-1])
         rows.append(dict(observer=f"dc:heating:{tr.net}@{tr.layer}", source="dc", kind="dc_heat", u=u_[0], u_lo=min(u_),
-                         u_hi=max(u_), dT_K=round(h0[2], 2) if h0 else None, I_A=round(abs(worst[3]), 3),
+                         u_hi=max(u_), dT_K=round(h0[2], 2) if h0 else None,
+                         long_K=round(h0[4], 2) if h0 else None, I_A=round(abs(worst[3]), 3),
                          track=dict(net=tr.net, layer=tr.layer, width=tr.width, start=tr.start, end=tr.end),
-                         basis=f"hottest track by IPC-2221 against {dcp.dT_max:g} K"))
+                         basis=f"hottest track by IPC-2221 and conduction along the copper against {dcp.dT_max:g} K"))
     log(f"DC band: {len(dcp.loads)} loads on {len(dcp.feeds)} rails, {len(cvs)} corners in {time.time() - t0:.1f}s")
     notes.extend(f"DC: {n}" for n in dcp.notes)
     return rows
