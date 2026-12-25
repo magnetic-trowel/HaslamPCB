@@ -3,7 +3,7 @@
 Scope: executive map of LLM-driven KiCad placement and routing (status 2026-10-21); conclusions only, each linking to its evidence. Not here: physics-first layout -> [Physics-first report](Physics-first%20PCB%20layout.md); full map -> [docs/INDEX.md](../docs/INDEX.md).
 Keys: intent compiler, Option A, pcb-intent, relations vs coordinates, PCBWorld D3, OmniRouting, Cypress, top-10 ideas, patents, KiCad 10 vs 11
 
-Status (2026-12-25): dated report of 2026-10-21, text kept as written. Current conclusions: [research map](../docs/research/README.md), [state of the code](../docs/STATE.md), [original ideas by id](../docs/ideas/original/README.md#status-at-head-2026-12-25), [what is not built](../docs/research/unbuilt-2612.md), engines in use: [recommended-stack](../docs/topics/solvers/recommended-stack.md#integrated-at-head-2026-12-03).
+Status (2026-12-25): dated report of 2026-10-21, text kept as written. Current conclusions: [research map](../docs/research/README.md), [state of the code](../docs/STATE.md), [original ideas by id](../docs/ideas/original/README.md#status-at-head-2026-12-25), [what is not built](../docs/research/unbuilt-2612.md), engines in use: [recommended-stack](../docs/topics/solvers/recommended-stack.md#integrated-at-head).
 
 What no longer holds, or has been answered since:
 - Conclusion 5 (Option A as the spine) was built in another form: circuit as code and intent files feed a physics-aware placer and a Freerouting bridge (`haslam`). There is no `pcb-intent` → DRC compiler, MCP server or PNS stage, and no LLM inside the engines.

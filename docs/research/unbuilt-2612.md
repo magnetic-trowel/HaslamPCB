@@ -1,6 +1,6 @@
 # Research not yet in the code (2026-12-04, checked 2026-12-25)
 
-Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; then switches that are built but off, with their results. Not here: dead ends -> [dead-ends-2611](dead-ends-2611.md), [b](dead-ends-2611b.md), [c](dead-ends-2611c.md), [d](dead-ends-2611d.md), [2612](dead-ends-2612.md); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
+Scope: what the docs research, design or rule and the code at HEAD (`ff8ae7808`, 2026-12-25) does not do, ranked by expected benefit; switches that are built but off, with their results; tests on stored data that nobody has run. Not here: dead ends -> [dead-ends-2611](dead-ends-2611.md), [b](dead-ends-2611b.md), [c](dead-ends-2611c.md), [d](dead-ends-2611d.md), [2612](dead-ends-2612.md); ideas one by one, with status -> [ideas](ideas.md), [physics-first status](../ideas/physics-first/README.md#status-at-head-2026-12-25); physics research gaps -> [research-gaps](../topics/physics/research-gaps.md).
 Keys: unbuilt research, remaining work, improvement areas, docs vs code, gap list, roadmap, built but off, status at HEAD, what is not implemented
 
 Method: first list 2026-12-03/04, every row checked again at `ff8ae7808` on 2026-12-25 by search of `haslam/src`, `bench/src`, `tools/` and by the stored experiments. "Measured" = a stored result of ours; "expected" = inferred. Size: S = one sprint, M = weeks, L = months or hardware.
@@ -46,7 +46,10 @@ Built since the first list and removed from the rows above: return-path critic a
 | `width_role_floor` 1.5 (default 0) | cpk 0.787 -> 0.827, undecided | open |
 | finish part `balance` (tombstone lands) | bench 24 -> 8 physics warnings | no corpus run |
 | `HASLAM_FR_PIN_ENTRIES=plan` | oblique entries 472 -> 279 | blocked by `starved_thermal` |
-| `power_room`, `power_approach`, `power_repair`, `zone_pull` | s2 neck length 41.6 -> 15.8 mm | 3-seed bench not run |
+| `power_approach` | 4 boards × 3 seeds (2026-12-03): neck +7.5 mm, 1 better, 4 worse after the rails router; −3.7 mm but 2 more unrouted after the router's own necking | worse by the plan's rule; stays off ([report](../../tools/haslamres/experiments/placement-approach/REPORT.md)) |
+| `power_repair` | same bench: −0.8 mm, 3 better, 1 worse after the rails router (11 pairs); 0.0 after the router's necking | small gain in one flow only; stays off |
+| `power_room` | s2 neck length 41.6 -> 15.8 mm, one seed | not an arm of that bench; undecided |
+| `zone_pull` 3 | twice the pads on their own zones, open connections even | stays off, [zone-aware placement](placement/zone-aware-placement.md) |
 | `--physics-fidelity multi` (default `fast`) | — | suite A/B never run |
 | `--angles`, `--edge-mate`, `HASLAM_TRACK_HEAT` | — | no stored result found |
 | `escape_ground_vias`, `import_tails`, fanout | `loss.loop` 0.71× but −2 clean boards; fanout −8.7 % (p 0.056) | undecided |
@@ -58,6 +61,21 @@ Built since the first list and removed from the rows above: return-path critic a
 | Converter recognition by function (branches `plx/cell-out-function`, `plx/cell-gaps`) | cells 2,940 -> 3,200 on 14,595 boards; routed physics better (`plx-cell-func`, `plx-cell-gaps`) | those commits are not on main; how much later recognition work covers was not checked |
 
 `neck_rewiden` left this table: dead end ([dead-ends-2612 § 3](dead-ends-2612.md)).
+
+## Tests nobody has run
+
+Written 2026-12-25; searched for in the docs, `tools/` and the stored experiments, none found. All use stored boards; costs are estimates. Not listed: work already on open branches (link price, link repair, second router).
+
+| # | Question (ids) | Cheapest decisive test | Cost | Killed by |
+|---|---|---|---|---|
+| 1 | **Which connection will stay open, seen from the placement?** The blocker of [dead-ends-2611 § 4](dead-ends-2611.md) is gone: `starts-16` holds 1,626 placements with a cause for 4,595 of 4,706 opens | Per connection: spanning-tree length, crowding at both ends, via spots, crossings; fit on 68 boards, test on 34. Then rank the starts of a board by the summed risk | ~5 CPU-h, no routing | held-out within-board AUC over length alone: interval contains 0; or ranking of starts not above the 61 % of the combined placement signals |
+| 2 | **Do opens come from pin order?** ([§ 5](dead-ends-2611.md) asks for this before any pin-swap work) | Same data: is an open connection inverted against its neighbours of the same chip pair more often than closed ones of equal length, board as random effect | ~1 CPU-h | odds ratio interval contains 1, or inverted opens under 5 % of all opens |
+| 3 | **How small a physics difference can the evaluator see?** (IN14, IN17) | 30 stored boards: move the board by a fraction of a mesh cell, turn it 90°, split segments; evaluate again; compare the spread with the gaps between starts | ~10 CPU-h | spread under 1 % per module: resolution is no issue, drop. Above the median gap between the best two of four starts: attempt choice partly picks noise |
+| 4 | **Where a decoupling via helps most** (CD3, CD21, VP11) | 40 stored boards: try one more ground or rail via at each legal spot near the 10 worst capacitors, keep the best, evaluate | ~10 CPU-h | median loop inductance falls under 5 %, or legal spots exist for under a quarter |
+| 5 | **How much DC loss does our rail copper waste against the human's?** (VP3, OP29) | Floor of equal copper area (closed form of `val_floor_census.py`) on the rails of 40 boards, ours and human, currents from the DC plan | ~5 CPU-h | avoidable share equal within 5 points: shape synthesis (row 12) is not where we lose |
+| 6 | **Inductance shared by gate drive and power loop** (PW45, DR46), which no critic sees | Count discrete half bridges in the corpus; extract the shared source path, human against ours | ~3 CPU-h | under 20 boards, or L·di/dt under a tenth of the gate drive on both sides |
+| 7 | **Copper that couples around a filter** (CT25) | Capacitance between the noisy and the clean side of each input filter, human against ours; the ceiling it sets on attenuation | ~3 CPU-h | ceiling above the filter's own attenuation up to 30 MHz on 9 of 10 boards |
+| 8 | **Closed copper rings under inductors** (CT6) | Holes of zone fills and closed tracks under each converter inductor; induced current from the existing field solver | ~2 CPU-h | ring loss under 1 % of the stage's loss on every board |
 
 ## Open questions
 
