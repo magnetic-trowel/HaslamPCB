@@ -66,6 +66,12 @@ def test_an_exposed_copper_shape_on_two_layers_is_fixed_copper(tmp_path):
     assert any("fixed copper" in v["detail"] for v in exact_check(P, st, parts=[r.i]))
 
 
+def test_drawn_copper_carries_the_net_its_number_names(tmp_path):
+    """KiCad 8 and 9 write a graphic's net as its number: read as a name, its own pads would keep off it."""
+    b = _board(tmp_path, '(net 907 "GND")\n' + EXPOSED.replace('(fill yes)', '(fill yes) (net 907)'))
+    assert [n for _, _, n in fixed_copper(b)] == ["GND"]
+
+
 def test_a_footprint_s_text_on_copper_keeps_clearance_from_other_pads(tmp_path):
     text = ('(fp_text user "HHHH" (at 0 6) (layer "F.Cu") (uuid "00000000-0000-4000-8000-0000000009b3")'
             ' (effects (font (size 2 2) (thickness 0.3))))')

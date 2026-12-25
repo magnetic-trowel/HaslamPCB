@@ -480,6 +480,7 @@ def _copper_shapes(board):
         tree = parse_board(Path(path).read_text(encoding="utf-8", errors="replace"))
     except (ValueError, OSError):
         return []
+    names = {str(n[1]): n[2] for n in tree if type(n) is list and len(n) == 3 and n[0] == "net"}
     out = []
     for node in tree:
         if type(node) is not list or not node or node[0] not in GR_SHAPES:
@@ -492,7 +493,8 @@ def _copper_shapes(board):
         except (TypeError, ValueError, IndexError):
             continue
         nn = sexpr.first(node, "net")
-        net = "" if nn is None or len(nn) < 2 else nn[-1] if len(nn) > 2 else nn[1]
+        net = "" if nn is None or len(nn) < 2 else str(nn[-1])
+        net = names.get(net, net) if net and len(nn) == 2 else net     # KiCad 8 and 9 write the net's number
         out += [(ly, gm, net) for ly in layers for gm in geoms]
     return out
 
