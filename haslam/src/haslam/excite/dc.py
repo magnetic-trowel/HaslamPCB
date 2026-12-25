@@ -1676,7 +1676,7 @@ def _nominal_plan(board, intent, brief):
     return bd, pl, cv
 
 
-def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
+def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False, swings=None):
     """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
     physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents
     under the operating facts `intent`), positive into the copper; {} when the plan has no rail with a
@@ -1684,12 +1684,18 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
     filled with {"REF.NUM": set of the sources ("intent", "part_table", "prior") of the load currents at that pad},
     so a caller can tell a stated current from a class prior. per_net: also the current through each series part
     the copper model conducts through, on its pads (element_terminals), so that every net balances on its own.
+    swings: a dict filled with {switch node: (V, edge s)} of the board's cells (haslam.em.cprice.swing).
 
     The brief is built as the evaluator builds it (haslam.excite.evaluate.evaluate): from the operating facts (a
     haslam.intent/1 document's `facts`), with inverting cells. Built from the board
     alone, it lost the facts' rails and sources (a rail the facts give a voltage and no source part had no feed), so
     callers (power copper's necks and quiet nets, synth's width gate) solved a different plan from the one scored."""
     bd, pl, cv = _nominal_plan(board, intent, brief)
+    if swings is not None:
+        from haslam.em.cprice import swing
+        for s in bd.circuit.sources:
+            if s.kind == "cell" and s.meta.get("sw") and cv.get(s.name):
+                swings[s.meta["sw"]] = swing(cv[s.name], float(s.meta["V"]))
     if heat is not None:
         # heat: {ref: W} the linear regulators drop, (V_in - V_out) x their rail's total current
         tot = {}

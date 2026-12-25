@@ -13,10 +13,12 @@ vias. This pass changes only routing, and only on power and ground nets:
 1. Widen. Each straight track of a rail or ground net (never a switch node) is cut into runs and
    each run is widened to the widest ladder step its surroundings allow (`width_ladder`). Copper
    only grows in place: no track moves and no other net is touched, so signals are never pushed.
-   Beyond the board's own clearance, the grown copper keeps `signal_gap` from ordinary signal
-   copper (a 3W-like rule: twice the board clearance and twice the signal's width) and
+   Beyond the board's own clearance, the grown copper keeps from ordinary signals and switch nodes
+   the gap their coupling needs (haslam.route.power_gap; where the board states too little:
+   `signal_gap`, twice the board clearance and twice the signal's width, and victim_gap_max), and
    `victim_gap` from sensitive nets (clocks, high-speed, analog, RF, crystals, feedback and sense
-   nodes, antennas), on its own layer and on the adjacent ones. A net whose routed copper
+   nodes, antennas), on its own layer and on the adjacent ones; grounds keep it only from clocks,
+   high-speed, RF and crystal nets. A net whose routed copper
    dissipates under widen_min_loss_uW at the DC plan's typical point (`quiet_nets`) is not
    widened (it would save less than that), and nothing grows inside the rule areas the
    minimal_copper setting names (haslam.route.constraints.DEFAULTS). Rule sources: the crosstalk
@@ -880,10 +882,13 @@ class PowerCopper:
         for n, a in declared.items():
             if a > self.current.get(n, 0.0):
                 self.current[n], self.current_src[n] = a, "declared"
+        self.swings = {}          # {switch node: (V, edge s)} of the plan's cells, as the evaluator takes them
         self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
         if self.o.get("plan_currents", True):
             self._plan_currents(op)
+        from . import power_gap
+        self.soft = power_gap.of(self)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -955,7 +960,8 @@ class PowerCopper:
         from haslam.excite.beliefs import board_facts
         try:
             src = {}
-            inj = DC.planned_injections(load(self.path), board_facts(op, str(self.path)), sources=src, per_net=True)
+            inj = DC.planned_injections(load(self.path), board_facts(op, str(self.path)), sources=src, per_net=True,
+                                        swings=self.swings)
         except Exception as e:      # noqa: BLE001 - no plan: operating facts alone, never a failed pass
             self.log(f"[power-copper] no DC plan ({type(e).__name__}: {e})")
             return
@@ -1055,9 +1061,10 @@ class PowerCopper:
         return float(i) ** 2 * (MAT.RHO_CU_OHM_MM / MAT.CU_1OZ_MM) / max(t.width * max(cap, t.width), 1e-9)
 
     # ---------------------------------------------------------------- spacing
-    def _extra(self, it, layer, own_layer):
+    def _extra(self, it, layer, own_layer, own=None):
         """Extra spacing (mm, edge to edge) grown power copper keeps from item `it`, None when the
-        board's clearance is all (same group, or not a signal)."""
+        board's clearance is all (same group, or not a signal). own: the net of the grown copper; the gap is then
+        what the two nets couple (haslam.route.power_gap) where the board's facts give it."""
         net = it.net or ""
         if it.kind not in ("track", "via", "pad"):
             return None
@@ -1065,6 +1072,11 @@ class PowerCopper:
             return self.o["antenna_gap"]
         if not net or net in self.power or net in self.ground:
             return None
+        if own is not None:
+            wide = it.width if it.kind == "track" else min(np.ptp(np.reshape(it.geom.bounds, (2, 2)), axis=0)) + 2 * it.r
+            g = self.soft.gap(own, net, wide, self.h[own_layer], overlap=layer != own_layer)
+            if g is not None:
+                return g or None
         if net in self.switch:
             return self.o["victim_gap_max"]
         if net in self.victims:
@@ -1109,7 +1121,7 @@ class PowerCopper:
                     continue
                 if it.net == net and it.kind in ("track", "via", "pad"):
                     continue                # own copper (a switch node's own pads are no victim of it)
-                ex = self._extra(it, l, layer)
+                ex = self._extra(it, l, layer, net)
                 floor = None
                 if l == layer:
                     nd = self.sp.need(it, net, "track", layer)
