@@ -1708,6 +1708,9 @@ class FastAnnealer:
                 out.append(d)
         return out
 
+    def _charge_slow(self, n):
+        charge("anneal_move_phys" if self._compiled else "anneal_move_py", n)
+
     def _flush(self):
         """The compiled loop's counts and poses into `stats` and `poses`."""
         if self._compiled:
@@ -1910,7 +1913,7 @@ class FastAnnealer:
                     self._rebuild()
             if py_moves and batch > nf:
                 self._slow_batch(batch - nf, T, lam, r)
-            charge("anneal_move_py", batch - nf if py_moves else 0)
+            self._charge_slow(batch - nf if py_moves else 0)
             done += batch
             if adaptive and done == 4 * batch:
                 el = cpu_now() - t0
@@ -1932,7 +1935,7 @@ class FastAnnealer:
                 if nf and len(self.fast):
                     run_batch(self.E, self.fast, self.swap_ptr, self.swap_ids, nf, T1, self.lam1, 1, fstats)
                     charge("anneal_move", nf)
-                charge("anneal_move_py", min(200, batch - nf) if py_moves else 0)
+                self._charge_slow(min(200, batch - nf) if py_moves else 0)
                 if py_moves and batch > nf:
                     self._slow_batch(min(200, batch - nf), T1, self.lam1, 1)
                 done += batch
@@ -1998,7 +2001,7 @@ class FastAnnealer:
                         self._rebuild()
                 if sv:
                     self._slow_batch(len(sv), T, lam, r, only=sv)
-                charge("anneal_move_py", len(sv))
+                self._charge_slow(len(sv))
                 k += batch
                 rep["moves"] += batch + len(sv)
             rep[f"leg_after_x{f}"] = self.leg_total

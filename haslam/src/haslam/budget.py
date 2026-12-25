@@ -66,7 +66,10 @@ RATES = {
     "exact": 1e-3,              # one deadline check in the exact-repair loops (polygon checks: exact_pair)
     "exact_pair": 7.5e-3,       # findings_at: per call plus per neighbour pair checked (shapely); 7.45e-3 measured (loop-win smoke, 124k units)
     "anneal_move": 1.74e-5,     # one compiled annealer move
-    "anneal_move_py": 2.1e-4,   # one Python-priced annealer move (physics terms, macros); 1.36e-4 before,
+    "anneal_move_phys": 6.4e-5,  # one compiled move of a physics part or macro (place.slowmoves): CPU s pooled over 40
+                                # boards of 44-904 pads, 2.4e-5 to 1.27e-4 per board, up with the pads per part; in the
+                                # same runs anneal_move measured 1.73e-5 and anneal_move_py 2.11e-4 (2026-12-24)
+    "anneal_move_py": 2.1e-4,   # the same move priced in Python (terms without a compiled form); 1.36e-4 before,
                                 # fitted on 65-328 pins: 1.9-2.0e-4 on 430 pins and 2.2-2.7e-4 on 821 (2026-11-14,
                                 # the joint loop's place stage with the compiled moves at their rate)
     "cpsat_dtime": 5.0,         # one unit of CP-SAT deterministic time with its model's build (measured 3.8-4.5 s

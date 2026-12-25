@@ -83,7 +83,7 @@ Medians, fitted on shared-host runs. Calibration and acceptance tools are in `to
 | KiCad DRC | per run, per MB, per zone layer refilled | 1.9 s, 0.84 s, 0.23 s |
 | KiCad Python call (pcbnew) | per call, per MB, per zone layer refilled | 0.4 s, 0.06 s, 0.165 s |
 | board load | per MB of `.kicad_pcb` | 0.5 s |
-| annealer move | compiled; Python-priced | 1.74e-5 s; 2.1e-4 s |
+| annealer move | compiled; physics part or macro, compiled (since 2026-12-24); the same in Python | 1.74e-5 s; 6.4e-5 s; 2.1e-4 s |
 | CP-SAT | per unit of deterministic time, model build included | 5.0 s |
 | last mile | per search; per window cell × layer | 0.005 s; 2.5e-7 s |
 | exact checks | per `findings_at` call plus each neighbour pair | 7.5e-3 s |
