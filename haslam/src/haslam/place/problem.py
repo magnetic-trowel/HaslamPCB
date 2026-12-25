@@ -669,6 +669,7 @@ class Problem:
         P._inner_copper(board)
         P.mov = [p.i for p in P.parts if p.movable]
         P._straddle_check()
+        P._pad_reach()
         return P
 
     def _severities(self, board, mode=None):
@@ -1371,7 +1372,7 @@ class Problem:
                     r.g_opp_base = r.g_opp
                 r.g_opp = r.g_opp_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) for x in fan[p.i])
                                           if p.i in fan else ())
-                if getattr(self, "thru_tabs", None) and p.movable:
+                if getattr(self, "inner_copper", None) and p.movable:
                     # a via reaches every inner layer: its site keeps off the inner copper (net-less table)
                     r.g_thru = r.g_thru_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (0,)
                                                                       for x in fan[p.i]) if p.i in fan else ())
@@ -1503,6 +1504,73 @@ class Problem:
                 r.g_thru = r.g_thru_base = tuple(to_grid(x, g) + (t,) for x, t in r.thru)
             # interchangeable only with parts whose drilled pads read the same tables (swaps)
             p.shape_key = p._key_base = tuple(p.shape_key[:5]) + (("thru", tuple(t for _, t in lib)),)
+
+    def _pad_reach(self):
+        """Pads stay where a track can end on them (haslam.place.reach): a netted pad inside a rule area
+        that forbids tracks, or on a part of the board a Margin line or such areas cut off, leaves its
+        net open whatever the router does. Each conductor of a movable part gets a square that must lie
+        in the region its net can use, one table per region: more tables and pieces of the _inner_copper
+        kind, so every stage that moves parts reads them, and the annealer prices the cells outside. A part
+        with no legal pose under the rule on the empty board keeps none (`reach_waived`, noted). A board
+        without a track-forbidding area or a Margin shape gets nothing."""
+        from .legalize import _part_origins
+        from .reach import Reach
+        self.reach = R = Reach(self)
+        self.reach_waived = set()
+        if not R.on:
+            return
+        g = self.g
+        cx = self.ox + (np.arange(self.ncx) + 0.5) * g
+        cy = self.oy + (np.arange(self.ncy) + 0.5) * g
+        XX, YY = np.meshgrid(cx, cy, indexing="ij")
+        tabs, same = {}, {}
+
+        def table(key, net):
+            if key not in tabs:
+                shrunk = R.table_geom(key, net).buffer(-g * 0.70711)      # a cell counts when its whole square is in
+                ok = np.zeros((self.ncx, self.ncy), bool) if shrunk.is_empty else shapely.contains_xy(shrunk, XX, YY)
+                if not (self.inside & ~ok).any():
+                    tabs[key] = None                     # no place on the board is out of reach
+                elif ok.tobytes() in same:
+                    tabs[key] = same[ok.tobytes()]
+                else:
+                    tabs[key] = same[ok.tobytes()] = len(self.thru_tabs)
+                    self.thru_tabs.append(sat(~ok))
+                    self.thru_ok.append(ok)
+                    self.thru_cover.append(cover_rects(ok, max_rects=16))
+            return tabs[key]
+
+        def fits(p):
+            return any(_part_origins(self, p.i, k, 0, self.ncx - 1, 0, self.ncy - 1).any() for k in range(len(p.rots)))
+
+        for p in self.parts:
+            if not p.movable:
+                continue
+            by_t = {}
+            for rect, key, net in R.pieces(p, g, skip=getattr(p, "outside_ok", None) or ()):
+                t = table(key, net)
+                if t is not None:
+                    by_t.setdefault(t, []).append(rect)
+            if not by_t:
+                continue
+            base = [r.g_thru_base for r in p.rots]
+            could = fits(p)
+            for n in (4, None):                       # a box per pad group, else one per pad
+                lib = [(r, t) for t, rs in sorted(by_t.items()) for r in (_cluster_rects(rs, max_n=n) if n else rs)]
+                for r, b in zip(p.rots, base):
+                    r.g_thru = r.g_thru_base = b + tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (t,) for x, t in lib)
+                if not could or fits(p):
+                    break
+            else:
+                for r, b in zip(p.rots, base):
+                    r.g_thru = r.g_thru_base = b
+                self.reach_waived.add(p.i)
+                self.notes.append(f"{p.ref}: no place on the board lets a track reach all its pads (rule areas that "
+                                  "forbid tracks, or a Margin line); placed without that rule")
+                continue
+            # interchangeable only with parts whose pads read the same tables (swaps)
+            p.shape_key = p._key_base = tuple(p.shape_key) + (("reach", tuple(t for _, t in lib)),)
+        self.__dict__.pop("_region_both", None)
 
     def thru_sat_in_outline(self, i):
         """SAT of the cells outside the outline or forbidden by any of part i's drilled-pad tables

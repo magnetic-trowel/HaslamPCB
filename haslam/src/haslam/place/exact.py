@@ -227,12 +227,14 @@ class ExactModel:
         self.ko_board, self.ko_owned = [], {}
         if P.is_error("items_not_allowed"):
             for ko in P.board.keepouts:
-                if not (ko.footprints or ko.pads):
+                if not (ko.footprints or ko.pads or ko.tracks):
                     continue
                 sides = keepout_sides(ko)
                 if not sides:
                     continue
                 oi = owner_of.get(ko.footprint) if ko.footprint else None
+                if not (ko.footprints or ko.pads) and (oi is None or not P.parts[oi].movable):
+                    continue        # a fixed area that forbids only tracks: Problem.reach has it
                 if oi is None:
                     self.ko_board.append((ko, sides, ko.outline))
                 else:
@@ -342,7 +344,7 @@ class ExactModel:
             env = (b[:, 0].min() - r, b[:, 1].min() - r, b[:, 2].max() + r, b[:, 3].max() + r)
         else:
             env = (x, y, x, y)
-        return dict(cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, env=env, silk=silk)
+        return dict(pose=pose, cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, env=env, silk=silk)
 
     @staticmethod
     def hull(A):
@@ -592,12 +594,22 @@ class ExactModel:
                 add("solder_mask_bridge", [i], f"a board mask aperture exposes nets {sorted(nets)[:3]}")
         for ko, sides, outline_k in self.ko_board:
             self._keepout(i, A, ko, sides, outline_k, add, None)
+        reach = getattr(P, "reach", None)
+        if reach is not None and reach.on and P.parts[i].movable and i not in P.reach_waived:
+            for net, num in reach.unreachable(P.parts[i], A["pose"], skip=ok_out, placed=A["pads"]):
+                add("pad_unreachable", [i], f"no track can reach pad {num} ({net}): rule area or Margin line")
         for g, why in self.avoid.get(i, ()):
             h = self.hull(A)
             if h is not None and h.intersects(g):
                 add("kicad_feedback", [i], why)
 
     def _keepout(self, i, A, ko, sides, outline_k, add, owner):
+        if owner is not None and ko.tracks and not ko.pads and self.P.parts[owner].movable \
+                and getattr(self.P, "reach", None) is not None:
+            num = self.P.reach.pads_under(self.P.parts[i], A["pose"], ko, outline_k, A["pads"])
+            if num is not None:
+                add("pad_unreachable", [i, owner], f"no track can reach pad {num} in {self.P.parts[owner].ref}'s rule area")
+                return
         if A["side"] not in sides:
             return
         who = [i] if owner is None else [i, owner]
