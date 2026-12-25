@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Resistive sheet FEM for the routed width gate. Geometry in mm, RMS currents.
 
-Linear triangles on the union of actual copper. Pads are ideal contacts. Pads that
-repeat a number of their part are one terminal (joined inside it, as branch_currents
-takes them), and so are pads whose copper touches. Via
+Linear triangles on the union of actual copper. Pads are ideal contacts. Pads joined
+inside their part (haslam.physics.terminals) are one terminal, and so are pads whose
+copper touches. Via
 lands are contacts linked by plated barrels. AC uses slab loss and coupled
 vertical barrel sections. Horizontal trace inductance and cross-net coupling are excluded.
 """
@@ -21,6 +21,8 @@ from scipy.sparse.csgraph import connected_components
 from haslam import materials as mat
 from haslam.em.skin import slab
 from haslam.route import arcs
+
+from .terminals import terminals
 
 
 class Unsupported(ValueError):
@@ -94,10 +96,13 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     layers = sorted({t[0] for t in ts} | {l for l, _ in fs})
     if not layers or not 0 < pitch < math.inf:
         raise Unsupported("no copper or invalid pitch")
-    ps = tuple((tok, g, tuple(ll or ())) for tok, g, ll in pads)
-    flow = tuple(sorted((k, v) for k, v in inj.items() if v))
+    pads = list(pads)
+    known = {p[0] for p in pads}
+    ids, amps = terminals(pads, inj)
+    ps = tuple((i, g, tuple(ll or ())) for i, (_, g, ll) in zip(ids, pads))
+    flow = tuple(sorted(((k, v) for k, v in amps.items() if v), key=lambda kv: (repr(kv[0]), kv[1])))
     if (
-        not set(dict(flow)) <= {p[0] for p in ps}
+        not {k for k, v in inj.items() if v} <= known
         or not math.isclose(sum(v for k, v in flow if v > 0), -sum(v for k, v in flow if v < 0), rel_tol=1e-7)
         or not flow
     ):
@@ -109,6 +114,7 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive).copy()
     for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
+    r["load"] = next(p[0] for p, i in zip(pads, ids) if i == r["load"] and inj.get(p[0]))
     return r
 
 

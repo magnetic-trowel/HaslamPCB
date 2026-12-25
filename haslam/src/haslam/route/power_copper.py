@@ -398,7 +398,8 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     of the net's routed copper under the injections `inj` ({"REF.NUM": A}, haslam.excite.dc.planned_injections).
     Tracks are conductances w/L; pads, vias and fill pieces (`fills`: {layer: [polygons]}) join what touches
     them at `link`. Each connected piece is balanced (a piece whose loads' source is off it, or unrouted,
-    shares the imbalance over its injected pads). `pads`: [(token, geometry, layers)]. A pad a current
+    shares the imbalance over its injected pads). `pads`: [(token, geometry, layers)], one node per terminal
+    (haslam.physics.terminals: pads of one name are not one conductor unless their part joins them). A pad a current
     flows through (a chain of headers or LEDs) carries the current of what is beyond it, not its own."""
     import scipy.sparse as SP
     import scipy.sparse.linalg as SPL
@@ -408,7 +409,9 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
 
     def node(k):
         return nodes.setdefault(k, len(nodes))
+    from haslam.physics.terminals import terminals
     pads = list(pads)
+    term, amps = terminals(pads, inj)
     ptree = STRtree([g for _t, g, _l in pads]) if pads else None
     mine = [t for t in tracks if t.net == net]
     lines = [LineString([t.start, t.end]) for t in mine]
@@ -440,16 +443,16 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
                 gb = g.buffer(1e-3)
                 if gb.contains(Point(t.start)) or gb.contains(Point(t.end)):
                     continue
-                cuts.append((line.project(g.centroid), tok))
-        seq = sorted([(x, node(("c", tok, id(t)))) for x, tok in cuts] + [(x, node(k)) for x, k in tees.get(ti, ())])
+                cuts.append((line.project(g.centroid), j))
+        seq = sorted([(x, node(("c", j, id(t)))) for x, j in cuts] + [(x, node(k)) for x, k in tees.get(ti, ())])
         seq = [(0.0, a)] + seq + [(L, b)]
         for (x0, n0), (x1, n1) in zip(seq, seq[1:]):
             if n0 != n1:
                 of_track[len(edges)] = ti
                 span[len(edges)] = (x0, x1)
                 edges.append((n0, n1, t.width / max(x1 - x0, 1e-3), "track"))
-        for x, tok in cuts:
-            edges.append((node(("p", tok)), node(("c", tok, id(t))), link, tok))
+        for x, j in cuts:
+            edges.append((node(("p", term[j])), node(("c", j, id(t))), link, pads[j][0]))
     if not ends:
         return {}
     tree = STRtree(shapely.points([e[1] for e in ends]))
@@ -461,8 +464,8 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
                 done.add(ends[i][2])
                 edges.append((k, ends[i][2], link, tag))
     pad_nodes = []
-    for tok, g, layers in pads:
-        k = node(("p", tok))
+    for (tok, g, layers), tm in zip(pads, term):
+        k = node(("p", tm))
         pad_nodes.append((tok, g, set(layers or ()), k))
         attach(g.buffer(1e-3), set(layers or ()), k, tok)
     via_nodes = []
@@ -487,8 +490,8 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     I = np.array([e[0] for e in edges]); J = np.array([e[1] for e in edges]); G = np.array([e[2] for e in edges])
     L = SP.coo_matrix((np.r_[-G, -G, G, G], (np.r_[I, J, I, J], np.r_[J, I, I, J])), shape=(n, n)).tocsc()
     b = np.zeros(n)
-    for tok, _g, _l, k in pad_nodes:
-        b[k] = inj.get(tok, 0.0)
+    for (_tok, _g, _l, k), tm in zip(pad_nodes, term):
+        b[k] = amps.get(tm, 0.0)
     _nc, comp = connected_components(L, directed=False)
     active = set(comp[b != 0])
     if stats is not None and stats.get("check_flow"):
@@ -525,9 +528,10 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
             # the solved network, for a caller that needs more than currents (synth's width gate: drop to each load
             # and a conduction model of the copper). V is in units of the sheet resistance (volts = V * rho / t);
             # tracks: (node a, node b, track, x0, x1) per piece of a track between its nodes (x along the track, mm);
-            # links: (node a, node b, tag) for pads ("p" keys), vias ("v") and fill pieces ("f") joined at `link`.
+            # links: (node a, node b, tag) for pads ("p" keys, by terminal), vias ("v") and fill pieces ("f") joined at
+            # `link`; terminals: the terminal of each of `pads`.
             stats["graph"] = dict(
-                keys=dict(nodes), V=V,
+                keys=dict(nodes), V=V, terminals=term,
                 tracks=[(a, k, mine[of_track[e]], *span[e]) for e, (a, k, _g, tag) in enumerate(edges)
                         if tag == "track"],
                 links=[(a, k, tag) for a, k, g, tag in edges if tag != "track"])
@@ -980,13 +984,9 @@ class PowerCopper:
                 self.current_src[n] = "plan" if known.get(n) else "plan (assumed)"
 
     def _plan_pads(self, nets):
-        """{net: [(token, geometry, layers)]} of the pads of `nets` (branch_currents' pads)."""
-        pads = {}
-        for fps in self.sp.pads_by_fp.values():
-            for p in fps:
-                if p.kind == "pad" and p.net in nets and isinstance(p.owner, tuple):
-                    pads.setdefault(p.net, []).append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
-        return pads
+        """{net: [haslam.physics.terminals.NetPad]} of the pads of `nets` (None: every net), branch_currents' pads."""
+        from haslam.physics.terminals import net_pads
+        return net_pads(self.sp, nets)
 
     def plan_track_amps(self, nets):
         """{track uuid: A} through the routed tracks of `nets` under the DC plan (branch_currents: a resistive solve
@@ -1479,11 +1479,7 @@ class PowerCopper:
         if not inj:
             return self._quiet
         nets = self.power | self.ground
-        pads = {}
-        for fps in self.sp.pads_by_fp.values():
-            for p in fps:
-                if p.kind == "pad" and p.net in nets and isinstance(p.owner, tuple):
-                    pads.setdefault(p.net, []).append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
+        pads = self._plan_pads(nets)
         r_sq = MAT.RHO_CU_OHM_MM / MAT.CU_1OZ_MM         # ohm per square of 1 oz copper
         vias = getattr(self.board, "vias", []) or []
         for net in sorted(nets):
@@ -2035,11 +2031,7 @@ class PowerCopper:
             return None
         if not inj:
             return None
-        pads = {}
-        for fps in self.sp.pads_by_fp.values():
-            for p in fps:
-                if p.kind == "pad" and p.net in nets and isinstance(p.owner, tuple):
-                    pads.setdefault(p.net, []).append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
+        pads = self._plan_pads(nets)
         out = {}
         self.tht_flow_stats = {}
         for net in nets:

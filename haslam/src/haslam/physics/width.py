@@ -237,19 +237,21 @@ def physics_net(
     r = {"basis": "net", "physics_fail": [], "frequency_hz": frequency_hz, "resistance_model": "graph"}
     if (not fills and not any(t.net == net for t in tracks) and not any(v.net == net for v in vias)
             and len({tok for tok, _, _ in pads}) >= 2):
-        # Repeated pad numbers denote one terminal. Walk contacts only on
+        # Pads joined inside their part are one terminal. Walk contacts only on
         # common copper layers, including through pads spanning both sides.
         from shapely.strtree import STRtree
         tree = STRtree([g for _, g, _ in pads])
+        from .terminals import terminals as of
+        ids, _ = of(pads, inj)
         terminals = {}
-        for i, (token, _, _) in enumerate(pads):
+        for i, token in enumerate(ids):
             terminals.setdefault(token, []).append(i)
-        pending = [pads[0][0]]
+        pending = [ids[0]]
         while pending:
             for i in terminals.pop(pending.pop(), ()):
                 _, geom, layers = pads[i]
                 for j in tree.query(geom, predicate="intersects"):
-                    token, _, other = pads[j]
+                    token, other = ids[j], pads[j][2]
                     if token in terminals and not set(layers).isdisjoint(other):
                         pending.append(token)
         if terminals:
@@ -493,7 +495,7 @@ def _graph(
     # drop at i_max, from the highest source pad to the lowest load pad, in the net's own copper (pads, vias and
     # fill pieces ideal, as power_copper joins them)
     if scale and not sheet_ok:
-        pv = {k[1]: V[i] for k, i in keys.items() if k[0] == "p"}
+        pv = {p[0]: V[keys["p", t]] for p, t in zip(pads, g["terminals"]) if ("p", t) in keys}
         srcs = [pv[k] for k, v in inj.items() if v > 0 and k in pv]
         loads = {k: pv[k] for k, v in inj.items() if v < 0 and k in pv}
         if srcs and loads:
@@ -556,7 +558,7 @@ def _graph(
             links.append((a, b, K_CU * math.pi * (d + T_PLATE) * T_PLATE * 1e-3 / (board_h / 2)))
         else:
             links.append((a, b, G_LINK))
-    pad_geo = {tok: (gm, lys) for tok, gm, lys in pads}
+    pad_geo = {t: (gm, lys) for t, (_tok, gm, lys) in zip(g["terminals"], pads)}
     sinks = []
     for k, i in keys.items():
         if k[0] == "p" and k[1] in pad_geo:

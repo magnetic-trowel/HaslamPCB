@@ -151,9 +151,11 @@ def reference_from_classes(board, brief=None, wide=DEFAULTS["wide"]):
 
 def _pads(board):
     """{net: [(token, board-frame polygon, copper layers)]}."""
+    from haslam.physics.terminals import NetPad, bonds_of
     from haslam.route.critical_recheck import pad_poly
     out = defaultdict(list)
-    for f in board.footprints:
+    for k, f in enumerate(board.footprints):
+        bonds = bonds_of(f)
         for p in f.pads:
             if not p.net:
                 continue
@@ -161,7 +163,8 @@ def _pads(board):
                 g = pad_poly(f, p)
             except Exception:
                 continue
-            out[p.net].append((f"{f.ref}.{p.number}", g, [ly for ly in p.layers if ly.endswith(".Cu") or ly == "*.Cu"]))
+            out[p.net].append(NetPad(f"{f.ref}.{p.number}", g, [ly for ly in p.layers if ly.endswith(".Cu") or
+                                                               ly == "*.Cu"], k, bonds.get(str(p.number))))
     return out
 
 

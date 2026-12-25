@@ -449,8 +449,12 @@ def _arrays(pc, pieces, vias, limit):
 
 
 def _net_pads(pc, net):
-    return [(f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers) for fp in pc.sp.pads_by_fp.values() for p in fp
-            if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)]
+    return pc._plan_pads({net}).get(net, [])
+
+
+def _two_terminals(pads):
+    """Two pads of different names: the current can only go from one to the other."""
+    return len(pads) == 2 and pads[0][0] != pads[1][0]
 
 
 def _own(pc, net, pieces, pads):
@@ -543,7 +547,7 @@ class _Holes:
             amps = pc.current.get(n) or 0.0
             inj = ((self.cfg.get("nets") or {}).get(n) or {}).get("injections") or plan_injections(pc, n)
             pads = _net_pads(pc, n)
-            if inj is None and len(pads) == 2:
+            if inj is None and _two_terminals(pads):
                 inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
             self.base[n] = None
             if amps > 0 and inj:
@@ -583,14 +587,9 @@ class _Holes:
 
 def _search(pc, net, s, cfg, items):
     ts = [t for t in pc.board.tracks if t.net == net]
-    pads = [
-        (f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers)
-        for fp in pc.sp.pads_by_fp.values()
-        for p in fp
-        if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)
-    ]
+    pads = _net_pads(pc, net)
     inj = s.get("injections")
-    if inj is None and len(pads) == 2:
+    if inj is None and _two_terminals(pads):
         inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
     if (not ts and not pc.fills.get(net)) or inj is None:
         return None, dict(status="no tracks or missing injections")

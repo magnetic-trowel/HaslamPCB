@@ -67,7 +67,7 @@ class Item:
     tracks_only: a rule area that keeps out tracks only
     """
     __slots__ = ('kind', 'net', 'layers', 'geom', 'r', 'cls', 'bbox', 'owner', 'hole', 'smd', 'vias_only', 'tracks_only',
-                 'local', 'fp', 'idx', 'uuid', 'width', 'drill', 'locked', 'pos', 'exact', 'conn')
+                 'local', 'fp', 'part', 'idx', 'uuid', 'width', 'drill', 'locked', 'pos', 'exact', 'conn')
 
     def __init__(self, kind, net, layers, geom, r=0.0, cls=None, owner=None, hole=None, smd=False,
                  vias_only=False, tracks_only=False):
@@ -77,6 +77,7 @@ class Item:
         self.local = None
         self.conn = None        # pads: the copper KiCad's connectivity tests, where it is not `geom`
         self.fp = None
+        self.part = None        # pads: index of their footprint on the board
         self.idx = -1
         self.uuid = ''
         self.width = 0.0
@@ -241,6 +242,7 @@ class Space:
                       owner=(pd.get("ref"), pd.get("number")), hole=hole, smd=pd.get("attr") == "smd")
             fp = self.fp_by_index.get(pd.get("fp_index"))
             it.fp = fp.uuid if fp is not None and fp.ref == pd.get("ref") else None
+            it.part = pd.get("fp_index")        # its footprint on the board, whatever its reference says
             if it.fp is None:
                 for f in self.board.footprints:
                     if f.ref == pd.get("ref"):

@@ -90,6 +90,7 @@ from pathlib import Path
 
 import numpy as np
 
+from haslam.physics.terminals import net_pads
 from haslam.physics.width import (
     ALPHA_CU, CV_CU, DROP_SHARE, DROP_SPLIT, FUSE_S, G_LINK, J_MAX, K_CU, MARGIN, MIL,
     R0_FILL, RHO_CU, T_AMB_C, T_MELT_C, T_PLATE, W_SHEET, ampacity, fill_drop_floor_mv,
@@ -353,11 +354,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     # requirements.dT_max_K
     dt_req = (_facts(intent).get("requirements") or {}).get("dT_max_K")
     rise_phys = rise if (rise_given or dt_req is None) else min(rise, float(dt_req))
-    pads = defaultdict(list)
-    for fps in pc.sp.pads_by_fp.values():
-        for p in fps:
-            if p.kind == "pad" and isinstance(p.owner, tuple):
-                pads[p.net].append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
+    pads = defaultdict(list, net_pads(pc.sp))
     inj_all = {}
     if basis == "branch":
         try:
@@ -480,7 +477,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             from haslam.physics import operating_copper
             spec = specs[net]
             flow = spec.get("injections") or p_inj
-            if not _flows(flow) and len(pads[net]) == 2:
+            if not _flows(flow) and len(pads[net]) == 2 and pads[net][0][0] != pads[net][1][0]:
                 flow = {pads[net][0][0]: 1, pads[net][1][0]: -1}
             check = operating_copper.evaluate(
                 spec, net, pc.board.tracks, pc.board.vias, pads[net], fills, flow,
