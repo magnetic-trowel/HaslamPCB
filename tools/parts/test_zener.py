@@ -33,7 +33,8 @@ def volts(records,ma,temp=27):
     text = ['zener']
     for k,r in enumerate(records):
         s = zener.subckt(r)[0]
-        text += [s,f"X{k} k{k} 0 {re.search(r'.subckt (\S+)',s)[1]}",f'I{k} 0 k{k} {ma(r)}m']
+        name = re.search(r'.subckt (\S+)',s)[1]
+        text += [s,f'X{k} k{k} 0 {name}',f'I{k} 0 k{k} {ma(r)}m']
     text += [f'.options temp={temp} tnom=27','.control','op',*(f'print v(k{k})' for k in range(len(records))),'.endc','.end']
     return [float(x) for x in re.findall(r'^v\(k\d+\) = (\S+)',ngspice(text),re.M)]
 
@@ -158,7 +159,8 @@ class Spice(unittest.TestCase):
         for k,r in enumerate(some):
             s = zener.subckt(r)[0]
             end = r['curves']['cj_vs_vr']['points'][-1][0]
-            text += [s,f"X{k} k{k} 0 {re.search(r'.subckt (\S+)',s)[1]}",f'V{k} k{k} 0 dc {end} ac 1']
+            name = re.search(r'.subckt (\S+)',s)[1]
+            text += [s,f'X{k} k{k} 0 {name}',f'V{k} k{k} 0 dc {end} ac 1']
         text += ['.options temp=27 tnom=27','.control','ac lin 1 1meg 1meg',*(f'print imag(i(v{k}))' for k in range(len(some))),'.endc','.end']
         out = ngspice(text)
         got = [abs(float(x))/(2e6*math.pi)*1e12 for x in re.findall(r'^imag\(i\(v\d+\)\) = (\S+)',out,re.M)]
