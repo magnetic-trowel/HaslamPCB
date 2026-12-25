@@ -61,7 +61,7 @@ Keys: board-aware stage search, stage pick by board trial, sf-sprint, planned he
   | clean (124 pairs) | equal |
 
   `coupling.edge` itself exists for round 3 on 4 pairs only, so the effect it was built for is not measured.
-- **Why dead:** on every endpoint measured, the searched gap does what the clearance rule already does.
+- **Why dead:** no measured endpoint moved beyond its interval, after three rounds of repricing.
 - **What is parked:** main's wideband evaluator adds capacitive edge pickup only for observers of kind `victim`. The
   branch also observes supply rails and victims derived from the circuit, and limits the edge by the switch's di/dt.
   That changes what is scored, so it needs its own decision, apart from the gap search.
@@ -75,8 +75,10 @@ Keys: board-aware stage search, stage pick by board trial, sf-sprint, planned he
 **Dominated by giving every stage twice the work.** The finishing stage of the staged flow came from this branch and is
 on main.
 
-- **Tried:** `loop.split "need"` gives each stage work by its measured need; `RateStop` ends a stage when its gain per
-  unit of work falls under the exchange rate of the next one; `loop.branches=2` runs two continuations and keeps the better.
+- **Tried:** `loop.split "need"` gives each stage a budget fitted to the board's size (95th percentile of the measured
+  need), never what an earlier stage left. `RateStop` ends a stage's rounds when they remove fewer opens per hour than the
+  run's next use of the time was measured to (`EXCHANGE`). With `loop.branches=2` the first route keeps searching in a second process
+  while the board goes on to finishing; one judge picks the board.
 - **Evidence** (`budget-alloc-n6`, 140 boards, seeds 0-1, 280 runs per arm):
 
   | comparison | clean | unconnected per run | counted work |
@@ -97,13 +99,15 @@ on main.
 
 **No gain.** The rest of the branch, the distribution term of the placer and the rail widths, is on main.
 
-- **Tried:** wide rails cost completion, so the bridge let the router narrow a blocked wide net before ripping others up
-  (`narrow_before_ripup`, `narrow_cost`; Freerouting fork branch at 47ae773).
+- **Tried:** wide rails cost completion. With `narrow_before_ripup` (Freerouting fork at 47ae773) rails are routed wide
+  first; a connection routed later takes room from a rail in its way by narrowing the rail along its own path, and rips
+  up only where that is not enough.
 - **Evidence:** wide rails against none (`pdist-pd4`): nets failing the rail check 53 -> 19, unconnected +1.91
   [0.31, 3.69] per run. Narrowing against wide rails (`pdist-pd5`, 40513af7a527 vs 468c55c7ce92, 71 boards, seeds 0-1):
   clean 0.444 -> 0.437, unconnected +1.46 [-0.53, 3.53], errors +0.07; all undecided, none of the lost completion won back.
 - **Why dead:** it was built to recover those connections, and the measured sign is against it.
-- **Reopen if:** the router can choose a net's width along its path (neck only where blocked), not per net before ripup.
+- **Reopen if:** a log shows the narrowing firing often on boards that lose connections to wide rails; how often it fired in
+  `pdist-pd5` was not counted.
 - **Code:** tag `archive/exp/pdist` 94b15f5599a9f4a492b1c11539152ee4364ea0d0.
 
 ## 5. Precise lane beside the stage search, and a transient cell (power/m3-reference)
