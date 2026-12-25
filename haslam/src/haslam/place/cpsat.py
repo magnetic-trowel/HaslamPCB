@@ -39,6 +39,7 @@ class Item:
     name: str = ""
     bounds: tuple = None          # optional origin box (xlo, xhi, ylo, yhi), inclusive
     prefer: list = field(default_factory=list)   # optional per-variant extra cost (grid units)
+    held: bool = False            # kept at its start outside the model, like an item that fits nowhere
 
 
 def single(P, i, X0, Y0, k0=0, weight=1.0):
@@ -130,6 +131,57 @@ def allowed_boxes(P, boards, cap=32):
     return cur or []
 
 
+class FreeSpots:
+    """Which items have a legal origin beside the fixed obstacles alone (every other item aside). One such item
+    without any makes a whole NoOverlap2D model infeasible: `allowed_boxes` only looks at the outline."""
+
+    def __init__(self, P, obstacles):
+        rs = [r for _, r in obstacles]
+        self.i0 = min([0] + [r[0] for r in rs])
+        self.j0 = min([0] + [r[2] for r in rs])
+        ni = max([P.ncx] + [r[1] for r in rs]) - self.i0
+        nj = max([P.ncy] + [r[3] for r in rs]) - self.j0
+        self.P = P
+        self.sat = []
+        for side in (0, 1):
+            full = np.zeros((ni, nj), dtype=np.int64)
+            for sd, (i0, i1, j0, j1) in obstacles:
+                if sd == side:
+                    full[i0 - self.i0:i1 - self.i0, j0 - self.j0:j1 - self.j0] = 1
+            t = np.zeros((ni + 1, nj + 1), dtype=np.int64)
+            t[1:, 1:] = full.cumsum(0).cumsum(1)
+            self.sat.append(t)
+
+    def _covered(self, side, r, box):
+        """Obstacle cells under rectangle r = (a, b, c, d) at every origin of the box (xlo, xhi, ylo, yhi)."""
+        t = self.sat[side]
+        a, b, c, d = r
+        X = np.arange(box[0], box[1] + 1) - self.i0
+        Y = np.arange(box[2], box[3] + 1) - self.j0
+        i0, i1 = np.clip(X + a, 0, t.shape[0] - 1), np.clip(X + b, 0, t.shape[0] - 1)
+        j0, j1 = np.clip(Y + c, 0, t.shape[1] - 1), np.clip(Y + d, 0, t.shape[1] - 1)
+        return t[np.ix_(i1, j1)] - t[np.ix_(i0, j1)] - t[np.ix_(i1, j0)] + t[np.ix_(i0, j0)]
+
+    def any(self, item):
+        """True when some variant of `item` has a legal origin."""
+        for v in range(len(item.variants)):
+            rects, boards = _rects_of(self.P, item, v)
+            for box in allowed_boxes(self.P, boards):
+                if item.bounds is not None:
+                    bx0, bx1, by0, by1 = item.bounds
+                    box = (max(box[0], bx0), min(box[1], bx1), max(box[2], by0), min(box[3], by1))
+                    if box[0] > box[1] or box[2] > box[3]:
+                        continue
+                hit = np.zeros((box[1] - box[0] + 1, box[3] - box[2] + 1), dtype=np.int64)
+                for side in (0, 1):
+                    for r in rects[side]:
+                        if r[1] > r[0] and r[3] > r[2]:
+                            hit += self._covered(side, r, box)
+                if not hit.all():
+                    return True
+        return False
+
+
 def disjoint_union(rects):
     """Disjoint rectangles (i0, i1, j0, j1) covering exactly the union of `rects`: vertical
     slabs between distinct x edges, merged y intervals per slab, equal neighbouring slabs
@@ -165,12 +217,15 @@ class Model:
     """Builds and solves one CP-SAT placement model."""
 
     def __init__(self, P, items, obstacles=(), hpwl_nets=None, w_disp=1.0, w_rot=None, w_wl=0.0,
-                 fixed_pins=None):
+                 fixed_pins=None, hold_out=False):
         """obstacles: [(side, (i0, i1, j0, j1))] absolute grid rectangles.
+        hold_out: every item may be left out, and the only objective is to leave out as little area as
+        possible (`solve` then gives a variant of -1 for an item left out).
         hpwl_nets: [(weight, [(part, pad)], [(x, y) fixed pin grid coordinates])] when w_wl > 0.
         """
         self.P = P
         self.items = items
+        self.hold_out = bool(hold_out)
         m = self.m = cp_model.CpModel()
         g = P.g
         self.w_rot = int(round((w_rot if w_rot is not None else 1.0) / g))   # ~1 mm by default
@@ -186,8 +241,8 @@ class Model:
                 bx0, bx1, by0, by1 = it.bounds
                 boxes = [[(max(a0, bx0), min(a1, bx1), max(b0, by0), min(b1, by1)) for (a0, a1, b0, b1) in bl
                           if max(a0, bx0) <= min(a1, bx1) and max(b0, by0) <= min(b1, by1)] for bl in boxes]
-            if not any(boxes):
-                # fits nowhere inside the outline: kept where it is, outside the model
+            if it.held or not any(boxes):
+                # fits nowhere inside the outline, or held out: kept where it is, outside the model
                 self.infeasible_items.append(it.name)
                 X = m.new_constant(it.X0)
                 Y = m.new_constant(it.Y0)
@@ -200,7 +255,13 @@ class Model:
             X = m.new_int_var(xlo, max(xlo, xhi), f"X_{it.name}")
             Y = m.new_int_var(ylo, max(ylo, yhi), f"Y_{it.name}")
             lits = [m.new_bool_var(f"v_{it.name}_{v}") for v in range(len(it.variants))]
-            m.add_exactly_one(lits)
+            if hold_out:
+                out_lit = m.new_bool_var(f"out_{it.name}")
+                m.add_exactly_one(lits + [out_lit])
+                area = sum((b - a) * (d - c) for rs in info[0][0].values() for (a, b, c, d) in rs)
+                obj.append(max(1, area) * out_lit)
+            else:
+                m.add_exactly_one(lits)
             for v, bl in enumerate(boxes):
                 if not bl:
                     m.add(lits[v] == 0)
@@ -224,7 +285,7 @@ class Model:
                 for (a, b, c, d), ls in share.items():
                     if b <= a or d <= c:
                         continue
-                    if len(ls) == len(lits):
+                    if len(ls) == len(lits) and not hold_out:
                         xi[side].append(m.new_fixed_size_interval_var(X + a, b - a, ""))
                         yi[side].append(m.new_fixed_size_interval_var(Y + c, d - c, ""))
                     else:
@@ -235,7 +296,7 @@ class Model:
                         yi[side].append(m.new_optional_fixed_size_interval_var(Y + c, d - c, pres, ""))
             self.V.append((X, Y, lits))
             # displacement and rotation change
-            if w_disp > 0:
+            if w_disp > 0 and not hold_out:
                 w = max(1, int(round(10 * w_disp * it.weight)))
                 dx = m.new_int_var(0, P.ncx + abs(it.X0) + 10, "")
                 dy = m.new_int_var(0, P.ncy + abs(it.Y0) + 10, "")
@@ -244,7 +305,7 @@ class Model:
                 obj += [w * dx, w * dy]
                 if self.w_rot and 0 <= it.v0 < len(lits):
                     obj.append(w * self.w_rot * (1 - lits[it.v0]))
-            if it.prefer:
+            if it.prefer and not hold_out:
                 obj += [int(c) * lits[v] for v, c in enumerate(it.prefer) if c]
             if 0 <= it.v0 < len(lits):
                 m.add_hint(X, min(max(it.X0, xlo), max(xlo, xhi)))
@@ -368,6 +429,6 @@ class Model:
             return None
         out = []
         for (X, Y, lits) in self.V:
-            v = next((v for v, l in enumerate(lits) if s.value(l)), 0)
+            v = next((v for v, l in enumerate(lits) if s.value(l)), -1 if self.hold_out else 0)
             out.append((s.value(X), s.value(Y), v))
         return out

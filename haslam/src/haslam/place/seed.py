@@ -323,6 +323,38 @@ def floorplan(P, items, time_s, workers=2, seed=0, w_wl=1.0, w_disp=0.2, net_w=N
     return sol, model
 
 
+def hold_blocked(P, items, single):
+    """The floorplan's items with those that have no spot beside the fixed geometry held out: in the model one
+    such item makes the floorplan of all the others infeasible. A macro without a spot is split into its movable
+    members (`single(i)` gives a part's item), a part without one is held at its start (Item.held); the
+    legalizer and the annealer place it afterwards."""
+    spots = cpsat.FreeSpots(P, [(ob.side, ob.g) for ob in P.obstacles])
+    out = []
+    for it in items:
+        parts = [it]
+        if len(it.members) > 1 and not spots.any(it):
+            parts = [single(i) for i in it.members if P.parts[i].movable]
+        for one in parts:
+            if len(one.members) == 1:
+                one.held = not spots.any(one)
+            out.append(one)
+    return out
+
+
+def hold_least(P, items, time_s, workers=2, seed=0, log=None):
+    """For items that do not all fit together: holds out (Item.held) the least total area that lets the rest be
+    floorplanned. Returns True when it held something out."""
+    model = cpsat.Model(P, items, [(ob.side, ob.g) for ob in P.obstacles], hold_out=True)
+    sol = model.solve(time_s, workers=workers, seed=seed)
+    out = [it for it, (_, _, v) in zip(items, sol or ()) if v < 0]
+    for it in out:
+        it.held = True
+    if log:
+        log(f"floorplan hold-out: {len(out)} of {len(items)} items ({model.status} {model.wall:.1f}s): "
+            f"{[it.name for it in out]}")
+    return bool(out)
+
+
 def regional_refine(P, st, macros, net_w, time_s, workers=1, seed=0, log=None, max_items=30, margin_mm=2.0,
                     hold=()):
     """Floorplan a big board region by region (the global CP-SAT floorplan handles at most

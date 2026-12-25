@@ -1094,6 +1094,9 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     t = clock_now()
     items = []
     in_macro = set()
+
+    def single(i):
+        return cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i]), weight=REL_SEED_W if i in rel_pulls else 1.0)
     for mac in macros:
         if mac.anchored:
             continue
@@ -1103,14 +1106,14 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         in_macro.update(mac.members)
     for i in P.mov:
         if i not in in_macro:
-            items.append(cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i]),
-                                      weight=REL_SEED_W if i in rel_pulls else 1.0))
+            items.append(single(i))
     sol, model = None, None
     retries = []
     if len(items) <= FLOORPLAN_MAX_ITEMS:
         # small boards: CP-SAT places everything at once (NoOverlap2D, 4 rotations, macros with
         # their layouts), minimizing weighted HPWL with a little displacement from the spread
         fp_time = max(2.0, 0.25 * (deadline - clock_now()))
+        items = seedmod.hold_blocked(P, items, single)
         sol, model = seedmod.floorplan(P, items, fp_time, workers=workers, seed=seed, w_wl=1.0, w_disp=0.05,
                                        net_w=net_w, log=log)
         rep["floorplan"] = dict(status=model.status, seconds=round(model.wall, 2), items=len(items),
@@ -1132,11 +1135,21 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                 bands_dropped = True
             if m2 < P.margin or (m2 == P.margin and (macros or rep.get("bodies_relaxed") or bands_dropped)):
                 P.set_margin(m2)
-                items = [cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i])) for i in P.mov]
+                items = seedmod.hold_blocked(P, [cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i]))
+                                                 for i in P.mov], single)
                 sol, model = seedmod.floorplan(P, items, max(2.0, 0.15 * (deadline - clock_now())),
                                                workers=workers, seed=seed, w_wl=1.0, w_disp=0.05,
                                                net_w=net_w, log=log)
                 retries.append(dict(margin=m2, status=model.status, seconds=round(model.wall, 2)))
+        if sol is None and model.status == "INFEASIBLE":
+            # the parts do not all fit together under any of these: floorplan as many as do
+            if seedmod.hold_least(P, items, max(2.0, 0.15 * (deadline - clock_now())), workers=workers, seed=seed,
+                                  log=log):
+                sol, model = seedmod.floorplan(P, items, max(2.0, 0.15 * (deadline - clock_now())),
+                                               workers=workers, seed=seed, w_wl=1.0, w_disp=0.05,
+                                               net_w=net_w, log=log)
+                retries.append(dict(margin=P.margin, status=model.status, seconds=round(model.wall, 2),
+                                    held=model.infeasible_items))
     else:
         rep["floorplan"] = dict(status="skipped", items=len(items),
                                 reason=f"more than {FLOORPLAN_MAX_ITEMS} items: windowed legalization of the spread")
