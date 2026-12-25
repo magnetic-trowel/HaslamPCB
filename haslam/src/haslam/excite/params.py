@@ -15,6 +15,7 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
   switches inside it only. Equal MOSFETs side by side are one switch: their conductances and capacitances add.
 - V_max, the voltage the cell's switches stand: the lowest of its external FETs' V_DS and, where the controller has a pad on
   the switch node, the controller's switch pin rating.
+- t_on, the current's rise at turn-on of an external main switch; the faster edge rings the loop (haslam.excite.harm.ring_edge).
 - t_ov, the time in which an external main switch carries current and voltage at once, both edges together.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
@@ -458,7 +459,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
     elif "main" in fets and not gan:
         t, known, why = edges
-        out["t_i"] = _p(L, sid, "t_i_s", *t.fast, "s", "physics" if known else "prior", why
+        out["t_i"] = _p(L, sid, "t_i_s", *t.off, "s", "physics" if known else "prior", "at turn-off, " + why
                         + ("" if known else f"; state parts.{fets['main'][0]}.t_i_s"))
     elif "t_i_s" in tab and "main" not in fets:
         t, lo, hi, src = tab["t_i_s"]
@@ -472,6 +473,8 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     if edges:
         # the time the main switch carries current and voltage at once, for its switching loss (haslam.excite.heat.switching_loss)
         t, known, why = edges
+        if out["t_i"].source != "intent":
+            out["t_on"] = _p(L, sid, "t_on_s", *t.on, "s", "physics" if known else "prior", "the current's rise at turn-on, " + why)
         v = t.overlap if out["t_i"].source != "intent" else \
             [2 * a + b for a, b in zip((out["t_i"].typ, out["t_i"].lo, out["t_i"].hi), t.voltage)]
         out["t_ov"] = _p(L, sid, "t_overlap_s", *v, "s", "physics" if known else "prior",

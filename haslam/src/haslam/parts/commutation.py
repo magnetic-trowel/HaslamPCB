@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """How long a MOSFET takes to switch an inductive load's current, from its record and its gate driver's.
 
-    commutate(fet, driver, amps, ...)    # Edges(fast, overlap, voltage, known, basis); fet and driver are haslam.part/1 records or None
+    commutate(fet, driver, amps, ...)    # Edges(off, on, overlap, voltage, known, basis); fet and driver are haslam.part/1 records or None
 
 At turn-off the drain voltage rises first, with the gate at its plateau, and then the current falls while the gate goes from the plateau
 to the threshold. At turn-on the same two parts run the other way round. With R the resistance in the gate's path:
@@ -12,8 +12,9 @@ to the threshold. At turn-on the same two parts run the other way round. With R 
     voltage   t_v = R Qgd / V               the gate-drain charge
 
 V is what drives the gate: turning off, the gate's own voltage, (V_th + V_plateau) / 2 for the current and V_plateau for the voltage; turning
-on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. The faster of the two current
-edges rings the hot loop (`fast`); all four parts together are the time in which the switch carries current and voltage at once (`overlap`).
+on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. Either
+current edge (`off`, `on`) rings the hot loop, the turn-on's at most by the bus voltage, which is all that stands across the loop then
+(haslam.excite.harm.ring_edge). All four parts together are the time in which the switch carries current and voltage at once (`overlap`).
 
 Q2 is what the sheet prints for that stretch (Qgs2, Qsw - Qgd or Qgs - Qg(th)), else C_iss (V_plateau - V_th), else Qgs - C_iss V_th, else
 C_iss I / g_fs. Typical values only. A basis whose plateau lies above the gate voltage of the sheet's own test is refused: a maximum
@@ -42,16 +43,16 @@ from . import library
 from .switches import condition
 
 Time = namedtuple('Time','typ lo hi')
-Edges = namedtuple('Edges','fast overlap voltage known basis')
+Edges = namedtuple('Edges','off on overlap voltage known basis')
 Gate = namedtuple('Gate','mpn channel vth dv q2 qgd rg ls ls_how amps tf tr drive how')     # V, V, C, C, ohm, H (typ, lo, hi), A, s; at `amps`
 Drive = namedtuple('Drive','ohm limit volts')           # an output's resistance, its peak current or None, its supply or None
 SHARE = (.1,.9)                 # the part of the library's answers that an unknown part's interval spans
 FULL_SWING = .8                 # a rise or fall time covers 10 to 90 % of the swing
 LEADED_LS = (1e-9,5e-9)         # H: a package with leads or bond wires at its source (docs/topics/architecture/power-stage-synthesis.md)
 LEADLESS = re.compile(r'DFN|QFN|SON|PowerPAK|LFPAK|SuperSO8|SO-8FL|HSMT|SOP Advance|CSP|BGA|DirectFET',re.I)
-# s: 10 % and 90 % of the library's MOSFETs' faster current edge, each at its sheet's own test current, times and gate drive: the class range
-# of a switch of which nothing is known, not even the current (tests/test_parts_commutation.py compares it with the records)
-DISCRETE_S = (1.72e-9,1.45e-8)
+# s: 10 % and 90 % of the current's fall of the library's MOSFETs, each at its sheet's own test current, fall time and gate drive: the class
+# range of a switch of which nothing is known, not even the current (tests/test_parts_commutation.py compares it with the records)
+DISCRETE_S = (1.82e-9,1.71e-8)
 CONTROLLER_OUT = dict(sink=(('gate_pulldown_ohm','driver_pulldown_ohm'),(('gate_sink_A',1.),('gate_sink_mA',1e-3))),
                       source=(('gate_pullup_ohm','driver_pullup_ohm'),(('gate_source_A',1.),('gate_source_mA',1e-3))))
 SUPPLY = dict(controller=('drive_voltage_V','vcc_V'),gate_driver=('switching_supply_V','supply_V'))     # what an output swings up to
@@ -229,9 +230,10 @@ def sheet(g,amps,n=1,ls=None):
 
 
 def together(row):
-    """(the faster current edge, all four parts, the two voltage parts) of one switching cycle; without a turn-on it is taken as the turn-off."""
+    """(the current's turn-off and turn-on, all four parts, the two voltage parts) of one switching cycle; an unknown turn-on is taken as the
+    turn-off."""
     off,on = row[0],row[1] or row[0]
-    return min(off[0],on[0]),sum(off)+sum(on),off[1]+on[1]
+    return off[0],on[0],sum(off)+sum(on),off[1]+on[1]
 
 
 def _typ(rows):
@@ -282,7 +284,6 @@ def commutate(fet,driver,amps,ohm=None,n=1,volts=None):
 
 def _edges(typ,spread,known,basis,mid=None):
     t,(lo,hi) = _typ(typ) if typ else mid,spread
-    if typ:
-        off,on = (np.exp(np.mean(np.log([x[k][0] if x[k] else np.inf for x in typ]))) for k in (0,1))
-        basis = (f'faster at turn-{"on" if on<off else "off"}' if np.isfinite(on) else 'turn-off (the driver\'s supply does not reach the plateau: no turn-on time)')+'; '+basis
-    return Edges(*(Time(*(float(v[k]) for v in (t,lo,hi))) for k in range(3)),known,basis)
+    if typ and not all(on for _,on in typ):
+        basis += '; no turn-on time ('+('the driver\'s supply does not reach the plateau' if known else 'no rise time in the sheet')+'): the turn-off\'s taken'
+    return Edges(*(Time(*(float(v[k]) for v in (t,lo,hi))) for k in range(4)),known,basis)

@@ -35,6 +35,15 @@ def peak(Zf, Le, I, D, ti, I_off=None):
     return vf + ve, vf, ve
 
 
+def ring_edge(val, L_loop):
+    """The current edge (s) that rings a cell's hot loop at one point of its intervals: the turn-off (t_i_s), or the turn-on (t_on_s, known for
+    a switch outside its controller) where that is faster. At turn-on the loop and the switch share the bus voltage, so its copper
+    L_loop alone never sees more than the bus: L I / t <= V. At turn-off nothing bounds it so."""
+    if "t_on_s" not in val or not val.get("V_V"):
+        return val["t_i_s"]
+    return min(val["t_i_s"], max(val["t_on_s"], abs(L_loop) * abs(val.get("I_pk_A", val["I_A"])) / abs(val["V_V"])))
+
+
 def cm(Le, I, f_sw, ti):
     """(worst V_n / V_lim, its frequency) over the harmonics in the CISPR band."""
     best, fbest = 0.0, None

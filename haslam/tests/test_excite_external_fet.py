@@ -87,7 +87,7 @@ def test_each_switch_conducts_through_its_own_resistance():
 
 def test_an_external_switch_commutates_by_its_own_gate_charge():
     t = _ledger()[0]["t_i"]
-    want = commutation.commutate(board.record(HI, ("mosfet",)), None, _ledger()[0]["I"].typ).fast
+    want = commutation.commutate(board.record(HI, ("mosfet",)), None, _ledger()[0]["I"].typ).off
     assert (t.typ, t.lo, t.hi, t.source) == (want.typ, want.lo, want.hi, "prior") and "parts.Q1.t_i_s" in t.basis
     t = _ledger(ctrl="LM5146")[0]["t_i"]                        # the driver is recorded, the way to the gate is not seen
     assert t.source == "prior" and "driven by LM5146" in t.basis and "no gate resistor is counted" in t.basis
@@ -295,11 +295,22 @@ def test_the_switching_loss_holds_both_edges_and_the_voltages_transition():
     P = _ledger(ctrl="LM5146", more=GATES)[0]
     fet, drv = board.record(HI, ("mosfet",)), board.record("LM5146", PA.DRIVERS)
     want = commutation.commutate(fet, drv, P["I"].typ, (0.0, 0.0))
-    assert P["t_ov"].typ == want.overlap.typ > 2 * P["t_i"].typ + want.voltage.typ - 1e-15 and P["t_ov"].source == "physics"
+    assert P["t_ov"].typ == want.overlap.typ == pytest.approx(P["t_i"].typ + P["t_on"].typ + want.voltage.typ, rel=0.02) and P["t_ov"].source == "physics"
     v = {p.name: p.typ for p in P.values()}
     assert H.switching_loss(12.0, 2.0, v) == pytest.approx(v["f_sw_Hz"] * (12.0 * 2.0 * want.overlap.typ / 2 + v["C_sw_F"] * 144.0))
     said = _ledger(ctrl="LM5146", more=GATES, intent={"parts": {"Q1": {"t_i_s": 7e-9}}})[0]
-    assert said["t_ov"].typ == pytest.approx(2 * 7e-9 + want.voltage.typ)
+    assert "t_on" not in said and said["t_ov"].typ == pytest.approx(2 * 7e-9 + want.voltage.typ)
     inside = _ledger(ctrl="TPS54331", integrated=True)[0]                                   # no gate charge known: as before
     v = {p.name: p.typ for p in inside.values()}
     assert "t_ov" not in inside and H.switching_loss(12.0, 2.0, v) == pytest.approx(v["f_sw_Hz"] * (24.0 * v["t_i_s"] + v["C_sw_F"] * 144.0))
+
+
+def test_the_faster_edge_rings_the_loop_and_a_turn_on_by_the_bus_voltage_at_most():
+    from haslam.excite import harm
+    val = dict(t_i_s=4e-9, t_on_s=1e-9, I_A=2.0, V_V=12.0)
+    assert harm.ring_edge(val, 3e-9) == 1e-9                                                    # 6 V over 3 nH
+    t = harm.ring_edge(val, 9e-9)
+    assert 9e-9 * 2.0 / t == pytest.approx(12.0)                                                # 18 V cannot stand across it
+    assert harm.ring_edge(dict(val, V_V=-12.0), 9e-9) == t
+    assert harm.ring_edge(dict(val, t_i_s=0.5e-9), 9e-9) == 0.5e-9                              # a turn-off has no such bound
+    assert harm.ring_edge({k: v for k, v in val.items() if k != "t_on_s"}, 9e-9) == 4e-9        # a switch inside its converter

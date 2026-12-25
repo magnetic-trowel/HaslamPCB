@@ -529,6 +529,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     # harms at the typical point and at the corners of each aggressor's intervals
     # each aggressor's adverse vertex in the direction its own pairs' harm measures (corners' score)
     by_src = {}
+    loop_L = {pr["s"].name: pr["Le"] for pr in pairs if pr["o"].kind == "overshoot"}
     for pr in pairs:
         by_src.setdefault(pr["s"].name, []).append(pr)
 
@@ -536,11 +537,20 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         prs = by_src.get(name) or []
         if not prs:
             return None
-        return lambda pt: sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"],
-                                               {k[1]: v for k, v in pt.items()},
-                                               O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
+
+        def score(pt):
+            val = {k[1]: v for k, v in pt.items()}
+            if name in loop_L:
+                val["t_i_s"] = HA.ring_edge(val, loop_L[name])
+            return sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"], val, O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
+        return score
     cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, score=src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
+    for name, Lp in loop_L.items():
+        for pt in cps[name]:
+            val = {k[1]: v for k, v in pt.items()}
+            if "t_on_s" in val:             # from here on t_i_s is the edge that rings this layout's loop
+                pt[next(k for k in pt if k[1] == "t_i_s")] = HA.ring_edge(val, Lp)
     ncp = n_points(n_corners)
     harms = []
     observations = []

@@ -31,11 +31,11 @@ def test_both_edges_follow_from_charge_resistance_and_source_inductance():
     assert off == pytest.approx(((3e-9 + 5e-9) / 2.5, 3 * 3e-9 / 3.0))
     assert on == pytest.approx(((7e-9 + 5e-9) / (10 - 2.5), 7 * 3e-9 / (10 - 3.0)))
     e = C.commutate(_fet(), _driver(), 10.0)
-    assert e.known and e.fast == pytest.approx((on[0],) * 3) and e.overlap.typ == pytest.approx(sum(off) + sum(on))
-    assert e.voltage.typ == pytest.approx(off[1] + on[1]) and e.basis.startswith("faster at turn-on")
+    assert e.known and e.off == pytest.approx((off[0],) * 3) and e.on == pytest.approx((on[0],) * 3) and e.overlap.typ == pytest.approx(sum(off) + sum(on))
+    assert e.voltage.typ == pytest.approx(off[1] + on[1])
     # a resistor in one direction only slows that edge
     e = C.commutate(_fet(), _driver(), 10.0, (50.0, 0.0))
-    assert e.fast.typ == pytest.approx(off[0]) and "faster at turn-off" in e.basis and "50 ohm at turn-on, 0 ohm at turn-off" in e.basis
+    assert e.off.typ == pytest.approx(off[0]) and e.on.typ > 5 * on[0] and "50 ohm at turn-on, 0 ohm at turn-off" in e.basis
     # a driver that gives 0.2 A takes at least each charge over it
     assert _parts(_fet(), _driver(gate_sink_A=0.2), 10.0)[0] == pytest.approx((5e-9, 15e-9))
 
@@ -43,11 +43,11 @@ def test_both_edges_follow_from_charge_resistance_and_source_inductance():
 def test_the_boards_supply_comes_before_the_sheets_and_one_below_the_plateau_gives_no_turn_on():
     at = lambda **kw: C.commutate(_fet(), _driver(), 10.0, (0.0, 0.0), **kw)      # noqa: E731
     assert at(volts=5.0).overlap.typ > at().overlap.typ and "5 V supply on the board" in at(volts=5.0).basis and "10 V supply, its sheet's" in at().basis
-    assert "no turn-on time" in at(volts=2.5).basis and at(volts=2.5).fast.typ == pytest.approx(_parts(_fet(), _driver(), 10.0)[0][0])
+    assert "no turn-on time" in at(volts=2.5).basis and at(volts=2.5).on.typ == pytest.approx(_parts(_fet(), _driver(), 10.0)[0][0])
 
 
 def test_away_from_the_test_current_the_two_channel_limits_are_the_interval():
-    t = C.commutate(_fet(), _driver(), 2.5, (1e3, 0.0)).fast
+    t = C.commutate(_fet(), _driver(), 2.5, (1e3, 0.0)).off
     long, short = ((3.0 * x * 1e-9 + 0.5e-9 * 2.5) / (2.0 + x / 2) for x in (0.5, 0.25))
     assert (t.lo, t.hi) == pytest.approx((short, long)) and t.typ == pytest.approx((long * short) ** 0.5)
 
@@ -58,7 +58,8 @@ def test_equal_fets_side_by_side_take_the_time_of_one_at_its_share_with_n_charge
 
 def test_an_unknown_driver_leaves_the_sheets_times_which_are_voltage_and_current_together():
     e = C.commutate(_fet(tr_ns=(4.0, "")), None, 10.0)
-    assert not e.known and e.fast.typ == pytest.approx(max(4e-9 / 0.8 * 1.0 / 4.0, 5e-9 / 2.5)) and e.fast.lo <= e.fast.typ <= e.fast.hi
+    assert not e.known and e.off.typ == pytest.approx(8e-9 / 0.8 * 1.0 / 4.0) and e.off.lo <= e.off.typ <= e.off.hi
+    assert e.on.typ == pytest.approx(max(4e-9 / 0.8 * 1.0 / 4.0, 5e-9 / 2.5))
     assert e.voltage.typ == pytest.approx(12e-9 / 0.8 * 3.0 / 4.0)
     assert "resistive-load fall time 8 ns and rise time 4 ns" in e.basis and "RG = 3 ohm" in e.basis and "driver's strength is not known" in e.basis
 
@@ -66,7 +67,7 @@ def test_an_unknown_driver_leaves_the_sheets_times_which_are_voltage_and_current
 def test_a_gate_resistor_on_the_board_replaces_the_sheets_gate_drive():
     e = C.commutate(_fet(), None, 10.0, (47.0, 47.0))
     assert not e.known and "47 ohm on the board" in e.basis and "resistive-load" not in e.basis
-    assert e.fast.lo <= e.fast.typ <= e.fast.hi and e.voltage.typ > 47.0 * 3e-9 / 3.0            # at least the resistor's own share
+    assert e.off.lo <= e.off.typ <= e.off.hi and e.voltage.typ > 47.0 * 3e-9 / 3.0            # at least the resistor's own share
     u = C.commutate(None, None, 10.0, (47.0, 47.0))
     assert u.overlap.typ > 3 * C.commutate(None, None, 10.0).overlap.typ and "median gate drive" in u.basis
 
@@ -99,13 +100,13 @@ def test_the_source_inductance_goes_by_the_package():
     assert leadless == C.leadless_ls() and leadless[2] < 1e-9 and "leadless" in how
     assert at("TO-220AB", ls_model_nH=None, ls_nH=(7.5, ""))== (pytest.approx((7.5e-9,) * 3), None)
     e = C.commutate(_fet(package="SO-8", ls_model_nH=None), _driver(), 10.0, (1e3, 0.0))
-    assert (e.fast.lo, e.fast.hi) == pytest.approx(((3e-9 + 10e-9) / 2.5, (3e-9 + 50e-9) / 2.5))
+    assert (e.off.lo, e.off.hi) == pytest.approx(((3e-9 + 10e-9) / 2.5, (3e-9 + 50e-9) / 2.5))
 
 
 def test_a_switch_without_a_record_takes_the_librarys_share_of_mosfets():
     t, d = C.commutate(None, None, 10.0), C.commutate(None, _driver(), 10.0)
     each = [C._typ(x)[0] for g in C.library_gates() for x in [C.sheet(g, 10.0)] if x]
-    assert not t.known and (t.fast.lo, t.fast.typ, t.fast.hi) == pytest.approx(np.quantile(each, (0.1, 0.5, 0.9))) and str(len(each)) in t.basis
+    assert not t.known and (t.off.lo, t.off.typ, t.off.hi) == pytest.approx(np.quantile(each, (0.1, 0.5, 0.9))) and str(len(each)) in t.basis
     assert not d.known and "driven by DRV" in d.basis
 
 
