@@ -1,7 +1,7 @@
 # Decoupling and PDN: mounting inductance, target impedance, flat profiles
 
 Scope: decoupling (mounting inductance, values, myths), target impedance and flat profiles, plane cavities, MLCC/bead components, PDN workflow and rule IDs. Not here: trace/via current -> [power/high-current.md](power/high-current.md); return stitching -> [si-fundamentals.md](si-fundamentals.md#discontinuities-splits-slots-voids-reference-changes); estimator code -> [checkers-power.md](checkers-power.md).
-Keys: decoupling, bypass, PDN, PDN screener, haslam.excite.pdn, Z(f), Z0, peak Q, mounting inductance, ESL, ESR, three capacitor values myth, anti-resonance, target impedance, Z_t, flat profile, 1.57 × Z_t, rogue wave, cavity mode, f₁₀, plane capacitance, DC bias, MLCC derating, ferrite bead, SimSurfing, K-SIM, PDN-01, PDN-12
+Keys: decoupling, bypass, PDN, PDN screener, haslam.excite.pdn, Z(f), Z0, peak Q, mounting inductance, ESL, ESR, three capacitor values myth, anti-resonance, target impedance, Z_t, flat profile, 1.57 × Z_t, rogue wave, cavity mode, f₁₀, plane capacitance, DC bias, MLCC derating, ferrite bead, SimSurfing, K-SIM, PDN-01, PDN-12, vendor distance, datasheet distance, distance to inductance
 
 ## Decoupling and PDN rules
 1. Mounting loop inductance (pads, vias, depth to plane pair) sets HF decoupling, not capacitor value: same-package 0.1 µF and 47 µF MLCCs have the same ESL. Implement "smallest closest" as "**lowest mounting inductance closest**", ranked with the [loop-inductance estimator](checkers-power.md) (package, pad-to-via distance, via length to the plane pair); alternate orientation in clusters.
@@ -113,6 +113,21 @@ Report-only: it changes no placement or routing, so it needs no A/B. Runs in `ha
   - ngspice AC on real rails agrees to a median of 5e-5.
   - On human boards: [pdn-screener](../../research/physics/pdn-screener.md).
 - **Limits:** one node per rail, so a far capacitor counts fully toward every load. Zone outlines are used, not fills. The current is a prior; no datasheet input exists yet.
+
+## Vendor distance as an inductance budget (offline study, not adopted)
+- **Idea:** where a datasheet gives a capacitor-to-pin distance and no current, take the inductance L_d of that distance as the loop budget. **Test:** on parts that state both, does L_d track the target the current gives, L_t = 5 % V / (I 2π 100 MHz) (`priors.decap_budget`, one power pin)?
+- **Data:** 18 datasheet families, found by a text search of about 2,700 datasheet texts (reprints counted once); table and script: `tools/research/layout-data/vendor_distance.py`. No datasheet stated the height to the plane, so one common height was used.
+- **Rule, set before any current was read:** keep it at Spearman ρ ≥ 0.5 with p < 0.05 and a median L_d/L_t equal within 3x across classes.
+
+| Rows | n | ρ | one-sided p | median L_d/L_t (0.2 mm to the plane) |
+|---|---|---|---|---|
+| all | 18 | 0.42 | 0.04 | 0.85 (0.0002 to 3.7) |
+| LDO inputs | 4 | none: all say 10 mm, for 150 to 500 mA | | 1.5 |
+| converters, gate driver | 3 | 0.87 | 0.33 | 1.1 |
+| signal ICs | 11 | 0.43 | 0.09 | 0.004 |
+
+- **Dropped:** both parts of the rule fail. Many distances are vendor boilerplate: 2 mm for parts from 0.17 mA to 2 A.
+- **Post hoc, so a lead and not evidence:** on the 11 parts whose *load* current is stated, ρ = 0.85 and L_d/L_t is 0.6 to 3.7. The other 7 state only a quiescent supply current, which understates the transient, so the test says little about them; they are the parts the idea was for. A fair retest needs measured transient currents of signal ICs, or a second set of power parts.
 
 ## PDN rule IDs
 RPA §2, §17 [I].
