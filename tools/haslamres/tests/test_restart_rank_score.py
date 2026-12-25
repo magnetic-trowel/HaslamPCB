@@ -92,7 +92,7 @@ def _run(tmp_path, monkeypatch, attempt, extra=(), work=True):
     return (tmp_path / "out.kicad_pcb").read_text(), json.loads((tmp_path / "work/restarts/summary.json").read_text())
 
 
-ONE_EACH = "echo \"(kicad_pcb OPEN=0 BOARD=@SEED@)\" > @OUT@"
+ONE_EACH = ": python -m haslam.route.cli; echo \"(kicad_pcb OPEN=0 BOARD=@SEED@)\" > @OUT@"
 
 
 def test_a_batch_of_equal_boards_is_scored_once_by_default(tmp_path, monkeypatch):
@@ -105,7 +105,7 @@ def test_a_batch_of_equal_boards_is_scored_once_by_default(tmp_path, monkeypatch
 
 def test_a_board_that_a_better_rank_replaces_is_not_scored(tmp_path, monkeypatch):
     monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {})))
-    out, s = _run(tmp_path, monkeypatch, 'n=@SEED@; echo "(kicad_pcb OPEN=$(( n == 2 ? 0 : 3 )) BOARD=$n)" > @OUT@')
+    out, s = _run(tmp_path, monkeypatch, ': haslam.route.cli; n=@SEED@; echo "(kicad_pcb OPEN=$(( n == 2 ? 0 : 3 )) BOARD=$n)" > @OUT@')
     assert "BOARD=2" in out and not (tmp_path / "calls").exists() and "rank_ties" not in s
 
 
@@ -119,3 +119,16 @@ def test_off_scores_nothing(tmp_path, monkeypatch):
     monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"1": [1.0], "0": [2.0]})))
     out, _ = _run(tmp_path, monkeypatch, ONE_EACH, extra=("--rank-score", "off"))
     assert "BOARD=0" in out and not (tmp_path / "calls").exists()
+
+
+def test_another_routers_attempts_are_not_scored(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"1": [1.0], "0": [2.0]})))
+    out, _ = _run(tmp_path, monkeypatch, ONE_EACH.replace("haslam.route.cli", "freerouting"))
+    assert "BOARD=0" in out and not (tmp_path / "calls").exists()
+
+
+def test_a_completion_first_run_chooses_between_its_phases_by_the_score(tmp_path, monkeypatch):
+    # phase 1 and the module stage's phase 2 are both clean: phase 2 was kept whatever its copper
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"0": [1.0], "7": [2.0]})))
+    out, s = _run(tmp_path, monkeypatch, ONE_EACH, extra=("--alt", ": haslam.joint.cli; echo \"(kicad_pcb OPEN=0 BOARD=7)\" > @OUT@"))
+    assert "BOARD=0" in out and s["kept"] == 1 and s["rank_ties"]

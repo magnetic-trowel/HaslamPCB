@@ -16,8 +16,8 @@ project rules) and ranked by judge in the harness's order: legal first (--check-
 fewer unconnected items, then fewer DRC errors beyond the input's own. The first clean one (none
 open, no error beyond the input's) ends the run; otherwise the best is kept when time runs out. Only stdlib; KiCad comes from HASLAM_KICAD_WRAP.
 
-Attempts of equal KiCad rank go to their routed physics (--rank-score, default auto: this checkout's
-haslam.excite.rankpick, run once per batch on the boards that tie for its best rank; the first one stays when the
+Attempts of equal KiCad rank go to their routed physics (--rank-score, default auto: when COMMAND runs a haslam
+module, this checkout's haslam.excite.rankpick, run once per batch on the boards that tie for its best rank; the first one stays when the
 scores do not decide or cannot be had). A clean board still ends the run: nothing waits for a score unless --rank-wait.
 
 With --final COMMAND, the board kept gets one more pass at the end (final_pass), however late its
@@ -1258,6 +1258,7 @@ def score_batch(a, infos, cache, seconds):
     t = time.monotonic()
     env = _haslam_env()
     env.update(HASLAM_BUDGET=os.environ.get("HASLAM_BUDGET", ""), **(todo[0].get("env") or {}))
+    env.setdefault("NUMBA_CACHE_DIR", str(d.parent / "numba-rank"))        # compiled kernels kept for the next batch
     with open(d / "rankpick.log", "w") as f:
         run_group([os.environ.get("HASLAM_RANK_PY") or sys.executable, "-m", "haslam.excite.rankpick", "--out", str(o),
                    *(str(i["out"]) for i in todo)], seconds, cwd=d, stdout=f, stderr=subprocess.STDOUT, env=env)
@@ -1381,8 +1382,8 @@ def main():
                     help="a score must be lower by more than this to win a tie-break")
     ap.add_argument("--tiebreak-s", type=float, default=600.0, help="time limit of one tie-break command")
     ap.add_argument("--rank-score", default="auto",
-                    help="auto (default: haslam.excite.rankpick of this checkout, run by HASLAM_RANK_PY, else this Python; "
-                         "where it cannot run the first board is kept), off, or a "
+                    help="auto (default: haslam.excite.rankpick of this checkout when COMMAND runs a haslam module, with "
+                         "HASLAM_RANK_PY, else this Python; where it cannot run the first board is kept), off, or a "
                          "COMMAND (@BOARD@, @OUT@: JSON with 'score', a list, lower better element by element): attempts "
                          "of equal KiCad rank are ranked by it (for haslam `python -m haslam.excite.rankscore @BOARD@ "
                          "--score-out @OUT@`: worst rail mOhm, then the hot loops' quote); not with --alt-env")
@@ -1414,6 +1415,8 @@ def main():
     ap.add_argument("command", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     export_run_settings(a.command)
+    if a.rank_score == "auto" and "haslam." not in " ".join(a.command):
+        a.rank_score = "off"              # another router's or placer's baseline stays what it was
     signal.signal(signal.SIGTERM, _on_term)
     if a.alt and not a.policy:
         a.policy = "completion-first"     # --alt makes completion-first the policy (completion-first verdict, 2026-11)
