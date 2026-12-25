@@ -26,11 +26,12 @@ def test_the_quote_ranks_a_longer_loop_worse_and_an_open_one_open(tmp_path, monk
     assert CQ.compare([b], [c])[0][CELL] == -1        # an open cell loses to any closed one
 
 
-def test_a_non_physical_quote_gives_no_score():
+def test_a_cell_without_a_physical_quote_has_no_score():
     ok = dict(source="a", state="ok", L_nH=1.0, R_mohm=5.0)
-    assert CQ.score([ok]) == round(math.log(5.0), 4)
-    assert CQ.score([ok, dict(source="b", state="invalid")]) is None
-    assert CQ.score([ok, dict(source="b", state="open")]) > CQ.score([ok, dict(ok, source="b")])
+    assert CQ.score([ok]) == {"a": round(math.log(5.0), 4)}
+    for state in ("invalid", "not_computed"):        # never 0, which is better than any real cell
+        assert CQ.score([ok, dict(source="b", state=state)]) == {"a": round(math.log(5.0), 4), "b": None}
+    assert CQ.score([dict(source="b", state="open")])["b"] > CQ.score([ok])["a"]
 
 
 def test_the_quote_takes_the_evaluators_l_and_r_through_a_cap_resonance(tmp_path, monkeypatch):

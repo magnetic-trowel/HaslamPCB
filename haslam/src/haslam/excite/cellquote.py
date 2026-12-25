@@ -261,19 +261,21 @@ OPEN_PENALTY = 5.0            # an open cell's score: e^5 ~ 150 x a closed one's
 
 
 def score(rows):
-    """One number per board, lower better, for a portfolio's tie-break between layouts of one placement: the sum
-    over its cells of ln L_nH + ln R_mohm, OPEN_PENALTY per open cell (cells not computed count 0); None when a
-    cell's quote is not physical (state "invalid"). Two boards'
-    difference is the sum of their cells' log ratios: 0.1 is about a 10 % change of one cell's L or R."""
-    t = 0.0
-    if any(r["state"] == "invalid" for r in rows):
-        return None                      # no ranking from a board one of whose cells could not be quoted
+    """What a portfolio's tie-break compares between layouts of one placement, lower better: {cell: ln L_nH + ln R_mohm},
+    2 OPEN_PENALTY for an open cell, None for one without a physical quote (state "invalid" or "not_computed"). Per
+    cell, not a sum: a cell without a value read as 1 nH and 1 mOhm, better than any real one, when it was left out of
+    one board's sum. tools/haslamres/restart.py (paired) sums the cells both layouts computed; a cell neither can
+    compute (no overshoot observer) says nothing about either, and one computed in only one layout leaves the pair
+    undecided. The difference of two sums is the cells' log ratio: 0.1 is about a 10 % change of one cell's L or R."""
+    out = {}
     for r in rows:
         if r["state"] == "open":
-            t += 2 * OPEN_PENALTY
+            out[r["source"]] = 2 * OPEN_PENALTY
         elif r["state"] == "ok":
-            t += math.log(max(r["L_nH"], 1e-3)) + math.log(max(r["R_mohm"], 1e-3))
-    return round(t, 4)
+            out[r["source"]] = round(math.log(max(r["L_nH"], 1e-3)) + math.log(max(r["R_mohm"], 1e-3)), 4)
+        else:
+            out[r["source"]] = None
+    return out
 
 
 def main(argv=None):
