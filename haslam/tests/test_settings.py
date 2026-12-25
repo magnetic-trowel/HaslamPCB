@@ -63,6 +63,27 @@ def test_values_that_fit():
         "bridge.neckdown": True, "bridge.rounds": 7, "pad_entry": "centre"}
 
 
+def test_a_list_takes_commas_or_json(run):
+    """finish reads tuple(parts): a plain "tails,taut" became the letters t, a, i, ... and the whole finish was skipped."""
+    from haslam.route import bridge, finish
+    want = ["tails", "taut", "balance"]
+    for pair in ("finish.parts=tails,taut,balance", 'finish.parts=["tails", "taut", "balance"]', "finish.parts=tails, taut,balance"):
+        assert S.parse([pair]) == {"finish.parts": want}
+    assert S.parse(["critical.kinds=cell"]) == {"critical.kinds": ["cell"]}
+    assert S.parse(["pad_balance.sizes=0402,0603"]) == {"pad_balance.sizes": ["0402", "0603"]}
+    assert S.parse(["power_copper.ladder=3,1.5"]) == {"power_copper.ladder": [3, 1.5]}
+    run("finish.parts=tails,taut")
+    assert tuple(S.merge("finish", finish.DEFAULTS)["parts"]) == ("tails", "taut")
+    run("bridge.finish_parts=tails,taut")               # declared None: the reader splits it
+    assert bridge.finish_parts(S.merge("bridge", bridge.DEFAULT_OPTS, dict(finish=True))) == ["tails", "taut"]
+
+
+@pytest.mark.parametrize("pair", ["finish.parts=3", "finish.parts=true", 'finish.parts={"tails": 1}', "power_copper.ladder=3,wide"])
+def test_a_list_refuses_what_is_none(pair):
+    with pytest.raises(S.SettingError, match="list"):
+        S.parse([pair])
+
+
 def test_a_shared_fact_set_once_reaches_every_copy(run):
     run("operating=facts.json")
     for ns in ("", "finish", "power_copper", "taut"):

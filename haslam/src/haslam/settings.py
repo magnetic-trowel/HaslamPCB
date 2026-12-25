@@ -20,7 +20,7 @@ Keys are checked strictly, because the commands are often written by an LLM:
   `passes`) is an error that lists the qualified names: the command must say which module it means. If a later change
   makes a bare key ambiguous, commands using it fail loudly instead of changing meaning.
 - An unknown key is an error with the closest known keys; a value must fit the declared default's type (a switch takes
-  true/false/0/1, a number takes a number or "auto"; a default of None or a word takes anything).
+  true/false/0/1, a number takes a number or "auto", a list takes a,b or JSON; a default of None or a word takes anything).
 Precedence, highest first: the run's override, the board's project text variable (limits only), the caller's dict,
 the default. Where a setting overrides something KiCad defines (the project's HASLAM_<NAME> text variable, a net
 class's track width), the run does as it says and records a notice (`notice()`; the command line adds `notices()` to
@@ -127,6 +127,27 @@ def qualify(key):
     return key if own[0] == "" else f"{own[0]}.{key}"
 
 
+def split_list(v):
+    """The items of a list given as text ("a, b"), or as a list already."""
+    return [x.strip() for x in v.split(",") if x.strip()] if isinstance(v, str) else list(v)
+
+
+def _list_value(key, v, default):
+    """A list setting's value: a JSON list, or its items with commas between them (numbers where the default holds
+    numbers). A bare string would be read letter by letter."""
+    numbers = bool(default) and all(isinstance(x, (int, float)) for x in default)
+    if numbers and isinstance(v, (int, float)) and not isinstance(v, bool):
+        v = [v]
+    if not isinstance(v, (str, list, tuple)):
+        raise SettingError(f"--set {key}={v!r}: a list, as a,b or [\"a\", \"b\"] (default {default!r})")
+    items = split_list(v)
+    if numbers:
+        items = [value(x) if isinstance(x, str) else x for x in items]
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in items):
+            raise SettingError(f"--set {key}={v!r}: a list of numbers (default {default!r})")
+    return items
+
+
 def check_value(key, v):
     """The value fits the declared default's type (SettingError otherwise)."""
     ns, k = key.split(".", 1) if "." in key else ("", key)
@@ -134,7 +155,9 @@ def check_value(key, v):
     if not isinstance(d, dict):
         return v                       # a set of keys (the stages'): no defaults to check against
     default = d[k]
-    if default is None or isinstance(default, str) or isinstance(default, (list, tuple, dict)):
+    if isinstance(default, (list, tuple)):
+        return _list_value(key, v, default)
+    if default is None or isinstance(default, (str, dict)):
         return v
     if isinstance(default, bool):
         if v in (True, False, 0, 1):

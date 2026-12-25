@@ -662,7 +662,7 @@ def finish_parts(opts, plan=None):
     legacy single passes routed through it (power_copper -> "power", pad_trim -> "trim")."""
     if opts.get("finish"):
         from . import finish
-        return list(opts.get("finish_parts") or finish.PARTS)
+        return _settings.split_list(opts.get("finish_parts") or finish.PARTS)
     parts = ["power"] if opts.get("power_copper") else []
     trim = opts.get("pad_trim")
     if trim if trim is not None else getattr(plan, "pad_entry", "centre") == "edge":
