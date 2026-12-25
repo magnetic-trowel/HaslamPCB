@@ -38,7 +38,8 @@ docs/topics/physics/fields-si-emi.md section 5):
    when its lead is larger than the estimate's measured uncertainty (ROOM_SIGMA).
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
    layers in the room the routing left (R27: the pour becomes the return plane where it is stitched and continuous),
-   below every other zone; KiCad's fill keeps the clearances. It comes after routing: a pour drawn first is cut into
+   below every other zone; KiCad's fill keeps the clearances. Drawn solder-mask openings that expose another net's
+   copper are cut from it where KiCad finds the pour bridged in one (mask_cuts). It comes after routing: a pour drawn first is cut into
    pieces by the routing it does not know, while a pour added to a routed ground only adds copper. On four or more
    layers, the inner layers the plane choice left without a plane ("none": they route) are filled the same way
    (fill_layers): the fill is the nearest reference of the outer layer's tracks where it is, and the stitching
@@ -67,7 +68,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from shapely.geometry import Point, box
+from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
 from haslam import settings as _settings
@@ -952,6 +953,9 @@ def plan(board_path, opts=None, log=print, deadline=None):
         D, dr = sp.via_size(net)
         rv = D / 2.0
         other = unary_union([g for n, by in fills.items() if n != net for gs in by.values() for g in gs])
+        masked = unary_union([g for _l, g in mask_cuts(info, pboard, net, {cu[0], cu[-1]})])
+        # an untented via opens the mask too: its opening, and the web KiCad needs beside it, stay clear as well
+        own_mask = max(0.0, float(info["settings"].get("mask_expansion") or 0.0)) + float(info["settings"].get("mask_min_web") or 0.0)
         owned = _owned(pieces, sp, net)
         keep = {l: unary_union([g for i, g in enumerate(gs) if owned.get((l, i))]) for l, gs in pieces.items()}
         vias = []
@@ -962,6 +966,8 @@ def plan(board_path, opts=None, log=print, deadline=None):
             region = region.buffer(-rv)
             if not other.is_empty:
                 region = region.difference(other.buffer(rv + sp.max_need))
+            if not masked.is_empty:
+                region = region.difference(masked.buffer(rv + own_mask))
             if region.is_empty:
                 return []
             got = PS.spread(region, sp, net, want=want, pitch=2 * D, owner=("ref-stitch", tag))
@@ -1019,6 +1025,40 @@ def plan(board_path, opts=None, log=print, deadline=None):
             return zones, vias, rep
 
 
+def mask_cuts(info, board, net, layers):
+    """[(layer, Polygon)] of the solder-mask openings drawn as graphics that expose copper of a net other than `net` on
+    their outer layer, grown by the board's mask-to-copper clearance: a pour of `net` inside one lies bare beside the
+    other net's bare copper, where solder bridges them (KiCad's solder_mask_bridge; constraints._mask_openings keeps
+    the router's tracks out of the same openings), as does a stitching via. Openings of a footprint that allows bridges
+    are left out. info: pcbnew_io.export_dsn's of the board."""
+    from .constraints import _poly
+    from .critical_recheck import pad_poly
+    cu = copper_order(board)
+    side = {"F.Mask": cu[0], "B.Mask": cu[-1]}
+    allow = {p.get("comp") for p in info["pads"] if p.get("allow_bridges")}
+    gap = float(info["settings"].get("mask_to_copper", 0.0) or 0.0) + 0.005     # KiCad's arc approximation error
+    out, other = [], {}
+    for m in info.get("mask_openings") or []:
+        layer = side.get(m.get("layer"))
+        if layer not in layers or (m.get("owner") and m["owner"] in allow):
+            continue
+        geo = unary_union([g for g in (_poly(r) for r in m.get("polys") or []) if g is not None])
+        if geo.is_empty:
+            continue
+        if layer not in other:
+            gs = [pad_poly(f, p) for f in board.footprints for p in f.pads if p.net and p.net != net
+                  and (layer in (p.layers or []) or "*.Cu" in (p.layers or []))]
+            gs += [LineString([t.start, t.end] if t.mid is None else [t.start, t.mid, t.end]).buffer(t.width / 2.0)
+                   for t in board.tracks if t.net and t.net != net and t.layer == layer]
+            gs += [Point(v.x, v.y).buffer(v.size / 2.0) for v in board.vias if v.net and v.net != net]
+            gs += [z.outline for z in board.zones or [] if z.net and z.net != net and layer in (z.layers or [])]
+            other[layer] = unary_union([g for g in gs if g is not None])
+        geo = geo.buffer(gap)
+        if geo.intersects(other[layer]):
+            out.append((layer, geo))
+    return out
+
+
 def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, deadline=None, holes=None):
     """(zones, vias, rep) with the pours cleared around every pad of `net` whose thermal relief KiCad's DRC finds
     starved on the board with the pours written (fewer spokes than it needs: routing crowds the pad, or its spokes
@@ -1027,12 +1067,16 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
     through-hole joint's soldering needs (R25), so the pour keeps its thermal gap around the whole pad instead. A cut
     changes the fill near it, so DRC runs again on the cut pours until no pad is starved (each pass clears at least
     one more pad of the finite set, so it ends). A further pass starts only while `deadline` (clock_now seconds) holds
-    the time the last pass took; past it the remaining starved pads are left to the finish gate."""
+    the time the last pass took; past it the remaining starved pads are left to the finish gate.
+    The same passes cut the pours out of drawn solder-mask openings that expose another net's copper (mask_cuts), where
+    KiCad finds a pour in one: the gate can only drop a whole pour for it, and the board its return copper with it."""
     if not planned:
         return zones, vias, rep
+    from haslam.board import pcbnew_io
     from . import drc
     pads = [p for fp in board.footprints for p in fp.pads if p.net == net]
-    holes = [] if holes is None else holes        # (x, y, r) already cut; extended in place
+    holes = [] if holes is None else holes        # (x, y, r) and mask_cuts' (layer, Polygon) already cut; extended in place
+    masks = None                                  # mask_cuts, read when DRC first finds a pour in an opening
     passes, last_s = 0, 0.0
     while True:
         if passes and deadline is not None and clock_now() + last_s > deadline:
@@ -1057,20 +1101,31 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
                 h = (near.x, near.y, math.hypot(*near.size) / 2.0)
                 if h not in holes and h not in new:
                     new.append(h)
+        if masks is None and any(v.get("type") == "solder_mask_bridge" and any(
+                (i.get("description") or "").startswith(f"Zone '{NAME}") for i in v.get("items") or [])
+                for v in drc.errors(report)):
+            with tempfile.TemporaryDirectory(prefix="haslam-ref-mask-") as d:
+                info = pcbnew_io.export_dsn(path, Path(d) / "board.dsn", probes=False)
+            masks = mask_cuts(info, board, net, {layer for layer, _p, _prm in planned})
+            new += [m for m in masks if m not in holes]
         if not new:
             break
         holes += new
         zones = []
         for layer, polys, prm in planned:
-            cut = unary_union([Point(x, y).buffer(r + prm["thermal_gap"], 32) for x, y, r in holes])
+            cut = unary_union([Point(h[0], h[1]).buffer(h[2] + prm["thermal_gap"], 32) for h in holes if len(h) == 3]
+                              + [h[1] for h in holes if len(h) == 2 and h[0] == layer])
             kept = [g for p in polys for g in getattr(p.difference(cut), "geoms", [p.difference(cut)])
                     if g.geom_type == "Polygon" and g.area > 1.0]
             zones += [(uid, s, layer) for uid, s in zone_chunks(net, layer, kept, prm)]
     if holes:
-        rep["starved_relieved"] = len(holes)
+        n_mask = sum(len(h) == 2 for h in holes)
+        rep["starved_relieved"] = len(holes) - n_mask
+        rep["mask_openings_cut"] = n_mask
         rep["relief_drc_passes"] = rep.get("relief_drc_passes", 0) + passes
-        log(f"[ref-planes] {net}: pours cleared around {len(holes)} pads whose thermal relief would starve "
-            f"({passes} DRC passes)")
+        log(f"[ref-planes] {net}: pours cleared around {len(holes) - n_mask} pads whose thermal relief would starve"
+            + (f" and out of {n_mask} solder-mask openings over other nets' copper" if n_mask else "")
+            + f" ({passes} DRC passes)")
     return zones, vias, rep
 
 
