@@ -93,11 +93,13 @@ def kernels():
         return PY
     if _NB is None:
         try:
-            import numba
+            import numba  # noqa: F401
+
+            from haslam.jitcache import njit
         except ImportError:
             _NB = PY
         else:
-            _NB = _load("haslam.route._critical_kernels_nb", numba.njit(cache=True))
+            _NB = _load("haslam.route._critical_kernels_nb", njit)
     return _NB
 
 

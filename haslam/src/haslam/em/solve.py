@@ -48,9 +48,11 @@ BLAS_SET = BL.set_threads(BLAS_THREADS)
 
 try:
     import numba
+
+    from haslam.jitcache import njit
     numba.set_num_threads(max(1, min(WORKERS, numba.config.NUMBA_NUM_THREADS)))
 
-    @numba.njit(parallel=True, cache=True)
+    @njit(parallel=True)
     def _multiply_kernels(Kh, pair, X):
         """Y[c, r, m] = sum_s Kh[pair[r, s], m] X[c, s, m] over the flattened spectrum m, in blocks of the spectrum
         (each block's rows stay in cache across the sublayer pairs: 1.6x the strided loop at 4 sublayers)."""
@@ -68,7 +70,7 @@ try:
                             Y[c, r, m] += Kh[p, m] * X[c, q, m]
         return Y
 
-    @numba.njit(parallel=True, cache=True)
+    @njit(parallel=True)
     def _csr_mm(indptr, indices, data, X):
         """A CSR matrix times the columns of X, complex: scipy's csr_matvecs (each row's terms in
         stored order, every column alike), so the result is the same to the bit, on WORKERS threads
@@ -83,7 +85,7 @@ try:
                     Y[i, k] += a * X[c, k]
         return Y
 
-    @numba.njit(cache=True)
+    @njit
     def _block_nodes(ea, eb):
         """Per block (rows of ea, eb: its branches' end nodes, -1 grounded): its distinct nodes, ascending, padded
         with -1, and each branch end's position among them (-1 grounded)."""
@@ -108,7 +110,7 @@ try:
                     lb[b, e] = np.searchsorted(u, eb[b, e])
         return nodes, la, lb
 
-    @numba.njit(cache=True)
+    @njit
     def _pattern_keys(nodes, n):
         """row * n + col of every node pair that shares a block (the Schur complement's structure)."""
         nb, w = nodes.shape
@@ -130,7 +132,7 @@ try:
                     c += 1
         return out
 
-    @numba.njit(cache=True)
+    @njit
     def _scatter_schur(Bi, nodes, la, lb, indptr, indices, data):
         """data += D_b^T Bi_b D_b over the blocks b, on the Schur complement's CSR structure (indptr, indices)."""
         nb, k, _ = Bi.shape
@@ -169,7 +171,7 @@ try:
                             z = h
                     data[a] += S[p, q]
 
-    @numba.njit(parallel=True, cache=True)
+    @njit(parallel=True)
     def _inc_mm(ea, eb, X):
         """D X for the incidence D of branches ea -> eb (free node indices, -1 grounded): X[ea] - X[eb], the terms
         added as the CSR product adds them (to the bit)."""
@@ -190,7 +192,7 @@ try:
                 Y[k, c] = y
         return Y
 
-    @numba.njit(cache=True)
+    @njit
     def _inc_tmm(ea, eb, X, m):
         """D^T X (m free nodes): each node's branch terms summed in branch order, as the CSR product of D^T sums them."""
         n, P = ea.size, X.shape[1]
@@ -204,7 +206,7 @@ try:
                     Y[b, c] -= X[k, c]
         return Y
 
-    @numba.njit(parallel=True, cache=True)
+    @njit(parallel=True)
     def _block_apply(Bi, gi, X):
         """Y[gi[b]] = Bi[b] X[gi[b]] for every block b (X: (n, P)); the blocks' rows are disjoint."""
         nb, k, _ = Bi.shape

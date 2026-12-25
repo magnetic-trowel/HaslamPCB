@@ -353,7 +353,9 @@ Settings for every job:
 - Numba caches: a template that copies a warm cache before haslam runs (`cp -r $HOME/.cache/haslambench/numba-NAME
   numba 2>/dev/null; env NUMBA_CACHE_DIR=$PWD/numba ...`) only reads it. Warm it before submitting, for the commit the
   template runs (a sprint arm's is `numba-default-<commit7>`): `experiments/warm-numba.sh SHA NAME ROUTE_INPUT
-  JOINT_INPUT WORKDIR`. Kernels are keyed by source path and mtime, so a cache serves only the checkout that made it.
+  JOINT_INPUT WORKDIR`. Kernels are keyed by what they compute ([`haslam/src/haslam/jitcache.py`](../../haslam/src/haslam/jitcache.py)), so a cache
+  serves every checkout with the same kernels; code from before that module has numba's own cache, which serves only the
+  checkout that made it.
   A cache nobody warmed makes every haslam process compile, about 110 CPU s per `haslam.joint.cli` run, inside its
   time budget. Jobs never fill a cache from what a method left in its work dir: a cache index is a pickle plus native
   code, so a method could plant code there that every later method naming the cache would load outside the sandbox.

@@ -173,7 +173,6 @@ def _build(board, root, mods, rep, args, budget_s, lib, log):
     env = dict(os.environ, HASLAM_CORPUS=str(root / "corpus"),
                PYTHONPATH=os.pathsep.join([str(Path(__file__).resolve().parents[2])] +
                                           [p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p]))
-    env.setdefault("NUMBA_CACHE_DIR", str(root / "numba"))
     search = [sys.executable, str(TOOLS / "search.py"), str(root / "S"), "board", "--context", "free",
               "--trials", str(trials), "--batch", str(batch), "--oversample", str(oversample), "--seed", str(seed),
               "--workers", str(_workers(batch, oversample)),

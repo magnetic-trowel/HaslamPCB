@@ -3,10 +3,11 @@
 import math
 
 import numpy as np
-from numba import njit
+
+from haslam.jitcache import njit
 
 
-@njit(cache=True)
+@njit
 def build(index, flat, cost):
     # Emit neighbours in row-major order, matching the sorted columns of
     # COO.tocsr(). Identical tie-breaking matters during negotiated routing.

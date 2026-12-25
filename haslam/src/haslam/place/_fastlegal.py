@@ -15,6 +15,8 @@ import numpy as np
 
 try:
     import numba
+
+    from haslam.jitcache import njit
     HAVE_NUMBA = True
 except ImportError:          # pragma: no cover - exercised without haslam[fast]
     numba = None
@@ -22,7 +24,7 @@ except ImportError:          # pragma: no cover - exercised without haslam[fast]
 
 
 def _jit(f):
-    return numba.njit(cache=True)(f) if HAVE_NUMBA else f
+    return njit(f) if HAVE_NUMBA else f
 
 
 @_jit

@@ -1687,8 +1687,7 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     for f in wd.glob(f"{stem}.*"):
         if f.suffix != ".kicad_pcb" and f.is_file():
             shutil.copy2(f, routed.parent / f.name)
-    env = dict(os.environ, HASLAM_BUDGET="work", PYTHONHASHSEED="0", HASLAM_WORKERS="1", OMP_NUM_THREADS="1",
-               NUMBA_CACHE_DIR=str(wd / "numba"))
+    env = dict(os.environ, HASLAM_BUDGET="work", PYTHONHASHSEED="0", HASLAM_WORKERS="1", OMP_NUM_THREADS="1")
     pin = Path(os.environ.get("HASLAM_HOME", str(Path.home() / ".cache/haslambench"))) / "haslam-freerouting.pin"
     if "HASLAM_BRIDGE_FREEROUTING" not in env and pin.exists():
         env["HASLAM_BRIDGE_FREEROUTING"] = pin.read_text().strip()

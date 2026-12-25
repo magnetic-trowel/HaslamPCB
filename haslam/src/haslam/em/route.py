@@ -24,8 +24,9 @@ import math
 import numpy as np
 
 try:
-    import numba
-    jit = numba.njit(cache=True)
+    import numba  # noqa: F401
+
+    from haslam.jitcache import njit as jit
 except ImportError:                       # pragma: no cover
     def jit(f):
         return f

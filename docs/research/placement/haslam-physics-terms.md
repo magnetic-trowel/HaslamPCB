@@ -31,7 +31,7 @@ Incremental physics estimates of a placement, in one currency, cheap enough for 
 
 **Thermal excess.** Board as a fin, λ = √(G_s/h_tot), point source T = P·K0(r/λ)/(2πG_s), image ring for adiabatic edges; the board-mean rise ΣP/(h_tot·A) is placement-independent, so budgets apply to T − T_mean (sources ≤ 20 K). Details -> [place-terms §6](../../topics/physics/place-terms.md#6-thermal-e).
 
-**Fast kernels.** `fastloop.py` is a scalar evaluator specialized for horizontal straight segments at known heights plus vertical pieces. `jit.py` loads `_kernels.py` twice, as plain Python and with every function wrapped in `numba.njit(cache=True)`, so both run the same source (they agree to 1e-12); `HASLAM_NO_NUMBA=1` forces Python. One kernel call prices all coupling sub-terms of a move; cable pickup is zero outside its window; a thermal move updates one row and column.
+**Fast kernels.** `fastloop.py` is a scalar evaluator specialized for horizontal straight segments at known heights plus vertical pieces. `jit.py` loads `_kernels.py` twice, as plain Python and with every function wrapped in `haslam.jitcache.njit` (numba with one store of machine code for every copy of the code), so both run the same source (they agree to 1e-12); `HASLAM_NO_NUMBA=1` forces Python. One kernel call prices all coupling sub-terms of a move; cable pickup is zero outside its window; a thermal move updates one row and column.
 
 ## What we tried
 

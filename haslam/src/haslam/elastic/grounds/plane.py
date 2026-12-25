@@ -99,9 +99,9 @@ import re
 
 import numpy as np
 import shapely
-from numba import njit
 from shapely.geometry import LineString, Point
 
+from haslam.jitcache import njit
 from ..model import ALL
 
 DEFAULTS = dict(k=30.0, hop=10.0, top="keep", spokes=1.0, iso=0.0, iso_pen=100.0, merge=0.0, relief=0.0,
@@ -321,7 +321,7 @@ class _ReturnField:
 
 
 
-@njit(cache=True)
+@njit
 def _hf_kernel(xs, ys, segs, starts, coef, coefe, h2, out, oute):
     """Per point: sum over legs (segments segs[starts[k]:starts[k+1]]) of coef[k] / (1 + d^2 / h2) into out and of
     coefe[k] / (1 + d^2 / h2) into oute, d the distance from the point to the leg. coef[k] = 0 and coefe[k] = 0

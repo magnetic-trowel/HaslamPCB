@@ -4,10 +4,10 @@
 
 The kernels live in `_kernels.py` as module-level functions. This module loads that file
 twice: `PY` executes it as plain Python (the fallback); `nb()` executes it with every kernel
-wrapped in numba.njit(cache=True) (`haslam[fast]`), on first use only, never at import. Both
+wrapped in haslam.jitcache.njit (`haslam[fast]`), on first use only, never at import. Both
 run the same code, so they agree to rounding (haslam/tests/test_place_terms_jit.py checks
-1e-12 relative). numba compiles a kernel on its first call and caches the machine code
-next to the source, so later processes load it instead of compiling. Set HASLAM_NO_NUMBA=1
+1e-12 relative). numba compiles a kernel on its first call and haslam.jitcache stores the
+machine code, so later processes load it instead of compiling. Set HASLAM_NO_NUMBA=1
 to force the fallback. `warm()` compiles (or loads) everything at once and
 `compile_seconds()` reports what that cost.
 
@@ -77,8 +77,8 @@ def nb():
     on-disk cache, on its first call)."""
     global _NB
     if _NB is None:
-        import numba
-        _NB = _load('haslam.physics._kernels_nb', numba.njit(cache=True))
+        from haslam.jitcache import njit
+        _NB = _load('haslam.physics._kernels_nb', njit)
     return _NB
 
 

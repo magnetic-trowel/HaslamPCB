@@ -84,7 +84,9 @@ T=${HASLAM_TIME:-$(python3 -c "import math; print(int(8000 * math.sqrt(max($NFP,
 T0=$(date +%s); : > "$OUTD/eval/timing.tsv"
 stage() { local n=$(( $(date +%s) - T0 )); echo "[layout] +${n}s $1"; printf '%s\t%s\n' "$1" "$n" >> "$OUTD/eval/timing.tsv"; }
 echo "[layout] $STEM, $NFP footprints, seed $SEED; place-and-route budget ${T} s of counted work (restart.py, 4 attempts in parallel) -> $OUT"
-E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING=$FORK PYTHONPATH=$SRC/haslam/src NUMBA_CACHE_DIR=$OUTD/numba $PY"
+# compiled kernels come from the store every run shares (haslam.jitcache; NUMBA_CACHE_DIR moves it): a folder per run made
+# every seed and size attempt compile them again
+E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING=$FORK PYTHONPATH=$SRC/haslam/src $PY"
 # HASLAM_LAYOUT_SET="k=v k=v": settings for every haslam command this script runs (e.g. bridge.neckdown=1 for a recipe
 # variant), so a variant needs no edit of this script: checked once by haslam.settings and exported as HASLAM_SET, which
 # every command and its children read (the joint runs, the resumed route attempts, restart.py's --final last mile, the

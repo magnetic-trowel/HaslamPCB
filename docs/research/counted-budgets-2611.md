@@ -111,7 +111,8 @@ Each one of these was found from a run that overran its budget or hit the 4× wa
 | KiCad Python calls and DRC zone refills | 270 s over 202 calls uncharged; DRC 2.3× under | per-call, per-MB and per-zone-layer charges (#110) |
 
 A missing numba cache shows up as poll gaps of 50–150 s at the annealer's first calls. That is compile time, not
-work: give each code version a warm `NUMBA_CACHE_DIR`.
+work: kernels come from one store shared by all copies of the code (`haslam.jitcache`); in the
+benchmark sandbox, whose home is empty, warm the `NUMBA_CACHE_DIR` the method copies.
 
 ## Effect on boards: starved thermal reliefs
 

@@ -111,11 +111,11 @@ from itertools import chain
 import numpy as np
 import shapely
 import shapely.ops
-from numba import njit
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString
 
 from haslam import budget
+from haslam.jitcache import njit
 
 from . import mesh as meshmod
 from . import price
@@ -497,7 +497,7 @@ class _Graph:
 
 # ---- numba kernels ---------------------------------------------------------------------------------------------
 
-@njit(cache=True)
+@njit
 def _hpush(hk, hv, n, key, val):
     if n >= hk.shape[0]:
         k2 = np.empty(hk.shape[0] * 2)
@@ -518,7 +518,7 @@ def _hpush(hk, hv, n, key, val):
     return hk, hv, n + 1
 
 
-@njit(cache=True)
+@njit
 def _hpop(hk, hv, n):
     key, val = hk[0], hv[0]
     n -= 1
@@ -539,7 +539,7 @@ def _hpop(hk, hv, n):
     return key, val, n
 
 
-@njit(cache=True)
+@njit
 def _price(v, plen, load, hist, f, k):
     L = plen[v]
     over = load[v] + f - L
@@ -552,7 +552,7 @@ def _price(v, plen, load, hist, f, k):
     return pr
 
 
-@njit(cache=True)
+@njit
 def _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp):
     """Extra cost factor of a via at site v: the overuse it adds to the portals around it that bands use."""
     x = 0.0
@@ -566,12 +566,12 @@ def _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp):
     return x
 
 
-@njit(cache=True)
+@njit
 def _frac_pt(pa, pb, p, fr):
     return pa[p, 0] + fr * (pb[p, 0] - pa[p, 0]), pa[p, 1] + fr * (pb[p, 1] - pa[p, 1])
 
 
-@njit(cache=True)
+@njit
 def _end_xy(kind, ref, pa, pb, pband, pn, fixedpt):
     """Point of a stored chord end: kind < 0 a fixed point (pad wall, via site); else kind is the token of one
     pass of a band through portal `ref`, placed at its order position there."""
@@ -586,12 +586,12 @@ def _end_xy(kind, ref, pa, pb, pband, pn, fixedpt):
     return _frac_pt(pa, pb, ref, (2.0 * m + 2.0) / (2.0 * n + 2.0))
 
 
-@njit(cache=True)
+@njit
 def _orient(ax, ay, bx, by, cx, cy):
     return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
 
 
-@njit(cache=True)
+@njit
 def _proper(ax, ay, bx, by, cx, cy, dx, dy):
     """Segments ab and cd cross properly (touching or sharing an end does not count)."""
     e = 1e-12
@@ -602,7 +602,7 @@ def _proper(ax, ay, bx, by, cx, cy, dx, dy):
     return ((d1 > e and d2 < -e) or (d1 < -e and d2 > e)) and ((d3 > e and d4 < -e) or (d3 < -e and d4 > e))
 
 
-@njit(cache=True)
+@njit
 def _ncross(t, ax, ay, bx, by, net, chords, cn, cxy, tvnet):
     """Conflicts of a chord ab of `net` in triangle t: chords of other nets it crosses, plus one when t holds
     another net's via (a via triangle belongs to its net alone: its chords end at an interior point whose side
@@ -618,7 +618,7 @@ def _ncross(t, ax, ay, bx, by, net, chords, cn, cxy, tvnet):
     return c
 
 
-@njit(cache=True)
+@njit
 def _ncross_gaps(t, ax, ay, q, nq, net, chords, cn, cxy, tvnet, pa, pb, out):
     """_ncross for the chords from (ax, ay) to every gap j = 0..nq of portal q at once (out[j]): the four
     orientations of the proper-crossing test are linear along the portal, so each chord is set up once and each
@@ -654,7 +654,7 @@ def _ncross_gaps(t, ax, ay, q, nq, net, chords, cn, cxy, tvnet, pa, pb, out):
                 out[j] += 1
 
 
-@njit(cache=True)
+@njit
 def _refresh(ts, chords, cn, cxy, pa, pb, pband, pn, fixedpt):
     """Recompute the end points of the chords in triangles ts (after the portal orders there changed): the search
     reads them per step, the order lookup would be too slow there."""
@@ -669,7 +669,7 @@ def _refresh(ts, chords, cn, cxy, pa, pb, pband, pn, fixedpt):
             cxy[t, r, 3] = y
 
 
-@njit(cache=True)
+@njit
 def _via_conflict(v, net, vhost, chords, cn, tvnet):
     """A via of `net` at site v conflicts with each host triangle (one per layer) that holds another net's chord
     or via."""
@@ -686,7 +686,7 @@ def _via_conflict(v, net, vhost, chords, cn, tvnet):
     return c
 
 
-@njit(cache=True)
+@njit
 def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vhost, tv_ptr, tv_idx, vr_ptr, vr_p,
            vr_cut, load, hist, vblock, vpadnet, pband, pn, chords, cn, cxy, fixedpt, tvnet,
            fport, k, pen, net, need, ax, ay, bx, by, st_tri, st_wall, gmap, g_wall, stub, hscale, via_cost, maxpop,
@@ -851,7 +851,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
     return best, last, aux, bestcx, parent, sp, si, pops
 
 
-@njit(cache=True)
+@njit
 def _band_crossings(chords, cn, cxy, tvnet, tvband, out, with_vias):
     """Count each conflict (two chords of different nets crossing, or a chord in another net's via triangle) on
     both bands of the pair (both are re-routed: the one placed first is often the one that should yield)."""
@@ -873,7 +873,7 @@ def _band_crossings(chords, cn, cxy, tvnet, tvband, out, with_vias):
                     out[b2] += 1
 
 
-@njit(cache=True)
+@njit
 def _cross_rows(chords, cn, cxy):
     """(triangle, band, band) rows for every two chords of different nets that cross, as an (n, 3) array."""
     cap = 0
@@ -1007,7 +1007,7 @@ def _metal(design, bi, pi):
     return sorted(out)
 
 
-@njit(cache=True)
+@njit
 def _prim_order(D):
     """The joins [(a, b)] of the Prim below on a distance matrix: the same scan order and the same 1e-12 tie rule,
     so the tree is the same edge for edge."""
