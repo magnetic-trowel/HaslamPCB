@@ -865,6 +865,9 @@ class PowerCopper:
             fills = fills_of(self.path)
         self.fills = fills
         self.power, self.ground, self.switch, self.victims = classify(brief, self.board.nets)
+        from haslam.excite import models, receivers
+        self.model = models.build(self.board, brief if "parts" in brief else None)    # the evaluator's circuit
+        self.victims |= receivers.sensitive_nets(self.model) - self.power - self.ground - self.switch
         self.antenna_fps = {s.get("part") for s in brief.get("structures") or [] if s.get("kind") == "antenna"}
         cu = self.sp.cu
         z = self.sp.z
