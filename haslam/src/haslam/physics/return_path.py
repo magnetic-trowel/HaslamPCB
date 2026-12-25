@@ -18,8 +18,9 @@ What the inputs are (no names are guessed):
   * copper, vias, pads and the stackup from haslam.board; zone fills from KiCad's own filler
     (haslam.route.critical_recheck.fills_of), the copper the return actually sees;
   * reference nets: the brief's ground and rail nets (haslam.circuit.roles);
-  * a net's edge, fastest first: the intent's nets.<net>.t_r_s (haslam.intent.facts), the driver family's edge
-    (haslam.circuit.edges.net_edge), the interface's (edges.interface_edge). A net with no known edge is not judged
+  * a net's edge: the intent's nets.<net>.t_r_s (haslam.intent.facts), else the faster of the driver family's edge and
+    the interface's where a driver on the net can reach it (haslam.circuit.edges.net_edge), else the interface's
+    (edges.interface_edge). A net with no known edge is not judged
     and is counted in summary.unjudged; ground, rail, switch and no-connect nets carry no signal return.
 
 How much it matters: the induced step on the signal, as a share of its swing, is
@@ -106,7 +107,8 @@ def severity(x):
 # ----------------------------------------------------------------------------- inputs
 def net_edges(brief):
     """{net: {'t_r_ns', 'source', 'assumed'}} for every signal net with a known edge, and the sorted signal nets
-    without one. Order: the edge the brief holds (the intent's t_r_s, else the driver family), else the interface's."""
+    without one. Order: the edge the brief holds (the intent's t_r_s, else edges.net_edge: driver family or interface,
+    the faster that applies), else the interface's."""
     from haslam.circuit.edges import interface_edge
     out, unknown = {}, []
     for name, d in (brief.get("nets") or {}).items():
@@ -118,7 +120,7 @@ def net_edges(brief):
             out[name] = dict(t_r_ns=float(e["t_r_ns"]), source=e.get("source") or e.get("family") or "brief",
                              assumed=bool(e.get("assumed", True)))
             continue
-        ie = interface_edge(d.get("interface"), d.get("speed"))
+        ie = interface_edge(d.get("interface"), d.get("speed"), d.get("speed_source"))
         if ie:
             out[name] = dict(t_r_ns=ie["t_r_ns"], source=ie["source"], assumed=ie["assumed"])
         else:
