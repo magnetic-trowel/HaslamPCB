@@ -118,6 +118,11 @@ def operating_point(rec,vin,iout,ta=25.,vout=None):
     for key,v,what in (('vin_V',vin,'input'),('vin_minus_vout_V',vin-nominal,'input less output')):
         if key in p and not p[key].get('min',0)-1e-9<=v<=p[key]['max']+1e-9:
             raise ValueError(f"{what} {v:g} V outside {p[key].get('min',0):g} to {p[key]['max']:g} V")
+    if 'vin_V' not in p and 'max' in p.get('vin_abs_max_V',{}):
+        top = p['vin_abs_max_V']['max']
+        if vin>top+1e-9:
+            raise ValueError(f'input {vin:g} V above the absolute maximum of {top:g} V')
+        notes.append(f'no operating input range in the record; checked against the absolute maximum of {top:g} V')
     if iout>p['iout_max_A'].get('max',p['iout_max_A'].get('min',p['iout_max_A'].get('typ'))):
         flags.append('above rated output current')
     lim = p.get('current_limit_A')
@@ -157,10 +162,13 @@ def operating_point(rec,vin,iout,ta=25.,vout=None):
     out['efficiency'] = vo*iout/(vin*(iout+(ig or 0)*1e-6)) if iout else 0.
     if 'theta_ja_K_W' in p:
         out['tj_C'] = ta+out['dissipation_W']*worst(p['theta_ja_K_W'])
-        if 'tj_max_C' not in p:
+        key = next((k for k in ('tj_max_C','tj_abs_max_C') if 'max' in p.get(k,{})),None)
+        if key is None:
             notes.append('no junction limit in the record')
-        elif out['tj_C']>p['tj_max_C']['max']:
-            flags.append('junction above its limit')
+        elif key=='tj_abs_max_C':
+            notes.append(f"no operating junction limit in the record; checked against the absolute maximum of {p[key]['max']:g} C")
+        if key and out['tj_C']>p[key]['max']:
+            flags.append('junction above its limit' if key=='tj_max_C' else 'junction above its absolute maximum')
     else:
         out['tj_C'] = None
         notes.append('no thermal resistance in the record')
