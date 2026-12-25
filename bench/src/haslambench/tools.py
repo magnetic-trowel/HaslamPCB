@@ -470,7 +470,8 @@ def run_drc(board, out_json, timeout=None, stall=None):
         return json.load(f)
 
 
-_ITEM_REF = re.compile(r"(?:^Footprint | of )(\S+)")
+# "Pad 1 of U1 on F.Cu", "Footprint U1"; "Footprint text of U1 (${REV})" names U1, not a part called "text"
+_ITEM_REF = re.compile(r"(?:^Footprint (?!text of )| of )(\S+)")
 _KEEPOUT_OWNER = re.compile(r"keepout area of (\S+?)\)?$")
 
 
@@ -541,9 +542,25 @@ def netless_short(v):
     return v.get("type") == "shorting_items" and (v.get("description") or "").rstrip().endswith(_NETLESS_SHORT)
 
 
+# Types KiCad reports without naming an item, about texts of the board file a method cannot write (the scorer
+# transplants poses and copper only). Listed, not "every violation without an item": one a method causes is its own.
+ITEMLESS_INPUT_TYPES = ("unresolved_variable",)
+
+
+def no_outline(v):
+    """KiCad's invalid_outline for a board without any edge: a defect of the task input itself (there is nothing to
+    place or route within), never inherited: score.blocking_errors reports the task as defective."""
+    return v.get("type") == "invalid_outline" and "no edges found" in (v.get("description") or "")
+
+
 def violation_key(v):
     """What identifies a DRC violation across two boards made from one task input: its type and the uuids of its
-    items (order-free). None when an item has no uuid: such a violation is never matched."""
+    items (order-free); its type and text for an ITEMLESS_INPUT_TYPES violation that names no item. None when an item
+    has no uuid, and for a missing outline (no_outline): such a violation is never matched."""
+    if no_outline(v):
+        return None
+    if not v.get("items") and v.get("type") in ITEMLESS_INPUT_TYPES:
+        return v["type"], v.get("description") or ""
     uu = [it.get("uuid") for it in v.get("items") or []]
     if not uu or not all(uu):
         return None
@@ -567,6 +584,8 @@ def rigid_violation(v, refs):
     got = drc_item_refs(v) if refs else None
     if got is None:
         return False
+    if not v.get("items"):
+        return v.get("type") in ITEMLESS_INPUT_TYPES
     return (not got[0] and got[1] > 0) or within_footprint(v, refs) or locked_only(v, refs)
 
 

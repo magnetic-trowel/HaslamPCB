@@ -68,7 +68,7 @@ KINDS = {
     "loss.copper": ("W", "Copper dissipation of the DC band (and, in the wideband evaluator, the switching "
                     "harmonics): every rail's current through its copper, at each operating corner."),
     "drop.rail": ("V", "DC voltage drop from a rail's source to one load's pins (rail and ground copper together)."),
-    "heat.track": ("K", "Temperature rise of the hottest track (IPC-2221) at each corner; scope names it."),
+    "heat.track": ("K", "Temperature rise of the hottest track (IPC-2221 outer, IPC-2152 inner) at each corner; scope names it."),
     "pickup.peak": ("V", "Peak noise the layout's copper couples from one aggressor (a switching cell, a clock, "
                     "an IC's core current) into one victim pin (feedback, analog, reset), switching fundamental "
                     "plus edge: the layout's share only (routed minus ideal copper). Its u is the pickup through "
@@ -600,7 +600,8 @@ OPEN_KINDS = ("overshoot.peak", "loss.loop", "loss.loop_ac", "loss.swnode")
 
 
 def _gap(t, missing, opened=()):
-    """The uncomputed sources ("dc" for the DC band, else an aggressor's name) this term could have seen. An open
+    """The uncomputed sources ("dc" for the DC band, "observer:<name>" for an open victim, else an aggressor's name)
+    this term could have seen. An open
     cell (`opened`) is no gap for a term on OPEN_KINDS only: its observations there are explicit, at their caps."""
     if not missing:
         return []
@@ -614,7 +615,13 @@ def _gap(t, missing, opened=()):
     if "loss.loop_ac" in kinds:
         out.extend(s for s in missing if s.startswith("harmonics:")
                    and (not pats or any(fnmatch.fnmatch(s.removeprefix("harmonics:"), p) for p in pats)))
-    missing = [s for s in missing if s != "thermal" and not s.startswith("harmonics:")]
+    # an observer whose own net is open: a gap in what is observed at it, from any source, and in nothing else
+    wo = (t.get("where") or {}).get("observer")
+    wo = wo if isinstance(wo, list) else [wo] if wo else []
+    if any(k not in DC_KINDS and k not in OPEN_KINDS and not k.startswith("loss.") for k in kinds):
+        out.extend(s for s in missing if s.startswith("observer:")
+                   and (not wo or any(fnmatch.fnmatch(s.removeprefix("observer:"), p) for p in wo)))
+    missing = [s for s in missing if s != "thermal" and not s.startswith(("harmonics:", "observer:"))]
     if all(k in OPEN_KINDS or k == "loss.copper_ac" for k in kinds if k not in DC_KINDS):
         # only a switching cell (a source named cell:..., its ripple ripple:...) has these observations
         cell_only = [k for k in kinds if k not in DC_KINDS]

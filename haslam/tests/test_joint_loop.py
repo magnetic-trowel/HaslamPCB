@@ -72,8 +72,63 @@ def test_accept_prices_missing_at_the_cap_and_compares_like_with_like():
     assert not accept(old, new)[0]
     new.method = "recheck"
     assert not accept(old, new)[0]                                        # cell1 1.2 -> 1.4: worse
-    # a module leaving the candidate's set is not counted against it
-    assert accept(card(unc=3, mods={"cell1": 0.9, "dec1": 0.5}), card(unc=3, mods={"dec1": 0.45}))[0]
+    # a module only the candidate has is no loss of the incumbent's
+    assert accept(card(unc=3, mods={"dec1": 0.5}), card(unc=3, mods={"cell1": 0.9, "dec1": 0.45}))[0]
+
+
+def test_open_loops_never_read_as_better_physics():
+    """An open loop is measured as a straight strip, which reads lower than routed copper (28 of 29 real boards
+    improved when every track and via was deleted): it leaves the sum and counts as open."""
+    from haslam.joint.scorecard import no_worse, physics_change
+    routed = {f"m{i}": 1.0 + i for i in range(4)}
+    old = card(unc=3, err=1, mods=routed)
+    for lost in (["m0"], ["m1", "m3"], list(routed)):
+        new = card(unc=3, err=1, mods={k: 0.3 * u if k in lost else u for k, u in routed.items()})
+        new.open_modules = set(lost)
+        p0, p1, opened, closed = physics_change(old, new)
+        assert p0 == p1 and (opened, closed) == (lost, [])
+        for rule in (accept, no_worse, physics_guard):
+            assert not rule(old, new)[0], (rule.__name__, lost)
+        # the other way round, closing them is a gain although the routed loops read higher
+        assert accept(new, old)[0] and no_worse(new, old)[0]
+    # one closed at the cost of worse physics on the rest: not a gain on both, reverted
+    new = card(unc=3, err=1, mods=dict(routed, m1=2.5))
+    a = card(unc=3, err=1, mods=routed)
+    a.open_modules = {"m0"}
+    assert not accept(a, new)[0]
+    assert a.to_dict()["open_modules"] == ["m0"]
+
+
+def test_a_loop_that_opens_is_not_paid_for_by_one_that_closes():
+    """The rules compared how many modules are open: the worst one could open while another closed."""
+    from haslam.joint.scorecard import no_worse
+    old = card(unc=3, err=1, mods={"a": 4.9, "b": 5.0, "c": 1.0, "d": 2.0})
+    old.open_modules = {"b", "d"}
+    for still_open in ({"a", "d"}, {"a"}):                                # as many open; fewer open
+        new = card(unc=3, err=1, mods={"a": 1.0, "b": 5.0, "c": 0.98, "d": 2.0})
+        new.open_modules = still_open
+        for rule in (accept, no_worse, physics_guard):
+            keep, why = rule(old, new)
+            assert not keep and "(a)" in why, (rule.__name__, still_open, why)
+    new.open_modules = {"d"}
+    assert accept(old, new)[0] and no_worse(old, new)[0]                   # one closed, none opened
+
+
+def test_a_module_the_new_card_lacks_is_open():
+    """It left the comparison without a word: accept could take the rest's gain and no_worse kept the board."""
+    from haslam.joint.scorecard import no_worse
+    old = card(unc=3, err=1, mods={"a": 4.0, "b": 1.0})
+    new = card(unc=3, err=1, mods={"b": 0.9})
+    for rule in (accept, no_worse, physics_guard):
+        keep, why = rule(old, new)
+        assert not keep and "(a)" in why, (rule.__name__, why)
+    # open or without a value before: nothing is lost
+    old.open_modules = {"a"}
+    assert accept(old, new)[0] and no_worse(old, new)[0]
+    assert no_worse(card(mods={"a": None, "b": 1.0}), card(mods={"b": 1.0}))[0]
+    # measured another way: no module is compared
+    old.open_modules, new.method = set(), "recheck"
+    assert no_worse(old, new)[0]
 
 
 class Lay:

@@ -892,20 +892,15 @@ def _poly(z):
     return pcbnew.SHAPE_POLY_SET(z.Outline())
 
 
-def _overlap(a, b):
-    """Area (nm^2) where the outlines of zones a and b meet."""
-    p = _poly(a)
-    p.BooleanIntersection(_poly(b))
-    return p.Area()
-
-
 def _iou(a, b):
-    inter = _overlap(a, b)
-    if inter <= 0:
-        return 0.0
-    u = _poly(a)
-    u.BooleanAdd(_poly(b))
-    return inter / u.Area() if u.Area() > 0 else 0.0
+    return _poly_iou(_poly(a), _poly(b))
+
+
+def _poly_iou(p, q):
+    inter, u = pcbnew.SHAPE_POLY_SET(p), pcbnew.SHAPE_POLY_SET(p)
+    inter.BooleanIntersection(q)
+    u.BooleanAdd(q)
+    return inter.Area() / u.Area() if u.Area() > 0 else 0.0
 
 
 def _share_layer(a, b):
@@ -940,7 +935,8 @@ def _added_zones(out, board, ref, nets):
     never reaches the rebuilt board.
 
     copy: added zones whose outline matches a human zone on the same net and a shared layer
-    (IoU >= ZONE_COPY_IOU)."""
+    (IoU >= ZONE_COPY_IOU), less those that cover the board's outline (`whole_board`, the same IoU): the task gives the
+    outline, so a whole-board pour that equals the human's says nothing about where it came from."""
     in_ids = {z.m_Uuid.AsString() for z in _zones(board) if not z.IsTeardropArea()}
     out_zones = [z for z in _zones(out) if not z.IsTeardropArea()]
     ids = [z.m_Uuid.AsString() for z in out_zones]
@@ -974,9 +970,13 @@ def _added_zones(out, board, ref, nets):
     copy = None
     if ref is not None:
         human = [h for h in _zones(ref) if not h.IsTeardropArea() and not h.GetIsRuleArea()]
-        matched = sum(1 for z in added if any(
-            h.GetNetname() == z.GetNetname() and _share_layer(z, h) and _iou(z, h) >= ZONE_COPY_IOU for h in human))
-        copy = dict(matched=matched, total=len(added), suspect=matched > 0)
+        pours = [z for z in added if any(
+            h.GetNetname() == z.GetNetname() and _share_layer(z, h) and _iou(z, h) >= ZONE_COPY_IOU for h in human)]
+        edge = pcbnew.SHAPE_POLY_SET()
+        whole = 0
+        if pours and board.GetBoardPolygonOutlines(edge, False) and edge.OutlineCount():
+            whole = sum(1 for z in pours if _poly_iou(_poly(z), edge) >= ZONE_COPY_IOU)
+        copy = dict(matched=len(pours) - whole, total=len(added), suspect=len(pours) > whole, whole_board=whole)
     return accepted, problems, copy
 
 
@@ -1169,11 +1169,37 @@ def _set_pose(fp, pos, orientation, flipped):
     fp.SetPosition(pos)
 
 
+def _moved_labels(out, inp_fps, out_fps):
+    """[(input footprint uuid, field name)] of the Reference and Value fields a placement method may move (score v18):
+    visible, on silkscreen in both files, on a part that is not anchored, and still inside the box of the board's
+    edge in OUT (a label carried off the board is not a label any more: it stays a foreign change)."""
+    edge = out.GetBoardEdgesBoundingBox()
+    silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    res = []
+    for u, fp in inp_fps.items():
+        o = out_fps.get(u)
+        if o is None or _anchored(fp):
+            continue
+        for name, a, b in (("Reference", fp.Reference(), o.Reference()), ("Value", fp.Value(), o.Value())):
+            if (a.IsVisible() and b.IsVisible() and a.GetLayer() in silk and b.GetLayer() in silk
+                    and edge.Contains(b.GetBoundingBox())):
+                res.append((u, name))
+    return res
+
+
+def _put_label(dst_fp, src_fp, name):
+    """Give a footprint's Reference or Value field the place and angle it has in another copy of the footprint."""
+    a, b = getattr(dst_fp, name)(), getattr(src_fp, name)()
+    a.SetTextAngle(b.GetTextAngle())
+    a.SetPosition(b.GetPosition())
+
+
 def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
     """DEST = INPUT with each footprint that is not anchored (_anchored) moved to its pose in
     OUTPUT (position, orientation, side). Report OUTPUT's other changes, moved anchored parts
     (as locked_moved), and footprints
-    missing from or added to OUTPUT. Place inputs carry no copper, so neither does DEST.
+    missing from or added to OUTPUT. The visible Reference and Value labels of those parts take their place and
+    angle from OUTPUT too (_moved_labels), so silkscreen checks judge them where the method put them. Place inputs carry no copper, so neither does DEST.
 
     With zones (joint tasks, score v10): the zones and net copper graphics OUTPUT adds and pads' own
     zone connection are the routing half's to judge and transplant (transplant-routing --zones), so they are left out
@@ -1210,6 +1236,9 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
                 locked_moved.append(fp.GetReference())
             continue
         _set_pose(fp, o.GetPosition(), o.GetOrientation(), o.IsFlipped())
+    labels = _moved_labels(out, in_fps, out_fps)
+    for u, name in labels:
+        _put_label(in_fps[u], out_fps[u], name)
     _save(board, dst)
 
     # Normalize the allowed change away: put every output footprint back at its input pose.
@@ -1225,6 +1254,8 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
             _set_pose(f, o.GetPosition(), o.GetOrientation(), o.IsFlipped())
             _set_pose(f, *pose)
             _set_pose(o, *pose)
+    for u, name in labels:
+        _put_label(out_fps[u], fresh_fps[u], name)
     skip = []
     if zones:
         for p, q in _pad_zone_connections(out, fresh).values():

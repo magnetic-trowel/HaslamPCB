@@ -41,6 +41,38 @@ def test_log_element_decides_on_its_difference():
     assert restart.score_decides([50.0, s1], [50.0, s1 + 0.2], 0.05, [False, True]) == (True, False)
 
 
+def test_per_cell_scores_compare_the_cells_both_boards_have():
+    """A cell no layout can quote does not switch the other cells' comparison off; one quoted on only one board does
+    (its sum would lack a term), and it never wins by being left out."""
+    a, b = {"x": 4.0, "y": None}, {"x": 3.0, "y": None}
+    assert restart.paired(a, b) == (4.0, 3.0)
+    assert restart.score_decides([None, a], [None, b], 0.05, [False, True]) == (True, True)
+    assert restart.score_decides([{"x": 4.0, "y": 4.0}], [{"x": 4.0, "y": None}], 0.05, [True]) == (False, False)
+    assert restart.score_decides([{"x": 4.0, "y": 4.0}], [{"x": 4.0}], 0.05, [True]) == (False, False)
+    assert restart.paired({"y": None}, {"y": None}) == (None, None) and restart.paired(1.0, 2.0) == (1.0, 2.0)
+
+
+def test_an_open_cell_never_beats_a_closed_one():
+    """An open cell scored 10.0, a closed one of 80 nH and 400 mOhm 10.37: the open one won."""
+    import math
+    poor, good = round(math.log(80) + math.log(400), 4), 1.0
+    for logs in ([True], None):
+        assert restart.score_decides([{"x": "open", "y": good}], [{"x": poor, "y": poor}], 0.05, logs) == (True, True)
+        assert restart.score_decides([{"x": poor, "y": poor}], [{"x": "open", "y": good}], 0.05, logs) == (True, False)
+    # each has one open that the other closed: not comparable; the same one open: the rest decides
+    assert restart.score_decides([{"x": "open", "y": 9.0}], [{"x": 1.0, "y": "open"}], 0.05, [True]) == (False, False)
+    assert restart.paired({"x": "open", "y": 4.0}, {"x": "open", "y": 3.0}) == (4.0, 3.0)
+    assert restart.paired({"x": "open"}, {"x": "open"}) == (None, None)
+
+
+def test_the_tie_break_keeps_the_closed_board(monkeypatch):
+    scores = {0: {"x": "open"}, 1: {"x": 10.37}}
+    monkeypatch.setattr(restart, "tiebreak_score", lambda a, info, cache: scores[info["k"]])
+    a = _a(alt_env="V=1", tiebreak="score", rank_score="")
+    first, second = (dict(_info(k, (0, 0, 0, 0, 0)), arm=arm) for k, arm in ((0, "A"), (1, "B")))
+    assert restart.better(a, second, first, {}, []) and not restart.better(a, first, second, {}, [])
+
+
 def test_equal_rank_goes_to_the_score(monkeypatch):
     scores = {0: [120.0, 5.0], 1: [60.0, 5.0], 2: None}
     monkeypatch.setattr(restart, "rank_score", lambda a, info, cache: scores[info["k"]])
