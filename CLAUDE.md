@@ -8,6 +8,8 @@ CC-BY-4.0 (see `LICENSING.md`). New source files carry SPDX headers.
 - Look up a term with `grep -i '<term>' docs/SUBJECTS.md` (idea ids: `grep -w XD113 docs/IDS.md`)
   and open only the linked section; otherwise start at `docs/INDEX.md`. Don't bulk-read
   `research_notes/`; it is raw evidence cited by the topic docs.
+- What the code does now (versions, default flow, switches): `docs/STATE.md`, generated from the code. Re-run
+  `python3 tools/docs/state.py` after changing a default.
 - `README.md` is for people. Agents: `docs/agents/design-a-board.md` (setup, stage table) or `docs/agents/improve-haslam.md`.
 - Designing a board (design.py, intent files): read `docs/topics/workflow/layout-intent-from-datasheets.md` (one page) before writing placement relations:
   datasheet layout numbers are physics proxies; give haslam facts, not distances.
