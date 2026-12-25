@@ -1344,7 +1344,7 @@ def allocation(ctx, m):
         # inverting cell's is V_in + |V_out| (PR.cell_bus)
         vin, _ = PR.cell_bus_v_in(s, ctx.volts)
         return PR.hot_loop_budget(s.get("class") or "unknown", vin, t_sw_ns=need(ex, "t_sw_ns", s.get("id")),
-                                  v_abs=PR.budget_v_abs(ex))
+                                  v_abs=PR.budget_v_abs(ex), i_out=need(ex, "I", s.get("id")))
     if m.kind == "path":
         ex = s.get("excite") or {}
         # L dI/dt against a share of the rail's magnitude: a -12 V path is budgeted as a +12 V one

@@ -174,7 +174,7 @@ def cell_bus_v_in(spec, volts=None):
 
 
 def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, derate=CR.OVERSHOOT_DERATE, q=None,
-                    v_abs=None):
+                    v_abs=None, i_out=None):
     """Commutation-loop inductance budget from the allowed switch-node overshoot.
 
     An erf edge of 10-90 % time t_sw driving the LC of the loop L and the switch C_oss
@@ -188,7 +188,12 @@ def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, d
     input tolerance is not added: the rating prior already sits one or two ladder steps above it).
     Example: 12 V (a 16 V rating), 120 pF, 1.5 ns -> 0.78 nH. The research case
     (dr_switch_cell_budget.py buck_12V: 13.2 V on a 20 V part, a = 0.29) gives 1.36 nH by this
-    closed form, 1.05 nH by the ODE."""
+    closed form, 1.05 nH by the ODE.
+
+    That is the edge's voltage step ringing the loop, whatever the current. The switched current i_out (A; None: not
+    considered) has its own overshoot, L dI/dt = L i_out / t_sw, held to the same headroom: L <= a V_in t_sw / i_out,
+    the form the evaluators score. The tighter of the two is the budget: at 12 V and 1.5 ns the current takes over
+    above 3.1 A (0.24 nH at 10 A)."""
     c0, t0, _, margin, q0 = CELL_CLASS.get(cell_class, CELL_CLASS['unknown'])
     if cell_class == 'half_bridge' and t_sw_ns and t_sw_ns <= 2.0:
         c0 = GAN_C_OSS_PF          # edges this fast mean GaN switches
@@ -207,6 +212,12 @@ def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, d
         lmax = sigma * sigma / (2.0 * c * 1e-3 * math.log(1.0 / ap))     # ns^2 / nF = nH
         basis = (f'overshoot: L_max = sigma^2/(2 C ln(1/a\')), {cell_class}, V_in {v_in:g} V, V_abs {vabs:g} V, '
                  f'C_oss {c:g} pF, t_sw {t:g} ns, a = {a:.2f}' + (' (V_abs: the part\'s rating)' if v_abs else ''))
+    if i_out:
+        l_i = a * v_in * t / abs(i_out)                                  # V ns / A = nH
+        if l_i < lmax:
+            lmax = l_i
+            basis = (f'overshoot: L_max = ({derate:g} V_abs - V_in) t_sw / I, {cell_class}, V_in {v_in:g} V, V_abs {vabs:g} V, '
+                     f'I {abs(i_out):g} A, t_sw {t:g} ns' + (' (V_abs: the part\'s rating)' if v_abs else ''))
     return Belief(min(lmax, 50.0), 'nH', basis)
 
 

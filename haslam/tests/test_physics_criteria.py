@@ -92,6 +92,34 @@ def test_shared_overshoot_switch(monkeypatch):
     assert PR.budget_v_abs({"V_abs": 30.0}) == 30.0
 
 
+def test_the_switched_current_bounds_the_hot_loop_too():
+    """The edge's own step rings the loop whatever the current; L I / t_sw is held to the same headroom."""
+    b = lambda **k: PR.hot_loop_budget("buck", 12.0, 120, 1.5, **k).value
+    assert b(i_out=0.3) == b()                                        # a small current: the edge's step decides
+    assert b(i_out=10.0) == pytest.approx((0.85 * 16.0 - 12.0) * 1.5 / 10.0)
+    assert b(i_out=5.0) == pytest.approx(2 * b(i_out=10.0))
+    # a rating that the edge's step never reaches left the loop unbounded (50 nH)
+    assert b(v_abs=30.0) == 50.0
+    assert b(v_abs=30.0, i_out=3.0) == pytest.approx((0.85 * 30.0 - 12.0) * 1.5 / 3.0)
+
+
+def test_the_placer_and_the_critical_router_budget_the_cells_current():
+    from types import SimpleNamespace
+    from haslam.physics.place_terms import Terms
+    from haslam.route.critical_modules import allocation
+    from place_terms_fixtures import buck_board
+    b, brief = buck_board()
+    cell = next(s for s in brief["structures"] if s["kind"] == "commutation_cell")
+    got = {}
+    for I in (1.0, 20.0):
+        cell["excite"]["I"] = I
+        T = Terms(b, brief)
+        got[I] = next(s for s in T.structs if s.kind == "commutation").alloc.value
+        ctx = SimpleNamespace(terms=None, volts=lambda n: None)
+        assert allocation(ctx, SimpleNamespace(id=cell["id"], kind="cell", spec=cell)).value == pytest.approx(got[I])
+    assert got[20.0] < got[1.0]
+
+
 def test_place_report_flags_a_loop_past_the_abs_max():
     from haslam.place.pipeline import hot_loop_hazards
     row = dict(id="cell:U1", kind="commutation", value=3.0, members=["U1", "C1"],

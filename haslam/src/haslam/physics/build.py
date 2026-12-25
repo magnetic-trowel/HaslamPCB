@@ -405,7 +405,7 @@ def _commutation(ctx, s, Struct):
     ex = s.get('excite') or {}
     vin, vin_prior = PR.cell_bus_v_in(s, ctx.net_volts)       # an inverting cell's V_in + |V_out|
     t_sw, I = need(ex, 't_sw_ns', s.get('id')), need(ex, 'I', s.get('id'))
-    alloc = ctx.budget(s, 'L_nH') or PR.hot_loop_budget(cls, vin, t_sw_ns=t_sw, v_abs=PR.budget_v_abs(ex))
+    alloc = ctx.budget(s, 'L_nH') or PR.hot_loop_budget(cls, vin, t_sw_ns=t_sw, v_abs=PR.budget_v_abs(ex), i_out=I)
     # the loop inductance at which the ring reaches the switch's absolute maximum itself (derate 1): beyond
     # it the part is outside its rating (haslam.physics.criteria; a hazard in the place report)
     l_abs = PR.hot_loop_budget(cls, vin, t_sw_ns=t_sw, derate=1.0, v_abs=ex.get('V_abs')).value
