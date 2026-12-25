@@ -40,7 +40,7 @@ No coordinates and no millimetres, except datasheet distances with a `source` ([
 **Magnitudes** `tight | close | loose` resolve on the solver side:
 - 0402 decaps use the corpus priors ([measured priors](../data/measured-priors.md#decoupling-distance-priors)): tight ≤ 2.5 mm (median), close ≤ 4.9 mm (p90), loose ≤ 15 mm, pad to pad (the cap's pad on the rail to the pin, as the priors measure; [relations-unified](relations-unified.md#aspect-by-aspect)).
 - Other parts scale with s = √(courtyard area of the smaller member): tight gap ≤ max(0.5 mm, 0.5·s), close ≤ 2·s, loose ≤ 6·s.
-- Overridable as `HASLAM_REL_<MAG>_<CLASS>` [I].
+- Override: `HASLAM_REL_<MAG>_<CLASS>` [I].
 
 **Strength** (Cassowary: a strength dominates every weaker one [P]): `required` > `strong` > `medium` (default) > `weak`. Compare lexicographically: under 1000× weights enough weak terms outvote a strong one [P].
 
@@ -161,7 +161,7 @@ Precedence, highest first [I]:
 
 Rules [I]:
 - **Relaxation ladder per kind:** a looser magnitude; a lower strength; k of n members in a region; the adjacent compass cell; any edge; drop. The pre-check predicts each rung; re-solving the window verifies the top three ([I4 price tags](../../ideas/original/intent-and-why.md#i4-constraint-price-tags-and-precomputed-foils--new-for-pcb)).
-- **haslam never applies a relaxation** or board change; the LLM does, in the next `generation`.
+- **haslam never applies a relaxation** or board change; the LLM does.
 - **Hazards** go through `finalize`: `relation_conflict` (warn, a proven conflict), `relation_unmet` (warn if required, info if soft, block only with `category: safety`, e.g. an isolation `keep_away`), `relation_unproven` (info). `fix` is the first admissible relaxation. Block is for boards that would not work ([hazards](../architecture/hazards.md#the-entry-and-the-summary-haslamsrchaslamhazardspy)).
 
 ## R6. Evaluation
@@ -236,6 +236,6 @@ Status at HEAD (2026-12-25), from `haslam/src/haslam/place/relations.py` ([what 
 - [Holodeck](https://arxiv.org/html/2312.09067v2): soft relations, hard legality; coordinates MRR 0.364 vs 0.706. [LayoutVLM](https://arxiv.org/html/2412.02193v3): numeric initial poses also help.
 - [R3L](https://arxiv.org/html/2605.06758v1), [Co-DSL](https://arxiv.org/html/2610.15290v1): LLM relations are often inconsistent; repair loops lift solve rate 48% → 81% (Co-DSL).
 - ALIGN [constraint.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/constraint.py), [checker.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/checker.py); [MAGICAL 1.0](https://par.nsf.gov/servlets/purl/10271639).
-- [Altium rooms](https://www.altium.com/documentation/altium-designer/pcb/design-rule-types/placement), [EMA Allegro guide](https://www.ema-eda.com/ema-resources/product-guide/x-ai/setup-recommended-inputs/) [S], [KiCad 10 manual](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html).
+- [Altium rooms](https://www.altium.com/documentation/altium-designer/pcb/design-rule-types/placement) (query-scoped, DRC-checked), [EMA Allegro guide](https://www.ema-eda.com/ema-resources/product-guide/x-ai/setup-recommended-inputs/) [S], [KiCad 10 manual](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html).
 - [Cassowary](https://constraints.cs.washington.edu/solvers/cassowary-tochi.pdf), [Auto Layout](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/AnatomyofaConstraint.html): strength tiers.
 - In-repo [M]: haslamsynth `placement.py`, `emit/intent.py` and 4 designs (counts); `haslam/src/haslam/intent/`; `haslam brief` on noisecard; [measured priors](../data/measured-priors.md), [fixed interface](../../research/placement/haslam-fixed-interface.md), [layout retrieval](../data/layout-retrieval-and-reuse.md).
