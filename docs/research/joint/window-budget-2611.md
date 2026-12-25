@@ -71,7 +71,7 @@ Same two arms (`ctl`, `j14`) on the extension's 29 boards, pooled with the first
 - Each batch alone is not significant (p 0.11 and 0.084).
 - Errors 3,505 vs 3,458 (+1.4 %); cp1 1 vs 1; CPU 31.1 vs 31.6 h.
 - Mechanism: iteration 0 ends with the bridge's last mile, so the windows and the finish start from fewer opens (7,010 down to 6,388 after iteration 0), at no extra median time.
-- Default changed in PR #54 (branch `joint-first-last-mile`).
+- Default since PR #54 (`first_last_mile` 1).
 
 ## Compute-matched: windows against restarts (`loop-compute-matched`, 2026-11-10)
 Plan: [`tools/kaeres/experiments/loop-compute-matched/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-compute-matched/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered, with an addendum after the smoke). Commit f2f4151. 69 boards: the 40 above and the 29 of the extension.
@@ -100,7 +100,7 @@ Physics cannot be judged: only 2 boards were fully routed in both arms.
 
 **What it means.** For open connections, extra compute is better spent on restarts of the staged pipeline than on windows. Windows remove opens (16 % at two budgets against the natural split), but a restart, which re-places from scratch, removes more. That fits the window bench's diagnosis: the windows run out of useful moves (repeats rise to 53 %), while each restart samples a new placement.
 
-The case left for the joint loop is physics: the module stage and the windows' physics acceptance. These boards could not measure it. Window-choice work (`window-choice-proposal-2611.md`) would now have to beat restarts, not the current windows.
+The case left for the joint loop is physics: the module stage and the windows' physics acceptance. These boards could not measure it. Window-choice work was tested against restarts later: undecided ([window-choice](window-choice-2611.md)).
 
 ## Physics at equal compute on boards that route (`loop-physics-matched`, 2026-11-11)
 Plan: [`tools/kaeres/experiments/loop-physics-matched/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-physics-matched/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered). Same W and R as `loop-compute-matched`. 160 boards tagged `physics_inputs_ok` with easy or moderate route demand, one per repo family; KiCad and the physics evaluator scored all 320 runs.
@@ -153,4 +153,4 @@ Plan: [`tools/kaeres/experiments/loop-polish/PLAN.md`](https://github.com/magnet
 - DRC errors by type are within a few dozen of R's for every type: solder-mask bridges 1,393 vs 1,333, clearance 480 vs 447, copper-edge clearance 620 vs 648.
 - Physics is not judged: only 12 boards are fully routed in both arms (the plan needs 38).
 
-**What it means.** Restarts beat windows as a replacement (`loop-compute-matched`). Windows spent on the board the restarts kept still earn their compute: the last 30 % of an allowance removes about 10 % of the opens restarts leave. Restarts typically find their kept board after about 70 % of the allowance anyway. Per the plan, the 70/30 split is now the candidate wrapper for the merit methods, to be tested next on the merit suite. The windows line is not closed.
+**What it means.** Restarts beat windows as a replacement (`loop-compute-matched`). Windows spent on the board the restarts kept still earn their compute: the last 30 % of an allowance removes about 10 % of the opens restarts leave. Restarts typically find their kept board after about 70 % of the allowance anyway. The split went on to [restart-last-slot](restart-last-slot-2611.md) (a resumed bridge pass gives the same gain as windows in a short last slot) and into main's completion-first default, whose second half runs windows on the kept board. The windows line closed on 2026-11-23 ([window-ends](window-ends-2611.md#conclusion-the-windows-line-2026-11-23)).

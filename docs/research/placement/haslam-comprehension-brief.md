@@ -26,6 +26,7 @@ Keys: physics brief, haslam.brief/1, haslam.circuit.brief, evidence model, log-o
 - Decaps: a joint per-rail allocation of capacitors with quotas (cell 2, load 1 per power pin, regulator pin 1, split supply, exclusive bulk owners). Scores add sheet affinity (+2 same sheet, -1 other) and same-hundred-block refdes (+1.5); greedy assignment, then a softmax gives `caps_p`. The pairing is `pin` only where the netlist decides; otherwise `nearest_pin` or `nearest_load` (decided at placement time by the physics terms).
 - Rail groups (>= 6 identical loads, or >= 4 with fewer caps than loads -> pair each cap with its nearest load), crystals, feedback and measurement dividers, Kelvin shunts, protection chains (connector -> TVS -> series part -> first IC pin), antennas with matching network, heat sources, thermal victims, diff pairs.
 - `placement_order` priorities: hot loops 100 + 10 log10(1 + VI), antennas 85, crystals 75-77, and so on.
+- Since 2026-12: loops through several input or decoupling capacitors are one network (#223, #225), and the brief resolves each circuit value once, so later stages keep no fallback values (#226).
 - Budgets are E5 "Beliefs" with a stated basis (priors, not measurements); see [haslam-physics-terms](haslam-physics-terms.md).
 
 ## What we tried
@@ -91,7 +92,7 @@ Worked: the brief is cheap, position-free and good enough to drive the placer's 
 
 ## Code
 
-- `haslam/src/haslam/circuit/{brief,evidence,netlist,roles,structures,values}.py` (about 5,500 lines).
+- `haslam/src/haslam/circuit/{brief,evidence,netlist,roles,structures,values}.py` (about 7,400 lines).
 - Run: `PYTHONPATH=haslam/src python -m haslam.circuit.brief BOARD.kicad_pcb [-o brief.json] [--no-sheets]`.
 - Evaluation: `tools/research/physics/cm_comprehension_eval.py`, `cm_pin_type_robustness.py`. Tests: `haslam/tests/test_circuit_*.py`.
 - First appearances: evidence, netlist, values [39f8d17](https://github.com/magnetic-trowel/HaslamPCB/commit/39f8d1707be0300dfce0d6b81d33dd09b494c4f0); roles [83afe1b](https://github.com/magnetic-trowel/HaslamPCB/commit/83afe1bb6bf8e270158b12c45059aad014f0f759); structures and brief [64a6858](https://github.com/magnetic-trowel/HaslamPCB/commit/64a6858cca92b72ead01cdf56e3b5667a71cb2bc); rail groups and pin robustness [6b5447e](https://github.com/magnetic-trowel/HaslamPCB/commit/6b5447ea3b6b23930743f8d2caba1358d3cd7c1d); `nearest_pin` pairing [f20de50](https://github.com/magnetic-trowel/HaslamPCB/commit/f20de50c1e3c454907641f2c925471a21f6322b5); unannotated pins [dfe6260](https://github.com/magnetic-trowel/HaslamPCB/commit/dfe626056d1087259702fe786b4a098f85c0cbee).

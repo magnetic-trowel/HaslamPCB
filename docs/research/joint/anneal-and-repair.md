@@ -68,7 +68,7 @@ dev6, v5, seed 0 ([pnr_cpsat/RESULTS.md](../../../tools/research/pnr_cpsat/RESUL
 - **repair: worked as a stage**: strong on completion (dev6 0.921), fastest fix for a specific unrouted net; on ab33 alone close to anneal.
 - **cpsat: did not work.** The exact model cannot route the window in the time a heuristic routes the whole board; pose choices then follow search noise and grid artefacts. Proposed (not done): exact joint choice among a few candidate poses per part with pair costs measured by the engine's router (a small quadratic assignment).
 - Caveats: single seed; v5-only numbers (v6 fixed DRC classes).
-- Merit arms: `anneal`, `anneal_phys`, `repair`; `cpsat` is not ([merit list](README.md#merit-list)).
+- Merit boards (213, k = 1): `repair` cp1 0.216, `anneal_phys` 0.207, both with more opens than jc ([merit-213](merit-213.md)); `anneal` pruned, `cpsat` never selected.
 
 ## Code
 

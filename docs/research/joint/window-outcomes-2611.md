@@ -5,7 +5,7 @@
 Scope: how the windows of `haslam.joint` ended, from stored loop reports, and what that rules in or out for the window fixes (ledger J3, J4, J15, J16). Not here: the arms that test the fixes -> [`tools/kaeres/experiments/loop-window-bench/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/loop-exp/tools/kaeres/experiments/loop-window-bench) (tag `archive/loop-exp`, pre-rename path); the loop itself -> [haslam-joint-loop](haslam-joint-loop.md).
 Keys: joint loop, windows, illegal after repair, greedy legalizer, skip_unfixable_drc, NO_MOVE_FIXES, J3, J4, J15, J16
 
-**Status:** analysis of stored runs. J3 (skip windows on these types) **did not work** in its A/B, below: it removes the futile windows, but the loop does not spend the time saved on useful ones. The other fixes are not finished.
+**Status:** analysis of stored runs. J3 (skip windows on these types) **did not work** in its A/B, below: it removes the futile windows, but the loop does not spend the time saved on useful ones. The other fixes were tested later: [window-budget](window-budget-2611.md) (J4), [window-choice](window-choice-2611.md) (J15).
 **First published:** 2026-11-09, branch `loop-j3-unfixable-drc`.
 
 Data: 136 single-run reports (`haslam joint loop`, commit 45efe00, 900 s, no restart wrapper; the JSON report is in each run's `adapter.log.gz`), 440 windows. Single seed. Later code changed the windows' details, but not the shares or the legalizer's time.

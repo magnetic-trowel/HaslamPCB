@@ -93,7 +93,7 @@ Scorer: only **10 of 33** boards have any physics structure (all terms 0 on the 
 
 **Worked.** Place-physics gap to human ~4× → ~1.5× (v5), capped-u at human level in v7, no loss in legality, clean rate or completion. Routed physics improves less (1.39 → 1.26 v5; 1.22 → 1.11 v7) and stays above human: copper the place terms do not see, plus the remaining decap and commutation terms.
 - Caveats: n = 10 boards; priors unmeasured ("E5"); `*_phys` optimizes the terms that score it, so the routed column is the less circular check; `RoutedPhys` outside the CPU clock (affects `combo_full`, `jc_full`).
-- Merit arms: `seq_phys`, `anneal_phys` ([merit list](README.md#merit-list)).
+- Merit arms: `anneal_phys` (finished), `seq_phys` (pruned) ([merit list](README.md#merit-list)).
 
 ## Code
 

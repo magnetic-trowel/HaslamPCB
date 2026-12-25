@@ -5,7 +5,7 @@
 Scope: why three boards with clean human layouts were never legal under haslam placement, and the fix in `haslam.place.pipeline`. Not here: legality in general -> [haslam-exact-legality](haslam-exact-legality.md).
 Keys: legality, anchor_tight, tight part, courtyard overhang, allow_overhang, haslam.place.pipeline._anchor_tight_parts, J19, openremise, vik-pmw3360, esp32 flight controller
 
-**Status:** worked (third run, `loop-legal-ab3`, below; PR #56). Earlier status: partial, not merged. The root cause is verified. A second version (KiCad-verified spots, `loop-legal-ab2`, 60 boards) cuts placement errors 29 % with strong significance in both chains, but fails its pre-registered guard: three small module carriers lose legality to pads hanging off the board edge.
+**Status:** worked; on by default (`anchor_tight` 1, PR #56). The third run decides ([loop-legal-ab3](#third-ab-loop-legal-ab3-2026-11-11-passes), 60 boards: opens −6 %, DRC errors −32 %, no board loses legality); the first two failed their rules and led to its fixes.
 **First published:** 2026-11-09, branch `loop-legality`.
 
 ## The failure
@@ -42,7 +42,7 @@ There is a second, smaller layer: the grid's rectangles of a fixed through-hole 
 | esp32 flight controller | 2 | not run on this seed; stored runs 0 of 18 legal | legal |
 | vik-pmw3360 | 2, 3 | illegal: copper_edge_clearance; clearance, copper_edge_clearance, hole_to_hole | legal, legal |
 
-These are single-seed placements, not routed results. The experiment that decides, `tools/haslamres/experiments/loop-legal-ab/`, runs the full staged and joint chains on the boards where a part is anchored.
+These are single-seed placements, not routed results; the routed A/Bs are below (plans at tag `archive/loop-legal-exp3`, not on main).
 
 ## Scope of the change
 
@@ -79,7 +79,7 @@ The regression: melexinvn-bs-kombo goes from 3 of 3 legal to 0 of 3 in both chai
 
 ## Second A/B: `loop-legal-ab2` (2026-11-10)
 
-Plan: `tools/haslamres/experiments/loop-legal-ab2/PLAN.md` on branch `loop-legal-exp2` (commit 9260dbb), pre-registered.
+Plan: `tools/haslamres/experiments/loop-legal-ab2/PLAN.md` at tag `archive/loop-legal-exp3` (commit 9260dbb), pre-registered.
 - Change since the first A/B: a spot only the exact check accepts is fixed only if KiCad's DRC agrees, else the part keeps the overhang.
 - Both arms carry PR #52's arc fix.
 - Boards: 60 tight-part boards (scans of the merit suite, the stored outputs and the qualified corpus), seeds 0-2, J1's restart wrapper. KiCad scored all 720 runs.

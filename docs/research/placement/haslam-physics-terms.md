@@ -90,6 +90,14 @@ Of 2,321 material better-than-human local moves, the estimator or brief explains
 
 `delta` on random single-part moves (numba, shared 4-core host): sparkfun-xrp (87 physics parts) median 40 µs, p90 137 µs, p99 0.68 ms, from 131 µs, 2.1 ms and 7.4 ms. Over 29,040 moves on 82 boards, median 22 µs, p90 70 µs, p99 0.32 ms; the slowest board's p90 is 0.36 ms (buspirate5, whose 25-LED rail took 0.77 ms before the candidate cache). `delta` equals the `total` difference to 2.4e-7 with accepted moves in between. Construction takes 9 ms on split B and 35 ms on split C (median; max 0.39 s), plus 0.5–0.8 s once per process to import numba and load its cached kernels. The Python fallback is about 12× slower.
 
+## Rail terms (2026-12)
+
+Both are on by default and act only on rails the evaluator's DC plan feeds.
+
+- **Distribution** (`distribution` 1, `haslam.physics.distribution`, #219): u = the drop of a free-width rail over its drop budget, linear in routed distance. With `width_drop` 1 the router sizes the same rails. pdist-pd4 (71 boards with stiff rails, 2 seeds): routed rail drop ×0.35 [0.26, 0.46], hottest rail rise −60 K, failing rail nets 53 → 19. Cost: opens +1.9 a board [+0.3, +3.7], mostly on a few dense boards, which failed the plan's completion guard; adopted all the same for the rail gain.
+- **Feed loss** (`power_pull` "i2r", `haslam.physics.build._power_feeds`, #324): I²R of every fed rail over the net's spanning tree against 1 % of the power delivered. rail-place-1 (104 boards, 2 seeds): total rail loss −16.9 % [−25.7, −9.5] (one board holds half of it; without that board −17 %): worked. starts-rail-1 (110 boards, one seed) is too noisy to confirm it: total −27.3 % [−40.1, +4.6], typical board −5.3 % [−26.5, +16.3]. Clean boards **undecided**: +0.034 [0.005, 0.067], all of it on seed 0 (seed 1: 0.709 in both arms).
+- The signal weights of the wirelength term (`pipeline.ROLE_WEIGHT`: clock, high-speed and RF 1.5, analog 1.2) are hand-set and were never tested.
+
 ## Verdict
 
 Worked: the terms rank placements the way PEEC does most of the time and are fast enough for an annealer at about 10k moves per second. Caveats:

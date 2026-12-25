@@ -42,7 +42,7 @@ v5, ab33, seed 0 ([drc-v5-ab33.md](../../../tools/research/pnr/results/drc-v5-ab
 
 ## Verdict
 
-- `seq`: reference point; its v7 numbers are the bar for every v7 page. Merit arm (control).
+- `seq`: reference point; its v7 numbers are the bar for every v7 page. Selected as merit control, pruned before it finished.
 - **seq_margin: no merit.** Room alone does not make placements routable; it costs copper and legality on dense boards.
 - **grow: no merit alone.** Greedy commit-as-you-go routes the same as `seq`: the router repairs what the placement order would have avoided. Its step, with alternatives kept across steps, is what makes [beam search](tree-search.md) work.
 

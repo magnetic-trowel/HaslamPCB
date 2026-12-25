@@ -89,7 +89,7 @@ Fast router, **2 boards only**, numbers from commit messages [bf06b18](https://g
 | 126-part board, `route_only` | 59 | 163 | 6.8× |
 | 104-part board, `route_only` | 46 of 224 | 76 | 2× |
 
-No ab33 run of the fast router; no benchmark of anytime output alone.
+No ab33 run of the fast router against the original; no benchmark of anytime output alone.
 
 ## Verdict
 
@@ -105,12 +105,12 @@ No ab33 run of the fast router; no benchmark of anytime output alone.
 | unrouted on dense sensor boards | 0.5 mm-pitch pads no track can enter at the board's clearance | open: neck-down near pads |
 - **Fast router: worked, thin evidence.** Connection-level legalize (J) removed jc's bimodality on the one board measured.
 - **Anytime output:** needed for fair restart wrappers; untested alone.
-- Merit arm: `pnr route_only` ([merit list](README.md#merit-list)).
+- Merit boards (213, k = 1): `pnr route_only` cp1 0.188 for 6.8 CPU-h; jc2_fix is clean on 12 boards it misses and misses 3 ([merit-213](merit-213.md)).
 
 ## Open questions
 
-- Suite-level run of the fast router.
-- The 5-board engine v6.4 re-runs (`-r4cu`) are unfinished.
+- The fast router ran in every pnr merit arm (engine `7b50773`), but no suite-level run compares it with the original router.
+- The 5-board engine v6.4 re-runs (`-r4cu`) were never finished.
 
 ## Code
 
