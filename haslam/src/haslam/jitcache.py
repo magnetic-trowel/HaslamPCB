@@ -7,7 +7,7 @@ pipeline runs each layout from a frozen copy of the code and haslamq runs jobs f
 compiled all kernels again. `njit(**options)` here is `numba.njit(**options)` with another cache behind it:
 
 - **Key = everything the machine code depends on**, not the path: the function's bytecode and constants, the values of
-  the globals it reads (numba freezes them into the code: `physics/_kernels.py` takes mu0 and c0 from
+  the globals it reads, by name or through a module (numba freezes them into the code: `physics/_kernels.py` takes mu0 and c0 from
   `haslam.materials`), the same for every kernel it calls, the argument types, the njit options, the CPU (name and
   features), and the Python, numba, llvmlite and numpy versions. numba's key has neither the imported values nor the
   called kernels, which matters once copies of different code share a store.
@@ -62,12 +62,23 @@ def _code(c):
             c.co_cellvars, tuple(_value(x, None) for x in c.co_consts))
 
 
-def _names(c):
-    """The global names the code reads (co_names holds attribute names too)."""
-    out = {i.argval for i in dis.get_instructions(c) if i.opname in ("LOAD_GLOBAL", "LOAD_NAME")}
-    for x in c.co_consts:
-        if isinstance(x, types.CodeType):
-            out |= _names(x)
+def _reads(f):
+    """{expression: value} of the globals f's code reads: names, and `module.name` for modules that are not libraries."""
+    g, out, todo = f.__globals__, {}, [f.__code__]
+    while todo:
+        c = todo.pop()
+        todo += [x for x in c.co_consts if isinstance(x, types.CodeType)]
+        ops = [i for i in dis.get_instructions(c) if i.opname not in ("CACHE", "EXTENDED_ARG")]
+        for i, after in zip(ops, ops[1:]):
+            if i.opname not in ("LOAD_GLOBAL", "LOAD_NAME") or i.argval not in g:
+                continue
+            v = g[i.argval]
+            if isinstance(v, types.ModuleType) and not _library(v.__name__):
+                if after.opname not in ("LOAD_ATTR", "LOAD_METHOD") or not hasattr(v, after.argval):
+                    raise Unstable(f"module {v.__name__}")
+                out[f"{i.argval}.{after.argval}"] = getattr(v, after.argval)
+            else:
+                out[i.argval] = v
     return out
 
 
@@ -106,10 +117,9 @@ def _function(f, options, seen):
     if f in seen:
         return ("seen", where, seen[f])
     seen[f] = len(seen)
-    g = f.__globals__
     cells = [c.cell_contents for c in f.__closure__ or ()]
     return (where, _code(f.__code__), tuple(sorted((k, repr(v)) for k, v in options.items())),
-            tuple((n, _value(g[n], seen)) for n in sorted(_names(f.__code__)) if n in g),
+            tuple((n, _value(v, seen)) for n, v in sorted(_reads(f).items(), key=lambda nv: nv[0])),
             tuple(_value(c, seen) for c in cells), _value(f.__defaults__, seen))
 
 

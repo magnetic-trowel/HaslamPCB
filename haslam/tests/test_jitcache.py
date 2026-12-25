@@ -75,6 +75,14 @@ def test_changed_code_or_values_are_compiled_anew(tmp_path, change, value):
     assert len(_files(cache)) == 2
 
 
+def test_a_value_read_through_a_module_is_in_the_key(tmp_path):
+    kern = KERN.replace("from kconst import MU", "import kconst").replace("* MU", "* kconst.MU")
+    cache = tmp_path / "cache"
+    assert _run(_tree(tmp_path / "a", kern=kern), cache) == (8.0, 0)
+    assert _run(_tree(tmp_path / "b", kern=kern), cache) == (8.0, 1)
+    assert _run(_tree(tmp_path / "c", kern=kern, const="MU = 5.0\n"), cache) == (20.0, 0)
+
+
 def test_another_cpu_or_library_version_has_its_own_code(tmp_path, monkeypatch):
     t, cache = _tree(tmp_path / "a"), tmp_path / "cache"
     assert _run(t, cache) == (8.0, 0)
