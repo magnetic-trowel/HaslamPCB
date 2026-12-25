@@ -67,7 +67,7 @@ Any one, pre-registered, falsifies the thesis:
 - On ≥ 10 measured boards (ripple, overshoot, pre-scan, IR), physics-critic scores rank outcomes no better than a rule-violation count (ΔSpearman < 0.1).
 - Physics-optimized layouts beat rule-following ones by no more than measurement and fab scatter (≈ 2–3 dB, 10% ripple, 2 K) at equal cost.
 - Joint P&R fails to beat an equal-CPU portfolio on ≥ 20 real boards.
-- Physics critics cannot tell autorouted from human boards above their false-alarm rate.
+- Critics cannot tell autorouted from human boards above their false-alarm rate.
 
 ## 5. Independence of the evidence
 
@@ -78,7 +78,7 @@ Any one, pre-registered, falsifies the thesis:
 
 ## 6. Closed forms by regime: where they stop being valid
 
-Checked 2026-12-25 with [closed_form_checks](../../../tools/research/physics/closed_form_checks/README.md) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. Nothing measured. The package's field solver was not the reference.
+Checked 2026-12-25 with [closed_form_checks](../../../tools/research/physics/closed_form_checks/README.md) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. None measured. The package's field solver was not the reference.
 
 | Closed form (user) | Second method | Error by regime | Use |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Checked 2026-12-25 with [closed_form_checks](../../../tools/research/physics/clo
 | F/F₂ on two filaments per 0.25 mm column (field evaluators) | same, w 0.15–1, h 0.1–0.2 | −9…−21% at 10 MHz, −19…−37% at 30, −21…−47% at 100: no crowding to the track's edges | ≤ 10 MHz; low |
 | Plane as a perfect mirror | 35 µm sheet | mm-scale fields: 97% at 0.5 MHz, 63% at 100 kHz, 8% at 10 kHz | ≥ 0.5 MHz |
 
-The decap loop was checked by parts only.
+The decap loop was checked by parts.
 
 ## Open questions
 
