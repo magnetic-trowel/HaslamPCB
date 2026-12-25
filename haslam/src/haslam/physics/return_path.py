@@ -34,8 +34,16 @@ Thresholds are uncalibrated (2026-12-04): DV_INFO and DV_WARN are picked from th
 per cent of the swing), not fitted to measurements; the slot-line proxy is uncalibrated [I] (docs/topics/physics/
 physics-critics-validation.md). Calibrate on human layouts before any of this gates or steers a method.
 
-A return_via finding names what a fix needs: the via, the reference net and layers, and `return_within_mm`, the
-distance at which a return via brings dV/V under DV_INFO (plane_pair_l solved for the distance).
+A differential pair is one signal: at a layer change of both legs (`pair_crossings`) each leg's current returns through
+the other, and only what the legs do not cancel spreads between the planes: the skew of the routed legs over t_r plus
+the driver's imbalance (PAIR_IMBALANCE, assumed). Archambeault and Connor (IEEE EMC Society newsletter, Winter 2011):
+a pair's vias need little return via, and one ground via beside a single leg raises the conversion to common mode. So a
+pair gets one finding per crossing, `pair_via` names the other leg's via, and its fix is a mirrored set or nothing
+(haslam.route.return_vias).
+
+A return_via finding names what a fix needs: the via, the reference net and layers, `return_within_mm`, the distance at
+which a return via brings dV/V under DV_INFO (plane_pair_l solved for the distance; never nearer than two vias can
+stand), and `dv_nearest`, what is left with a return via as near as that. dv_at(finding, d) prices any other distance.
 
     analyze(board, brief=None, fills=None) -> {'summary', 'findings'}
     hazards(result) -> haslam.hazards entries, one per (code, net)
@@ -60,6 +68,8 @@ VIA_REACH_MM = 0.8      # reference copper is looked for this far past a via's b
 RAY_MM = 50.0           # a void's detour is measured out to this distance
 MOUNT_L = 1e-9          # H: a capacitor's mounting inductance on a reference change [I]
 RETURN_MM = (0.3, 10.0)  # return_within_mm is clamped to this range
+PAIR_IMBALANCE = 0.1    # share of a pair's current its driver does not cancel: rise/fall mismatch up to 10 % (USB 2.0
+                        # spec 7.1.2, full-speed T_FRFM 90-111 %), assumed for every pair [I]
 NO_SIGNAL_ROLES = ("ground", "rail", "switch_node", "no_connect")
 
 
@@ -88,11 +98,28 @@ def plane_pair_l(t_mm, d_mm, r_mm):
     return MU0 * t_mm * 1e-3 / math.pi * math.log(max(d_mm, 1.01 * r_mm) / r_mm)
 
 
-def return_within_mm(t_mm, r_mm, t_r_ns):
-    """The distance at which a return via makes a layer change's plane_pair_l give dV/V = DV_INFO."""
+def return_within_mm(t_mm, r_mm, t_r_ns, nearest=RETURN_MM[0]):
+    """The distance at which a return via makes a layer change's plane_pair_l give dV/V = DV_INFO, at least `nearest`
+    (what the two vias' copper allows)."""
     l_max = DV_INFO * Z0 * t_r_ns * 1e-9
     d = r_mm * math.exp(math.pi * l_max / (MU0 * t_mm * 1e-3)) if t_mm > 0 else RETURN_MM[1]
-    return round(min(RETURN_MM[1], max(RETURN_MM[0], d)), 2)
+    return round(min(RETURN_MM[1], max(nearest, d)), 2)
+
+
+def change_l(t_mm, d_mm, r_mm, share=1.0, pitch_mm=None, nearest=None):
+    """Excess inductance (H) of a layer change with its nearest return via d away. Single-ended: plane_pair_l. A pair
+    (its other via `pitch_mm` away): `share` of the current goes to the return via; the rest returns through the
+    other leg, which costs only what that leg stands farther off than two vias must (`nearest`)."""
+    l_x = share * plane_pair_l(t_mm, d_mm, r_mm)
+    if pitch_mm is not None:
+        l_x += max(0.0, plane_pair_l(t_mm, min(pitch_mm, d_mm), r_mm) - plane_pair_l(t_mm, nearest, r_mm))
+    return l_x
+
+
+def dv_at(f, d_mm):
+    """dV/V of a return_via finding with its nearest return via at d_mm instead."""
+    return dv(change_l(f["plane_gap_mm"], d_mm, f["barrel_mm"], f["share"], f.get("pair_pitch_mm"), f["nearest_mm"]),
+              f["t_r_ns"])
 
 
 def dv(l_x, t_r_ns):
@@ -290,8 +317,41 @@ def voids(cu, edges):
     return out, below
 
 
-def layer_changes(cu, edges):
-    """'return_via' and 'ref_change' findings at every judged net's vias that join tracks on two layers."""
+def _route_ps(board, nets):
+    """{net: ps} the delay of all of a net's tracks: for a routed pair, the difference is its skew."""
+    from haslam.circuit.edges import layer_t_pd
+    t_pd, out = layer_t_pd(board), {}
+    for t in board.tracks:
+        if t.net in nets:
+            line = LineString([t.start, t.end] if t.mid is None else _arc(t.start, t.mid, t.end))
+            out[t.net] = out.get(t.net, 0.0) + line.length * t_pd(t.layer)
+    return out
+
+
+def pair_crossings(brief, vias, edges):
+    """[(via index, via index)] the layer changes of `vias` ([(net, x, y, layers)]) that are the two legs of one pair's:
+    nets of a brief diff pair (analog ones aside), the same layers, each the nearest such via of the other, nearest
+    first."""
+    mate = {}
+    for dp in brief.get("diff_pairs") or []:
+        if dp.get("interface") != "analog" and dp["p"] in edges and dp["n"] in edges:
+            mate[dp["p"]], mate[dp["n"]] = dp["n"], dp["p"]
+    at = {}
+    for i, v in enumerate(vias):
+        at.setdefault(v[0], []).append(i)
+    legs = sorted((math.dist(vias[i][1:3], vias[j][1:3]), i, j) for i, v in enumerate(vias)
+                  for j in at.get(mate.get(v[0]), ()) if i < j and vias[j][3] == v[3])
+    out, used = [], set()
+    for _d, i, j in legs:
+        if i not in used and j not in used:
+            used |= {i, j}
+            out.append((i, j))
+    return out
+
+
+def layer_changes(cu, edges, brief=None):
+    """'return_via' and 'ref_change' findings at every judged net's vias that join tracks on two layers, one per pair
+    where both legs change; and [((x, y), (x, y))] every pair crossing, flagged or not."""
     ends = {}
     for t in cu.board.tracks:
         if t.net in edges:
@@ -302,7 +362,8 @@ def layer_changes(cu, edges):
         ns = sorted({p.net for p in f.pads if p.net})
         if len(f.pads) == 2 and len(ns) == 2 and all(n in cu.gnd or n in cu.rail for n in ns):
             caps.setdefault(tuple(ns), []).append((f.x, f.y))
-    out, below, checked = [], 0, 0
+    clr = float(getattr(getattr(cu.board, "rules", None), "clearance", 0.0) or 0.0)
+    found, below, checked = [], 0, 0
     for v in cu.board.vias:
         e = edges.get(v.net)
         if e is None:
@@ -323,34 +384,61 @@ def layer_changes(cu, edges):
         refs = sorted(set(refs), key=lambda r: cu.cu.index(r[0]))
         if len(refs) < 2:
             continue
+        found.append((v, used, refs))
+    twin = {}
+    crossings = pair_crossings(brief or {}, [(v.net, v.x, v.y, (u, r)) for v, u, r in found], edges)
+    ps = _route_ps(cu.board, {found[i][0].net for ij in crossings for i in ij}) if crossings else {}
+    for i, j in crossings:
+        twin[i], twin[j] = j, None       # judged once, at its first leg
+    out = []
+    for k, (v, used, refs) in enumerate(found):
+        if twin.get(k, k) is None:
+            continue
         (la, na), (lb, nb_) = refs[0], refs[-1]
-        r = v.size / 2
+        r = (v.drill or v.size) / 2      # the return spreads from the barrel, not from the pad
+        near = v.size + clr              # two vias of this size cannot stand closer
         t_pp = cu.planes_between(la, lb) if la != lb else 0.0
+        legs, e = [v], edges[v.net]
         base = dict(layer="/".join(used), at=[round(v.x, 3), round(v.y, 3)], via=v.uuid, ref_layers=[la, lb])
+        share = 1.0
+        pair = {}
+        if k in twin:
+            w = found[twin[k]][0]
+            legs, e = [v, w], min(e, edges[w.net], key=lambda x: x["t_r_ns"])
+            skew = abs(ps.get(v.net, 0.0) - ps.get(w.net, 0.0))
+            share = min(1.0, PAIR_IMBALANCE + skew / (1000.0 * e["t_r_ns"]))
+            pair = dict(pair_net=w.net, pair_via=w.uuid, pair_at=[round(w.x, 3), round(w.y, 3)],
+                        pair_pitch_mm=round(math.dist((v.x, v.y), (w.x, w.y)), 3), skew_ps=round(skew, 2))
+        base.update(pair, share=round(share, 4))
+        pitch = pair.get("pair_pitch_mm")
+
+        def far(pts):
+            """The return's distance from the leg that is worse off."""
+            return max((min((math.dist(p, (q.x, q.y)) for p in pts), default=math.inf) for q in legs))
         if na != nb_:
-            pts = caps.get(tuple(sorted((na, nb_))), [])
-            d = min((math.dist(p, (v.x, v.y)) for p in pts), default=None)
-            l_x = (plane_pair_l(t_pp, d, r) if t_pp > 0 else 0.0) + MOUNT_L if d is not None else None
-            if l_x is None:
-                l_x = plane_pair_l(max(t_pp, 0.1), RAY_MM, r) + MOUNT_L      # no capacitor joins them: at least this
-            f = _finding("ref_change", v.net, e, l_x, ref_nets=[na, nb_], cap_mm=None if d is None else round(d, 2),
-                         **base)
+            d = far(caps.get(tuple(sorted((na, nb_))), []))
+            known = d < math.inf         # no capacitor joins them: at least this
+            l_x = share * MOUNT_L + (change_l(t_pp if known else max(t_pp, 0.1), d if known else RAY_MM, r, share, pitch, near)
+                                     if t_pp > 0 or not known else 0.0)
+            f = _finding("ref_change", v.net, e, l_x, ref_nets=[na, nb_], cap_mm=round(d, 2) if known else None, **base)
         else:
             if la == lb:
                 continue                 # both sides see the same layer: the return stays on it
-            cands = [math.dist((o.x, o.y), (v.x, v.y)) for o in cu.board.vias
-                     if o.net == na and la in o.layers and lb in o.layers]
-            cands += [math.dist((p.x, p.y), (v.x, v.y)) for fp in cu.board.footprints for p in fp.pads
-                      if p.net == na and p.kind == "thru_hole" and la in p.layers and lb in p.layers]
-            d = min(cands, default=RAY_MM)
-            l_x = plane_pair_l(t_pp, d, r)
-            f = _finding("return_via", v.net, e, l_x, ref_net=na, nearest_return_mm=round(d, 2),
-                         return_within_mm=return_within_mm(t_pp, r, e["t_r_ns"]), **base)
+            d = min(RAY_MM, far([(o.x, o.y) for o in cu.board.vias if o.net == na and la in o.layers and lb in o.layers]
+                                + [(p.x, p.y) for fp in cu.board.footprints for p in fp.pads
+                                   if p.net == na and p.kind == "thru_hole" and la in p.layers and lb in p.layers]))
+            geo = dict(plane_gap_mm=t_pp, barrel_mm=r, nearest_mm=near)
+            f = _finding("return_via", v.net, e, change_l(t_pp, d, r, share, pitch, near), ref_net=na,
+                         nearest_return_mm=round(d, 2),
+                         return_within_mm=return_within_mm(t_pp * share, r, e["t_r_ns"], near), **geo, **base)
+            if f:
+                f["dv_nearest"] = round(dv_at(f, min(d, near)), 4)
         if f:
             out.append(f)
         else:
             below += 1
-    return out, below, checked
+    legs_at = [tuple((found[i][0].x, found[i][0].y) for i in ij) for ij in crossings]
+    return out, below, checked, legs_at
 
 
 # ----------------------------------------------------------------------------- entry points
@@ -368,22 +456,22 @@ def analyze(board, brief=None, fills=None):
     edges, unjudged = net_edges(brief)
     cu = Copper(b, brief, fills)
     vf, vbelow = voids(cu, edges)
-    lf, lbelow, checked = layer_changes(cu, edges)
+    lf, lbelow, checked, crossings = layer_changes(cu, edges, brief)
     findings = sorted(vf + lf, key=lambda f: -f["dv"])
     if not cu.ref:
         # no reference copper the critic can see (no ground or rail fill, or zones without a net): nothing is judged,
         # and the summary says so rather than reporting a clean board
         return dict(summary=dict(judged_nets=0, unjudged=len(edges) + len(unjudged), no_reference_copper=True,
-                                 score=0.0, warn=0, by_kind={}), findings=[])
+                                 score=0.0, warn=0, by_kind={}), findings=[], pair_crossings=[])
     unref = sorted({t.net for t in b.tracks if t.net in edges and t.layer in cu.cu and cu.neighbors(t.layer)
                     and cu.layer_ref[cu.neighbors(t.layer)[0][1]].is_empty})
     summary = dict(judged_nets=len(edges), unjudged=len(unjudged), unjudged_nets=unjudged[:20],
                    reference_layers={ly: sorted({n for (l2, n) in cu.ref if l2 == ly}) for ly in cu.cu},
-                   unreferenced_nets=unref, layer_changes_checked=checked, below_info=vbelow + lbelow,
+                   unreferenced_nets=unref, layer_changes_checked=checked, pair_changes=len(crossings), below_info=vbelow + lbelow,
                    by_kind={k: sum(1 for f in findings if f["kind"] == k) for k in ("void", "hop", "return_via", "ref_change")},
                    warn=sum(1 for f in findings if f["severity"] == "warn"), score=score(dict(findings=findings)),
                    thresholds=dict(Z0_ohm=Z0, dv_info=DV_INFO, dv_warn=DV_WARN, calibrated=False))
-    return dict(summary=summary, findings=findings)
+    return dict(summary=summary, findings=findings, pair_crossings=crossings)
 
 
 def score(result):
@@ -394,23 +482,28 @@ def score(result):
 CODES = {"void": "return_path_void", "hop": "return_path_void", "return_via": "return_via_missing",
          "ref_change": "return_reference_change"}
 FIX = {"return_path_void": "route the net over continuous reference copper, or fill the void under it",
-       "return_via_missing": "add a via of the reference net next to the signal via (within return_within_mm)",
+       "return_via_missing": "add a via of the reference net next to the signal via (within return_within_mm); at a "
+                             "differential pair, vias placed mirrored to its two legs, never beside one of them",
        "return_reference_change": "keep both sides of the layer change on the same reference net, or put a "
                                   "capacitor between the two references next to the via"}
 
 
 def hazards(result):
     """haslam.hazards entries: one per (code, net), its worst finding in the message, every finding's place and
-    dV/V in the evidence."""
+    dV/V in the evidence. A layer change whose return via is already as near as vias can stand (less than DV_INFO to
+    win) is a finding with a cost, not a missing via: no hazard."""
     from haslam import hazards as H
     groups = {}
     for f in result.get("findings") or []:
+        if f["kind"] == "return_via" and f["dv"] - f["dv_nearest"] < DV_INFO:
+            continue
         groups.setdefault((CODES[f["kind"]], f["net"]), []).append(f)
     out = []
     for (code, net), fs in sorted(groups.items(), key=lambda kv: -max(f["dv"] for f in kv[1])):
         w = max(fs, key=lambda f: f["dv"])
         what = {"return_path_void": f"{len(fs)} stretch(es) of {net} over no reference copper",
-                "return_via_missing": f"{len(fs)} layer change(s) of {net} with no {w.get('ref_net')} return via "
+                "return_via_missing": f"{len(fs)} layer change(s) of {net}"
+                                      + (f"/{w['pair_net']} (a pair)" if w.get("pair_net") else "") + f" with no {w.get('ref_net')} return via "
                                       f"within {w.get('return_within_mm')} mm",
                 "return_reference_change": f"{len(fs)} layer change(s) of {net} between reference nets "
                                            f"{w.get('ref_nets')}"}[code]
