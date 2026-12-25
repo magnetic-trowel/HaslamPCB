@@ -21,6 +21,7 @@ Where an idea quotes a number, the topic doc it links to is authoritative. Find 
 | [optimization](optimization.md) | OP1–OP57 | 57 | physics spend models with gradients, adjoints, topology optimization of copper, legalization, search at scale |
 | [simulation](simulation.md) | SIM1–SIM47 | 47 | fidelity ladder, proxies judged by decision quality, surrogates, caching, compute strategy |
 | [power](power.md) | PW1–PW52 | 52 | waveform-derived copper roles, width optimum, commutation cells, PDN, Kelvin, inductor fields |
+| [power-distribution](power-distribution.md) | PD1–PD18 | 18 | board-level distribution: Σ I·d² rail demand, stiffness I/V, cell ports, 2-layer vs plane variants, plane assignment and partition |
 | [si-emi-rf](si-emi-rf.md) | FE1–FE56 | 56 | return-path EMF ledger, EMI chain as a placement loss, cavities and stitching, pad voids, RF structures |
 | [thermal-hv-mfg](thermal-hv-mfg.md) | TM1–TM54 | 54 | thermal kernels, HV inception margin, altitude, yield and σ-margin costs, solder and stress physics |
 | [critics](critics.md) | PC1–PC44 | 44 | physics scorecard, DRC-equivalent mutation benchmark, return-path quality, calibration |
