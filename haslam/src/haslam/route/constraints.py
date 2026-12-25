@@ -749,7 +749,7 @@ def _cap_notice(board, copper, needs, cap):
     """Record (haslam.settings.notice) each net whose current needs a wider track than `cap` on some copper layer.
     needs: {net: mm on the thinnest outer copper}, uncapped; both of a need's laws (drop, heat) fix a cross-section, so
     a layer's own need goes as the inverse of its copper's thickness. A layer the net has a pour on is left out: its
-    copper there is the pour, not a track."""
+    copper there is the pour, not a track; the notice names it."""
     from haslam.physics.distribution import outer_cu_mm
     from haslam.settings import notice
     t_out, st = outer_cu_mm(board), getattr(board, "stackup", None)
@@ -762,10 +762,13 @@ def _cap_notice(board, copper, needs, cap):
         short = {l: w for l, w in short.items() if w > cap}
         if short:
             asks = ", ".join(f"{w:.2f} mm on {l}" for l, w in short.items())
+            pours = [l for l in copper if l in poured.get(n, ())]
+            then = (f"the net has a pour on {', '.join(pours)}, so this matters only if a track on {' or '.join(short)} "
+                    "has to carry it all" if pours else
+                    "a track there drops more or runs hotter than planned: carry it on a pour or on several layers")
             notice("track_width_capped", f"net {n}: its planned current needs a track of {asks}; haslam plans at most "
-                   f"{cap:g} mm (current_cap), so a track there drops more or runs hotter than planned: "
-                   "carry it on a pour or on several layers", objects=[n],
-                   evidence=dict(net=n, cap_mm=cap, need_mm={l: round(w, 3) for l, w in short.items()}))
+                   f"{cap:g} mm (current_cap); {then}", objects=[n],
+                   evidence=dict(net=n, cap_mm=cap, need_mm={l: round(w, 3) for l, w in short.items()}, poured=pours))
 
 
 def current_nets(p, need):

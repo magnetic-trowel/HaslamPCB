@@ -156,3 +156,8 @@ def test_a_need_over_the_width_cap_is_said_per_layer(monkeypatch):
     assert got["V"]["evidence"]["need_mm"] == pytest.approx({"In1.Cu": w5 * 0.035 / 0.0152, "In2.Cu": w5 * 0.035 / 0.0152}, abs=1e-3)
     assert set(got["GND"]["evidence"]["need_mm"]) == {"In2.Cu"}
     assert all(x in got["V"]["message"] for x in ("V", "6.37", "3 mm", "In1.Cu", "In2.Cu"))
+    # GND has a pour on In1.Cu: the notice says so, says when it matters, and does not ask for a pour that is there
+    m = got["GND"]["message"]
+    assert "has a pour on In1.Cu" in m and "only if a track on In2.Cu has to carry it all" in m
+    assert "carry it on a pour" not in m and got["GND"]["evidence"]["poured"] == ["In1.Cu"]
+    assert "carry it on a pour" in got["V"]["message"] and got["V"]["evidence"]["poured"] == []
