@@ -200,6 +200,23 @@ def test_profile_keeps_the_original_width_where_it_already_violates(board, monke
     assert got and all(p.width == t.width for p in got)
 
 
+def test_the_profile_search_is_charged_to_the_counted_work(board):
+    """One unit per sample point and neighbouring shape: uncharged, a pass that profiles many tracks beside many
+    shapes cost a counted-work run nothing."""
+    from haslam import budget
+
+    obj = planner(board(0), "off")
+    t = next(t for t in obj.board.tracks if t.net == "VIN")
+    it = next(i for i in obj.sp.existing if i.kind == "track" and i.uuid == t.uuid)
+    seen, real = [], obj._allowed_half
+    obj._allowed_half = lambda pts, cons, *a, **k: seen.append(len(pts) * len(cons)) or real(pts, cons, *a, **k)
+    before = budget.clock().units.get("copper_room", 0)
+    assert opt._profile(obj, t, it, [t.start, t.end], 3.0)
+    assert sum(seen) > 0
+    assert budget.clock().units["copper_room"] - before == sum(seen)
+    assert budget.RATES["copper_room"] > 0
+
+
 def test_sided_strip_grows_away_from_a_one_sided_neighbour(board, monkeypatch):
     obj = planner(board(0), "off")
     t = next(t for t in obj.board.tracks if t.net == "VIN" and math.dist(t.start, t.end) > 2 * obj.o["min_run"])

@@ -159,6 +159,10 @@ RATES = {
                                 # 2.5e-11 at N 9,000, 1.4-2.5e-10 at N ~ 600 (BLAS start-up)
     "em_border": 3.3e-10,       # one k N^2 of a bordered update (k + 1 right-hand sides through the LU, the Schur
                                 # complement): 3.1-4.6e-10
+    "copper_room": 1.9e-6,      # one sample point against one neighbouring shape in the power pass's width search
+                                # (power_copper._allowed_half), with the gathering of the shapes and the exact checks
+                                # of the widths it proposes; CPU of copper_opt._profiles per unit on five nets of two
+                                # boards, 2026-12-24: 1.3-2.3e-6
     "seconds": 1.0,             # work already measured in nominal seconds by the caller
 }
 CEILING_FACTOR = 4.0    # a run past CEILING_FACTOR x its nominal budget in wall time has failed

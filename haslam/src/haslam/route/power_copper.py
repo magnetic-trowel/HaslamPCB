@@ -40,7 +40,7 @@ the board is still worse the pass falls back stage by stage to the input.
 from __future__ import annotations
 from haslam import settings as _settings
 
-from haslam.budget import now as clock_now
+from haslam.budget import charge, now as clock_now
 import argparse
 import json
 import math
@@ -1140,6 +1140,7 @@ class PowerCopper:
         orig: the routed track's centre points matching `pts` (copper centred off the track, copper_opt._sided):
         a soft gap (_constraints) is then held at no more than the routed copper's own gap there, h0 wide at orig."""
         a = np.full(len(pts), np.inf)
+        charge("copper_room", len(pts) * len(cons))
         if cons:
             P = shapely.points(pts)
             P0 = shapely.points(orig) if orig is not None else None
