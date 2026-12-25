@@ -58,8 +58,7 @@ Write `d.place` relations only for what physics cannot see or the user decided:
    - field cancellation: input caps mirrored on both sides of the IC: a symmetry statement, since one loop's nH cannot say it;
    - internal pin facts (which PVIN/PGND pair commutates, pins the datasheet says to tie): the part card, not a relation.
 
-A datasheet distance given without a current is still evidence of a loop budget; it is not a distance to promote. A published
-loop inductance (TI SLAA896 Table 2) goes in directly as `L_nH`.
+A published loop inductance (TI SLAA896 Table 2) goes in directly as `L_nH`.
 
 Never write `strength="required"` for a datasheet distance: required is hard in every placement stage
 ([llm-relations](../placement/llm-relations.md)).

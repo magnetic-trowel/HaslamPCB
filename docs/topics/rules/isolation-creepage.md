@@ -6,7 +6,7 @@ Keys: creepage, clearance, isolation, reinforced, basic, functional, pollution d
 ## Safety spacing rules
 1. Safety spacing is a lookup chain, not one DRC number: insulation grade from the end-product standard; creepage = f(working V_RMS, PD, material group/CTI), ×2 reinforced; clearance = f(impulse voltage from mains V × OVC, PD, altitude).
 2. IPC-2221B and IPC-9592B cover functional spacing only, not user safety: apply the stricter of IPC and the safety standard.
-3. Slots add creepage, not clearance, and count only above the PD minimum width (≥1.0 mm at PD2; less when the clearance is under 3 mm, [below](#when-spacing-cannot-be-met)). Nothing on any layer under isolators and transformers.
+3. Slots add creepage, not clearance, and count only above the PD minimum width (≥1.0 mm at PD2). Nothing on any layer under isolators and transformers.
 4. The LLM only proposes net voltage classes and insulation grades from schematic and product context; **a human confirms** (safety-critical); a deterministic engine computes spacing. BMS stacks derive classes from cell index × cell voltage ([power/chargers-bms.md](power/chargers-bms.md)).
 5. Checkers: KiCad 10.0 native `creepage` for the surface path where it suffices; else custom 2-D surface-geodesic check counting only slots ≥ PD minimum; 3-D clearance checker. Trap detector: package CTI group vs PCB material group → suggest a slot. Suggest hi-pot substitution only for functional isolation.
 6. Corrected: IPC-2221B >500 V B4 rate 0.00305 mm/V (not 0.005).
@@ -59,8 +59,6 @@ From SLUP419 [P].
 ## When spacing cannot be met
 SLUP419 [P].
 - A slot increases creepage, not clearance. Minimum slot width: 0.25 mm (PD1), **1.0 mm (PD2)**, 1.5 mm (PD3).
-  - "If the associated clearance is less than 3 mm, the minimum dimension X may be reduced to one-third of the associated clearance": a 1.5 mm clearance allows a 0.5 mm slot at PD2. Source: IEC 60664-1 Ed. 3 committee draft 109/166/CD, Table 1 [P, draft]; confirm in the published 2020 edition before use.
-- Printed wiring has its own, smaller creepage columns in Table F.5 of the same draft: at 250 V 0.56 mm (PD1) and 1.0 mm (PD2, not for group IIIb), against 1.25 / 1.8 / 2.5 mm in the general PD2 columns. At PD2 the draft requires "additional protection against pollution", a high-quality solder resist at least. End-product standards may not accept them: IEC 62368-1 Table 17 still governs its equipment [P, draft].
 - Conformal coating helps when clearance cannot be met.
 - For functional isolation only, a routine hi-pot can substitute, typically at 2 × V_working + 1000 V (265 VAC → 1530 V, hence the common 1.5 kV test).
 - **Common trap:** a group-I IC package (4 mm creepage) on a group-IIIa PCB (8 mm needed). The usual fix is a slot.
@@ -100,7 +98,7 @@ RPA §9, §6 [I].
 | ISO-02 | Creepage per pair = table(V_RMS, PD, MG) × (2 if reinforced) | e.g. 400 V, PD2, MG III: 4.0 basic / 8.0 reinforced. RPA's "250 V ≈ 2.5 mm MG III" is from memory, so verify it | Surface-path distance, routed around slots narrower than the PD minimum | S1 |
 | ISO-03 | Clearance = F.2 / 62368 Table 10 at the impulse voltage × altitude. Reinforced: one impulse step up under 60664-1; the Table 10 reinforced column under 62368-1 | 230 V OVC II → 2.5 kV → 1.5 mm (1.8); reinforced: 4 kV → 3.0 mm (60664-1), 3.6 mm (62368-1, worked example above; not the 4 kV basic 3.8) | 3-D straight-line, including across slots and bodies | S1 |
 | ISO-04 | Barrier keep-out: no copper, vias or pads on any layer under isolators, optos, transformer primary–secondary span; slot centreline under the barrier | Width ≥ required creepage | All-layer rule area per isolating footprint | S1 |
-| ISO-05 | Slots valid only above the PD minimum | ≥1.0 mm at PD2, or a third of the clearance when that is under 3 mm (draft Ed. 3, confirm) | Edge.Cuts slot width | S1 |
+| ISO-05 | Slots valid only above the PD minimum | ≥1.0 mm at PD2 | Edge.Cuts slot width | S1 |
 | ISO-06 | Spark gaps as copper features: secondary output → AC after the fuse, and across the CM choke | ~5.4–6.4 mm (PI, device-specific) | Footprint present + gap measured | S2 |
 | ISO-07 | Y-cap from primary bulk+ (or AC after the fuse) to secondary rail/return, never via controller ground | — | Y-cap pin connectivity | S2 |
 | ISO-08 | Fuse is the first series element from the AC connector; spacing upstream of the fuse also meets the table | — | Topology | S1 (general practice, not primary-read) |
