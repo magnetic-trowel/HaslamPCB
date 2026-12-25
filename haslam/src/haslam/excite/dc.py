@@ -516,10 +516,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
             pl.feeds[r] = dict(kind="linear", ref=src_ref, rin=other, out=on(src_ref, r), inp=on(src_ref, other), gnd=[])
             pl.notes.append(f"{r}: source {src_ref} is a connector with no ground pad between {r} and {other}, which "
                             f"an on-board converter feeds: a series link from {other}, not the board's input")
-        elif kind in ("diode", "inductor", "ferrite", "resistor", "jumper", "fuse", "net_tie", "transistor"):
+        elif kind in ("diode", "inductor", "ferrite", "resistor", "jumper") or \
+                (kind in ("fuse", "net_tie", "transistor") and fk != "external"):
             # a series part: its current comes from the rail on its other side (a fuse or a transistor's channel as
             # much as a bead; taken as the board's input, the copper ahead of a fuse carried nothing)
-            other = next((net for _, net, _, _ in pads[src_ref] if net != r and net in rails), None)
+            other = next((net for _, net, _, fn in pads[src_ref] if net != r and net in rails and
+                          not (kind == "transistor" and (fn or "")[:1].upper() in ("G", "B"))), None)
             if other is None:
                 pl.notes.append(f"{r}: series source {src_ref} has no rail on its other side; taken as external")
                 pl.feeds[r] = dict(kind="external", ref=src_ref, out=on(src_ref, r), gnd=gnd_pads(src_ref))
