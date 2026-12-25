@@ -9,6 +9,8 @@ Status at HEAD (2026-12-25): record of the branch state; the code is on `main` u
 
 All numbers model against model [C]. All A/Bs re-route priced nets inside the human layout (other nets' human copper kept): re-routing, not routing a board ([validity caveat](../../research/physics/field-solver-routing-and-intent.md)).
 
+Provenance (checked 2026-12-25): no stored raw run was found for the tables of §2, §3, §3b and §5 (FastHenry comparison, T1 and capacitive prices, routing A/B); treat them as recorded once, not reproduced. Scripts: `em_vs_fasthenry.py`, `em_t1_check.py`, `em_cap_price_check.py` in `tools/research/physics/`; the FastHenry columns also need FastHenry.
+
 ## 1. What each piece does
 
 | Piece | Physics | Method | Cost (one core, loaded host) |

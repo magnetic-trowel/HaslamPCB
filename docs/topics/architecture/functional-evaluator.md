@@ -7,6 +7,8 @@ Tags: [M] measured here, [I] design choice.
 
 Status: 10 modules and 27 unit tests at HEAD (2026-12-25; 8 and 19 when written) (analytic track R and L, I × R drop end to end through ngspice, coupling sign, format round trip), corpus runs in §7; no existing module, score or evaluator changed [M]. The simulator never sees a KiCad name; a missing measurement is a failure, never a silent pass.
 
+Provenance (checked 2026-12-25): no stored raw run was found for the board results of §7; `haslam.sim.cli` reruns them from the corpus boards.
+
 ## 1. Modules
 
 | Module | Role |
