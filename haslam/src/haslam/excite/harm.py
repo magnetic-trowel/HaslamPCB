@@ -92,6 +92,9 @@ def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True):
     for val, v in zip(vals, volts):
         if "V_V" not in val:
             continue
+        # no layout keeps the derated line there, and supply_hazard says so; a ring that takes a known bus past the rating itself still counts
+        if no_headroom(val) and (not bus_known or abs(val["V_V"]) >= val["V_max_V"] or abs(val["V_V"]) + v <= val["V_max_V"]):
+            continue
         h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where, bus_known=bus_known)
         if h is None:
             continue
@@ -104,6 +107,41 @@ def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True):
             and v > CR.overshoot_limits(val["V_V"], val.get("V_max_V"))[0])
         worst["evidence"]["corners"] = len(vals)
     return worst
+
+
+def no_headroom(val):
+    """Whether a point's bus alone reaches the derated line of the part's own rating, so that no overshoot at all is allowed."""
+    return bool(val.get("V_max_V")) and abs(val.get("V_V", 0.0)) >= CR.OVERSHOOT_DERATE * val["V_max_V"]
+
+
+def supply_hazard(cell, objects, vals, bus_known=True, holds_to=None):
+    """The hazard (haslam.physics.criteria.bus_hazard) of the points at which the bus leaves no overshoot, at the highest of them; None
+    when there is none."""
+    over = [v for v in vals if no_headroom(v)]
+    if not over:
+        return None
+    top = max(over, key=lambda v: abs(v["V_V"]) / v["V_max_V"])
+    h = CR.bus_hazard(cell, objects, top["V_V"], top["V_max_V"], bus_known, holds_to)
+    h["evidence"].update(corners_over=len(over), corners=len(vals))
+    return h
+
+
+def bus_limit(Zf, Le, val, L_loop=None):
+    """The highest bus voltage (V) at which a cell's peak stays within its derated rating with this layout's ring, the other values of the point
+    kept; None without a rating. L_loop: ring_edge's (default Le). The ring grows with the bus where the turn-on makes it (ring_edge)."""
+    if not val.get("V_max_V"):
+        return None
+    line, lo = CR.OVERSHOOT_DERATE * val["V_max_V"], 0.0
+    hi = line
+
+    def peak_at(V):
+        return V + peak(Zf, Le, val["I_A"], val.get("D", 0.5), ring_edge(dict(val, V_V=V), Le if L_loop is None else L_loop), val.get("I_pk_A"))[0]
+    if peak_at(1e-6) > line:
+        return 0.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if peak_at(mid) <= line else (lo, mid)
+    return lo
 
 
 def pair_u(kind, bound, Zf, Le, val, rx=None):

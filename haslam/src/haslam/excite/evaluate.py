@@ -546,6 +546,12 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         return score
     cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, score=src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
+    bus_limits = []
+    for pr in pairs:
+        if pr["o"].kind == "overshoot":         # what bus this layout allows, at the typical point and at the worst of the others
+            at = [HA.bus_limit(pr["Zf"], pr["Le"], {k[1]: v for k, v in pt.items()}, loop_L.get(pr["s"].name)) for pt in cps[pr["s"].name]]
+            if at[0] is not None:
+                bus_limits.append(dict(source=pr["s"].name, V_typ=round(at[0], 3), V_worst=round(min(at), 3), V_abs=P[pr["s"].name]["V_max"].typ))
     for name, Lp in loop_L.items():
         for pt in cps[name]:
             val = {k[1]: v for k, v in pt.items()}
@@ -587,6 +593,11 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                                     [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)], vals,
                                     where=" (copper ring at the edge and fundamental bands)",
                                     bus_known=PA.bus_known(P[s.name]))
+            if h:
+                hazards.append(h)
+            h = HA.supply_hazard(s.name, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}),
+                                 [{k[1]: v for k, v in pt.items()} for pt in cps[s.name]], PA.bus_known(P[s.name]),
+                                 next((x["V_typ"] for x in bus_limits if x["source"] == s.name), None))
             if h:
                 hazards.append(h)
         harms.append(dict(observer=o.name, source=s.name, kind=o.kind, u=us[0], u_lo=min(us), u_hi=max(us),
@@ -793,10 +804,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                      + "; ".join(ob["invalid_why"] for ob in bad[:8]) + (" ..." if len(bad) > 8 else ""))
     return dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd)),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd, harms, bus_limits)),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
-                bands={k: v for k, v in bands.items()}, rings=rings,
+                bands={k: v for k, v in bands.items()}, rings=rings, bus_limits=bus_limits,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
                 observers=[dict(name=o.name, kind=o.kind, bound=o.bound, basis=o.basis) for o in obs],

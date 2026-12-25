@@ -328,3 +328,37 @@ def test_the_faster_edge_rings_the_loop_and_a_turn_on_by_the_bus_voltage_at_most
     assert harm.ring_edge(dict(val, V_V=-12.0), 9e-9) == t
     assert harm.ring_edge(dict(val, t_i_s=0.5e-9), 9e-9) == 0.5e-9                              # a turn-off has no such bound
     assert harm.ring_edge({k: v for k, v in val.items() if k != "t_on_s"}, 9e-9) == 4e-9        # a switch inside its converter
+
+
+def test_a_bus_without_headroom_is_a_statement_about_the_parts():
+    from haslam.excite import harm
+    high, over, fine = dict(V_V=27.0, V_max_V=30.0), dict(V_V=31.0, V_max_V=30.0), dict(V_V=12.0, V_max_V=30.0)
+    assert harm.supply_hazard("c", ["Q1"], [fine]) is None and harm.supply_hazard("c", ["Q1"], [dict(V_V=40.0)]) is None      # no rating known
+    h = harm.supply_hazard("c", ["Q1"], [fine, high], holds_to=18.0)
+    assert (h["code"], h["severity"]) == ("bus_over_rating", "warn") and "whatever the layout" in h["message"] and "up to a bus of 18 V" in h["message"]
+    assert harm.supply_hazard("c", ["Q1"], [high, over])["severity"] == "block"
+    h = harm.supply_hazard("c", ["Q1"], [over], bus_known=False)
+    assert h["severity"] == "warn" and "assumed" in h["message"] and h["fix"].startswith("state the bus voltage")
+    ring = lambda val, v, known=True: harm.overshoot_hazard("c", ["Q1"], [val], [v], bus_known=known)      # noqa: E731
+    assert ring(high, 2.0) is None and ring(over, 2.0) is None and ring(high, 5.0, False) is None          # nothing the layout could mend
+    assert ring(high, 5.0)["severity"] == "block" and ring(fine, 15.0)["code"] == "overshoot_over_derating"
+
+
+def test_the_highest_bus_a_layout_allows_needs_no_bus_voltage():
+    from haslam.excite import harm
+    Le, Zf = 2e-9, 0.02j
+    val = dict(V_V=12.0, V_max_V=30.0, I_A=5.0, t_i_s=5e-9, D=0.5)
+    v = harm.bus_limit(Zf, Le, val)
+    assert v == harm.bus_limit(Zf, Le, dict(val, V_V=48.0)) and 0 < v < 25.5
+    assert v + harm.peak(Zf, Le, 5.0, 0.5, harm.ring_edge(dict(val, V_V=v), Le), None)[0] == pytest.approx(25.5, rel=1e-6)
+    assert harm.bus_limit(Zf, Le, dict(val, I_A=10.0)) < v and harm.bus_limit(Zf, Le, dict(val, V_max_V=None)) is None
+
+
+def test_the_bus_question_comes_before_the_cables_when_it_matters_more():
+    from haslam.intent import objective
+    row = _assumed()[1]["c", "V_V"]
+    cable = [dict(id="cable_cm.v", label="J1", scope=dict(connectors=["J1", "J2"]), u=[2.0, 3.0], values=[1.0], reference=None)]
+    kinds = lambda q: [x.get("kind") for x in objective._questions(dict(questions=[q]), {}, cable, [])]        # noqa: E731
+    assert "swing" not in row
+    first = [kinds(dict(row, **s))[0] for s in ({}, dict(swing=1.0), dict(swing=9.0), dict(swing=None))]
+    assert first[0] == first[1] != "assumed_bus" and first[2] == first[3] == "assumed_bus"

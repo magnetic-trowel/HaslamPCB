@@ -333,6 +333,9 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                                     bus_known=PA.bus_known(P[sname]))
         if h:
             hazards.append(h)
+        h = HA.supply_hazard(sname, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}), [v for v, _ in got], PA.bus_known(P[sname]))
+        if h:
+            hazards.append(h)
     return dict(board=path, pitch=pitch, seconds=round(time.time() - t0, 1), seed=seed, f_max=f_max,
                 model=dict(order=int(model.V.shape[1]), snapshots=model.freqs, estimated_error=est,
                            converged=bool(model.converged) and not uncertain, unconverged_snapshots=model.unconverged,

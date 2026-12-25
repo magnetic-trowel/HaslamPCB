@@ -544,11 +544,17 @@ def _questions(ev, intent, obs, rows):
         qs.append(dict(id="Q-cables", ask=f"Which of {', '.join(conns)} carry cables in use, and how long? "
                        "(environment.cables: [{connector, length_m}]); until then cable emissions are not judged.",
                        schema={"type": "array"}))
-    # buses of external switches at an assumed voltage (haslam.excite.params.assumed_bus_questions): before every load, one per rail
+    # buses of external switches at an assumed voltage (haslam.excite.params.assumed_bus_questions): before every load, one per rail, and
+    # before the cables when the bus moves the total more than the cables' whole share of it (at the typical point)
+    from haslam.excite.harm import phi
+    cable = sum(phi(o["u"][0]) for o in obs if o["id"] == "cable_cm.v" and o.get("u"))
+    ahead = []
     for q in {q["field"]: q for q in ev.get("questions", []) if q.get("kind") == "assumed_bus"}.values():
-        qs.append(dict(id=f"Q-bus-{q['cell']}", kind="assumed_bus", ask=q["ask"], field=q["field"], assumed_V=q["assumed_V"],
-                       band_V=q["band_V"], basis=q["basis"], priority=q["priority"],
-                       schema={"oneOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]}))
+        row = dict(id=f"Q-bus-{q['cell']}", kind="assumed_bus", ask=q["ask"], field=q["field"], assumed_V=q["assumed_V"],
+                   band_V=q["band_V"], basis=q["basis"], priority=q["priority"],
+                   schema={"oneOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]})
+        (ahead if q.get("swing", 0.0) is None or q.get("swing", 0.0) > cable else qs).append(row)
+    qs = ahead + qs
     # converter stages the DC plan ran at an assumed load (haslam.excite.dc.assumed_load_questions): first, each by
     # name, with the value, its basis (fraction x the weakest part's rating, the role) and the facts key to state
     for q in sorted([q for q in ev.get("questions", []) if q.get("kind") == "assumed_load"], key=lambda q: q["cell"]):

@@ -239,9 +239,11 @@ def bus_known(P):
     return "V" not in P or P["V"].source != "prior"
 
 
-def assumed_bus_questions(P, brief, bd):
+def assumed_bus_questions(P, brief, bd, harms=(), limits=()):
     """{(cell, "V_V"): fields} of each converter with external switches whose bus voltage is assumed (haslam.excite.evaluate adds them to
-    `questions`, first): how far the switches are from their rating follows from the bus alone, before any layout."""
+    `questions`, first): how far the switches are from their rating follows from the bus alone, before any layout.
+    harms, limits: the evaluation's, for what the bus voltage changes in the total (`swing`: the overshoot's price from one end of the
+    range to the other at the typical ring; None where an end allows no overshoot) and what this layout allows."""
     out = {}
     for st in brief.get("structures") or []:
         sid, src = st.get("id"), f"cell:{st.get('id')}"
@@ -256,9 +258,18 @@ def assumed_bus_questions(P, brief, bd):
         if top:
             ok = [CR.overshoot_limits(v, top.lo)[0] for v in (V.typ, V.hi)]
             ask += (f" It decides what overshoot the {top.lo:g} V rating of {' and '.join(f[0] for f in fets.values())} allows: {ok[0]:.3g} V at "
-                    f"{V.typ:.3g} V, {ok[1]:.2g} V at {V.hi:.3g} V.")
+                    f"{V.typ:.3g} V, " + (f"{ok[1]:.2g} V at {V.hi:.3g} V." if V.hi < CR.OVERSHOOT_DERATE * top.lo else
+                                          f"none from {CR.OVERSHOOT_DERATE * top.lo:.3g} V."))
+        more, at = {}, next((x for x in limits if x["source"] == src), None)
+        if at:
+            ask += f" This layout holds its limit up to {at['V_typ']:.3g} V."
+        ring = next((h.get("volts") for h in harms if h["source"] == src and h["kind"] == "overshoot"), None)
+        if top and ring is not None:
+            from .harm import phi
+            end = [phi(ring / CR.overshoot_limits(v, top.lo)[0]) for v in (V.lo, V.hi)]
+            more["swing"] = None if V.hi >= CR.OVERSHOOT_DERATE * top.lo else round(abs(end[1] - end[0]), 4)
         out[(sid, "V_V")] = dict(kind="assumed_bus", cell=sid, rail=net, assumed_V=round(V.typ, 4), band_V=[round(V.lo, 4), round(V.hi, 4)],
-                                 basis=V.basis, field=field, priority="high", ask=ask + f" State {field}.")
+                                 basis=V.basis, field=field, priority="high", ask=ask + f" State {field}.", **more)
     return out
 
 

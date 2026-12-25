@@ -12,7 +12,9 @@ to the threshold. At turn-on the same two parts run the other way round. With R 
     voltage   t_v = R Qgd / V               the gate-drain charge
 
 V is what drives the gate: turning off, the gate's own voltage, (V_th + V_plateau) / 2 for the current and V_plateau for the voltage; turning
-on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. Either
+on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. The current's part is also no
+shorter than the driver's published output edge takes for the same gate voltage: its sheet shows it no faster, though with a load that
+may be larger than the gate. That gate voltage has a least value too (WEAK), so a small current does not commutate in no time. Either
 current edge (`off`, `on`) rings the hot loop, the turn-on's at most by the bus voltage, which is all that stands across the loop then
 (haslam.excite.harm.ring_edge). All four parts together are the time in which the switch carries current and voltage at once (`overlap`).
 
@@ -45,7 +47,10 @@ from .switches import condition
 Time = namedtuple('Time','typ lo hi')
 Edges = namedtuple('Edges','off on overlap voltage known basis')
 Gate = namedtuple('Gate','mpn channel vth dv q2 qgd rg ls ls_how amps tf tr drive how')     # V, V, C, C, ohm, H (typ, lo, hi), A, s; at `amps`
-Drive = namedtuple('Drive','ohm limit volts')           # an output's resistance, its peak current or None, its supply or None
+Drive = namedtuple('Drive','ohm limit volts slew',defaults=(None,))     # an output's resistance, peak current, supply and slew in V/s (None: not known)
+# V: the least a gate moves while the current goes from 10 % to 90 %, over FULL_SWING: at a small current a MOSFET is in weak inversion, where
+# the current grows by at most e per kT/q (25 C)
+WEAK = 0.02569*np.log(9)
 SHARE = (.1,.9)                 # the part of the library's answers that an unknown part's interval spans
 FULL_SWING = .8                 # a rise or fall time covers 10 to 90 % of the swing
 LEADED_LS = (1e-9,5e-9)         # H: a package with leads or bond wires at its source (docs/topics/architecture/power-stage-synthesis.md)
@@ -163,7 +168,10 @@ def output(record,side):
             o = gate_driver.output(record,side)
         except (KeyError,ValueError):
             return None
-        return Drive(o['ohm'],o['limit'],volts)
+        time = 'rise_time_ns' if side=='source' else 'fall_time_ns'
+        t,v0 = _typical(record,time),_typical(record,'switching_supply_V') or volts
+        a,b = t and gate_driver.span(record,time) or (.1,.9)
+        return Drive(o['ohm'],o['limit'],volts,(b-a)*v0/(t*1e-9) if t and v0 else None)
     ohms,amps = CONTROLLER_OUT[side]
     ohm = next((_any(record,k) for k in ohms if k in record['params']),None)
     limit = next((_any(record,k)*x for k,x in amps if k in record['params']),None)
@@ -213,11 +221,12 @@ def driven(g,out,amps,ohm=(0.,0.),n=1,volts=None,ls=None):
     supply = volts or on.volts or library_drive()['source'].volts
     rows = []
     for x in laws(g,amps/n):
+        x = max(x,WEAK/FULL_SWING/g.dv)
         mid,plateau,q,qd = g.vth+g.dv*x/2,g.vth+g.dv*x,n*g.q2*x,n*g.qgd
 
         def edge(o,r,v_i,v_v):
             r += o.ohm+rg/n
-            return tuple(max(t,c/o.limit if o.limit else 0.) for t,c in (((r*q+ls*amps/n)/v_i,q),(r*qd/v_v,qd)))
+            return tuple(max(t,c/o.limit if o.limit else 0.,dv/o.slew if o.slew else 0.) for t,c,dv in (((r*q+ls*amps/n)/v_i,q,g.dv*x),(r*qd/v_v,qd,0.)))
         rows.append((edge(off,ohm[1],mid,plateau),edge(on,ohm[0],supply-mid,supply-plateau) if supply>plateau else None))
     return rows
 
@@ -256,7 +265,8 @@ def commutate(fet,driver,amps,ohm=None,n=1,volts=None):
     if g:
         head = f'{g.mpn}: {g.q2*1e9:.2g} nC from threshold to plateau ({g.how} at {g.amps:g} A), Qgd {g.qgd*1e9:.2g} nC'
         scale = f'at {amps:.3g} A by the limits of a short and a long channel'
-        rest = ''.join('; '+x for x in (g.rg is None and f'gate resistance not published, the library\'s median {library_rg():g} ohm taken',g.ls_how) if x)
+        rest = ''.join('; '+x for x in (out and not all(o.slew for o in out.values()) and 'the driver\'s own output edge is not published and not counted',
+                                        g.rg is None and f'gate resistance not published, the library\'s median {library_rg():g} ohm taken',g.ls_how) if x)
         ends = [ls for ls in dict.fromkeys(g.ls[1:])]
         if out:
             typ = driven(g,out,amps,r,n,volts)

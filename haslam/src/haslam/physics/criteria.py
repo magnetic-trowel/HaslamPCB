@@ -103,6 +103,25 @@ def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHO
                 evidence=ev, fix=fix)
 
 
+def bus_hazard(cell, objects, v_bus, v_abs, bus_known=True, holds_to=None):
+    """A hazard when the bus alone, before any ring, is above the derated line: the supply cannot be used with this part, whatever the
+    layout. None below it. holds_to: the highest bus voltage at which this layout keeps the peak within the line, when known."""
+    line = OVERSHOOT_DERATE * v_abs
+    if abs(v_bus) < line:
+        return None
+    over = abs(v_bus) >= v_abs
+    msg = (f"{cell}: a {abs(v_bus):.3g} V bus{'' if bus_known else ', which is assumed,'} is above "
+           + (f"the {v_abs:g} V rating of its switch: this supply cannot be used with this part" if over else
+              f"{OVERSHOOT_DERATE:g} x the {v_abs:g} V rating of its switch ({line:.3g} V): the parts leave no room for any overshoot, whatever the layout"))
+    if holds_to is not None:
+        msg += f". This layout holds its limit up to a bus of {holds_to:.3g} V"
+    return dict(code="bus_over_rating", severity="block" if over and bus_known else "warn", category="electrical", message=msg, objects=list(objects),
+                evidence=dict(V_bus=round(v_bus, 3), V_bus_source="known" if bus_known else "assumed", V_abs=v_abs, derated_V=round(line, 3),
+                              **({} if holds_to is None else dict(layout_holds_to_V=round(holds_to, 3)))),
+                fix=("" if bus_known else "state the bus voltage (the facts' nets.<bus>.V_V or cells.<id>.V_V); at this voltage ")
+                + "choose a part with a higher rating, or a lower supply")
+
+
 # ----------------------------------------------------------------------------- cable common mode
 OTT_K = 1.257e-6                # V/m per (Hz m A / m): mu0 f l I / r x 2 (ground reflection)
 E_CAP_K = 2 * 60.0              # V/m per (A / m): a resonant cable's field, ground reflection included

@@ -122,3 +122,14 @@ def test_every_reader_of_the_class_range_has_the_same_one():
     from haslam.stage import emission, ledger
     assert PA.T_I["discrete"] == emission.T_SW_PRIOR[False] == ledger.PRIORS["t_i_s"]["discrete"] == C.DISCRETE_S
     assert PA.T_I["integrated"] == emission.T_SW_PRIOR[True] == ledger.PRIORS["t_i_s"]["integrated"]
+
+
+def test_a_small_current_takes_no_less_than_the_drivers_edge_and_weak_inversion():
+    g = C.gate(_fet())
+    out = {k: v._replace(slew=1e8) for k, v in C.outputs(_driver()).items()}          # 0.1 V/ns
+    first = lambda o, amps: C.driven(g, o, amps)[0][0][0]                              # noqa: E731
+    assert first(out, 1e-6) == pytest.approx(C.WEAK / C.FULL_SWING / 1e8) == first(out, 1e-4)
+    slow = first(C.outputs(_driver()), 1e-6)
+    assert slow > 0 and first(C.outputs(_driver()), 1e-5) == pytest.approx(slow, rel=0.01)
+    assert first({k: v._replace(slew=1e12) for k, v in out.items()}, 10.0) == first(C.outputs(_driver()), 10.0)       # a fast driver changes nothing
+    assert "own output edge is not published" in C.commutate(_fet(), _driver(), 1.0).basis
