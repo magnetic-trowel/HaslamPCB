@@ -93,10 +93,10 @@ Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] u
   - Bogatin, via Telian: the ¼-wave stub length is 3/Gbps inches; with a 10× margin, keep stubs **<0.3/Gbps** ([Telian SIJ](https://www.signalintegrityjournal.com/articles/2962-fixing-the-problem-of-stubs) [P; VERIFIED]).
     - A 12" channel at 12 Gb/s with a 0.250" stub passes <2% at 6 GHz; with a 0.025" stub there is no visible effect.
     - At 30 Gb/s the limit is about 10 mil. A non-backdrilled via stub is 11 mil (4 + 3 + 4). Count the middle pad ring even on backdrilled vias. "50 mils is too long for even an 8 Gbps stub."
-  - Quarter-wave frequency: f ≈ 1.5/L[in] GHz [S; EDN NOT RETR., but arithmetically consistent].
+  - Quarter-wave frequency of a via stub: f = c/(4·L·√ε_eff) ≈ 1.19/L[in] GHz with ε_eff ≈ 6.2. The barrel's capacitance to the antipads and the in-plane Dk raise ε_eff above the laminate's: Simonovich's measured and simulated differential vias give 6.14 and 6.4 (0.27 in stubs resonate at 4.3–4.4 GHz) [S, read by the December 2026 audit]. The common 1.5/L assumes ε ≈ 4 and reads about 25 % high.
   - TI: <15 mil, otherwise backdrill [VERIFIED].
   - TI SNLA426 Gen5 quarter-wave maximum: about 54 mil (Megtron 6) or 51 mil (FR4). This is a resonance ceiling, not a target: 0.3/Gbps gives about 9 mil at 32 GT/s [I].
-  - EMA claims a 20 mil stub resonates at 8–16 GHz. That contradicts f ≈ 1.5/L, which gives about 75 GHz at 20 mil (8–16 GHz needs roughly 90–190 mil) [I], so don't use the figure.
+  - EMA claims a 20 mil stub resonates at 8–16 GHz. That contradicts f ≈ 1.19/L, which gives about 60 GHz at 20 mil (8–16 GHz needs roughly 75–150 mil) [I], so don't use the figure.
   - LPDDR4: ≤20 mil (CA) and ≤40 mil (data).
   - Scope: the 15 mil and 0.3/Gbps limits are for SerDes ≳3 Gb/s (rules_highspeed_emi.md TL-4); other nets use their vendor pack's stub limit.
 - **Alternatives to backdrill:** near-outer layers (L1 to L15 of 16), sequential lamination, or blind/buried vias. Decide the stub strategy before the stackup (Telian).

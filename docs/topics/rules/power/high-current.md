@@ -6,7 +6,7 @@ Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via curr
 ## High-current checks to emit
 1. Per-net I_max from regulator ratings and datasheets (LLM extraction); width and via counts computed (code); KiCad `track_width` constraints per net class from I_max and copper weight.
 2. Size with IPC-2221 or IPC-2152, whichever asks for the wider track (IPC-2152 on outer layers above about 1.25 A at 10 K, 1 oz; `HASLAM_TRACK_HEAT`, [anchors-2611](../../../research/physics/anchors-2611.md#check-3-result-track-heating)), plus an explicit IR-drop check; graph-based narrowest cross-section over tracks and zones.
-3. Vias where current enters or leaves pads, not scattered: ≥ceil(I/I_via), default I_via from the conservative TI SLVA959 / IPC-2152 table (~0.8 A per 12 mil via); sources disagree 2.6× (log the conflict).
+3. Vias where current enters or leaves pads, not scattered: ≥ceil(I/I_via), default I_via from the conservative TI SLVA959 / IPC-2152 table (~0.8 A per 12 mil via); sources disagree 2.6× (log the conflict). The trace feeding a via largely sets its temperature: measured vias ran cooler than their traces ([Brooks and Adam 2019](https://signalintegrityjournal.com/articles/1459-vias-are-cooler-than-we-think) [S]), so the table is conservative.
 4. Copper weight is a stackup decision: heavier copper raises fab minimum track/space and can break fine-pitch footprints; surface it early ([../dfm-fab-limits.md](../dfm-fab-limits.md)).
 5. Tens to hundreds of amps: press-fit busbars; the 100–200 µΩ transitions and the PCB layout around them are the limits.
 
