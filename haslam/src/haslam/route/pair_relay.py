@@ -47,8 +47,9 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from shapely.geometry import Point
+from shapely.geometry import LineString, MultiLineString, Point
 
+from haslam import budget as _budget
 from haslam.budget import now as clock_now
 
 from . import constraints as CN
@@ -92,6 +93,72 @@ def merged(sp, p, n, ends=()):
             it.net = net
 
 
+class LegGrid(GridRouter):
+    """GridRouter for one leg at each layer's own rule width (`full`). With `neck` ({layer: narrowest allowed width}) a leg may
+    be that narrow at its pads only: in the cells the rule width does not fit in, as far as they reach from a pad of `at`
+    without a break, each priced by the impedance step of the neck. Charges the cells its rasters cover (haslam.budget): on
+    a long pair they are most of a search."""
+
+    def __init__(self, space, **kw):
+        super().__init__(space, pad_entry="centre", **kw)
+        self.full, self.neck, self.at, self.pitch, self._necked = {}, None, [], 1.0, {}
+
+    def _raster(self, grid, net, layer, w, layer_factor, skip):
+        _budget.charge("pair_cells", grid.nx * grid.ny)
+        return super().cost_layer(grid, net, layer, w, layer_factor, skip)
+
+    def cost_layer(self, grid, net, layer, w, layer_factor=1.0, skip=()):
+        full = self.full.get(layer, w)
+        c = self._raster(grid, net, layer, full, layer_factor, skip)
+        thin = (self.neck or {}).get(layer, full)
+        if thin >= full - 1e-6:
+            return c
+        from scipy import ndimage
+        t = self._raster(grid, net, layer, thin, layer_factor, skip)
+        only = np.isfinite(t) & ~np.isfinite(c)
+        pads = np.zeros(c.shape, bool)
+        for a in self.at:
+            if layer in a.layers:
+                grid.within(a.geom_on(layer), grid.res, pads)
+        lab, _n = ndimage.label(only, structure=np.ones((3, 3), bool))
+        m = np.isin(lab, np.setdiff1d(np.unique(lab[pads & only]), [0]))
+        h = min((float(_plane_gap(self.sp, layer, np.array([a.geom.centroid.coords[0]]))[0]) for a in self.at), default=math.inf)
+        c[m] = t[m] * (1.0 + width_step(thin, full, h, self.pitch))
+        self._necked[layer] = (grid, m)
+        return c
+
+    def _in_neck(self, layer, p):
+        if self.neck is None or layer not in self._necked:
+            return False
+        if any(layer in a.layers and a.geom_on(layer).distance(Point(p)) <= 1e-6 for a in self.at):
+            return True
+        grid, m = self._necked[layer]
+        i, j = grid.ij(*p)
+        return grid.inside(i, j) and bool(m[j, i])
+
+    def _nearer(self, net, layer, pts, i, j):
+        """Whether the leg may cut straight from pts[i] to pts[j]."""
+        return True
+
+    def _pull(self, net, layer, w, pts, tol=TOL, keep=()):
+        """String pulling at the layer's rule width; at the neck width only from neck cell to neck cell."""
+        full = self.full.get(layer, w)
+        neck = [self._in_neck(layer, p) for p in pts]
+        out, i = pts[:1], 0
+        while i < len(pts) - 1:
+            j = len(pts) - 1
+            while j > i + 1:
+                if self._nearer(net, layer, pts, i, j) \
+                        and not any(g.distance(LineString([pts[i], pts[j]])) < k - 1e-6 for g, k in keep) \
+                        and (not self.sp.track_violations(net, layer, full, pts[i], pts[j], first=True, tol=tol)
+                             or all(neck[i:j + 1]) and not self.sp.track_violations(net, layer, w, pts[i], pts[j], first=True, tol=tol)):
+                    break
+                j -= 1
+            out.append(pts[j])
+            i = j
+        return out
+
+
 class PairGrid(GridRouter):
     """GridRouter for the pair's envelope: a pair-via site is a cell where two real vias fit side by side."""
 
@@ -101,6 +168,10 @@ class PairGrid(GridRouter):
         super().__init__(space, pad_entry="centre", **kw)
         self.pitch_vv = pitch_vv
         self._axes = None               # (grid, ndarray of allowed-axis bitmasks) of the last via_allowed
+
+    def cost_layer(self, grid, *a, **kw):
+        _budget.charge("pair_cells", grid.nx * grid.ny)
+        return super().cost_layer(grid, *a, **kw)
 
     def via_allowed(self, grid, net, layers_all):
         base = super().via_allowed(grid, net, layers_all)
@@ -128,16 +199,16 @@ class PairGrid(GridRouter):
         return [a for k, a in enumerate(self.AXES) if bits[j, i] >> k & 1] or list(self.AXES)
 
 
-class FollowGrid(GridRouter):
-    """GridRouter for one leg beside its partner's copper: a cell costs the loop the two legs make there (loop_width of
+class FollowGrid(LegGrid):
+    """LegGrid for one leg beside its partner's copper: a cell costs the loop the two legs make there (loop_width of
     the distance to the partner, over the board's planes), in units of the closest the rules let them run. So the leg runs
     at the pair's gap where there is room, leaves it only as far as an obstacle asks, and always has a way (its old one).
     `partner`: [(layer, coords)] of the partner's tracks, set by the caller; none: the plain shortest way."""
 
     def __init__(self, space, **kw):
-        super().__init__(space, pad_entry="centre", halo_cost=0.0, **kw)
+        super().__init__(space, halo_cost=0.0, **kw)
         self.via_cost = space.thickness        # a via's length, at the price of a coupled piece
-        self.partner, self.near = [], 1.0
+        self.partner, self.near, self._of = [], 1.0, None
 
     def _field(self, grid):
         """(ny, nx) mm from every cell to the partner's centreline on each layer it uses."""
@@ -183,26 +254,13 @@ class FollowGrid(GridRouter):
         n = [max(1, int(math.dist(a, b) / self.res)) for a, b in zip(pts[:-1], pts[1:])]
         xy = np.concatenate([np.linspace(a, b, k, endpoint=False) + (np.subtract(b, a) / (2 * k)) for a, b, k in zip(pts[:-1], pts[1:], n)])
         ds = np.concatenate([np.full(k, math.dist(a, b) / k) for a, b, k in zip(pts[:-1], pts[1:], n)])
+        if self._of is not self.partner:
+            self._of, self._line = self.partner, MultiLineString([LineString(c) for _l, c in self.partner])
         return float((distance(points(xy), self._line) * ds).sum())
 
-    def _pull(self, net, layer, w, pts, tol=TOL, keep=()):
+    def _nearer(self, net, layer, pts, i, j):
         """Corners cut only where that brings the leg no farther from its partner."""
-        if not self.partner or len(pts) < 3:
-            return super()._pull(net, layer, w, pts, tol, keep)
-        from shapely.geometry import LineString, MultiLineString
-        self._line = MultiLineString([LineString(c) for _l, c in self.partner])
-        out, i = [pts[0]], 0
-        while i < len(pts) - 1:
-            j = len(pts) - 1
-            while j > i + 1:
-                if self._loop(net, layer, [pts[i], pts[j]]) <= self._loop(net, layer, pts[i:j + 1]) + 1e-9 \
-                        and not any(g.distance(LineString([pts[i], pts[j]])) < k - 1e-6 for g, k in keep) \
-                        and not self.sp.track_violations(net, layer, w, pts[i], pts[j], first=True, tol=tol):
-                    break
-                j -= 1
-            out.append(pts[j])
-            i = j
-        return out
+        return not self.partner or self._loop(net, layer, [pts[i], pts[j]]) <= self._loop(net, layer, pts[i:j + 1]) + 1e-9
 
 
 def _unit(a, b):
@@ -311,13 +369,6 @@ def _clear_ends(sp, net, other, runs, w, step=0.25, tries=12):
             pts = pts[:-2] + q if is_end else q + pts[2:]
         runs[idx] = (layer, pts)
     return runs
-
-
-def _widths(sp, net, layer, w):
-    """Track widths to try: the pair's, then the narrowest the rules allow on the layer (a neck into a fine-pitch
-    pad; a custom track_width rule's min, not only the board minimum)."""
-    mn = _width_bounds(sp, net, layer)[0]
-    return [w] + ([mn] if mn and mn < w - 1e-6 else [])
 
 
 def _why(viol, net, layer):
@@ -504,8 +555,8 @@ class Router:
     def __init__(self, space, opts=None):
         self.o = _settings.merge("pair_relay", DEFAULTS, opts)
         self.sp, self.board = space, space.board
-        self.fan = GridRouter(self.sp, res=self.o["fan_res"], pad_entry="centre")
-        self.follow = FollowGrid(self.sp, res=self.o["fan_res"])
+        self.fan = LegGrid(self.sp, res=self.o["fan_res"], max_cells=MAX_CELLS)
+        self.follow = FollowGrid(self.sp, res=self.o["fan_res"], max_cells=MAX_CELLS)
         self.wg, self.gap_lim, self.layers, self.other = {}, {}, list(self.sp.cu), {}
         self._pc = {}
         self.skew_to = 0.0              # mm: the tuner stops here (plan sets it per pair)
@@ -557,10 +608,6 @@ class Router:
         P = [(l, w, a, b) for n, l, w, a, b in tr if n == pr.p]
         N = [(l, w, a, b) for n, l, w, a, b in tr if n == pr.n]
         return gap_violations(P, N, lambda l: self.gap_lim.get(l, (None, None)))
-
-    def _width_ok(self, net, layer, w):
-        lo, hi = _width_bounds(self.sp, net, layer)
-        return w >= lo - 1e-9 and (hi is None or w <= hi + 1e-9)
 
     def _pads_of(self, net):
         return [it for it in self.sp.pads if it.net == net and it.pos is not None]
@@ -645,13 +692,7 @@ class Router:
         why = None
         for i, j in end_tree(ends):
             src, dst = ([Anchor(x.geom, tuple(sorted(x.layers)), x.pos, kind="pad") for x in ends[e][3 + k]] for e in (i, j))
-            rt = None
-            for fw in dict.fromkeys(x for l in self.layers for x in _widths(sp, net, l, self._w(l))):
-                ls = [l for l in self.layers if self._width_ok(net, l, fw)]
-                rt = g.connect(net, src, dst, fw, ls, via=vias and len(ls) > 1, count=False) if ls else None
-                if rt is not None:
-                    break
-            if rt is None or not self._commit(res, res.items, net, rt, fw):
+            if not self._connect(g, res, res.items, net, src, dst, self.layers, vias):
                 why = f"no way for {net} from {ends[i][k].owner} to {ends[j][k].owner}"
                 break
         why = why or self._join(res, net, self._pads_of(net), vias)
@@ -690,7 +731,7 @@ class Router:
         except Exception:  # noqa: BLE001
             pitch_vv = D + sp._generic_need(pr.n, "via", sp.cu[0])
         pitch_vv = max(pitch_vv, d + (sp.settings.get("hole_to_hole") or 0.0)) + 2 * TOL
-        env = PairGrid(sp, pitch_vv=pitch_vv, res=self.o["envelope_res"])
+        env = PairGrid(sp, pitch_vv=pitch_vv, res=self.o["envelope_res"], max_cells=MAX_CELLS)
         # the pads beside an end (the second row of a USB-C receptacle) are joined after the legs, or, where the legs
         # then shut them in, before
         groups = any(len(e[3]) + len(e[4]) > 2 for e in ends)
@@ -725,28 +766,56 @@ class Router:
             src = Anchor(pad.geom, tuple(sorted(pad.layers)), pad.pos, kind="pad")
             tgt = [Anchor(it.geom, tuple(sorted(it.layers)), it.pos if it.kind == "pad" else None, kind=it.kind)
                    for it in trunk]
-            rt = None
             near = min(tgt, key=lambda a: a.geom.distance(pad.geom))
             win = self.fan.window([src, near])
-            for fw in dict.fromkeys(x for l in self.layers for x in _widths(sp, net, l, self._w(l))):
-                ls = [l for l in self.layers if self._width_ok(net, l, fw)]
-                rt = self.fan.connect(net, [src], tgt, fw, ls, via=vias and len(ls) > 1, window=win, count=False) if ls else None
-                if rt is not None and rt.segs:
-                    break
-                rt = None
-            if rt is None or not self._commit(res, res.items, net, rt, fw):
+            if not self._connect(self.fan, res, res.items, net, [src], tgt, self.layers, vias, win):
                 return f"pad {pad.owner} of {net} not joined"
         return None
 
-    def _commit(self, res, added, net, rt, w):
+    def _connect(self, grid, res, added, net, src, dst, layers, vias, window=None, start=None):
+        """One route of `grid` (LegGrid) from `src` to `dst`, committed: at the rule width, else necked at the pads. False
+        without one (what was added stays in `added`: the caller undoes it). `start`: (layer, point) the route must begin at."""
+        full = {l: self._w(l) for l in layers}
+        thin = {l: min(_width_bounds(self.sp, net, l)[0] or w, w) for l, w in full.items()}
+        grid.full, grid.pitch = full, 2.0 * self._offs(layers[0]) if layers else 1.0
+        grid.at = [a for a in [*src, *dst] if a.kind == "pad"]
+        for neck in (None, thin) if any(thin[l] < full[l] - 1e-6 for l in full) else (None,):
+            grid.neck, grid._necked = neck, {}
+            rt = grid.connect(net, src, dst, min((neck or full).values()), list(layers), via=vias and len(layers) > 1, window=window,
+                              count=False) if layers else None
+            if rt is not None and rt.segs:
+                if start is not None and math.dist(start[1], rt.segs[0][1]) > 1e-6:
+                    rt.segs = [(start[0], tuple(start[1]), rt.segs[0][1]), *rt.segs]
+                return self._commit(res, added, net, rt, full, neck)
+        return False
+
+    def _pieces(self, net, layer, a, b, full, thin):
+        """The piece a-b as [(width, a, b)]: the rule width wherever it fits, else `thin`; None where neither does."""
+        if not self._viol(net, layer, full, a, b):
+            return [(full, a, b)]
+        if thin is None or thin >= full - 1e-6 or self._viol(net, layer, thin, a, b):
+            return None
+        n = max(1, math.ceil(math.dist(a, b) / self.o["fan_res"]))
+        at = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n + 1)]
+        out = []
+        for u, v in zip(at[:-1], at[1:]):
+            w = thin if self._viol(net, layer, full, u, v) else full
+            if out and out[-1][0] == w:
+                out[-1] = (w, out[-1][1], v)
+            else:
+                out.append((w, u, v))
+        return out
+
+    def _commit(self, res, added, net, rt, full, neck=None):
         """A route's tracks and vias checked and added to the space and `added`; False at the first violation (what
-        was added stays in `added`: the caller undoes it)."""
+        was added stays in `added`: the caller undoes it). `full`, `neck`: {layer: width}, the neck only where the full
+        width does not fit."""
         sp = self.sp
-        for k, (l, a, b) in enumerate(rt.segs):
-            wk = min(w, rt.necks.get(k) or w)
-            if self._viol(net, l, wk, a, b):
+        for l, a, b in rt.segs:
+            pieces = self._pieces(net, l, a, b, full[l], (neck or {}).get(l))
+            if pieces is None:
                 return False
-            added.append(self._add_track(res, net, l, wk, a, b))
+            added += [self._add_track(res, net, l, w, u, v) for w, u, v in pieces]
         D, d = sp.via_size(net)
         for (x, y) in rt.vias:
             if sp.via_violations(net, x, y, size=D, drill=d, first=True):
@@ -793,13 +862,8 @@ class Router:
     def _leg(self, res, added, net, a, b, w, vias):
         """Pad a to pad b on their layers, at the pair's width or its neck."""
         src, tgt = (Anchor(x.geom, tuple(sorted(x.layers)), x.pos, kind="pad") for x in (a, b))
-        ls0 = [l for l in self.sp.cu if (l in a.layers or l in b.layers) and l in self.layers]
-        for fw in _widths(self.sp, net, ls0[0], w) if ls0 else []:
-            ls = [l for l in ls0 if self._width_ok(net, l, fw)]
-            rt = self.fan.connect(net, [src], [tgt], fw, ls, via=vias and len(ls) > 1, count=False) if ls else None
-            if rt is not None:
-                return self._commit(res, added, net, rt, fw)
-        return False
+        ls = [l for l in self.sp.cu if (l in a.layers or l in b.layers) and l in self.layers]
+        return self._connect(self.fan, res, added, net, [src], [tgt], ls, vias)
 
     def _try_radius(self, res, pr, e1, e2, w, g, env, layers, pitch_vv, D, d, la, lb, offs, w_env, r, vias_ok):
         """One spine with its legs and fan-ins at start radius r; "ok" when committed, else the reason."""
@@ -1000,30 +1064,17 @@ class Router:
         src = Anchor(Point(end_pt).buffer(0.02, quad_segs=4), (layer,), end_pt, kind="free")
         tgt = [Anchor(x.geom, tuple(sorted(x.layers)), x.pos, kind="pad") for x in pads]
         win = self.fan.window([src] + tgt, margin=2.0)
-        # the pad on this leg's layer first; through another layer (a twist) when the plane is blocked; at the
-        # pair's width, then at the board's minimum width (fine-pitch pads narrower than the pair's width)
-        rt = None
-        for fw in _widths(sp, net, layer, self._w(layer) if self.wg else w):
-            for vias in (False, True) if vias_ok else (False,):
-                ls = [layer] if not vias else [l for l in sp.cu if l == layer or any(l in x.layers for x in pads) or l in (sp.cu[0], sp.cu[-1])]
-                ls = [l for l in ls if (l == layer or l in self.layers) and self._width_ok(net, l, fw)]
-                if layer not in ls:
-                    continue
-                rt = self.fan.connect(net, [src], tgt, fw, ls, via=vias and len(ls) > 1, window=win, count=False)
-                if rt is not None and rt.segs:
-                    w = fw
-                    break
-                rt = None
-            if rt is not None:
-                break
-        if rt is None:
-            return False
-        s0 = rt.segs[0][1]
-        if math.dist(s0, end_pt) > 1e-6:
-            if self._viol(net, layer, w, end_pt, s0):
-                return False
-            added.append(self._add_track(res, net, layer, w, end_pt, s0))
-        return self._commit(res, added, net, rt, w)
+        # the pad on this leg's layer first; through another layer (a twist) when the plane is blocked
+        for vias in (False, True) if vias_ok else (False,):
+            ls = [layer] if not vias else [l for l in sp.cu if l == layer or any(l in x.layers for x in pads) or l in (sp.cu[0], sp.cu[-1])]
+            ls = [l for l in ls if l == layer or l in self.layers]
+            n0 = len(added)
+            if self._connect(self.fan, res, added, net, [src], tgt, ls, vias, win, start=(layer, end_pt)):
+                return True
+            drop = added[n0:]
+            del added[n0:]
+            self._undo_keep(res, drop)
+        return False
 
     # ------------------------------------------------------------------ skew
     def _tune(self, res, added, pr, fixed=None):
@@ -1075,6 +1126,38 @@ def loop_width(s, h):
     return s / np.sqrt(1.0 + (s / (2.0 * h)) ** 2)
 
 
+def width_step(w, w0, h, s):
+    """Relative step of the characteristic impedance where a track w0 wide, h above its plane, becomes w wide (microstrip in
+    air, Hammerstad-Jensen: the dielectric scales both widths nearly alike). Without a plane (h inf) the partner s away is
+    the return: two strips, each a wire of radius w / 4."""
+    from haslam.physics.kernels import z0_air_hj
+    if math.isinf(h):
+        a, b = math.log(4.0 * s / min(w, 2.0 * s)), math.log(4.0 * s / min(w0, 2.0 * s))
+    else:
+        a, b = z0_air_hj(w, h), z0_air_hj(w0, h)
+    return abs(a / b - 1.0)
+
+
+def tree_skew(edges, diff):
+    """The largest length difference between the legs from one end of the pair to another, over the tree `edges` of its ends
+    with `diff` (leg P less leg N, mm, from the first end to the second) per edge. Ends a chain only passes (an ESD part)
+    do not count by themselves."""
+    near = {}
+    for (i, j), d in zip(edges, diff):
+        near.setdefault(i, []).append((j, d))
+        near.setdefault(j, []).append((i, d))
+    tips = [i for i, n in near.items() if len(n) != 2]
+    worst = 0.0
+    for a in tips:
+        todo = [(a, None, 0.0)]
+        while todo:
+            i, back, d = todo.pop()
+            if i in tips:
+                worst = max(worst, abs(d))
+            todo += [(j, i, d + x) for j, x in near[i] if j != back]
+    return worst
+
+
 def _plane_gap(sp, layer, xy):
     """Distance (mm) from `layer` to the nearest adjacent copper layer with a zone over each point; inf without one."""
     import shapely
@@ -1093,7 +1176,9 @@ def measure(sp, router, pr, board, limit_mm=None):
     """What the pair's copper in the space is worth; None when the pair has fewer than two ends. opens: groups of pads
     not joined by the nets' copper (zones not counted), less one a net. With the ends joined also: loop_mm2, the
     pair's signal loop, the sum over its pad-to-pad length of loop_width(distance to the partner), which is
-    what it radiates and picks up by; skew_mm, the legs' length difference over `limit_mm`; vias; via_diff, the legs' via counts
+    what it radiates and picks up by; skew_mm, the legs' length difference between two ends over `limit_mm`
+    (tree_skew); off_width_mm, the copper's length off the rule width, each piece times its impedance step (width_step);
+    vias; via_diff, the legs' via counts
     apart; length_mm, the mean leg (a description)."""
     from scipy.spatial import cKDTree
     from haslam.bus import copper as C
@@ -1101,7 +1186,7 @@ def measure(sp, router, pr, board, limit_mm=None):
     if len(ends) < 2:
         return None
     pads = [p for f in board.footprints for p in f.pads]
-    graph, nv, opens = {}, {}, 0
+    graph, nv, opens, off = {}, {}, 0, 0.0
     for net in (pr.p, pr.n):
         segs, vias = [], []
         for it in (it for it in sp.existing + sp.routed if it.net == net):
@@ -1109,6 +1194,11 @@ def measure(sp, router, pr, board, limit_mm=None):
                 c = list(it.geom.coords)
                 l = next(iter(it.layers))
                 segs += [(a[0], a[1], b[0], b[1], l, it.width) for a, b in zip(c[:-1], c[1:])]
+                w0, g0 = router.wg.get(l, (it.width, 0.0))
+                if abs(it.width - w0) > 1e-6 and it.geom.length > 0:
+                    n = max(1, int(it.geom.length / C.SAMPLE))
+                    at = np.array([it.geom.interpolate((k + 0.5) / n, normalized=True).coords[0] for k in range(n)])
+                    off += sum(width_step(it.width, w0, float(h), w0 + g0) for h in _plane_gap(sp, l, at)) * it.geom.length / n
             elif it.kind == "via":
                 vias.append(SimpleNamespace(x=it.geom.x, y=it.geom.y, size=it.width))
         nv[net] = len(vias)
@@ -1119,10 +1209,11 @@ def measure(sp, router, pr, board, limit_mm=None):
             opens += 1
             got = {id(it) for it in sp.component(net, [(left[0].geom, left[0].layers)])} | {id(left[0])}
             left = [x for x in left if id(x) not in got]
-    out = dict(opens=opens)
+    out = dict(opens=opens, off_width_mm=off)
+    tree, diff = end_tree(ends), []
     length, loop = {pr.p: 0.0, pr.n: 0.0}, 0.0
-    for i, j in end_tree(ends):
-        pts = []
+    for i, j in tree:
+        pts, leg = [], []
         for k, net in ((0, pr.p), (1, pr.n)):
             at = []
             for e in (ends[i], ends[j]):
@@ -1133,7 +1224,9 @@ def measure(sp, router, pr, board, limit_mm=None):
                 return out
             m = C.lane_metrics([C.polyline_from(graph[net], path)])
             length[net] += m["length"]
+            leg.append(m["length"])
             pts.append((m, np.array([(x, y, sp.z[l]) for x, y, l, _s in m["samples"]]).reshape(-1, 3)))
+        diff.append(leg[0] - leg[1])
         for (m, a), (_m, b) in (pts, pts[::-1]):
             if not len(a) or not len(b):
                 continue
@@ -1143,21 +1236,56 @@ def measure(sp, router, pr, board, limit_mm=None):
             for l in set(lay):
                 h[lay == l] = _plane_gap(sp, l, a[lay == l])
             loop += float(loop_width(s, h).mean()) * m["length"] / 2.0
-    skew = abs(length[pr.p] - length[pr.n])
+    skew = tree_skew(tree, diff)
     out.update(loop_mm2=loop, skew_mm=skew if limit_mm is None else max(0.0, skew - limit_mm), vias=sum(nv.values()),
                via_diff=abs(nv[pr.p] - nv[pr.n]), length_mm=sum(length.values()) / 2.0)
     return out
 
 
 def better(old, new, tol):
-    """True when the new pair dominates the old: no more opens, vias or via difference, skew no worse by more than
-    `tol` mm (the search's grid step), and fewer opens or a smaller loop (by more than the grid step along its length)."""
+    """True when the new pair dominates the old: no more opens, vias or via difference, skew and length off the
+    rule width no worse by more than `tol` mm (the search's grid step), and fewer opens or a smaller loop (by more than the grid step along its length)."""
     if old is None or new is None or "vias" not in new or new["opens"] > old["opens"]:
         return False
     if "vias" not in old:
         return new["opens"] < old["opens"]
     return new["vias"] <= old["vias"] and new["via_diff"] <= old["via_diff"] and new["skew_mm"] <= old["skew_mm"] + tol \
+        and new["off_width_mm"] <= old["off_width_mm"] + tol \
         and (new["opens"] < old["opens"] or new["loop_mm2"] < old["loop_mm2"] - tol * new["length_mm"])
+
+
+# ----------------------------------------------------------------------------- the budget
+# Searches one pair's candidates take (_candidates: starts, leads, turns): the 95th percentile on SEARCHES_OF pairs of
+# stored routed boards. It hardly depends on the pair; what a search costs does: the cells of its window on every layer.
+SEARCHES = 81
+MAX_CELLS = 1_500_000           # cells of one layer of a search (the grid is coarser on a larger window)
+
+
+def _wanted(board, o):
+    from haslam.circuit.brief import build
+    return [p for p in PAIRS.detect(board, brief=build(board)) if p.tier in tuple(o["tiers"])]
+
+
+def pair_need(board, pr, o):
+    """Counted seconds re-laying one pair takes: SEARCHES searches, each its fixed cost and its rasters, the pads' window
+    (GridRouter.window's margin and cell limit) at the search's grid step on every copper layer."""
+    at = [(q.x, q.y) for f in board.footprints for q in f.pads if q.net in (pr.p, pr.n)]
+    if not at:
+        return 0.0
+    (x0, y0), (x1, y1) = np.min(at, axis=0), np.max(at, axis=0)
+    m = max(2.0, 0.35 * max(x1 - x0, y1 - y0))
+    cells = min((x1 - x0 + 2 * m) * (y1 - y0 + 2 * m) / o["fan_res"] ** 2, MAX_CELLS)
+    return SEARCHES * (_budget.RATES["crit_search"] + _budget.RATES["pair_cells"] * cells * sum(l.endswith(".Cu") for l in board.layers))
+
+
+def need(board_path, opts=None):
+    """Counted seconds the part needs on `board_path` (routed or not): every pair's pair_need and the board's loading."""
+    from haslam.board.kicad_file import load
+    o = _settings.merge("pair_relay", DEFAULTS, opts)
+    board = load(board_path)
+    mb = Path(board_path).stat().st_size / 1e6
+    return sum(pair_need(board, pr, o) for pr in _wanted(board, o)) \
+        + _budget.RATES["pcbnew_op"] + mb * (_budget.RATES["pcbnew_mb"] + _budget.RATES["board_mb"])
 
 
 # ----------------------------------------------------------------------------- the pass
@@ -1166,14 +1294,13 @@ def plan(board_path, opts=None, deadline=None, log=_log):
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
     from haslam.bus import limits as BL
-    from haslam.circuit.brief import build
     from .arcs import fix_space_arcs
     from .bridge import severities
     from .lastmile import _restore
     o = _settings.merge("pair_relay", DEFAULTS, opts)
     path = Path(board_path).resolve()
     board = load(path)
-    pairs = [p for p in PAIRS.detect(board, brief=build(board)) if p.tier in tuple(o["tiers"])]
+    pairs = _wanted(board, o)
     routed = {t.net for t in board.tracks}
     pairs = [p for p in pairs if p.p in routed or p.n in routed]
     if not pairs:
@@ -1188,13 +1315,15 @@ def plan(board_path, opts=None, deadline=None, log=_log):
     for pr in r.order(pairs):
         row = dict(p=pr.p, n=pr.n, tier=pr.tier, interface=pr.interface)
         rows.append(row)
-        if deadline is not None and clock_now() > deadline:
+        row["need_s"] = round(pair_need(board, pr, o), 1)
+        if deadline is not None and clock_now() + row["need_s"] > deadline:
             row.update(status="skipped", reason="time")
             continue
         mine = [it for it in sp.existing if it.net in (pr.p, pr.n)]
         if any(it.locked for it in mine):
             row.update(status="skipped", reason="locked copper")
             continue
+        r._rules(pr)
         lim = BL.for_bus(dict(kind="pair", iface=pr.interface), {}).skew_mm
         old = measure(sp, r, pr, board, lim)
         row["old"] = old
@@ -1223,6 +1352,8 @@ def plan(board_path, opts=None, deadline=None, log=_log):
         row["rules"] = {l: [*v, *r.gap_lim[l]] for l, v in r.wg.items()}
         stay = {id(it) for it in final}
         remove += [it.uuid for it in mine if id(it) not in stay]
+        row["narrow_mm"] = round(sum(it.geom.length for it in final if it.kind == "track"
+                                     and it.width < r.wg.get(next(iter(it.layers)), (0.0,))[0] - 1e-6), 3)
         for it in final:
             if it.owner == "existing":
                 continue
@@ -1309,7 +1440,6 @@ def _candidates(r, pr, mine, row, vias, log):
 
 def _loop_of(r, pr):
     """Distance to the partner summed over both legs' copper (mm2): whether another turn of `beside` still helps."""
-    from shapely.geometry import LineString, MultiLineString
     tr = r._all_tracks(pr)
     line = {n: MultiLineString([LineString([a, b]) for m, _l, _w, a, b in tr if m == n]) for n in (pr.p, pr.n)}
     return sum(math.dist(a, b) * line[r.other[n]].distance(Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) for n, _l, _w, a, b in tr)

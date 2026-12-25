@@ -89,10 +89,10 @@ DEFAULTS = dict(
 
 # Seconds per part from the board's size, for planning inside a budget (which parts start). tails, taut and power
 # were fitted on the 12 boards of the taut and power-copper smoke sets (planning only, gates excluded): taut 2-124 s
-# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; pairs, trim, balance and return_vias are not fitted.
+# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; trim, balance and return_vias are not fitted.
 # A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
-            return_vias=(5.0, 0.02), pairs=(5.0, 0.02))
+            return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 # planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
 # reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
@@ -108,7 +108,8 @@ PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad 
 # pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
 # and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
 # its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
-# (pairs, trim, balance, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
+# (trim, balance, or one a caller adds) needs its COEF estimate, which is not fitted;
+# `pairs` counts its own (pair_relay.need: the board's pairs and the windows they are searched in). "setup" is what
 # finish does before its first part (staging the input, the estimate, the journal): the report's total less every
 # timed stage, on the same 267 runs (median 0.0 s, 95th percentile 0.1 s, at most 0.2 s of counted work); the parts'
 # rows do not include it (a part's seconds start at that part), so need() adds it.
@@ -137,15 +138,19 @@ def estimate(board_path, drc_s=None, parts=PARTS):
     """{part: seconds} for each part, 'drc' (one KiCad DRC: `drc_s` when the caller measured one)
     and 'gate' (the output's DRC and one more, a noise run or a revert round), and 'total'."""
     n = size_of(board_path)["pads"]
-    est = {p: COEF[p][0] + COEF[p][1] * n for p in parts}
+    est = {p: COEF[p][0] + COEF[p][1] * n if p in COEF else part_need(p, n, board_path) for p in parts}
     est["drc"] = float(drc_s) if drc_s else DRC_COEF[0] + DRC_COEF[1] * n
     est["gate"] = 2 * est["drc"]
     est["total"] = sum(est[p] for p in parts) + est["gate"] + 5.0
     return {k: round(v, 1) for k, v in est.items()}
 
 
-def part_need(part, pads):
-    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate."""
+def part_need(part, pads, board_path=None):
+    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate; `pairs`
+    counts the pairs of `board_path`."""
+    if part == "pairs":
+        from . import pair_relay
+        return pair_relay.need(board_path)
     if part in NEED:
         coef, _feature, exp_, q = NEED[part]
         return coef * max(1.0, float(pads)) ** exp_ * q
@@ -158,7 +163,7 @@ def need(board_path, parts=PARTS):
     the margin it keeps below its budget (safety_margin, one DRC), so a caller gives it a budget of its own instead of
     the time another stage left."""
     pads = size_of(board_path)["pads"]
-    work = part_need("setup", pads) + sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    work = part_need("setup", pads) + sum(part_need(p, pads, board_path) for p in parts) + part_need("gate", pads)
     return math.ceil((work + safety_margin(board_path)) * 10) / 10       # up: a budget of need() starts every part
 
 
@@ -168,7 +173,7 @@ def can_start(board_path, parts, time_s, drc_s=None):
     if not parts:
         return False
     pads = size_of(board_path)["pads"]
-    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads, board_path) for p in parts) + part_need("gate", pads)
 
 
 def _pass(part, src, dst, o, wd, timeout, log):
@@ -354,8 +359,15 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         # skipped at "493 s left, 493 s estimated")
         pads = size_of(staged)["pads"]
         gate_need = part_need("gate", pads)
-        for part in o["parts"]:
-            need = part_need(part, pads) + gate_need
+        for i, part in enumerate(o["parts"]):
+            kept_back = gate_need
+            if part == "pairs":
+                # a pair that does not fit is left out inside the part (pair_relay.plan), so the part starts whenever the
+                # parts after it keep their needs, and never uses them
+                kept_back += sum(part_need(p, pads, staged) for p in o["parts"][i + 1:])
+                need = kept_back
+            else:
+                need = part_need(part, pads) + gate_need
             if left() < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
@@ -365,7 +377,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
+                          timeout=max(1, int(left() - kept_back)) if deadline else 3600, log=log)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()

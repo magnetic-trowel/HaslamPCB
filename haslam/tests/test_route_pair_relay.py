@@ -114,7 +114,7 @@ def test_loop_width_is_the_spacing_when_near_and_twice_the_height_when_far():
 
 
 def test_better_is_dominance():
-    old = dict(opens=0, loop_mm2=60.0, skew_mm=1.0, vias=2, via_diff=0, length_mm=30.0)
+    old = dict(opens=0, loop_mm2=60.0, skew_mm=1.0, vias=2, via_diff=0, length_mm=30.0, off_width_mm=0.0)
     ok = lambda **k: PR.better(old, dict(old, **k), 0.05)      # noqa: E731
     assert ok(loop_mm2=20.0)
     assert not ok()                                             # equal: the old copper stays
@@ -122,5 +122,61 @@ def test_better_is_dominance():
     assert not ok(loop_mm2=20.0, vias=4)
     assert not ok(loop_mm2=20.0, skew_mm=1.5)
     assert not ok(loop_mm2=20.0, opens=1)
-    assert PR.better(dict(opens=1), dict(old), 0.05)            # closes an open
-    assert not PR.better(old, dict(opens=0), 0.05)              # not measured
+    assert PR.better(dict(opens=1, off_width_mm=0.0), dict(old), 0.05)            # closes an open
+    assert not PR.better(old, dict(opens=0, off_width_mm=0.0), 0.05)              # not measured
+
+
+def _pitch_board(tmp_path, monkeypatch, width, gap, left, right, y=(102.0, 106.0)):
+    """The two tracks of _board between J8 (its pads `left`: (net, dy, height)) and J9, in a net class with a pair width."""
+    import json
+    from haslam.board import pcbnew_io
+
+    def conn(ref, x, pads):
+        return (ref, "CONN", "Connector:Test", x, 104.0, 0.0,
+                [(str(i + 1), net, 0.0, dy, 0.9, h, "smd", 0.0, "", "passive") for i, (net, dy, h) in enumerate(pads)], (1.0, 1.0))
+    p = F.write_board(tmp_path, extra=[conn("J8", 105.0, left), conn("J9", 135.0, right)])
+    monkeypatch.setitem(F.NETCLASS, "dp_width", width)
+    monkeypatch.setitem(F.NETCLASS, "dp_gap", gap)
+    q = p.with_suffix(".kicad_pro")
+    j = json.loads(q.read_text())
+    for c in j["net_settings"]["classes"]:
+        c["diff_pair_width"], c["diff_pair_gap"] = width, gap
+    q.write_text(json.dumps(j))
+    b = load(p)
+    pos = {(f.ref, z.net): (z.x, z.y) for f in b.footprints for z in f.pads}
+    t = []
+    for net, yy in zip((P, N), y):
+        pts = [pos["J8", net], (107.0, yy), (133.0, yy), pos["J9", net]]
+        t += [(net, "F.Cu", 0.2, a, c, W.new_uuid(), False) for a, c in zip(pts[:-1], pts[1:])]
+    W.append_items(p, p, tracks=t)
+    monkeypatch.setattr(pcbnew_io, "export_dsn", lambda path, dst, **k: F.synth_info(load(path)))
+    return p
+
+
+def test_a_fine_pitch_end_necks_the_pair_at_the_pad_only(tmp_path, monkeypatch):
+    """A 0.4 mm pair into 0.5 mm-pitch pads: narrow where the rule width does not fit beside the neighbour pads, the rule
+    width on the rest (it was 0.15 mm all the way)."""
+    p = _pitch_board(tmp_path, monkeypatch, 0.4, 0.2, [("GND", 0.0, 0.3), (P, 0.5, 0.3), (N, 1.0, 0.3), ("VIN", 1.5, 0.3)],
+                     [(P, 0.0, 0.4), (N, 0.65, 0.4)])
+    remove, tracks, vias, rows = PR.plan(p, log=lambda *a: None)
+    (row,) = rows
+    assert row["status"] == "kept", row
+    thin = [t for t in tracks if t[2] < 0.4 - 1e-6]
+    total = sum(math.dist(t[3], t[4]) for t in tracks)
+    assert thin and sum(math.dist(t[3], t[4]) for t in thin) < 0.15 * total
+    ends = [(q.x, q.y) for f in load(p).footprints for q in f.pads if q.net in (P, N)]
+    assert all(min(math.dist(e, x) for e in ends for x in t[3:5]) < 3.0 for t in thin)
+    assert row["new"]["off_width_mm"] < row["old"]["off_width_mm"]
+
+
+def test_a_pair_is_not_kept_for_running_farther_off_its_width():
+    o = dict(opens=0, vias=0, via_diff=0, skew_mm=0.0, loop_mm2=10.0, length_mm=20.0, off_width_mm=1.0)
+    assert PR.better(o, dict(o, loop_mm2=5.0), 0.05)
+    assert not PR.better(o, dict(o, loop_mm2=5.0, off_width_mm=2.0), 0.05)
+
+
+def test_the_skew_of_a_star_does_not_cancel_and_a_chains_does():
+    chain, star = [(0, 1), (1, 2)], [(0, 1), (0, 2), (0, 3)]
+    assert PR.tree_skew(chain, [1.0, -1.0]) == pytest.approx(0.0)      # through an ESD part: end to end
+    assert PR.tree_skew([(0, 1)], [0.7]) == pytest.approx(0.7)
+    assert PR.tree_skew(star, [1.0, -1.0, 0.0]) == pytest.approx(1.0)       # each branch by itself (the sum is 0)
