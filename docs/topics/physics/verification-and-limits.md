@@ -6,7 +6,7 @@ Keys: independent method, refinement study, validated domain, model scope, cut l
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed (model against model, uncalibrated) by the `rt_*` scripts in [`tools/research/physics/`](../../../tools/research/physics/).
 
 **Results:**
-- Three checks per computed number: an independent method, a refinement study, a reference validated where the optimizer selects. Optimizers drift to the edges of validated domains, so that is where the checks bind. Put them in the regression suite ([research-gaps](research-gaps.md) gap 20).
+- Three checks per computed number: an independent method, a refinement study, a reference validated where the optimizer selects. Optimizers drift to the edges of validated domains.
 - The closed forms haslam uses hold within about 20% for tracks ≤ 0.5 mm over a plane ≤ 0.2 mm away. They fail for slots under traces at h ≥ 0.5 mm (up to 16× high), the overshoot budget above about 2 A (up to 2.3× too loose) and cable field above the first resonance (≤ 5.5 dB low) (§6) [C].
 - "Exact" and "certified" mean "inside a discretized or idealized model" (floors, removal prices and rank-1 passports all carry a grid or algebra scope, §1). Every guarantee carries its scope ("raster 0.1 mm", "square grid", "ideal plane, HF"); model error is reported apart from solver error.
 
@@ -67,47 +67,47 @@ Any one, pre-registered, falsifies the thesis:
 - On ≥ 10 measured boards (ripple, overshoot, pre-scan, IR), physics-critic scores rank outcomes no better than a rule-violation count (ΔSpearman < 0.1).
 - Physics-optimized layouts beat rule-following ones by no more than measurement and fab scatter (≈ 2–3 dB, 10% ripple, 2 K) at equal cost.
 - Joint P&R fails to beat an equal-CPU portfolio on ≥ 20 real boards.
-- Physics critics cannot tell autorouted from human boards above their false-alarm rate.
+- Critics cannot tell autorouted from human boards above their false-alarm rate.
 
 ## 5. Independence of the evidence
 
-- The lenses ran in sequence and cite each other: "found four ways" is four routes to textbook results, not independence.
+- The lenses ran in sequence and cite each other: "found four ways" is not independence.
 - A [C] tag certifies a computation, not the physics; an identity or a script input is not evidence. "Topology beats tweaks" and "off-board unknowns are the most valuable" are single-case or prior-driven [I]. The 160-rule audit is one auditor's judgement ([derivation-audit](derivation-audit.md)).
 - One idea, several ids: cut pricing CT1, CT2, SY6–SY9, VP D4, CD2, CD6; regime selector LS5, LS12, VP17, SY25, CT26, CD17; antiphase pairing SY16 = CT10; loop-honest ledger CT22, SY22/23, CD9, CD11; topological events CT28 = CD27; damping TH1/2/4/6, VP15, VP18, LS15; world node CT9, CT15, CT16, IN6, SY27, CD33, TH11.
-- Make guarantee a result field (exact / bound / estimate / calibrated) rather than another tier ladder beside F0–F4 + S, T0–T3, C0–C3 and critic levels ([solver-ladder](solver-ladder.md#name-mapping)).
+- Make guarantee a result field (exact / bound / estimate / calibrated), not another tier ladder ([solver-ladder](solver-ladder.md#name-mapping)).
 
 ## 6. Closed forms by regime: where they stop being valid
 
-Checked 2026-12-25 (scripts not in the repository) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. Model against model, nothing measured. The package's field solver was not the reference (angle bias, [hot-loop-evaluation](hot-loop-evaluation.md#3-the-window-solve)).
+Checked 2026-12-25 with [closed_form_checks](../../../tools/research/physics/closed_form_checks/README.md) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. None measured. The package's field solver was not the reference.
 
 | Closed form (user) | Second method | Error by regime | Use |
 |---|---|---|---|
 | Strip L′, Hammerstad–Jensen (`place_terms`, `fastloop`) | BEM | 0.03% at zero thickness. Real copper: +16% (w 0.1, h 0.1 mm), +9% (0.25, 0.1–0.2), +5% (0.5), +3% (1), +1% (3) | valid; high for narrow tracks (C′ −0.3…−7%) |
-| Hot-loop L (`fastloop`) | nested-filament PEEC, HF | w ≤ 0.5 mm: +1…+19% for h ≤ 0.2, to +30% at h 1.5 or no plane. w 1 mm: −2…+16% for h ≤ 0.2, +4…+51% above; worst where the strip is as wide as the loop's gap. No angle bias | ranks at one stackup; high for wide strips in tight loops without a near plane |
+| Hot-loop L (`fastloop`) | nested-filament PEEC, HF | w ≤ 0.5 mm: +1…+19% for h ≤ 0.2, to +30% at h 1.5 or no plane. w 1 mm: −2…+16% for h ≤ 0.2, +4…+51% above; worst where the strip is as wide as the loop's gap. | ranks at one stackup; high for wide strips in tight loops without a near plane |
 | Strip fed by one via | sheet PEEC | ±2% for w ≤ 0.5; w 1: −16% (l 1 mm) to −5% (4 mm); w 2: −27…−15% (h 0.1) | low where current must spread from a via |
 | Via self + image | tube average | ≤ +4% at 1.5 mm; +29…+109% at 0.1 mm length, ≤ 0.02 nH | valid |
 | Plane-pair spreading ln(D/r) | acosh(D/2r) | +10% at D 0.5 mm (r 0.15), +1% at 1 mm, 0 beyond 2 | valid with r the barrel |
 | Slot or void L (`return_path`; the page formula is similar) | sheet PEEC, extrapolated in pitch | 0.4 mm slots, l ≥ 20h, h 0.1–0.2: ±17%; wide voids (1.2–2 mm): −10…−32%; h 0.5: +16…+207%; h 1.5: +65% (16 × 2 mm) to 16× (2 × 0.4 mm) | h ≤ 0.2 mm only |
 | Coupling K_L, K_C from thin strips | BEM | copper thickness adds about 40% to NEXT at h 0.1, 20% at 0.2, 6% at 1.5 | D ≥ 3h |
 | Overshoot from L, C_oss, t_sw | ODE; then half-bridge with body diode and load | same circuit: 1% for t_sw/T ≤ 0.5, budget 3–12% tight at 0.7–0.93. With load current the true limit is 0.7–1.4× the budget to 2 A, 0.43–1.1× at 5–10 A | ±40% to 2 A; up to 2.3× too loose above |
-| Edge term L·I/t_i (`harm.peak`) | LC ring, Q 8, ramped edge | 3.6 / 1.8 / 1.1 / 0.78 / 0.55× at t_i/T 0.05 / 0.1 / 0.16 / 0.25 / ≥ 0.5 | order only; high for fast edges, low for slow |
+| Edge term L·I/t_i (`harm.peak`) | LC ring, Q 8, erf edge | 3.6 / 1.8 / 0.84 / 0.66 / 0.78 / 0.97× at t_i/T 0.05 / 0.1 / 0.25 / 0.5 / 1 / 4; stored cells: 0.35–2.8, median 0.84 | ≤ 1.5× low on real cells; omits the turn-on ring ([limits](hot-loop-evaluation.md#3-the-window-solve)) |
 | dV/V = L/(Z₀t_r) | matched line | 1% to 0.4; 2.0 where 1.26 is exact. This is the voltage across L; the reflection is half | < 0.4 |
 | Target impedance \|Z\| ≤ Z_t | 400 random rail networks, 100 MHz | one step: droop 0.44 Z_t·I median, 0.82 max (flat rail 1.14). Worst repeating pattern: 1.3 median, 2.55 max | steps; not resonant patterns |
 | Track rise, IPC-2221 external | 2-D FV, h 10 per side, no plane | 1.3–1.8× at w ≤ 0.5 mm, 1.0× at 1, 0.65–0.75× at ≥ 2.5; internal chart 5–11× to 1 mm, about 3× from 2.5 mm (6–19× with a plane) | see [thermal-physics](thermal-physics.md#ipc-22212152-as-a-thermal-model-vs-a-thermal-network) |
 | Fin K₀(r/λ) | FV with separate layers | 2 × 1 oz unstitched: −26 / −19 / −10 / −3% at 3 / 5 / 10 / 19 mm; own rise −35%, −66% with 20% top copper | ≥ 10 mm, or layers stitched |
 | Cable CM field (Ott, capped); Z_cm = 150 Ω | thin wire with standing wave, 1 m | field per A of peak current +6 dB at 30–50 MHz, 0 at 150, −3.5…−5.5 dB above 200; \|Z\| 1628 / 241 / 64 / 1885 Ω at 30 / 100 / 130 / 230 MHz | upper bound only below resonance; current 2.3× low at it |
 | Feed 0.015 dB/mm | BEM, 50 Ω, 2.44 GHz, 1.6× roughness | 0.0152 (h 0.1), 0.0116 (0.2), 0.0098 (0.36), 0.0080 (1.5); the dielectric form π·f·√ε_eff·tanδ/c alone +12…+17% | right for h 0.1; 1.3–1.9× high on thicker |
-| Slab skin factor (`em.skin`) | 2-D filaments over a plane | to +20% at 10 MHz (h ≤ 0.2); +15…+66% from 30 MHz; −24% for a 3 mm track at h 1.5, 2 MHz | ≤ 10 MHz |
+| Slab skin factor F alone (`em.skin.slab`; width gate) | 2-D filaments over a plane | to +25% at 10 MHz (h ≤ 0.2); +15…+73% from 30 MHz; −24% for a 3 mm track at h 1.5, 2 MHz | ≤ 10 MHz |
+| F/F₂ on two filaments per 0.25 mm column (field evaluators) | same, w 0.15–1, h 0.1–0.2 | −9…−21% at 10 MHz, −19…−37% at 30, −21…−47% at 100: no crowding to the track's edges | ≤ 10 MHz; low |
 | Plane as a perfect mirror | 35 µm sheet | mm-scale fields: 97% at 0.5 MHz, 63% at 100 kHz, 8% at 10 kHz | ≥ 0.5 MHz |
 
-The decap loop was checked by parts (strips, vias, spreading), not end to end.
+The decap loop was checked by parts.
 
 ## Open questions
 
-- Board-vs-cable and CM estimates are lumped, quasi-static, plate capacitances: they bound the same-edge benefit, do not fix it; a full-wave board-plus-cable run should settle it.
+- Board-vs-cable and CM estimates are lumped and quasi-static: they bound the same-edge benefit; a full-wave board-plus-cable run should settle it.
 - The graded reference is unconverged at w/h ≥ 30 (+4–7% from 31 to 61 filaments).
 - Plate Q assumes wide plates; narrow traces and vias add loss.
-
 
 ## Sources
 
