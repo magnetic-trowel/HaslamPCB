@@ -7,6 +7,8 @@ from haslam.board import kicad_file
 from haslam.excite import dc as DC
 from haslam.excite import evaluate as EV
 from haslam.excite import heat as H
+from haslam.excite import models as M
+from haslam.excite import sources as S
 from test_evaluator_ground_truth import HDR, _board, _fp, _pad, _seg
 
 L_LIB, FB_LIB, R_LIB = "Inductor_SMD:L_4.0x4.0mm_H1.8mm", "Inductor_SMD:L_0805_2012Metric", "Resistor_SMD:R_1206_3216Metric"
@@ -140,7 +142,7 @@ def test_a_loads_heat_is_booked_at_the_voltage_the_series_part_leaves_it(tmp_pat
     assert w == pytest.approx({"U9": 0.002 * 3.0}) and w["U9"] + 0.002 ** 2 * 1000 == pytest.approx(5.0 * 0.002)
 
 
-def _two(tmp_path, parts, nets, segs, intent, jacks=(("J1", 5, "VIN"), ("J2", 35, "OUT"))):
+def _two(tmp_path, parts, nets, segs, intent, jacks=(("J1", 5, "VIN"), ("J2", 35, "OUT")), edits=()):
     """Jacks and two-pin parts [(ref, value, lib, x, y, net a, net b)] with their tracks [(from, to, net)]."""
     names = ["GND"] + nets
     pad = lambda n, x, y, net: _pad(n, x, y, names.index(net) + 1, net, pt="passive")      # noqa: E731
@@ -149,7 +151,7 @@ def _two(tmp_path, parts, nets, segs, intent, jacks=(("J1", 5, "VIN"), ("J2", 35
     xs = [x for _, x, _ in jacks]
     p = _board(tmp_path, names, fps, [_seg((min(xs), 14), (max(xs), 14), 2.0, 1)] + [_seg(a, c, 1.0, names.index(n) + 1) for a, c, n in segs])
     r = EV.evaluate(str(p), b=kicad_file.load(p, rules=False), pitch=0.5, fills={}, n_corners=2, drc=False, cells=False, scope="losses",
-                    log=lambda m: None, intent=intent)
+                    log=lambda m: None, intent=intent, edits=list(edits))
     seen = [(o["scope"]["part"], o["values"][0]) for o in r["observations"] if o["id"] == "loss.part"]
     assert len(seen) == len(dict(seen))                         # each part's loss is observed once
     return r["part_power_W"], dict(seen), r
@@ -248,3 +250,44 @@ def test_part_and_load_take_what_the_source_delivers_at_every_corner_of_an_assum
     loss = 0.8 ** 2 * 0.1 * H.lumped_ratios(pl, val)["F1"]                      # the circuit is solved with 0.1 ohm
     assert loss == pytest.approx(0.8 ** 2 * ohm) and w + loss == pytest.approx(5.0 * 0.8)
     assert DC._passes(pl, "OUT", cv) == pytest.approx(5.0 / 2 / ohm)
+
+
+@pytest.mark.parametrize("ref, value, lib, stated, edit, ohm, lo_hi", [
+    ("F1", "2A", FUSE_LIB, None, "value:F1:0.5", 0.5, (0.5, 0.5)), ("F1", "2A", FUSE_LIB, None, "series:F1:0.4", 0.5, (0.41, 1.4)),
+    ("FB1", "600R@100MHz", FB_LIB, None, "value:FB1:0.5", 0.5, (0.5, 0.5)), ("FB1", "600R@100MHz", FB_LIB, None, "series:FB1:0.4", 0.45, (0.45, 0.45)),
+    ("R1", "0.1", R_LIB, {"R_on_ohm": 0.2}, "value:R1:0.5", 0.5, (0.5, 0.5)), ("R1", "0.1", R_LIB, {"R_on_ohm": 0.2}, "series:R1:0.3", 0.5, (0.5, 0.5)),
+    ("R1", "0.1", R_LIB, None, "value:R1:0.5", 0.5, None), ("R1", "0.1", R_LIB, None, "series:R1:0.4", 0.5, None),
+    ("L1", "10uH", L_LIB, {"DCR_ohm": 0.2}, "value:L1:0.5", 0.5, (0.5, 0.5)), ("L1", "10uH", L_LIB, {"DCR_ohm": 0.2}, "series:L1:0.3", 0.5, (0.5, 0.5))])
+def test_an_edited_part_loses_by_its_new_resistance(tmp_path, ref, value, lib, stated, edit, ohm, lo_hi):
+    """value: takes the place of the part's resistance and its range, series: adds to both."""
+    intent = {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v(ref, **{"from": "VIN"})}, "parts": {"J2": {"I_A": 0.8}, **({ref: stated} if stated else {})}}
+    got, _, r = _two(tmp_path, [(ref, value, lib, 20, 10, "VIN", "OUT")], ["VIN", "OUT"], STRAIGHT, intent, edits=[edit])
+    # (a winding's resistance rises with its temperature)
+    assert got[ref] == pytest.approx(0.64 * ohm, rel=0.01) if ref != "L1" else 1.0 <= got[ref] / (0.64 * ohm) < 2.0
+    row = [(p["lo"], p["hi"]) for p in r["ledger"] if p["subject"] == f"heat:{ref}" and p["name"] == "R_on_ohm"]
+    assert row == ([pytest.approx(lo_hi)] if lo_hi else [])
+
+
+@pytest.mark.parametrize("edit, ohm", [("value:F1:0.5", 0.5), ("series:F1:0.4", 0.5)])
+def test_the_loads_voltage_and_limit_follow_an_edit(tmp_path, edit, ohm):
+    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    bd, _, _ = DC._nominal_plan(b, intent, None)
+    before = next(e for e in bd.circuit.elems if e.name == "F1")
+    par = before.par
+    EV.apply_edit(bd, b, edit)
+    assert par["R"] == (0.1, 0.01, 1.0) and before.par is not par            # a what-if's copy leaves the original alone
+    from haslam.circuit import brief as B
+    brief = B.build(b, facts=intent)
+    srcs = S.add_all(bd, brief, intent=intent)
+    pl = DC.plan(b, brief, bd, EV.ledger_for(bd, brief, srcs, intent)[0], srcs, intent)
+    val = {(p.subject, p.name): p.typ for p in H.params(bd, pl, {}, intent)}
+    cv = {**{(p.subject, p.name): p.typ for p in pl.params}, **{k: v for k, v in val.items() if k[1] == "R_on_ohm"}}
+    assert DC.left_volts(pl, cv) == pytest.approx({"OUT": 5.0 - 0.8 * ohm}) and DC._passes(pl, "OUT", cv) == pytest.approx(5.0 / 2 / ohm)
+
+
+def test_a_stated_zero_is_the_circuits_least_resistance_and_said(tmp_path):
+    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    intent["parts"]["F1"] = {"R_on_ohm": 0}
+    bd, _, _ = DC._nominal_plan(b, intent, None)
+    assert next(e.z(1.0).real for e in bd.circuit.elems if e.name == "F1") == M.R_MIN
+    assert any("F1: 0 ohm stated" in a for a in bd.assumptions)

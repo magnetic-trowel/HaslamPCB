@@ -81,6 +81,7 @@ AXIAL = (20e-9, 0.3)
 REG_R = 0.05
 REG_L = 0.2e-6
 PKG_L = 1.0e-9                  # IC pin: bond wire plus lead
+R_MIN = 1e-4                    # ohm, the least a resistive part has: the solve needs one
 FUSE_R = 0.1                    # ohm, a fuse's or resettable PTC's cold resistance (class prior)
 FUSE_R_RANGE = (0.01, 1.0)      # ohm, from a cartridge's tens of mOhm to a small polyfuse's 0.1-1 Ohm
 FERRITE_R = 0.05                # ohm, a ferrite bead's DC resistance (class prior)
@@ -295,8 +296,10 @@ def build(board, brief=None, intent=None):
     intent = facts_of(intent)
     for ref in intent.get("parts") or {}:
         iv = intent_value(intent, "parts", ref, "R_on_ohm") or intent_value(intent, "parts", ref, "DCR_ohm")
-        if iv and iv[0] > 0:
-            bd.stated_R[ref] = iv
+        if iv:
+            bd.stated_R[ref] = tuple(max(x, R_MIN) for x in iv)
+            if iv[0] < R_MIN:
+                bd.assumptions.append(f"{ref}: {iv[0]:g} ohm stated, {R_MIN * 1e3:g} mOhm taken (the circuit's least resistance)")
     cell_parts = {}
     for s in brief.get("structures") or []:
         if s.get("kind") == "commutation_cell":
@@ -498,6 +501,12 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
     esl = ESL_THT if pkg.through_hole else ESL.get(pkg.size or "", ESL_DEFAULT)
     said = bd.stated_R.get(ref)
 
+    def series_R(cls=None, what=""):
+        """The element's par: its resistance (typ, lo, hi) where that is stated or a class value, and how it is known. The heat band samples
+        it (haslam.excite.heat.params); an edit of the element changes it with the element (haslam.excite.evaluate.apply_edit)."""
+        return dict(R=said, R_source="intent", R_basis="the intent file") if said else \
+            dict(R=cls, R_source="prior", R_basis=f"DC resistance of {what}, no record of it: state parts.{ref}.R_on_ohm") if cls else {}
+
     def tok(p):
         return f"{ref}.{p.number}"
     if kind == "capacitor" and len(tw) == 2:
@@ -531,12 +540,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             R = 1e3
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 1 kOhm assumed")
         a, b = tw
-        c.z(ref, a.net, b.net, _rl(max(R, 1e-4), 0.5e-9), tok(a), tok(b), "R")
+        c.z(ref, a.net, b.net, _rl(max(R, R_MIN), 0.5e-9), tok(a), tok(b), "R", par=series_R())
     elif kind == "fuse" and len(tw) == 2:
         # a fuse or resettable PTC conducts: its cold resistance (class prior: tens of mOhm for a cartridge, 0.1-1 Ohm
         # for a small polyfuse); left out, it opened every rail fed through it
         a, b = tw
-        c.z(ref, a.net, b.net, _rl(said[0] if said else FUSE_R, 2e-9), tok(a), tok(b), "R")
+        c.z(ref, a.net, b.net, _rl(said[0] if said else FUSE_R, 2e-9), tok(a), tok(b), "R",
+            par=series_R((FUSE_R, *FUSE_R_RANGE), "a fuse (a cartridge's tens of mOhm to a small polyfuse's 1 ohm)"))
         if not said:
             bd.assumptions.append(f"{ref}: fuse at {FUSE_R * 1e3:g} mOhm cold resistance (class prior)")
     elif kind == "inductor" and len(tw) == 2:
@@ -558,7 +568,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
                                   f"{d['basis']}")
         # an inductor is open at the edges of a switching cell: winding capacitance carries it. Its winding: the 50 mOhm
         # stand-in it replaced had no source and read 6x a 1.8 uH 7 mm part's datasheet DCR (and 1/3 of a 10 uH 4 mm one)
-        c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L")
+        c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L", par=series_R())
     elif kind == "ferrite" and len(tw) == 2:
         a, b = tw
         R100 = 600.0
@@ -566,7 +576,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         if m:
             R100 = float(m.group(1))
         Lb = R100 / (2 * 3.14159 * 50e6)
-        c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
+        c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB",
+            par=series_R((FERRITE_R,) * 3, "a ferrite bead (one class value, its spread not known)"))
     elif kind == "diode" and len(tw) == 2:
         a, b = tw
         if in_cell:

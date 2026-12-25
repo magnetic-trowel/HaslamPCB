@@ -38,14 +38,10 @@ from haslam.physics import converter as CV
 
 from . import quantity as QT
 from .beliefs import Param, corners, intent_value, n_points
-from .models import FERRITE_R, FUSE_R, FUSE_R_RANGE
 
 T_MAX = {"ic": 125.0, "module": 85.0, "diode": 125.0, "transistor": 125.0, "inductor": 125.0,
          "capacitor": 105.0, "resistor": 125.0, "ferrite": 125.0, "led": 85.0, "connector": 85.0}
 V_F = (0.3, 0.4, 0.5)           # V, a small Schottky's forward drop (lo, typ, hi)
-# {part kind: (typ, lo, hi, what)}: the class resistance the circuit gives a series part (haslam.excite.models), ohm
-SERIES_R = {"fuse": (FUSE_R, *FUSE_R_RANGE, "a fuse (a cartridge's tens of mOhm to a small polyfuse's 1 ohm)"),
-            "ferrite": (FERRITE_R, FERRITE_R, FERRITE_R, "a ferrite bead (one class value, its spread not known)")}
 R_ON = (0.03, 0.1, 0.3)         # ohm, an integrated switch's on-resistance without a datasheet value
 # parts that pass the power they draw on to another rail or a battery: what they draw is not their heat
 # (a charger's or regulator's own loss is its conversion loss, haslam.excite.dc's feeds)
@@ -241,14 +237,10 @@ def params(bd, dcp, P, intent=None):
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
                        Param(f"heat:{f['ref']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                              "load switch on-resistance (switch class range); no datasheet value"))
-        kind = bd.part_kind.get(f["ref"], ("",))[0]
-        iv = (getattr(bd, "stated_R", None) or {}).get(f["ref"])
-        if f.get("conducts") and (kind in SERIES_R or iv) and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
+        own = next((e.par for e in bd.circuit.elems if e.name == f["ref"] and e.par.get("R")), None) if f.get("conducts") else None
+        if own and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
             # its loss is this resistance times the rail's current squared (lumped_ratios)
-            typ, lo, hi, why = SERIES_R.get(kind) or (None,) * 4
-            out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *iv, "ohm", "intent", "the intent file") if iv else
-                       Param(f"heat:{f['ref']}", "R_on_ohm", typ, lo, hi, "ohm", "prior", f"DC resistance of {why}, no record of it: state "
-                             f"parts.{f['ref']}.R_on_ohm"))
+            out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *own["R"], "ohm", own["R_source"], own["R_basis"]))
         if f["kind"] != "cell":
             continue
         c = f["cell"]
