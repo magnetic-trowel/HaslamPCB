@@ -29,7 +29,7 @@ numbers, and whether it worked. The production placer and router live in the
 | `pcbworld/` | PCBWorld's evaluation chain applied to our runs (report-only) | [pcbworld/README.md](pcbworld/README.md), [PCBWorld D3](../../docs/research/routing/pcbworld-d3-2611.md) |
 | `placement/` | plans, scripts and results of placement experiments (`chan-room`, `crowded-ab4`, `exact-repack`) | [crowded headers](../../docs/research/placement/crowded-headers-2611.md) |
 | `data/` | `drc_consistency.py`: consistency scan of a corpus's stored DRC reports | [data](../../docs/research/data/README.md) |
-| `diagnostics/` | `open_links_extract.py`, `open_links.py`: open connections against placement features and pin order | [open connections](../../docs/research/placement/open-connections-2612.md) |
+| `diagnostics/` | `open_links_extract.py`, `open_links.py`, `open_links_density.py`: open connections against placement features and pin order; `via_room*.py`: via room by small legal moves | [open connections](../../docs/research/placement/open-connections-2612.md) |
 | `solver-bench/`, `layout-data/` | survey micro-benchmarks and board measurements (below) | below |
 
 ## Archived prototypes
