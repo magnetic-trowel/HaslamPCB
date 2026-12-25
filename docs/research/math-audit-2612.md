@@ -160,7 +160,7 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 
 1. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
 2. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
-3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells.
+3. `excite/dc.py`: the flow of a multi-cell rail was not split between its cells. **Fixed 2026-12-25:** cells between the same input and output rail are parallel phases; each carries the share its own operating current has in their sum (`dc.cell_split`; identical phases equal, none above its range), in the copper, the heat band and the stage's assumed load. Cells on different inputs are alternative sources: the flow stays in the first.
 4. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
 5. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
 6. haslamsynth: `check_dc_bias` skips capacitors under 1 µF; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor.

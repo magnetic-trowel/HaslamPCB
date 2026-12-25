@@ -76,26 +76,109 @@ def test_a_switching_regulator_on_a_rail_of_unknown_voltage_is_not_priced_as_a_1
     assert DC._ratio(pl, "VO", cv) == pytest.approx(want)
 
 
-def test_a_rail_fed_by_two_cells_is_capped_at_both_cells_range():
-    """A two-phase buck, 2 A top each, 3 A stated: the first cell's range alone capped the rail at 2 A."""
-    sw = lambda net: [("1", "VIN", "power_in", "VIN"), ("2", net, "power_out", "SW"), ("3", "GND", "power_in", "GND")]
-    pads = {"J1": CONN, "U1": sw("SWA"), "U3": sw("SWB"),
+def two_phase(I1, I2, load, vin2="VIN", facts=None, series=None, source=None, ctrl2="U3"):
+    """Two bucks (U1 and L1, U3 and L2) making 1V0, the second from vin2, into one stated load; I1, I2 their ledger I_A.
+    series: (kind, subtype) of a part X1 between VIN and vin2, source: vin2's source part in the brief; ctrl2 "U1": both
+    phases of one controller."""
+    sw = lambda vin, net: [("1", vin, "power_in", "VIN"), ("2", net, "power_out", "SW"), ("3", "GND", "power_in", "GND")]
+    pads = {"J1": CONN, "J2": [("1", "VBAT", "passive", ""), ("2", "GND", "passive", "")], "U1": sw("VIN", "SWA"), "U3": sw(vin2, "SWB"),
             "L1": [("1", "SWA", "passive", ""), ("2", "1V0", "passive", "")],
             "L2": [("1", "SWB", "passive", ""), ("2", "1V0", "passive", "")],
             "U2": [("1", "1V0", "power_in", "VDD"), ("2", "GND", "power_in", "GND")]}
-    kind = {"J1": ("connector", "power"), "U1": ("ic", "regulator_switching"), "U3": ("ic", "regulator_switching"),
-            "L1": ("inductor", None), "L2": ("inductor", None), "U2": ("ic", "fpga")}
-    nets = {"VIN": dict(role="rail", volts=12.0, source={"part": "uJ1"}), "1V0": dict(role="rail", volts=1.0),
-            "GND": GND, "SWA": {}, "SWB": {}}
+    kind = {"J1": ("connector", "power"), "J2": ("connector", "power"), "U1": ("ic", "regulator_switching"),
+            "U3": ("ic", "regulator_switching"), "L1": ("inductor", None), "L2": ("inductor", None), "U2": ("ic", "fpga")}
+    nets = {"VIN": dict(role="rail", volts=12.0, source={"part": "uJ1"}), "VBAT": dict(role="rail", volts=12.0, source={"part": "uJ2"}),
+            "1V0": dict(role="rail", volts=1.0), "GND": GND, "SWA": {}, "SWB": {}}
+    if series:
+        pads["X1"], kind["X1"] = [("1", "VIN", "passive", ""), ("2", vin2, "passive", "")], series
+        nets.setdefault(vin2, dict(role="rail", volts=12.0, **({"source": {"part": source}} if source else {})))
+    if ctrl2 == "U1":
+        pads["U1"] = pads["U1"] + [("4", "SWB", "power_out", "SW2")]
+        del pads["U3"], kind["U3"]
     cells = [dict(id="c1", **{"class": "buck"}, controller="uU1", inductor="uL1", vin="VIN", vout="1V0", sw="SWA"),
-             dict(id="c2", **{"class": "buck"}, controller="uU3", inductor="uL2", vin="VIN", vout="1V0", sw="SWB")]
-    pl, P = build(pads, kind, nets, cells, cellI={"c1": (1.5, 0.3, 2.0), "c2": (1.5, 0.3, 2.0)},
-                  facts={"nets": {"VIN": {"V_V": 12.0}}, "parts": {"U2": {"I_A": 3.0}}},
-                  elems=[NS(name=f"{r}:L", kind="L", pa=f"{r}.1", pb=f"{r}.2") for r in ("L1", "L2")])
-    assert pl.feeds["1V0"]["I_hi"] == 4.0 and any("fed by 2 cells" in n for n in pl.notes)
-    cv = corner(pl, P, D={"cell:c1": 1 / 12, "cell:c2": 1 / 12})
+             dict(id="c2", **{"class": "buck"}, controller=f"u{ctrl2}", inductor="uL2", vin=vin2, vout="1V0", sw="SWB")]
+    pl, P = build(pads, kind, nets, cells, cellI={"c1": I1, "c2": I2},
+                  facts={"nets": {"VIN": {"V_V": 12.0}}, "parts": {"U2": {"I_A": load}}, **(facts or {})},
+                  elems=[NS(name=f"{r}:L", kind="L", pa=f"{r}.1", pb=f"{r}.2") for r in ("L1", "L2")] +
+                        ([NS(name="X1:R", kind="R", pa="X1.1", pb="X1.2")] if series else []))
+    return pl, P, corner(pl, P, D={"cell:c1": 1 / 12, "cell:c2": 1 / 12})
+
+
+def test_a_rail_fed_by_two_cells_is_capped_at_both_cells_range():
+    """A two-phase buck, 2 A top each, 3 A stated: the first cell's range alone capped the rail at 2 A."""
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0)
+    assert DC._cell_cap(pl, "1V0", cv) == 4.0 and any("fed by 2 parallel cells" in n for n in pl.notes)
     assert DC.load_currents(pl, cv)[0] == pytest.approx(3.0)
     assert injections(pl, cv)["J1.1"] == pytest.approx(3.0 / (12 * 0.9))
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 6.0)
+    assert DC.load_currents(pl, cv)[0] == pytest.approx(4.0)
+
+
+@pytest.mark.parametrize("I1,I2,load,want", [
+    ((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0, (1.5, 1.5)),        # identical phases: equal currents
+    ((2.0, 0.5, 4.0), (1.0, 0.2, 2.0), 3.0, (2.0, 1.0)),        # each by its own operating current
+    ((2.0, 0.5, 2.0), (1.0, 0.2, 4.0), 4.5, (2.0, 2.5))])       # the first at its top: the rest through the second
+def test_parallel_cells_share_their_rails_current(I1, I2, load, want):
+    """All of a two-phase buck's current went through its first phase (3.0 / 0 A for 1.5 / 1.5)."""
+    pl, P, cv = two_phase(I1, I2, load)
+    inj = injections(pl, cv)
+    assert (inj["U1.2"], inj["U3.2"]) == pytest.approx(want)
+    assert inj["J1.1"] == pytest.approx(load / (12 * 0.9))      # the input delivers both
+
+
+def test_cells_on_different_inputs_are_alternatives_not_phases():
+    """One rail made from USB or from the battery: one converter runs at a time, and a split between them would be the
+    current of no state of the board."""
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 1.5, vin2="VBAT")
+    inj = injections(pl, cv)
+    assert inj["U1.2"] == pytest.approx(1.5) and "U3.2" not in inj
+    assert any("one source supplies at a time" in n for n in pl.notes)
+
+
+@pytest.mark.parametrize("series,source", [(("ferrite", None), None), (("fuse", None), "uX1"), (("resistor", "shunt"), None),
+                                           (("resistor", None), "uX1"), (("ic", "load_switch"), "uX1")])
+def test_phases_behind_their_own_series_part_from_one_input_are_parallel(series, source):
+    """The second phase's input is behind its own bead, fuse, shunt or load switch from the first one's: the two were called
+    alternative sources and the 3 A load was cut to the first phase's 2 A."""
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0, vin2="VIN_B", series=series, source=source)
+    inj = injections(pl, cv)
+    assert DC.load_currents(pl, cv)[0] == pytest.approx(3.0) and not any("one source supplies" in n for n in pl.notes)
+    assert (inj["U1.2"], inj["U3.2"]) == pytest.approx((1.5, 1.5))
+
+
+def test_a_resistor_between_two_inputs_does_not_make_them_one():
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 1.5, vin2="VBAT", series=("resistor", None))
+    assert any("one source supplies at a time" in n for n in pl.notes)
+
+
+def test_phases_of_one_controller_keep_their_own_efficiencies():
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0, ctrl2="U1",
+                          facts={"cells": {"c1": {"eta": 0.8}, "c2": {"eta": 0.5}}})
+    assert injections(pl, cv)["J1.1"] == pytest.approx(1.5 / (12 * 0.8) + 1.5 / (12 * 0.5))
+
+
+def test_parallel_cells_with_their_own_stated_efficiencies_each_draw_their_own_input():
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0, facts={"cells": {"c1": {"eta": 0.8}, "c2": {"eta": 0.5}}})
+    want = 1.5 / (12 * 0.8), 1.5 / (12 * 0.5)
+    inj = injections(pl, cv)
+    assert (-inj["U1.1"], -inj["U3.1"]) == pytest.approx(want) and inj["J1.1"] == pytest.approx(sum(want))
+    from haslam.excite import heat as HT
+    assert HT.rail_demand(pl, "VIN", lambda ld: 3.0) == pytest.approx(sum(want))
+
+
+def test_each_parallel_cell_is_heated_at_its_own_share():
+    """Each phase's inductor current for the heat band is its share of the rail's demand, not all of it at both."""
+    from haslam.excite import heat as HT
+    pl, P, cv = two_phase((1.5, 0.3, 2.0), (1.5, 0.3, 2.0), 3.0)
+    split = DC.cell_split(pl, "1V0", 3.0, cv)
+    out = {f["cell"]["src"]: (f["cell"], a) for f, a in split}
+    srcs = [NS(name=n, kind="cell") for n in out]
+    cps = {n: [{(n, "I_A"): 1.0, (n, "D"): 1 / 12}] for n in out}
+    cvs, _ = HT.cell_points(pl, srcs, cps, [{}], out, [{}], P=P)
+    assert [cvs[0][n]["I_A"] for n in out] == pytest.approx([1.5, 1.5])
+    bd = NS(part_kind={"U2": ("ic", "fpga")}, circuit=NS(elems=[]))
+    heat = HT.part_heat(bd, pl, {**cv, **cvs[0]}, {}, {})
+    assert heat["U1"] == pytest.approx(heat["U3"]) and heat["U1"] > 0
 
 
 def test_a_parts_stated_current_is_not_shared_with_a_rail_it_only_senses():
