@@ -210,7 +210,24 @@ def static_hazards(board_path, brief=None, board=None):
     if rules is not None:
         out += _fab_floor_hazards(rules)
         out += _voltage_hazards(rules, brief, board)
+    out += _pair_impedance_hazards(board_path, brief, board)
     return out
+
+
+def _pair_impedance_hazards(board_path, brief, board):
+    """High-speed pairs whose rules miss, or do not say, the width and gap their impedance needs on this stackup, and
+    pairs that cannot have it (haslam.physics.pair_geometry)."""
+    if not (brief or {}).get("diff_pairs"):
+        return []
+    from haslam.physics import pair_geometry as PG
+    try:
+        if board is None:
+            from haslam.board.kicad_file import load
+            board = load(str(board_path))
+        return PG.hazards(PG.for_board(board, brief))
+    except Exception as e:     # noqa: BLE001 - static hazards must never stop a report
+        return [H.make("check_not_run", "warn", "data", f"The impedance of the board's pairs was not checked: {e!r:.200}",
+                       objects=["pair_geometry"])]
 
 
 def _dru_hazards(dru, board_path):

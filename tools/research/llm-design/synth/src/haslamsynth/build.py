@@ -255,7 +255,11 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
         findings.append(Finding("layout.fab_profile", "info",
                                 f"fab profile {prof['name']}: {len(br)} board-setup limits and "
                                 f"{len(prof.get('dru', {}))} custom rules written ({prof.get('source', '')})"))
-    netclasses = NetClasses(d, checker).build()
+    from . import impedance
+    hand = Path(design_path).resolve().parent / "board.json" if not isinstance(design_path, Design) else None
+    pairs = impedance.Pairs(d, json.loads(hand.read_text()) if hand and hand.exists() else None)
+    netclasses = NetClasses(d, checker, pairs).build()
+    pairs.findings(netclasses, lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs))))
     dru_info = {}
     dru_body = dru_text(d, netclasses, dru_info)
     if fplibs:
