@@ -1169,11 +1169,37 @@ def _set_pose(fp, pos, orientation, flipped):
     fp.SetPosition(pos)
 
 
+def _moved_labels(out, inp_fps, out_fps):
+    """[(input footprint uuid, field name)] of the Reference and Value fields a placement method may move (score v18):
+    visible, on silkscreen in both files, on a part that is not anchored, and still inside the box of the board's
+    edge in OUT (a label carried off the board is not a label any more: it stays a foreign change)."""
+    edge = out.GetBoardEdgesBoundingBox()
+    silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    res = []
+    for u, fp in inp_fps.items():
+        o = out_fps.get(u)
+        if o is None or _anchored(fp):
+            continue
+        for name, a, b in (("Reference", fp.Reference(), o.Reference()), ("Value", fp.Value(), o.Value())):
+            if (a.IsVisible() and b.IsVisible() and a.GetLayer() in silk and b.GetLayer() in silk
+                    and edge.Contains(b.GetBoundingBox())):
+                res.append((u, name))
+    return res
+
+
+def _put_label(dst_fp, src_fp, name):
+    """Give a footprint's Reference or Value field the place and angle it has in another copy of the footprint."""
+    a, b = getattr(dst_fp, name)(), getattr(src_fp, name)()
+    a.SetTextAngle(b.GetTextAngle())
+    a.SetPosition(b.GetPosition())
+
+
 def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
     """DEST = INPUT with each footprint that is not anchored (_anchored) moved to its pose in
     OUTPUT (position, orientation, side). Report OUTPUT's other changes, moved anchored parts
     (as locked_moved), and footprints
-    missing from or added to OUTPUT. Place inputs carry no copper, so neither does DEST.
+    missing from or added to OUTPUT. The visible Reference and Value labels of those parts take their place and
+    angle from OUTPUT too (_moved_labels), so silkscreen checks judge them where the method put them. Place inputs carry no copper, so neither does DEST.
 
     With zones (joint tasks, score v10): the zones and net copper graphics OUTPUT adds and pads' own
     zone connection are the routing half's to judge and transplant (transplant-routing --zones), so they are left out
@@ -1210,6 +1236,9 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
                 locked_moved.append(fp.GetReference())
             continue
         _set_pose(fp, o.GetPosition(), o.GetOrientation(), o.IsFlipped())
+    labels = _moved_labels(out, in_fps, out_fps)
+    for u, name in labels:
+        _put_label(in_fps[u], out_fps[u], name)
     _save(board, dst)
 
     # Normalize the allowed change away: put every output footprint back at its input pose.
@@ -1225,6 +1254,8 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
             _set_pose(f, o.GetPosition(), o.GetOrientation(), o.IsFlipped())
             _set_pose(f, *pose)
             _set_pose(o, *pose)
+    for u, name in labels:
+        _put_label(out_fps[u], fresh_fps[u], name)
     skip = []
     if zones:
         for p, q in _pad_zone_connections(out, fresh).values():
