@@ -34,14 +34,24 @@ Three: (1) median-point / centerline routing (one virtual wire between P/N merge
 ## Diff-pair pipeline for haslam
 
 [I]
-Status at HEAD (2026-12-03): none of steps 1–5 is built. Built: pair detection and report-only hazards `pair_uncoupled`, `pair_skew` (`haslam.route.pairs`, measured by `haslam.bus.scorecard`); the diff-pair gap minimum as the pair's track-track clearance in the DSN ([bridge](freerouting-constraint-bridge.md#constraint-coverage)); taut leaves diff-pair nets fixed (`haslam.route.taut`). Freerouting routes a pair as two nets. The width and gap for step 2: `haslam.physics.pair_geometry` ([stackup](../rules/stackup.md#pair-width-and-gap-from-the-stackup)).
-1. Median-point detection (pair pins, compute P/N merge points).
-2. Coupled centerline routing in the planner (KRT-style pose-space A*).
-3. Realization with KiCad's gateway DP placer from planner-chosen waypoints (LLM supplies corridor and side-of-obstacle relations, never coordinates).
-4. PNS skew tuning.
-5. Return/stitching vias at layer changes.
+Status at HEAD (2026-12-25): pairs are re-laid as one object **after** routing, by the finish part `pairs` (`haslam.route.pair_relay`), which a caller names (`finish --parts pairs,...`, bridge option `finish_parts`); off by default until a routed A/B. Freerouting itself still routes a pair as two nets, with the diff-pair gap minimum as their track-track clearance in the DSN ([bridge](freerouting-constraint-bridge.md#constraint-coverage)). `taut` tightens a coupled section as one centreline (`haslam.route.taut`, `pairs="coupled"`). The width and gap a pair needs for its impedance: `haslam.physics.pair_geometry` ([stackup](../rules/stackup.md#pair-width-and-gap-from-the-stackup)). Hazards `pair_uncoupled` and `pair_skew` report what is left (`haslam.route.pairs`, measured by `haslam.bus.scorecard`).
+
+How `pairs` works:
+- Per detected pair (tiers `rule`, `interface`) with no locked copper: take both nets' copper out, lay the pair again in the room the board has left, keep it only where it dominates the old copper: opens, vias, difference of the legs' via counts, skew over the interface's limit (end to end over the pair's tree of ends) and length off the rule width no worse, and a smaller signal loop. Length off the width counts each piece times the relative step of its characteristic impedance.
+- Width: each layer's rule width. Where it does not fit beside a pad, the leg necks down to the narrowest the rules allow, only in the cells that reach that pad without a break.
+- Budget: the part needs the work of the board's own pairs (`pair_relay.need`: searches, and raster cells of each pair's window on every layer), starts only a pair that fits in what is left, and leaves the finish parts after it their needs.
+- Signal loop: the sum over the pair's length of `s / sqrt(1 + (s / 2h)^2)`, s the legs' spacing, h the height over the nearest plane (two wires over a plane; saturates at 2h, where each leg returns in the plane under it). It replaces "share of length coupled", which counts a leg 0.1 mm too far the same as one on the other side of the board.
+- Two ways to lay it: one leg searched along the other with each step priced by that loop width, in turn until the loop stops shrinking; or one search for the envelope 2w + g, then two mitred legs with side-by-side vias (and a side swap there when the pads need it). The first needs no room for the whole pair.
+- Skew: triangles on the shorter leg, down to the interface's limit or the skew the pair had.
+- Each pair is one journal entry, so finish's KiCad gate takes back both legs together if they add an error or an open. The pass can cost time but no completion.
+- Not done: another net's track lying between the legs is not moved, so such a pair stays apart there. Width and gap come from the board's rules and net class, not from an impedance target.
+
+Not taken:
+- Route and lock pairs before bulk routing (Situs/DeepPCB practice): measured, opens x1.34 [1.16, 1.57], because locked pairs take the room of ground escapes ([dead ends 2611b § 5](../../research/dead-ends-2611b.md#5-differential-pairs-routed-first-pair-stage-before-the-bridge)).
+
+Open ideas:
 - BGAs with many pairs: median points + min-cost flow (Li 2012) for simultaneous DP escape; DP protection zones as constraints.
-- Route and lock pairs before bulk routing (Situs/DeepPCB practice).
+- KiCad's gateway DP placer from planner-chosen waypoints for the realization.
 - Relation API: `pair(netP, netN, gap, max_uncoupled)`, `return_vias(pair|class)`, layer preference, via limits → [LLM routing evidence](llm-routing-evidence.md).
 
 ## Open questions

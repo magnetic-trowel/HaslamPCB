@@ -33,6 +33,8 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (g) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
+`pairs` (haslam.route.pair_relay: each differential pair re-laid as one object, one journal entry a pair) can be added
+to `parts`, first, so the parts after it work on the pairs' new copper; off by default until a routed A/B.
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
 after `power`.
@@ -64,7 +66,7 @@ from pathlib import Path
 from . import journal as J
 
 PARTS = ("tails", "taut", "power", "planes", "return_vias")
-OPTIONAL = ("trim", "balance")     # parts a caller names in `parts`; off by default
+OPTIONAL = ("pairs", "trim", "balance")   # parts a caller names in `parts`; off by default
 COPPER_PARTS = ("power", "planes", "return_vias")  # the copper parts a placement flow runs on its kept board (joint)
 DEFAULTS = dict(
     parts=PARTS,
@@ -75,6 +77,7 @@ DEFAULTS = dict(
                             # gated board, behind a second gate (its input DRC is the first gate's last)
     margin=None,            # mm: new copper this close to another net's removed copper depends on its removal
                             # (None: the project's largest net-class clearance, journal.clearance_margin)
+    pairs_opts=None,        # pair_relay.DEFAULTS overrides (the `pairs` part)
     tails_opts=None,        # pad_reroute.run keyword overrides (rails, target, operating)
     taut_opts=None,         # taut.DEFAULTS overrides
     power_opts=None,        # power_copper.DEFAULTS overrides
@@ -105,7 +108,8 @@ PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad 
 # pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
 # and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
 # its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
-# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted. "setup" is what
+# (trim, balance, or one a caller adds) needs its COEF estimate, which is not fitted;
+# `pairs` counts its own (pair_relay.need: the board's pairs and the windows they are searched in). "setup" is what
 # finish does before its first part (staging the input, the estimate, the journal): the report's total less every
 # timed stage, on the same 267 runs (median 0.0 s, 95th percentile 0.1 s, at most 0.2 s of counted work); the parts'
 # rows do not include it (a part's seconds start at that part), so need() adds it.
@@ -137,15 +141,19 @@ def estimate(board_path, drc_s=None, parts=PARTS):
     """{part: seconds} for each part, 'drc' (one KiCad DRC: `drc_s` when the caller measured one)
     and 'gate' (the output's DRC and one more, a noise run or a revert round), and 'total'."""
     n = size_of(board_path)["pads"]
-    est = {p: COEF[p][0] + COEF[p][1] * n for p in parts}
+    est = {p: COEF[p][0] + COEF[p][1] * n if p in COEF else part_need(p, n, board_path) for p in parts}
     est["drc"] = float(drc_s) if drc_s else DRC_COEF[0] + DRC_COEF[1] * n
     est["gate"] = 2 * est["drc"]
     est["total"] = sum(est[p] for p in parts) + est["gate"] + 5.0
     return {k: round(v, 1) for k, v in est.items()}
 
 
-def part_need(part, pads):
-    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate."""
+def part_need(part, pads, board_path=None):
+    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate; `pairs`
+    counts the pairs of `board_path`."""
+    if part == "pairs":
+        from . import pair_relay
+        return pair_relay.need(board_path)
     if part in NEED:
         coef, _feature, exp_, q = NEED[part]
         return coef * max(1.0, float(pads)) ** exp_ * q
@@ -158,7 +166,7 @@ def need(board_path, parts=PARTS):
     the margin it keeps below its budget (safety_margin, one DRC), so a caller gives it a budget of its own instead of
     the time another stage left."""
     pads = size_of(board_path)["pads"]
-    work = part_need("setup", pads) + sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    work = part_need("setup", pads) + sum(part_need(p, pads, board_path) for p in parts) + part_need("gate", pads)
     return math.ceil((work + safety_margin(board_path)) * 10) / 10       # up: a budget of need() starts every part
 
 
@@ -168,11 +176,14 @@ def can_start(board_path, parts, time_s, drc_s=None):
     if not parts:
         return False
     pads = size_of(board_path)["pads"]
-    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads, board_path) for p in parts) + part_need("gate", pads)
 
 
 def _pass(part, src, dst, o, wd, timeout, log, project=None):
     """Run one part with its gate off. Returns its report (with "_entries")."""
+    if part == "pairs":
+        from . import pair_relay
+        return pair_relay.run(src, dst, opts=o.get("pairs_opts"), workdir=wd, timeout=timeout, log=log)
     if part == "tails":
         from . import pad_reroute
         kw = dict(o.get("tails_opts") or {})
@@ -351,8 +362,15 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         # skipped at "493 s left, 493 s estimated")
         pads = size_of(staged)["pads"]
         gate_need = part_need("gate", pads)
-        for part in o["parts"]:
-            need = part_need(part, pads) + gate_need
+        for i, part in enumerate(o["parts"]):
+            kept_back = gate_need
+            if part == "pairs":
+                # a pair that does not fit is left out inside the part (pair_relay.plan), so the part starts whenever the
+                # parts after it keep their needs, and never uses them
+                kept_back += sum(part_need(p, pads, staged) for p in o["parts"][i + 1:])
+                need = kept_back
+            else:
+                need = part_need(part, pads) + gate_need
             if left() < need:
                 rep["parts"]["skipped"][part] = f"time: {left():.0f} s left, {need:.0f} s estimated"
                 cacheable = False
@@ -362,7 +380,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log, project=project)
+                          timeout=max(1, int(left() - kept_back)) if deadline else 3600, log=log, project=project)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()
@@ -541,7 +559,7 @@ def main(argv=None):
     ap.add_argument("output")
     ap.add_argument("--project", help="the task board whose .kicad_pro/.kicad_dru are the rules (default: INPUT's)")
     ap.add_argument("--time", type=float, help="seconds at most (parts that do not fit are skipped)")
-    ap.add_argument("--parts", default=",".join(PARTS), help="comma list of tails, taut, power, trim (in order)")
+    ap.add_argument("--parts", default=",".join(PARTS), help=f"comma list, run in this order (known: {', '.join(PARTS + OPTIONAL)})")
     ap.add_argument("--input-drc", help="a KiCad DRC JSON report of INPUT with the task's rules (reused by the gate)")
     ap.add_argument("--drc-s", type=float, help="seconds one KiCad DRC of this board takes (for the estimates)")
     ap.add_argument("--drc-budget", type=int, default=DEFAULTS["drc_budget"])

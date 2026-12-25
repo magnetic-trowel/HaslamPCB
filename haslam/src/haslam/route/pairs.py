@@ -257,7 +257,7 @@ def hazard_entries(rows, min_len=3.0):
             objects=[name(r) for r in uncoupled],
             evidence=dict(pairs=len(rows), uncoupled=len(uncoupled), coupled_3w_worst=[r["coupled_3w"] for r in uncoupled[:8]],
                           source="haslam.bus.scorecard coupled_3w"),
-            fix="Route these pairs coupled (haslam.route.cli --pairs), or say they are not pairs."))
+            fix="Re-lay them as coupled pairs (python -m haslam.route.finish IN OUT --parts pairs), or say they are not pairs."))
     if skewed:
         out.append(H.make(
             "pair_skew", "info", "electrical",

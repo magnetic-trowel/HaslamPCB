@@ -113,6 +113,8 @@ RATES = {
                                 # on 430 and 821 pins, 4.6e-7 on 1,184 dense pins, 2026-11-14). 0.054 s per
                                 # search and nothing per cell before: a final last mile took 2.5x its charge on
                                 # 430 pins and 6.5x on 821 (0.13 and 0.34 s per search)
+    "pair_cells": 5.8e-7,       # one cell of one layer of a pair-leg search's rasters (route.pair_relay: obstacles, planes, distance to the
+                                # partner); CPU s, least squares with searches and expansions over 8 pairs on 3 boards
     "lastmile_part_nodes": 2.5e-4,  # one copper item of a net in one last-mile connectivity pass (lastmile.parts:
                                 # its STRtree and touching pairs; profiled 2.3e-4 s on a 2-layer board with pours,
                                 # 3.2e-4 on a 6-layer one, 1.3-1.6e-4 on synthetic tracks only, 2026-11-18).
