@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.physics.return_path on synthetic 4-layer boards: the three defects, edge-rate scaling, the fix distance."""
+import json
 from types import SimpleNamespace as NS
 
 import pytest
@@ -42,6 +43,7 @@ def test_slot_under_a_fast_net_is_a_warning_and_under_a_slow_net_nothing():
     b, f = board([tr("SIG", "F.Cu", (5, 15), (35, 15)), tr("SLOW", "F.Cu", (5, 20), (35, 20))], fills=fills)
     r = R.analyze(b, BRIEF, f)
     nets = {x["net"]: x for x in r["findings"]}
+    json.dumps(r)                        # goes into the run's report
     assert set(nets) == {"SIG"} and nets["SIG"]["kind"] == "void" and nets["SIG"]["severity"] == "warn"
     hz = R.hazards(r)
     assert [h["code"] for h in hz] == ["return_path_void"] and hz[0]["severity"] == "warn"
@@ -106,3 +108,54 @@ def test_rankscore_refplane_part(monkeypatch, tmp_path):
     out = tmp_path / "s.json"
     assert rankscore.main(["slot", "--score-out", str(out), "--parts", "refplane"]) == 0
     assert json.loads(out.read_text())["score"] == [0.31]
+
+
+def test_slots_agree_with_the_field_solver():
+    """Added loop inductance (nH) of a 0.2 mm trace over cut planes, haslam.em at the inductive limit (2026-12-25)."""
+    def nh(h, across, along, d=None):
+        d = d or (across / 2, across / 2)
+        return 1e9 * R._parallel(R.lprime(0.2, h) * along * 1e-3 + R.slot_l(*d, 4.3), R.aperture_l(sum(d), along, h))
+    for h, across, along, solver in ((0.1, 3, 0.6, 0.651), (0.1, 12, 0.6, 1.934), (0.1, 12, 2.0, 3.310),
+                                     (0.2, 3, 0.6, 0.523), (0.2, 12, 0.6, 1.773), (0.2, 0.9, 0.9, 0.138),
+                                     (1.5, 3, 0.6, 0.099), (1.5, 6, 0.6, 0.341)):
+        assert 0.6 < nh(h, across, along) / solver < 1.7, (h, across, along)
+    # a second plane t behind the slot (12 x 0.6 mm, trace 0.2 mm above), planes joined far away
+    for t, solver in ((1.0, 1.364), (0.2, 0.570)):
+        assert R.backed_slot_l(R.slot_l(6, 6, 4.3), 6, 6, t) * 1e9 == pytest.approx(solver, rel=0.1)
+
+
+def test_the_inner_face_of_a_slot_open_at_the_board_edge():
+    """Squares of the plane-pair face, from sheet solves of the slit: closed end d from the crossing, edge s."""
+    for t, d, s, squares in ((1.0, 3, 6, 1.93), (1.0, 6, 6, 2.55), (1.0, 3, 15, 1.88), (0.4, 6, 15, 3.04)):
+        l_slot = 1.0                     # H: so large that the inner face carries everything
+        got = R.backed_slot_l(l_slot, d, R.RAY_MM, t, mouth_mm=s) / (R.MU0 * t * 1e-3)
+        assert got == pytest.approx(squares, rel=0.12)
+
+
+def test_a_net_ending_at_its_own_pin_in_a_merged_antipad_row_crosses_nothing(monkeypatch):
+    from haslam.route import critical_recheck
+    monkeypatch.setattr(critical_recheck, "pad_poly", lambda f, p: box(19.5, 14.5, 20.5, 15.5))
+    row = PLANE.difference(box(19, 10, 21, 20))
+    pin = NS(net="SIG", kind="thru_hole", layers=CU, x=20, y=15)
+    fills = {"GND": {"In1.Cu": [row]}}
+    into = tr("SIG", "F.Cu", (5, 15), (20, 15), "a")
+
+    def worst(*tracks, pads=(pin,)):
+        b, f = board([into, *tracks], fills=fills)
+        b.footprints = [NS(pads=list(pads), x=20, y=15)]
+        fs = [x for x in R.analyze(b, BRIEF, f)["findings"] if x["kind"] == "void"]
+        return {x["crosses"] for x in fs}, max((x["l_x_nH"] for x in fs), default=0.0)
+    assert worst()[1] < 0.5 and worst()[0] <= {False}
+    for more in (dict(tracks=[tr("SIG", "F.Cu", (20, 15), (35, 15), "b")]),      # through the pin and on
+                 dict(tracks=[tr("SIG", "B.Cu", (20, 15), (35, 15), "b")]),      # on by the other side
+                 dict(tracks=[], pads=())):                                      # no pin there: a part or a via takes it on
+        kinds, nh = worst(*more["tracks"], pads=more.get("pads", (pin,)))
+        assert True in kinds and nh > 1.0, more
+
+
+def test_a_trace_high_over_its_plane_agrees_with_the_sheet_solver():
+    """(h, w, slot length, width) mm -> nH, an independent sheet PEEC extrapolated to zero pitch (2026-12-25)."""
+    for h, w, a, g, solver in ((0.2, 0.4, 5, 0.4, 0.691), (0.5, 0.5, 2, 0.4, 0.145), (0.5, 0.5, 10, 1.2, 1.632),
+                               (1.5, 0.4, 2, 0.4, 0.034), (1.5, 0.4, 5, 1.2, 0.335), (1.5, 0.4, 16, 2.0, 2.171)):
+        nh = 1e9 * R._parallel(R.lprime(w, h) * g * 1e-3 + R.slot_l(a / 2, a / 2, 4.5), R.aperture_l(a, g, h))
+        assert 0.7 < nh / solver < 1.45, (h, a, g)
