@@ -190,7 +190,8 @@ def test_provisional_best_is_the_least_bad_seed(tmp_path):
         e.mkdir(parents=True)
         (e / "drc.json").write_text(json.dumps({"violations": [{"severity": "error", "type": "x"}] * errors,
                                                 "unconnected_items": []}))
-        (e / "width.json").write_text(json.dumps({"nets": {"A": {"verdict": "fail", "short_mm": narrow},
+        (e / "width.json").write_text(json.dumps({"verdict": "ipc", "fail": ["A"],
+                                                  "nets": {"A": {"verdict": "fail", "short_mm": narrow},
                                                            "B": {"verdict": "pass", "short_mm": 99.0}}}))
         (e.parent / "RESULT").write_text("OK")
 
@@ -384,3 +385,36 @@ def test_pads_at_one_place_are_not_a_pitch_of_zero():
     from haslamsynth.layout import pitch_of
     pads = [P(smd=True, number=n, x=x, y=0.0) for n, x in (("A1", 0.0), ("B12", 0.0), ("A4", 0.8))]
     assert pitch_of(pads) == 0.8
+
+
+def _rank(tmp_path, **width):
+    """The seeds in the order _provisional_rank puts them, all with a clean DRC and the given width.json."""
+    for name, w in width.items():
+        e = tmp_path / name / "eval"
+        e.mkdir(parents=True)
+        (e / "drc.json").write_text(json.dumps({"violations": [], "unconnected_items": []}))
+        if w is not None:
+            (e / "width.json").write_text(json.dumps(w))
+    return [r.name for r in sorted((tmp_path / n for n in width), key=_load("pipeline")._provisional_rank)]
+
+
+def _width(rise, short, verdict="physics", **over):
+    net = {"verdict": "fail", "short_mm": short, "hot_rise_c": rise, "rise_limit_c": 10.0, "drop_mv": 5.0,
+           "drop_allow_mv": 100.0, "j_a_mm2": 100.0, "j_limit_a_mm2": 280.0} | over
+    return {"verdict": verdict, "fail": ["A"], "nets": {"A": {k: v for k, v in net.items() if v is not None}}}
+
+
+def test_provisional_rank_follows_the_physics_verdict(tmp_path):
+    """Same DRC and the same failing net: the seed less far past its physics limits ranks first, though more of its
+    copper is too narrow by IPC. Under the IPC verdict the length decides."""
+    assert _rank(tmp_path / "p", s1=_width(80.0, 1.0), s2=_width(20.0, 9.0)) == ["s2", "s1"]
+    assert _rank(tmp_path / "i", s1=_width(20.0, 9.0, "ipc"), s2=_width(80.0, 1.0, "ipc")) == ["s2", "s1"]
+
+
+def test_provisional_rank_puts_what_is_not_known_last(tmp_path):
+    judged = _width(300.0, 9.0)
+    cut = {k: v for k, v in _width(20.0, 1.0).items() if k != "fail"}
+    assert _rank(tmp_path / "a", s1=cut, s2=None, s3=judged) == ["s3", "s1", "s2"]
+    unsolved = _width(None, 1.0, drop_mv=None, j_a_mm2=None)
+    within = _width(2.0, 1.0)                                 # fails for another reason than its values: an open
+    assert _rank(tmp_path / "b", s1=unsolved, s2=within, s3=judged)[0] == "s3"
