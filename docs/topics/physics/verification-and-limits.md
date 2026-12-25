@@ -78,7 +78,7 @@ Any one, pre-registered, falsifies the thesis:
 
 ## 6. Closed forms by regime: where they stop being valid
 
-Checked 2026-12-25 (scripts not in the repository) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. Model against model, nothing measured. The package's field solver was not the reference (angle bias, [hot-loop-evaluation](hot-loop-evaluation.md#3-the-window-solve)).
+Checked 2026-12-25 with [closed_form_checks](../../../tools/research/physics/closed_form_checks/README.md) [C]; BEM = 2-D boundary elements. Copper 35 µm; sign = closed form minus reference. Model against model, nothing measured. The package's field solver was not the reference (angle bias, [hot-loop-evaluation](hot-loop-evaluation.md#3-the-window-solve)).
 
 | Closed form (user) | Second method | Error by regime | Use |
 |---|---|---|---|
