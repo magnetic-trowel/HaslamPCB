@@ -617,6 +617,7 @@ class Problem:
         self.held = set()
         self.kin, self.kin_tabs, self.kin_cover, self.kin_names, self.kin_ok = {}, [], [], [], []   # set_keep_in
         self.kin_geom = []
+        self.aside = set()          # drawings taken out of `mov` until the circuit stands (haslam.place.drawings)
         self.clearance = 0.0
         self.edge_clearance = 0.0
         self.notes = []
@@ -1229,7 +1230,7 @@ class Problem:
         g = self.g
         fixed_relaxed = False
         for p in self.parts:
-            if p.has_courtyard or getattr(p, "relaxed", False):
+            if p.has_courtyard or getattr(p, "relaxed", False) or p.i in self.aside:
                 continue
             if p.fp.pads and all(pd.kind in ("smd", "connect") for pd in p.fp.pads):
                 continue                 # a surface-mount body sits on the board: nothing goes under it
@@ -1319,6 +1320,8 @@ class Problem:
         area = max(1e-9, float(self.outline.area))
         u = [0.0, 0.0]
         for p in self.parts:
+            if p.i in self.aside:
+                continue                # a drawing waiting for the room that is left (haslam.place.drawings)
             r = p.rots[0]
             si = 0 if p.s > 0 else 1
             for side, rects in ((si, r.own_rects or (r.own,)), (1 - si, r.opp)):

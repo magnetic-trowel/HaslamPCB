@@ -1545,6 +1545,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - dr_switch_cell_budget.py: [physics/schematic-to-physics#budgets-from-sensitivities](topics/physics/schematic-to-physics.md#budgets-from-sensitivities)
 - Dragon EX: [routing/bga-routing-survey#6-commercial-practice](topics/routing/bga-routing-survey.md#6-commercial-practice)
 - drain node: [rules/power/flyback-offline](topics/rules/power/flyback-offline.md)
+- drawing_covered: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
 - -drc: [routing/freerouting#interfaces](topics/routing/freerouting.md#interfaces)
 - DRC box: [routing/routing-cross-domain-and-math#2-vlsi-detailed-routing-windows-with-fixed-boundaries](topics/routing/routing-cross-domain-and-math.md#2-vlsi-detailed-routing-windows-with-fixed-boundaries)
 - DRC determinism: [research/counted-budgets-2611](research/counted-budgets-2611.md)

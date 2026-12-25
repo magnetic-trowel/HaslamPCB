@@ -390,6 +390,15 @@ class Bundle:
         self.input = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in board.footprints}
         self.struct_parts = {}      # uuid -> the place-term structures pricing it (set_physics, physics arm)
 
+    def named(self):
+        """The uuids of every part a relation names."""
+        out = set(self.hold) | set(self.rotations)
+        for x in self.rels:
+            out |= set(x.members) | {u for u, _ in x.path}
+            for o in (x.a, x.b, x.place):
+                out |= set(o.parts) if o is not None else set()
+        return out
+
     # -------------------------------------------------------------- resolution
     def resolve(self):
         rels = V.check(self.intent.get("relations"), mm_policy=self.set["relations_mm"],

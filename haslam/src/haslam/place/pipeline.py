@@ -830,6 +830,7 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         fixed = fixed | set(hdr)
         pinned = {**pinned, **hdr}
     grid_step = None
+    from . import drawings as drawmod
 
     def build(b, frozen):
         P_ = Problem.build(b, grid=grid_step, net_kinds=_net_kinds(brief), held={fp.uuid for fp in held} | frozen,
@@ -840,6 +841,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             # required regions: hard keep-ins every later stage honours (Problem.set_keep_in)
             kin = P_.set_keep_in(rel.keep_in(P_))
             rep["relations_applied"]["keep_in"] = sorted(P_.parts[i].ref for i in kin)
+        # footprints that only draw (logos, labels, fab notes) wait until the circuit stands
+        drawmod.aside(P_, keep=rel.named() if rel is not None else ())
         return P_
 
     P = build(board, fixed)
@@ -1270,7 +1273,7 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             grids.append(rel.keep_grid(P))
             rep["relations_applied"]["keep_away"] = len(rel.keep)
         if grids:
-            kw["silk"] = exactmod.soft_grid(*grids)
+            kw["silk"] = {i: v for i, v in exactmod.soft_grid(*grids).items() if i not in P.aside}
             kw["w_silk"] = 1.0
         # the board's fixed copper zones (haslam.place.zones): pads over their own nets' zones,
         # other nets' pads out of outer zones they would bridge
@@ -1420,6 +1423,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             rep["exact"] = exact_check(P, st)
             trace("order_fix", st)
         stage("order_fix", t)
+    if P.aside:
+        t = clock_now()
+        rep["drawings"] = drawmod.restore(P, st, log=log)
+        rep.setdefault("hazards", []).extend(drawmod.hazards(P, rep["drawings"]))
+        stage("drawings", t)
     if exactmod.silk_on(P) and not late():
         # silkscreen where the project makes it an error: a soft pass, legality kept
         t = clock_now()
