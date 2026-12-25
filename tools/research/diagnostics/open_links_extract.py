@@ -68,7 +68,11 @@ def pieces(B, G):
             ls = [x for x in p.layers if x.endswith(".Cu")]
             if p.kind == "thru_hole":
                 ls = list(cu)
-            nodes.setdefault(p.net, []).append((("p", p.uuid), ls, g))
+            if p.layer_shapes:                # a padstack: each layer its own copper
+                for l in ls:
+                    nodes.setdefault(p.net, []).append((("p", p.uuid), [l], transform.place_geom(pad_shape(p, l), f.x, f.y, f.rot, f.side)))
+            else:
+                nodes.setdefault(p.net, []).append((("p", p.uuid), ls, g))
     for t in B.tracks:
         pts = arc_points(t.start, t.mid, t.end) if t.mid else [t.start, t.end]
         g = LineString(pts).buffer(t.width / 2) if math.dist(pts[0], pts[-1]) > 1e-9 or t.mid else Point(pts[0]).buffer(t.width / 2)
@@ -97,6 +101,9 @@ def pieces(B, G):
             for i, j in zip(*q):
                 if i < j:
                     par[root(ix[i])] = root(ix[j])
+        first = {}
+        for i, x in enumerate(it):            # one item on several layers is one conductor
+            par[root(i)] = root(first.setdefault(x[0], i))
         ps = {x[0][1]: root(i) for i, x in enumerate(it) if x[0][0] == "p"}
         lab.update(ps)
         n[net] = len(set(ps.values()))

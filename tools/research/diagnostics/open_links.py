@@ -17,6 +17,7 @@ import itertools
 import json
 import math
 import random
+import warnings
 
 import numpy as np
 
@@ -140,6 +141,7 @@ def main():
     ap.add_argument("corpus")
     ap.add_argument("--label", default="end")
     ap.add_argument("--drop", default="")
+    ap.add_argument("--errors", help="JSON board -> {F: [[start, opens, {error type: count not in the input}, physics]]}: errors for the clean flag")
     a = ap.parse_args()
     B = [Board(f, a.corpus, a.label) for f in sorted(glob.glob(a.rows + "/*.json.gz"))]
     B = [b for b in B if b.name not in a.drop.split(",") and len(b.y)]
@@ -191,7 +193,7 @@ def main():
     for f in glob.glob(a.signals + "/*.json"):
         r = json.load(open(f))
         D[r[0]["board"]] = {x["start"]: x for x in r}
-    names = {b.name: b for b in B}
+    new = {b: {x[0]: sum(x[2].values()) for x in o["F"]} for b, o in json.load(open(a.errors)).items()} if a.errors else {}
 
     def risk(mod, zmod):
         """Summed exp(score): the expected number of opens up to a factor per board when each is unlikely."""
@@ -209,6 +211,30 @@ def main():
             out[b.name] = v
         return out
 
+    def stored(keys=None):
+        """The whole-placement signals stored with the run, combined by the same pairwise fit over the same folds (keys: these alone, unfitted)."""
+        ks = sorted({k for r in D.values() for x in r.values() for k in x["place"] if k[0] != "_"})
+        if keys:
+            return {b.name: {k: x["place"].get(keys) or 0. for k, x in D.get(b.name, {}).items()} for b in B}
+        Z, pr = {}, {}
+        for b in B:
+            r = D.get(b.name, {})
+            A = np.array([[np.nan if x["place"].get(k) is None else float(x["place"][k]) for k in ks] for x in r.values()])
+            A = np.sign(A) * np.log1p(abs(A))
+            with np.errstate(all="ignore"), warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                A = (A - np.nanmean(A, 0)) / (np.nanstd(A, 0) + 1e-9)
+            A = np.clip(np.nan_to_num(A), -3, 3)
+            Z[b.name] = dict(zip(r, A))
+            q = [(x, y) for x, y in itertools.permutations(r.values(), 2) if (x["un"], x["er"]) < (y["un"], y["er"])]
+            pr[b.name] = np.array([Z[b.name][y["start"]] - Z[b.name][x["start"]] for x, y in q])
+        out = {}
+        for f in set(folds.values()):
+            T = [b.name for b in B if folds[b.repo] != f and len(pr[b.name])]
+            w = fit(np.concatenate([pr[n] for n in T]), np.concatenate([np.full(len(pr[n]), 1 / len(pr[n])) for n in T]), 3.)
+            out.update({b.name: {k: z @ w for k, z in Z[b.name].items()} for b in B if folds[b.repo] == f})
+        return out
+
     def rank_acc(R):
         v = []
         for b in B:
@@ -222,10 +248,13 @@ def main():
           "fitted within connections": risk(M(FEATS, same=True), None), "fitted within, with zone pads": risk(M(FEATS, same=True), M(FEATS, zone=True, same=True)),
           "tree length": {b.name: {k: b.raw["len"][(b.start == k) & ~b.zone].sum() for k in np.unique(b.start)} for b in B},
           "crossings": {b.name: {k: b.raw["cross"][(b.start == k) & ~b.zone].sum() for k in np.unique(b.start)} for b in B}}
-    for f in ("cut1", "cut2", "cut4"):                # tracks that have no room at an end
-        RK[f"sum of {f} above 1"] = {b.name: {k: np.maximum(b.raw[f][(b.start == k) & ~b.zone] - 1, 0).sum() for k in np.unique(b.start)} for b in B}
+    RK["length + via spots, with pads"] = risk(M(["len", "vias"]), M(["vias"], zone=True))
+    RK["stored signals combined"] = stored()
+    RK["stored: pads without via spot"] = stored("pads without via spot")
+    ref, one = np.array(rank_acc(RK["stored signals combined"])), np.array(rank_acc(RK["stored: pads without via spot"]))
     for n, R in RK.items():
-        print(f"{n:34s}{txt(boot(rank_acc(R), rp))}")
+        v = np.array(rank_acc(R))
+        print(f"{n:34s}{txt(boot(v, rp))}   minus stored combined {txt(boot(v - ref, rp))}   minus stored via-spot count {txt(boot(v - one, rp))}")
 
     print("\n== PLACE n, ROUTE m (stored CPU per stage; mean over boards; clean = no opens, no errors)")
     best = lambda S: min(S, key=lambda x: (x["un"], x["er"], x["ph"] or 0))
@@ -242,14 +271,24 @@ def main():
                 if R is not None:
                     S.sort(key=lambda x: R[b.name].get(x["start"], 0))
                 x = best(S[:m])
-                q.append((x["un"] == 0 and x["er"] == 0, x["un"], (sum(y["cpu"] for y in S[:m]) + sum(y["cpu_place"] for y in S[m:])) / mean))
+                q.append((x["un"] == 0 and new.get(b.name, {}).get(x["start"], x["er"]) == 0, x["un"], (sum(y["cpu"] for y in S[:m]) + sum(y["cpu_place"] for y in S[m:])) / mean))
             out.append(np.mean(q, 0))
-        return np.array(out).mean(0)
-    for m in (1, 2, 3, 4, 5):
-        print(f"route all of {m}:            CPU {sim(m, m)[2]:.2f}  clean {sim(m, m)[0]:.3f}  opens {sim(m, m)[1]:.2f}")
-    for n, m in ((2, 1), (4, 1), (4, 2), (8, 2), (8, 3)):
-        r = sim(n, m, RK["all, with zone pads"])
-        print(f"place {n}, route best {m} (all): CPU {r[2]:.2f}  clean {r[0]:.3f}  opens {r[1]:.2f}")
+        return np.array(out)
+    inrun = [b.repo for b in B if D.get(b.name)]
+    fixed = {m: sim(m, m) for m in range(1, 7)}
+    for m, r in fixed.items():
+        r = r.mean(0)
+        print(f"route all of {m}: CPU {r[2]:.2f}  clean {r[0]:.3f}  opens {r[1]:.2f}")
+    print("-- against routing all at the same CPU of each board (linear between whole numbers of starts); + clean and - opens are gains")
+    for n, m in ((2, 1), (3, 1), (4, 1), (4, 2), (6, 2), (8, 2), (8, 3), (8, 4)):
+        for w in ("all, with zone pads", "length + via spots, with pads", "stored signals combined"):
+            r = sim(n, m, RK[w])
+            c = np.clip(r[:, 2], 1, 6)
+            lo = np.minimum(c.astype(int), 5)
+            F = np.stack([fixed[k] for k in range(1, 7)])
+            ix = np.arange(len(r))
+            eq = F[lo - 1, ix] * (1 - (c - lo))[:, None] + F[lo, ix] * (c - lo)[:, None]
+            print(f"place {n}, route {m}, {w:30s} CPU {r[:, 2].mean():.2f}  clean {r[:, 0].mean():.3f}  opens {r[:, 1].mean():.2f}   clean {txt(boot(r[:, 0] - eq[:, 0], inrun))}   opens {txt(boot(r[:, 1] - eq[:, 1], inrun))}")
 
     # pin order
     print("\n== PIN ORDER: connections of part pairs with >= 2 connections")
@@ -277,11 +316,14 @@ def main():
             lo = np.log((out[:, 0] + .5) / (out[:, 1] + .5))
             lo[(out.sum(1) == 0)] = np.nan
         e = boot(lo, rp)
-        return f"OR {out[:, 0].sum() / max(out[:, 1].sum(), 1e-9):.2f} [{q[0]:.2f}, {q[1]:.2f}]; boards equal {math.exp(e[0]):.2f} [{math.exp(e[1]):.2f}, {math.exp(e[2]):.2f}] n={e[3]}"
+        share = sum((b.y & ~b.zone & sel(b) & expo(b)).sum() for b in B) / sum(b.y.sum() for b in B)
+        por = lambda o: 100 * share * (1 - 1 / o)          # share of all opens that would go if the odds ratio were causal
+        return f"explains {por(out[:, 0].sum() / max(out[:, 1].sum(), 1e-9)):.1f} % [{por(q[0]):.1f}, {por(q[1]):.1f}] of all opens; OR {out[:, 0].sum() / max(out[:, 1].sum(), 1e-9):.2f} [{q[0]:.2f}, {q[1]:.2f}]; boards equal {math.exp(e[0]):.2f} [{math.exp(e[1]):.2f}, {math.exp(e[2]):.2f}] n={e[3]}"
 
     def quint(b):
         m = b.raw["len"]
         return np.searchsorted(np.quantile(m[~b.zone], [.2, .4, .6, .8]) if (~b.zone).any() else [0], m)
+    conn = lambda b: np.unique(b.key, return_inverse=True)[1]
     npq = lambda b: np.minimum(b.raw["npair"], 32) // 1
     grp = lambda b: b.raw["npair"] > 0
     inv = lambda b: b.raw["ninv"] > 0
@@ -291,9 +333,11 @@ def main():
     for n, ex in (("inverted against any", inv), ("against more than half", most), ("drawn crossing within the pair", xp)):
         print(f"{n:32s} length strata:        {mh(grp, quint, ex)}")
         print(f"{'':32s} length x bundle size: {mh(grp, lambda b: quint(b) * 100 + npq(b), ex)}")
-        print(f"{'':32s} same connection:      {mh(grp, lambda b: np.unique(b.key, return_inverse=True)[1], ex)}")
+        print(f"{'':32s} same connection:      {mh(grp, conn, ex)}")
+        print(f"{'':32s} same conn. x length:  {mh(grp, lambda b: conn(b) * 10 + quint(b), ex)}")
     print(f"{'crossing with other pairs':32s} length strata:        {mh(lambda b: np.ones(len(b.y), bool), quint, xo)}")
-    print(f"{'':32s} same connection:      {mh(lambda b: np.ones(len(b.y), bool), lambda b: np.unique(b.key, return_inverse=True)[1], xo)}")
+    print(f"{'':32s} same connection:      {mh(lambda b: np.ones(len(b.y), bool), conn, xo)}")
+    print(f"{'':32s} same conn. x length:  {mh(lambda b: np.ones(len(b.y), bool), lambda b: conn(b) * 10 + quint(b), xo)}")
     tot = sum(b.y.sum() for b in B)
     for n, ex in (("inverted", inv), ("drawn crossing within the pair", xp)):
         k = [(b.y & ~b.zone & ex(b)).sum() for b in B]
