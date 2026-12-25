@@ -580,6 +580,35 @@ def lock_footprints(src, dst, uuids_json):
     _out(dict(ok=True, path=dst, locked=locked))
 
 
+def set_pins(src, dst, pins_json):
+    """Write the schematic's pin type and name on the pads that carry neither (a KiCad 5, Eagle or other import never
+    received them): pins_json holds {reference: {pad number: {"type", "name"}}} (tools/haslamres/pintypes.py). A pad
+    the board's own file annotates is left alone: the rule of the physics evaluator (tools/haslamres/physics_board.py,
+    apply_pins), so a method reads the circuit it is judged by. DST is written only if a pad changed. Footprints without
+    a pad for a number listed are reported (`unmatched`: the schematic may be of another revision)."""
+    with open(pins_json) as f:
+        refs = json.load(f)
+    refs = refs.get("refs") or {}
+    board = _load(src, seed=True)
+    n, other = 0, []
+    for fp in board.GetFootprints():
+        want = refs.get(fp.GetReference())
+        if not want:
+            continue
+        pads = [p for p in fp.Pads() if p.GetNumber()]
+        if not set(want) <= {p.GetNumber() for p in pads}:
+            other.append(fp.GetReference())
+        for p in pads:
+            pin = want.get(p.GetNumber())
+            if pin and (pin.get("type") or pin.get("name")) and not p.GetPinType() and not p.GetPinFunction():
+                p.SetPinType(pin.get("type") or "")
+                p.SetPinFunction(pin.get("name") or "")
+                n += 1
+    if n:
+        _save(board, dst)
+    _out(dict(ok=True, path=dst, pads=n, unmatched=sorted(other)))
+
+
 def export_dsn(src, dsn):
     board = _load(src)
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
@@ -1306,6 +1335,8 @@ def main(argv):
             classify_mech(args[0])
         elif op == "lock-footprints":
             lock_footprints(args[0], args[1], args[2])
+        elif op == "set-pins":
+            set_pins(args[0], args[1], args[2])
         elif op == "export-dsn":
             export_dsn(args[0], args[1])
         elif op == "import-ses":

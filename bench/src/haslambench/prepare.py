@@ -78,9 +78,14 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    its pours and qualifies only if they pass as added copper (score v17: added zones judged by their filled
 #    copper, net copper graphics transplanted as routing). Boards with no net-carrying pour or graphic give the
 #    same task files as under spec 11 (haslamres aliases their runs)
-TASK_SPEC = 12
+# 13: the input's pads carry the schematic's pin types and names. Half of the corpus are imports whose pads have neither,
+#    and the pin facts recovered from their schematics (pintypes.json beside the board file) went to the physics
+#    evaluator only, so it scored modules a method could not see in its input (a buck whose switch pin is known by name
+#    alone). They are written on the task's board, on the pads that carry neither, before anything is stripped. A board
+#    without such a file, or whose pads are annotated, gives the same files as under spec 12 (haslamres aliases its runs)
+TASK_SPEC = 13
 # Oldest spec each task kind is still valid under.
-MIN_TASK_SPEC = {"route": 12, "place": 12, "joint": 12, "place-fixed": 12, "joint-fixed": 12}
+MIN_TASK_SPEC = {"route": 13, "place": 13, "joint": 13, "place-fixed": 13, "joint-fixed": 13}
 # The headline task kind (reports and summaries lead with it); route and place are diagnostics of the router
 # and the placer alone.
 HEADLINE_KIND = "joint-fixed"
@@ -190,6 +195,7 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
             shutil.copy2(fetched[key], ref / f"{STEM}{ext}")
     # Converting writes the current KiCad format; rules stay in the project files.
     conv = tools.run_ops("convert", fetched["kicad_pcb"], board_path(ref))
+    pins = tools.run_ops("set-pins", board_path(ref), board_path(ref), fetched["pintypes"]) if fetched.get("pintypes") else None
     ref_stats = tools.run_ops("stats", board_path(ref))
     ref_drc = _drc(board_path(ref), ref / "drc.json")
     layers = restrict_layers(ref, ref_drc)
@@ -210,6 +216,8 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
                                      if r.get("pads_outside")}),
         tasks={},
     )
+    if pins:
+        record["schematic_pins"] = dict({k: pins[k] for k in ("pads", "unmatched")}, sha256=fetched.get("pintypes_sha256"))
     if layers:
         record["layer_restriction"] = layers
     for kind in kinds:

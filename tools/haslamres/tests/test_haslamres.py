@@ -132,6 +132,25 @@ def test_the_experiments_task_of_a_board_with_a_repaired_rules_file_is_the_one_i
     assert haslamres.exp_task_id(e, "b1", "route") == haslamres.task_id_of(sha, 12, row, None, "route", "10.0.7")
 
 
+def test_pin_facts_written_into_the_input_make_another_task(tmp_path, monkeypatch):
+    # the schematic's pin types reached the physics evaluator and not the method: from task spec 13 on they are in the
+    # task, so a run without them counts only where the prepared files are the same (on_task)
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    monkeypatch.setattr(haslamres, "CORPUS", tmp_path / "corpus")
+    d = haslamres.board_dir("b1")
+    d.mkdir(parents=True)
+    (tmp_path / "corpus" / "b1").mkdir(parents=True)
+    (tmp_path / "corpus" / "b1" / "board.kicad_pcb").write_text("(kicad_pcb)")
+    row = dict(path="b1")
+    ids = lambda spec: haslamres.task_id_of("s", spec, haslamres.task_row("b1", row, spec), None, "route", "10.0.7")
+    old, bare = ids(12), ids(13)
+    (d / "pintypes.json").write_text('{"refs": {"U1": {"1": {"type": "power_in", "name": "VIN"}}}}')
+    assert ids(12) == old and ids(13) != bare
+    (d / "pintypes.json").write_text('{"refs": {}}')
+    haslamres.link_board_files("b1", row, tmp_path / "src")
+    assert sorted(p.name for p in (tmp_path / "src").iterdir()) == ["board.kicad_pcb", "pintypes.json"]
+
+
 def test_a_place_run_is_clean_only_if_its_placement_is_legal(tmp_path):
     """Parts left off the outline are no DRC error: a clean probe route did not make an illegal placement clean."""
     import json
