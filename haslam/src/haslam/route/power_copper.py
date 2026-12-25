@@ -135,6 +135,7 @@ DEFAULTS = dict(
                               # evaluator's DC plan's (haslam.excite.dc.planned_injections, per net, typical point;
                               # class priors marked assumed), and tracks grow in order of the watts each saves per
                               # mm2 of copper (I^2 R_s / (w w')). False: operating facts only (as before)
+    jostle=True,              # move other nets' tracks and vias (with what they push) out of a rail's room (jostle.py)
     openings=True,            # move another net's through via out of the room a power/ground track could widen into,
                               # dragging its own tracks' ends along (open_vias), where that lowers the current-weighted
                               # squares of the power copper around it
@@ -1973,6 +1974,19 @@ class PowerCopper:
                 group, kind, xy, _ = mv
                 if kind == "via":
                     new = re.sub(r"\(at\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(at {W.fmt(xy[0])} {W.fmt(xy[1])})", blk, 1)
+                elif kind == "split":
+                    # a dogleg (jostle): the first piece keeps the uuid, the others are new, all in the move's group
+                    parts = []
+                    for i, (pa, pb) in enumerate(xy):
+                        q = re.sub(r"\(start\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(start {W.fmt(pa[0])} {W.fmt(pa[1])})", blk, 1)
+                        q = re.sub(r"\(end\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(end {W.fmt(pb[0])} {W.fmt(pb[1])})", q, 1)
+                        if i:
+                            nu = W.new_uuid()
+                            q = q.replace(u, nu, 1)
+                            groups[nu] = group
+                            q = "\n" + q
+                        parts.append(q)
+                    new = "".join(parts)
                 else:
                     new = re.sub(r"\(start\s+[-\d.eE+]+\s+[-\d.eE+]+\)", f"(start {W.fmt(xy[0][0])} {W.fmt(xy[0][1])})",
                                  blk, 1)
@@ -2070,7 +2084,10 @@ class PowerCopper:
             if owner in out:
                 out[owner] = out[owner].union(LineString([a, b]).buffer(w / 2))
         for u, (group, kind, xy, w) in self.moved.items():
-            g = Point(xy).buffer(w / 2) if kind == "via" else LineString(xy).buffer(w / 2)
+            if kind == "split":
+                g = unary_union([LineString(ab).buffer(w / 2) for ab in xy])
+            else:
+                g = Point(xy).buffer(w / 2) if kind == "via" else LineString(xy).buffer(w / 2)
             out[group] = out[group].union(g) if group in out else g
         return out
 
@@ -2572,6 +2589,9 @@ class PowerCopper:
         if self.neck_mode == "selective":
             self.select_necks()
         if self.o.get("openings", True) and self.o.get("widen", True):
+            if self.o.get("jostle", True):
+                from .jostle import jostle
+                jostle(self)
             self.open_vias()
         if self.o.get("optimization") is not None:
             from .copper_opt import optimize

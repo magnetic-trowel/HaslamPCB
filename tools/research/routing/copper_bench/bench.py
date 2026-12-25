@@ -103,7 +103,8 @@ def score(board_name, variant):
         return dict(board=board_name, variant=variant, secs=round(secs, 1), loss_mW=round(loss * 1e3, 2),
                     nets_scored=sum("mW" in r for r in rows), fails=fails, violations=viol,
                     area_mm2=round(area(out.tracks, set(nets)), 1),
-                    optimized=sorted((o.stats.get("optimization") or {})), rows=rows)
+                    optimized=sorted((o.stats.get("optimization") or {})), rows=rows,
+                    stats={k: o.stats[k] for k in ("bends", "openings", "jostle") if k in o.stats})
 
 
 if __name__ == "__main__":
