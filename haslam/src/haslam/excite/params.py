@@ -9,6 +9,8 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
 - f_sw: intent, part table, the comprehension's switcher table, else a prior [0.3, 3] MHz.
 - t_i, the current commutation (switch to rectifier): intent or part table, else a prior by class
   (integrated converter <= 24 V: 1-10 ns; discrete Si: 5-30 ns; GaN: 0.5-3 ns).
+- A controller with external switch FETs: discrete t_i, C_sw the sum of the FETs' C_oss, and each FET's own R_on
+  (fet_on_resistance; haslam.excite.heat), never an integrated switch's class values.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
   (part table, else [30, 300] pF for a small Schottky).
@@ -34,6 +36,33 @@ FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon powe
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
 T_I = {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
+
+
+def switch_fets(st, brief):
+    """{ref: part} of cell st's external switch FETs (its brief switches that are transistors, not its controller)."""
+    out = {}
+    for k in ("high", "low", "in_high", "in_low", "out_high", "out_low"):
+        u = (st.get("switches") or {}).get(k)
+        q = (brief.get("parts") or {}).get(u) or {}
+        if u and u != st.get("controller") and q.get("kind") == "transistor":
+            out[q["ref"]] = q
+    return out
+
+
+def fet_on_resistance(q, intent=None):
+    """(typ, lo, hi, source, basis) of transistor q's on-resistance at 25 C: the facts' parts.<ref>.R_on_ohm, else its
+    library record, else its part table or package class (haslam.circuit.structures.fet_ron, x0.5 .. x2)."""
+    from haslam.circuit.structures import fet_ron
+    iv = intent_value(intent, "parts", q["ref"], "R_on_ohm")
+    if iv:
+        return (*iv, "intent", "the intent file")
+    text = f"{q.get('value') or ''} {q.get('lib_id') or ''}"
+    tab = lookup(text)
+    if "r_on_ohm" in tab:
+        t, lo, hi, src = tab["r_on_ohm"]
+        return t, lo, hi, "part_table", src
+    r, basis = fet_ron(text, q.get("lib_id") or "")
+    return r, 0.5 * r, 2 * r, "prior", f"{q['ref']}: {basis}; state parts.{q['ref']}.R_on_ohm"
 
 
 def _p(L, subject, name, typ, lo, hi, unit, source, basis):
@@ -182,10 +211,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     # current commutation time
     iv = intent_value(fi, "cells", sid, "t_i_s")
     gan = "GaN" in text or "EPC" in text
-    klass = "gan" if gan else ("discrete" if cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
+    fets = switch_fets(st, brief)
+    if fets and any("GaN" in str(q.get("value")) or "EPC" in str(q.get("value")) for q in fets.values()):
+        gan = True
+    klass = "gan" if gan else "discrete" if fets else ("discrete" if cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
     if iv:
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
-    elif "t_i_s" in tab:
+    elif "t_i_s" in tab and not fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)
     else:
@@ -193,7 +225,31 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         out["t_i"] = _p(L, sid, "t_i_s", math.sqrt(lo * hi), lo, hi, "s", "prior",
                         f"current commutation time of a {klass} switch (class range); no datasheet value")
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
-    if "c_sw_F" in tab:
+    ron = {r: fet_on_resistance(q, intent) for r, q in fets.items()}
+    if fets:
+        s.meta["switch_R_on"] = ron         # each external switch's own, for its conduction loss (haslam.excite.heat)
+        # external FETs: the switch node charges both switches' C_oss (each one's record, else R_on's figure of merit),
+        # not the controller's or an integrated switch's
+        co, why, known = [], [], True
+        for r, q in fets.items():
+            f = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}")
+            if "c_sw_F" in f:
+                co.append(f["c_sw_F"][:3])
+                why.append(f"{r} C_oss {f['c_sw_F'][0] * 1e12:.0f} pF ({f['c_sw_F'][3]})")
+            else:
+                a, b = FOM_RC[0] / ron[r][2] * 1e-12, FOM_RC[1] / ron[r][1] * 1e-12
+                co.append((math.sqrt(a * b), a, b))
+                known = False
+                why.append(f"{r} C_oss {a * 1e12:.0f}-{b * 1e12:.0f} pF from its R_on by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
+        if rect_text:
+            rt = lookup(rect_text)
+            cd = rt["cj_F"][:3] if "cj_F" in rt else (math.sqrt(C_RECT[0] * C_RECT[1]), *C_RECT)
+            known = known and "cj_F" in rt
+            co.append(cd)
+            why.append(f"rectifier C_j {cd[1] * 1e12:.0f}-{cd[2] * 1e12:.0f} pF")
+        t, lo, hi = (sum(c[i] for c in co) for i in range(3))
+        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table" if known else "prior", "; ".join(why))
+    elif "c_sw_F" in tab:
         t, lo, hi, src = tab["c_sw_F"]
         out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table", src)
     else:
@@ -214,7 +270,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # often the controller's largest term: 40 mW typical, 190 mW at its top, at 12 V and 1 MHz)
         src = "physics" if "r_on_ohm" in tab and "cj_F" in rt else "prior"
         out["C_sw"] = _p(L, sid, "C_sw_F", math.sqrt(lo * hi), lo, hi, "F", src, f"{cbasis}; {dbasis}")
-    if "r_on_ohm" in tab:
+    if "r_on_ohm" in tab and not fets:
         t, lo, hi, src = tab["r_on_ohm"]
         out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "part_table", src)
     # voltage edge: the switch node cannot move faster than I charges C_sw
