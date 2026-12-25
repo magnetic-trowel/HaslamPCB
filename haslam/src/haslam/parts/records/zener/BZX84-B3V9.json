@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84-B3V9",
+ "manufacturer": "Nexperia",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84-B3V9: 3.9 V, 3.82 to 3.98 V, 250 mW Zener diode, SOT-23, at most 90 ohm at 5 mA.",
+ "family": "Nexperia BZX84 series, voltage regulator diodes, planar, 250 mW",
+ "variants": [
+  {
+   "mpn": "BZX84-B3V9",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6cd8164ad20709883ab8293a7d9bf7de.pdf?productCode=C294621",
+   "revision": "BZX84_SER Rev. 7, 1 January 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "e6278027e055c1b077d2fb733903d60f3fd66724e45a310a7501c69edb99ddb9",
+   "note": "copy of the maker's sheet kept by LCSC under C294621"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 3.82,
+   "typ": 3.9,
+   "max": 3.98,
+   "cond": "5 mA, 25 C, tolerance sub-row of the type",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 90.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 600.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 3.0,
+   "cond": "VR 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 1.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": -3.5,
+   "max": 0.0,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, pulse test tp up to 100 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 450.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "Tamb up to 25 C, FR4 board, single-sided 70 um copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "in free air, FR4 board, single-sided 70 um copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "izsm_A": {
+   "max": 6.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge (PZSM)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 330.0,
+   "cond": "junction to the solder point of the cathode tab",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     2e-06,
+     0.2115
+    ],
+    [
+     1e-05,
+     0.4521
+    ],
+    [
+     0.0001,
+     0.9825
+    ],
+    [
+     0.001,
+     1.464
+    ],
+    [
+     0.01,
+     1.95
+    ],
+    [
+     0.1,
+     2.547
+    ],
+    [
+     0.3,
+     2.891
+    ],
+    [
+     1,
+     3.319
+    ],
+    [
+     2,
+     3.587
+    ],
+    [
+     5,
+     3.945
+    ],
+    [
+     10,
+     4.192
+    ],
+    [
+     15,
+     4.32
+    ],
+    [
+     19,
+     4.387
+    ]
+   ],
+   "cond": "Tj 25 C, typical, one curve for the A, B and C types of this voltage",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8",
+   "method": "digitized",
+   "uncertainty": "about 0.04 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 5 mA the figure reads 3.945 V, +1.2 % from the nominal 3.9 V."
+  },
+  "tempco_vs_iz": {
+   "x": "iz_mA",
+   "y": "tempco_mV_K",
+   "points": [
+    [
+     0.11,
+     -1.28
+    ],
+    [
+     0.2,
+     -1.39
+    ],
+    [
+     0.3,
+     -1.48
+    ],
+    [
+     0.5,
+     -1.6
+    ],
+    [
+     1,
+     -1.75
+    ],
+    [
+     2,
+     -1.83
+    ],
+    [
+     5,
+     -1.9
+    ],
+    [
+     10,
+     -1.78
+    ],
+    [
+     14.9,
+     -1.61
+    ],
+    [
+     20,
+     -1.47
+    ],
+    [
+     30,
+     -1.21
+    ]
+   ],
+   "cond": "Tj 25 to 150 C, typical, one curve for the A, B and C types of this voltage",
+   "src": "ds",
+   "loc": "p. 9 Fig. 6",
+   "method": "digitized",
+   "uncertainty": "0.02 mV/K"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (TO-236AB, Nexperia SOT23)",
+  "body_mm": [
+   3.0,
+   1.4,
+   1.1
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.7,
+    0.6
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.7,
+    0.6
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.7,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 10 Fig. 11 outline: body maxima, pins 1 and 2 on one side and 3 alone on the other; functions from p. 2 Table 2. p. 11 Fig. 12 reflow footprint: solder lands 0.7 x 0.6 mm, 1.9 mm between the two on one side, rows 2 mm apart. Origin at the pattern centre, y down, the drawing turned a quarter turn"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two test currents only and no typical impedance figure"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's product pages and its folder of SPICE models refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZT52C3V0-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZT52C3V0-7-F: 3 V, 2.8 to 3.2 V, 500 mW Zener diode, SOD-123, at most 95 ohm at 5 mA.",
+ "family": "Diodes BZT52C series, planar die construction Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "BZT52C3V0-7-F",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ab659bd861bd3db83ae423c098a297a.pdf?productCode=C151588",
+   "revision": "DS18004 Rev. 38 - 2, October 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "0fbd7d137524820f0160594065cbceb8c6b3188757c328416d08fceb7418202f",
+   "note": "copy of the maker's sheet kept by LCSC under C151588"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.2,
+   "cond": "5 mA, short pulse test (note 10)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 95.0,
+   "cond": "5 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 600.0,
+   "cond": "1 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 1.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": -3.5,
+   "max": 0.0,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 341.0,
+   "cond": "VR 1 V, 1 MHz, 25 C, typical, read at this nominal voltage",
+   "src": "ds",
+   "method": "digitized",
+   "loc": "p. 3 Fig. 5",
+   "uncertainty": "3 %: logarithmic axes, the grid is drawn to 1 % of the axis"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "lead at 75 C; 0.37 W at 25 C ambient on FR-4 with 1 inch2 copper (note 8)",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 338.0,
+   "cond": "FR-4 board, 1 inch2 copper pad (note 8)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jl_K_W": {
+   "typ": 150.0,
+   "cond": "junction to lead, infrared scan method (note 9)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "cj_at_V": {
+   "typ": 1.0,
+   "cond": "bias of cj_pF",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5"
+  }
+ },
+ "curves": {
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     2.375
+    ],
+    [
+     2,
+     2.624
+    ],
+    [
+     3,
+     2.754
+    ],
+    [
+     5,
+     2.956
+    ],
+    [
+     7,
+     3.095
+    ],
+    [
+     10,
+     3.237
+    ],
+    [
+     15,
+     3.421
+    ],
+    [
+     19.5,
+     3.511
+    ]
+   ],
+   "cond": "TJ 25 C, typical, the curve labelled with this type",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2",
+   "method": "digitized",
+   "uncertainty": "about 0.05 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 5 mA the figure reads 2.956 V, -1.5 % from the nominal 3 V."
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     341.0
+    ],
+    [
+     2.0,
+     277.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical, read at this nominal voltage",
+   "src": "ds",
+   "method": "digitized",
+   "loc": "p. 3 Fig. 5",
+   "uncertainty": "3 %: logarithmic axes, the grid is drawn to 1 % of the axis"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Diodes Incorporated SOD123)",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.575,
+    0,
+    0.9,
+    0.95
+   ],
+   [
+    2,
+    1.575,
+    0,
+    0.9,
+    0.95
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 package outline (maxima) and suggested pad layout: X 0.900, X1 4.050, Y 0.950 mm"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents only and no typical impedance figure"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's SPICE page, which lists files such as BZT52C5V1.spice.txt and MMSZ5231B.spice.txt, and its product pages refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "theta_jl_K_W",
+    "pd_W"
+   ],
+   "says": "p. 2 thermal table gives RthJL 150 C/W, while note 7, attached to the 500 mW rating at TL 75 C, says RthJL = 132 C/W.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

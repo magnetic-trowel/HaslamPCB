@@ -5,7 +5,7 @@
  "class": "bjt",
  "polarity": "N",
  "status": "research record",
- "summary": "BC547B: 45 V 100 mA NPN transistor in TO-92; hFE 200-450 (IC 2.0 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 0.5 mA), maker SPICE model evaluated.",
+ "summary": "BC547B: 45 V 100 mA NPN transistor in TO-92; hFE 200-450 (IC 2.0 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 0.5 mA).",
  "family": "onsemi BC546",
  "variants": [],
  "sources": [
@@ -16,14 +16,6 @@
    "revision": "BC546/D, August 2021, Rev. 8",
    "retrieved": "2026-12-23",
    "sha256": "ba6c3423412829576be4368b883c3160cf5efe20a112c1634a9305107c98229b"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/bc547b.lib",
-   "revision": "onsemi PSpice library, .model Qbc547b, as served",
-   "retrieved": "2026-12-23",
-   "sha256": "b3a5fca5c9592cf6d3a5cd4530b2066d8909fa87089190b5352c8a10e8c3d23f"
   }
  ],
  "package": {
@@ -198,55 +190,6 @@
    "cond": "VCE 50 V, VBE 0, 25 C",
    "src": "ds",
    "loc": "p. 2 Electrical characteristics"
-  },
-  "model_is_A": {
-   "typ": 7.443e-11,
-   "cond": ".model Qbc547b: IS",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_bf_ratio": {
-   "typ": 1343.59,
-   "cond": ".model Qbc547b: BF",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_tf_ns": {
-   "typ": 0.57202,
-   "cond": ".model Qbc547b: TF",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_tr_ns": {
-   "typ": 100.0,
-   "cond": ".model Qbc547b: TR",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_cje_pF": {
-   "typ": 7.34106,
-   "cond": ".model Qbc547b: CJE",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_cjc_pF": {
-   "typ": 4.04665,
-   "cond": ".model Qbc547b: CJC",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
-  },
-  "model_hfe_ratio": {
-   "typ": 284.8,
-   "cond": "IC 2.0 mA, VCE 5.0 V, 25 C; evaluated from the maker's model",
-   "src": "model",
-   "loc": ".model Qbc547b",
-   "method": "model"
   }
  },
  "curves": {
@@ -754,315 +697,13 @@
    "src": "ds",
    "loc": "p. 3 Figure 6",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vbe_on_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.0001031,
-     0.5491
-    ],
-    [
-     0.0002556,
-     0.5849
-    ],
-    [
-     0.000561,
-     0.6161
-    ],
-    [
-     0.001104,
-     0.6433
-    ],
-    [
-     0.001554,
-     0.6572
-    ],
-    [
-     0.002817,
-     0.682
-    ],
-    [
-     0.004835,
-     0.7053
-    ],
-    [
-     0.008919,
-     0.7333
-    ],
-    [
-     0.01208,
-     0.7483
-    ],
-    [
-     0.01706,
-     0.7666
-    ],
-    [
-     0.02053,
-     0.7771
-    ],
-    [
-     0.03264,
-     0.8065
-    ],
-    [
-     0.05042,
-     0.8398
-    ],
-    [
-     0.06535,
-     0.8634
-    ],
-    [
-     0.09681,
-     0.9068
-    ]
-   ],
-   "cond": "VCE 10 V, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc547b"
-  },
-  "vce_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vce_V",
-   "points": [
-    [
-     0.0001031,
-     0.04686
-    ],
-    [
-     0.0003245,
-     0.03897
-    ],
-    [
-     0.002872,
-     0.03664
-    ],
-    [
-     0.01388,
-     0.07695
-    ],
-    [
-     0.02877,
-     0.1391
-    ],
-    [
-     0.05139,
-     0.2382
-    ],
-    [
-     0.06738,
-     0.3127
-    ],
-    [
-     0.0773,
-     0.3633
-    ],
-    [
-     0.08455,
-     0.4062
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc547b"
-  },
-  "vbe_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.0001031,
-     0.5683
-    ],
-    [
-     0.0002116,
-     0.5981
-    ],
-    [
-     0.0003905,
-     0.6238
-    ],
-    [
-     0.0007512,
-     0.6514
-    ],
-    [
-     0.001493,
-     0.6811
-    ],
-    [
-     0.002702,
-     0.7075
-    ],
-    [
-     0.004103,
-     0.7268
-    ],
-    [
-     0.006598,
-     0.75
-    ],
-    [
-     0.009736,
-     0.7703
-    ],
-    [
-     0.01219,
-     0.7829
-    ],
-    [
-     0.01605,
-     0.7994
-    ],
-    [
-     0.02651,
-     0.8341
-    ],
-    [
-     0.03964,
-     0.8684
-    ],
-    [
-     0.05421,
-     0.9016
-    ],
-    [
-     0.07715,
-     0.9528
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc547b"
-  },
-  "cob_vs_vcb_model": {
-   "x": "vcb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.3971,
-     3.589
-    ],
-    [
-     0.6324,
-     3.396
-    ],
-    [
-     0.8806,
-     3.23
-    ],
-    [
-     1.404,
-     2.963
-    ],
-    [
-     2.201,
-     2.68
-    ],
-    [
-     2.889,
-     2.504
-    ],
-    [
-     3.926,
-     2.307
-    ],
-    [
-     4.932,
-     2.163
-    ],
-    [
-     6.94,
-     1.955
-    ],
-    [
-     9.027,
-     1.804
-    ],
-    [
-     11.01,
-     1.695
-    ],
-    [
-     13.24,
-     1.598
-    ],
-    [
-     15.77,
-     1.51
-    ],
-    [
-     20.07,
-     1.396
-    ],
-    [
-     26.1,
-     1.28
-    ],
-    [
-     33.17,
-     1.182
-    ],
-    [
-     40.67,
-     1.104
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc547b"
-  },
-  "cib_vs_veb_model": {
-   "x": "veb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.3971,
-     6.179
-    ],
-    [
-     0.621,
-     5.771
-    ],
-    [
-     1.041,
-     5.225
-    ],
-    [
-     1.49,
-     4.817
-    ],
-    [
-     1.918,
-     4.526
-    ],
-    [
-     2.841,
-     4.077
-    ],
-    [
-     3.886,
-     3.731
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Qbc547b"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/bc547b.lib",
-   "note": ".model Qbc547b; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1085,14 +726,6 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.09681 A, model 0.907, curve 0.936. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.08455 A, model 0.406, curve 0.335. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.05421 A, model 0.902, curve 0.949. Cob: up to +3% (at 0.3971 V). Cib: up to +4% (at 3.886 V). hFE at the table's 0.002 A, 5 V: model 285, inside the limits.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
   }
  ],
  "notes": [

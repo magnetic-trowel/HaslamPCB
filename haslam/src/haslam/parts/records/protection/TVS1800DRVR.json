@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TVS1800DRVR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TVS1800DRVR: 18 V 40 A unidirectional flat-clamp surge protector in 2 x 2 mm SON; stand-off 18 V, clamps at 22.7 V typical at 40 A (8/20 us pulse), 116 pF.",
+ "family": "TI TVSxx00, unidirectional flat-clamp surge protector",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tvs1800.pdf",
+   "revision": "SLVSED4A, December 2017, revised March 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "d2c7734153ed3e7786f5c95df89b38f166fa8a8582430078b229ab2980b8d99c"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    2,
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    3,
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    4,
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    5,
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    6,
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    7,
+    0,
+    0,
+    1.0,
+    1.6
+   ]
+  ],
+  "loc": "example board layout DRV0006A: pads 0.45 x 0.3 mm, pitch 0.65, rows 1.95 mm apart, thermal pad 1 x 1.6 mm (7); body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "4": "IN",
+   "5": "IN",
+   "6": "IN",
+   "1": "GND",
+   "2": "GND",
+   "3": "GND",
+   "7": "GND (exposed thermal pad)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "4",
+    "1"
+   ]
+  ],
+  "lines": [
+   "4"
+  ],
+  "reference": "1"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 18.0,
+   "cond": "recommended operating conditions, nominal",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 19.5,
+   "typ": 21.3,
+   "max": 23.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0012,
+   "max": 0.013,
+   "cond": "18 V, 27 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 116.0,
+   "cond": "18 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.03,
+   "cond": "8/20 us, between half and full rated current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 40.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 960.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 18.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_10_1000us_W": {
+   "max": 120.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_10_1000us_A": {
+   "max": 6.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.25,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_24A_V": {
+   "typ": 22.5,
+   "cond": "24 A, 8/20 us pulse, IN to GND, 27 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 22.7,
+   "cond": "8/20 us pulse, IN to GND, 27 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "max": 23.4
+  },
+  "vclamp_at_A": {
+   "typ": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     24.0,
+     22.5
+    ],
+    [
+     40.0,
+     22.7
+    ]
+   ],
+   "cond": "8/20 us pulse, IN to GND, 27 C, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     0.5
+    ],
+    [
+     40.0,
+     2.0
+    ]
+   ],
+   "cond": "8/20 us pulse, GND to IN, 27 C, typical, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Capacitance is drawn against temperature at a few bias voltages (typical characteristics), not against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "Flat clamp: a feedback circuit drives a transistor that carries the surge, so the voltage hardly rises with current; an avalanche model fits it only over the points given."
+ ]
+}

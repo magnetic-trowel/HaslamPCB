@@ -172,6 +172,37 @@
    "method": "table",
    "src": "ds",
    "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.145
+    ],
+    [
+     1.0,
+     0.143
+    ],
+    [
+     2.0,
+     0.145
+    ],
+    [
+     3.0,
+     0.146
+    ],
+    [
+     3.59,
+     0.15
+    ]
+   ],
+   "cond": "I/O to GND, 25 C, typical, Figure 5-7",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axis from the grid lines, about 1 % of full scale"
   }
  },
  "models": [],
@@ -183,10 +214,6 @@
   {
    "key": "vbr_at_mA",
    "reason": "VBR is defined as the voltage before the snapback, without a current."
-  },
-  {
-   "key": "cj_vs_vr",
-   "reason": "Figures 5-7 and 5-9 draw it for four temperatures; not taken over."
   },
   {
    "key": "stock",

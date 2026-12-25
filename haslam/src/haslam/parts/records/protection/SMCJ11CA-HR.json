@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMCJ11CA-HR",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMCJ11CA-HR: 11 V 1500 W bidirectional glass-passivated high-reliability TVS diode in SMC (DO-214AB); stand-off 11 V, clamps at 18.2 V max at 82.5 A (10/1000 us pulse), 2860 pF.",
+ "family": "Littelfuse SMCJ-HR, glass passivated chip TVS diode, 1500 W 10/1000 us, 5 % voltage tolerance",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae3bef26c8610653691b0c69bfc1e3c2.pdf?productCode=C1977818",
+   "revision": "SMCJ-HR Series, revised 03/10/20",
+   "retrieved": "2026-12-24",
+   "sha256": "4f7750bbb8c76f9c44b2fb0c70c66779d655af6b99796c171310d4b0297a756d"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB, Littelfuse)",
+  "body_mm": [
+   7.11,
+   6.22,
+   2.62
+  ],
+  "lands_mm": [
+   [
+    1,
+    -3.3,
+    0,
+    2.4,
+    3.3
+   ],
+   [
+    2,
+    3.3,
+    0,
+    2.4,
+    3.3
+   ]
+  ],
+  "loc": "p. 6 Dimensions: pads J and L 2.40 mm MIN long, I 3.30 mm MIN high, gap K 4.20 mm MAX; body B 6.60-7.11, C 5.59-6.22, D 2.06-2.62 mm, maxima",
+  "note": "The layout gives only limits: gap 4.20 mm and pads 2.40 mm long give 9.00 mm over both, centres 6.60 mm apart. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 11.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_V": {
+   "min": 12.2,
+   "max": 13.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "11 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_V": {
+   "max": 18.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "vclamp_at_A": {
+   "typ": 82.5,
+   "cond": "rated peak pulse current",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ipp_A": {
+   "max": 82.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "ppk_W": {
+   "max": 1500.0,
+   "cond": "10/1000 us waveform, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings and thermal characteristics"
+  },
+  "pd_W": {
+   "max": 6.5,
+   "cond": "infinite heat sink, TA 50 C",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings and thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings and thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, typical",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings and thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "junction to ambient, typical, 8 x 8 mm copper pad on each terminal (note 2)",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings and thermal characteristics"
+  },
+  "cj_pF": {
+   "typ": 2860.0,
+   "method": "digitized",
+   "uncertainty": "vector path read from the PDF, straight in log-log, about 3 %; read at VBR 12.85 V, the middle of its limits",
+   "cond": "0 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Figure 5"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     13.5
+    ],
+    [
+     82.5,
+     18.2
+    ]
+   ],
+   "cond": "maxima: VBR at its test current, VC at the rated peak pulse current (10/1000 us pulse)",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 Electrical Characteristics table"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     2860.0
+    ],
+    [
+     11.0,
+     1560.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 5",
+   "uncertainty": "vector path read from the PDF, straight in log-log, about 3 %; read at VBR 12.85 V, the middle of its limits. The two lines at VR, one-way and two-way, lie within 20 % of each other and their labels point between them: the line that is higher at low voltage was taken for the unidirectional types"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no model; none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives the forward surge rating for unidirectional types only (Figure 7)."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives the forward voltage for unidirectional types only."
+  }
+ ],
+ "notes": []
+}

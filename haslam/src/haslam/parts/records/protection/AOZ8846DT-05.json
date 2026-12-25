@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ8846DT-05",
+ "manufacturer": "AOS",
+ "class": "protection",
+ "status": "research record",
+ "summary": "AOZ8846DT-05: four-channel 0.3 pF ESD protection array for HDMI 2.0 and USB 3.1 in DFN-5; stand-off 5 V, clamps at 13 V typical at 16 A (100 ns transmission line pulse), 0.3 pF.",
+ "family": "AOS AOZ8846DT-05, 4-channel ultra-low capacitance TVS array, steering diodes with internal TVS",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/da78376059b467c3675aa7868dff74a4.pdf?productCode=C20266652",
+   "revision": "AOZ8846DT-05, Rev. 1.0 March 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "e6a7d38e09073e9645670d38cb14eba73ed0abc888be11b7440ad83e3f60db21"
+  }
+ ],
+ "package": {
+  "name": "DFN-5 1.3 x 0.8 x 0.4 mm (AOS)",
+  "body_mm": [
+   1.4,
+   0.9,
+   0.43
+  ],
+  "loc": "p. 6 package dimensions D, E and A maxima; the land pattern drawing of that page carries no pin numbers, so no lands are taken over",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "I/O pin to ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 9.0,
+   "max": 11.0,
+   "cond": "100 uA, I/O pin to ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 0.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "3.3 V, I/O pin to ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.85,
+   "cond": "15 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_3A_V": {
+   "typ": 4.0,
+   "cond": "8/20 us, 3 A, I/O pin to ground, typical",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "I/O pin to ground, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 0.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.15,
+   "cond": "I/O pin to I/O pin, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.75,
+   "cond": "100 ns TLP, 4 to 16 A, positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.4,
+   "cond": "100 ns TLP, -4 to -16 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us; feature statement (IEC 61000-4-5), no stress rating table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge, rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge, rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_4A_V": {
+   "typ": 4.0,
+   "cond": "4 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 13.0,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "max": 15.0
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2,
+     2.5
+    ],
+    [
+     4,
+     3.5
+    ],
+    [
+     6,
+     5.6
+    ],
+    [
+     8,
+     8.5
+    ],
+    [
+     10,
+     10.1
+    ],
+    [
+     12,
+     11.1
+    ],
+    [
+     14,
+     11.9
+    ],
+    [
+     16,
+     12.7
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2,
+     2.4
+    ],
+    [
+     4,
+     3.2
+    ],
+    [
+     6,
+     3.9
+    ],
+    [
+     8,
+     4.8
+    ],
+    [
+     10,
+     5.6
+    ],
+    [
+     12,
+     6.5
+    ],
+    [
+     14,
+     7.2
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.32
+    ],
+    [
+     0.5,
+     0.28
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     1.5,
+     0.236
+    ],
+    [
+     2.0,
+     0.229
+    ],
+    [
+     3.0,
+     0.219
+    ],
+    [
+     4.0,
+     0.216
+    ],
+    [
+     5.0,
+     0.216
+    ]
+   ],
+   "cond": "I/O to GND, 1 MHz, typical; the figure is an embedded picture",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no model; none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 6 package dimensions D, E and A maxima; the land pattern drawing of that page carries no pin numbers, so no lands are taken over."
+  }
+ ],
+ "notes": [
+  "The figures of p. 4 are embedded pictures: figvec.figures finds no figure on that page with default settings, dashes=True or ribbons=True. TLP and capacitance curves were read from the rendered page by pixel position against the printed grid.",
+  "The eight steering diodes of the drawing meet at an internal node with the TVS to pin 2: each channel clamps to VN like an avalanche diode in series with a forward diode; the node has no pin.",
+  "The part snaps back: it breaks down at 9 V typical but then holds about 1.5 to 4 V, below the 5 V stand-off voltage. Do not put it on a line whose DC source can hold it there.",
+  "vclamp_vs_ipp: the figure reads 3.5 V at 4 A, the table 4 V. Both are kept."
+ ]
+}
