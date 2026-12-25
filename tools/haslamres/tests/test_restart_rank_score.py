@@ -41,6 +41,17 @@ def test_log_element_decides_on_its_difference():
     assert restart.score_decides([50.0, s1], [50.0, s1 + 0.2], 0.05, [False, True]) == (True, False)
 
 
+def test_per_cell_scores_compare_the_cells_both_boards_have():
+    """A cell no layout can quote does not switch the other cells' comparison off; one quoted on only one board does
+    (its sum would lack a term), and it never wins by being left out."""
+    a, b = {"x": 4.0, "y": None}, {"x": 3.0, "y": None}
+    assert restart.paired(a, b) == (4.0, 3.0)
+    assert restart.score_decides([None, a], [None, b], 0.05, [False, True]) == (True, True)
+    assert restart.score_decides([{"x": 4.0, "y": 4.0}], [{"x": 4.0, "y": None}], 0.05, [True]) == (False, False)
+    assert restart.score_decides([{"x": 4.0, "y": 4.0}], [{"x": 4.0}], 0.05, [True]) == (False, False)
+    assert restart.paired({"y": None}, {"y": None}) == (None, None) and restart.paired(1.0, 2.0) == (1.0, 2.0)
+
+
 def test_equal_rank_goes_to_the_score(monkeypatch):
     scores = {0: [120.0, 5.0], 1: [60.0, 5.0], 2: None}
     monkeypatch.setattr(restart, "rank_score", lambda a, info, cache: scores[info["k"]])

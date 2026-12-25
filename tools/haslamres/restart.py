@@ -53,7 +53,8 @@ method with those variables (arm B, odd k); a resumed attempt continues from the
 arm (A for even k, B for odd), so both arms keep their lineages, and the final and finish passes run with the
 kept board's arm. The kept board is ranked by KiCad first, as always; among clean attempts of different arms,
 --tiebreak COMMAND (@BOARD@, @OUT@: a JSON file with "score", lower better; for haslam `python -m
-haslam.excite.cellquote @BOARD@ --score-out @OUT@`, the hot loops' quote) decides, when the scores differ by
+haslam.excite.cellquote @BOARD@ --score-out @OUT@`, the hot loops' quote; a score per item, {cell: value}, is compared over the
+items both boards have) decides, when the scores differ by
 more than --tiebreak-margin; otherwise (closer, or a board it cannot score) arm A, the method as given, is kept.
 A clean board does not end the run at once: attempts already running finish
 (no new ones start), so the other arm can offer a clean board of its own to compare. The summary lists the
@@ -1235,13 +1236,28 @@ def rank_score(a, info, cache):
     return score
 
 
+def paired(b, n):
+    """Two scores (or score elements) of one kind as a pair of numbers, (None, None) when they cannot be compared. A
+    score given per item ({cell: value or null}, haslam.excite.cellquote) is summed over the items both boards have a
+    value for; an item neither has is no information and is left out, and one that only one board has leaves the pair
+    undecided (its sum would lack a term the other's has)."""
+    if not isinstance(b, dict) and not isinstance(n, dict):
+        return b, n
+    if not (isinstance(b, dict) and isinstance(n, dict)):
+        return None, None
+    both = [k for k in b if b[k] is not None and n.get(k) is not None]
+    if not both or any((b.get(k) is None) != (n.get(k) is None) for k in {*b, *n}):
+        return None, None
+    return sum(b[k] for k in both), sum(n[k] for k in both)
+
+
 def score_decides(sb, sn, margin, logs=None):
     """(decided, new wins) of two --rank-score lists: the first element both measured that differs by more than
     `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False).
     An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
     a log ratio and decides when it exceeds ln(1 + margin): a relative margin on a log would depend on the units
     and on how many terms are summed."""
-    for i, (b, n) in enumerate(zip(sb or (), sn or ())):
+    for i, (b, n) in enumerate(paired(x, y) for x, y in zip(sb or (), sn or ())):
         if b is None or n is None:
             continue
         if logs and i < len(logs) and logs[i]:
@@ -1275,8 +1291,9 @@ def better(a, new, best, cache, ties):
     if new.get("arm") == best.get("arm"):
         return False
     sb, sn = tiebreak_score(a, best, cache), tiebreak_score(a, new, cache)
-    if sb is not None and sn is not None and abs(sn - sb) > a.tiebreak_margin:
-        win = sn < sb
+    pb, pn = paired(sb, sn)
+    if pb is not None and pn is not None and abs(pn - pb) > a.tiebreak_margin:
+        win = pn < pb
     else:
         # no clear difference, or a board the tie-break could not score: the method as given (arm A) is kept
         win = new.get("arm") == "A"

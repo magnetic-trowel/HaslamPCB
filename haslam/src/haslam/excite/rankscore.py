@@ -9,7 +9,8 @@ first element that differs by more than the margin decides; "log" flags the elem
 whose difference is compared with ln(1 + margin) instead of their ratio with the margin):
 - rail: the worst rail resistance in mOhm of the routed copper (haslam.route.critical_recheck.board_physics "_rails",
   the joint scorecard's worst_rail_mohm): power copper drawn narrow or long reads high (obd-solar FRICTION #55, W4);
-- cell: haslam.excite.cellquote's score (sum over the cells of ln L + ln R of the hot-loop window);
+- cell: haslam.excite.cellquote's score, {cell: ln L + ln R of its hot-loop window, null without a quote}; restart.py
+  sums the cells both boards have a quote for;
 - refplane: haslam.physics.return_path's score, the sum of dV/V = L_x / (Z0 t_r) over the return-path findings (voids
   under a net, layer changes without a return via or across reference nets, each at the net's edge rate); null when
   the board has no reference fill to judge. Not in the default parts: name it (--parts rail,cell,refplane) for a
