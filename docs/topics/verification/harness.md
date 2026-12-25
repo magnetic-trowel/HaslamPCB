@@ -6,7 +6,7 @@ Tags: [M] measured by our harness.
 
 ## Harness invariants
 1. `bench/` holds `haslambench`, a stdlib-only Python harness: manifest → fetch at pinned commit → convert to KiCad 10 → qualify → route/place tasks → adapter × k attempts → independent `kicad-cli` scoring → @1/@k report ([bench/README.md](../../../bench/README.md)).
-2. **No method scores itself; only allowed changes count.** Since score v2 (now `SCORE_VERSION` 14; versions in [bench/README](../../../bench/README.md#scoring)) the scorer rebuilds each board from the task input plus the method's tracks, vias and added zones (route) or footprint poses (place), installs the reference rules, and runs DRC in a fresh process. Any other change (rules, outline, keepouts, pads, layers, nets, locked parts) is detected and makes the result invalid.
+2. **No method scores itself; only allowed changes count.** Since score v2 (now `SCORE_VERSION` 17; versions in [bench/README](../../../bench/README.md#scoring)) the scorer rebuilds each board from the task input plus the method's tracks, vias and added zones (route) or footprint poses (place), installs the reference rules, and runs DRC in a fresh process. Any other change (rules, outline, keepouts, pads, layers, nets, locked parts) is detected and makes the result invalid.
 3. External methods run in a bubblewrap sandbox with no network and no view of reference layouts. `bench/tests/test_redteam.py` holds the cheats this must catch.
 4. Built-in adapters (`adapters.py`): `reference` (human), `noop`, `freerouting` (DSN/SES with the documented pitfalls fixed; runs the pinned fork, the control), `freerouting-stock`, `human-freerouting` (Freerouting on the human placement, the joint baseline); any external tool plugs in through `--command`.
 5. A router's own log is not a score: Freerouting claimed "0 unrouted, 1 violation" where KiCad found 2 unconnected and 2 clearance errors.
@@ -46,7 +46,7 @@ Tags: [M] measured by our harness.
   - After `BOARD.Remove()`, zone and bounding-box objects come back untyped. Unfill zones and move footprints before removing tracks.
 - **Freerouting adapter:**
   - SWIG `ExportSpecctraDSN`, then the native bundle with `-mt 1 -da --gui.enabled=false`, then strip the SES `(placement …)` block, then `ImportSpecctraSES` ([specctra integration](../kicad/specctra-freerouting-integration.md)).
-  - There is no seed flag, so attempts vary `-mp` (`PASS_SCHEDULE`: 10, 20, 30, 15, 25, 40, 50, 60).
+  - The adapter passes no seed, so attempts vary `-mp` (`PASS_SCHEDULE`: 10, 20, 30, 15, 25, 40, 50, 60).
   - Board-rule fixes, on by default:
     - `--router.automatic_neckdown=false`;
     - the board's copper-to-edge and hole clearances passed as `--router.*_um`;
@@ -66,7 +66,6 @@ Tags: [M] measured by our harness.
 
 - The human layouts of open boards are not always clean after conversion. Qualification drops them by default; `--all` keeps them.
 - `inside` checks pad centres against the outline. Courtyard overhang at board edges is legitimate for connectors and is not penalized.
-- Freerouting's neck-down near fine-pitch pads may be configurable; it is untested.
 
 ## Sources
 

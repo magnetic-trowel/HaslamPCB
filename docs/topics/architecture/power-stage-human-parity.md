@@ -1,11 +1,23 @@
-# Power-stage synthesis: plan to reach and keep human parity
+# Power-stage synthesis: library, primitives, search and emission (toward human parity)
 
-Scope: the development plan that takes power-stage synthesis ([power-stage-synthesis](power-stage-synthesis.md), PST1–PST9) from "beats the human on some boards" to "never worse than the human, on every converter", with what each step must show. Status: **plan**. Not here: the architecture itself -> [power-stage-synthesis](power-stage-synthesis.md); what the evaluator computes -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md).
+Scope: work items PST10–PST18 of the stage line ([power-stage-synthesis](power-stage-synthesis.md) has PST1–PST9): stage library, primitives, legality, emission, search, copper sensitivity, judge, device facts; what the plan said and what was built. Not here: the architecture itself -> [power-stage-synthesis](power-stage-synthesis.md); what the evaluator computes -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md).
 Keys: human parity, never worse than the human, library dominance, chip library, leave-project-out, expert template, template retrieval, stage primitives, stage cells, constrained multi-objective Bayesian optimization, qNEHVI, SCBO, MORBO, quality diversity, MAP-Elites, SAIL, space mapping, adjoint copper sensitivity, CM drive, emission tolerance, legality contract, PST10, PST11, PST12, PST13, PST14, PST15, PST16, PST17, PST18
 
 ## 1. Where things stand
 
-The stage line is research code behind the `stage_*` run settings (off by default). Its measurements are kept with the experiments that made them, not here; this page is the plan.
+Status at HEAD (2026-12-25): every item below has code; two were built differently. It is opt-in research code (`stage_*` run settings, off by default) in `haslam/src/haslam/stage/` and `tools/research/power/`. The line is still being worked on and has no verdict; its measurements are kept with its experiments, not here. The items in §3 keep the plan's text.
+
+| Item | Built as | Difference from the plan |
+|---|---|---|
+| PST10 | `search.py --library` judges library stages first; the Pareto file records whether a member dominates the library stage | reported, not enforced: a stage that does not dominate can still be delivered |
+| PST11 | `stage/library.py` (extract, match, apply), `library_build.py`; data stays local | matching by compatibility tiers and project exclusion |
+| PST12 | `stage/cells.py` | members placed by role from knobs |
+| PST13 | `stage/legal.py`; repair and satellite nets in `stage/copper.py` | KiCad's DRC on the written board is the contract |
+| PST14 | `stage/emission.py`: CM drive and the vendor rules | rules are knobs without a price: most have no recorded dB |
+| PST15 | `tools/research/power/search.py` | Optuna multi-objective TPE (or NSGA-II), not qNEHVI, SCBO or MAP-Elites; default 60 trials per cell (16 in a run); searches the stage alone by default; geometry is the only constraint, limits are graded objectives |
+| PST16 | `stage/adjoint.py` | gives the maps |
+| PST17 | `space_mapping.py`, `surrogate.py`, `judge_log.py` in `tools/research/power/` | ridge and tree models, no CNN |
+| PST18 | datasheet facts in `stage/ledger.py`; via-in-pad policy in `stage/options.py` | |
 
 ## 2. The parity principle
 
@@ -31,7 +43,9 @@ Library hygiene for any evaluation on a corpus board: the board itself, every bo
 - **PST17** A judge that fits the loop: (a) space mapping: the cell quote and closed forms as the coarse model, the full evaluator as the fine one; a per-term affine correction refit after each fine call, trust-region steps accepted by actual/predicted improvement; (b) a learned screen: every judge call is logged as rasterised per-layer copper + part masks → per-term outputs (129 already, thousands after S1); a U-Net/CNN (CNN-Cap: <1.3 % total C, ~4000x faster) ranks and screens candidates, ensemble disagreement chooses the next judge calls; never used to choose the delivered stage; (c) memory: the cell-window memory work (branch `physics/cell-window-memory`) brings the 12 dropped boards back without coarsening.
 - **PST18** Operating facts: per cell V_in, I, f_sw, edge times, C_oss/Q_oss, V_abs, inductor shield class from datasheets (haslamsynth pipeline) with CVaR over intervals, so overshoot, CM drive and pickup are judged in absolute terms (today: priors put even human layouts at 16x the overshoot line and 518x the pickup bound on the XL4015 board).
 
-## 4. Tracks, milestones and gates (each pre-registered before it runs)
+## 4. Tracks, milestones and gates (historical)
+
+The tracks and gates as planned. Superseded: a comparison now keeps the non-dominated set over all metrics against current main, with limits as exceedance objectives, instead of pass/fail gates ([experiment-tiers](../verification/experiment-tiers.md)). M4 (measured boards) was never done.
 
 Goal: better than the typical human layout, not only equal. All approaches are pursued together as tracks that share
 one judge, one legality contract and one scoreboard, so each track's contribution is measured against the same human
@@ -58,7 +72,7 @@ yardstick and against the others:
 
 ### Fast pad-to-pad pose score (PST12 legalizer)
 
-**Did not work** (2026-12-02). Code: tag `archive/pst-fast-pose-score` (`haslam/src/haslam/stage/cells.py`).
+**Did not work** (2026-12-02). Code: commit `93f51d402`, the last with the score (`haslam/src/haslam/stage/cells.py`); no tag was made.
 
 - **Tried:** the PST12 legalizer chose among legal poses by layout watts from a fast model: the hot loop as straight strips
   between the loop's terminals (pad centroids) at the narrower pad's width, `physics.fastloop` with plane images,

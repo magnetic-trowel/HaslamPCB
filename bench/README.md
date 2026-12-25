@@ -106,7 +106,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 
 ### Mechanism suites and coverage
 
-- `suites/mech/<name>.txt`: one list per mechanism and per standard kind of circuit (54: `bga` and its ball-count and pitch
+- `suites/mech/<name>.txt`: one list per mechanism and per standard kind of circuit (58: `bga` and its ball-count and pitch
   bands, `fine-pitch`, `diffpairs`, `buck`, `pours`, `usb`, ...), for experiments on that mechanism:
   [suites/mech/README.md](suites/mech/README.md). Built by `python3 tools/haslamres/mechsuites.py --tags DIR`.
 - [suites/COVERAGE.md](suites/COVERAGE.md): per kind, the usable boards, human-clean boards and owners in the corpus and
@@ -226,5 +226,5 @@ A method can't read the human layout it is scored against, download it, or touch
 
 - KiCad 10 SES import deletes unlocked copper and applies placement. The adapter strips the SES placement block, and route tasks start without copper.
 - Freerouting necks tracks down below the board's minimum width near fine-pitch pads and shrinks some to 75% to meet edge clearance; the `freerouting` adapter disables neck-down, but edge-driven shrinking remains (KiCad flags it as `track_width`).
-- Freerouting has no seed flag, so best-of-k varies the pass count (`-mp` 10, 20, 30, ...).
+- The `freerouting` adapter passes no seed, so best-of-k varies the pass count (`-mp` 10, 20, 30, ...).
 - `inside` uses pad centres against the board outline. Courtyard-vs-edge overhang is not checked.

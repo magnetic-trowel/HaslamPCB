@@ -127,7 +127,7 @@ Judge every result by KiCad's DRC and the evaluator on the re-opened board, neve
 # Part 2: Improve haslam
 
 haslam is improved by experiment: a change is adopted when it measurably helps on benchmark boards, paired against a
-control, and never by changing how results are scored.
+control, and never by changing how results are scored. The control is current main.
 
 **Extra setup.** The corpus and harness: `source bench/.venv/bin/activate && haslambench doctor`; boards in the corpus
 directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/haslamres/README.md`). Unit tests:
@@ -136,21 +136,23 @@ directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/ha
 **Procedure** (`docs/topics/verification/experiment-tiers.md`, `bench/suites/README.md`):
 
 1. Branch off current main, make one change, add tests, push (merge main in again if it moves before you run).
-2. Write `$HASLAM_RESULTS/experiments/<name>/PLAN.md`: the question, the change, the suite, the primary endpoint, guards.
+2. Write `$HASLAM_RESULTS/experiments/<name>/PLAN.md`: the question, the change, the suite, the metrics compared.
 3. Choose the boards. A change that acts on every board runs on the sprint suites; a change to one mechanism (BGA escape,
    pours, converters, …) runs on `bench/suites/mech/<mechanism>.txt`. No board over 0.5 CPU-h per run; no total
    limit: size the campaign by its printed estimate, large enough for a result without bogging down the host. Larger
    tiers (ladder, canary) only after a sprint result.
 4. Run: `python3 tools/haslamres/haslamres.py sprint <name> --base bridge|staged --commit <sha>` runs your arm against
    main's control (its stored runs where the method matches exactly, else run fresh). Smoke one or two boards first and read their runs.
-5. Verdict, paired per board and seed: better, worse or undecided, with an interval, in `VERDICT.md`. Mixed results
-   get a per-board look before anything is concluded.
+5. Verdict, paired per board and seed: worked, did not work or undecided, with an interval, in `VERDICT.md`. It weighs
+   completion, DRC errors and physics together and keeps the arms no other arm beats on all of them. The headline task is
+   `joint-fixed` (circuit, outline and fixed mechanical parts in; no human copper). Mixed results get a per-board look.
 
 **Rules that keep results comparable**
 
 - Scoring code (`bench/src/haslambench/score.py`, the evaluators) defines the benchmark. A fix to it is its own commit that
   says why, and stored results are re-scored, not re-run.
-- Every arm runs at the same tag, with the same Freerouting build, on counted-work budgets, side by side.
+- The control is main at the sha the experiment records, with the Freerouting fork that sha pins; the arm is that main plus
+  one change. Both run on counted-work budgets.
 - A method's only score is `kicad-cli` on its re-opened output board.
 
 What the code does by default: [`docs/STATE.md`](docs/STATE.md) (generated). Background: [`docs/INDEX.md`](docs/INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).

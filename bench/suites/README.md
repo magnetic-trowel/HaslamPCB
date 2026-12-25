@@ -6,7 +6,7 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
 
 1. Branch off current main, make one change, push it. The control is main when you run step 3 (its sha is recorded): if
    main has moved since you branched, merge origin/main into the branch and push again.
-2. Write `$HASLAM_RESULTS/experiments/NAME/PLAN.md`: the question, the one change, the endpoint that will decide it.
+2. Write `$HASLAM_RESULTS/experiments/NAME/PLAN.md`: the question, the one change, the metrics it is compared on.
 3. `python3 tools/haslamres/haslamres.py sprint NAME --base bridge|staged --commit SHA [--set KEY=VALUE ...] [--suite S]`
    registers main's control (origin/main now, with the Freerouting fork `bench/freerouting.ref` names there) and your
    arm (the control's recipe at SHA with those settings: each `--set` key is checked first by the arm's own
@@ -23,11 +23,11 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
    do: `--skip-over-cap` drops the boards over the limit, `--allow-over-cap "REASON"` keeps them when the question needs them (the plan says so). Two settings: `--arm A:K=V --arm B:K=V`, one campaign.
    `--smoke 2` queues two boards first; then `haslamres exp submit NAME --prio 5`. `--param parallel=8` reserves 8 CPUs per
    job for an arm whose router runs 8 threads; `--note TEXT` goes into each arm's method description.
-4. Stop. When the queue reports the end: `haslamres exp report NAME && haslamres quality NAME --control '<control name>'`
-   (step 3 prints it). `haslamres quality` is on branch `quality-report`, not merged yet: run it from a checkout of that branch.
-5. Verdict: better, worse or undecided, paired per board and seed; write it into the experiment folder, with the report's
-   physics guard (a flagged arm bought completion with worse physics: say why that is acceptable, or it is not better). Only a change that
-   is better goes on to `ladder.txt` (`haslamres exp create ... --tier ladder`); `canary.txt` runs weekly, not per experiment.
+4. Stop. When the queue reports the end: `haslamres exp report NAME` (step 3 prints it).
+5. Verdict: worked, did not work or undecided, paired per board and seed, on all outcomes together (completion, DRC errors,
+   physics): keep the arms no other arm beats on every metric, and state each trade with its numbers. The report's physics
+   guard flags an arm that bought completion with worse physics; it is a reading, not a gate. For a change to the whole
+   flow, read `joint-fixed` first. Write the verdict into the experiment folder. Only a change that worked goes on to `ladder.txt` (`haslamres exp create ... --tier ladder`); `canary.txt` runs weekly, not per experiment.
 
 Main's control (`SPRINT_BASES` in `tools/haslamres/haslamres.py`; one attempt per seed, no restart wrapper, no
 operating facts, counted-work budget 900 s × sqrt(footprints/40)): `--base bridge` is the bridge on the human placement,
@@ -61,6 +61,6 @@ TraceMaker hybrid, not the bridge: on `mech/bga-pitch-0.4` it left 15.2 fewer op
   those settings (`haslamres method add ... --kind route`) and give that id to `--control-method`. The stored runs of `hybrid-bga-w47` are of w47 code and are not reused:
   the hybrid at main runs in your campaign and is stored for later experiments on the same main.
 
-Every campaign records a CPU-h cap at submit (`--cpu-cap`, default 40; over it is recorded as an override). `haslamres exp report` and
+There is no CPU-hour cap by default. With `--cpu-cap H` at submit, `haslamres exp report` and
 `haslamres exp watchdog NAME` project the total from finished jobs and cancel the queued jobs past the cap. The
 reason goes to `WATCHDOG.md` in the experiment folder. To have it checked hourly: `haslamres exp install-timer NAME`.
