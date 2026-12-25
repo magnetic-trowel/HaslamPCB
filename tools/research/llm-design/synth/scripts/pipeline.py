@@ -10,9 +10,13 @@ tools/research/llm-design/designs/<slug>. State and outputs: haslam-work/<slug>/
 
 The stage table in docs/topics/workflow/brief-to-board.md is prose: an agent decides what "done" means, and in the
 obd-solar run it skipped reading the rules, the DRC warnings, the physics, the seeds and the review (FRICTION.md
-#39). Here each stage writes PASS/FAIL with its evidence, a stage runs only when every earlier gate passed and is
-newer than the design's sources, and `fab` is the last stage, so fabrication files exist only for a board that
-passed everything.
+#39). Here each stage writes PASS/FAIL with its evidence, a stage runs only when every earlier gate passed, and `fab`
+is the last stage, so fabrication files exist only for a board that passed everything.
+
+A pass holds only for what it was given: each stage records the content hashes of everything its verdict rests on
+(Ctx.rests: the design's sources, the build's outputs, the seeds and reports of earlier stages), and the pass lapses
+(STALE, naming what changed) when any of them differs. A seed counts only when it was routed from the design's
+present netlist, geometry, outline, rules and footprints (design_inputs.py; layout/<seed>/inputs.json).
 
 | stage | does | gate |
 |---|---|---|
@@ -20,11 +24,11 @@ passed everything.
 | board | sch_to_board.py at the chosen outline (size stage's best, else board.json) | board written |
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
 | size | size_search.py (resumable; may need several calls; density options pass through; board.json "outline_required" tries only that outline) | a fitting outline exists: one that passed, or failed only locally (starved_thermal, <= 3 router clearance slips, 0 unconnected) |
-| layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0) and width_check |
+| layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed from the present inputs; best passes DRC (0/0) and width_check |
 | physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; saves each seed as it finishes and keeps the best physics rank; compares tj_<ref> design calcs with haslam's junction temperatures | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
 | warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
 | review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py, with header lines `Reviewer: <who>` and `Independent: yes` |
-| fab | fab_outputs.py (no --allow-open) | fab-report gate pass; no blocking question open in report.md |
+| fab | sch_to_board.py --update (the design's part fields onto the seed), fab_outputs.py (no --allow-open), board_matches.py | fab-report gate pass; the plotted board has the design's parts, values, footprints and nets; no blocking question open in report.md; every warning that the circuit may be wrong has a reason for this circuit in DESIGN_DIR/circuit_warnings.json (circuit_warnings.py) |
 """
 from __future__ import annotations
 
@@ -40,6 +44,10 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import circuit_warnings as CW  # noqa: E402
+import design_inputs as DI  # noqa: E402
+
 REPO = HERE.parents[4]
 STAGES = ["build", "board", "preflight", "size", "layout", "physics", "warnings", "review", "fab"]
 SEEDS = int(os.environ.get("HASLAM_PIPELINE_SEEDS", "3"))
@@ -59,13 +67,18 @@ class Ctx:
         self.status_p.write_text(json.dumps(self.status, indent=1))
 
     provisional = False
+    began = None            # `upstream` when the running stage began (main)
 
     def record(self, stage, ok, detail, quiet=False, **extra):
         # re-read first: stages run as separate (queued) processes, and writing back the copy read at start erased
         # what other stages recorded meanwhile (obd-solar FRICTION.md #86: a 10-min physics job wiped warnings/review)
         if self.status_p.exists():
             self.status = json.loads(self.status_p.read_text())
+        moved = DI.changed(self.began, self.upstream(stage)) if self.began is not None and ok else []
+        if moved:
+            ok, detail = False, f"{', '.join(moved)} changed while the stage ran: run it again ({detail})"
         self.status[stage] = {"ok": bool(ok), "detail": detail, "at": time.time(), **extra}
+        self.status[stage]["rests"] = self.rests(stage)
         if self.provisional:
             self.status[stage]["provisional"] = True
             detail = f"[provisional] {detail}"
@@ -74,15 +87,80 @@ class Ctx:
             print(f"{stage}: {'PASS' if ok else 'FAIL'} {detail}")
         return 0 if ok else 1
 
-    def sources_mtime(self):
-        files = [self.dd / "design.py", self.dd / "parts.py", self.dd / "board.json"]
-        files += list((self.dd / "footprints").rglob("*")) if (self.dd / "footprints").exists() else []
-        return max(f.stat().st_mtime for f in files if f.exists())
+    def build_files(self):
+        """{name: hash} of what the build writes and later stages read."""
+        return {n: DI.file_hash(self.out / n) for n in ("netlist.json", "board.json", "findings.json", *(
+            self.slug + e for e in (".kicad_sch", ".kicad_pro", ".kicad_dru", ".haslam_intent.json")))}
+
+    def sources(self):
+        """{name: hash} of the design's own files (jlc.json is the build stage's: `rests`)."""
+        files = [*self.dd.glob("*.py"), self.dd / "board.json", self.dd / "width_injections.json"]
+        files += [f for f in (self.dd / "footprints").rglob("*") if f.is_file() and f.suffix not in (".pyc", ".license")]
+        return {str(f.relative_to(self.dd)): DI.file_hash(f) for f in files if f.exists()}
+
+    def seed_inputs(self):
+        """design_inputs.seed_inputs of the present build at the present outline."""
+        bj = board_json(self)
+        return DI.seed_inputs(self.out, self.slug, bj, outline(self) if bj.exists() else [])
+
+    def rests(self, stage):
+        """{name: hash or nested} of everything the stage's recorded verdict rests on, as it is now."""
+        st = self.status.get(stage) or {}
+        pcb = f"{self.slug}.kicad_pcb"
+
+        def seed(run):
+            run = Path(run)
+            return {n: DI.file_hash(run / n) for n in (pcb, DI.SEED_FILE, "eval/drc.json", "eval/width.json")}
+        if stage == "build":
+            return dict(sources=self.sources(), jlc=DI.file_hash(self.dd / "jlc.json"), outputs=self.build_files())
+        if stage == "size":
+            return dict(DI.size_inputs(self.out, self.slug, board_json(self)),
+                        required=DI.digest(required_outline(board_json(self))))
+        if stage in ("board", "preflight"):
+            return dict(self.seed_inputs(), schematic=DI.file_hash(self.out / f"{self.slug}.kicad_sch"),
+                        board=DI.file_hash(self.out / pcb))
+        if stage == "layout":
+            return dict(self.seed_inputs(), seeds={Path(r).name: seed(r) for r in st.get("passing") or []})
+        if stage == "physics":
+            best = st.get("best")
+            lay = self.status.get("layout") or {}
+            return dict(intent=DI.file_hash(self.out / f"{self.slug}.haslam_intent.json"),
+                        seeds={Path(r).name: seed(r) for r in lay.get("passing") or []},
+                        verdict={n: DI.file_hash(Path(best) / n) for n in ("eval/excite.json", "eval/status.json")}
+                        if best else None)
+        if stage == "warnings":
+            best = _chosen(self)
+            return dict(seed=Path(best).name if best else None, acknowledged=DI.file_hash(self.dd / "drc_warnings.json"),
+                        reports={n: DI.file_hash(Path(best) / n) for n in (pcb, "eval/drc.json", "eval/tombstone.json")}
+                        if best else None)
+        if stage == "review":
+            src = {n: h for n, h in self.sources().items() if not n.endswith(".json")}   # the circuit and its parts,
+            return dict(src, **{"REVIEW.md": DI.file_hash(self.dd / "REVIEW.md")})         # not the placement by hand
+        fab = self.work / "fab"                                          # fab: every earlier verdict, and its files
+        return dict(stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in STAGES[:-1]},
+                    report=DI.file_hash(self.out / "report.md"), circuit_warnings=DI.file_hash(self.dd / CW.FILE),
+                    files={f.name: DI.file_hash(f) for f in sorted(fab.glob("*")) if f.suffix in (".zip", ".csv", ".kicad_pcb")})
+
+    def upstream(self, stage):
+        """What the stage is given: it must be the same when the stage ends as when it began."""
+        i = STAGES.index(stage)
+        return dict(sources=self.sources(), outputs=self.build_files() if i else None,
+                    stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in STAGES[:i]})
+
+    def lapsed(self, stage):
+        """What changed since the stage's verdict: [] when it still holds."""
+        s = self.status.get(stage) or {}
+        return DI.changed(s["rests"], self.rests(stage)) if s.get("rests") else ["its inputs (not recorded)"]
+
+    def holds(self, stage):
+        """The stage's own verdict: passed, on what is still there, and not run past an unmet gate (--provisional)."""
+        s = self.status.get(stage)
+        return bool(s and s["ok"] and not s.get("provisional") and not self.lapsed(stage))
 
     def gate_ok(self, stage):
-        """Passed, newer than the sources, and not run past an unmet gate (--provisional)."""
-        s = self.status.get(stage)
-        return bool(s and s["ok"] and not s.get("provisional") and s["at"] >= self.sources_mtime())
+        """The stage and every one before it hold. After an edit nothing downstream of the build passes until it has run
+        again; a later stage whose own inputs came out the same then passes without a rerun."""
+        return all(self.holds(s) for s in STAGES[:STAGES.index(stage) + 1])
 
 
 def sh(cmd, log=None, env=None, cwd=None):
@@ -121,7 +199,7 @@ def board_json(c):
 
 def outline(c):
     s = c.status.get("size", {})
-    if s.get("ok") and s.get("best"):
+    if s.get("best") and c.holds("size"):              # a lapsed search says nothing about this design's size
         return s["best"]
     return json.loads(board_json(c).read_text())["outline"]
 
@@ -132,6 +210,9 @@ def st_build(c, a):
     rc, txt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log")
     rc, txt = sh([str(synth), "build", str(c.dd / "design.py"), "-v"], c.work / "build.log")
     last = txt.strip().splitlines()[-1] if txt.strip() else ""
+    problem, rows = CW.open_warnings(c.out, c.dd)
+    if rc == 0 and (problem or rows):                    # said now, not after the hours of layout
+        last += f"; fab will refuse: {problem or f'{len(rows)} circuit warnings without a current reason'}"
     return c.record("build", rc == 0, last)
 
 
@@ -203,6 +284,8 @@ def st_size(c, a):
     rc, txt = sh(cmd + size_args(a, req), c.work / "size.log")
     st = json.loads((c.work / "size" / "state.json").read_text()) if (c.work / "size" / "state.json").exists() else {}
     ok, detail = size_detail(st, req)
+    if ok and DI.changed(st.get("inputs"), DI.size_inputs(c.out, c.slug, board_json(c))):
+        ok, detail = False, f"the search in {c.work / 'size'} is for other inputs (see size.log): run `size` again"
     done = st.get("attempts", [])
     return c.record("size", ok, detail, best=st.get("best"), best_class=st.get("best_class"),
                     best_local=st.get("best_local"), finished=st.get("finished"), required=req,
@@ -213,22 +296,61 @@ def _seed_runs(c):
     return sorted(p for p in (c.work / "layout").glob("s*") if (p / "eval").exists())
 
 
+def seed_changes(c, run):
+    """What changed since a seed was routed: [] when it is a layout of the present design."""
+    was = DI.load(Path(run) / DI.SEED_FILE)
+    return DI.changed(was, c.seed_inputs()) if was else ["unrecorded inputs"]
+
+
+def _current_runs(c):
+    """(seeds routed from the present inputs, {name: [what changed]} of the others). The intent alone does not count:
+    a board is judged under the current one (`st_physics` copies it)."""
+    cur, old = [], {}
+    for r in _seed_runs(c):
+        ch = [x for x in seed_changes(c, r) if x != "intent"]
+        if ch:
+            old[r.name] = ch
+        else:
+            cur.append(r)
+    return cur, old
+
+
+def _route_seed(c, seed, a, judge_only=False):
+    """Route one seed (or judge a routed board again) and record the inputs it came from. A folder of that number is
+    replaced, and inputs that changed while it ran leave it without a record, so it never counts."""
+    run = c.work / "layout" / f"s{seed}"
+    if not judge_only and run.exists():
+        shutil.rmtree(run)
+    (run / DI.SEED_FILE).unlink(missing_ok=True)
+    inputs = c.seed_inputs()
+    env = dict(os.environ, HASLAM_EVAL="0", **({"HASLAM_TIME": str(a.time)} if a.time else {}),
+               **({"EVAL_ONLY": "1"} if judge_only else {}))
+    if judge_only:                                       # a crash must not leave the old reports to be read
+        for n in ("drc.json", "width.json"):
+            (run / "eval" / n).unlink(missing_ok=True)
+    sh(["bash", str(HERE / "layout.sh"), str(c.out / f"{c.slug}.kicad_pcb"), str(run), str(seed)],
+       c.work / f"layout-s{seed}{'-judge' if judge_only else ''}.log", env=env)
+    if not DI.changed(inputs, c.seed_inputs()) and run.exists():
+        (run / DI.SEED_FILE).write_text(json.dumps(inputs, indent=1))
+
+
 def _gates(run):
-    sys.path.insert(0, str(HERE))
     from size_search import gates
     return gates(run)
 
 
 def st_layout(c, a):
-    if not c.gate_ok("board") or c.status["board"].get("outline") != list(outline(c)):
+    if not c.holds("board"):
         return c.record("layout", False, "board stage is stale for the chosen outline: run `board` (and `preflight`) again")
     if not a.collect:                                   # --collect: only re-judge the seeds already routed
-        seed = a.seed or (len(_seed_runs(c)) + 1)
-        run = c.work / "layout" / f"s{seed}"
-        env = dict(os.environ, HASLAM_EVAL="0", **({"HASLAM_TIME": str(a.time)} if a.time else {}))
-        sh(["bash", str(HERE / "layout.sh"), str(c.out / f"{c.slug}.kicad_pcb"), str(run), str(seed)],
-           c.work / f"layout-s{seed}.log", env=env)
-    runs = _seed_runs(c)
+        _route_seed(c, a.seed or max([int(r.name[1:]) for r in _seed_runs(c) if r.name[1:].isdigit()] + [0]) + 1, a)
+    for r in _seed_runs(c):
+        if seed_changes(c, r) in (["judge"], ["intent", "judge"]) and r.name[1:].isdigit():
+            print(f"  {r.name}: only the width gate's inputs changed: judging the routed board again")
+            _route_seed(c, int(r.name[1:]), a, judge_only=True)
+    runs, old = _current_runs(c)
+    for name, ch in old.items():
+        print(f"  {name}: not counted, routed from other inputs ({', '.join(ch)})")
     res = {r.name: {k: v[1] for k, v in _gates(r).items()} for r in runs}
     passing = [r for r in runs if all(ok for ok, _ in _gates(r).values())]
     best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
@@ -237,6 +359,7 @@ def st_layout(c, a):
     if hint:
         print(f"  {hint}")
     return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC and width"
+                    + (f"; {len(old)} routed from other inputs not counted ({', '.join(old)})" if old else "")
                     + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)")
                     + (f"; {hint}" if hint else ""),
                     seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing], shrink_hint=hint)
@@ -312,7 +435,7 @@ def _best(c):
     provisional physics took the first seed, whatever its DRC and width (obd-solar FRICTION.md #82)."""
     best = c.status.get("layout", {}).get("best")
     if not best and c.provisional:
-        runs = sorted(_seed_runs(c), key=_provisional_rank)
+        runs = sorted(_current_runs(c)[0], key=_provisional_rank)
         best = str(runs[0]) if runs else None
         if best:
             print(f"provisional: using {Path(best).name}, the seed with the fewest DRC errors, then least too-narrow mm")
@@ -410,10 +533,6 @@ def physics_verdict(st):
     return not why, why, (int(bool(why)), len(blind), hard if tiers else float("inf"), priced)
 
 
-def _fresh(out, *inputs):
-    return out.exists() and all(out.stat().st_mtime >= p.stat().st_mtime for p in inputs if p.exists())
-
-
 def _load_json(p):
     try:
         return json.loads(Path(p).read_text())
@@ -422,13 +541,21 @@ def _load_json(p):
 
 
 def _saved(out, *inputs):
-    """out exists, is newer than every input, and parses: a seed's saved result can be reused."""
-    return _fresh(out, *inputs) and _load_json(out) is not None
+    """out parses and was made from these inputs' present contents (`_made_from` recorded them): a seed's saved result
+    can be reused. By content, not file times: a copied or restored board is older than a result of another one."""
+    made = (_load_json(out.with_name("made_from.json")) or {}).get(out.name)
+    return made is not None and made == [DI.file_hash(p) for p in inputs] and _load_json(out) is not None
+
+
+def _made_from(out, before):
+    """Record beside `out` the input hashes taken before it was computed."""
+    p = out.with_name("made_from.json")
+    p.write_text(json.dumps(dict(_load_json(p) or {}, **{out.name: before}), indent=1))
 
 
 def _evaluate(c, run, refresh=False):
-    """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs newer than its board and
-    intent unless refresh. Each output is written under a temporary name and renamed when complete, so a stage killed
+    """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs made from its present board
+    and intent (`_saved`) unless refresh. Each output is written under a temporary name and renamed when complete, so a stage killed
     mid-seed (the doorman-bus-gw test, 2026-12-05: the 2 h job limit) keeps every finished seed and leaves no half-written
     file that a rerun would take for a result. Returns (status dict or None, error text or None)."""
     board = run / f"{c.slug}.kicad_pcb"
@@ -440,6 +567,7 @@ def _evaluate(c, run, refresh=False):
         # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop
         # (FRICTION #52)
         part = ex.with_name("excite.part.json")
+        before = [DI.file_hash(board), DI.file_hash(intent)]
         rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.excite.evaluate", str(board), "--intent", str(intent),
                     "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(part)],
                    c.work / f"excite-{run.name}.log", env=env)
@@ -450,15 +578,18 @@ def _evaluate(c, run, refresh=False):
             return None, f"haslam.excite.evaluate {why}; see {c.work / f'excite-{run.name}.log'}"
         if part.exists():
             os.replace(part, ex)
+            _made_from(ex, before)
     else:
-        print(f"  {run.name}: reusing the saved evaluation (eval/excite.json is newer than its board and intent)")
+        print(f"  {run.name}: reusing the saved evaluation (eval/excite.json was made from this board and intent)")
     if refresh or not _saved(sp, ex, intent):
         part = sp.with_name("status.part.json")
+        before = [DI.file_hash(ex), DI.file_hash(intent)]
         sh([py, "-u", "-W", "ignore", "-m", "haslam.intent", "status", str(ex), "--intent", str(intent),
             "--detailed", "-o", str(part)], c.work / f"status-{run.name}.log", env=env)
         if not part.exists():
             return None, None                   # a stale status.json is no verdict on the new evaluation
         os.replace(part, sp)
+        _made_from(sp, before)
     return _load_json(sp), None
 
 
@@ -473,15 +604,19 @@ def edge_critical(intent):
 
 
 def _return_path(c, run, refresh=False):
-    """haslam.physics.return_path of one routed seed (eval/return_path.json, reused while newer than the board and
+    """haslam.physics.return_path of one routed seed (eval/return_path.json, reused while made from this board and
     intent). Returns the result dict, or None when it did not run (the log says why)."""
     board = run / f"{c.slug}.kicad_pcb"
     intent = run / f"{c.slug}.haslam_intent.json"
     out = run / "eval/return_path.json"
-    if refresh or not _fresh(out, board, intent):
+    if refresh or not _saved(out, board, intent):
         env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
+        before = [DI.file_hash(board), DI.file_hash(intent)]
+        out.unlink(missing_ok=True)
         sh([str(REPO / "haslam/.venv/bin/python"), "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
             str(board), "-o", str(out)], c.work / f"return-path-{run.name}.log", env=env)
+        if out.exists():
+            _made_from(out, before)
     return json.loads(out.read_text()) if out.exists() else None
 
 
@@ -504,6 +639,9 @@ def st_physics(c, a):
     Before, the first passing seed was the only one evaluated, and a failed gate never tried the others."""
     lay = c.status.get("layout", {})
     passing = lay.get("passing") or ([lay["best"]] if lay.get("best") else [])
+    if c.provisional:                                       # layout's record may be of an earlier design
+        cur = {str(r) for r in _current_runs(c)[0]}
+        passing = [p for p in passing if p in cur]
     if not passing:
         best = _best(c)                                     # provisional: the least bad routed seed
         passing = [best] if best else []
@@ -513,6 +651,10 @@ def st_physics(c, a):
     gate_rp = getattr(a, "return_gate", False)
     for b in passing:
         run = Path(b)
+        now, own = (d / f"{c.slug}.haslam_intent.json" for d in (c.out, run))
+        if now.exists() and DI.file_hash(now) != DI.file_hash(own):
+            shutil.copyfile(now, own)
+            print(f"  {run.name}: judged under the design's present intent, not the one it was routed with")
         st, err = _evaluate(c, run, refresh=a.fresh)
         if err:
             return c.record("physics", False, f"{run.name}: {err}")
@@ -622,8 +764,12 @@ def tj_disagreements(calcs, tj, tol=TJ_TOLERANCE_C):
 
 
 def _chosen(c):
-    """The seed later stages work on: the physics stage's pick, else the layout stage's (provisional) best."""
-    return c.status.get("physics", {}).get("best") or _best(c)
+    """The seed later stages work on: the physics stage's pick, else the layout stage's (provisional) best. An earlier
+    design's pick is no choice for this one (provisional runs; otherwise physics has lapsed and the stage is refused)."""
+    best = c.status.get("physics", {}).get("best")
+    if best and c.provisional and Path(best).name not in {r.name for r in _current_runs(c)[0]}:
+        best = None
+    return best or _best(c)
 
 
 def st_warnings(c, a):
@@ -734,13 +880,37 @@ def st_fab(c, a):
     rep = (c.out / "report.md").read_text() if (c.out / "report.md").exists() else ""
     blocking = "BLOCKING" in rep and "not ready for fabrication" in rep.lower()
     best = Path(c.status["physics"]["best"])
-    fab = c.work / "fab"
-    if fab.exists():
-        shutil.rmtree(fab)
-    rc, txt = sh([sys.executable, str(HERE / "fab_outputs.py"), str(best / f"{c.slug}.kicad_pcb"), str(fab)],
-                 c.work / "fab.log")
+    fab, src = c.work / "fab", c.work / "fab-in"
+    for d in (fab, src):
+        shutil.rmtree(d, ignore_errors=True)
+    problem, rows = CW.open_warnings(c.out, c.dd)
+    if problem or rows:
+        if rows:
+            print(CW.how_to(rows, c.out))
+        return c.record("fab", False, problem or f"{len(rows)} circuit warnings without a reason for this circuit in "
+                        f"{CW.FILE}: " + ", ".join(sorted({r["check"] for r in rows})))
+    src.mkdir()
+    # the seed with the design's present part fields (LCSC numbers and MPNs may change without a new layout); refuses
+    # a board whose pad nets are not the schematic's
+    pcb = src / f"{c.slug}.kicad_pcb"
+    for n in (f"{c.slug}.kicad_pro", f"{c.slug}.kicad_dru", "fp-lib-table"):
+        if (best / n).exists():
+            shutil.copyfile(best / n, src / n)
+    rc, txt = sh(kpy() + [str(HERE / "sch_to_board.py"), "--update", str(c.out), str(best / pcb.name), str(pcb)],
+                 c.work / "fab-update.log")
+    if rc or not pcb.exists():
+        return c.record("fab", False, f"{best.name} is not a layout of this design: " + tail_text(txt))
+    rc, txt = sh([sys.executable, str(HERE / "fab_outputs.py"), str(pcb), str(fab)], c.work / "fab.log")
     ok = rc == 0 and (fab / "fab-report.json").exists() and not blocking
-    return c.record("fab", ok, ("blocking questions open in report.md; " if blocking else "") + tail_text(txt))
+    detail = ("blocking questions open in report.md; " if blocking else "") + tail_text(txt)
+    if ok:
+        rc, txt = sh(kpy() + [str(HERE / "board_matches.py"), str(fab / pcb.name), str(c.out / "netlist.json")],
+                     c.work / "fab-matches.log")
+        ok, detail = rc == 0, (f"{best.name}; " if rc == 0 else "") + tail_text(txt) + ("; " + detail if rc == 0 else "")
+    if not ok:                                            # nothing that could be ordered stays behind a failed gate
+        for f in [*fab.glob("*.zip"), *fab.glob("*-cpl.csv"), *fab.glob("*-bom.csv")]:
+            f.unlink()
+    return c.record("fab", ok, detail)
 
 
 RUN = {"build": st_build, "board": st_board, "preflight": st_preflight, "size": st_size, "layout": st_layout,
@@ -765,7 +935,7 @@ def main(argv=None):
                     help="physics: fail a seed with a return-path warning (haslam.physics.return_path, dV/V >= 0.05) "
                          "on a net the intent states an edge for (nets.<net>.t_r_s); default: reported only")
     ap.add_argument("--fresh", action="store_true",
-                    help="physics: re-evaluate every seed (default: reuse eval/ outputs newer than board and intent)")
+                    help="physics: re-evaluate every seed (default: reuse eval/ outputs made from this board and intent)")
     ap.add_argument("--provisional", action="store_true",
                     help="run past unmet gates to explore later stages; results are marked provisional, never count "
                          "as passed, and fab refuses to run on them")
@@ -778,13 +948,16 @@ def main(argv=None):
             ok = c.gate_ok(s)
             mark = "PASS" if ok else ("PROV" if st and st.get("provisional") else
                                       ("STALE" if st and st["ok"] else ("FAIL" if st else "----")))
-            print(f"{mark:5} {s:9} {st['detail'] if st else ''}")
+            why = c.lapsed(s) if mark == "STALE" else []
+            print(f"{mark:5} {s:9} " + (f"[changed: {', '.join(why[:6])}{' ...' if len(why) > 6 else ''}] " if why else
+                                        f"[{nxt} first] " if mark == "STALE" else "")
+                  + (st["detail"] if st else ""))
             if not ok and nxt is None:
                 nxt = s
         print(f"next: {nxt}" if nxt else "all gates pass")
         return 0
     i = STAGES.index(a.stage)
-    unmet = [s for s in STAGES[:i] if not c.gate_ok(s)]
+    unmet = [s for s in STAGES[:i] if not c.holds(s)]
     if unmet and (not a.provisional or a.stage == "fab"):
         print(f"refused: {a.stage} needs {', '.join(unmet)} to pass first (pipeline.py {c.dd} status)"
               + ("; fab never runs provisionally (use fab_outputs.py --allow-open for a review copy)"
@@ -793,6 +966,7 @@ def main(argv=None):
     if unmet:
         c.provisional = True
         print(f"provisional: {a.stage} runs although {', '.join(unmet)} did not pass; its result will not count")
+    c.began = c.upstream(a.stage)
     return RUN[a.stage](c, a)
 
 
