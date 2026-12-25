@@ -294,8 +294,9 @@ def shrink_hint(ext, margin=SHRINK_MARGIN_MM):
 def _provisional_rank(run):
     """Sort key for a seed that failed a gate: KiCad DRC errors + unconnected; then the nets the width gate fails (its
     own verdict: physics by default); then how far past their limits they are (sum over failing nets of the worst of
-    rise / limit, drop / allowed, J / J limit; 0 under the IPC verdict); then too-narrow mm; then the seed's name.
-    A missing report ranks last. (By IPC mm alone it chose a seed whose rail dropped 851 mV over one at 454 mV, 0.02 mm
+    rise / limit, drop / allowed, J / J limit; under the IPC verdict the gate judges length only, so this is 0); then
+    too-narrow mm; then the seed's name. What is not known ranks last: a missing or incomplete report, a net the physics
+    verdict fails with no value past its limit (an open, copper that could not be solved). (By IPC mm alone it chose a seed whose rail dropped 851 mV over one at 454 mV, 0.02 mm
     apart: obd-solar FRICTION.md #95.)"""
     inf = float("inf")
     try:
@@ -305,15 +306,16 @@ def _provisional_rank(run):
         drc = inf
     try:
         w = json.loads((run / "eval" / "width.json").read_text())
-        nets, fail = w.get("nets", {}), w.get("fail", [])
-        narrow = sum(n.get("short_mm", 0.0) for n in nets.values() if n.get("verdict") == "fail")
+        nets, fail = w["nets"], w["fail"]
+        narrow = sum(nets[f]["short_mm"] for f in fail)
 
         def excess(n):
             ratios = [(n.get(a) or 0.0) / n[b] for a, b in (("hot_rise_c", "rise_limit_c"), ("drop_mv", "drop_allow_mv"),
                                                             ("j_a_mm2", "j_limit_a_mm2")) if n.get(b)]
-            return max(ratios, default=0.0)
-        severity, n_fail = sum(excess(nets.get(f, {})) for f in fail), len(fail)
-    except (OSError, ValueError):
+            worst = max(ratios, default=0.0)
+            return worst if worst > 1 else inf
+        severity, n_fail = 0.0 if w["verdict"] == "ipc" else sum(excess(nets[f]) for f in fail), len(fail)
+    except (OSError, ValueError, KeyError):
         n_fail = severity = narrow = inf
     return (drc, n_fail, round(severity, 3), narrow, run.name)
 
