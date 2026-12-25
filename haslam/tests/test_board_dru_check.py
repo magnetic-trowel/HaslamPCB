@@ -96,6 +96,25 @@ CASES = [
         ("via_dangling (max 1)", True), ("disallow", True), ('assertion "A.Width > 0"', True),
         ('assertion "A.Zork == 1mm"', True), ("assertion 2", False)]],
 ]
+CASES += [   # forms the static pass refused (or passed) against KiCad: layer patterns and limits, the last severity,
+    # unquoted conditions, spaces around a dot, escaped apostrophes
+    (f"form_{k}", f'(version 1)\n(rule "u" {c} (constraint clearance (min 1mm)))', ok) for k, (c, ok) in enumerate([
+        *((f'(layer "{x}")', True) for x in ("*", "F.*", "In*.Cu", "In?.Cu", "*Mask", "Edge*", "User.*", "F.C?",
+                                             "In62.Cu", "User.45", "Rescue")),
+        *((f'(layer "{x}")', False) for x in ("X*", "f.*", "[FB].Cu", "outer*", "In63.Cu", "In0.Cu", "User.46", "")),
+        ("(layer F.*)", True), ('(layer "*") (layer F.Cu)', True), ('(layer F.Cu) (layer "*")', False),
+        ('(layer "F.Cu") (layer "B.Cu")', False),
+        ("(severity error) (severity warning)", True), ("(severity error) (severity warn)", False),
+        ("(condition A.Locked)", True), ("(condition 'A.Locked')", True), ("(condition A.NetName=='x')", True),
+        ("(condition 1mm)", True), ("(condition 1)", False), ("(condition 1.5)", False),
+        ("(condition A.Locked A.Locked)", False),
+        *((f'(condition "{x}")', ok) for x, ok in (
+            ("A .Locked", True), ("A. Locked", True), ("A  .  Locked", True), ("A . Width > 1mm", True),
+            ("A. memberOfFootprint ('U1')", True), ("AB . isCoupledDiffPair()", True), ("A..Locked", False),
+            ("A.", False), ("A .", False), ("A. 1", False), ("A.Locked .x", False), ("A. Wdth", False),
+            (r"A.NetName == 'a\'b'", True), (r"A.NetName == 'it\'s' || A.NetName == 'b'", True),
+            (r"A.NetName == 'a\\'b'", True), (r"A.NetName == 'a\qb'", True), (r"A.NetName == '\'' && B.Lockd", False),
+            (r"A\qB == 1mm", False)))])]
 STATIC_WARN_ONLY: set = set()
 
 

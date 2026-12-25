@@ -926,7 +926,7 @@ def read_dru(path):
             cons.append(d)
         out.append(dict(name=r[1] if len(r) > 1 and type(r[1]) is str else "",
                         # a second (condition) overwrites the first in KiCad
-                        condition=sexpr.last_value(r, "condition", ""), layer=value(r, "layer", ""),
+                        condition=sexpr.last_value(r, "condition", ""), layer=sexpr.last_value(r, "layer", ""),
                         constraints=cons))
     return out
 

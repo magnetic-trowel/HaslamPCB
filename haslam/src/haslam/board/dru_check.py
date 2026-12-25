@@ -32,6 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from haslam import proc
+from haslam.board.sexpr import unescape
 
 # ---------------------------------------------------------------- vocabulary
 # Names come from haslam/board/dru_vocab/<label>.json, generated from KiCad's source and
@@ -125,11 +126,19 @@ def vocab_for(version: str) -> str | None:
     return None
 
 
-_LAYER = re.compile(r"(F|B)\.(Cu|Adhes|Adhesive|Paste|SilkS|Silkscreen|Mask|CrtYd|Courtyard|Fab)"
-                    r"|In([1-9]|[12][0-9]|30)\.Cu|Dwgs\.User|Cmts\.User|Eco[12]\.User"
-                    r"|User\.(Drawings|Comments|Eco[12]|[1-9][0-9]?)|Edge\.Cuts|Margin|outer|inner"
-                    r"|[?*]\.(Cu|Adhes|Adhesive|Paste|SilkS|Silkscreen|Mask|CrtYd|Courtyard|Fab)")
+# every layer name KiCad 10.0.7 and 11.0.0-rc1 know, whatever the board's stackup (measured)
+_LAYERS = {*(f"{s}.{x}" for s in "FB" for x in ("Cu", "Adhes", "Adhesive", "Paste", "SilkS", "Silkscreen", "Mask",
+                                                "CrtYd", "Courtyard", "Fab")),
+           *(f"In{k}.Cu" for k in range(1, 63)), *(f"User.{k}" for k in range(1, 46)),
+           "Dwgs.User", "Cmts.User", "Eco1.User", "Eco2.User", "User.Drawings", "User.Comments", "User.Eco1",
+           "User.Eco2", "Edge.Cuts", "Margin", "Rescue"}
 _VALUE = re.compile(r"^([-+]?\d+(?:[.,]\d*)?)( ?)(mm|mil|in|deg|ps|fs)?$")
+
+
+def _is_layer(name: str) -> bool:
+    """Whether KiCad takes `name` in (layer ...): outer, inner, or a pattern (`*`, `?`) that some layer matches."""
+    rx = re.compile("".join({"*": ".*", "?": "."}.get(c, re.escape(c)) for c in name))
+    return name in ("outer", "inner") or any(map(rx.fullmatch, _LAYERS | BOARD_LAYERS))
 
 
 @dataclass
@@ -213,19 +222,14 @@ def _read(text: str, issues: list) -> list:
         elif c == '"':
             l0, c0 = line, col
             adv()
-            buf = []
+            j = i
             while i < n and text[i] != '"':
-                if text[i] == "\\" and i + 1 < n:
-                    buf.append(text[i + 1])
-                    adv(2)
-                    continue
-                buf.append(text[i])
-                adv()
+                adv(2 if text[i] == "\\" and i + 1 < n else 1)
             if i >= n:
                 issues.append(Issue(l0, c0, "error", "unterminated string"))
                 break
             adv()
-            stack[-1].items.append(Atom("".join(buf), True, l0, c0))
+            stack[-1].items.append(Atom(unescape(text[j:i - 1]), True, l0, c0))
         else:
             l0, c0, j = line, col, i
             while i < n and text[i] not in ' \t\r\n()";':
@@ -243,8 +247,8 @@ def _head(node) -> str:
 
 
 # ---------------------------------------------------------------- condition expressions
-_TOK = re.compile(r"\s*(?:(?P<str>'(?:[^'\\]|\\.)*')|(?P<num>\d+(?:[.,]\d*)?(?:\s*(?:mm|mil|in|deg|ps|fs)(?![A-Za-z0-9]))?)"
-                  r"|(?P<id>[A-Za-z_][A-Za-z_0-9.]*)|(?P<op>&&|\|\||==|!=|>=|<=|[<>!+\-*/(),])"
+_TOK = re.compile(r"\s*(?:(?P<str>'(?:[^'\\]|\\'|\\(?!'))*')|(?P<num>\d+(?:[.,]\d*)?(?:\s*(?:mm|mil|in|deg|ps|fs)(?![A-Za-z0-9]))?)"
+                  r"|(?P<id>[A-Za-z_][A-Za-z_0-9]*(?: *\. *[A-Za-z_][A-Za-z_0-9]*)*(?: *\.)?)|(?P<op>&&|\|\||==|!=|>=|<=|[<>!+\-*/(),])"
                   r"|(?P<bad>\S))")
 
 
@@ -283,6 +287,13 @@ def _arguments(toks: list, k: int) -> int:
     return n
 
 
+def token_text(m) -> str:
+    """The text of a _TOK match: a name without the spaces KiCad allows around its dot (`A . Locked`), a string with
+    its one escape (`\\'`) resolved."""
+    t = m.group(m.lastgroup)
+    return t.replace(" ", "") if m.lastgroup == "id" else t.replace("\\'", "'") if m.lastgroup == "str" else t
+
+
 def _tokens(expr: str) -> list:
     """(kind, text) tokens of an expression, up to an unterminated string."""
     toks, pos = [], 0
@@ -292,7 +303,7 @@ def _tokens(expr: str) -> list:
             break
         pos = m.end()
         kind = m.lastgroup
-        toks.append((kind, m.group(kind)))
+        toks.append((kind, token_text(m)))
         if kind == "bad" and m.group(kind) == "'":
             break  # unterminated string: the rest is its contents
     return toks
@@ -619,6 +630,11 @@ def _check_rule(node: Node, issues: list) -> str:
             if h == "condition":
                 issues.append(Issue(child.line, child.col, "warning", "second condition silently overwrites the "
                                                                       "first; join them with && in one condition", name))
+            elif h == "severity":
+                issues.append(Issue(child.line, child.col, "warning", "second severity overwrites the first", name))
+            elif [getattr(a, "text", "").strip("*") for a in seen[h].items[1:]] == [""]:
+                issues.append(Issue(child.line, child.col, "warning", "second layer overwrites the first, which "
+                                                                      "names every layer", name))
             else:
                 issues.append(Issue(child.line, child.col, "error", f"second ({h} ...) clause", name))
         seen[h] = child
@@ -630,12 +646,15 @@ def _check_rule(node: Node, issues: list) -> str:
         if h == "severity" and v.text not in SEVERITIES:
             issues.append(Issue(v.line, v.col, "error", f"severity '{v.text}' not one of "
                                                         f"{', '.join(sorted(SEVERITIES))}", name))
-        elif h == "layer" and not _LAYER.fullmatch(v.text) and v.text not in BOARD_LAYERS:
+        elif h == "layer" and not _is_layer(v.text):
             issues.append(Issue(v.line, v.col, "error", f"layer '{v.text}' is not a KiCad layer name "
                                                         f"(e.g. \"F.Cu\", \"In1.Cu\", \"F.Courtyard\", outer, inner)", name))
         elif h == "condition":
             if not v.quoted:
-                issues.append(Issue(v.line, v.col, "error", "condition must be a double-quoted string", name))
+                number = re.match(r"[-+]?[\d.]+$", v.text)
+                issues.append(Issue(v.line, v.col, "error" if number else "warning",
+                                    "condition must be a double-quoted string" if number else
+                                    "put the condition in double quotes; KiCad loads it as it is", name))
             _check_expr(v.text, (v.line, v.col), name, issues)
     if not ctypes:
         issues.append(Issue(node.line, node.col, "warning", "rule has no constraint; it does nothing", name))

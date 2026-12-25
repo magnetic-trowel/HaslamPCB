@@ -64,7 +64,7 @@ UNDEF = Undefined()
 # ----------------------------------------------------------------------------- parsing
 _TOK = re.compile(r"""\s*(?:
     (?P<num>\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)(?P<unit>mm|mil|in|um|nm|deg)?
-  | '(?P<str>(?:[^'\\]|\\.)*)(?:'|$)
+  | '(?P<str>(?:[^'\\]|\\'|\\(?!'))*)(?:'|$)
   | (?P<id>[A-Za-z_][A-Za-z_0-9]*)
   | (?P<op>==|!=|<=|>=|&&|\|\||[()!<>.,+\-*/])
 )""", re.X)
@@ -83,7 +83,7 @@ def tokenize(text):
         if m.group("num") is not None:
             out.append(("num", float(m.group("num")) * COND_UNITS.get(m.group("unit"), 1.0), m.group("unit")))
         elif m.group("str") is not None:
-            out.append(("str", re.sub(r"\\(.)", r"\1", m.group("str")), None))
+            out.append(("str", m.group("str").replace("\\'", "'"), None))
         elif m.group("id") is not None:
             out.append(("id", m.group("id"), None))
         elif m.group("op") is not None:
@@ -492,8 +492,8 @@ def read_dru(path):
             cons.append(d)
         cond = sexpr.last_value(r, "condition", "") or ""   # KiCad keeps the last condition
         out.append(dict(name=r[1] if len(r) > 1 and isinstance(r[1], str) else "", condition=cond,
-                        layer=sexpr.value(r, "layer", "") or "", constraints=cons,
-                        severity=sexpr.value(r, "severity", None)))
+                        layer=sexpr.last_value(r, "layer", "") or "", constraints=cons,
+                        severity=sexpr.last_value(r, "severity")))
     return out
 
 
