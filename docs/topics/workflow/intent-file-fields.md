@@ -90,7 +90,7 @@ Converter stage loads (a commutation cell, buck / boost / inverting / 4-switch; 
 
 | | Value | Source |
 |---|---|---|
-| R | min over the stage's current-carrying parts, each as the output current it allows: controller I_out max (part table, else `SWITCHER_TABLE`), inductor rating ("x A" in its value, else sqrt(40 K / (R_th DCR)), R_th = 176 K/W × a^-0.577), external switch I_D, rectifier I_F, output power connector's class rating | datasheet library; [inductor rating fit](../../../tools/research/power/inductor_rating_fit.py) |
+| R | min over the stage's current-carrying parts, each as the output current it allows: controller I_out max (part table, else `SWITCHER_TABLE` in `circuit/part_limits.py`), inductor rating ("x A" in its value, else sqrt(40 K / (R_th DCR)), R_th = 176 K/W × a^-0.577), external switch I_D, rectifier I_F, output power connector's class rating | datasheet library; [inductor rating fit](../../../tools/research/power/inductor_rating_fit.py) |
 | f | 0.6 when the output rail has a power or USB connector on it (the output leaves the board), else 0.1 (on-board MCU and peripherals) | `loads.FRACTION`, role from the brief's connector subtypes |
 | band | f R / 3 .. min(3 f R, R) | |
 

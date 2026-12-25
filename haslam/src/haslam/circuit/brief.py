@@ -384,6 +384,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         'converters_without_cell': [dict(u, ic=nl.parts[u['ic']].refdes, ic_value=nl.parts[u['ic']].value,
                                          inductors=[nl.parts[x].refdes for x in u['inductors']])
                                     for u in st.get('converters_without_cell') or []],
+        'cells_not_priced': st.get('cells_not_priced') or [],
         'runtime_s': round(time.perf_counter() - t0, 3),
     }
     out = {'schema': SCHEMA, 'board': {'path': str(getattr(board, 'path', '') or ''), 'footprints': len(nl.parts),

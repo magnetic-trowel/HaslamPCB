@@ -52,7 +52,7 @@ import re
 
 from haslam.budget import now as clock_now
 from haslam.circuit.resolve import bound, need
-from haslam.circuit.values import NUM
+from haslam.circuit.values import current_rating
 from haslam.circuit.names import SUPPLY_PIN
 
 from .critical_grid import Anchor
@@ -221,8 +221,8 @@ def source_rating(ctx, u, net, cells):
     if kind == "module":
         return 0.3
     if kind == "inductor":
-        a = re.search(r"(?<![\d.])" + NUM + r"\s*A\b", p.get("value") or "")
-        return 0.6 * float(a.group(1)) if a else 1.0
+        a = current_rating(p.get("value"))
+        return 0.6 * a if a else 1.0
     return None
 
 

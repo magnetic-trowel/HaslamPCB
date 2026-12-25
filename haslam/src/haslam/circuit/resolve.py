@@ -14,12 +14,14 @@ A value the board states (a net name, a regulator's part number, a divider) or t
 is estimated from the parts, never a bare constant:
 
 - a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a converter's
-  bus takes the converter's input prior, capped by its switch's rating, haslam.physics.priors.cell_v_in), else the
+  bus lies in its part's own input or output range, haslam.circuit.part_limits, else in the class prior of converter
+  inputs, capped by its switch's rating), else the
   interval the board bounds it to (the lowest capacitor rating on it, a battery of unknown chemistry,
   haslam.circuit.roles._rail_voltage), else the span of the board's own stated rails, else the low-voltage range
   [VOLTS_FLOOR, VOLTS_SELV]; the typical of an interval is its geometric mean (haslam.intent.facts.interval);
-- a cell's current: its parts' ratings (inductor, switcher table, part table I_out max, a controller's class prior
-  from the datasheet library by package, haslam.excite.loads.CLASS_A); its f_sw: the part table, the switcher table,
+- a cell's current: a share of its weakest part's rating (the inductor's text, the controller's in the parts library
+  or the switcher table, haslam.circuit.structures._cell_ratings; a controller's class prior from the library by
+  package, haslam.excite.loads.CLASS_A, where nothing rates it); its f_sw: the part table, the switcher table,
   else the class range F_SW_PRIOR; its edge: the part table, else the class default of its switch kind;
 - a power path's current: its pass elements' ratings and dissipation (haslam.circuit.structures._path_current).
 
@@ -125,20 +127,79 @@ def _cell_bus(s):
     return s.get('rail') or s.get('vout')
 
 
-def _cell_v_prior(s, nets):
-    """(V, lo, hi, basis) of a converter on a bus of unknown voltage: the class prior of converter inputs, capped by
-    the switch's rating (a part is not run above V_abs / RATING_MARGIN) and by what the board bounds the bus to."""
+def _converter_bounds(net, structs, nets, text):
+    """[(lo or None, hi or None, why)] what the converters on `net` say of its volts: their parts' input and output
+    ranges (haslam.circuit.part_limits), and a step-down stage's output below its input, a step-up's above it, wherever
+    the other rail's volts are stated."""
+    from .part_limits import bus_range
+    stated = lambda n: abs(float(nets[n]['volts'])) if (nets.get(n) or {}).get('volts') and not nets[n].get('volts_assumed') else None
+    out = []
+    for s in structs:
+        if s.get('kind') != 'commutation_cell' or s.get('class') not in ('buck', 'boost', 'inverting'):
+            continue
+        cls, bus, vin, vout = s['class'], _cell_bus(s), s.get('vin'), s.get('vout')
+        t, four = text(s.get('controller')) if s.get('controller') else '', s.get('topology') == 'buck_boost_4switch'
+        name = t.split(' ')[0] if t else s['id']
+        ends = []
+        if net == bus:
+            ends.append('boost' if cls == 'boost' else 'buck')
+        elif net == vin and cls == 'boost':
+            ends.append('buck')                          # the same part's input range
+        for side in ends:
+            r = bus_range(t, side) if t else None
+            if r:
+                out.append((r[0], r[1], f"{name}: {r[2]}"))
+        if four or cls == 'inverting':
+            continue
+        if net == bus and cls == 'buck' and stated(vout):
+            out.append((stated(vout), None, f"{name} steps it down to {stated(vout):g} V"))
+        elif net == bus and cls == 'boost' and stated(vin):
+            out.append((stated(vin), None, f"{name} steps it up from {stated(vin):g} V"))
+        elif net == vin and cls == 'boost' and stated(bus):
+            out.append((None, stated(bus), f"{name} steps it up to {stated(bus):g} V"))
+        elif net == vout and cls == 'buck' and stated(bus):
+            out.append((None, stated(bus), f"{name} makes it from {stated(bus):g} V"))
+    return out
+
+
+def _within(lo, hi, bounds):
+    """(lo, hi, whys) of an interval narrowed by each bound that leaves it non-empty; a bound that contradicts the rest is
+    left out (two readings of the board disagree: the narrower claim is not worth more than the interval)."""
+    why = []
+    for a, b, w in bounds:
+        l2, h2 = max(lo, a) if a else lo, min(hi, b) if b else hi
+        if l2 <= h2 and (l2, h2) != (lo, hi):
+            lo, hi = l2, h2
+            why.append(w)
+    return lo, hi, why
+
+
+def _cell_v_prior(s, nets, structs=(), text=lambda u: ''):
+    """(V, lo, hi, basis) of a converter on a bus of unknown voltage: the class prior of converter inputs, narrowed to what
+    the board bounds the bus to and to what the converters on it can take and make of it (_converter_bounds), and below
+    the switch's rating (a part is not run above V_abs / RATING_MARGIN) where no part states its range. The value is the
+    class prior's typical where that lies inside, else the geometric mean of the interval left: a 5.5 V regulator is
+    never priced at 12 V."""
     from haslam.physics import criteria as CR
     ex = s.get('excite') or {}
-    v = V_IN_TYP
-    d = nets.get(_cell_bus(s)) or {}
-    iv = (d.get('volts_belief') or {}).get('interval')
-    hi = min([x for x in (iv[1] if iv else None, ex.get('V_abs') and ex['V_abs'] / CR.RATING_MARGIN) if x] or [V_IN_RANGE[1]])
-    lo = min(max(float(iv[0]) if iv else V_IN_RANGE[0], V_IN_RANGE[0]), hi)
-    v = min(max(v, lo), hi)
-    basis = (f"converter input of unknown voltage: the class prior {V_IN_TYP:g} V ({V_IN_RANGE[0]:g}-{V_IN_RANGE[1]:g})"
-             + (f", capped at its switch rating / {CR.RATING_MARGIN:g}" if ex.get('V_abs') else '')
-             + (f", within {iv[0]:g}-{iv[1]:g} V the board bounds the bus to" if iv else ''))
+    bus = _cell_bus(s)
+    iv = ((nets.get(bus) or {}).get('volts_belief') or {}).get('interval')
+    bounds = _converter_bounds(bus, structs or [s], nets, text)
+    va = ex.get('V_abs') and ex['V_abs'] / CR.RATING_MARGIN
+    part = any(b[1] for b in bounds)
+    # a part's own range replaces the class prior's ends (a 0.9 V boost, an 80 V buck); the board's interval only narrows
+    lo, hi = VOLTS_FLOOR if any(b[0] for b in bounds) else V_IN_RANGE[0], max([V_IN_RANGE[1]] + [b[1] for b in bounds if b[1]])
+    if iv and iv[1]:
+        lo, hi = min(max(float(iv[0]), lo), float(iv[1])), float(iv[1])
+    lo, hi, why = _within(lo, hi, bounds)
+    if va and not part:
+        lo, hi = min(lo, va), min(hi, va)
+    v = V_IN_TYP if lo <= V_IN_TYP <= hi else gmean(lo, hi)
+    basis = (f"converter bus of unknown voltage, {lo:.3g}-{hi:.3g} V: "
+             + ('; '.join(why) if why else f"the class prior {V_IN_TYP:g} V ({V_IN_RANGE[0]:g}-{V_IN_RANGE[1]:g})")
+             + (f", capped at its switch rating / {CR.RATING_MARGIN:g}" if va and not part else '')
+             + (f", within {iv[0]:g}-{iv[1]:g} V the board bounds the bus to" if iv else '')
+             + ("; typical the class prior" if v == V_IN_TYP else "; typical the geometric mean"))
     return v, lo, hi, basis
 
 
@@ -171,13 +232,28 @@ def resolve(brief, nl=None, roles=None):
     need_v |= {s[k] for s in structs for k in RAIL_KEYS if isinstance(s.get(k), str) and s.get(k) in nets}
     need_v -= {n for n, d in nets.items() if d.get('role') == 'ground'}
 
+    # 0. a battery net read as one Li-ion cell (its name, a holder) that a converter steps down to more than a cell has:
+    #    a pack of several, of unknown count
+    for n, d in nets.items():
+        vb = d.get('volts_belief') or {}
+        if d.get('volts') and str(vb.get('relative_to') or '').endswith('one Li-ion cell') and f"nets.{n}.volts" not in stated:
+            down = [abs(float(nets[s['vout']]['volts'])) for s in structs if s.get('kind') == 'commutation_cell' and s.get('class') == 'buck'
+                    and s.get('topology') != 'buck_boost_4switch' and _cell_bus(s) == n
+                    and (nets.get(s.get('vout')) or {}).get('volts') and not nets[s['vout']].get('volts_assumed')]
+            if down and max(down) > vb['interval'][1]:
+                d['volts'], d['volts_belief'] = None, dict(vb, value=None, interval=None, relative_to='a battery of unknown cell count')
+                for s in structs:
+                    if s.get('kind') == 'commutation_cell' and _cell_bus(s) == n and s.get('excite'):
+                        s['excite']['V'] = None
+                        if s.get('class') != 'half_bridge':
+                            s['excite']['t_sw_ns'] = None
     # 1. converter buses: the converter's input prior where nothing states the bus
     for s in structs:
         if s.get('kind') != 'commutation_cell':
             continue
         bus = _cell_bus(s)
         if bus in nets and nets[bus].get('volts') is None:
-            v, lo, hi, basis = _cell_v_prior(s, nets)
+            v, lo, hi, basis = _cell_v_prior(s, nets, structs, text)
             _assume_net(bus, nets[bus], v, lo, hi, 'prior', f"bus of {s['id']}: {basis}")
     # 2. power paths do not change voltage: an unknown end takes the other's
     for s in structs:
@@ -196,6 +272,8 @@ def resolve(brief, nl=None, roles=None):
         if d is None or d.get('volts') is not None:
             continue
         lo, hi, why = _rail_bounds(d, known)
+        lo, hi, more = _within(lo, hi, _converter_bounds(n, structs, nets, text))
+        why += ''.join(f"; {w}" for w in more)
         _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
 
     # 4. structures' own values
@@ -274,7 +352,7 @@ def resolve(brief, nl=None, roles=None):
                 t = float(need(ex, 't_sw_ns', sid))
                 tx = text(ctrl)
                 klass = 'gan' if ('GaN' in tx or 'EPC' in tx) else (
-                    'discrete' if s.get('class') in ('half_bridge', 'motor_driver') and 'integrated' not in tx else 'integrated')
+                    'discrete' if s.get('class') == 'half_bridge' and not s.get('integrated_switches') else 'integrated')
                 lo, hi = min(T_I[klass][0] * 1e9, t), max(T_I[klass][1] * 1e9, t)
                 why = next((b for b in ex.get('basis') or [] if b.startswith('t_sw')), 'class default')
                 _mark(s, 't_sw_ns', t, lo, hi, 'prior', f"{why}; {klass} class range {lo:g}-{hi:g} ns", fact)
@@ -292,14 +370,10 @@ def _cell_current(s, ex, tab, text, ref):
     if I is not None and not cls_default:
         r = float(I) / typ
         return float(I), lo_f * r, hi_f * r, 'prior', f"{basis[0] if basis else 'its rating'}; {lo_f:g}-{hi_f:g} x it"
-    if 'I_out_max_A' in tab:
-        r, _, _, doc = tab['I_out_max_A']
-        return typ * r, lo_f * r, hi_f * r, 'prior', (f"{typ:g} x the controller's {r:g} A I_out max "
-                                                          f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
-    if 'I_sw_max_A' in tab:                  # no output current rated: the switch current limit bounds the same current
-        r, _, _, doc = tab['I_sw_max_A']
-        return typ * r, lo_f * r, hi_f * r, 'prior', (f"{typ:g} x the controller's {r:g} A switch current limit "
-                                                          f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
+    if s.get('_ctrl_sub') == 'audio_amp' and s.get('integrated_switches'):
+        from .structures import audio_bridge_current
+        i, lo, hi, why = audio_bridge_current(need(ex, 'V', s['id']))
+        return round(i, 3), lo, hi, 'prior', why
     ctrl = s.get('controller')
     # a converter's controller with no rating: the datasheet library's prior for its class and package. Not for a
     # cell that converts no power (a motor driver's or a discrete half bridge's): the library has converters only
